@@ -5,10 +5,10 @@
 namespace {
 // Struct_140ce7a00_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ce7a00_self {
-    unsigned int unk00;  // 00
+    unsigned int entryId;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    long long unk08;                    // 08
-    unsigned int unk10;                 // 10
+    long long text;                    // 08  src: GUESS (medium)
+    unsigned int textLength;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140ce7a00_self) == 0x18, "Struct_140ce7a00_self layout");
@@ -21,14 +21,14 @@ extern "C" void FormatString_27190(void* a, void* b, void* c, void* d);  // 1401
 extern "C" __int64 sub_140ce7a00(Struct_140ce7a00_self* self /* src: GUESS (high) */, int value /* src: GUESS (low) */, const char* src /* src: GUESS (medium) */, void* fmtArg /* src: GUESS (low) */) {
     try {
         // +8 is a string buffer (BSString::Set target), +0x10 a counter; both are reset before use
-        self->unk08 = 0;
-        self->unk10 = 0;
-        self->unk00 = 0xFFFFFFFF;
+        self->text = 0;
+        self->textLength = 0;
+        self->entryId = 0xFFFFFFFF;
         // FormatString fills the buffer at +8 from the format template
-        FormatString_27190(&self->unk08, str_D_2, nullptr, fmtArg);
+        FormatString_27190(&self->text, str_D_2, nullptr, fmtArg);
         // BSString::Set copies the source name into the buffer
-        BSString_Set_0d710(&self->unk08, src, 0);
-        self->unk00 = value;
+        BSString_Set_0d710(&self->text, src, 0);
+        self->entryId = value;
         return (__int64)self;
     } catch (...) {
         throw;

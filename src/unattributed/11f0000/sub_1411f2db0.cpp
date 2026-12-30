@@ -9,9 +9,9 @@ namespace {
 // Struct_1411f2db0_owner_3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411f2db0_owner_3 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x1090];        // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk10A0[0x28];        // 10A0  src: SHAPE (embedded object: address only)
-    unsigned char unk10C8[0x8];         // 10C8  src: SHAPE (embedded object: address only)
+    unsigned char taskArray[0x1090];        // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char refEntries[0x28];        // 10A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char refCountedEntries[0x8];         // 10C8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f2db0_owner_3) == 0x10D0, "Struct_1411f2db0_owner_3 layout");
 }
@@ -34,7 +34,7 @@ struct Struct_1411f2db0_owner;
 namespace {
 // Struct_1411f2db0_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411f2db0_holder {
-    Struct_1411f2db0_owner* unk00;  // 00
+    Struct_1411f2db0_owner* owner;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f2db0_holder) == 0x8, "Struct_1411f2db0_holder layout");
 }
@@ -49,13 +49,13 @@ extern "C" void sub_1411f2db0(Struct_1411f2db0_holder* holder /* src: GUESS (hig
     unsigned* tlsTag = &core1_tlsAllocTag;  // src: GUESS (high) (TLS allocation tag slot)
     unsigned savedTag = *tlsTag;  // src: GUESS (high) (value restored on exit)
     *tlsTag = 0x4e;
-    Struct_1411f2db0_owner_2* owner = (Struct_1411f2db0_owner_2*)holder->unk00;  // src: GUESS (medium) (object being destroyed)
+    Struct_1411f2db0_owner_2* owner = (Struct_1411f2db0_owner_2*)holder->owner;  // src: GUESS (medium) (object being destroyed)
     if (owner) {
-        ReleaseRefCountedArrayEntries_f7590(((Struct_1411f2db0_owner_3*)owner)->unk10C8);
-        ClearRefEntryArray(((Struct_1411f2db0_owner_3*)owner)->unk10A0);
+        ReleaseRefCountedArrayEntries_f7590(((Struct_1411f2db0_owner_3*)owner)->refCountedEntries);
+        ClearRefEntryArray(((Struct_1411f2db0_owner_3*)owner)->refEntries);
         owner->unk870 = vtbl_141ac1130;
         owner->unk50 = vtbl_141ac1130;
-        BSTArray_dtor_f7630(((Struct_1411f2db0_owner_3*)owner)->unk10);
+        BSTArray_dtor_f7630(((Struct_1411f2db0_owner_3*)owner)->taskArray);
         operator_delete_sized(owner, 0x10e0);
     }
     *tlsTag = savedTag;

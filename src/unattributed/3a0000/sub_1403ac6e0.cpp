@@ -38,9 +38,9 @@ struct Struct_1403ac6e0_self {
     unsigned char _pad_8[0x18];
     unsigned int processed;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
-    void* unk28;  // 28
+    void* packages;  // 28  src: GUESS (medium)
     unsigned char _pad_30[0x8];
-    unsigned int unk38;  // 38
+    unsigned int packageCount;  // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_1403ac6e0_self) == 0x40, "Struct_1403ac6e0_self layout");
@@ -54,11 +54,11 @@ extern "C" long long* AIProcess_ClearCurrentDataforProcess(void* self, Actor* ac
 extern "C" char DAT_1420b7dc0[];
 
 extern "C" long long sub_1403ac6e0(Struct_1403ac6e0_self* self, Struct_1403ac6e0_param2* param2 /* src: GUESS (low) */, Actor* actor /* src: GUESS (medium) */) {
-    long long result = self->unk38;  // src: GUESS (low) entry count
+    long long result = self->packageCount;  // src: GUESS (low) entry count
     unsigned int processed = 0;  // src: GUESS (medium) entries visited so far
     TESPackage* pkg = 0;  // src: GUESS (medium) current entry [retyped pkg -> TESPackage: GUESS (confidence: medium), read off the code]
     if ((unsigned int)result) {
-        char** entry = (char**)self->unk28;  // src: GUESS (low)
+        char** entry = (char**)self->packages;  // src: GUESS (low)
         char** entryEnd = entry + (unsigned int)result;  // src: GUESS (low)
         if (entry != entryEnd) {
             for (;;) {
@@ -94,9 +94,9 @@ extern "C" long long sub_1403ac6e0(Struct_1403ac6e0_self* self, Struct_1403ac6e0
         }
     }
 LABEL_16:
-    if (processed >= self->unk38) {
+    if (processed >= self->packageCount) {
         (*(void (**)(char*, void*))(self->unk00)->unk88)((char*)self, param2);
-        result = self->unk38;
+        result = self->packageCount;
         if ((unsigned int)result) {
             result = (unsigned int)(result - 1);
             self->processed = result;

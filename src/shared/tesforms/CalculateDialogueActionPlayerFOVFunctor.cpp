@@ -11,9 +11,9 @@ struct TESQuest;
 namespace {
 // Struct_1403aa190_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403aa190_ctx {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned int unk10;                 // 10
+    unsigned long long scene;           // 00  src: GUESS (medium)
+    unsigned long long targetRef;           // 08  src: GUESS (medium)
+    unsigned int actionType;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1403aa190_ctx) == 0x18, "Struct_1403aa190_ctx layout");
@@ -24,11 +24,11 @@ namespace {
 // Struct_1403aa190_item: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403aa190_item {
     unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned int aliasId;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x8];
-    char unk14;  // 14
+    char flags;  // 14  src: GUESS (medium)
     unsigned char _pad_15[0xB];
-    unsigned long long unk20;  // 20
+    unsigned long long editorLocation;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403aa190_item) == 0x28, "Struct_1403aa190_item layout");
 }
@@ -71,13 +71,13 @@ uint32_t CalculateDialogueActionPlayerFOVFunctor::sub_1403aa190(void* ctx__p) {
         if (item) {
             unsigned handleTmp;
             // Handle to the ref bound to this action's alias; resolved below.
-            unsigned* refHandle = TESQuest_GetAliasedRef(((BGSScene*)ctx->unk00)->parentQuest, &handleTmp, item->unk08);  // src: GUESS (medium)
+            unsigned* refHandle = TESQuest_GetAliasedRef(((BGSScene*)ctx->scene)->parentQuest, &handleTmp, item->aliasId);  // src: GUESS (medium)
             RefGuard guard;
             char* ref = nullptr;  // src: GUESS (medium) alias ref resolved from handle
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(refHandle, &ref);
             guard.p = ref;
-            if (ref && (uint64_t)ref == ctx->unk08 && (item->unk14 & 1) != 0 &&
-                ((unsigned int (*)(char*))(*(const BGSSceneAction_vtbl**)item)->GetType)((char*)item) == ctx->unk10) {
+            if (ref && (uint64_t)ref == ctx->targetRef && (item->flags & 1) != 0 &&
+                ((unsigned int (*)(char*))(*(const BGSSceneAction_vtbl**)item)->GetType)((char*)item) == ctx->actionType) {
                 if (!((BGSSceneAction*)item)->Loops()) {
                     Actor* asRef = nullptr;  // src: GUESS (low) ref if its type byte is 0x3E
                     if ((uint8_t)ref[0x1A] == 0x3E)
@@ -85,8 +85,8 @@ uint32_t CalculateDialogueActionPlayerFOVFunctor::sub_1403aa190(void* ctx__p) {
                     char* extra;  // src: GUESS (low) extra data of asRef
                     if (((unsigned int (*)(char*))(*(const BGSSceneAction_vtbl**)item)->GetType)((char*)item) != 0 || !asRef ||
                         (extra = (char*)asRef->currentProcess) == nullptr ||
-                        Actor_GetEditorLocCoord(extra) == item->unk20) {
-                        ((void (*)(char*, unsigned long long))(*(const BGSSceneAction_vtbl**)item)->EndAction)((char*)item, ctx->unk00);
+                        Actor_GetEditorLocCoord(extra) == item->editorLocation) {
+                        ((void (*)(char*, unsigned long long))(*(const BGSSceneAction_vtbl**)item)->EndAction)((char*)item, ctx->scene);
                     }
                 }
                 status = 0;

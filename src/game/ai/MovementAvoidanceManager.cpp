@@ -16,14 +16,14 @@
 namespace {
 // Struct_140793730_outRecs_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140793730_outRecs_el {
-    unsigned char unk00[0x2C];          // 00
+    unsigned char avoidanceData[0x2C];          // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140793730_src_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140793730_src_el {
-    unsigned char unk00[0x30];          // 00
+    unsigned char sortRecord[0x30];          // 00  src: GUESS (low)
 };
 }
 
@@ -31,9 +31,9 @@ namespace {
 // Struct_1407935f0_scrapStorage: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1407935f0_scrapStorage {
     unsigned char _pad_0[0x10];
-    int unk10;                          // 10
+    int size;                          // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x8];  // 18
+    unsigned char sizeBase[0x8];  // 18  src: GUESS (low)
 };
 }
 
@@ -49,11 +49,11 @@ static_assert(sizeof(Struct_140793730_data_el) == 0x30, "Struct_140793730_data_e
 namespace {
 // Struct_140793730_rec: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_140793730_rec {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float x;                        // 00  src: GUESS (medium)
+    float y;                        // 04  src: GUESS (medium)
+    float z;                        // 08  src: GUESS (medium)
     unsigned char _pad_C[0x18];
-    float unk24;                        // 24
+    float radius;                        // 24  src: GUESS (medium)
     unsigned char _pad_28[0x4];
 };
 static_assert(sizeof(Struct_140793730_rec) == 0x2C, "Struct_140793730_rec layout");
@@ -169,7 +169,7 @@ struct ProcessLists;
 namespace {
 // Struct_1407935f0_scrapSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407935f0_scrapSlot {
-    int unk00;                          // 00
+    int size;                          // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
 };
 static_assert(sizeof(Struct_1407935f0_scrapSlot) == 0x8, "Struct_1407935f0_scrapSlot layout");
@@ -177,8 +177,8 @@ static_assert(sizeof(Struct_1407935f0_scrapSlot) == 0x8, "Struct_1407935f0_scrap
 namespace {
 // Struct_1407935f0_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407935f0_owner {
-    unsigned int unk00;                 // 00
-    int unk04;                          // 04
+    unsigned int owningThread;                 // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407935f0_owner) == 0x8, "Struct_1407935f0_owner layout");
 }
@@ -230,15 +230,15 @@ unsigned int MovementAvoidanceManager::GetNClosestActorsWithinRangeOfPoint(float
         BSTArrayBase_SetAllocSize(&arr.size, &allocator, arr.cap, count, 0x30);
         Struct_140793730_rec* rec = (Struct_140793730_rec*)(*(void**)&this->trackedActors);
         for (unsigned i = 0; i < count; ++i, ++rec) {
-            float x = rec->unk00;
-            float y = rec->unk04;
-            float z = rec->unk08;
+            float x = rec->x;
+            float y = rec->y;
+            float z = rec->z;
             float dx = point[0] - x;
             float dy = point[1] - y;
             float dz = point[2] - z;
             float distanceSquared = dx * dx + dy * dy;
             distanceSquared = distanceSquared + dz * dz;
-            float rr = rec->unk24;
+            float rr = rec->radius;
             float lim = (rr + radius) * (rr + radius);
             if (distanceSquared > lim)
                 continue;
@@ -421,8 +421,8 @@ void MovementAvoidanceManager::Update() {
     // retail v6 is one 0x40-byte stack object; callee sub_140794390 reads this+0x18 through &v6
     alignas(16) unsigned char scrapStorage[0x40];  // src: GUESS (medium)
     unsigned long long (&scrapArr)[2] = *reinterpret_cast<unsigned long long(*)[2]>(scrapStorage);  // src: GUESS (medium)
-    int& scrapCount = ((Struct_1407935f0_scrapStorage*)scrapStorage)->unk10;  // src: GUESS (medium)
-    Struct_1407935f0_scrapSlot* scrapSlot = (Struct_1407935f0_scrapSlot*)&((Struct_1407935f0_scrapStorage*)scrapStorage)->unk18[0];  // src: GUESS (medium)
+    int& scrapCount = ((Struct_1407935f0_scrapStorage*)scrapStorage)->size;  // src: GUESS (medium)
+    Struct_1407935f0_scrapSlot* scrapSlot = (Struct_1407935f0_scrapSlot*)&((Struct_1407935f0_scrapStorage*)scrapStorage)->sizeBase[0];  // src: GUESS (medium)
     scrapArr[0] = 0;
     scrapArr[1] = 0;
     scrapCount = 0;
@@ -442,19 +442,19 @@ void MovementAvoidanceManager::Update() {
     Struct_1407935f0_owner* owner = guardOwner;  // src: GUESS (medium)
     if (owner) {
         _mm_lfence();
-        if ((DWORD)owner->unk00 == GetCurrentThreadId()) {
-            if (owner->unk04 == 1) {
-                owner->unk00 = 0;
+        if ((DWORD)owner->owningThread == GetCurrentThreadId()) {
+            if (owner->lockCount == 1) {
+                owner->owningThread = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&owner->unk04, 0, 1);
+                _InterlockedCompareExchange((volatile long*)&owner->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&owner->unk04);
+                _InterlockedDecrement((volatile long*)&owner->lockCount);
             }
         }
     }
     if (scrapArr[1]) {
         BSScrapArrayAllocator_Deallocate(scrapArr);
-        scrapSlot->unk00 = 0;
+        scrapSlot->size = 0;
     }
     ((void (*)())BSTArrayBase_dtor_e0ca0)();
 }

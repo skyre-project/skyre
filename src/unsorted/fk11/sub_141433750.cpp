@@ -6,7 +6,7 @@ namespace {
 // Struct_141433750_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141433750_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* state;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141433750_a1) == 0x10, "Struct_141433750_a1 layout");
 }
@@ -15,10 +15,10 @@ namespace {
 // Struct_141433750_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141433750_target {
     unsigned char _pad_0[0x148];
-    float unk148;                       // 148
-    float unk14C;                       // 14C
-    unsigned char unk150[0x38];         // 150
-    void* unk188;                       // 188
+    float progress;                       // 148  src: GUESS (low)
+    float progressStep;                       // 14C  src: GUESS (low)
+    unsigned char lock[0x38];         // 150  src: GUESS (medium)
+    void* results;                       // 188  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141433750_target) == 0x190, "Struct_141433750_target layout");
 }
@@ -97,8 +97,8 @@ struct LockGuard {
 
 extern "C" void sub_141433750(Struct_141433750_a1* owner /* src: GUESS (medium) */, Cmd* command /* src: GUESS (medium) */) {
     Cmd local(*command);
-    Struct_141433750_target* target = (Struct_141433750_target*)owner->unk08;
-    LockGuard guard((char*)&target->unk150);
-    bnet_SetStepResult(target->unk188, 4, local.f18, local.sub.buf);
-    target->unk148 = target->unk14C + target->unk148;
+    Struct_141433750_target* target = (Struct_141433750_target*)owner->state;
+    LockGuard guard((char*)&target->lock);
+    bnet_SetStepResult(target->results, 4, local.f18, local.sub.buf);
+    target->progress = target->progressStep + target->progress;
 }

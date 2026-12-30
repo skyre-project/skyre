@@ -71,7 +71,7 @@ namespace {
 // Struct_1401680a0_i: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1401680a0_i {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int promptId;  // 04  src: GUESS (medium)
 };
 }
 
@@ -118,7 +118,7 @@ extern "C" unsigned* TESObjectREFR_GetHandle_f60c0(TESObjectREFR* src, unsigned*
 namespace {
 // Struct_1401680a0_activateRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401680a0_activateRef {
-    int unk00;                          // 00
+    int refHandle;                          // 00  src: GUESS (medium)
     int promptId;                          // 04  src: GUESS (low)
 };
 }
@@ -134,8 +134,8 @@ namespace {
 // Struct_1401680a0_promptList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401680a0_promptList {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
-    unsigned int unk18;                 // 18
+    long long entries;                    // 10  src: GUESS (medium)
+    unsigned int entryCount;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 }
@@ -528,13 +528,13 @@ void* ExtraDataList::GetActivateData(TESForm* form /* src: GUESS (high) */) {
                 if (lock) BSReadWriteLock_UnlockForRead(lock);
                 if (needsPrompt != 0) {
                     Struct_1401680a0_promptList* promptList = (Struct_1401680a0_promptList*)self->GetExtraByType(0xb3);  // src: GUESS (medium) -- prompt table
-                    if ((int)promptList->unk18 != 0) {
+                    if ((int)promptList->entryCount != 0) {
                         u64 i = 0;  // src: GUESS (low) -- loop index
                         do {
-                            long long* entries = &promptList->unk10;  // src: GUESS (low) -- prompt entry array
-                            if (promptList->unk18 > 1) entries = *(long long**)entries;
+                            long long* entries = &promptList->entries;  // src: GUESS (low) -- prompt entry array
+                            if (promptList->entryCount > 1) entries = *(long long**)entries;
                             if (*(int*)(entries + i) == form->formID) {
-                                unsigned promptId = ((Struct_1401680a0_i*)(entries + i))->unk04;  // src: GUESS (medium) -- prompt id from entry
+                                unsigned promptId = ((Struct_1401680a0_i*)(entries + i))->promptId;  // src: GUESS (medium) -- prompt id from entry
                                 int* record = (int*)MemoryManager_Allocate_0b9f0(8);  // src: GUESS (medium) -- activate-ref record
                                 activateRef = 0;
                                 if (record != 0) {
@@ -545,7 +545,7 @@ void* ExtraDataList::GetActivateData(TESForm* form /* src: GUESS (high) */) {
                                 }
                                 void* handleOut = 0;  // src: GUESS (low) -- out-param for handle
                                 int* got = (int*)((void* (*)(void*, void*))TESObjectREFR_GetHandle_f60c0)(form, &handleOut);  // src: GUESS (low)
-                                activateRef->unk00 = *got;
+                                activateRef->refHandle = *got;
                                 activateRef->promptId = promptId;
                                 if (extraData == 0) {
                                     ExtraActivateRef* newExtra = (ExtraActivateRef*)MemoryManager_Allocate_0b9f0(0x28);  // src: GUESS (low) -- new ExtraDataList entry
@@ -570,7 +570,7 @@ void* ExtraDataList::GetActivateData(TESForm* form /* src: GUESS (high) */) {
                             }
                             unsigned ni = (unsigned)i + 1;  // src: GUESS (low) -- loop step
                             i = ni;
-                        } while ((unsigned)i < promptList->unk18);
+                        } while ((unsigned)i < promptList->entryCount);
                     }
                 }
             }

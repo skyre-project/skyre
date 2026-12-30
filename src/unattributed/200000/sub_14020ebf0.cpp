@@ -8,7 +8,7 @@ namespace {
 // Struct_14020ebf0_elems_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14020ebf0_elems_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char mappedItem[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14020ebf0_elems_2) == 0x10, "Struct_14020ebf0_elems_2 layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_14020ebf0_elems: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14020ebf0_elems {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14020ebf0_elems) == 0x18, "Struct_14020ebf0_elems layout");
 }
@@ -28,7 +28,7 @@ struct Struct_14020ebf0_self {
     unsigned char _pad_0[0x4];
     int count;  // 04  src: GUESS (low)
     unsigned char _pad_8[0x4];
-    int unk0C;  // 0C
+    int good;  // 0C  src: GUESS (low)
     unsigned char _pad_10[0x10];
     void* elems;  // 20  src: GUESS (low)
 };
@@ -49,9 +49,9 @@ extern "C" void sub_14020ebf0(Struct_14020ebf0_self* self /* src: GUESS (medium)
                 do {
                     --count;
                     // Each element is 0x18 bytes; release its sub-object only when it is set.
-                    if (elems->unk10) {
-                        ((void (*)(void*, void*))EmptyFunction_10e90)(elems, ((Struct_14020ebf0_elems_2*)elems)->unk08);
-                        elems->unk10 = 0;
+                    if (elems->next) {
+                        ((void (*)(void*, void*))EmptyFunction_10e90)(elems, ((Struct_14020ebf0_elems_2*)elems)->mappedItem);
+                        elems->next = 0;
                         BSFixedString_Release(elems);
                     }
                     ++elems;
@@ -63,10 +63,10 @@ extern "C" void sub_14020ebf0(Struct_14020ebf0_self* self /* src: GUESS (medium)
             MemoryManager_Instance_cbuffer.Deallocate(elems, false);
             *(long long*)&self->count = 0;
             self->elems = 0;
-            self->unk0C = 0;
+            self->good = 0;
         } else {
             *(long long*)&self->count = 0;
-            self->unk0C = 0;
+            self->good = 0;
         }
     } catch (...) {
         throw;

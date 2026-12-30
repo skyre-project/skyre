@@ -13,8 +13,8 @@
 namespace {
 // Struct_140b217f0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b217f0_a3 {
-    float unk00;                        // 00
-    unsigned char unk04[0x4];           // 04  src: SHAPE (embedded object: address only)
+    float parsedNumber;                        // 00  src: GUESS (medium)
+    unsigned char tokenType[0x4];           // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b217f0_a3) == 0x8, "Struct_140b217f0_a3 layout");
 }
@@ -66,10 +66,10 @@ LABEL_6:
         Out19 out;
         hkStringBuf_ctor_ad4d0((char*)&out, (char*)expression->unk00 + *currIndex, length);
         const char* numberText = out.p;
-        *(char*)&token->unk04 = 2;
+        *(char*)&token->tokenType = 2;
         float unk00 = hkString_atof(numberText);
         int numberCapacity = out.v21;
-        token->unk00 = unk00;
+        token->parsedNumber = unk00;
         *currIndex += length;
         out.v20 = 0;
         if (numberCapacity >= 0)

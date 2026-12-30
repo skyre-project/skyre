@@ -13,7 +13,7 @@ namespace {
 // Struct_14035d6e0_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14035d6e0_child {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char fullName[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14035d6e0_child) == 0x38, "Struct_14035d6e0_child layout");
 }
@@ -31,7 +31,7 @@ namespace {
 // Struct_14035d6e0_target: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14035d6e0_target {
     unsigned char _pad_0[0xD8];
-    unsigned char unkD8[0x8];  // D8  src: SHAPE (embedded object: address only)
+    unsigned char fullName[0x8];  // D8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14035d6e0_target) == 0xE0, "Struct_14035d6e0_target layout");
 }
@@ -40,7 +40,7 @@ namespace {
 // Struct_14035d6e0_resultObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14035d6e0_resultObj {
     unsigned char _pad_0[0x20];
-    Struct_14035d6e0_unk20* unk20;  // 20
+    Struct_14035d6e0_unk20* fullName;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14035d6e0_resultObj) == 0x28, "Struct_14035d6e0_resultObj layout");
 }
@@ -59,15 +59,15 @@ extern "C" char sub_14035d6e0(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCR
                 dispatchObj = obj;
             if (dispatchObj) {
                 TESBoundObject* target = dispatchObj->data.objectReference;  // src: GUESS (low)
-                long long nameHandle = (*(long long (**)(void*))(pmessage->unk20)->unk28)(&pmessage->unk20);  // src: GUESS (low)
-                TESFullName_SetFullName((TESFullName*)((Struct_14035d6e0_target*)target)->unkD8, (const char*)nameHandle);  // SetFullName
+                long long nameHandle = (*(long long (**)(void*))(pmessage->fullName)->unk28)(&pmessage->fullName);  // src: GUESS (low)
+                TESFullName_SetFullName((TESFullName*)((Struct_14035d6e0_target*)target)->fullName, (const char*)nameHandle);  // SetFullName
                 ((void (*)(void*, long long))(*(const TESBoundObject_vtbl**)dispatchObj->data.objectReference)->AddChange)(dispatchObj->data.objectReference, 0x20);
                 return 1;
             }
             Struct_14035d6e0_child* child = (Struct_14035d6e0_child*)*(char**)&obj->data.objectReference;  // src: GUESS (medium)
             if (((char*)child)[0x1a] == 0x19) {
-                long long nameVal = (*(long long (**)(void*))(pmessage->unk20)->unk28)(&pmessage->unk20);  // src: GUESS (low)
-                TESFullName_SetFullName((TESFullName*)&child->unk30, (const char*)nameVal);  // SetFullName
+                long long nameVal = (*(long long (**)(void*))(pmessage->fullName)->unk28)(&pmessage->fullName);  // src: GUESS (low)
+                TESFullName_SetFullName((TESFullName*)&child->fullName, (const char*)nameVal);  // SetFullName
                 ((void (*)(void*, long long))(*(const TESBoundObject_vtbl**)child)->AddChange)(child, 4);
             }
         }

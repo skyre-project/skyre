@@ -13,11 +13,11 @@ namespace {
 // Struct_1404473d0_self: the fields this code uses; src: SHAPE (6 accesses, class not known)
 struct Struct_1404473d0_self {
     unsigned char _pad_0[0x30];
-    unsigned char unk30;  // 30
+    unsigned char hasOwner;  // 30  src: GUESS (medium)
     unsigned char _pad_31[0xF];
-    float unk40;  // 40
+    float radius;  // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
-    unsigned int unk48;  // 48
+    unsigned int distanceSquared;  // 48  src: GUESS (medium)
 };
 }
 
@@ -25,8 +25,8 @@ namespace {
 // Struct_1404473d0_unk20: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1404473d0_unk20 {
     unsigned char _pad_0[0x54];
-    float unk54;                        // 54
-    float unk58;                        // 58
+    float posX;                        // 54  src: GUESS (medium)
+    float posY;                        // 58  src: GUESS (medium)
 };
 }
 struct Actor;
@@ -60,23 +60,23 @@ long long* GuardUtils__FindActorToWarn::FindActorToWarn(Actor* valueA /* src: GU
     ((long long*)self)[0] = (long long)form;
     self->actor = (long long)valueA;
     self->quest = (long long)valueB;
-    ((Struct_1404473d0_self*)((long long*)self))->unk40 = radius;
+    ((Struct_1404473d0_self*)((long long*)self))->radius = radius;
     self->unk18 = 0;
     *(long long*)&self->unk20 = refObj;
     self->suspiciousOf = valueD;
     self->unk38 = pos;
-    ((Struct_1404473d0_self*)((long long*)self))->unk48 = 0;
+    ((Struct_1404473d0_self*)((long long*)self))->distanceSquared = 0;
     unsigned char flag;  // src: GUESS (medium) set when form has an owner
     if (form != nullptr && form->GetOwner() != 0)
         flag = 1;
     else
         flag = 0;
-    ((Struct_1404473d0_self*)((long long*)self))->unk30 = flag;
-    self->unk44 = ((Struct_1404473d0_self*)((long long*)self))->unk40 * ((Struct_1404473d0_self*)((long long*)self))->unk40;
+    ((Struct_1404473d0_self*)((long long*)self))->hasOwner = flag;
+    self->unk44 = ((Struct_1404473d0_self*)((long long*)self))->radius * ((Struct_1404473d0_self*)((long long*)self))->radius;
     if (refObj != 0) {
-        float dy = pos[1] - ((Struct_1404473d0_unk20*)self->unk20)->unk58;  // src: GUESS (high) y delta to ref location
-        float dx = pos[0] - ((Struct_1404473d0_unk20*)self->unk20)->unk54;  // src: GUESS (high) x delta to ref location
-        *(float*)&((Struct_1404473d0_self*)((long long*)self))->unk48 = dy * dy + dx * dx;
+        float dy = pos[1] - ((Struct_1404473d0_unk20*)self->unk20)->posY;  // src: GUESS (high) y delta to ref location
+        float dx = pos[0] - ((Struct_1404473d0_unk20*)self->unk20)->posX;  // src: GUESS (high) x delta to ref location
+        *(float*)&((Struct_1404473d0_self*)((long long*)self))->distanceSquared = dy * dy + dx * dx;
     }
     return ((long long*)self);
 }

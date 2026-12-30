@@ -10,7 +10,7 @@ struct Struct_140e13ca0_p {
     unsigned char _pad_8[0x10];
     void* unk18;  // 18
     unsigned char _pad_20[0x28];
-    void* unk48;  // 48
+    void* threadHandle;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e13ca0_p) == 0x50, "Struct_140e13ca0_p layout");
 }
@@ -27,10 +27,10 @@ extern "C" void* sub_140e13ca0(void* self, char flags) {
     Struct_140e13ca0_p* p = (Struct_140e13ca0_p*)self;
     p->unk00 = GThread_vftable;
     p->unk18 = GThread_vftable_GAcquireInterface;
-    void* h = p->unk48;
+    void* h = p->threadHandle;
     if (h)
         CloseHandle(h);
-    p->unk48 = 0;
+    p->threadHandle = 0;
     p->unk18 = GAcquireInterface_vftable;
     GWaitable_dtor(self);
     if ((flags & 1) != 0) {

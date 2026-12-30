@@ -9,7 +9,7 @@ namespace {
 // Struct_140ad4a90_a2: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ad4a90_a2 {
     unsigned char _pad_0[0x50];
-    char* unk50;  // 50
+    char* setup;  // 50  src: GUESS (medium)
 };
 }
 
@@ -17,7 +17,7 @@ namespace {
 // Struct_140ad4a90_x50: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ad4a90_x50 {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* characterData;  // 40  src: GUESS (low)
 };
 }
 
@@ -25,7 +25,7 @@ namespace {
 // Struct_140ad4a90_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ad4a90_node {
     unsigned char _pad_0[0x14];
-    short unk14;  // 14
+    short worldFromModelOffset;  // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ad4a90_node) == 0x16, "Struct_140ad4a90_node layout");
 }
@@ -34,7 +34,7 @@ namespace {
 // Struct_140ad4a90_node2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ad4a90_node2 {
     unsigned char _pad_0[0x14];
-    short unk14;  // 14
+    short worldFromModelOffset;  // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ad4a90_node2) == 0x16, "Struct_140ad4a90_node2 layout");
 }
@@ -43,7 +43,7 @@ namespace {
 // Struct_140ad4a90_a5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ad4a90_a5 {
     unsigned char _pad_0[0x20];
-    float unk20;  // 20
+    float alignGain;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ad4a90_a5) == 0x24, "Struct_140ad4a90_a5 layout");
 }
@@ -79,18 +79,18 @@ __forceinline float clamped_acos(float x) {
 }  // namespace
 
 extern "C" void sub_140ad4a90(__m128* character /* src: GUESS (medium) */, void** owner /* src: GUESS (low) */, long long rayHint /* src: GUESS (low) */, char** nodeRef /* src: GUESS (low) */, Struct_140ad4a90_a5* gains /* src: GUESS (low) */) {
-    if (gains->unk20 <= 0.0f) {
+    if (gains->alignGain <= 0.0f) {
         return;
     }
 
     __m128 targetDir = kVec4_Zero_copy2;
     Struct_140ad4a90_node* node = (Struct_140ad4a90_node*)*nodeRef;
-    __m128* nodeTransform = (__m128*)((char*)node + (int16_t)node->unk14);
+    __m128* nodeTransform = (__m128*)((char*)node + (int16_t)node->worldFromModelOffset);
     hkbFootIkDriver_computeGroundNormal(character, owner, nodeTransform, (void*)rayHint, &targetDir);
 
     __m128 q = nodeTransform[1];
     // up axis of the character setup: *(character + 0x40) is a pointer (retail +0x98 rcx = [+0x50], rax = [rcx+0x40], [rax+0x30])
-    __m128 v = ((__m128*)((Struct_140ad4a90_x50*)(((Struct_140ad4a90_a2*)(*(char**)owner))->unk50))->unk40)[3];
+    __m128 v = ((__m128*)((Struct_140ad4a90_x50*)(((Struct_140ad4a90_a2*)(*(char**)owner))->setup))->characterData)[3];
 
     __m128 q_yzx = _mm_shuffle_ps(q, q, 0xC9);
     __m128 q_zxy = _mm_shuffle_ps(q, q, 0xD2);
@@ -165,10 +165,10 @@ extern "C" void sub_140ad4a90(__m128* character /* src: GUESS (medium) */, void*
     targetDir = axis;
 
     float angle2 = clamped_acos(absW) * kFloat_2_copy2;
-    float finalAngle = angle2 * gains->unk20;
+    float finalAngle = angle2 * gains->alignGain;
     hkQuaternion_setAxisAngle((float*)(character + 3), &targetDir, finalAngle);
 
     Struct_140ad4a90_node2* node2 = (Struct_140ad4a90_node2*)*nodeRef;
-    __m128* dstQ = (__m128*)((char*)node2 + (int16_t)node2->unk14 + 0x10);
+    __m128* dstQ = (__m128*)((char*)node2 + (int16_t)node2->worldFromModelOffset + 0x10);
     hkQuaternion_setMul_a2410(dstQ, character + 3, dstQ);
 }

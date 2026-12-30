@@ -7,8 +7,8 @@ namespace {
 // Struct_140c126f0_out: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c126f0_out {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
+    unsigned int count;                 // 08  src: GUESS (medium)
+    unsigned int capacityAndFlags;                 // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c126f0_out) == 0x10, "Struct_140c126f0_out layout");
 }
@@ -26,10 +26,10 @@ extern "C" void sub_140c126f0(Struct_140c126f0* a, Struct_140c126f0_out* out) {
             int v = *(int*)(off + base);
             if (v < 0) {
                 v = -v;
-                if (out->unk08 == (out->unk0C & 0x3fffffff))
+                if (out->count == (out->capacityAndFlags & 0x3fffffff))
                     hkArrayUtil_reserveMore(ptr_1420bce08, out, 4);
                 ((int*)(*(long long*)out))[(long long)(int)((long long*)out)[1]] = v;
-                out->unk08 = (int)((long long*)out)[1] + 1;
+                out->count = (int)((long long*)out)[1] + 1;
                 *(int*)(off + *(long long*)a->unk00) = j;
                 j++;
             } else {

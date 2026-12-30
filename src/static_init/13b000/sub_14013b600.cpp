@@ -6,14 +6,14 @@ namespace {
 // Struct_14013b600_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14013b600_self {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* getAreaBegin;                        // 18  src: GUESS (medium)
+    void* putAreaBegin;                        // 20  src: GUESS (medium)
     unsigned char _pad_28[0x10];
-    void* unk38;                        // 38
+    void* getAreaNext;                        // 38  src: GUESS (medium)
     void* tailEnd;                        // 40  src: GUESS (low)
     unsigned char _pad_48[0x8];
-    void* unk50;                        // 50
-    void* unk58;                        // 58
+    void* getAreaCount;                        // 50  src: GUESS (medium)
+    void* putAreaCount;                        // 58  src: GUESS (medium)
     unsigned char _pad_60[0x8];
     char* bufEnd;                        // 68  src: GUESS (low)
     int modeFlags;                          // 70  src: GUESS (low)
@@ -41,22 +41,22 @@ extern "C" void sub_14013b600(Struct_14013b600_self* self, const void* src, size
         char* end = newBuf + n;
         self->bufEnd = end;
         if ((modeFlags & 4) == 0) {
-            *(char**)self->unk18 = newBuf;
-            *(char**)self->unk38 = newBuf;
-            *(unsigned int*)self->unk50 = (unsigned)((uintptr_t)end - (uintptr_t)newBuf);
+            *(char**)self->getAreaBegin = newBuf;
+            *(char**)self->getAreaNext = newBuf;
+            *(unsigned int*)self->getAreaCount = (unsigned)((uintptr_t)end - (uintptr_t)newBuf);
         }
         if ((modeFlags & 2) == 0) {
             char* bufEnd = self->bufEnd;
             char* tailEnd = bufEnd;
             if ((modeFlags & 0x18) == 0)
                 tailEnd = newBuf;
-            *(char**)self->unk20 = newBuf;
+            *(char**)self->putAreaBegin = newBuf;
             *(char**)self->tailEnd = tailEnd;
-            *(unsigned int*)self->unk58 = (unsigned)((uintptr_t)bufEnd - (uintptr_t)tailEnd);
+            *(unsigned int*)self->putAreaCount = (unsigned)((uintptr_t)bufEnd - (uintptr_t)tailEnd);
             if ((modeFlags & 4) != 0) {
-                *(char**)self->unk18 = newBuf;
-                *(char**)self->unk38 = 0;
-                *(unsigned int*)self->unk50 = (unsigned)(uintptr_t)newBuf;
+                *(char**)self->getAreaBegin = newBuf;
+                *(char**)self->getAreaNext = 0;
+                *(unsigned int*)self->getAreaCount = (unsigned)(uintptr_t)newBuf;
             }
         }
         modeFlags |= 1;

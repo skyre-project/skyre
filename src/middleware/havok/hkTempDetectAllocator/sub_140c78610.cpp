@@ -6,8 +6,8 @@
 namespace {
 // Struct_140c78610_unk00_el: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_140c78610_unk00_el {
-    unsigned long long unk00;           // 00
-    int unk08;                          // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    int storedValue;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];          // 0C
 };
 }
@@ -34,7 +34,7 @@ extern "C" unsigned int sub_140c78610(Struct_140c78610* self, long long allocato
     }
 LABEL_8:
     self->unk08 += isNew;
-    ARRAY_ELEMENT(Struct_140c78610_unk00_el, data, idx)->unk00 = key;
-    ARRAY_ELEMENT(Struct_140c78610_unk00_el, self->unk00, idx)->unk08 = val;
+    ARRAY_ELEMENT(Struct_140c78610_unk00_el, data, idx)->key = key;
+    ARRAY_ELEMENT(Struct_140c78610_unk00_el, self->unk00, idx)->storedValue = val;
     return isNew;
 }

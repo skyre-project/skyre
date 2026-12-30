@@ -40,7 +40,7 @@ struct Struct_NiTLargeObjectArray_data_el {
 namespace {
 // Struct_141084fb0_oldData: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_141084fb0_oldData {
-    unsigned long long unk00;  // 00
+    unsigned long long elementCount;  // 00  src: GUESS (medium)
 };
 }
 
@@ -154,7 +154,7 @@ namespace {
 // Struct_141084fb0_srcRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141084fb0_srcRef {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141084fb0_srcRef) == 0xC, "Struct_141084fb0_srcRef layout");
 }
@@ -378,7 +378,7 @@ char NiTLargeObjectArray::SetSize(unsigned int newCount /* src: GUESS (high) */)
                     if ((char*)dstEntry->ref != (char*)srcRef) {
                         // take a new reference on the source before dropping the old one
                         if (srcRef)
-                            _InterlockedIncrement((volatile long*)&srcRef->unk08);
+                            _InterlockedIncrement((volatile long*)&srcRef->refCount);
                         dstEntry->ref = srcRef;
                         if (dstRef && _InterlockedExchangeAdd((volatile long*)&dstRef->_refCount, -1) == 1)
                             dstRef->DeleteThis();
@@ -403,9 +403,9 @@ char NiTLargeObjectArray::SetSize(unsigned int newCount /* src: GUESS (high) */)
         }
         if (oldData) {
             // element count is stored 8 bytes before the data block
-            CRT_EHVectorDestructorIterator(oldData, 0x10, ((Struct_141084fb0_oldData*)oldData)[-1].unk00, NiPointer_dtor_f84d0);
+            CRT_EHVectorDestructorIterator(oldData, 0x10, ((Struct_141084fb0_oldData*)oldData)[-1].elementCount, NiPointer_dtor_f84d0);
             operator_delete_array_sized(oldData - 0x8,
-                                        0x10ULL * ((Struct_141084fb0_oldData*)oldData)[-1].unk00 + 0x8);
+                                        0x10ULL * ((Struct_141084fb0_oldData*)oldData)[-1].elementCount + 0x8);
         }
     }
     return result;

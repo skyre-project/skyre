@@ -8,7 +8,7 @@ namespace {
 // Struct_14092e110_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14092e110_v7 {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14092e110_v7) == 0x1B, "Struct_14092e110_v7 layout");
 }
@@ -18,13 +18,13 @@ namespace {
 // field names: those of FavoritesMenu at the same offsets
 struct Struct_14092e110_a1 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* movieView;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x40];
     void* favorites;  // 58
     unsigned char _pad_60[0x8];
-    unsigned int unk68;  // 68
+    unsigned int favoriteCount;  // 68  src: GUESS (medium)
     unsigned char _pad_6C[0x5];
-    unsigned char unk71;  // 71
+    unsigned char hasChanges;  // 71  src: GUESS (low)
     unsigned char _pad_72[0x1];
     char isVampire;  // 73
     unsigned char _pad_74[0x4];
@@ -63,16 +63,16 @@ extern "C" void sub_14092e110(Struct_14092e110_a1* self /* src: GUESS (medium) *
         GVal gv;
         gv.a = 0;
         gv.t = 0;
-        char* obj = (char*)self->unk10;
+        char* obj = (char*)self->movieView;
         (*(void (**)(void*, const char*, void*, int, int))(*(char**)obj + 0xb8))(obj, str_rootGetSelectedIndex, &gv, 0, 0);
         int valueType = gv.t;
         if ((gv.t & 0x8f) == 3 && gv.n != kDouble_Neg1) {
             sub_1409513b0((char*)g_pMagicFavorites, (char*)(size_t)hotkey);
-            if (index < self->unk68) {
+            if (index < self->favoriteCount) {
                 do {
                     char** arr = (char**)self->favorites;
                     Struct_14092e110_v7* formKey = (Struct_14092e110_v7*)arr[2 * index];
-                    unsigned char unk1A = formKey->unk1A;
+                    unsigned char unk1A = formKey->formType;
                     if (unk1A == 0x16 || unk1A == 0x77) {
                         if ((int)index == (int)(long long)gv.n)
                             FavoritesManager_AssignHotkey((char*)g_pMagicFavorites, (char*)formKey, hotkey);
@@ -84,10 +84,10 @@ extern "C" void sub_14092e110(Struct_14092e110_a1* self /* src: GUESS (medium) *
                             ExtraDataList_SetHotkey(favoriteExtraList, hotkey);
                     }
                     ++index;
-                } while (index < self->unk68);
+                } while (index < self->favoriteCount);
             }
             UIUtils_PlayMenuSound_920a0(str_UIFavorite);
-            self->unk71 = 1;
+            self->hasChanges = 1;
             SendUIMessage_SendInventoryUpdateMessage((char*)g_pPlayer, 0);
             valueType = gv.t;
         }

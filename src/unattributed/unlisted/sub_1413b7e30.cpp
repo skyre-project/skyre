@@ -26,10 +26,10 @@ namespace {
 // Struct_1413b7e30_task: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1413b7e30_task {
     unsigned char _pad_0[0x80];
-    void* unk80;                        // 80
-    void* unk88;                        // 88
+    void* result;                        // 80  src: GUESS (medium)
+    void* resultDeleter;                        // 88  src: GUESS (medium)
     unsigned char _pad_90[0x438];
-    char unk4C8;  // 4C8
+    char isDone;  // 4C8  src: GUESS (low)
     unsigned char _pad_4C9[0x7];
 };
 static_assert(sizeof(Struct_1413b7e30_task) == 0x4D0, "Struct_1413b7e30_task layout");
@@ -96,12 +96,12 @@ extern "C" void** sub_1413b7e30(void** self /* src: GUESS (medium) */, void** ou
     result->exists = exists;
     result->valid = valid;
     Struct_1413b7e30_task* task = (Struct_1413b7e30_task*)self[0x23028 / 8];  // src: GUESS (medium) pending task object
-    void (*old)(void*) = (void (*)(void*))task->unk88;  // src: GUESS (medium) previous deleter
-    task->unk88 = (void*)BethesdaNet_FreeHook;
-    Struct_1413b7e30_oldValue* oldValue = (Struct_1413b7e30_oldValue*)task->unk80;  // src: GUESS (medium) previous stored value
-    task->unk80 = result;
+    void (*old)(void*) = (void (*)(void*))task->resultDeleter;  // src: GUESS (medium) previous deleter
+    task->resultDeleter = (void*)BethesdaNet_FreeHook;
+    Struct_1413b7e30_oldValue* oldValue = (Struct_1413b7e30_oldValue*)task->result;  // src: GUESS (medium) previous stored value
+    task->result = result;
     if (old) old(oldValue);
-    task->unk4C8 = 1;
+    task->isDone = 1;
     if (old) old(0);
     *(unsigned long long*)((char*)self[0x23028 / 8] + 0x90) = 0;
     out[0] = self[0x23028 / 8];

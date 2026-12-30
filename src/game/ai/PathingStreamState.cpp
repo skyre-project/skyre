@@ -8,12 +8,12 @@ namespace {
 // Struct_14079e1e0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14079e1e0_obj {
     unsigned char _pad_0[0x108];
-    unsigned char unk108[0x8];          // 108  src: SHAPE (embedded object: address only)
-    int unk110;                         // 110
+    unsigned char size[0x8];          // 108  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int secondCapacityFlags;                         // 110  src: GUESS (low)
     unsigned char _pad_114[0x404];
-    unsigned char unk518[0x8];          // 518  src: SHAPE (embedded object: address only)
-    unsigned char unk520[0x100];        // 520  src: SHAPE (embedded object: address only)
-    unsigned char unk620[0x8];          // 620  src: SHAPE (embedded object: address only)
+    unsigned char secondSize[0x8];          // 518  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char streamBuffer[0x100];        // 520  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char sprintBuffer[0x8];          // 620  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14079e1e0_obj) == 0x628, "Struct_14079e1e0_obj layout");
 }
@@ -108,11 +108,11 @@ int* PathingStreamState::Construct_14079e1e0() {
     SmallArr arr;
 
     *self = 0x80000000;
-    BSTArrayBase_ctor((char*)&obj->unk108);
-    int* sub110Ptr = &obj->unk110;  // src: GUESS (low)
+    BSTArrayBase_ctor((char*)&obj->size);
+    int* sub110Ptr = &obj->secondCapacityFlags;  // src: GUESS (low)
     *sub110Ptr = 0x80000000;
-    BSTArrayBase_ctor((char*)&obj->unk518);
-    *(void**)g_Main_Shutdown_ptr_8 = ((&obj->unk520) == nullptr) ? (void*)0 : (void*)obj;
+    BSTArrayBase_ctor((char*)&obj->secondSize);
+    *(void**)g_Main_Shutdown_ptr_8 = ((&obj->streamBuffer) == nullptr) ? (void*)0 : (void*)obj;
 
     arr.cap = 0x80000000;
     BSTArrayBase_ctor((char*)&arr.count);
@@ -123,7 +123,7 @@ int* PathingStreamState::Construct_14079e1e0() {
     arrAppend(&arr, &rec, AngleController_GetSingleton());
     arrAppend(&arr, &rec, MovementHandlerAgentTranslationController_GetControllerName());
 
-    setStream(&rec, &obj->unk520, 0x100);
+    setStream(&rec, &obj->streamBuffer, 0x100);
     unsigned n = arr.count;
     ((StreamInit) * (void**)BSPathingStreamSimpleBufferWrite_vftable_slot4)(&rec, n);
     if (n) {
@@ -136,7 +136,7 @@ int* PathingStreamState::Construct_14079e1e0() {
         } while (n);
     }
 
-    setStream(&rec, &obj->unk620, 8);
+    setStream(&rec, &obj->sprintBuffer, 8);
     ((StreamInit) * (void**)BSPathingStreamSimpleBufferWrite_vftable_slot4)(&rec, 0);
 
     regProp(&rec, MovementPathManagerArbiter_GetStaticName(), str_Empty_6, 4);
@@ -149,7 +149,7 @@ int* PathingStreamState::Construct_14079e1e0() {
     rel(&rec.f1);
     rel(&rec.f0);
 
-    regProp(&rec, MovementHandlerArbiter_GetSingleton(), &obj->unk520, 256);
+    regProp(&rec, MovementHandlerArbiter_GetSingleton(), &obj->streamBuffer, 256);
     BSTArray_Add_a2010((unsigned*)self, (char*)&rec);  // src: GUESS (low)
     rel(&rec.f1);
     rel(&rec.f0);
@@ -189,7 +189,7 @@ int* PathingStreamState::Construct_14079e1e0() {
     rel(&rec.f1);
     rel(&rec.f0);
 
-    regProp(&rec, MovementHandlerAgentSprintActionTrigger_GetAgentType_a5b20(), &obj->unk620, 8);
+    regProp(&rec, MovementHandlerAgentSprintActionTrigger_GetAgentType_a5b20(), &obj->sprintBuffer, 8);
     BSTArray_Add_a20d0((unsigned*)sub110Ptr, (void* const*)&rec);
     rel(&rec.f1);
     rel(&rec.f0);

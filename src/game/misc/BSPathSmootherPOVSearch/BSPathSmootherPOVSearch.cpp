@@ -58,7 +58,7 @@ namespace {
 // Struct_1412389c0_unk08: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1412389c0_unk08 {
     unsigned char _pad_0[0x38];
-    int unk38;  // 38
+    int otherPovIndex;  // 38  src: GUESS (low)
 };
 }
 
@@ -243,7 +243,7 @@ namespace {
 // Struct_1412389c0_state: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1412389c0_state {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* node;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412389c0_state) == 0x10, "Struct_1412389c0_state layout");
 }
@@ -475,9 +475,9 @@ static_assert(sizeof(Struct_14123e800_nextNode) == 0x98, "Struct_14123e800_nextN
 namespace {
 // Struct_1412389c0_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1412389c0_record {
-    int unk00;  // 00
+    int povType;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x30];
-    int unk34;  // 34
+    int povIndex;  // 34  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412389c0_record) == 0x38, "Struct_1412389c0_record layout");
 }
@@ -1443,17 +1443,17 @@ long long BSPathSmootherPOVSearch::Destruct() {
 char BSPathSmootherPOVSearch::GetNodeConnections(char* state /* src: GUESS (low) */, void* ctx /* src: GUESS (low) */) {
     SKD_FN(1412389c0);
     BSPathSmootherPOVSearch_CheckAndAddNodeConnection((char*)this, state, (int64_t)this->goalPov, ctx);
-    Struct_1412389c0_record* record = (Struct_1412389c0_record*)((Struct_1412389c0_state*)state)->unk08;  // src: GUESS (medium)
+    Struct_1412389c0_record* record = (Struct_1412389c0_record*)((Struct_1412389c0_state*)state)->node;  // src: GUESS (medium)
     char* slotBase = (char*)&this->rightPOVs;  // src: GUESS (medium)
-    int kind = record->unk00;  // src: GUESS (medium)
+    int kind = record->povType;  // src: GUESS (medium)
     int count;  // src: GUESS (low)
     unsigned flags;  // src: GUESS (low)
     if (kind != 0) {
         char* dst = (char*)&this->rightPOVs;  // src: GUESS (low)
         if (kind == 1) {
             flags = 4;
-            BSPathSmootherPOVSearch_CheckAndAddNodeConnections(this, dst, record->unk34 + 1, state, ctx, 4);  // src: GUESS (low)
-            count = ((Struct_1412389c0_unk08*)(((Struct_1412389c0_state*)state)->unk08))->unk38;
+            BSPathSmootherPOVSearch_CheckAndAddNodeConnections(this, dst, record->povIndex + 1, state, ctx, 4);  // src: GUESS (low)
+            count = ((Struct_1412389c0_unk08*)(((Struct_1412389c0_state*)state)->node))->otherPovIndex;
         } else {
             if (kind == 2) {
                 BSPathSmootherPOVSearch_CheckAndAddNodeConnections(this, dst, 0, state, ctx, 4);  // src: GUESS (low)
@@ -1471,8 +1471,8 @@ char BSPathSmootherPOVSearch::GetNodeConnections(char* state /* src: GUESS (low)
         goto LABEL_9;
     }
     flags = 4;
-    BSPathSmootherPOVSearch_CheckAndAddNodeConnections(this, (char*)&this->leftPOVs, record->unk34 + 1, state, ctx, 4);
-    count = ((Struct_1412389c0_unk08*)(((Struct_1412389c0_state*)state)->unk08))->unk38;
+    BSPathSmootherPOVSearch_CheckAndAddNodeConnections(this, (char*)&this->leftPOVs, record->povIndex + 1, state, ctx, 4);
+    count = ((Struct_1412389c0_unk08*)(((Struct_1412389c0_state*)state)->node))->otherPovIndex;
 LABEL_9:
     BSPathSmootherPOVSearch_CheckAndAddNodeConnections(this, slotBase, count, state, ctx, flags);
     BSPathSmootherPOVSearch_CheckAndAddNodeConnections(this, (char*)&this->avoidNodePOVs, 0, state, ctx, 0xFFFFFFFFu);

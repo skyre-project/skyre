@@ -9,8 +9,8 @@
 namespace {
 // Struct_1411f3a00_mutex: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411f3a00_mutex {
-    unsigned int unk00;                 // 00
-    int unk04;                          // 04
+    unsigned int ownerThread;                 // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f3a00_mutex) == 0x8, "Struct_1411f3a00_mutex layout");
 }
@@ -45,14 +45,14 @@ extern "C" void sub_1411f3a00(Struct_1411f2e50* objRef /* src: GUESS (medium) */
     }
     if (mutex) {
         _mm_lfence();
-        if (mutex->unk00 == GetCurrentThreadId()) {
+        if (mutex->ownerThread == GetCurrentThreadId()) {
             // Recursive lock: free the owner only when the count drops to zero.
-            if (mutex->unk04 == 1) {
-                mutex->unk00 = 0;
+            if (mutex->lockCount == 1) {
+                mutex->ownerThread = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&mutex->unk04, 0, 1);
+                _InterlockedCompareExchange((volatile long*)&mutex->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&mutex->unk04);
+                _InterlockedDecrement((volatile long*)&mutex->lockCount);
             }
             core1_tlsAllocTag = savedTag;
             return;

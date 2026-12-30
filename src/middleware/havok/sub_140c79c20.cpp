@@ -11,7 +11,7 @@ namespace {
 // Struct_140c79c20_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c79c20_self {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char manifold[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c79c20_self) == 0x28, "Struct_140c79c20_self layout");
 }
@@ -19,10 +19,10 @@ static_assert(sizeof(Struct_140c79c20_self) == 0x28, "Struct_140c79c20_self layo
 namespace {
 // Struct_140c79c20_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c79c20_cur {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timestamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c79c20_cur) == 0x18, "Struct_140c79c20_cur layout");
 }
@@ -30,10 +30,10 @@ static_assert(sizeof(Struct_140c79c20_cur) == 0x18, "Struct_140c79c20_cur layout
 namespace {
 // Struct_140c79c20_curEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c79c20_curEnd {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timestamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c79c20_curEnd) == 0x18, "Struct_140c79c20_curEnd layout");
 }
@@ -102,9 +102,9 @@ extern "C" void sub_140c79c20(hkpBoxBoxAgent* self, const CdBody* bodyA, const C
     MonitorStream* stream = (MonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c79c20_cur* cur = (Struct_140c79c20_cur*)stream->current;
     if ((char*)cur < stream->capacityMinus16) {
-        cur->unk00 = str_TtBoxBox;
-        cur->unk08 = __rdtsc();
-        stream->current = (char*)&cur->unk10;
+        cur->timerName = str_TtBoxBox;
+        cur->timestamp = __rdtsc();
+        stream->current = (char*)&cur->nextRecord;
     }
 
     const BoxShape* shapeB = bodyB->shape;
@@ -148,13 +148,13 @@ extern "C" void sub_140c79c20(hkpBoxBoxAgent* self, const CdBody* bodyA, const C
     ctx.radiusB = radB;
     ctx.boundaryB = _mm_add_ps(tol4, radB);
 
-    hkpBoxBoxCollisionDetection_calcManifold(&ctx, ((Struct_140c79c20_self*)self)->unk20);
+    hkpBoxBoxCollisionDetection_calcManifold(&ctx, ((Struct_140c79c20_self*)self)->manifold);
 
     MonitorStream* streamEnd = (MonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c79c20_curEnd* curEnd = (Struct_140c79c20_curEnd*)streamEnd->current;
     if ((char*)curEnd < streamEnd->capacityMinus16) {
-        curEnd->unk00 = str_Et;
-        curEnd->unk08 = __rdtsc();
-        streamEnd->current = (char*)&curEnd->unk10;
+        curEnd->timerName = str_Et;
+        curEnd->timestamp = __rdtsc();
+        streamEnd->current = (char*)&curEnd->nextRecord;
     }
 }

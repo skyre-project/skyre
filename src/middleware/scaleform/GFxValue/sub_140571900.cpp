@@ -7,10 +7,10 @@ namespace {
 // Struct_140571900_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140571900_a1 {
     unsigned char _pad_0[0x80];
-    void* unk80;                        // 80
-    unsigned int unk88;                 // 88
+    void* arrayInterface;                        // 80  src: GUESS (medium)
+    unsigned int arrayType;                 // 88  src: GUESS (medium)
     unsigned char _pad_8C[0x4];
-    void* unk90;  // 90
+    void* arrayObject;  // 90  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140571900_a1) == 0x98, "Struct_140571900_a1 layout");
 }
@@ -59,8 +59,8 @@ struct GFxVal {
 
 extern "C" void sub_140571900(Struct_140571900_a1* menu /* src: GUESS (high) */, const char* fileName /* src: GUESS (high) */, GFxVal* dataObject /* src: GUESS (high) */) {
     unsigned int count;
-    if ((menu->unk88 & 0x8f) == 7)
-        count = GFxValue_ObjectInterface_GetArraySize((char*)menu->unk80, (char*)menu->unk90);
+    if ((menu->arrayType & 0x8f) == 7)
+        count = GFxValue_ObjectInterface_GetArraySize((char*)menu->arrayInterface, (char*)menu->arrayObject);
     else
         count = 0;
 
@@ -68,7 +68,7 @@ extern "C" void sub_140571900(Struct_140571900_a1* menu /* src: GUESS (high) */,
         GFxVal elem;
         GFxVal fileVal;
         GFxVal textVal;
-        GFxValue_ObjectInterface_GetElement((void**)menu->unk80, menu->unk90, i, &elem);
+        GFxValue_ObjectInterface_GetElement((void**)menu->arrayInterface, menu->arrayObject, i, &elem);
         elem.GetMember("filename", &fileVal);
         const char* str = (((uint8_t)(fileVal.type >> 6)) & 1) ? *fileVal.pstr : fileVal.str;
         if (!_stricmp(fileName, str)) {

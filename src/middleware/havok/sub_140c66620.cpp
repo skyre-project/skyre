@@ -5,9 +5,9 @@
 namespace {
 // Struct_140c66620_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c66620_p {
-    void* unk00;                        // 00
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    void* entries;                        // 00  src: GUESS (medium)
+    int elementCount;                          // 08  src: GUESS (medium)
+    int hashMod;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c66620_p) == 0x10, "Struct_140c66620_p layout");
 }
@@ -16,10 +16,10 @@ extern "C" void BSTScatterTable_ClearEntries_66560(void* self);  // 140c66560
 extern "C" long long sub_140c66620(Struct_140c66620_p* self, hkContainerHeapAllocator__Allocator* allocator /* src: GUESS (medium) */) {
     Struct_140c66620_p* p = self;
     BSTScatterTable_ClearEntries_66560(self);
-    if (p->unk08 >= 0)
-        allocator->blockFree(p->unk00, (unsigned int)(0x18 * (p->unk0C + 1)));
-    p->unk0C = -1;
-    p->unk00 = 0;
-    p->unk08 = 0;
+    if (p->elementCount >= 0)
+        allocator->blockFree(p->entries, (unsigned int)(0x18 * (p->hashMod + 1)));
+    p->hashMod = -1;
+    p->entries = 0;
+    p->elementCount = 0;
     return 0;
 }

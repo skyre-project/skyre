@@ -18,7 +18,7 @@ namespace {
 // Struct_1406d1cc0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406d1cc0_list {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* head;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406d1cc0_list) == 0x10, "Struct_1406d1cc0_list layout");
 }
@@ -29,22 +29,22 @@ extern "C" void* sub_1406d1cc0(Struct_1406d1cc0_head* self, void* fn /* src: GUE
     void* retval = 0;  // src: GUESS (low)
     try {
         Struct_1406d1cc0_list* list = (Struct_1406d1cc0_list*)self;  // src: GUESS (medium)
-        Struct_1406d1cc0_head* node = (Struct_1406d1cc0_head*)list->unk08;  // src: GUESS (medium)
+        Struct_1406d1cc0_head* node = (Struct_1406d1cc0_head*)list->head;  // src: GUESS (medium)
         if (node) {
             do {
                 retval = &node->next;
                 node = node->next;
                 *(void**)retval = 0;
                 if (fn) {
-                    retval = ((void* (*)(void*, long long))fn)(list->unk08, arg);
+                    retval = ((void* (*)(void*, long long))fn)(list->head, arg);
                 } else {
-                    Struct_1406d1cc0_head* head = (Struct_1406d1cc0_head*)list->unk08;  // src: GUESS (medium)
+                    Struct_1406d1cc0_head* head = (Struct_1406d1cc0_head*)list->head;  // src: GUESS (medium)
                     if (head) {
                         sub_1406d1cc0(head, 0, 0);
                         retval = ((void* (*)(void*, int))operator_delete_sized)(head, 0x10);
                     }
                 }
-                list->unk08 = node;
+                list->head = node;
             } while (node);
             list->unk00 = 0;
         } else {

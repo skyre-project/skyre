@@ -12,7 +12,7 @@ struct Opaque_141293420_v11;
 namespace {
 // Struct_141293420_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141293420_a1 {
-    void* unk00;  // 00
+    void* bufferInfo;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141293420_a1) == 0x8, "Struct_141293420_a1 layout");
 }
@@ -21,8 +21,8 @@ namespace {
 // Struct_141293420_p1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141293420_p1 {
     unsigned char _pad_0[0x30];
-    long long unk30;                    // 30
-    long long unk38;                    // 38
+    long long receivedSize;                    // 30  src: GUESS (low)
+    long long totalSize;                    // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141293420_p1) == 0x40, "Struct_141293420_p1 layout");
 }
@@ -30,8 +30,8 @@ static_assert(sizeof(Struct_141293420_p1) == 0x40, "Struct_141293420_p1 layout")
 namespace {
 // Struct_141293420_s: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141293420_s {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long buffer;                    // 00  src: GUESS (medium)
+    long long bufferSize;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141293420_s) == 0x10, "Struct_141293420_s layout");
 }
@@ -40,8 +40,8 @@ namespace {
 // Struct_141293420_v15: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141293420_v15 {
     unsigned char _pad_0[0x38];
-    long long unk38;                    // 38
-    long long unk40;                    // 40
+    long long remainingSize;                    // 38  src: GUESS (low)
+    long long remainingChunks;                    // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141293420_v15) == 0x48, "Struct_141293420_v15 layout");
 }
@@ -108,16 +108,16 @@ extern "C" void sub_141293420(Struct_141293420_a1* object /* src: GUESS (low) */
             char unk90 = marketplaceStreamRequest->isCancelled;
             if (!unk90) {
                 Struct_141293420_p1* streamInfo = (Struct_141293420_p1*)completion.ptr1;
-                std_function_call_94300(&marketplaceStreamRequest->completionCallback[0], 0, (void*)key, 0, (void*)streamInfo->unk30, (void*)streamInfo->unk38);
+                std_function_call_94300(&marketplaceStreamRequest->completionCallback[0], 0, (void*)key, 0, (void*)streamInfo->receivedSize, (void*)streamInfo->totalSize);
                 unk90 = marketplaceStreamRequest->isCancelled;
                 if (!unk90) {
                     Struct_141293420_v15* ptr1 = (Struct_141293420_v15*)completion.ptr1;
-                    long long unk40 = ptr1->unk40;
-                    bool isUnregistered = (unk40 == kInt64_0xFFFFFFFFFFFFFFFF) ? (ptr1->unk38 == 0) : (unk40 == 0);
+                    long long unk40 = ptr1->remainingChunks;
+                    bool isUnregistered = (unk40 == kInt64_0xFFFFFFFFFFFFFFFF) ? (ptr1->remainingSize == 0) : (unk40 == 0);
                     unk90 = 0;
                     if (!isUnregistered) {
-                        Struct_141293420_s* s = (Struct_141293420_s*)object->unk00;
-                        bnet_FileChunk_GetNextChunk(ptr1, (void*)s->unk00, s->unk08);
+                        Struct_141293420_s* s = (Struct_141293420_s*)object->bufferInfo;
+                        bnet_FileChunk_GetNextChunk(ptr1, (void*)s->buffer, s->bufferSize);
                         return;
                     }
                 }
@@ -128,5 +128,5 @@ extern "C" void sub_141293420(Struct_141293420_a1* object /* src: GUESS (low) */
         }
         result = 1;
     }
-    BSPlatform_BSBNETFile_OnStreamComplete(key, curStatus, object->unk00, result);
+    BSPlatform_BSBNETFile_OnStreamComplete(key, curStatus, object->bufferInfo, result);
 }

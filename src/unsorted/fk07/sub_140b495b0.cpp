@@ -9,7 +9,7 @@ namespace {
 // Struct_140b495b0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b495b0_self {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char shapeContainer[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b495b0_self) == 0x28, "Struct_140b495b0_self layout");
 }
@@ -87,7 +87,7 @@ extern "C" void sub_140b495b0(Struct_140b495b0_self* self, Struct_140b495b0_inpu
     RayHitContext ctx;
 
     if (input->filter == nullptr) {
-        ShapeContainer* container = (ShapeContainer*)&self->unk20;
+        ShapeContainer* container = (ShapeContainer*)&self->shapeContainer;
         for (uint32_t key = (*(uint32_t(__fastcall**)(ShapeContainer*))(container->vftable)->unk10)(container);
              key != 0xFFFFFFFF;
              key = (*(uint32_t(__fastcall**)(ShapeContainer*, uint32_t))(container->vftable)->unk18)(container, key)) {
@@ -99,7 +99,7 @@ extern "C" void sub_140b495b0(Struct_140b495b0_self* self, Struct_140b495b0_inpu
             (*(void(__fastcall**)(void*, char*, RayHitContext*, void*))(*(char**)child + 0x48))(child, (char*)input, &ctx, collector);
         }
     } else {
-        ShapeContainer* container = (ShapeContainer*)&self->unk20;
+        ShapeContainer* container = (ShapeContainer*)&self->shapeContainer;
         for (uint32_t key = (*(uint32_t(__fastcall**)(ShapeContainer*))(container->vftable)->unk10)(container);
              key != 0xFFFFFFFF;
              key = (*(uint32_t(__fastcall**)(ShapeContainer*, uint32_t))(container->vftable)->unk18)(container, key)) {

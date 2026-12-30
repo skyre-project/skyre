@@ -6,9 +6,9 @@
 namespace {
 // Struct_1415ed0f0_anim: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415ed0f0_anim {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float current;                        // 00  src: GUESS (medium)
+    float start;                        // 04  src: GUESS (medium)
+    float target;                        // 08  src: GUESS (medium)
     int curve;                          // 0C  src: GUESS (low)
     float duration;                        // 10  src: GUESS (low)
     float elapsed;                        // 14  src: GUESS (medium)
@@ -71,10 +71,10 @@ extern "C" char sub_1415ed0f0(Struct_1415ed0f0_anim* anim /* src: GUESS (medium)
         t = crt_sinf(t * 1.5707964f - 1.5707964f) + 1.0f;
     }
 L16: {
-    float target = anim->unk08;  // src: GUESS (medium) (end value at +8)
-    anim->unk00 = (float)((target - anim->unk04) * t) + anim->unk04;  // src: GUESS (medium) (lerp into out at +0)
+    float target = anim->target;  // src: GUESS (medium) (end value at +8)
+    anim->current = (float)((target - anim->start) * t) + anim->start;  // src: GUESS (medium) (lerp into out at +0)
     if (elapsed >= total) {
-        anim->unk00 = target;
+        anim->current = target;
         *(int*)&anim->duration = 0;
     }
 }

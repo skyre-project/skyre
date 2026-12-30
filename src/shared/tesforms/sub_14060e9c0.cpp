@@ -11,9 +11,9 @@ namespace {
 // Struct_14060e9c0_worker: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14060e9c0_worker {
     unsigned char _pad_0[0x58];
-    unsigned char unk58[0x10];          // 58  src: SHAPE (embedded object: address only)
-    int unk68;                          // 68
-    int unk6C;                          // 6C
+    unsigned char wakeEvent[0x10];          // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int command;                          // 68  src: GUESS (medium)
+    int state;                          // 6C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14060e9c0_worker) == 0x70, "Struct_14060e9c0_worker layout");
 }
@@ -40,10 +40,10 @@ extern "C" void sub_14060e9c0(char signal /* src: GUESS (medium) */) {
     if (signal) {
         Struct_14060e9c0_worker* worker = (Struct_14060e9c0_worker*)g_pJobListManager_ServingThread;  // src: GUESS (medium) worker state block
         // Only post the event if the worker is idle (state at +0x6c is 0).
-        if (worker->unk6C == 0) {
-            worker->unk68 = 2;
-            worker->unk6C = 2;
-            SetEvent(*(HANDLE*)worker->unk58);
+        if (worker->state == 0) {
+            worker->command = 2;
+            worker->state = 2;
+            SetEvent(*(HANDLE*)worker->wakeEvent);
         }
         return;
     }
@@ -66,16 +66,16 @@ extern "C" void sub_14060e9c0(char signal /* src: GUESS (medium) */) {
         }
     }
     JobListManager__ServingThread* worker = (JobListManager__ServingThread*)g_pJobListManager_ServingThread;  // src: GUESS (medium) worker object
-    if (((Struct_14060e9c0_worker*)worker)->unk6C == 2) {
+    if (((Struct_14060e9c0_worker*)worker)->state == 2) {
         Opaque_14060e9c0_doneEvent* doneEvent = (Opaque_14060e9c0_doneEvent*)worker->workDone.event;  // src: GUESS (medium) work-done event handle
-        ((Struct_14060e9c0_worker*)worker)->unk68 = 0;
+        ((Struct_14060e9c0_worker*)worker)->command = 0;
         // Drain pending work: keep pumping messages until the done event is no longer signalled.
         if (WaitForSingleObjectEx(doneEvent, 1, 0)) {
             do {
                 Main_PumpMessages();
             } while (WaitForSingleObjectEx(worker->workDone.event, 1, 0));
         }
-        ((Struct_14060e9c0_worker*)worker)->unk6C = 0;
+        ((Struct_14060e9c0_worker*)worker)->state = 0;
     }
     if (ownedByMe) {
         BSRecursiveLock_Lock((char*)&((UI*)UI_pInstance)->processMessagesLock.owningThread, 0);

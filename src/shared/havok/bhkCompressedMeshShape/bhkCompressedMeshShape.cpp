@@ -120,7 +120,7 @@ struct Struct_1410a9d30_source {
     unsigned char _pad_0[0x40];
     unsigned int unk40;  // 40
     unsigned char _pad_44[0xDC];
-    unsigned char unk120[0x8];  // 120  src: SHAPE (embedded object: address only)
+    unsigned char scale[0x8];  // 120  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410a9d30_source) == 0x128, "Struct_1410a9d30_source layout");
 }
@@ -152,7 +152,7 @@ struct Struct_1410a9d30_block {
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x1];  // 20 only its address is used: extent unknown
+    unsigned char scale[0x1];  // 20 only its address is used: extent unknown  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410a9d30_block) == 0x28, "Struct_1410a9d30_block layout");
 }
@@ -448,7 +448,7 @@ long long bhkCompressedMeshShape::CreateCinfo(bool* wasNull /* src: GUESS (high)
             block->unk00 = 0;
             block->ref = 0;
             block->unk10 = 0;
-            _mm_storeu_si128((__m128i*)&block->unk20, _mm_loadu_si128((__m128i*)kVec4_1));
+            _mm_storeu_si128((__m128i*)&block->scale, _mm_loadu_si128((__m128i*)kVec4_1));
         } else {
             block = 0;
         }
@@ -466,7 +466,7 @@ long long bhkCompressedMeshShape::CreateCinfo(bool* wasNull /* src: GUESS (high)
                     oldRef->DeleteThis();
             }
             block->unk10 = source->unk40;
-            _mm_storeu_si128((__m128i*)&block->unk20, _mm_loadu_si128((__m128i*)&source->unk120));
+            _mm_storeu_si128((__m128i*)&block->scale, _mm_loadu_si128((__m128i*)&source->scale));
         }
     }
     u64 finalValue = (u64)owner->serializable;  // src: GUESS (low)

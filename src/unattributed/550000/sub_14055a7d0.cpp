@@ -12,7 +12,7 @@ struct Struct_14055a7d0_src {
     unsigned char _pad_0[0x10];
     float unk10;  // 10
     unsigned char _pad_14[0xC];
-    unsigned int unk20;  // 20
+    unsigned int tailFlags;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14055a7d0_src) == 0x24, "Struct_14055a7d0_src layout");
 }
@@ -25,8 +25,8 @@ struct Struct_14055a7d0_e {
     float posZ;                        // 08  src: GUESS (low)
     unsigned int flags;                 // 0C  src: GUESS (low)
     float unk10;                        // 10
-    unsigned char unk14[0x10];          // 14  src: SHAPE (embedded object: address only)
-    float unk24;                        // 24
+    unsigned char headPart[0x10];          // 14  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    float tailPart;                        // 24  src: GUESS (low)
     unsigned char _pad_28[0xC];
     unsigned int tailFlags;  // 34  src: GUESS (low)
 };
@@ -55,7 +55,7 @@ extern "C" unsigned sub_14055a7d0(clib::BSTArray<void>* array /* src: GUESS (hig
         float posZ = pos[2];  // src: GUESS (medium)
         __m128 headPart = _mm_loadu_ps((const float*)src);  // src: GUESS (low)
         __m128 tailPart = _mm_loadu_ps(&((Struct_14055a7d0_src*)src)->unk10);  // src: GUESS (low)
-        unsigned tailFlags = ((Struct_14055a7d0_src*)src)->unk20;  // src: GUESS (low)
+        unsigned tailFlags = ((Struct_14055a7d0_src*)src)->tailFlags;  // src: GUESS (low)
 
         ArrAllocFunctor allocator;  // src: GUESS (medium)
         allocator.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
@@ -70,8 +70,8 @@ extern "C" unsigned sub_14055a7d0(clib::BSTArray<void>* array /* src: GUESS (hig
         e->posZ = posZ;
         e->flags = flags;
         e->unk10 = value;
-        _mm_storeu_ps((float*)&e->unk14, headPart);
-        _mm_storeu_ps(&e->unk24, tailPart);
+        _mm_storeu_ps((float*)&e->headPart, headPart);
+        _mm_storeu_ps(&e->tailPart, tailPart);
         e->tailFlags = tailFlags;
         return idx;
     } catch (...) {

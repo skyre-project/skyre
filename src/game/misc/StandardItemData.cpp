@@ -32,10 +32,10 @@ namespace {
 // Struct_140904500_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140904500_this {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
-    unsigned int unk20;                 // 20
+    void* objectInterface;                        // 18  src: GUESS (medium)
+    unsigned int typeFlags;                 // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
-    void* unk28;  // 28
+    void* managedObject;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140904500_this) == 0x30, "Struct_140904500_this layout");
 }
@@ -208,9 +208,9 @@ void** StandardItemData::Destruct() {
     SKD_FN(140904500);
     ItemList_Item_FreeEntryData(this);
     // flags bit 0x40 marks the +0x18 handle as owned; release it before clearing.
-    if ((((Struct_140904500_this*)this)->unk20 & 0x40) != 0) {
-        GFxValue_ObjectInterface_ObjectRelease(((Struct_140904500_this*)this)->unk18, (char*)&((Struct_140904500_this*)this)->unk18, (int*)((Struct_140904500_this*)this)->unk28);
-        ((Struct_140904500_this*)this)->unk18 = 0;
+    if ((((Struct_140904500_this*)this)->typeFlags & 0x40) != 0) {
+        GFxValue_ObjectInterface_ObjectRelease(((Struct_140904500_this*)this)->objectInterface, (char*)&((Struct_140904500_this*)this)->objectInterface, (int*)((Struct_140904500_this*)this)->managedObject);
+        ((Struct_140904500_this*)this)->objectInterface = 0;
     }
     *(void**)this = StandardItemData_vftable;
     return (void**)StandardItemData_vftable;

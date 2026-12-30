@@ -10,7 +10,7 @@ namespace {
 // Struct_14042d600_rbp_val_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14042d600_rbp_val_2 {
     unsigned char _pad_0[0x168];
-    unsigned char unk168[0x8];  // 168  src: SHAPE (embedded object: address only)
+    unsigned char nodePool[0x8];  // 168  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14042d600_rbp_val_2) == 0x170, "Struct_14042d600_rbp_val_2 layout");
 }
@@ -19,8 +19,8 @@ namespace {
 // Struct_14042d600_pool_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14042d600_pool_base {
     unsigned char _pad_0[0x2000];
-    unsigned char unk2000[0x1000];      // 2000  src: SHAPE (embedded object: address only)
-    int unk3000;                        // 3000
+    unsigned char freeSlots[0x1000];      // 2000  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int freeIndex;                        // 3000  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14042d600_pool_base) == 0x3004, "Struct_14042d600_pool_base layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_14042d600_slot_ptr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14042d600_slot_ptr {
     unsigned char _pad_0[0x2000];
-    long long unk2000;  // 2000
+    long long freeSlot;  // 2000  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14042d600_slot_ptr) == 0x2008, "Struct_14042d600_slot_ptr layout");
 }
@@ -38,7 +38,7 @@ namespace {
 // Struct_14042d600_rbp_val: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14042d600_rbp_val {
     unsigned char _pad_0[0x160];
-    void* unk160;  // 160
+    void* loader;  // 160  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14042d600_rbp_val) == 0x168, "Struct_14042d600_rbp_val layout");
 }
@@ -142,7 +142,7 @@ extern "C" void sub_14042d600(char* context /* src: GUESS (low) */, Struct_14042
     {
         RefGuard resourceRef;
         if (ecx_state == 0x10000000) {
-            r13d = BSResource_Entry_GetOrLoadResource(rbp_val, (char*)entry, resourceName, (Loader*)rbp_val->unk160, &resourceRef.p);
+            r13d = BSResource_Entry_GetOrLoadResource(rbp_val, (char*)entry, resourceName, (Loader*)rbp_val->loader, &resourceRef.p);
         } else {
             RefObj* previousRef;
             RefObj* rbp_ptr = (RefObj*)entry->unk20;
@@ -186,12 +186,12 @@ extern "C" void sub_14042d600(char* context /* src: GUESS (low) */, Struct_14042
         }
     }
 
-    Struct_14042d600_pool_base* pool_base = (Struct_14042d600_pool_base*)((Struct_14042d600_rbp_val_2*)rbp_val)->unk168;
-    if ((uintptr_t)pooledNode >= (uintptr_t)pool_base && (uintptr_t)pooledNode < (uintptr_t)&pool_base->unk2000) {
+    Struct_14042d600_pool_base* pool_base = (Struct_14042d600_pool_base*)((Struct_14042d600_rbp_val_2*)rbp_val)->nodePool;
+    if ((uintptr_t)pooledNode >= (uintptr_t)pool_base && (uintptr_t)pooledNode < (uintptr_t)&pool_base->freeSlots) {
         BSFixedString_Release((char**)&pooledNode->resourceName);
-        unsigned int idx = _InterlockedExchangeAdd((volatile long*)&pool_base->unk3000, 1);
+        unsigned int idx = _InterlockedExchangeAdd((volatile long*)&pool_base->freeIndex, 1);
         Struct_14042d600_slot_ptr* slot_ptr = (Struct_14042d600_slot_ptr*)(&((unsigned long long*)pool_base)[(uintptr_t)idx]);
-        while (_InterlockedCompareExchange64(&slot_ptr->unk2000, (long long)pooledNode, 0) != 0) {
+        while (_InterlockedCompareExchange64(&slot_ptr->freeSlot, (long long)pooledNode, 0) != 0) {
             DWORD sleep_ms;
             if (esi < 0x2710) {
                 ++esi;

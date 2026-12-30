@@ -68,14 +68,14 @@ struct Struct_1414ce660_p2_el {
 namespace {
 // Struct_1414d5f10_p_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1414d5f10_p_el {
-    unsigned char unk00[0x10];  // 00
+    unsigned char element[0x10];  // 00  src: GUESS (low)
 };
 }
 
 namespace {
 // Struct_1414d5f10_p_el_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1414d5f10_p_el_b {
-    unsigned char unk00[0x10];  // 00
+    unsigned char element[0x10];  // 00  src: GUESS (low)
 };
 }
 
@@ -131,7 +131,7 @@ namespace {
 // Struct_1414d5f10_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414d5f10_p {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414d5f10_p) == 0x14, "Struct_1414d5f10_p layout");
 }
@@ -185,7 +185,7 @@ static_assert(sizeof(Struct_1414d6330_obj) == 0x40, "Struct_1414d6330_obj layout
 namespace {
 // Struct_1414d5f10_sa: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414d5f10_sa {
-    void* unk00;  // 00
+    void* chars;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414d5f10_sa) == 0x8, "Struct_1414d5f10_sa layout");
 }
@@ -205,8 +205,8 @@ static_assert(sizeof(Struct_1414ce660_p) == 0x10, "Struct_1414ce660_p layout");
 namespace {
 // Struct_1414cf2f0_buf: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414cf2f0_buf {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long capacity;           // 00  src: GUESS (medium)
+    unsigned long long begin;           // 08  src: GUESS (medium)
     unsigned long long head;            // 10  // src: FO4_PDB (confidence: medium) (BSStorageDefs::StreamBuffer::pHead)
 };
 static_assert(sizeof(Struct_1414cf2f0_buf) == 0x18, "Struct_1414cf2f0_buf layout");
@@ -1239,17 +1239,17 @@ char BSScript__Internal__CodeTasklet::SaveTasklet(BSMemStorage* stream /* src: G
     Struct_1414cf2f0_buf* buf = (Struct_1414cf2f0_buf*)*(unsigned long long**)&stream->streamBuffer;  // src: GUESS (medium)
     int err = 0;  // src: GUESS (medium)
     // Buffer full: flush the pending bytes first, then retry the space check.
-    if (buf->unk08 - buf->head + buf->unk00 < 1) {
-        if (buf->head != buf->unk08) {
+    if (buf->begin - buf->head + buf->capacity < 1) {
+        if (buf->head != buf->begin) {
             stream->useStreamBuffer = 0;
-            err = ((int (*)(void*, unsigned long long, void*))(*(const BSMemStorage_vtbl**)stream)->Write)(stream, buf->head - buf->unk08, (void*)buf->unk08);
+            err = ((int (*)(void*, unsigned long long, void*))(*(const BSMemStorage_vtbl**)stream)->Write)(stream, buf->head - buf->begin, (void*)buf->begin);
             stream->useStreamBuffer = 1;
             buf = (Struct_1414cf2f0_buf*)*(unsigned long long**)&stream->streamBuffer;
-            buf->head = buf->unk08;
+            buf->head = buf->begin;
         }
         if (err) return 0;
         buf = (Struct_1414cf2f0_buf*)*(unsigned long long**)&stream->streamBuffer;
-        if (buf->unk08 - buf->head + buf->unk00 < 1) err = 1;
+        if (buf->begin - buf->head + buf->capacity < 1) err = 1;
     }
     if (err) return 0;
     buf = (Struct_1414cf2f0_buf*)*(unsigned long long**)&stream->streamBuffer;
@@ -1607,7 +1607,7 @@ int BSScript__Internal__CodeTasklet::CompareVariants(unsigned* lhs /* src: GUESS
         case 2: {
             Struct_1414d5f10_sa* sa = (Struct_1414d5f10_sa*)BSScript_Variable_AsStringReference(lhs);
             Struct_1414d5f10_sa* sb = (Struct_1414d5f10_sa*)BSScript_Variable_AsStringReference(rhs);
-            return _stricmp((char*)sa->unk00, (char*)sb->unk00);
+            return _stricmp((char*)sa->chars, (char*)sb->chars);
         }
         case 3: {
             int b = BSScript_Variant_GetInt(rhs, *(long long*)&this->vm);
@@ -1647,26 +1647,26 @@ int BSScript__Internal__CodeTasklet::CompareVariants(unsigned* lhs /* src: GUESS
     int r = 0;
     if (ra.p) {
         if (rb.p) {
-            if (*(unsigned*)&((Struct_1414d5f10_p*)ra.p)->unk10 == *(unsigned*)&((Struct_1414d5f10_p*)rb.p)->unk10) {
+            if (*(unsigned*)&((Struct_1414d5f10_p*)ra.p)->count == *(unsigned*)&((Struct_1414d5f10_p*)rb.p)->count) {
                 OwnerLock la((unsigned*)(ra.p + 0x14));
                 OwnerLock lb((unsigned*)(rb.p + 0x14));
                 unsigned i = 0;
-                if (*(unsigned*)&((Struct_1414d5f10_p*)ra.p)->unk10) {
+                if (*(unsigned*)&((Struct_1414d5f10_p*)ra.p)->count) {
                     do {
                         if (r)
                             break;
                         r = this->CompareVariants((unsigned*)&((Struct_1414d5f10_p_el*)ra.p)[(i + 2ULL)], (unsigned*)&((Struct_1414d5f10_p_el_b*)rb.p)[(i + 2ULL)]);
                         ++i;
-                    } while (i < *(unsigned*)&((Struct_1414d5f10_p*)ra.p)->unk10);
+                    } while (i < *(unsigned*)&((Struct_1414d5f10_p*)ra.p)->count);
                 }
             } else {
                 r = -1;
             }
         } else {
-            r = -(*(unsigned*)&((Struct_1414d5f10_p*)ra.p)->unk10 != 0);
+            r = -(*(unsigned*)&((Struct_1414d5f10_p*)ra.p)->count != 0);
         }
     } else if (rb.p) {
-        r = -(*(unsigned*)&((Struct_1414d5f10_p*)rb.p)->unk10 != 0);
+        r = -(*(unsigned*)&((Struct_1414d5f10_p*)rb.p)->count != 0);
     }
     rb.Release();
     ra.Release();

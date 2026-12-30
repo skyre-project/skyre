@@ -88,7 +88,7 @@ static_assert(sizeof(Struct_1401726c0_newHolder) == 0x14, "Struct_1401726c0_newH
 namespace {
 // Struct_140168780_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140168780_record {
-    int unk00;                          // 00
+    int parentHandle;                          // 00  src: GUESS (medium)
     float unk04;                        // 04
 };
 static_assert(sizeof(Struct_140168780_record) == 0x8, "Struct_140168780_record layout");
@@ -119,7 +119,7 @@ namespace {
 // Struct_140168780_activateHolder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140168780_activateHolder {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
+    long long firstRecord;                    // 10  src: GUESS (medium)
     long long next;                    // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140168780_activateHolder) == 0x20, "Struct_140168780_activateHolder layout");
@@ -351,14 +351,14 @@ namespace {
 // Struct_14016dbb0_holder: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14016dbb0_holder {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* saidOnceTopicInfos;  // 10  src: GUESS (low) (field of ExtraSayTopicInfoOnceADay)
 };
 static_assert(sizeof(Struct_14016dbb0_holder) == 0x18, "Struct_14016dbb0_holder layout");
 }
 namespace {
 // Struct_14016dbb0_head: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14016dbb0_head {
-    long long unk00;                    // 00
+    long long topicInfo;                    // 00  src: GUESS (medium)
     long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14016dbb0_head) == 0x10, "Struct_14016dbb0_head layout");
@@ -420,7 +420,7 @@ namespace {
 // Struct_14016c9f0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14016c9f0_self {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char _lock[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of ExtraDataList)
 };
 static_assert(sizeof(Struct_14016c9f0_self) == 0x20, "Struct_14016c9f0_self layout");
 }
@@ -428,10 +428,10 @@ namespace {
 // Struct_14016c9f0_lightData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14016c9f0_lightData {
     unsigned char _pad_0[0x10];
-    float unk10;                        // 10
+    float fov;                        // 10  src: GUESS (medium)
     float unk14;                        // 14
     unsigned char _pad_18[0x4];
-    float unk1C;  // 1C
+    float shadowDepthBias;  // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14016c9f0_lightData) == 0x20, "Struct_14016c9f0_lightData layout");
 }
@@ -442,7 +442,7 @@ namespace {
 // Struct_140174800_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140174800_self {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char _lock[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of ExtraDataList)
 };
 static_assert(sizeof(Struct_140174800_self) == 0x20, "Struct_140174800_self layout");
 }
@@ -452,15 +452,15 @@ namespace {
 // Struct_140174800_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140174800_record {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
+    unsigned int constraintId;                 // 10  src: GUESS (low)
+    unsigned int refHandle;                 // 14  src: GUESS (medium)
     unsigned char _pad_18[0x10];
-    unsigned int unk28;                 // 28
-    unsigned int unk2C;                 // 2C
-    unsigned int unk30;                 // 30
-    unsigned int unk34;                 // 34
-    unsigned int unk38;                 // 38
-    unsigned int unk3C;                 // 3C
+    unsigned int firstPointX;                 // 28  src: GUESS (low)
+    unsigned int firstPointY;                 // 2C  src: GUESS (low)
+    unsigned int firstPointZ;                 // 30  src: GUESS (low)
+    unsigned int secondPointX;                 // 34  src: GUESS (low)
+    unsigned int secondPointY;                 // 38  src: GUESS (low)
+    unsigned int secondPointZ;                 // 3C  src: GUESS (low)
     unsigned int extraA;                 // 40  src: GUESS (low)
     unsigned int extraB;                 // 44  src: GUESS (low)
 };
@@ -602,16 +602,16 @@ void ExtraDataList::SetActivateParent(TESObjectREFR* key /* src: GUESS (low) */,
         Rec* newRec = new Rec();  // src: GUESS (medium)
         record = (Struct_140168780_record*)newRec;
         if (newRec != 0) {
-            if (activateHolder->unk10 != 0) {
-                SNode* node = new SNode((void*)activateHolder->unk10);  // src: GUESS (medium)
+            if (activateHolder->firstRecord != 0) {
+                SNode* node = new SNode((void*)activateHolder->firstRecord);  // src: GUESS (medium)
                 node->next = (void*)activateHolder->next;
                 activateHolder->next = (long long)node;
             }
-            activateHolder->unk10 = (long long)newRec;
+            activateHolder->firstRecord = (long long)newRec;
         }
         void* handleOut = 0;  // src: GUESS (low)
         int* handleResult = (int*)key->GetHandle((unsigned*)&handleOut);  // src: GUESS (low)
-        record->unk00 = *handleResult;
+        record->parentHandle = *handleResult;
     }
     record->unk04 = value;
 }
@@ -966,16 +966,16 @@ void ExtraDataList::SetExtraSayTopicInfoOnceADayExtra(long long value /* src: GU
             if (mem != 0) newEntry = ExtraSayTopicInfoOnceADay_ctor_86c10(mem, value);
             this->Add(newEntry);
         } else {
-            Struct_14016dbb0_head* head = (Struct_14016dbb0_head*)*(long long**)&holder->unk10;  // src: GUESS (medium) -- list head
+            Struct_14016dbb0_head* head = (Struct_14016dbb0_head*)*(long long**)&holder->saidOnceTopicInfos;  // src: GUESS (medium) -- list head
             for (Struct_14016dbb0_head* cur = head; cur != 0; cur = (Struct_14016dbb0_head*)cur->next) {  // src: GUESS (low)
-                if (cur->unk00 == value) return;
+                if (cur->topicInfo == value) return;
             }
-            if (head->unk00 != 0) {
-                WNode_14016dbb0* node = new WNode_14016dbb0(head->unk00);  // src: GUESS (low)
+            if (head->topicInfo != 0) {
+                WNode_14016dbb0* node = new WNode_14016dbb0(head->topicInfo);  // src: GUESS (low)
                 node->next = head->next;
                 head->next = (long long)node;
             }
-            head->unk00 = value;
+            head->topicInfo = value;
         }
     }
 }
@@ -1167,14 +1167,14 @@ void ExtraDataList::SetLightShadowDepthBias(char flag /* src: GUESS (high) */) {
     SKD_FN(14016c9f0);
     Opaque_14016c9f0_self* self = (Opaque_14016c9f0_self*)this;
     TagScope tag(0x61);
-    LockGuard lock((char*)((Struct_14016c9f0_self*)self)->unk18);
+    LockGuard lock((char*)((Struct_14016c9f0_self*)self)->_lock);
 
     // Remove the holder when the flag is default and all light values are default.
     Struct_14016c9f0_lightData* lightData;  // src: GUESS (medium)
     if (flag == 0 &&
-        ((lightData = (Struct_14016c9f0_lightData*)((BSExtraData * (*)(void*, int)) BaseExtraList_GetExtraByType)(self, 0x91)) == 0 || lightData->unk10 == 0.0f) &&
+        ((lightData = (Struct_14016c9f0_lightData*)((BSExtraData * (*)(void*, int)) BaseExtraList_GetExtraByType)(self, 0x91)) == 0 || lightData->fov == 0.0f) &&
         ((lightData = (Struct_14016c9f0_lightData*)((BSExtraData * (*)(void*, int)) BaseExtraList_GetExtraByType)(self, 0x91)) == 0 || lightData->unk14 == 0.0f) &&
-        ((lightData = (Struct_14016c9f0_lightData*)((BSExtraData * (*)(void*, int)) BaseExtraList_GetExtraByType)(self, 0x91)) == 0 || lightData->unk1C == 1.0f)) {
+        ((lightData = (Struct_14016c9f0_lightData*)((BSExtraData * (*)(void*, int)) BaseExtraList_GetExtraByType)(self, 0x91)) == 0 || lightData->shadowDepthBias == 1.0f)) {
         ((void (*)(void*, int))BaseExtraList_RemoveExtraByType)(self, 0x91);
     }
 
@@ -1208,7 +1208,7 @@ void ExtraDataList::AddGroupConstraint(unsigned id /* src: GUESS (low) */, unsig
     SKD_FN(140174800);
     Opaque_140174800_self* self = (Opaque_140174800_self*)this;
     TagScope tag(0x61);
-    LockGuard lock((char*)((Struct_140174800_self*)self)->unk18);
+    LockGuard lock((char*)((Struct_140174800_self*)self)->_lock);
 
     Struct_140174800_record* record = (Struct_140174800_record*)((BSExtraData * (*)(void*, unsigned long long)) BaseExtraList_GetExtraByType)(self, 0xae);  // src: GUESS (medium)
     if (record == 0) {
@@ -1223,16 +1223,16 @@ void ExtraDataList::AddGroupConstraint(unsigned id /* src: GUESS (low) */, unsig
         ((BSExtraData * (*)(void*, BSExtraData*)) ExtraDataList_Add)(self, newRecord);
     } else {
         // existing record: update the fields in place
-        record->unk10 = id;
-        record->unk14 = *subId;
+        record->constraintId = id;
+        record->refHandle = *subId;
         BSFixedString_assign_b11e0((void*)((long long)record + 0x18), (void*)handleA);
         BSFixedString_assign_b11e0((void*)((long long)record + 0x20), (void*)handleB);
-        record->unk28 = vecA[0];
-        record->unk2C = vecA[1];
-        record->unk30 = vecA[2];
-        record->unk34 = vecB[0];
-        record->unk38 = vecB[1];
-        record->unk3C = vecB[2];
+        record->firstPointX = vecA[0];
+        record->firstPointY = vecA[1];
+        record->firstPointZ = vecA[2];
+        record->secondPointX = vecB[0];
+        record->secondPointY = vecB[1];
+        record->secondPointZ = vecB[2];
         record->extraA = extraA;
         record->extraB = extraB;
     }

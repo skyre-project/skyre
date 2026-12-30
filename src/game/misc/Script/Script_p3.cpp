@@ -50,7 +50,7 @@ struct Struct_1403436e0_node {
     unsigned char _pad_0[0x8];
     void* unk08;                        // 08
     void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* localList;                        // 18  src: GUESS (medium)
     void* unk20;                        // 20
 };
 static_assert(sizeof(Struct_1403436e0_node) == 0x28, "Struct_1403436e0_node layout");
@@ -269,13 +269,13 @@ void* Script::CloneLocals() {
     if (node) {
         ((Struct_1403436e0_node*)node)->unk08 = nullptr;
         ((Struct_1403436e0_node*)node)->unk10 = nullptr;
-        ((Struct_1403436e0_node*)node)->unk18 = nullptr;
+        ((Struct_1403436e0_node*)node)->localList = nullptr;
         ((void**)node)[0] = 0;
         ((Struct_1403436e0_node*)node)->unk20 = nullptr;
     } else {
         node = nullptr;
     }
-    ((Struct_1403436e0_node*)node)->unk18 = this->CreateLocalList();  // src: GUESS (low)
+    ((Struct_1403436e0_node*)node)->localList = this->CreateLocalList();  // src: GUESS (low)
     ((void**)node)[0] = this;
     return node;  // src: GUESS (low)
 }

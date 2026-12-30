@@ -7,11 +7,11 @@
 namespace {
 // Struct_14133a390_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14133a390_v2 {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    void* unk10;                        // 10
-    unsigned long long unk18;           // 18
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned long long requestId;           // 00  src: GUESS (medium)
+    unsigned long long contentDetails;           // 08  src: GUESS (medium)
+    void* deleter;                        // 10  src: GUESS (medium)
+    unsigned long long errorKey;           // 18  src: GUESS (medium)
+    unsigned char logInfo[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14133a390_v2) == 0x28, "Struct_14133a390_v2 layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_14133a390_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14133a390_v7 {
     unsigned char _pad_0[0x80];
-    void* unk80;  // 80
+    void* callback;  // 80  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14133a390_v7) == 0x88, "Struct_14133a390_v7 layout");
 }
@@ -51,10 +51,10 @@ struct Guard {
 extern "C" void* sub_14133a390(void*, void* other /* src: GUESS (medium) */) {
     char paramsStorage[1144];
     Struct_14133a390_v2* callbackParams = (Struct_14133a390_v2*)bnet_CallbackParams_ctor_c83a0(paramsStorage, other);
-    unsigned long long unk00 = callbackParams->unk00;
-    unsigned long long unk08 = callbackParams->unk08;
-    unsigned long long unk18 = callbackParams->unk18;
-    ((void (*)(unsigned long long, unsigned long long, void*))BSPlatform_LogOperationResult_Stripped)(unk00, unk18, (char*)&callbackParams->unk20);
+    unsigned long long unk00 = callbackParams->requestId;
+    unsigned long long unk08 = callbackParams->contentDetails;
+    unsigned long long unk18 = callbackParams->errorKey;
+    ((void (*)(unsigned long long, unsigned long long, void*))BSPlatform_LogOperationResult_Stripped)(unk00, unk18, (char*)&callbackParams->logInfo);
     void* asyncRequestMap = BSPlatform_BSAsyncRequestMap_Find(unk00);
     if (asyncRequestMap) {
         Struct_14133a390_v7* typedRequest = (Struct_14133a390_v7*)RTDynamicCast_a97da(asyncRequestMap, 0, BSPlatform_BSAsyncRequestBase_TypeDescriptor, DAT_14218f670, 0);
@@ -68,7 +68,7 @@ extern "C" void* sub_14133a390(void*, void* other /* src: GUESS (medium) */) {
                 else
                     status = 0x24;
             }
-            void* unk80 = typedRequest->unk80;
+            void* unk80 = typedRequest->callback;
             if (unk80) {
                 unsigned long long savedUnk00 = unk00;
                 int savedStatus = status;
@@ -77,9 +77,9 @@ extern "C" void* sub_14133a390(void*, void* other /* src: GUESS (medium) */) {
         }
         BSPlatform_BSAsyncRequestMap_Remove(unk00);
     }
-    void* result = callbackParams->unk10;
+    void* result = callbackParams->deleter;
     if (result)
-        result = ((void* (*)(unsigned long long))result)(callbackParams->unk08);
-    callbackParams->unk08 = 0;
+        result = ((void* (*)(unsigned long long))result)(callbackParams->contentDetails);
+    callbackParams->contentDetails = 0;
     return result;
 }

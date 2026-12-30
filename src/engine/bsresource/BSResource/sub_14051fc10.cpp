@@ -11,10 +11,10 @@ namespace {
 // Struct_14051fc10_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14051fc10_owner {
     unsigned char _pad_0[0x128];
-    unsigned char unk128[0x180];        // 128  src: SHAPE (embedded object: address only)
-    int unk2A8;                         // 2A8
+    unsigned char releaseQueue[0x180];        // 128  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int releasedCount;                         // 2A8  src: GUESS (low)
     unsigned char _pad_2AC[0xC];
-    unsigned char unk2B8[0x8];  // 2B8  src: SHAPE (embedded object: address only)
+    unsigned char requestPool[0x8];  // 2B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14051fc10_owner) == 0x2C0, "Struct_14051fc10_owner layout");
 }
@@ -40,7 +40,7 @@ extern "C" void sub_14051fc10(Struct_14051fc10_owner* owner /* src: GUESS (low) 
             state = prev;
             if (prev == prevState) {
                 if (!refBits)
-                    BSResource_EntryBucketQueue_Push(&owner->unk128, entry, owner->unk2A8 + 0xF);
+                    BSResource_EntryBucketQueue_Push(&owner->releaseQueue, entry, owner->releasedCount + 0xF);
                 return;
             }
             continue;
@@ -51,7 +51,7 @@ extern "C" void sub_14051fc10(Struct_14051fc10_owner* owner /* src: GUESS (low) 
             state = prev;
             if (prev == prevState) {
                 unsigned long long nodeLink = entry->unk10;  // src: GUESS (medium) queued node
-                unsigned long long poolBase = (unsigned long long)&owner->unk2B8;  // src: GUESS (medium) node pool base
+                unsigned long long poolBase = (unsigned long long)&owner->requestPool;  // src: GUESS (medium) node pool base
                 unsigned int spinCount = 0;  // src: GUESS (medium) backoff counter
                 entry->unk10 = 0;
                 if (nodeLink && nodeLink >= poolBase && nodeLink < poolBase + 0x400) {
@@ -93,7 +93,7 @@ extern "C" void sub_14051fc10(Struct_14051fc10_owner* owner /* src: GUESS (low) 
     Struct_14051fc10* node = (Struct_14051fc10*)entry->unk10;  // src: GUESS (medium) detached node
     entry->unk10 = 0;
     int needsRelease = sub_14051faa0((BSResourceManager*)owner, entry, node->unk08, node, typeBits);  // src: GUESS (low)
-    BSResource_EntryDB_FreeLoadRequest_1eea0(&owner->unk2B8, (unsigned long long)node);
+    BSResource_EntryDB_FreeLoadRequest_1eea0(&owner->requestPool, (unsigned long long)node);
     if (needsRelease) {
         unsigned int cur = *statePtr;
         unsigned int prev;
@@ -107,7 +107,7 @@ extern "C" void sub_14051fc10(Struct_14051fc10_owner* owner /* src: GUESS (low) 
             if ((pendingState & 0x07FFFFFFu) == 0) {
                 pendingState = _InterlockedCompareExchange(statePtr, 0x40000000L, pendingState);
                 if (pendingState == prev) {
-                    BSResource_EntryBucketQueue_Push(&owner->unk128, entry, owner->unk2A8 + 0xF);
+                    BSResource_EntryBucketQueue_Push(&owner->releaseQueue, entry, owner->releasedCount + 0xF);
                     return;
                 }
             } else {

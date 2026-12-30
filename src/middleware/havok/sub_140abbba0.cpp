@@ -19,10 +19,10 @@ static_assert(sizeof(Struct_140abbba0_a1) == 0x28, "Struct_140abbba0_a1 layout")
 namespace {
 // Struct_140abbba0_v4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140abbba0_v4 {
-    unsigned long long unk00;  // 00
+    unsigned long long next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long elements;           // 10  src: GUESS (medium)
+    unsigned long long elementCount;           // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140abbba0_v4) == 0x20, "Struct_140abbba0_v4 layout");
 }
@@ -52,9 +52,9 @@ extern "C" unsigned int sub_140abbba0(Struct_140abbba0_a1* self) {
 
     if (unk18) {
         do {
-            uint64_t* unk10 = (uint64_t*)unk18->unk10;
+            uint64_t* unk10 = (uint64_t*)unk18->elements;
             uint64_t unk08 = self->elementSize;
-            uintptr_t blockEnd = (uintptr_t)unk10 + unk08 * unk18->unk18;
+            uintptr_t blockEnd = (uintptr_t)unk10 + unk08 * unk18->elementCount;
             if (unk10 == unk00) {
                 while ((uintptr_t)unk10 < blockEnd) {
                     unk00 = (uint64_t*)*unk00;
@@ -65,8 +65,8 @@ extern "C" unsigned int sub_140abbba0(Struct_140abbba0_a1* self) {
             }
             if ((uintptr_t)unk10 == blockEnd) {
                 ++result;
-                *blockLink = (uint64_t*)unk18->unk00;
-                unk18->unk00 = self->freeBlocks;
+                *blockLink = (uint64_t*)unk18->next;
+                unk18->next = self->freeBlocks;
                 self->freeBlocks = (uint64_t)unk18;
                 unk18 = (Struct_140abbba0_v4*)*blockLink;
                 *garbageLink = unk00;
@@ -77,7 +77,7 @@ extern "C" unsigned int sub_140abbba0(Struct_140abbba0_a1* self) {
                 }
                 for (; (uint64_t*)*garbageLink != unk00; garbageLink = (void**)*garbageLink);
                 blockLink = (uint64_t**)unk18;
-                unk18 = (Struct_140abbba0_v4*)unk18->unk00;
+                unk18 = (Struct_140abbba0_v4*)unk18->next;
             }
         } while (unk18);
         unk18 = (Struct_140abbba0_v4*)blockList;

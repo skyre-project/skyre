@@ -72,10 +72,10 @@ namespace {
 // Struct_1404aee40_resTr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404aee40_resTr {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;                 // 20
-    unsigned int unk24;                 // 24
-    unsigned int unk28;                 // 28
-    unsigned int unk2C;                 // 2C
+    unsigned int rotateZZ;                 // 20  src: GUESS (low)
+    unsigned int translateX;                 // 24  src: GUESS (low)
+    unsigned int translateY;                 // 28  src: GUESS (low)
+    unsigned int translateZ;                 // 2C  src: GUESS (low)
     unsigned int scale;                 // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404aee40_resTr) == 0x34, "Struct_1404aee40_resTr layout");
@@ -84,7 +84,7 @@ namespace {
 // Struct_1404aee40_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404aee40_elem {
     unsigned char _pad_0[0x30];
-    char* unk30;  // 30
+    char* transform;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x10];
     unsigned char unk48[0x10];          // 48  src: SHAPE (embedded object: address only)
     unsigned char unk58[0x10];          // 58  src: SHAPE (embedded object: address only)
@@ -276,7 +276,7 @@ namespace {
 struct Struct_1404af850_obj {
     void* unk00;  // 00
     unsigned char _pad_8[0x10];
-    long long unk18;  // 18
+    long long controllers;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404af850_obj) == 0x20, "Struct_1404af850_obj layout");
 }
@@ -284,7 +284,7 @@ namespace {
 // Struct_1404af850_childList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404af850_childList {
     unsigned char _pad_0[0x118];
-    long long unk118;  // 118
+    long long children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
     unsigned short childCount;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
@@ -295,10 +295,10 @@ namespace {
 // Struct_1404af850_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404af850_cur {
     unsigned char _pad_0[0x1C];
-    float unk1C;                        // 1C
-    float unk20;                        // 20
+    float startTime;                        // 1C  src: GUESS (medium)
+    float endTime;                        // 20  src: GUESS (medium)
     unsigned char _pad_24[0x1C];
-    long long unk40;  // 40
+    long long next;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404af850_cur) == 0x48, "Struct_1404af850_cur layout");
 }
@@ -766,7 +766,7 @@ void BSTempEffectParticle::Init() {
             do {
                 Struct_1404aee40_elem* elem = (Struct_1404aee40_elem*)arr.data[idx];  // src: GUESS (medium)
                 if (elem != nullptr) {
-                    Struct_1404aee40_tr* tr = (Struct_1404aee40_tr*)elem->unk30;  // src: GUESS (medium)
+                    Struct_1404aee40_tr* tr = (Struct_1404aee40_tr*)elem->transform;  // src: GUESS (medium)
                     float rotXX = tr->rotXX;  // src: GUESS (low)
                     float rotXY = tr->rotXY;  // src: GUESS (low)
                     float rotXZ = tr->rotXZ;  // src: GUESS (low)
@@ -870,10 +870,10 @@ void BSTempEffectParticle::Init() {
         Struct_1404aee40_resTr* resTr = (Struct_1404aee40_resTr*)((float* (*)(float* A, float* out, float* B))NiTransform_times)((float*)&invTr, (float*)&outTrBuffer, (float*)&localTr);  // src: GUESS (medium)
         _mm_storeu_ps((float*)&this->spawnNodeTransform, _mm_loadu_ps((float*)resTr));
         _mm_storeu_ps(&this->spawnNodeTransform.rotate.entry[1][1], _mm_loadu_ps((float*)resTr + 4));
-        *(unsigned int*)&this->spawnNodeTransform.rotate.entry[2][2] = resTr->unk20;
-        *(unsigned int*)&this->spawnNodeTransform.translate.x = resTr->unk24;
-        *(unsigned int*)&this->spawnNodeTransform.translate.y = resTr->unk28;
-        *(unsigned int*)&this->spawnNodeTransform.translate.z = resTr->unk2C;
+        *(unsigned int*)&this->spawnNodeTransform.rotate.entry[2][2] = resTr->rotateZZ;
+        *(unsigned int*)&this->spawnNodeTransform.translate.x = resTr->translateX;
+        *(unsigned int*)&this->spawnNodeTransform.translate.y = resTr->translateY;
+        *(unsigned int*)&this->spawnNodeTransform.translate.z = resTr->translateZ;
         *(unsigned int*)&this->spawnNodeTransform.scale = resTr->scale;
     }
 }
@@ -884,10 +884,10 @@ float BSTempEffectParticle::GetControllerLifetime(void* obj__p) {
     SKD_FN(1404af850);
     Struct_1404af850_obj* obj /* src: GUESS (low) (node whose vtable slot 3 yields a child list) */ = (Struct_1404af850_obj*)obj__p;
     float maxSpan = -1.0f;  // src: GUESS (medium) (running max, starts at -1)
-    Struct_1404af850_cur* cur = (Struct_1404af850_cur*)obj->unk18;  // src: GUESS (medium) (head of linked chain at obj+0x18)
+    Struct_1404af850_cur* cur = (Struct_1404af850_cur*)obj->controllers;  // src: GUESS (medium) (head of linked chain at obj+0x18)
     while (cur != 0) {
-        float span = cur->unk20 - cur->unk1C;  // src: GUESS (medium) (difference of two floats)
-        cur = (Struct_1404af850_cur*)cur->unk40;
+        float span = cur->endTime - cur->startTime;  // src: GUESS (medium) (difference of two floats)
+        cur = (Struct_1404af850_cur*)cur->next;
         maxSpan = span > maxSpan ? span : maxSpan;
     }
     Struct_1404af850_childList* childList = (Struct_1404af850_childList*)(long long)((NiObject*)obj)->AsNode();  // src: GUESS (low) (vtable slot 3 result)
@@ -896,7 +896,7 @@ float BSTempEffectParticle::GetControllerLifetime(void* obj__p) {
     if (childCount != 0) {
         s64 idx = 0;  // src: GUESS (high) (loop index)
         do {
-            long long child = ((long long*)childList->unk118)[idx];  // src: GUESS (medium) (child pointer array entry)
+            long long child = ((long long*)childList->children)[idx];  // src: GUESS (medium) (child pointer array entry)
             if (child != 0) {
                 float childMax = BSTempEffectParticle_GetControllerLifetime(this, (Struct_1404af850_obj*)child);  // src: GUESS (medium) (recursive result)
                 if (!(maxSpan > childMax)) maxSpan = childMax;

@@ -12,7 +12,7 @@ namespace {
 struct Struct_14042e7c0_cur {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14042e7c0_cur) == 0x18, "Struct_14042e7c0_cur layout");
@@ -48,21 +48,21 @@ extern "C" unsigned int sub_14042e7c0(Struct_14042cd50* self /* src: GUESS (low)
         cur = (Struct_14042e7c0_cur*)holder->unk20;
         slotObj = cur;
         if (cur) {
-            expect = cur->unk10;
+            expect = cur->refCount;
             do {
                 prev = expect;
-                expect = _InterlockedCompareExchange((volatile long*)&cur->unk10, expect + 0x1000, expect);
+                expect = _InterlockedCompareExchange((volatile long*)&cur->refCount, expect + 0x1000, expect);
             } while (expect != prev);
             cur = slotObj;
         }
         BSTSmartPointer_CompareExchange_51e20(&holder->unk20, &slotObj, &acquired);
         if (cur) {
             // Drop the reference taken above; virtual slot 0 frees the object when the count reaches zero.
-            seen = cur->unk10;
+            seen = cur->refCount;
             do {
                 nextVal = seen;
                 dec = seen - 0x1000;
-                seen = _InterlockedCompareExchange((volatile long*)&cur->unk10, seen - 0x1000, seen);
+                seen = _InterlockedCompareExchange((volatile long*)&cur->refCount, seen - 0x1000, seen);
             } while (seen != nextVal);
             if ((dec & 0xFFFFF000) == 0)
                 ((PolymorphicObject*)slotObj)->DeletingDtor(1);
@@ -83,11 +83,11 @@ extern "C" unsigned int sub_14042e7c0(Struct_14042cd50* self /* src: GUESS (low)
     }
     if (lastObj) {
         // Release the acquired object with the same decrement-and-maybe-free pattern.
-        last = lastObj->unk10;
+        last = lastObj->refCount;
         do {
             lastNext = last;
             lastDec = last - 0x1000;
-            last = _InterlockedCompareExchange((volatile long*)&lastObj->unk10, lastDec, last);
+            last = _InterlockedCompareExchange((volatile long*)&lastObj->refCount, lastDec, last);
         } while (last != lastNext);
         if ((lastDec & 0xFFFFF000) == 0)
             ((PolymorphicObject*)lastObj)->DeletingDtor(1);

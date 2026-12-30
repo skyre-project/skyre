@@ -10,7 +10,7 @@ namespace {
 // Struct_140a87210_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a87210_item {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* comments;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a87210_item) == 0x18, "Struct_140a87210_item layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_140a87210_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a87210_v9 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08;  // 08
+    unsigned char valueType;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a87210_v9) == 0x9, "Struct_140a87210_v9 layout");
 }
@@ -45,7 +45,7 @@ extern "C" bool sub_140a87210(Json__BuiltStyledStreamWriter* self /* src: GUESS 
         if (result)
             return result;
         Struct_140a87210_v9* child = (Struct_140a87210_v9*)Json_Value_at_7d920(container, index);
-        uint8_t t = child->unk08;
+        uint8_t t = child->valueType;
         result = (uint8_t)(t - 6) <= 1u && Json_Value_size(child) != 0;
     }
 
@@ -64,7 +64,7 @@ extern "C" bool sub_140a87210(Json__BuiltStyledStreamWriter* self /* src: GUESS 
             int64_t offset = 0;
             do {
                 Struct_140a87210_item* item = (Struct_140a87210_item*)Json_Value_at_7d920(container, itemIndex);
-                Struct_140a873a0* unk10 = (Struct_140a873a0*)item->unk10;
+                Struct_140a873a0* unk10 = (Struct_140a873a0*)item->comments;
                 if ((unk10 && unk10->unk00) || (unk10 && unk10->unk08) || (unk10 && unk10->unk10))
                     result = true;
                 long long itemValue = Json_Value_at_7d920(container, itemIndex);

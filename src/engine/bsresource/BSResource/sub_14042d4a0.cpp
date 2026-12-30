@@ -10,21 +10,21 @@
 namespace {
 // Struct_14042d4a0_unk18_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14042d4a0_unk18_el {
-    unsigned char unk00[0x18];  // 00
+    unsigned char head[0x18];  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_14042d4a0_unk1F8_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14042d4a0_unk1F8_el {
-    unsigned char unk00[0x18];  // 00
+    unsigned char lock[0x18];  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_14042d4a0_unk208_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14042d4a0_unk208_el {
-    unsigned char unk00[0x18];  // 00
+    unsigned char tail[0x18];  // 00  src: GUESS (medium)
 };
 }
 
@@ -32,10 +32,10 @@ namespace {
 // Struct_14042d4a0_base_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14042d4a0_base_2 {
     unsigned char _pad_0[0xD0];
-    unsigned char unkD0[0x128];         // D0  src: SHAPE (embedded object: address only)
-    unsigned char unk1F8[0x8];          // 1F8  src: SHAPE (embedded object: address only)
-    unsigned char unk200[0x8];          // 200  src: SHAPE (embedded object: address only)
-    unsigned char unk208[0x8];          // 208  src: SHAPE (embedded object: address only)
+    unsigned char entryDatabase[0x128];         // D0  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char laneLocks[0x8];          // 1F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char laneHeads[0x8];          // 200  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char laneTails[0x8];          // 208  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14042d4a0_base_2) == 0x210, "Struct_14042d4a0_base_2 layout");
 }
@@ -64,7 +64,7 @@ extern "C" void BSResource_EntryDB_ReleaseEntry_2f210(void* self /* src: GUESS (
 
 extern "C" void sub_14042d4a0(Struct_14042d4a0_base* base /* src: GUESS (medium) (object base cast from parameter) */, char resetFlag /* src: GUESS (medium) */) {
     if (resetFlag == 0) {
-        sub_14042d360(((Struct_14042d4a0_base_2*)base)->unkD0);
+        sub_14042d360(((Struct_14042d4a0_base_2*)base)->entryDatabase);
         return;
     }
 
@@ -80,10 +80,10 @@ extern "C" void sub_14042d4a0(Struct_14042d4a0_base* base /* src: GUESS (medium)
         } while (!casOk);
 
         u64 bucketOff = bucketIdx;  // src: GUESS (medium) (widened bucket index)
-        s64* headPtr = (s64*)&((Struct_14042d4a0_unk18_el*)(((Struct_14042d4a0_base_2*)base)->unk200))[bucketOff];  // src: GUESS (high) (bucket head slot)
+        s64* headPtr = (s64*)&((Struct_14042d4a0_unk18_el*)(((Struct_14042d4a0_base_2*)base)->laneHeads))[bucketOff];  // src: GUESS (high) (bucket head slot)
         Struct_14042d4a0_node* popped = 0;  // src: GUESS (medium) (last popped node)
         for (;;) {
-            volatile long* bucketLock = (volatile long*)&((Struct_14042d4a0_unk1F8_el*)(((Struct_14042d4a0_base_2*)base)->unk1F8))[bucketOff];  // src: GUESS (high) (bucket spin lock)
+            volatile long* bucketLock = (volatile long*)&((Struct_14042d4a0_unk1F8_el*)(((Struct_14042d4a0_base_2*)base)->laneLocks))[bucketOff];  // src: GUESS (high) (bucket spin lock)
             if (_InterlockedCompareExchange(bucketLock, 1, 0) != 0) {
                 do {
                     Sleep(0);
@@ -101,13 +101,13 @@ extern "C" void sub_14042d4a0(Struct_14042d4a0_base* base /* src: GUESS (medium)
                 popped = node;
                 popOk = true;
                 if (*headPtr == 0)
-                    *(long long**)&((Struct_14042d4a0_unk208_el*)(((Struct_14042d4a0_base_2*)base)->unk208))[bucketOff] = headPtr;  // src: GUESS (medium) (empties tail to head)
+                    *(long long**)&((Struct_14042d4a0_unk208_el*)(((Struct_14042d4a0_base_2*)base)->laneTails))[bucketOff] = headPtr;  // src: GUESS (medium) (empties tail to head)
             }
             *bucketLock = 0;
             _mm_mfence();
             if (!popOk)
                 break;
-            BSResource_EntryDB_ReleaseEntry_2f210(((Struct_14042d4a0_base_2*)base)->unkD0, popped, bucketIdx);
+            BSResource_EntryDB_ReleaseEntry_2f210(((Struct_14042d4a0_base_2*)base)->entryDatabase, popped, bucketIdx);
         }
         --passCount;
     } while (passCount != 0);

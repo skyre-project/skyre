@@ -7,9 +7,9 @@ namespace {
 struct Struct_141216f00_array {
     int storageWord;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0xA8];
-    int unkB8;  // B8
+    int count;  // B8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141216f00_array) == 0xC0, "Struct_141216f00_array layout");
 }
@@ -21,17 +21,17 @@ extern "C" void sub_141216f00(Struct_141216f00_array* self /* src: GUESS (medium
     typedef void (*ElemFn)(void*);
     Struct_141216f00_array* array = self;  // src: GUESS (medium)
     int storageWord = array->storageWord;  // src: GUESS (low)
-    int* countPtr = &array->unkB8;  // src: GUESS (high)
+    int* countPtr = &array->count;  // src: GUESS (high)
     int count = *countPtr;  // src: GUESS (medium)
-    char* dataSlot = (char*)&array->unk08;  // src: GUESS (low)
-    char* dataBase = (char*)&array->unk08;  // src: GUESS (low)
+    char* dataSlot = (char*)&array->entries;  // src: GUESS (low)
+    char* dataBase = (char*)&array->entries;  // src: GUESS (low)
     if (removeCount == (unsigned int)count) {
         // Erasing the whole array: destroy every element, then reset count.
         if (storageWord >= 0)
-            dataBase = (char*)array->unk08;
+            dataBase = (char*)array->entries;
         if (dataBase) {
             if (storageWord >= 0)
-                dataSlot = (char*)array->unk08;
+                dataSlot = (char*)array->entries;
             if (count) {
                 int n = count;  // src: GUESS (medium)
                 do {
@@ -44,7 +44,7 @@ extern "C" void sub_141216f00(Struct_141216f00_array* self /* src: GUESS (medium
         }
     } else {
         if (storageWord >= 0)
-            dataBase = (char*)array->unk08;
+            dataBase = (char*)array->entries;
         char* elemPtr = dataBase + ((size_t)index << 4);  // src: GUESS (medium)
         if (removeCount) {
             unsigned int n = removeCount;  // src: GUESS (medium)
@@ -58,7 +58,7 @@ extern "C" void sub_141216f00(Struct_141216f00_array* self /* src: GUESS (medium
         }
         int tailCount = count - (int)index - (int)removeCount;  // src: GUESS (medium)
         if (storageWord >= 0)
-            dataSlot = (char*)array->unk08;
+            dataSlot = (char*)array->entries;
         BSTArrayBase_MoveItems(countPtr, dataSlot, index, index + removeCount, tailCount, 0x10);
         *countPtr -= (int)removeCount;
     }

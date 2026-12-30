@@ -34,7 +34,7 @@ namespace {
 // Struct_14094dde0_DAT_1420bb020: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14094dde0_DAT_1420bb020 {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float settingValue;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14094dde0_DAT_1420bb020) == 0xC, "Struct_14094dde0_DAT_1420bb020 layout");
 }
@@ -91,9 +91,9 @@ namespace {
 // Struct_14094dde0_pick: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14094dde0_pick {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x24];          // 48  src: SHAPE (embedded object: address only)
+    unsigned char rotation[0x24];          // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     float pivotX;                        // 6C  src: GUESS (low)
-    float unk70;                        // 70
+    float translateY;                        // 70  src: GUESS (medium)
     float pickZ;                        // 74  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14094dde0_pick) == 0x78, "Struct_14094dde0_pick layout");
@@ -103,9 +103,9 @@ namespace {
 // Struct_14094fd40_child2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14094fd40_child2 {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x10];          // 48  src: SHAPE (embedded object: address only)
-    unsigned char unk58[0x10];          // 58  src: SHAPE (embedded object: address only)
-    float unk68;                        // 68
+    unsigned char rotationUpper[0x10];          // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char rotationLower[0x10];          // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    float rotationLast;                        // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14094fd40_child2) == 0x6C, "Struct_14094fd40_child2 layout");
 }
@@ -143,9 +143,9 @@ namespace {
 // Struct_14094dde0_lock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14094dde0_lock {
     unsigned char _pad_0[0x6C];
-    float unk6C;                        // 6C
-    float unk70;                        // 70
-    float unk74;                        // 74
+    float translateX;                        // 6C  src: GUESS (medium)
+    float translateY;                        // 70  src: GUESS (medium)
+    float translateZ;                        // 74  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14094dde0_lock) == 0x78, "Struct_14094dde0_lock layout");
 }
@@ -172,10 +172,10 @@ namespace {
 // Struct_14094fd40_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14094fd40_child {
     unsigned char _pad_0[0x68];
-    float unk68;                        // 68
-    float unk6C;                        // 6C
-    float unk70;                        // 70
-    float unk74;                        // 74
+    float rotationLast;                        // 68  src: GUESS (medium)
+    float translateX;                        // 6C  src: GUESS (medium)
+    float translateY;                        // 70  src: GUESS (medium)
+    float translateZ;                        // 74  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14094fd40_child) == 0x78, "Struct_14094fd40_child layout");
 }
@@ -589,9 +589,9 @@ void LockpickingMenu::Init3DElements() {
 
     AppResourceCaching_Pause();
     const float aspect = (float)(unsigned long long)g_BSGraphics_Renderer_Init_07b70_int_33 / (float)(unsigned long long)g_BSGraphics_Renderer_Init_07b70_int_34;  // src: GUESS (high)
-    const float y = aspect > kFloat_1p333333 ? ((Struct_14094dde0_DAT_1420bb020*)Setting_fLockPositionYWide_Interface)->unk08 : ((Struct_14094dde0_DAT_1420bb020*)Setting_fLockPositionY_Interface)->unk08;  // src: GUESS (high)
-    const float x = ((Struct_14094dde0_DAT_1420bb020*)Setting_fLockPositionX_Interface)->unk08;  // src: GUESS (high)
-    const float z = ((Struct_14094dde0_DAT_1420bb020*)Setting_fLockPositionZ_Interface)->unk08;  // src: GUESS (high)
+    const float y = aspect > kFloat_1p333333 ? ((Struct_14094dde0_DAT_1420bb020*)Setting_fLockPositionYWide_Interface)->settingValue : ((Struct_14094dde0_DAT_1420bb020*)Setting_fLockPositionY_Interface)->settingValue;  // src: GUESS (high)
+    const float x = ((Struct_14094dde0_DAT_1420bb020*)Setting_fLockPositionX_Interface)->settingValue;  // src: GUESS (high)
+    const float z = ((Struct_14094dde0_DAT_1420bb020*)Setting_fLockPositionZ_Interface)->settingValue;  // src: GUESS (high)
     unsigned update1[2] = {0, 0};  // src: GUESS (medium) NiUpdateData
 
     float* rot = (float*)&this->pickRotation;  // src: GUESS (high) rotation by pi about y
@@ -605,7 +605,7 @@ void LockpickingMenu::Init3DElements() {
     rot[7] = 0.0f;
     rot[8] = 1.0f;
     Struct_14094dde0_pick* pick = (Struct_14094dde0_pick*)Node((char*)this->pickModel.entry);  // src: GUESS (high)
-    memcpy(&pick->unk48, rot, 0x24);
+    memcpy(&pick->rotation, rot, 0x24);
 
     __m128 sc = sincosf_a8050((fLockMaxAngle_Interface - this->lockAngle) * kFloat_0p01745329);  // src: GUESS (medium)
     float radius = fLockCenterOffset_Interface;  // src: GUESS (medium)
@@ -620,16 +620,16 @@ void LockpickingMenu::Init3DElements() {
     pivotX -= _mm_cvtss_f32(_mm_shuffle_ps(sc, sc, 1)) * radius;
     pick = (Struct_14094dde0_pick*)Node((char*)this->pickModel.entry);
     pick->pivotX = pivotX;
-    pick->unk70 = y;
+    pick->translateY = y;
     pick->pickZ = pickZ;
     NiAVObject_Update(Node((char*)this->pickModel.entry), update1);
 
     static const uint32_t lockRot[9] = {0xbf800000u, 0xb3bbbd2eu, 0, 0x33bbbd2eu, 0xbf800000u, 0, 0, 0, 0x3f800000u};
     memcpy(Node((char*)this->lockModel.entry) + 0x48, lockRot, 0x24);
     Struct_14094dde0_lock* lock = (Struct_14094dde0_lock*)Node((char*)this->lockModel.entry);  // src: GUESS (high)
-    lock->unk6C = x;
-    lock->unk70 = y;
-    lock->unk74 = z;
+    lock->translateX = x;
+    lock->translateY = y;
+    lock->translateZ = z;
     unsigned update2[2] = {0, 0};  // src: GUESS (medium)
     NiAVObject_Update(Node((char*)this->lockModel.entry), update2);
 
@@ -1055,9 +1055,9 @@ long long LockpickingMenu::RotateLockpickModel(float angle /* src: GUESS (medium
     float tiltCos = _mm_cvtss_f32(sincosTilt) * fLockCenterOffset_Interface;  // src: GUESS (medium)
     float tiltSin = _mm_cvtss_f32(_mm_shuffle_ps(sincosTilt, sincosTilt, 1)) * fLockCenterOffset_Interface;  // src: GUESS (medium)
     Struct_14094fd40_child* child = (Struct_14094fd40_child*)((BSResourceEntry*)this->pickModel.entry)->loadedObject;  // src: GUESS (medium)
-    child->unk70 = this->lockRotCenter.y;
-    child->unk6C = ((offsetX + deltaX) - ((deltaX * sinA) + (negCosA * deltaY))) - tiltSin;
-    child->unk74 = tiltCos + ((offsetY + deltaY) - ((deltaX * cosA) + (deltaY * sinA)));
+    child->translateY = this->lockRotCenter.y;
+    child->translateX = ((offsetX + deltaX) - ((deltaX * sinA) + (negCosA * deltaY))) - tiltSin;
+    child->translateZ = tiltCos + ((offsetY + deltaY) - ((deltaX * cosA) + (deltaY * sinA)));
 
     float rotXx = this->pickRotation.entry[0][0];  // src: GUESS (low)
     float rotXy = this->pickRotation.entry[0][1];  // src: GUESS (low)
@@ -1075,9 +1075,9 @@ long long LockpickingMenu::RotateLockpickModel(float angle /* src: GUESS (medium
     float rotZ1 = (rotZz * negCosA) + (rotXz * sinA);  // src: GUESS (low)
     float rotZ2 = (rotXz * cosA) + (rotZz * sinA);  // src: GUESS (low)
     Struct_14094fd40_child2* child2 = (Struct_14094fd40_child2*)((BSResourceEntry*)this->pickModel.entry)->loadedObject;  // src: GUESS (medium)
-    _mm_storeu_ps((float*)&child2->unk48, _mm_set_ps(rotYx, rotZ1, rotY1, rotX1));
-    _mm_storeu_ps((float*)&child2->unk58, _mm_set_ps(rotY2, rotX2, rotYz, rotYy));
-    child2->unk68 = rotZ2;
+    _mm_storeu_ps((float*)&child2->rotationUpper, _mm_set_ps(rotYx, rotZ1, rotY1, rotX1));
+    _mm_storeu_ps((float*)&child2->rotationLower, _mm_set_ps(rotY2, rotX2, rotYz, rotYy));
+    child2->rotationLast = rotZ2;
     return NiAVObject_Update(((BSResourceEntry*)this->pickModel.entry)->loadedObject, &zero);
 }
 

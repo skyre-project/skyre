@@ -6,11 +6,11 @@
 namespace {
 // Struct_1413bfd80_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413bfd80_self {
-    char* unk00;                        // 00
-    char* unk08;                        // 08
+    char* heapBegin;                        // 00  src: GUESS (medium)
+    char* heapEnd;                        // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;           // 18
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned long long inlineCount;           // 18  src: GUESS (medium)
+    unsigned char inlineItems[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413bfd80_self) == 0x28, "Struct_1413bfd80_self layout");
 }
@@ -22,26 +22,26 @@ extern "C" void* DAT_143356370;
 extern "C" void* sub_1413bfd80(void* p) {
     if (!p) return 0;
     Struct_1413bfd80_self* self = (Struct_1413bfd80_self*)p;
-    char* unk00 = self->unk00;
-    char* unk08 = self->unk08;
+    char* unk00 = self->heapBegin;
+    char* unk08 = self->heapEnd;
     if (unk00 == unk08) {
         unsigned long long index = 0;
-        if (self->unk18) {
-            char* unk20 = (char*)&self->unk20;
+        if (self->inlineCount) {
+            char* unk20 = (char*)&self->inlineItems;
             do {
                 std_vector_dtor_c23e0(unk20);
                 ++index;
                 unk20 += 0xA8;
-            } while (index < self->unk18);
+            } while (index < self->inlineCount);
         }
     } else {
         do {
             if (unk00) std_vector_dtor_c23e0(unk00);
             unk00 += 0xA8;
         } while (unk00 != unk08);
-        self->unk08 = self->unk00;
+        self->heapEnd = self->heapBegin;
     }
-    self->unk18 = 0;
+    self->inlineCount = 0;
     std_vector_dtor_c2350(self);
     if (g_bnet_ModDetails_dtor_pItem) {
         void* f = g_bnet_ModDetails_dtor_ptr;

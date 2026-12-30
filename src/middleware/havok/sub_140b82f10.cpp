@@ -19,18 +19,18 @@ namespace {
 // Struct_140b82f10_constraintModifiers: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140b82f10_constraintModifiers {
     unsigned char _pad_0[0x12];
-    short unk12;  // 12
+    short childSize;  // 12  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    short* unk18;  // 18
+    short* child;  // 18  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140b82f10_psVar1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b82f10_psVar1 {
-    short unk00;  // 00
+    short atomType;  // 00  src: GUESS (medium)
     unsigned char _pad_2[0x16];
-    long long unk18;  // 18
+    long long child;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b82f10_psVar1) == 0x20, "Struct_140b82f10_psVar1 layout");
 }
@@ -39,9 +39,9 @@ namespace {
 // Struct_140b82f10_lVar7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b82f10_lVar7 {
     unsigned char _pad_0[0x12];
-    short unk12;  // 12
+    short childSize;  // 12  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    void* unk18;  // 18
+    void* child;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b82f10_lVar7) == 0x20, "Struct_140b82f10_lVar7 layout");
 }
@@ -56,13 +56,13 @@ extern "C" void sub_140b82f10(hkpConstraintInstance* self, hkpConstraintOwner* c
     hkConstraintInternal* internal = self->internal;
 
     if (*(short*)object == 0x1d && lastConstraintModifier != 0) {
-        *(long long*)&object->child = (long long)lastConstraintModifier->unk18;
-        ((short*)object)[9] = lastConstraintModifier->unk12;
-        lastConstraintModifier->unk18 = object;
-        lastConstraintModifier->unk12 = ((short*)object)[8];
+        *(long long*)&object->child = (long long)lastConstraintModifier->child;
+        ((short*)object)[9] = lastConstraintModifier->childSize;
+        lastConstraintModifier->child = object;
+        lastConstraintModifier->childSize = ((short*)object)[8];
     } else {
         Struct_140b82f10_psVar1* firstModifier = (Struct_140b82f10_psVar1*)*(short**)&self->constraintModifiers;
-        if (firstModifier == 0 || firstModifier->unk00 != 0x1e) {
+        if (firstModifier == 0 || firstModifier->atomType != 0x1e) {
             self->constraintModifiers = object;
             if (internal == 0) {
                 // ONE 0x20-byte metrics record (retail [rsp+0x20..0x3f]): vfunc 0x90 fills all of it;
@@ -82,10 +82,10 @@ extern "C" void sub_140b82f10(hkpConstraintInstance* self, hkpConstraintOwner* c
             *(short**)&internal->atoms = (short*)object;
             internal->atomsSize = ((short*)object)[8];
         } else {
-            *(long long*)&object->child = firstModifier->unk18;
-            ((short*)object)[9] = ((Struct_140b82f10_constraintModifiers*)self->constraintModifiers)->unk12;
-            ((Struct_140b82f10_constraintModifiers*)self->constraintModifiers)->unk18 = (short*)object;
-            ((Struct_140b82f10_constraintModifiers*)self->constraintModifiers)->unk12 = ((short*)object)[8];
+            *(long long*)&object->child = firstModifier->child;
+            ((short*)object)[9] = ((Struct_140b82f10_constraintModifiers*)self->constraintModifiers)->childSize;
+            ((Struct_140b82f10_constraintModifiers*)self->constraintModifiers)->child = (short*)object;
+            ((Struct_140b82f10_constraintModifiers*)self->constraintModifiers)->childSize = ((short*)object)[8];
         }
     }
 

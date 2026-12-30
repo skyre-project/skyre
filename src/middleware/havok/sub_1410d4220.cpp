@@ -9,11 +9,11 @@ namespace {
 struct Struct_1410d4220_a1 {
     void* unk00;  // 00
     unsigned char _pad_8[0x38];
-    void* unk40;                        // 40
-    unsigned int unk48;                 // 48
-    int unk4C;                          // 4C
-    unsigned char unk50[0x10];          // 50  src: SHAPE (embedded object: address only)
-    void* unk60;                        // 60
+    void* entries;                        // 40  src: GUESS (medium)
+    unsigned int size;                 // 48  src: GUESS (medium)
+    int capacityAndFlags;                          // 4C  src: GUESS (medium)
+    unsigned char entryMap[0x10];          // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* ownedObject;                        // 60  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410d4220_a1) == 0x68, "Struct_1410d4220_a1 layout");
 }
@@ -26,17 +26,17 @@ extern "C" void hkBaseObject_dtor_6ccd0(void** a);  // 140b6ccd0
 
 extern "C" void sub_1410d4220(Struct_1410d4220_a1* self) {
     self->unk00 = hkpContinuousSimulation_vftable;
-    void** unk60 = (void**)self->unk60;
+    void** unk60 = (void**)self->ownedObject;
     if (unk60)
         (*(void (**)(void*, int))(*(char**)unk60))(unk60, 1);
-    hkMapBase_clearAndDeallocate_a66b0((unsigned long long*)&self->unk50, (Alloc140aa66b0*)hkContainerHeapAllocator_s_alloc);
-    ((void (*)(void*))hkMapBase_dtor)(&self->unk50);
-    int unk4C = self->unk4C;
-    self->unk48 = 0;
+    hkMapBase_clearAndDeallocate_a66b0((unsigned long long*)&self->entryMap, (Alloc140aa66b0*)hkContainerHeapAllocator_s_alloc);
+    ((void (*)(void*))hkMapBase_dtor)(&self->entryMap);
+    int unk4C = self->capacityAndFlags;
+    self->size = 0;
     if (unk4C >= 0)
-        ((void (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->unk40,
+        ((void (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->entries,
                                                                                                                                       0x90u * ((unsigned)unk4C & 0x3fffffffu));
-    self->unk40 = 0;
-    self->unk4C = 0x80000000u;
+    self->entries = 0;
+    self->capacityAndFlags = 0x80000000u;
     hkBaseObject_dtor_6ccd0((void**)self);
 }

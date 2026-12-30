@@ -39,8 +39,8 @@ namespace {
 // Struct_140319f60_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140319f60_a2 {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
+    unsigned int y;                 // 04  src: GUESS (medium)
+    unsigned int z;                 // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140319f60_a2) == 0xC, "Struct_140319f60_a2 layout");
 }
@@ -303,8 +303,8 @@ char* BGSCameraShot::GetTargetPos(char* outPosition /* src: GUESS (low) */) {
     SKD_FN(140319f60);
     float targetPercent = this->data.targetPercentBetweenActors;
     *(float*)outPosition = NiPoint3_ZERO;
-    *(float*)&((Struct_140319f60_a2*)outPosition)->unk08 = g_HighProcessData_ctor_float_2;
-    *(float*)&((Struct_140319f60_a2*)outPosition)->unk04 = g_HighProcessData_ctor_float;
+    *(float*)&((Struct_140319f60_a2*)outPosition)->z = g_HighProcessData_ctor_float_2;
+    *(float*)&((Struct_140319f60_a2*)outPosition)->y = g_HighProcessData_ctor_float;
     if (targetPercent > 0.0f) {
         char tmp[16];
         unsigned* p = (unsigned*)VATS_GetTargetPercentagePos(VATS_pInstance, tmp, targetPercent);
@@ -312,14 +312,14 @@ char* BGSCameraShot::GetTargetPos(char* outPosition /* src: GUESS (low) */) {
         unsigned percentY = p[1];
         unsigned percentZ = p[2];
         *(unsigned*)outPosition = percentX;
-        ((Struct_140319f60_a2*)outPosition)->unk08 = percentZ;
-        ((Struct_140319f60_a2*)outPosition)->unk04 = percentY;
+        ((Struct_140319f60_a2*)outPosition)->z = percentZ;
+        ((Struct_140319f60_a2*)outPosition)->y = percentY;
     } else {
         NiNode* p = this->targetNode;
         if (p) {
             *(unsigned*)outPosition = (*(unsigned*)&p->world.translate.x);
-            ((Struct_140319f60_a2*)outPosition)->unk04 = (*(unsigned*)&p->world.translate.y);
-            ((Struct_140319f60_a2*)outPosition)->unk08 = (*(unsigned*)&p->world.translate.z);
+            ((Struct_140319f60_a2*)outPosition)->y = (*(unsigned*)&p->world.translate.y);
+            ((Struct_140319f60_a2*)outPosition)->z = (*(unsigned*)&p->world.translate.z);
         }
     }
     float rotX = 0.0f;

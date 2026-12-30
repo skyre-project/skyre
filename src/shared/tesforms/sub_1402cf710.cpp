@@ -9,9 +9,9 @@ namespace {
 // Struct_1402cf710_handle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402cf710_handle {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk28[0x18];          // 28  src: SHAPE (embedded object: address only)
-    void* unk40;                        // 40
+    unsigned char handleRefBase[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char refCount[0x18];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* baseObject;                        // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402cf710_handle) == 0x48, "Struct_1402cf710_handle layout");
 }
@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_1402cf710_handle) == 0x48, "Struct_1402cf710_handle 
 namespace {
 // Struct_1402cf710_outSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402cf710_outSlot {
-    void* unk00;  // 00
+    void* foundRef;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402cf710_outSlot) == 0x8, "Struct_1402cf710_outSlot layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_1402cf710_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402cf710_self {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int capacity;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x18];
     void* entryArray;  // 20  src: GUESS (low)
 };
@@ -45,7 +45,7 @@ extern "C" long long sub_1402cf710(Struct_1402cf710_self* self /* src: GUESS (me
 
     long long entryArray = (long long)self->entryArray;  // src: GUESS (medium)
     if (entryArray) {
-        entryEnd = entryArray + 0x10LL * self->unk04;
+        entryEnd = entryArray + 0x10LL * self->capacity;
         unsigned char found = 0;  // src: GUESS (medium) skip empty slots
         cursor = (long long*)self->entryArray;
         do {
@@ -56,7 +56,7 @@ extern "C" long long sub_1402cf710(Struct_1402cf710_self* self /* src: GUESS (me
             else
                 cursor += 2;
         } while (!found);
-        arrayEnd = (long long*)(entryArray + 0x10LL * self->unk04);
+        arrayEnd = (long long*)(entryArray + 0x10LL * self->capacity);
     } else {
         arrayEnd = nullptr;
     }
@@ -67,17 +67,17 @@ extern "C" long long sub_1402cf710(Struct_1402cf710_self* self /* src: GUESS (me
             break;
         Struct_1402cf710_handle* handle = (Struct_1402cf710_handle*)*cursor;  // src: GUESS (medium) object pointer of the current entry
         if (handle)
-            _InterlockedIncrement((volatile long*)&handle->unk28);
+            _InterlockedIncrement((volatile long*)&handle->refCount);
         Struct_1402cf710_outSlot* outSlot = (Struct_1402cf710_outSlot*)*outObj;  // src: GUESS (medium) caller's output slot
-        if (handle && handle->unk40 == pDefLootBag) {
-            *(long long*)outSlot->unk00 = (long long)handle;
-            char* refHolder = (char*)&handle->unk20;  // src: GUESS (medium) ref-counted holder
+        if (handle && handle->baseObject == pDefLootBag) {
+            *(long long*)outSlot->foundRef = (long long)handle;
+            char* refHolder = (char*)&handle->handleRefBase;  // src: GUESS (medium) ref-counted holder
             if ((_InterlockedDecrement((volatile long*)(refHolder + 8)) & 0x3FF) == 0)
                 ((NiRefObject*)refHolder)->DeleteThis();
             result = 0;
         } else {
             if (handle) {
-                char* refHolder = (char*)&handle->unk20;  // src: GUESS (medium) ref-counted holder
+                char* refHolder = (char*)&handle->handleRefBase;  // src: GUESS (medium) ref-counted holder
                 if ((_InterlockedDecrement((volatile long*)(refHolder + 8)) & 0x3FF) == 0)
                     (*(void (**)(void*, void**))(*(char**)refHolder + 8))(refHolder, (void**)outSlot);
             }

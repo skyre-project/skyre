@@ -25,7 +25,7 @@ namespace {
 // Struct_1402203c0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402203c0_refObj {
     void* unk00;                        // 00
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402203c0_refObj) == 0x10, "Struct_1402203c0_refObj layout");
 }
@@ -34,9 +34,9 @@ namespace {
 // Struct_1402203c0_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402203c0_slot {
     unsigned char _pad_0[0x8];
-    Struct_1402203c0_refObj* unk08;     // 08
+    Struct_1402203c0_refObj* controller;     // 08  src: GUESS (low)
     void* unk10;                        // 10
-    unsigned char unk18;                // 18
+    unsigned char blendIndex;                // 18  src: GUESS (low)
     unsigned char _pad_19[0x7];
 };
 static_assert(sizeof(Struct_1402203c0_slot) == 0x20, "Struct_1402203c0_slot layout");
@@ -64,16 +64,16 @@ extern "C" void sub_1402203c0(NiControllerSequence* self) {
                 ((void (*)(void*, void*, unsigned int))(*(const NiAVObjectPalette_vtbl**)palette)->SetAVObject)(palette, entry, 0);  // class: GUESS (confidence: medium) (read, not recorded)
                 unsigned long long slotOffset = idx * 0x20;  // src: GUESS (low)
                 Struct_1402203c0_slot* slot = (Struct_1402203c0_slot*)((char*)self->interpArray.unk00 + slotOffset);  // src: GUESS (medium)
-                Struct_1402203c0_refObj* refObj = slot->unk08;  // src: GUESS (medium)
+                Struct_1402203c0_refObj* refObj = slot->controller;  // src: GUESS (medium)
                 if (refObj != nullptr) {
-                    slot->unk08 = nullptr;
-                    long prevRefCount = _InterlockedExchangeAdd((volatile long*)&refObj->unk08, -1);  // src: GUESS (medium)
+                    slot->controller = nullptr;
+                    long prevRefCount = _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1);  // src: GUESS (medium)
                     if ((int)prevRefCount == 1) {
                         ((void (*)(void*))(*(const NiRefObject_vtbl**)refObj)->DeleteThis)(refObj);
                     }
                 }
                 slot->unk10 = nullptr;
-                slot->unk18 = 0xff;
+                slot->blendIndex = 0xff;
             }
             idx = (unsigned int)idx + 1;
         } while ((unsigned int)idx < self->arraySize);

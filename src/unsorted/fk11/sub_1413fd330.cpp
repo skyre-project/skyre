@@ -7,13 +7,13 @@ namespace {
 // Struct_1413fd330_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1413fd330_a2 {
     unsigned char _pad_0[0x58];
-    int unk58;  // 58
+    int defaultLanguage;  // 58  src: GUESS (medium)
     unsigned char _pad_5C[0x744];
-    char* unk7A0;                       // 7A0
-    char unk7A8;                        // 7A8
+    char* publishTime;                       // 7A0  src: GUESS (medium)
+    char hasPublishTime;                        // 7A8  src: GUESS (medium)
     unsigned char _pad_7A9[0x7];
-    char* unk7B0;                       // 7B0
-    char unk7B8;                        // 7B8
+    char* deleteTime;                       // 7B0  src: GUESS (medium)
+    char hasDeleteTime;                        // 7B8  src: GUESS (medium)
     unsigned char _pad_7B9[0x7];
 };
 static_assert(sizeof(Struct_1413fd330_a2) == 0x7C0, "Struct_1413fd330_a2 layout");
@@ -151,7 +151,7 @@ extern "C" char sub_1413fd330(const char* jsonObject /* src: GUESS (low) */, __i
         const char* s = defLocale.sso;
         if (defLocale.p2 != defLocale.p0)
             s = defLocale.p0;
-        ((Struct_1413fd330_a2*)item)->unk58 = bnet_ParseLanguage(s);
+        ((Struct_1413fd330_a2*)item)->defaultLanguage = bnet_ParseLanguage(s);
     }
 
     if (!ReadJsonList_e9750(
@@ -221,18 +221,18 @@ extern "C" char sub_1413fd330(const char* jsonObject /* src: GUESS (low) */, __i
 
     sv.ptr = nullptr;
     if (ReadJsonTime((void**)ctx_time, "ptime", (unsigned long long*)&sv.ptr, 1, 1)) {
-        bool z = ((Struct_1413fd330_a2*)item)->unk7A8 == 0;
-        ((Struct_1413fd330_a2*)item)->unk7A0 = sv.ptr;
+        bool z = ((Struct_1413fd330_a2*)item)->hasPublishTime == 0;
+        ((Struct_1413fd330_a2*)item)->publishTime = sv.ptr;
         if (z)
-            ((Struct_1413fd330_a2*)item)->unk7A8 = 1;
+            ((Struct_1413fd330_a2*)item)->hasPublishTime = 1;
     }
 
     sv.ptr = nullptr;
     if (ReadJsonTime((void**)ctx_time, "dtime", (unsigned long long*)&sv.ptr, 1, 1)) {
-        bool z = ((Struct_1413fd330_a2*)item)->unk7B8 == 0;
-        ((Struct_1413fd330_a2*)item)->unk7B0 = sv.ptr;
+        bool z = ((Struct_1413fd330_a2*)item)->hasDeleteTime == 0;
+        ((Struct_1413fd330_a2*)item)->deleteTime = sv.ptr;
         if (z)
-            ((Struct_1413fd330_a2*)item)->unk7B8 = 1;
+            ((Struct_1413fd330_a2*)item)->hasDeleteTime = 1;
     }
 
     if (!ReadJsonBool((void**)ctx_bool, "achievement_friendly", (char*)(item + 0x7C0), 0, 0))

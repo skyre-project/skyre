@@ -7,9 +7,9 @@ namespace {
 struct Struct_14012dc50_self {
     void* unk00;                        // 00
     unsigned char _pad_8[0x50];
-    char* unk58;                        // 58
-    char* unk60;                        // 60
-    unsigned long long unk68;           // 68
+    char* begin;                        // 58  src: GUESS (medium)
+    char* end;                        // 60  src: GUESS (medium)
+    unsigned long long capacityEnd;           // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14012dc50_self) == 0x70, "Struct_14012dc50_self layout");
 }
@@ -21,10 +21,10 @@ extern "C" __declspec(dllimport) void _invalid_parameter_noinfo_noreturn();
 extern "C" void sub_14012dc50(void* p) {
     Struct_14012dc50_self* self = (Struct_14012dc50_self*)p;
     self->unk00 = (void*)TagField_vftable;
-    self->unk60 = self->unk58;
-    char* v = self->unk58;
+    self->end = self->begin;
+    char* v = self->begin;
     if (v) {
-        unsigned long long d = (self->unk68 - (unsigned long long)v) & ~7ULL;
+        unsigned long long d = (self->capacityEnd - (unsigned long long)v) & ~7ULL;
         if (d >= 0x1000) {
             unsigned long long hdr = *(unsigned long long*)(v - 8);
             if ((unsigned long long)(v - hdr - 8) > 0x1F)
@@ -32,9 +32,9 @@ extern "C" void sub_14012dc50(void* p) {
             v = (char*)hdr;
         }
         ((void (*)(void*))operator_delete_sized)(v);
-        self->unk58 = 0;
-        self->unk60 = 0;
-        *(void**)&self->unk68 = 0;
+        self->begin = 0;
+        self->end = 0;
+        *(void**)&self->capacityEnd = 0;
     }
     UI_element_dtor((long long*)self);
 }

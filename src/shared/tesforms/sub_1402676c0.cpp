@@ -13,7 +13,7 @@ namespace {
 // Struct_1402676c0_np: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402676c0_np {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int refCountAndHandle;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_1402676c0_np) == 0x30, "Struct_1402676c0_np layout");
@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_1402676c0_np) == 0x30, "Struct_1402676c0_np layout")
 namespace {
 // Struct_1402676c0_out: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402676c0_out {
-    Struct_1402676c0_np* unk00;  // 00
+    Struct_1402676c0_np* reference;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402676c0_out) == 0x8, "Struct_1402676c0_out layout");
 }
@@ -35,27 +35,27 @@ extern "C" bool sub_1402676c0(unsigned* handle, Struct_1402676c0_out* out) {
         unsigned gen = h & 0x3f00000;  // src: GUESS (high) (bits 20-25 = generation)
         HandleEntry* e = HandleSlot(idx);
         Struct_1402676c0_np* np = (Struct_1402676c0_np*)(e->ref ? e->ref - 0x20 : 0);  // src: GUESS (medium) (new object, ref rebased to object start)
-        p = out->unk00;
+        p = out->reference;
         if (p != np) {
             if (np) RefAdd((char*)np);
-            out->unk00 = np;
+            out->reference = np;
             if (p) RefRelease(RefSub((char*)p));
         }
         if (((e->flags >> 26) & 1) && (e->flags & 0x3f00000) == gen) {
-            p = out->unk00;
-            if ((p->unk28 >> 11) == idx) goto done;
+            p = out->reference;
+            if ((p->refCountAndHandle >> 11) == idx) goto done;
         } else {
-            p = out->unk00;
+            p = out->reference;
         }
         if (!p) goto done;
-        out->unk00 = 0;
+        out->reference = 0;
     } else {
-        p = out->unk00;
+        p = out->reference;
         if (!p) goto done;
-        out->unk00 = 0;
+        out->reference = 0;
         if (!p) goto done;
     }
     RefRelease(RefSub((char*)p));
 done:
-    return out->unk00 != nullptr;
+    return out->reference != nullptr;
 }

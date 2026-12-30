@@ -9,11 +9,11 @@ namespace {
 // Struct_1400af0f0_DAT_143254340: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1400af0f0_DAT_143254340 {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x8];           // 0C  src: SHAPE (embedded object: address only)
-    unsigned int unk14;                 // 14
-    void* unk18;                        // 18
+    unsigned char capacity[0x8];           // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int freeIndex;                 // 14  src: GUESS (low)
+    void* sentinel;                        // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    unsigned long long unk28;           // 28
+    unsigned long long entries;           // 28  src: GUESS (medium)
     unsigned char _pad_30[0xC];
     unsigned char unk3C[0x8];           // 3C  src: SHAPE (embedded object: address only)
     unsigned int unk44;                 // 44
@@ -54,10 +54,10 @@ extern "C" void sub_1400af0f0() {
     if (CombatBlackboardKey_ctor_f3270_guard > _Init_thread_epoch) {
       _Init_thread_header(&CombatBlackboardKey_ctor_f3270_guard);
       if (CombatBlackboardKey_ctor_f3270_guard == -1) {
-        *(unsigned long long*)((Struct_1400af0f0_DAT_143254340*)g_CombatBlackboardKey)->unk0C = 0;
-        ((Struct_1400af0f0_DAT_143254340*)g_CombatBlackboardKey)->unk14 = 0;
-        *(const void**)&((Struct_1400af0f0_DAT_143254340*)g_CombatBlackboardKey)->unk18 = CombatBlackboardKey_ctor_f3270_static_data_2;
-        ((Struct_1400af0f0_DAT_143254340*)g_CombatBlackboardKey)->unk28 = 0;
+        *(unsigned long long*)((Struct_1400af0f0_DAT_143254340*)g_CombatBlackboardKey)->capacity = 0;
+        ((Struct_1400af0f0_DAT_143254340*)g_CombatBlackboardKey)->freeIndex = 0;
+        *(const void**)&((Struct_1400af0f0_DAT_143254340*)g_CombatBlackboardKey)->sentinel = CombatBlackboardKey_ctor_f3270_static_data_2;
+        ((Struct_1400af0f0_DAT_143254340*)g_CombatBlackboardKey)->entries = 0;
         *(unsigned long long*)((Struct_1400af0f0_DAT_143254340*)g_CombatBlackboardKey)->unk3C = 0;
         ((Struct_1400af0f0_DAT_143254340*)g_CombatBlackboardKey)->unk44 = 0;
         *(const void**)&((Struct_1400af0f0_DAT_143254340*)g_CombatBlackboardKey)->unk48 = CombatBlackboardKey_ctor_f3270_static_data;

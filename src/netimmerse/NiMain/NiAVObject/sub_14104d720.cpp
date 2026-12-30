@@ -10,7 +10,7 @@ namespace {
 // Struct_14104d720_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14104d720_ctx {
     unsigned char _pad_0[0x8];
-    char unk08;  // 08
+    char isRecursive;  // 08  src: GUESS (medium)
     unsigned char _pad_9[0x3];
     int unk0C;  // 0C
 };
@@ -21,9 +21,9 @@ namespace {
 // Struct_14104d720_child: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14104d720_child {
     unsigned char _pad_0[0x118];
-    long long unk118;  // 118
+    long long children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_14104d720_child) == 0x128, "Struct_14104d720_child layout");
@@ -41,15 +41,15 @@ extern "C" void sub_14104d720(NiNode* node /* src: GUESS (medium) */, Struct_141
         self->flags = (self->flags & 0xffffffef) | 6;
     if (visitArg != 0)
         visit(visitArg, (long long)ctx);
-    if (ctx->unk08 != 0) {
+    if (ctx->isRecursive != 0) {
         // vtable slot 0x18 = NiAVObject_vtbl::AsNode; yields the node's child container
         Struct_14104d720_child* child = (Struct_14104d720_child*)(long long)node->AsNode();  // src: GUESS (medium)
-        if (child != 0 && child->unk122 != 0) {
+        if (child != 0 && child->childCount != 0) {
             unsigned int childIndex = 0;  // loop counter over child array (src: GUESS (low))
             do {
-                sub_14104d720((NiNode*)(((long long**)child->unk118)[(unsigned long long)childIndex]), ctx, visit);  // src: GUESS (low)
+                sub_14104d720((NiNode*)(((long long**)child->children)[(unsigned long long)childIndex]), ctx, visit);  // src: GUESS (low)
                 ++childIndex;
-            } while (childIndex < child->unk122);
+            } while (childIndex < child->childCount);
         }
     }
 }

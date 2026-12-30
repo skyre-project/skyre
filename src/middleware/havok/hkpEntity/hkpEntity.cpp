@@ -75,7 +75,7 @@ namespace {
 struct Struct_140526950_a0 {
     unsigned char _pad_0[0x22];
     unsigned short unk22;               // 22
-    unsigned int unk24;                 // 24
+    unsigned int settleUpdateCount;                 // 24  src: GUESS (low)
 };
 }
 
@@ -159,7 +159,7 @@ namespace {
 // Struct_140526950_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140526950_owner {
     unsigned char _pad_0[0x20];
-    float unk20;  // 20
+    float gravity;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140526950_owner) == 0x24, "Struct_140526950_owner layout");
 }
@@ -430,7 +430,7 @@ unsigned hkpEntity::ProcessFloatingSettle(float dt, float tm) {
             res = 1;
         }
         bhkWorldObject_SetUnderwater(node, false);
-        *(unsigned*)&((Struct_140526950_a0*)node)->unk24 = g_BGSWaterCollisionManager_Update_count;
+        *(unsigned*)&((Struct_140526950_a0*)node)->settleUpdateCount = g_BGSWaterCollisionManager_Update_count;
         return res;
     }
 
@@ -442,7 +442,7 @@ unsigned hkpEntity::ProcessFloatingSettle(float dt, float tm) {
         __m128 ownerVec;
         {
             RdGuard g(((char*)owner));
-            ownerVec = _mm_loadu_ps((float*)&owner->unk20);
+            ownerVec = _mm_loadu_ps((float*)&owner->gravity);
             constraintCount = hkpEntity_getNumConstraints((char*)this);
         }
         __m128 selfVec = _mm_loadu_ps((float*)&this->motion.linearVelocity);
@@ -562,7 +562,7 @@ unsigned hkpEntity::ProcessFloatingSettle(float dt, float tm) {
         res = 2;
     }
     bhkWorldObject_SetUnderwater(node, true);
-    *(unsigned*)&((Struct_140526950_a0*)node)->unk24 = g_BGSWaterCollisionManager_Update_count;
+    *(unsigned*)&((Struct_140526950_a0*)node)->settleUpdateCount = g_BGSWaterCollisionManager_Update_count;
     return res;
 }
 

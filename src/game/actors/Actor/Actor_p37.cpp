@@ -26,7 +26,7 @@ namespace {
 // Struct_1406804d0_combatProc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406804d0_combatProc {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char dataList[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406804d0_combatProc) == 0x10, "Struct_1406804d0_combatProc layout");
 }
@@ -44,7 +44,7 @@ namespace {
 // Struct_1406804d0_procedure: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406804d0_procedure {
     unsigned char _pad_0[0x24];
-    unsigned char unk24;  // 24
+    unsigned char procedureType;  // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406804d0_procedure) == 0x25, "Struct_1406804d0_procedure layout");
 }
@@ -62,13 +62,13 @@ namespace {
 // Struct_1406804d0_packDataPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406804d0_packDataPtr {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int state;  // 08  src: GUESS (low)
     unsigned char _pad_C[0xC];
     float posX;                        // 18  src: GUESS (low)
     float posY;                        // 1C  src: GUESS (low)
     float posZ;                        // 20  src: GUESS (low)
     unsigned char _pad_24[0xC];
-    unsigned char unk30;  // 30
+    unsigned char isActive;  // 30  src: GUESS (low)
     unsigned char _pad_31[0x3];
 };
 static_assert(sizeof(Struct_1406804d0_packDataPtr) == 0x34, "Struct_1406804d0_packDataPtr layout");
@@ -329,10 +329,10 @@ void Actor::InitiateImmediateWarningGuardPackage(unsigned* formId /* src: GUESS 
         this->EndInterruptPackage(0);
         TESPackage_InitializeChosenPackage((long long)procedure, this, nullptr, nullptr);
         AIProcess_SetCurrentPackage((char*)this->currentProcess, procedure, this);
-        if (procedure->unk24 == 0x12) {
+        if (procedure->procedureType == 0x12) {
             Struct_1406804d0_combatProc* combatProc = (Struct_1406804d0_combatProc*)this->currentProcess->currentPackage.data;  // src: GUESS (medium)
             if (combatProc) {
-                char* combatProcData = (char*)&combatProc->unk08;  // src: GUESS (medium)
+                char* combatProcData = (char*)&combatProc->dataList;  // src: GUESS (medium)
                 unsigned srcId = *formId;  // src: GUESS (medium)
                 BGSPackageDataList_RemapInterruptData(combatProcData, 3, 3, &srcId);
                 RefGuard targetPtr;  // src: GUESS (medium)
@@ -403,7 +403,7 @@ void Actor::InitiateImmediateWarningGuardPackage(unsigned* formId /* src: GUESS 
         TESPackage* procPackage;  // src: GUESS (low)
         if (procEntry && (procPackage = (TESPackage*)procEntry->package) != nullptr && procPackage->packData.packType == 0xE) {
             Struct_1406804d0_packDataPtr* packDataPtr = (Struct_1406804d0_packDataPtr*)procEntry->ownerNode;  // src: GUESS (low)
-            packDataPtr->unk08 = 1;
+            packDataPtr->state = 1;
             unsigned srcId2 = *formId;  // src: GUESS (low)
             GuardActorPackageData_SetWarnedActor((char*)packDataPtr, &srcId2);
             unsigned handleArg = handleVal;  // src: GUESS (low)
@@ -412,7 +412,7 @@ void Actor::InitiateImmediateWarningGuardPackage(unsigned* formId /* src: GUESS 
             packDataPtr->posY = posY;
             packDataPtr->posZ = posZ;
             GuardActorPackageData_SetSuspiciousOf((char*)packDataPtr, extra);
-            packDataPtr->unk30 = 1;
+            packDataPtr->isActive = 1;
         } else {
             this->EndInterruptPackage(0);
         }

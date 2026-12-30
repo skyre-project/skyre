@@ -8,7 +8,7 @@ namespace {
 // Struct_1403144f0_entry_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403144f0_entry_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char mappedItem[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403144f0_entry_2) == 0x10, "Struct_1403144f0_entry_2 layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_1403144f0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403144f0_entry {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403144f0_entry) == 0x18, "Struct_1403144f0_entry layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_1403144f0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403144f0_self {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char capacityAndFree[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403144f0_self) == 0x8, "Struct_1403144f0_self layout");
 }
@@ -42,9 +42,9 @@ extern "C" void sub_1403144f0(clib::BSTScatterTableBody* self /* src: GUESS (med
         if (remaining) {
             do {
                 --remaining;
-                if (entry->unk10) {
-                    EmptyFunction_14a50(entry, ((Struct_1403144f0_entry_2*)entry)->unk08);
-                    entry->unk10 = 0;
+                if (entry->next) {
+                    EmptyFunction_14a50(entry, ((Struct_1403144f0_entry_2*)entry)->mappedItem);
+                    entry->next = 0;
                 }
                 ++entry;
             } while (remaining);
@@ -53,11 +53,11 @@ extern "C" void sub_1403144f0(clib::BSTScatterTableBody* self /* src: GUESS (med
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(entry, false);
-        *(unsigned long long*)((Struct_1403144f0_self*)self)->unk04 = 0;
+        *(unsigned long long*)((Struct_1403144f0_self*)self)->capacityAndFree = 0;
         self->entries = 0;
         self->good = 0;
     } else {
-        *(unsigned long long*)((Struct_1403144f0_self*)self)->unk04 = 0;
+        *(unsigned long long*)((Struct_1403144f0_self*)self)->capacityAndFree = 0;
         self->good = 0;
     }
 }

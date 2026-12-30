@@ -15,14 +15,14 @@ namespace {
 // Struct_14020bd20_a0: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_14020bd20_a0 {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long directoryHash;  // 08  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_14020bd20_entry_b: the fields this code uses; src: SHAPE (class not known)
 struct Struct_14020bd20_entry_b {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long fileKey;                    // 00  src: GUESS (medium)
+    long long directoryHash;                    // 08  src: GUESS (medium)
 };
 }
 struct BPlusTreeCursorState;
@@ -31,7 +31,7 @@ namespace {
 // Struct_14020bd20_entry_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14020bd20_entry_2 {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int refCount;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14020bd20_entry_2) == 0x10, "Struct_14020bd20_entry_2 layout");
 }
@@ -53,7 +53,7 @@ static_assert(sizeof(Struct_14020bd20_loaderEntry) == 0x28, "Struct_14020bd20_lo
 namespace {
 // Struct_14020bd20_outEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14020bd20_outEntry {
-    Struct_14020bd20_loaderEntry* unk00;  // 00
+    Struct_14020bd20_loaderEntry* entry;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14020bd20_outEntry) == 0x8, "Struct_14020bd20_outEntry layout");
 }
@@ -61,7 +61,7 @@ static_assert(sizeof(Struct_14020bd20_outEntry) == 0x8, "Struct_14020bd20_outEnt
 namespace {
 // Struct_14020bd20_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14020bd20_slot {
-    Struct_14020bd20_entry* unk00;  // 00
+    Struct_14020bd20_entry* entry;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14020bd20_slot) == 0x8, "Struct_14020bd20_slot layout");
 }
@@ -100,9 +100,9 @@ extern "C" bool sub_14020bd20(Struct_14020b970* cacheBase /* src: GUESS (medium)
 
         Struct_14020bd20_slot* slot = (Struct_14020bd20_slot*)BSScatterTable_FindKeyOrFreeSlot((void*)&cacheBase->unk40[0], key, g_BSResource_EntryDB_FindOrCreateEntry_0b450_pEntry);  // src: GUESS (medium)
         Struct_14020bd20_entry_2* entry;  // src: GUESS (medium)
-        if (slot != 0 && (entry = (Struct_14020bd20_entry_2*)slot->unk00) != 0 && (long long*)entry != (long long*)g_BSResource_EntryDB_FindOrCreateEntry_0b450_pEntry &&
-            (result = 0, (int)((Struct_14020bd20_entry_b*)entry)->unk08 == (int)((Struct_14020bd20_a0*)key)->unk08 && *(long long*)entry == *key)) {
-            _InterlockedIncrement((long*)&entry->unk0C);
+        if (slot != 0 && (entry = (Struct_14020bd20_entry_2*)slot->entry) != 0 && (long long*)entry != (long long*)g_BSResource_EntryDB_FindOrCreateEntry_0b450_pEntry &&
+            (result = 0, (int)((Struct_14020bd20_entry_b*)entry)->directoryHash == (int)((Struct_14020bd20_a0*)key)->directoryHash && *(long long*)entry == *key)) {
+            _InterlockedIncrement((long*)&entry->refCount);
             cacheBase->unk54 = cacheBase->unk54 + 1;
             result = (long long*)entry;
         }
@@ -128,6 +128,6 @@ extern "C" bool sub_14020bd20(Struct_14020b970* cacheBase /* src: GUESS (medium)
     } else {
         result = (long long*)BSResource_EntryDB_FindOrCreateEntry_0b450((void*)&cacheBase->unk40[0], key);
     }
-    *(void**)&outEntry->unk00 = result;
+    *(void**)&outEntry->entry = result;
     return result != 0;
 }

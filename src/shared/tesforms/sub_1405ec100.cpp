@@ -10,7 +10,7 @@ struct Struct_1405ec100_nextNode;
 namespace {
 // Struct_1405ec100_matchNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405ec100_matchNode {
-    void* unk00;  // 00
+    void* item;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405ec100_matchNode) == 0x8, "Struct_1405ec100_matchNode layout");
 }
@@ -28,8 +28,8 @@ static_assert(sizeof(Struct_1405ec100_nextNode) == 0x18, "Struct_1405ec100_nextN
 namespace {
 // Struct_1405ec100_formList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405ec100_formList {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* item;                        // 00  src: GUESS (medium)
+    void* next;                        // 08  src: GUESS (medium)
     void* matchNode;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405ec100_formList) == 0x18, "Struct_1405ec100_formList layout");
@@ -39,9 +39,9 @@ extern "C" void DialogueItem_SaveGame(void* a, BGSSaveGameBuffer* b);  // 1405ec
 extern "C" void sub_1405ec100(Struct_1405ec100_formList* formList /* src: GUESS (medium) */, BGSSaveGameBuffer* saveBuf /* src: GUESS (medium) */) {
     unsigned savedCount = 0;  // src: GUESS (medium)
     unsigned countOffset = saveBuf->StartVariableSizedValue();  // src: GUESS (medium) (offset returned by marker write, used to backpatch count)
-    for (Struct_1405ec100_formList* node /* src: GUESS (medium) */ = formList; node; node = (Struct_1405ec100_formList*)node->unk08) {
-        if (node->unk00) {
-            DialogueItem_SaveGame(node->unk00, saveBuf);
+    for (Struct_1405ec100_formList* node /* src: GUESS (medium) */ = formList; node; node = (Struct_1405ec100_formList*)node->next) {
+        if (node->item) {
+            DialogueItem_SaveGame(node->item, saveBuf);
             ++savedCount;
         }
     }
@@ -52,13 +52,13 @@ extern "C" void sub_1405ec100(Struct_1405ec100_formList* formList /* src: GUESS 
         Struct_1405ec100_nextNode* nextNode;  // src: GUESS (medium)
         formIndex = 0;
         do {
-            nextNode = (Struct_1405ec100_nextNode*)formList->unk08;
-            if (!nextNode && !formList->unk00)
+            nextNode = (Struct_1405ec100_nextNode*)formList->next;
+            if (!nextNode && !formList->item)
                 break;
-            if (matchNode->unk00 == formList->unk00)
+            if (matchNode->item == formList->item)
                 goto LABEL_13;
             ++formIndex;
-            formList = (Struct_1405ec100_formList*)formList->unk08;
+            formList = (Struct_1405ec100_formList*)formList->next;
         } while (nextNode);
         formIndex = 0;
     } else {

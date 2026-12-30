@@ -14,7 +14,7 @@ namespace {
 // Struct_1414c2e10_other: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c2e10_other {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char table[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c2e10_other) == 0x10, "Struct_1414c2e10_other layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_1414c2e10_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414c2e10_entry {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c2e10_entry) == 0x18, "Struct_1414c2e10_entry layout");
 }
@@ -32,7 +32,7 @@ namespace {
 // Struct_1414c2e10_container: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414c2e10_container {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int capacity;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x18];
     void* entries;  // 28  src: GUESS (low)
 };
@@ -46,7 +46,7 @@ extern "C" long long sub_1414c2e10(Struct_1414c2e10_container* container /* src:
     long long result;  // src: GUESS (low) (count returned on the non-equal path)
     char ignoredOut;  // src: GUESS (low) (out-parameter for sub_1414c5310, never read)
     if ((char*)container != (char*)other) {
-        char* subobj = (char*)&other->unk08;  // src: GUESS (low) (other + 8 passed to registration)
+        char* subobj = (char*)&other->table;  // src: GUESS (low) (other + 8 passed to registration)
         BSTScatterTableBase_KillTable_void_cdecl(subobj, (void (*)(char*, char*))EmptyFunction_ca8f0, true);
         char* entries = (char*)container->entries;  // src: GUESS (medium) (entry array base)
         char* entriesEnd = 0;  // src: GUESS (medium) (end of walk)
@@ -55,23 +55,23 @@ extern "C" long long sub_1414c2e10(Struct_1414c2e10_container* container /* src:
         if (entries) {
             bool foundLive = false;  // src: GUESS (medium) (first entry with non-null slot found)
             entry = (Struct_1414c2e10_entry*)entries;
-            arrayEnd = entries + 0x18 * container->unk0C;
+            arrayEnd = entries + 0x18 * container->capacity;
             do {
                 if ((char*)entry >= arrayEnd)
                     break;
-                if (entry->unk10)
+                if (entry->next)
                     foundLive = true;
                 else
                     ++entry;
             } while (!foundLive);
-            result = container->unk0C;
+            result = container->capacity;
             entriesEnd = entries + 0x18 * result;
         }
         while ((char*)entry != entriesEnd) {
             BSTScatterTable_Insert_c5310(subobj, (unsigned*)entry, (volatile long**)&((Struct_1414c2e10_entry_2*)entry)->unk08, &ignoredOut);
             do
                 ++entry;
-            while ((char*)entry < arrayEnd && !entry->unk10);
+            while ((char*)entry < arrayEnd && !entry->next);
         }
     }
     return result;

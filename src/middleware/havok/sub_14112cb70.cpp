@@ -9,7 +9,7 @@ namespace {
 // Struct_14112cb70_a1: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14112cb70_a1 {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short memSizeAndFlags;  // 08  src: GUESS (medium)
 };
 }
 
@@ -43,13 +43,13 @@ static_assert(offsetof(Struct_14112cb70_chunks, unk28) == 0x28, "Struct_14112cb7
 // Struct_14112cb70_codeGenerator: hkpMoppCodeGenerator as this function uses it; src: SHAPE (0x30 bytes allocated)
 struct Struct_14112cb70_codeGenerator {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int size;  // 14  src: GUESS (medium)
     unsigned char _pad_18[0x10];
     int unk28;  // 28
     unsigned char _pad_2c[0x4];
 };
 static_assert(sizeof(Struct_14112cb70_codeGenerator) == 0x30, "Struct_14112cb70_codeGenerator layout");
-static_assert(offsetof(Struct_14112cb70_codeGenerator, unk14) == 0x14, "Struct_14112cb70_codeGenerator layout");
+static_assert(offsetof(Struct_14112cb70_codeGenerator, size) == 0x14, "Struct_14112cb70_codeGenerator layout");
 static_assert(offsetof(Struct_14112cb70_codeGenerator, unk28) == 0x28, "Struct_14112cb70_codeGenerator layout");
 
 // Struct_14112cb70_assembler: the part of hkpMoppDefaultAssembler used here; src: SHAPE (unk<offset>)
@@ -58,11 +58,11 @@ struct Struct_14112cb70_assembler {
     Struct_14112cb70_codeGenerator* code;  // 20  // src: GUESS (confidence: high) (swapped for a local generator per chunk)
     Struct_14112cb70_chunks* chunks;       // 28
     unsigned char _pad_30[0x20];
-    unsigned char unk50[0x8];  // 50  // passed by address to sub_14112e7b0
+    unsigned char nodeSettings[0x8];  // 50  // passed by address to sub_14112e7b0  src: GUESS (low)
 };
 static_assert(offsetof(Struct_14112cb70_assembler, code) == 0x20, "Struct_14112cb70_assembler layout");
 static_assert(offsetof(Struct_14112cb70_assembler, chunks) == 0x28, "Struct_14112cb70_assembler layout");
-static_assert(offsetof(Struct_14112cb70_assembler, unk50) == 0x50, "Struct_14112cb70_assembler layout");
+static_assert(offsetof(Struct_14112cb70_assembler, nodeSettings) == 0x50, "Struct_14112cb70_assembler layout");
 
 // Struct_14112cb70_terminal: the terminal record of a leaf node; src: SHAPE
 struct Struct_14112cb70_terminal {
@@ -159,14 +159,14 @@ extern "C" void sub_14112cb70(Struct_14112cb70_assembler* self /* src: GUESS (hi
         sub_14112cb70(self, node, parent, state, nodeChunk, &chunkOffsets);
 
         if (self->chunks->unk28) {
-            unsigned int size = self->code->unk14 + 5;
+            unsigned int size = self->code->size + 5;
             hkpMoppDefaultAssembler_addDataOffset(self, size + ((0u - size) & 3), chunkOffsets.size);
         }
 
         hkMemoryRouter* memory = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         Struct_14112cb70_allocator* heap = (Struct_14112cb70_allocator*)memory->heap;
         unsigned char* block = (unsigned char*)((void* (*)(Struct_14112cb70_allocator*, int))heap->vtbl[1])(heap, 0x30);
-        ((Struct_14112cb70_a1*)block)->unk08 = 0x30;
+        ((Struct_14112cb70_a1*)block)->memSizeAndFlags = 0x30;
         void* code = hkpMoppCodeGenerator_ctor(block, entry->size);
         entry->code = code;
         copyCodeAndEmbedTerminals(self->chunks, code, self->code, &chunkOffsets);
@@ -202,11 +202,11 @@ extern "C" void sub_14112cb70(Struct_14112cb70_assembler* self /* src: GUESS (hi
 
     Struct_14112cb70_childInfo childInfo;
     Struct_14112cb70_node* child = node->child0;
-    hkpMoppAssemblerNodeInfo_ctor(&childInfo, state, child, self->unk50);
+    hkpMoppAssemblerNodeInfo_ctor(&childInfo, state, child, self->nodeSettings);
     sub_14112cb70(self, child, state, (Struct_14112cb70_nodeState*)&childInfo, chunkId, offsets);
 
     child = node->child1;
-    hkpMoppAssemblerNodeInfo_ctor(&childInfo, state, child, self->unk50);
+    hkpMoppAssemblerNodeInfo_ctor(&childInfo, state, child, self->nodeSettings);
     sub_14112cb70(self, child, state, (Struct_14112cb70_nodeState*)&childInfo, chunkId, offsets);
 
     hkpMoppDefaultAssembler_assembleNonTerminalCommand(self, node, parent, state, &rescale);

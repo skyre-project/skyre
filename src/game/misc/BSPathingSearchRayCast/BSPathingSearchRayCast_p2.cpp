@@ -23,7 +23,7 @@ namespace {
 // Struct_141240560_unkA8: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141240560_unkA8 {
     unsigned char _pad_0[0xA0];
-    void* unkA0;  // A0
+    void* aabbCache;  // A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141240560_unkA8) == 0xA8, "Struct_141240560_unkA8 layout");
 }
@@ -42,7 +42,7 @@ namespace {
 // Struct_141240df0_xformA2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141240df0_xformA2 {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float rayEnd;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x7C];
     float unk90;  // 90
 };
@@ -62,7 +62,7 @@ namespace {
 // Struct_141240df0_xformB_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141240df0_xformB_2 {
     unsigned char _pad_0[0x24];
-    unsigned char unk24[0x4];  // 24  src: SHAPE (embedded object: address only)
+    unsigned char extraInfo[0x4];  // 24  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141240df0_xformB_2) == 0x28, "Struct_141240df0_xformB_2 layout");
 }
@@ -91,15 +91,15 @@ namespace {
 // Struct_141240df0_xformB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141240df0_xformB {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int earlyOutHitFraction;  // 08  src: GUESS (low) (field of hkpClosestRayHitCollector)
     unsigned char _pad_C[0x14];
-    int unk20;  // 20
+    int hitFraction;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0xC];
-    int unk30;  // 30
+    int shapeKey;  // 30  src: GUESS (low)
     unsigned char _pad_34[0x1C];
-    int unk50;  // 50
+    int shapeKeyIndex;  // 50  src: GUESS (low)
     unsigned char _pad_54[0xC];
-    long long unk60;  // 60
+    long long rootCollidable;  // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141240df0_xformB) == 0x68, "Struct_141240df0_xformB layout");
 }
@@ -268,7 +268,7 @@ char BSPathingSearchRayCast::Init() {
     }
     *(char**)&this->pickData = (char*)hitResult;
     hitResult->unk24 = 0x3002a;
-    ((Struct_141240560_unkA8*)this->pickData)->unkA0 = (void*)this->aabbCacheBuffer;
+    ((Struct_141240560_unkA8*)this->pickData)->aabbCache = (void*)this->aabbCacheBuffer;
 
     // same once guard before the second allocation
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -345,12 +345,12 @@ bool BSPathingSearchRayCast::SetupRay(float* origin /* src: GUESS (medium) */, f
     xformA->unk70 = 0;
     xformA->unk50 = -1;
     Struct_141240df0_xformB* xformB = (Struct_141240df0_xformB*)*(char**)&this->hitCollector;  // src: GUESS (medium)
-    xformB->unk60 = 0;
-    xformB->unk20 = 0x3F800000;
-    *(long long*)((Struct_141240df0_xformB_2*)xformB)->unk24 = -1;
-    xformB->unk50 = 0;
-    xformB->unk30 = -1;
-    xformB->unk08 = 0x3F800000;
+    xformB->rootCollidable = 0;
+    xformB->hitFraction = 0x3F800000;
+    *(long long*)((Struct_141240df0_xformB_2*)xformB)->extraInfo = -1;
+    xformB->shapeKeyIndex = 0;
+    xformB->shapeKey = -1;
+    xformB->earlyOutHitFraction = 0x3F800000;
     ++*(int*)&this->rayCastCount;
     // 0.0142875 is a unit scale applied to the origin components
     scaledOrigin.m128_f32[0] = origin[0] * 0.0142875f;
@@ -373,7 +373,7 @@ bool BSPathingSearchRayCast::SetupRay(float* origin /* src: GUESS (medium) */, f
     dirVecY.m128_f32[0] = dirY * 0.0142875f;
     __m128 dirVecZ = _mm_shuffle_ps(dirVecY, dirVecY, 0xC6);  // src: GUESS (low)
     dirVecZ.m128_f32[0] = dirZ * 0.0142875f;
-    _mm_storeu_ps(&xformA2->unk10, _mm_shuffle_ps(dirVecZ, dirVecZ, 0xC9));
+    _mm_storeu_ps(&xformA2->rayEnd, _mm_shuffle_ps(dirVecZ, dirVecZ, 0xC9));
     char* obj = (char*)this->havokWorld;  // src: GUESS (medium)
     return (*(unsigned char (**)(void*, void*))(*(char**)obj + 0x198))(obj, (char*)this->pickData) == 0;
 }

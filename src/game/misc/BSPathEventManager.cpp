@@ -182,9 +182,9 @@ namespace {
 // Struct_141211840_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141211840_entry {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;                 // 08
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141211840_entry) == 0x18, "Struct_141211840_entry layout");
 }
@@ -193,8 +193,8 @@ struct Opaque_141211750_entries;
 namespace {
 // Struct_141211840_newEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141211840_newEntry {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* storage;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_141211840_newEntry) == 0x10, "Struct_141211840_newEntry layout");
@@ -202,8 +202,8 @@ static_assert(sizeof(Struct_141211840_newEntry) == 0x10, "Struct_141211840_newEn
 namespace {
 // Struct_141211840_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141211840_bucket {
-    unsigned long long unk00;           // 00
-    void* unk08;                        // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    void* requestIds;                        // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141211840_bucket) == 0x18, "Struct_141211840_bucket layout");
@@ -327,8 +327,8 @@ unsigned BSPathEventManager::AddRequest(unsigned long long hashKey /* src: GUESS
         Struct_141211840_bucket* bucket = &((Struct_141211840_bucket*)bucketArray)[(uint64_t)((*(unsigned*)&slot) & (this->pathingCallbacks.capacity - 1))];  // src: GUESS (medium)
         bool atEnd = bucket->next == 0;  // src: GUESS (medium)
         while (!atEnd) {
-            if (bucket->unk00 == hashKey) {
-                entry = (Struct_141211840_entry*)bucket->unk08;
+            if (bucket->key == hashKey) {
+                entry = (Struct_141211840_entry*)bucket->requestIds;
                 if (entry)
                     goto LABEL_14;
                 break;
@@ -343,11 +343,11 @@ unsigned BSPathEventManager::AddRequest(unsigned long long hashKey /* src: GUESS
     slot = (Struct_141211840_newEntry*)entry;
     if (entry) {
         ((char* (*)(void* a))BSTArrayHeapAllocator_ctor)(entry);
-        ((char* (*)(void* a))BSTArrayBase_ctor)(&entry->unk10);
+        ((char* (*)(void* a))BSTArrayBase_ctor)(&entry->count);
         AllocFunctor allocFn;  // src: GUESS (low)
         allocFn.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         allocFn.data = entry;
-        BSTArrayBase_InitialReserve(&entry->unk10, &allocFn, 1, 4);
+        BSTArrayBase_InitialReserve(&entry->count, &allocFn, 1, 4);
     } else {
         entry = 0;
     }
@@ -362,7 +362,7 @@ LABEL_14:
         AllocFunctor allocFn2;  // src: GUESS (low)
         allocFn2.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         allocFn2.data = entry;
-        index = BSTArrayBase_AddUninitialized(&entry->unk10, &allocFn2, entry->unk08, 4);
+        index = BSTArrayBase_AddUninitialized(&entry->count, &allocFn2, entry->capacity, 4);
     }
     if (index != 0xFFFFFFFFu)
         *(unsigned*)(*(char**)entry + 4 * (uint64_t)index) = counterValue;

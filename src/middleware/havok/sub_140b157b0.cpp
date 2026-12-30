@@ -12,7 +12,7 @@ namespace {
 // Struct_140b157b0_pts: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b157b0_pts {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10
+    unsigned char normal[0x8];  // 10  src: GUESS (medium)
 };
 }
 
@@ -20,7 +20,7 @@ namespace {
 // Struct_140b157b0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b157b0_a3 {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float rotation;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b157b0_a3) == 0x14, "Struct_140b157b0_a3 layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_140b157b0_body2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b157b0_body2 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b157b0_body2) == 0x28, "Struct_140b157b0_body2 layout");
 }
@@ -38,10 +38,10 @@ namespace {
 // Struct_140b157b0_body: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b157b0_body {
     unsigned char _pad_0[0xF0];
-    unsigned char unkF0[0x10];          // F0  src: SHAPE (embedded object: address only)
-    unsigned char unk100[0x10];         // 100  src: SHAPE (embedded object: address only)
-    unsigned char unk110[0x10];         // 110  src: SHAPE (embedded object: address only)
-    unsigned char unk120[0x8];          // 120  src: SHAPE (embedded object: address only)
+    unsigned char firstColumn[0x10];          // F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char secondColumn[0x10];         // 100  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char thirdColumn[0x10];         // 110  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char translation[0x8];          // 120  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b157b0_body) == 0x128, "Struct_140b157b0_body layout");
 }
@@ -94,15 +94,15 @@ struct __declspec(align(16)) AllCdPointCollector {
 struct Opaque_140b157b0_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" void sub_140b157b0(hkbProxyModifier* proxy /* src: GUESS (medium) */, Opaque_140b157b0_a2* context /* src: GUESS (medium) */, Struct_140b157b0_a3* quatIn /* src: GUESS (medium) */) {
     Struct_140b157b0_body* body = (Struct_140b157b0_body*)proxy->phantom;
-    float* quat = &quatIn->unk10;
+    float* quat = &quatIn->rotation;
 
     Transform64 prevTransform;
     Transform64 newTransform;
 
-    __m128 c1 = *(__m128*)body->unk100;
-    __m128 c2 = *(__m128*)body->unk110;
-    __m128 c3 = *(__m128*)body->unk120;
-    __m128 c0 = *(__m128*)body->unkF0;
+    __m128 c1 = *(__m128*)body->secondColumn;
+    __m128 c2 = *(__m128*)body->thirdColumn;
+    __m128 c3 = *(__m128*)body->translation;
+    __m128 c0 = *(__m128*)body->firstColumn;
 
     prevTransform.col0 = c0;
     prevTransform.col1 = c1;
@@ -126,7 +126,7 @@ extern "C" void sub_140b157b0(hkbProxyModifier* proxy /* src: GUESS (medium) */,
         Struct_140b157b0_body2* body2 = (Struct_140b157b0_body2*)proxy->phantom;
         void* env = w1->collisionInput;
         char* w2 = hkbContext_getWorld(context);
-        hkpWorld_getClosestPoints(w2, &body2->unk20, env, &collector);
+        hkpWorld_getClosestPoints(w2, &body2->collidable, env, &collector);
 
         int count = collector.size;
         if (count > 0) {
@@ -143,7 +143,7 @@ extern "C" void sub_140b157b0(hkbProxyModifier* proxy /* src: GUESS (medium) */,
                 while (true) {
                     CdPoint* pts = collector.data;
                     __m128* upPtr = hkbContext_getWorldUpWS(context);
-                    __m128 prod = _mm_mul_ps(*upPtr, *(__m128*)&((Struct_140b157b0_pts*)((char*)pts + offset))->unk10[0]);
+                    __m128 prod = _mm_mul_ps(*upPtr, *(__m128*)&((Struct_140b157b0_pts*)((char*)pts + offset))->normal[0]);
                     __m128 y = _mm_shuffle_ps(prod, prod, 0x55);
                     __m128 xy = _mm_add_ss(y, prod);
                     __m128 z = _mm_shuffle_ps(prod, prod, 0xAA);

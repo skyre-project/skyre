@@ -25,7 +25,7 @@ namespace {
 // Struct_1405dcfd0_attachNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405dcfd0_attachNode {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int _refCount;  // 08  src: GUESS (low) (field of NiAVObject)
 };
 static_assert(sizeof(Struct_1405dcfd0_attachNode) == 0xC, "Struct_1405dcfd0_attachNode layout");
 }
@@ -44,9 +44,9 @@ namespace {
 // Struct_1405dcfd0_weapon: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405dcfd0_weapon {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (low) (field of TESObjectWEAP)
     unsigned char _pad_1B[0x182];
-    unsigned char unk19D;  // 19D
+    unsigned char weaponType;  // 19D  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405dcfd0_weapon) == 0x19E, "Struct_1405dcfd0_weapon layout");
 }
@@ -55,7 +55,7 @@ namespace {
 // Struct_1405dcfd0_shader: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405dcfd0_shader {
     unsigned char _pad_0[0x1B3];
-    unsigned char unk1B3;  // 1B3
+    unsigned char flags;  // 1B3  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405dcfd0_shader) == 0x1B4, "Struct_1405dcfd0_shader layout");
 }
@@ -72,11 +72,11 @@ static_assert(sizeof(Struct_1405dcd00_weapon) == 0x1B, "Struct_1405dcd00_weapon 
 namespace {
 // Struct_1405dcfd0_ret: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405dcfd0_ret {
-    char* unk00;  // 00
+    char* weapon;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x110];
-    Struct_1405dcfd0_ret* unk118;  // 118
+    Struct_1405dcfd0_ret* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x4];
-    unsigned short unk124;  // 124
+    unsigned short childCount;  // 124  src: GUESS (medium)
     unsigned char _pad_126[0x2];
 };
 static_assert(sizeof(Struct_1405dcfd0_ret) == 0x128, "Struct_1405dcfd0_ret layout");
@@ -273,16 +273,16 @@ long long WeaponEnchantmentController::SetAttachRoot() {
         ret = (Struct_1405dcfd0_ret*)process->GetCurrentWeapon(flag);
         weaponRef = (InventoryEntryData*)ret;
         if (ret)
-            weapon = (Struct_1405dcfd0_weapon*)ret->unk00;
+            weapon = (Struct_1405dcfd0_weapon*)ret->weapon;
     } else {
         weaponRef = 0;
     }
-    if (weapon && weapon->unk1A == 0x29) {
+    if (weapon && weapon->formType == 0x29) {
         Actor* actor = this->target;  // src: GUESS (medium)
         AIProcess* targetProcess = (AIProcess*)(*(char**)&actor->currentProcess);  // src: GUESS (medium)
         bool isFirstPerson = (((char*)actor) == ((char*)TESObjectREFR_pPlayerRefr)) && !actor->Is3rdPersonVisible();  // src: GUESS (medium)
         *(unsigned char*)&this->firstPerson = isFirstPerson;
-        if (weapon->unk19D == 7 || InventoryEntryData_GetWornExtra((char*)weaponRef, 1)) {
+        if (weapon->weaponType == 7 || InventoryEntryData_GetWornExtra((char*)weaponRef, 1)) {
             Actor* targetPtr = this->target;  // src: GUESS (low)
             long long nodeSrc = ((long long (*)(void*, unsigned int))(*(const Actor_vtbl**)targetPtr)->GetBiped1)(targetPtr, *(unsigned char*)&this->firstPerson);  // src: GUESS (low)
             ret = (Struct_1405dcfd0_ret*)sub_140721460(targetProcess, (long long*)nodeSrc);
@@ -295,19 +295,19 @@ long long WeaponEnchantmentController::SetAttachRoot() {
         if (ret) {
             ret = (Struct_1405dcfd0_ret*)((NiObject*)attachNode)->AsNode();
             if (ret) {
-                if (ret->unk124) {
-                    if ((((Struct_1405dcfd0_shader*)this->shader)->unk1B3 & 1) != 0) {
+                if (ret->childCount) {
+                    if ((((Struct_1405dcfd0_shader*)this->shader)->flags & 1) != 0) {
                         ret = (Struct_1405dcfd0_ret*)BSShaderUtil_FindBloodDecalGeometry((char*)attachNode);
                         if (ret)
                             attachNode = (Struct_1405dcfd0_attachNode*)ret;
                     } else {
-                        ret = ret->unk118;
-                        attachNode = (Struct_1405dcfd0_attachNode*)ret->unk00;
+                        ret = ret->children;
+                        attachNode = (Struct_1405dcfd0_attachNode*)ret->weapon;
                     }
                     NiAVObject* oldAttachRoot = this->attachRoot;  // src: GUESS (medium)
                     if (((char*)oldAttachRoot) != (char*)attachNode) {
                         if (attachNode)
-                            _InterlockedIncrement((volatile long*)&attachNode->unk08);
+                            _InterlockedIncrement((volatile long*)&attachNode->_refCount);
                         *(char**)&this->attachRoot = (char*)attachNode;
                         if (oldAttachRoot) {
                             ret = (Struct_1405dcfd0_ret*)(unsigned int)_InterlockedExchangeAdd((volatile long*)&oldAttachRoot->_refCount, -1);

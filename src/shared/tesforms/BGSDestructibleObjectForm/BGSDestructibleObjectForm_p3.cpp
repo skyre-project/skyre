@@ -320,9 +320,9 @@ namespace {
 struct Struct_1401d56a0_match {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    Struct_1401d56a0_rec* unk10;  // 10
+    Struct_1401d56a0_rec* worldObject;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
-    void* unk20;  // 20
+    void* body;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401d56a0_match) == 0x28, "Struct_1401d56a0_match layout");
 }
@@ -333,7 +333,7 @@ struct Struct_1401d56a0_refr {
     unsigned char _pad_8[0x38];
     void* dataObj;  // 40  src: GUESS (low)
     unsigned char _pad_48[0xAC];
-    unsigned int unkF4;  // F4
+    unsigned int flags;  // F4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401d56a0_refr) == 0xF8, "Struct_1401d56a0_refr layout");
 }
@@ -341,9 +341,9 @@ namespace {
 // Struct_1401d56a0_root: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401d56a0_root {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_1401d56a0_root) == 0x128, "Struct_1401d56a0_root layout");
@@ -888,7 +888,7 @@ unsigned char BGSDestructibleObjectForm::HideSmallDebris(void* refr__p) {
             }
         }
         Struct_1401d56a0_match* match = (Struct_1401d56a0_match*)(found ? dataObj : 0);  // src: GUESS (medium)
-        if (match != 0 && (dataObj = (void**)match->unk20) != 0) {
+        if (match != 0 && (dataObj = (void**)match->body) != 0) {
             found = false;
             for (void** iter = (void**)((fn_t)(*(void***)dataObj)[2])(dataObj); iter != 0; iter = (void**)iter[1]) {
                 if ((char*)iter == bhkRigidBody_ms_RTTI) {
@@ -898,25 +898,25 @@ unsigned char BGSDestructibleObjectForm::HideSmallDebris(void* refr__p) {
             }
             match = (Struct_1401d56a0_match*)(found ? dataObj : 0);
             if (match != 0) {
-                Struct_1401d56a0_rec_2* rec = (Struct_1401d56a0_rec_2*)match->unk10;  // src: GUESS (medium)
+                Struct_1401d56a0_rec_2* rec = (Struct_1401d56a0_rec_2*)match->worldObject;  // src: GUESS (medium)
                 unsigned char typeByte = 0;  // src: GUESS (medium)
                 if (rec != 0 && (char*)rec != (char*)-0x20) typeByte = rec->typeByte;
                 if ((typeByte & 0x7f) == 0x13) {
-                    refr->unkF4 = refr->unkF4 | 1;
+                    refr->flags = refr->flags | 1;
                     return 1;
                 }
             }
         }
     }
     Struct_1401d56a0_root* root = (Struct_1401d56a0_root*)((fn_t)((void**)refr->unk00)[3])(refr);  // src: GUESS (medium)
-    if (root == 0 || root->unk122 == 0) {
+    if (root == 0 || root->childCount == 0) {
         result = 0;
     } else {
-        unsigned long long remaining = root->unk122;  // src: GUESS (medium)
+        unsigned long long remaining = root->childCount;  // src: GUESS (medium)
         u64 offset = 0;  // src: GUESS (medium)
         do {
             // recurse into each child of root's child array
-            unsigned char childHit = BGSDestructibleObjectForm_HideSmallDebris((Struct_1401d56a0_refr*)(*(void***)((char*)root->unk118 + offset)));  // src: GUESS (medium)
+            unsigned char childHit = BGSDestructibleObjectForm_HideSmallDebris((Struct_1401d56a0_refr*)(*(void***)((char*)root->children + offset)));  // src: GUESS (medium)
             offset += 8;
             if (childHit != 0) result = 1;
             remaining--;

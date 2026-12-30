@@ -23,8 +23,8 @@ struct Struct_140250f40_node;
 namespace {
 // Struct_140250f40_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140250f40_node {
-    void* unk00;                        // 00
-    Struct_140250f40_node* unk08;       // 08
+    void* regionData;                        // 00  src: GUESS (medium)
+    Struct_140250f40_node* next;       // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140250f40_node) == 0x10, "Struct_140250f40_node layout");
 }
@@ -85,7 +85,7 @@ char TESRegionDataList::Add(Struct_140250f40* apData /* name src: FO4_PDB */) {
         } else {
             nodePtr = nullptr;
         }
-        *(void**)&nodePtr->unk08 = list->unk08;
+        *(void**)&nodePtr->next = list->unk08;
         list->unk08 = nodePtr;
     }
     list->unk00 = apData;

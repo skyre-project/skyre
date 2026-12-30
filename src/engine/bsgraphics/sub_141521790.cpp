@@ -11,8 +11,8 @@ struct BSUtilityShader;
 namespace {
 // Struct_141521790_lockRecord: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141521790_lockRecord {
-    unsigned int unk00;                 // 00
-    int unk04;                          // 04
+    unsigned int ownerThread;                 // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141521790_lockRecord) == 0x8, "Struct_141521790_lockRecord layout");
 }
@@ -42,13 +42,13 @@ extern "C" DWORD sub_141521790() {
             _mm_lfence();
             status = GetCurrentThreadId();
             // Owner check: release the lock only if this thread holds it.
-            if ((DWORD)lockRecord->unk00 == status) {
-                if (lockRecord->unk04 == 1) {
-                    lockRecord->unk00 = 0;
+            if ((DWORD)lockRecord->ownerThread == status) {
+                if (lockRecord->lockCount == 1) {
+                    lockRecord->ownerThread = 0;
                     _mm_mfence();
-                    return _InterlockedCompareExchange((volatile long*)&lockRecord->unk04, 0, 1);
+                    return _InterlockedCompareExchange((volatile long*)&lockRecord->lockCount, 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)&lockRecord->unk04);
+                    _InterlockedDecrement((volatile long*)&lockRecord->lockCount);
                 }
             }
         }

@@ -13,7 +13,7 @@ namespace {
 // Struct_140d90240_unk118: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d90240_unk118 {
     unsigned char _pad_0[0x180];
-    void* unk180;  // 180
+    void* editorKit;  // 180  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d90240_unk118) == 0x188, "Struct_140d90240_unk118 layout");
 }
@@ -86,7 +86,7 @@ extern "C" void sub_140d90240(GFxEditTextCharacter* self /* src: GUESS (high) */
 
     uint64_t curPos = (uint64_t)textObj->String_StartIndex;  // src: GUESS (medium)
     if (curPos != GFxTextEditorKit_GetCursorPos((char*)state2->unk180)) {
-        char* newPos = (char*)GFxTextEditorKit_GetCursorPos((char*)((Struct_140d90240_unk118*)self->unk118)->unk180);  // src: GUESS (medium)
+        char* newPos = (char*)GFxTextEditorKit_GetCursorPos((char*)((Struct_140d90240_unk118*)self->unk118)->editorKit);  // src: GUESS (medium)
         sub_140e538a0((char*)textObj, newPos);
     }
 
@@ -99,7 +99,7 @@ extern "C" void sub_140d90240(GFxEditTextCharacter* self /* src: GUESS (high) */
         uint64_t idx = 0;  // src: GUESS (medium)
         do {
             int64_t glyph = srcText[idx];  // src: GUESS (medium)
-            if (!hasFont || !((Struct_140d90240_unk118*)self->unk118)->unk180 ||
+            if (!hasFont || !((Struct_140d90240_unk118*)self->unk118)->editorKit ||
                 (sub_140d94d30(self) && !GFxEditTextCharacter_IsSelectable(self))) {
                 goto insert_char;
             }
@@ -125,7 +125,7 @@ extern "C" void sub_140d90240(GFxEditTextCharacter* self /* src: GUESS (high) */
                 if (r2->index >= 0 && (uint64_t)r2->index < r2->container->unk08) {
                 insert_char:
                     ++inserted;
-                    GFxTextEditorKit_OnChar(((Struct_140d90240_unk118*)self->unk118)->unk180, glyph);
+                    GFxTextEditorKit_OnChar(((Struct_140d90240_unk118*)self->unk118)->editorKit, glyph);
                 }
             }
             idx = ++i;

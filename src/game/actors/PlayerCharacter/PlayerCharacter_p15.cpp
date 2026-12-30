@@ -205,9 +205,9 @@ static_assert(sizeof(Struct_140757ef0_unk00) == 0x380, "Struct_140757ef0_unk00 l
 namespace {
 // Struct_140757ef0_outVec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140757ef0_outVec {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float x;                        // 00  src: GUESS (medium)
+    float y;                        // 04  src: GUESS (medium)
+    float z;                        // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140757ef0_outVec) == 0x10, "Struct_140757ef0_outVec layout");
@@ -217,7 +217,7 @@ namespace {
 struct Struct_140757ef0_self {
     Struct_140757ef0_unk00* unk00;  // 00
     unsigned char _pad_8[0xF0];
-    void* unkF8;  // F8
+    void* currentProcess;  // F8  src: GUESS (low) (field of PlayerCharacter)
 };
 static_assert(sizeof(Struct_140757ef0_self) == 0x100, "Struct_140757ef0_self layout");
 }
@@ -235,7 +235,7 @@ namespace {
 // Struct_14075cf20_material: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14075cf20_material {
     unsigned char _pad_0[0xA0];
-    void* unkA0;  // A0
+    void* tintTexture;  // A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14075cf20_material) == 0xA8, "Struct_14075cf20_material layout");
 }
@@ -243,9 +243,9 @@ namespace {
 // Struct_14075cf20_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14075cf20_self {
     unsigned char _pad_0[0x40];
-    long long unk40;  // 40
+    long long baseNpc;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0xAD8];
-    unsigned char unkB20[0x8];  // B20  src: SHAPE (embedded object: address only)
+    unsigned char tintMasks[0x8];  // B20  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of PlayerCharacter)
 };
 static_assert(sizeof(Struct_14075cf20_self) == 0xB28, "Struct_14075cf20_self layout");
 }
@@ -255,9 +255,9 @@ namespace {
 // Struct_14075cf20_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14075cf20_entry {
     unsigned char _pad_0[0x6C];
-    int unk6C;  // 6C
+    int type;  // 6C  src: GUESS (medium)
     unsigned char _pad_70[0xA8];
-    unsigned char unk118[0x8];  // 118  src: SHAPE (embedded object: address only)
+    unsigned char nodeName[0x8];  // 118  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14075cf20_entry) == 0x120, "Struct_14075cf20_entry layout");
 }
@@ -336,7 +336,7 @@ namespace {
 // Struct_140778930_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140778930_self {
     unsigned char _pad_0[0x6F0];
-    void* unk6F0;  // 6F0
+    void* ironsightsDOFInstance;  // 6F0  src: GUESS (low) (field of PlayerCharacter)
 };
 static_assert(sizeof(Struct_140778930_self) == 0x6F8, "Struct_140778930_self layout");
 }
@@ -552,7 +552,7 @@ char PlayerCharacter::ComputeProjectedDirection(void* outVec__p, TESObjectREFR* 
     scaleVec[1] = g_HighProcessData_ctor_float;
     scaleVec[2] = g_HighProcessData_ctor_float_2;
 
-    float* srcVec = (float*)sub_1407023c0((AIProcess*)self->unkF8);  // src: GUESS (low)
+    float* srcVec = (float*)sub_1407023c0((AIProcess*)self->currentProcess);  // src: GUESS (low)
     dir[0] = srcVec[0];
     dir[1] = srcVec[1];
     dir[2] = srcVec[2];
@@ -592,9 +592,9 @@ char PlayerCharacter::ComputeProjectedDirection(void* outVec__p, TESObjectREFR* 
         bounds.a[1] = _mm_loadu_ps(&collidable->local.rotate.entry[1][1]);
         NiMatrix3_TransformVertices(&bounds, scaleVec, 1, dir, outVec);
     } else {
-        outVec->unk08 = dir[2];
-        outVec->unk00 = dir[0];
-        outVec->unk04 = dir[1];
+        outVec->z = dir[2];
+        outVec->x = dir[0];
+        outVec->y = dir[1];
     }
     return 1;
 }
@@ -624,13 +624,13 @@ void PlayerCharacter::ResetSkeletonShaderState() {
     scrap.data = 0;
     scrap.c = 0;
     BSTArrayBase_ctor(sizeArr);
-    TESNPC_GenerateFlattenedHeadPartArray((TESNPC*)self->unk40, &scrap);
+    TESNPC_GenerateFlattenedHeadPartArray((TESNPC*)self->baseNpc, &scrap);
     idx = 0;
     if (sizeArr[0]) {
         dataBase = (Opaque_14075cf20_dataBase*)scrap.data;
         for (;;) {
             entry = (Struct_14075cf20_entry*)((void**)scrap.data)[idx];
-            if (entry->unk6C == 1)
+            if (entry->type == 1)
                 break;
             idx = idx + 1;
             if (idx >= (unsigned int)sizeArr[0])
@@ -638,17 +638,17 @@ void PlayerCharacter::ResetSkeletonShaderState() {
         }
         {
             NiAVObject* target = (NiAVObject*)((*(void* (**)(void*, void*))(*(char**)self + 0x380))(self, scrap.data));  // src: GUESS (low)
-            NiNode* node = ((NiNode * (*)(void* owner /* src: GUESS (low) */, void* key /* src: GUESS (low) */, bool fallback /* src: GUESS (low) */)) BSUtilities_GetObjectByName)(target, &entry->unk118, true);  // src: GUESS (medium)
+            NiNode* node = ((NiNode * (*)(void* owner /* src: GUESS (low) */, void* key /* src: GUESS (low) */, bool fallback /* src: GUESS (low) */)) BSUtilities_GetObjectByName)(target, &entry->nodeName, true);  // src: GUESS (medium)
             if (node) {
                 BSTriShape* shape = node->AsTriShape();  // src: GUESS (low)
                 if (shape) {
                     BSShaderProperty* prop = shape->shaderProperty;  // src: GUESS (low)
                     if (prop) {
                         if (prop->GetRTTI() == (void*)BSLightingShaderProperty_ms_RTTI) {
-                            NiRefObject* lockCounter = (NiRefObject*)*(volatile long**)&((Struct_14075cf20_material*)prop->material)->unkA0;  // src: GUESS (low)
+                            NiRefObject* lockCounter = (NiRefObject*)*(volatile long**)&((Struct_14075cf20_material*)prop->material)->tintTexture;  // src: GUESS (low)
                             if (lockCounter)
                                 _InterlockedIncrement((volatile long*)&lockCounter->_refCount);
-                            BSFaceGenUtils_GenerateFaceTintTexture(&self->unkB20, 0);
+                            BSFaceGenUtils_GenerateFaceTintTexture(&self->tintMasks, 0);
                             if (lockCounter && _InterlockedExchangeAdd((volatile long*)&lockCounter->_refCount, -1) == 1)
                                 lockCounter->DeleteThis();
                         }
@@ -820,18 +820,18 @@ void* PlayerCharacter::UpdateDOFModifier(int arg2 /* src: GUESS (low) */, __int6
     SKD_FN(140778930);
     Struct_140778930_self* owner /* src: GUESS (medium) */ = (Struct_140778930_self*)this;
     Struct_140778930_self* self = owner;  // src: GUESS (medium)
-    if (self->unk6F0 == nullptr) {
+    if (self->ironsightsDOFInstance == nullptr) {
         ImageSpaceModifierInstanceDOF* record = BSTempEffectManager_CreateTempEffect(fIronSightsDOFDistance, fIronSightsDOFRange, 1, 0.0f, 0.0f);  // src: GUESS (medium)
-        self->unk6F0 = record;
+        self->ironsightsDOFInstance = record;
         if (record)
             record->flags |= 1u;
     }
     // strength (+0x14) of the DOF record
-    float decay = ((ImageSpaceModifierInstanceDOF*)self->unk6F0)->strength;  // src: GUESS (medium)
+    float decay = ((ImageSpaceModifierInstanceDOF*)self->ironsightsDOFInstance)->strength;  // src: GUESS (medium)
     g_PlayerCharacter_flag_9 = 0;
     if (decay == 0.0f) {
-        ((ImageSpaceModifierInstanceDOF*)self->unk6F0)->strength = 0.0f;
-        return self->unk6F0;
+        ((ImageSpaceModifierInstanceDOF*)self->ironsightsDOFInstance)->strength = 0.0f;
+        return self->ironsightsDOFInstance;
     }
     float step = appTimer_2 / fIronSightsDOFSwitchSeconds;  // src: GUESS (low)
     float next;  // src: GUESS (medium)
@@ -840,12 +840,12 @@ void* PlayerCharacter::UpdateDOFModifier(int arg2 /* src: GUESS (low) */, __int6
         next = decay - step;
     else
         next = decay + step;
-    Opaque_140778930_rec* rec = (Opaque_140778930_rec*)self->unk6F0;  // src: GUESS (medium)
+    Opaque_140778930_rec* rec = (Opaque_140778930_rec*)self->ironsightsDOFInstance;  // src: GUESS (medium)
     // clamp to the max value and floor at zero
     if (next <= fIronSightsDOFStrengthCap)
-        ((ImageSpaceModifierInstanceDOF*)self->unk6F0)->strength = (next > 0.0f ? next : 0.0f);
+        ((ImageSpaceModifierInstanceDOF*)self->ironsightsDOFInstance)->strength = (next > 0.0f ? next : 0.0f);
     else
-        ((ImageSpaceModifierInstanceDOF*)self->unk6F0)->strength = fIronSightsDOFStrengthCap;
+        ((ImageSpaceModifierInstanceDOF*)self->ironsightsDOFInstance)->strength = fIronSightsDOFStrengthCap;
     return rec;  // src: GUESS (low)
 }
 

@@ -10,7 +10,7 @@ namespace {
 // Struct_141143cd0_n_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141143cd0_n_2 {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+    unsigned char normal[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141143cd0_n_2) == 0x48, "Struct_141143cd0_n_2 layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_141143cd0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141143cd0_a1 {
     unsigned char _pad_0[0x50];
-    unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
+    unsigned char tree[0x8];  // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141143cd0_a1) == 0x58, "Struct_141143cd0_a1 layout");
 }
@@ -37,9 +37,9 @@ namespace {
 // Struct_141143cd0_n: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141143cd0_n {
     unsigned char _pad_0[0x10];
-    char* unk10;                        // 10
-    char* unk18;                        // 18
-    char* unk20;                        // 20
+    char* vertexA;                        // 10  src: GUESS (medium)
+    char* vertexB;                        // 18  src: GUESS (medium)
+    char* vertexC;                        // 20  src: GUESS (medium)
     unsigned char _pad_28[0x40];
     int index;  // 68  src: GUESS (low)
     unsigned char _pad_6C[0x4];
@@ -68,7 +68,7 @@ __forceinline void Free(void* p, unsigned bytes) {
 }
 
 extern "C" void sub_141143cd0(Struct_141140bb0* mesh /* src: GUESS (medium) */, float padScale /* src: GUESS (medium) */) {
-    hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_u32_clear(((Struct_141143cd0_a1*)mesh)->unk50);
+    hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_u32_clear(((Struct_141143cd0_a1*)mesh)->tree);
     int count = mesh->unk38;
     Arr boxes = {0, 0, 0x80000000u};
     Arr nodes = {0, 0, 0x80000000u};
@@ -85,11 +85,11 @@ extern "C" void sub_141143cd0(Struct_141140bb0* mesh /* src: GUESS (medium) */, 
     int idx = 0;
     for (Struct_141143cd0_n* n = (Struct_141143cd0_n*)mesh->unk30; n; n = (Struct_141143cd0_n*)*(char**)n) {
         void* pts[3];
-        pts[0] = n->unk10 + 0x20;
-        pts[1] = n->unk18 + 0x20;
-        pts[2] = n->unk20 + 0x20;
+        pts[0] = n->vertexA + 0x20;
+        pts[1] = n->vertexB + 0x20;
+        pts[2] = n->vertexC + 0x20;
         bool tmp;
-        if (*hkVector4_isNormalized3(((Struct_141143cd0_n_2*)n)->unk40, &tmp, 0.0001f)) {
+        if (*hkVector4_isNormalized3(((Struct_141143cd0_n_2*)n)->normal, &tmp, 0.0001f)) {
             __m128 box[2];
             ComputeAABBMinMaxFromPoints(pts, 3, box);
             __m128 lo = box[0];
@@ -129,7 +129,7 @@ extern "C" void sub_141143cd0(Struct_141140bb0* mesh /* src: GUESS (medium) */, 
         }
     }
     Arr remap = {0, 0, 0x80000000u};
-    hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_u32_build(((Struct_141143cd0_a1*)mesh)->unk50, boxes.data, nodes.data, boxes.size, &remap);
+    hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_u32_build(((Struct_141143cd0_a1*)mesh)->tree, boxes.data, nodes.data, boxes.size, &remap);
     for (Struct_141143cd0_n* n = (Struct_141143cd0_n*)mesh->unk30; n; n = (Struct_141143cd0_n*)*(char**)n) {
         int v = n->index;
         if (v != 0x7FFFFFFF)

@@ -8,9 +8,9 @@ namespace {
 // Struct_14066d870_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14066d870_entry {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int formID;  // 14  src: GUESS (medium)
     unsigned char _pad_18[0x40];
-    unsigned int unk58;  // 58
+    unsigned int factionFlags;  // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14066d870_entry) == 0x5C, "Struct_14066d870_entry layout");
 }
@@ -20,9 +20,9 @@ struct Struct_14066d870_bucket;
 namespace {
 // Struct_14066d870_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14066d870_bucket {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char statName[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     Struct_14066d870_bucket* next;     // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14066d870_bucket) == 0x18, "Struct_14066d870_bucket layout");
@@ -30,9 +30,9 @@ static_assert(sizeof(Struct_14066d870_bucket) == 0x18, "Struct_14066d870_bucket 
 namespace {
 // Struct_14066d870_counters: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14066d870_counters {
-    void* unk00;                        // 00
+    void* faction;                        // 00  src: GUESS (medium)
     int limit;                          // 08  src: GUESS (low)
-    int unk0C;                          // 0C
+    int previousBounty;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14066d870_counters) == 0x10, "Struct_14066d870_counters layout");
 }
@@ -55,19 +55,19 @@ BSEventNotifyControl BountyToMiscStatHandler::ProcessEvent(void* counters__p) {
     int foundCount;  // src: GUESS (low)
     unsigned keyHash;  // src: GUESS (medium)
     lock[1] = 0xFFFFFFFFFFFFFFFEull;
-    Struct_14066d870_entry* entry = (Struct_14066d870_entry*)counters->unk00;  // src: GUESS (low)
-    if (entry && !(((char*)entry)[0x58] & 1) && (entry->unk58 & 0x40)) {
+    Struct_14066d870_entry* entry = (Struct_14066d870_entry*)counters->faction;  // src: GUESS (low)
+    if (entry && !(((char*)entry)[0x58] & 1) && (entry->factionFlags & 0x40)) {
         lock[0] = 0;
         foundCount = 0;
-        unsigned key = entry->unk14;  // src: GUESS (medium)
+        unsigned key = entry->formID;  // src: GUESS (medium)
         BSCRC32_CRC_4Bytes(&keyHash, key);
         char* bucketTable = (char*)self->statNameMapEntries;  // src: GUESS (low)
         if (bucketTable) {
             Struct_14066d870_bucket* bucket = (Struct_14066d870_bucket*)(bucketTable + 0x18ull * (keyHash & (unsigned)(self->statNameMapCapacity - 1)));  // src: GUESS (low)
             for (bool atEnd = bucket->next == nullptr; !atEnd;
                  atEnd = ((char*)bucket == (char*)self->statNameMapSentinel)) {
-                if (bucket->unk00 == key) {
-                    BSFixedString_assign_b11e0(lock, &bucket->unk08);
+                if (bucket->key == key) {
+                    BSFixedString_assign_b11e0(lock, &bucket->statName);
                     break;
                 }
                 bucket = bucket->next;
@@ -80,7 +80,7 @@ BSEventNotifyControl BountyToMiscStatHandler::ProcessEvent(void* counters__p) {
             ScriptEventSourceHolder_DispatchNamedEvent(lock);
             limit = counters->limit;
         }
-        if (limit > counters->unk0C) {
+        if (limit > counters->previousBounty) {
             keyHash = 0;
             MiscStatManager_QueryStat(TESTrackedEvents_strLargestBounty, &keyHash);
             int limit2 = counters->limit;  // src: GUESS (low)
@@ -88,7 +88,7 @@ BSEventNotifyControl BountyToMiscStatHandler::ProcessEvent(void* counters__p) {
                 MiscStatManager_ModVal(TESTrackedEvents_strLargestBounty, limit2 - (int)keyHash);
                 limit2 = counters->limit;
             }
-            MiscStatManager_ModVal(TESTrackedEvents_strTotalBounty, limit2 - counters->unk0C);
+            MiscStatManager_ModVal(TESTrackedEvents_strTotalBounty, limit2 - counters->previousBounty);
         }
         BSFixedString_Release(lock);
     }

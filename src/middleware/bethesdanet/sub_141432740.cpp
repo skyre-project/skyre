@@ -11,8 +11,8 @@ struct Struct_141432740_self {
     unsigned char _pad_20[0x100];
     void* unk120;  // 120
     unsigned char _pad_128[0x70];
-    void* unk198;                       // 198
-    unsigned char unk1A0[0x8];          // 1A0  src: SHAPE (embedded object: address only)
+    void* userData;                       // 198  src: GUESS (low)
+    unsigned char deleter[0x8];          // 1A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141432740_self) == 0x1A8, "Struct_141432740_self layout");
 }
@@ -28,10 +28,10 @@ extern "C" char* sub_141432740(Struct_141432740_self* self, char flag) {
     self->unk18 = bnet_SessionSteps_vftable_for_IJobCollection;
     self->unk120 = bnet_SessionSteps_vftable_for_Observable;
     bnet_Subscription_Detach((char*)&self->unk120);
-    void (*fn)(void*) = *(void (**)(void*))(&self->unk1A0);
+    void (*fn)(void*) = *(void (**)(void*))(&self->deleter);
     if (fn)
-        fn(self->unk198);
-    self->unk198 = nullptr;
+        fn(self->userData);
+    self->userData = nullptr;
     bnet_SessionStepsBase_dtor((char*)self);
     if ((flag & 1) != 0)
         ((void (*)(char*, unsigned))operator_delete_sized)((char*)self, 0x1b8);

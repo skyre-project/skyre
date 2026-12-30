@@ -8,7 +8,7 @@ namespace {
 // Struct_140eb99d0_blockCache: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140eb99d0_blockCache {
     unsigned char _pad_0[0x1E0];
-    unsigned char unk1E0[0x8];  // 1E0  src: SHAPE (embedded object: address only)
+    unsigned char criticalSection[0x8];  // 1E0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140eb99d0_blockCache) == 0x1E8, "Struct_140eb99d0_blockCache layout");
 }
@@ -17,10 +17,10 @@ namespace {
 // Struct_140eb99d0_archive: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140eb99d0_archive {
     unsigned char _pad_0[0x24];
-    int unk24;                          // 24
-    int unk28;                          // 28
+    int bufferReadSize;                          // 24  src: GUESS (medium)
+    int bufferPosition;                          // 28  src: GUESS (low)
     unsigned char _pad_2C[0x144];
-    int unk170;  // 170
+    int currentFilePos;  // 170  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140eb99d0_archive) == 0x174, "Struct_140eb99d0_archive layout");
 }
@@ -51,7 +51,7 @@ unsigned ArchiveFile::ReadFromArchive(char* dst /* src: GUESS (medium) */, unsig
     char* outPtr = dst;  // src: GUESS (medium)
     if (blockCache) {
         // the block cache's own critical section guards all cache state
-        EnterCriticalSection(((Struct_140eb99d0_blockCache*)blockCache)->unk1E0);
+        EnterCriticalSection(((Struct_140eb99d0_blockCache*)blockCache)->criticalSection);
         blockCache = (ArchiveFile*)this->archive;
         outPtr = dst;
     }
@@ -69,19 +69,19 @@ unsigned ArchiveFile::ReadFromArchive(char* dst /* src: GUESS (medium) */, unsig
         outPtr = outPtr + (long long)(int)copiedFromCache;
         if (n == copiedFromCache) {
             if (blockCache)
-                LeaveCriticalSection(((Struct_140eb99d0_blockCache*)blockCache)->unk1E0);
+                LeaveCriticalSection(((Struct_140eb99d0_blockCache*)blockCache)->criticalSection);
             return n;
         }
         n -= copiedFromCache;
         readPos += copiedFromCache;
     }
     blockCache->pos = 0;
-    ((Struct_140eb99d0_archive*)this->archive)->unk24 = 0;
+    ((Struct_140eb99d0_archive*)this->archive)->bufferReadSize = 0;
     if (readPos != cacheEnd) {
         // seek the backing stream to the requested position
         NiFile_seek_adc50(this->archive, readPos - cacheEnd, kInt32_1);
         outPtr = outPtr;
-        ((Struct_140eb99d0_archive*)this->archive)->unk170 = readPos;
+        ((Struct_140eb99d0_archive*)this->archive)->currentFilePos = readPos;
     }
     unsigned currentPos = this->trueFilePos;  // src: GUESS (medium)
     unsigned fileLimit = this->fileSize;  // src: GUESS (medium)
@@ -101,11 +101,11 @@ unsigned ArchiveFile::ReadFromArchive(char* dst /* src: GUESS (medium) */, unsig
         } else {
             // small request: refill the cache block, then copy out of it
             readCount = activeCache->NiFile::DiskRead(NiFile_GetBuffer(activeCache), blockSize);
-            ((Struct_140eb99d0_archive*)this->archive)->unk28 = 0;
+            ((Struct_140eb99d0_archive*)this->archive)->bufferPosition = 0;
             delivered = n;
             if (readCount < n)
                 delivered = readCount;
-            ((Struct_140eb99d0_archive*)this->archive)->unk24 = readCount;
+            ((Struct_140eb99d0_archive*)this->archive)->bufferReadSize = readCount;
             char* refillSrc = NiFile_GetBuffer(this->archive);  // src: GUESS (medium)
             crt_memcpy(outPtr, refillSrc, delivered);
             activeCache = (ArchiveFile*)this->archive;

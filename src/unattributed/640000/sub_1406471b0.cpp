@@ -11,7 +11,7 @@ namespace {
 // Struct_1406471b0_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406471b0_self_2 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char pendingRegisters[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406471b0_self_2) == 0x20, "Struct_1406471b0_self_2 layout");
 }
@@ -74,7 +74,7 @@ extern "C" void sub_1406471b0(Struct_140645c20* self /* src: GUESS (high) */, u6
     if (!item)
         return;
     LockGuard g((volatile unsigned long*)&self->unk48);  // src: GUESS (medium)
-    char* arr = (self->unk50) ? (char*)&(*(unsigned char(*)[24])((Struct_1406471b0_self_2*)self)->unk18) : (char*)self;  // src: GUESS (medium) selected pointer array
+    char* arr = (self->unk50) ? (char*)&(*(unsigned char(*)[24])((Struct_1406471b0_self_2*)self)->pendingRegisters) : (char*)self;  // src: GUESS (medium) selected pointer array
     if (findPtr(arr, item) == 0xFFFFFFFFu)
         BSTArray_PushBack_46dd0(arr, &item);
 

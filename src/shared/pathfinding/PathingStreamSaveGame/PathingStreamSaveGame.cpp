@@ -26,8 +26,8 @@ namespace {
 // Struct_1407ac750_threadCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407ac750_threadCtx {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    Struct_1407ac750_unk28_el* unk28;   // 28
+    unsigned char solutionMap[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    Struct_1407ac750_unk28_el* entries;   // 28  src: GUESS (medium)
     unsigned char _pad_30[0x8];
     unsigned int count;  // 38  src: GUESS (low)
     unsigned char _pad_3C[0x4];
@@ -350,7 +350,7 @@ char PathingStreamSaveGame::DoWritePathingSolution(void** key /* src: GUESS (med
         bool miss = true;  // src: GUESS (medium)
         if (count) {
             while (foundIdx == 0xFFFFFFFFu) {
-                if (keyValue == threadCtx->unk28[(unsigned long long)scan].unk00)
+                if (keyValue == threadCtx->entries[(unsigned long long)scan].unk00)
                     foundIdx = scan;
                 scan = scan + 1;
                 if (scan >= count)
@@ -359,7 +359,7 @@ char PathingStreamSaveGame::DoWritePathingSolution(void** key /* src: GUESS (med
             if (foundIdx != 0xFFFFFFFFu) {
                 miss = false;
                 // take a reference on the found entry; released by HeldRef on exit
-                char* entry = threadCtx->unk28[(unsigned long long)foundIdx].unk08;  // src: GUESS (medium)
+                char* entry = threadCtx->entries[(unsigned long long)foundIdx].unk08;  // src: GUESS (medium)
                 if (entry) {
                     heldRef.obj = entry;
                     _InterlockedIncrement((volatile long*)entry);
@@ -375,7 +375,7 @@ char PathingStreamSaveGame::DoWritePathingSolution(void** key /* src: GUESS (med
             } else {
                 ((void (*)(char*, void*))(*(const PathingStreamSaveGame_vtbl**)this)->DoWrite_4)((char*)this, nullptr);
             }
-            sub_1407ad0c0((char*)&threadCtx->unk20, &keyCopy, key);
+            sub_1407ad0c0((char*)&threadCtx->solutionMap, &keyCopy, key);
         }
     }
     return 1;

@@ -7,7 +7,7 @@ namespace {
 // Struct_1411900a0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411900a0_self {
     unsigned char _pad_0[0x6A0];
-    void* unk6A0;  // 6A0
+    void* sourceBuffer;  // 6A0  src: GUESS (low)
     unsigned char _pad_6A8[0x8];
     int fmt;                         // 6B0  src: GUESS (low)
     int unk6B4;                         // 6B4
@@ -20,7 +20,7 @@ struct Struct_1411900a0_self {
 static_assert(sizeof(Struct_1411900a0_self) == 0x6F0, "Struct_1411900a0_self layout");
 }
 extern "C" void sub_1411900a0(Struct_1411900a0_self* self, void* data, int rowStride /* src: GUESS (low) */, int fmt) {
-    self->unk6A0 = data;
+    self->sourceBuffer = data;
     self->fmt = fmt;
     self->rowStride = rowStride;
     self->unk6E8 = 0;

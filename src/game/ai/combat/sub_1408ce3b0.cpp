@@ -9,7 +9,7 @@ namespace {
 // Struct_1408ce3b0_manager: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408ce3b0_manager {
     unsigned char _pad_0[0x128];
-    unsigned char unk128[0x8];  // 128  src: SHAPE (embedded object: address only)
+    unsigned char contextStack[0x8];  // 128  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408ce3b0_manager) == 0x130, "Struct_1408ce3b0_manager layout");
 }
@@ -38,12 +38,12 @@ namespace {
 struct Struct_1408ce3b0_outStruct {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
+    float positionX;                        // 10  src: GUESS (low)
+    float positionY;                        // 14  src: GUESS (low)
+    float positionZ;                        // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
     unsigned long long unk20;           // 20
-    unsigned char unk28[0x1];           // 28 only its address is used: extent unknown
+    unsigned char pathingLocation[0x1];           // 28 only its address is used: extent unknown  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408ce3b0_outStruct) == 0x30, "Struct_1408ce3b0_outStruct layout");
 }
@@ -60,7 +60,7 @@ extern "C" void* sub_1408ce3b0(Struct_1408ce3b0_outStruct* outStruct /* src: GUE
         char* tlsArray = (char*)__readgsqword(0x58);  // src: GUESS (medium)  // TEB ThreadLocalStoragePointer
         Struct_1408ce3b0_tlsBlock* tlsBlock = (Struct_1408ce3b0_tlsBlock*)((char**)tlsArray)[(unsigned long long)g_tls_index];  // src: GUESS (medium)
         Struct_1408ce3b0_manager* manager = (Struct_1408ce3b0_manager*)tlsBlock->manager;  // src: GUESS (low)
-        __m128i slotPair = *(__m128i*)manager->unk128;  // src: GUESS (low)
+        __m128i slotPair = *(__m128i*)manager->contextStack;  // src: GUESS (low)
         u64* heapBase = (u64*)_mm_cvtsi128_si64(slotPair);  // src: GUESS (low)
         unsigned offset = _mm_extract_epi32(slotPair, 2);  // src: GUESS (low)
         Struct_1408ce3b0_slot* slot = 0;  // src: GUESS (low)
@@ -69,11 +69,11 @@ extern "C" void* sub_1408ce3b0(Struct_1408ce3b0_outStruct* outStruct /* src: GUE
         slot->unk08 = value;
         outStruct->unk00 = 0;
         outStruct->unk08 = 0;
-        outStruct->unk10 = NiPoint3_ZERO;
-        outStruct->unk14 = g_HighProcessData_ctor_float;
-        outStruct->unk18 = g_HighProcessData_ctor_float_2;
+        outStruct->positionX = NiPoint3_ZERO;
+        outStruct->positionY = g_HighProcessData_ctor_float;
+        outStruct->positionZ = g_HighProcessData_ctor_float_2;
         outStruct->unk20 = 0;
-        BSPathingLocation_ctor_b65c0(&outStruct->unk28);  // src: GUESS (low)
+        BSPathingLocation_ctor_b65c0(&outStruct->pathingLocation);  // src: GUESS (low)
     } catch (...) {
         throw;
     }

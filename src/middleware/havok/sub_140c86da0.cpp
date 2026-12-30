@@ -29,7 +29,7 @@ namespace {
 // Struct_140c86da0_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c86da0_v11 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char translation[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c86da0_v11) == 0x38, "Struct_140c86da0_v11 layout");
 }
@@ -38,7 +38,7 @@ namespace {
 // Struct_140c86da0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c86da0_a3 {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float tolerance;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c86da0_a3) == 0x14, "Struct_140c86da0_a3 layout");
 }
@@ -47,9 +47,9 @@ namespace {
 // Struct_140c86da0_boxData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c86da0_boxData {
     unsigned char _pad_0[0x20];
-    float unk20;  // 20
+    float radius;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0xC];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char halfExtents[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c86da0_boxData) == 0x38, "Struct_140c86da0_boxData layout");
 }
@@ -123,11 +123,11 @@ extern "C" void sub_140c86da0(Struct_140c86da0_a1* sphereBody /* src: GUESS (low
     Struct_140c86da0_sphData* sphData = (Struct_140c86da0_sphData*)sphereBody->sphData;
     char* mat = (char*)boxBody->mat;
     __m128 localPos;
-    hkVector4_setTransformedInversePos(&localPos, (const __m128*)mat, (const __m128*)&sphereMotion->unk30);
+    hkVector4_setTransformedInversePos(&localPos, (const __m128*)mat, (const __m128*)&sphereMotion->translation);
 
     const __m128 absMask = *(const __m128*)kMask_AllA_copy2;
     __m128 localCenter = _mm_and_ps(localPos, absMask);
-    __m128 ext = *(const __m128*)&boxData->unk30;
+    __m128 ext = *(const __m128*)&boxData->halfExtents;
     __m128 clampDelta = _mm_sub_ps(_mm_min_ps(localCenter, ext), localCenter);
     __m128 zeroVec = _mm_undefined_ps();
     __m128 contactN;
@@ -164,7 +164,7 @@ extern "C" void sub_140c86da0(Struct_140c86da0_a1* sphereBody /* src: GUESS (low
         if (localPos.m128_f32[idx] < 0.0f) contactDir = _mm_xor_ps(contactDir, *(const __m128*)kMask_AllS);
         contactN = contactDir;
         sphRadius = sphData->sphRadius;
-        depth = (depth - boxData->unk20) - sphRadius;
+        depth = (depth - boxData->radius) - sphRadius;
     } else {
         __m128 sq = _mm_mul_ps(clampDelta, clampDelta);
         float sum = sq.m128_f32[2] + (sq.m128_f32[1] + sq.m128_f32[0]);
@@ -180,10 +180,10 @@ extern "C" void sub_140c86da0(Struct_140c86da0_a1* sphereBody /* src: GUESS (low
         __m128 inv = _mm_andnot_ps(m8, t1);
         sphRadius = sphData->sphRadius;
         inv = _mm_shuffle_ps(inv, inv, 0);
-        float rsum = sphRadius + boxData->unk20;
+        float rsum = sphRadius + boxData->radius;
         float len = sum * inv.m128_f32[0];
         depth = len - rsum;
-        if (depth > input->unk10) goto done;
+        if (depth > input->tolerance) goto done;
         __m128 localNormal = _mm_xor_ps(_mm_xor_ps(_mm_and_ps(localPos, *(const __m128*)kMask_AllS_copy4), _mm_mul_ps(inv, clampDelta)),
                                 *(const __m128*)kMask_AllS);
         __m128* m = (__m128*)mat;
@@ -196,7 +196,7 @@ extern "C" void sub_140c86da0(Struct_140c86da0_a1* sphereBody /* src: GUESS (low
         contactN.m128_f32[3] = depth;
         __m128 contactOff = _mm_xor_ps(_mm_set_ss(depth), *(const __m128*)kMask_AllS_copy3);
         contactOff = _mm_sub_ss(contactOff, _mm_set_ss(sphRadius));
-        __m128 pos = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(contactOff, contactOff, 0), contactDir), *(__m128*)&sphereMotion->unk30);
+        __m128 pos = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(contactOff, contactOff, 0), contactDir), *(__m128*)&sphereMotion->translation);
         pos.m128_f32[3] = *(float*)kFloat_1_copy10;
         Contact c;
         c.pos = pos;

@@ -19,9 +19,9 @@ namespace {
 // Struct_140b87470_t: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b87470_t {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* writeCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* bufferEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b87470_t) == 0x20, "Struct_140b87470_t layout");
 }
@@ -37,12 +37,12 @@ extern "C" void hkpWorldConstraintUtil_addModifier(void*, void*, void*);  // 140
 extern "C" void sub_140b87470(hkpConstraintInstance* ctx, void** obj) {
     ((void (*)(void*))(*(void***)obj)[0x30 / 8])(obj);
     Struct_140b87470_t* t = (Struct_140b87470_t*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b87470_p* p = (Struct_140b87470_p*)t->unk08;
-    if ((unsigned long long*)p < (unsigned long long*)t->unk18) {
+    Struct_140b87470_p* p = (Struct_140b87470_p*)t->writeCursor;
+    if ((unsigned long long*)p < (unsigned long long*)t->bufferEnd) {
         ((unsigned long long*)p)[0] = (unsigned long long)str_TtDsblConstr;
         unsigned long long tsc = __rdtsc();
         p->tsc = tsc;
-        t->unk08 = (unsigned long long*)p + 2;
+        t->writeCursor = (unsigned long long*)p + 2;
     }
     void* lv = hkpConstraintInstance_FindModifierAtom(ctx, 0x1e);
     if (lv == 0) {
@@ -56,11 +56,11 @@ extern "C" void sub_140b87470(hkpConstraintInstance* ctx, void** obj) {
         hkpWorldConstraintUtil_addModifier(ctx, obj, newAtom);
     }
     t = (Struct_140b87470_t*)TlsGetValue(hkMonitorStream_m_instance);
-    p = (Struct_140b87470_p*)t->unk08;
-    if ((unsigned long long*)p < (unsigned long long*)t->unk18) {
+    p = (Struct_140b87470_p*)t->writeCursor;
+    if ((unsigned long long*)p < (unsigned long long*)t->bufferEnd) {
         ((unsigned long long*)p)[0] = (unsigned long long)str_Et;
         unsigned long long tsc = __rdtsc();
         p->tsc = tsc;
-        t->unk08 = (unsigned long long*)p + 2;
+        t->writeCursor = (unsigned long long*)p + 2;
     }
 }

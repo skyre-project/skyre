@@ -8,14 +8,14 @@ namespace {
 // Struct_1409f25e0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409f25e0_self {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x18];          // 18
-    void* unk30;                        // 30
+    unsigned char pendingRegisters[0x18];          // 18  src: GUESS (medium)
+    void* pendingUnregisters;                        // 30  src: GUESS (medium)
     unsigned char _pad_38[0x8];
     unsigned int entryCount;  // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
-    unsigned unk48;  // 48
+    unsigned lock;  // 48  src: GUESS (medium)
     unsigned char _pad_4C[0x4];
-    char unk50;  // 50
+    char isNotifying;  // 50  src: GUESS (medium)
     unsigned char _pad_51[0x7];
 };
 static_assert(sizeof(Struct_1409f25e0_self) == 0x58, "Struct_1409f25e0_self layout");
@@ -71,9 +71,9 @@ extern "C" void sub_1409f25e0(Struct_1409f25e0_self* self /* src: GUESS (medium)
     if (!item)
         return;
     s64 itemCopy = item;  // src: GUESS (high) stable address passed to the insert callee
-    LockRel g((unsigned*)&self->unk48);  // src: GUESS (medium) RAII queue lock guard
-    if (self->unk50) {
-        Arr* list = (Arr*)&self->unk18;  // src: GUESS (medium)
+    LockRel g((unsigned*)&self->lock);  // src: GUESS (medium) RAII queue lock guard
+    if (self->isNotifying) {
+        Arr* list = (Arr*)&self->pendingRegisters;  // src: GUESS (medium)
         if (FindIdx(list, item) == 0xFFFFFFFFu)
             BSTArray_Push_08a80(list, &itemCopy);
     } else {
@@ -87,13 +87,13 @@ extern "C" void sub_1409f25e0(Struct_1409f25e0_self* self /* src: GUESS (medium)
         unsigned i = 0;  // src: GUESS (medium)
         if (entryCount) {
             while (foundIdx == 0xFFFFFFFFu) {
-                if (((long long*)self->unk30)[i] == item) foundIdx = i;
+                if (((long long*)self->pendingUnregisters)[i] == item) foundIdx = i;
                 if (++i >= entryCount) break;
             }
             if (foundIdx != 0xFFFFFFFFu) {
                 int cnt = 1;  // src: GUESS (low) number of entries to erase
                 if (entryCount - foundIdx == 1) cnt = entryCount - foundIdx - 1;
-                BSTArrayBase_MoveItems(&self->entryCount, self->unk30, foundIdx, entryCount - cnt, cnt, 8);
+                BSTArrayBase_MoveItems(&self->entryCount, self->pendingUnregisters, foundIdx, entryCount - cnt, cnt, 8);
                 --self->entryCount;
             }
         }

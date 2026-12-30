@@ -8,7 +8,7 @@ namespace {
 // Struct_141328600_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141328600_a1 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char inlineText[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141328600_a1) == 0x28, "Struct_141328600_a1 layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_141328600_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141328600_a2 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char inlineText[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141328600_a2) == 0x28, "Struct_141328600_a2 layout");
 }
@@ -46,7 +46,7 @@ struct EhScope {
 extern "C" unsigned long long* sub_141328600(Struct_141328600_a1* dst /* src: GUESS (medium) */, Struct_141328600_a2* other /* src: GUESS (medium) */) {
     EhScope eh;
     ((unsigned long long*)dst)[3] = 0;
-    *(char*)&dst->unk20 = 0;
+    *(char*)&dst->inlineText = 0;
     ((unsigned long long*)dst)[1] = ((unsigned long long*)dst)[0];
     if (((unsigned long long*)other)[2] != ((unsigned long long*)other)[0]) {
         if ((unsigned long long*)dst != (unsigned long long*)other) {
@@ -68,7 +68,7 @@ extern "C" unsigned long long* sub_141328600(Struct_141328600_a1* dst /* src: GU
         ((unsigned long long*)dst)[3] = ((unsigned long long*)other)[3];
     } else {
         unsigned long long size = ((unsigned long long*)other)[3];
-        const char* sourceText = (const char*)&other->unk20;
+        const char* sourceText = (const char*)&other->inlineText;
         if (!sourceText) {
             if (size && !bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3)) {
                 if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkMemory) <= 3)
@@ -94,17 +94,17 @@ extern "C" unsigned long long* sub_141328600(Struct_141328600_a1* dst /* src: GU
                     unsigned long long n = room - ((unsigned long long*)dst)[3];
                     if (size < n)
                         n = size;
-                    crt_memcpy_s_2aeb0((char*)dst + ((unsigned long long*)dst)[3] + 0x20, n, &other->unk20, n);
+                    crt_memcpy_s_2aeb0((char*)dst + ((unsigned long long*)dst)[3] + 0x20, n, &other->inlineText, n);
                     ((unsigned long long*)dst)[3] += n;
                     *((char*)dst + ((unsigned long long*)dst)[3] + 0x20) = 0;
                     goto done;
                 }
-                sourceText = (const char*)&other->unk20;
+                sourceText = (const char*)&other->inlineText;
             }
             FixedString_resize_68070((unsigned long long*)dst, newLen + 1);
             if (!cap) {
-                crt_memcpy_s_2aeb0((void*)((unsigned long long*)dst)[0], ((unsigned long long*)dst)[2] - ((unsigned long long*)dst)[0], &dst->unk20, off);
-                *(char*)&dst->unk20 = 0;
+                crt_memcpy_s_2aeb0((void*)((unsigned long long*)dst)[0], ((unsigned long long*)dst)[2] - ((unsigned long long*)dst)[0], &dst->inlineText, off);
+                *(char*)&dst->inlineText = 0;
             }
             crt_memcpy_s_2aeb0((char*)((unsigned long long*)dst)[0] + off, ((unsigned long long*)dst)[2] - ((unsigned long long*)dst)[0] - off, sourceText, size);
             *((char*)((unsigned long long*)dst)[0] + newLen) = 0;
@@ -113,7 +113,7 @@ extern "C" unsigned long long* sub_141328600(Struct_141328600_a1* dst /* src: GU
     }
 done:
     ((unsigned long long*)other)[3] = 0;
-    *(char*)&other->unk20 = 0;
+    *(char*)&other->inlineText = 0;
     ((unsigned long long*)other)[1] = ((unsigned long long*)other)[0];
     return (unsigned long long*)dst;
 }

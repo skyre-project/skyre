@@ -7,8 +7,8 @@ namespace {
 // Struct_140582c40_DAT_143210e40: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140582c40_DAT_143210e40 {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long end;                    // 08  src: GUESS (medium)
+    long long capacityEnd;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140582c40_DAT_143210e40) == 0x18, "Struct_140582c40_DAT_143210e40 layout");
 }
@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_140582c40_DAT_143210e40) == 0x18, "Struct_140582c40_
 namespace {
 // Struct_140582c40_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140582c40_table {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int retval;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -38,7 +38,7 @@ extern "C" __int64 sub_140582c40(Struct_140582c40_table* table /* src: GUESS (me
     sub_140582b10();
     retval = table->retval;
     if ((unsigned int)retval) {
-        cur = (char*)table->unk00;
+        cur = (char*)table->entries;
         end = cur + ((unsigned __int64)(unsigned int)retval << 4);
         for (; cur != end; cur += 16) {
             name = *(const char**)cur;
@@ -46,11 +46,11 @@ extern "C" __int64 sub_140582c40(Struct_140582c40_table* table /* src: GUESS (me
             name = name ? name : str_Empty_19;
             retval = (__int64)sub_140583c20(name);  // src: GUESS (low)
             val = retval;
-            if (((Struct_140582c40_DAT_143210e40*)g_StaticVector_Destroy_vector)->unk10 == ((Struct_140582c40_DAT_143210e40*)g_StaticVector_Destroy_vector)->unk08) {
-                retval = std_vector_8_byte_Emplace_reallocate(g_StaticVector_Destroy_vector, (void*)((Struct_140582c40_DAT_143210e40*)g_StaticVector_Destroy_vector)->unk08, &val);  // src: GUESS (low)
+            if (((Struct_140582c40_DAT_143210e40*)g_StaticVector_Destroy_vector)->capacityEnd == ((Struct_140582c40_DAT_143210e40*)g_StaticVector_Destroy_vector)->end) {
+                retval = std_vector_8_byte_Emplace_reallocate(g_StaticVector_Destroy_vector, (void*)((Struct_140582c40_DAT_143210e40*)g_StaticVector_Destroy_vector)->end, &val);  // src: GUESS (low)
             } else {
-                *(long long*)((Struct_140582c40_DAT_143210e40*)g_StaticVector_Destroy_vector)->unk08 = retval;
-                ((Struct_140582c40_DAT_143210e40*)g_StaticVector_Destroy_vector)->unk08 += 8;
+                *(long long*)((Struct_140582c40_DAT_143210e40*)g_StaticVector_Destroy_vector)->end = retval;
+                ((Struct_140582c40_DAT_143210e40*)g_StaticVector_Destroy_vector)->end += 8;
             }
         }
     }

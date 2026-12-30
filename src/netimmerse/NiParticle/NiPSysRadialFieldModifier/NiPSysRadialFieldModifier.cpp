@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_140fb7e10_oldMapped) == 0x38, "Struct_140fb7e10_oldM
 namespace {
 // Struct_140fb7e10_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fb7e10_entry {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     unsigned long long mapped;           // 08  src: GUESS (low)
     void* next;                        // 10  src: GUESS (medium)
 };
@@ -37,9 +37,9 @@ namespace {
 // Struct_140fb7e10_cloning: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fb7e10_cloning {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int mapCapacity;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* mapSentinel;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
     unsigned long long table;  // 28  src: GUESS (low)
 };
@@ -190,11 +190,11 @@ void NiPSysRadialFieldModifier::ProcessClone(long long kCloning /* name src: FO4
     BSCRC32_CRC_8Bytes(&hash, (unsigned long long)this);
     table = cloning->table;
     if (table) {
-        entry = (Struct_140fb7e10_entry*)(table + 0x18ULL * (hash & (unsigned)(cloning->unk0C - 1)));
+        entry = (Struct_140fb7e10_entry*)(table + 0x18ULL * (hash & (unsigned)(cloning->mapCapacity - 1)));
         if (entry->next) {
-            while (entry->unk00 != (unsigned long long)this) {
+            while (entry->key != (unsigned long long)this) {
                 entry = (Struct_140fb7e10_entry*)entry->next;
-                if ((char*)entry == (char*)cloning->unk18)
+                if ((char*)entry == (char*)cloning->mapSentinel)
                     goto LABEL_7;
             }
             oldMapped = (Struct_140fb7e10_oldMapped*)entry->mapped;
@@ -206,10 +206,10 @@ LABEL_7:
     if (unk30Key) {
         BSCRC32_CRC_8Bytes(&hash, unk30Key);
         table2 = cloning->table;
-        if (table2 && (entry2 = (Struct_140fb7e10_entry*)(table2 + 0x18ULL * (hash & (unsigned)(cloning->unk0C - 1))), *(unsigned long long*)&entry2->next)) {
-            while (entry2->unk00 != unk30Key) {
+        if (table2 && (entry2 = (Struct_140fb7e10_entry*)(table2 + 0x18ULL * (hash & (unsigned)(cloning->mapCapacity - 1))), *(unsigned long long*)&entry2->next)) {
+            while (entry2->key != unk30Key) {
                 entry2 = (Struct_140fb7e10_entry*)entry2->next;
-                if ((char*)entry2 == (char*)cloning->unk18)
+                if ((char*)entry2 == (char*)cloning->mapSentinel)
                     goto LABEL_12;
             }
             mapped = entry2->mapped;

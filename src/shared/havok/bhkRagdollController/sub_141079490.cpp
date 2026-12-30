@@ -12,7 +12,7 @@ namespace {
 // Struct_141079490_unk50: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141079490_unk50 {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* skeleton;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141079490_unk50) == 0x48, "Struct_141079490_unk50 layout");
 }
@@ -26,7 +26,7 @@ struct Opaque_141079490_outBuf;
 namespace {
 // Struct_141079490_doneFlag: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141079490_doneFlag {
-    unsigned char unk00;  // 00
+    unsigned char isPoseCreated;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x7];
 };
 static_assert(sizeof(Struct_141079490_doneFlag) == 0x8, "Struct_141079490_doneFlag layout");
@@ -85,7 +85,7 @@ extern "C" long long sub_141079490(Struct_141075be0* self /* src: GUESS (medium)
             self->unk320 = targetCopy->unkA0;
             self->unk324 = targetCopy->unkA4;
             self->unk328 = targetCopy->unkA8;
-            Struct_141079490* bodies = (Struct_141079490*)((Struct_141079490_unk50*)self->unk50)->unk40;  // src: GUESS (medium)
+            Struct_141079490* bodies = (Struct_141079490*)((Struct_141079490_unk50*)self->unk50)->skeleton;  // src: GUESS (medium)
             int count = bodies->unk30;  // src: GUESS (medium)
             // per-thread bump allocator scratch buffer
             hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
@@ -99,16 +99,16 @@ extern "C" long long sub_141079490(Struct_141075be0* self /* src: GUESS (medium)
             hkaRagdollInstance_getPoseModelSpace(self->unk50, buf, ctx);
             unsigned int newIdx = hkaPoseMatchingUtility_findBestCandidatePoseIndex(self->unk2F0, buf, &self->unk0C);  // src: GUESS (medium)
             if (g_bhkRagdollController_UpdateTargetTracking_float <= self->unk0C || newIdx == self->unk308 || (self->unk308 = newIdx, newIdx == 0xFFFFFFFF)) {
-                if (!doneFlag->unk00) {
+                if (!doneFlag->isPoseCreated) {
                     self->unk10 = 0;
-                    doneFlag->unk00 = 0;
+                    doneFlag->isPoseCreated = 0;
                     self->unk08 = 1;
                 }
             } else {
                 // dispatch pose update (bhkPoseArray::CreatePoseForRagdoll)
                 bhkPoseArray_CreatePoseForRagdoll(self->unk300, outBuf, bodies, newIdx);
                 self->unk10 = 3;
-                doneFlag->unk00 = 1;
+                doneFlag->isPoseCreated = 1;
             }
             hkMemoryRouter* tlsAfter = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
             int alignedSize = (size + 0xF) & 0xFFFFFFF0;  // src: GUESS (medium)
@@ -118,9 +118,9 @@ extern "C" long long sub_141079490(Struct_141075be0* self /* src: GUESS (medium)
                 tlsAfter->stack.cur = buf;
         } else {
             bhkPoseArray_CreatePoseForRagdoll(self->unk300, outBuf,
-                                              ((Struct_141079490_unk50*)self->unk50)->unk40, pendingIdx);
+                                              ((Struct_141079490_unk50*)self->unk50)->skeleton, pendingIdx);
             self->unk10 = 3;
-            doneFlag->unk00 = 1;
+            doneFlag->isPoseCreated = 1;
             self->unk308 = self->unk334;
             self->unk334 = -1;
         }

@@ -26,7 +26,7 @@ struct Struct_1410df430_body {
     void* unk10;                        // 10
     void* unk18;                        // 18
     unsigned char _pad_20[0x10];
-    unsigned char unk30[0x60];          // 30  src: SHAPE (embedded object: address only)
+    unsigned char upVector[0x60];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* unk90;                        // 90
 };
 static_assert(sizeof(Struct_1410df430_body) == 0x98, "Struct_1410df430_body layout");
@@ -315,7 +315,7 @@ long long bhkCharacterRigidBody::Init(char* owner /* src: GUESS (low) */) {
     body->unk10 = ahkpCharacterRigidBody_vftable_hkpEntityListener;
     body->unk18 = ahkpCharacterRigidBody_vftable_hkpWorldPostSimulationListener;
     body->unk90 = 0;
-    *(__m128i*)&body->unk30 = _mm_load_si128((const __m128i*)kVec4_0_0_1_0);
+    *(__m128i*)&body->upVector = _mm_load_si128((const __m128i*)kVec4_0_0_1_0);
 
     this->SetReferencedObject((hkReferencedObject*)body);
     hkReferencedObject_RemoveReference((RefObj*)body);

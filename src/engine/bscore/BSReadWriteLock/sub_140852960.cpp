@@ -12,7 +12,7 @@ namespace {
 // Struct_140852960_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140852960_self {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     char* hashMap;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140852960_self) == 0x28, "Struct_140852960_self layout");
@@ -21,9 +21,9 @@ static_assert(sizeof(Struct_140852960_self) == 0x28, "Struct_140852960_self layo
 namespace {
 // Struct_140852960_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140852960_entry {
-    unsigned int unk00;  // 00
+    unsigned int refHandle;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned long long unk08;           // 08
+    unsigned long long bitMask;           // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140852960_entry) == 0x18, "Struct_140852960_entry layout");
@@ -46,7 +46,7 @@ struct AutoLock {
 }  // namespace
 
 extern "C" void sub_140852960(Struct_140852960_self* self, int* bitIndex, TESObjectREFR* ref /* src: GUESS (high) */) {
-    AutoLock lock((char*)&self->unk18);  // src: GUESS (medium)
+    AutoLock lock((char*)&self->lock);  // src: GUESS (medium)
     unsigned int id;  // src: GUESS (medium)
     // A null ref, or one with live handle count bits, takes the id lookup path.
     if (ref == 0 || (ref->_refCount & 0x3ff) != 0)
@@ -62,8 +62,8 @@ extern "C" void sub_140852960(Struct_140852960_self* self, int* bitIndex, TESObj
         Struct_140852960_entry* entry = &((Struct_140852960_entry*)hashMap->unk28)[(unsigned long long)((hashMap->unk0C - 1u) & hash)];  // src: GUESS (medium)
         bool atEnd = entry->next == nullptr;  // src: GUESS (medium)
         while (val = 0, !atEnd) {
-            if (entry->unk00 == id) {
-                val = entry->unk08;
+            if (entry->refHandle == id) {
+                val = entry->bitMask;
                 found = true;
                 break;
             }

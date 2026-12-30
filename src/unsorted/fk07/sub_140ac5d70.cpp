@@ -28,8 +28,8 @@ namespace {
 // Struct_140ac5d70_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ac5d70_a2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x18];          // 08  src: SHAPE (embedded object: address only)
-    Struct_140ac5d70_subType* unk20;    // 20
+    unsigned char typeName[0x18];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    Struct_140ac5d70_subType* subType;    // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ac5d70_a2) == 0x28, "Struct_140ac5d70_a2 layout");
 }
@@ -61,7 +61,7 @@ struct Struct_140ac5d70_elem {
     long long memberType;                    // 00  src: GUESS (low)
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
+    void* name;                        // 10  src: GUESS (medium)
     unsigned int unk18;                 // 18
     unsigned char _pad_1C[0x4];
 };
@@ -92,10 +92,10 @@ extern "C" hkTrackerTypeTreeNode* hkTrackerTypeTreeCache_newNode(hkTrackerTypeTr
 extern "C" int hkArrayUtil_reserveMore(void* alloc, void* d, int elemSize);  // 140aa3780
 
 extern "C" hkTrackerTypeLayout* sub_140ac5d70(hkTrackerArrayLayoutHandler* a1, Struct_140ac5d70_a2* typeDesc /* src: GUESS (low) */, hkTrackerLayoutCalculator* layoutCtx /* src: GUESS (low) */) {
-    unsigned int* elemType = (unsigned int*)typeDesc->unk20;
+    unsigned int* elemType = (unsigned int*)typeDesc->subType;
     int align = 8;
     int size = 16;
-    const char* match = hkSubString_equals_bb490(&typeDesc->unk08, &typeDesc, "hkInplaceArray");
+    const char* match = hkSubString_equals_bb490(&typeDesc->typeName, &typeDesc, "hkInplaceArray");
     if (*match != 0) {
         union {
             InplaceInfo info;
@@ -103,7 +103,7 @@ extern "C" hkTrackerTypeLayout* sub_140ac5d70(hkTrackerArrayLayoutHandler* a1, S
         };  // stackobj: retail rsp0-0x38 next 0x10 room 0x10; sub_140ac3330 touches 0xe through it
         if ((unsigned int)hkTrackerLayoutCalculator_calcTypeInfo((hkTrackerLayoutCalculator*)layoutCtx, elemType, (const hkTrackerTypeTreeNode*)&info) == 1)
             return nullptr;
-        Struct_140ac5d70_subType* subType = typeDesc->unk20;
+        Struct_140ac5d70_subType* subType = typeDesc->subType;
         Struct_140ac5d70_subLayout* subLayout = subType->subLayout;
         int elemSize = subLayout->elemSize;
         size = ((info.align + 15) & (info.align - 1)) + elemSize * info.count;
@@ -139,7 +139,7 @@ extern "C" hkTrackerTypeLayout* sub_140ac5d70(hkTrackerArrayLayoutHandler* a1, S
 
     Struct_140ac5d70_elem* elem = (Struct_140ac5d70_elem*)((char*)arr->data + ((int64_t)arr->size << 5));
     arr->size++;
-    elem->unk10 = "m_data";
+    elem->name = "m_data";
     elem->memberType = (long long)memberType;
     elem->unk18 = 0;
     elem->unk08 = 0x80000;

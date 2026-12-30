@@ -16,9 +16,9 @@ struct Struct_140ac6770_v17;
 namespace {
 // Struct_140ac6770_v12: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ac6770_v12 {
-    Struct_140ac6770_v17* unk00;        // 00
+    Struct_140ac6770_v17* entries;        // 00  src: GUESS (medium)
     int index;                          // 08  src: GUESS (low)
-    int unk0C;                          // 0C
+    int capacityAndFlags;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ac6770_v12) == 0x10, "Struct_140ac6770_v12 layout");
 }
@@ -26,11 +26,11 @@ static_assert(sizeof(Struct_140ac6770_v12) == 0x10, "Struct_140ac6770_v12 layout
 namespace {
 // Struct_140ac6770_v17: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ac6770_v17 {
-    void* unk00;                        // 00
-    int unk08;                          // 08
+    void* type;                        // 00  src: GUESS (medium)
+    int byteSize;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* ptrIn;                        // 10  src: GUESS (low)
-    long long unk18;                    // 18
+    long long usedSize;                    // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ac6770_v17) == 0x20, "Struct_140ac6770_v17 layout");
 }
@@ -68,16 +68,16 @@ extern "C" char* sub_140ac6770(hkTrackerStringMapLayoutHandler* self, hkTrackerT
                 char* ptrIn = hkMemoryRouter_getEasyAllocStartAddress((char*)Value->heap, key);
                 if (hkTrackerSnapshot_findExactAllocation(snapshot, ptrIn)) {
                     __int64 textLength = hkString_strLen(key);
-                    if (object->index == (object->unk0C & 0x3fffffff))
+                    if (object->index == (object->capacityAndFlags & 0x3fffffff))
                         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)object, 0x20);
                     int idx = object->index;
-                    Struct_140ac6770_v17* infoEntry = &object->unk00[idx];
+                    Struct_140ac6770_v17* infoEntry = &object->entries[idx];
                     object->index = idx + 1;
                     __int64 unk08 = (__int64)key + textLength - (__int64)ptrIn + 1;
-                    infoEntry->unk08 = unk08;
+                    infoEntry->byteSize = unk08;
                     infoEntry->ptrIn = ptrIn;
-                    infoEntry->unk00 = typeCache->builtInTypes[4];
-                    infoEntry->unk18 = unk08;
+                    infoEntry->type = typeCache->builtInTypes[4];
+                    infoEntry->usedSize = unk08;
                 }
                 iter = hkCachedHashMap_hkStringMapOperations_getNext(map, iter);
                 result = hkCachedHashMap_isValid(map, (char*)&found, iter);

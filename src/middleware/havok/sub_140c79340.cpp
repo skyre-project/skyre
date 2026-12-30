@@ -47,10 +47,10 @@ static_assert(offsetof(Struct_140c79340_fastMesh, radius) == 0x4C, "radius");
 // Struct_140c79340_triangle: the child triangle the function builds in the caller's buffer; src: SHAPE (class not known)
 struct Struct_140c79340_triangle {
     void* vtbl;                         // 00  // src: GUESS (confidence: high) (the triangle shape vftable, see vtbl_1419ea130)
-    unsigned int unk08;                 // 08  // src: GUESS (confidence: low) (written as 0x1FFFF)
+    unsigned int memSizeAndFlags;                 // 08  // src: GUESS (confidence: low) (written as 0x1FFFF); name src: GUESS (medium)
     unsigned char _pad_0C[0x4];
-    unsigned long long unk10;           // 10  // written as 0
-    unsigned int unk18;                 // 18  // src: GUESS (confidence: low) (written as 3)
+    unsigned long long userData;           // 10  // written as 0  src: GUESS (low)
+    unsigned int shapeType;                 // 18  // src: GUESS (confidence: low) (written as 3); name src: GUESS (low)
     unsigned char _pad_1C[0x4];
     float radius;  // 20  // src: GUESS (confidence: medium)
     unsigned char _pad_24[0x4];
@@ -61,7 +61,7 @@ struct Struct_140c79340_triangle {
     __m128 vertexA;                     // 30  // src: GUESS (confidence: medium) (first corner, scaled)
     __m128 vertexB;                     // 40  // src: GUESS (confidence: medium) (second corner, scaled)
     __m128 vertexC;                     // 50  // src: GUESS (confidence: medium) (third corner, scaled)
-    __m128 unk60;                       // 60  // written as zero
+    __m128 extrusion;                       // 60  // written as zero  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c79340_triangle) == 0x70, "Struct_140c79340_triangle layout");
 static_assert(offsetof(Struct_140c79340_triangle, materialId) == 0x28, "materialId");
@@ -87,10 +87,10 @@ extern "C" Struct_140c79340_triangle* sub_140c79340(Struct_140c79340_fastMesh* s
 
     if (buffer) {
         buffer->radius = self->radius;
-        buffer->unk60 = _mm_setzero_ps();
-        buffer->unk08 = 0x1FFFF;
-        buffer->unk10 = 0;
-        buffer->unk18 = 3;
+        buffer->extrusion = _mm_setzero_ps();
+        buffer->memSizeAndFlags = 0x1FFFF;
+        buffer->userData = 0;
+        buffer->shapeType = 3;
         buffer->vtbl = &vtbl_1419ea130;
         buffer->materialId = materialId;
         buffer->flag2A = self->flag;

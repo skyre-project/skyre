@@ -5,8 +5,8 @@
 namespace {
 // Struct_140346700_container: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140346700_container {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long count;           // 00  src: GUESS (medium)
+    unsigned long long head;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140346700_container) == 0x10, "Struct_140346700_container layout");
 }
@@ -15,7 +15,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" void* sub_140346700(Struct_140346700_container* container /* src: GUESS (low) */);
 extern "C" void* sub_140346700(Struct_140346700_container* words /* src: GUESS (low) */) {
     void* lastLink = 0;  // src: GUESS (medium)
-    unsigned long long node = words->unk08;  // src: GUESS (medium)
+    unsigned long long node = words->head;  // src: GUESS (medium)
     if (node) {
         do {
             // Each node's first qword is the next link; clear it before freeing.
@@ -23,17 +23,17 @@ extern "C" void* sub_140346700(Struct_140346700_container* words /* src: GUESS (
             lastLink = linkField;
             node = *linkField;
             *linkField = 0;
-            Struct_140346700_container* head = (Struct_140346700_container*)words->unk08;  // src: GUESS (medium)
+            Struct_140346700_container* head = (Struct_140346700_container*)words->head;  // src: GUESS (medium)
             if (head) {
                 sub_140346700(head);
                 lastLink = ((void* (*)(void*, int))operator_delete_sized)(head, 16);
             }
-            words->unk08 = node;
+            words->head = node;
         } while (node);
         // words[0] is the count word; it is zeroed once the list is empty.
-        words->unk00 = 0;
+        words->count = 0;
     } else {
-        words->unk00 = 0;
+        words->count = 0;
     }
     return lastLink;  // src: GUESS (low)
 }

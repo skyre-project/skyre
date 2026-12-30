@@ -41,11 +41,11 @@ namespace {
 // Struct_141060370_idxRec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141060370_idxRec {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* rigidBodies;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x18];
-    void* unk30;  // 30
+    void* bodyIndices;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x8];
-    Struct_141060370_idxRec_unk40* unk40;  // 40
+    Struct_141060370_idxRec_unk40* skeleton;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141060370_idxRec) == 0x48, "Struct_141060370_idxRec layout");
 }
@@ -56,15 +56,15 @@ extern "C" void bhkWorldObject_UpdateCFilter(void* p);  // 141047ba0
 extern "C" void sub_141060370(bhkRagdollPenetrationUtil* self /* src: GUESS (medium) */) {
     Struct_141060370_idxRec* idxRec = (Struct_141060370_idxRec*)*(char**)(&static_cast<BSIntrusiveRefCounted&>(*self));  // src: GUESS (medium)
     if (idxRec == 0) return;
-    if (!(0 < idxRec->unk40->unk30)) return;
+    if (!(0 < idxRec->skeleton->unk30)) return;
     u64 zero = 0;  // src: GUESS (low)
     u64 byteOff = 0;
     unsigned int loopIdx = 0;  // src: GUESS (low)
     do {
-        int idx = *(int*)((char*)idxRec->unk30 + byteOff);  // src: GUESS (medium)
+        int idx = *(int*)((char*)idxRec->bodyIndices + byteOff);  // src: GUESS (medium)
         bhkWorldObject* body = (bhkWorldObject*)zero;  // src: GUESS (medium)
         if (idx >= 0) {
-            Struct_141060370_entry* entry = (Struct_141060370_entry*)((char**)idxRec->unk10)[(long long)idx];  // src: GUESS (medium)
+            Struct_141060370_entry* entry = (Struct_141060370_entry*)((char**)idxRec->rigidBodies)[(long long)idx];  // src: GUESS (medium)
             if (entry != 0) body = (bhkWorldObject*)entry->body;
         }
         if (body != 0) {
@@ -82,6 +82,6 @@ extern "C" void sub_141060370(bhkRagdollPenetrationUtil* self /* src: GUESS (med
         unsigned int nextIdx = loopIdx + 1;  // src: GUESS (medium)
         loopIdx = nextIdx;
         byteOff += 4;
-        if (!((int)nextIdx < idxRec->unk40->unk30)) break;
+        if (!((int)nextIdx < idxRec->skeleton->unk30)) break;
     } while (true);
 }

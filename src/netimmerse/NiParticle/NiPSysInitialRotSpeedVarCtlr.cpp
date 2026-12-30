@@ -17,7 +17,7 @@ namespace {
 // Struct_140fb2a20_ctx: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fb2a20_ctx {
     unsigned char _pad_0[0x168];
-    Struct_140fb2a20_entry* unk168;  // 168
+    Struct_140fb2a20_entry* modifierList;  // 168  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fb2a20_ctx) == 0x170, "Struct_140fb2a20_ctx layout");
 }
@@ -52,7 +52,7 @@ namespace {
 struct Struct_140fb2a20_entry {
     Struct_140fb2a20_entry* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    Struct_140fb2a20_item* unk10;  // 10
+    Struct_140fb2a20_item* modifier;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fb2a20_entry) == 0x18, "Struct_140fb2a20_entry layout");
 }
@@ -64,7 +64,7 @@ namespace {
 struct Struct_140fb2a20_item {
     Struct_140fb2a20_unk00* unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* name;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fb2a20_item) == 0x18, "Struct_140fb2a20_item layout");
 }
@@ -146,14 +146,14 @@ bool NiPSysInitialRotSpeedVarCtlr::InterpTargetIsCorrectType(NiObjectNET* ctx /*
     Struct_140fb2a20_result* result;  // src: GUESS (medium) return value of the matched item's vfunc
     if (!((NiPSysModifierCtlr*)this)->InterpTargetIsCorrectType((char*)ctx))
         goto L6;
-    entry = ((Struct_140fb2a20_ctx*)ctx)->unk168;
+    entry = ((Struct_140fb2a20_ctx*)ctx)->modifierList;
     if (!entry)
         goto L6;
     for (;;) {
-        item = entry->unk10;
+        item = entry->modifier;
         entry = entry->next;
         if (item) {
-            if ((char*)item->unk10 == (char*)(*(void**)&this->modifierName))
+            if ((char*)item->name == (char*)(*(void**)&this->modifierName))
                 break;
         }
         if (!entry)

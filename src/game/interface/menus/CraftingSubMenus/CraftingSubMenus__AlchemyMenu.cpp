@@ -28,7 +28,7 @@ namespace {
 // Struct_1409190e0_p100: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409190e0_p100 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409190e0_p100) == 0x18, "Struct_1409190e0_p100 layout");
 }
@@ -36,9 +36,9 @@ static_assert(sizeof(Struct_1409190e0_p100) == 0x18, "Struct_1409190e0_p100 layo
 namespace {
 // Struct_1409190e0_p118: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409190e0_p118 {
-    unsigned int unk00;  // 00
+    unsigned int capacity;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x14];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409190e0_p118) == 0x20, "Struct_1409190e0_p118 layout");
 }
@@ -58,7 +58,7 @@ namespace {
 // Struct_1409190e0_p138: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409190e0_p138 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     char* entryArray;                        // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409190e0_p138) == 0x20, "Struct_1409190e0_p138 layout");
@@ -72,10 +72,10 @@ struct Struct_1409190e0_self {
     void* unk10;  // 10
     unsigned char _pad_18[0xE8];
     unsigned char ingredientEntries[0x18];         // 100  src: SHAPE (embedded object: address only)
-    unsigned char unk118[0x20];         // 118  src: SHAPE (embedded object: address only)
+    unsigned char potionIndices[0x20];         // 118  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char potionCreationData[0x20];         // 138  src: SHAPE (embedded object: address only)
     unsigned char categories[0x20];         // 158  src: SHAPE (embedded object: address only)
-    unsigned char unk178[0x18];         // 178  src: SHAPE (embedded object: address only)
+    unsigned char potionEffects[0x18];         // 178  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char newRecipeFormatString[0x8];          // 190  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1409190e0_self) == 0x198, "Struct_1409190e0_self layout");
@@ -436,15 +436,15 @@ CraftingSubMenus__AlchemyMenu* CraftingSubMenus__AlchemyMenu::AlchemyMenu(long l
 
     Struct_1409190e0_p100* entryArray = (Struct_1409190e0_p100*)&self->ingredientEntries;  // src: GUESS (medium)
     BSTArrayHeapAllocator_ctor((char*)entryArray);
-    BSTArrayBase_ctor((char*)&entryArray->unk10);
+    BSTArrayBase_ctor((char*)&entryArray->count);
 
-    Struct_1409190e0_p118* indexArray = (Struct_1409190e0_p118*)&self->unk118;  // src: GUESS (medium)
-    indexArray->unk00 = 0x80000000;
-    BSTArrayBase_ctor((char*)&indexArray->unk18);
+    Struct_1409190e0_p118* indexArray = (Struct_1409190e0_p118*)&self->potionIndices;  // src: GUESS (medium)
+    indexArray->capacity = 0x80000000;
+    BSTArrayBase_ctor((char*)&indexArray->count);
 
     Struct_1409190e0_p138* listHolder = (Struct_1409190e0_p138*)&self->potionCreationData;  // src: GUESS (medium)
     BSTArrayHeapAllocator_ctor((char*)listHolder);
-    BSTArrayBase_ctor((char*)&listHolder->unk10);
+    BSTArrayBase_ctor((char*)&listHolder->count);
     listHolder->entryArray = (char*)entryArray;
 
     this->categories.objectInterface = nullptr;
@@ -491,7 +491,7 @@ CraftingSubMenus__AlchemyMenu* CraftingSubMenus__AlchemyMenu::AlchemyMenu(long l
     // Temporary array scope: appends the alchemy entry to the created-object list
     {
         TempArr tmp;  // src: GUESS (medium)
-        BGSCreatedObjectManager_AddPotion(BGSCreatedObjectManager_pInstance, (long long)&self->unk178, (long long)&tmp);
+        BGSCreatedObjectManager_AddPotion(BGSCreatedObjectManager_pInstance, (long long)&self->potionEffects, (long long)&tmp);
     }
 
     return (CraftingSubMenus__AlchemyMenu*)self;

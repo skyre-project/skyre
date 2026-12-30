@@ -83,7 +83,7 @@ namespace {
 // Struct_1401ff100_entry: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1401ff100_entry {
     unsigned char _pad_0[0x140];
-    signed char unk140;  // 140
+    signed char isDisabled;  // 140  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401ff100_entry) == 0x141, "Struct_1401ff100_entry layout");
 }
@@ -91,9 +91,9 @@ namespace {
 // Struct_1401ff100_handlerTable: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401ff100_handlerTable {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_1401ff100_handlerTable) == 0x128, "Struct_1401ff100_handlerTable layout");
@@ -103,11 +103,11 @@ namespace {
 struct Struct_1401ff100_activeHandler {
     void* unk00;  // 00
     unsigned char _pad_8[0x120];
-    void* unk128;  // 128
+    void* decals;  // 128  src: GUESS (medium)
     unsigned char _pad_130[0x8];
     int count;  // 138  src: GUESS (low)
     unsigned char _pad_13C[0x4];
-    char unk140;  // 140
+    char isDisabled;  // 140  src: GUESS (low)
     unsigned char _pad_141[0x7];
 };
 static_assert(sizeof(Struct_1401ff100_activeHandler) == 0x148, "Struct_1401ff100_activeHandler layout");
@@ -319,7 +319,7 @@ struct Struct_1401ff100_self {
     unsigned char _pad_0[0x14];
     signed char finalize;  // 14  src: GUESS (medium)
     unsigned char _pad_15[0x3];
-    unsigned char unk18[0x8];  // 18
+    unsigned char pendingSimpleDecals[0x8];  // 18  src: GUESS (low) (field of BGSDecalManager)
 };
 static_assert(sizeof(Struct_1401ff100_self) == 0x20, "Struct_1401ff100_self layout");
 }
@@ -334,18 +334,18 @@ int BGSDecalManager::InitializeNonSkinnedDecal(Struct_1401ff100* obj /* src: GUE
     if (!handlerTable) return -1;
     Struct_1401ff100_activeHandler* activeHandler = 0;  // src: GUESS (medium)
     unsigned idx = 0;  // src: GUESS (medium)
-    if (handlerTable->unk122) {
+    if (handlerTable->childCount) {
         do {
             if (activeHandler) break;
-            Struct_1401ff100_entry* entry = (Struct_1401ff100_entry*)((char**)handlerTable->unk118)[idx];  // src: GUESS (medium)
+            Struct_1401ff100_entry* entry = (Struct_1401ff100_entry*)((char**)handlerTable->children)[idx];  // src: GUESS (medium)
             if (entry) {
                 if (((NiObject*)entry)->GetRTTI() == g_BGSDecalManager_InitializeNonSkinnedDecal_data) {
                     activeHandler = (Struct_1401ff100_activeHandler*)entry;
-                    if (entry->unk140) activeHandler = 0;
+                    if (entry->isDisabled) activeHandler = 0;
                 }
             }
             ++idx;
-        } while (idx < handlerTable->unk122);
+        } while (idx < handlerTable->childCount);
     }
     char ok = 1;  // src: GUESS (low)
     // range check: skipped when noRangeCheck is set or no handler was picked
@@ -353,8 +353,8 @@ int BGSDecalManager::InitializeNonSkinnedDecal(Struct_1401ff100* obj /* src: GUE
         float reach = obj->unkA0;  // src: GUESS (low)
         if (reach > 0.0f) {
             int count = activeHandler->count;  // src: GUESS (medium)
-            float** cursor = count ? (float**)(&((unsigned long long*)activeHandler->unk128)[(unsigned)(count - 1)]) : 0;  // src: GUESS (medium)
-            long long end = count ? (long long)activeHandler->unk128 - 8LL : 0LL;  // src: GUESS (medium)
+            float** cursor = count ? (float**)(&((unsigned long long*)activeHandler->decals)[(unsigned)(count - 1)]) : 0;  // src: GUESS (medium)
+            long long end = count ? (long long)activeHandler->decals - 8LL : 0LL;  // src: GUESS (medium)
             if ((long long)cursor != end) {
                 while (ok) {
                     float* target = *cursor;  // src: GUESS (low)
@@ -389,7 +389,7 @@ L25:
     }
     {
         SpinLock lk(&PendingDecalQueueProtect);  // src: GUESS (low)
-        BSTArray_InsertAddRef(self->unk18, rec);
+        BSTArray_InsertAddRef(self->pendingSimpleDecals, rec);
     }
     return id;
 }

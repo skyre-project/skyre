@@ -6,8 +6,8 @@ namespace {
 // Struct_140d27330_tableData_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140d27330_tableData_el {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];           // 10
-    unsigned char unk18[0x8];           // 18
+    unsigned char nextIndex[0x8];           // 10  src: GUESS (medium)
+    unsigned char key[0x8];           // 18  src: GUESS (medium)
 };
 }
 
@@ -15,7 +15,7 @@ namespace {
 // Struct_140d27330_v3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d27330_v3 {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int hashValue;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d27330_v3) == 0x18, "Struct_140d27330_v3 layout");
 }
@@ -24,7 +24,7 @@ namespace {
 // Struct_140d27330_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d27330_v2 {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long sizeMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d27330_v2) == 0x10, "Struct_140d27330_v2 layout");
 }
@@ -33,7 +33,7 @@ namespace {
 // Struct_140d27330_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d27330_v8 {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int hashValue;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d27330_v8) == 0x18, "Struct_140d27330_v8 layout");
 }
@@ -54,22 +54,22 @@ extern "C" long long sub_140d27330(long long* self, long long* key /* src: GUESS
     Struct_140d27330_v7* entry;
     if (!tableData) goto L10;
     searchedNode = *key;
-    unk08 = tableData->unk08;
-    nextSlot = (unsigned long long)((Struct_140d27330_v3*)searchedNode)->unk14 & (unsigned long long)unk08;
+    unk08 = tableData->sizeMask;
+    nextSlot = (unsigned long long)((Struct_140d27330_v3*)searchedNode)->hashValue & (unsigned long long)unk08;
     slotIndex = nextSlot;
-    entry = (Struct_140d27330_v7*)&((Struct_140d27330_tableData_el*)tableData)[nextSlot].unk10[0];
-    if (entry->nextSlot == -2 || ((unsigned long long)((Struct_140d27330_v3*)entry->entryNode)->unk14 & (unsigned long long)unk08) != (unsigned long long)nextSlot)
+    entry = (Struct_140d27330_v7*)&((Struct_140d27330_tableData_el*)tableData)[nextSlot].nextIndex[0];
+    if (entry->nextSlot == -2 || ((unsigned long long)((Struct_140d27330_v3*)entry->entryNode)->hashValue & (unsigned long long)unk08) != (unsigned long long)nextSlot)
         goto L10;
     for (;;) {
         Struct_140d27330_v8* entryNode = (Struct_140d27330_v8*)entry->entryNode;
-        if (((unsigned long long)entryNode->unk14 & (unsigned long long)unk08) == (unsigned long long)slotIndex && (long long)entryNode == searchedNode)
+        if (((unsigned long long)entryNode->hashValue & (unsigned long long)unk08) == (unsigned long long)slotIndex && (long long)entryNode == searchedNode)
             break;
         nextSlot = entry->nextSlot;
         if (nextSlot == -1) goto L10;
-        entry = (Struct_140d27330_v7*)&((Struct_140d27330_tableData_el*)tableData)[nextSlot].unk10[0];
+        entry = (Struct_140d27330_v7*)&((Struct_140d27330_tableData_el*)tableData)[nextSlot].nextIndex[0];
     }
     if (nextSlot >= 0)
-        foundEntry = (unsigned long long)&((Struct_140d27330_tableData_el*)tableData)[nextSlot].unk18[0];
+        foundEntry = (unsigned long long)&((Struct_140d27330_tableData_el*)tableData)[nextSlot].key[0];
 L10:
     return foundEntry ? foundEntry + 8 : 0;
 }

@@ -8,7 +8,7 @@ namespace {
 // Struct_14137b590_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14137b590_a1 {
     unsigned char _pad_0[0x60];
-    unsigned char unk60[0x8];  // 60  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14137b590_a1) == 0x68, "Struct_14137b590_a1 layout");
 }
@@ -19,8 +19,8 @@ struct Struct_14137b590_self {
     unsigned char _pad_0[0x38];
     long long chunkOffset;                    // 38  src: GUESS (low)
     long long chunkSize;                    // 40  src: GUESS (low)
-    long long unk48;                    // 48
-    long long unk50;                    // 50
+    long long bytesRead;                    // 48  src: GUESS (low)
+    long long totalBytes;                    // 50  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14137b590_self) == 0x58, "Struct_14137b590_self layout");
 }
@@ -47,7 +47,7 @@ struct ChunkGuard {
 
 extern "C" long long sub_14137b590(Struct_14137b590_a1* reader /* src: GUESS (low) */, long long chunkOffset /* src: GUESS (low) */, long long chunkSize /* src: GUESS (low) */) {
     Struct_14137b590_self* self = (Struct_14137b590_self*)reader;
-    ChunkGuard g((char*)&reader->unk60, (void*)chunkSize);
+    ChunkGuard g((char*)&reader->lock, (void*)chunkSize);
     char* r14 = (char*)self - 0x148;
     long long ret;
     if ((*(int (**)(void*))(*(char**)r14 + 0x58))(r14)) {
@@ -58,14 +58,14 @@ extern "C" long long sub_14137b590(Struct_14137b590_a1* reader /* src: GUESS (lo
         self->chunkSize = chunkSize;
         if (!bnet_Logger_IsMuted(g_bnet_WebSocketJob_CheckReceiveFrame_index, 0)) {
             if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_WebSocketJob_CheckReceiveFrame_index) <= 0) {
-                long long unk48 = self->unk48;
-                long long unk50 = self->unk50;
+                long long unk48 = self->bytesRead;
+                long long unk50 = self->totalBytes;
                 long long downloadName = (*(long long (**)(void*))(*(char**)((char*)self - 0x28) + 0x10))((char*)self - 0x28);
                 bnet_Log_BDK_Network_f8170(0, str_ReadingChunkReading, downloadName, chunkSize, unk50, unk48);
             }
             if (bnet_Logger_GoesToReport(0, g_bnet_WebSocketJob_CheckReceiveFrame_index)) {
-                long long unk48 = self->unk48;
-                long long unk50 = self->unk50;
+                long long unk48 = self->bytesRead;
+                long long unk50 = self->totalBytes;
                 long long secondName = (*(long long (**)(void*))(*(char**)((char*)self - 0x28) + 0x10))((char*)self - 0x28);
                 bnet_ReportLog_bdk_network_f81e0(0, str_ReadingChunkReading, secondName, chunkSize, unk50, unk48);
             }

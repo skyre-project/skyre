@@ -8,7 +8,7 @@ namespace {
 // Struct_140604670_queryCopy: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140604670_queryCopy {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* name;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140604670_queryCopy) == 0x10, "Struct_140604670_queryCopy layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_140604670_altEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140604670_altEntry {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* name;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140604670_altEntry) == 0x10, "Struct_140604670_altEntry layout");
 }
@@ -54,9 +54,9 @@ extern "C" char sub_140604670(Struct_140604670_altEntry* query /* src: GUESS (me
         Struct_140604670_altEntry* entry = (Struct_140604670_altEntry*)GetCreationClubEntryContentId(g_BSPlatform_ContentId_4 + (long long)index * 0x98, entryBuf);  // src: GUESS (medium)
         unsigned int flagsNext = flags | 1;  // src: GUESS (low)
         const char* wantName = str_Empty_19;  // src: GUESS (medium)
-        if (query->unk08)
-            wantName = (char*)query->unk08;
-        const char* entryName = (char*)entry->unk08;  // src: GUESS (medium)
+        if (query->name)
+            wantName = (char*)query->name;
+        const char* entryName = (char*)entry->name;  // src: GUESS (medium)
         const char* entryNameOrEmpty = str_Empty_19;  // src: GUESS (low)
         if (entryName)
             entryNameOrEmpty = entryName;
@@ -69,10 +69,10 @@ extern "C" char sub_140604670(Struct_140604670_altEntry* query /* src: GUESS (me
             Struct_140604670_altEntry* altEntry = (Struct_140604670_altEntry*)GetCreationClubEntryContentId(g_BSPlatform_ContentId_4 + (long long)index * 0x98, altBuf);  // src: GUESS (medium)
             flagsNext |= 2u;
             const char* filterName = str_Empty_19;  // src: GUESS (low)
-            char* filterText = ((Struct_140604670_queryCopy*)queryCopy)->unk08;  // src: GUESS (low)
+            char* filterText = ((Struct_140604670_queryCopy*)queryCopy)->name;  // src: GUESS (low)
             if (filterText)
                 filterName = filterText;
-            const char* altName = (char*)altEntry->unk08;  // src: GUESS (low)
+            const char* altName = (char*)altEntry->name;  // src: GUESS (low)
             const char* altNameOrEmpty = str_Empty_19;  // src: GUESS (low)
             if (altName)
                 altNameOrEmpty = altName;

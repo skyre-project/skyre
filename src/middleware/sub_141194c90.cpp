@@ -9,7 +9,7 @@ namespace {
 // Struct_141194c90_globalBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141194c90_globalBase {
     unsigned char _pad_0[0x888];
-    unsigned char unk888[0x8];  // 888  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 888  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141194c90_globalBase) == 0x890, "Struct_141194c90_globalBase layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_141194c90_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141194c90_a1 {
     unsigned char _pad_0[0x658];
-    unsigned char unk658[0x8];  // 658  src: SHAPE (embedded object: address only)
+    unsigned char segmentList[0x8];  // 658  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141194c90_a1) == 0x660, "Struct_141194c90_a1 layout");
 }
@@ -64,7 +64,7 @@ extern "C" u64 sub_141194c90(Struct_141194c90* heap /* src: GUESS (medium) */, u
 
     *canRetry = 0;
     Struct_141194c90_globalBase* globalBase = (Struct_141194c90_globalBase*)Scaleform_HeapPT_GlobalRoot;
-    EnterCriticalSection((LPCRITICAL_SECTION)&globalBase->unk888);
+    EnterCriticalSection((LPCRITICAL_SECTION)&globalBase->lock);
 
     SegNode* node = (SegNode*)GHeapBookkeeper_Alloc((unsigned long long*)heap->unk10, 0x40);
     SegNode* result = nullptr;
@@ -86,7 +86,7 @@ extern "C" u64 sub_141194c90(Struct_141194c90* heap /* src: GUESS (medium) */, u
             node->alignedAddr = rawAddr;
             if (!rawAddr) {
                 GHeapBookkeeper_Free((u64*)heap->unk10, (u64)node, node->segSize);
-                LeaveCriticalSection((LPCRITICAL_SECTION)&globalBase->unk888);
+                LeaveCriticalSection((LPCRITICAL_SECTION)&globalBase->lock);
                 return 0;
             }
 
@@ -132,14 +132,14 @@ extern "C" u64 sub_141194c90(Struct_141194c90* heap /* src: GUESS (medium) */, u
                     dataSize,
                     alignSize);
                 GHeapBookkeeper_Free((u64*)heap->unk10, (u64)node, node->segSize);
-                LeaveCriticalSection((LPCRITICAL_SECTION)&globalBase->unk888);
+                LeaveCriticalSection((LPCRITICAL_SECTION)&globalBase->lock);
                 return 0;
             }
 
             GHeapPageTable_SetSegmentInRange(Scaleform_HeapPT_GlobalPageTable, curAddr, curSize, (u64)node);
         }
 
-        SegNode* listHead = (SegNode*)((Struct_141194c90_a1*)heap)->unk658;
+        SegNode* listHead = (SegNode*)((Struct_141194c90_a1*)heap)->segmentList;
         result = node;
         node->prev = listHead->prev;
         node->next = listHead;
@@ -151,6 +151,6 @@ extern "C" u64 sub_141194c90(Struct_141194c90* heap /* src: GUESS (medium) */, u
         *canRetry = 1;
     }
 
-    LeaveCriticalSection((LPCRITICAL_SECTION)&globalBase->unk888);
+    LeaveCriticalSection((LPCRITICAL_SECTION)&globalBase->lock);
     return (u64)result;
 }

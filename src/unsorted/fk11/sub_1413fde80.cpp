@@ -8,13 +8,13 @@ namespace {
 // Struct_1413fde80_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1413fde80_a2 {
     unsigned char _pad_0[0x518];
-    int unk518;  // 518
+    int language;  // 518  src: GUESS (medium)
     unsigned char _pad_51C[0x1AC];
-    unsigned long long unk6C8;          // 6C8
-    unsigned char unk6D0;               // 6D0
+    unsigned long long publishTime;          // 6C8  src: GUESS (medium)
+    unsigned char hasPublishTime;               // 6D0  src: GUESS (medium)
     unsigned char _pad_6D1[0x7];
-    unsigned long long unk6D8;          // 6D8
-    unsigned char unk6E0;               // 6E0
+    unsigned long long deleteTime;          // 6D8  src: GUESS (medium)
+    unsigned char hasDeleteTime;               // 6E0  src: GUESS (medium)
     unsigned char _pad_6E1[0x7];
 };
 static_assert(sizeof(Struct_1413fde80_a2) == 0x6E8, "Struct_1413fde80_a2 layout");
@@ -165,7 +165,7 @@ extern "C" void sub_1413fde80(const char* jsonObject /* src: GUESS (low) */, cha
         char* s = lang.b.sso;
         if (lang.b.cap_end != lang.b.data)
             s = lang.b.data;
-        ((Struct_1413fde80_a2*)record)->unk518 = bnet_ParseLanguage(s);
+        ((Struct_1413fde80_a2*)record)->language = bnet_ParseLanguage(s);
     }
 
     if (!ReadJsonBool((void**)&ctxFlags, "deleted", record + 0x51C, 0, 0))
@@ -224,18 +224,18 @@ extern "C" void sub_1413fde80(const char* jsonObject /* src: GUESS (low) */, cha
 
     unsigned long long tval = 0;
     if (ReadJsonTime((void**)&ctxTimes, "ptime", &tval, 1, 1)) {
-        bool was_zero = ((Struct_1413fde80_a2*)record)->unk6D0 == 0;
-        ((Struct_1413fde80_a2*)record)->unk6C8 = tval;
+        bool was_zero = ((Struct_1413fde80_a2*)record)->hasPublishTime == 0;
+        ((Struct_1413fde80_a2*)record)->publishTime = tval;
         if (was_zero)
-            ((Struct_1413fde80_a2*)record)->unk6D0 = 1;
+            ((Struct_1413fde80_a2*)record)->hasPublishTime = 1;
     }
 
     tval = 0;
     if (ReadJsonTime((void**)&ctxTimes, "dtime", &tval, 1, 1)) {
-        bool was_zero = ((Struct_1413fde80_a2*)record)->unk6E0 == 0;
-        ((Struct_1413fde80_a2*)record)->unk6D8 = tval;
+        bool was_zero = ((Struct_1413fde80_a2*)record)->hasDeleteTime == 0;
+        ((Struct_1413fde80_a2*)record)->deleteTime = tval;
         if (was_zero)
-            ((Struct_1413fde80_a2*)record)->unk6E0 = 1;
+            ((Struct_1413fde80_a2*)record)->hasDeleteTime = 1;
     }
 
     bnet_Json_ReadArray_e82a0(

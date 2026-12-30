@@ -18,7 +18,7 @@ namespace {
 // Struct_140636820_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140636820_list {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* head;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140636820_list) == 0x10, "Struct_140636820_list layout");
 }
@@ -29,19 +29,19 @@ extern "C" void sub_140636820(Struct_140636820_list* list /* src: GUESS (low) */
 
 // Walks the chain at list[1], clearing each link and freeing nested chains.
 extern "C" void sub_140636820(Struct_140636820_list* list /* src: GUESS (low) */) throw(...) {
-    Struct_140636820_cur* cur = (Struct_140636820_cur*)list->unk08;  // src: GUESS (medium)
+    Struct_140636820_cur* cur = (Struct_140636820_cur*)list->head;  // src: GUESS (medium)
     Opaque_140636820_result* result;  // src: GUESS (medium)
     if (cur) {
         do {
             result = (Opaque_140636820_result*)(&cur->next);
             cur = cur->next;
             *(void**)result = 0;
-            Struct_140636820_cur* head = (Struct_140636820_cur*)list->unk08;  // src: GUESS (medium)
+            Struct_140636820_cur* head = (Struct_140636820_cur*)list->head;  // src: GUESS (medium)
             if (head) {
-                CallNoexcept(sub_140636820, (Struct_140636820_list*)list->unk08);  // src: GUESS (low)
+                CallNoexcept(sub_140636820, (Struct_140636820_list*)list->head);  // src: GUESS (low)
                 CallNoexcept(operator_delete_sized, (void*)(head), 0x10);
             }
-            list->unk08 = cur;
+            list->head = cur;
         } while (cur);
         list->unk00 = 0;
     } else {

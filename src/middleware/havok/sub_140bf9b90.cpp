@@ -10,7 +10,7 @@
 namespace {
 // Struct_140bf9b90_queueData_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140bf9b90_queueData_el {
-    unsigned char unk00[0x8];  // 00
+    unsigned char queueEntry[0x8];  // 00  src: GUESS (low)
 };
 }
 
@@ -18,9 +18,9 @@ namespace {
 // Struct_140bf9b90_Value: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bf9b90_Value {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long writeCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long bufferEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bf9b90_Value) == 0x20, "Struct_140bf9b90_Value layout");
 }
@@ -28,10 +28,10 @@ static_assert(sizeof(Struct_140bf9b90_Value) == 0x20, "Struct_140bf9b90_Value la
 namespace {
 // Struct_140bf9b90_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bf9b90_p {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timestamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bf9b90_p) == 0x18, "Struct_140bf9b90_p layout");
 }
@@ -51,12 +51,12 @@ struct Opaque_140bf9b90_a4;  // src: SHAPE (opaque placeholder: the pointer is o
 extern "C" int sub_140bf9b90(hkJobQueue* lpCriticalSection, int oldJobType /* name src: FO4_PDB */, unsigned int priority /* name src: FO4_PDB */, Opaque_140bf9b90_a4* jobInOut /* name src: FO4_PDB */, int waitStatus /* name src: FO4_PDB */) {
     long long savedOldJobType = oldJobType;
     Struct_140bf9b90_Value* Value = (Struct_140bf9b90_Value*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140bf9b90_p* p = (Struct_140bf9b90_p*)Value->unk08;
-    if ((unsigned long long)p < Value->unk18) {
-        p->unk00 = str_TtGetNextJob;
+    Struct_140bf9b90_p* p = (Struct_140bf9b90_p*)Value->writeCursor;
+    if ((unsigned long long)p < Value->bufferEnd) {
+        p->timerName = str_TtGetNextJob;
         unsigned long long t = __rdtsc();
-        p->unk08 = t;
-        Value->unk08 = (unsigned long long)&p->unk10;
+        p->timestamp = t;
+        Value->writeCursor = (unsigned long long)&p->nextRecord;
     }
     unsigned char buffer[0x2b0];
     bool hasOldJob = true;

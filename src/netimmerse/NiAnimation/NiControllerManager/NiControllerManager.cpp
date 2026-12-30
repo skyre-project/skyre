@@ -65,7 +65,7 @@ namespace {
 // Struct_140f523e0_mappedRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f523e0_mappedRef {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f523e0_mappedRef) == 0xC, "Struct_140f523e0_mappedRef layout");
 }
@@ -83,7 +83,7 @@ namespace {
 // Struct_140f523e0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f523e0_this {
     unsigned char _pad_0[0xBC];
-    unsigned int unkBC;  // BC
+    unsigned int tempBlendSeqCount;  // BC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f523e0_this) == 0xC0, "Struct_140f523e0_this layout");
 }
@@ -100,7 +100,7 @@ static_assert(sizeof(Struct_140f52b70_rtti) == 0x10, "Struct_140f52b70_rtti layo
 namespace {
 // Struct_140f523e0_srcSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f523e0_srcSlot {
-    void* unk00;  // 00
+    void* sequence;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f523e0_srcSlot) == 0x8, "Struct_140f523e0_srcSlot layout");
 }
@@ -128,7 +128,7 @@ struct BSStringPool__Entry;
 namespace {
 // Struct_140f523e0_n: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f523e0_n {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     Struct_140f523e0_mappedRef* mappedRef;  // 08  src: GUESS (low)
     Struct_140f523e0_n* next;          // 10  src: GUESS (medium)
 };
@@ -585,9 +585,9 @@ long long NiControllerManager::ProcessClone(NiCloningProcess* cloning /* src: GU
     BSCRC32_CRC_8Bytes(&srcHash, (unsigned long long)this);
     Opaque_140f523e0_cloneMgr* cloneMgr = (Opaque_140f523e0_cloneMgr*)lookup((char*)cloning, srcHash, (unsigned long long)this, 0);  // src: GUESS (medium)
 
-    for (unsigned k = 0; k < ((Struct_140f523e0_this*)this)->unkBC; ++k) {
+    for (unsigned k = 0; k < ((Struct_140f523e0_this*)this)->tempBlendSeqCount; ++k) {
         Struct_140f523e0_srcSlot* srcSlot = &((Struct_140f523e0_srcSlot*)this->tempBlendSeqs.unk00)[k];
-        unsigned long long key = (unsigned long long)srcSlot->unk00;
+        unsigned long long key = (unsigned long long)srcSlot->sequence;
         unsigned keyHash = 0;  // src: GUESS (medium)
         BSCRC32_CRC_8Bytes(&keyHash, key);
 
@@ -598,7 +598,7 @@ long long NiControllerManager::ProcessClone(NiCloningProcess* cloning /* src: GU
             unsigned long long idx = keyHash & (cloning->cloneMap.capacity - 1);
             Struct_140f523e0_n* n = &((Struct_140f523e0_n*)mapTable)[idx];
             while (n->next) {
-                if (n->unk00 == key) {
+                if (n->key == key) {
                     hitNode = n;
                     break;
                 }
@@ -610,7 +610,7 @@ long long NiControllerManager::ProcessClone(NiCloningProcess* cloning /* src: GU
         if (hitNode) {
             Struct_140f523e0_mappedRef* mappedRef = hitNode->mappedRef;  // src: GUESS (medium)
             if (mappedRef)
-                _InterlockedIncrement((volatile long*)&mappedRef->unk08);
+                _InterlockedIncrement((volatile long*)&mappedRef->refCount);
             appendRef((char*)cloneMgr, (char**)&mappedRef);
             if (mappedRef)
                 releaseRef((char*)mappedRef);
@@ -665,7 +665,7 @@ void* NiControllerManager::CreateTempBlendSequence(NiControllerSequence* seq /* 
     unsigned char didFind = 0;  // src: GUESS (medium)
     long long holder = 0;  // src: GUESS (low)
 
-    if (((Struct_140f523e0_this*)this)->unkBC) {
+    if (((Struct_140f523e0_this*)this)->tempBlendSeqCount) {
         NiControllerSequence** arr = (NiControllerSequence**)this->tempBlendSeqs.unk00;
         do {
             NiControllerSequence* cand = arr[i];  // src: GUESS (medium)
@@ -674,7 +674,7 @@ void* NiControllerManager::CreateTempBlendSequence(NiControllerSequence* seq /* 
                 break;
             }
             i++;
-        } while (i < ((Struct_140f523e0_this*)this)->unkBC);
+        } while (i < ((Struct_140f523e0_this*)this)->tempBlendSeqCount);
     }
 
     if (blendSeq) {

@@ -8,12 +8,12 @@ namespace {
 // Struct_140e6b3d0_img: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e6b3d0_img {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x10];
-    int unk1C;                          // 1C
-    char* unk20;                        // 20
+    int pitch;                          // 1C  src: GUESS (medium)
+    char* pixels;                        // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
-    char* unk30;  // 30
+    char* colorMap;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e6b3d0_img) == 0x38, "Struct_140e6b3d0_img layout");
 }
@@ -155,7 +155,7 @@ extern "C" char* sub_140e6b3d0(void* file, unsigned fmt, void* alloc /* src: GUE
     int y = (descriptor & 0x20) ? 0 : (int)height - 1;
     while (row < height) {
         int ay = y < 0 ? -y : y;
-        unsigned char* dstRow = (unsigned char*)img->unk20 + (unsigned)(ay * img->unk1C);
+        unsigned char* dstRow = (unsigned char*)img->pixels + (unsigned)(ay * img->pitch);
         unsigned char* target = (srcFmt != fmt) ? buf : dstRow;
         if (Read(file, target, srcPitch) != srcPitch)
             break;
@@ -172,9 +172,9 @@ extern "C" char* sub_140e6b3d0(void* file, unsigned fmt, void* alloc /* src: GUE
                 target[k + 2] = t;
             }
         } else if (fmt == 0x64) {
-            GArrayData_Resize_6baa0(&img->unk30, cmapLen);
+            GArrayData_Resize_6baa0(&img->colorMap, cmapLen);
             for (unsigned long long k = 0, n = cmapLen; n != 0; k += 4, --n) {
-                unsigned char* p = (unsigned char*)img->unk30 + k;
+                unsigned char* p = (unsigned char*)img->colorMap + k;
                 p[2] = pal.entries[k];
                 p[1] = pal.entries[k + 1];
                 p[0] = pal.entries[k + 2];
@@ -194,7 +194,7 @@ extern "C" char* sub_140e6b3d0(void* file, unsigned fmt, void* alloc /* src: GUE
         ((void (*)(void*, void*))VT(GMemory_pGlobalHeap)[0x60 / 8])(GMemory_pGlobalHeap, buf);
     char* result = 0;
     if (row >= height) {
-        ++img->unk08;
+        ++img->refCount;
         result = (char*)img;
     }
     GRefCountNTSImpl_Release(img);

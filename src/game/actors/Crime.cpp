@@ -29,7 +29,7 @@
 namespace {
 // Struct_1407b73d0_unk28_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1407b73d0_unk28_el {
-    unsigned char unk00[0x4];  // 00
+    unsigned char handle[0x4];  // 00  src: GUESS (medium)
 };
 }
 namespace {
@@ -53,10 +53,10 @@ BSA33_DEFINE_LOCKG(LockG, BSReadWriteLock_LockForRead, BSReadWriteLock_UnlockFor
 namespace {
 // Struct_1407b7210_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407b7210_list {
-    unsigned* unk00;  // +00
-    unsigned int unk08;  // +08
+    unsigned* handles;  // +00  src: GUESS (medium)
+    unsigned int capacity;  // +08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char size[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407b7210_list) == 0x18, "Struct_1407b7210_list layout");
 }
@@ -78,7 +78,7 @@ namespace {
 // Struct_1407b73d0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407b73d0_self {
     unsigned char _pad_0[0x6C];
-    unsigned char unk6C[0x4];  // 6C  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x4];  // 6C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407b73d0_self) == 0x70, "Struct_1407b73d0_self layout");
 }
@@ -86,7 +86,7 @@ namespace {
 // Struct_1407b73d0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407b73d0_refObj {
     unsigned char _pad_0[0x70];
-    unsigned char unk70[0x88];          // 70  src: SHAPE (embedded object: address only)
+    unsigned char extraList[0x88];          // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* ownerLink;                        // F8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407b73d0_refObj) == 0x100, "Struct_1407b73d0_refObj layout");
@@ -373,7 +373,7 @@ void Crime::AddtoActorKnowList(unsigned* value /* src: GUESS (medium) */) {
     Struct_1407b7210_list* list = (Struct_1407b7210_list*)&self->unk28;  // src: GUESS (medium)
     int matchIndex = -1;  // src: GUESS (medium)
     unsigned idx = 0;  // src: GUESS (medium)
-    unsigned count = *(unsigned int*)&list->unk10;  // src: GUESS (medium)
+    unsigned count = *(unsigned int*)&list->size;  // src: GUESS (medium)
     bool dup = false;  // src: GUESS (high)
     if (count != 0) {
         do {
@@ -382,7 +382,7 @@ void Crime::AddtoActorKnowList(unsigned* value /* src: GUESS (medium) */) {
                 break;
             }
             matchIndex = idx;
-            if ((list->unk00)[idx] != *value) matchIndex = -1;
+            if ((list->handles)[idx] != *value) matchIndex = -1;
             idx++;
         } while (idx < count);
         if (matchIndex != -1) dup = true;
@@ -394,8 +394,8 @@ void Crime::AddtoActorKnowList(unsigned* value /* src: GUESS (medium) */) {
         } functor;  // src: GUESS (low)
         functor.vt = vtbl_1417e16e8;
         functor.a = list;
-        unsigned insertIdx = BSTArrayBase_AddUninitialized(&list->unk10, &functor, list->unk08, 4);  // src: GUESS (medium)
-        if (insertIdx != 0xffffffff) (list->unk00)[insertIdx] = *value;
+        unsigned insertIdx = BSTArrayBase_AddUninitialized(&list->size, &functor, list->capacity, 4);  // src: GUESS (medium)
+        if (insertIdx != 0xffffffff) (list->handles)[insertIdx] = *value;
         (self->unk00)++;
     }
 }
@@ -407,7 +407,7 @@ void Crime::AddtoActorKnowList(unsigned* value /* src: GUESS (medium) */) {
 void Crime::ClearActorKnowList() {
     SKD_FN(1407b73d0);
     Struct_1407b6e80* self = (Struct_1407b6e80*)this;
-    Lock scopedLock((char*)((Struct_1407b73d0_self*)self)->unk6C);  // src: GUESS (medium) guard for the handle list
+    Lock scopedLock((char*)((Struct_1407b73d0_self*)self)->lock);  // src: GUESS (medium) guard for the handle list
     unsigned index = 0;  // src: GUESS (high) loop counter over handle array
     if (self->unk38 != 0) {
         do {
@@ -416,7 +416,7 @@ void Crime::ClearActorKnowList() {
             if (refObj) {
                 AIProcess* ownerLink = (AIProcess*)refObj->ownerLink;  // src: GUESS (medium) back-link to owner
                 if (ownerLink && AIProcess_GetCrimeReaction(ownerLink) == (char*)self) AIProcess_SetCrimeReaction(refObj->ownerLink, 0);
-                Struct_140339670* chainHead = (Struct_140339670*)ExtraDataList_GetPlayerCrimeList(&refObj->unk70);  // src: GUESS (medium) list head
+                Struct_140339670* chainHead = (Struct_140339670*)ExtraDataList_GetPlayerCrimeList(&refObj->extraList);  // src: GUESS (medium) list head
                 if (chainHead) {
                     Struct_140339670* chainNext = chainHead->unk08;  // src: GUESS (medium) second node
                     if (chainNext || chainHead->unk00) {

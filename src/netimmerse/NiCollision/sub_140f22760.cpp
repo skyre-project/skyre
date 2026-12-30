@@ -8,7 +8,7 @@ namespace {
 // Struct_140f22760_objA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f22760_objA {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* bvhRoot;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f22760_objA) == 0x48, "Struct_140f22760_objA layout");
 }
@@ -18,7 +18,7 @@ namespace {
 struct Struct_140f22760_setupA {
     unsigned char _pad_0[0x10];
     void* unk10;                        // 10
-    unsigned int unk18;                 // 18
+    unsigned int maxDepth;                 // 18  src: GUESS (medium)
     unsigned int unk1C;                 // 1C
 };
 static_assert(sizeof(Struct_140f22760_setupA) == 0x20, "Struct_140f22760_setupA layout");
@@ -29,8 +29,8 @@ extern "C" void NiCollisionData_CreateOBB(NiCollisionData*, unsigned int);  // 1
 extern "C" long long NiCollisionData_TestOBBCollisions(void* p, float f, void* q, void* r, void* s, int a, int b);  // 140f24010
 
 extern "C" __int64 sub_140f22760(float f /* src: GUESS (low) */, Struct_140f22760_objA* objA /* src: GUESS (medium) */, Struct_140f22760_objA* objB /* src: GUESS (medium) */, Struct_140f22760_setupA* setupA /* src: GUESS (medium) */, Struct_140f22760_setupA* setupB /* src: GUESS (medium) */) {
-    CollisionBvhNode* subA = (CollisionBvhNode*)objA->unk40;  // src: GUESS (medium)
-    Struct_140f22760* subB = (Struct_140f22760*)objB->unk40;  // src: GUESS (medium)
+    CollisionBvhNode* subA = (CollisionBvhNode*)objA->bvhRoot;  // src: GUESS (medium)
+    Struct_140f22760* subB = (Struct_140f22760*)objB->bvhRoot;  // src: GUESS (medium)
     // Lazily initialise each sub-object when its slot at +0x60 is still empty.
     if (!subA->worldVertices)
         NiCollisionData_CreateWorldVertices(subA);
@@ -43,5 +43,5 @@ extern "C" __int64 sub_140f22760(float f /* src: GUESS (low) */, Struct_140f2276
     // Final step is NiCollisionData::UpdateOBBPair (sub_140f24010).
     return NiCollisionData_TestOBBCollisions(subA, f, subB,
                                              setupA->unk10, setupB->unk10,
-                                             setupA->unk18, setupB->unk18);
+                                             setupA->maxDepth, setupB->maxDepth);
 }

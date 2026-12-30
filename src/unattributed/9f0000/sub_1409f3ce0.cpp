@@ -8,14 +8,14 @@ namespace {
 // Struct_1409f3ce0_queue: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409f3ce0_queue {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x18];          // 18
-    void* unk30;                        // 30
+    unsigned char pendingRegisters[0x18];          // 18  src: GUESS (medium)
+    void* pendingUnregisters;                        // 30  src: GUESS (medium)
     unsigned char _pad_38[0x8];
     unsigned int count;  // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
-    unsigned unk48;  // 48
+    unsigned lock;  // 48  src: GUESS (medium)
     unsigned char _pad_4C[0x4];
-    char unk50;  // 50
+    char isNotifying;  // 50  src: GUESS (medium)
     unsigned char _pad_51[0x7];
 };
 static_assert(sizeof(Struct_1409f3ce0_queue) == 0x58, "Struct_1409f3ce0_queue layout");
@@ -75,9 +75,9 @@ extern "C" void sub_1409f3ce0(Struct_1409f3ce0_queue* queue /* src: GUESS (mediu
     if (!item)
         return;
     s64 itemCopy = item;  // src: GUESS (medium) — address is passed to the insert helper
-    LockRel lockGuard((unsigned*)&queue->unk48);  // src: GUESS (low)
-    if (queue->unk50) {
-        Arr* activeArr = (Arr*)&queue->unk18;  // src: GUESS (medium)
+    LockRel lockGuard((unsigned*)&queue->lock);  // src: GUESS (low)
+    if (queue->isNotifying) {
+        Arr* activeArr = (Arr*)&queue->pendingRegisters;  // src: GUESS (medium)
         if (FindIdx(activeArr, item) == 0xFFFFFFFFu)
             BSTArray_Push_dad70(activeArr, &itemCopy);
     } else {
@@ -91,14 +91,14 @@ extern "C" void sub_1409f3ce0(Struct_1409f3ce0_queue* queue /* src: GUESS (mediu
         unsigned i = 0;  // src: GUESS (high)
         if (count) {
             while (foundIdx == 0xFFFFFFFFu) {
-                if (((long long*)queue->unk30)[i] == item) foundIdx = i;
+                if (((long long*)queue->pendingUnregisters)[i] == item) foundIdx = i;
                 if (++i >= count) break;
             }
             if (foundIdx != 0xFFFFFFFFu) {
                 // Remove the found entry; when it is the last element, move the one before it.
                 int moveCount = 1;  // src: GUESS (low)
                 if (count - foundIdx == 1) moveCount = count - foundIdx - 1;
-                BSTArrayBase_MoveItems(&queue->count, queue->unk30, foundIdx, count - moveCount, moveCount, 8);
+                BSTArrayBase_MoveItems(&queue->count, queue->pendingUnregisters, foundIdx, count - moveCount, moveCount, 8);
                 --queue->count;
             }
         }

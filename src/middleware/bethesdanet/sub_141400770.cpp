@@ -15,13 +15,13 @@ namespace {
 // Struct_141400770_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141400770_a2 {
     unsigned char _pad_0[0x720];
-    unsigned char unk720[0x4];          // 720  src: SHAPE (embedded object: address only)
-    unsigned char unk724[0x4];          // 724  src: SHAPE (embedded object: address only)
-    unsigned char unk728[0x8];          // 728  src: SHAPE (embedded object: address only)
-    unsigned char unk730[0x8];          // 730  src: SHAPE (embedded object: address only)
-    unsigned char unk738[0x60];         // 738  src: SHAPE (embedded object: address only)
-    unsigned char unk798[0x8];          // 798  src: SHAPE (embedded object: address only)
-    unsigned char unk7A0[0x8];          // 7A0  src: SHAPE (embedded object: address only)
+    unsigned char isPurchasedPlatform[0x4];          // 720  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char platform[0x4];          // 724  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char geoRestricted[0x8];          // 728  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char catalogId[0x8];          // 730  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char catalogExternalId[0x60];         // 738  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char catalogItemId[0x8];          // 798  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char catalogItemExternalId[0x8];          // 7A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141400770_a2) == 0x7A8, "Struct_141400770_a2 layout");
 }
@@ -58,21 +58,21 @@ extern "C" void sub_141400770(Struct_141400770_a1* self /* src: GUESS (medium) *
         stringContext[1] = self;
         stringContext[2] = error;
         stringContext[3] = request;
-        if (ReadJsonBool(purchasedContext, "purchased_platform", &marketplaceData->unk720, 0, false)) {
-            if (ReadJsonEnum_ed2b0(priceContext, "platform", (void*)bnet_PlatformStringToEnum, &marketplaceData->unk724, false)) {
+        if (ReadJsonBool(purchasedContext, "purchased_platform", &marketplaceData->isPurchasedPlatform, 0, false)) {
+            if (ReadJsonEnum_ed2b0(priceContext, "platform", (void*)bnet_PlatformStringToEnum, &marketplaceData->platform, false)) {
                 priceContext[0] = (void*)nm;
                 priceContext[1] = self;
                 priceContext[2] = error;
                 priceContext[3] = request;
-                if (ReadJsonUInt64(priceContext, "catalog_id", &marketplaceData->unk730, 0, false)) {
-                    if (ReadJsonString_ee900(stringContext, "catalog_external_id", &marketplaceData->unk738, 0, false)) {
+                if (ReadJsonUInt64(priceContext, "catalog_id", &marketplaceData->catalogId, 0, false)) {
+                    if (ReadJsonString_ee900(stringContext, "catalog_external_id", &marketplaceData->catalogExternalId, 0, false)) {
                         priceContext[0] = (void*)nm;
                         priceContext[1] = self;
                         priceContext[2] = error;
                         priceContext[3] = request;
-                        if (ReadJsonUInt64(priceContext, "catalog_item_id", &marketplaceData->unk798, 0, false)) {
-                            if (ReadJsonString_ee900(stringContext, "catalog_item_external_id", &marketplaceData->unk7A0, 0, false)) {
-                                ReadJsonInt(currencyContext, "geo_restricted", &marketplaceData->unk728, true, true);
+                        if (ReadJsonUInt64(priceContext, "catalog_item_id", &marketplaceData->catalogItemId, 0, false)) {
+                            if (ReadJsonString_ee900(stringContext, "catalog_item_external_id", &marketplaceData->catalogItemExternalId, 0, false)) {
+                                ReadJsonInt(currencyContext, "geo_restricted", &marketplaceData->geoRestricted, true, true);
                                 if (!*error)
                                     bnet_Catalog_ConvertPriceArrayBase(self, marketplaceData, error, request);
                             }

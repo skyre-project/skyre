@@ -13,9 +13,9 @@ namespace {
 // Struct_140269df0_defaultObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140269df0_defaultObj {
     unsigned char _pad_0[0x118];
-    char* unk118;  // 118
+    char* combatStyle;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0xABF];
-    unsigned char unkBDF[0x1];  // BDF  src: SHAPE (embedded object: address only)
+    unsigned char hasCombatStyle[0x1];  // BDF  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140269df0_defaultObj) == 0xBE0, "Struct_140269df0_defaultObj layout");
 }
@@ -24,15 +24,15 @@ namespace {
 // Struct_140269bd0_globalStyle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140269bd0_globalStyle {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
+    unsigned char generalData[0x10];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char magicScoreMults[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long staffScoreMult;                    // 40  src: GUESS (medium)
-    unsigned char unk48[0x10];          // 48  src: SHAPE (embedded object: address only)
-    unsigned char unk58[0x10];          // 58  src: SHAPE (embedded object: address only)
-    unsigned char unk68[0x10];          // 68  src: SHAPE (embedded object: address only)
+    unsigned char meleeData[0x10];          // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char bashMults[0x10];          // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char closeRangeData[0x10];          // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int strafeMult;                 // 78  src: GUESS (medium)
-    unsigned char unk7C[0x10];          // 7C  src: SHAPE (embedded object: address only)
-    unsigned char unk8C[0x10];          // 8C  src: SHAPE (embedded object: address only)
+    unsigned char flightData[0x10];          // 7C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char flightTimeData[0x10];          // 8C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int flags;                 // 9C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140269bd0_globalStyle) == 0xA0, "Struct_140269bd0_globalStyle layout");
@@ -42,15 +42,15 @@ namespace {
 // Struct_140269df0_srcRecord: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140269df0_srcRecord {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
+    unsigned char generalData[0x10];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char magicScoreMults[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     double staffScoreMult;                       // 40  src: GUESS (medium)
-    unsigned char unk48[0x10];          // 48  src: SHAPE (embedded object: address only)
-    unsigned char unk58[0x10];          // 58  src: SHAPE (embedded object: address only)
-    unsigned char unk68[0x10];          // 68  src: SHAPE (embedded object: address only)
+    unsigned char meleeData[0x10];          // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char bashMults[0x10];          // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char closeRangeData[0x10];          // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int strafeMult;                 // 78  src: GUESS (medium)
-    unsigned char unk7C[0x10];          // 7C  src: SHAPE (embedded object: address only)
-    unsigned char unk8C[0x10];          // 8C  src: SHAPE (embedded object: address only)
+    unsigned char flightData[0x10];          // 7C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char flightTimeData[0x10];          // 8C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int flagBits;                 // 9C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140269df0_srcRecord) == 0xA0, "Struct_140269df0_srcRecord layout");
@@ -65,7 +65,7 @@ struct Struct_140269bd0_settings {
     unsigned char _pad_0[0x118];
     void* globalStyle;  // 118  src: GUESS (low)
     unsigned char _pad_120[0xABF];
-    unsigned char unkBDF;  // BDF
+    unsigned char hasCombatStyle;  // BDF  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140269bd0_settings) == 0xBE0, "Struct_140269bd0_settings layout");
 }
@@ -196,18 +196,18 @@ long long TESCombatStyle::Construct() {
     // default object manager's form flags: bit 3 gates copying the global settings block
     if ((BGSDefaultObjectManager_func()->formFlags >> 3) & 1) {
         Struct_140269bd0_settings* settings = (Struct_140269bd0_settings*)BGSDefaultObjectManager_func();  // src: GUESS (medium) global combat settings block
-        if (settings->unkBDF) {
+        if (settings->hasCombatStyle) {
             Struct_140269bd0_globalStyle* globalStyle = (Struct_140269bd0_globalStyle*)settings->globalStyle;  // src: GUESS (medium) default combat style to copy
             if (globalStyle) {
-                _mm_storeu_si128((__m128i*)&this->generalData, _mm_loadu_si128((const __m128i*)&globalStyle->unk20));
-                _mm_storeu_si128((__m128i*)&this->generalData.magicScoreMult, _mm_loadu_si128((const __m128i*)&globalStyle->unk30));  // src: GUESS (confidence: medium) (read off the code: member TESCombatStyle)
+                _mm_storeu_si128((__m128i*)&this->generalData, _mm_loadu_si128((const __m128i*)&globalStyle->generalData));
+                _mm_storeu_si128((__m128i*)&this->generalData.magicScoreMult, _mm_loadu_si128((const __m128i*)&globalStyle->magicScoreMults));  // src: GUESS (confidence: medium) (read off the code: member TESCombatStyle)
                 *(long long*)&this->generalData.staffScoreMult = globalStyle->staffScoreMult;
-                _mm_storeu_si128((__m128i*)&this->meleeData, _mm_loadu_si128((const __m128i*)&globalStyle->unk48));
-                _mm_storeu_si128((__m128i*)&this->meleeData.bashRecoilMult, _mm_loadu_si128((const __m128i*)&globalStyle->unk58));
-                _mm_storeu_si128((__m128i*)&this->closeRangeData, _mm_loadu_si128((const __m128i*)&globalStyle->unk68));
+                _mm_storeu_si128((__m128i*)&this->meleeData, _mm_loadu_si128((const __m128i*)&globalStyle->meleeData));
+                _mm_storeu_si128((__m128i*)&this->meleeData.bashRecoilMult, _mm_loadu_si128((const __m128i*)&globalStyle->bashMults));
+                _mm_storeu_si128((__m128i*)&this->closeRangeData, _mm_loadu_si128((const __m128i*)&globalStyle->closeRangeData));
                 *(unsigned int*)&this->longRangeData.strafeMult = globalStyle->strafeMult;
-                _mm_storeu_si128((__m128i*)&this->flightData, _mm_loadu_si128((const __m128i*)&globalStyle->unk7C));
-                _mm_storeu_si128((__m128i*)&this->flightData.groundAttackTimeMult, _mm_loadu_si128((const __m128i*)&globalStyle->unk8C));
+                _mm_storeu_si128((__m128i*)&this->flightData, _mm_loadu_si128((const __m128i*)&globalStyle->flightData));
+                _mm_storeu_si128((__m128i*)&this->flightData.groundAttackTimeMult, _mm_loadu_si128((const __m128i*)&globalStyle->flightTimeData));
                 this->flags = globalStyle->flags;
             }
         }
@@ -222,18 +222,18 @@ void TESCombatStyle::InitializeData() {
     TESForm* defaultObj = BGSDefaultObjectManager_func();  // src: GUESS (low) (default object manager result)
     if (bit3(defaultObj->formFlags)) {
         defaultObj = BGSDefaultObjectManager_func();  // src: GUESS (low)
-        if (*((char*)((Struct_140269df0_defaultObj*)defaultObj)->unkBDF)) {
-            Struct_140269df0_srcRecord* srcRecord = (Struct_140269df0_srcRecord*)((Struct_140269df0_defaultObj*)defaultObj)->unk118;  // src: GUESS (medium) (copy source at +0x118)
+        if (*((char*)((Struct_140269df0_defaultObj*)defaultObj)->hasCombatStyle)) {
+            Struct_140269df0_srcRecord* srcRecord = (Struct_140269df0_srcRecord*)((Struct_140269df0_defaultObj*)defaultObj)->combatStyle;  // src: GUESS (medium) (copy source at +0x118)
             if (srcRecord) {
-                _mm_storeu_ps((float*)&this->generalData, _mm_loadu_ps((const float*)&srcRecord->unk20));
-                _mm_storeu_ps(&this->generalData.magicScoreMult, _mm_loadu_ps((const float*)&srcRecord->unk30));
+                _mm_storeu_ps((float*)&this->generalData, _mm_loadu_ps((const float*)&srcRecord->generalData));
+                _mm_storeu_ps(&this->generalData.magicScoreMult, _mm_loadu_ps((const float*)&srcRecord->magicScoreMults));
                 *(double*)&this->generalData.staffScoreMult = srcRecord->staffScoreMult;
-                _mm_storeu_ps((float*)&this->meleeData, _mm_loadu_ps((const float*)&srcRecord->unk48));
-                _mm_storeu_ps(&this->meleeData.bashRecoilMult, _mm_loadu_ps((const float*)&srcRecord->unk58));
-                _mm_storeu_ps((float*)&this->closeRangeData, _mm_loadu_ps((const float*)&srcRecord->unk68));
+                _mm_storeu_ps((float*)&this->meleeData, _mm_loadu_ps((const float*)&srcRecord->meleeData));
+                _mm_storeu_ps(&this->meleeData.bashRecoilMult, _mm_loadu_ps((const float*)&srcRecord->bashMults));
+                _mm_storeu_ps((float*)&this->closeRangeData, _mm_loadu_ps((const float*)&srcRecord->closeRangeData));
                 *(unsigned*)&this->longRangeData.strafeMult = srcRecord->strafeMult;
-                _mm_storeu_ps((float*)&this->flightData, _mm_loadu_ps((const float*)&srcRecord->unk7C));
-                _mm_storeu_ps(&this->flightData.groundAttackTimeMult, _mm_loadu_ps((const float*)&srcRecord->unk8C));
+                _mm_storeu_ps((float*)&this->flightData, _mm_loadu_ps((const float*)&srcRecord->flightData));
+                _mm_storeu_ps(&this->flightData.groundAttackTimeMult, _mm_loadu_ps((const float*)&srcRecord->flightTimeData));
                 unsigned flagBits = srcRecord->flagBits;  // src: GUESS (low) (copied flags word)
                 this->flags = flagBits;
                 return (void)((void*)(uintptr_t)flagBits);

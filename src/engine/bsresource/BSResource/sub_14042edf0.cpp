@@ -7,7 +7,7 @@ namespace {
 // Struct_14042edf0_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14042edf0_node {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14042edf0_node) == 0x20, "Struct_14042edf0_node layout");
 }
@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_14042edf0_node) == 0x20, "Struct_14042edf0_node layo
 namespace {
 // Struct_14042edf0_tail: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14042edf0_tail {
-    void* unk00;  // 00
+    void* next;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14042edf0_tail) == 0x8, "Struct_14042edf0_tail layout");
 }
@@ -23,9 +23,9 @@ static_assert(sizeof(Struct_14042edf0_tail) == 0x8, "Struct_14042edf0_tail layou
 namespace {
 // Struct_14042edf0_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14042edf0_bucket {
-    int unk00;  // 00
+    int lock;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];
-    void* unk10;  // 10
+    void* tail;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14042edf0_bucket) == 0x18, "Struct_14042edf0_bucket layout");
 }
@@ -44,10 +44,10 @@ extern "C" void sub_14042edf0(char* base /* src: GUESS (medium) */, Struct_14042
         Struct_14042edf0_bucket* bucket = (Struct_14042edf0_bucket*)(base + (idx & 1) * 0x18);  // src: GUESS (medium) two-entry bucket table, idx selects slot
         BucketLock((volatile long*)bucket);
         _mm_mfence();
-        Struct_14042edf0_tail* tail = (Struct_14042edf0_tail*)*(void***)&bucket->unk10;  // src: GUESS (medium) tail pointer slot of the bucket
-        tail->unk00 = node;
-        bucket->unk10 = ((Struct_14042edf0_node*)node)->unk18;
-        *(volatile long*)&bucket->unk00 = 0;  // unlock
+        Struct_14042edf0_tail* tail = (Struct_14042edf0_tail*)*(void***)&bucket->tail;  // src: GUESS (medium) tail pointer slot of the bucket
+        tail->next = node;
+        bucket->tail = ((Struct_14042edf0_node*)node)->next;
+        *(volatile long*)&bucket->lock = 0;  // unlock
         _mm_mfence();
     }
 }

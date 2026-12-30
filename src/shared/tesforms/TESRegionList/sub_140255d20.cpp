@@ -19,7 +19,7 @@ namespace {
 // Struct_140255d20_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140255d20_self {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140255d20_self) == 0x10, "Struct_140255d20_self layout");
 }
@@ -31,19 +31,19 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size) thro
 extern "C" void sub_140255d20(Struct_140255d20_child* listHead /* src: GUESS (medium) */) throw(...) {
     Struct_140255d20_self* self = (Struct_140255d20_self*)listHead;
     Opaque_140255d20_link* link;  // src: GUESS (low)
-    Struct_140255d20_child* node = (Struct_140255d20_child*)self->unk08;  // src: GUESS (medium)
+    Struct_140255d20_child* node = (Struct_140255d20_child*)self->next;  // src: GUESS (medium)
     if (node) {
         do {
             // Unlink the current node from its successor before freeing the successor chain.
             link = (Opaque_140255d20_link*)((char*)&node->next);
             node = node->next;
             *(void**)link = 0;
-            Struct_140255d20_child* child = (Struct_140255d20_child*)self->unk08;  // src: GUESS (medium)
+            Struct_140255d20_child* child = (Struct_140255d20_child*)self->next;  // src: GUESS (medium)
             if (child) {
                 CallNoexcept(sub_140255d20, child);
                 CallNoexcept(operator_delete_sized, (void*)(child), 0x10);
             }
-            self->unk08 = node;
+            self->next = node;
         } while (node);
         self->unk00 = 0;
     } else {

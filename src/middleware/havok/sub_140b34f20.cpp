@@ -12,7 +12,7 @@
 namespace {
 // Struct_140b34f20_agent3Func_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140b34f20_agent3Func_el {
-    unsigned char unk00[0x90];  // 00
+    unsigned char agentFunctions[0x90];  // 00  src: GUESS (medium)
 };
 }
 namespace {
@@ -35,7 +35,7 @@ extern "C" int sub_140b34f20(hkpCollisionDispatcher* self, const unsigned char* 
     e.flag = 0;
     if (typeA != typeB && funcs[0x71] == 0) {
         e.flag = 2;
-        *(Entry*)&((Struct_140b34f20_agent3Func_el*)(&self->agent3Func[0]))[(long long)self->numAgent3Types].unk00[0] = e;
+        *(Entry*)&((Struct_140b34f20_agent3Func_el*)(&self->agent3Func[0]))[(long long)self->numAgent3Types].agentFunctions[0] = e;
         hkpCollisionDispatcher_internalRegisterCollisionAgent(self, (char*)&self->agent3Types[0], self->numAgent3Types, typeB, typeA, typeB, typeA, (char*)self->debugAgent3Table.unk00, 0);
         if (e.rec.b[0x70])
             hkpCollisionDispatcher_internalRegisterCollisionAgent(self, (char*)&self->agent3TypesPred[0], self->numAgent3Types, typeB, typeA, typeB, typeA, (char*)self->debugAgent3TablePred.unk00, 0);
@@ -46,7 +46,7 @@ extern "C" int sub_140b34f20(hkpCollisionDispatcher* self, const unsigned char* 
     if (funcs[0x72] == 0) {
         idx = self->numAgent3Types;
         self->numAgent3Types = idx + 1;
-        *(Entry*)&((Struct_140b34f20_agent3Func_el*)(&self->agent3Func[0]))[(long long)idx].unk00[0] = e;
+        *(Entry*)&((Struct_140b34f20_agent3Func_el*)(&self->agent3Func[0]))[(long long)idx].agentFunctions[0] = e;
     } else {
         idx = self->numAgent3Types - 1;
     }

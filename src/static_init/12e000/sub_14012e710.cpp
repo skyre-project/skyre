@@ -5,10 +5,10 @@
 namespace {
 // Struct_14012e710_s: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14012e710_s {
-    void* unk00;                        // 00
+    void* chars;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    unsigned char length[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char capacity[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14012e710_s) == 0x20, "Struct_14012e710_s layout");
 }
@@ -40,23 +40,23 @@ static inline void msvc_free_block(char* p, size_t n) {
 extern "C" void ThrowStringLengthError(void);  // 14010f150
 extern "C" void std_String_base_Xran(void);  // 140114ab0
 extern "C" char* sub_14012e710(Struct_14012e710_s* s, size_t pos) {
-    size_t sz = *(size_t*)&s->unk10;
+    size_t sz = *(size_t*)&s->length;
     if (sz < pos) std_String_base_Xran();
-    size_t cap = *(size_t*)&s->unk18;
+    size_t cap = *(size_t*)&s->capacity;
     if (cap == sz) {
         if (cap == 0x7fffffffffffffffULL) ThrowStringLengthError();
         size_t ncap = (cap + 1) | 0xf;
         if (ncap >= 0x7fffffffffffffffULL) ncap = 0x7fffffffffffffffULL;
         char* d = (char*)MemoryManager_AllocAligned_0ec50(ncap + 1);
-        *(size_t*)&s->unk10 = sz + 1;
-        *(size_t*)&s->unk18 = ncap;
-        memcpy(d, s->unk00, pos);
+        *(size_t*)&s->length = sz + 1;
+        *(size_t*)&s->capacity = ncap;
+        memcpy(d, s->chars, pos);
         d[pos] = ',';
-        memcpy(d + pos + 1, (char*)s->unk00 + pos, sz - pos + 1);
-        s->unk00 = d;
+        memcpy(d + pos + 1, (char*)s->chars + pos, sz - pos + 1);
+        s->chars = d;
     } else {
-        *(size_t*)&s->unk10 = sz + 1;
-        char* p = (char*)s->unk00;
+        *(size_t*)&s->length = sz + 1;
+        char* p = (char*)s->chars;
         memmove(p + pos + 1, p + pos, sz - pos + 1);
         p[pos] = ',';
     }

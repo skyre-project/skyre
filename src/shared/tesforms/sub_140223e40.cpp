@@ -12,8 +12,8 @@ struct Struct_140223e40_ctx {
     unsigned int unk0C;                 // 0C
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
-    char* unk18;                        // 18
-    unsigned int unk20;                 // 20
+    char* target;                        // 18  src: GUESS (medium)
+    unsigned int foundIndex;                 // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140223e40_ctx) == 0x28, "Struct_140223e40_ctx layout");
@@ -28,8 +28,8 @@ extern "C" void sub_140225f30(char* item /* src: GUESS (medium) */, char* ctx /*
     if (!key)
         return;
     unsigned count = ((Struct_140223e40_ctx*)ctx)->unk10;  // src: GUESS (medium)
-    if (key == ((Struct_140223e40_ctx*)ctx)->unk18)
-        ((Struct_140223e40_ctx*)ctx)->unk20 = count;
+    if (key == ((Struct_140223e40_ctx*)ctx)->target)
+        ((Struct_140223e40_ctx*)ctx)->foundIndex = count;
     ((Struct_140223e40_ctx*)ctx)->unk10 = count + 1;
 }
 
@@ -41,9 +41,9 @@ extern "C" unsigned sub_140223e40(NiNode* root /* src: GUESS (medium) */, unsign
     ctx[8] = 1;
     ((Struct_140223e40_ctx*)ctx)->unk0C = 0x13;
     ((Struct_140223e40_ctx*)ctx)->unk10 = 0;
-    *(unsigned long long*)&((Struct_140223e40_ctx*)ctx)->unk18 = target;
-    ((Struct_140223e40_ctx*)ctx)->unk20 = 0xffffffffu;
+    *(unsigned long long*)&((Struct_140223e40_ctx*)ctx)->target = target;
+    ((Struct_140223e40_ctx*)ctx)->foundIndex = 0xffffffffu;
     bhkWorld_DoObjectRec(root, (long long)ctx, (VisitFn)sub_140225f30);
-    unsigned index = ((Struct_140223e40_ctx*)ctx)->unk20;  // src: GUESS (medium)
+    unsigned index = ((Struct_140223e40_ctx*)ctx)->foundIndex;  // src: GUESS (medium)
     return index != 0xffffffffu ? index : 0xffffffffu;
 }

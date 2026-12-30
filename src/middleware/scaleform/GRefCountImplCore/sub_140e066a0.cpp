@@ -17,7 +17,7 @@ namespace {
 // Struct_140e066a0_base: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140e066a0_base {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long nextIndex;  // 10  src: GUESS (medium)
 };
 }
 
@@ -25,15 +25,15 @@ namespace {
 // Struct_140e066a0_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e066a0_self {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long nextIndex;  // 10  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140e066a0_tbl: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e066a0_tbl {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long entryCount;           // 00  src: GUESS (medium)
+    unsigned long long sizeMask;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e066a0_tbl) == 0x10, "Struct_140e066a0_tbl layout");
 }
@@ -64,8 +64,8 @@ extern "C" void* sub_140e066a0(unsigned long long* self, long long pheapAddr /* 
         void* mm = GMemory_pGlobalHeap;
         void* newTable = ((AllocFn)(*(void***)mm)[14])(mm, pheapAddr, 0x18 * remaining + 0x10, &allocInfo);
         Struct_140e066a0_tbl* tbl = (Struct_140e066a0_tbl*)newTable;
-        tbl->unk00 = 0;
-        tbl->unk08 = remaining - 1;
+        tbl->entryCount = 0;
+        tbl->sizeMask = remaining - 1;
         if (remaining) {
             unsigned long long idx = 0;
             do {
@@ -79,10 +79,10 @@ extern "C" void* sub_140e066a0(unsigned long long* self, long long pheapAddr /* 
             unsigned long long cnt = ((Struct_140e05a40_unk348*)(*self))->unk08 + 1;
             do {
                 char* base = (char*)*self;
-                if (((Struct_140e066a0_base*)((char*)base + off))->unk10 != 0xFFFFFFFFFFFFFFFEULL) {
+                if (((Struct_140e066a0_base*)((char*)base + off))->nextIndex != 0xFFFFFFFFFFFFFFFEULL) {
                     long long hashValue = sub_140e03dd0(&allocInfo, base + off + 0x20);
                     GHashSetBase_unsigned_int_add(&newTable, pheapAddr, base + off + 0x20, hashValue);
-                    ((Struct_140e066a0_base*)((char*)base + off))->unk10 = 0xFFFFFFFFFFFFFFFEULL;
+                    ((Struct_140e066a0_base*)((char*)base + off))->nextIndex = 0xFFFFFFFFFFFFFFFEULL;
                 }
                 off += 0x18;
                 --cnt;
@@ -98,7 +98,7 @@ extern "C" void* sub_140e066a0(unsigned long long* self, long long pheapAddr /* 
             unsigned long long off = 0;
             unsigned long long cnt = ((unsigned long long*)*self)[1] + 1;
             do {
-                if (((Struct_140e066a0_self*)((char*)(*self) + off))->unk10 != 0xFFFFFFFFFFFFFFFEULL)
+                if (((Struct_140e066a0_self*)((char*)(*self) + off))->nextIndex != 0xFFFFFFFFFFFFFFFEULL)
                     *(unsigned long long*)((char*)*self + off + 0x10) = 0xFFFFFFFFFFFFFFFEULL;
                 off += 0x18;
                 --cnt;

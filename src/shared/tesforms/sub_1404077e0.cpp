@@ -8,10 +8,10 @@ namespace {
 // Struct_1404077e0_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404077e0_v12 {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int formId;  // 14  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    unsigned char handleRefBase[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404077e0_v12) == 0x30, "Struct_1404077e0_v12 layout");
 }
@@ -19,8 +19,8 @@ static_assert(sizeof(Struct_1404077e0_v12) == 0x30, "Struct_1404077e0_v12 layout
 namespace {
 // Struct_1404077e0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404077e0_a1 {
-    void* unk00;                        // 00
-    int unk08;                          // 08
+    void* entries;                        // 00  src: GUESS (medium)
+    int count;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1404077e0_a1) == 0x10, "Struct_1404077e0_a1 layout");
@@ -50,14 +50,14 @@ extern "C" bool sub_1404077e0(Struct_1404077e0_a1* object /* src: GUESS (low) */
     bool r = false;
     Struct_1404077e0_v12* reference = 0;
     BSPointerHandleManagerInterface_GetSmartPointer(refHandle, &reference);
-    int unk14 = reference->unk14;
-    char* handleObject = (char*)&reference->unk20;
-    if (((_InterlockedExchangeAdd((volatile long*)&reference->unk28, -1) - 1) & 0x3ff) == 0)
+    int unk14 = reference->formId;
+    char* handleObject = (char*)&reference->handleRefBase;
+    if (((_InterlockedExchangeAdd((volatile long*)&reference->refCount, -1) - 1) & 0x3ff) == 0)
         ((NiRefObject*)handleObject)->DeleteThis();
-    if (object->unk08 > 0) {
+    if (object->count > 0) {
         s64 i = 0;
-        long long n = object->unk08;
-        int* unk00 = (int*)object->unk00;
+        long long n = object->count;
+        int* unk00 = (int*)object->entries;
         do {
             if (unk14 == *unk00) {
                 r = true;

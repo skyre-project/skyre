@@ -5,7 +5,7 @@
 namespace {
 // Struct_140d911e0_unk00_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d911e0_unk00_el {
-    unsigned char unk00[0x20];  // 00
+    unsigned char entries[0x20];  // 00  src: GUESS (low)
 };
 }
 
@@ -13,7 +13,7 @@ namespace {
 // Struct_140d911e0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d911e0_entry {
     long long entryStart;                    // 00  src: GUESS (low)
-    long long unk08;                    // 08
+    long long length;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d911e0_entry) == 0x10, "Struct_140d911e0_entry layout");
 }
@@ -37,8 +37,8 @@ extern "C" void sub_140d911e0(Struct_140d911e0* table /* src: GUESS (medium) */,
             long long entryStart = entry->entryStart;  // src: GUESS (medium)
             long long entryLength = 0;  // src: GUESS (medium)
             // extend the entry when the range touches or overlaps it
-            if ((start >= entryStart && (entryLength = entry->unk08, start <= entryLength + entryStart - 1)) || (entryLength = entry->unk08, entryLength + entryStart == start)) {
-                entry->unk08 = entryLength + delta;
+            if ((start >= entryStart && (entryLength = entry->length, start <= entryLength + entryStart - 1)) || (entryLength = entry->length, entryLength + entryStart == start)) {
+                entry->length = entryLength + delta;
                 count = table->unk08;
             }
         }

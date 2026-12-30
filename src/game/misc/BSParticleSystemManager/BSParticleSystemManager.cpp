@@ -51,7 +51,7 @@ namespace {
 // Struct_140fefda0_handle: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fefda0_handle {
     unsigned char _pad_0[0x28];
-    char* unk28;  // 28
+    char* particleSystem;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fefda0_handle) == 0x30, "Struct_140fefda0_handle layout");
 }
@@ -80,7 +80,7 @@ namespace {
 // Struct_140fefda0_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fefda0_mgr {
     unsigned char _pad_0[0x1F8];
-    unsigned char unk1F8[0x30];         // 1F8  src: SHAPE (embedded object: address only)
+    unsigned char releaseQueue[0x30];         // 1F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int unk228;                // 228
 };
 static_assert(sizeof(Struct_140fefda0_mgr) == 0x22C, "Struct_140fefda0_mgr layout");
@@ -104,7 +104,7 @@ namespace {
 // Struct_140fefda0_h: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fefda0_h {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int refCountFlags;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fefda0_h) == 0x10, "Struct_140fefda0_h layout");
 }
@@ -113,7 +113,7 @@ namespace {
 // Struct_140fefda0_h2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fefda0_h2 {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int refCountFlags;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fefda0_h2) == 0x10, "Struct_140fefda0_h2 layout");
 }
@@ -122,12 +122,12 @@ namespace {
 // Struct_140ff0110_rawBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ff0110_rawBlock {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;           // 10
-    void* unk18;                        // 18
-    void* unk20;                        // 20
-    int unk28;                          // 28
-    int unk2C;                          // 2C
-    char unk30;                         // 30
+    unsigned long long emitterObjects;           // 10  src: GUESS (medium)
+    void* modelHandle;                        // 18  src: GUESS (medium)
+    void* associatedObject;                        // 20  src: GUESS (medium)
+    int maxParticles;                          // 28  src: GUESS (medium)
+    int index;                          // 2C  src: GUESS (medium)
+    char isPersistent;                         // 30  src: GUESS (low)
     unsigned char _pad_31[0x7];
 };
 static_assert(sizeof(Struct_140ff0110_rawBlock) == 0x38, "Struct_140ff0110_rawBlock layout");
@@ -137,11 +137,11 @@ namespace {
 // Struct_140ff0110_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ff0110_record {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];           // 10
-    void* unk18;                        // 18
-    void* unk20;                        // 20
-    int unk28;                          // 28
-    int unk2C;                          // 2C
+    unsigned char emitterObjects[0x8];           // 10  src: GUESS (medium)
+    void* modelHandle;                        // 18  src: GUESS (medium)
+    void* associatedObject;                        // 20  src: GUESS (medium)
+    int maxParticles;                          // 28  src: GUESS (medium)
+    int index;                          // 2C  src: GUESS (medium)
     char flags;                         // 30  src: GUESS (low)
     unsigned char _pad_31[0x7];
 };
@@ -481,7 +481,7 @@ namespace {
 // Struct_140ff0530_obj_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ff0530_obj_2 {
     unsigned char _pad_0[0x192];
-    char unk192;  // 192
+    char isWorldspace;  // 192  src: GUESS (low) (field of NiParticleSystem)
 };
 static_assert(sizeof(Struct_140ff0530_obj_2) == 0x193, "Struct_140ff0530_obj_2 layout");
 }
@@ -517,7 +517,7 @@ namespace {
 // Struct_140ff0530_children: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ff0530_children {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
     unsigned short childCount;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
@@ -529,11 +529,11 @@ namespace {
 struct Struct_140ff0530_chain {
     Struct_140ff0530_unk00_2* unk00;  // 00
     unsigned char _pad_8[0x38];
-    void* unk40;  // 40
+    void* next;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0x10];
     void* subNode;  // 58  src: GUESS (low)
     unsigned char _pad_60[0x30];
-    void* unk90;  // 90
+    void* masterSystem;  // 90  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ff0530_chain) == 0x98, "Struct_140ff0530_chain layout");
 }
@@ -826,8 +826,8 @@ void BSParticleSystemManager::FlushAddQueue() {
         do {
             Entry* entry = *(Entry**)((char*)this->addQueue.data + offset);
             Struct_140fefda0_h* h = (Struct_140fefda0_h*)entry->handle;
-            if (h && (((h->unk0C & 0x70000000u) + 0xD0000000u) & 0xEFFFFFFFu) == 0) {
-                BSMasterParticleSystem* target = (BSMasterParticleSystem*)((Struct_140fefda0_handle*)entry->handle)->unk28;
+            if (h && (((h->refCountFlags & 0x70000000u) + 0xD0000000u) & 0xEFFFFFFFu) == 0) {
+                BSMasterParticleSystem* target = (BSMasterParticleSystem*)((Struct_140fefda0_handle*)entry->handle)->particleSystem;
                 SmartPtr sp((char*)target);
                 if (target) {
                     unsigned char flag = 1;
@@ -855,17 +855,17 @@ void BSParticleSystemManager::FlushAddQueue() {
                 Struct_140fefda0_h2* handleRec = (Struct_140fefda0_h2*)entry->handle;
                 if (handleRec) {
                     Struct_140fefda0_mgr* mgr = (Struct_140fefda0_mgr*)BSResource_EntryDB_BSModelDB_D_pInstance;
-                    long cur = handleRec->unk0C;
+                    long cur = handleRec->refCountFlags;
                     for (;;) {
                         long prev = cur;
                         if (cur == 0x30000001) {
-                            cur = _InterlockedCompareExchange((volatile long*)&handleRec->unk0C, 0x40000000, 0x30000001);
+                            cur = _InterlockedCompareExchange((volatile long*)&handleRec->refCountFlags, 0x40000000, 0x30000001);
                             if (cur == 0x30000001) {
-                                BSResource_EntryDB_QueueReleasedEntry((char*)&mgr->unk1F8, (char*)handleRec, mgr->unk228 + 1);
+                                BSResource_EntryDB_QueueReleasedEntry((char*)&mgr->releaseQueue, (char*)handleRec, mgr->unk228 + 1);
                                 break;
                             }
                         } else {
-                            cur = _InterlockedCompareExchange((volatile long*)&handleRec->unk0C, cur - 1, cur);
+                            cur = _InterlockedCompareExchange((volatile long*)&handleRec->refCountFlags, cur - 1, cur);
                             bool done = (cur == prev);
                             if (done) {
                                 break;
@@ -906,19 +906,19 @@ __int64 BSParticleSystemManager::QueueMPS(Struct_140ff0110* ownedPtr /* src: GUE
     if (rawBlock) {
         allocArgs[0] = rawBlock;
         BSTArrayHeapAllocator_ctor((char*)rawBlock);  // src: GUESS (low)
-        BSTArrayBase_ctor((char*)&record->unk10);
+        BSTArrayBase_ctor((char*)&record->emitterObjects);
         ctorArgs[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         ctorArgs[1] = record;
-        BSTArrayBase_InitialReserve(&record->unk10, (void***)ctorArgs, 0x10, 8);
+        BSTArrayBase_InitialReserve(&record->emitterObjects, (void***)ctorArgs, 0x10, 8);
         ctorArgs[0] = BSTArrayBase_IAllocatorFunctor_vftable;
         // Record fields: +0x18 takes ownership of *ownedPtr (caller's pointer is cleared).
-        record->unk18 = ownedPtr->unk00;
+        record->modelHandle = ownedPtr->unk00;
         ownedPtr->unk00 = 0;
-        record->unk20 = refObj;
+        record->associatedObject = refObj;
         if (refObj)
             _InterlockedIncrement((volatile long*)&((NiRefObject*)refObj)->_refCount);
-        record->unk28 = arg5;
-        record->unk2C = arg4;
+        record->maxParticles = arg5;
+        record->index = arg4;
         record->flags = flags;
     } else {
         record = 0;
@@ -1172,15 +1172,15 @@ char BSParticleSystemManager::CheckEmitterRecurse(NiAVObject* target /* src: GUE
     Opaque_140ff0530_gate* gate = (Opaque_140ff0530_gate*)((void* (*)(void*))(*(const NiAVObject_vtbl**)obj)->AsParticlesGeom)(obj);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
     if (gate) {
         if (((void* (*)(void*))(*(const NiAVObject_vtbl**)obj)->GetRTTI)(obj) == (void*)NiParticleSystem_ms_RTTI) {  // class: GUESS (confidence: medium) (read, not recorded)
-            if ((((Struct_140ff0530_obj_2*)obj)->unk192)) {
+            if ((((Struct_140ff0530_obj_2*)obj)->isWorldspace)) {
                 Struct_140ff0530_chain* chain = (Struct_140ff0530_chain*)obj->controllers;  // src: GUESS (low)
                 if (chain) {
                     while ((*(void* (**)(void*))(chain->unk00)->unk10)(chain) != (void*)g_strBSPSysMultiTargetEmitterCtlr) {
-                        chain = (Struct_140ff0530_chain*)chain->unk40;
+                        chain = (Struct_140ff0530_chain*)chain->next;
                         if (!chain) return 0;
                     }
                     char* subNode = (char*)chain->subNode;  // src: GUESS (low)
-                    if (!target || chain->unk90 == target) {
+                    if (!target || chain->masterSystem == target) {
                         if (subNode) {
                             Struct_140ff0530_cursor* cursor = (Struct_140ff0530_cursor*)(*(void* (**)(void*))(*(char**)subNode + 0x10))(subNode);  // src: GUESS (low)
                             if (cursor) {
@@ -1204,7 +1204,7 @@ char BSParticleSystemManager::CheckEmitterRecurse(NiAVObject* target /* src: GUE
         unsigned idx = 0;  // src: GUESS (medium)
         if (childCount) {
             for (size_t offset = 0;; offset += 8) {
-                NiAVObject* child = (NiAVObject*)(*(void**)(offset + (char*)children->unk118));  // src: GUESS (medium)
+                NiAVObject* child = (NiAVObject*)(*(void**)(offset + (char*)children->children));  // src: GUESS (medium)
                 if (child) {
                     if (!BSParticleSystemManager_CheckEmitterRecurse(child, target)) break;
                 }

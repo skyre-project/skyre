@@ -11,8 +11,8 @@ namespace {
 // Struct_140cfee30_oldBlock: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cfee30_oldBlock {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x4];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char chars[0x4];           // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cfee30_oldBlock) == 0x10, "Struct_140cfee30_oldBlock layout");
 }
@@ -21,8 +21,8 @@ namespace {
 // Struct_140cfee30_newStr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cfee30_newStr {
     unsigned char _pad_0[0x8];
-    int unk08;                          // 08
-    unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
+    int refCount;                          // 08  src: GUESS (medium)
+    unsigned char chars[0x4];           // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cfee30_newStr) == 0x10, "Struct_140cfee30_newStr layout");
 }
@@ -57,7 +57,7 @@ extern "C" size_t sub_140cfee30(size_t* bufHandle /* src: GUESS (low) */, unsign
         while (replBuf[replLen]);
     }
     if (*(long long*)(tagged & 0xFFFFFFFFFFFFFFFCULL) >= 0) {
-        prefixLen = UTF8Util_GetByteIndex(prefixLimit, (const char*)((Struct_140cfee30_oldBlock*)oldBlock)->unk0C, 0xFFFFFFFFFFFFFFFFULL);
+        prefixLen = UTF8Util_GetByteIndex(prefixLimit, (const char*)((Struct_140cfee30_oldBlock*)oldBlock)->chars, 0xFFFFFFFFFFFFFFFFULL);
         tagged = *(unsigned int*)bufHandle;
     }
     int tagBits = tagged & 3;  // src: GUESS (medium)
@@ -77,7 +77,7 @@ extern "C" size_t sub_140cfee30(size_t* bufHandle /* src: GUESS (low) */, unsign
     if (newLen) {
         newStr = (Struct_140cfee30_newStr*)(*(void* (**)(void*, size_t, int))(*(char**)allocator + 0x50))((void*)allocator, newLen + 0x10, 0);
         ((char*)newStr)[newLen + 0xC] = 0;
-        newStr->unk08 = 1;
+        newStr->refCount = 1;
         *(size_t*)newStr = newLen;
     } else {
         // empty result: share the static empty-string block and bump its refcount
@@ -85,12 +85,12 @@ extern "C" size_t sub_140cfee30(size_t* bufHandle /* src: GUESS (low) */, unsign
         newStr = (Struct_140cfee30_newStr*)Scaleform_String_NullData;
     }
     size_t prefix = prefixLen;  // src: GUESS (medium)
-    crt_memcpy(&newStr->unk0C, ((Struct_140cfee30_oldBlock*)oldBlock)->unk0C, prefixLen);
+    crt_memcpy(&newStr->chars, ((Struct_140cfee30_oldBlock*)oldBlock)->chars, prefixLen);
     crt_memcpy((char*)newStr + prefix + 0xC, replBuf, replLen);
     crt_memcpy((char*)newStr + prefix + replLen + 0xC, (char*)oldBlock + prefix + 0xC, oldLen - prefix);
     *bufHandle = (size_t)newStr | (*(unsigned int*)bufHandle & 3);
     // drop the old block's reference; free it when this was the last one
-    if (_InterlockedExchangeAdd((volatile long*)((Struct_140cfee30_oldBlock*)oldBlock)->unk08, -1) == 1)
+    if (_InterlockedExchangeAdd((volatile long*)((Struct_140cfee30_oldBlock*)oldBlock)->refCount, -1) == 1)
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)oldBlock);
     crt_security_check_cookie(cookie);
     return srcLen;  // src: GUESS (low)

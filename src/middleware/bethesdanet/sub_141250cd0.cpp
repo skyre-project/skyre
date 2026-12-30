@@ -6,7 +6,7 @@ namespace {
 // Struct_141250cd0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141250cd0_a1 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int unk18;                 // 18
     unsigned int unk1C;                 // 1C
     unsigned int unk20;                 // 20
@@ -23,7 +23,7 @@ extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* sub_141250cd0(Struct_141250cd0_a1* self /* src: GUESS (medium) */) {
     try {
         BSTArrayHeapAllocator_ctor((char*)self);
-        BSTArrayBase_ctor((char*)&self->unk10);
+        BSTArrayBase_ctor((char*)&self->count);
     } catch (...) {
         throw;
     }

@@ -16,7 +16,7 @@ namespace {
 // Struct_141466f70_rdx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141466f70_rdx {
     unsigned char _pad_0[0x2];
-    unsigned short unk02;  // 02
+    unsigned short extendedLength;  // 02  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141466f70_rdx) == 0x4, "Struct_141466f70_rdx layout");
 }
@@ -34,11 +34,11 @@ namespace {
 // Struct_141466f70_rcx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141466f70_rcx {
     unsigned char _pad_0[0x1D8];
-    Struct_141466f70_rdx* unk1D8;       // 1D8
-    char* unk1E0;                       // 1E0
+    Struct_141466f70_rdx* first;       // 1D8  src: GUESS (medium)
+    char* last;                       // 1E0  src: GUESS (medium)
     unsigned char _pad_1E8[0x8];
-    unsigned long long unk1F0;          // 1F0
-    unsigned char unk1F8[0x8];          // 1F8  src: SHAPE (embedded object: address only)
+    unsigned long long count;          // 1F0  src: GUESS (medium)
+    unsigned char inlineStorage[0x8];          // 1F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141466f70_rcx) == 0x200, "Struct_141466f70_rcx layout");
 }
@@ -50,10 +50,10 @@ extern "C" bool sub_141466f70(Struct_141466f70_a1* self /* src: GUESS (medium) *
     if (!*sizeRef)
         return false;
     Struct_141466f70_rcx* rcx = (self->unk08)->unk40;
-    Struct_141466f70_rdx* rdx = rcx->unk1D8;
-    unsigned long long rbx = rcx->unk1F0;
-    if ((char*)rdx == rcx->unk1E0)
-        rdx = (Struct_141466f70_rdx*)&rcx->unk1F8;
+    Struct_141466f70_rdx* rdx = rcx->first;
+    unsigned long long rbx = rcx->count;
+    if ((char*)rdx == rcx->last)
+        rdx = (Struct_141466f70_rdx*)&rcx->inlineStorage;
     if (rbx < 2)
         return false;
     unsigned char al = ((char*)rdx)[1] & 0x7f;
@@ -62,12 +62,12 @@ extern "C" bool sub_141466f70(Struct_141466f70_a1* self /* src: GUESS (medium) *
         if (al == 0x7e) {
             if (rbx < 4)
                 return false;
-            unsigned short w = rdx->unk02;
+            unsigned short w = rdx->extendedLength;
             rax = (unsigned long long)((unsigned short (*)(unsigned short))sub_14146e8c0)(w) + 4;
         } else {
             if (rbx < 0xa)
                 return false;
-            rax = ByteSwap64_6e830(*(unsigned long long*)&rdx->unk02) + 0xa;
+            rax = ByteSwap64_6e830(*(unsigned long long*)&rdx->extendedLength) + 0xa;
         }
     } else {
         rax = (unsigned long long)al + 2;

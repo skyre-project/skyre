@@ -8,13 +8,13 @@
 namespace {
 // Struct_140bada50_outProps: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bada50_outProps {
-    float unk00;                        // 00
-    float unk04;                        // 04
+    float volume;                        // 00  src: GUESS (medium)
+    float mass;                        // 04  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
+    unsigned char centerOfMass[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char firstInertiaColumn[0x10];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char secondInertiaColumn[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char thirdInertiaColumn[0x8];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bada50_outProps) == 0x48, "Struct_140bada50_outProps layout");
 }
@@ -77,14 +77,14 @@ extern "C" void sub_140bada50(hkReferencedObject* shape, float targetMass, Struc
     hkpMassProperties_scaleToMass_ae940(targetMass / mp.volume, &mp.volume);
     float v = mp.volume;
     float m = mp.mass;
-    outProps->unk00 = v;
+    outProps->volume = v;
     __m128 r1 = mp.centerOfMass;
-    outProps->unk04 = m;
+    outProps->mass = m;
     __m128 r2 = mp.inertia0;
-    (*(__m128*)&outProps->unk10) = r1;
+    (*(__m128*)&outProps->centerOfMass) = r1;
     __m128 r3 = mp.inertia1;
-    (*(__m128*)&outProps->unk20) = r2;
+    (*(__m128*)&outProps->firstInertiaColumn) = r2;
     __m128 r4 = mp.inertia2;
-    *(__m128*)&outProps->unk40 = r4;
-    (*(__m128*)&outProps->unk30) = r3;
+    *(__m128*)&outProps->thirdInertiaColumn = r4;
+    (*(__m128*)&outProps->secondInertiaColumn) = r3;
 }

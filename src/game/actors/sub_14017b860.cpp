@@ -7,7 +7,7 @@ namespace {
 // Struct_14017b860_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14017b860_node {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14017b860_node) == 0x10, "Struct_14017b860_node layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_14017b860_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14017b860_child {
     unsigned long long unk00;           // 00
-    Struct_14017b860_child* unk08;      // 08
+    Struct_14017b860_child* next;      // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14017b860_child) == 0x10, "Struct_14017b860_child layout");
 }
@@ -28,23 +28,23 @@ static_assert(sizeof(Struct_14017b860_child) == 0x10, "Struct_14017b860_child la
 namespace {
 // Struct_14017b860_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14017b860_self {
-    unsigned long long unk00;           // 00
-    void* unk08;                        // 08
+    unsigned long long size;           // 00  src: GUESS (low)
+    void* head;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14017b860_self) == 0x10, "Struct_14017b860_self layout");
 }
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" void sub_14017b860(Struct_14017b860_self* self /* src: GUESS (medium) */) {
-    Struct_14017b860_node* node = (Struct_14017b860_node*)self->unk08;  // src: GUESS (medium)
+    Struct_14017b860_node* node = (Struct_14017b860_node*)self->head;  // src: GUESS (medium)
     if (!node) {
-        self->unk00 = 0;
+        self->size = 0;
         return;
     }
     do {
-        long long* nextLink = &node->unk08;  // src: GUESS (medium)
+        long long* nextLink = &node->next;  // src: GUESS (medium)
         node = (Struct_14017b860_node*)*nextLink;
         *nextLink = 0;  // detach node before destroying the child
-        Struct_14017b860_child* child = (Struct_14017b860_child*)self->unk08;  // src: GUESS (medium)
+        Struct_14017b860_child* child = (Struct_14017b860_child*)self->head;  // src: GUESS (medium)
         if (child) {
             // rethrow-only handlers; kept so the generated EH code matches the original
             try {
@@ -54,7 +54,7 @@ extern "C" void sub_14017b860(Struct_14017b860_self* self /* src: GUESS (medium)
                 operator_delete_sized(child, 0x10);
             } catch (...) { throw; }
         }
-        self->unk08 = node;
+        self->head = node;
     } while (node);
-    self->unk00 = 0;
+    self->size = 0;
 }

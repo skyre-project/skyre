@@ -27,7 +27,7 @@ struct Struct_141230e70_base {
 namespace {
 // Struct_141230f20_base_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_141230f20_base_b {
-    void* unk00;  // 00
+    void* movementState;  // 00  src: GUESS (medium)
 };
 }
 
@@ -42,10 +42,10 @@ namespace {
 // Struct_141230f20_base_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141230f20_base_2 {
     unsigned char _pad_0[0x78];
-    unsigned int unk78;  // 78
+    unsigned int initialTransform;  // 78  src: GUESS (low)
     unsigned char _pad_7C[0x20];
-    unsigned char unk9C[0x20];          // 9C  src: SHAPE (embedded object: address only)
-    unsigned char unkBC[0x4];           // BC  src: SHAPE (embedded object: address only)
+    unsigned char initialPosition[0x20];          // 9C  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char correctionSource[0x4];           // BC  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141230f20_base_2) == 0xC0, "Struct_141230f20_base_2 layout");
 }
@@ -93,11 +93,11 @@ namespace {
 // Struct_141230f20_base: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141230f20_base {
     unsigned char _pad_0[0x98];
-    unsigned int unk98;  // 98
+    unsigned int initialScale;  // 98  src: GUESS (low)
     unsigned char _pad_9C[0xAC];
-    char* unk148;  // 148
+    char* agents;  // 148  src: GUESS (medium)
     unsigned char _pad_150[0x8];
-    unsigned int unk158;  // 158
+    unsigned int agentCount;  // 158  src: GUESS (medium)
     unsigned char _pad_15C[0x4];
 };
 static_assert(sizeof(Struct_141230f20_base) == 0x160, "Struct_141230f20_base layout");
@@ -107,7 +107,7 @@ namespace {
 // Struct_141231110_b: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141231110_b {
     unsigned char _pad_0[0x24];
-    unsigned char unk24[0x8];           // 24  src: SHAPE (embedded object: address only)
+    unsigned char translation[0x8];           // 24  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned int unk2C;                 // 2C
 };
 static_assert(sizeof(Struct_141231110_b) == 0x30, "Struct_141231110_b layout");
@@ -169,7 +169,7 @@ struct Struct_141231110_slot {
     unsigned char _pad_0[0x2C];
     unsigned int unk2C;  // 2C
     unsigned char _pad_30[0x8];
-    void* unk38;  // 38
+    void* agent;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141231110_slot) == 0x40, "Struct_141231110_slot layout");
 }
@@ -443,7 +443,7 @@ long long MovementTweenerArbiter::InitTweeningCorrection() {
     B.f[29] = 0;                        // +0x70 qword
     B.f[30] = 0;                        // +0x78 dword
     long long result;  // src: GUESS (medium)
-    if (bUseTweenedAnimations_Pathfinding && sub_141218cb0(((Struct_141230f20_base_2*)base)->unkBC, ((Struct_141230f20_base_b*)base)[-1].unk00, &B)) {
+    if (bUseTweenedAnimations_Pathfinding && sub_141218cb0(((Struct_141230f20_base_2*)base)->correctionSource, ((Struct_141230f20_base_b*)base)[-1].movementState, &B)) {
         result = MovementTweenerArbiter_SetInitialAgentXForms((MovementTweenerArbiter*)((char*)base - 0x18), (Struct_141232870*)&B);
         IMovementControllerRegisterInterface* iface = *(IMovementControllerRegisterInterface**)&self->registerInterface;  // src: GUESS (medium)
         if (iface) {
@@ -456,13 +456,13 @@ long long MovementTweenerArbiter::InitTweeningCorrection() {
     A.f[9] = 0;
     A.f[10] = 0;
     A.f[11] = 0;
-    IMovementState_GetTransform((MovementTweenerArbiter*)((Struct_141230f20_base_b*)base)[-1].unk00, (char*)&A);
-    unsigned* dst = &((Struct_141230f20_base_2*)base)->unk78;  // src: GUESS (medium)
+    IMovementState_GetTransform((MovementTweenerArbiter*)((Struct_141230f20_base_b*)base)[-1].movementState, (char*)&A);
+    unsigned* dst = &((Struct_141230f20_base_2*)base)->initialTransform;  // src: GUESS (medium)
     for (int i = 0; i < 8; ++i) dst[i] = A.f[i];  // src: GUESS (low)
-    base->unk98 = A.f[8];
-    for (int i = 0; i < 4; ++i) ((unsigned*)(((Struct_141230f20_base_2*)base)->unk9C))[i] = A.f[9 + i];  // src: GUESS (low)
-    for (unsigned idx = 0; idx < base->unk158; ++idx) {  // src: GUESS (medium)
-        Struct_141230e70_elem* ent = &((Struct_141230e70_elem*)base->unk148)[(unsigned long long)idx];  // src: GUESS (medium)
+    base->initialScale = A.f[8];
+    for (int i = 0; i < 4; ++i) ((unsigned*)(((Struct_141230f20_base_2*)base)->initialPosition))[i] = A.f[9 + i];  // src: GUESS (low)
+    for (unsigned idx = 0; idx < base->agentCount; ++idx) {  // src: GUESS (medium)
+        Struct_141230e70_elem* ent = &((Struct_141230e70_elem*)base->agents)[(unsigned long long)idx];  // src: GUESS (medium)
         void* obj = ent->unk38;  // src: GUESS (medium)
         // retail +0x120..0x139: r8 = the 0x40-byte element (mov r8d,edi; shl r8,6; add r8,[rbx+0x148]) -- the channel
         // vfunc +0x10 is (obj, in, out element) and writes the 0x34-byte state through r8
@@ -486,7 +486,7 @@ unsigned int MovementTweenerArbiter::AddAgent(void** keyHolder /* src: GUESS (me
         Rec34 record = *(Rec34*)&this->unk90[0];  // src: GUESS (medium) working copy of the 0x34-byte record [retyped member none: GUESS (confidence: medium), read off the code]
         ((IMovementTweenerAgent*)result)->GetInitialXForm((NiTransform*)&this->unk90[0], (NiTransform*)&record);
         Rec34 rec;  // src: GUESS (medium) initialised record appended to the array
-        *(unsigned long long*)((Struct_141231110_b*)rec.b)->unk24 = 0;
+        *(unsigned long long*)((Struct_141231110_b*)rec.b)->translation = 0;
         ((Struct_141231110_b*)rec.b)->unk2C = 0;
         NiTransform_MakeIdentity((char*)&rec);
         void* savedResult = result;  // src: GUESS (medium) kept across the allocator call
@@ -500,7 +500,7 @@ unsigned int MovementTweenerArbiter::AddAgent(void** keyHolder /* src: GUESS (me
         *(unsigned long long*)((Struct_141230990_subobj90_2*)slot)->unk24 = 0;
         slot->unk2C = 0;
         NiTransform_MakeIdentity((char*)slot);
-        slot->unk38 = savedResult;
+        slot->agent = savedResult;
         *(Rec34*)slot = rec;
     }
     return (unsigned int)(bool)(result != 0);

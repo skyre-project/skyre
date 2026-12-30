@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_14127be20_cur) == 0x28, "Struct_14127be20_cur layout
 namespace {
 // Struct_14127be20_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14127be20_a2 {
-    char* unk00;  // 00
+    char* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -34,8 +34,8 @@ namespace {
 // Struct_14127be20_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14127be20_v9 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    char unk10;                         // 10
+    unsigned long long length;           // 08  src: GUESS (medium)
+    char inlineText;                         // 10  src: GUESS (medium)
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_14127be20_v9) == 0x18, "Struct_14127be20_v9 layout");
@@ -229,8 +229,8 @@ extern "C" uint64_t sub_14127be20(void* a1, Struct_14127be20_a2* searchInput /* 
         uint64_t text = sub_1412b4b20();
         if (req.f150) {
             Struct_14127be20_v9* optionalSlot = (Struct_14127be20_v9*)bnet_Optional_value_84170(req.f40);
-            optionalSlot->unk08 = 0;
-            optionalSlot->unk10 = 0;
+            optionalSlot->length = 0;
+            optionalSlot->inlineText = 0;
             FixedString_Assign_OrWarn_70690((char*)optionalSlot, (char*)text);
         } else {
             req.f48 = 0;
@@ -253,10 +253,10 @@ extern "C" uint64_t sub_14127be20(void* a1, Struct_14127be20_a2* searchInput /* 
         req.f30 = count;
         if (!req.f38) req.f38 = 1;
 
-        Struct_14127be20_cur* cur = (Struct_14127be20_cur*)(count ? searchInput->unk00 : nullptr);
+        Struct_14127be20_cur* cur = (Struct_14127be20_cur*)(count ? searchInput->entries : nullptr);
         while (true) {
             uint32_t c = searchInput->count;
-            char* end = c ? (searchInput->unk00 + 0x28ULL * c) : nullptr;
+            char* end = c ? (searchInput->entries + 0x28ULL * c) : nullptr;
             if ((char*)cur == end)
                 break;
 

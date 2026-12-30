@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_140594300_objRef_unk00) == 0x40, "Struct_140594300_o
 namespace {
 // Struct_140594300_objRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140594300_objRef {
-    Struct_140594300_objRef_unk00* unk00;  // 00
+    Struct_140594300_objRef_unk00* result;  // 00  src: GUESS (low)
     void* refCountBlock;                           // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140594300_objRef) == 0x10, "Struct_140594300_objRef layout");
@@ -32,7 +32,7 @@ extern "C" void BSPlatform_NotifyUserContentEvent(unsigned int, void*, unsigned 
 
 extern "C" unsigned char sub_140594300(Opaque_140594300_unusedCtx* unusedCtx /* src: GUESS (low) */, Struct_140594300_objRef* objRef /* src: GUESS (medium) */) {
     unsigned char result;  // src: GUESS (medium) 1 when the type id is in the accepted set
-    switch (objRef->unk00->unk18) {
+    switch (objRef->result->unk18) {
     case 0:
     case 0x24:
     case 0x2B:
@@ -52,8 +52,8 @@ extern "C" unsigned char sub_140594300(Opaque_140594300_unusedCtx* unusedCtx /* 
         result = 0;
         break;
     }
-    if (!objRef->unk00->unk18)
-        BSPlatform_NotifyUserContentEvent(0x2A, &objRef->unk00->unk38, objRef->unk00->unk24, 1);
+    if (!objRef->result->unk18)
+        BSPlatform_NotifyUserContentEvent(0x2A, &objRef->result->unk38, objRef->result->unk24, 1);
     // objRef[1] holds a refcounted block: slot 2 is the strong count, slot 3 the weak count
     volatile long* refCountBlock = (volatile long*)objRef->refCountBlock;  // src: GUESS (medium)
     if (refCountBlock) {

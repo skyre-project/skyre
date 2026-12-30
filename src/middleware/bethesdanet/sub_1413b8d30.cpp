@@ -10,15 +10,15 @@ namespace {
 // Struct_1413b8d30_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413b8d30_v14 {
     unsigned char _pad_0[0x90];
-    int unk90;                          // 90
-    int unk94;                          // 94
-    unsigned char unk98[0x8];           // 98  src: SHAPE (embedded object: address only)
-    unsigned long long unkA0;           // A0
-    char unkA8;                         // A8
+    int httpStatus;                          // 90  src: GUESS (medium)
+    int errorCode;                          // 94  src: GUESS (medium)
+    unsigned char errorText[0x8];           // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned long long errorLength;           // A0  src: GUESS (medium)
+    char inlineErrorText;                         // A8  src: GUESS (medium)
     unsigned char _pad_A9[0x1FF];
-    unsigned char unk2A8[0x8];          // 2A8  src: SHAPE (embedded object: address only)
-    unsigned long long unk2B0;          // 2B0
-    char unk2B8;                        // 2B8
+    unsigned char detailText[0x8];          // 2A8  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned long long detailLength;          // 2B0  src: GUESS (low)
+    char inlineDetailText;                        // 2B8  src: GUESS (low)
     unsigned char _pad_2B9[0x7];
 };
 static_assert(sizeof(Struct_1413b8d30_v14) == 0x2C0, "Struct_1413b8d30_v14 layout");
@@ -106,16 +106,16 @@ extern "C" long long sub_1413b8d30(char** a1, HttpResponse* object /* src: GUESS
     C.len = 0;
     C.data[0] = 0;
     Struct_1413b8d30_v14* operation = (Struct_1413b8d30_v14*)self[0x4605];
-    operation->unk90 = A.a;
-    operation->unk94 = A.b;
-    operation->unkA0 = 0;
-    operation->unkA8 = 0;
-    FixedString_Append_8baf0(&operation->unk98, B.data, B.len);
+    operation->httpStatus = A.a;
+    operation->errorCode = A.b;
+    operation->errorLength = 0;
+    operation->inlineErrorText = 0;
+    FixedString_Append_8baf0(&operation->errorText, B.data, B.len);
     B.len = 0;
     B.data[0] = 0;
-    operation->unk2B0 = 0;
-    operation->unk2B8 = 0;
-    FixedString_Append_8baf0(&operation->unk2A8, C.data, C.len);
+    operation->detailLength = 0;
+    operation->inlineDetailText = 0;
+    FixedString_Append_8baf0(&operation->detailText, C.data, C.len);
     char* vt = *self;
     long long mappedError = (*(long long (**)(char**, unsigned int, unsigned int))(vt + 0x28))(self, object->status, object->code);
     return (*(long long (**)(char**, long long))(vt + 0x30))(self, mappedError);

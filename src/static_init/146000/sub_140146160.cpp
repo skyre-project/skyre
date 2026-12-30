@@ -20,8 +20,8 @@ namespace {
 // Struct_140146160_hp: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140146160_hp {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned long long unk10;           // 10
+    unsigned char cursor[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned long long size;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140146160_hp) == 0x18, "Struct_140146160_hp layout");
 }
@@ -36,8 +36,8 @@ extern "C" void sub_140146160(Struct_140146160_a1* record /* src: GUESS (medium)
     Holder h;
     TESFileChunkBuffer_ctor(&h, rec);
     Struct_140146160_hp* hp = (Struct_140146160_hp*)&h;
-    unsigned int** pc = (unsigned int**)&hp->unk08;
-    unsigned long long end = *(unsigned long long*)hp + hp->unk10;
+    unsigned int** pc = (unsigned int**)&hp->cursor;
+    unsigned long long end = *(unsigned long long*)hp + hp->size;
     unsigned int firstWord, secondWord;
     unsigned int* rd = *pc;
     if ((unsigned long long)(rd + 1) <= end) {

@@ -79,7 +79,7 @@ extern "C" char* NiSkinInstance_GetLowestCommonAncestor(char* self, char* a2, ch
 namespace {
 // Struct_140f0a190_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f0a190_node {
-    unsigned long long unk00;  // 00
+    unsigned long long key;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned long long next;  // 10  src: GUESS (medium)
 };
@@ -89,11 +89,11 @@ namespace {
 // Struct_140f0a190_tableBytes: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f0a190_tableBytes {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int mapCapacity;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* mapSentinel;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    void* unk28;  // 28
+    void* mapEntries;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f0a190_tableBytes) == 0x30, "Struct_140f0a190_tableBytes layout");
 }
@@ -305,13 +305,13 @@ char NiSkinInstance::NeedClone(void* table__p) {
     // root key is hashed first; a hit in its bucket chain answers the query
     rootKey = (unsigned long long)this->rootParent;
     BSCRC32_CRC_8Bytes(&hash, rootKey);
-    buckets = (char*)tableBytes->unk28;
+    buckets = (char*)tableBytes->mapEntries;
     // buckets are 0x18 bytes each; index is hash masked by (count - 1) at table+0xc
-    if (buckets && (node = (Struct_140f0a190_node*)(buckets + 0x18ULL * (hash & (unsigned)(tableBytes->unk0C - 1))), node->next)) {
-        while (node->unk00 != rootKey) {
+    if (buckets && (node = (Struct_140f0a190_node*)(buckets + 0x18ULL * (hash & (unsigned)(tableBytes->mapCapacity - 1))), node->next)) {
+        while (node->key != rootKey) {
             node = (Struct_140f0a190_node*)node->next;
             // chain sentinel stored at table+0x18
-            if ((unsigned long long*)node == (unsigned long long*)tableBytes->unk18)
+            if ((unsigned long long*)node == (unsigned long long*)tableBytes->mapSentinel)
                 goto LABEL_5;
         }
         return 1;
@@ -325,9 +325,9 @@ LABEL_5:
     for (byteOffset = 0;; byteOffset += 8) {
         boneKey = *(unsigned long long*)(byteOffset + (char*)this->bones);
         BSCRC32_CRC_8Bytes(&hash, boneKey);
-        bucketsNext = (char*)tableBytes->unk28;
+        bucketsNext = (char*)tableBytes->mapEntries;
         if (bucketsNext) {
-            nodeNext = (Struct_140f0a190_node*)(bucketsNext + 0x18ULL * (hash & (unsigned)(tableBytes->unk0C - 1)));
+            nodeNext = (Struct_140f0a190_node*)(bucketsNext + 0x18ULL * (hash & (unsigned)(tableBytes->mapCapacity - 1)));
             if (nodeNext->next)
                 break;
         }
@@ -335,9 +335,9 @@ LABEL_5:
         if (++boneIndex >= boneCount)
             return 0;
     }
-    while (nodeNext->unk00 != boneKey) {
+    while (nodeNext->key != boneKey) {
         nodeNext = (Struct_140f0a190_node*)nodeNext->next;
-        if ((unsigned long long*)nodeNext == (unsigned long long*)tableBytes->unk18)
+        if ((unsigned long long*)nodeNext == (unsigned long long*)tableBytes->mapSentinel)
             goto LABEL_11;
     }
     return 1;

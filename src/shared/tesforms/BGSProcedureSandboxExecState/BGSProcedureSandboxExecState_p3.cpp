@@ -70,10 +70,10 @@ namespace {
 // Struct_140480dd0_reservedRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140480dd0_reservedRef {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
     unsigned char _pad_1B[0x5];
-    unsigned char unk20[0x8];  // +20
-    unsigned char unk28[0x8];  // 28
+    unsigned char handleRefObject[0x8];  // +20  src: GUESS (medium)
+    unsigned char handleRefCount[0x8];  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140480dd0_reservedRef) == 0x30, "Struct_140480dd0_reservedRef layout");
 }
@@ -406,7 +406,7 @@ bool BGSProcedureSandboxExecState::ShouldPickNewProcedure(char* actor /* src: GU
             if (!reservedRef || reservedRef != actor) {
                 this->reservationWasStolen = 1;
                 if (reservedRef) {
-                    if (((Struct_140480dd0_reservedRef*)reservedRef)->unk1A == 0x3E)
+                    if (((Struct_140480dd0_reservedRef*)reservedRef)->formType == 0x3E)
                         reservedActor = (Struct_140480dd0_reservedActor*)reservedRef;
                     if (reservedActor) {
                         unsigned actorFlags = reservedActor->actorFlags;  // src: GUESS (medium)
@@ -416,8 +416,8 @@ bool BGSProcedureSandboxExecState::ShouldPickNewProcedure(char* actor /* src: GU
                 }
             }
             if (reservedRef) {
-                if ((_InterlockedDecrement((volatile long*)&((Struct_140480dd0_reservedRef*)reservedRef)->unk28[0]) & 0x3FF) == 0)
-                    ((NiRefObject*)&((Struct_140480dd0_reservedRef*)reservedRef)->unk20[0])->DeleteThis();
+                if ((_InterlockedDecrement((volatile long*)&((Struct_140480dd0_reservedRef*)reservedRef)->handleRefCount[0]) & 0x3FF) == 0)
+                    ((NiRefObject*)&((Struct_140480dd0_reservedRef*)reservedRef)->handleRefObject[0])->DeleteThis();
             }
         }
         if (spotRef) {

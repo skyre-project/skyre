@@ -7,7 +7,7 @@ namespace {
 // Struct_140c8ca00_v2_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c8ca00_v2_2 {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int capacityAndFlags;  // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c8ca00_v2_2) == 0x10, "Struct_140c8ca00_v2_2 layout");
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_140c8ca00_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c8ca00_a1_2 {
     unsigned char _pad_0[0x50];
-    int unk50;  // 50
+    int separatingDistance;  // 50  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c8ca00_a1_2) == 0x54, "Struct_140c8ca00_a1_2 layout");
 }
@@ -24,8 +24,8 @@ static_assert(sizeof(Struct_140c8ca00_a1_2) == 0x54, "Struct_140c8ca00_a1_2 layo
 namespace {
 // Struct_140c8ca00_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c8ca00_v2 {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long sectors;                    // 00  src: GUESS (low)
+    long long sectorCount;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c8ca00_v2) == 0x10, "Struct_140c8ca00_v2 layout");
 }
@@ -53,13 +53,13 @@ extern "C" long long sub_140c8ca00(hkpConvexListAgent* self, hkpConstraintOwner*
     hkGskManifold_cleanup(manifold, self->contactMgr, constraintOwner);
     self->inGskMode = 0;
     if (manifold) {
-        manifold->unk08 = 0;
-        manifold->unk00 = 0;
-        *(int*)&manifold->unk08 = 0;
-        ((Struct_140c8ca00_v2_2*)manifold)->unk0C = 0x80000000;
+        manifold->sectorCount = 0;
+        manifold->sectors = 0;
+        *(int*)&manifold->sectorCount = 0;
+        ((Struct_140c8ca00_v2_2*)manifold)->capacityAndFlags = 0x80000000;
     }
     hkAgent1nMachine_Create(manifold);
     self->inStreamModeCounter = 0x19;
-    (((Struct_140c8ca00_a1_2*)self)->unk50) = 0;
+    (((Struct_140c8ca00_a1_2*)self)->separatingDistance) = 0;
     return 0x19;
 }

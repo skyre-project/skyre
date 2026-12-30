@@ -18,7 +18,7 @@ namespace {
 struct Struct_14082ae50_key {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* inventoryItem;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14082ae50_key) == 0x10, "Struct_14082ae50_key layout");
 }
@@ -73,8 +73,8 @@ void* CombatSortedInventoryItemArray::InsertItem(void* key__p, int (**cmp)(void*
     if (inserted) {
         Struct_14082ae50_key* slot = &((Struct_14082ae50_key*)array->data)[(size_t)index];  // src: GUESS (medium)
         slot->unk00 = key->unk00;
-        result = key->unk08;
-        slot->unk08 = result;
+        result = key->inventoryItem;
+        slot->inventoryItem = result;
     }
     return result;
 }

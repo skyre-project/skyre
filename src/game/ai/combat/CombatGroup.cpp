@@ -448,7 +448,7 @@ struct Struct_14081abc0_src {
     unsigned char _pad_0[0x8];
     char* targetArray;  // 08
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int targetCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14081abc0_src) == 0x20, "Struct_14081abc0_src layout");
@@ -457,11 +457,11 @@ namespace {
 // Struct_14081abc0_srcEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14081abc0_srcEntry {
     unsigned char _pad_0[0x40];
-    unsigned int unk40;                 // 40
-    unsigned int unk44;                 // 44
-    unsigned int unk48;                 // 48
+    unsigned int lastSeenX;                 // 40  src: GUESS (low)
+    unsigned int lastSeenY;                 // 44  src: GUESS (low)
+    unsigned int lastSeenZ;                 // 48  src: GUESS (low)
     unsigned char _pad_4C[0x3C];
-    float unk88;  // 88
+    float lastSeenTime;  // 88  src: GUESS (medium)
     unsigned char _pad_8C[0x4];
 };
 static_assert(sizeof(Struct_14081abc0_srcEntry) == 0x90, "Struct_14081abc0_srcEntry layout");
@@ -522,12 +522,12 @@ static_assert(sizeof(Struct_14081aef0_dst) == 0x18, "Struct_14081aef0_dst layout
 namespace {
 // Struct_14081aef0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14081aef0_entry {
-    unsigned int unk00;  // 00
+    unsigned int targetHandle;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     float clamped;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4C];
-    unsigned char unk58[0x40];          // 58  src: SHAPE (embedded object: address only)
-    float unk98;                        // 98
+    unsigned char lastKnownLocation[0x40];          // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    float updateTime;                        // 98  src: GUESS (medium)
     unsigned char _pad_9C[0x4];
 };
 static_assert(sizeof(Struct_14081aef0_entry) == 0xA0, "Struct_14081aef0_entry layout");
@@ -536,9 +536,9 @@ namespace {
 // Struct_14081aef0_self: a record only this function uses, as far as it is known; src: SHAPE (used as CombatGroup by the code it comes from or goes to, field names from there)
 struct Struct_14081aef0_self {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long targets;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int targetCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0xBC];
     unsigned int searchCount;  // D8
     unsigned char _pad_DC[0x4];
@@ -714,9 +714,9 @@ namespace {
 // Struct_140821560_targetRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140821560_targetRef {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
     unsigned char _pad_14[0xB4];
-    unsigned int unkC8;  // C8
+    unsigned int stateFlags;  // C8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140821560_targetRef) == 0xCC, "Struct_140821560_targetRef layout");
 }
@@ -724,13 +724,13 @@ namespace {
 // Struct_140821560_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140821560_target {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float stealthPoints;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x84];
     float unk90;                        // 90
     float unk94;                        // 94
     unsigned char _pad_98[0xC];
     unsigned short unkA4;               // A4
-    unsigned char unkA6;                // A6
+    unsigned char flags;                // A6  src: GUESS (medium)
     unsigned char _pad_A7[0x1];
 };
 static_assert(sizeof(Struct_140821560_target) == 0xA8, "Struct_140821560_target layout");
@@ -1153,11 +1153,11 @@ void CombatGroup::BuildTargetLastSeenLocationArray(clib::BSTArray<void>* dstList
     }
     {
         FunctorReserve reserveFn(((char*)dstList));  // src: GUESS (medium)
-        BSTArrayBase_SetAllocSize(dstAux, &reserveFn.f, dstList->capacity, src->unk18, 0xC);
+        BSTArrayBase_SetAllocSize(dstAux, &reserveFn.f, dstList->capacity, src->targetCount, 0xC);
     }
-    for (unsigned index = 0; index < src->unk18; ++index) {  // src: GUESS (medium)
+    for (unsigned index = 0; index < src->targetCount; ++index) {  // src: GUESS (medium)
         Struct_14081abc0_srcEntry* srcEntry = (Struct_14081abc0_srcEntry*)&((Struct_14081abc0_unk08_el*)src->targetArray)[(size_t)index];  // src: GUESS (medium)
-        if (AITimer_fTimer - srcEntry->unk88 < timeLimit) {
+        if (AITimer_fTimer - srcEntry->lastSeenTime < timeLimit) {
             unsigned slot;  // src: GUESS (medium)
             {
                 FunctorGrow growFn(((char*)dstList));  // src: GUESS (medium)
@@ -1165,9 +1165,9 @@ void CombatGroup::BuildTargetLastSeenLocationArray(clib::BSTArray<void>* dstList
             }
             if (slot != 0xFFFFFFFF) {
                 unsigned* outRec = (unsigned*)((Struct_14081abc0_data_el*)dstList->data)[(size_t)slot].unk00;  // src: GUESS (medium)
-                outRec[0] = srcEntry->unk40;
-                outRec[1] = srcEntry->unk44;
-                outRec[2] = srcEntry->unk48;
+                outRec[0] = srcEntry->lastSeenX;
+                outRec[1] = srcEntry->lastSeenY;
+                outRec[2] = srcEntry->lastSeenZ;
             }
         } else {
             HandleRef handle;  // src: GUESS (medium)
@@ -1200,19 +1200,19 @@ void CombatGroup::UpdateTargetRecord(void*, Actor* ref /* src: GUESS (medium) (t
         unsigned int out;  // src: GUESS (low) (scratch output for key lookup)
         unsigned int* key = ((Actor*)ref)->GetActorHandle(&out);  // src: GUESS (medium) (key lookup result)
         unsigned int i = 0;  // src: GUESS (high) (loop index over records)
-        if (self->unk18 != 0) {
+        if (self->targetCount != 0) {
             Struct_14081aef0_entry* entry;  // src: GUESS (medium) (matching 0xa8-byte record)
             while (true) {
-                entry = (Struct_14081aef0_entry*)&((Struct_14081aef0_unk08_el*)self->unk08)[(unsigned long long)i];
-                if (entry->unk00 == *key) break;
+                entry = (Struct_14081aef0_entry*)&((Struct_14081aef0_unk08_el*)self->targets)[(unsigned long long)i];
+                if (entry->targetHandle == *key) break;
                 i++;
-                if (self->unk18 <= i) return;
+                if (self->targetCount <= i) return;
             }
             if (entry != 0) {
                 char tmp[32];  // src: GUESS (low) (scratch buffer for position copy)
-                entry->unk98 = AITimer_fTimer;
+                entry->updateTime = AITimer_fTimer;
                 Struct_14081aef0_dst* src = (Struct_14081aef0_dst*)ref->GetWorldLocation(tmp);  // src: GUESS (medium) (source record copied from ref)
-                Struct_14081aef0_dst* dst = (Struct_14081aef0_dst*)&entry->unk58;  // src: GUESS (medium) (embedded record at +0x58)
+                Struct_14081aef0_dst* dst = (Struct_14081aef0_dst*)&entry->lastKnownLocation;  // src: GUESS (medium) (embedded record at +0x58)
                 ((unsigned int*)dst)[0] = ((unsigned int*)src)[0];
                 *(unsigned int*)&((clib::NiPoint3*)dst)->y = *(unsigned int*)&((clib::NiPoint3*)src)->y;
                 unsigned int zword = *(unsigned int*)&((clib::NiPoint3*)src)->z;  // src: GUESS (low) (third dword of source record)
@@ -1221,7 +1221,7 @@ void CombatGroup::UpdateTargetRecord(void*, Actor* ref /* src: GUESS (medium) (t
                 float clamped = entry->clamped;  // src: GUESS (medium) (value clamped to max)
                 if (fCombatStealthPointAttackedMaxValue <= clamped) clamped = fCombatStealthPointAttackedMaxValue;
                 entry->clamped = clamped;
-                if (self->searchCount != 0) ((void (*)(void* self, void* rec, float a, float b))CombatGroup_AddSearchLocation)(self, &entry->unk58, kFloat_50, kFloat_NegMax);
+                if (self->searchCount != 0) ((void (*)(void* self, void* rec, float a, float b))CombatGroup_AddSearchLocation)(self, &entry->lastKnownLocation, kFloat_50, kFloat_NegMax);
             }
         }
     }
@@ -1506,7 +1506,7 @@ bool CombatGroup::CheckRemoveCombatTarget(void* target__p) {
     ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_8ff80)(target, &targetGuard.p);
     Struct_140821560_targetRef* targetRef = (Struct_140821560_targetRef*)targetGuard.p;  // src: GUESS (medium)
     if (targetRef) {
-        if (!test_bit1(target->unkA6))
+        if (!test_bit1(target->flags))
             goto LABEL_24;
 
         float now = AITimer_fTimer;  // src: GUESS (low)
@@ -1548,9 +1548,9 @@ bool CombatGroup::CheckRemoveCombatTarget(void* target__p) {
                     }
                     targetRef = (Struct_140821560_targetRef*)targetGuard.p;
                 LABEL_24:
-                    if (((*(uint32_t*)&this->searchCount) == 0 || fCombatStealthPointMax > target->unk08) &&
-                        (targetRef->unkC8 & 0x1E00000) != 0x600000 &&
-                        (targetRef->unk10 & 0x820) == 0 &&
+                    if (((*(uint32_t*)&this->searchCount) == 0 || fCombatStealthPointMax > target->stealthPoints) &&
+                        (targetRef->stateFlags & 0x1E00000) != 0x600000 &&
+                        (targetRef->formFlags & 0x820) == 0 &&
                         !((TESObjectREFR*)targetRef)->IsDead(0)) {
                         goto LABEL_30;
                     }

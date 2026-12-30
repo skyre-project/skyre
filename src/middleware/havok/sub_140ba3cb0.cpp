@@ -11,7 +11,7 @@ namespace {
 // Struct_140ba3cb0_data: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ba3cb0_data {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* body;  // 08  src: GUESS (medium)
 };
 }
 
@@ -59,7 +59,7 @@ extern "C" void** sub_140ba3cb0(hkpTriggerVolume* self /* src: GUESS (high) */) 
     if (n > 0) {
         long long i = 0;
         do {
-            hkReferencedObject_RemoveReference((RefObj*)((Struct_140ba3cb0_data*)((char*)self->eventQueue.data + i))->unk08);
+            hkReferencedObject_RemoveReference((RefObj*)((Struct_140ba3cb0_data*)((char*)self->eventQueue.data + i))->body);
             i += 0x18;
             --n;
         } while (n);

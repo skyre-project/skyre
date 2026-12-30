@@ -4,9 +4,9 @@
 namespace {
 // Struct_14056ab80_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14056ab80_self {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float x;                        // 00  src: GUESS (medium)
+    float y;                        // 04  src: GUESS (medium)
+    float z;                        // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14056ab80_self) == 0x10, "Struct_14056ab80_self layout");
@@ -23,9 +23,9 @@ extern "C" long long sub_14056ab80(Struct_14056ab80_self* self /* src: GUESS (me
     float zTerm = xform[13] * dir[2];  // src: GUESS (low)
     float dot = xyTerm + zTerm;  // src: GUESS (medium)
     if (dot > 0.0f) {
-        self->unk00 = xform[11] + self->unk00;
-        self->unk04 = xform[12] + self->unk04;
-        self->unk08 = xform[13] + self->unk08;
+        self->x = xform[11] + self->x;
+        self->y = xform[12] + self->y;
+        self->z = xform[13] + self->z;
     }
     return selfAddr;  // src: GUESS (low)
 }

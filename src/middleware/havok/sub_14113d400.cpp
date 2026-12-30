@@ -8,7 +8,7 @@ namespace {
 // Struct_14113d400_DAT_1420bce08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14113d400_DAT_1420bce08 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char bufFree[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14113d400_DAT_1420bce08) == 0x28, "Struct_14113d400_DAT_1420bce08 layout");
 }
@@ -17,9 +17,9 @@ namespace {
 // Struct_14113d400_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14113d400_a1 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* rootNode;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char nodeManager[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14113d400_a1) == 0x28, "Struct_14113d400_a1 layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_14113d400_root: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14113d400_root {
     unsigned char _pad_0[0x28];
-    unsigned short unk28;  // 28
+    unsigned short rightIndex;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14113d400_root) == 0x2A, "Struct_14113d400_root layout");
 }
@@ -78,7 +78,7 @@ __forceinline float AabbDistSq(__m128 pt, __m128 bmin, __m128 bmax, __m128 zero,
 }  // namespace
 
 extern "C" void sub_14113d400(Struct_14113d400_a1* tree /* src: GUESS (medium) */, __m128* queryPt /* src: GUESS (medium) */, void* visitor /* src: GUESS (medium) */) {
-    Struct_14113d400_root* root = (Struct_14113d400_root*)tree->unk10;
+    Struct_14113d400_root* root = (Struct_14113d400_root*)tree->rootNode;
     if (!root)
         return;
 
@@ -88,7 +88,7 @@ extern "C" void sub_14113d400(Struct_14113d400_a1* tree /* src: GUESS (medium) *
     stack.size = 0;
     stack.capAndFlags = 0x80000080u;
 
-    if ((root->unk28 & 0x8000u) == 0) {
+    if ((root->rightIndex & 0x8000u) == 0) {
         int curSize = 1;
         stack.localBuf[0] = root;
         stack.size = 1;
@@ -106,8 +106,8 @@ extern "C" void sub_14113d400(Struct_14113d400_a1* tree /* src: GUESS (medium) *
                     break;
                 curSize = stack.size;
             } else {
-                __m128* child0 = (__m128*)hkAabbTreeNodeManager_getNode_Size48((char*)&tree->unk20, (char*)(uintptr_t)node[0x10]);
-                __m128* child1 = (__m128*)hkAabbTreeNodeManager_getNode_Size48((char*)&tree->unk20, (char*)(uintptr_t)node[0x11]);
+                __m128* child0 = (__m128*)hkAabbTreeNodeManager_getNode_Size48((char*)&tree->nodeManager, (char*)(uintptr_t)node[0x10]);
+                __m128* child1 = (__m128*)hkAabbTreeNodeManager_getNode_Size48((char*)&tree->nodeManager, (char*)(uintptr_t)node[0x11]);
 
                 __m128 pt = *queryPt;
                 __m128 c0Min = child0[0];
@@ -148,7 +148,7 @@ extern "C" void sub_14113d400(Struct_14113d400_a1* tree /* src: GUESS (medium) *
     stack.size = 0;
     if ((int)stack.capAndFlags >= 0) {
         unsigned int byteSize = (stack.capAndFlags & 0x3FFFFFFFu) << 3;
-        (*(void(__fastcall**)(void***, void**, unsigned int))((Struct_14113d400_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
+        (*(void(__fastcall**)(void***, void**, unsigned int))((Struct_14113d400_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->bufFree)(
             &hkContainerHeapAllocator_s_alloc, stack.data, byteSize);
     }
 }

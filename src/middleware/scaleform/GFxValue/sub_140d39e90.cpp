@@ -7,9 +7,9 @@ namespace {
 // Struct_140d39e90_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d39e90_r {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* stateBag;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0xB0];
-    unsigned char unkC8[0x8];  // C8  src: SHAPE (embedded object: address only)
+    unsigned char visibleRect[0x8];  // C8  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d39e90_r) == 0xD0, "Struct_140d39e90_r layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_140d39e90_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d39e90_v9 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* renderer;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d39e90_v9) == 0x20, "Struct_140d39e90_v9 layout");
 }
@@ -64,7 +64,7 @@ extern "C" long long sub_140d39e90(GFxCharacter* character) {
     if (!r || !self->pViewMatrix3D || !self->pPerspectiveMatrix3D) {
         hasPerspective = false;
     } else {
-        perspectiveState = (Struct_140d39e90_v6*)(*(void*(__fastcall**)(void*, int))(r->unk10 + 0x18))(&r->unk10, 1);
+        perspectiveState = (Struct_140d39e90_v6*)(*(void*(__fastcall**)(void*, int))(r->stateBag + 0x18))(&r->stateBag, 1);
         if (perspectiveState) {
             perspectiveMatrix = (char*)perspectiveState->perspectiveMatrix;
             if (perspectiveMatrix)
@@ -80,16 +80,16 @@ extern "C" long long sub_140d39e90(GFxCharacter* character) {
     if (wasLoaded && perspectiveMatrix)
         result = RefCountImpl_Release(perspectiveMatrix);
     if (hasPerspective) {
-        reloadedState = (Struct_140d39e90_v9*)(*(void*(__fastcall**)(void*, int))(r->unk10 + 0x18))(&r->unk10, 1);
+        reloadedState = (Struct_140d39e90_v9*)(*(void*(__fastcall**)(void*, int))(r->stateBag + 0x18))(&r->stateBag, 1);
         releasedState = (char*)reloadedState;
         if (reloadedState) {
-            unk18 = (char*)reloadedState->unk18;
+            unk18 = (char*)reloadedState->renderer;
             if (unk18)
                 RefCountImpl_AddRef(unk18);
             RefCountImpl_Release(releasedState);
         }
         (*(void(__fastcall**)(void*, void*, long long, long long, float, bool))(*(char**)unk18 + 0xc0))(
-            unk18, &r->unkC8, (long long)self->pViewMatrix3D, (long long)self->pPerspectiveMatrix3D,
+            unk18, &r->visibleRect, (long long)self->pViewMatrix3D, (long long)self->pPerspectiveMatrix3D,
             self->PerspFOV, false);
         return RefCountImpl_Release(unk18);
     }

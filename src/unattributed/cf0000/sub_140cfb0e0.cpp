@@ -8,13 +8,13 @@ namespace {
 // Struct_140cfb0e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cfb0e0_self {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int type;  // 08  src: GUESS (low)
     unsigned char _pad_C[0xC];
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-    int unk20;                          // 20
+    unsigned char userEvent[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int idCode;                          // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
-    float unk28;                        // 28
-    float unk2C;                        // 2C
+    float x;                        // 28  src: GUESS (low)
+    float y;                        // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140cfb0e0_self) == 0x30, "Struct_140cfb0e0_self layout");
 }
@@ -23,10 +23,10 @@ extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb1
 
 extern "C" char** sub_140cfb0e0(Struct_140cfb0e0_self* self, int value /* src: GUESS (low) */, float x /* src: GUESS (low) */, float y /* src: GUESS (low) */) {
     // Position floats are stored at +0x28/+0x2c before the tag and value fields.
-    self->unk28 = x;
-    self->unk2C = y;
-    self->unk08 = 2;
-    self->unk20 = value;
+    self->x = x;
+    self->y = y;
+    self->type = 2;
+    self->idCode = value;
     Opaque_140cfb0e0_other* other = (Opaque_140cfb0e0_other*)InputEvent_QUserEvent_7eed0();  // src: GUESS (medium)
-    return (char**)BSFixedString_assign_b11e0(&self->unk18, other);
+    return (char**)BSFixedString_assign_b11e0(&self->userEvent, other);
 }

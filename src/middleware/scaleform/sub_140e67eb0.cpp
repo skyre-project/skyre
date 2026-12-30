@@ -7,36 +7,36 @@
 namespace {
 // Struct_140e67eb0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e67eb0_a1 {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* capacity;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e67eb0_a1) == 0x18, "Struct_140e67eb0_a1 layout");
 }
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void sub_140e67eb0(Struct_140e67eb0_a1* container /* src: GUESS (medium) */, void* a2, unsigned long long capacity /* src: GUESS (medium) */) {
-    void* old = container->unk00;
+    void* old = container->entries;
     unsigned long long cap;
     if (capacity) {
         cap = (capacity + 3) & ~3ULL;
         void* mgr = GMemory_pGlobalHeap;
         if (old) {
-            container->unk00 = ((void* (*)(void*, void*, unsigned long long))(*(void***)mgr)[0x58 / 8])(mgr, old, cap);
-            container->unk10 = (void*)cap;
+            container->entries = ((void* (*)(void*, void*, unsigned long long))(*(void***)mgr)[0x58 / 8])(mgr, old, cap);
+            container->capacity = (void*)cap;
             return;
         }
         int flags = 2;
-        container->unk00 = ((void* (*)(void*, unsigned long long, int*))(*(void***)mgr)[0x50 / 8])(mgr, cap, &flags);
+        container->entries = ((void* (*)(void*, unsigned long long, int*))(*(void***)mgr)[0x50 / 8])(mgr, cap, &flags);
     } else {
         cap = 0;
         if (old) {
             void* mgr = GMemory_pGlobalHeap;
             ((void (*)(void*, void*))(*(void***)mgr)[0x60 / 8])(mgr, old);
-            container->unk00 = 0;
-            container->unk10 = 0;
+            container->entries = 0;
+            container->capacity = 0;
             return;
         }
     }
-    container->unk10 = (void*)cap;
+    container->capacity = (void*)cap;
 }

@@ -14,14 +14,14 @@ struct Struct_1415c7350_self {
     void* items;  // 70  src: GUESS (low)
     unsigned char _pad_78[0x10];
     unsigned int state;                 // 88  src: GUESS (low)
-    unsigned int unk8C;                 // 8C
+    unsigned int previousState;                 // 8C  src: GUESS (medium)
     unsigned char _pad_90[0x40];
-    int unkD0;                          // D0
-    int unkD4;                          // D4
+    int focusedIndex;                          // D0  src: GUESS (medium)
+    int buttonCount;                          // D4  src: GUESS (medium)
     unsigned char _pad_D8[0x8];
-    void* unkE0;  // E0
+    void* headerButton;  // E0  src: GUESS (low)
     unsigned char _pad_E8[0xA8];
-    void* unk190;  // 190
+    void* imageScroller;  // 190  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415c7350_self) == 0x198, "Struct_1415c7350_self layout");
 }
@@ -35,12 +35,12 @@ extern "C" void SendMarketplaceEvent_c1cc0(unsigned int code, const void* a2, vo
 extern "C" void sub_1415c7350(Struct_1415c7350_self* self /* src: GUESS (high) */) {
     uint32_t state = self->state;  // src: GUESS (medium)
     if (state == 3) {
-        UI_Button3_Activate((UIButtonControl*)self->unkE0);
+        UI_Button3_Activate((UIButtonControl*)self->headerButton);
     } else {
         if (state != 0)
             return;
-        int cur = self->unkD0;  // src: GUESS (medium)
-        if (cur < self->unkD4) {
+        int cur = self->focusedIndex;  // src: GUESS (medium)
+        if (cur < self->buttonCount) {
             char** items = (char**)self->items;  // src: GUESS (medium)
             UIButtonControl* item = (UIButtonControl*)items[(uint32_t)cur];  // src: GUESS (medium)
             if (item->isPressed == 0)
@@ -48,8 +48,8 @@ extern "C" void sub_1415c7350(Struct_1415c7350_self* self /* src: GUESS (high) *
             UI_Button3_Activate(item);
         } else {
             // Out of items: close the list and advance state.
-            ImageScroller_SetCompact(self->unk190, false);
-            self->unk8C = self->state;
+            ImageScroller_SetCompact(self->imageScroller, false);
+            self->previousState = self->state;
             self->state = 2;
         }
     }

@@ -7,10 +7,10 @@
 namespace {
 // Struct_1410615e0_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410615e0_record {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* items;                        // 00  src: GUESS (medium)
+    unsigned int count;                 // 08  src: GUESS (medium)
     int capFlags;                          // 0C  src: GUESS (low)
-    unsigned long long unk10;           // 10
+    unsigned long long scratchBuffer;           // 10  src: GUESS (medium)
     int elemCount;                          // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
@@ -22,9 +22,9 @@ extern "C" char DAT_1420bce08[];
 extern "C" void* hkLifoAllocator_slowBlockFree(void*, void*, int);  // 140aa3430
 
 extern "C" void* sub_1410615e0(Struct_1410615e0_record* record /* src: GUESS (medium) record at a1 */) {
-    unsigned long long end = record->unk10;  // src: GUESS (low) end pointer
-    if (end == (unsigned long long)record->unk00)
-        record->unk08 = 0;
+    unsigned long long end = record->scratchBuffer;  // src: GUESS (low) end pointer
+    if (end == (unsigned long long)record->items)
+        record->count = 0;
     int elemCount = record->elemCount;  // src: GUESS (medium) element count, 4 bytes each
     hkMemoryRouter* tlsBuf = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium) per-thread buffer
     int allocSize = (4 * elemCount + 0x7f) & 0xffffff80;  // src: GUESS (medium) rounded to 128
@@ -35,14 +35,14 @@ extern "C" void* sub_1410615e0(Struct_1410615e0_record* record /* src: GUESS (me
         tlsBuf = (hkMemoryRouter*)hkLifoAllocator_slowBlockFree(tlsBuf, (void*)end, alignedSize);  // src: GUESS (low)
     else
         *(unsigned long long*)&tlsBuf->stack.cur = end;
-    record->unk08 = 0;
+    record->count = 0;
     int capFlags = record->capFlags;  // src: GUESS (low) capacity with ownership bit 0x80000000
     if (capFlags >= 0)
         tlsBuf = (hkMemoryRouter*)((void* (*)(void*, void*, unsigned int))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(
             hkContainerHeapAllocator_s_alloc,
-            record->unk00,
+            record->items,
             (capFlags & 0x3fffffff) * 4);
-    record->unk00 = 0;
+    record->items = 0;
     record->capFlags = 0x80000000;
     return tlsBuf;  // src: GUESS (low)
 }

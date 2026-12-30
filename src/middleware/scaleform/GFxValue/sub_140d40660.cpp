@@ -22,7 +22,7 @@ struct Struct_140d40660_p {
     unsigned long long unk08;           // 08
     unsigned long long unk10;           // 10
     unsigned long long unk18;           // 18
-    void* unk20;                        // 20
+    void* heap;                        // 20  src: GUESS (medium)
     unsigned long long LastFocused;           // 28
     unsigned long long ModalClip;           // 30
     unsigned short LastFocusKeyCode;               // 38
@@ -42,7 +42,7 @@ extern "C" void* sub_140d40660(Struct_140d40660_p* focusMgr /* src: GUESS (mediu
     p->unk08 = 0;
     p->unk10 = 0;
     p->unk18 = 0;
-    p->unk20 = r;
+    p->heap = r;
     p->LastFocused = 0;
     p->ModalClip = 0;
     p->LastFocusKeyCode = 0;

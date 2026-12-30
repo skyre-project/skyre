@@ -252,7 +252,7 @@ namespace {
 // Struct_14048e600_baseForm_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14048e600_baseForm_2 {
     unsigned char _pad_0[0x58];
-    unsigned char unk58[0x8];  // 58  src: SHAPE (embedded object: address only)
+    unsigned char idleCollection[0x8];  // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14048e600_baseForm_2) == 0x60, "Struct_14048e600_baseForm_2 layout");
 }
@@ -260,7 +260,7 @@ namespace {
 // Struct_14048e600_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14048e600_self {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int targetHandle;  // 0C  src: GUESS (low) (field of BGSProcedureUseIdleMarkerExecState)
 };
 static_assert(sizeof(Struct_14048e600_self) == 0x10, "Struct_14048e600_self layout");
 }
@@ -268,8 +268,8 @@ namespace {
 // Struct_14048e600_baseForm: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14048e600_baseForm {
     unsigned char _pad_0[0x60];
-    unsigned char unk60;                // 60
-    unsigned char unk61;                // 61
+    unsigned char markerFlags;                // 60  src: GUESS (low)
+    unsigned char idleCount;                // 61  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14048e600_baseForm) == 0x62, "Struct_14048e600_baseForm layout");
 }
@@ -669,7 +669,7 @@ void BGSProcedureUseIdleMarkerExecState::UpdateAtTarget(char*** actorHandle /* s
     AIProcess* self = (AIProcess*)this;
     char* out = nullptr;
     RefGuard_14048e600 ref;
-    BSPointerHandleManagerInterface_GetSmartPointer(&((Struct_14048e600_self*)self)->unk0C, &out);
+    BSPointerHandleManagerInterface_GetSmartPointer(&((Struct_14048e600_self*)self)->targetHandle, &out);
     Actor* actor = (Actor*)(**actorHandle);  // src: GUESS (high)
     AIProcess* process = (AIProcess*)(*(char**)&actor->currentProcess);  // src: GUESS (low)
     TESObjectREFR* furnitureRef = (TESObjectREFR*)out;  // src: GUESS (medium)
@@ -718,7 +718,7 @@ void BGSProcedureUseIdleMarkerExecState::UpdateAtTarget(char*** actorHandle /* s
     if (self->high) {
         BGSProcessContext_SetNodeSucceeded(actorHandle);
         if (baseForm)
-            allowIdle = (baseForm->unk60 & 4) == 0;
+            allowIdle = (baseForm->markerFlags & 4) == 0;
     }
 
     if (AIProcess_GetCurrentProcessIdle(process /* src: GUESS (low) */)) {
@@ -729,11 +729,11 @@ void BGSProcedureUseIdleMarkerExecState::UpdateAtTarget(char*** actorHandle /* s
     if (!allowIdle)
         return;
 
-    if (baseForm->unk61 > 0) {
+    if (baseForm->idleCount > 0) {
         ScrapArrayGuard arr;
-        unsigned int idleCount = BGSIdleCollection_GetIdlesForActor((char*)((Struct_14048e600_baseForm_2*)baseForm)->unk58, actor, furnitureRef, (char*)&arr.s);  // src: GUESS (medium)
+        unsigned int idleCount = BGSIdleCollection_GetIdlesForActor((char*)((Struct_14048e600_baseForm_2*)baseForm)->idleCollection, actor, furnitureRef, (char*)&arr.s);  // src: GUESS (medium)
         if (idleCount) {
-            unsigned int mode = BGSIdleCollection_GetPickType((char*)((Struct_14048e600_baseForm_2*)baseForm)->unk58);  // src: GUESS (medium)
+            unsigned int mode = BGSIdleCollection_GetPickType((char*)((Struct_14048e600_baseForm_2*)baseForm)->idleCollection);  // src: GUESS (medium)
             if (mode == 0) {
                 unsigned int idx = (unsigned int)rand() % idleCount;  // src: GUESS (medium)
                 Opaque_14048e600_item* item = (Opaque_14048e600_item*)arr.s.data[idx];

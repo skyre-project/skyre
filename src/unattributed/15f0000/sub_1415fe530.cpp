@@ -16,9 +16,9 @@ namespace {
 // Struct_1415fe530_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415fe530_self {
     unsigned char _pad_0[0x68];
-    unsigned int unk68;  // 68
+    unsigned int selectedIndex;  // 68  src: GUESS (medium)
     unsigned char _pad_6C[0x74];
-    void* unkE0;  // E0
+    void* lists;  // E0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415fe530_self) == 0xE8, "Struct_1415fe530_self layout");
 }
@@ -28,22 +28,22 @@ namespace {
 struct Struct_1415fe530_child {
     Struct_1415fe530_unk00* unk00;  // 00
     unsigned char _pad_8[0x78];
-    int unk80;  // 80
+    int selectedIndex;  // 80  src: GUESS (medium)
     unsigned char _pad_84[0x1C];
     void* itemsBegin;                        // A0  src: GUESS (low)
-    void* unkA8;                        // A8
+    void* itemsEnd;                        // A8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415fe530_child) == 0xB0, "Struct_1415fe530_child layout");
 }
 extern "C" char DAT_141b5b570[];
 extern "C" long long sub_1415fe530(Struct_1415fe530_self* self /* src: GUESS (high) */) {
-    Struct_1415fe530_child* child = (Struct_1415fe530_child*)((char**)self->unkE0)[self->unk68];  // src: GUESS (medium)
+    Struct_1415fe530_child* child = (Struct_1415fe530_child*)((char**)self->lists)[self->selectedIndex];  // src: GUESS (medium)
     if (child->unk00 != (void*)UI_ScrollingList_vftable)
         return (*(long long (**)(void*))(child->unk00)->unkE0)(child);
     char* itemsBegin = (char*)child->itemsBegin;  // src: GUESS (medium)
-    long long count = ((char*)child->unkA8 - itemsBegin) >> 3;  // src: GUESS (medium)
+    long long count = ((char*)child->itemsEnd - itemsBegin) >> 3;  // src: GUESS (medium)
     if (count) {
-        char* selectedItem = *(char**)(itemsBegin + 8ull * child->unk80);  // src: GUESS (low)
+        char* selectedItem = *(char**)(itemsBegin + 8ull * child->selectedIndex);  // src: GUESS (low)
         return (*(long long (**)(void*))(*(char**)selectedItem + 0x88))(selectedItem);
     }
     return count;  // src: GUESS (low)

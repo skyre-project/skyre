@@ -7,9 +7,9 @@
 namespace {
 // Struct_140ab87a0_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ab87a0_v5 {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    long long unk10;                    // 10
+    unsigned long long next;           // 00  src: GUESS (low)
+    unsigned long long start;           // 08  src: GUESS (medium)
+    long long byteSize;                    // 10  src: GUESS (low)
     int unk18;                          // 18
     unsigned char unk1C[0xC];  // +1C
     long long info;  // 28  src: GUESS (low)
@@ -47,7 +47,7 @@ extern "C" hkTrackerScanSnapshot__Block* sub_140ab87a0(hkTrackerScanSnapshot* se
     free = (Struct_140ab87a0_v5*)self->blockFreeList.free;
     if (free) {
         --*(long long*)&self->blockFreeList.numFreeElements;
-        *(unsigned long long*)&self->blockFreeList.free = free->unk00;
+        *(unsigned long long*)&self->blockFreeList.free = free->next;
     } else {
         free = (Struct_140ab87a0_v5*)self->blockFreeList.top;
         if ((unsigned long long)free < (unsigned long long)self->blockFreeList.blockEnd) {
@@ -59,9 +59,9 @@ extern "C" hkTrackerScanSnapshot__Block* sub_140ab87a0(hkTrackerScanSnapshot* se
     }
     if (free) {
         free->info = info;
-        free->unk00 = next;
-        free->unk08 = key;
-        free->unk10 = parent;
+        free->next = next;
+        free->start = key;
+        free->byteSize = parent;
         free->unk18 = -1;
         *(unsigned long long*)&free->unk1C[0] = 0;
     }

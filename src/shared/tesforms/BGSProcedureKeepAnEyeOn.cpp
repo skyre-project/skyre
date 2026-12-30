@@ -69,7 +69,7 @@ namespace {
 // Struct_140475f10_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140475f10_obj {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140475f10_obj) == 0x1B, "Struct_140475f10_obj layout");
 }
@@ -77,7 +77,7 @@ namespace {
 // Struct_140475f10_refBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140475f10_refBase {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140475f10_refBase) == 0x14, "Struct_140475f10_refBase layout");
 }
@@ -214,7 +214,7 @@ void BGSProcedureKeepAnEyeOn::ProcessHigh(Struct_14045c070* ctx /* src: GUESS (m
     SKD_FN(140475f10);
     Struct_14045c6b0* ref = ctx->params;  // src: GUESS (medium) (ctx holds the reference being visited)
     Struct_140475f10_refBase* refBase = (Struct_140475f10_refBase*)ref->processingActor;  // src: GUESS (medium) (base object of ref)
-    if (((refBase->unk10 >> 11) & 1) != 0) {
+    if (((refBase->formFlags >> 11) & 1) != 0) {
         return;
     }
     if ((uint32_t)(((Struct_140475f10_ref*)ref)->unk34) != 0) {
@@ -242,7 +242,7 @@ void BGSProcedureKeepAnEyeOn::ProcessHigh(Struct_14045c070* ctx /* src: GUESS (m
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(h_ptr, &g.p);
             Struct_140475f10_obj* obj = (Struct_140475f10_obj*)g.p;  // src: GUESS (medium) (resolved object)
             if (obj) {
-                Actor* target = (obj->unk1A == 0x3E) ? (Actor*)obj : nullptr;  // src: GUESS (medium) (type 0x3E filter) [retyped target -> Actor: GUESS (confidence: medium), read off the code]
+                Actor* target = (obj->formType == 0x3E) ? (Actor*)obj : nullptr;  // src: GUESS (medium) (type 0x3E filter) [retyped target -> Actor: GUESS (confidence: medium), read off the code]
                 if (target) {
                     if (this->ConsiderPursuingActor(target, (char*)ctx)) {
                         cur = end;  // visitor accepted the target: stop iterating
@@ -257,7 +257,7 @@ void BGSProcedureKeepAnEyeOn::ProcessHigh(Struct_14045c070* ctx /* src: GUESS (m
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(h_ptr, &g.p);
         Struct_140475f10_obj* obj = (Struct_140475f10_obj*)g.p;  // src: GUESS (medium) (resolved object)
         if (obj) {
-            Actor* target = (obj->unk1A == 0x3E) ? (Actor*)obj : nullptr;  // src: GUESS (medium) (type 0x3E filter)
+            Actor* target = (obj->formType == 0x3E) ? (Actor*)obj : nullptr;  // src: GUESS (medium) (type 0x3E filter)
             if (target) {
                 this->ConsiderPursuingActor(target, (char*)ctx);
             }

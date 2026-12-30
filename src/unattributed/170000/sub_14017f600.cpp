@@ -6,7 +6,7 @@ namespace {
 // Struct_14017f600_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14017f600_node {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14017f600_node) == 0x10, "Struct_14017f600_node layout");
 }
@@ -21,7 +21,7 @@ extern "C" void sub_14017f600(Struct_14017f600* self, void (*fn)(void*, void*) /
   Struct_14017f600_node* node = (Struct_14017f600_node*)self->unk08;  // src: GUESS (medium) list cursor
   if (node != nullptr) {
     do {
-      char** link = (char**)&node->unk08;  // src: GUESS (medium) next-link slot of node
+      char** link = (char**)&node->next;  // src: GUESS (medium) next-link slot of node
       node = (Struct_14017f600_node*)*link;
       *link = nullptr;
       if (fn == nullptr) {

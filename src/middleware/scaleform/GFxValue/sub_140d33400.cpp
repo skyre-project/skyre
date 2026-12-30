@@ -11,7 +11,7 @@ namespace {
 // Struct_140d33400_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d33400_self {
     unsigned char _pad_0[0xF0];
-    long long unkF0;  // F0
+    long long emptyHandle;  // F0  src: GUESS (low)
 };
 }
 
@@ -19,12 +19,12 @@ namespace {
 // Struct_140d33400_v15: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d33400_v15 {
     unsigned char _pad_0[0x9];
-    char unk09;  // 09
+    char argIndex;  // 09  src: GUESS (low)
     unsigned char _pad_A[0x1D6];
-    unsigned long long unk1E0;  // 1E0
+    unsigned long long heap;  // 1E0  src: GUESS (medium)
     unsigned char _pad_1E8[0x200];
-    unsigned long long unk3E8;          // 3E8
-    unsigned long long unk3F0;          // 3F0
+    unsigned long long poolCursor;          // 3E8  src: GUESS (medium)
+    unsigned long long poolBytesLeft;          // 3F0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d33400_v15) == 0x3F8, "Struct_140d33400_v15 layout");
 }
@@ -33,7 +33,7 @@ namespace {
 // Struct_140d33400_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d33400_v5 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* nameNode;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d33400_v5) == 0x18, "Struct_140d33400_v5 layout");
 }
@@ -76,9 +76,9 @@ extern "C" long long sub_140d33400(GFxSprite* self, GString* ppath) {
         if (!characterHandle) {
             characterHandle = (Struct_140d33400_v5*)GFxASCharacter_CreateCharacterHandle((long long*)self);
             if (!characterHandle)
-                characterHandle = (Struct_140d33400_v5*)((Struct_140d33400_self*)(((long long (*)(long long))self->vtbl->vf1B)((long long)self)))->unkF0;
+                characterHandle = (Struct_140d33400_v5*)((Struct_140d33400_self*)(((long long (*)(long long))self->vtbl->vf1B)((long long)self)))->emptyHandle;
         }
-        GString_AppendString_fdd30((unsigned long long*)ppath, *(const char**)characterHandle->unk10, -1);
+        GString_AppendString_fdd30((unsigned long long*)ppath, *(const char**)characterHandle->nameNode, -1);
         return 0;
     }
     if ((*(unsigned int (**)(long long))((long long)self->unk98 + 0x10))((long long)&self->unk98) == 2) {
@@ -89,9 +89,9 @@ extern "C" long long sub_140d33400(GFxSprite* self, GString* ppath) {
         GMsgFormat_ctor(f.v15, &f.v13);
         GMsgFormat_Parse(f.v15, "_level{0}");
         while (GMsgFormat_NextFormatter(f.v15)) {
-            unsigned long long& unk1E0 = ((Struct_140d33400_v15*)f.v15)->unk1E0;
-            unsigned long long& unk3E8 = ((Struct_140d33400_v15*)f.v15)->unk3E8;
-            unsigned long long& unk3F0 = ((Struct_140d33400_v15*)f.v15)->unk3F0;
+            unsigned long long& unk1E0 = ((Struct_140d33400_v15*)f.v15)->heap;
+            unsigned long long& unk3E8 = ((Struct_140d33400_v15*)f.v15)->poolCursor;
+            unsigned long long& unk3F0 = ((Struct_140d33400_v15*)f.v15)->poolBytesLeft;
             long long fmtStorage;
             if (unk3F0 < 0x60) {
                 long long heap = unk1E0;
@@ -114,7 +114,7 @@ extern "C" long long sub_140d33400(GFxSprite* self, GString* ppath) {
                 formatter = 0;
             GMsgFormat_AddFormatter(f.v15, (char*)formatter, 1);
         }
-        ((Struct_140d33400_v15*)f.v15)->unk09 += 1;
+        ((Struct_140d33400_v15*)f.v15)->argIndex += 1;
         GMsgFormat_FinishFormatD(f.v15);
         GMsgFormat_dtor(f.v15);
         return 0;

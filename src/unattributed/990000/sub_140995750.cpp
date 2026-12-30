@@ -11,10 +11,10 @@ namespace {
 // Struct_140995750_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140995750_arr {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    void* entries;                        // 08  src: GUESS (medium)
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140995750_arr) == 0x20, "Struct_140995750_arr layout");
 }
@@ -22,8 +22,8 @@ static_assert(sizeof(Struct_140995750_arr) == 0x20, "Struct_140995750_arr layout
 namespace {
 // Struct_140995750_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140995750_ctx {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* resultArray;                        // 00  src: GUESS (medium)
+    void* ownerFilter;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140995750_ctx) == 0x10, "Struct_140995750_ctx layout");
 }
@@ -100,23 +100,23 @@ extern "C" int sub_140995750(clib::BSTScatterTableBody* hashTable /* src: GUESS 
     while (cur != end) {
         Struct_140995750_ctx* ctx = (Struct_140995750_ctx*)*contextSlot;
         RefObj* item = cur->key;
-        if (item->owner == ctx->unk08 && ((uint8_t)(item->flags >> 11) & 1) == 0) {
+        if (item->owner == ctx->ownerFilter && ((uint8_t)(item->flags >> 11) & 1) == 0) {
             SmartPtr sp(item);
             sp.p = item;
             SmartPtr* pSp = &sp;
             (void)pSp;
-            Struct_140995750_arr* arr = (Struct_140995750_arr*)ctx->unk00;
+            Struct_140995750_arr* arr = (Struct_140995750_arr*)ctx->resultArray;
             unsigned idx;
             {
                 IAllocatorFunctor func(((char*)arr));
-                idx = BSTArrayBase_AddUninitialized(&arr->unk18, &func, arr->unk10, 8);
+                idx = BSTArrayBase_AddUninitialized(&arr->count, &func, arr->capacity, 8);
             }
             if (idx != 0xFFFFFFFF) {
                 RefObj* val = sp.p;
                 if (val) {
                     _InterlockedIncrement(&val->refCount);
                 }
-                ((RefObj**)arr->unk08)[idx] = val;
+                ((RefObj**)arr->entries)[idx] = val;
                 if (val) {
                     void** rc = (void**)&val->refVptr;
                     if ((_InterlockedExchangeAdd(&val->refCount, -1) - 1 & 0x3ff) == 0) {

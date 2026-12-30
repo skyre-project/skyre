@@ -18,8 +18,8 @@ static_assert(sizeof(Struct_1403b6000_child) == 0x10, "Struct_1403b6000_child la
 namespace {
 // Struct_1403b6000_base: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403b6000_base {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* item;                        // 00  src: GUESS (low)
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403b6000_base) == 0x10, "Struct_1403b6000_base layout");
 }
@@ -29,22 +29,22 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size) thro
 
 extern "C" void sub_1403b6000(Struct_1403b6000_child* list /* src: GUESS (low) */) throw(...) {
     Struct_1403b6000_base* base = (Struct_1403b6000_base*)list;  // src: GUESS (low)
-    Struct_1403b6000_child* node = (Struct_1403b6000_child*)base->unk08;  // src: GUESS (medium)
+    Struct_1403b6000_child* node = (Struct_1403b6000_child*)base->next;  // src: GUESS (medium)
     Opaque_1403b6000_link* link;  // src: GUESS (low)
     if (node) {
         do {
             link = (Opaque_1403b6000_link*)((char*)&node->next);
             node = node->next;
             *(void**)link = 0;
-            Struct_1403b6000_child* child = (Struct_1403b6000_child*)base->unk08;  // src: GUESS (medium)
+            Struct_1403b6000_child* child = (Struct_1403b6000_child*)base->next;  // src: GUESS (medium)
             if (child) {
                 CallNoexcept(sub_1403b6000, child);
                 CallNoexcept(operator_delete_sized, (void*)(child), 0x10);
             }
-            base->unk08 = node;
+            base->next = node;
         } while (node);
-        base->unk00 = 0;
+        base->item = 0;
     } else {
-        base->unk00 = 0;
+        base->item = 0;
     }
 }

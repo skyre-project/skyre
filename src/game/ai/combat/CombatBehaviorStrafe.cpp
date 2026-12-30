@@ -137,7 +137,7 @@ namespace {
 // Struct_1408c44d0_tls: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408c44d0_tls {
     unsigned char _pad_0[0x6A0];
-    char* unk6A0;  // 6A0
+    char* combatThread;  // 6A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408c44d0_tls) == 0x6A8, "Struct_1408c44d0_tls layout");
 }
@@ -152,7 +152,7 @@ static_assert(sizeof(Struct_1408c44d0_ref_unk00) == 0x18, "Struct_1408c44d0_ref_
 namespace {
 // Struct_1408c44d0_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408c44d0_ref {
-    Struct_1408c44d0_ref_unk00* unk00;  // 00
+    Struct_1408c44d0_ref_unk00* path;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408c44d0_ref) == 0x8, "Struct_1408c44d0_ref layout");
 }
@@ -316,17 +316,17 @@ void CombatBehaviorStrafe::Enter() {
 char CombatBehaviorStrafe::Update() {
     SKD_FN(1408c44d0);
     Struct_1408c44d0_ref* ref /* src: GUESS (low) */ = (Struct_1408c44d0_ref*)this;
-    CombatPath_Update(ref->unk00);
-    unsigned int kind = ref->unk00->unk14 - 1;  // src: GUESS (low) type field at +0x14, biased by 1
+    CombatPath_Update(ref->path);
+    unsigned int kind = ref->path->unk14 - 1;  // src: GUESS (low) type field at +0x14, biased by 1
     if (kind > 2) {
         Struct_1408c44d0_tls* tls = (Struct_1408c44d0_tls*)((char***)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) thread-local block
-        ((void (*)(void* thread /* src: GUESS (medium) CombatBehaviorThread* */))CombatBehaviorThread_Ascend)(tls->unk6A0 == 0 ? 0 : tls->unk6A0);  // src: GUESS (medium) CombatBehaviorThread::Ascend
+        ((void (*)(void* thread /* src: GUESS (medium) CombatBehaviorThread* */))CombatBehaviorThread_Ascend)(tls->combatThread == 0 ? 0 : tls->combatThread);  // src: GUESS (medium) CombatBehaviorThread::Ascend
         return 0;
     }
     char handled = CombatBehavior_CheckTargetChanged(ref);  // src: GUESS (medium) CombatBehavior::CheckTargetChanged
     if (handled) {
         Struct_1408c44d0_tls* tls = (Struct_1408c44d0_tls*)((char***)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) thread-local block
-        ((void (*)(void* thread /* src: GUESS (medium) CombatBehaviorThread* */))CombatBehaviorThread_Ascend)(tls->unk6A0);  // src: GUESS (medium) CombatBehaviorThread::Ascend
+        ((void (*)(void* thread /* src: GUESS (medium) CombatBehaviorThread* */))CombatBehaviorThread_Ascend)(tls->combatThread);  // src: GUESS (medium) CombatBehaviorThread::Ascend
         return 0;
     }
     return handled;  // src: GUESS (low)

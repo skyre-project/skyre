@@ -22,8 +22,8 @@ static_assert(sizeof(Struct_140b3f940_a1) == 0x30, "Struct_140b3f940_a1 layout")
 namespace {
 // Struct_140b3f940_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b3f940_a2 {
-    void* unk00;                        // 00
-    int unk08;                          // 08
+    void* filters;                        // 00  src: GUESS (medium)
+    int filterCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140b3f940_a2) == 0x10, "Struct_140b3f940_a2 layout");
@@ -53,21 +53,21 @@ extern "C" hkpCollisionFilterList* sub_140b3f940(hkpCollisionFilterList* self, S
     self->type = 3;
     {
         int cap = self->collisionFilters.capacityAndFlags & 0x3fffffff;
-        if (cap < object->unk08) {
+        if (cap < object->filterCount) {
             if (self->collisionFilters.capacityAndFlags >= 0) {
                 ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(0, (unsigned)(cap * 8));
             }
-            int allocSize = 8 * object->unk08;
+            int allocSize = 8 * object->filterCount;
             void* r = ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufAlloc(&allocSize);
             self->collisionFilters.data = r;
             self->collisionFilters.capacityAndFlags = allocSize / 8;
         }
     }
     void** data = (void**)self->collisionFilters.data;
-    int unk08 = object->unk08;
+    int unk08 = object->filterCount;
     self->collisionFilters.size = unk08;
     if (unk08 > 0) {
-        char* src = (char*)object->unk00;
+        char* src = (char*)object->filters;
         ptrdiff_t sourceOffset = src - (char*)data;
         do {
             *data = *(void**)((char*)data + sourceOffset);

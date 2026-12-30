@@ -16,7 +16,7 @@ namespace {
 // Struct_140d2def0_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d2def0_v10 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d2def0_v10) == 0x14, "Struct_140d2def0_v10 layout");
 }
@@ -25,7 +25,7 @@ namespace {
 // Struct_140d2def0_v18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d2def0_v18 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d2def0_v18) == 0x14, "Struct_140d2def0_v18 layout");
 }
@@ -34,7 +34,7 @@ namespace {
 // Struct_140d2def0_v33: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d2def0_v33 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d2def0_v33) == 0x14, "Struct_140d2def0_v33 layout");
 }
@@ -42,7 +42,7 @@ static_assert(sizeof(Struct_140d2def0_v33) == 0x14, "Struct_140d2def0_v33 layout
 namespace {
 // Struct_140d2def0_v19: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d2def0_v19 {
-    void* unk00;                        // 00
+    void* factory;                        // 00  src: GUESS (medium)
     long long reference;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d2def0_v19) == 0x10, "Struct_140d2def0_v19 layout");
@@ -61,9 +61,9 @@ static_assert(sizeof(Struct_140d2def0_v2) == 0x18, "Struct_140d2def0_v2 layout")
 namespace {
 // Struct_140d2def0_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d2def0_v9 {
-    long long unk00;                    // 00
+    long long functionObject;                    // 00  src: GUESS (medium)
     long long frame;                    // 08  src: GUESS (low)
-    char unk10;                         // 10
+    char flags;                         // 10  src: GUESS (medium)
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_140d2def0_v9) == 0x18, "Struct_140d2def0_v9 layout");
@@ -114,16 +114,16 @@ extern "C" GASFunctionObject* sub_140d2def0(GASGlobalContext* self, GASString* f
 
     RefVal tmp;
     RefVal val;
-    Struct_140d2def0_v9* foundRef = (Struct_140d2def0_v9*)(((void* (*)(RefVal*, char*))hashSetBase->unk00))(&tmp, (char*)self);
+    Struct_140d2def0_v9* foundRef = (Struct_140d2def0_v9*)(((void* (*)(RefVal*, char*))hashSetBase->factory))(&tmp, (char*)self);
     val.flags = 0;
-    Struct_140d2def0_v10* unk00 = (Struct_140d2def0_v10*)foundRef->unk00;
+    Struct_140d2def0_v10* unk00 = (Struct_140d2def0_v10*)foundRef->functionObject;
     val.ref = (long long)unk00;
     if (unk00)
-        unk00->unk10 = (unk00->unk10 + 1) & 0x8fffffff;
+        unk00->refCount = (unk00->refCount + 1) & 0x8fffffff;
     val.sec = 0;
     long long localFrame = foundRef->frame;
     if (localFrame)
-        GASFunctionRefBase_SetLocalFrame(&val, (char*)localFrame, foundRef->unk10 & 1);
+        GASFunctionRefBase_SetLocalFrame(&val, (char*)localFrame, foundRef->flags & 1);
 
     // release the factory temporary
     if ((tmp.flags & 2) == 0)
@@ -133,12 +133,12 @@ extern "C" GASFunctionObject* sub_140d2def0(GASGlobalContext* self, GASString* f
         release(tmp.sec);
 
     className = (Struct_140d2def0_v33*)functionName->pNode;
-    ++className->unk10;
+    ++className->refCount;
     Struct_140d2def0_v19* builtinClassRegistrar = (Struct_140d2def0_v19*)GASGlobalContext_GetBuiltinClassRegistrar((char*)self, (long long*)&className);
     Struct_140d2def0_v18* reference = (Struct_140d2def0_v18*)val.ref;
     if (reference) {
-        ++reference->unk10;
-        reference->unk10 &= 0x8fffffff;
+        ++reference->refCount;
+        reference->refCount &= 0x8fffffff;
     }
     release(builtinClassRegistrar->reference);
     builtinClassRegistrar->reference = (long long)reference;

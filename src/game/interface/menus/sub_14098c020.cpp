@@ -18,14 +18,14 @@ namespace {
 // Struct_14098c020_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of MenuLight at the same offsets
 struct Struct_14098c020_record {
-    unsigned long long unk00;           // 00
+    unsigned long long colorRedGreen;           // 00  src: GUESS (medium)
     unsigned int blue;                 // 08  src: GUESS (medium)
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
-    float unk18;                        // 18
+    unsigned int positionX;                 // 0C  src: GUESS (low)
+    unsigned int positionY;                 // 10  src: GUESS (low)
+    unsigned int positionZ;                 // 14  src: GUESS (low)
+    float radius;                        // 18  src: GUESS (medium)
     float fade;                        // 1C  src: GUESS (medium)
-    char unk20;                         // 20
+    char castsShadow;                         // 20  src: GUESS (medium)
     unsigned char _pad_21[0x7];
     void* light;                        // 28
     void* next;                        // 30
@@ -115,12 +115,12 @@ extern "C" long long sub_14098c020(Struct_14098c020_record* record /* src: GUESS
     else
         light = 0;
 
-    *(unsigned int*)&light->local.translate.x = record->unk0C;
-    *(unsigned int*)&light->local.translate.y = record->unk10;
-    *(unsigned int*)&light->local.translate.z = record->unk14;
-    (*(unsigned long long*)&(*(unsigned char(*)[8])(&light->diffuse.red))) = record->unk00;
+    *(unsigned int*)&light->local.translate.x = record->positionX;
+    *(unsigned int*)&light->local.translate.y = record->positionY;
+    *(unsigned int*)&light->local.translate.z = record->positionZ;
+    (*(unsigned long long*)&(*(unsigned char(*)[8])(&light->diffuse.red))) = record->colorRedGreen;
     *(unsigned int*)&light->diffuse.blue = record->blue;
-    light->radius.x = record->unk18;
+    light->radius.x = record->radius;
     light->radius.y = 0.0f;
     *(unsigned int*)&light->radius.z = 0;
     light->fade = record->fade;
@@ -138,7 +138,7 @@ extern "C" long long sub_14098c020(Struct_14098c020_record* record /* src: GUESS
     params.i = 0;
     params.h = owner;
 
-    if (record->unk20) {
+    if (record->castsShadow) {
         *(unsigned short*)&params.a = 0x101;
         params.d = fLoadingMenuShadowFallOff_Display_;
         params.f = fLoadingMenuShadowBias_Display_;

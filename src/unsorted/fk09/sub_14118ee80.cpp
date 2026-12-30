@@ -12,10 +12,10 @@ namespace {
 struct Struct_14118ee80_a1 {
     unsigned char _pad_0[0x760];
     unsigned long long firstList;          // 760  src: GUESS (low)
-    unsigned long long unk768;          // 768
+    unsigned long long firstCount;          // 768  src: GUESS (medium)
     unsigned char _pad_770[0x8];
     unsigned long long secondList;          // 778  src: GUESS (low)
-    unsigned long long unk780;          // 780
+    unsigned long long secondCount;          // 780  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14118ee80_a1) == 0x788, "Struct_14118ee80_a1 layout");
 }
@@ -88,7 +88,7 @@ extern "C" __int64 sub_14118ee80(Struct_14118ee80_a1* cache /* src: GUESS (mediu
     arr2.size = 0;
     arr2.capacity = 0;
 
-    if (cache->unk768) {
+    if (cache->firstCount) {
         Entry1** unk760 = (Entry1**)cache->firstList;
         u64 curInnerIndex = 0;
         do {
@@ -137,13 +137,13 @@ extern "C" __int64 sub_14118ee80(Struct_14118ee80_a1* cache /* src: GUESS (mediu
             }
             ++innerIndex;
             curInnerIndex = innerIndex;
-        } while ((unsigned long long)innerIndex < cache->unk768);
+        } while ((unsigned long long)innerIndex < cache->firstCount);
         index = 0;
     }
 
     GArrayData_GPtr_Resize_8f9e0(&cache->firstList, (__int64)&cache->firstList, 0);
     if (size) {
-        unsigned long long unk768 = cache->unk768;
+        unsigned long long unk768 = cache->firstCount;
         GArrayData_GPtr_Resize_8f9e0(&cache->firstList, (__int64)&cache->firstList, size + unk768);
         Entry1** data = arr1.data;
         Entry1** cursor = (Entry1**)(cache->firstList + 8 * unk768);
@@ -162,7 +162,7 @@ extern "C" __int64 sub_14118ee80(Struct_14118ee80_a1* cache /* src: GUESS (mediu
         }
     }
 
-    if (cache->unk780) {
+    if (cache->secondCount) {
         Entry2** unk778 = (Entry2**)cache->secondList;
         u64 secondStart = index;
         unsigned int secondBudget = budget;
@@ -209,14 +209,14 @@ extern "C" __int64 sub_14118ee80(Struct_14118ee80_a1* cache /* src: GUESS (mediu
             ++index;
             secondStart = index;
             curIndex = index;
-        } while ((unsigned long long)index < cache->unk780);
+        } while ((unsigned long long)index < cache->secondCount);
     }
 
     Struct_14118f7e0* secondArray = (Struct_14118f7e0*)&cache->secondList;
     GArrayDataBase_GPtr_GRenderTarget_Resize(secondArray, secondArray, 0);
     u64 remaining = arr2.size;
     if (remaining) {
-        unsigned long long unk780 = cache->unk780;
+        unsigned long long unk780 = cache->secondCount;
         GArrayDataBase_GPtr_GRenderTarget_Resize(secondArray, secondArray, remaining + unk780);
         Entry2** data = arr2.data;
         Entry2** cursor = (Entry2**)((unsigned long long)secondArray->unk00 + 8 * unk780);

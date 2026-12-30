@@ -55,7 +55,7 @@ namespace {
 // Struct_14028d7f0_dispatchObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14028d7f0_dispatchObj {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char preloadable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14028d7f0_dispatchObj) == 0x28, "Struct_14028d7f0_dispatchObj layout");
 }
@@ -64,7 +64,7 @@ namespace {
 // Struct_14028d7f0_oldResource: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14028d7f0_oldResource {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14028d7f0_oldResource) == 0x10, "Struct_14028d7f0_oldResource layout");
@@ -96,7 +96,7 @@ namespace {
 // Struct_140288f40_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140288f40_tls {
     unsigned char _pad_0[0x768];
-    unsigned int unk768;  // 768
+    unsigned int allocTag;  // 768  src: GUESS (medium)
     unsigned char _pad_76C[0x4];
 };
 static_assert(sizeof(Struct_140288f40_tls) == 0x770, "Struct_140288f40_tls layout");
@@ -129,9 +129,9 @@ namespace {
 // Struct_14028d7f0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14028d7f0_self {
     unsigned char _pad_0[0xAE];
-    char unkAE;  // AE
+    char weaponFlags;  // AE  src: GUESS (medium)
     unsigned char _pad_AF[0x19];
-    void* unkC8;  // C8
+    void* model;  // C8  src: GUESS (low)
     unsigned char _pad_D0[0x38];
     void* dispatchObj;  // 108  src: GUESS (low)
 };
@@ -607,14 +607,14 @@ TESObjectWEAP* TESObjectWEAP::Construct() {
 
     ModuleTlsBlock** arr = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
     Struct_140288f40_tls* tls = (Struct_140288f40_tls*)arr[g_tls_index];  // src: GUESS (medium)
-    unsigned int saved = tls->unk768;  // src: GUESS (medium)
-    tls->unk768 = 0x65;
+    unsigned int saved = tls->allocTag;  // src: GUESS (medium)
+    tls->allocTag = 0x65;
     ((void (*)(void*, unsigned int))(void*)&operator_delete_sized)(this->weaponData.rangedData, 0x1C);
-    tls->unk768 = saved;
+    tls->allocTag = saved;
 
     initStats((char*)this);
-    saved = tls->unk768;
-    tls->unk768 = 0x65;
+    saved = tls->allocTag;
+    tls->allocTag = 0x65;
     TESModel* scopeArt = (TESModel*)(this->scopeArt);  // src: GUESS (medium)
     if (scopeArt) {
         scopeArt->Destruct();
@@ -633,7 +633,7 @@ TESObjectWEAP* TESObjectWEAP::Construct() {
     this->templateWeapon = nullptr;
     this->soundLevel = 1;
     this->equipSlot = (BGSEquipSlot*)BGSDefaultObjectManager_GetDefaultObject(0x14);
-    tls->unk768 = saved;
+    tls->allocTag = saved;
     return this;
 }
 
@@ -1233,7 +1233,7 @@ void TESObjectWEAP::QueueModelsImpl(Opaque_14028d7f0_payload__p* payload__p /* s
     clib::BSScrapArray<void>* payload = (clib::BSScrapArray<void>*)payload__p;
     SKD_FN(14028d7f0);
     Struct_14028d7f0_self* self /* src: GUESS (low) */ = (Struct_14028d7f0_self*)this;
-    if ((self->unkAE & 4) != 0 && self->unkC8) {
+    if ((self->weaponFlags & 4) != 0 && self->model) {
         Arg arg = {0u, 3u, 0x1010001};  // src: GUESS (low)
         if (payload->data == 0) {
             BSQueuedResourceCollection* resource;  // src: GUESS (medium)
@@ -1258,15 +1258,15 @@ void TESObjectWEAP::QueueModelsImpl(Opaque_14028d7f0_payload__p* payload__p /* s
                 if (resource)
                     _InterlockedIncrement((long*)&resource->refCount);
                 payload->data = resource;
-                if (oldResource && _InterlockedExchangeAdd((long*)&oldResource->unk08, -1) == 1)
+                if (oldResource && _InterlockedExchangeAdd((long*)&oldResource->refCount, -1) == 1)
                     ((PolymorphicObject*)oldResource)->DeletingDtor(1);
             }
         }
-        TESModelDB_TESQueuedHandles_AddRequest(payload->data, self->unkC8, &arg);
+        TESModelDB_TESQueuedHandles_AddRequest(payload->data, self->model, &arg);
     }
     Struct_14028d7f0_dispatchObj* dispatchObj = (Struct_14028d7f0_dispatchObj*)self->dispatchObj;  // src: GUESS (medium)
     if (dispatchObj) {
-        BGSPreloadable* dispatchSub = (BGSPreloadable*)&dispatchObj->unk20;  // src: GUESS (medium) [retyped dispatchSub -> BGSPreloadable: GUESS (confidence: medium), read off the code]
+        BGSPreloadable* dispatchSub = (BGSPreloadable*)&dispatchObj->preloadable;  // src: GUESS (medium) [retyped dispatchSub -> BGSPreloadable: GUESS (confidence: medium), read off the code]
         ((void (*)(void*, void*, unsigned int, void*))(*(const BGSPreloadable_vtbl**)dispatchSub)->QueueModelsImpl)(dispatchSub, payload, flags, ctx);
     }
 }

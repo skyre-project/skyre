@@ -15,9 +15,9 @@ namespace {
 // Struct_1403b2fc0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403b2fc0_self {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
+    unsigned char fullName[0x10];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char texture[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char flags[0x8];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESEyes)
 };
 static_assert(sizeof(Struct_1403b2fc0_self) == 0x48, "Struct_1403b2fc0_self layout");
 }
@@ -37,7 +37,7 @@ struct Opaque_1403b2fc0_scratch;
 namespace {
 // Struct_1403b2fc0_tlsSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403b2fc0_tlsSlot {
-    Struct_1403b2fc0_unk00* unk00;  // 00
+    Struct_1403b2fc0_unk00* tlsBlock;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403b2fc0_tlsSlot) == 0x8, "Struct_1403b2fc0_tlsSlot layout");
 }
@@ -135,10 +135,10 @@ bool TESEyes::Load(TESFile* mod /* src: GUESS (high) */) {
         do {
             if (opcode > 0x444E424F) {
                 if (opcode == 0x4C4C5546) {
-                    TESFullName* p = (TESFullName*)(self ? (char*)((Struct_1403b2fc0_self*)self)->unk20 : 0);  // src: GUESS (low)
+                    TESFullName* p = (TESFullName*)(self ? (char*)((Struct_1403b2fc0_self*)self)->fullName : 0);  // src: GUESS (low)
                     p->LoadFullNameChunk(mod);
                 } else if (opcode == 0x4E4F4349) {
-                    TESTexture* p = (TESTexture*)(self ? (char*)((Struct_1403b2fc0_self*)self)->unk30 : 0);  // src: GUESS (low)
+                    TESTexture* p = (TESTexture*)(self ? (char*)((Struct_1403b2fc0_self*)self)->texture : 0);  // src: GUESS (low)
                     p->LoadTextureChunk(mod);
                 }
             } else {
@@ -148,14 +148,14 @@ bool TESEyes::Load(TESFile* mod /* src: GUESS (high) */) {
                     self->LoadObjectBound(mod);
                     break;
                 case 0x41544144:
-                    mod->ReadData(((Struct_1403b2fc0_self*)self)->unk40, 1u);
+                    mod->ReadData(((Struct_1403b2fc0_self*)self)->flags, 1u);
                     break;
                 case 0x44414D56:
                     self->LoadVMData(mod);
                     break;
                 case 0x44494445: {
                     // Temporarily set a thread-local flag around the sub-record read.
-                    int* flagPtr = &tlsSlot->unk00->unk768;  // src: GUESS (medium)
+                    int* flagPtr = &tlsSlot->tlsBlock->unk768;  // src: GUESS (medium)
                     int savedFlag = *flagPtr;  // src: GUESS (medium)
                     *flagPtr = 0x65;
                     {

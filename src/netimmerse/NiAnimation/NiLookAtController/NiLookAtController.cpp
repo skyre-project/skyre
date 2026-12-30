@@ -30,7 +30,7 @@ namespace {
 // Struct_140f7fa80_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f7fa80_found {
     unsigned char _pad_0[0x50];
-    unsigned long long unk50;  // 50
+    unsigned long long lookAt;  // 50  src: GUESS (low) (field of NiLookAtController)
 };
 static_assert(sizeof(Struct_140f7fa80_found) == 0x58, "Struct_140f7fa80_found layout");
 }
@@ -38,8 +38,8 @@ static_assert(sizeof(Struct_140f7fa80_found) == 0x58, "Struct_140f7fa80_found la
 namespace {
 // Struct_140f7fa80_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f7fa80_node {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned long long clone;           // 08  src: GUESS (medium)
     unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f7fa80_node) == 0x18, "Struct_140f7fa80_node layout");
@@ -49,10 +49,10 @@ namespace {
 // Struct_140f7f610_parent: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f7f610_parent {
     unsigned char _pad_0[0x7C];
-    unsigned char unk7C[0x24];          // 7C
-    float unkA0;                        // A0
-    float unkA4;                        // A4
-    float unkA8;                        // A8
+    unsigned char worldRotation[0x24];          // 7C  src: GUESS (medium)
+    float worldX;                        // A0  src: GUESS (medium)
+    float worldY;                        // A4  src: GUESS (medium)
+    float worldZ;                        // A8  src: GUESS (medium)
     float parentScale;                        // AC  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f7f610_parent) == 0xB0, "Struct_140f7f610_parent layout");
@@ -62,9 +62,9 @@ namespace {
 // Struct_140f7f610_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f7f610_target {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* parent;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x10];
-    unsigned char unk48[0x10];          // 48
+    unsigned char localRotation[0x10];          // 48  src: GUESS (medium)
     unsigned char unk58[0x10];          // 58
     float unk68;                        // 68
     float worldX;                        // 6C  src: GUESS (low)
@@ -260,16 +260,16 @@ void NiLookAtController::Update(void* updateData /* src: GUESS (high) */) {
 
     float parentRot[9];  // src: GUESS (medium) copy of parent's world rotation
     float worldX, worldY, worldZ;  // src: GUESS (medium) target world position
-    Struct_140f7f610_parent* parent = (Struct_140f7f610_parent*)target->unk30;  // src: GUESS (medium) target's parent node
+    Struct_140f7f610_parent* parent = (Struct_140f7f610_parent*)target->parent;  // src: GUESS (medium) target's parent node
     if (parent) {
-        memcpy(parentRot, &parent->unk7C, 0x24);
+        memcpy(parentRot, &parent->worldRotation, 0x24);
         float localY = target->worldY;  // src: GUESS (medium) target local translate
         float localX = target->worldX;  // src: GUESS (medium) target local translate
         float localZ = target->worldZ;  // src: GUESS (medium) target local translate
         float parentScale = parent->parentScale;  // src: GUESS (medium) parent scale
-        worldX = ((localX * parentRot[0] + localY * parentRot[1]) + localZ * parentRot[2]) * parentScale + parent->unkA0;
-        worldY = ((localX * parentRot[3] + localY * parentRot[4]) + localZ * parentRot[5]) * parentScale + parent->unkA4;
-        worldZ = ((localX * parentRot[6] + localY * parentRot[7]) + localZ * parentRot[8]) * parentScale + parent->unkA8;
+        worldX = ((localX * parentRot[0] + localY * parentRot[1]) + localZ * parentRot[2]) * parentScale + parent->worldX;
+        worldY = ((localX * parentRot[3] + localY * parentRot[4]) + localZ * parentRot[5]) * parentScale + parent->worldY;
+        worldZ = ((localX * parentRot[6] + localY * parentRot[7]) + localZ * parentRot[8]) * parentScale + parent->worldZ;
     } else {
         memcpy(parentRot, NiMatrix3_IDENTITY, 0x24);
         worldX = target->worldX;
@@ -287,7 +287,7 @@ void NiLookAtController::Update(void* updateData /* src: GUESS (high) */) {
 
     float rot[9];  // src: GUESS (medium) 3x3 local rotation being built
     if ((dy * dy + dx * dx) + dz * dz < kFloat_0p001) {
-        memcpy(&target->unk48, kVec4_1_0_0_0, 0x10);
+        memcpy(&target->localRotation, kVec4_1_0_0_0, 0x10);
         memcpy(&target->unk58, kVec4_1_0_0_0, 0x10);
         target->unk68 = kFloat_1_copy10;
         return;
@@ -363,7 +363,7 @@ void NiLookAtController::Update(void* updateData /* src: GUESS (high) */) {
     float product[9];  // src: GUESS (medium) parentRot * rot
     float* result = NiMatrix3_TransposeTimes(parentRot, product, rot);
     memcpy(rot, result, 0x24);
-    memcpy(&target->unk48, rot, 0x24);
+    memcpy(&target->localRotation, rot, 0x24);
 }
 
 // sub_140f7fa80  name: NiLookAtController::ProcessClone  // src: LE_MAP (?ProcessClone@NiLookAtController@@MAEXAAVNiCloningProcess@@@Z, LE matcher vttail_end candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1, Diaphora SE-FO4 run 2, Diaphora SE-FO4 run 1)
@@ -385,12 +385,12 @@ long long NiLookAtController::ProcessClone(NiCloningProcess* map /* src: GUESS (
         value = 3ULL * (hash & (unsigned)(hashMap->cloneMap.capacity - 1));
         node = (Struct_140f7fa80_node*)(buckets + 0x18ULL * (hash & (unsigned)(hashMap->cloneMap.capacity - 1)));
         if (node->next) {
-            while (node->unk00 != (unsigned long long)this) {
+            while (node->key != (unsigned long long)this) {
                 node = (Struct_140f7fa80_node*)node->next;
                 if ((unsigned long long*)node == (unsigned long long*)hashMap->cloneMap.sentinel)
                     goto LABEL_7;
             }
-            found = (Struct_140f7fa80_found*)node->unk08;
+            found = (Struct_140f7fa80_found*)node->clone;
         }
     }
 LABEL_7: {
@@ -401,17 +401,17 @@ LABEL_7: {
         BSCRC32_CRC_8Bytes(&hash, key50);
         buckets2 = (unsigned long long)hashMap->cloneMap.entries;
         if (buckets2 && (node2 = (Struct_140f7fa80_node*)(buckets2 + 0x18ULL * (hash & (unsigned)(hashMap->cloneMap.capacity - 1))), node2->next)) {
-            while (node2->unk00 != key50) {
+            while (node2->key != key50) {
                 node2 = (Struct_140f7fa80_node*)node2->next;
                 if ((unsigned long long*)node2 == (unsigned long long*)hashMap->cloneMap.sentinel)
                     goto LABEL_12;
             }
-            value = node2->unk08;
+            value = node2->clone;
         } else {
         LABEL_12:
             value = (unsigned long long)this->lookAt;
         }
-        found->unk50 = value;
+        found->lookAt = value;
     }
     return value;
 }

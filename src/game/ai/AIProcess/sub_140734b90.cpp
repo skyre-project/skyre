@@ -15,12 +15,12 @@ namespace {
 // Struct_140734b90_collection: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140734b90_collection {
     unsigned char _pad_0[0x40];
-    int unk40;  // 40
+    int capacityFlags;  // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
     long long storage;                    // 48  src: GUESS (low)
-    int unk50;                          // 50
+    int size;                          // 50  src: GUESS (medium)
     unsigned char _pad_54[0x50];
-    int unkA4;  // A4
+    int lockCount;  // A4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140734b90_collection) == 0xA8, "Struct_140734b90_collection layout");
 }
@@ -53,24 +53,24 @@ extern "C" void sub_140734b90(IAnimationGraphManagerHolder* self /* src: GUESS (
         unsigned* collectionLock = (unsigned*)((long long*)collection + 0x14);  // src: GUESS (medium)
         BSRecursiveLock_Lock(collectionLock, 0);
         int rc = 1;
-        if (collection->unk50 != 0) {
+        if (collection->size != 0) {
             do {
                 if (rc != 1) break;
                 long long* storage = &collection->storage;  // src: GUESS (low)
-                if (-1 < collection->unk40) storage = (long long*)collection->storage;  // heap storage when capacity sign set
+                if (-1 < collection->capacityFlags) storage = (long long*)collection->storage;  // heap storage when capacity sign set
                 rc = RagdollSystemUtils_AddRagdollToWorldFunctor_operator(visitContext, storage + itemIndex);
                 unsigned nextIndex = (unsigned)itemIndex + 1;  // src: GUESS (low)
                 itemIndex = nextIndex;
-            } while ((unsigned)itemIndex < (unsigned int)collection->unk50);
+            } while ((unsigned)itemIndex < (unsigned int)collection->size);
         }
         if (collectionLock != 0) _mm_lfence();
         if (collectionLock != 0 && *collectionLock == GetCurrentThreadId()) {
-            if (collection->unkA4 == 1) {
+            if (collection->lockCount == 1) {
                 *collectionLock = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((long*)&collection->unkA4, 0, 1);
+                _InterlockedCompareExchange((long*)&collection->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((long*)&collection->unkA4);
+                _InterlockedDecrement((long*)&collection->lockCount);
             }
         }
         core1_tlsAllocTag = savedTlsTag;

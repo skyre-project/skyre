@@ -23,7 +23,7 @@ namespace {
 // Struct_140a126f0_frame: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a126f0_frame {
     unsigned char _pad_0[0x38];
-    unsigned int unk38;  // 38
+    unsigned int argumentCount;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a126f0_frame) == 0x3C, "Struct_140a126f0_frame layout");
 }
@@ -32,7 +32,7 @@ namespace {
 // Struct_140a126f0_v: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a126f0_v {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long payload;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a126f0_v) == 0x10, "Struct_140a126f0_v layout");
 }
@@ -235,16 +235,16 @@ NativeFunction4* NativeFunction4::DeletingDtor_Actor(unsigned int flags /* src: 
 bool NativeFunction4::MarshallAndDispatch(void* base /* src: GUESS (medium) */, void* vm /* src: GUESS (high) */, unsigned stackID /* src: COMMONLIB (VMStackID) */, unsigned long long* retVal /* src: GUESS (high) */, char** frame /* src: GUESS (high) */) {
     SKD_FN(140a126f0);
     unsigned baseOffset = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)*frame, (unsigned long long)frame);  // src: GUESS (medium) (first argument slot index)
-    unsigned count = ((Struct_140a126f0_frame*)frame)->unk38;  // src: GUESS (medium) (argument count)
+    unsigned count = ((Struct_140a126f0_frame*)frame)->argumentCount;  // src: GUESS (medium) (argument count)
 
     bool isFirst;  // src: GUESS (medium) (latent arg 0, bool)
     if (count != 0) {
         Struct_140a126f0_v* v = (Struct_140a126f0_v*)BSScript_Stack_GetStackFrameVariable(*frame, frame, nullptr, baseOffset);  // src: GUESS (low)
         if (GetVarType((unsigned*)v) == 5)
-            isFirst = v->unk08 != 0;
+            isFirst = v->payload != 0;
         else
             isFirst = false;
-        count = ((Struct_140a126f0_frame*)frame)->unk38;
+        count = ((Struct_140a126f0_frame*)frame)->argumentCount;
     } else {
         isFirst = false;
     }
@@ -272,17 +272,17 @@ bool NativeFunction4::MarshallAndDispatch(void* base /* src: GUESS (medium) */, 
                 }
             }
         }
-        count = ((Struct_140a126f0_frame*)frame)->unk38;
+        count = ((Struct_140a126f0_frame*)frame)->argumentCount;
     }
 
     bool isSecond;  // src: GUESS (medium) (latent arg 2, bool)
     if (count > 2) {
         Struct_140a126f0_v* v = (Struct_140a126f0_v*)BSScript_Stack_GetStackFrameVariable(*frame, frame, (void*)2, baseOffset);  // src: GUESS (low)
         if (GetVarType((unsigned*)v) == 5)
-            isSecond = v->unk08 != 0;
+            isSecond = v->payload != 0;
         else
             isSecond = false;
-        count = ((Struct_140a126f0_frame*)frame)->unk38;
+        count = ((Struct_140a126f0_frame*)frame)->argumentCount;
     } else {
         isSecond = false;
     }
@@ -291,7 +291,7 @@ bool NativeFunction4::MarshallAndDispatch(void* base /* src: GUESS (medium) */, 
     if (count > 3) {
         Struct_140a126f0_v* v = (Struct_140a126f0_v*)BSScript_Stack_GetStackFrameVariable(*frame, frame, (void*)3, baseOffset);  // src: GUESS (low)
         if (GetVarType((unsigned*)v) == 5)
-            isThird = v->unk08 != 0;
+            isThird = v->payload != 0;
         else
             isThird = false;
     } else {
@@ -327,7 +327,7 @@ NativeFunction4* NativeFunction4::Destruct_140a1a540(unsigned int flags) {
 unsigned int NativeFunction4::Invoke(int* selfHandle /* src: GUESS (medium) handle passed to sub_140a1a660 */, void* boundObj /* src: GUESS (medium) first argument of the callback */, unsigned int callId /* src: GUESS (low) forwarded to the callback */, unsigned long long* outResult /* src: GUESS (medium) destination of the copied result */, char** frame /* src: GUESS (medium) stack frame; *frame is the self object */) {
     SKD_FN(140a1a8a0);
     unsigned int page = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)*frame, (unsigned long long)frame);  // src: GUESS (medium) frame variable page index
-    unsigned int count = ((Struct_140a126f0_frame*)frame)->unk38;  // src: GUESS (medium) number of frame arguments
+    unsigned int count = ((Struct_140a126f0_frame*)frame)->argumentCount;  // src: GUESS (medium) number of frame arguments
     void* text;  // src: GUESS (medium) first callback argument
     if (count > 0) {
         Variant* textSlot = (Variant*)BSScript_Stack_GetStackFrameVariable(*frame, frame, nullptr, page);  // src: GUESS (medium) argument 0 variant
@@ -336,7 +336,7 @@ unsigned int NativeFunction4::Invoke(int* selfHandle /* src: GUESS (medium) hand
         text = InputEvent_QUserEvent_7eed0();
     }
 
-    count = ((Struct_140a126f0_frame*)frame)->unk38;
+    count = ((Struct_140a126f0_frame*)frame)->argumentCount;
     float firstFloat;  // src: GUESS (medium) second callback argument (float)
     float secondFloat;  // src: GUESS (medium) third callback argument (float)
     if (count > 1) {
@@ -348,7 +348,7 @@ unsigned int NativeFunction4::Invoke(int* selfHandle /* src: GUESS (medium) hand
         } else {
             firstFloat = 0.0f;
         }
-        count = ((Struct_140a126f0_frame*)frame)->unk38;
+        count = ((Struct_140a126f0_frame*)frame)->argumentCount;
     } else {
         secondFloat = 0.0f;
         firstFloat = 0.0f;
@@ -359,7 +359,7 @@ unsigned int NativeFunction4::Invoke(int* selfHandle /* src: GUESS (medium) hand
         if (GetRawType(secondSlot) == 4) {
             secondFloat = *(float*)&secondSlot->value;
         }
-        count = ((Struct_140a126f0_frame*)frame)->unk38;
+        count = ((Struct_140a126f0_frame*)frame)->argumentCount;
     }
 
     int wholeNumber;  // src: GUESS (medium) fourth callback argument (int)
@@ -441,12 +441,12 @@ bool NativeFunction4::InvokeFloat4(void* unusedArg /* src: GUESS (low) */, void*
     SKD_FN(140a2d540);
     (void)unusedArg;
     unsigned int base = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)*frame, (unsigned long long)frame);  // src: GUESS (low)
-    unsigned int count = ((Struct_140a126f0_frame*)frame)->unk38;  // src: GUESS (low)
+    unsigned int count = ((Struct_140a126f0_frame*)frame)->argumentCount;  // src: GUESS (low)
 
     float firstFloat;  // src: GUESS (low)
     if (count != 0) {
         firstFloat = UnpackFloat(frame, 0, base);
-        count = ((Struct_140a126f0_frame*)frame)->unk38;
+        count = ((Struct_140a126f0_frame*)frame)->argumentCount;
     } else {
         firstFloat = 0.0f;
     }
@@ -454,7 +454,7 @@ bool NativeFunction4::InvokeFloat4(void* unusedArg /* src: GUESS (low) */, void*
     float secondFloat;  // src: GUESS (low)
     if (count > 1) {
         secondFloat = UnpackFloat(frame, 1, base);
-        count = ((Struct_140a126f0_frame*)frame)->unk38;
+        count = ((Struct_140a126f0_frame*)frame)->argumentCount;
     } else {
         secondFloat = 0.0f;
     }
@@ -462,7 +462,7 @@ bool NativeFunction4::InvokeFloat4(void* unusedArg /* src: GUESS (low) */, void*
     float thirdFloat;  // src: GUESS (low)
     if (count > 2) {
         thirdFloat = UnpackFloat(frame, 2, base);
-        count = ((Struct_140a126f0_frame*)frame)->unk38;
+        count = ((Struct_140a126f0_frame*)frame)->argumentCount;
     } else {
         thirdFloat = 0.0f;
     }
@@ -563,7 +563,7 @@ char NativeFunction4::MarshallAndDispatch_TESObjectREFR(void* baseVar /* src: GU
 bool NativeFunction4::MarshallAndDispatch_140a5ba40(unsigned* arSelf /* name src: FO4_PDB */, long long arVM /* name src: FO4_PDB */, unsigned auiStackID /* name src: FO4_PDB */, unsigned long long* arRetVal /* name src: FO4_PDB */, char** arStackFrame /* name src: FO4_PDB */) {
     SKD_FN(140a5ba40);
     unsigned frameOffset = BSScript_Stack_GetPageForFrame((Struct_14149c7d0*)*arStackFrame, (unsigned long long)arStackFrame);  // src: GUESS (medium)
-    unsigned count = ((Struct_140a126f0_frame*)arStackFrame)->unk38;  // src: GUESS (medium)
+    unsigned count = ((Struct_140a126f0_frame*)arStackFrame)->argumentCount;  // src: GUESS (medium)
 
     float x = 0.0f;  // src: GUESS (low)
     float y = 0.0f;  // src: GUESS (low)
@@ -572,15 +572,15 @@ bool NativeFunction4::MarshallAndDispatch_140a5ba40(unsigned* arSelf /* name src
 
     if (count != 0) {
         x = ExtractFloat(arStackFrame, 0, frameOffset);
-        count = ((Struct_140a126f0_frame*)arStackFrame)->unk38;
+        count = ((Struct_140a126f0_frame*)arStackFrame)->argumentCount;
     }
     if (count > 1) {
         y = ExtractFloat(arStackFrame, 1, frameOffset);
-        count = ((Struct_140a126f0_frame*)arStackFrame)->unk38;
+        count = ((Struct_140a126f0_frame*)arStackFrame)->argumentCount;
     }
     if (count > 2) {
         z = ExtractFloat(arStackFrame, 2, frameOffset);
-        count = ((Struct_140a126f0_frame*)arStackFrame)->unk38;
+        count = ((Struct_140a126f0_frame*)arStackFrame)->argumentCount;
     }
     if (count > 3) {
         w = ExtractFloat(arStackFrame, 3, frameOffset);
@@ -646,7 +646,7 @@ char NativeFunction4::DispatchNativeCall(int* primary /* src: GUESS (low) */, lo
             arg2Type = 1;
             if (clamped) arg2Type = 0xB;
         }
-        arg2Valid = arg2Type == 5 && isSecond->unk08 != 0;
+        arg2Valid = arg2Type == 5 && isSecond->payload != 0;
         argCount = args->size;
     }
     long long arg3Obj;  // src: GUESS (low)

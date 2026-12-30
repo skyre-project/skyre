@@ -8,9 +8,9 @@ namespace {
 // Struct_141309140_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141309140_self {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x18];          // 18  src: SHAPE (embedded object: address only)
-    void* unk30;                        // 30
-    void* unk38;                        // 38
+    unsigned char lock[0x18];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* resource;                        // 30  src: GUESS (medium)
+    void* deleter;                        // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141309140_self) == 0x40, "Struct_141309140_self layout");
 }
@@ -29,14 +29,14 @@ struct LockGuard {
 }
 
 extern "C" void sub_141309140(Struct_141309140_self* self, void** other /* src: GUESS (medium) */) {
-    LockGuard g = {(char*)&self->unk18};
+    LockGuard g = {(char*)&self->lock};
     if (g.p)
         ((void (*)(void*))bnet_SharedMutex_lock)(g.p);
-    void* ptr = self->unk38;
-    self->unk38 = other[1];
+    void* ptr = self->deleter;
+    self->deleter = other[1];
     other[1] = ptr;
-    void* unk30 = self->unk30;
-    self->unk30 = other[0];
+    void* unk30 = self->resource;
+    self->resource = other[0];
     other[0] = unk30;
     void (*function)(void*) = (void (*)(void*))other[1];
     if (function)

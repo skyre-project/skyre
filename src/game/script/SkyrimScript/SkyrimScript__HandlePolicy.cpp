@@ -33,7 +33,7 @@ namespace {
 // Struct_1409b9610_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b9610_base {
     unsigned char _pad_0[0x70];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_1409b9610_base) == 0x78, "Struct_1409b9610_base layout");
 }
@@ -42,12 +42,12 @@ namespace {
 // Struct_1409b9610_object: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409b9610_object {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    unsigned short unk18;               // 18
+    void* form;                        // 10  src: GUESS (medium)
+    unsigned short uniqueId;               // 18  src: GUESS (medium)
     unsigned char _pad_1A[0x36];
-    void* unk50;  // 50
+    void* magicTarget;  // 50  src: GUESS (medium)
     unsigned char _pad_58[0x2C];
-    unsigned short unk84;  // 84
+    unsigned short effectId;  // 84  src: GUESS (medium)
     unsigned char _pad_86[0x2];
 };
 static_assert(sizeof(Struct_1409b9610_object) == 0x88, "Struct_1409b9610_object layout");
@@ -98,8 +98,8 @@ static_assert(sizeof(Struct_1409b9900_record) == 0x18, "Struct_1409b9900_record 
 namespace {
 // Struct_1409b9b00_guardOwner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b9b00_guardOwner {
-    unsigned int unk00;                 // 00
-    int unk04;                          // 04
+    unsigned int owningThread;                 // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b9b00_guardOwner) == 0x8, "Struct_1409b9b00_guardOwner layout");
 }
@@ -127,7 +127,7 @@ static_assert(sizeof(Struct_1409b9ff0_alias_unk10) == 0x18, "Struct_1409b9ff0_al
 namespace {
 // Struct_1409b9b00_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409b9b00_entry {
-    unsigned long long unk00;           // 00
+    unsigned long long handle;           // 00  src: GUESS (medium)
     int foundCount;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     void* next;  // 10  src: GUESS (medium)
@@ -138,8 +138,8 @@ static_assert(sizeof(Struct_1409b9b00_entry) == 0x18, "Struct_1409b9b00_entry la
 namespace {
 // Struct_1409b9b00_entry2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409b9b00_entry2 {
-    unsigned long long unk00;           // 00
-    unsigned char unk08;                // 08
+    unsigned long long handle;           // 00  src: GUESS (medium)
+    unsigned char isPersist;                // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
     void* next;  // 10  src: GUESS (medium)
 };
@@ -405,8 +405,8 @@ unsigned __int64 SkyrimScript__HandlePolicy::CreateObjectHandle(unsigned int typ
     unsigned __int64 handle = this->EmptyHandle();  // src: GUESS (medium)
     if (typeId - 0x8B <= 2) {
         if (object) {
-            TESForm* ref = (TESForm*)((Struct_1409b9610_object*)object)->unk10;  // src: GUESS (medium)
-            handle = (unsigned int)(ref->formID) | ((unsigned __int64)(((Struct_1409b9610_object*)object)->unk18) << 32);
+            TESForm* ref = (TESForm*)((Struct_1409b9610_object*)object)->form;  // src: GUESS (medium)
+            handle = (unsigned int)(ref->formID) | ((unsigned __int64)(((Struct_1409b9610_object*)object)->uniqueId) << 32);
         }
         return handle;
     }
@@ -420,7 +420,7 @@ unsigned __int64 SkyrimScript__HandlePolicy::CreateObjectHandle(unsigned int typ
         if (base) {
             unsigned short handleHi = 0;  // src: GUESS (medium)
             unsigned int handleLo = 0;  // src: GUESS (medium)
-            ExtraDataList_GetUniqueID(&base->unk70, &handleHi, &handleLo);
+            ExtraDataList_GetUniqueID(&base->extraList, &handleHi, &handleLo);
             if (handleHi) {
                 handle = (unsigned __int64)handleLo | ((unsigned __int64)handleHi << 32) | 0x1000000000000ULL;
             }
@@ -430,11 +430,11 @@ unsigned __int64 SkyrimScript__HandlePolicy::CreateObjectHandle(unsigned int typ
         }
     } else {
         if (object) {
-            Obj* target = (Obj*)((Struct_1409b9610_object*)object)->unk50;  // src: GUESS (low)
-            if (target && ((Struct_1409b9610_object*)object)->unk84 != 0) {
+            Obj* target = (Obj*)((Struct_1409b9610_object*)object)->magicTarget;  // src: GUESS (low)
+            if (target && ((Struct_1409b9610_object*)object)->effectId != 0) {
                 Actor* actor = MagicTarget_GetTargetAsActor(target);  // src: GUESS (medium)
                 if (actor) {
-                    handle = (unsigned int)(actor->formID) | ((unsigned __int64)(((Struct_1409b9610_object*)object)->unk84) << 32) | 0x2000000000000ULL;
+                    handle = (unsigned int)(actor->formID) | ((unsigned __int64)(((Struct_1409b9610_object*)object)->effectId) << 32) | 0x2000000000000ULL;
                 }
             }
         }
@@ -588,7 +588,7 @@ long long SkyrimScript__HandlePolicy::RegisterHandleRef(unsigned long long handl
             entry = &((Struct_1409b9b00_entry*)this->handleRefCounts.entries)[(unsigned long long)(hashLo & (this->handleRefCounts.capacity - 1))];
             doneA = entry->next == nullptr;
             while (!doneA) {
-                if (entry->unk00 == handle) {
+                if (entry->handle == handle) {
                     foundCount = entry->foundCount;
                     if (foundCount)
                         goto LABEL_16;
@@ -603,8 +603,8 @@ long long SkyrimScript__HandlePolicy::RegisterHandleRef(unsigned long long handl
             entry2 = &((Struct_1409b9b00_entry2*)this->pendingPersistChanges.entries)[(unsigned long long)(hashHi & (this->pendingPersistChanges.capacity - 1))];
             doneB = entry2->next == nullptr;
             while (!doneB) {
-                if (entry2->unk00 == handle) {
-                    if (entry2->unk08)
+                if (entry2->handle == handle) {
+                    if (entry2->isPersist)
                         break;
                     BSTHashMap_Erase_bbb20(&this->pendingPersistChanges, &handleKey);
                     goto LABEL_16;
@@ -621,13 +621,13 @@ long long SkyrimScript__HandlePolicy::RegisterHandleRef(unsigned long long handl
         guardOwner = (Struct_1409b9b00_guardOwner*)guard[0];
         if (guardOwner) {
             _mm_lfence();
-            if (guardOwner->unk00 == GetCurrentThreadId()) {
-                if (guardOwner->unk04 == 1) {
-                    guardOwner->unk00 = 0;
+            if (guardOwner->owningThread == GetCurrentThreadId()) {
+                if (guardOwner->lockCount == 1) {
+                    guardOwner->owningThread = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)&guardOwner->unk04, 0, 1);
+                    _InterlockedCompareExchange((volatile long*)&guardOwner->lockCount, 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)&guardOwner->unk04);
+                    _InterlockedDecrement((volatile long*)&guardOwner->lockCount);
                 }
             }
         }

@@ -49,7 +49,7 @@ namespace {
 // Struct_140965490_unkC0: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140965490_unkC0 {
     unsigned char _pad_0[0x28];
-    char* unk28;  // 28
+    char* loadedModel;  // 28  src: GUESS (medium)
 };
 }
 
@@ -95,7 +95,7 @@ struct Struct_1409644d0_this {
     unsigned char _pad_0[0x48];
     void* __vftable_MenuEventHandler_;  // 48
     unsigned char _pad_50[0x8];
-    unsigned long long unk58;           // 58
+    unsigned long long ambientColors;           // 58  src: GUESS (low) (field of MistMenu)
     unsigned long long unk60;           // 60
     unsigned long long unk68;           // 68
 };
@@ -130,7 +130,7 @@ namespace {
 // Struct_1409644d0_mistModelNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409644d0_mistModelNode {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int entryFlags;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409644d0_mistModelNode) == 0x10, "Struct_1409644d0_mistModelNode layout");
 }
@@ -139,9 +139,9 @@ namespace {
 // Struct_1409644d0_defaultObjMgr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409644d0_defaultObjMgr {
     unsigned char _pad_0[0x888];
-    unsigned long long unk888;  // 888
+    unsigned long long imageSpace;  // 888  src: GUESS (medium)
     unsigned char _pad_890[0x43D];
-    unsigned char unkCCD;  // CCD
+    unsigned char hasImageSpace;  // CCD  src: GUESS (medium)
     unsigned char _pad_CCE[0x2];
 };
 static_assert(sizeof(Struct_1409644d0_defaultObjMgr) == 0xCD0, "Struct_1409644d0_defaultObjMgr layout");
@@ -327,7 +327,7 @@ namespace {
 // Struct_140965490_result: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140965490_result {
     unsigned char _pad_0[0x135];
-    signed char unk135;  // 135
+    signed char showLoadScreen;  // 135  src: GUESS (low) (field of MistMenu)
 };
 static_assert(sizeof(Struct_140965490_result) == 0x136, "Struct_140965490_result layout");
 }
@@ -336,7 +336,7 @@ namespace {
 // Struct_140965490_DAT_143258430: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140965490_DAT_143258430 {
     unsigned char _pad_0[0xC0];
-    char* unkC0;  // C0
+    char* logoModel;  // C0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140965490_DAT_143258430) == 0xC8, "Struct_140965490_DAT_143258430 layout");
 }
@@ -363,7 +363,7 @@ namespace {
 // Struct_140965d00_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140965d00_ctx {
     unsigned char _pad_0[0x28];
-    Struct_140965d00_ctx_unk28* unk28;  // 28
+    Struct_140965d00_ctx_unk28* loadedModel;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140965d00_ctx) == 0x30, "Struct_140965d00_ctx layout");
 }
@@ -380,7 +380,7 @@ namespace {
 // field names: those of MistMenu at the same offsets
 struct Struct_140965d00_a1 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x88];          // 30
+    unsigned char animationHolder[0x88];          // 30  src: GUESS (medium)
     Struct_140965d00_a1_unkB8* mistModelHandle;   // B8
 };
 static_assert(sizeof(Struct_140965d00_a1) == 0xC0, "Struct_140965d00_a1 layout");
@@ -431,7 +431,7 @@ MistMenu* MistMenu::Construct() {
     *(void**)&static_cast<SimpleAnimationGraphManagerHolder&>(*this) = vtbl_14197ddf0;
     ((Struct_1409644d0_this*)this)->__vftable_MenuEventHandler_ = vtbl_14197de98;
 
-    ((Struct_1409644d0_this*)this)->unk58 = 0;
+    ((Struct_1409644d0_this*)this)->ambientColors = 0;
     ((Struct_1409644d0_this*)this)->unk60 = 0;
     ((Struct_1409644d0_this*)this)->unk68 = 0;
     *(uint64_t*)&this->ambientColors[2].red = 0;
@@ -462,8 +462,8 @@ MistMenu* MistMenu::Construct() {
     *(uint32_t*)&this->useCameraPath = 1;
 
     Struct_1409644d0_defaultObjMgr* defaultObjMgr = (Struct_1409644d0_defaultObjMgr*)BGSDefaultObjectManager_func();  // src: GUESS (medium) (BGSDefaultObjectManager accessor result)
-    if (defaultObjMgr->unkCCD != 0) {
-        uint64_t subObj = defaultObjMgr->unk888;  // src: GUESS (low) (pointer read from default object block)
+    if (defaultObjMgr->hasImageSpace != 0) {
+        uint64_t subObj = defaultObjMgr->imageSpace;  // src: GUESS (low) (pointer read from default object block)
         if (subObj != 0) {
             this->originalImageSpace = ImageSpaceManager_pInstance->overrideBaseData;
             ImageSpaceManager_SetOverrideBaseData((char*)ImageSpaceManager_pInstance, subObj + 0x20);
@@ -473,7 +473,7 @@ MistMenu* MistMenu::Construct() {
     UI3DSceneManager_pInstance->PushLightScheme(4);
 
     Struct_1409644d0_mistModelNode* mistModelNode = (Struct_1409644d0_mistModelNode*)this->mistModelHandle.entry;  // src: GUESS (low) (node pointer in mist model handle slot)
-    if (!mistModelNode || (((mistModelNode->unk0C & 0x70000000u) + 0xd0000000u) & 0xefffffffu) != 0) {
+    if (!mistModelNode || (((mistModelNode->entryFlags & 0x70000000u) + 0xd0000000u) & 0xefffffffu) != 0) {
         LoadArgs args1;
         args1.a = 0;
         args1.b = 3;
@@ -990,24 +990,24 @@ void* MistMenu::SetLogoNIF(TESModelTextureSwap* sourceModel /* src: GUESS (low) 
     Struct_140965490_result* result /* src: GUESS (low) */ = (Struct_140965490_result*)(*(char**)&MistMenu_pMenu);
     if (result) {
         // Global is re-read after each call, so every access goes through the global directly.
-        if (!result->unk135 || (result = (Struct_140965490_result*)DefaultLogoNIF, MistMenu_LogoNIF == (char*)result)) {
+        if (!result->showLoadScreen || (result = (Struct_140965490_result*)DefaultLogoNIF, MistMenu_LogoNIF == (char*)result)) {
             char* srcRef;  // src: GUESS (low)
             if (sourceModel)
                 srcRef = (char*)&sourceModel->model;
             else
                 srcRef = (char*)InputEvent_QUserEvent_7eed0();
             BSFixedString_assign_b11e0(&MistMenu_LogoNIF, srcRef);
-            Struct_140965490* oldNode = (Struct_140965490*)((Struct_140965490_DAT_143258430*)(*(char**)&MistMenu_pMenu))->unkC0;  // src: GUESS (medium)
+            Struct_140965490* oldNode = (Struct_140965490*)((Struct_140965490_DAT_143258430*)(*(char**)&MistMenu_pMenu))->logoModel;  // src: GUESS (medium)
             if (oldNode) {
                 if ((((oldNode->unk0C) & 0x70000000u) + 0xd0000000u & 0xefffffffu) == 0) {
-                    BSFadeNode* child = (BSFadeNode*)((Struct_140965490_unkC0*)(((Struct_140965490_DAT_143258430*)(*(char**)&MistMenu_pMenu))->unkC0))->unk28;  // src: GUESS (low)
+                    BSFadeNode* child = (BSFadeNode*)((Struct_140965490_unkC0*)(((Struct_140965490_DAT_143258430*)(*(char**)&MistMenu_pMenu))->logoModel))->loadedModel;  // src: GUESS (low)
                     if (child)
                         UI3DSceneManager_pInstance->DetachChild(child);
                 }
             }
-            Struct_140152b50* staleNode = (Struct_140152b50*)(((Struct_140965490_DAT_143258430*)(*(char**)&MistMenu_pMenu))->unkC0);  // src: GUESS (medium)
+            Struct_140152b50* staleNode = (Struct_140152b50*)(((Struct_140965490_DAT_143258430*)(*(char**)&MistMenu_pMenu))->logoModel);  // src: GUESS (medium)
             if (staleNode) {
-                ((Struct_140965490_DAT_143258430*)(*(char**)&MistMenu_pMenu))->unkC0 = 0;
+                ((Struct_140965490_DAT_143258430*)(*(char**)&MistMenu_pMenu))->logoModel = 0;
                 BSModelDB_ReleaseEntry(staleNode);
             }
             if (sourceModel && MistMenu_LogoNIF != *(char**)GetEmptyUserEvent()) {
@@ -1045,12 +1045,12 @@ long long MistMenu::InitMist() {
     float transform[8];  // src: GUESS (low)
     ((void (*)(void* q, float a, float b, float c))NiQuaternion_FromEulerAnglesXYZ)(transform, 0.0f, 0.0f, fUIMistModel_RotateZ_G_Interface * kFloat_0p01745329);
     Struct_140965d00_ctx* ctx = (Struct_140965d00_ctx*)((Struct_140965d00_a1*)this)->mistModelHandle;  // src: GUESS (low)
-    ((void (*)(void* param_1, void* param_2))NiQuaternion_ToRotation)(transform, &ctx->unk28->unk48);
+    ((void (*)(void* param_1, void* param_2))NiQuaternion_ToRotation)(transform, &ctx->loadedModel->unk48);
     float* block = (float*)((Struct_140965d00_a1*)this)->mistModelHandle->unk28;  // src: GUESS (medium)
     block[0x1b] = fUIMistModel_TranslateX_G_Interface;
     block[0x1c] = fUIMistModel_TranslateY_G_Interface;
     block[0x1d] = fUIMistModel_TranslateZ_G_Interface;
-    ((bool (*)(SimpleAnimationGraphManagerHolder* a, void* b, BSFadeNode* c, unsigned int d))SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager)((SimpleAnimationGraphManagerHolder*)&((Struct_140965d00_a1*)this)->unk30, 0, (BSFadeNode*)block, 0);
+    ((bool (*)(SimpleAnimationGraphManagerHolder* a, void* b, BSFadeNode* c, unsigned int d))SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager)((SimpleAnimationGraphManagerHolder*)&((Struct_140965d00_a1*)this)->animationHolder, 0, (BSFadeNode*)block, 0);
     if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
     NiNode* newModel = (NiNode*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x128, 0, false);  // src: GUESS (medium) [retyped newModel -> NiNode: GUESS (confidence: medium), read off the code]

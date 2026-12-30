@@ -15,7 +15,7 @@ namespace {
 // Struct_140439ea0_a1: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_140439ea0_a1 {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* morphData;  // 20  src: GUESS (medium)
 };
 }
 
@@ -179,7 +179,7 @@ __int64 BSFaceGenNiNode::UpdateMorphWeights(void** ctx /* src: GUESS (low) */) {
     LABEL_27:
         // Only weights in (0, 1] are dispatched to the slot handler.
         if (weight > 0.0f && weight <= 1.0f)
-            BSFaceGenMorphDataHead_ApplyMorph_38370((char*)((Struct_140439ea0_a1*)ctx)->unk20, 2, i, ctx[0], weight);
+            BSFaceGenMorphDataHead_ApplyMorph_38370((char*)((Struct_140439ea0_a1*)ctx)->morphData, 2, i, ctx[0], weight);
     LABEL_30:
         ++i;
         byteOff += 4;

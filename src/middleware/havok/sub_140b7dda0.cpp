@@ -20,7 +20,7 @@ namespace {
 struct Struct_140b7dda0_ar {
     Struct_140b7dda0_unk00* unk00;  // 00
     unsigned char _pad_8[0x18];
-    char unk20;  // 20
+    char isReportingAll;  // 20  src: GUESS (low)
     unsigned char _pad_21[0x7];
 };
 static_assert(sizeof(Struct_140b7dda0_ar) == 0x28, "Struct_140b7dda0_ar layout");
@@ -34,7 +34,7 @@ extern "C" long long sub_140b7dda0(hkpSimpleConstraintContactMgr* simpleConstrai
     (*(void (**)(void*, const char*))((char*)(ar->unk00)->unk30))(ar, "hkpSimpleConstraintContactMgr");
     hkStatisticsCollector_addNormalChunk(ar, "ContactAtom", (void*)self->contactConstraintData.atom, *(unsigned short*)&self->contactConstraintData.atom->sizeOfAllAtoms, 0);
     int storageFlags = *(int*)&self->contactConstraintData.idMgrA.values.capacityAndFlags;
-    if (storageFlags >= 0 || ar->unk20) {
+    if (storageFlags >= 0 || ar->isReportingAll) {
         unsigned allocatedSize = hkStatisticsCollector_getAllocatedSize(*(void**)&self->contactConstraintData.idMgrA.values.data, storageFlags & 0x3fffffff);
         (*(void (**)(void*, int, const char*, void*, unsigned, unsigned))((char*)(ar->unk00)->unk28))(
             ar, 3, "ContactIds", *(void**)&self->contactConstraintData.idMgrA.values.data, *(unsigned*)&self->contactConstraintData.idMgrA.values.size, allocatedSize);

@@ -6,10 +6,10 @@ namespace {
 // Struct_1404ded60_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404ded60_arr {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    void* entries;                        // 08  src: GUESS (medium)
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1404ded60_arr) == 0x20, "Struct_1404ded60_arr layout");
@@ -29,16 +29,16 @@ struct Functor {
 extern "C" int sub_1404ded60(void** holder /* src: GUESS (high) */, Struct_1404dd150* item /* src: GUESS (high) */) {
     Struct_1404ded60_arr* arr = (Struct_1404ded60_arr*)*holder;  // src: GUESS (high) (array object read from *holder)
     unsigned found = 0xffffffffu;  // src: GUESS (high) (index of existing match, or none)
-    unsigned n = arr->unk18;  // src: GUESS (high) (element count, offset 0x18)
+    unsigned n = arr->count;  // src: GUESS (high) (element count, offset 0x18)
     for (unsigned i = 0; i < n; ++i) {  // src: GUESS (high) (loop index over elements)
         if (found != 0xffffffffu) return false;
-        found = (((void**)arr->unk08))[i] == item ? i : 0xffffffffu;
+        found = (((void**)arr->entries))[i] == item ? i : 0xffffffffu;
     }
     if (found != 0xffffffffu) return false;  // already present, nothing to add
     Functor fn;  // src: GUESS (medium) (allocator functor passed to the grow call)
     fn.vtbl = vtbl_1417efb40;
     fn.array = arr;
-    unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk18, &fn, arr->unk10, 8);  // src: GUESS (medium) (index of the appended slot)
-    (((void**)arr->unk08))[idx] = item;
+    unsigned idx = BSTArrayBase_AddUninitialized(&arr->count, &fn, arr->capacity, 8);  // src: GUESS (medium) (index of the appended slot)
+    (((void**)arr->entries))[idx] = item;
     return true;
 }

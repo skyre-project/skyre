@@ -10,7 +10,7 @@ namespace {
 // Struct_140199a40_unk08: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140199a40_unk08 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 extern "C" MemoryManager DAT_14369a810;
@@ -23,7 +23,7 @@ namespace {
 // Struct_140199a40_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140199a40_self {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char capacityAndFree[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140199a40_self) == 0x8, "Struct_140199a40_self layout");
 }
@@ -35,10 +35,10 @@ struct Struct_140199a40_value;
 namespace {
 // Struct_140199a40_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140199a40_entry {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    Struct_140199a40_value* unk08;      // 08
-    unsigned long long unk10;           // 10
+    Struct_140199a40_value* mappedItem;      // 08  src: GUESS (low)
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140199a40_entry) == 0x18, "Struct_140199a40_entry layout");
 }
@@ -47,7 +47,7 @@ extern "C" void sub_140199a40(clib::BSTScatterTableBody* self, void* visitor /* 
     (void)ignoredKey;
     char* entries = (char*)self->entries;  // src: GUESS (medium)
     if (entries == nullptr) {
-        *(unsigned long long*)((Struct_140199a40_self*)self)->unk04 = 0;
+        *(unsigned long long*)((Struct_140199a40_self*)self)->capacityAndFree = 0;
         self->good = 0;
         return;
     }
@@ -56,14 +56,14 @@ extern "C" void sub_140199a40(clib::BSTScatterTableBody* self, void* visitor /* 
     if (count != 0) {
         for (unsigned int i = 0; i < count; ++i) {  // src: GUESS (high)
             Struct_140199a40_entry* entry = &((Struct_140199a40_entry*)entries)[(unsigned long long)i];  // src: GUESS (medium)
-            if (entry->unk10 != 0) {
-                unsigned int key = entry->unk00;  // src: GUESS (medium)
-                ((void (*)(unsigned int*, void*))visitor)(&key, &entry->unk08);
-                char* value = (char*)entry->unk08;  // src: GUESS (medium)
-                entry->unk10 = 0;
+            if (entry->next != 0) {
+                unsigned int key = entry->key;  // src: GUESS (medium)
+                ((void (*)(unsigned int*, void*))visitor)(&key, &entry->mappedItem);
+                char* value = (char*)entry->mappedItem;  // src: GUESS (medium)
+                entry->next = 0;
                 if (value != nullptr) {
                     // interlocked release of the refcount at +8; last reference runs the destructor
-                    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140199a40_unk08*)value)->unk08[0], -1) == 1) {
+                    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140199a40_unk08*)value)->refCount[0], -1) == 1) {
                         ((PolymorphicObject*)value)->DeletingDtor(1);
                     }
                 }

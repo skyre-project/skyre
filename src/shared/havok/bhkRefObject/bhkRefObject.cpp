@@ -31,7 +31,7 @@ namespace {
 // Struct_140404540_inner: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140404540_inner {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* shape;  // 10  src: GUESS (medium)
 };
 }
 
@@ -63,7 +63,7 @@ namespace {
 // Struct_140404540_dataRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140404540_dataRef {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140404540_dataRef) == 0x28, "Struct_140404540_dataRef layout");
 }
@@ -72,7 +72,7 @@ namespace {
 // Struct_140404540_root: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140404540_root {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140404540_root) == 0x28, "Struct_140404540_root layout");
 }
@@ -179,7 +179,7 @@ namespace {
 struct Struct_140404540_keywords {
     Struct_140404540_unk00_2* unk00;  // 00
     unsigned char _pad_8[0x8];
-    Struct_140404540_keywords_unk10* unk10;  // 10
+    Struct_140404540_keywords_unk10* containerShape;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140404540_keywords) == 0x18, "Struct_140404540_keywords layout");
 }
@@ -189,7 +189,7 @@ namespace {
 struct Struct_140404540_target {
     Struct_140404540_unk00* unk00;  // 00
     unsigned char _pad_8[0x18];
-    int unk20;  // 20
+    int materialKey;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140404540_target) == 0x28, "Struct_140404540_target layout");
@@ -430,17 +430,17 @@ float bhkRefObject::GetBuoyancy() {
     Struct_140404540_dataRef* dataRef = (Struct_140404540_dataRef*)this->referencedObject;  // src: GUESS (low)
     unsigned int flags = 0;  // src: GUESS (medium)
     float avgBuoyancy = 0.0f;  // src: GUESS (medium)
-    char* inner = dataRef ? (char*)&dataRef->unk20 : 0;  // src: GUESS (low)
+    char* inner = dataRef ? (char*)&dataRef->collidable : 0;  // src: GUESS (low)
     Struct_140404540_target* target;  // src: GUESS (low)
     if (inner && *(char**)inner)
-        target = (Struct_140404540_target*)((Struct_140404540_inner*)(*(char**)inner))->unk10;
+        target = (Struct_140404540_target*)((Struct_140404540_inner*)(*(char**)inner))->shape;
     else
         target = 0;
     Struct_140404540_keywords* keywords = (Struct_140404540_keywords*)((char* (*)(void*))(*(const bhkShape_vtbl**)target)->FindShapeCollection)(target);  // src: GUESS (low)
     if (keywords) {
         // average buoyancy over every entry in the keyword list
         int count = 0;  // src: GUESS (medium)
-        hkpShapeContainer* iter = (hkpShapeContainer*)&keywords->unk10->unk20;  // src: GUESS (low)
+        hkpShapeContainer* iter = (hkpShapeContainer*)&keywords->containerShape->unk20;  // src: GUESS (low)
         unsigned int iterIndex = ((unsigned int (*)(void*))(*(const hkpShapeContainer_vtbl**)iter)->getFirstKey)(iter);  // src: GUESS (low)
         while (iterIndex != 0xFFFFFFFF) {
             int materialKey = ((int (*)(void*, unsigned int))(*(const bhkShapeCollection_vtbl**)keywords)->QSubMaterial)(keywords, iterIndex);  // src: GUESS (medium)
@@ -450,18 +450,18 @@ float bhkRefObject::GetBuoyancy() {
                 buoy = mat->buoyancy;
             avgBuoyancy = avgBuoyancy + buoy;
             ++count;
-            iter = (hkpShapeContainer*)&keywords->unk10->unk20;
+            iter = (hkpShapeContainer*)&keywords->containerShape->unk20;
             iterIndex = ((unsigned int (*)(void*, unsigned int))(*(const hkpShapeContainer_vtbl**)iter)->getNextKey)(iter, iterIndex);
         }
         avgBuoyancy = avgBuoyancy / (float)count;
     } else {
-        BGSMaterialType* mat = BGSMaterialType::GetMaterialType(target->unk20);  // src: GUESS (low)
+        BGSMaterialType* mat = BGSMaterialType::GetMaterialType(target->materialKey);  // src: GUESS (low)
         if (mat)
             avgBuoyancy = mat->buoyancy;
     }
     Struct_140404540_root* root = (Struct_140404540_root*)this->referencedObject;  // src: GUESS (low)
     float scale = 1.0f;  // src: GUESS (medium)
-    Struct_140404540_rootInner* rootInner = (Struct_140404540_rootInner*)(root ? (char*)&root->unk20 : 0);  // src: GUESS (low)
+    Struct_140404540_rootInner* rootInner = (Struct_140404540_rootInner*)(root ? (char*)&root->collidable : 0);  // src: GUESS (low)
     if (root && rootInner)
         flags = rootInner->flags;
     unsigned int typeBits = flags & 0x7f;  // src: GUESS (medium)

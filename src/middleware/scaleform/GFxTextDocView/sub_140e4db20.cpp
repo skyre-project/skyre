@@ -8,7 +8,7 @@ namespace {
 // Struct_140e4db20_unk180: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e4db20_unk180 {
     unsigned char _pad_0[0x88];
-    unsigned char unk88;  // 88
+    unsigned char flags;  // 88  src: GUESS (medium)
 };
 }
 
@@ -16,7 +16,7 @@ namespace {
 // Struct_140e4db20_rows: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e4db20_rows {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int offsetY;  // 10  src: GUESS (low)
 };
 }
 
@@ -72,7 +72,7 @@ extern "C" int sub_140e4db20(GFxTextDocView* self /* src: GUESS (medium) */) {
         int skipCount = 0;  // src: GUESS (low) rows passed while walking back
         char* rows = (char*)(int64_t)self->LineBuffer_Lines;  // src: GUESS (medium) row array
         Struct_140e4db20_row* row = (Struct_140e4db20_row*)((int**)rows)[rowIndex];  // src: GUESS (medium) row at cursor
-        if ((void*)self->pEditorKit == nullptr || (((Struct_140e4db20_unk180*)(void*)self->pEditorKit)->unk88 & 1) != 0) {
+        if ((void*)self->pEditorKit == nullptr || (((Struct_140e4db20_unk180*)(void*)self->pEditorKit)->flags & 1) != 0) {
             unsigned rowKind;  // src: GUESS (low) negative-tag rows store a byte here
             if (*(int*)row < 0)
                 rowKind = row->rowKind;
@@ -95,7 +95,7 @@ extern "C" int sub_140e4db20(GFxTextDocView* self /* src: GUESS (medium) */) {
                     rowBase = ((int*)row)[6];  // src: GUESS (low)
                 for (;;) {
                     if (self->LineBuffer_Lines_Size <= rowIndex || (int)rowIndex < 0 ||
-                        (skipCount != 0 && (float)((Struct_140e4db20_rows*)(((long long*)rows)[rowIndex]))->unk10 <
+                        (skipCount != 0 && (float)((Struct_140e4db20_rows*)(((long long*)rows)[rowIndex]))->offsetY <
                                                ((float)(int)(((int*)row)[4] + rowBase) - self->LineBuffer_Geom_VisibleRect_Bottom) + self->LineBuffer_Geom_VisibleRect_Top))
                         break;
                     rowIndex = (unsigned long long)(unsigned)((int)rowIndex - 1);

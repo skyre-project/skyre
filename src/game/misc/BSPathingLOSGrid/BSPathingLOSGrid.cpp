@@ -37,7 +37,7 @@ namespace {
 // Struct_141201a60_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141201a60_v15 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141201a60_v15) == 0x18, "Struct_141201a60_v15 layout");
 }
@@ -46,7 +46,7 @@ namespace {
 // Struct_1412017d0_key: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1412017d0_key {
     unsigned char _pad_0[0x28];
-    unsigned short unk28;  // 28
+    unsigned short triangleIndex;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412017d0_key) == 0x2A, "Struct_1412017d0_key layout");
 }
@@ -55,7 +55,7 @@ namespace {
 // Struct_141201a60_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141201a60_arr {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned int count;  // 10  src: GUESS (low)
 };
@@ -67,9 +67,9 @@ namespace {
 struct Struct_141201a60_o {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned char unk10[0x18];          // 10  src: SHAPE (embedded object: address only)
-    long long unk28;                    // 28
-    int unk30;                          // 30
+    unsigned char seenTriangleList[0x18];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSPathingLOSGridCell)
+    long long navMeshInfo;                    // 28  src: GUESS (low) (field of BSPathingLOSGridCell)
+    int navMeshGridCellIndex;                          // 30  src: GUESS (low) (field of BSPathingLOSGridCell)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_141201a60_o) == 0x38, "Struct_141201a60_o layout");
@@ -96,14 +96,14 @@ namespace {
 // Struct_1412017d0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412017d0_entry {
     unsigned char _pad_0[0x8];
-    char unk08;  // 08
+    char isFullySeen;  // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
-    void* unk10;  // 10
+    void* seenValues;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned int unk20;  // 20
+    unsigned int triangleCount;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
-    void* unk28;                        // 28
-    unsigned int unk30;                 // 30
+    void* navmeshInfo;                        // 28  src: GUESS (medium)
+    unsigned int cellIndex;                 // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_1412017d0_entry) == 0x38, "Struct_1412017d0_entry layout");
@@ -112,7 +112,7 @@ static_assert(sizeof(Struct_1412017d0_entry) == 0x38, "Struct_1412017d0_entry la
 namespace {
 // Struct_141201a60_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141201a60_slot {
-    void* unk00;  // 00
+    void* gridCell;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141201a60_slot) == 0x8, "Struct_141201a60_slot layout");
 }
@@ -457,27 +457,27 @@ bool BSPathingLOSGrid::IsLocationSeen(char* key /* src: GUESS (medium) (key id r
     }
     entry = (Struct_1412017d0_entry*)*(char**)((char*)(*(void**)&this->LOSGridCells) + 8 * (size_t)entryIdx);
     // Entry already flagged as a direct hit.
-    if (entry->unk08) {
+    if (entry->isFullySeen) {
         result = 1;
         goto L15;
     }
     resolved = 0;
-    if (!BSNavmeshInfo_GetNavMesh((char*)entry->unk28, (char**)&resolved) ||
-        (list = BSNavmesh_GetTrianglesForGridCell(resolved, entry->unk30),
+    if (!BSNavmeshInfo_GetNavMesh((char*)entry->navmeshInfo, (char**)&resolved) ||
+        (list = BSNavmesh_GetTrianglesForGridCell(resolved, entry->cellIndex),
          keyCount = list->unk10,
-         keyCount != entry->unk20) ||
+         keyCount != entry->triangleCount) ||
         !keyCount) {
         goto L11;
     }
     {
         char* keys = (char*)list->unk00;  // src: GUESS (low)
         // Linear scan of 16-bit keys for the requested id.
-        while (*(unsigned short*)(keys + 2 * (size_t)i) != ((Struct_1412017d0_key*)key)->unk28) {
+        while (*(unsigned short*)(keys + 2 * (size_t)i) != ((Struct_1412017d0_key*)key)->triangleIndex) {
             if (++i >= keyCount)
                 goto L11;
         }
     }
-    result = *(signed char*)((char*)entry->unk10 + i) > 0;
+    result = *(signed char*)((char*)entry->seenValues + i) > 0;
     rel_ref(resolved);
     goto L15;
 L11:
@@ -501,7 +501,7 @@ long long BSPathingLOSGrid::Read(char* loadGame /* src: GUESS (medium) */) {
     unsigned copy = readCount;
     unsigned unk10 = readCount;
     unsigned oldCount = arr->count;
-    unsigned unk08 = arr->unk08;
+    unsigned unk08 = arr->capacity;
     bool store = true;
     if (readCount != 0 && readCount != oldCount && readCount > unk08) {
         store = unk08 ? BSTArrayHeapAllocator_Reallocate((void**)arr, readCount, oldCount, 0, 0, 8)
@@ -518,16 +518,16 @@ long long BSPathingLOSGrid::Read(char* loadGame /* src: GUESS (medium) */) {
             char* unk00 = (char*)o;
             if (o) {
                 o->unk00 = BSPathingLOSGridCell_vftable;
-                Struct_141201a60_v15* grid = (Struct_141201a60_v15*)&o->unk10;
+                Struct_141201a60_v15* grid = (Struct_141201a60_v15*)&o->seenTriangleList;
                 BSTArrayHeapAllocator_ctor((char*)grid);
-                BSTArrayBase_ctor((char*)&grid->unk10);
+                BSTArrayBase_ctor((char*)&grid->count);
                 ((char*)o)[8] = 0;
-                o->unk28 = 0;
-                o->unk30 = -1;
+                o->navMeshInfo = 0;
+                o->navMeshGridCellIndex = -1;
             } else {
                 unk00 = 0;
             }
-            slot->unk00 = unk00;
+            slot->gridCell = unk00;
             (*(void (**)(char*, char*))(*(char**)unk00 + 8))(unk00, loadGame);
             ++index;
         } while (index < readCount);

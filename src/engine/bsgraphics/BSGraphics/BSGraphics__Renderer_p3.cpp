@@ -22,7 +22,7 @@
 namespace {
 // Struct_141009d30_renderer_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141009d30_renderer_el {
-    unsigned char unk00[0x50];  // 00
+    unsigned char window[0x50];  // 00  src: GUESS (medium)
 };
 }
 struct RendererContext;
@@ -30,7 +30,7 @@ namespace {
 // Struct_141009d30_DAT_143330198: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141009d30_DAT_143330198 {
     unsigned char _pad_0[0x38];
-    long long unk38;  // 38
+    long long resourceView;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141009d30_DAT_143330198) == 0x40, "Struct_141009d30_DAT_143330198 layout");
 }
@@ -38,8 +38,8 @@ namespace {
 // Struct_141009d30_cfgBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141009d30_cfgBase {
     unsigned char _pad_0[0x58];
-    unsigned char unk58[0x18];          // 58  src: SHAPE (embedded object: address only)
-    long long unk70;                    // 70
+    unsigned char windowHandle[0x18];          // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    long long swapChain;                    // 70  src: GUESS (low)
     unsigned char _pad_78[0x10];
     long long frameBufferRenderView;  // 88  src: GUESS (medium)
 };
@@ -289,11 +289,11 @@ long long BSGraphics__Renderer::Begin(unsigned int slot /* src: GUESS (medium) *
     ((void (*)(void*, int, int, void*))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->VSSetConstantBuffers)(BSGraphics_pContext, 0xC, 1, g_BSGraphics_Renderer_Shutdown_data_9);
     ((void (*)(void*, int, int, void*))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->PSSetConstantBuffers)(BSGraphics_pContext, 0xC, 1, g_BSGraphics_Renderer_Shutdown_data_9);
     Struct_141009d30_cfgBase* cfgBase = (Struct_141009d30_cfgBase*)&((Struct_141009d30_renderer_el*)renderer)[slotIndex];  // src: GUESS (low)
-    if (!cfgBase->unk70)
+    if (!cfgBase->swapChain)
         cfgBase = (Struct_141009d30_cfgBase*)renderer;
-    BSGraphics_pCurrentRenderWindow = &cfgBase->unk58;
+    BSGraphics_pCurrentRenderWindow = &cfgBase->windowHandle;
     *(long long*)&self->frameBufferRenderView = cfgBase->frameBufferRenderView;
-    *(long long*)&self->frameBufferResourceView = ((Struct_141009d30_DAT_143330198*)BSGraphics_pCurrentRenderWindow)->unk38;
+    *(long long*)&self->frameBufferResourceView = ((Struct_141009d30_DAT_143330198*)BSGraphics_pCurrentRenderWindow)->resourceView;
     RECT hostRect;  // src: GUESS (medium)
     GetClientRect(*(HWND*)BSGraphics_pCurrentRenderWindow, &hostRect);
     int bottom = hostRect.bottom;  // src: GUESS (medium)

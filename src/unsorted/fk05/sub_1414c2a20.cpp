@@ -7,7 +7,7 @@ namespace {
 // Struct_1414c2a20_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c2a20_a2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char removedList[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414c2a20_a2) == 0x10, "Struct_1414c2a20_a2 layout");
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_1414c2a20_sec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c2a20_sec {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c2a20_sec) == 0xC, "Struct_1414c2a20_sec layout");
 }
@@ -25,7 +25,7 @@ namespace {
 // Struct_1414c2a20_scrap_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414c2a20_scrap_2 {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c2a20_scrap_2) == 0x1C, "Struct_1414c2a20_scrap_2 layout");
 }
@@ -34,8 +34,8 @@ namespace {
 // Struct_1414c2a20_scrap: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c2a20_scrap {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    void* entries;                        // 08  src: GUESS (medium)
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1414c2a20_scrap) == 0x18, "Struct_1414c2a20_scrap layout");
@@ -113,25 +113,25 @@ extern "C" PairElem* sub_1414c2a20(PairArray* array /* src: GUESS (medium) */, S
                         if (*(const uint32_t*)((const char*)obj + 0x68) == 0)
                             break;
 
-                        Struct_1414c2a20_scrap* scrap = (Struct_1414c2a20_scrap*)&tree->unk08;
+                        Struct_1414c2a20_scrap* scrap = (Struct_1414c2a20_scrap*)&tree->removedList;
                         unsigned idx;
                         {
                             ScrapAllocFunctor func(((char*)scrap));
                             idx = BSTArrayBase_AddUninitialized(
-                                &((Struct_1414c2a20_scrap_2*)scrap)->unk18,
+                                &((Struct_1414c2a20_scrap_2*)scrap)->count,
                                 &func,
-                                scrap->unk10,
+                                scrap->capacity,
                                 0x10u);
                         }
                         if (idx != 0xFFFFFFFFu) {
-                            PairElem* dst = (PairElem*)scrap->unk08 + idx;
+                            PairElem* dst = (PairElem*)scrap->entries + idx;
                             dst->first = it->first;
                             if (it->first)
                                 _InterlockedIncrement(it->first);
                             dst->second = it->second;
                             Struct_1414c2a20_sec* sec = (Struct_1414c2a20_sec*)it->second;
                             if (sec)
-                                _InterlockedIncrement((volatile long*)&sec->unk08);
+                                _InterlockedIncrement((volatile long*)&sec->refCount);
                         }
 
                         if (isMoving) {

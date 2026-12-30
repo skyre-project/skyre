@@ -59,12 +59,12 @@ static_assert(sizeof(Struct_140668f70_b) == 0x10, "Struct_140668f70_b layout");
 namespace {
 // Struct_140669050_b: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140669050_b {
-    unsigned int unk00;  // 00
+    unsigned int taskId;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    void* actor;                        // 08  src: GUESS (medium)
+    unsigned int castingSource;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned char unk18;  // 18
+    unsigned char isAttach;  // 18  src: GUESS (low)
     unsigned char _pad_19[0x7];
     unsigned char unk20;  // 20
     unsigned char _pad_21[0x7];
@@ -206,11 +206,11 @@ void TaskQueueInterface::QueueAttachDetachCastingAudioVisuals(Actor* obj /* src:
     void* dispatcher /* src: GUESS (medium) */ = (void*)this;
     Ev88 evt;  // src: GUESS (medium) event record passed to the dispatcher
     ((Struct_140669050_b*)evt.b)->unk20 = flagB;
-    ((Struct_140669050_b*)evt.b)->unk00 = 0x3d;  // event id
+    ((Struct_140669050_b*)evt.b)->taskId = 0x3d;  // event id
     if (obj != 0) _InterlockedIncrement((long*)&obj->_refCount);  // take a strong ref for the event
-    ((Struct_140669050_b*)evt.b)->unk08 = obj;
-    ((Struct_140669050_b*)evt.b)->unk10 = arg;
-    ((Struct_140669050_b*)evt.b)->unk18 = flagA;
+    ((Struct_140669050_b*)evt.b)->actor = obj;
+    ((Struct_140669050_b*)evt.b)->castingSource = arg;
+    ((Struct_140669050_b*)evt.b)->isAttach = flagA;
     ((void (*)(void*, void*))TaskQueueInterface_TryQueueTask)(dispatcher, &evt);
 }
 

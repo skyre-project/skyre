@@ -13,9 +13,9 @@ namespace {
 struct Struct_140d0b5b0_v4 {
     unsigned char _pad_0[0x8];
     void* pNext;                        // 08  src: GUESS (medium)
-    unsigned int unk10;                 // 10
+    unsigned int refCount;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    void* unk18;  // 18
+    void* prevRoot;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d0b5b0_v4) == 0x20, "Struct_140d0b5b0_v4 layout");
 }
@@ -39,21 +39,21 @@ extern "C" char sub_140d0b5b0(GASValue* self, GRefCountCollector_323* prcc) {
             return tag;
         unk08 = (Struct_140d0b5b0_v4*)self->unk08;
     }
-    if ((--unk08->unk10 & 0x3FFFFFF) != 0) {
+    if ((--unk08->refCount & 0x3FFFFFF) != 0) {
         GRefCountBaseGC_323_ReleaseInternal((char*)unk08);
         return tag;
     }
     GRefCountCollector_323_RemoveFromRoots(prcc, (char*)unk08);
-    unsigned e = unk08->unk10 | 0x4000000u;
-    unk08->unk10 = e;
+    unsigned e = unk08->refCount | 0x4000000u;
+    unk08->refCount = e;
     if (((e >> 0x1B) & 1) == 0) {
         GRefCountBaseGC_323* X = prcc->pLastPtr;
-        unk08->unk18 = (char*)((GRefCountBaseGC_323*)((void*)X->pNext))->pPrev;
+        unk08->prevRoot = (char*)((GRefCountBaseGC_323*)((void*)X->pNext))->pPrev;
         unk08->pNext = (void*)X->pNext;
         *(char**)&((GRefCountBaseGC_323*)((void*)X->pNext))->pPrev = (char*)unk08;
         *(void**)&X->pNext = unk08;
         prcc->pLastPtr = (GRefCountBaseGC_323*)unk08;
-        unk08->unk10 |= 0x8000000u;
+        unk08->refCount |= 0x8000000u;
         return (char)(long long)X;
     }
     return e >> 0x1B;

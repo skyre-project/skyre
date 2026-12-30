@@ -9,7 +9,7 @@ namespace {
 // Struct_140613c00_elemData_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140613c00_elemData_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char mappedItem[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140613c00_elemData_2) == 0x10, "Struct_140613c00_elemData_2 layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_140613c00_elemData: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140613c00_elemData {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* next;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140613c00_elemData) == 0x20, "Struct_140613c00_elemData layout");
 }
@@ -29,7 +29,7 @@ struct Struct_140613c00_self {
     unsigned char _pad_0[0x4];
     int count;  // 04  src: GUESS (low)
     unsigned char _pad_8[0x4];
-    unsigned int unk0C;  // 0C
+    unsigned int good;  // 0C  src: GUESS (low)
     unsigned char _pad_10[0x10];
     void* elemData;  // 20  src: GUESS (low)
 };
@@ -49,9 +49,9 @@ extern "C" void sub_140613c00(Struct_140613c00_self* arr /* src: GUESS (medium) 
             if (count) {
                 do {
                     --count;
-                    if (elemData->unk18) {
-                        ((void (*)(void*, void*))EmptyFunction_13d50)(elemData, ((Struct_140613c00_elemData_2*)elemData)->unk08);
-                        elemData->unk18 = 0;
+                    if (elemData->next) {
+                        ((void (*)(void*, void*))EmptyFunction_13d50)(elemData, ((Struct_140613c00_elemData_2*)elemData)->mappedItem);
+                        elemData->next = 0;
                     }
                     ++elemData;
                 } while (count);
@@ -63,10 +63,10 @@ extern "C" void sub_140613c00(Struct_140613c00_self* arr /* src: GUESS (medium) 
             MemoryManager_Instance_cbuffer.Deallocate(elemData, false);
             *(uint64_t*)&self->count = 0;
             self->elemData = 0;
-            self->unk0C = 0;
+            self->good = 0;
         } else {
             *(uint64_t*)&self->count = 0;
-            self->unk0C = 0;
+            self->good = 0;
         }
     } catch (...) {
         throw;

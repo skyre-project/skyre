@@ -9,7 +9,7 @@ namespace {
 // Struct_1414aeae0_candidate: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414aeae0_candidate {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414aeae0_candidate) == 0x18, "Struct_1414aeae0_candidate layout");
 }
@@ -19,7 +19,7 @@ namespace {
 struct Struct_1414aeae0_newEntries {
     unsigned long long unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414aeae0_newEntries) == 0x18, "Struct_1414aeae0_newEntries layout");
 }
@@ -46,7 +46,7 @@ extern "C" void sub_1414aeae0(clib::BSTScatterTableBody* table /* src: GUESS (me
     table->good = newCount;
     if (newEntries && newCount) {
         // Clear the chain-head field of every new bucket (stride 0x18).
-        u64* slot = &newEntries->unk10;  // src: GUESS (medium)
+        u64* slot = &newEntries->next;  // src: GUESS (medium)
         do {
             *slot = 0;
             slot += 3;
@@ -74,7 +74,7 @@ extern "C" void sub_1414aeae0(clib::BSTScatterTableBody* table /* src: GUESS (me
                                 freeIdx = (unsigned)mask & (freeIdx - 1);
                                 table->good = freeIdx;
                                 candidate = (u64)(entries + 0x18ULL * freeIdx);
-                                if (((Struct_1414aeae0_candidate*)candidate)->unk10)
+                                if (((Struct_1414aeae0_candidate*)candidate)->next)
                                     candidate = freeNode;
                                 freeNode = candidate;
                             } while (!candidate);
@@ -86,8 +86,8 @@ extern "C" void sub_1414aeae0(clib::BSTScatterTableBody* table /* src: GUESS (me
                         if (bucket == head) {
                             if (freeNode) {
                                 *(__m128i*)freeNode = *(__m128i*)src;
-                                ((Struct_1414aeae0_candidate*)freeNode)->unk10 = src[2];
-                                ((Struct_1414aeae0_candidate*)freeNode)->unk10 = bucket[2];
+                                ((Struct_1414aeae0_candidate*)freeNode)->next = src[2];
+                                ((Struct_1414aeae0_candidate*)freeNode)->next = bucket[2];
                                 bucket[2] = freeNode;
                             } else {
                                 *_errno() = 0x16;
@@ -100,7 +100,7 @@ extern "C" void sub_1414aeae0(clib::BSTScatterTableBody* table /* src: GUESS (me
                                 head = node;
                             if (freeNode) {
                                 *(__m128i*)freeNode = *(__m128i*)bucket;
-                                ((Struct_1414aeae0_candidate*)freeNode)->unk10 = bucket[2];
+                                ((Struct_1414aeae0_candidate*)freeNode)->next = bucket[2];
                             } else {
                                 *_errno() = 0x16;
                                 _invalid_parameter_noinfo();

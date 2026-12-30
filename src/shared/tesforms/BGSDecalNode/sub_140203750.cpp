@@ -13,13 +13,13 @@ namespace {
 struct Struct_140203750_obj {
     void* unk00;  // 00
     unsigned char _pad_8[0x1C];
-    unsigned char unk24;  // 24
+    unsigned char hasParent;  // 24  src: GUESS (low)
     unsigned char _pad_25[0x13];
-    void* unk38;  // 38
+    void* parent;  // 38  src: GUESS (low)
     unsigned char _pad_40[0x14];
-    unsigned char unk54;  // 54
+    unsigned char isPersistent;  // 54  src: GUESS (low)
     unsigned char _pad_55[0x123];
-    void* unk178;  // 178
+    void* owner;  // 178  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140203750_obj) == 0x180, "Struct_140203750_obj layout");
 }
@@ -65,7 +65,7 @@ extern "C" void** sub_140203750(Arr* arr /* src: GUESS (high) */, Struct_1402037
         void* typeId = (((VF*)obj->unk00))[2](obj);  // src: GUESS (low) runtime type id
         obj = (Struct_140203750_obj*)*cur;
         if (typeId == BSTempEffectSimpleDecal_ms_RTTI) {
-            if ((!ownerFilter->filterValue || ownerFilter->filterValue == obj->unk178) && !obj->unk54)
+            if ((!ownerFilter->filterValue || ownerFilter->filterValue == obj->owner) && !obj->isPersistent)
                 hit = true;
         } else {
             if (!obj) {
@@ -77,8 +77,8 @@ extern "C" void** sub_140203750(Arr* arr /* src: GUESS (high) */, Struct_1402037
             if (typeId2 == BSTempEffectGeometryDecal_ms_RTTI) {
                 Opaque_140203750_filterValue* filterValue = (Opaque_140203750_filterValue*)ownerFilter->filterValue;  // src: GUESS (low) filter value
                 if (filterValue) {
-                    if (obj->unk24)
-                        hit = (filterValue == obj->unk38);
+                    if (obj->hasParent)
+                        hit = (filterValue == obj->parent);
                     else
                         hit = (filterValue == 0);
                 } else

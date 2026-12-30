@@ -9,8 +9,8 @@ namespace {
 // Struct_140abbf50_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140abbf50_v8 {
     unsigned long long activeBlocks;           // 00  src: GUESS (medium)
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long allocation;           // 08  src: GUESS (medium)
+    unsigned long long elements;           // 10  src: GUESS (medium)
     unsigned long long numBlockElements;           // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140abbf50_v8) == 0x20, "Struct_140abbf50_v8 layout");
@@ -51,7 +51,7 @@ extern "C" unsigned long long sub_140abbf50(hkFreeList* self) {
             ((void (*)(void*, void*, int))(*(hkMemoryAllocator_vtbl**)self->blockAllocator)->blockFree)(self->blockAllocator, object, 0x20);
             return 0;
         }
-        object->unk08 = (unsigned long long)p;
+        object->allocation = (unsigned long long)p;
         unsigned long long alignedStart = ~(self->align - 1) & ((unsigned long long)p + self->align - 1);
         if (alignedStart == (unsigned long long)p && allocatedSize == *(int*)&self->blockSize) {
             numBlockElements = self->numBlockElements;
@@ -60,20 +60,20 @@ extern "C" unsigned long long sub_140abbf50(hkFreeList* self) {
             numBlockElements = ((unsigned long long)p + (long long)allocatedSize - alignedStart) / self->elementSize;
             unk10 = alignedStart;
         }
-        object->unk10 = unk10;
+        object->elements = unk10;
     } else {
         int requestedBytes = *(int*)&self->blockSize;
         object = (Struct_140abbf50_v8*)((void* (*)(void*, int*))(*(hkMemoryAllocator_vtbl**)self->elementAllocator)->bufAlloc)(self->elementAllocator, &requestedBytes);
         if (!object)
             return 0;
-        object->unk08 = 0;
+        object->allocation = 0;
         unk10 = ~(self->align - 1) & ((unsigned long long)object + self->align + 0x1f);
         numBlockElements = ((unsigned long long)object + (long long)requestedBytes - unk10) / self->elementSize;
-        object->unk10 = unk10;
+        object->elements = unk10;
     }
     object->numBlockElements = numBlockElements;
-    *(unsigned long long*)&self->top = object->unk10;
-    *(unsigned long long*)&self->blockEnd = object->unk10 + self->elementSize * object->numBlockElements;
+    *(unsigned long long*)&self->top = object->elements;
+    *(unsigned long long*)&self->blockEnd = object->elements + self->elementSize * object->numBlockElements;
     object->activeBlocks = (unsigned long long)self->activeBlocks;
     unsigned long long reloadedElementSize = self->elementSize;
     *(unsigned long long*)&self->activeBlocks = (unsigned long long)object;

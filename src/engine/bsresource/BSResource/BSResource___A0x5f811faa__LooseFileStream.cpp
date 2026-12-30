@@ -34,7 +34,7 @@ namespace {
 // Struct_140ed5e60_hdr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ed5e60_hdr {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+    unsigned char inlineBuffer[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ed5e60_hdr) == 0x48, "Struct_140ed5e60_hdr layout");
 }
@@ -44,7 +44,7 @@ namespace {
 struct Struct_140ed5e60_self {
     unsigned char _pad_0[0x8];
     unsigned long long fileSize;           // 08  src: GUESS (low)
-    unsigned char unk10;                // 10
+    unsigned char flags;                // 10  src: GUESS (medium)
     unsigned char _pad_11[0xF];
     unsigned long long unk20;           // 20
     void* hdr;                        // 28  src: GUESS (low)
@@ -274,7 +274,7 @@ bool BSResource___A0x5f811faa__LooseFileStream::GetFullPath(void* out /* src: GU
 unsigned BSResource___A0x5f811faa__LooseFileStream::Open() {
     SKD_FN(140ed5e60);
     Struct_140ed5e60_self* self = (Struct_140ed5e60_self*)this;
-    int status = BSResource_LooseFileStreamBase_OpenFile((char*)self - 0x30, (self->unk10 & 1) != 0, false);  // src: GUESS (medium)
+    int status = BSResource_LooseFileStreamBase_OpenFile((char*)self - 0x30, (self->flags & 1) != 0, false);  // src: GUESS (medium)
     self->unk20 = 0;
     if (status == 0) {
         u64 fileSize = 0;  // src: GUESS (medium) [retyped fileSize -> u64: GUESS (confidence: low), read off the code]
@@ -284,12 +284,12 @@ unsigned BSResource___A0x5f811faa__LooseFileStream::Open() {
         *baseStatus |= (unsigned)status;
         if (status == 0) {
             self->fileSize = (unsigned)fileSize;
-            if (self->unk10 & 2) {
+            if (self->flags & 2) {
                 unsigned* tagSlot = &core1_tlsAllocTag;  // src: GUESS (medium)
                 TagP outerTag(tagSlot, 0xA);  // src: GUESS (medium)
                 unsigned long long bufSize;  // src: GUESS (medium)
                 Hdr* hdr;  // src: GUESS (medium)
-                if (!(self->unk10 & 4) ||
+                if (!(self->flags & 4) ||
                     (bufSize = ((BSResource__StreamBase*)self)->totalSize, (hdr = (Hdr*)BSResource_ReadBuffer_Allocate(bufSize + 0x40)) == 0)) {
                     TagP innerTag(tagSlot, 0xA);  // src: GUESS (medium)
                     Struct_140ed5e60_handle* handle = (Struct_140ed5e60_handle*)(*(void**)&this->unk18.data);  // src: GUESS (medium)
@@ -297,14 +297,14 @@ unsigned BSResource___A0x5f811faa__LooseFileStream::Open() {
                     hdr = (Hdr*)MMAlloc(bufSize + 0x40);
                 }
                 self->hdr = hdr;
-                unsigned flagBits = *(unsigned*)&self->unk10;  // src: GUESS (medium)
+                unsigned flagBits = *(unsigned*)&self->flags;  // src: GUESS (medium)
                 hdr->f0 = 0;
                 hdr->base = baseStatus;
                 hdr->f10 = 0;
                 hdr->f18 = 0;
                 hdr->f20 = 0;
                 hdr->size = bufSize;
-                hdr->data = ((Struct_140ed5e60_hdr*)hdr)->unk40;
+                hdr->data = ((Struct_140ed5e60_hdr*)hdr)->inlineBuffer;
                 hdr->flags = 2 * (flagBits & 1);
             }
         }

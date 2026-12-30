@@ -9,8 +9,8 @@ namespace {
 // Struct_140e0bac0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e0bac0_v8 {
     void* unk00;                        // 00
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char eventHandlers[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char tagBytes[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e0bac0_v8) == 0x18, "Struct_140e0bac0_v8 layout");
 }
@@ -48,10 +48,10 @@ extern "C" long long sub_140e0bac0(GFxSwfLoadContext* swfLoadContext) {
     }
     object->unk00 = DAT_141a2abc0;
     if (hasEventHandlers) {
-        GFxStream_ReadToBuffer(pin, &object->unk10, dataSize - 8);
-        sub_140d51b30((char*)&object->unk08);
+        GFxStream_ReadToBuffer(pin, &object->tagBytes, dataSize - 8);
+        sub_140d51b30((char*)&object->eventHandlers);
     } else {
-        GFxStream_ReadToBuffer(pin, &object->unk08, dataSize);
+        GFxStream_ReadToBuffer(pin, &object->eventHandlers, dataSize);
     }
     return BSScaleform_AppendArrayElement(swfLoadContext, object);
 }

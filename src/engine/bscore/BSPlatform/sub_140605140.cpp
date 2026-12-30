@@ -33,7 +33,7 @@ namespace {
 // Struct_140605140_DAT_1431e0138: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140605140_DAT_1431e0138 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int platformType;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140605140_DAT_1431e0138) == 0x14, "Struct_140605140_DAT_1431e0138 layout");
 }
@@ -42,7 +42,7 @@ namespace {
 // Struct_140605140_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140605140_cur {
     unsigned char _pad_0[0x38];
-    char* unk38;  // 38
+    char* callbackImpl;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140605140_cur) == 0x40, "Struct_140605140_cur layout");
 }
@@ -91,7 +91,7 @@ extern "C" void sub_140605140(Struct_140605140_self* self /* src: GUESS (medium)
         Struct_140605140_entry* entry = (Struct_140605140_entry*)&((Struct_1406041b0_a0_el*)g_BSPlatform_ContentId_4)[(unsigned long long)idx];  // src: GUESS (low)
         char* slot;  // src: GUESS (low)
         BSPlatform_ContentId_ctor_5ac80(ctx);
-        switch (((Struct_140605140_DAT_1431e0138*)g_pBSPlatform_BSBethesdaPlatform)->unk10) {
+        switch (((Struct_140605140_DAT_1431e0138*)g_pBSPlatform_BSBethesdaPlatform)->platformType) {
         case 3:
             slot = (char*)&entry->unk50;
             break;
@@ -127,7 +127,7 @@ L10:
                 do {
                     char* obj = nullptr;  // src: GUESS (low)
                     owned = nullptr;
-                    char* subObj = cur->unk38;  // src: GUESS (low)
+                    char* subObj = cur->callbackImpl;  // src: GUESS (low)
                     if (subObj) {
                         obj = (char*)((void* (*)(void*, char*))((const StdFunctionImpl_vtbl*)(*(char**)subObj))->Copy)(subObj, ctx);  // class: GUESS (confidence: medium) (read, not recorded)
                         owned = obj;
@@ -148,7 +148,7 @@ L10:
         }
         if (cur) {
             if (count) {
-                char* slotPtr = (char*)&cur->unk38;  // src: GUESS (low)
+                char* slotPtr = (char*)&cur->callbackImpl;  // src: GUESS (low)
                 u64 remaining = count;  // src: GUESS (low)
                 do {
                     char* item = *(char**)slotPtr;  // src: GUESS (low)

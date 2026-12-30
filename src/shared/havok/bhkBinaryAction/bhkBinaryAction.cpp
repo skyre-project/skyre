@@ -44,7 +44,7 @@ namespace {
 // Struct_1410eda00_q: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410eda00_q {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long referencedObject;  // 10  src: GUESS (low) (field of bhkBinaryAction)
 };
 static_assert(sizeof(Struct_1410eda00_q) == 0x18, "Struct_1410eda00_q layout");
 }
@@ -101,7 +101,7 @@ namespace {
 // Struct_1410edb40_headLink: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410edb40_headLink {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;  // 18
+    unsigned long long wrapper;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410edb40_headLink) == 0x20, "Struct_1410edb40_headLink layout");
 }
@@ -131,8 +131,8 @@ namespace {
 // Struct_1410eda00_lhsRef: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410eda00_lhsRef {
     unsigned char _pad_0[0x30];
-    long long unk30;                    // 30
-    long long unk38;                    // 38
+    long long firstEntity;                    // 30  src: GUESS (low)
+    long long secondEntity;                    // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410eda00_lhsRef) == 0x40, "Struct_1410eda00_lhsRef layout");
 }
@@ -159,8 +159,8 @@ static_assert(sizeof(Struct_1410edb40_node_unk08) == 0x18, "Struct_1410edb40_nod
 namespace {
 // Struct_1410edb40_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410edb40_node {
-    unsigned long long unk00;            // 00
-    Struct_1410edb40_node_unk08* unk08;  // 08
+    unsigned long long key;            // 00  src: GUESS (medium)
+    Struct_1410edb40_node_unk08* clone;  // 08  src: GUESS (medium)
     void* next;                         // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410edb40_node) == 0x18, "Struct_1410edb40_node layout");
@@ -294,12 +294,12 @@ bool bhkBinaryAction::IsEqual(NiObject* other /* src: GUESS (medium) */) {
         return false;
     NiObject* q = other;  // src: GUESS (medium) (same layout as bhkBinaryAction)
     Struct_1410eda00_lhsRef* lhsRef = (Struct_1410eda00_lhsRef*)*(long long*)&this->referencedObject;  // src: GUESS (high) (hkRefPtr at 0x10)
-    long long lhsRefField30 = lhsRef ? lhsRef->unk30 : 0;  // src: GUESS (medium)
-    Struct_1410eda00_lhsRef* rhsRef = (Struct_1410eda00_lhsRef*)((Struct_1410eda00_q*)q)->unk10;  // src: GUESS (medium) (referenced object of other)
-    long long rhsRefField30 = rhsRef ? rhsRef->unk30 : 0;  // src: GUESS (medium)
+    long long lhsRefField30 = lhsRef ? lhsRef->firstEntity : 0;  // src: GUESS (medium)
+    Struct_1410eda00_lhsRef* rhsRef = (Struct_1410eda00_lhsRef*)((Struct_1410eda00_q*)q)->referencedObject;  // src: GUESS (medium) (referenced object of other)
+    long long rhsRefField30 = rhsRef ? rhsRef->firstEntity : 0;  // src: GUESS (medium)
     bool sameFirstField = lhsRefField30 == rhsRefField30;  // src: GUESS (medium)
-    long long lhsRefField38 = lhsRef ? lhsRef->unk38 : 0;  // src: GUESS (medium)
-    long long rhsRefField38 = rhsRef ? rhsRef->unk38 : 0;  // src: GUESS (medium)
+    long long lhsRefField38 = lhsRef ? lhsRef->secondEntity : 0;  // src: GUESS (medium)
+    long long rhsRefField38 = rhsRef ? rhsRef->secondEntity : 0;  // src: GUESS (medium)
     bool sameSecondField = lhsRefField38 == rhsRefField38;  // src: GUESS (medium)
     return sameFirstField & sameSecondField;
 }
@@ -330,13 +330,13 @@ long long bhkBinaryAction::CopyMembers(bhkSerializable* ctx /* src: GUESS (low) 
     Struct_1410edb40_headLink* headLink = (Struct_1410edb40_headLink*)entry->headLink;  // src: GUESS (medium) link stored at +0x8
     unsigned long long headKey;  // src: GUESS (medium) key of headLink node
     if (headLink)
-        headKey = headLink->unk18;
+        headKey = headLink->wrapper;
     else
         headKey = 0;
     Struct_1410edb40_headLink* tailLink = (Struct_1410edb40_headLink*)entry->tailLink;  // src: GUESS (medium) link stored at +0x10
     unsigned long long tailKey;  // src: GUESS (medium) key of tailLink node
     if (tailLink)
-        tailKey = tailLink->unk18;
+        tailKey = tailLink->wrapper;
     else
         tailKey = 0;
     entry->headLink = 0;
@@ -347,12 +347,12 @@ long long bhkBinaryAction::CopyMembers(bhkSerializable* ctx /* src: GUESS (low) 
     if (buckets) {
         Struct_1410edb40_node* node = (Struct_1410edb40_node*)(buckets + 0x18ULL * (hashB & (unsigned)(map->capacity - 1)));  // src: GUESS (medium) bucket node
         if (node->next) {
-            while (node->unk00 != headKey) {
+            while (node->key != headKey) {
                 node = (Struct_1410edb40_node*)node->next;
                 if ((char*)node == (char*)map->sentinel)
                     goto LABEL_13;
             }
-            entry->headLink = node->unk08->unk10;
+            entry->headLink = node->clone->unk10;
         }
     }
 LABEL_13:
@@ -364,12 +364,12 @@ LABEL_13:
         Struct_1410edb40_node* node2;  // src: GUESS (medium) bucket node for tailKey
         if (buckets2 && (node2 = (Struct_1410edb40_node*)(buckets2 + 0x18ULL * (hashA & (unsigned)(map->capacity - 1))),
                          *(unsigned long long*)&node2->next)) {
-            while (node2->unk00 != tailKey) {
+            while (node2->key != tailKey) {
                 node2 = (Struct_1410edb40_node*)node2->next;
                 if ((char*)node2 == (char*)map->sentinel)
                     goto LABEL_18;
             }
-            value = (Struct_1410edb40_value*)node2->unk08;
+            value = (Struct_1410edb40_value*)node2->clone;
         } else {
         LABEL_18:
             value = (Struct_1410edb40_value*)(*(char* (**)(void*, void*))(*(char**)tailKey + 0xB8))((void*)tailKey, map);

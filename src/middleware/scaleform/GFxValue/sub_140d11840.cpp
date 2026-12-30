@@ -10,7 +10,7 @@ namespace {
 // Struct_140d11840_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d11840_p {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d11840_p) == 0x14, "Struct_140d11840_p layout");
 }
@@ -44,9 +44,9 @@ extern "C" void sub_140d11840(Rec* r) {
     if ((f & 2) == 0) {
         Struct_140d11840_p* p = (Struct_140d11840_p*)r->p20;
         if (p) {
-            unsigned c = p->unk10;
+            unsigned c = p->refCount;
             if ((c & 0x3ffffff) != 0) {
-                p->unk10 = c - 1;
+                p->refCount = c - 1;
                 GRefCountBaseGC_323_ReleaseInternal(p);
                 f = r->flagsA;
             }
@@ -56,9 +56,9 @@ extern "C" void sub_140d11840(Rec* r) {
     if ((f & 1) == 0) {
         Struct_140d11840_p* p = (Struct_140d11840_p*)r->p28;
         if (p) {
-            unsigned c = p->unk10;
+            unsigned c = p->refCount;
             if ((c & 0x3ffffff) != 0) {
-                p->unk10 = c - 1;
+                p->refCount = c - 1;
                 GRefCountBaseGC_323_ReleaseInternal(p);
             }
         }
@@ -68,9 +68,9 @@ extern "C" void sub_140d11840(Rec* r) {
     if ((f & 2) == 0) {
         Struct_140d11840_p* p = (Struct_140d11840_p*)r->p08;
         if (p) {
-            unsigned c = p->unk10;
+            unsigned c = p->refCount;
             if ((c & 0x3ffffff) != 0) {
-                p->unk10 = c - 1;
+                p->refCount = c - 1;
                 GRefCountBaseGC_323_ReleaseInternal(p);
                 f = r->flagsB;
             }
@@ -80,9 +80,9 @@ extern "C" void sub_140d11840(Rec* r) {
     if ((f & 1) == 0) {
         Struct_140d11840_p* p = (Struct_140d11840_p*)r->p10;
         if (p) {
-            unsigned c = p->unk10;
+            unsigned c = p->refCount;
             if ((c & 0x3ffffff) != 0) {
-                p->unk10 = c - 1;
+                p->refCount = c - 1;
                 GRefCountBaseGC_323_ReleaseInternal(p);
             }
         }

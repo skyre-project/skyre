@@ -17,7 +17,7 @@ namespace {
 // Struct_1403a2da0_arr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403a2da0_arr {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403a2da0_arr) == 0x18, "Struct_1403a2da0_arr layout");
 }
@@ -30,7 +30,7 @@ struct Struct_1403a2da0_self {
     unsigned char _pad_8[0x4];
     unsigned int unk0C;  // 0C
     unsigned char _pad_10[0x10];
-    void* unk20;  // 20
+    void* entries;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403a2da0_self) == 0x28, "Struct_1403a2da0_self layout");
 }
@@ -41,25 +41,25 @@ extern "C" int DAT_14369ac98;
 
 extern "C" void sub_1403a2da0(Struct_1403a2da0_self* self /* src: GUESS (low) */) {
     try {
-        Struct_1403a2da0_arr* arr = (Struct_1403a2da0_arr*)self->unk20;  // src: GUESS (medium) element array
+        Struct_1403a2da0_arr* arr = (Struct_1403a2da0_arr*)self->entries;  // src: GUESS (medium) element array
         if (arr) {
             unsigned count = self->count;  // src: GUESS (high) count at +4
             if (count) {
                 do {
                     --count;
-                    if (arr->unk10) {
+                    if (arr->next) {
                         EmptyFunction_a2fd0(arr, ((Struct_1403a2da0_arr_2*)arr)->unk08);
-                        arr->unk10 = 0;
+                        arr->next = 0;
                     }
                     ++arr;
                 } while (count);
-                arr = (Struct_1403a2da0_arr*)self->unk20;
+                arr = (Struct_1403a2da0_arr*)self->entries;
             }
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             MemoryManager_Instance_cbuffer.Deallocate(arr, false);
             *(unsigned long long*)&self->count = 0;
-            self->unk20 = 0;
+            self->entries = 0;
             self->unk0C = 0;
         } else {
             *(unsigned long long*)&self->count = 0;

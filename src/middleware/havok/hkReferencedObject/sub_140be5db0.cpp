@@ -24,7 +24,7 @@ namespace {
 // Struct_140be5db0_entries1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140be5db0_entries1 {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140be5db0_entries1) == 0x18, "Struct_140be5db0_entries1 layout");
 }
@@ -33,7 +33,7 @@ namespace {
 // Struct_140be5db0_entries2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140be5db0_entries2 {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140be5db0_entries2) == 0x18, "Struct_140be5db0_entries2 layout");
 }
@@ -42,7 +42,7 @@ namespace {
 // Struct_140be5db0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140be5db0_entry {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int storedValue;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140be5db0_entry) == 0xC, "Struct_140be5db0_entry layout");
 }
@@ -53,7 +53,7 @@ namespace {
 // Struct_140be5db0_prop: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140be5db0_prop {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* animation;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140be5db0_prop) == 0x20, "Struct_140be5db0_prop layout");
 }
@@ -62,7 +62,7 @@ namespace {
 // Struct_140be5db0_subObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140be5db0_subObj {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int animationType;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140be5db0_subObj) == 0x14, "Struct_140be5db0_subObj layout");
 }
@@ -71,7 +71,7 @@ namespace {
 // Struct_140be5db0_v52: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140be5db0_v52 {
     unsigned char _pad_0[0xB8];
-    unsigned long long unkB8;  // B8
+    unsigned long long remapTable;  // B8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140be5db0_v52) == 0xC0, "Struct_140be5db0_v52 layout");
 }
@@ -208,7 +208,7 @@ extern "C" void sub_140be5db0(
     table1.entries = (char*)entries1;
 
     if (count && entries1 && cap1) {
-        u64* p = &entries1->unk10;
+        u64* p = &entries1->next;
         unsigned int c = cap1;
         do {
             *p = 0;
@@ -253,7 +253,7 @@ extern "C" void sub_140be5db0(
     table2.entries = (char*)entries2;
 
     if (count && entries2 && cap2) {
-        u64* p = &entries2->unk10;
+        u64* p = &entries2->next;
         unsigned int c = cap2;
         do {
             *p = 0;
@@ -359,7 +359,7 @@ extern "C" void sub_140be5db0(
                                 if ((void*)entry == sentinel1)
                                     goto lookup1_done;
                             }
-                            BSFixedString_assign_b11e0(&clipKey, (char**)&((Struct_140be5db0_entry*)entry)->unk08);
+                            BSFixedString_assign_b11e0(&clipKey, (char**)&((Struct_140be5db0_entry*)entry)->storedValue);
                         }
                     }
                 lookup1_done:
@@ -374,8 +374,8 @@ extern "C" void sub_140be5db0(
                             loader, projectPath, clipKey, g_hkClass);
                         if (prop) {
                             hkReferencedObject_RemoveReference((RefObj*)prop);
-                            Struct_140be5db0_subObj* subObj = (Struct_140be5db0_subObj*)prop->unk18;
-                            if (subObj && subObj->unk10 == 6) {
+                            Struct_140be5db0_subObj* subObj = (Struct_140be5db0_subObj*)prop->animation;
+                            if (subObj && subObj->animationType == 6) {
                                 hkaQuantizedAnimation_SetSkeleton((char*)subObj, skeleton);
                             }
                         }
@@ -391,7 +391,7 @@ extern "C" void sub_140be5db0(
 
                         if ((node->flags & 0x10) == 0) {
                             if (tempName)
-                                sub_140be4550(node, triggerSet, tempName->unkB8);
+                                sub_140be4550(node, triggerSet, tempName->remapTable);
                             else
                                 sub_140be4550(node, triggerSet, 0);
                         }
@@ -406,7 +406,7 @@ extern "C" void sub_140be5db0(
                                     if ((void*)entry == sentinel2)
                                         goto lookup2_done;
                                 }
-                                foundIdx = ((Struct_140be5db0_entry*)entry)->unk08;
+                                foundIdx = ((Struct_140be5db0_entry*)entry)->storedValue;
                             }
                         }
                     lookup2_done:

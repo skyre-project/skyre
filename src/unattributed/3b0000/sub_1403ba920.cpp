@@ -10,8 +10,8 @@ namespace {
 // Struct_1403ba920_elements: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403ba920_elements {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // +08
-    long long unk10;                    // 10
+    unsigned char mappedItem[0x8];  // +08  src: GUESS (low)
+    long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403ba920_elements) == 0x18, "Struct_1403ba920_elements layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_1403ba920_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403ba920_self {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];           // 04  src: SHAPE (embedded object: address only)
+    unsigned char capacityAndFree[0x4];           // 04  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403ba920_self) == 0x8, "Struct_1403ba920_self layout");
 }
@@ -36,9 +36,9 @@ extern "C" void sub_1403ba920(clib::BSTScatterTableBody* self) {
     if (count != 0) {
       do {
         count--;
-        if (((Struct_1403ba920_elements*)elements)->unk10 != 0) {
-          EH(EmptyFunction_bb1d0(elements, (char*)&((Struct_1403ba920_elements*)elements)->unk08[0]));
-          ((Struct_1403ba920_elements*)elements)->unk10 = 0;
+        if (((Struct_1403ba920_elements*)elements)->next != 0) {
+          EH(EmptyFunction_bb1d0(elements, (char*)&((Struct_1403ba920_elements*)elements)->mappedItem[0]));
+          ((Struct_1403ba920_elements*)elements)->next = 0;
           EH(BSFixedString_Release(elements));
         }
         elements += 0x18;
@@ -48,11 +48,11 @@ extern "C" void sub_1403ba920(clib::BSTScatterTableBody* self) {
     // sub_140cde6a0 is MemoryManager::Deallocate (known name, comment only)
     if (MemoryManager_Instance_uiinitFence != 2) EH(MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence));
     EH(MemoryManager_Instance_cbuffer.Deallocate(elements, 0));
-    *(long long*)((Struct_1403ba920_self*)self)->unk04 = 0;
+    *(long long*)((Struct_1403ba920_self*)self)->capacityAndFree = 0;
     self->entries = 0;
     self->good = 0;
   } else {
-    *(long long*)((Struct_1403ba920_self*)self)->unk04 = 0;
+    *(long long*)((Struct_1403ba920_self*)self)->capacityAndFree = 0;
     self->good = 0;
   }
 }

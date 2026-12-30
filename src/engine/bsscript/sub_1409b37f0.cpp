@@ -9,7 +9,7 @@
 namespace {
 // Struct_1409b37f0_newBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b37f0_newBlock {
-    int unk00;  // 00
+    int refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
     unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
@@ -33,7 +33,7 @@ namespace {
 // Struct_1409b37f0_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b37f0_ref {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* fragment;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409b37f0_ref) == 0x18, "Struct_1409b37f0_ref layout");
 }
@@ -75,17 +75,17 @@ extern "C" unsigned sub_1409b37f0(clib::SkyrimScript__FragmentSystem* self /* sr
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     Struct_1409b37f0_newBlock* newBlock = (Struct_1409b37f0_newBlock*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium) refcounted block
     if (newBlock) {
-        newBlock->unk00 = 0;
+        newBlock->refCount = 0;
         BSFixedString_ctor_b1040(&newBlock->unk08, (void*)valueA);
         BSFixedString_ctor_b1040(&newBlock->unk10, (void*)valueB);
     } else {
         newBlock = nullptr;
     }
-    Struct_1409b37f0_oldBlock* oldBlock = (Struct_1409b37f0_oldBlock*)ref->unk10;  // src: GUESS (medium) previous block being replaced
+    Struct_1409b37f0_oldBlock* oldBlock = (Struct_1409b37f0_oldBlock*)ref->fragment;  // src: GUESS (medium) previous block being replaced
     if ((char*)newBlock != (char*)oldBlock) {
         if (newBlock)
             _InterlockedIncrement((volatile long*)newBlock);
-        ref->unk10 = newBlock;
+        ref->fragment = newBlock;
         if (oldBlock) {
             // Last reference dropped: destroy the old block.
             if (_InterlockedExchangeAdd((volatile long*)oldBlock, -1) == 1) {

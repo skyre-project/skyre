@@ -13,7 +13,7 @@ namespace {
 // Struct_1407ed150_table: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407ed150_table {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407ed150_table) == 0x8, "Struct_1407ed150_table layout");
 }
@@ -21,8 +21,8 @@ static_assert(sizeof(Struct_1407ed150_table) == 0x8, "Struct_1407ed150_table lay
 namespace {
 // Struct_1407ed150_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407ed150_rec {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int owningThread;                 // 00  src: GUESS (medium)
+    unsigned int lockCount;                 // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407ed150_rec) == 0x8, "Struct_1407ed150_rec layout");
 }
@@ -77,19 +77,19 @@ extern "C" unsigned int sub_1407ed150(HazardHandleArray* table /* src: GUESS (lo
                 ++idx;
             } while (idx < count);
         }
-        BSAutoLock_BSSpinLock_ctor(&guardPtr, ((Struct_1407ed150_table*)table)->unk04);
+        BSAutoLock_BSSpinLock_ctor(&guardPtr, ((Struct_1407ed150_table*)table)->lock);
         if (matchIdx < table->size) HandleArray_ReleaseAndRemove(table, matchIdx);
         Struct_1407ed150_rec* rec = guardPtr;  // src: GUESS (medium)
         // release the recursive spin lock if this thread owns it
         if (rec) {
             _mm_lfence();
-            if (rec->unk00 == GetCurrentThreadId()) {
-                if (rec->unk04 == 1) {
-                    rec->unk00 = 0;
+            if (rec->owningThread == GetCurrentThreadId()) {
+                if (rec->lockCount == 1) {
+                    rec->owningThread = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)&rec->unk04, 0, 1);
+                    _InterlockedCompareExchange((volatile long*)&rec->lockCount, 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)&rec->unk04);
+                    _InterlockedDecrement((volatile long*)&rec->lockCount);
                 }
             }
         }

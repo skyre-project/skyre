@@ -30,13 +30,13 @@ namespace {
 // Struct_1410c0ea0_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410c0ea0_data {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long firstBody;                    // 08  src: GUESS (medium)
+    long long secondBody;                    // 10  src: GUESS (medium)
     unsigned char _pad_18[0x28];
-    float unk40;                        // 40
-    float unk44;                        // 44
-    float unk48;                        // 48
-    unsigned char unk4C;                // 4C
+    float springLength;                        // 40  src: GUESS (medium)
+    float springDamping;                        // 44  src: GUESS (medium)
+    float springConstant;                        // 48  src: GUESS (medium)
+    unsigned char isEnabled;                // 4C  src: GUESS (medium)
     unsigned char unk4D;                // 4D
     unsigned char _pad_4E[0x2];
 };
@@ -297,11 +297,11 @@ long long bhkSpringAction::Init_1410c0ea0(char* data /* src: GUESS (low) */) {
     SKD_FN(1410c0ea0);
     TagScope_1410c0ea0 scope(0x31);  // src: GUESS (medium) (RAII tag set/restore around the allocation)
     void* raw = new HkObj;  // src: GUESS (medium)
-    HavokSpringActionData* action = (HavokSpringActionData*)hkpSpringAction_ctor(raw, ((Struct_1410c0ea0_data*)data)->unk08, ((Struct_1410c0ea0_data*)data)->unk10, 0);  // src: GUESS (medium)
-    action->springDamping = ((Struct_1410c0ea0_data*)data)->unk44;
-    action->springConstant = ((Struct_1410c0ea0_data*)data)->unk48;
-    action->springLength = ((Struct_1410c0ea0_data*)data)->unk40;
-    action->enabledFlag = ((Struct_1410c0ea0_data*)data)->unk4C;
+    HavokSpringActionData* action = (HavokSpringActionData*)hkpSpringAction_ctor(raw, ((Struct_1410c0ea0_data*)data)->firstBody, ((Struct_1410c0ea0_data*)data)->secondBody, 0);  // src: GUESS (medium)
+    action->springDamping = ((Struct_1410c0ea0_data*)data)->springDamping;
+    action->springConstant = ((Struct_1410c0ea0_data*)data)->springConstant;
+    action->springLength = ((Struct_1410c0ea0_data*)data)->springLength;
+    action->enabledFlag = ((Struct_1410c0ea0_data*)data)->isEnabled;
     action->unk7D = ((Struct_1410c0ea0_data*)data)->unk4D;
 
     // two 4-float rows gathered from the input block (layout guessed)

@@ -13,7 +13,7 @@ namespace {
 // Struct_1410f3e00_rbx: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410f3e00_rbx {
     unsigned char _pad_0[0x70];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char rotatedVertices[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410f3e00_rbx) == 0x78, "Struct_1410f3e00_rbx layout");
 }
@@ -21,9 +21,9 @@ static_assert(sizeof(Struct_1410f3e00_rbx) == 0x78, "Struct_1410f3e00_rbx layout
 namespace {
 // Struct_1410f3e00_n: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410f3e00_n {
-    char* unk00;  // 00
+    char* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char position[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410f3e00_n) == 0x18, "Struct_1410f3e00_n layout");
 }
@@ -32,7 +32,7 @@ namespace {
 // Struct_1410f3e00_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410f3e00_a1 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* shapeData;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410f3e00_a1) == 0x18, "Struct_1410f3e00_a1 layout");
 }
@@ -53,9 +53,9 @@ struct Opaque_1410f3e00_a2;  // src: SHAPE (opaque placeholder: the pointer is o
 struct Opaque_1410f3e00_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_1410f3e00(Struct_1410f3e00_a1* self, Opaque_1410f3e00_a2* direction /* src: GUESS (medium) */, Opaque_1410f3e00_a3* vertexOut /* src: GUESS (medium) */) {
-    Struct_1410f3e00* rbx = (Struct_1410f3e00*)self->unk10;
+    Struct_1410f3e00* rbx = (Struct_1410f3e00*)self->shapeData;
     if (rbx->unk78 != 0)
-        return hkpConvexVerticesShape_GetSupportingVertex(((Struct_1410f3e00_rbx*)rbx)->unk70, direction, vertexOut);
+        return hkpConvexVerticesShape_GetSupportingVertex(((Struct_1410f3e00_rbx*)rbx)->rotatedVertices, direction, vertexOut);
     int unk30 = rbx->unk30;
     TmpArr v;
     v.p = nullptr;
@@ -70,15 +70,15 @@ extern "C" long long sub_1410f3e00(Struct_1410f3e00_a1* self, Opaque_1410f3e00_a
     }
     Struct_1410f3e00_n* n = (Struct_1410f3e00_n*)rbx->unk28;
     v.i = unk30 + blockIndex;
-    for (; n; n = (Struct_1410f3e00_n*)n->unk00) {
+    for (; n; n = (Struct_1410f3e00_n*)n->next) {
         __m128i* packCursor = cursor++;
-        *packCursor = *(__m128i*)&n->unk10;
+        *packCursor = *(__m128i*)&n->position;
     }
-    hkFourTransposedPoints_PackArray(&v, ((Struct_1410f3e00_rbx*)rbx)->unk70, vertexOut, cursor);
+    hkFourTransposedPoints_PackArray(&v, ((Struct_1410f3e00_rbx*)rbx)->rotatedVertices, vertexOut, cursor);
     v.i = 0;
     if (v.v14 >= 0) {
         unsigned int sz = (unsigned int)(v.v14 & 0x3fffffff) << 4;
         ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(v.p, sz);
     }
-    return hkpConvexVerticesShape_GetSupportingVertex(((Struct_1410f3e00_rbx*)rbx)->unk70, direction, vertexOut);
+    return hkpConvexVerticesShape_GetSupportingVertex(((Struct_1410f3e00_rbx*)rbx)->rotatedVertices, direction, vertexOut);
 }

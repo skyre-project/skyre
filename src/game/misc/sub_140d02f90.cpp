@@ -7,15 +7,15 @@ namespace {
 struct Struct_140d02f90_base {
     void* sinks;  // 00
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int sinkCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
     void* pendingRegisters;  // 18
     unsigned char _pad_20[0x8];
-    int unk28;  // 28
+    int pendingRegisterCount;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
     void* pendingUnregisters;  // 30
     unsigned char _pad_38[0x8];
-    int unk40;  // 40
+    int pendingUnregisterCount;  // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_140d02f90_base) == 0x48, "Struct_140d02f90_base layout");
@@ -29,23 +29,23 @@ extern "C" void sub_140d02f90(Struct_140d02f90_base* self /* src: GUESS (low) */
     try {
         if (base->pendingUnregisters) {
             BSTArrayHeapAllocator_Deallocate(&base->pendingUnregisters);
-            base->unk40 = 0;
+            base->pendingUnregisterCount = 0;
         } else {
-            BSTArrayBase_dtor_e0ca0(&base->unk40);
+            BSTArrayBase_dtor_e0ca0(&base->pendingUnregisterCount);
         }
         BSTArrayHeapAllocator_dtor(&base->pendingUnregisters);
         if (base->pendingRegisters) {
             BSTArrayHeapAllocator_Deallocate(&base->pendingRegisters);
-            base->unk28 = 0;
+            base->pendingRegisterCount = 0;
         } else {
-            BSTArrayBase_dtor_e0ca0(&base->unk28);
+            BSTArrayBase_dtor_e0ca0(&base->pendingRegisterCount);
         }
         BSTArrayHeapAllocator_dtor(&base->pendingRegisters);
         if (base->sinks) {
             BSTArrayHeapAllocator_Deallocate(base);
-            base->unk10 = 0;
+            base->sinkCount = 0;
         } else {
-            BSTArrayBase_dtor_e0ca0(&base->unk10);
+            BSTArrayBase_dtor_e0ca0(&base->sinkCount);
         }
         BSTArrayHeapAllocator_dtor(base);
     } catch (...) {

@@ -8,10 +8,10 @@
 namespace {
 // Struct_140ac01e0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ac01e0_cur {
-    unsigned long long unk00;  // 00
+    unsigned long long typeNode;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x14];
     int baseOffset;                          // 1C  src: GUESS (low)
-    int unk20;                          // 20
+    int referenceCount;                          // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140ac01e0_cur) == 0x28, "Struct_140ac01e0_cur layout");
@@ -21,9 +21,9 @@ namespace {
 // Struct_140ac01e0_info: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ac01e0_info {
     unsigned char _pad_0[0x20];
-    int unk20;  // 20
+    int referencesPerItem;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x19];
-    unsigned char unk3D;  // 3D
+    unsigned char isIrregular;  // 3D  src: GUESS (low)
     unsigned char _pad_3E[0x2];
 };
 static_assert(sizeof(Struct_140ac01e0_info) == 0x40, "Struct_140ac01e0_info layout");
@@ -33,7 +33,7 @@ namespace {
 // Struct_140ac01e0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ac01e0_a1 {
     unsigned char _pad_0[0x40];
-    unsigned long long unk40;  // 40
+    unsigned long long references;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0x98];
     unsigned long long context;  // E0  src: GUESS (low)
 };
@@ -107,21 +107,21 @@ extern "C" void sub_140ac01e0(Struct_140ac01e0_a1* scanState /* src: GUESS (low)
             q.count = count;
             if (cur) {
                 Struct_140ac01e0_info* info = 0;
-                uint64_t tag = cur->unk00;
+                uint64_t tag = cur->typeNode;
                 if (tag)
                     info = (Struct_140ac01e0_info*)hkTrackerLayoutCalculator_getLayout((int64_t)ctx, tag);
                 int64_t baseOffset = cur->baseOffset;
-                int32_t idx = cur->unk20 - 1;
+                int32_t idx = cur->referenceCount - 1;
                 if (idx >= 0) {
-                    uint64_t* edgePtr = (uint64_t*)((int64_t)scanState->unk40 + 8 * baseOffset + 8LL * idx);
+                    uint64_t* edgePtr = (uint64_t*)((int64_t)scanState->references + 8 * baseOffset + 8LL * idx);
                     do {
                         uint64_t next = *edgePtr;
                         if (next) {
                             if ((int32_t)hkMapBase_findKey(visitedMap, next) > visitedMap->maxIdx) {
                                 if (!excludeTable || (int32_t)hkMapBase_findKey(excludeTable, next) > excludeTable->maxIdx) {
                                     int32_t rem = -1;
-                                    if (info && !info->unk3D)
-                                        rem = idx % info->unk20;
+                                    if (info && !info->isIrregular)
+                                        rem = idx % info->referencesPerItem;
                                     char resByte;
                                     using FilterFn = char*(__fastcall*)(void*, char*, uint64_t, uint64_t, int64_t, int64_t, int32_t);
                                     if (!keyFilter || *(*(FilterFn*)((int64_t)(*keyFilter) + 8))(keyFilter, &resByte, (uint64_t)cur, next, (int64_t)ctx, (int64_t)info, rem)) {

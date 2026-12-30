@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_1401ef9e0_castNode) == 0x10, "Struct_1401ef9e0_castN
 namespace {
 // Struct_1401f05e0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401f05e0_node {
-    void* unk00;                        // 00
+    void* form;                        // 00  src: GUESS (medium)
     unsigned char unk08[0x4];           // 08  src: SHAPE (embedded object: address only)
     unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
 };
@@ -37,7 +37,7 @@ namespace {
 // Struct_1401f05e0_reader: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401f05e0_reader {
     unsigned char _pad_0[0x40];
-    unsigned int unk40;  // 40
+    unsigned int changeFlags;  // 40  src: GUESS (low) (field of BGSLoadFormBuffer)
 };
 static_assert(sizeof(Struct_1401f05e0_reader) == 0x44, "Struct_1401f05e0_reader layout");
 }
@@ -464,7 +464,7 @@ void TESReactionForm::LoadGame(char* reader /* src: GUESS (low) */) {
     unsigned tlsSlot = g_tls_index;  // src: GUESS (medium)
     ModuleTlsBlock* tls = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + tlsSlot * 8);  // src: GUESS (medium)
     TagScope_1401f05e0 tag((int*)&tls->allocTag, 0x65);
-    if ((unsigned char)(((Struct_1401f05e0_reader*)reader)->unk40 >> 2) & 1) {
+    if ((unsigned char)(((Struct_1401f05e0_reader*)reader)->changeFlags >> 2) & 1) {
         this->ClearReactionList();  // clears the existing reaction list before reloading
         unsigned count = BGSLoadGameBuffer_ReadVarCount(reader);  // src: GUESS (high)
         if (count) {
@@ -475,10 +475,10 @@ void TESReactionForm::LoadGame(char* reader /* src: GUESS (low) */) {
                 Struct_1401f05e0_node* node = (Struct_1401f05e0_node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium)
                 int key = 0;
                 BGSLoadGameBuffer_LoadFormID_37ab0(reader, &key);  // reads the saved form ID (ReadTag3)
-                node->unk00 = TESForm_GetFormByNumericID(key);  // resolve saved ID to a live form
+                node->form = TESForm_GetFormByNumericID(key);  // resolve saved ID to a live form
                 BGSLoadGameBuffer_LoadDataEndian(reader, &node->unk08, 4);
                 BGSLoadGameBuffer_LoadDataEndian(reader, &node->unk0C, 4);
-                if (node->unk00) {
+                if (node->form) {
                     if (this->reactions.item) {
                         if (MemoryManager_Instance_uiinitFence != 2)
                             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);

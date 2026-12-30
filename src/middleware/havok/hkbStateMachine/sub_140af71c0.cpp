@@ -34,7 +34,7 @@ namespace {
 // Struct_140af71c0_ret: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140af71c0_ret {
     unsigned char _pad_0[0x42];
-    unsigned char unk42;  // 42
+    unsigned char flags;  // 42  src: GUESS (medium)
 };
 }
 
@@ -45,7 +45,7 @@ namespace {
 // Struct_140af71c0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140af71c0_unk00 {
     unsigned char _pad_0[0x58];
-    Struct_140af71c0_graph* unk58;  // 58
+    Struct_140af71c0_graph* behaviorGraph;  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140af71c0_unk00) == 0x60, "Struct_140af71c0_unk00 layout");
 }
@@ -54,9 +54,9 @@ namespace {
 // Struct_140af71c0_clone: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140af71c0_clone {
     unsigned char _pad_0[0x40];
-    unsigned short unk40;  // 40
+    unsigned short uniqueId;  // 40  src: GUESS (medium)
     unsigned char _pad_42[0xBA];
-    int unkFC;  // FC
+    int startStateId;  // FC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140af71c0_clone) == 0x100, "Struct_140af71c0_clone layout");
 }
@@ -136,7 +136,7 @@ __forceinline Transition* lookup(char* sm, char* graph, short state, short idx, 
 __forceinline char* stateGen(char* sm, int idx) { return ((Struct_stateGen_idx*)(((char**)((hkbStateMachine*)sm)->states.data)[idx]))->unk58; }
 }
 extern "C" void sub_140af71c0(hkbStateMachine* self, Struct_140c40020* ctx, Ref* ref, bool flag) {
-    Struct_140af71c0_graph* graph = ((Struct_140af71c0_unk00*)ctx->unk00)->unk58;
+    Struct_140af71c0_graph* graph = ((Struct_140af71c0_unk00*)ctx->unk00)->behaviorGraph;
     if (lookup((char*)self, (char*)graph, ref->fromState, ref->transition, ref->smId)->flags & 0x2000) {
         Struct_140af71c0_sm* sm;
         int startId;
@@ -150,7 +150,7 @@ extern "C" void sub_140af71c0(hkbStateMachine* self, Struct_140c40020* ctx, Ref*
         void* n = hkbStateMachine_getNestedStateMachineTemplate(sm, graph, startId);
         if (n) {
             Struct_140af71c0_clone* clone = (Struct_140af71c0_clone*)hkbBehaviorGraph_getOrCreateNodeClone(graph, n);
-            clone->unkFC =
+            clone->startStateId =
                 findState(clone, lookup((char*)self, (char*)graph, ref->fromState, ref->transition, ref->smId)->toStateId);
         }
     }
@@ -165,7 +165,7 @@ extern "C" void sub_140af71c0(hkbStateMachine* self, Struct_140c40020* ctx, Ref*
         if (self->activeTransitions.size == self->maxSimultaneousTransitions) hkbStateMachine_endTransition(self, 0, ctx);
         void** eff = lookup((char*)self, (char*)graph, ref->fromState2, ref->transition2, ref->smId2)->effect;
         Struct_140af71c0_clone* clone = (Struct_140af71c0_clone*)(*(void** (**)(void*, void*))((char*)*eff + 0x60))(eff, graph);
-        clone->unk40 = hkbBehaviorGraph_getUniqueIdForTransitionEffect(graph);
+        clone->uniqueId = hkbBehaviorGraph_getUniqueIdForTransitionEffect(graph);
         struct Arr {
             Active* data;
             int size;
@@ -211,7 +211,7 @@ extern "C" void sub_140af71c0(hkbStateMachine* self, Struct_140c40020* ctx, Ref*
         (*(void (**)(void*, void*))((char*)*(void**)clone + 0xf0))(clone, stateGen((char*)self, findState(self, e->toStateId)));
         void* from = old == 0 ? stateGen((char*)self, findState(self, e->fromStateId)) : (void*)arr->data[old - 1].transition;
         (*(void (**)(void*, void*))((char*)*(void**)clone + 0xe8))(clone, from);
-        if (((Struct_140af71c0_ret*)(lookup((char*)self, (char*)graph, ref->fromState, ref->transition, ref->smId)))->unk42 & 0x10)
+        if (((Struct_140af71c0_ret*)(lookup((char*)self, (char*)graph, ref->fromState, ref->transition, ref->smId)))->flags & 0x10)
             goto done;
         toState = e->toStateId;
         viaTransition = true;
@@ -219,7 +219,7 @@ extern "C" void sub_140af71c0(hkbStateMachine* self, Struct_140c40020* ctx, Ref*
     hkbStateMachine_setStateInternal(self, toState, flag, ctx, viaTransition);
 done:
     *(unsigned char*)&self->stateOrTransitionChanged = 1;
-    Struct_140af4600* g = (Struct_140af4600*)((Struct_140af71c0_unk00*)ctx->unk00)->unk58;
+    Struct_140af4600* g = (Struct_140af4600*)((Struct_140af71c0_unk00*)ctx->unk00)->behaviorGraph;
     g->unk12E = (g->unk12E != 0) | 1;
     ctx->unk30 = 1;
     self->delayedTransitions.size = 0;

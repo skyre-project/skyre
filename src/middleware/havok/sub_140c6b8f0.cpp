@@ -10,11 +10,11 @@
 namespace {
 // Struct_140c6b8f0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c6b8f0_a1 {
-    void* unk00;                        // 00
-    unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
-    void* unk18;                        // 18
+    void* listener;                        // 00  src: GUESS (low)
+    unsigned char handleMap[0x10];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* objects;                        // 18  src: GUESS (medium)
     int index;                          // 20  src: GUESS (low)
-    int unk24;                          // 24
+    int objectCapacity;                          // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c6b8f0_a1) == 0x28, "Struct_140c6b8f0_a1 layout");
 }
@@ -41,19 +41,19 @@ extern "C" char* sub_140c6b8f0(Struct_140c6b8f0_a1* writer /* src: GUESS (medium
     __m128i handleStorage;
     __m128i handleKey;
     char* uniqueObject;
-    if (!writer->unk00 || hkDataObject_isNull(implPtr)) goto L12;
+    if (!writer->listener || hkDataObject_isNull(implPtr)) goto L12;
     hkDataObject_getHandle(implPtr, (char*)&handleStorage);
     handleKey = handleStorage;
     {
-        int foundIndex = hkMapBase_getWithDefault_6bf10((char*)&writer->unk08, (char*)&handleKey, 0xFFFFFFFFu);
+        int foundIndex = hkMapBase_getWithDefault_6bf10((char*)&writer->handleMap, (char*)&handleKey, 0xFFFFFFFFu);
         if (foundIndex != -1) {
-            char** arr = (char**)writer->unk18;
+            char** arr = (char**)writer->objects;
             char* e = arr[foundIndex];
             hkRefPtr_ctor(objectOut, *(char**)e);
             return objectOut;
         }
     }
-    (*(void (**)(void*, char**, char*))(*(char**)writer->unk00 + 0x18))(writer->unk00, &uniqueObject, implPtr);
+    (*(void (**)(void*, char**, char*))(*(char**)writer->listener + 0x18))(writer->listener, &uniqueObject, implPtr);
     if (!hkDataObject_differs((char*)&uniqueObject, implPtr)) {
         hkRefPtr_Release((char*)&uniqueObject);
     L12:
@@ -63,7 +63,7 @@ extern "C" char* sub_140c6b8f0(Struct_140c6b8f0_a1* writer /* src: GUESS (medium
     {
         unsigned int unk20 = writer->index;
         handleKey = handleStorage;
-        hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_insert((char*)&writer->unk08, hkContainerHeapAllocator_s_alloc, (char*)&handleKey, unk20);
+        hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_insert((char*)&writer->handleMap, hkContainerHeapAllocator_s_alloc, (char*)&handleKey, unk20);
     }
     {
         hkMemoryRouter* val = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -74,11 +74,11 @@ extern "C" char* sub_140c6b8f0(Struct_140c6b8f0_a1* writer /* src: GUESS (medium
             storedObject = hkDataObject_ctor_5a910(objectMemory, (char*)&uniqueObject);
         else
             storedObject = nullptr;
-        if (writer->index == (writer->unk24 & 0x3fffffff))
-            hkArrayUtil_reserveMore((void***)hkContainerTempAllocator_s_alloc, (ArrData*)&writer->unk18, 8);
+        if (writer->index == (writer->objectCapacity & 0x3fffffff))
+            hkArrayUtil_reserveMore((void***)hkContainerTempAllocator_s_alloc, (ArrData*)&writer->objects, 8);
         {
             long long idx = writer->index;
-            char** slot = (char**)writer->unk18 + idx;
+            char** slot = (char**)writer->objects + idx;
             writer->index = idx + 1;
             *slot = storedObject;
         }

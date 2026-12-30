@@ -27,7 +27,7 @@ namespace {
 struct Struct_141620dc0_inner {
     Struct_141620dc0_unk00* unk00;  // 00
     unsigned char _pad_8[0xA8];
-    void* unkB0;  // B0
+    void* lastPosition;  // B0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141620dc0_inner) == 0xB8, "Struct_141620dc0_inner layout");
 }
@@ -36,8 +36,8 @@ namespace {
 // Struct_141620dc0_pos: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141620dc0_pos {
     unsigned char _pad_0[0x8];
-    float unk08;                        // 08
-    float unk0C;                        // 0C
+    float x;                        // 08  src: GUESS (medium)
+    float y;                        // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141620dc0_pos) == 0x10, "Struct_141620dc0_pos layout");
 }
@@ -54,10 +54,10 @@ extern "C" long long sub_141620dc0(Struct_141620dc0_self* self /* src: GUESS (me
     float x = 50.0f;  // src: GUESS (low) default position component
     float y = 50.0f;  // src: GUESS (low) default position component
     // remember the argument on the inner object before calling its vtable
-    inner->unkB0 = pos;
+    inner->lastPosition = pos;
     if (pos) {
-        y = pos->unk0C;
-        x = pos->unk08;
+        y = pos->y;
+        x = pos->x;
     }
     Pt16 pt;  // src: GUESS (medium) point passed to the vtable call
     pt.x = x;

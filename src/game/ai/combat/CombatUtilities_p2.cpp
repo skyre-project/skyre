@@ -86,7 +86,7 @@ namespace {
 // Struct_140866600_actorBuf: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140866600_actorBuf {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float z;  // 08  src: GUESS (medium)
 };
 }
 
@@ -94,7 +94,7 @@ namespace {
 // Struct_140866600_actorBuf_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140866600_actorBuf_b {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float z;  // 08  src: GUESS (medium)
 };
 }
 
@@ -102,7 +102,7 @@ namespace {
 // Struct_140866600_actorBuf_c: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140866600_actorBuf_c {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float z;  // 08  src: GUESS (medium)
 };
 }
 
@@ -110,14 +110,14 @@ namespace {
 // Struct_140866600_actorBuf_d: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140866600_actorBuf_d {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float z;  // 08  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_140866600_charA: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140866600_charA {
     unsigned char _pad_0[0xC0];
-    unsigned char unkC0[0x8];  // C0  src: SHAPE (embedded object: address only)
+    unsigned char actorState[0x8];  // C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 }
 extern "C" void BSFixedString_Release(void* self);  // 140eb1100
@@ -191,7 +191,7 @@ float CombatUtilities::GetDistanceBetweenFacingActors(TESObjectREFR* self, Actor
             if (refB->formType == 0x3e) charB = refB;
             if (charA && charB) {
                 bool bothFlagged = false;  // src: GUESS (low)
-                if (ActorState_DoGetMoveModeBits(((Struct_140866600_charA*)charA)->unkC0, 0x400) && ActorState_DoGetMoveModeBits(&static_cast<ActorState&>(*charB), 0x400)) bothFlagged = true;
+                if (ActorState_DoGetMoveModeBits(((Struct_140866600_charA*)charA)->actorState, 0x400) && ActorState_DoGetMoveModeBits(&static_cast<ActorState&>(*charB), 0x400)) bothFlagged = true;
                 float posAx = charA->data.location.x;  // src: GUESS (low)
                 float posAy = charA->data.location.y;  // src: GUESS (low)
                 float posAz = charA->data.location.z;  // src: GUESS (low)
@@ -200,10 +200,10 @@ float CombatUtilities::GetDistanceBetweenFacingActors(TESObjectREFR* self, Actor
                 float posBz = charB->data.location.z;  // src: GUESS (low)
                 if (bothFlagged || (useHorizontal && fAICombatSlopeDifference <= fabsf(posAz - posBz))) {
                     char actorBuf[160];  // src: GUESS (medium) scratch buffer for bound queries
-                    float xhi = posAz + ((Struct_140866600_actorBuf*)(charA->GetBoundMax(actorBuf)))->unk08;  // src: GUESS (low)
-                    float xlo = posAz + ((Struct_140866600_actorBuf_b*)(charA->GetBoundMin((float*)actorBuf)))->unk08;  // src: GUESS (low)
-                    float yhi = posBz + ((Struct_140866600_actorBuf_c*)(((TESObjectREFR*)charB)->GetBoundMax(actorBuf)))->unk08;  // src: GUESS (low)
-                    float ylo = posBz + ((Struct_140866600_actorBuf_d*)(((TESObjectREFR*)charB)->GetBoundMin((float*)actorBuf)))->unk08;  // src: GUESS (low)
+                    float xhi = posAz + ((Struct_140866600_actorBuf*)(charA->GetBoundMax(actorBuf)))->z;  // src: GUESS (low)
+                    float xlo = posAz + ((Struct_140866600_actorBuf_b*)(charA->GetBoundMin((float*)actorBuf)))->z;  // src: GUESS (low)
+                    float yhi = posBz + ((Struct_140866600_actorBuf_c*)(((TESObjectREFR*)charB)->GetBoundMax(actorBuf)))->z;  // src: GUESS (low)
+                    float ylo = posBz + ((Struct_140866600_actorBuf_d*)(((TESObjectREFR*)charB)->GetBoundMin((float*)actorBuf)))->z;  // src: GUESS (low)
                     if ((xhi <= yhi && ylo <= xhi) || (xlo <= yhi && ylo <= xlo)) {  // z-range overlap
                         float dx = posAx - posBx;  // src: GUESS (medium)
                         float dy = posAy - posBy;  // src: GUESS (medium)

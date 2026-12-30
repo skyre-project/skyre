@@ -7,7 +7,7 @@ namespace {
 // Struct_14133c730_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14133c730_obj {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char requestData[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14133c730_obj) == 0x50, "Struct_14133c730_obj layout");
 }
@@ -18,7 +18,7 @@ struct Opaque_14133c730_res;
 namespace {
 // Struct_14133c730_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14133c730_ctx {
-    void* unk00;  // 00
+    void* network;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14133c730_ctx) == 0x8, "Struct_14133c730_ctx layout");
 }
@@ -26,8 +26,8 @@ static_assert(sizeof(Struct_14133c730_ctx) == 0x8, "Struct_14133c730_ctx layout"
 namespace {
 // Struct_14133c730_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14133c730_a1 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* owner;                        // 00  src: GUESS (low)
+    void* ownerControl;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14133c730_a1) == 0x10, "Struct_14133c730_a1 layout");
 }
@@ -104,14 +104,14 @@ struct CallbackFrame {
 }  // namespace
 
 extern "C" void* sub_14133c730(Struct_14133c730_a1* holder /* src: GUESS (low) */) {
-    SharedOwnerGuard owner_guard{reinterpret_cast<SharedCtrl**>((void**)&holder->unk08)};
+    SharedOwnerGuard owner_guard{reinterpret_cast<SharedCtrl**>((void**)&holder->ownerControl)};
 
-    SharedCtrl* ctrl = reinterpret_cast<SharedCtrl*>(holder->unk08);
+    SharedCtrl* ctrl = reinterpret_cast<SharedCtrl*>(holder->ownerControl);
     if (ctrl) {
         _InterlockedIncrement(&ctrl->uses);
-        ctrl = reinterpret_cast<SharedCtrl*>(holder->unk08);
+        ctrl = reinterpret_cast<SharedCtrl*>(holder->ownerControl);
     }
-    Struct_14133c730_obj* obj = (Struct_14133c730_obj*)holder->unk00;
+    Struct_14133c730_obj* obj = (Struct_14133c730_obj*)holder->owner;
 
     CallbackFrame cb;
     cb.cap_obj = obj;
@@ -135,7 +135,7 @@ extern "C" void* sub_14133c730(Struct_14133c730_a1* holder /* src: GUESS (low) *
     OutPair out;
     auto get_ctx = reinterpret_cast<void** (*)()>(&sub_1412b71c0);
     Struct_14133c730_ctx* ctx = (Struct_14133c730_ctx*)get_ctx();
-    sub_1412e3380(&out, ctx->unk00, &obj->unk48, &cb);
+    sub_1412e3380(&out, ctx->network, &obj->requestData, &cb);
 
     if (cb.sub_fn_dtor) {
         cb.sub_fn_dtor(cb.sub_fn_ptr);

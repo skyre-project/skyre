@@ -15,9 +15,9 @@ namespace {
 // Struct_14129b9d0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14129b9d0_self {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* entries;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    unsigned int unk28;  // 28
+    unsigned int count;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_14129b9d0_self) == 0x30, "Struct_14129b9d0_self layout");
@@ -30,8 +30,8 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void sub_14129b9d0(void* a1) {
     Struct_14129b9d0_self* self = (Struct_14129b9d0_self*)a1;
     AsyncResult_Wait(a1);
-    for (unsigned int i = 0; i < self->unk28; i++) {
-        Struct_14129b9d0_obj* obj = (Struct_14129b9d0_obj*)*(char**)(self->unk18 + (size_t)i * 8);
+    for (unsigned int i = 0; i < self->count; i++) {
+        Struct_14129b9d0_obj* obj = (Struct_14129b9d0_obj*)*(char**)(self->entries + (size_t)i * 8);
         if (obj) {
             ((void (*)(void*))BSFixedString_Release)(&obj->unk10);
             ((void (*)(void*))BSFixedString_Release)(&obj->unk08);
@@ -39,8 +39,8 @@ extern "C" void sub_14129b9d0(void* a1) {
             ((void (*)(void*, int))operator_delete_sized)(obj, 0x20);
         }
     }
-    if (self->unk18) {
-        BSTArrayHeapAllocator_Deallocate((void**)&self->unk18);
-        self->unk28 = 0;
+    if (self->entries) {
+        BSTArrayHeapAllocator_Deallocate((void**)&self->entries);
+        self->count = 0;
     }
 }

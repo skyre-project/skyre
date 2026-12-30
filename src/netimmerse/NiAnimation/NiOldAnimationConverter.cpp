@@ -300,7 +300,7 @@ namespace {
 struct Struct_140f722e0_target {
     Struct_140f722e0_unk00* unk00;  // 00
     unsigned char _pad_8[0x50];
-    void* unk58;  // 58
+    void* rollInterpolator;  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f722e0_target) == 0x60, "Struct_140f722e0_target layout");
 }
@@ -616,18 +616,18 @@ void NiOldAnimationConverter::ConvertRollController(NiTimeControllerRecord* self
         allocBlock = allocated;
         if (allocated)
             allocated = allocated->Construct_140f615f0(newRef);
-        oldRef = (NiRefObject*)target->unk58;
+        oldRef = (NiRefObject*)target->rollInterpolator;
         // swap the refcounted ref at target+0x58; release the old one if this was its last reference
         if (allocated) {
             if ((volatile long*)oldRef != (volatile long*)allocated) {
                 _InterlockedIncrement((volatile long*)&allocated->_refCount);
-                target->unk58 = allocated;
+                target->rollInterpolator = allocated;
             LABEL_21:
                 if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)
                     oldRef->DeleteThis();
             }
         } else if (oldRef) {
-            target->unk58 = 0;
+            target->rollInterpolator = 0;
             goto LABEL_21;
         }
         NiOldAnimationConverter_SynchronizeTimeControllers(self, child);

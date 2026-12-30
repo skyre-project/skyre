@@ -25,7 +25,7 @@ namespace {
 // Struct_140423250_DAT_14219e5e0: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140423250_DAT_14219e5e0 {
     unsigned char _pad_0[0x58];
-    signed char unk58;  // 58
+    signed char allowBlinking;  // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140423250_DAT_14219e5e0) == 0x59, "Struct_140423250_DAT_14219e5e0 layout");
 }
@@ -34,9 +34,9 @@ namespace {
 // Struct_140423250_values: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140423250_values {
     unsigned char _pad_0[0x4];
-    float unk04;  // 04
+    float otherBlinkAmount;  // 04  src: GUESS (low)
     unsigned char _pad_8[0x18];
-    float unk20;  // 20
+    float lookDownAmount;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140423250_values) == 0x24, "Struct_140423250_values layout");
 }
@@ -267,7 +267,7 @@ void BSFaceGenAnimationData::UpdateBlinking(float deltaTime /* src: GUESS (mediu
     SKD_FN(140423250);
     if (deltaTime <= 0.0f)
         return;
-    if (!((Struct_140423250_DAT_14219e5e0*)BSFaceGenManager_pInstance)->unk58)
+    if (!((Struct_140423250_DAT_14219e5e0*)BSFaceGenManager_pInstance)->allowBlinking)
         return;
 
     float blinkDownTime = fBlinkDownTime;  // src: GUESS (medium)
@@ -307,7 +307,7 @@ void BSFaceGenAnimationData::UpdateBlinking(float deltaTime /* src: GUESS (mediu
             this->eyesBlinkingStage = 2;
         }
         *(float*)this->modifier3.values = val;
-        ((Struct_140423250_values*)this->modifier3.values)->unk04 = val;
+        ((Struct_140423250_values*)this->modifier3.values)->otherBlinkAmount = val;
         *(char*)&this->modifier3.isUpdated = 0;
         this->eyesBlinkingTimer = timer;
         return;
@@ -319,7 +319,7 @@ void BSFaceGenAnimationData::UpdateBlinking(float deltaTime /* src: GUESS (mediu
             timer -= deltaTime;
             val = timer / blinkUpTime;
         } else {
-            float check = (this->modifier3.count > 8u) ? ((Struct_140423250_values*)this->modifier3.values)->unk20 : 0.0f;  // src: GUESS (low)
+            float check = (this->modifier3.count > 8u) ? ((Struct_140423250_values*)this->modifier3.values)->lookDownAmount : 0.0f;  // src: GUESS (low)
             if (check < fLookDownDisableBlinkingAmt) {
                 this->eyesBlinkingStage = 3;
             } else {
@@ -328,14 +328,14 @@ void BSFaceGenAnimationData::UpdateBlinking(float deltaTime /* src: GUESS (mediu
             }
         }
         *(float*)this->modifier3.values = val;
-        ((Struct_140423250_values*)this->modifier3.values)->unk04 = val;
+        ((Struct_140423250_values*)this->modifier3.values)->otherBlinkAmount = val;
         *(char*)&this->modifier3.isUpdated = 0;
         this->eyesBlinkingTimer = timer;
         return;
     }
 
     case 3: {
-        float check = (this->modifier3.count > 8u) ? ((Struct_140423250_values*)this->modifier3.values)->unk20 : 0.0f;  // src: GUESS (low)
+        float check = (this->modifier3.count > 8u) ? ((Struct_140423250_values*)this->modifier3.values)->lookDownAmount : 0.0f;  // src: GUESS (low)
         if (check >= fLookDownDisableBlinkingAmt) {
             timer = BSRandom_Float(min_t, max_t);
             this->eyesBlinkingStage = 0;
@@ -352,12 +352,12 @@ void BSFaceGenAnimationData::UpdateBlinking(float deltaTime /* src: GUESS (mediu
                 val = 1.0f - (timer / blinkDownTime);
             }
             *(float*)this->modifier3.values = val;
-            ((Struct_140423250_values*)this->modifier3.values)->unk04 = val;
+            ((Struct_140423250_values*)this->modifier3.values)->otherBlinkAmount = val;
             *(char*)&this->modifier3.isUpdated = 0;
             this->eyesBlinkingTimer = timer;
             return;
         } else {
-            float check = (this->modifier3.count > 8u) ? ((Struct_140423250_values*)this->modifier3.values)->unk20 : 0.0f;  // src: GUESS (low)
+            float check = (this->modifier3.count > 8u) ? ((Struct_140423250_values*)this->modifier3.values)->lookDownAmount : 0.0f;  // src: GUESS (low)
             if (check >= fLookDownDisableBlinkingAmt) {
                 this->eyesBlinkingStage = 2;
                 this->eyesBlinkingTimer = blinkUpTime;

@@ -7,9 +7,9 @@ namespace {
 // Struct_1412848f0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412848f0_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk18[0x60];          // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk78[0x8];           // 78  src: SHAPE (embedded object: address only)
+    unsigned char callback[0x10];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char inlineStorage[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char params[0x8];           // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412848f0_a1) == 0x80, "Struct_1412848f0_a1 layout");
 }
@@ -18,9 +18,9 @@ namespace {
 // Struct_1412848f0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412848f0_obj {
     void* unk00;                        // 00
-    unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk18[0x60];          // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk78[0x8];           // 78  src: SHAPE (embedded object: address only)
+    unsigned char callback[0x10];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char inlineStorage[0x60];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char params[0x8];           // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412848f0_obj) == 0x80, "Struct_1412848f0_obj layout");
 }
@@ -46,16 +46,16 @@ struct Holder {
 extern "C" void** sub_1412848f0(Struct_1412848f0_a1* source /* src: GUESS (medium) */, void** out) {
     Struct_1412848f0_obj* obj = (Struct_1412848f0_obj*)g_bnet_ModDetails_dtor_pItem(0x4d0);
     obj->unk00 = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_MOTD_Messages_bnet_HttpResponseInfo_vftable;
-    void** dst = (void**)&obj->unk08;
+    void** dst = (void**)&obj->callback;
     dst[0] = 0;
     dst[1] = 0;
-    void** src = (void**)&source->unk08;
+    void** src = (void**)&source->callback;
     if (dst != src) {
         void* f = src[0];
-        if (f && f == (char*)&source->unk18) {
+        if (f && f == (char*)&source->inlineStorage) {
             {
                 Holder tmp;
-                void* r = (*(void* (**)(void*, void*, void*, int))(*(char**)f + 0x18))(f, &tmp, &obj->unk18, 0x60);
+                void* r = (*(void* (**)(void*, void*, void*, int))(*(char**)f + 0x18))(f, &tmp, &obj->inlineStorage, 0x60);
                 bnet_std_Functional_assign_82690(dst, r);
             }
             Holder t;
@@ -69,7 +69,7 @@ extern "C" void** sub_1412848f0(Struct_1412848f0_a1* source /* src: GUESS (mediu
             bnet_std_Functional_assign_82690(dst, src);
         }
     }
-    bnet_CallbackParams_ctor_810c0(&obj->unk78, &source->unk78);
+    bnet_CallbackParams_ctor_810c0(&obj->params, &source->params);
     ((char*)obj)[0x4c8] = ((char*)source)[0x4c8];
     obj->unk00 = bnet_Callback_bnet_UniquePtr_bnet_MOTD_Messages_bnet_HttpResponseInfo_vftable;
     out[0] = obj;

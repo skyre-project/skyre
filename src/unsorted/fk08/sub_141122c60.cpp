@@ -8,7 +8,7 @@ namespace {
 // Struct_141122c60_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141122c60_p {
     unsigned char _pad_0[0xC];
-    float unk0C;  // 0C
+    float weight;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141122c60_p) == 0x10, "Struct_141122c60_p layout");
 }
@@ -31,7 +31,7 @@ struct Opaque_141122c60_a6;
 namespace {
 // Struct_141122c60_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141122c60_a3 {
-    void* unk00;                        // 00
+    void* points;                        // 00  src: GUESS (medium)
     int startIndex;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
@@ -154,7 +154,7 @@ extern "C" unsigned char sub_141122c60(Opaque_141122c60_a1* sourceVerts /* src: 
         return 1;
     }
 
-    __m128* basePts = (__m128*)((char*)pointSet->unk00 + (startIdx << 4));
+    __m128* basePts = (__m128*)((char*)pointSet->points + (startIdx << 4));
     ArrData arrIds;
     arrIds.data = 0;
     arrIds.size = 0;
@@ -213,7 +213,7 @@ extern "C" unsigned char sub_141122c60(Opaque_141122c60_a1* sourceVerts /* src: 
             __m128 wv = _mm_set_ss(w);
             __m128 scaled = _mm_mul_ps(_mm_shuffle_ps(wv, wv, 0), *p);
             *p = scaled;
-            ((Struct_141122c60_p*)p)->unk0C = w;
+            ((Struct_141122c60_p*)p)->weight = w;
             p++;
         } while (--rem);
     }
@@ -286,7 +286,7 @@ extern "C" unsigned char sub_141122c60(Opaque_141122c60_a1* sourceVerts /* src: 
                 intptr_t idOff = 0;
                 intptr_t rem = (int)pointTotal;
                 do {
-                    float invW = one / ((Struct_141122c60_p*)p)->unk0C;
+                    float invW = one / ((Struct_141122c60_p*)p)->weight;
                     __m128 iv = _mm_set_ss(invW);
                     __m128 norm = _mm_mul_ps(_mm_shuffle_ps(iv, iv, 0), *p);
                     *p = norm;
@@ -300,7 +300,7 @@ extern "C" unsigned char sub_141122c60(Opaque_141122c60_a1* sourceVerts /* src: 
                     idOff += 4;
                     __m128 wv = _mm_set_ss(w);
                     *p = _mm_mul_ps(_mm_shuffle_ps(wv, wv, 0), *p);
-                    ((Struct_141122c60_p*)p)->unk0C = w;
+                    ((Struct_141122c60_p*)p)->weight = w;
                     p++;
                 } while (--rem);
             }

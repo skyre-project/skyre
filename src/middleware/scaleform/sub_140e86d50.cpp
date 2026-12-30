@@ -9,8 +9,8 @@
 namespace {
 // Struct_140e86d50_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e86d50_a2 {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long vertexAddress;           // 00  src: GUESS (medium)
+    unsigned long long vertexOps;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e86d50_a2) == 0x10, "Struct_140e86d50_a2 layout");
 }
@@ -19,8 +19,8 @@ namespace {
 // Struct_140e86d50_d: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e86d50_d {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    unsigned long long unk08;           // 08
+    unsigned int vertexSize;                 // 04  src: GUESS (medium)
+    unsigned long long vertexOps;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e86d50_d) == 0x10, "Struct_140e86d50_d layout");
 }
@@ -46,16 +46,16 @@ extern "C" unsigned long long* sub_140e86d50(GFxVertexArray* self /* src: GUESS 
                     crt_Init_thread_footer(&GFxVertexArray_GetVertexOps_guard);
                 }
             }
-            opsOut->unk00 = 0;
-            opsOut->unk08 = (unsigned long long)DAT_1420ce930;
+            opsOut->vertexAddress = 0;
+            opsOut->vertexOps = (unsigned long long)DAT_1420ce930;
             return (unsigned long long*)opsOut;
         }
     }
     Struct_140e86d50_d* d = (Struct_140e86d50_d*)self->pVertexDesc;
     ((unsigned int*)self)[0] = vertexCount + 1;
     unsigned long long base = (unsigned long long)self->pData;
-    unsigned int vertexOffset = vertexCount * d->unk04;
-    opsOut->unk08 = d->unk08;
-    opsOut->unk00 = base + vertexOffset;
+    unsigned int vertexOffset = vertexCount * d->vertexSize;
+    opsOut->vertexOps = d->vertexOps;
+    opsOut->vertexAddress = base + vertexOffset;
     return (unsigned long long*)opsOut;
 }

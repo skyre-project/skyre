@@ -12,9 +12,9 @@ namespace {
 // Struct_140d0f9e0_rdi: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d0f9e0_rdi {
     unsigned char _pad_0[0x2A8];
-    void* unk2A8;  // 2A8
+    void* functionText;  // 2A8  src: GUESS (low)
     unsigned char _pad_2B0[0x8];
-    void* unk2B8;  // 2B8
+    void* objectText;  // 2B8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d0f9e0_rdi) == 0x2C0, "Struct_140d0f9e0_rdi layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_140d0f9e0_rbx: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d0f9e0_rbx {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* stringNode;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d0f9e0_rbx) == 0x10, "Struct_140d0f9e0_rbx layout");
 }
@@ -32,7 +32,7 @@ namespace {
 // Struct_140d0f9e0_r: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d0f9e0_r {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d0f9e0_r) == 0x14, "Struct_140d0f9e0_r layout");
 }
@@ -41,7 +41,7 @@ namespace {
 // Struct_140d0f9e0_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d0f9e0_v12 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d0f9e0_v12) == 0x14, "Struct_140d0f9e0_v12 layout");
 }
@@ -57,17 +57,17 @@ extern "C" void sub_140d0f9e0(GASFnCall* fnCall) {
         Struct_140d0f9e0_rdi* rdi = (Struct_140d0f9e0_rdi*)*(char**)&fnCall->Env->StringContext_pContext;
         if ((unsigned char)*(char*)rbx >= 5) GASValue_DropRefs((GASValue*)rbx);
         *(char*)rbx = 5;
-        Struct_140d0f9e0_r* r = (Struct_140d0f9e0_r*)rdi->unk2A8;
-        rbx->unk08 = r;
-        ++r->unk10;
+        Struct_140d0f9e0_r* r = (Struct_140d0f9e0_r*)rdi->functionText;
+        rbx->stringNode = r;
+        ++r->refCount;
     } else if (((unsigned (*)(GASObjectInterface*))fnCall->ThisPtr->vtbl->GASObjectInterface_02)(fnCall->ThisPtr) - 2 > 3) {
         Struct_140d0f9e0_rbx* rbx = (Struct_140d0f9e0_rbx*)fnCall->Result;
         Struct_140d0f9e0_rdi* rdi = (Struct_140d0f9e0_rdi*)*(char**)&fnCall->Env->StringContext_pContext;
         if ((unsigned char)*(char*)rbx >= 5) GASValue_DropRefs((GASValue*)rbx);
         *(char*)rbx = 5;
-        Struct_140d0f9e0_r* r = (Struct_140d0f9e0_r*)rdi->unk2B8;
-        rbx->unk08 = r;
-        ++r->unk10;
+        Struct_140d0f9e0_r* r = (Struct_140d0f9e0_r*)rdi->objectText;
+        rbx->stringNode = r;
+        ++r->refCount;
     } else {
         char buf[40];
         __int64 thisObject = (long long)fnCall->ThisPtr;
@@ -80,7 +80,7 @@ extern "C" void sub_140d0f9e0(GASFnCall* fnCall) {
         rb->T = 5;
         Struct_140d0f9e0_v12* unk00 = (Struct_140d0f9e0_v12*)characterNamePath->unk00;
         rb->unk08 = unk00;
-        ++unk00->unk10;
+        ++unk00->refCount;
         GASValue_dtor(buf);
     }
 }

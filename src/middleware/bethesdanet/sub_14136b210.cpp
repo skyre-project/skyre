@@ -9,7 +9,7 @@ namespace {
 // Struct_14136b210_state_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14136b210_state_2 {
     unsigned char _pad_0[0x88];
-    unsigned char unk88[0x8];  // 88  src: SHAPE (embedded object: address only)
+    unsigned char deleter[0x8];  // 88  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14136b210_state_2) == 0x90, "Struct_14136b210_state_2 layout");
 }
@@ -27,9 +27,9 @@ namespace {
 // Struct_14136b210_state: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14136b210_state {
     unsigned char _pad_0[0x80];
-    void* unk80;  // 80
+    void* response;  // 80  src: GUESS (medium)
     unsigned char _pad_88[0x440];
-    unsigned char unk4C8;  // 4C8
+    unsigned char hasResponse;  // 4C8  src: GUESS (medium)
     unsigned char _pad_4C9[0x7];
 };
 static_assert(sizeof(Struct_14136b210_state) == 0x4D0, "Struct_14136b210_state layout");
@@ -119,19 +119,19 @@ extern "C" void** sub_14136b210(void** client /* src: GUESS (medium) */, void** 
                 guard.deleter = nullptr;
             } else {
                 Struct_14136b210_state* state = (Struct_14136b210_state*)client[0x4605];
-                void* (*oldDeleter)(void**) = *(void* (**)(void**))((Struct_14136b210_state_2*)state)->unk88;
-                *(void* (**)(void**))((Struct_14136b210_state_2*)state)->unk88 = &Delete_VectorHolder_6ad20;
+                void* (*oldDeleter)(void**) = *(void* (**)(void**))((Struct_14136b210_state_2*)state)->deleter;
+                *(void* (**)(void**))((Struct_14136b210_state_2*)state)->deleter = &Delete_VectorHolder_6ad20;
                 guard.deleter = oldDeleter;
 
-                void* oldPtr = state->unk80;
-                state->unk80 = obj;
+                void* oldPtr = state->response;
+                state->response = obj;
                 guard.ptr = oldPtr;
 
                 if (oldDeleter) {
                     oldDeleter((void**)oldPtr);
                 }
 
-                state->unk4C8 = 1;
+                state->hasResponse = 1;
                 *(long long*)((char*)client[0x4605] + 0x90) = status;
                 void* resPtr = client[0x4605];
                 client[0x4605] = nullptr;

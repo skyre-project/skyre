@@ -16,7 +16,7 @@ namespace {
 // Struct_141453e60_cur: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_141453e60_cur {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long end;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x270];
     unsigned char unk280;  // 280
     unsigned char _pad_281[0x17];
@@ -28,9 +28,9 @@ namespace {
 // Struct_141453e60_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141453e60_a1 {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;  // 18
+    unsigned long long count;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x10];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141453e60_a1) == 0x38, "Struct_141453e60_a1 layout");
 }
@@ -52,8 +52,8 @@ struct ScopeEH {
 extern "C" void sub_141453e60(Struct_141453e60_a1* self /* src: GUESS (high) */) {
     ScopeEH eh{nullptr};
     uint64_t i = 0;
-    if (self->unk18 > 0) {
-        Struct_141453e60_cur* cur = (Struct_141453e60_cur*)&self->unk30;
+    if (self->count > 0) {
+        Struct_141453e60_cur* cur = (Struct_141453e60_cur*)&self->entries;
         do {
             if (cur->unk280 != 0) {
                 cur->unk280 = 0;
@@ -66,10 +66,10 @@ extern "C" void sub_141453e60(Struct_141453e60_a1* self /* src: GUESS (high) */)
                 }
                 *(uint64_t*)((char*)cur - 8) = 0;
                 *(uint64_t*)cur = 0;
-                cur->unk08 = 0;
+                cur->end = 0;
             }
             ++i;
             ++cur;
-        } while (i < self->unk18);
+        } while (i < self->count);
     }
 }

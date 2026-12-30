@@ -7,8 +7,8 @@
 namespace {
 // Struct_1404a30c0_cursor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404a30c0_cursor {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long item;                    // 00  src: GUESS (medium)
+    long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404a30c0_cursor) == 0x10, "Struct_1404a30c0_cursor layout");
 }
@@ -24,7 +24,7 @@ extern "C" void sub_1404a30c0(Struct_1404a2c50* cursor /* src: GUESS (medium) */
     if (srcVal) {
         Struct_1404a30c0_cursor* walk;  // src: GUESS (high)
         // Advance cursor to the last node of the chain.
-        for (walk = (Struct_1404a30c0_cursor*)cursor->unk08; walk; walk = (Struct_1404a30c0_cursor*)walk->unk08)
+        for (walk = (Struct_1404a30c0_cursor*)cursor->unk08; walk; walk = (Struct_1404a30c0_cursor*)walk->next)
             cursor = (Struct_1404a2c50*)walk;
         if (cursor->unk00) {
             if (makeNode) {

@@ -9,9 +9,9 @@ struct Opaque_14071a980_cmp;
 namespace {
 // Struct_14071a980_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14071a980_arr {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14071a980_arr) == 0x18, "Struct_14071a980_arr layout");
@@ -20,7 +20,7 @@ static_assert(sizeof(Struct_14071a980_arr) == 0x18, "Struct_14071a980_arr layout
 namespace {
 // Struct_14071a980_pi: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14071a980_pi {
-    unsigned int unk00;  // 00
+    unsigned int sortKey;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
 };
 static_assert(sizeof(Struct_14071a980_pi) == 0x8, "Struct_14071a980_pi layout");
@@ -32,18 +32,18 @@ extern "C" void sub_14071a980(Struct_14071a980_arr* arr /* src: GUESS (medium) *
     while (lo < hi) {
         unsigned scanLo = lo;  // src: GUESS (medium)
         unsigned scanHi = hi;  // src: GUESS (medium)
-        char* base = (char*)arr->unk00;  // src: GUESS (medium)
+        char* base = (char*)arr->entries;  // src: GUESS (medium)
         unsigned* pivot = (unsigned*)(base + 16ull * lo);  // src: GUESS (medium)
         for (;;) {
-            base = (char*)arr->unk00;
+            base = (char*)arr->entries;
             unsigned key = *pivot;  // src: GUESS (medium)
             bool swapped = false;  // src: GUESS (medium)
             for (;;) {
                 Struct_14071a980_pi* pj = (Struct_14071a980_pi*)(base + 16ull * scanHi);  // src: GUESS (medium)
-                if (pj->unk00 <= key) {
+                if (pj->sortKey <= key) {
                     for (;;) {
                         Struct_14071a980_pi* pi = (Struct_14071a980_pi*)(base + 16ull * scanLo);  // src: GUESS (medium)
-                        if (pi->unk00 > key) {
+                        if (pi->sortKey > key) {
                             unsigned long long swapBuf[2];  // src: GUESS (medium) 16-byte swap temp
                             MemSwapViaTemp(pi, pj, swapBuf, 0x10);
                             swapped = true;
@@ -61,7 +61,7 @@ extern "C" void sub_14071a980(Struct_14071a980_arr* arr /* src: GUESS (medium) *
         MemSwapViaTemp(base + 16ull * lo, base + 16ull * scanHi, pivotBuf, 0x10);
         if (scanHi) sub_14071a980(arr, cmp, lo, scanHi - 1);
         // array count is stored at +0x10 of the BSTArray header; stop when the right part is the last element
-        if (scanHi >= arr->unk10 - 1) return;
+        if (scanHi >= arr->count - 1) return;
         lo = scanHi + 1;
     }
 }

@@ -7,7 +7,7 @@ namespace {
 // Struct_1413f34b0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413f34b0_a3 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long length;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413f34b0_a3) == 0x10, "Struct_1413f34b0_a3 layout");
 }
@@ -39,24 +39,24 @@ extern "C" long long sub_1413f34b0(char* text /* src: GUESS (medium) */, long lo
                 v15 = hex;
                 terminator = 0;
                 FixedString_WarnUnless_5a2a0(object, 1, "Source is bigger than available space on buffer");
-                unsigned long long unk08 = object->unk08;
+                unsigned long long unk08 = object->length;
                 unsigned long long copyCount = 0xFF - unk08;
                 if (copyCount > 1) copyCount = 1;
                 crt_memcpy_s_06000((char*)object + unk08 + 0x10, copyCount, &v15, copyCount);
-                object->unk08 += copyCount;
-                ((char*)object)[object->unk08 + 0x10] = 0;
+                object->length += copyCount;
+                ((char*)object)[object->length + 0x10] = 0;
             } else if (hex < 0x800) {
                 char tmp[3];
                 tmp[2] = 0;
                 tmp[1] = (hex & 0x3F) | 0x80;
                 tmp[0] = (hex >> 6) | 0xC0;
                 FixedString_WarnUnless_5a2a0(object, 1, "Source is bigger than available space on buffer");
-                unsigned long long unk08 = object->unk08;
+                unsigned long long unk08 = object->length;
                 unsigned long long copyCount = 0xFF - unk08;
                 if (copyCount > 2) copyCount = 2;
                 crt_memcpy_s_06000((char*)object + unk08 + 0x10, copyCount, tmp, copyCount);
-                object->unk08 += copyCount;
-                ((char*)object)[object->unk08 + 0x10] = 0;
+                object->length += copyCount;
+                ((char*)object)[object->length + 0x10] = 0;
             } else if ((unsigned short)(hex + 0x2800) > 0x7FF) {
                 char tmp[4];
                 tmp[3] = 0;
@@ -64,12 +64,12 @@ extern "C" long long sub_1413f34b0(char* text /* src: GUESS (medium) */, long lo
                 tmp[2] = (hex & 0x3F) | 0x80;
                 tmp[1] = ((hex >> 6) & 0x3F) | 0x80;
                 FixedString_WarnUnless_5a2a0(object, 1, "Source is bigger than available space on buffer");
-                unsigned long long unk08 = object->unk08;
+                unsigned long long unk08 = object->length;
                 unsigned long long copyCount = 0xFF - unk08;
                 if (copyCount > 3) copyCount = 3;
                 crt_memcpy_s_06000((char*)object + unk08 + 0x10, copyCount, tmp, copyCount);
-                object->unk08 += copyCount;
-                ((char*)object)[object->unk08 + 0x10] = 0;
+                object->length += copyCount;
+                ((char*)object)[object->length + 0x10] = 0;
             }
             cursor = hexDigits + 3;
         }

@@ -5,10 +5,10 @@ namespace {
 // Struct_1407b6bb0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407b6bb0_self {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    char* entries;                        // 08  src: GUESS (medium)
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1407b6bb0_self) == 0x20, "Struct_1407b6bb0_self layout");
@@ -36,15 +36,15 @@ extern "C" bool sub_1407b6bb0(ScrapArr* self /* src: GUESS (high) */, int newCou
     unsigned capacity;  // src: GUESS (high) (read from +0x10)
     if (!newCount)
         goto LABEL_13;
-    oldCount = ((Struct_1407b6bb0_self*)self)->unk18;
+    oldCount = ((Struct_1407b6bb0_self*)self)->count;
     if (newCount == (int)oldCount)
         goto LABEL_13;
-    capacity = ((Struct_1407b6bb0_self*)self)->unk10;
+    capacity = ((Struct_1407b6bb0_self*)self)->capacity;
     if ((unsigned)newCount <= capacity) {
         if ((unsigned)newCount >= oldCount) {
             // shrinking is not handled; growing within capacity zero-fills new slots
             unsigned extra = (unsigned)newCount - oldCount;  // src: GUESS (medium)
-            Struct_1407b6bb0_cursor* cursor = (Struct_1407b6bb0_cursor*)(((Struct_1407b6bb0_self*)self)->unk08 + (uint64_t)oldCount * 0x10);  // src: GUESS (medium)
+            Struct_1407b6bb0_cursor* cursor = (Struct_1407b6bb0_cursor*)(((Struct_1407b6bb0_self*)self)->entries + (uint64_t)oldCount * 0x10);  // src: GUESS (medium)
             if (extra) {
                 size_t remaining = extra;  // src: GUESS (medium)
                 do {
@@ -62,9 +62,9 @@ extern "C" bool sub_1407b6bb0(ScrapArr* self /* src: GUESS (high) */, int newCou
     else
         ok = BSScrapArrayAllocator_Allocate(self, newCount, 0x10);  // src: GUESS (low)
     if (ok) {
-        BSScrapArray_ClearElements(self, ((Struct_1407b6bb0_self*)self)->unk18, (unsigned)newCount - ((Struct_1407b6bb0_self*)self)->unk18);
+        BSScrapArray_ClearElements(self, ((Struct_1407b6bb0_self*)self)->count, (unsigned)newCount - ((Struct_1407b6bb0_self*)self)->count);
     LABEL_13:
-        ((Struct_1407b6bb0_self*)self)->unk18 = newCount;
+        ((Struct_1407b6bb0_self*)self)->count = newCount;
     }
     return ok;  // src: GUESS (low)
 }

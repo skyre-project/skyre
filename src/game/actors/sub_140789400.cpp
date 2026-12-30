@@ -10,7 +10,7 @@ namespace {
 // Struct_140789400_Get3D2: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140789400_Get3D2 {
     unsigned char _pad_0[0xF4];
-    unsigned int unkF4;  // F4
+    unsigned int flags;  // F4  src: GUESS (low) (field of NiAVObject)
 };
 }
 struct Actor;
@@ -29,10 +29,10 @@ namespace {
 struct Struct_140789400_actor {
     void* unk00;  // 00
     unsigned char _pad_8[0x18];
-    Struct_140789400_unk20* unk20;      // 20
-    long unk28;                         // 28
+    Struct_140789400_unk20* handleRefObject;      // 20  src: GUESS (medium)
+    long refCount;                         // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x9C];
-    unsigned int unkC8;  // C8
+    unsigned int lifeState;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x4];
 };
 static_assert(sizeof(Struct_140789400_actor) == 0xD0, "Struct_140789400_actor layout");
@@ -51,15 +51,15 @@ extern "C" unsigned sub_140789400(int handle /* src: GUESS (medium) */) {
     char inRagdoll = Actor_ShouldBeRagdolled((Actor*)actor);  // src: GUESS (medium)
     // Object-side cleanup only when the bound object is not in a special state (flag 0x100000 on its sub-record).
     if (((TESObjectREFR*)actor)->Get3D2() != nullptr &&
-        ((((Struct_140789400_Get3D2*)(((TESObjectREFR*)actor)->Get3D2()))->unkF4) & 0x100000) == 0) {
-        if ((actor->unkC8 & 0x3c000) == 0 && !inRagdoll)
+        ((((Struct_140789400_Get3D2*)(((TESObjectREFR*)actor)->Get3D2()))->flags) & 0x100000) == 0) {
+        if ((actor->lifeState & 0x3c000) == 0 && !inRagdoll)
             FootIKUtils_ApplyFootIKErrorFeedback(actor);
         sub_140687590((Actor*)actor);
     }
     ((Actor*)actor)->UpdateNoAI(0.0f);
-    unsigned remaining = (unsigned)_InterlockedExchangeAdd(&actor->unk28, -1) - 1;  // src: GUESS (medium)
+    unsigned remaining = (unsigned)_InterlockedExchangeAdd(&actor->refCount, -1) - 1;  // src: GUESS (medium)
     // Release the owned sub-object at +0x20 when the count reaches a 0x400 boundary.
     if ((remaining & 0x3ff) == 0)
-        return ((unsigned int (*)(void*))(*(const NiRefObject_vtbl**)&actor->unk20)->DeleteThis)(&actor->unk20);
+        return ((unsigned int (*)(void*))(*(const NiRefObject_vtbl**)&actor->handleRefObject)->DeleteThis)(&actor->handleRefObject);
     return remaining;  // src: GUESS (low)
 }

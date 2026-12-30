@@ -8,7 +8,7 @@ struct Struct_1414585a0_a1 {
     void* unk00;                        // 00
     int unk08;                          // 08
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char bytes[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long unk18;                    // 18
 };
 static_assert(sizeof(Struct_1414585a0_a1) == 0x20, "Struct_1414585a0_a1 layout");
@@ -20,7 +20,7 @@ struct Struct_1414585a0_a2 {
     unsigned char _pad_0[0x8];
     int unk08;  // 08
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char bytes[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414585a0_a2) == 0x18, "Struct_1414585a0_a2 layout");
 }
@@ -34,9 +34,9 @@ extern "C" long long sub_1414585a0(Struct_1414585a0_a1* self /* src: GUESS (medi
         self->unk00 = bnet_CustomData_Value_vftable;
         self->unk08 = source->unk08;
         self->unk00 = DAT_141b1a888;
-        std_vector_ctor_58310(&self->unk10, &source->unk10);
+        std_vector_ctor_58310(&self->bytes, &source->bytes);
         self->unk18 = 0;
-        bnet_FixedVector_unsigned_char_assign(&self->unk10, &source->unk10);
+        bnet_FixedVector_unsigned_char_assign(&self->bytes, &source->bytes);
     } catch (...) {
         throw;
     }

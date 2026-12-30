@@ -8,15 +8,15 @@ namespace {
 // Struct_1403a9630_lockedActor: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403a9630_lockedActor {
     unsigned char _pad_0[0x280];
-    unsigned char unk280[0x8];  // 280  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 280  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403a9630_lockedActor) == 0x288, "Struct_1403a9630_lockedActor layout");
 }
 namespace {
 // Struct_1403a9630_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403a9630_ctx {
-    void* unk00;                        // 00
-    char unk08;                         // 08
+    void* scene;                        // 00  src: GUESS (medium)
+    char isAdding;                         // 08  src: GUESS (low)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_1403a9630_ctx) == 0x10, "Struct_1403a9630_ctx layout");
@@ -37,7 +37,7 @@ int BGSScene::AddorRemoveSceneOnActors(int formId /* src: GUESS (high) */) {
     Struct_1403a9630_ctx* ctx = (Struct_1403a9630_ctx*)this;
     if (formId == -1) return 1;
     int unusedOut;  // src: GUESS (low)
-    void* handle = TESQuest_GetAliasedRef(*(char**)&((BGSScene*)ctx->unk00)->parentQuest, &unusedOut, formId);  // src: GUESS (low)
+    void* handle = TESQuest_GetAliasedRef(*(char**)&((BGSScene*)ctx->scene)->parentQuest, &unusedOut, formId);  // src: GUESS (low)
     ObjHold holder;  // src: GUESS (medium)
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handle, &holder.p);  // src: GUESS (low)
     TESObjectREFR* actor = (TESObjectREFR*)holder.p;  // src: GUESS (medium) [retyped actor -> TESObjectREFR: GUESS (confidence: medium), read off the code]
@@ -48,28 +48,28 @@ int BGSScene::AddorRemoveSceneOnActors(int formId /* src: GUESS (high) */) {
         if (actor->formType == 0x3e) lockedActor = (Struct_1403a9630_lockedActor*)actor;
         if (!lockedActor) goto L8;
         {
-            long oldLock = _InterlockedCompareExchange((volatile long*)&lockedActor->unk280, 1, 0);  // src: GUESS (medium)
+            long oldLock = _InterlockedCompareExchange((volatile long*)&lockedActor->lock, 1, 0);  // src: GUESS (medium)
             actor = (TESObjectREFR*)holder.p;
             if (oldLock) return 1;
         }
         _mm_mfence();
     L8:
-        if (ctx->unk08) {
-            if (!((BGSScene*)ctx->unk00)->isPlaying) goto L18;
-            if (::sub_1403a7630(ctx->unk00, actor, 1) &&
+        if (ctx->isAdding) {
+            if (!((BGSScene*)ctx->scene)->isPlaying) goto L18;
+            if (::sub_1403a7630(ctx->scene, actor, 1) &&
                 (char*)actor->GetCurrentScene() &&
                 ((char*)actor->GetCurrentScene())[0xb0] &&
                 !((char*)actor->GetCurrentScene())[0xb4])
                 goto L18;
-            target = (char*)ctx->unk00;
+            target = (char*)ctx->scene;
         } else {
-            if ((char*)actor->GetCurrentScene() != (char*)ctx->unk00) goto L18;
+            if ((char*)actor->GetCurrentScene() != (char*)ctx->scene) goto L18;
             target = 0;
         }
         actor->SetCurrentScene((BGSScene*)target);
     L18:
         if (lockedActor) {
-            *(volatile long*)lockedActor->unk280 = 0;
+            *(volatile long*)lockedActor->lock = 0;
             _mm_mfence();
         }
     }

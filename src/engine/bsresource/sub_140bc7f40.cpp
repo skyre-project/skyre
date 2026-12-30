@@ -13,17 +13,17 @@ namespace {
 // Struct_140bc7f40_queue_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140bc7f40_queue_h {
     unsigned char _pad_0[0x128];
-    unsigned char unk128[0x8];  // 128
+    unsigned char lanes[0x8];  // 128  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140bc7f40_queue_el: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_140bc7f40_queue_el {
-    int unk00;  // 00
+    int lock;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];           // 08
-    unsigned char unk10[0x8];           // 10
+    unsigned char head[0x8];           // 08  src: GUESS (medium)
+    unsigned char tail[0x8];           // 10  src: GUESS (medium)
 };
 }
 struct BSResourceCacheEntry;
@@ -32,7 +32,7 @@ namespace {
 // Struct_140bc7f40_first: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bc7f40_first {
     unsigned char _pad_0[0x18];
-    long long unk18;  // 18
+    long long next;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bc7f40_first) == 0x20, "Struct_140bc7f40_first layout");
 }
@@ -57,25 +57,25 @@ extern "C" char sub_140bc7f40(char* self /* src: GUESS (medium) queue owner */, 
         } while (idx != (unsigned)_InterlockedCompareExchange((volatile long*)stripeIdx, (idx - 1) & 1, idx));
 
         BSResourceCacheEntry* node = 0;  // src: GUESS (high) popped entry
-        s64* head = (s64*)&((Struct_140bc7f40_queue_el*)((Struct_140bc7f40_queue_h*)queue)->unk128)[idx].unk08[0];  // src: GUESS (medium) stripe list head
+        s64* head = (s64*)&((Struct_140bc7f40_queue_el*)((Struct_140bc7f40_queue_h*)queue)->lanes)[idx].head[0];  // src: GUESS (medium) stripe list head
         for (;;) {
             // spin-lock the stripe
-            while (_InterlockedCompareExchange((volatile long*)&((Struct_140bc7f40_queue_el*)((Struct_140bc7f40_queue_h*)queue)->unk128)[idx], 1, 0))
+            while (_InterlockedCompareExchange((volatile long*)&((Struct_140bc7f40_queue_el*)((Struct_140bc7f40_queue_h*)queue)->lanes)[idx], 1, 0))
                 Sleep(0);
             _mm_mfence();
             Struct_140bc7f40_first* first = (Struct_140bc7f40_first*)(*head);  // src: GUESS (medium) first node in the stripe
             if (first) {
                 node = (BSResourceCacheEntry*)first;
-                *head = first->unk18;
+                *head = first->next;
                 popped = 1;
-                first->unk18 = 0;
+                first->next = 0;
                 if (!*head)
-                    *(long long**)&((Struct_140bc7f40_queue_el*)((Struct_140bc7f40_queue_h*)queue)->unk128)[idx].unk10[0] = head;  // src: GUESS (medium) tail pointer reset when list empties
+                    *(long long**)&((Struct_140bc7f40_queue_el*)((Struct_140bc7f40_queue_h*)queue)->lanes)[idx].tail[0] = head;  // src: GUESS (medium) tail pointer reset when list empties
             } else {
                 popped = 0;
             }
             // release the stripe lock
-            *(volatile long*)&((Struct_140bc7f40_queue_el*)((Struct_140bc7f40_queue_h*)queue)->unk128)[idx].unk00 = 0;
+            *(volatile long*)&((Struct_140bc7f40_queue_el*)((Struct_140bc7f40_queue_h*)queue)->lanes)[idx].lock = 0;
             _mm_mfence();
             if (!popped)
                 break;

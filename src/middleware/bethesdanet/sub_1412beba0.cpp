@@ -4,10 +4,10 @@
 namespace {
 // Struct_1412beba0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412beba0_a1 {
-    char* unk00;                        // 00
-    void* unk08;                        // 08
+    char* platform;                        // 00  src: GUESS (medium)
+    void* entries;                        // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1412beba0_a1) == 0x20, "Struct_1412beba0_a1 layout");
@@ -16,9 +16,9 @@ static_assert(sizeof(Struct_1412beba0_a1) == 0x20, "Struct_1412beba0_a1 layout")
 namespace {
 // Struct_1412beba0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412beba0_a2 {
-    char* unk00;  // 00
+    char* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1412beba0_a2) == 0x18, "Struct_1412beba0_a2 layout");
@@ -28,9 +28,9 @@ extern "C" void sub_14132df90(void* obj, void* holder);
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_1412beba0(Struct_1412beba0_a1* owner /* src: GUESS (medium) */, Struct_1412beba0_a2* requests /* src: GUESS (medium) */) {
-    char* cursor = requests->unk00;
+    char* cursor = requests->entries;
     if (cursor) {
-        unsigned int n = requests->unk10;
+        unsigned int n = requests->count;
         if (n) {
             size_t cnt = n;
             do {
@@ -40,11 +40,11 @@ extern "C" long long sub_1412beba0(Struct_1412beba0_a1* owner /* src: GUESS (med
             } while (cnt);
         }
         BSTArrayHeapAllocator_Deallocate((void**)requests);
-        requests->unk10 = 0;
+        requests->count = 0;
     }
-    char* p = owner->unk00;
-    if (p && p[0xA] && owner->unk18) {
-        char** q = (char**)owner->unk08;
+    char* p = owner->platform;
+    if (p && p[0xA] && owner->count) {
+        char** q = (char**)owner->entries;
         void* target = q ? (void*)*q : (void*)0;
         if (target) {
             sub_14132df90(target, requests);

@@ -15,10 +15,10 @@ namespace {
 // Struct_1411371f0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411371f0_a1 {
     unsigned char _pad_0[0x10];
-    Struct_1411371f0_a1_unk10* unk10;   // 10
-    int unk18;                          // 18
-    int unk1C;                          // 1C
-    unsigned char unk20;                // 20
+    Struct_1411371f0_a1_unk10* rootNode;   // 10  src: GUESS (medium)
+    int rootIndex;                          // 18  src: GUESS (medium)
+    int leafCount;                          // 1C  src: GUESS (medium)
+    unsigned char nodeManager;                // 20  src: GUESS (medium)
     unsigned char _pad_21[0x7];
 };
 static_assert(sizeof(Struct_1411371f0_a1) == 0x28, "Struct_1411371f0_a1 layout");
@@ -29,14 +29,14 @@ extern "C" void hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_u32_unlinkLeaf();  // 1
 extern "C" __int64 sub_1411371f0(Struct_1411371f0_a1* self, unsigned int leafIdx /* src: GUESS (medium) */) {
     unsigned int nodeIndex;
     unsigned int savedLeafIdx = leafIdx;
-    if (self->unk10->unk28 < 0) {
-        self->unk10 = 0;
-        self->unk18 = 0x7fffffff;
+    if (self->rootNode->unk28 < 0) {
+        self->rootNode = 0;
+        self->rootIndex = 0x7fffffff;
     } else {
         ((void (*)(char*, unsigned int, unsigned int*))hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_u32_unlinkLeaf)((char*)self, leafIdx, &nodeIndex);
-        ((void (*)(char*, unsigned int))hkAabbTreeNodeManager_releaseNode_Thunk_35970)((char*)&self->unk20, nodeIndex);
+        ((void (*)(char*, unsigned int))hkAabbTreeNodeManager_releaseNode_Thunk_35970)((char*)&self->nodeManager, nodeIndex);
     }
-    __int64 result = ((__int64 (*)(char*, unsigned int))hkAabbTreeNodeManager_releaseNode_Thunk_35970)((char*)&self->unk20, savedLeafIdx);
-    --self->unk1C;
+    __int64 result = ((__int64 (*)(char*, unsigned int))hkAabbTreeNodeManager_releaseNode_Thunk_35970)((char*)&self->nodeManager, savedLeafIdx);
+    --self->leafCount;
     return result;
 }

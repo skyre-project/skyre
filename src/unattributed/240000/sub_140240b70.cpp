@@ -5,7 +5,7 @@
 namespace {
 // Struct_140240b70_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140240b70_item {
-    void* unk00;  // 00
+    void* element;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140240b70_item) == 0x8, "Struct_140240b70_item layout");
 }
@@ -35,8 +35,8 @@ struct MemoryManager;
 namespace {
 // Struct_140240b70_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140240b70_node {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* item;                        // 00  src: GUESS (medium)
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140240b70_node) == 0x10, "Struct_140240b70_node layout");
 }
@@ -45,7 +45,7 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 
 extern "C" void sub_140240b70(Struct_140240b70_cur* list /* src: GUESS (medium) */, Struct_140240b70_item* item /* src: GUESS (medium) */, void* (*fn)(void*, void*)/* src: GUESS (medium) */, Opaque_140240b70_arg* arg /* src: GUESS (medium) */) {
-    Opaque_140240b70_value* value = (Opaque_140240b70_value*)item->unk00;  // src: GUESS (medium)
+    Opaque_140240b70_value* value = (Opaque_140240b70_value*)item->element;  // src: GUESS (medium)
     if (!value) return;
     Struct_140240b70_node* tail = (Struct_140240b70_node*)list;  // src: GUESS (medium)
     Struct_140240b70_cur* cur = list->next;  // src: GUESS (medium)
@@ -55,22 +55,22 @@ extern "C" void sub_140240b70(Struct_140240b70_cur* list /* src: GUESS (medium) 
         cur = cur->next;
     }
     // empty head node: store the value directly
-    if (tail->unk00 == 0) {
-        tail->unk00 = value;
+    if (tail->item == 0) {
+        tail->item = value;
         return;
     }
     if (fn) {
-        tail->unk08 = fn(value, arg);
+        tail->next = fn(value, arg);
         return;
     }
     if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // MemoryManager::GetThreadScrapHeap (known name) allocates the new node
     Struct_140240b70_node* node = (Struct_140240b70_node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
     if (node) {
-        node->unk00 = item->unk00;
-        node->unk08 = 0;
-        tail->unk08 = node;
+        node->item = item->element;
+        node->next = 0;
+        tail->next = node;
         return;
     }
-    tail->unk08 = 0;
+    tail->next = 0;
 }

@@ -7,8 +7,8 @@
 namespace {
 // Struct_140c92380_a2_el: the fields this code uses; src: SHAPE (6 accesses, class not known)
 struct Struct_140c92380_a2_el {
-    unsigned char unk00;                // 00
-    unsigned char unk01;                // 01
+    unsigned char featureType;                // 00  src: GUESS (low)
+    unsigned char featureMask;                // 01  src: GUESS (low)
     unsigned char _pad_2[0x2];          // 02
 };
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_140c92380_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c92380_a2 {
     unsigned char _pad_0[0x21];
-    unsigned char unk21;  // 21
+    unsigned char featureCount;  // 21  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c92380_a2) == 0x22, "Struct_140c92380_a2 layout");
 }
@@ -148,12 +148,12 @@ extern "C" int64_t sub_140c92380(__m128* boxData /* src: GUESS (low) */, Struct_
             uint8_t mask = (uint8_t)((_mm_movemask_ps(_mm_cmplt_ps(outRec[1], _mm_setzero_ps())) & 7) << 4) | flagLow;
             feature[1] = mask;
 
-            int count = manifold->unk21 - 1;
+            int count = manifold->featureCount - 1;
             if (count >= 0) {
                 uint8_t b0 = *feature;
                 int64_t i = count;
                 do {
-                    if (*(uint8_t*)&((Struct_140c92380_a2_el*)manifold)[i].unk00 == b0 && *(uint8_t*)&((Struct_140c92380_a2_el*)manifold)[i].unk01 == mask)
+                    if (*(uint8_t*)&((Struct_140c92380_a2_el*)manifold)[i].featureType == b0 && *(uint8_t*)&((Struct_140c92380_a2_el*)manifold)[i].featureMask == mask)
                         return 1;
                     --i;
                 } while (i >= 0);
@@ -220,12 +220,12 @@ extern "C" int64_t sub_140c92380(__m128* boxData /* src: GUESS (low) */, Struct_
             outRec[1] = _mm_add_ps(_mm_add_ps(t1, t0), t2);
             feature[1] = mask;
 
-            int count = manifold->unk21 - 1;
+            int count = manifold->featureCount - 1;
             if (count >= 0) {
                 uint8_t b0 = *feature;
                 int64_t i = count;
                 do {
-                    if (*(uint8_t*)&((Struct_140c92380_a2_el*)manifold)[i].unk00 == b0 && *(uint8_t*)&((Struct_140c92380_a2_el*)manifold)[i].unk01 == mask)
+                    if (*(uint8_t*)&((Struct_140c92380_a2_el*)manifold)[i].featureType == b0 && *(uint8_t*)&((Struct_140c92380_a2_el*)manifold)[i].featureMask == mask)
                         return 1;
                     --i;
                 } while (i >= 0);
@@ -301,12 +301,12 @@ extern "C" int64_t sub_140c92380(__m128* boxData /* src: GUESS (low) */, Struct_
         outRec[3].m128_i32[2] = byte0;
         outRec[3].m128_i32[3] = feature[1];
 
-        int count = manifold->unk21 - 1;
+        int count = manifold->featureCount - 1;
         if (count >= 0) {
             uint8_t b0 = *feature;
             int64_t i = count;
             do {
-                if (*(uint8_t*)&((Struct_140c92380_a2_el*)manifold)[i].unk00 == b0 && *(uint8_t*)&((Struct_140c92380_a2_el*)manifold)[i].unk01 == feature[1])
+                if (*(uint8_t*)&((Struct_140c92380_a2_el*)manifold)[i].featureType == b0 && *(uint8_t*)&((Struct_140c92380_a2_el*)manifold)[i].featureMask == feature[1])
                     return 1;
                 --i;
             } while (i >= 0);

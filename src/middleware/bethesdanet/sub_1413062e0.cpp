@@ -10,7 +10,7 @@ namespace {
 // Struct_1413062e0_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413062e0_base {
     unsigned char _pad_0[0x1A70];
-    char* unk1A70;  // 1A70
+    char* telemetry;  // 1A70  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1413062e0_base) == 0x1A78, "Struct_1413062e0_base layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_1413062e0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413062e0_a1 {
     unsigned char _pad_0[0x30];
-    long long unk30;  // 30
+    long long nextSendTime;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413062e0_a1) == 0x38, "Struct_1413062e0_a1 layout");
 }
@@ -28,8 +28,8 @@ namespace {
 // Struct_1413062e0_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413062e0_v3 {
     unsigned char _pad_0[0xB958];
-    unsigned char unkB958;              // B958
-    unsigned char unkB959;              // B959
+    unsigned char isEnabled;              // B958  src: GUESS (low)
+    unsigned char isPaused;              // B959  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1413062e0_v3) == 0xB95A, "Struct_1413062e0_v3 layout");
 }
@@ -38,7 +38,7 @@ namespace {
 // Struct_1413062e0_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413062e0_v7 {
     unsigned char _pad_0[0xDA20];
-    unsigned char unkDA20;  // DA20
+    unsigned char isStopping;  // DA20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1413062e0_v7) == 0xDA21, "Struct_1413062e0_v7 layout");
 }
@@ -47,7 +47,7 @@ namespace {
 // Struct_1413062e0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413062e0_v8 {
     unsigned char _pad_0[0xDA21];
-    unsigned char unkDA21;  // DA21
+    unsigned char isStopped;  // DA21  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1413062e0_v8) == 0xDA22, "Struct_1413062e0_v8 layout");
 }
@@ -102,12 +102,12 @@ struct CallbackFrame {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_1413062e0(Struct_1413062e0_a1* session /* src: GUESS (medium) */) {
     Struct_1413062e0_base* base = (Struct_1413062e0_base*)bnet_GetGlobalContext();
-    Struct_1413062e0_v3* telemetry = (Struct_1413062e0_v3*)base->unk1A70;
+    Struct_1413062e0_v3* telemetry = (Struct_1413062e0_v3*)base->telemetry;
     if (!telemetry)
         return (unsigned long long)base;
-    if (!telemetry->unkB958)
+    if (!telemetry->isEnabled)
         return (unsigned long long)base;
-    if (telemetry->unkB959)
+    if (telemetry->isPaused)
         return (unsigned long long)base;
 
     long long freq = crt_Query_perf_frequency();
@@ -115,22 +115,22 @@ extern "C" long long sub_1413062e0(Struct_1413062e0_a1* session /* src: GUESS (m
     long long ns_sec = (counter / freq) * 1000000000LL;
     long long ns_rem = ((counter % freq) * 1000000000LL) / freq;
     long long now = ns_sec + ns_rem;
-    if (session->unk30 >= now)
+    if (session->nextSendTime >= now)
         return ns_rem;
 
     base = (Struct_1413062e0_base*)bnet_GetGlobalContext();
-    Struct_1413062e0_v7* gameState = (Struct_1413062e0_v7*)base->unk1A70;
+    Struct_1413062e0_v7* gameState = (Struct_1413062e0_v7*)base->telemetry;
     if (!gameState)
         return (unsigned long long)base;
-    unsigned char b1 = gameState->unkDA20;
+    unsigned char b1 = gameState->isStopping;
     if (b1)
         return b1;
 
     base = (Struct_1413062e0_base*)bnet_GetGlobalContext();
-    Struct_1413062e0_v8* sessionState = (Struct_1413062e0_v8*)base->unk1A70;
+    Struct_1413062e0_v8* sessionState = (Struct_1413062e0_v8*)base->telemetry;
     if (!sessionState)
         return (unsigned long long)base;
-    unsigned char b2 = sessionState->unkDA21;
+    unsigned char b2 = sessionState->isStopped;
     if (b2)
         return b2;
 
@@ -177,6 +177,6 @@ extern "C" long long sub_1413062e0(Struct_1413062e0_a1* session /* src: GUESS (m
     long long sec2 = counter2 / freq2;
     long long rem2 = ((counter2 % freq2) * 1000000000LL) / freq2;
     long long next_time = (sec2 * 1000LL + delay) * 1000000LL + rem2;
-    session->unk30 = next_time;
+    session->nextSendTime = next_time;
     return next_time;
 }

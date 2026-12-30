@@ -194,16 +194,16 @@ namespace {
 // Struct_1402c1ed0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402c1ed0_self {
     unsigned char _pad_0[0x90];
-    unsigned char unk90[0x90];          // 90  src: SHAPE (embedded object: address only)
-    unsigned char unk120[0x8];          // 120  src: SHAPE (embedded object: address only)
+    unsigned char references[0x90];          // 90  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char spinLock[0x8];          // 120  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectCELL)
 };
 static_assert(sizeof(Struct_1402c1ed0_self) == 0x128, "Struct_1402c1ed0_self layout");
 }
 namespace {
 // Struct_1402c1ed0_lock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402c1ed0_lock {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int ownerThread;                 // 00  src: GUESS (medium)
+    unsigned int lockCount;                 // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402c1ed0_lock) == 0x8, "Struct_1402c1ed0_lock layout");
 }
@@ -243,7 +243,7 @@ namespace {
 // Struct_1402c9620_processState: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402c9620_processState {
     unsigned char _pad_0[0x168];
-    char unk168;  // 168
+    char isEventPending;  // 168  src: GUESS (low)
     unsigned char _pad_169[0x3];
     int unk16C;                         // 16C
     int unk170;                         // 170
@@ -620,21 +620,21 @@ void TESObjectCELL::AddMapMarkersToList(long long val) {
 unsigned long TESObjectCELL::Unlock_1402c1ed0() {
     SKD_FN(1402c1ed0);
     Struct_1402c1ed0_self* self /* src: GUESS (high) */ = (Struct_1402c1ed0_self*)this;
-    Struct_1402c1ed0_lock* lock = (Struct_1402c1ed0_lock*)&self->unk120;  // src: GUESS (high) lock word at +0x120, owner tid at +0, count at +4
+    Struct_1402c1ed0_lock* lock = (Struct_1402c1ed0_lock*)&self->spinLock;  // src: GUESS (high) lock word at +0x120, owner tid at +0, count at +4
     BSRecursiveLock_Lock(lock, 0);
     char zero = 0;  // src: GUESS (low) zero byte passed by address
     Opaque_1402c1ed0_zeroRef* zeroRef = (Opaque_1402c1ed0_zeroRef*)&zero;  // src: GUESS (low) pointer to the zero byte
-    sub_1402cdee0(&self->unk90, &zeroRef);
+    sub_1402cdee0(&self->references, &zeroRef);
     _mm_lfence();
     DWORD threadId = GetCurrentThreadId();  // src: GUESS (medium) current thread id
     // Only the owning thread may release; recursion count is at lock+4.
-    if ((DWORD)lock->unk00 == threadId) {
-        if ((DWORD)lock->unk04 == 1) {
-            lock->unk00 = 0;
+    if ((DWORD)lock->ownerThread == threadId) {
+        if ((DWORD)lock->lockCount == 1) {
+            lock->ownerThread = 0;
             _mm_mfence();
-            return _InterlockedCompareExchange((volatile long*)&lock->unk04, 0, 1);
+            return _InterlockedCompareExchange((volatile long*)&lock->lockCount, 0, 1);
         } else {
-            _InterlockedDecrement((volatile long*)&lock->unk04);
+            _InterlockedDecrement((volatile long*)&lock->lockCount);
         }
     }
     return threadId;  // src: GUESS (low)
@@ -665,7 +665,7 @@ long long TESObjectCELL::ProcessLoadedStateEvents() {
     Struct_1402c9620_processState* processState = (Struct_1402c9620_processState*)owner->processState;  // src: GUESS (medium)
     if (processState) {
         char stateFlag = processState->stateFlag;  // src: GUESS (medium)
-        if ((!stateFlag || processState->unk168) && !processState->unk170 && !processState->unk16C) {
+        if ((!stateFlag || processState->isEventPending) && !processState->unk170 && !processState->unk16C) {
             if (!stateFlag) {
                 // first event goes to the singleton source at +0x210
                 Opaque_1402c9620_sourceHolder* sourceHolder = (Opaque_1402c9620_sourceHolder*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium)
@@ -673,7 +673,7 @@ long long TESObjectCELL::ProcessLoadedStateEvents() {
                 BSTEventSource_SendEvent_b4e50((EventSource*)((Struct_1402c9620_sourceHolder*)sourceHolder)->unk210, &evn);
                 processState = (Struct_1402c9620_processState*)owner->processState;
             }
-            if (processState->unk168) {
+            if (processState->isEventPending) {
                 // second event goes to the holder at +0x268
                 Struct_1402c9620_sourceHolder2* sourceHolder2 = (Struct_1402c9620_sourceHolder2*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium)
                 Struct_1402c9620_evn* evn2 = owner;  // src: GUESS (medium)
@@ -682,7 +682,7 @@ long long TESObjectCELL::ProcessLoadedStateEvents() {
             }
             processState->stateFlag = 1;
             processState = (Struct_1402c9620_processState*)owner->processState;
-            processState->unk168 = 0;
+            processState->isEventPending = 0;
         }
     }
     return (long long)processState;

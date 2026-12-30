@@ -17,11 +17,11 @@ namespace {
 // Struct_140a01c20_functor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a01c20_functor {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned int flags;                 // 0C  src: GUESS (low)
-    unsigned int unk10;                 // 10
+    unsigned int actorHandle;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    void* unk18;  // 18
+    void* virtualMachine;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a01c20_functor) == 0x20, "Struct_140a01c20_functor layout");
 }
@@ -67,11 +67,11 @@ extern "C" char sub_140a01c20(BSScript__Internal__VirtualMachine* self /* src: G
     if (functor) {
         int outValue;  // src: GUESS (low) (out param of sub_140687400)
         unsigned* formId = ((Actor*)ref)->GetActorHandle((unsigned*)&outValue);  // src: GUESS (low) (id read from ref)
-        functor->unk08 = 0;
+        functor->refCount = 0;
         functor->flags = flags;
         functor->unk00 = SkyrimScript_ResurrectFunctor_vftable;
-        functor->unk10 = *formId;
-        functor->unk18 = self;
+        functor->actorHandle = *formId;
+        functor->virtualMachine = self;
         if (self)
             _InterlockedIncrement((volatile long*)&self->_refCount);
     } else {
@@ -79,7 +79,7 @@ extern "C" char sub_140a01c20(BSScript__Internal__VirtualMachine* self /* src: G
     }
     Struct_140a01c20_functor* functorRef = functor;  // src: GUESS (medium) (ref-held copy of functor)
     if (functor)
-        _InterlockedIncrement((volatile long*)&functor->unk08);
+        _InterlockedIncrement((volatile long*)&functor->refCount);
     RefGuard refGuard = {(char*)functorRef};  // src: GUESS (medium) (scope guard releasing the functor ref)
     bool submitted = GameVM_pInstance->QueuePostRenderCall((void**)&functorRef);  // src: GUESS (medium) (submit result)
     return submitted;  // src: GUESS (low)

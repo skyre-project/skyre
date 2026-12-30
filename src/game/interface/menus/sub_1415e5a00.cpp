@@ -15,7 +15,7 @@ namespace {
 // Struct_1415e5a00_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415e5a00_child {
     unsigned char _pad_0[0x50];
-    int unk50;  // 50
+    int controlType;  // 50  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415e5a00_child) == 0x54, "Struct_1415e5a00_child layout");
 }
@@ -24,9 +24,9 @@ namespace {
 // Struct_1415e5a00_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415e5a00_self {
     unsigned char _pad_0[0x78];
-    void* unk78;  // 78
+    void* sizers;  // 78  src: GUESS (medium)
     unsigned char _pad_80[0x8];
-    unsigned int unk88;  // 88
+    unsigned int sizerCount;  // 88  src: GUESS (medium)
     unsigned char _pad_8C[0x4];
 };
 static_assert(sizeof(Struct_1415e5a00_self) == 0x90, "Struct_1415e5a00_self layout");
@@ -38,22 +38,22 @@ struct Struct_1415e5a00_container {
     Struct_1415e5a00_unk00* unk00;  // 00
     unsigned char _pad_8[0x50];
     long long itemsBegin;                    // 58  src: GUESS (low)
-    long long unk60;                    // 60
+    long long itemsEnd;                    // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415e5a00_container) == 0x68, "Struct_1415e5a00_container layout");
 }
 extern "C" char DAT_141b5a398[];
 
 extern "C" void sub_1415e5a00(Struct_1415e5a00_self* self /* src: GUESS (medium) */, unsigned char flag /* src: GUESS (low) */) {
-    for (unsigned int containerIndex = 0; containerIndex < self->unk88; containerIndex++) {  // src: GUESS (medium)
+    for (unsigned int containerIndex = 0; containerIndex < self->sizerCount; containerIndex++) {  // src: GUESS (medium)
         for (unsigned int childIndex = 0;  // src: GUESS (medium)
-             childIndex < (unsigned int)((*(long long*)(((char**)self->unk78)[(size_t)containerIndex] + 0x60) - *(long long*)(((char**)self->unk78)[(size_t)containerIndex] + 0x58)) >> 3);
+             childIndex < (unsigned int)((*(long long*)(((char**)self->sizers)[(size_t)containerIndex] + 0x60) - *(long long*)(((char**)self->sizers)[(size_t)containerIndex] + 0x58)) >> 3);
              childIndex++) {
-            Struct_1415e5a00_container* container = (Struct_1415e5a00_container*)((char**)self->unk78)[(size_t)containerIndex];  // src: GUESS (medium)
+            Struct_1415e5a00_container* container = (Struct_1415e5a00_container*)((char**)self->sizers)[(size_t)containerIndex];  // src: GUESS (medium)
             char** entry;  // src: GUESS (medium)
             if (container->unk00 == (void*)Sizing_mpBoxSizer_vftable) {
                 long long itemsBegin = container->itemsBegin;  // src: GUESS (medium)
-                if (childIndex < (unsigned int)((container->unk60 - itemsBegin) >> 3))
+                if (childIndex < (unsigned int)((container->itemsEnd - itemsBegin) >> 3))
                     entry = *(char***)(itemsBegin + 8 * (size_t)childIndex);
                 else
                     entry = 0;
@@ -63,7 +63,7 @@ extern "C" void sub_1415e5a00(Struct_1415e5a00_self* self /* src: GUESS (medium)
             if (entry) {
                 Struct_1415e5a00_child* child = (Struct_1415e5a00_child*)*entry;  // src: GUESS (medium)
                 if (child) {
-                    if (child->unk50 == 1)
+                    if (child->controlType == 1)
                         (*(void (**)(char*, unsigned int))(*(char**)child + 0x30))((char*)child, flag);
                 }
             }

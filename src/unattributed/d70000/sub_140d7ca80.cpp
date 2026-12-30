@@ -6,9 +6,9 @@ namespace {
 // Struct_140d7ca80_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d7ca80_dst {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int valueType;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* resource;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d7ca80_dst) == 0x18, "Struct_140d7ca80_dst layout");
 }
@@ -25,12 +25,12 @@ extern "C" void* sub_140d7ca80(Struct_140d7ca80_dst* dst /* src: GUESS (medium) 
             GFxResource_AddRef_077d0(held);
     }
     // Release the destination's old held pointer before overwriting it.
-    if (dst->unk08 == 0) {
-        void* held = dst->unk10;  // src: GUESS (medium)
+    if (dst->valueType == 0) {
+        void* held = dst->resource;  // src: GUESS (medium)
         if (held)
             GFxResource_Release_07fb0(held);
     }
-    dst->unk08 = src->unk08;
-    dst->unk10 = src->unk10;
+    dst->valueType = src->unk08;
+    dst->resource = src->unk10;
     return dst;  // src: GUESS (low)
 }

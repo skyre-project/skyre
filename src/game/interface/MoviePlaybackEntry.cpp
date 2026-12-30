@@ -25,7 +25,7 @@ namespace {
 // Struct_1411b22e0_holderA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411b22e0_holderA {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* resource;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411b22e0_holderA) == 0x10, "Struct_1411b22e0_holderA layout");
 }
@@ -33,9 +33,9 @@ namespace {
 // Struct_1411b22e0_state: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411b22e0_state {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int textureCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x1C];
-    void* unk38;                        // 38
+    void* textures;                        // 38  src: GUESS (medium)
     void* refArray;                        // 40  src: GUESS (low)
     unsigned char _pad_48[0x8];
     unsigned int refCount;  // 50  src: GUESS (low)
@@ -85,14 +85,14 @@ void MoviePlaybackEntry::Shutdown() {
     if (this->binkHandle)
         BinkClose(this->binkHandle);
     Struct_1411b22e0_state* state = (Struct_1411b22e0_state*)this->videoTextures;  // src: GUESS (medium) sub-object at +0x08 of player
-    if (state && state->unk38) {
+    if (state && state->textures) {
         // Release each entry of the 0x38 array (count at +0x18).
-        for (unsigned idx = 0; idx < state->unk18; ++idx) {  // src: GUESS (high) loop index
-            volatile int* handle = *ARRAY_ELEMENT(volatile int*, state->unk38, idx);  // src: GUESS (medium)
+        for (unsigned idx = 0; idx < state->textureCount; ++idx) {  // src: GUESS (high) loop index
+            volatile int* handle = *ARRAY_ELEMENT(volatile int*, state->textures, idx);  // src: GUESS (medium)
             if (handle)
                 BSRefCountedObject_DecRefAndFree(BSGraphics_gRenderer, (void*)handle);
         }
-        state->unk38 = 0;
+        state->textures = 0;
         char** refArray = (char**)state->refArray;  // src: GUESS (medium) refcounted object array
         if (refArray) {
             unsigned refCount = state->refCount;  // src: GUESS (medium) element count
@@ -112,14 +112,14 @@ void MoviePlaybackEntry::Shutdown() {
         }
         Struct_1411b22e0_holderA* holderA = (Struct_1411b22e0_holderA*)state->holderA;  // src: GUESS (medium) sub-object with 0x68 size
         if (holderA) {
-            void* inner = holderA->unk08;  // src: GUESS (medium)
+            void* inner = holderA->resource;  // src: GUESS (medium)
             ((void (*)(void*))(*(IUnknown_vtbl**)inner)->Release)(inner);
             operator_delete_sized(holderA, 0x68);
             state->holderA = 0;
         }
         Struct_1411b22e0_holderA* holderB = (Struct_1411b22e0_holderA*)state->holderB;  // src: GUESS (medium) sub-object with 0x80 size
         if (holderB) {
-            void* inner = holderB->unk08;  // src: GUESS (medium)
+            void* inner = holderB->resource;  // src: GUESS (medium)
             ((void (*)(void*))(*(IUnknown_vtbl**)inner)->Release)(inner);
             operator_delete_sized(holderB, 0x80);
             state->holderB = 0;

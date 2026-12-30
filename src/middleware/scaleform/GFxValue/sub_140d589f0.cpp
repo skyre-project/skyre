@@ -12,9 +12,9 @@ namespace {
 // Struct_140d589f0_v5: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d589f0_v5 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0xC];
-    unsigned char unk20[0x48];          // 20  src: SHAPE (embedded object: address only)
+    unsigned char objectInterface[0x48];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* pimageRes;                        // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d589f0_v5) == 0x70, "Struct_140d589f0_v5 layout");
@@ -49,8 +49,8 @@ extern "C" void sub_140d589f0(GASFnCall* object /* src: GUESS (low) */) {
     if (!bitmapObject)
         return;
 
-    bitmapObject->unk10 = (bitmapObject->unk10 + 1) & 0x8FFFFFFFu;
-    char* sub_obj = (char*)&bitmapObject->unk20;
+    bitmapObject->refCount = (bitmapObject->refCount + 1) & 0x8FFFFFFFu;
+    char* sub_obj = (char*)&bitmapObject->objectInterface;
     unsigned int type_id = (*(unsigned int (**)(void*))(*(char**)sub_obj + 0x10))(sub_obj);
     if (type_id == 0x1A) {
         void* pimageRes = bitmapObject->pimageRes;
@@ -96,9 +96,9 @@ extern "C" void sub_140d589f0(GASFnCall* object /* src: GUESS (low) */) {
         }
     }
 
-    unsigned int rc = bitmapObject->unk10;
+    unsigned int rc = bitmapObject->refCount;
     if ((rc & 0x3FFFFFFu) != 0) {
-        bitmapObject->unk10 = rc - 1;
+        bitmapObject->refCount = rc - 1;
         GRefCountBaseGC_323_ReleaseInternal((char*)bitmapObject);
     }
 }

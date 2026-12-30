@@ -8,11 +8,11 @@
 namespace {
 // Struct_140403370_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140403370_a1 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    int unk0C;                          // 0C
-    void* unk10;                        // 10
-    int unk18;                          // 18
+    void* entries;                        // 00  src: GUESS (medium)
+    unsigned int entryCount;                 // 08  src: GUESS (medium)
+    int capacityAndFlags;                          // 0C  src: GUESS (medium)
+    void* initialBlock;                        // 10  src: GUESS (medium)
+    int initialCapacity;                          // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140403370_a1) == 0x20, "Struct_140403370_a1 layout");
@@ -38,10 +38,10 @@ extern "C" void* hkLifoAllocator_slowBlockFree(void*, void*, unsigned int);  // 
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140403370(Struct_140403370_a1* self) {
-    void* unk10 = self->unk10;
-    if (unk10 == self->unk00)
-        self->unk08 = 0;
-    int unk18 = self->unk18;
+    void* unk10 = self->initialBlock;
+    if (unk10 == self->entries)
+        self->entryCount = 0;
+    int unk18 = self->initialCapacity;
     hkMemoryRouter* result = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int alignedSize = (8 * unk18 + 0x7f) & 0xffffff80;
     unsigned size = (alignedSize + 0xf) & 0xfffffff0;
@@ -49,13 +49,13 @@ extern "C" void* sub_140403370(Struct_140403370_a1* self) {
         result = (hkMemoryRouter*)hkLifoAllocator_slowBlockFree(result, unk10, size);
     else
         result->stack.cur = unk10;
-    self->unk08 = 0;
-    int unk0C = self->unk0C;
+    self->entryCount = 0;
+    int unk0C = self->capacityAndFlags;
     if (unk0C >= 0) {
         typedef void* (*FreeFn)(void*, void*, unsigned int);
-        result = (hkMemoryRouter*)(*(FreeFn*)(*(char**)hkContainerHeapAllocator_s_alloc + 0x20))(hkContainerHeapAllocator_s_alloc, self->unk00, (unk0C & 0x3fffffff) * 8);
+        result = (hkMemoryRouter*)(*(FreeFn*)(*(char**)hkContainerHeapAllocator_s_alloc + 0x20))(hkContainerHeapAllocator_s_alloc, self->entries, (unk0C & 0x3fffffff) * 8);
     }
-    self->unk00 = 0;
-    self->unk0C = 0x80000000;
+    self->entries = 0;
+    self->capacityAndFlags = 0x80000000;
     return result;
 }

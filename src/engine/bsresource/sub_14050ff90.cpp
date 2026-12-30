@@ -8,7 +8,7 @@ namespace {
 // Struct_14050ff90_refcount_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14050ff90_refcount_2 {
     unsigned char _pad_0[0x20];
-    long long unk20;  // 20
+    long long stream;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14050ff90_refcount_2) == 0x28, "Struct_14050ff90_refcount_2 layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_14050ff90_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14050ff90_owner {
     unsigned char _pad_0[0x160];
-    long long unk160;  // 160
+    long long loader;  // 160  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14050ff90_owner) == 0x168, "Struct_14050ff90_owner layout");
 }
@@ -53,13 +53,13 @@ extern "C" int sub_14050ff90(Struct_14050ff90_owner* owner /* src: GUESS (medium
 top:
     stateMask = state & 0x70000000;
     if (state == 1) {
-        BSTSmartPointer_CompareExchange_51e20(&((Struct_14050ff90_refcount_2*)refcount)->unk20, &((Struct_14050ff90_refcount_2*)refcount)->unk20, &entry);
+        BSTSmartPointer_CompareExchange_51e20(&((Struct_14050ff90_refcount_2*)refcount)->stream, &((Struct_14050ff90_refcount_2*)refcount)->stream, &entry);
         if (entry) {
             prevState = _InterlockedCompareExchange(lock, 0x20000001, 1);
             casOk = (prevState == 1);
             goto L16;
         }
-        if (!owner->unk160)
+        if (!owner->loader)
             return 1;
         state = _InterlockedCompareExchange(lock, 0x10000001, 1);
         if (state == 1) {
@@ -80,7 +80,7 @@ top:
         goto top;
     }
     if (stateMask == 0x50000000) {
-        BSTSmartPointer_CompareExchange_51e20(&((Struct_14050ff90_refcount_2*)refcount)->unk20, &((Struct_14050ff90_refcount_2*)refcount)->unk20, &entry);
+        BSTSmartPointer_CompareExchange_51e20(&((Struct_14050ff90_refcount_2*)refcount)->stream, &((Struct_14050ff90_refcount_2*)refcount)->stream, &entry);
         if (!entry)
             return 1;
         prevState = _InterlockedCompareExchange(lock, (state & 0x7FFFFFF) | 0x20000000, state);

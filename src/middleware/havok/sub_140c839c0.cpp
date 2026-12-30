@@ -9,13 +9,13 @@ namespace {
 // Struct_140c839c0_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c839c0_v7 {
     void* unk00;                        // 00
-    unsigned short unk08;               // 08
-    unsigned short unk0A;               // 0A
+    unsigned short memSizeAndFlags;               // 08  src: GUESS (medium)
+    unsigned short refCount;               // 0A  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* mgr;                        // 10  src: GUESS (low)
-    unsigned short unk18;               // 18
+    unsigned short contactPointId;               // 18  src: GUESS (low)
     unsigned char _pad_1A[0x2];
-    unsigned char unk1C[0x4];  // 1C  src: SHAPE (embedded object: address only)
+    unsigned char triangleCache[0x4];  // 1C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c839c0_v7) == 0x20, "Struct_140c839c0_v7 layout");
 }
@@ -27,11 +27,11 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" void* sub_140c839c0(void* bodyA, void** bodyB, void* input, void* mgr) {
     hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Struct_140c839c0_v7* result = (Struct_140c839c0_v7*)value->heap->blockAlloc(0x30);
-    result->unk08 = 0xFFFF;
-    result->unk0A = 1;
-    result->unk18 = 0xFFFF;
+    result->memSizeAndFlags = 0xFFFF;
+    result->refCount = 1;
+    result->contactPointId = 0xFFFF;
     result->unk00 = hkpSphereTriangleAgent_vftable;
     result->mgr = mgr;
-    hkpCollideTriangleUtil_setupClosestPointTriangleCache((char*)*bodyB + 0x30, &result->unk1C);
+    hkpCollideTriangleUtil_setupClosestPointTriangleCache((char*)*bodyB + 0x30, &result->triangleCache);
     return result;
 }

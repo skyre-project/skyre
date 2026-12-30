@@ -10,7 +10,7 @@ struct Struct_140c6f410_a1 {
     unsigned char _pad_0[0xB0];
     int state;  // B0  src: GUESS (low)
     unsigned char _pad_B4[0x34];
-    unsigned char unkE8[0x8];  // E8  src: SHAPE (embedded object: address only)
+    unsigned char internedStrings[0x8];  // E8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c6f410_a1) == 0xF0, "Struct_140c6f410_a1 layout");
 }
@@ -117,15 +117,15 @@ extern "C" __int64 sub_140c6f410(Struct_140c6f410_a1* self /* src: GUESS (medium
     }
 
     char* str = buf.data;
-    unsigned long long idx = hkCachedHashMap_findKey_b5750((char**)&self->unkE8, str);
-    hkCachedHashMap_isValid((char*)&self->unkE8, &flag, (char*)idx);
+    unsigned long long idx = hkCachedHashMap_findKey_b5750((char**)&self->internedStrings, str);
+    hkCachedHashMap_isValid((char*)&self->internedStrings, &flag, (char*)idx);
     void* interned;
     if (flag != 0) {
-        interned = hkCachedHashMap_getKey((char*)&self->unkE8, (char*)idx);
-        sub_140ab5fe0((char*)&self->unkE8, (char*)idx, (char*)1);
+        interned = hkCachedHashMap_getKey((char*)&self->internedStrings, (char*)idx);
+        sub_140ab5fe0((char*)&self->internedStrings, (char*)idx, (char*)1);
     } else {
         interned = hkString_strDup_a5d70((unsigned char*)str, hkContainerHeapAllocator_s_alloc);
-        hkCachedHashMap_insert_b5b10((Tab140ab5b10*)&self->unkE8, (const char*)interned, (void*)1);
+        hkCachedHashMap_insert_b5b10((Tab140ab5b10*)&self->internedStrings, (const char*)interned, (void*)1);
     }
 
     *outStr = interned;

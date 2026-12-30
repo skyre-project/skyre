@@ -236,7 +236,7 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 namespace {
 // Struct_140fa2320_slotRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fa2320_slotRef {
-    void* unk00;  // 00
+    void* clone;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fa2320_slotRef) == 0x8, "Struct_140fa2320_slotRef layout");
 }
@@ -244,10 +244,10 @@ namespace {
 // Struct_140fa2320_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fa2320_entry {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* items;                        // 08  src: GUESS (medium)
     unsigned short count;               // 10  src: GUESS (low)
-    unsigned short unk12;               // 12
-    unsigned short unk14;               // 14
+    unsigned short freeIndex;               // 12  src: GUESS (medium)
+    unsigned short elementCount;               // 14  src: GUESS (medium)
     unsigned char _pad_16[0x2];
 };
 static_assert(sizeof(Struct_140fa2320_entry) == 0x18, "Struct_140fa2320_entry layout");
@@ -794,28 +794,28 @@ long long NiMeshPSysData::FillPool(unsigned int slot /* src: GUESS (medium) */, 
                     }
                     char** arr;  // src: GUESS (medium)
                     unsigned int idx;  // src: GUESS (medium)
-                    if (i < entry->unk12) {
+                    if (i < entry->freeIndex) {
                         idx = i;
-                        arr = (char**)entry->unk08;
+                        arr = (char**)entry->items;
                         if ((char*)newPtr == (char*)NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt_tcmp) {
                             if (arr[idx] != (char*)NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt_tcmp)
-                                --entry->unk14;
+                                --entry->elementCount;
                         } else if (arr[idx] == (char*)NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt_tcmp) {
-                            ++entry->unk14;
+                            ++entry->elementCount;
                         }
                     } else {
-                        entry->unk12 = i + 1;
+                        entry->freeIndex = i + 1;
                         if ((char*)newPtr != (char*)NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt_tcmp)
-                            ++entry->unk14;
-                        arr = (char**)entry->unk08;
+                            ++entry->elementCount;
+                        arr = (char**)entry->items;
                         idx = i;
                     }
                     Struct_140fa2320_slotRef* slotRef = (Struct_140fa2320_slotRef*)&arr[idx];  // src: GUESS (medium)
-                    char* oldPtr = (char*)slotRef->unk00;  // src: GUESS (medium)
+                    char* oldPtr = (char*)slotRef->clone;  // src: GUESS (medium)
                     if (oldPtr != (char*)newPtr) {
                         if (newPtr)
                             _InterlockedIncrement((volatile long*)&newPtr->_refCount);
-                        slotRef->unk00 = newPtr;
+                        slotRef->clone = newPtr;
                         RefRel g13(oldPtr);
                     }
                     {

@@ -11,9 +11,9 @@ namespace {
 // Struct_140d921a0_unk110: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d921a0_unk110 {
     unsigned char _pad_0[0x30];
-    unsigned short unk30;  // 30
+    unsigned short fontId;  // 30  src: GUESS (medium)
     unsigned char _pad_32[0x2E];
-    unsigned long long unk60;  // 60
+    unsigned long long defaultText;  // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d921a0_unk110) == 0x68, "Struct_140d921a0_unk110 layout");
 }
@@ -22,8 +22,8 @@ namespace {
 // Struct_140d921a0_v1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d921a0_v1 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
-    unsigned short unk30;               // 30
+    unsigned char fontHandle[0x10];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned short fontId;               // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d921a0_v1) == 0x32, "Struct_140d921a0_v1 layout");
 }
@@ -39,13 +39,13 @@ extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" GFxFontResource* sub_140d921a0(GFxEditTextCharacter* self) {
     Struct_140d921a0_v1* unk110 = (Struct_140d921a0_v1*)self->unk110;
-    if (unk110->unk30 == 0)
+    if (unk110->fontId == 0)
         return nullptr;
     union {
         void* fontResource;
         char v9_room[0x10];
     };  // stackobj: retail rsp0-0x18 next 0x10 room 0x10; sub_140d93e90 touches 0x10 through it
-    GFxResourceBinding_GetResourceData(self->unk120, &fontResource, &unk110->unk20);
+    GFxResourceBinding_GetResourceData(self->unk120, &fontResource, &unk110->fontHandle);
     char* result = nullptr;
     if (fontResource) {
         if (((*(unsigned (**)(void*))(*(char**)fontResource + 0x10))(fontResource) & 0xff00) == 0x200) {
@@ -56,9 +56,9 @@ extern "C" GFxFontResource* sub_140d921a0(GFxEditTextCharacter* self) {
                 RefCountImpl_AddRef(logSink);
                 GFxLogBase_LogError_FromSubobject(logSink + 0x18,
                                                   str_ErrorFontIdIsReferringToNonFontResource,
-                                                  ((Struct_140d921a0_unk110*)self->unk110)->unk30,
+                                                  ((Struct_140d921a0_unk110*)self->unk110)->fontId,
                                                   *(uint16_t*)self->Id,
-                                                  (((Struct_140d921a0_unk110*)self->unk110)->unk60 & ~3ULL) + 0xc);
+                                                  (((Struct_140d921a0_unk110*)self->unk110)->defaultText & ~3ULL) + 0xc);
                 RefCountImpl_Release(logSink);
             }
             result = nullptr;
@@ -69,9 +69,9 @@ extern "C" GFxFontResource* sub_140d921a0(GFxEditTextCharacter* self) {
             RefCountImpl_AddRef(logSink);
             GFxLogBase_LogError_FromSubobject(logSink + 0x18,
                                               str_ErrorResourceForFontIdIsNotFoundInText,
-                                              ((Struct_140d921a0_unk110*)self->unk110)->unk30,
+                                              ((Struct_140d921a0_unk110*)self->unk110)->fontId,
                                               *(uint16_t*)self->Id,
-                                              (((Struct_140d921a0_unk110*)self->unk110)->unk60 & ~3ULL) + 0xc);
+                                              (((Struct_140d921a0_unk110*)self->unk110)->defaultText & ~3ULL) + 0xc);
             RefCountImpl_Release(logSink);
         }
         result = nullptr;

@@ -5,11 +5,11 @@
 namespace {
 // Struct_140c79ba0_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c79ba0_p {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    void* unk18;                        // 18
-    unsigned short unk20;               // 20
+    void* createFunction;                        // 00  src: GUESS (medium)
+    void* getPenetrationsFunction;                        // 08  src: GUESS (medium)
+    void* getClosestPointsFunction;                        // 10  src: GUESS (medium)
+    void* linearCastFunction;                        // 18  src: GUESS (medium)
+    unsigned short isFlipped;               // 20  src: GUESS (medium)
     unsigned char _pad_22[0x6];
 };
 static_assert(sizeof(Struct_140c79ba0_p) == 0x28, "Struct_140c79ba0_p layout");
@@ -22,9 +22,9 @@ extern "C" void* hkpIterativeLinearCastAgent_staticLinearCast(void* a1, void* a2
 
 extern "C" void sub_140c79ba0(Struct_140c79ba0_p* table /* src: GUESS (medium) */) {
     Struct_140c79ba0_p* p = table;
-    p->unk00 = (void*)&hkpBoxBoxAgent_createBoxBoxAgent;
-    p->unk08 = (void*)&hkpBoxBoxAgent_staticGetPenetrations_79ff0;
-    p->unk10 = (void*)&hkpGskBaseAgent_staticGetClosestPoints;
-    p->unk18 = (void*)&hkpIterativeLinearCastAgent_staticLinearCast;
-    table->unk20 = 0;
+    p->createFunction = (void*)&hkpBoxBoxAgent_createBoxBoxAgent;
+    p->getPenetrationsFunction = (void*)&hkpBoxBoxAgent_staticGetPenetrations_79ff0;
+    p->getClosestPointsFunction = (void*)&hkpGskBaseAgent_staticGetClosestPoints;
+    p->linearCastFunction = (void*)&hkpIterativeLinearCastAgent_staticLinearCast;
+    table->isFlipped = 0;
 }

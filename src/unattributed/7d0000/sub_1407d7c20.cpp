@@ -11,7 +11,7 @@ namespace {
 // Struct_1407d7c20_refCountedObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407d7c20_refCountedObj {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1407d7c20_refCountedObj) == 0x10, "Struct_1407d7c20_refCountedObj layout");
@@ -31,7 +31,7 @@ namespace {
 // Struct_1407d7c20_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407d7c20_self {
     unsigned char _pad_0[0x10];
-    Struct_1407d7c20_self_unk10* unk10;  // 10
+    Struct_1407d7c20_self_unk10* sceneNode;  // 10  src: GUESS (medium)
     void* refCountedObj;                         // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407d7c20_self) == 0x20, "Struct_1407d7c20_self layout");
@@ -40,26 +40,26 @@ static_assert(sizeof(Struct_1407d7c20_self) == 0x20, "Struct_1407d7c20_self layo
 extern "C" ShadowSceneNode* DAT_1420d68b0;
 
 extern "C" void sub_1407d7c20(Struct_1407d7c20_self* self /* src: GUESS (high) */) {
-    NiNode* subObject = (NiNode*)self->unk10;  // src: GUESS (medium)
+    NiNode* subObject = (NiNode*)self->sceneNode;  // src: GUESS (medium)
     if (subObject) {
         // unregister from the scene node before releasing
         g_pMainShadowSceneNode->RemoveObject(subObject, 1, 1);
-        char* innerObject = self->unk10->unk30;  // src: GUESS (medium)
+        char* innerObject = self->sceneNode->unk30;  // src: GUESS (medium)
         if (innerObject)
-            (*(void (**)(void*, void*))(*(char**)innerObject + 0x1c0))(innerObject, self->unk10);
+            (*(void (**)(void*, void*))(*(char**)innerObject + 0x1c0))(innerObject, self->sceneNode);
     }
-    NiRefObject* subObjectRef = (NiRefObject*)self->unk10;  // src: GUESS (medium)
+    NiRefObject* subObjectRef = (NiRefObject*)self->sceneNode;  // src: GUESS (medium)
     if (subObjectRef) {
-        self->unk10 = 0;
+        self->sceneNode = 0;
         if (_InterlockedExchangeAdd((volatile long*)&subObjectRef->_refCount, -1) == 1)
             subObjectRef->DeleteThis();
     }
     Struct_1407d7c20_refCountedObj* refCountedObj = (Struct_1407d7c20_refCountedObj*)self->refCountedObj;  // src: GUESS (medium)
     if (refCountedObj) {
-        if (_InterlockedExchangeAdd((volatile long*)&refCountedObj->unk08, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&refCountedObj->refCount, -1) == 1)
             ((PolymorphicObject*)refCountedObj)->DeletingDtor(1);
     }
-    NiRefObject* subObjectLast = (NiRefObject*)self->unk10;  // src: GUESS (medium)
+    NiRefObject* subObjectLast = (NiRefObject*)self->sceneNode;  // src: GUESS (medium)
     if (subObjectLast) {
         if (_InterlockedExchangeAdd((volatile long*)&subObjectLast->_refCount, -1) == 1)
             subObjectLast->DeleteThis();

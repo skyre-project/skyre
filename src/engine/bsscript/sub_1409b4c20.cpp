@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_1409b4c20_pair) == 0x18, "Struct_1409b4c20_pair layo
 namespace {
 // Struct_1409b4c20_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b4c20_oldRef {
-    int unk00;  // 00
+    int refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
     unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
@@ -99,7 +99,7 @@ extern "C" unsigned sub_1409b4c20(clib::SkyrimScript__FragmentSystem* self /* sr
         }
         Struct_1409b4c20_slotOwner* slotOwner = (Struct_1409b4c20_slotOwner*)pending[0];  // src: GUESS (medium)
         volatile Struct_1409b4c20_oldRef* oldRef = (Struct_1409b4c20_oldRef*)slotOwner->ref;  // src: GUESS (medium)
-        if (newRef != &oldRef->unk00) {
+        if (newRef != &oldRef->refCount) {
             if (newRef)
                 _InterlockedIncrement((volatile long*)newRef);
             *(volatile int**)&slotOwner->ref = newRef;

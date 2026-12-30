@@ -10,7 +10,7 @@ namespace {
 // Struct_140c64120_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c64120_a1 {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+    unsigned char contents[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c64120_a1) == 0x40, "Struct_140c64120_a1 layout");
 }
@@ -19,9 +19,9 @@ namespace {
 // Struct_140c64120_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c64120_v5 {
     void* unk00;                        // 00
-    long long unk08;                    // 08
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    char* unk20;                        // 20
+    long long memSizeAndFlags;                    // 08  src: GUESS (medium)
+    unsigned char contents[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char* world;                        // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c64120_v5) == 0x28, "Struct_140c64120_v5 layout");
 }
@@ -39,9 +39,9 @@ namespace {
 // Struct_140c643e0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c643e0_a1 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* classRegistry;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char loadedClasses[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c643e0_a1) == 0x28, "Struct_140c643e0_a1 layout");
 }
@@ -69,9 +69,9 @@ namespace {
 // Struct_140c643e0_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c643e0_v7 {
     void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* memSizeAndFlags;                        // 08  src: GUESS (medium)
+    void* nativeClass;                        // 10  src: GUESS (medium)
+    void* world;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c643e0_v7) == 0x20, "Struct_140c643e0_v7 layout");
 }
@@ -112,10 +112,10 @@ char* hkDataWorldNative::getContents(char* buf /* src: GUESS (low) */) {
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* f = (hkMemoryAllocator*)(char*)tls->heap;
     Struct_140c64120_v5* dataObj = (Struct_140c64120_v5*)(char*)f->blockAlloc(0x28);
-    dataObj->unk08 = 0xFFFF;
+    dataObj->memSizeAndFlags = 0xFFFF;
     dataObj->unk00 = hkDataObjectNative_vftable;
-    sub_140ab05b0((char*)&dataObj->unk10, (char*)&self->unk38);
-    dataObj->unk20 = (char*)self;
+    sub_140ab05b0((char*)&dataObj->contents, (char*)&self->contents);
+    dataObj->world = (char*)self;
     hkRefPtr_ctor(buf, (char*)dataObj);
     return buf;
 }
@@ -194,10 +194,10 @@ void* hkDataWorldNative::findClass(void* name /* name src: FO4_PDB */) {
     Struct_140c643e0_a1* self = (Struct_140c643e0_a1*)this;
     void* loadedClass;
     if (name) {
-        void* r = hkCachedHashMap_getWithDefault(&self->unk20, name, 0);
+        void* r = hkCachedHashMap_getWithDefault(&self->loadedClasses, name, 0);
         if (r)
             return r;
-        void* obj = self->unk10;
+        void* obj = self->classRegistry;
         loadedClass = (*(void* (**)(void*, void*))(*(char**)obj + 0x20))(obj, name);
     } else {
         loadedClass = 0;
@@ -205,11 +205,11 @@ void* hkDataWorldNative::findClass(void* name /* name src: FO4_PDB */) {
     void** value = (void**)TlsGetValue((hkMemoryRouter_s_memoryRouter));
     void* alloc = value[0xB];
     Struct_140c643e0_v7* val = (Struct_140c643e0_v7*)(*(void* (**)(void*, int))(*(char**)alloc + 8))(alloc, 0x20);
-    val->unk08 = (void*)0xFFFF;
+    val->memSizeAndFlags = (void*)0xFFFF;
     val->unk00 = hkDataClassNative_vftable;
-    val->unk10 = loadedClass;
-    val->unk18 = self;
-    hkCachedHashMap_insert_b5b10((Tab140ab5b10*)&self->unk20, (const char*)name, val);
+    val->nativeClass = loadedClass;
+    val->world = self;
+    hkCachedHashMap_insert_b5b10((Tab140ab5b10*)&self->loadedClasses, (const char*)name, val);
     return val;
 }
 

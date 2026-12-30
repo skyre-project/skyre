@@ -7,7 +7,7 @@ namespace {
 // Struct_140df1ac0_unkA8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140df1ac0_unkA8 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* prev;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140df1ac0_unkA8) == 0x10, "Struct_140df1ac0_unkA8 layout");
 }
@@ -25,9 +25,9 @@ static_assert(sizeof(Struct_140df1ac0_p) == 0x30, "Struct_140df1ac0_p layout");
 namespace {
 // Struct_140df1ac0_v4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140df1ac0_v4 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 00  src: GUESS (medium)
+    void* prev;                        // 08  src: GUESS (medium)
+    void* owner;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140df1ac0_v4) == 0x18, "Struct_140df1ac0_v4 layout");
 }
@@ -40,10 +40,10 @@ extern "C" void sub_140df1ac0(GFxMeshCache* self, GFxShapeBase* shape) {
     if (unk28) {
         p->unk28 = 0;
         p->unk20 = 0;
-        unk28->unk10 = 0;
-        unk28->unk00 = self->unkA8;
-        unk28->unk08 = &self->unkA8;
-        ((Struct_140df1ac0_unkA8*)self->unkA8)->unk08 = unk28;
+        unk28->owner = 0;
+        unk28->next = self->unkA8;
+        unk28->prev = &self->unkA8;
+        ((Struct_140df1ac0_unkA8*)self->unkA8)->prev = unk28;
         self->unkA8 = unk28;
     }
     LeaveCriticalSection((LPCRITICAL_SECTION)&self->unkB8);

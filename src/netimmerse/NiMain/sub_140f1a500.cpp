@@ -10,7 +10,7 @@ namespace {
 // Struct_140f1a500_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f1a500_table {
     unsigned char _pad_0[0x3080];
-    unsigned char unk3080[0x8];  // 3080  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 3080  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f1a500_table) == 0x3088, "Struct_140f1a500_table layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_140f1a500_table2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f1a500_table2 {
     unsigned char _pad_0[0x3080];
-    unsigned char unk3080[0x8];  // 3080  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 3080  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f1a500_table2) == 0x3088, "Struct_140f1a500_table2 layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_140f1a500_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f1a500_slot {
     unsigned char _pad_0[0x14];
-    unsigned short unk14;  // 14
+    unsigned short entryCount;  // 14  src: GUESS (medium)
     unsigned char _pad_16[0x2];
 };
 static_assert(sizeof(Struct_140f1a500_slot) == 0x18, "Struct_140f1a500_slot layout");
@@ -67,7 +67,7 @@ extern "C" char* sub_140f1a500(const char* src /* src: GUESS (high) */) {
     EnterCriticalSection((LPCRITICAL_SECTION)(g_GetOrCreateSingletonPool_ptr + 0x3080));
     Struct_140f1a500_table* table = (Struct_140f1a500_table*)g_GetOrCreateSingletonPool_ptr;  // src: GUESS (medium)
     unsigned bucket = ComputeStringHashMod513((char*)table, src, strLen);  // src: GUESS (medium)
-    EnterCriticalSection((LPCRITICAL_SECTION)&table->unk3080);
+    EnterCriticalSection((LPCRITICAL_SECTION)&table->lock);
 
     // look for an existing interned copy in this bucket
     u64 bucketOff = (u64)bucket * 0x18;  // src: GUESS (medium)
@@ -98,7 +98,7 @@ extern "C" char* sub_140f1a500(const char* src /* src: GUESS (high) */) {
             if (++i >= bucketCount)
                 goto not_found;
         }
-        LeaveCriticalSection((LPCRITICAL_SECTION)&table->unk3080);
+        LeaveCriticalSection((LPCRITICAL_SECTION)&table->lock);
         if (bucketEntries[i]) {
             // found: bump the refcount stored just before the string
             _InterlockedIncrement64((volatile long long*)(bucketEntries[i] - 0x10));
@@ -107,7 +107,7 @@ extern "C" char* sub_140f1a500(const char* src /* src: GUESS (high) */) {
         }
     } else {
     not_found:
-        LeaveCriticalSection((LPCRITICAL_SECTION)&table->unk3080);
+        LeaveCriticalSection((LPCRITICAL_SECTION)&table->lock);
     }
 
     // not found: allocate header (refcount, length) + string copy
@@ -127,13 +127,13 @@ extern "C" char* sub_140f1a500(const char* src /* src: GUESS (high) */) {
     {
         TagScope guard2(0x3D);  // src: GUESS (medium)
         unsigned secondBucket = ComputeStringHashMod513((char*)table2, strPtr, strLen);  // src: GUESS (medium)
-        EnterCriticalSection((LPCRITICAL_SECTION)&table2->unk3080);
+        EnterCriticalSection((LPCRITICAL_SECTION)&table2->lock);
         Struct_140f1a500_slot* slot = &((Struct_140f1a500_slot*)table2)[(u64)secondBucket];  // src: GUESS (medium)
-        if (slot->unk14 != 0)
+        if (slot->entryCount != 0)
             ++g_BSFixedString_Intern_count_2;
         NiTPrimitiveArray_T_AddFirstEmpty_1afd0(slot, &key);
         ++g_BSFixedString_Intern_count;
-        LeaveCriticalSection((LPCRITICAL_SECTION)&table2->unk3080);
+        LeaveCriticalSection((LPCRITICAL_SECTION)&table2->lock);
     }
     LeaveCriticalSection((LPCRITICAL_SECTION)(g_GetOrCreateSingletonPool_ptr + 0x3080));
     return strPtr;

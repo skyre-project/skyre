@@ -5,15 +5,15 @@ namespace {
 // Struct_140ab5cf0_unk00: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140ab5cf0_unk00 {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    void* unk10;                        // 10
+    char* key;                        // 08  src: GUESS (medium)
+    void* storedValue;                        // 10  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140ab5cf0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ab5cf0_a2 {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x4];
     int count;  // 0C  src: GUESS (low)
 };
@@ -28,8 +28,8 @@ extern "C" void sub_140ab5cf0(Tab140ab5b10* self, Struct_140ab5cf0_a2* other) {
         long long i = 0;
         cnt += 1;
         do {
-            if (*(long long*)((char*)other->unk00 + i) != -1LL)
-                hkCachedHashMap_insert_b5b10(self, ((Struct_140ab5cf0_unk00*)((char*)other->unk00 + i))->unk08, ((Struct_140ab5cf0_unk00*)((char*)other->unk00 + i))->unk10);
+            if (*(long long*)((char*)other->entries + i) != -1LL)
+                hkCachedHashMap_insert_b5b10(self, ((Struct_140ab5cf0_unk00*)((char*)other->entries + i))->key, ((Struct_140ab5cf0_unk00*)((char*)other->entries + i))->storedValue);
             i += 0x18;
             --cnt;
         } while (cnt);

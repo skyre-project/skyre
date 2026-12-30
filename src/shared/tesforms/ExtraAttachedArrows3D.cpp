@@ -31,7 +31,7 @@ struct Struct_14017b0d0_arrHdr {
     void* elems;                        // 00  src: GUESS (low)
     unsigned int capacity;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14017b0d0_arrHdr) == 0x18, "Struct_14017b0d0_arrHdr layout");
@@ -108,13 +108,13 @@ ExtraAttachedArrows3D* ExtraAttachedArrows3D::DeletingDtor_14017b0d0(unsigned co
         *(char**)this = ExtraAttachedArrows3D_vftable;
         arrHdr = (Struct_14017b0d0_arrHdr*)&this->data;
         BSTArrayHeapAllocator_ctor((char*)arrHdr);
-        BSTArrayBase_ctor((char*)&arrHdr->unk10);
+        BSTArrayBase_ctor((char*)&arrHdr->count);
         *(unsigned int*)&this->nextStorage = 0;
         if (!count) {
             // Count 0: release every held element reference before resetting.
             elems = (volatile long**)arrHdr->elems;
             if (arrHdr->elems) {
-                totalCount = arrHdr->unk10;
+                totalCount = arrHdr->count;
                 if (totalCount) {
                     remaining = totalCount;
                     do {
@@ -128,7 +128,7 @@ ExtraAttachedArrows3D* ExtraAttachedArrows3D::DeletingDtor_14017b0d0(unsigned co
             }
             goto L18;
         }
-        oldCount = arrHdr->unk10;
+        oldCount = arrHdr->count;
         if (count == oldCount)
             goto L18;
         capacity = arrHdr->capacity;
@@ -144,11 +144,11 @@ ExtraAttachedArrows3D* ExtraAttachedArrows3D::DeletingDtor_14017b0d0(unsigned co
         else
             grown = BSTArrayHeapAllocator_Allocate((void**)arrHdr, count, 0x18);
         if (grown) {
-            oldCount = arrHdr->unk10;
+            oldCount = arrHdr->count;
         L17:
             sub_14017e460((char*)arrHdr, oldCount, count - oldCount);
         L18:
-            arrHdr->unk10 = count;
+            arrHdr->count = count;
             return this;  // src: GUESS (low)
         }
         return this;  // src: GUESS (low)

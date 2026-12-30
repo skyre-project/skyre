@@ -10,7 +10,7 @@ namespace {
 // Struct_14045adc0_singleton_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14045adc0_singleton_2 {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x4];  // 0C  src: SHAPE (embedded object: address only)
+    unsigned char capacity[0x4];  // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14045adc0_singleton_2) == 0x10, "Struct_14045adc0_singleton_2 layout");
 }
@@ -21,7 +21,7 @@ struct Struct_14045adc0_singleton {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0xC];           // 08  src: SHAPE (embedded object: address only)
     int unk14;                          // 14
-    void* unk18;                        // 18
+    void* sentinel;                        // 18  src: GUESS (medium)
     unsigned char _pad_20[0x1800];
     long long unk1820;  // 1820
 };
@@ -45,9 +45,9 @@ extern "C" void* sub_14045adc0(void) {
             Struct_14045adc0_singleton* singleton = (Struct_14045adc0_singleton*)g_tesforms_data;  // src: GUESS (medium) (the object initialised here)
             memset(&singleton->unk08, 0, 0x1820);
             _ReadWriteBarrier();
-            *(long long*)((Struct_14045adc0_singleton_2*)singleton)->unk0C = 0;
+            *(long long*)((Struct_14045adc0_singleton_2*)singleton)->capacity = 0;
             singleton->unk14 = 0;
-            singleton->unk18 = tesforms_static_data;
+            singleton->sentinel = tesforms_static_data;
             singleton->unk1820 = 0;
             atexit(dtor_14178b120);
             _Init_thread_footer(&tesforms_guard_2);

@@ -48,12 +48,12 @@ namespace {
 // Struct_1408f66f0_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408f66f0_dst {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x10];          // 48  src: SHAPE (embedded object: address only)
-    unsigned char unk58[0x10];          // 58  src: SHAPE (embedded object: address only)
-    int unk68;                          // 68
-    float unk6C;                        // 6C
-    float unk70;                        // 70
-    float unk74;                        // 74
+    unsigned char rotationUpper[0x10];          // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char rotationLower[0x10];          // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int rotationLast;                          // 68  src: GUESS (medium)
+    float translateX;                        // 6C  src: GUESS (medium)
+    float translateY;                        // 70  src: GUESS (medium)
+    float translateZ;                        // 74  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408f66f0_dst) == 0x78, "Struct_1408f66f0_dst layout");
 }
@@ -188,12 +188,12 @@ void FurnitureCameraState::Update() {
     if (this->camera->GetCameraRoot((NiNode**)&spcameraRoot)) {
         Struct_1408f66f0_dst* dst = (Struct_1408f66f0_dst*)spcameraRoot;  // src: GUESS (medium) raw view of the object for field stores
         float* targetFloats = (float*)&targetRef;  // src: GUESS (medium) float view of targetPoint
-        (*(Oct*)&dst->unk48) = record.v8[0];
-        (*(Oct*)&dst->unk58) = record.v8[1];
-        dst->unk68 = record.v9;
-        dst->unk6C = targetFloats[0];
-        dst->unk70 = targetFloats[1];
-        dst->unk74 = targetFloats[2];
+        (*(Oct*)&dst->rotationUpper) = record.v8[0];
+        (*(Oct*)&dst->rotationLower) = record.v8[1];
+        dst->rotationLast = record.v9;
+        dst->translateX = targetFloats[0];
+        dst->translateY = targetFloats[1];
+        dst->translateZ = targetFloats[2];
         zeroArg = 0;
         NiAVObject_Update((void**)spcameraRoot, &zeroArg);
     }

@@ -18,9 +18,9 @@ namespace {
 // Struct_1410c00b0_ctorArgs: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410c00b0_ctorArgs {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
+    void* rigidBody;                        // 08  src: GUESS (medium)
+    unsigned char hingeAxis[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char forwardAxis[0x10];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
     float unk30;                        // 30
     float unk34;                        // 34
 };
@@ -31,7 +31,7 @@ namespace {
 // Struct_1410c00b0_hingeAction: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410c00b0_hingeAction {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short memSizeAndFlags;  // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_1410c00b0_hingeAction) == 0x10, "Struct_1410c00b0_hingeAction layout");
@@ -171,12 +171,12 @@ bhkOrientHingedBodyAction* bhkOrientHingedBodyAction::Construct_1410c00b0(void* 
         TagScope tag(tls + 0x768, 0x31);
         char* hkAllocator = (char*)*((void**)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0xB);  // src: GUESS (low)
         Struct_1410c00b0_hingeAction* hingeAction = (Struct_1410c00b0_hingeAction*)(*(void* (**)(char*, int))(*(char**)hkAllocator + 8))(hkAllocator, 0x80);  // src: GUESS (low)
-        hingeAction->unk08 = 0x80;
+        hingeAction->memSizeAndFlags = 0x80;
         hkReferencedObject* hingeCtor = (hkReferencedObject*)hkOrientHingedBodyAction_ctor(  // src: GUESS (low)
             hingeAction,
-            ((Struct_1410c00b0_ctorArgs*)ctorArgs)->unk08,
-            ((Struct_1410c00b0_ctorArgs*)ctorArgs)->unk10,
-            ((Struct_1410c00b0_ctorArgs*)ctorArgs)->unk20,
+            ((Struct_1410c00b0_ctorArgs*)ctorArgs)->rigidBody,
+            ((Struct_1410c00b0_ctorArgs*)ctorArgs)->hingeAxis,
+            ((Struct_1410c00b0_ctorArgs*)ctorArgs)->forwardAxis,
             ((Struct_1410c00b0_ctorArgs*)ctorArgs)->unk30,
             ((Struct_1410c00b0_ctorArgs*)ctorArgs)->unk34,
             0);

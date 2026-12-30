@@ -9,7 +9,7 @@ namespace {
 // Struct_140574460_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140574460_a1 {
     unsigned char _pad_0[0xFB];
-    unsigned char unkFB[0x5];  // FB  src: SHAPE (embedded object: address only)
+    unsigned char isLoginPending[0x5];  // FB  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140574460_a1) == 0x100, "Struct_140574460_a1 layout");
 }
@@ -26,8 +26,8 @@ static_assert(sizeof(Struct_140574460_a2_unk00) == 0x1C, "Struct_140574460_a2_un
 namespace {
 // Struct_140574460_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140574460_a2 {
-    Struct_140574460_a2_unk00* unk00;   // 00
-    void* unk08;                        // 08
+    Struct_140574460_a2_unk00* response;   // 00  src: GUESS (medium)
+    void* refBlock;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140574460_a2) == 0x10, "Struct_140574460_a2 layout");
 }
@@ -48,8 +48,8 @@ struct RC {
 }
 
 extern "C" long long sub_140574460(Struct_140574460_a1* menu /* src: GUESS (medium) */, Struct_140574460_a2* reply /* src: GUESS (medium) */, unsigned char* keepAlive /* src: GUESS (medium) */) {
-    long long result = (long long)reply->unk00;
-    unsigned ecx = reply->unk00->unk18;
+    long long result = (long long)reply->response;
+    unsigned ecx = reply->response->unk18;
     if (ecx == 0) {
         if (!((char*)menu)[0xf8] && ((char*)menu)[0xfa]) {
             ((char*)menu)[0xfa] = 0;
@@ -61,11 +61,11 @@ extern "C" long long sub_140574460(Struct_140574460_a1* menu /* src: GUESS (medi
         }
         result = ContentMenu_OnLoginSuccess(menu);
     } else if (ecx == 0x59) {
-        *(unsigned short*)menu->unkFB = 0x100;
+        *(unsigned short*)menu->isLoginPending = 0x100;
         result = ContentMenu_ShowEULA(menu, 0);
         *keepAlive = 0;
     }
-    RC* rc = (RC*)reply->unk08;
+    RC* rc = (RC*)reply->refBlock;
     if (rc) {
         result = (unsigned)_InterlockedExchangeAdd(&rc->strong, -1);
         if ((long)result == 1) {

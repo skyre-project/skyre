@@ -6,8 +6,8 @@
 namespace {
 // Struct_1409b3420_lock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b3420_lock {
-    unsigned int unk00;                 // 00
-    int unk04;                          // 04
+    unsigned int owningThread;                 // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b3420_lock) == 0x8, "Struct_1409b3420_lock layout");
 }
@@ -16,8 +16,8 @@ namespace {
 // Struct_1409b3420_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b3420_self {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x30];          // 38  src: SHAPE (embedded object: address only)
-    unsigned char unk68[0x8];           // 68  src: SHAPE (embedded object: address only)
+    unsigned char table[0x30];          // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char lock[0x8];           // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b3420_self) == 0x70, "Struct_1409b3420_self layout");
 }
@@ -46,7 +46,7 @@ struct StrRef {
 
 extern "C" __int64 sub_1409b3420(Struct_1409b3420_self* self /* src: GUESS (medium) */, int key /* src: GUESS (medium) */, __int64 out /* src: GUESS (medium) */) {
     int keyCopy = key;  // src: GUESS (medium)
-    Struct_1409b3420_lock* lock = (Struct_1409b3420_lock*)&self->unk68;  // src: GUESS (high)
+    Struct_1409b3420_lock* lock = (Struct_1409b3420_lock*)&self->lock;  // src: GUESS (high)
     BSRecursiveLock_Lock(lock, 0);
     unsigned char found = 0;  // src: GUESS (medium)
     // ONE 0x18 out record {ref; BSFixedString; BSFixedString} (retail rsp0-0x40/-0x38/-0x30): sub_1409b7520 fills
@@ -64,7 +64,7 @@ extern "C" __int64 sub_1409b3420(Struct_1409b3420_self* self /* src: GUESS (medi
         BSFixedString_ctor_b1040(&rec.v11, InputEvent_QUserEvent_7eed0());
         BSFixedString_ctor_b1040(&rec.v12, InputEvent_QUserEvent_7eed0());
         // sub_1409b7520 = BSTHashMap_FindEntryByIntKey on self+0x38; a hit with a non-empty name is copied out
-        if (BSTHashMapBase_GetAt_b7520(&self->unk38, &keyCopy, &rec) && rec.v11 != *(long long*)GetEmptyUserEvent()) {
+        if (BSTHashMapBase_GetAt_b7520(&self->table, &keyCopy, &rec) && rec.v11 != *(long long*)GetEmptyUserEvent()) {
             BSFixedString_assign_b11e0((char**)out, &rec.v11);
             found = 1;
         }
@@ -73,14 +73,14 @@ extern "C" __int64 sub_1409b3420(Struct_1409b3420_self* self /* src: GUESS (medi
     // release the recursive lock at self+0x68 (owner tid in low dword, count at +4)
     if (lock) {
         _mm_lfence();
-        if (lock->unk00 == GetCurrentThreadId()) {
-            if ((long)lock->unk04 == 1) {
-                lock->unk00 = 0;
+        if (lock->owningThread == GetCurrentThreadId()) {
+            if ((long)lock->lockCount == 1) {
+                lock->owningThread = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&lock->unk04, 0, 1);
+                _InterlockedCompareExchange((volatile long*)&lock->lockCount, 0, 1);
                 return found;  // src: GUESS (low)
             }
-            _InterlockedDecrement((volatile long*)&lock->unk04);
+            _InterlockedDecrement((volatile long*)&lock->lockCount);
         }
     }
     return found;  // src: GUESS (low)

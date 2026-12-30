@@ -10,7 +10,7 @@ namespace {
 // Struct_141357a20_state_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141357a20_state_2 {
     unsigned char _pad_0[0x88];
-    unsigned char unk88[0x8];  // 88  src: SHAPE (embedded object: address only)
+    unsigned char deleter[0x8];  // 88  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141357a20_state_2) == 0x90, "Struct_141357a20_state_2 layout");
 }
@@ -20,7 +20,7 @@ namespace {
 struct Struct_141357a20_a3 {
     unsigned char _pad_0[0xC];
     unsigned char status[0x4];           // 0C  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x1E20];        // 10  src: SHAPE (embedded object: address only)
+    unsigned char errorCode[0x1E20];        // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char context[0x8];         // 1E30  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_141357a20_a3) == 0x1E38, "Struct_141357a20_a3 layout");
@@ -30,9 +30,9 @@ namespace {
 // Struct_141357a20_state: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141357a20_state {
     unsigned char _pad_0[0x80];
-    unsigned char unk80[0x8];           // 80  src: SHAPE (embedded object: address only)
-    unsigned char unk88[0x440];         // 88  src: SHAPE (embedded object: address only)
-    unsigned char unk4C8[0x8];          // 4C8  src: SHAPE (embedded object: address only)
+    unsigned char response[0x8];           // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char deleter[0x440];         // 88  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char hasResponse[0x8];          // 4C8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141357a20_state) == 0x4D0, "Struct_141357a20_state layout");
 }
@@ -143,7 +143,7 @@ extern "C" unsigned long long* sub_141357a20(unsigned long long* self /* src: GU
 
     long long statusVal = bnet_Mods_MapError(
         *(int*)&response->status,
-        *(int*)&response->unk10,
+        *(int*)&response->errorCode,
         *(void**)&response->context);
 
     if (bnet_HttpResponse_HasError((char*)response)) {
@@ -182,12 +182,12 @@ extern "C" unsigned long long* sub_141357a20(unsigned long long* self /* src: GU
                     self, out, parseErr);
             } else {
                 Struct_141357a20_state* state = (Struct_141357a20_state*)self[0x4605];
-                void* (*oldDel)(char*) = *reinterpret_cast<void* (**)(char*)>((char*)((Struct_141357a20_state_2*)state)->unk88);
-                *reinterpret_cast<void* (**)(char*)>((char*)((Struct_141357a20_state_2*)state)->unk88) = guard.deleter;
+                void* (*oldDel)(char*) = *reinterpret_cast<void* (**)(char*)>((char*)((Struct_141357a20_state_2*)state)->deleter);
+                *reinterpret_cast<void* (**)(char*)>((char*)((Struct_141357a20_state_2*)state)->deleter) = guard.deleter;
                 guard.deleter = oldDel;
 
-                char* oldPtr = *(char**)&state->unk80;
-                *(char**)&state->unk80 = objPtr;
+                char* oldPtr = *(char**)&state->response;
+                *(char**)&state->response = objPtr;
                 guard.ptr = oldPtr;
 
                 if (oldDel) {
@@ -195,7 +195,7 @@ extern "C" unsigned long long* sub_141357a20(unsigned long long* self /* src: GU
                 }
                 guard.ptr = nullptr;
 
-                *(unsigned char*)&state->unk4C8 = 1;
+                *(unsigned char*)&state->hasResponse = 1;
                 *reinterpret_cast<long long*>(self[0x4605] + 0x90) = statusVal;
                 unsigned long long taken = self[0x4605];
                 self[0x4605] = 0;

@@ -5,7 +5,7 @@
 namespace {
 // Struct_1406313e0_slot: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1406313e0_slot {
-    char* unk00;  // 00
+    char* cellArray;  // 00  src: GUESS (low)
 };
 }
 // ClearEntryTable: release table entries at self+0x28 (count self+0xc), then reset counters self+0x10/0x14
@@ -13,16 +13,16 @@ namespace {
 // Struct_1406313e0_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406313e0_table {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406313e0_table) == 0x18, "Struct_1406313e0_table layout");
 }
 namespace {
 // Struct_1406313e0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406313e0_obj {
-    void* unk00;  // 00
+    void* items;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1406313e0_obj) == 0x18, "Struct_1406313e0_obj layout");
@@ -45,17 +45,17 @@ __int64 BGSCellNumericIDArrayMap::Clear() {
         if (table) {
             int remaining = self->mapCapacity;  // src: GUESS (medium)
             if (remaining) {
-                char* slot = (char*)&table->unk10;  // src: GUESS (medium)
+                char* slot = (char*)&table->next;  // src: GUESS (medium)
                 do {
                     --remaining;
                     if (*(void**)slot) {
-                        Struct_1406313e0_obj* obj = (Struct_1406313e0_obj*)((Struct_1406313e0_slot*)slot)[-1].unk00;  // src: GUESS (medium)
+                        Struct_1406313e0_obj* obj = (Struct_1406313e0_obj*)((Struct_1406313e0_slot*)slot)[-1].cellArray;  // src: GUESS (medium)
                         if (obj) {
-                            if (obj->unk00) {
+                            if (obj->items) {
                                 BSTArrayHeapAllocator_Deallocate(obj);
-                                obj->unk10 = 0;
+                                obj->count = 0;
                             }
-                            BSTArrayBase_dtor_e0ca0(&obj->unk10);
+                            BSTArrayBase_dtor_e0ca0(&obj->count);
                             BSTArrayHeapAllocator_dtor(obj);
                             freeRet = ((__int64 (*)(void*, unsigned))operator_delete_sized)(obj, 0x18);
                         }

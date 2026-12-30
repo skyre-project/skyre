@@ -9,17 +9,17 @@ struct Struct_1400015c8_format {
     unsigned char _pad_0[0x2];
     unsigned short version;  // 02  // src: GUESS (confidence: low) (must be 1 or 2; also the divisor scale)
     unsigned char _pad_4[0x8];
-    unsigned short unk0C;               // 0C  // src: GUESS (confidence: low) (the value the count is derived from)
-    unsigned short unk0E;               // 0E  // src: GUESS (confidence: low) (must be 4)
-    unsigned short unk10;               // 10  // src: GUESS (confidence: low) (must be 0x20)
+    unsigned short blockAlign;               // 0C  // src: GUESS (confidence: low) (the value the count is derived from); name src: GUESS (medium)
+    unsigned short bitsPerSample;               // 0E  // src: GUESS (confidence: low) (must be 4); name src: GUESS (medium)
+    unsigned short extraSize;               // 10  // src: GUESS (confidence: low) (must be 0x20); name src: GUESS (medium)
     unsigned short count;               // 12  // src: GUESS (confidence: low) (must match the formula and be non-zero)
-    unsigned short unk14;               // 14  // src: GUESS (confidence: low) (must be 7)
-    unsigned short unk16[14];           // 16  // src: GUESS (confidence: low) (pairs compared with two tables)
+    unsigned short coefCount;               // 14  // src: GUESS (confidence: low) (must be 7); name src: GUESS (medium)
+    unsigned short coefficients[14];           // 16  // src: GUESS (confidence: low) (pairs compared with two tables); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1400015c8_format) == 0x32, "Struct_1400015c8_format layout");
-static_assert(offsetof(Struct_1400015c8_format, unk0C) == 0x0C, "Struct_1400015c8_format unk0C offset");
+static_assert(offsetof(Struct_1400015c8_format, blockAlign) == 0x0C, "Struct_1400015c8_format unk0C offset");
 static_assert(offsetof(Struct_1400015c8_format, count) == 0x12, "Struct_1400015c8_format count offset");
-static_assert(offsetof(Struct_1400015c8_format, unk16) == 0x16, "Struct_1400015c8_format unk16 offset");
+static_assert(offsetof(Struct_1400015c8_format, coefficients) == 0x16, "Struct_1400015c8_format unk16 offset");
 }
 extern "C" unsigned short DAT_141a21310[7];
 extern "C" unsigned short DAT_141a21320[7];
@@ -67,14 +67,14 @@ int XAPOBaseWaveHlpNameSpace::IsValidAdpcmWaveFormat(void* f__p) {
     int ok = 1;
     if (f->version != 1)
         ok = f->version == 2;
-    if (f->unk0E != 4)
+    if (f->bitsPerSample != 4)
         ok = 0;
-    if (f->unk10 != 0x20)
+    if (f->extraSize != 0x20)
         ok = 0;
 
     if (ok) {
-        if (f->unk14 == 7) {
-            const unsigned short* pair = f->unk16;
+        if (f->coefCount == 7) {
+            const unsigned short* pair = f->coefficients;
             for (int k = 0; k < 7; ++k) {
                 if (pair[0] != ByteTable_00010002[k])
                     ok = 0;
@@ -88,7 +88,7 @@ int XAPOBaseWaveHlpNameSpace::IsValidAdpcmWaveFormat(void* f__p) {
 
         const int count = f->count;
         const int version = f->version;
-        if (count != 8 * (f->unk0C - 7 * version) / (4 * version) + 2)
+        if (count != 8 * (f->blockAlign - 7 * version) / (4 * version) + 2)
             ok = 0;
         if (count == 0)
             ok = 0;

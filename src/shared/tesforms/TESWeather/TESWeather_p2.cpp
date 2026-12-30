@@ -7,16 +7,16 @@ namespace {
 // Struct_140309540_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140309540_this {
     unsigned char _pad_0[0x28];
-    unsigned long long unk28;  // 28
+    unsigned long long upperCloudTexture;  // 28  src: GUESS (medium)
     unsigned char _pad_30[0x8];
-    unsigned long long unk38;  // 38
+    unsigned long long horizonCloudTexture;  // 38  src: GUESS (medium)
     unsigned char _pad_40[0x8];
-    unsigned long long unk48;  // 48
+    unsigned long long lowerCloudTexture;  // 48  src: GUESS (medium)
     unsigned char _pad_50[0x210];
-    unsigned int unk260;                // 260
-    unsigned int unk264;                // 264
-    unsigned int unk268;                // 268
-    unsigned int unk26C;                // 26C
+    unsigned int cloudColorSunrise;                // 260  src: GUESS (medium)
+    unsigned int cloudColorDay;                // 264  src: GUESS (medium)
+    unsigned int cloudColorSunset;                // 268  src: GUESS (medium)
+    unsigned int cloudColorNight;                // 26C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140309540_this) == 0x270, "Struct_140309540_this layout");
 }
@@ -43,22 +43,22 @@ void TESWeather::MakeDefault() {
     // tag 0x65 covers the cloud texture path allocations
     {
         TagScope scope(0x65);
-        BSFixedString_write(&((Struct_140309540_this*)this)->unk28, "Sky\\WastelandCloudCloudyUpper01.dds");
+        BSFixedString_write(&((Struct_140309540_this*)this)->upperCloudTexture, "Sky\\WastelandCloudCloudyUpper01.dds");
     }
     {
         TagScope scope(0x65);
-        BSFixedString_write(&((Struct_140309540_this*)this)->unk38, "Sky\\WastelandCloudHorizon01.dds");
+        BSFixedString_write(&((Struct_140309540_this*)this)->horizonCloudTexture, "Sky\\WastelandCloudHorizon01.dds");
     }
     {
         TagScope scope(0x65);
-        BSFixedString_write(&((Struct_140309540_this*)this)->unk48, "Sky\\WastelandCloudCloudyLower01.dds");
+        BSFixedString_write(&((Struct_140309540_this*)this)->lowerCloudTexture, "Sky\\WastelandCloudCloudyLower01.dds");
     }
     *(uint8_t*)((char*)this + offsetof(TESWeather, cloudLayerSpeedY[0])) = 0x33;
     *(uint8_t*)&this->cloudLayerSpeedX = 0x33;
-    ((Struct_140309540_this*)this)->unk260 = 0x5B4B46;
-    ((Struct_140309540_this*)this)->unk264 = 0x9B9B9B;
-    ((Struct_140309540_this*)this)->unk268 = 0x6C5953;
-    ((Struct_140309540_this*)this)->unk26C = 0x1C140F;
+    ((Struct_140309540_this*)this)->cloudColorSunrise = 0x5B4B46;
+    ((Struct_140309540_this*)this)->cloudColorDay = 0x9B9B9B;
+    ((Struct_140309540_this*)this)->cloudColorSunset = 0x6C5953;
+    ((Struct_140309540_this*)this)->cloudColorNight = 0x1C140F;
     this->data.windSpeed = 0x33;
     *(uint32_t*)&this->data.transDelta = 0xFFFFFF;
     *(uint32_t*)&this->data.precipitationEndFadeOut = 0x32FF00FF;

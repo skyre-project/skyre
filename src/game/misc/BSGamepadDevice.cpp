@@ -15,15 +15,15 @@ namespace {
 // Struct_140e12230_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e12230_self {
     unsigned char _pad_0[0x70];
-    void* unk70;  // 70
+    void* sinks;  // 70  src: GUESS (medium)
     unsigned char _pad_78[0x8];
-    unsigned char unk80[0x8];           // 80  src: SHAPE (embedded object: address only)
-    void* unk88;                        // 88
+    unsigned char sinkCount[0x8];           // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* pendingRegisters;                        // 88  src: GUESS (medium)
     unsigned char _pad_90[0x8];
-    unsigned char unk98[0x8];           // 98  src: SHAPE (embedded object: address only)
-    void* unkA0;                        // A0
+    unsigned char registerCount[0x8];           // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* pendingUnregisters;                        // A0  src: GUESS (medium)
     unsigned char _pad_A8[0x8];
-    unsigned char unkB0[0x8];  // B0  src: SHAPE (embedded object: address only)
+    unsigned char unregisterCount[0x8];  // B0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e12230_self) == 0xB8, "Struct_140e12230_self layout");
 }
@@ -158,25 +158,25 @@ void** BSGamepadDevice::Destruct_140e12230() {
         BSInputDevice* self = this;  // src: GUESS (medium) (raw base for offset-based calls)
         // Each pair: release the held buffer if set (BSTArrayBase::FreeBuffer), clear its size, then tear down both.
         if ((self_->pendingUnregisters).data) {
-            BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)(&((Struct_140e12230_self*)self)->unkA0));
+            BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)(&((Struct_140e12230_self*)self)->pendingUnregisters));
             (self_->pendingUnregisters).size = 0;
         }
-        BSTArrayBase_dtor_e0ca0(((Struct_140e12230_self*)self)->unkB0);
-        BSTArrayHeapAllocator_dtor(&((Struct_140e12230_self*)self)->unkA0);
+        BSTArrayBase_dtor_e0ca0(((Struct_140e12230_self*)self)->unregisterCount);
+        BSTArrayHeapAllocator_dtor(&((Struct_140e12230_self*)self)->pendingUnregisters);
 
         if ((self_->pendingRegisters).data) {
-            BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)(&((Struct_140e12230_self*)self)->unk88));
+            BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)(&((Struct_140e12230_self*)self)->pendingRegisters));
             (self_->pendingRegisters).size = 0;
         }
-        BSTArrayBase_dtor_e0ca0(((Struct_140e12230_self*)self)->unk98);
-        BSTArrayHeapAllocator_dtor(&((Struct_140e12230_self*)self)->unk88);
+        BSTArrayBase_dtor_e0ca0(((Struct_140e12230_self*)self)->registerCount);
+        BSTArrayHeapAllocator_dtor(&((Struct_140e12230_self*)self)->pendingRegisters);
 
         if ((self_->sinks).data) {
-            BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)(&((Struct_140e12230_self*)self)->unk70));
+            BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)(&((Struct_140e12230_self*)self)->sinks));
             (self_->sinks).size = 0;
         }
-        BSTArrayBase_dtor_e0ca0(((Struct_140e12230_self*)self)->unk80);
-        BSTArrayHeapAllocator_dtor(&((Struct_140e12230_self*)self)->unk70);
+        BSTArrayBase_dtor_e0ca0(((Struct_140e12230_self*)self)->sinkCount);
+        BSTArrayHeapAllocator_dtor(&((Struct_140e12230_self*)self)->sinks);
 
         // Reset vtable to this class's table, then destroy base sub-objects.
         *(void**)self = BSInputDevice_vftable;

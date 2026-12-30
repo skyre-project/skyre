@@ -7,7 +7,7 @@ namespace {
 // Struct_1405adf80_rsi: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405adf80_rsi {
     void* unk00;                        // 00
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char capture[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405adf80_rsi) == 0x10, "Struct_1405adf80_rsi layout");
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_1405adf80_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405adf80_a1 {
     unsigned char _pad_0[0x40];
-    void* unk40;                        // 40
+    void* callback;                        // 40  src: GUESS (medium)
     unsigned long long unk48;           // 48
 };
 static_assert(sizeof(Struct_1405adf80_a1) == 0x50, "Struct_1405adf80_a1 layout");
@@ -26,7 +26,7 @@ namespace {
 // Struct_1405adf80_rbx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405adf80_rbx {
     unsigned char _pad_0[0x38];
-    unsigned long long unk38;           // 38
+    unsigned long long callback;           // 38  src: GUESS (medium)
     unsigned long long unk40;           // 40
 };
 static_assert(sizeof(Struct_1405adf80_rbx) == 0x48, "Struct_1405adf80_rbx layout");
@@ -41,12 +41,12 @@ extern "C" void* sub_1405adf80(Struct_1405adf80_a1* source /* src: GUESS (low) *
         ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
     Struct_1405adf80_rsi* rsi = (Struct_1405adf80_rsi*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x50, 0, 0);
     rsi->unk00 = std_BSPlatform_BSUserContent_Ref_vftable;
-    Struct_1405adf80_rbx* rbx = (Struct_1405adf80_rbx*)&rsi->unk08;
-    rbx->unk38 = 0;
-    char* obj = (char*)source->unk40;
+    Struct_1405adf80_rbx* rbx = (Struct_1405adf80_rbx*)&rsi->capture;
+    rbx->callback = 0;
+    char* obj = (char*)source->callback;
     if (obj) {
         unsigned long long r = (*(unsigned long long (**)(void*, void*))(*(char**)obj))(obj, rbx);
-        rbx->unk38 = r;
+        rbx->callback = r;
     }
     rbx->unk40 = source->unk48;
     return rsi;

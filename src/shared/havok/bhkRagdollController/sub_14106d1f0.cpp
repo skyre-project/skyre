@@ -8,17 +8,17 @@ namespace {
 // Struct_14106d1f0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14106d1f0_self {
     unsigned char _pad_0[0x50];
-    void* unk50;  // 50
+    void* ragdoll;  // 50  src: GUESS (medium)
     unsigned char _pad_58[0x2B0];
     int unk308;  // 308
     unsigned char _pad_30C[0x4];
-    long long unk310;                   // 310
+    long long startTime;                   // 310  src: GUESS (medium)
     long long scaled;                   // 318  src: GUESS (low)
     unsigned char _pad_320[0x10];
     float scale;  // 330  src: GUESS (low)
     unsigned char _pad_334[0x46];
-    char unk37A;                        // 37A
-    unsigned char unk37B;               // 37B
+    char isEnabled;                        // 37A  src: GUESS (low)
+    unsigned char isActive;               // 37B  src: GUESS (medium)
     unsigned char _pad_37C[0x4];
 };
 static_assert(sizeof(Struct_14106d1f0_self) == 0x380, "Struct_14106d1f0_self layout");
@@ -29,13 +29,13 @@ extern "C" char bhkRagdollController_ResetConstraintMotors(void* p);  // 1410778
 extern "C" float DAT_1420ccad4;
 
 extern "C" char sub_14106d1f0(Struct_14106d1f0_self* self /* src: GUESS (high) */, char enable /* src: GUESS (medium) */) {
-    unsigned char wasActive = self->unk37B;  // src: GUESS (medium)
-    bool active = (self->unk37A != 0) && (enable != 0);  // src: GUESS (medium)
-    self->unk37B = (unsigned char)active;
+    unsigned char wasActive = self->isActive;  // src: GUESS (medium)
+    bool active = (self->isEnabled != 0) && (enable != 0);  // src: GUESS (medium)
+    self->isActive = (unsigned char)active;
     if (active) {
         if (!wasActive) {
             float scale = self->scale;  // src: GUESS (low)
-            self->unk310 = BSPrecisionTimer_GetTimer();
+            self->startTime = BSPrecisionTimer_GetTimer();
             s64 scaled = (long long)(BSPrecisionTimer_fFrequencyMS * scale);  // src: GUESS (low) [retyped scaled -> s64: GUESS (confidence: low), read off the code]
             self->scaled = scaled;
             return (char)scaled;
@@ -44,7 +44,7 @@ extern "C" char sub_14106d1f0(Struct_14106d1f0_self* self /* src: GUESS (high) *
     } else {
         char result = 0;  // src: GUESS (medium)
         if (wasActive) {
-            result = bhkRagdollController_ResetConstraintMotors(self->unk50);
+            result = bhkRagdollController_ResetConstraintMotors(self->ragdoll);
             self->scaled = 0;
         }
         self->unk308 = -1;

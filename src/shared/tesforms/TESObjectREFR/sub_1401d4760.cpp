@@ -4,10 +4,10 @@
 namespace {
 // Struct_1401d4760_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401d4760_table {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* entries;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401d4760_table) == 0x18, "Struct_1401d4760_table layout");
 }
@@ -34,7 +34,7 @@ struct Struct_1401d4760_childList {
     unsigned char _pad_0[0x118];
     void* children;  // 118  src: GUESS (low)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_1401d4760_childList) == 0x128, "Struct_1401d4760_childList layout");
@@ -65,22 +65,22 @@ extern "C" void sub_1401d4760(Opaque_1401d4760_owner* owner /* src: GUESS (low) 
                 AllocFunctorLocal functor /* src: GUESS (low) */;
                 functor.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
                 functor.ctx = (char*)table;
-                unsigned slot /* src: GUESS (medium) */ = BSTArrayBase_AddUninitialized(&table->unk10, &functor,
-                                                                                        table->unk08, 8);
+                unsigned slot /* src: GUESS (medium) */ = BSTArrayBase_AddUninitialized(&table->count, &functor,
+                                                                                        table->capacity, 8);
                 if (slot != 0xFFFFFFFFu)
-                    ((void**)table->unk00)[slot] = node;
+                    ((void**)table->entries)[slot] = node;
             }
         }
     LABEL_10: {
         Struct_1401d4760_childList* childList /* src: GUESS (medium) */ = (Struct_1401d4760_childList*)(*(void* (**)(void*))(*(char**)node + 0x18))(node);
         if (childList) {
             unsigned i /* src: GUESS (medium) */ = 0;
-            if (childList->unk122) {
+            if (childList->childCount) {
                 do {
                     void** children /* src: GUESS (medium) */ = (void**)childList->children;
                     sub_1401d4760(owner, (unsigned char*)children[i], index, table);
                     i = i + 1;
-                } while (i < childList->unk122);
+                } while (i < childList->childCount);
             }
         }
     }

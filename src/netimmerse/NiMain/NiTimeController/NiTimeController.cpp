@@ -71,7 +71,7 @@ namespace {
 // Struct_140ef85d0_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ef85d0_child {
     unsigned char _pad_0[0x40];
-    Struct_140ef85d0_child* unk40;  // 40
+    Struct_140ef85d0_child* next;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ef85d0_child) == 0x48, "Struct_140ef85d0_child layout");
 }
@@ -81,7 +81,7 @@ namespace {
 // Struct_140ef85d0_linkA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ef85d0_linkA {
     unsigned char _pad_0[0x18];
-    long long unk18;  // 18
+    long long controllers;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ef85d0_linkA) == 0x20, "Struct_140ef85d0_linkA layout");
 }
@@ -90,11 +90,11 @@ namespace {
 struct Struct_140ef85d0_self {
     Struct_140ef85d0_unk00* unk00;  // 00
     unsigned char _pad_8[0x10];
-    Struct_140ef85d0_child* unk18;  // 18
+    Struct_140ef85d0_child* controllers;  // 18  src: GUESS (low) (field of NiObjectNET)
     unsigned char _pad_20[0xF8];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_140ef85d0_self) == 0x128, "Struct_140ef85d0_self layout");
@@ -514,31 +514,31 @@ long long NiTimeController::StopAnimations(void* self__p) {
     SKD_FN(140ef85d0);
     Struct_140ef85d0_self* self = (Struct_140ef85d0_self*)self__p;
     // Walk the child list (sibling link at +0x40), calling vslot 0x130/8 on each.
-    Struct_140ef85d0_child* child = self->unk18;  // src: GUESS (medium)
+    Struct_140ef85d0_child* child = self->controllers;  // src: GUESS (medium)
     while (child) {
         (*(void (**)(void*))(*(char**)child + 0x130))(child);
-        child = child->unk40;
+        child = child->next;
     }
     Struct_140ef85d0_avObj* avObj = (Struct_140ef85d0_avObj*)(*(void* (**)(void*))(self->unk00)->unk38)(self);  // src: GUESS (medium)
     if (avObj) {
         // Recurse into the two linked objects at +0x128 / +0x120 when they have a nonzero field at +0x18.
         Struct_140ef85d0_linkA* linkA = avObj->linkA;  // src: GUESS (low)
-        if (linkA && linkA->unk18)
+        if (linkA && linkA->controllers)
             NiTimeController_StopAnimations((Struct_140ef85d0_self*)linkA);
         Struct_140ef85d0_linkA* linkB = avObj->linkB;  // src: GUESS (low)
-        if (linkB && linkB->unk18)
+        if (linkB && linkB->controllers)
             NiTimeController_StopAnimations((Struct_140ef85d0_self*)linkB);
     }
     long long ret = (long long)((NiObjectNET*)self)->AsNode();  // src: GUESS (low)
     if (ret) {
         // Recurse over the pointer array at +0x118, whose count is the ushort at +0x122.
         unsigned int idx = 0;  // src: GUESS (medium)
-        if (self->unk122) {
+        if (self->childCount) {
             do {
-                Opaque_140ef85d0_entry* entry = (Opaque_140ef85d0_entry*)*(char**)((char*)self->unk118 + 8 * idx);  // src: GUESS (medium)
+                Opaque_140ef85d0_entry* entry = (Opaque_140ef85d0_entry*)*(char**)((char*)self->children + 8 * idx);  // src: GUESS (medium)
                 if (entry)
                     NiTimeController_StopAnimations((Struct_140ef85d0_self*)entry);
-                ret = self->unk122;
+                ret = self->childCount;
                 idx = idx + 1;
             } while (idx < (unsigned int)ret);
         }

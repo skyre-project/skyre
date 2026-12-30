@@ -9,8 +9,8 @@ namespace {
 // Struct_140d120c0_cursor: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140d120c0_cursor {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
-    long long unk18;                    // 18
+    long long nextIndex;                    // 10  src: GUESS (medium)
+    long long name;                    // 18  src: GUESS (medium)
 };
 }
 
@@ -18,7 +18,7 @@ namespace {
 // Struct_140d120c0_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d120c0_result {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long sizeMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d120c0_result) == 0x10, "Struct_140d120c0_result layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_140d120c0_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d120c0_v6 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d120c0_v6) == 0x18, "Struct_140d120c0_v6 layout");
@@ -44,15 +44,15 @@ extern "C" __int64 sub_140d120c0(__int64* tableRef /* src: GUESS (high) */) {
     Struct_140d120c0_result* result = (Struct_140d120c0_result*)(*tableRef);
     if (result) {
         char* cursor = nullptr;
-        __int64 remaining = result->unk08 + 1;
+        __int64 remaining = result->sizeMask + 1;
         do {
             __int64 entries = *tableRef;
-            if (*(__int64*)&((Struct_140d120c0_cursor*)((char*)cursor + entries))->unk10 != (__int64)0xFFFFFFFFFFFFFFFEull) {
+            if (*(__int64*)&((Struct_140d120c0_cursor*)((char*)cursor + entries))->nextIndex != (__int64)0xFFFFFFFFFFFFFFFEull) {
                 GASValue_dtor(cursor + entries + 0x20);
-                Struct_140d120c0_v6* valueNode = (Struct_140d120c0_v6*)(*(__int64*)&((Struct_140d120c0_cursor*)((char*)cursor + entries))->unk18);
-                if ((valueNode->unk10)-- == 1)
+                Struct_140d120c0_v6* valueNode = (Struct_140d120c0_v6*)(*(__int64*)&((Struct_140d120c0_cursor*)((char*)cursor + entries))->name);
+                if ((valueNode->refCount)-- == 1)
                     GASStringNode_ReleaseNode((Obj*)valueNode);
-                *(__int64*)&((Struct_140d120c0_cursor*)((char*)cursor + entries))->unk10 = 0xFFFFFFFFFFFFFFFEull;
+                *(__int64*)&((Struct_140d120c0_cursor*)((char*)cursor + entries))->nextIndex = 0xFFFFFFFFFFFFFFFEull;
             }
             cursor += 0x30;
             --remaining;

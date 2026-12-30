@@ -29,7 +29,7 @@ struct Struct_140fca3b0_self {
     unsigned char _pad_8[0x4];
     int unk0C;  // 0C
     unsigned char _pad_10[0x10];
-    void* unk20;  // 20
+    void* entries;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fca3b0_self) == 0x28, "Struct_140fca3b0_self layout");
 }
@@ -39,7 +39,7 @@ extern "C" void BSResource_DeallocateTagged_cadc0(void* a1);  // 140fcadc0
 extern "C" long long sub_140fca3b0(Struct_140fca3b0_self* self /* src: GUESS (medium) */) {
     s64 result = 0;
     try {
-        Struct_140fca3b0_entry* entry = (Struct_140fca3b0_entry*)self->unk20;  // src: GUESS (medium)
+        Struct_140fca3b0_entry* entry = (Struct_140fca3b0_entry*)self->entries;  // src: GUESS (medium)
         if (entry) {
             int count = self->count;  // src: GUESS (medium)
             if (count) {
@@ -52,12 +52,12 @@ extern "C" long long sub_140fca3b0(Struct_140fca3b0_self* self /* src: GUESS (me
                     }
                     ++entry;
                 } while (count);
-                entry = (Struct_140fca3b0_entry*)self->unk20;
+                entry = (Struct_140fca3b0_entry*)self->entries;
             }
             // BSResource_DeallocateTagged (known name, comment only)
             BSResource_DeallocateTagged_cadc0(entry);
             *(long long*)&self->count = 0;
-            self->unk20 = 0;
+            self->entries = 0;
             self->unk0C = 0;
         } else {
             *(long long*)&self->count = 0;

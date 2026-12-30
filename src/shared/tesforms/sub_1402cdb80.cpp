@@ -31,10 +31,10 @@ static_assert(sizeof(Struct_1402cdb80_mgr) == 0x18, "Struct_1402cdb80_mgr layout
 namespace {
 // Struct_1402cdb80_filterCtx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402cdb80_filterCtx {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* cell;                        // 00  src: GUESS (medium)
+    void* references;                        // 08  src: GUESS (medium)
+    void* cellX;                        // 10  src: GUESS (medium)
+    void* cellY;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402cdb80_filterCtx) == 0x20, "Struct_1402cdb80_filterCtx layout");
 }
@@ -93,26 +93,26 @@ extern "C" unsigned int sub_1402cdb80(clib::BSTScatterTableBody* self, char*** f
             RefGuard g(((char*)ref));  // src: GUESS (medium)
             Struct_1402cdb80_filterCtx* filterCtx = (Struct_1402cdb80_filterCtx*)*filter;  // src: GUESS (medium)
             if (ref && ref->parentCell == nullptr) {
-                Struct_1402cdb80_mgr* mgr = (Struct_1402cdb80_mgr*)*(char**)filterCtx->unk00;  // src: GUESS (medium)
+                Struct_1402cdb80_mgr* mgr = (Struct_1402cdb80_mgr*)*(char**)filterCtx->cell;  // src: GUESS (medium)
                 unsigned int flags = mgr->flags;  // src: GUESS (medium)
                 bool(__fastcall * fullLodCheck)(char*) = ((bool(__fastcall*)(char*))(*(const TESObjectREFR_vtbl**)ref)->GetFullLODRef);  // src: GUESS (medium); class: GUESS (confidence: medium) (read, not recorded)
                 // flags bit 13 selects the vfunc-gated path
                 if ((flags >> 13) & 1) {
                     if (fullLodCheck((char*)ref))
-                        BSTArray_NiPointer_T_push_back(filterCtx->unk08, &g.p);
+                        BSTArray_NiPointer_T_push_back(filterCtx->references, &g.p);
                 } else if (!fullLodCheck((char*)ref)) {
                     ref = (TESObjectREFR*)g.p;
                     float x = ref->data.location.x;  // src: GUESS (low)
                     float ix = (float)(int)x;  // src: GUESS (low)
                     if (x - ix < 0.0f)
                         ix -= kFloat_1_copy10;
-                    if (*(int*)filterCtx->unk10 == ((int)ix >> 12)) {
+                    if (*(int*)filterCtx->cellX == ((int)ix >> 12)) {
                         float y = ref->data.location.y;  // src: GUESS (low)
                         float iy = (float)(int)y;  // src: GUESS (low)
                         if (y - iy < 0.0f)
                             iy -= kFloat_1_copy10;
-                        if (*(int*)filterCtx->unk18 == ((int)iy >> 12))
-                            TESObjectCELL_AddReference_d6f80((TESObjectCELL*)*(long long**)filterCtx->unk00, ref, 0);
+                        if (*(int*)filterCtx->cellY == ((int)iy >> 12))
+                            TESObjectCELL_AddReference_d6f80((TESObjectCELL*)*(long long**)filterCtx->cell, ref, 0);
                     }
                 }
             }

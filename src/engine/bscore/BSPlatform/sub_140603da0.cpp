@@ -7,9 +7,9 @@
 namespace {
 // Struct_140603da0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140603da0_entry {
-    unsigned int unk00;  // 00
+    unsigned int contentId;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* name;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140603da0_entry) == 0x10, "Struct_140603da0_entry layout");
 }
@@ -17,11 +17,11 @@ static_assert(sizeof(Struct_140603da0_entry) == 0x10, "Struct_140603da0_entry la
 namespace {
 // Struct_140603da0_query: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140603da0_query {
-    unsigned int unk00;                 // 00
+    unsigned int contentId;                 // 00  src: GUESS (medium)
     unsigned int unk04;                 // 04
-    void* unk08;                        // 08
+    void* name;                        // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* altName;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140603da0_query) == 0x20, "Struct_140603da0_query layout");
 }
@@ -56,26 +56,26 @@ extern "C" char sub_140603da0(Struct_140603da0_query* query /* src: GUESS (low) 
     unsigned(&keys)[2] = rec.v17;  // src: GUESS (medium)
     if (table->size) {
         for (;;) {
-            keys[0] = query->unk00;
+            keys[0] = query->contentId;
             keys[1] = query->unk04;
             char*& name1 = rec.s8.a;  // src: GUESS (medium)
             int& name1Meta = rec.s8.b;  // src: GUESS (low)
             name1 = 0;
             name1Meta = 0;
-            const char* name1Src = query->unk08 ? (const char*)query->unk08 : str_Empty_19;  // src: GUESS (medium)
+            const char* name1Src = query->name ? (const char*)query->name : str_Empty_19;  // src: GUESS (medium)
             BSString_Set_0d710(&rec.s8, name1Src, 0);
             char*& name2 = rec.s18.a;  // src: GUESS (medium)
             int& name2Meta = rec.s18.b;  // src: GUESS (low)
             name2 = 0;
             name2Meta = 0;
-            const char* name2Src = query->unk18 ? (const char*)query->unk18 : str_Empty_19;  // src: GUESS (medium)
+            const char* name2Src = query->altName ? (const char*)query->altName : str_Empty_19;  // src: GUESS (medium)
             BSString_Set_0d710(&rec.s18, name2Src, 0);
             unsigned long long offset = (unsigned long long)index << 6;  // src: GUESS (medium)
             Struct_140603da0_entry* entry = (Struct_140603da0_entry*)((char*)table->data + offset);  // src: GUESS (medium)
-            const char* entryName = entry->unk08 ? (const char*)entry->unk08 : str_Empty_19;  // src: GUESS (medium)
+            const char* entryName = entry->name ? (const char*)entry->name : str_Empty_19;  // src: GUESS (medium)
             const char* name1Str = name1 ? name1 : str_Empty_19;  // src: GUESS (medium)
             bool namesMatch = entryName ? (_stricmp(name1Str, entryName) == 0) : (name1 == 0);  // src: GUESS (medium)
-            bool matched = namesMatch && (keys[0] == entry->unk00);  // src: GUESS (medium)
+            bool matched = namesMatch && (keys[0] == entry->contentId);  // src: GUESS (medium)
             BSPlatform_ContentId_dtor(&rec);
             if (matched)
                 break;

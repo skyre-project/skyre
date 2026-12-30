@@ -228,7 +228,7 @@ namespace {
 // Struct_1407e8080_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407e8080_obj {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407e8080_obj) == 0x28, "Struct_1407e8080_obj layout");
 }
@@ -237,7 +237,7 @@ namespace {
 // Struct_1407e8080_obj2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407e8080_obj2 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407e8080_obj2) == 0x28, "Struct_1407e8080_obj2 layout");
 }
@@ -265,7 +265,7 @@ namespace {
 // Struct_1407e5a70_processList: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407e5a70_processList {
     unsigned char _pad_0[0x1A8];
-    int unk1A8;  // 1A8
+    int overlapCount;  // 1A8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407e5a70_processList) == 0x1AC, "Struct_1407e5a70_processList layout");
 }
@@ -274,7 +274,7 @@ namespace {
 // Struct_1407e5a70_procListA: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407e5a70_procListA {
     unsigned char _pad_0[0x1A0];
-    char* unk1A0;  // 1A0
+    char* overlaps;  // 1A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407e5a70_procListA) == 0x1A8, "Struct_1407e5a70_procListA layout");
 }
@@ -312,7 +312,7 @@ namespace {
 // Struct_1407e8080_objectReference: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407e8080_objectReference {
     unsigned char _pad_0[0xC8];
-    float unkC8;  // C8
+    float force;  // C8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407e8080_objectReference) == 0xCC, "Struct_1407e8080_objectReference layout");
 }
@@ -341,7 +341,7 @@ namespace {
 // Struct_1407e8080_col: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407e8080_col {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int collisionFilterInfo;  // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407e8080_col) == 0x30, "Struct_1407e8080_col layout");
 }
@@ -350,7 +350,7 @@ namespace {
 // Struct_1407e8080_col2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407e8080_col2 {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int collisionFilterInfo;  // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407e8080_col2) == 0x30, "Struct_1407e8080_col2 layout");
 }
@@ -368,9 +368,9 @@ namespace {
 // Struct_1407e5a70_procEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407e5a70_procEntry {
     unsigned char _pad_0[0x20];
-    signed char unk20;  // 20
+    signed char ownerOffset;  // 20  src: GUESS (medium)
     unsigned char _pad_21[0x7];
-    unsigned char unk28;  // 28
+    unsigned char broadPhaseType;  // 28  src: GUESS (medium)
     unsigned char _pad_29[0x7];
 };
 static_assert(sizeof(Struct_1407e5a70_procEntry) == 0x30, "Struct_1407e5a70_procEntry layout");
@@ -1437,12 +1437,12 @@ void Explosion::FindTargets() {
         int loopIndex = 0;  // src: GUESS (high)
         Struct_1407e5a70_processList* processList = (Struct_1407e5a70_processList*)*(char**)&((bhkSerializable*)(*(uint64_t*)&this->phantom))->referencedObject;  // src: GUESS (medium)
         ((hkpPhantom*)processList)->ensureDeterministicOrder();
-        if (processList->unk1A8 > 0) {
+        if (processList->overlapCount > 0) {
             long long byteOffset = 0;  // src: GUESS (high)
             do {
                 Struct_1407e5a70_procListA* procListA = (Struct_1407e5a70_procListA*)*(char**)&((bhkSerializable*)(*(uint64_t*)&this->phantom))->referencedObject;  // src: GUESS (medium)
                 ((hkpPhantom*)procListA)->ensureDeterministicOrder();
-                NiAVObject* entry = (NiAVObject*)*(char**)(procListA->unk1A0 + byteOffset);  // src: GUESS (medium)
+                NiAVObject* entry = (NiAVObject*)*(char**)(procListA->overlaps + byteOffset);  // src: GUESS (medium)
                 NiAVObject* collidable = TESHavokUtilities_FindCollidableObject(entry);  // src: GUESS (medium)
                 TESForm* refr = (TESForm*)TESObjectREFR_FindReferenceFor3D(collidable);  // src: GUESS (medium)
                 RefGuard_1407e5a70 guard((char*)refr);
@@ -1451,10 +1451,10 @@ void Explosion::FindTargets() {
                     if (!actorPtr || (!actorPtr->IsGhost() && (!filter || ((Actor*)filter)->CheckValidTarget(actorPtr)))) {
                         Struct_1407e5a70_procListA* procListB = (Struct_1407e5a70_procListA*)*(char**)&((bhkSerializable*)(*(uint64_t*)&this->phantom))->referencedObject;  // src: GUESS (medium)
                         ((hkpPhantom*)procListB)->ensureDeterministicOrder();
-                        Struct_1407e5a70_procEntry* procEntry = (Struct_1407e5a70_procEntry*)*(char**)(procListB->unk1A0 + byteOffset);  // src: GUESS (medium)
+                        Struct_1407e5a70_procEntry* procEntry = (Struct_1407e5a70_procEntry*)*(char**)(procListB->overlaps + byteOffset);  // src: GUESS (medium)
                         bool flagResult = false;  // src: GUESS (low)
-                        if (procEntry->unk28 == 1) {
-                            Struct_1407e5a70_subNode* subNode = (Struct_1407e5a70_subNode*)((char*)procEntry + procEntry->unk20);  // src: GUESS (low)
+                        if (procEntry->broadPhaseType == 1) {
+                            Struct_1407e5a70_subNode* subNode = (Struct_1407e5a70_subNode*)((char*)procEntry + procEntry->ownerOffset);  // src: GUESS (low)
                             if (subNode) {
                                 int subFlag = subNode->subFlag;  // src: GUESS (low)
                                 flagResult = IsDynamicMotionType(&subFlag);
@@ -1483,7 +1483,7 @@ void Explosion::FindTargets() {
                 byteOffset += 8;
                 Struct_1407e5a70_processList* procListC = (Struct_1407e5a70_processList*)*(char**)&((bhkSerializable*)(*(uint64_t*)&this->phantom))->referencedObject;  // src: GUESS (medium)
                 ((hkpPhantom*)procListC)->ensureDeterministicOrder();
-                if (loopIndex >= procListC->unk1A8)
+                if (loopIndex >= procListC->overlapCount)
                     break;
             } while (true);
         }
@@ -2180,7 +2180,7 @@ void Explosion::PushRigidBody(bhkRefObject* rigidBody /* src: GUESS (high) */) {
     if (!rigidBody)
         return;
 
-    float force = ((Struct_1407e8080_objectReference*)this->data.objectReference)->unkC8;
+    float force = ((Struct_1407e8080_objectReference*)this->data.objectReference)->force;
     float dirX = 0.0f;
     if (force <= 0.0f)
         return;
@@ -2213,8 +2213,8 @@ void Explosion::PushRigidBody(bhkRefObject* rigidBody /* src: GUESS (high) */) {
     }
 
     Struct_1407e8080_obj* obj = (Struct_1407e8080_obj*)*(char**)&rigidBody->referencedObject;
-    Struct_1407e8080_col* col = (Struct_1407e8080_col*)(obj ? (char*)&obj->unk20 : nullptr);
-    unsigned layer = (obj && col) ? (col->unk2C & 0x7F) : 0;
+    Struct_1407e8080_col* col = (Struct_1407e8080_col*)(obj ? (char*)&obj->collidable : nullptr);
+    unsigned layer = (obj && col) ? (col->collisionFilterInfo & 0x7F) : 0;
     if (layer == 8 || (layer - 0x20) <= 1u) {
         dirZ += fExplosionForceClutterUpBias;
     }
@@ -2230,8 +2230,8 @@ void Explosion::PushRigidBody(bhkRefObject* rigidBody /* src: GUESS (high) */) {
         RefGuard_1407e8080 ref2((char*)TESObjectREFR_FindReferenceFor3D(node));
         if (ref2.p && ref2.p == ref1.p) {
             Struct_1407e8080_obj2* obj2 = (Struct_1407e8080_obj2*)*(char**)&rigidBody->referencedObject;
-            Struct_1407e8080_col2* col2 = (Struct_1407e8080_col2*)(obj2 ? (char*)&obj2->unk20 : nullptr);
-            unsigned layer2 = (obj2 && col2) ? (col2->unk2C & 0x7F) : 0;
+            Struct_1407e8080_col2* col2 = (Struct_1407e8080_col2*)(obj2 ? (char*)&obj2->collidable : nullptr);
+            unsigned layer2 = (obj2 && col2) ? (col2->collisionFilterInfo & 0x7F) : 0;
             if ((uint8_t)layer2 == 0x14) {
                 bhkRigidBody_SetMotionType(rigidBody, 1);
             }

@@ -17,8 +17,8 @@ struct Opaque_140ff9ac0_scratch;
 namespace {
 // Struct_140ff9ac0_list: a record only this function uses (the registry's entry array at +0x60); fields as it accesses them (unk<offset>), size is the known prefix; src: SHAPE (class not known)
 struct Struct_140ff9ac0_list {
-    Struct_140ff9ac0** unk00;           // 00  entries
-    unsigned int unk08;                 // 08  capacity
+    Struct_140ff9ac0** entries;           // 00  entries  src: GUESS (medium)
+    unsigned int capacity;                 // 08  capacity  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned int count;  // 10  count  src: GUESS (low)
 };
@@ -26,8 +26,8 @@ static_assert(sizeof(Struct_140ff9ac0_list) == 0x18, "Struct_140ff9ac0_list layo
 // Struct_140ff9ac0_registry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ff9ac0_registry {
     unsigned char _pad_0[0x54];
-    unsigned char unk54[0xC];           // 54  src: SHAPE (embedded object: address only; the lock)
-    Struct_140ff9ac0_list unk60;        // 60
+    unsigned char lock[0xC];           // 54  src: SHAPE (embedded object: address only; the lock); name src: GUESS (medium)
+    Struct_140ff9ac0_list logs;        // 60  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ff9ac0_registry) == 0x78, "Struct_140ff9ac0_registry layout");
 }
@@ -151,15 +151,15 @@ extern "C" long long sub_140ff9ac0(Struct_140ff9ac0* entry /* src: GUESS (medium
             Struct_140ff9ac0_registry* registry = (Struct_140ff9ac0_registry*)LogWriteThread_ctor();  // src: GUESS (medium) global registry object
             LockHold hold;
             hold.p = 0;
-            BSAutoLock_BSSpinLock_ctor(&hold.p, registry->unk54);
-            Struct_140ff9ac0_list* list = &registry->unk60;  // src: GUESS (medium) registry entry array
+            BSAutoLock_BSSpinLock_ctor(&hold.p, registry->lock);
+            Struct_140ff9ac0_list* list = &registry->logs;  // src: GUESS (medium) registry entry array
             unsigned foundIdx = 0xFFFFFFFFu;  // src: GUESS (medium) index of entry if already present
             unsigned count = list->count;  // src: GUESS (medium) current entry count
             unsigned idx = 0;  // src: GUESS (medium) scan index
             if (count) {
                 while (foundIdx == 0xFFFFFFFFu) {
                     foundIdx = idx;
-                    if (list->unk00[idx] != entry)
+                    if (list->entries[idx] != entry)
                         foundIdx = 0xFFFFFFFFu;
                     if (++idx >= count) {
                         if (foundIdx != 0xFFFFFFFFu)
@@ -172,9 +172,9 @@ extern "C" long long sub_140ff9ac0(Struct_140ff9ac0* entry /* src: GUESS (medium
                 Functor functor;  // src: GUESS (medium) allocator functor for the registry array
                 functor.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
                 functor.arr = list;
-                unsigned newIdx = BSTArrayBase_AddUninitialized(&list->count, &functor, list->unk08, 8u);  // src: GUESS (medium) slot index from insert
+                unsigned newIdx = BSTArrayBase_AddUninitialized(&list->count, &functor, list->capacity, 8u);  // src: GUESS (medium) slot index from insert
                 if (newIdx != 0xFFFFFFFFu)
-                    list->unk00[newIdx] = entry;
+                    list->entries[newIdx] = entry;
             }
         }
         return (long long)entry;  // src: GUESS (low)

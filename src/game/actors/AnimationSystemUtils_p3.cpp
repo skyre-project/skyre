@@ -10,9 +10,9 @@ namespace {
 // Struct_140548d60_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140548d60_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* clips;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int clipCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140548d60_self) == 0x20, "Struct_140548d60_self layout");
@@ -21,10 +21,10 @@ namespace {
 // Struct_140548d60_base: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140548d60_base {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    float unk10;                        // 10
-    float unk14;                        // 14
-    unsigned char unk18;                // 18
+    void* animationData;                        // 08  src: GUESS (medium)
+    float playbackSpeed;                        // 10  src: GUESS (low)
+    float weight;                        // 14  src: GUESS (medium)
+    unsigned char isMirrored;                // 18  src: GUESS (low)
     unsigned char _pad_19[0x7];
 };
 static_assert(sizeof(Struct_140548d60_base) == 0x20, "Struct_140548d60_base layout");
@@ -46,25 +46,25 @@ void AnimationSystemUtils::GetTranslationFromClipData_140548d60(void* owner__p, 
     out[1] = *(float*)g_HighProcessData_ctor_float;
     out[2] = *(float*)g_HighProcessData_ctor_float_2;
     unsigned i = 0;  // src: GUESS (high)
-    for (; i < self->unk18; ++i) {
+    for (; i < self->clipCount; ++i) {
         unsigned idx = i;  // src: GUESS (high)
-        Struct_140548d60_base* base = (Struct_140548d60_base*)((char*)self->unk08 + (size_t)(idx << 5));  // src: GUESS (medium)
-        Opaque_140548d60_obj* obj = (Opaque_140548d60_obj*)base->unk08;  // src: GUESS (medium)
+        Struct_140548d60_base* base = (Struct_140548d60_base*)((char*)self->clips + (size_t)(idx << 5));  // src: GUESS (medium)
+        Opaque_140548d60_obj* obj = (Opaque_140548d60_obj*)base->animationData;  // src: GUESS (medium)
         if (obj) {
             float tmp[3];  // src: GUESS (medium)
             tmp[0] = *(float*)NiPoint3_ZERO;
             tmp[1] = *(float*)g_HighProcessData_ctor_float;
             tmp[2] = *(float*)g_HighProcessData_ctor_float_2;
-            BoundAnimationData_GetTranslationAtTime(obj, scale * base->unk10, tmp);
-            base = (Struct_140548d60_base*)((char*)self->unk08 + (size_t)(idx << 5));
-            float s = base->unk14;  // src: GUESS (medium)
+            BoundAnimationData_GetTranslationAtTime(obj, scale * base->playbackSpeed, tmp);
+            base = (Struct_140548d60_base*)((char*)self->clips + (size_t)(idx << 5));
+            float s = base->weight;  // src: GUESS (medium)
             float scaledY = tmp[1] * s;  // src: GUESS (medium)
             float scaledX = s * tmp[0];  // src: GUESS (medium)
             float scaledZ = tmp[2] * s;  // src: GUESS (medium)
             tmp[0] = scaledX;
             tmp[1] = scaledY;
             tmp[2] = scaledZ;
-            if (base->unk18)  // negate flag: flips X only
+            if (base->isMirrored)  // negate flag: flips X only
                 scaledX = -scaledX;
             float accY = scaledY + out[1];  // src: GUESS (low)
             float accZ = scaledZ + out[2];  // src: GUESS (low)

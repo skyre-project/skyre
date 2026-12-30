@@ -103,7 +103,7 @@ static_assert(sizeof(Struct_141047920_hkObj) == 0x18, "Struct_141047920_hkObj la
 namespace {
 // Struct_1410477d0_hdr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410477d0_hdr {
-    unsigned int unk00;  // 00
+    unsigned int collisionFilterInfo;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x14];
     unsigned long long unk18;           // 18
     unsigned long long unk20;           // 20
@@ -307,13 +307,13 @@ void bhkWorldObject::LoadBinary(NiStream* stream) {
     hdr->unk20 = 0;
     // Stream flag at 0x20D selects whether the header word is stored big-endian
     if (stream->sourceIsLittleEndian != 1) {
-        hdr->unk00 = _byteswap_ulong(hdr->unk00);
+        hdr->collisionFilterInfo = _byteswap_ulong(hdr->collisionFilterInfo);
     }
 
-    uint32_t val = hdr->unk00;  // src: GUESS (low)
+    uint32_t val = hdr->collisionFilterInfo;  // src: GUESS (low)
     uint32_t kind = val & 0x7f;  // src: GUESS (low)
     if (kind == 8 || (kind -= 0x20, kind <= 1)) {
-        hdr->unk00 = val & ~0x4000u;
+        hdr->collisionFilterInfo = val & ~0x4000u;
     }
     return;  // src: GUESS (low)
 }

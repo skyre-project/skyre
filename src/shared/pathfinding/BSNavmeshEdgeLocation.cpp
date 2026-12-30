@@ -7,21 +7,21 @@ namespace {
 // Struct_141237e80_dst_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141237e80_dst_2 {
     unsigned char _pad_0[0x1C];
-    unsigned int unk1C;  // 1C
+    unsigned int y;  // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141237e80_dst_2) == 0x20, "Struct_141237e80_dst_2 layout");
 }
 namespace {
 // Struct_141237e80_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141237e80_src {
-    void* unk00;                        // 00
+    void* navmesh;                        // 00  src: GUESS (medium)
     unsigned short triangle;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
-    unsigned int unk10;  // 10
+    unsigned int edgeIndex;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned int unk18;                 // 18
-    unsigned int unk1C;                 // 1C
-    unsigned int unk20;                 // 20
+    unsigned int x;                 // 18  src: GUESS (medium)
+    unsigned int y;                 // 1C  src: GUESS (medium)
+    unsigned int z;                 // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_141237e80_src) == 0x28, "Struct_141237e80_src layout");
@@ -35,16 +35,16 @@ char* BSNavmeshEdgeLocation::Construct_141237e80(void* src__p) {
     SKD_FN(141237e80);
     BSNavmeshEdgeLocation* dst /* src: GUESS (medium) */ = (BSNavmeshEdgeLocation*)this;
     Struct_141237e80_src* src /* src: GUESS (medium) */ = (Struct_141237e80_src*)src__p;
-    (*(unsigned long long*)&dst->navMesh) = BSNavmesh_QNavmeshInfo((char*)src->unk00);  // src: GUESS (low)
+    (*(unsigned long long*)&dst->navMesh) = BSNavmesh_QNavmeshInfo((char*)src->navmesh);  // src: GUESS (low)
     dst->triangle = src->triangle;
-    (*(unsigned int*)&dst->edgeIndex) = src->unk10;
+    (*(unsigned int*)&dst->edgeIndex) = src->edgeIndex;
     // Zero the tail fields first, then fill them; the barrier keeps the zeroing from being optimized away.
     (*(unsigned long long*)&dst->location.x) = 0;
     (*(unsigned int*)&dst->location.z) = 0;
     _ReadWriteBarrier();
-    *(unsigned int*)&(*(unsigned long long*)&dst->location.x) = src->unk18;
-    ((Struct_141237e80_dst_2*)dst)->unk1C = src->unk1C;
-    (*(unsigned int*)&dst->location.z) = src->unk20;
+    *(unsigned int*)&(*(unsigned long long*)&dst->location.x) = src->x;
+    ((Struct_141237e80_dst_2*)dst)->y = src->y;
+    (*(unsigned int*)&dst->location.z) = src->z;
     return (char*)dst;  // src: GUESS (low)
 }
 

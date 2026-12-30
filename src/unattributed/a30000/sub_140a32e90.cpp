@@ -21,14 +21,14 @@ namespace {
 // Struct_140a32e90_functor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a32e90_functor {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    int unk0C;                          // 0C
+    unsigned int refCount;                 // 08  src: GUESS (medium)
+    int stackID;                          // 0C  src: GUESS (low)
     void* context;                        // 10  src: GUESS (low)
-    unsigned int unk18;                 // 18
-    unsigned int unk1C;                 // 1C
+    unsigned int casterHandle;                 // 18  src: GUESS (low)
+    unsigned int targetHandle;                 // 1C  src: GUESS (low)
     int cfg;                          // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
-    void* unk28;  // 28
+    void* virtualMachine;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a32e90_functor) == 0x30, "Struct_140a32e90_functor layout");
 }
@@ -70,14 +70,14 @@ extern "C" unsigned int sub_140a32e90(BSScript__Internal__VirtualMachine* self /
         int cfg = BSUntypedPointerHandle_16_10_hNull;  // src: GUESS (low) (global config value copied into functor)
         unsigned* valA = inA->GetHandle((unsigned*)&outA);  // src: GUESS (low)
         unsigned* valB = inB->GetHandle((unsigned*)&outB);  // src: GUESS (low)
-        functor->unk08 = 0;
-        functor->unk0C = tag;
+        functor->refCount = 0;
+        functor->stackID = tag;
         functor->unk00 = SkyrimScript_CastFunctor_vftable;
         functor->context = context;
-        functor->unk18 = *valB;
-        functor->unk1C = *valA;
+        functor->casterHandle = *valB;
+        functor->targetHandle = *valA;
         functor->cfg = cfg;
-        functor->unk28 = self;
+        functor->virtualMachine = self;
         if (self)
             _InterlockedIncrement((volatile long*)&self->_refCount);
     } else {
@@ -85,7 +85,7 @@ extern "C" unsigned int sub_140a32e90(BSScript__Internal__VirtualMachine* self /
     }
     g.p = (char*)functor;
     if (functor)
-        _InterlockedIncrement((volatile long*)&functor->unk08);
+        _InterlockedIncrement((volatile long*)&functor->refCount);
     bool ok = SkyrimVM_QueueRenderSafeCall(GameVM_pInstance, (void**)&g.p);  // src: GUESS (low) (dispatch call)
     return (unsigned int)(bool)(ok);
 }

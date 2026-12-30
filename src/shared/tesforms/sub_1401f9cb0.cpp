@@ -9,7 +9,7 @@ namespace {
 // Struct_1401f9cb0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401f9cb0_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char tableBody[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401f9cb0_self) == 0x10, "Struct_1401f9cb0_self layout");
 }
@@ -17,9 +17,9 @@ static_assert(sizeof(Struct_1401f9cb0_self) == 0x10, "Struct_1401f9cb0_self layo
 namespace {
 // Struct_1401f9cb0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401f9cb0_node {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* cellMap;                        // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401f9cb0_node) == 0x18, "Struct_1401f9cb0_node layout");
@@ -29,11 +29,11 @@ namespace {
 // Struct_1401f9cb0_newNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401f9cb0_newNode {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x8];           // 0C
+    unsigned char capacity[0x8];           // 0C  src: GUESS (medium)
     unsigned int unk14;                 // 14
-    void* unk18;                        // 18
+    void* sentinel;                        // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    unsigned long long unk28;           // 28
+    unsigned long long entries;           // 28  src: GUESS (medium)
     unsigned long long unk30;           // 30
     unsigned char unk38;                // 38
     unsigned char _pad_39[0x7];
@@ -66,19 +66,19 @@ extern "C" long long sub_1401f9cb0(clib::BSTScatterTable* self /* src: GUESS (me
     char* result;  // src: GUESS (medium) (value stored in node+8 or new node)
     if ((((char*)src)[0x40] & 1) == 0)
         keySource = src->worldSpace;
-    mapBase = (clib::BSTScatterTableBody*)((Struct_1401f9cb0_self*)self)->unk08;
+    mapBase = (clib::BSTScatterTableBody*)((Struct_1401f9cb0_self*)self)->tableBody;
     keyDword = keySource->formID;
     keyCopy = keyDword;
     BSCRC32_CRC_4Bytes(&hashOut, keyDword);
     buckets = (unsigned long long)self->entries;
     if (buckets && (node = (Struct_1401f9cb0_node*)(buckets + 0x18ULL * (unsigned)((unsigned)hashOut & (self->capacity - 1))),
                     *(unsigned long long*)&node->next)) {
-        while (node->unk00 != keyCopy) {
+        while (node->key != keyCopy) {
             node = (Struct_1401f9cb0_node*)node->next;
             if ((char*)node == (char*)self->sentinel)
                 goto LABEL_7;
         }
-        result = (char*)node->unk08;
+        result = (char*)node->cellMap;
     } else {
     LABEL_7:
         // Lazily initialise the allocator on first use
@@ -88,10 +88,10 @@ extern "C" long long sub_1401f9cb0(clib::BSTScatterTable* self /* src: GUESS (me
         hashOut = (unsigned long long)newNode;
         result = (char*)newNode;
         if (newNode) {
-            (*(unsigned long long*)&newNode->unk0C) = 0;
+            (*(unsigned long long*)&newNode->capacity) = 0;
             newNode->unk14 = 0;
-            newNode->unk18 = g_BGSConstructFormsInFileMap_AddCellForm_data_2;
-            newNode->unk28 = 0;
+            newNode->sentinel = g_BGSConstructFormsInFileMap_AddCellForm_data_2;
+            newNode->entries = 0;
             newNode->unk30 = 0;
             newNode->unk38 = 1;
         } else {

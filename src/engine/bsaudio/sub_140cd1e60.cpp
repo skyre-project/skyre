@@ -13,7 +13,7 @@ namespace {
 // Struct_140cd1e60_incoming: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cd1e60_incoming {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cd1e60_incoming) == 0xC, "Struct_140cd1e60_incoming layout");
 }
@@ -22,7 +22,7 @@ namespace {
 // Struct_140cd1e60_val1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cd1e60_val1 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cd1e60_val1) == 0xC, "Struct_140cd1e60_val1 layout");
 }
@@ -31,7 +31,7 @@ namespace {
 // Struct_140cd1e60_val2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cd1e60_val2 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cd1e60_val2) == 0xC, "Struct_140cd1e60_val2 layout");
 }
@@ -40,7 +40,7 @@ namespace {
 // Struct_140cd1e60_val3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cd1e60_val3 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cd1e60_val3) == 0xC, "Struct_140cd1e60_val3 layout");
 }
@@ -98,7 +98,7 @@ extern "C" char sub_140cd1e60(clib::BSTScatterTableBody* map /* src: GUESS (medi
                 char* oldVal = probe->val;  // src: GUESS (medium)
                 Struct_140cd1e60_incoming* incoming = (Struct_140cd1e60_incoming*)valIn->incoming;  // src: GUESS (medium)
                 if (oldVal != (char*)incoming) {
-                    if (incoming) _InterlockedIncrement((volatile long*)&incoming->unk08);
+                    if (incoming) _InterlockedIncrement((volatile long*)&incoming->refCount);
                     probe->val = (char*)incoming;
                     if (oldVal) release(oldVal);
                 }
@@ -127,7 +127,7 @@ extern "C" char sub_140cd1e60(clib::BSTScatterTableBody* map /* src: GUESS (medi
             freeSlot->key = *keyIn;
             freeSlot->val = (char*)valIn->incoming;
             Struct_140cd1e60_val1* val1 = (Struct_140cd1e60_val1*)valIn->incoming;  // src: GUESS (medium)
-            if (val1) _InterlockedIncrement((volatile long*)&val1->unk08);
+            if (val1) _InterlockedIncrement((volatile long*)&val1->refCount);
             freeSlot->val = (char*)val1;
             freeSlot->next = savedNext;
             home->next = freeSlot;
@@ -140,7 +140,7 @@ extern "C" char sub_140cd1e60(clib::BSTScatterTableBody* map /* src: GUESS (medi
             home->key = *keyIn;
             home->val = (char*)valIn->incoming;
             Struct_140cd1e60_val2* val2 = (Struct_140cd1e60_val2*)valIn->incoming;  // src: GUESS (medium)
-            if (val2) _InterlockedIncrement((volatile long*)&val2->unk08);
+            if (val2) _InterlockedIncrement((volatile long*)&val2->refCount);
             home->val = (char*)val2;
             home->next = sentinel;
         }
@@ -149,7 +149,7 @@ extern "C" char sub_140cd1e60(clib::BSTScatterTableBody* map /* src: GUESS (medi
         home->key = *keyIn;
         home->val = (char*)valIn->incoming;
         Struct_140cd1e60_val3* val3 = (Struct_140cd1e60_val3*)valIn->incoming;  // src: GUESS (medium)
-        if (val3) _InterlockedIncrement((volatile long*)&val3->unk08);
+        if (val3) _InterlockedIncrement((volatile long*)&val3->refCount);
         home->val = (char*)val3;
         home->next = sentinel2;
         --*(int*)&map->free;

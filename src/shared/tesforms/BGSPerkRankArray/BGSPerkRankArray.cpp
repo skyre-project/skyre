@@ -80,7 +80,7 @@ namespace {
 // Struct_1401db120_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401db120_src {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
+    long long perks;                    // 08  src: GUESS (low) (field of BGSPerkRankArray)
     unsigned int count;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
@@ -147,15 +147,15 @@ BGSPerkRankArray* BGSPerkRankArray::CopyComponent_1401db120(BaseFormComponent* r
     __int64 castResult = (__int64)RTDynamicCast_a97da(rhsBytes, 0, desc_1420db9a8, desc_1420dfde0, 0);  // src: GUESS (medium) dynamic-cast result
     Struct_1401db120_src* src = (Struct_1401db120_src*)castResult;  // src: GUESS (medium) source record array
     if (src) {
-        if (src->unk08) {
+        if (src->perks) {
             unsigned int count = src->count;  // src: GUESS (medium) record count
             if (count) {
                 this->AllocatePerkRankArray(count);
                 size_t remaining = count;  // src: GUESS (medium) loop counter
                 do {
                     offset += 0x10;
-                    *(__int64*)&((Struct_1401db120_perks*)((char*)this->perks + offset))[-1].unk00 = *(__int64*)&((Struct_1401db120_offset*)((char*)offset + src->unk08))[-1].unk00;
-                    castResult = ((Struct_1401db120_offset*)((char*)offset + src->unk08))[-1].unk08;
+                    *(__int64*)&((Struct_1401db120_perks*)((char*)this->perks + offset))[-1].unk00 = *(__int64*)&((Struct_1401db120_offset*)((char*)offset + src->perks))[-1].unk00;
+                    castResult = ((Struct_1401db120_offset*)((char*)offset + src->perks))[-1].unk08;
                     ((Struct_1401db120_perks*)((char*)this->perks + offset))[-1].unk08 = castResult;
                     --remaining;
                 } while (remaining);

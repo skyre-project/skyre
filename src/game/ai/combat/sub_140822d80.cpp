@@ -12,9 +12,9 @@ namespace {
 // Struct_140822d80_elem_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140822d80_elem_2 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
+    unsigned char points[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk20[0x68];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk88[0x8];           // 88  src: SHAPE (embedded object: address only)
+    unsigned char timeStamps[0x8];           // 88  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140822d80_elem_2) == 0x90, "Struct_140822d80_elem_2 layout");
 }
@@ -50,7 +50,7 @@ extern "C" void sub_140822d80(Struct_140822d80* arr /* src: GUESS (medium) array
     for (u64 remaining = n; remaining != 0; --remaining, ++elem) {  // src: GUESS (high) loop count
         *(unsigned*)elem = 0;
         for (int idx = 0; idx < 5; ++idx) {  // src: GUESS (medium) triple index
-            float* triple = (float*)((char*)((Struct_140822d80_elem_2*)elem)->unk10 + idx * 0x18);  // src: GUESS (medium) current (x,y,z) triple
+            float* triple = (float*)((char*)((Struct_140822d80_elem_2*)elem)->points + idx * 0x18);  // src: GUESS (medium) current (x,y,z) triple
             triple[0] = NiPoint3_ZERO;
             triple[1] = g_HighProcessData_ctor_float;
             triple[2] = g_HighProcessData_ctor_float_2;
@@ -58,7 +58,7 @@ extern "C" void sub_140822d80(Struct_140822d80* arr /* src: GUESS (medium) array
                 *(unsigned long long*)((char*)((Struct_140822d80_elem_2*)elem)->unk20 + idx * 0x18) = 0;
         }
         for (int idx = 0; idx < 6; ++idx)  // src: GUESS (medium) six -FLT_MAX floats
-            *(unsigned*)((char*)((Struct_140822d80_elem_2*)elem)->unk88 + idx * 4) = 0xff7fffffu;
+            *(unsigned*)((char*)((Struct_140822d80_elem_2*)elem)->timeStamps + idx * 4) = 0xff7fffffu;
         elem->unk80 = 0;
         elem->unkA0 = 0;
     }

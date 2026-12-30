@@ -12,7 +12,7 @@ namespace {
 // Struct_14049ad10_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14049ad10_this {
     unsigned char _pad_0[0xE4];
-    unsigned char unkE4[0x4];  // E4  src: SHAPE (embedded object: address only)
+    unsigned char targetHandle[0x4];  // E4  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14049ad10_this) == 0xE8, "Struct_14049ad10_this layout");
 }
@@ -23,9 +23,9 @@ namespace {
 // Struct_14049ad10_location: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14049ad10_location {
     unsigned char _pad_0[0x8];
-    Struct_14049ad10_location* unk08;   // 08
-    Struct_14049ad10_location* unk10;   // 10
-    Struct_14049ad10_location* unk18;   // 18
+    Struct_14049ad10_location* location;   // 08  src: GUESS (medium)
+    Struct_14049ad10_location* otherLocation;   // 10  src: GUESS (low)
+    Struct_14049ad10_location* dialogueLocation;   // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14049ad10_location) == 0x20, "Struct_14049ad10_location layout");
 }
@@ -70,19 +70,19 @@ float* TESPackage::GetSecondLocationCoord(float* outPos /* src: GUESS (high) */,
     if (location) {
         char packType = this->packData.packType;  // src: GUESS (medium)
         if (packType == 0xf || packType == 0x1c)
-            location = location->unk18;
+            location = location->dialogueLocation;
         else if (packType == 3)
-            location = location->unk08;  // src: GUESS (low)
+            location = location->location;  // src: GUESS (low)
         else if (packType == 2)
-            location = location->unk08;  // src: GUESS (low)
+            location = location->location;  // src: GUESS (low)
         else if (packType == 9)
-            location = location->unk08;  // src: GUESS (low)
+            location = location->location;  // src: GUESS (low)
         else if (packType == 8)
-            location = location->unk08;  // src: GUESS (low)
+            location = location->location;  // src: GUESS (low)
         else if (packType == 1)
-            location = location->unk08;  // src: GUESS (low)
+            location = location->location;  // src: GUESS (low)
         else if (packType == 0x10)
-            location = location->unk10;  // src: GUESS (low)
+            location = location->otherLocation;  // src: GUESS (low)
         else
             location = 0;  // src: GUESS (low)
     }
@@ -136,7 +136,7 @@ float* TESPackage::GetSecondLocationCoord(float* outPos /* src: GUESS (high) */,
         if (((char*)actor) != g_pPlayer || ((char)this->packData.packType) != 0x1c) break;
         {
             HRef playerRef;  // src: GUESS (medium)
-            BSPointerHandleManagerInterface_GetSmartPointer(((Struct_14049ad10_this*)this)->unkE4, &playerRef);
+            BSPointerHandleManagerInterface_GetSmartPointer(((Struct_14049ad10_this*)this)->targetHandle, &playerRef);
             if (playerRef.p) SetPos(outPos, playerRef.p);
             return outPos;  // src: GUESS (low)
         }

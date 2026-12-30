@@ -7,13 +7,13 @@
 namespace {
 // Struct_141388310_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141388310_a1 {
-    unsigned char unk00;  // 00
+    unsigned char isDone;  // 00  src: GUESS (low)
     unsigned char _pad_1[0x57];
-    unsigned char unk58[0x8];           // 58  src: SHAPE (embedded object: address only)
-    unsigned char unk60;                // 60
+    unsigned char lock[0x8];           // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char isExpired;                // 60  src: GUESS (medium)
     unsigned char _pad_61[0x7];
-    long long unk68;                    // 68
-    long long unk70;                    // 70
+    long long nextRefreshTime;                    // 68  src: GUESS (medium)
+    long long expiryTime;                    // 70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141388310_a1) == 0x78, "Struct_141388310_a1 layout");
 }
@@ -22,7 +22,7 @@ namespace {
 // Struct_141388310_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141388310_ctx {
     unsigned char _pad_0[0xDA20];
-    unsigned char unkDA20;  // DA20
+    unsigned char isStopping;  // DA20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141388310_ctx) == 0xDA21, "Struct_141388310_ctx layout");
 }
@@ -80,7 +80,7 @@ struct LockGuard {
 
 extern "C" void sub_141388310(Struct_141388310_a1* self /* src: GUESS (medium) */, SharedPair* session /* src: GUESS (low) */, long long now /* src: GUESS (low) */) {
     Struct_141388310_ctx* ctx = (Struct_141388310_ctx*)*(char**)(bnet_GetGlobalContext() + 0x1A70);
-    if (ctx->unkDA20) {
+    if (ctx->isStopping) {
         RefBlock* r = session->ref;
         if (r) {
             if (_InterlockedExchangeAdd(&r->uses, -1) == 1) {
@@ -96,12 +96,12 @@ extern "C" void sub_141388310(Struct_141388310_a1* self /* src: GUESS (medium) *
     ArgHolder holder{session};
     bnet_Session_Touch(session->ptr);
     if (bnet_Session_IsLoggedIn_Locked(session->ptr)) {
-        LockGuard guard((char*)&self->unk58);
-        if (self->unk60) {
+        LockGuard guard((char*)&self->lock);
+        if (self->isExpired) {
             return;
         }
-        if (self->unk70 < now) {
-            self->unk60 = 1;
+        if (self->expiryTime < now) {
+            self->isExpired = 1;
             if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkUser, 4)) {
                 if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_LogCategory_BdkUser) <= 4) {
                     bnet_Log_BDK_User(4, "User - SessionRefresh: Session refresh failed since session token has expired. Auto-refresh has been canceled");
@@ -113,7 +113,7 @@ extern "C" void sub_141388310(Struct_141388310_a1* self /* src: GUESS (medium) *
             bnet_Library_AddEvent(4, 0x2000000030000ULL, "Session was expired before it could refresh");
             return;
         }
-        if (!self->unk00 && now >= self->unk68) {
+        if (!self->isDone && now >= self->nextRefreshTime) {
             SharedPair copy{nullptr, nullptr};
             RefBlock* r = session->ref;
             if (r) {

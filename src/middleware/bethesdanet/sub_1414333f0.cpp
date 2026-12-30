@@ -15,28 +15,28 @@ static_assert(sizeof(Struct_1414333f0_inner) == 0x98, "Struct_1414333f0_inner la
 // Struct_1414333f0_owner: the object this function is a method of; src: SHAPE (fields as this function uses them, unk<offset> for the rest)
 struct Struct_1414333f0_owner {
     void** vtbl;                        // 00
-    unsigned long long unk08;           // 08  // src: GUESS (medium) (latched value, 0 = not set yet)
+    unsigned long long result;           // 08  // src: GUESS (medium) (latched value, 0 = not set yet); name src: GUESS (medium)
     unsigned char _pad_10[0x1];
-    unsigned char unk11;  // 11  // src: GUESS (medium) (set to 1 on the first latch)
+    unsigned char isHooked;  // 11  // src: GUESS (medium) (set to 1 on the first latch); name src: GUESS (low)
     unsigned char _pad_12[0x186];
     Struct_1414333f0_inner* unk198;  // 198
 };
 static_assert(sizeof(Struct_1414333f0_owner) == 0x1A0, "Struct_1414333f0_owner layout");
-static_assert(offsetof(Struct_1414333f0_owner, unk08) == 0x08, "unk08 offset");
-static_assert(offsetof(Struct_1414333f0_owner, unk11) == 0x11, "unk11 offset");
+static_assert(offsetof(Struct_1414333f0_owner, result) == 0x08, "unk08 offset");
+static_assert(offsetof(Struct_1414333f0_owner, isHooked) == 0x11, "unk11 offset");
 static_assert(offsetof(Struct_1414333f0_owner, unk198) == 0x198, "unk198 offset");
 }
 
 extern "C" char sub_1414333f0(Struct_1414333f0_owner* self /* src: GUESS (high) */, unsigned long long value /* src: GUESS (high) */) {
-    if (self->unk08)
-        return self->unk08;
+    if (self->result)
+        return self->result;
 
     self->unk198->unk90 = value;
-    unsigned long long previous = _InterlockedCompareExchange64((volatile long long*)&self->unk08, value, 0);
+    unsigned long long previous = _InterlockedCompareExchange64((volatile long long*)&self->result, value, 0);
     if (previous)
         return previous;
 
-    unsigned char wasHooked = _InterlockedExchange8((volatile char*)&self->unk11, 1);
+    unsigned char wasHooked = _InterlockedExchange8((volatile char*)&self->isHooked, 1);
     if (wasHooked)
         return wasHooked;
 

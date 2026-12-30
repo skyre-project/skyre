@@ -6,7 +6,7 @@ namespace {
 // Struct_14051d8d0_left: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14051d8d0_left {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* next;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14051d8d0_left) == 0x20, "Struct_14051d8d0_left layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_14051d8d0_leftNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14051d8d0_leftNode {
     unsigned char _pad_0[0x18];
-    Struct_14051d8d0_leftNode* unk18;  // 18
+    Struct_14051d8d0_leftNode* next;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14051d8d0_leftNode) == 0x20, "Struct_14051d8d0_leftNode layout");
 }
@@ -81,7 +81,7 @@ extern "C" char** sub_14051d8d0(Struct_14051d8d0_unusedArg* unusedArg /* src: GU
             rightRemaining = width;
             probe = width;
             do {
-                right = right->unk18;
+                right = right->next;
                 ++leftRemaining;
                 --probe;
             } while (probe && right);
@@ -89,18 +89,18 @@ extern "C" char** sub_14051d8d0(Struct_14051d8d0_unusedArg* unusedArg /* src: GU
                 if (rightRemaining && right && node_key((char*)left) >= node_key((char*)right)) {
                     goto LABEL_10;
                 } else {
-                    leftNext = &left->unk18;
+                    leftNext = &left->next;
                     leftNode = (Struct_14051d8d0_leftNode*)left;
-                    left = (Struct_14051d8d0_left*)left->unk18;
+                    left = (Struct_14051d8d0_left*)left->next;
                     --leftRemaining;
                     *tail = leftNode;
                     tail = (void**)leftNext;
                 }
                 continue;
             LABEL_10:
-                rightNext = (char**)&right->unk18;
+                rightNext = (char**)&right->next;
                 rightNode = right;
-                right = right->unk18;
+                right = right->next;
                 --rightRemaining;
                 *tail = rightNode;
                 tail = (void**)rightNext;

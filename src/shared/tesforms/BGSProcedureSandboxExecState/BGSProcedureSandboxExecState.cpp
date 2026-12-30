@@ -64,7 +64,7 @@ namespace {
 // Struct_14047e230_nr: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_14047e230_nr {
     unsigned char _pad_0[0x83];
-    signed char unk83;  // 83
+    signed char flags;  // 83  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14047e230_nr) == 0x84, "Struct_14047e230_nr layout");
 }
@@ -73,7 +73,7 @@ namespace {
 // Struct_14047e230_req: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14047e230_req {
     unsigned char _pad_0[0x58];
-    float unk58;  // 58
+    float location;  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14047e230_req) == 0x5C, "Struct_14047e230_req layout");
 }
@@ -82,7 +82,7 @@ namespace {
 // Struct_14047e230_v81: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14047e230_v81 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14047e230_v81) == 0xC, "Struct_14047e230_v81 layout");
 }
@@ -90,7 +90,7 @@ static_assert(sizeof(Struct_14047e230_v81) == 0xC, "Struct_14047e230_v81 layout"
 namespace {
 // Struct_140481630_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140481630_e {
-    unsigned int unk00;                 // 00
+    unsigned int refHandle;                 // 00  src: GUESS (medium)
     unsigned char unk04[0x4];           // 04  src: SHAPE (embedded object: address only)
     unsigned char unk08[0x4];           // 08  src: SHAPE (embedded object: address only)
     unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
@@ -102,8 +102,8 @@ namespace {
 // Struct_140481630_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140481630_v10 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    int unk28;                          // 28
+    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int handleRefCount;                          // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140481630_v10) == 0x2C, "Struct_140481630_v10 layout");
 }
@@ -123,7 +123,7 @@ namespace {
 // Struct_14047e230_v87: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14047e230_v87 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14047e230_v87) == 0x10, "Struct_14047e230_v87 layout");
 }
@@ -152,7 +152,7 @@ namespace {
 // Struct_14047e230_v17: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14047e230_v17 {
     unsigned char _pad_0[0x40];
-    unsigned char unk40;  // 40
+    unsigned char cellFlags;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14047e230_v17) == 0x41, "Struct_14047e230_v17 layout");
 }
@@ -161,7 +161,7 @@ namespace {
 // Struct_14047e230_v20: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14047e230_v20 {
     unsigned char _pad_0[0x40];
-    unsigned char unk40;  // 40
+    unsigned char cellFlags;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14047e230_v20) == 0x41, "Struct_14047e230_v20 layout");
 }
@@ -891,13 +891,13 @@ void BGSProcedureSandboxExecState::ProcessHigh(unsigned long long** context /* s
             needsRepath = false;
             goto L59;
         }
-        float* pt = &req->unk58;
+        float* pt = &req->location;
         Opaque_14047e230_v87* pathCell = (Opaque_14047e230_v87*)*BSPathingLocation_GetCell((char*)pt);
         if (pathCell)
-            _InterlockedIncrement((volatile long*)((Struct_14047e230_v87*)pathCell)->unk08);
+            _InterlockedIncrement((volatile long*)((Struct_14047e230_v87*)pathCell)->refCount);
         Struct_14047e230_v17* cellData = (Struct_14047e230_v17*)Pathing_GetCell(Pathing_pInstance, &pathCell);
         void* pathWorldSpace = Pathing_GetWorldSpace(Pathing_pInstance, &pathCell);
-        if (cellData && !(cellData->unk40 & 1))
+        if (cellData && !(cellData->cellFlags & 1))
             cellData = 0;
         Struct_14047e230_v20* anchorCell;
         TESWorldSpace* anchorWorldSpace;
@@ -909,7 +909,7 @@ void BGSProcedureSandboxExecState::ProcessHigh(unsigned long long** context /* s
             anchorWorldSpace = (TESWorldSpace*)((void* (*)(void*))(*(const IAIWorldLocation_vtbl**)anchor)->GetWorldSpace)(anchor);
             anchorCell = (Struct_14047e230_v20*)(char*)anchor->GetParentCell();
         }
-        if (anchorCell && !(anchorCell->unk40 & 1))
+        if (anchorCell && !(anchorCell->cellFlags & 1))
             anchorCell = 0;
         bool same = false;
         if (anchorCell)
@@ -963,7 +963,7 @@ void BGSProcedureSandboxExecState::ProcessHigh(unsigned long long** context /* s
                 actor->BuildRequest(&this->pathRequest, anchorPoint, anchorParentCell, anchorSpace, rad, 0);
             }
             char* nr = (char*)*reqSlot;
-            ((Struct_14047e230_nr*)nr)->unk83 = (((Struct_14047e230_nr*)nr)->unk83 & 0xFE) | 2;
+            ((Struct_14047e230_nr*)nr)->flags = (((Struct_14047e230_nr*)nr)->flags & 0xFE) | 2;
             Actor_SetPathfindingGoal_a56b0(actor, (char**)reqSlot);
             this->state = 1;
             core1_tlsAllocTag = oldTag;
@@ -1076,7 +1076,7 @@ L59:
                     TESWorldSpace* nextWorldSpace = nextSpot->GetWorldSpace();
                     actor->BuildRequest(reqSlot, &nextSpot->data.location.x, nextCell, nextWorldSpace, rad, 0);
                     char* nr = (char*)*reqSlot;
-                    ((Struct_14047e230_nr*)nr)->unk83 = (((Struct_14047e230_nr*)nr)->unk83 & 0xFE) | 2;
+                    ((Struct_14047e230_nr*)nr)->flags = (((Struct_14047e230_nr*)nr)->flags & 0xFE) | 2;
                     Actor_SetPathfindingGoal_a56b0(actor, (char**)reqSlot);
                     process->StopCurrentIdle(actor, 0);
                     this->state = 1;
@@ -1147,7 +1147,7 @@ L59:
                         if (t != (int)id) {
                             char* old = (char*)*reqSlot;
                             if ((char*)requestCopy != old) {
-                                _InterlockedIncrement((volatile long*)&requestCopy->unk08);
+                                _InterlockedIncrement((volatile long*)&requestCopy->refCount);
                                 *reqSlot = requestCopy;
                                 if (old)
                                     relobj((Struct_14047dd90_relobj_o*)old);
@@ -1829,14 +1829,14 @@ void BGSProcedureSandboxExecState::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS
             buf->SaveDataEndian(&e->unk04, 4);
             buf->SaveDataEndian(&e->unk08, 4);
             buf->SaveDataEndian(&e->unk0C, 4);
-            unsigned handle = e->unk00;  // src: GUESS (medium)
+            unsigned handle = e->refHandle;  // src: GUESS (medium)
             char* resolvedRef = nullptr;
             BSPointerHandleManagerInterface_GetSmartPointer(&handle, &resolvedRef);
             Struct_140481630_v10* resolvedObj = (Struct_140481630_v10*)resolvedRef;
             BGSSaveGameBuffer_SaveFormID_39b00(buf, resolvedObj, 0);
             if (resolvedObj) {
-                if ((_InterlockedExchangeAdd((volatile long*)&resolvedObj->unk28, -1) - 1 & 0x3ff) == 0) {
-                    BGSAIWorldLocationInteriorCell* o = (BGSAIWorldLocationInteriorCell*)&resolvedObj->unk20;  // src: GUESS (confidence: medium) (read off the code: o -> BGSAIWorldLocationInteriorCell)
+                if ((_InterlockedExchangeAdd((volatile long*)&resolvedObj->handleRefCount, -1) - 1 & 0x3ff) == 0) {
+                    BGSAIWorldLocationInteriorCell* o = (BGSAIWorldLocationInteriorCell*)&resolvedObj->handleRefObject;  // src: GUESS (confidence: medium) (read off the code: o -> BGSAIWorldLocationInteriorCell)
                     o->vf1();
                 }
             }

@@ -12,7 +12,7 @@ namespace {
 // Struct_1401483b0_r_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401483b0_r_2 {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
+    unsigned int area;                 // 04  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401483b0_r_2) == 0x8, "Struct_1401483b0_r_2 layout");
 }
@@ -20,8 +20,8 @@ static_assert(sizeof(Struct_1401483b0_r_2) == 0x8, "Struct_1401483b0_r_2 layout"
 namespace {
 // Struct_1401483b0_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401483b0_r {
-    long long unk00;                    // 00
-    unsigned int unk08;                 // 08
+    long long magnitude;                    // 00  src: GUESS (medium)
+    unsigned int duration;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x14];
     unsigned char conditions[0x8];      // 20  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (EffectItem::Conditions)
 };
@@ -44,8 +44,8 @@ extern "C" char sub_1401483b0(Effect* self /* src: GUESS (medium) */, TESFile* a
         return 1;
     }
     case 0x54494645: {                     // 'EFIT'
-        r->unk00 = 0;
-        r->unk08 = 0;
+        r->magnitude = 0;
+        r->duration = 0;
 
         unsigned short ver  = ctx->currentform.formVersion;
         char           flag = (*(char*)&ctx->isBigEndian);
@@ -60,18 +60,18 @@ extern "C" char sub_1401483b0(Effect* self /* src: GUESS (medium) */, TESFile* a
             if ((*(char*)&ctx->isBigEndian) != 0) {
                 bsw4(&loc[0]); bsw4(&loc[1]); bsw4(&loc[2]);
             }
-            *(unsigned*)&((Struct_1401483b0_r_2*)r)->unk04 = loc[1];
+            *(unsigned*)&((Struct_1401483b0_r_2*)r)->area = loc[1];
             *(float*)r = (float)(int)loc[0];
-            r->unk08 = loc[2];
+            r->duration = loc[2];
             EffectItem_RecalculateRawCost(self);
             return 1;
         } else {
             if (flag != 0 && ctx->actualChunkSize < 0xc) {
-                bsw4(r); bsw4((char*)&((Struct_1401483b0_r_2*)r)->unk04); bsw4((char*)&r->unk08);
+                bsw4(r); bsw4((char*)&((Struct_1401483b0_r_2*)r)->area); bsw4((char*)&r->duration);
             }
             apFile->ReadData(self, 0xc);
             if ((*(char*)&ctx->isBigEndian) != 0) {
-                bsw4(r); bsw4((char*)&((Struct_1401483b0_r_2*)r)->unk04); bsw4((char*)&r->unk08);
+                bsw4(r); bsw4((char*)&((Struct_1401483b0_r_2*)r)->area); bsw4((char*)&r->duration);
             }
             EffectItem_RecalculateRawCost(self);
             return 1;

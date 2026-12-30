@@ -155,7 +155,7 @@ namespace {
 // Struct_140cdc2e0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cdc2e0_this {
     unsigned char _pad_0[0x2C];
-    unsigned short unk2C;  // 2C
+    unsigned short blockAlign;  // 2C  src: GUESS (medium)
 };
 }
 namespace {
@@ -510,7 +510,7 @@ bool BSXAudio2DataSrc::StartReadFromStream(uint32_t* outInfo /* src: GUESS (low)
     const unsigned long long offset = (uint32_t)(self->durationMilliseconds + outInfo[1]);  // src: GUESS (medium) offset into sound
     const unsigned int room = outInfo[0x4044] - 2 * ((SoundStreamView*)self->requests.unk08)->margin;  // src: GUESS (medium) raw available bytes
     unsigned long long count = room;  // src: GUESS (medium)
-    count -= count % ((Struct_140cdc2e0_this*)self)->unk2C;
+    count -= count % ((Struct_140cdc2e0_this*)self)->blockAlign;
     if (offset + count > ((SoundStreamView*)self->requests.unk08)->size)
         count = ((SoundStreamView*)self->requests.unk08)->size - offset;
     outInfo[0] = (uint32_t)count;

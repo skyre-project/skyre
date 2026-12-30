@@ -6,7 +6,7 @@ namespace {
 // Struct_14143bd60_r_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14143bd60_r_2 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char inlineText[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14143bd60_r_2) == 0x28, "Struct_14143bd60_r_2 layout");
 }
@@ -15,7 +15,7 @@ namespace {
 // Struct_14143bd60_r: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14143bd60_r {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long end;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14143bd60_r) == 0x18, "Struct_14143bd60_r layout");
 }
@@ -23,10 +23,10 @@ static_assert(sizeof(Struct_14143bd60_r) == 0x18, "Struct_14143bd60_r layout");
 namespace {
 // Struct_14143bd60_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14143bd60_a2 {
-    long long unk00;                    // 00
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    long long unk10;                    // 10
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    long long productId;                    // 00  src: GUESS (medium)
+    unsigned char hasProductId[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    long long franchiseId;                    // 10  src: GUESS (medium)
+    unsigned char hasFranchiseId[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14143bd60_a2) == 0x20, "Struct_14143bd60_a2 layout");
 }
@@ -54,7 +54,7 @@ struct Free {
 }
 
 extern "C" void sub_14143bd60(void* object /* src: GUESS (low) */, Struct_14143bd60_a2* ids /* src: GUESS (medium) */) {
-    if (*(char*)&ids->unk08) {
+    if (*(char*)&ids->hasProductId) {
         Tmp t;
         t.v8 = 0;
         t.v10 = 0;
@@ -62,13 +62,13 @@ extern "C" void sub_14143bd60(void* object /* src: GUESS (low) */, Struct_14143b
         t.v12 = 0;
         t.v9 = 0;
         Free g = {&t};
-        Struct_14143bd60_r* r = (Struct_14143bd60_r*)FixedString_FixedString_Format_9deb0(&t, "%lli", ids->unk00);
+        Struct_14143bd60_r* r = (Struct_14143bd60_r*)FixedString_FixedString_Format_9deb0(&t, "%lli", ids->productId);
         char* unk20 = *(char**)r;
-        if (r->unk10 == *(long long*)r)
-            unk20 = (char*)((Struct_14143bd60_r_2*)r)->unk20;
+        if (r->end == *(long long*)r)
+            unk20 = (char*)((Struct_14143bd60_r_2*)r)->inlineText;
         bnet_Url_AppendParameter(object, "productID", unk20);
     }
-    if (*(char*)&ids->unk18) {
+    if (*(char*)&ids->hasFranchiseId) {
         Tmp t;
         t.v8 = 0;
         t.v10 = 0;
@@ -76,10 +76,10 @@ extern "C" void sub_14143bd60(void* object /* src: GUESS (low) */, Struct_14143b
         t.v12 = 0;
         t.v9 = 0;
         Free g = {&t};
-        Struct_14143bd60_r* r = (Struct_14143bd60_r*)FixedString_FixedString_Format_9deb0(&t, "%lli", ids->unk10);
+        Struct_14143bd60_r* r = (Struct_14143bd60_r*)FixedString_FixedString_Format_9deb0(&t, "%lli", ids->franchiseId);
         char* unk20 = *(char**)r;
-        if (r->unk10 == *(long long*)r)
-            unk20 = (char*)((Struct_14143bd60_r_2*)r)->unk20;
+        if (r->end == *(long long*)r)
+            unk20 = (char*)((Struct_14143bd60_r_2*)r)->inlineText;
         bnet_Url_AppendParameter(object, "franchiseID", unk20);
     }
     bnet_Entitlements_Url_AppendNames(object, ids);

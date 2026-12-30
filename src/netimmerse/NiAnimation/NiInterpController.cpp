@@ -11,7 +11,7 @@ namespace {
 // Struct_140f5f870_altNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f5f870_altNode {
     unsigned char _pad_0[0x120];
-    unsigned char unk120[0x8];  // 120  src: SHAPE (embedded object: address only)
+    unsigned char attachedObjects[0x8];  // 120  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f5f870_altNode) == 0x128, "Struct_140f5f870_altNode layout");
 }
@@ -47,7 +47,7 @@ namespace {
 struct Struct_140f5f870_self {
     Struct_140f5f870_unk00* unk00;  // 00
     unsigned char _pad_8[0x10];
-    void* unk18;  // 18
+    void* controllers;  // 18  src: GUESS (low) (field of NiAVObject)
 };
 static_assert(sizeof(Struct_140f5f870_self) == 0x20, "Struct_140f5f870_self layout");
 }
@@ -55,7 +55,7 @@ namespace {
 // Struct_140f5f870_parent: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f5f870_parent {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
     unsigned short retval;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
@@ -104,7 +104,7 @@ void NiInterpController::ResetTimeExtrema() {
 __int64 NiInterpController::GuaranteeTimeRange_140f5f870(void* self__p, float timeStep /* src: GUESS (low) */, float scale /* src: GUESS (low) */) {
     SKD_FN(140f5f870);
     Struct_140f5f870_self* self /* src: GUESS (medium) */ = (Struct_140f5f870_self*)self__p;
-    NiInterpController* entry = (NiInterpController*)self->unk18;  // src: GUESS (medium)
+    NiInterpController* entry = (NiInterpController*)self->controllers;  // src: GUESS (medium)
     unsigned i = 0;  // src: GUESS (medium)
     for (; entry; entry = (NiInterpController*)entry->next) {
         Struct_140f5f870_rtti* rtti = (Struct_140f5f870_rtti*)((char* (*)(void*))(*(NiInterpController_vtbl**)entry)->GetRTTI)(entry);  // src: GUESS (low)
@@ -129,7 +129,7 @@ __int64 NiInterpController::GuaranteeTimeRange_140f5f870(void* self__p, float ti
     Struct_140f5f870_altNode* altNode = (Struct_140f5f870_altNode*)(*(char* (**)(void*))(self->unk00)->unk38)(self);  // src: GUESS (medium)
     if (altNode) {
         int remaining = 2;  // src: GUESS (medium)
-        char* slotPtr = (char*)&altNode->unk120;  // src: GUESS (medium)
+        char* slotPtr = (char*)&altNode->attachedObjects;  // src: GUESS (medium)
         do {
             if (*(char**)slotPtr) {
                 for (NiInterpController* sibling = (NiInterpController*)*(char**)(*(char**)slotPtr + 0x18); sibling; sibling = (NiInterpController*)sibling->next) {  // src: GUESS (medium)
@@ -161,7 +161,7 @@ __int64 NiInterpController::GuaranteeTimeRange_140f5f870(void* self__p, float ti
     Struct_140f5f870_parent* parent = (Struct_140f5f870_parent*)retval;  // src: GUESS (medium)
     if (retval && parent->retval) {
         do {
-            Opaque_140f5f870_child* child = (Opaque_140f5f870_child*)((char**)parent->unk118)[(__int64)i];  // src: GUESS (medium)
+            Opaque_140f5f870_child* child = (Opaque_140f5f870_child*)((char**)parent->children)[(__int64)i];  // src: GUESS (medium)
             if (child)
                 NiInterpController_GuaranteeTimeRange((Struct_140f5f870_self*)child, timeStep, scale);
             retval = parent->retval;

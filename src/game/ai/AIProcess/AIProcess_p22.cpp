@@ -25,7 +25,7 @@ namespace {
 // Struct_14070dce0_proc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14070dce0_proc {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* highData;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14070dce0_proc) == 0x18, "Struct_14070dce0_proc layout");
 }
@@ -33,10 +33,10 @@ namespace {
 // Struct_14070dce0_n: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14070dce0_n {
     unsigned char _pad_0[0x18];
-    float unk18;                        // 18
-    float unk1C;                        // 1C
-    float unk20;                        // 20
-    unsigned short unk24;               // 24
+    float offsetX;                        // 18  src: GUESS (medium)
+    float offsetY;                        // 1C  src: GUESS (medium)
+    float offsetZ;                        // 20  src: GUESS (medium)
+    unsigned short heading;               // 24  src: GUESS (low)
     unsigned char _pad_26[0x2];
 };
 static_assert(sizeof(Struct_14070dce0_n) == 0x28, "Struct_14070dce0_n layout");
@@ -317,7 +317,7 @@ bool AIProcess::ProcessActivate_High(Actor* actor, bool flag /* src: GUESS (low)
                 if (!arrived) {
                     char* ta = AsActor((char*)t);
                     Struct_14070dce0_proc* proc = (Struct_14070dce0_proc*)(F_(char*, ta, 0xf8));
-                    if (proc->unk10 && F_(int, VATS_pInstance, 0x20) == 0 && Actor_Request360LOS(actor, g_pPlayer, 3)) {
+                    if (proc->highData && F_(int, VATS_pInstance, 0x20) == 0 && Actor_Request360LOS(actor, g_pPlayer, 3)) {
                         unsigned pst = (F_(unsigned, g_pPlayer, 0xc8) >> 14) & 0xf;
                         if ((!Actor_GetCurrentPackage_a15c0(g_pPlayer) || F_(char, Actor_GetCurrentPackage_a15c0(g_pPlayer), 0x24) != 6) && (pst == 0 || pst == 3) &&
                             Actor_IsPointDeepUnderWater(g_pPlayer, F_(float, g_pPlayer, 0x5c), F_(void*, g_pPlayer, 0x60)) < 0.875f &&
@@ -633,8 +633,8 @@ bool AIProcess::ProcessActivate_High(Actor* actor, bool flag /* src: GUESS (low)
                 (n = (Struct_14070dce0_n*)node->GetExtraData((long long*)g_strINT))) {
                 char mtx[0x40];
                 float* m = (float*)t->GetOrientation((Struct_1402da3d0*)mtx);
-                float ox = n->unk18, oy = n->unk1C, oz = n->unk20;
-                unsigned short rr = n->unk24;
+                float ox = n->offsetX, oy = n->offsetY, oz = n->offsetZ;
+                unsigned short rr = n->heading;
                 float sc = t->data.angle.z;
                 float p[3];
                 p[0] = oy * m[1] + ox * m[0] + oz * m[2] + tp[0];

@@ -10,7 +10,7 @@ namespace {
 // Struct_1414c1a90_buf: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414c1a90_buf {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* writePos;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c1a90_buf) == 0x18, "Struct_1414c1a90_buf layout");
 }
@@ -36,8 +36,8 @@ extern "C" unsigned char sub_1414c1a90(BSScript__Internal__VirtualMachine* self 
         status = BSStorage_PrepareStreamBuffer(akStorage, 4);
         if (status == 0) {
             Struct_1414c1a90_buf* buf = (Struct_1414c1a90_buf*)*(char**)&akStorage->streamBuffer;  // src: GUESS (low)
-            *(unsigned int*)buf->unk10 = count;
-            *(char**)&buf->unk10 += 4;
+            *(unsigned int*)buf->writePos = count;
+            *(char**)&buf->writePos += 4;
         }
     } else {
         status = ((unsigned int (*)(void*, unsigned long long, void*))(*(BSMemStorage_vtbl**)akStorage)->Write)(akStorage, 4, &count);
@@ -58,8 +58,8 @@ extern "C" unsigned char sub_1414c1a90(BSScript__Internal__VirtualMachine* self 
                 continue;
             }
             Struct_1414c1a90_buf* buf = (Struct_1414c1a90_buf*)*(char**)&akStorage->streamBuffer;  // src: GUESS (low)
-            *(unsigned long long*)buf->unk10 = value;
-            *(char**)&buf->unk10 += 8;
+            *(unsigned long long*)buf->writePos = value;
+            *(char**)&buf->writePos += 8;
         } else if (((unsigned int (*)(void*, unsigned long long, void*))(*(BSMemStorage_vtbl**)akStorage)->Write)(akStorage, 8, &value)) {
             ok = 0;
             continue;
@@ -75,8 +75,8 @@ extern "C" unsigned char sub_1414c1a90(BSScript__Internal__VirtualMachine* self 
             }
             Struct_1414c1a90_buf* buf = (Struct_1414c1a90_buf*)*(char**)&akStorage->streamBuffer;  // src: GUESS (low)
             ok = 1;
-            *(unsigned int*)buf->unk10 = value32;
-            *(char**)&buf->unk10 += 4;
+            *(unsigned int*)buf->writePos = value32;
+            *(char**)&buf->writePos += 4;
         } else {
             if (((unsigned int (*)(void*, unsigned long long, void*))(*(BSMemStorage_vtbl**)akStorage)->Write)(akStorage, 4, &value32)) {
                 ok = 0;

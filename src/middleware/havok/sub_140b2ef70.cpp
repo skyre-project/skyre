@@ -14,7 +14,7 @@ namespace {
 // Struct_140b2ef70_unk00_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b2ef70_unk00_el {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long classInfo;  // 10  src: GUESS (low)
 };
 }
 
@@ -22,7 +22,7 @@ namespace {
 // Struct_140b2ef70_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b2ef70_p {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long classInfo;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b2ef70_p) == 0x18, "Struct_140b2ef70_p layout");
 }
@@ -30,8 +30,8 @@ static_assert(sizeof(Struct_140b2ef70_p) == 0x18, "Struct_140b2ef70_p layout");
 namespace {
 // Struct_140b2ef70_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b2ef70_self {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long entries;                    // 00  src: GUESS (medium)
+    long long entryCount;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b2ef70_self) == 0x10, "Struct_140b2ef70_self layout");
 }
@@ -50,24 +50,24 @@ extern "C" long long sub_140b2ef70(Struct_140b2ef70_self* self, Opaque_140b2ef70
     long long off = 0;
     Struct_140b2ef70_p* p;
     do {
-        if (key == 0 || (int)self->unk08 <= i) break;
+        if (key == 0 || (int)self->entryCount <= i) break;
         i = i + 1;
-        p = (Struct_140b2ef70_p*)(self->unk00 + off);
+        p = (Struct_140b2ef70_p*)(self->entries + off);
         off = off + 0x18;
-    } while (p->unk10 != key);
-    if (i < (int)self->unk08) {
+    } while (p->classInfo != key);
+    if (i < (int)self->entryCount) {
         off = (long long)i * 0x18;
         do {
-            char* base = (char*)self->unk00;
+            char* base = (char*)self->entries;
             unsigned long long r = Resolve(base, off);
             if (r != 0) {
-                base = (char*)self->unk00;
+                base = (char*)self->entries;
                 r = Resolve(base, off);
-                if (hkString_strCmp(typeName, r) == 0) return ((Struct_140b2ef70_unk00_el*)self->unk00)[(long long)i].unk10;
+                if (hkString_strCmp(typeName, r) == 0) return ((Struct_140b2ef70_unk00_el*)self->entries)[(long long)i].classInfo;
             }
             i = i + 1;
             off = off + 0x18;
-        } while (i < (int)self->unk08);
+        } while (i < (int)self->entryCount);
     }
     return 0;
 }

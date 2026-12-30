@@ -13,30 +13,30 @@
 namespace {
 // Struct_1411be0f0_base: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_1411be0f0_base {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float x;                        // 00  src: GUESS (medium)
+    float y;                        // 04  src: GUESS (medium)
+    float z;                        // 08  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_1411be0f0_base_b: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_1411be0f0_base_b {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float x;                        // 00  src: GUESS (medium)
+    float y;                        // 04  src: GUESS (medium)
+    float z;                        // 08  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_1411be0f0_arr_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1411be0f0_arr_el {
-    unsigned char unk00[0x48];  // 00
+    unsigned char virtualNode[0x48];  // 00  src: GUESS (low)
 };
 }
 namespace {
 // Struct_1411be0f0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411be0f0_obj {
     unsigned char _pad_0[0x90];
-    unsigned char unk90[0x8];  // 90  src: SHAPE (embedded object: address only)
+    unsigned char currentPathingNodes[0x8];  // 90  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSPathingSolution)
 };
 static_assert(sizeof(Struct_1411be0f0_obj) == 0x98, "Struct_1411be0f0_obj layout");
 }
@@ -44,9 +44,9 @@ namespace {
 // Struct_1411be0f0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411be0f0_arr {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411be0f0_arr) == 0x18, "Struct_1411be0f0_arr layout");
 }
@@ -185,18 +185,18 @@ bool BSPathing::MakeSimplePathFromPoints(void* nodes__p, void* splineSlot__p) {
 
             // finite-difference tangent (next - prev) scaled by constant
             float scale = fStaticPathTangentSmoothingFactor_Pathfinding;  // src: GUESS (medium)
-            float dx = (((Struct_1411be0f0_base*)(&((unsigned long long*)base)[nextOff]))->unk00 - ((Struct_1411be0f0_base_b*)(&((unsigned long long*)base)[prevOff]))->unk00) * scale;  // src: GUESS (medium)
-            float dy = (((Struct_1411be0f0_base*)(&((unsigned long long*)base)[nextOff]))->unk04 - ((Struct_1411be0f0_base_b*)(&((unsigned long long*)base)[prevOff]))->unk04) * scale;  // src: GUESS (medium)
-            float dz = (((Struct_1411be0f0_base*)(&((unsigned long long*)base)[nextOff]))->unk08 - ((Struct_1411be0f0_base_b*)(&((unsigned long long*)base)[prevOff]))->unk08) * scale;  // src: GUESS (medium)
+            float dx = (((Struct_1411be0f0_base*)(&((unsigned long long*)base)[nextOff]))->x - ((Struct_1411be0f0_base_b*)(&((unsigned long long*)base)[prevOff]))->x) * scale;  // src: GUESS (medium)
+            float dy = (((Struct_1411be0f0_base*)(&((unsigned long long*)base)[nextOff]))->y - ((Struct_1411be0f0_base_b*)(&((unsigned long long*)base)[prevOff]))->y) * scale;  // src: GUESS (medium)
+            float dz = (((Struct_1411be0f0_base*)(&((unsigned long long*)base)[nextOff]))->z - ((Struct_1411be0f0_base_b*)(&((unsigned long long*)base)[prevOff]))->z) * scale;  // src: GUESS (medium)
 
             Struct_1411be0f0_obj* obj = (Struct_1411be0f0_obj*)*splineSlot;  // src: GUESS (medium)
             NodeTemp sourceNode(base + offset);  // src: GUESS (medium)
-            Struct_1411be0f0_arr* arr = (Struct_1411be0f0_arr*)&obj->unk90;  // src: GUESS (medium) element array inside spline
+            Struct_1411be0f0_arr* arr = (Struct_1411be0f0_arr*)&obj->currentPathingNodes;  // src: GUESS (medium) element array inside spline
 
             unsigned idx;  // src: GUESS (medium) slot index, ~0 on failure
             {
                 AllocFuncScope af(((char*)arr));  // src: GUESS (medium)
-                idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->unk10, &af.f, arr->unk08, 0x48u);
+                idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->count, &af.f, arr->capacity, 0x48u);
             }
             if (idx != 0xFFFFFFFFu) {
                 NodeTemp copiedNode(sourceNode.ptr);  // src: GUESS (medium)

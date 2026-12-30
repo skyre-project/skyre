@@ -8,9 +8,9 @@ namespace {
 // Struct_1411805c0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411805c0_self {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x304];         // 30  src: SHAPE (embedded object: address only)
+    unsigned char displayContext[0x304];         // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk334[0x14];         // 334  src: SHAPE (embedded object: address only)
-    unsigned char unk348[0xC];          // 348  src: SHAPE (embedded object: address only)
+    unsigned char fontName[0xC];          // 348  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk354[0x8];          // 354  src: SHAPE (embedded object: address only)
     unsigned char unk35C[0x4];          // 35C  src: SHAPE (embedded object: address only)
 };
@@ -42,9 +42,9 @@ extern "C" void* sub_1411805c0(Struct_14117f8a0* ampInfo /* src: GUESS (low) */)
     self->unk18 = 0;
     self->unk20 = 0;
     self->unk28 = 0;
-    GFxDisplayContext_ctor_ef8c0(((Struct_1411805c0_self*)self)->unk30);
+    GFxDisplayContext_ctor_ef8c0(((Struct_1411805c0_self*)self)->displayContext);
     self->unk328 = 0;
-    GString_ctor_fc9d0(((Struct_1411805c0_self*)self)->unk348);
+    GString_ctor_fc9d0(((Struct_1411805c0_self*)self)->fontName);
     unsigned int t;
     Struct_1411805c0_p* p = (Struct_1411805c0_p*)&t;
     ((unsigned char*)p)[0] = 0;
@@ -54,7 +54,7 @@ extern "C" void* sub_1411805c0(Struct_14117f8a0* ampInfo /* src: GUESS (low) */)
     *(unsigned long long*)((Struct_1411805c0_self*)self)->unk334 = 0;
     self->unk33C = 0;
     self->unk340 = 0x41400000;
-    BSFixedString_Set((unsigned long long*)((Struct_1411805c0_self*)self)->unk348, "Times New Roman");
+    BSFixedString_Set((unsigned long long*)((Struct_1411805c0_self*)self)->fontName, "Times New Roman");
     self->unk350 = 0x100;
     self->unk352 = 1;
     *(unsigned long long*)((Struct_1411805c0_self*)self)->unk354 = 0;

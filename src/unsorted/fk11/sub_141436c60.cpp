@@ -8,8 +8,8 @@ namespace {
 // Struct_141436c60_dst_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141436c60_dst_2 {
     unsigned char _pad_0[0xA0];
-    unsigned char unkA0[0x210];         // A0  src: SHAPE (embedded object: address only)
-    unsigned char unk2B0[0x8];          // 2B0  src: SHAPE (embedded object: address only)
+    unsigned char message[0x210];         // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char extraMessage[0x8];          // 2B0  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141436c60_dst_2) == 0x2B8, "Struct_141436c60_dst_2 layout");
 }
@@ -27,8 +27,8 @@ namespace {
 // Struct_141436c60_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141436c60_dst {
     unsigned char _pad_0[0x98];
-    int unk98;                          // 98
-    int unk9C;                          // 9C
+    int status;                          // 98  src: GUESS (medium)
+    int errorCode;                          // 9C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141436c60_dst) == 0xA0, "Struct_141436c60_dst layout");
 }
@@ -38,8 +38,8 @@ static_assert(sizeof(Struct_141436c60_dst) == 0xA0, "Struct_141436c60_dst layout
 namespace {
 // Struct_141436c60_v4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141436c60_v4 {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long text;                    // 00  src: GUESS (medium)
+    long long length;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141436c60_v4) == 0x10, "Struct_141436c60_v4 layout");
 }
@@ -108,8 +108,8 @@ extern "C" __int64 sub_141436c60(Struct_141436c60_a1* client /* src: GUESS (medi
     Struct_141436c60_v4* bodySpan = (Struct_141436c60_v4*)bnet_HttpResponse_GetErrorMessage(reply, out);
 
     Buf512 buf;
-    const char* p = (const char*)bodySpan->unk00;
-    const char* end = p + bodySpan->unk08;
+    const char* p = (const char*)bodySpan->text;
+    const char* end = p + bodySpan->length;
     bool esc = false;
 
     for (; p != end; ++p) {
@@ -154,10 +154,10 @@ extern "C" __int64 sub_141436c60(Struct_141436c60_a1* client /* src: GUESS (medi
     {
         Entry e(reply->status, reply->code, buf);
         Struct_141436c60_dst* dst = (Struct_141436c60_dst*)client->unk23028;
-        dst->unk98 = e.a;
-        dst->unk9C = e.b;
-        ((Buf512*)((Struct_141436c60_dst_2*)dst)->unkA0)->assign_move(e.s1);
-        ((Buf512*)((Struct_141436c60_dst_2*)dst)->unk2B0)->assign_copy(e.s2);
+        dst->status = e.a;
+        dst->errorCode = e.b;
+        ((Buf512*)((Struct_141436c60_dst_2*)dst)->message)->assign_move(e.s1);
+        ((Buf512*)((Struct_141436c60_dst_2*)dst)->extraMessage)->assign_copy(e.s2);
     }
 
     Struct_141436c60_vtbl* vtbl = (Struct_141436c60_vtbl*)*(void**)client;

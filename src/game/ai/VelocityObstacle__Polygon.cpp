@@ -13,7 +13,7 @@ namespace {
 // Struct_141246f40_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141246f40_self {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char points[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141246f40_self) == 0x20, "Struct_141246f40_self layout");
 }
@@ -24,11 +24,11 @@ struct Opaque_141246f40_target;
 namespace {
 // Struct_141246f40_recordBase: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141246f40_recordBase {
-    int unk00;  // 00
+    int capacityFlags;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* storage;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x70];
-    int unk80;  // 80
+    int size;  // 80  src: GUESS (medium)
     unsigned char _pad_84[0x4];
 };
 static_assert(sizeof(Struct_141246f40_recordBase) == 0x88, "Struct_141246f40_recordBase layout");
@@ -142,11 +142,11 @@ void VelocityObstacle__Polygon::Destruct_141246f40() {
     SKD_FN(141246f40);
     Opaque_141246f40_self* self /* src: GUESS (low) */ = (Opaque_141246f40_self*)this;
     try {
-        Struct_141246f40_recordBase* recordBase = (Struct_141246f40_recordBase*)((Struct_141246f40_self*)self)->unk18;  // src: GUESS (medium) (self+0x18 sub-record)
-        Opaque_141246f40_target* target = (Opaque_141246f40_target*)((recordBase->unk00 >= 0) ? recordBase->unk08 : (void*)&recordBase->unk08);  // src: GUESS (medium) (resolved pointer or inline slot)
+        Struct_141246f40_recordBase* recordBase = (Struct_141246f40_recordBase*)((Struct_141246f40_self*)self)->points;  // src: GUESS (medium) (self+0x18 sub-record)
+        Opaque_141246f40_target* target = (Opaque_141246f40_target*)((recordBase->capacityFlags >= 0) ? recordBase->storage : (void*)&recordBase->storage);  // src: GUESS (medium) (resolved pointer or inline slot)
         if (target) {
             BSTSmallArrayHeapAllocatorCore_Deallocate(recordBase);
-            recordBase->unk80 = 0;  // clears the field at self+0x98
+            recordBase->size = 0;  // clears the field at self+0x98
         }
         BSTArrayBase_dtor_e0ca0();
     } catch (...) {

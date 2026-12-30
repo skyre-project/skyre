@@ -224,7 +224,7 @@ namespace {
 // Struct_140678560_baseForm: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140678560_baseForm {
     unsigned char _pad_0[0x38];
-    unsigned int unk38;  // 38
+    unsigned int actorFlags;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140678560_baseForm) == 0x3C, "Struct_140678560_baseForm layout");
 }
@@ -237,9 +237,9 @@ namespace {
 // Struct_140678560_g: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140678560_g {
     unsigned char _pad_0[0x370];
-    void* unk370;  // 370
+    void* resurrectAction;  // 370  src: GUESS (low)
     unsigned char _pad_378[0x8B2];
-    char unkC2A;  // C2A
+    char hasResurrectAction;  // C2A  src: GUESS (low)
     unsigned char _pad_C2B[0x5];
 };
 static_assert(sizeof(Struct_140678560_g) == 0xC30, "Struct_140678560_g layout");
@@ -248,9 +248,9 @@ namespace {
 // Struct_140678560_g2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140678560_g2 {
     unsigned char _pad_0[0x130];
-    void* unk130;  // 130
+    void* bossRefType;  // 130  src: GUESS (low)
     unsigned char _pad_138[0xAAA];
-    char unkBE2;  // BE2
+    char hasBossRefType;  // BE2  src: GUESS (low)
     unsigned char _pad_BE3[0x5];
 };
 static_assert(sizeof(Struct_140678560_g2) == 0xBE8, "Struct_140678560_g2 layout");
@@ -1362,15 +1362,15 @@ namespace {
 // Struct_1406a92a0_mgr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406a92a0_mgr {
     unsigned char _pad_0[0x220];
-    void* unk220;  // 220
+    void* cyclicFreezeAction;  // 220  src: GUESS (low)
     unsigned char _pad_228[0x100];
-    void* unk328;                       // 328
-    void* unk330;                       // 330
+    void* directionAction;                       // 328  src: GUESS (low)
+    void* stopAction;                       // 330  src: GUESS (low)
     unsigned char _pad_338[0x8C8];
-    signed char unkC00;  // C00
+    signed char hasCyclicAction;  // C00  src: GUESS (low)
     unsigned char _pad_C01[0x20];
-    signed char unkC21;                 // C21
-    signed char unkC22;                 // C22
+    signed char hasDirectionAction;                 // C21  src: GUESS (low)
+    signed char hasStopAction;                 // C22  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406a92a0_mgr) == 0xC28, "Struct_1406a92a0_mgr layout");
 }
@@ -1689,7 +1689,7 @@ namespace {
 // Struct_1406d4650_p40: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406d4650_p40 {
     unsigned char _pad_0[0xA8];
-    char* unkA8;  // A8
+    char* spellList;  // A8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406d4650_p40) == 0xB0, "Struct_1406d4650_p40 layout");
 }
@@ -1697,7 +1697,7 @@ namespace {
 // Struct_1406d4650_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406d4650_p {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int spellCount;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406d4650_p) == 0x1C, "Struct_1406d4650_p layout");
 }
@@ -1705,7 +1705,7 @@ namespace {
 // Struct_1406d4650_arr1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406d4650_arr1 {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int spellCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1406d4650_arr1) == 0x20, "Struct_1406d4650_arr1 layout");
@@ -2216,7 +2216,7 @@ void Actor::Resurrect_140678560(bool resetInventory /* src: GUESS (high) */) {
     }
 
     Struct_140678560_g* g = (Struct_140678560_g*)BGSDefaultObjectManager_func();  // src: GUESS (low) game-state block
-    Opaque_140678560_target* target = (Opaque_140678560_target*)(g->unkC2A ? g->unk370 : nullptr);  // src: GUESS (low) action target
+    Opaque_140678560_target* target = (Opaque_140678560_target*)(g->hasResurrectAction ? g->resurrectAction : nullptr);  // src: GUESS (low) action target
 
     TESActionData_140678560 actionData((char*)this, (void*)target);  // src: GUESS (medium) action data wrapper
     ((void (*)(void* a))TESActionData_Process)(&actionData);
@@ -2280,7 +2280,7 @@ void Actor::Resurrect_140678560(bool resetInventory /* src: GUESS (high) */) {
         BGSLocation* mover = this->editorLocation;  // src: GUESS (medium) ActorMover at +0x140
         if (mover && (char)mover->cleared != 0) {
             Struct_140678560_g2* defaults = (Struct_140678560_g2*)BGSDefaultObjectManager_func();  // src: GUESS (low) game-state block
-            Opaque_140678560_playerRef* playerRef = (Opaque_140678560_playerRef*)(defaults->unkBE2 ? defaults->unk130 : nullptr);  // src: GUESS (low) player reference
+            Opaque_140678560_playerRef* playerRef = (Opaque_140678560_playerRef*)(defaults->hasBossRefType ? defaults->bossRefType : nullptr);  // src: GUESS (low) player reference
             if (TESObjectREFR_GetLocationRefType((char*)this) == playerRef) {
                 BGSLocation_CheckLocationCleared((char*)this->editorLocation, 0, true);
             }
@@ -2288,7 +2288,7 @@ void Actor::Resurrect_140678560(bool resetInventory /* src: GUESS (high) */) {
     }
 
     Struct_140678560_baseForm* baseForm = (Struct_140678560_baseForm*)this->data.objectReference;  // src: GUESS (medium) base form from data.objectReference
-    if (((baseForm->unk38 >> 5) & 1) != 0) {
+    if (((baseForm->actorFlags >> 5) & 1) != 0) {
         TESForm* extra = ExtraDataList_GetLevCreaOriginalBase(&this->extraList);  // src: GUESS (low) extra object [retyped extra -> TESForm: GUESS (confidence: medium), read off the code]
         if (!extra) {
             extra = (TESForm*)this->data.objectReference;
@@ -3637,7 +3637,7 @@ int Actor::OnFreezeDirection(MovementMessageFreezeDirection* arFreezeDirectionMe
     int state = arFreezeDirectionMessage->freeze;  // src: GUESS (medium) freeze state
     if (state == 2) {
         Struct_1406a92a0_mgr* mgr = (Struct_1406a92a0_mgr*)BGSDefaultObjectManager_func();  // src: GUESS (medium) manager singleton
-        void* act = mgr->unkC22 ? mgr->unk330 : 0;  // src: GUESS (low) action target
+        void* act = mgr->hasStopAction ? mgr->stopAction : 0;  // src: GUESS (low) action target
         TESActionData_1406a92a0 data(2, this, act);  // src: GUESS (medium) action data
         ((void (*)(char* a))TESActionData_Process)((char*)&data);
         AIProcess* target = this->currentProcess;  // src: GUESS (medium) current process
@@ -3646,12 +3646,12 @@ int Actor::OnFreezeDirection(MovementMessageFreezeDirection* arFreezeDirectionMe
         }
     } else if (state == 4) {
         Struct_1406a92a0_mgr* mgr = (Struct_1406a92a0_mgr*)BGSDefaultObjectManager_func();  // src: GUESS (medium) manager singleton
-        void* act = mgr->unkC21 ? mgr->unk328 : 0;  // src: GUESS (low) action target
+        void* act = mgr->hasDirectionAction ? mgr->directionAction : 0;  // src: GUESS (low) action target
         TESActionData_1406a92a0 data(2, this, act);  // src: GUESS (medium) action data
         ((void (*)(char* a))TESActionData_Process)((char*)&data);
     } else if (state != -1) {
         Struct_1406a92a0_mgr* mgr = (Struct_1406a92a0_mgr*)BGSDefaultObjectManager_func();  // src: GUESS (medium) manager singleton
-        void* act = mgr->unkC00 ? mgr->unk220 : 0;  // src: GUESS (low) action target
+        void* act = mgr->hasCyclicAction ? mgr->cyclicFreezeAction : 0;  // src: GUESS (low) action target
         TESActionData_1406a92a0 data(2, this, act);  // src: GUESS (medium) action data
         int cur = arFreezeDirectionMessage->freeze;  // src: GUESS (medium) freeze state
         if (cur == 0 || cur == 3) {
@@ -3941,11 +3941,11 @@ void Actor::FindASpellToUse(int spellKind /* src: GUESS (low) */, bool a3, unsig
     unsigned min_val = 5;
 
     Struct_1406d4650_p40* baseRecord = (Struct_1406d4650_p40*)this->data.objectReference;
-    Struct_1406d4650_arr1* arr1 = (Struct_1406d4650_arr1*)baseRecord->unkA8;
-    unsigned count1 = arr1 ? arr1->unk18 : 0;
+    Struct_1406d4650_arr1* arr1 = (Struct_1406d4650_arr1*)baseRecord->spellList;
+    unsigned count1 = arr1 ? arr1->spellCount : 0;
     for (unsigned i = 0; i < count1; ++i) {
-        Struct_1406d4650_p* p = (Struct_1406d4650_p*)((Struct_1406d4650_p40*)this->data.objectReference)->unkA8;
-        if (p && i < p->unk18) {
+        Struct_1406d4650_p* p = (Struct_1406d4650_p*)((Struct_1406d4650_p40*)this->data.objectReference)->spellList;
+        if (p && i < p->spellCount) {
             char* item = ((char**)(*(char**)p))[i];
             if (item) {
                 typedef unsigned (*VFunc298)(void*);
@@ -3981,10 +3981,10 @@ void Actor::FindASpellToUse(int spellKind /* src: GUESS (low) */, bool a3, unsig
     TESRace* p1f8 = this->race;
     if (p1f8) {
         Struct_1406d4650_p* arr2 = (Struct_1406d4650_p*)*(char**)&p1f8->actorEffects;
-        unsigned count2 = arr2 ? arr2->unk18 : 0;
+        unsigned count2 = arr2 ? arr2->spellCount : 0;
         for (unsigned i = 0; i < count2; ++i) {
             Struct_1406d4650_p* p = (Struct_1406d4650_p*)(*(char**)&this->race->actorEffects);
-            if (p && i < p->unk18) {
+            if (p && i < p->spellCount) {
                 char* item = ((char**)(*(char**)p))[i];
                 if (item) {
                     typedef unsigned (*VFunc298)(void*);

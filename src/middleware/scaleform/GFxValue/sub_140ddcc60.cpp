@@ -49,7 +49,7 @@ namespace {
 // Struct_140ddcc60_o: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ddcc60_o {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* stateBag;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ddcc60_o) == 0x18, "Struct_140ddcc60_o layout");
 }
@@ -58,7 +58,7 @@ namespace {
 // Struct_140ddcc60_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ddcc60_node {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ddcc60_node) == 0x14, "Struct_140ddcc60_node layout");
 }
@@ -67,7 +67,7 @@ namespace {
 // Struct_140ddcc60_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ddcc60_unkF0 {
     unsigned char _pad_0[0x558];
-    unsigned char unk558;  // 558
+    unsigned char gfxExtensions;  // 558  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ddcc60_unkF0) == 0x559, "Struct_140ddcc60_unkF0 layout");
 }
@@ -76,7 +76,7 @@ namespace {
 // Struct_140ddcc60_v52: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ddcc60_v52 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ddcc60_v52) == 0x14, "Struct_140ddcc60_v52 layout");
 }
@@ -191,7 +191,7 @@ L28:
     goto L5;
 L10: {
     Struct_140ddcc60_o* o = (Struct_140ddcc60_o*)GASEnvironment_GetMovieRoot((char*)environment);
-    char* externalInterface = (char*)(*(VfGet18*)((Struct_140ddcc60_unk10*)o->unk10)->unk18)(&o->unk10, 0x1B);
+    char* externalInterface = (char*)(*(VfGet18*)((Struct_140ddcc60_unk10*)o->stateBag)->unk18)(&o->stateBag, 0x1B);
     if (externalInterface)
         RefCountImpl_Release(externalInterface);
     var.type = 2;
@@ -203,16 +203,16 @@ L43yes: {
     unsigned long long** r = GFxCapabilities_ServerString((unsigned long long**)&stringNode, environment);
     var.type = 5;
     var.v.node = (unsigned long long)*r;
-    ++((Struct_140ddcc60_node*)var.v.node)->unk10;
+    ++((Struct_140ddcc60_node*)var.v.node)->refCount;
     GASValue_assign(value, (unsigned char*)&var);
     GASValue_dtor((char*)&var);
-    int* rc = &stringNode->unk10;
+    int* rc = &stringNode->refCount;
     if ((*rc)-- == 1)
         GASStringNode_ReleaseNode(stringNode);
     return 1;
 }
 L43no:
-    if (((Struct_140ddcc60_unkF0*)environment->unkF0)->unk558 == 1 && !crt_strcmp(**(const char***)name, "numControllers")) {
+    if (((Struct_140ddcc60_unkF0*)environment->unkF0)->gfxExtensions == 1 && !crt_strcmp(**(const char***)name, "numControllers")) {
         char* o = (char*)GASEnvironment_GetMovieRoot((char*)environment);
         var.type = 4;
         var.v.i = (*(Vf1d8*)(*(char**)o + 0x1D8))(o);

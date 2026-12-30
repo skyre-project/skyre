@@ -8,7 +8,7 @@ namespace {
 // Struct_140dbaee0_res: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dbaee0_res {
     unsigned char _pad_0[0x8];
-    double unk08;  // 08
+    double numberValue;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dbaee0_res) == 0x10, "Struct_140dbaee0_res layout");
 }
@@ -17,8 +17,8 @@ namespace {
 // Struct_140dbaee0_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dbaee0_p {
     unsigned char _pad_0[0x54];
-    int unk54;                          // 54
-    int unk58;                          // 58
+    int year;                          // 54  src: GUESS (medium)
+    int dayOfYear;                          // 58  src: GUESS (medium)
     unsigned char _pad_5C[0x4];
 };
 static_assert(sizeof(Struct_140dbaee0_p) == 0x60, "Struct_140dbaee0_p layout");
@@ -37,16 +37,16 @@ extern "C" void sub_140dbaee0(GASFnCall* fnCall /* src: GUESS (high) */) {
     }
 
     Struct_140dbaee0_p* p = (Struct_140dbaee0_p*)fnCall->ThisPtr;
-    int year = *(p ? (int*)&p->unk54 : (int*)0x74);
+    int year = *(p ? (int*)&p->year : (int*)0x74);
     int mod4 = year % 4;
-    int dayOfYear = *(p ? (int*)&p->unk58 : (int*)0x78);
+    int dayOfYear = *(p ? (int*)&p->dayOfYear : (int*)0x78);
 
     if (dayOfYear < 31) {
         Struct_140dbaee0_res* res = (Struct_140dbaee0_res*)fnCall->Result;
         double val = dayOfYear + 1;
         if (*(unsigned char*)res >= 5)
             GASValue_DropRefs((unsigned char*)res);
-        res->unk08 = val;
+        res->numberValue = val;
         *(unsigned char*)res = 3;
         return;
     }
@@ -61,7 +61,7 @@ extern "C" void sub_140dbaee0(GASFnCall* fnCall /* src: GUESS (high) */) {
             double val = dom;
             if (*(unsigned char*)res >= 5)
                 GASValue_DropRefs((unsigned char*)res);
-            res->unk08 = val;
+            res->numberValue = val;
             *(unsigned char*)res = 3;
             return;
         }
@@ -70,6 +70,6 @@ extern "C" void sub_140dbaee0(GASFnCall* fnCall /* src: GUESS (high) */) {
     Struct_140dbaee0_res* res = (Struct_140dbaee0_res*)fnCall->Result;
     if (*(unsigned char*)res >= 5)
         GASValue_DropRefs((unsigned char*)res);
-    *(uint64_t*)&res->unk08 = 0xBFF0000000000000ULL;
+    *(uint64_t*)&res->numberValue = 0xBFF0000000000000ULL;
     *(unsigned char*)res = 3;
 }

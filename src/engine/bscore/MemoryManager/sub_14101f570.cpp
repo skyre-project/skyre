@@ -16,23 +16,23 @@ namespace {
 // Struct_14101f570_header: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14101f570_header {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
+    unsigned int headerFlags;                 // 04  src: GUESS (medium)
     unsigned int height;                 // 08  src: GUESS (low)
     unsigned int width;                 // 0C  src: GUESS (low)
     unsigned char _pad_10[0x4];
     unsigned int depth;                 // 14  src: GUESS (low)
     unsigned int mipCount;                 // 18  src: GUESS (low)
     unsigned char _pad_1C[0x2C];
-    unsigned char unk48[0x4];  // +48
+    unsigned char pixelFormat[0x4];  // +48  src: GUESS (medium)
     unsigned int pfFlags;                 // 4C  src: GUESS (low)
     unsigned int unk50;                 // 50
-    unsigned int unk54;                 // 54
+    unsigned int rgbBitCount;                 // 54  src: GUESS (medium)
     unsigned char _pad_58[0x14];
-    unsigned int unk6C;  // 6C
+    unsigned int cubeMapCaps;  // 6C  src: GUESS (medium)
     unsigned char _pad_70[0xC];
     int format;                          // 7C  src: GUESS (low)
     unsigned int resDim;                 // 80  src: GUESS (low)
-    unsigned int unk84;                 // 84
+    unsigned int miscFlags;                 // 84  src: GUESS (medium)
     unsigned int arraySize;                 // 88  src: GUESS (low)
     unsigned char _pad_8C[0x4];
 };
@@ -120,12 +120,12 @@ extern "C" long long sub_14101f570(
         resDim = header->resDim;
         switch (resDim) {
         case 2:
-            if ((*(const unsigned char*)&header->unk04 & 2) != 0 && height != 1)
+            if ((*(const unsigned char*)&header->headerFlags & 2) != 0 && height != 1)
                 return 0x8007000DLL;
             height = depth = 1;
             break;
         case 3: {
-            unsigned int cube = (const unsigned int)header->unk84 & 4;
+            unsigned int cube = (const unsigned int)header->miscFlags & 4;
             if (cube)
                 arraySize *= 6;
             isCubeMap = cube != 0;
@@ -133,7 +133,7 @@ extern "C" long long sub_14101f570(
             depth = 1;
             break;
         case 4:
-            if (((const unsigned int)header->unk04 & 0x800000) == 0)
+            if (((const unsigned int)header->headerFlags & 0x800000) == 0)
                 return 0x8007000DLL;
             if (arraySize > 1)
                 return 0x80070032LL;
@@ -142,7 +142,7 @@ extern "C" long long sub_14101f570(
             return 0x80070032LL;
         }
     } else {
-        if ((pfFlags & 0x40) != 0 && (const unsigned int)header->unk54 == 0x18) {
+        if ((pfFlags & 0x40) != 0 && (const unsigned int)header->rgbBitCount == 0x18) {
             format = 0x58;
             u64 w = width;
             unsigned long long h = height;
@@ -184,7 +184,7 @@ extern "C" long long sub_14101f570(
                 } while (m);
             }
         } else {
-            format = DDSPixelFormatToDXGIFormat((char*)&header->unk48[0]);
+            format = DDSPixelFormatToDXGIFormat((char*)&header->pixelFormat[0]);
         }
 
         if (forceSRGB)
@@ -193,10 +193,10 @@ extern "C" long long sub_14101f570(
         if (format == 0)
             return 0x80070032LL;
 
-        if (((const unsigned int)header->unk04 & 0x800000) != 0) {
+        if (((const unsigned int)header->headerFlags & 0x800000) != 0) {
             resDim = 4;
         } else {
-            unsigned int caps2 = header->unk6C;
+            unsigned int caps2 = header->cubeMapCaps;
             if ((caps2 & 0x200) != 0) {
                 if ((caps2 & 0xFE00) != 0xFE00)
                     return 0x80070032LL;

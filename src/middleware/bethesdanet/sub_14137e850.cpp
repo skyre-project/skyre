@@ -5,9 +5,9 @@
 namespace {
 // Struct_14137e850_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14137e850_p {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* begin;                        // 00  src: GUESS (medium)
+    void* end;                        // 08  src: GUESS (medium)
+    void* capacityEnd;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14137e850_p) == 0x18, "Struct_14137e850_p layout");
 }
@@ -17,17 +17,17 @@ extern "C" void* DAT_143356370;
 
 extern "C" __int64 sub_14137e850(void* self /* src: GUESS (medium) */) {
     Struct_14137e850_p* p = (Struct_14137e850_p*)self;
-    void* v = p->unk00;
+    void* v = p->begin;
     if (v) {
-        std_Destroy_range_7bde0(v, p->unk08, self);
+        std_Destroy_range_7bde0(v, p->end, self);
         if (g_bnet_ModDetails_dtor_pItem) {
             void* f = g_bnet_ModDetails_dtor_ptr;
             if (f)
-                ((void (*)(void*))f)(p->unk00);
+                ((void (*)(void*))f)(p->begin);
         }
-        p->unk00 = 0;
-        p->unk08 = 0;
-        p->unk10 = 0;
+        p->begin = 0;
+        p->end = 0;
+        p->capacityEnd = 0;
         return 0;
     }
     return 0;

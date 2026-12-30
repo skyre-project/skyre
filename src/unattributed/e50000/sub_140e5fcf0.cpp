@@ -8,9 +8,9 @@ struct Opaque_140e5fcf0_arg2;
 namespace {
 // Struct_140e5fcf0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e5fcf0_self {
-    void* unk00;                        // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    void* entries;                        // 00  src: GUESS (medium)
+    unsigned long long count;           // 08  src: GUESS (medium)
+    unsigned long long capacity;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e5fcf0_self) == 0x18, "Struct_140e5fcf0_self layout");
 }
@@ -18,9 +18,9 @@ extern "C" void RefCountImpl_Release(void*);  // 140cf3250
 extern "C" void GArrayDataBase_Reserve_8_5f700(void*, void*, unsigned long long);  // 140e5f700
 
 extern "C" void sub_140e5fcf0(Struct_140e5fcf0_self* self /* src: GUESS (medium) */, Opaque_140e5fcf0_arg2* heapAddress /* src: GUESS (low) */, unsigned long long newCount /* src: GUESS (medium) */) {
-    unsigned long long size = self->unk08;  // src: GUESS (medium)
+    unsigned long long size = self->count;  // src: GUESS (medium)
     if (newCount < size) {
-        void** base = (void**)self->unk00;  // src: GUESS (medium)
+        void** base = (void**)self->entries;  // src: GUESS (medium)
         void** lastEntry = base + (size - 1);  // src: GUESS (medium) - last live entry
         u64 dropCount = size - newCount;  // src: GUESS (medium) - entries being dropped
         if (dropCount != 0) {
@@ -32,12 +32,12 @@ extern "C" void sub_140e5fcf0(Struct_140e5fcf0_self* self /* src: GUESS (medium)
             } while (dropCount);
         }
         // shrink reallocation when the count falls below a quarter of capacity
-        if (newCount < (self->unk10) >> 1) {
+        if (newCount < (self->capacity) >> 1) {
             GArrayDataBase_Reserve_8_5f700(self, heapAddress, newCount);
         }
-    } else if (newCount >= self->unk10) {
+    } else if (newCount >= self->capacity) {
         // grow with 25% headroom
         GArrayDataBase_Reserve_8_5f700(self, heapAddress, newCount + (newCount >> 2));
     }
-    self->unk08 = newCount;
+    self->count = newCount;
 }

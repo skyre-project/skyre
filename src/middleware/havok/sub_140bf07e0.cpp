@@ -11,7 +11,7 @@ namespace {
 // Struct_140bf07e0_unk40: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bf07e0_unk40 {
     unsigned char _pad_0[0x30];
-    int unk30;  // 30
+    int boneCount;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bf07e0_unk40) == 0x34, "Struct_140bf07e0_unk40 layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_140bf07e0_constraint: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bf07e0_constraint {
     unsigned char _pad_0[0x18];
-    Struct_140bf07e0_data* unk18;  // 18
+    Struct_140bf07e0_data* constraintData;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bf07e0_constraint) == 0x20, "Struct_140bf07e0_constraint layout");
 }
@@ -33,9 +33,9 @@ namespace {
 struct Struct_140bf07e0_data {
     void* unk00;  // 00
     unsigned char _pad_8[0x28];
-    unsigned char unk30[0x40];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk70[0x52];          // 70  src: SHAPE (embedded object: address only)
-    unsigned char unkC2;                // C2
+    unsigned char rotationA[0x40];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char rotationB[0x52];          // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char isMotorEnabled;                // C2  src: GUESS (medium)
     unsigned char _pad_C3[0x9];
     float angle;  // CC  src: GUESS (low)
 };
@@ -52,7 +52,7 @@ extern "C" void hkpRagdollConstraintData_setTargetRelativeOrientationOfBodies(vo
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140bf07e0(Struct_140ac6fb0* self, __m128* pose) {
-    long long n = ((Struct_140bf07e0_unk40*)self->unk40)->unk30;
+    long long n = ((Struct_140bf07e0_unk40*)self->unk40)->boneCount;
     __m128* rot = pose + 1;
     for (long long i = 0; i < n; ++i, rot += 3) {
         int idx = ((int*)self->unk30)[i] - 1;
@@ -61,10 +61,10 @@ extern "C" void sub_140bf07e0(Struct_140ac6fb0* self, __m128* pose) {
         Struct_140bf07e0_constraint* constraint = (Struct_140bf07e0_constraint*)((char**)self->unk20)[idx];
         if (!constraint)
             continue;
-        Struct_140bf07e0_data* data = constraint->unk18;
+        Struct_140bf07e0_data* data = constraint->constraintData;
         int type = ((int (*)(char*))((void**)data->unk00)[11])((char*)data);
         if (type == 2) {
-            if (data->unkC2 == 0)
+            if (data->isMotorEnabled == 0)
                 continue;
             __m128 qA;  // rsp+0x20
             __m128 qB;  // rsp+0x30
@@ -72,8 +72,8 @@ extern "C" void sub_140bf07e0(Struct_140ac6fb0* self, __m128* pose) {
             __m128 q;  // rsp+0x50
             __m128 rest;  // rsp+0x60
             float angle;  // rsp+0xe0
-            hkQuaternion_set(&qA, &data->unk30);
-            hkQuaternion_set(&qB, &data->unk70);
+            hkQuaternion_set(&qA, &data->rotationA);
+            hkQuaternion_set(&qB, &data->rotationB);
 
             __m128 a = *rot;
             __m128 b = qA;

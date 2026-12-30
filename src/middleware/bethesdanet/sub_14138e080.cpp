@@ -10,9 +10,9 @@ struct Struct_14138e080_constructed {
     unsigned short unk00;               // 00
     unsigned short unk02;               // 02
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x30];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk38[0x30];          // 38  src: SHAPE (embedded object: address only)
-    unsigned char unk68[0x8];           // 68  src: SHAPE (embedded object: address only)
+    unsigned char text[0x30];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char otherText[0x30];          // 38  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char nextElement[0x8];           // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14138e080_constructed) == 0x70, "Struct_14138e080_constructed layout");
 }
@@ -23,8 +23,8 @@ struct Struct_14138e080_val {
     unsigned short unk00;               // 00
     unsigned short unk02;               // 02
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x30];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
+    unsigned char text[0x30];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char otherText[0x8];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14138e080_val) == 0x40, "Struct_14138e080_val layout");
 }
@@ -68,15 +68,15 @@ extern "C" char* sub_14138e080(long long* self, char* where_ptr, Struct_14138e08
 
     constructed->unk00 = val->unk00;
     constructed->unk02 = val->unk02;
-    FixedStringW_FixedStringW_Move_90360((char*)&constructed->unk08, (char*)&val->unk08);
-    FixedStringW_FixedStringW_Move_90360((char*)&constructed->unk38, (char*)&val->unk38);
+    FixedStringW_FixedStringW_Move_90360((char*)&constructed->text, (char*)&val->text);
+    FixedStringW_FixedStringW_Move_90360((char*)&constructed->otherText, (char*)&val->otherText);
 
     char* last = (char*)self[1];
     char* dest = new_vec;
     char* src_first = (char*)self[0];
     if (where_ptr != last) {
         std_Uninitialized_move_8fc70(src_first, where_ptr, dest, self);
-        dest = (char*)&constructed->unk68;
+        dest = (char*)&constructed->nextElement;
         last = (char*)self[1];
         src_first = where_ptr;
     }

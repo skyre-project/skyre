@@ -7,7 +7,7 @@ struct Opaque_1405edc00_node;
 namespace {
 // Struct_1405edc00_listHead: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405edc00_listHead {
-    long long unk00;                    // 00
+    long long item;                    // 00  src: GUESS (medium)
     long long nextNode;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405edc00_listHead) == 0x10, "Struct_1405edc00_listHead layout");
@@ -20,7 +20,7 @@ namespace {
 // Struct_1405edc00_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405edc00_node {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char text[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405edc00_node) == 0x20, "Struct_1405edc00_node layout");
 }
@@ -33,22 +33,22 @@ extern "C" void sub_1405edc00(char* self /* src: GUESS (medium) */) {
     if (!self[0x48]) {  // flag at +0x48 set means skip the drain
         if (listHead) {
             while (!sub_1405ecf20(listHead)) {
-                Opaque_1405edc00_node* node = (Opaque_1405edc00_node*)listHead->unk00;  // src: GUESS (medium) first node of the list
+                Opaque_1405edc00_node* node = (Opaque_1405edc00_node*)listHead->item;  // src: GUESS (medium) first node of the list
                 if (node) {
                     // release the node's string at +0x18 before freeing it
-                    ((void (*)(void*))&BSFixedString_Release)(((Struct_1405edc00_node*)node)->unk18);
+                    ((void (*)(void*))&BSFixedString_Release)(((Struct_1405edc00_node*)node)->text);
                     FreeBlockAndNull(node);
                     operator_delete_sized(node, 0x40);
                 }
                 Struct_1405edc00_listHead* nextNode = (Struct_1405edc00_listHead*)listHead->nextNode;  // src: GUESS (medium) following node
                 if (nextNode) {
                     listHead->nextNode = nextNode->nextNode;
-                    listHead->unk00 = nextNode->unk00;
+                    listHead->item = nextNode->item;
                     nextNode->nextNode = 0;
                     BSSimpleList_Clear_ece80(nextNode);
                     operator_delete_sized(nextNode, 0x10);
                 } else {
-                    listHead->unk00 = 0;
+                    listHead->item = 0;
                 }
             }
         }

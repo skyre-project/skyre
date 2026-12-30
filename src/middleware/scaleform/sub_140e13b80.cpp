@@ -7,8 +7,8 @@
 namespace {
 // Struct_140e13b80_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e13b80_cur {
-    unsigned long long unk00;           // 00
-    void* unk08;                        // 08
+    unsigned long long handle;           // 00  src: GUESS (medium)
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e13b80_cur) == 0x10, "Struct_140e13b80_cur layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_140e13b80_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e13b80_self {
     unsigned char _pad_0[0x28];
-    void* unk28;                        // 28
+    void* head;                        // 28  src: GUESS (medium)
     void* unk30;                        // 30
     void* unk38;                        // 38
 };
@@ -28,14 +28,14 @@ extern "C" void GLock_dtor();  // 140d6eb90
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void sub_140e13b80(Struct_140e13b80_self* self) {
-    void** node = (void**)self->unk28;
+    void** node = (void**)self->head;
     while (node) {
         Struct_140e13b80_cur* cur = (Struct_140e13b80_cur*)node;
-        node = (void**)cur->unk08;
-        CloseHandle((HANDLE)cur->unk00);
+        node = (void**)cur->next;
+        CloseHandle((HANDLE)cur->handle);
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, cur);
     }
-    self->unk28 = 0;
+    self->head = 0;
     self->unk38 = 0;
     self->unk30 = 0;
     ((void (*)(void*))GLock_dtor)(self);

@@ -5,7 +5,7 @@
 namespace {
 // Struct_140e84130_E_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e84130_E_el {
-    unsigned char unk00[0x8];  // 00
+    unsigned char points[0x8];  // 00  src: GUESS (low)
 };
 }
 
@@ -23,10 +23,10 @@ namespace {
 struct Struct_140e84130_a1 {
     unsigned char _pad_0[0x18];
     unsigned long long count;           // 18  src: GUESS (low)
-    unsigned long long unk20;           // 20
+    unsigned long long pageCount;           // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
     void* table;                        // 30  src: GUESS (low)
-    unsigned char unk38;                // 38
+    unsigned char isClosed;                // 38  src: GUESS (low)
     unsigned char _pad_39[0x7];
 };
 static_assert(sizeof(Struct_140e84130_a1) == 0x40, "Struct_140e84130_a1 layout");
@@ -35,9 +35,9 @@ static_assert(sizeof(Struct_140e84130_a1) == 0x40, "Struct_140e84130_a1 layout")
 namespace {
 // Struct_140e84130_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e84130_a2 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
+    void* vertexStorage;                        // 00  src: GUESS (low)
+    unsigned int vertexCount;                 // 08  src: GUESS (medium)
+    unsigned int startVertex;                 // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e84130_a2) == 0x10, "Struct_140e84130_a2 layout");
 }
@@ -60,15 +60,15 @@ struct F3 {
 extern "C" void* sub_140e84130(Struct_140e84130_a1* stroker /* src: GUESS (low) */, Struct_140e84130_a2* source /* src: GUESS (medium) */, void* shapeOut /* src: GUESS (medium) */, unsigned char forceBoth /* src: GUESS (medium) */) {
     unsigned int pointIndex = 0;
     stroker->count = 0;
-    stroker->unk38 = 0;
-    if (source->unk08) {
+    stroker->isClosed = 0;
+    if (source->vertexCount) {
         unsigned long long outCount = 0;
         do {
-            unsigned idx = source->unk0C + pointIndex;
-            Struct_140e84130_P* P = (Struct_140e84130_P*)source->unk00;
+            unsigned idx = source->startVertex + pointIndex;
+            Struct_140e84130_P* P = (Struct_140e84130_P*)source->vertexStorage;
             unsigned long long* ctbl = (unsigned long long*)P->ctbl;
             char* E = (char*)ctbl[idx >> 8];
-            F2 point = *(F2*)&((Struct_140e84130_E_el*)E)[(unsigned char)idx].unk00[0];
+            F2 point = *(F2*)&((Struct_140e84130_E_el*)E)[(unsigned char)idx].points[0];
             if (outCount > 1) {
                 unsigned long long* tbl = (unsigned long long*)stroker->table;
                 F3* pa = ((F3*)tbl[(outCount - 1) >> 6]) + ((outCount - 1) & 0x3f);
@@ -87,7 +87,7 @@ extern "C" void* sub_140e84130(Struct_140e84130_a1* stroker /* src: GUESS (low) 
             }
             unsigned long long c = stroker->count;
             unsigned long long chunk = c >> 6;
-            if (chunk >= stroker->unk20) {
+            if (chunk >= stroker->pageCount) {
                 GArrayPagedBase_GStrokeVertexType_allocatePage(&stroker->count, chunk);
                 c = stroker->count;
             }
@@ -97,7 +97,7 @@ extern "C" void* sub_140e84130(Struct_140e84130_a1* stroker /* src: GUESS (low) 
             *(F2*)dst = point;
             ((unsigned*)dst)[2] = 0;
             outCount = ++stroker->count;
-        } while (pointIndex < source->unk08);
+        } while (pointIndex < source->vertexCount);
     }
     GStrokePath_ClosePolygon(&stroker->count, forceBoth ^ 1);
     return StrokePath_BuildOutline(stroker, shapeOut, forceBoth);

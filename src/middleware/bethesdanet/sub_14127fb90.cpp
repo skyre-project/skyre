@@ -9,8 +9,8 @@ namespace {
 // Struct_14127fb90_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14127fb90_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x70];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk78[0x450];         // 78  src: SHAPE (embedded object: address only)
+    unsigned char callback[0x70];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char params[0x450];         // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk4C8;               // 4C8
 };
 static_assert(sizeof(Struct_14127fb90_a1) == 0x4C9, "Struct_14127fb90_a1 layout");
@@ -20,8 +20,8 @@ namespace {
 // Struct_14127fb90_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14127fb90_v2 {
     void* unk00;                        // 00
-    unsigned char unk08[0x70];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk78[0x450];         // 78  src: SHAPE (embedded object: address only)
+    unsigned char callback[0x70];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char params[0x450];         // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk4C8;               // 4C8
     unsigned char _pad_4C9[0x7];
 };
@@ -51,10 +51,10 @@ struct UniqueDeleterPair {
 extern "C" void* sub_14127fb90(Struct_14127fb90_a1* self /* src: GUESS (medium) */) {
     Struct_14127fb90_v2* result = (Struct_14127fb90_v2*)g_bnet_ModDetails_dtor_pItem(0x4D0);
     result->unk00 = vtbl_141ad1698;
-    long long* rsi = (long long*)&result->unk08;
+    long long* rsi = (long long*)&result->callback;
     rsi[0] = 0;
     rsi[1] = 0;
-    long long* rbx = (long long*)&self->unk08;
+    long long* rbx = (long long*)&self->callback;
     if (rsi != rbx) {
         long long sourceCallable = *rbx;
         if (sourceCallable && sourceCallable == (long long)(rbx + 2)) {
@@ -79,7 +79,7 @@ extern "C" void* sub_14127fb90(Struct_14127fb90_a1* self /* src: GUESS (medium) 
             bnet_OwnedPointer_assign_82540(rsi, rbx);
         }
     }
-    bnet_CallbackParams_ctor_80f40((char*)&result->unk78, (char*)&self->unk78);
+    bnet_CallbackParams_ctor_80f40((char*)&result->params, (char*)&self->params);
     result->unk4C8 = self->unk4C8;
     result->unk00 = vtbl_141ad16b8;
     return result;

@@ -68,7 +68,7 @@ namespace {
 // Struct_1405610f0_resolvedB: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1405610f0_resolvedB {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28
+    unsigned char refCount[0x8];  // 28  src: GUESS (medium)
 };
 }
 
@@ -76,7 +76,7 @@ namespace {
 // Struct_1405610f0_resolvedA: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1405610f0_resolvedA {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28
+    unsigned char refCount[0x8];  // 28  src: GUESS (medium)
 };
 }
 
@@ -145,7 +145,7 @@ namespace {
 // Struct_1405609e0_refA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405609e0_refA {
     unsigned char _pad_0[0x70];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_1405609e0_refA) == 0x78, "Struct_1405609e0_refA layout");
 }
@@ -161,8 +161,8 @@ namespace {
 // Struct_1405609e0_heldA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405609e0_heldA {
     unsigned char _pad_0[0x20];
-    Struct_1405609e0_unk20* unk20;      // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    Struct_1405609e0_unk20* refObject;      // 20  src: GUESS (low)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405609e0_heldA) == 0x30, "Struct_1405609e0_heldA layout");
 }
@@ -177,8 +177,8 @@ namespace {
 // Struct_1405610f0_smartA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405610f0_smartA {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    int unk28;                          // 28
+    unsigned char refObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    int refCount;                          // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405610f0_smartA) == 0x2C, "Struct_1405610f0_smartA layout");
 }
@@ -186,8 +186,8 @@ namespace {
 // Struct_1405610f0_smartB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405610f0_smartB {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    int unk28;                          // 28
+    unsigned char refObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    int refCount;                          // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405610f0_smartB) == 0x2C, "Struct_1405610f0_smartB layout");
 }
@@ -471,17 +471,17 @@ namespace {
 // Struct_140562800_array: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140562800_array {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140562800_array) == 0x18, "Struct_140562800_array layout");
 }
 namespace {
 // Struct_140562800_lockRecord: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140562800_lockRecord {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int ownerThread;                 // 00  src: GUESS (medium)
+    unsigned int lockCount;                 // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140562800_lockRecord) == 0x8, "Struct_140562800_lockRecord layout");
 }
@@ -520,7 +520,7 @@ namespace {
 // Struct_140562ad0_parent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140562ad0_parent {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int targetHandle;  // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140562ad0_parent) == 0x30, "Struct_140562ad0_parent layout");
 }
@@ -528,12 +528,12 @@ namespace {
 // Struct_140562ad0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140562ad0_entry {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* caster;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x10];
-    void* unk28;                        // 28
-    unsigned int unk30;                 // 30
+    void* combatController;                        // 28  src: GUESS (low) (field of CombatAimController)
+    unsigned int targetHandle;                 // 30  src: GUESS (low) (field of CombatAimController)
     unsigned char _pad_34[0x8];
-    unsigned int unk3C;  // 3C
+    unsigned int ownerID;  // 3C  src: GUESS (low) (field of CombatAimController)
 };
 static_assert(sizeof(Struct_140562ad0_entry) == 0x40, "Struct_140562ad0_entry layout");
 }
@@ -628,17 +628,17 @@ namespace {
 // Struct_140563980_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140563980_entry {
     unsigned char _pad_0[0x3C];
-    unsigned int unk3C;                 // 3C
-    float unk40;                        // 40
-    float unk44;                        // 44
+    unsigned int ownerID;                 // 3C  src: GUESS (low) (field of CombatAimController)
+    float lastUpdateTime;                        // 40  src: GUESS (medium)
+    float updateInterval;                        // 44  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140563980_entry) == 0x48, "Struct_140563980_entry layout");
 }
 namespace {
 // Struct_140563980_guardCopy: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140563980_guardCopy {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int ownerThread;                 // 00  src: GUESS (medium)
+    unsigned int lockCount;                 // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140563980_guardCopy) == 0x8, "Struct_140563980_guardCopy layout");
 }
@@ -1476,21 +1476,21 @@ char CombatController::UpdateLow() {
             ok = ((bool (*)(char*))&Actor_IsPathing)((char*)refA);
             if (ok) {
                 this->lowMovementDelta = AITimer_fTimer - this->updateTimer.startTime;
-                ExtraDataList_AddBadPositionExtra((char*)&refA->unk70);
+                ExtraDataList_AddBadPositionExtra((char*)&refA->extraList);
             }
             this->updateTimer.startTime = AITimer_fTimer;
             this->updateTimer.targetTime = 1.0f;
         }
         if (heldB) {
-            long remainingB = _InterlockedExchangeAdd((volatile long*)&heldB->unk28, -1) - 1;  // src: GUESS (medium)
+            long remainingB = _InterlockedExchangeAdd((volatile long*)&heldB->refCount, -1) - 1;  // src: GUESS (medium)
             if (((unsigned)remainingB & 0x3FF) == 0)
-                ((NiRefObject*)&heldB->unk20)->DeleteThis();
+                ((NiRefObject*)&heldB->refObject)->DeleteThis();
             heldA = (Struct_1405609e0_heldA*)heldRefA;
         }
         if (heldA) {
-            long remainingA = _InterlockedExchangeAdd((volatile long*)&heldA->unk28, -1) - 1;  // src: GUESS (medium)
+            long remainingA = _InterlockedExchangeAdd((volatile long*)&heldA->refCount, -1) - 1;  // src: GUESS (medium)
             if (((unsigned)remainingA & 0x3FF) == 0)
-                ((NiRefObject*)&heldA->unk20)->DeleteThis();
+                ((NiRefObject*)&heldA->refObject)->DeleteThis();
         }
     }
     return ok;
@@ -1568,25 +1568,25 @@ void CombatController::UpdateTrackedReferencePair() {
             sourceHolder = (HighProcessData*)ScriptEventSourceHolder::GetSingleton();
             ScriptEventSourceHolder_SendCombatEvent(sourceHolder, (char**)&smartB, (char**)&smartA, countB);
             if (smartB) {
-                char* obj = (char*)&smartB->unk20;  // src: GUESS (medium)
-                if ((_InterlockedDecrement((volatile long*)&smartB->unk28) & 0x3ff) == 0)
+                char* obj = (char*)&smartB->refObject;  // src: GUESS (medium)
+                if ((_InterlockedDecrement((volatile long*)&smartB->refCount) & 0x3ff) == 0)
                     ((BSHandleRefObject*)obj)->DeleteThis();
             }
             if (smartA) {
-                char* obj = (char*)&smartA->unk20;  // src: GUESS (medium)
-                if ((_InterlockedDecrement((volatile long*)&smartA->unk28) & 0x3ff) == 0)
+                char* obj = (char*)&smartA->refObject;  // src: GUESS (medium)
+                if ((_InterlockedDecrement((volatile long*)&smartA->refCount) & 0x3ff) == 0)
                     ((BSHandleRefObject*)obj)->DeleteThis();
             }
         }
         if (resolvedB[0]) {
             char* obj = resolvedB[0] + 0x20;  // src: GUESS (medium)
-            if ((_InterlockedDecrement((volatile long*)&((Struct_1405610f0_resolvedB*)resolvedB[0])->unk28[0]) & 0x3ff) == 0)
+            if ((_InterlockedDecrement((volatile long*)&((Struct_1405610f0_resolvedB*)resolvedB[0])->refCount[0]) & 0x3ff) == 0)
                 ((BSHandleRefObject*)obj)->DeleteThis();
         }
     }
     if (resolvedA[0]) {
         char* obj = resolvedA[0] + 0x20;  // src: GUESS (medium)
-        if ((_InterlockedDecrement((volatile long*)&((Struct_1405610f0_resolvedA*)resolvedA[0])->unk28[0]) & 0x3ff) == 0)
+        if ((_InterlockedDecrement((volatile long*)&((Struct_1405610f0_resolvedA*)resolvedA[0])->refCount[0]) & 0x3ff) == 0)
             ((BSHandleRefObject*)obj)->DeleteThis();
     }
 }
@@ -1843,20 +1843,20 @@ unsigned CombatController::AddAimController(CombatAimController* apAimController
     AllocFn allocator;  // src: GUESS (medium) (allocator functor for ReserveSlot)
     allocator.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     allocator.arr = (char*)array;
-    unsigned slotIndex = BSTArrayBase_AddUninitialized(&array->unk10, &allocator, array->unk08, 8);  // src: GUESS (medium)
+    unsigned slotIndex = BSTArrayBase_AddUninitialized(&array->count, &allocator, array->capacity, 8);  // src: GUESS (medium)
     if (slotIndex != 0xFFFFFFFFu)
         ((void**)(*(char**)array))[(unsigned long long)slotIndex] = apAimController;
     Struct_140562800_lockRecord* lockRecord = (Struct_140562800_lockRecord*)lockHold.g;  // src: GUESS (low) (recursive lock record)
     if (lockRecord) {
         _mm_lfence();
         slotIndex = GetCurrentThreadId();
-        if (lockRecord->unk00 == slotIndex) {
-            if (lockRecord->unk04 == 1) {
-                lockRecord->unk00 = 0;
+        if (lockRecord->ownerThread == slotIndex) {
+            if (lockRecord->lockCount == 1) {
+                lockRecord->ownerThread = 0;
                 _mm_mfence();
-                return _InterlockedCompareExchange((volatile long*)&lockRecord->unk04, 0, 1);
+                return _InterlockedCompareExchange((volatile long*)&lockRecord->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&lockRecord->unk04);
+                _InterlockedDecrement((volatile long*)&lockRecord->lockCount);
             }
         }
     }
@@ -1893,12 +1893,12 @@ unsigned* CombatController::GetAimTarget(unsigned* out /* src: GUESS (medium) */
         char** entries = (char**)this->aimControllers.data;  // src: GUESS (medium)
         do {
             Struct_140562ad0_entry* entry = (Struct_140562ad0_entry*)entries[index];  // src: GUESS (medium)
-            if ((~(entry->unk3C >> 1) & 1) != 0 && entry->unk10 == key) {
-                unsigned id = entry->unk30;  // src: GUESS (medium)
+            if ((~(entry->ownerID >> 1) & 1) != 0 && entry->caster == key) {
+                unsigned id = entry->targetHandle;  // src: GUESS (medium)
                 if (id == 0) {
                     // no own id: fall back to the parent entry's id, else the default
-                    Struct_140562ad0_parent* parent = (Struct_140562ad0_parent*)entry->unk28;  // src: GUESS (medium)
-                    id = parent ? parent->unk2C : defaultId;
+                    Struct_140562ad0_parent* parent = (Struct_140562ad0_parent*)entry->combatController;  // src: GUESS (medium)
+                    id = parent ? parent->targetHandle : defaultId;
                 }
                 *out = id;
                 break;
@@ -2071,7 +2071,7 @@ unsigned int CombatController::UpdateAimControllers() {
     BSAutoLock_BSSpinLock_ctor((void**)&guard, (volatile unsigned long*)&this->aimControllerLock);
     for (i = 0; i < this->aimControllers.size; ++i) {
         entry = (Struct_140563980_entry*)((char**)this->aimControllers.data)[i];
-        if ((AITimer_fTimer - entry->unk40) > entry->unk44 && (entry->unk3C & 2) == 0) {
+        if ((AITimer_fTimer - entry->lastUpdateTime) > entry->updateInterval && (entry->ownerID & 2) == 0) {
             (*(void (**)(void*))(*(char**)entry + 0x40))(entry);
         }
     }
@@ -2080,14 +2080,14 @@ unsigned int CombatController::UpdateAimControllers() {
     if (guardCopy) {
         _mm_lfence();
         result = GetCurrentThreadId();
-        if (guardCopy->unk00 == result) {
+        if (guardCopy->ownerThread == result) {
             // Last recursion level: clear owner, fence, then release the lock count.
-            if (guardCopy->unk04 == 1) {
-                guardCopy->unk00 = 0;
+            if (guardCopy->lockCount == 1) {
+                guardCopy->ownerThread = 0;
                 _mm_mfence();
-                return _InterlockedCompareExchange((volatile long*)&guardCopy->unk04, 0, 1);
+                return _InterlockedCompareExchange((volatile long*)&guardCopy->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&guardCopy->unk04);
+                _InterlockedDecrement((volatile long*)&guardCopy->lockCount);
             }
         }
     }

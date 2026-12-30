@@ -5,34 +5,34 @@ namespace {
 // Struct_140eee390_sparse: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140eee390_sparse {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* items;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x2];
-    unsigned short unk12;               // 12
-    unsigned short unk14;               // 14
+    unsigned short freeIndex;               // 12  src: GUESS (medium)
+    unsigned short elementCount;               // 14  src: GUESS (medium)
     unsigned char _pad_16[0x2];
 };
 static_assert(sizeof(Struct_140eee390_sparse) == 0x18, "Struct_140eee390_sparse layout");
 }
 extern "C" void sub_140eee390(Struct_140eee390_sparse* sparse /* src: GUESS (medium) */, unsigned int idx /* src: GUESS (high) */, int* val /* src: GUESS (medium) */) {
     // Writing past the current size grows the array and fills the slot directly.
-    if (idx >= sparse->unk12) {
-        sparse->unk12 = idx + 1;
+    if (idx >= sparse->freeIndex) {
+        sparse->freeIndex = idx + 1;
         if (*val)
-            ++sparse->unk14;
-        (((int*)sparse->unk08))[idx] = *val;
+            ++sparse->elementCount;
+        (((int*)sparse->items))[idx] = *val;
         return;
     }
-    int* data = (int*)sparse->unk08;  // src: GUESS (medium)
+    int* data = (int*)sparse->items;  // src: GUESS (medium)
     int old = data[idx];  // src: GUESS (medium)
     // Keep the nonzero count in sync when a slot changes between zero and nonzero.
     if (*val) {
         if (!old) {
-            ++sparse->unk14;
+            ++sparse->elementCount;
             data[idx] = *val;
             return;
         }
     } else if (old) {
-        --sparse->unk14;
+        --sparse->elementCount;
     }
     data[idx] = *val;
 }

@@ -10,7 +10,7 @@ namespace {
 // Struct_141284f20_rb: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141284f20_rb {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char payload[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141284f20_rb) == 0x18, "Struct_141284f20_rb layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_141284f20_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141284f20_a3 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* callback;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141284f20_a3) == 0x40, "Struct_141284f20_a3 layout");
 }
@@ -90,16 +90,16 @@ extern "C" void* sub_141284f20(void* owner /* src: GUESS (low) */, char* request
         rb->vtbl = vtbl_141ad19f0;
         FuncCopy fc;
         fc.fn = nullptr;
-        void* f = source->unk38;
+        void* f = source->callback;
         if (f) {
             fc.fn = (*(void* (**)(void*, char*))(*(void***)f))(f, fc.buf);
         }
-        sub_141281400(((Struct_141284f20_rb*)rb)->unk10, requestText, fc.buf);
+        sub_141281400(((Struct_141284f20_rb*)rb)->payload, requestText, fc.buf);
     } else {
         rb = nullptr;
     }
 
-    uint64_t* obj = (uint64_t*)((Struct_141284f20_rb*)rb)->unk10;
+    uint64_t* obj = (uint64_t*)((Struct_141284f20_rb*)rb)->payload;
     if (rb) {
         _InterlockedIncrement(&rb->uses);
     }
@@ -135,10 +135,10 @@ extern "C" void* sub_141284f20(void* owner /* src: GUESS (low) */, char* request
 
     ReleaseRef(rb);
 
-    void* f2 = source->unk38;
+    void* f2 = source->callback;
     if (f2) {
         (*(void (**)(void*, bool))(*(char**)f2 + 0x20))(f2, f2 != (void*)source);
-        source->unk38 = nullptr;
+        source->callback = nullptr;
     }
 
     return owner;

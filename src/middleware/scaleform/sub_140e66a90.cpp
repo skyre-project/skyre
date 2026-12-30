@@ -13,14 +13,14 @@ namespace {
 // Struct_140e66a90_self_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e66a90_self_h {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x8];  // 04
+    unsigned char styleIndexes[0x8];  // 04  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140e66a90_imgAdjustMatrices_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140e66a90_imgAdjustMatrices_el {
-    unsigned char unk00[0x18];  // 00
+    unsigned char matrices[0x18];  // 00  src: GUESS (low)
 };
 }
 
@@ -28,7 +28,7 @@ namespace {
 // Struct_140e66a90_unk68: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e66a90_unk68 {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* renderer;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e66a90_unk68) == 0x20, "Struct_140e66a90_unk68 layout");
 }
@@ -41,8 +41,8 @@ struct Struct_140e66a90_a1 {
     unsigned char _pad_8[0x8];
     unsigned int FillType;  // 10
     unsigned char _pad_14[0x4];
-    unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
+    unsigned long long indices;           // 18  src: GUESS (medium)
+    unsigned long long indexCount;           // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
     unsigned char TriangleIndicesCache[0x8];  // 30  src: SHAPE (embedded object: address only)
 };
@@ -65,8 +65,8 @@ struct IdxRec {
 extern "C" long long sub_140e66a90(Struct_140e66a90_a1* self, GFxDisplayContext* object /* src: GUESS (low) */, char* pfills /* src: GUESS (medium) */, unsigned int fillsSize /* src: GUESS (medium) */, unsigned int vertexStartIndex /* src: GUESS (medium) */, unsigned int vertexCount /* src: GUESS (medium) */,
                                    float scaleMultiplier /* src: GUESS (medium) */, char* imgAdjustMatrices /* src: GUESS (medium) */, char useEdgeAA /* src: GUESS (medium) */) {
     long long result = (long long)(void*)object->pRenderConfig;
-    char* r15 = ((Struct_140e66a90_unk68*)(void*)object->pRenderConfig)->unk18;
-    if (self->unk20 == 0)
+    char* r15 = ((Struct_140e66a90_unk68*)(void*)object->pRenderConfig)->renderer;
+    if (self->indexCount == 0)
         return result;
     if (useEdgeAA) {
         Out28 outs[3];
@@ -77,7 +77,7 @@ extern "C" long long sub_140e66a90(Struct_140e66a90_a1* self, GFxDisplayContext*
             unsigned int i = 0;
             if (self->StyleCount) {
                 do {
-                    unsigned int idx = *ARRAY_ELEMENT(unsigned int, ((Struct_140e66a90_self_h*)self)->unk04, i);
+                    unsigned int idx = *ARRAY_ELEMENT(unsigned int, ((Struct_140e66a90_self_h*)self)->styleIndexes, i);
                     char* z = imgAdjustMatrices ? (char*)&((Struct_140e66a90_imgAdjustMatrices_el*)imgAdjustMatrices)[idx] : 0;
                     if (idx != 0xffffffffu) {
                         if (sub_140e05000((char*)&((GFxFillStyle*)pfills)[idx], outs[i].b, object, scaleMultiplier, z))
@@ -98,8 +98,8 @@ extern "C" long long sub_140e66a90(Struct_140e66a90_a1* self, GFxDisplayContext*
     idxRec.p = &self->TriangleIndicesCache;
     idxRec.flag = 0;
     ((void (*)(void*, unsigned long long, unsigned int, unsigned int, void*))(*(void***)r15)[0xe0 / 8])(
-        r15, self->unk18, *(unsigned int*)&self->unk20, 1, &idxRec);
-    unsigned long long third = self->unk20 / 3;
+        r15, self->indices, *(unsigned int*)&self->indexCount, 1, &idxRec);
+    unsigned long long third = self->indexCount / 3;
     return ((long long (*)(void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int))(
         *(void***)r15)[0xf0 / 8])(r15, vertexStartIndex, 0, vertexCount, 0, third);
 }

@@ -44,9 +44,9 @@ namespace {
 // Struct_1403daea0_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403daea0_bucket {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int capacity;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* sentinel;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
     void* entries;  // 20  src: GUESS (low)
 };
@@ -55,8 +55,8 @@ static_assert(sizeof(Struct_1403daea0_bucket) == 0x28, "Struct_1403daea0_bucket 
 namespace {
 // Struct_1403daea0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403daea0_node {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned long long topics;           // 08  src: GUESS (medium)
     unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403daea0_node) == 0x18, "Struct_1403daea0_node layout");
@@ -180,15 +180,15 @@ Struct_14038ce30* TESQuest::GetTopicArray(int index /* src: GUESS (medium) */, B
     if (!entries)
         return nullptr;
     // Bucket chain walk: entries are 0x18-byte nodes {key, value, next}.
-    Struct_1403daea0_node* node = &((Struct_1403daea0_node*)entries)[(unsigned long long)(hash & (bucket->unk04 - 1))];  // src: GUESS (medium)
+    Struct_1403daea0_node* node = &((Struct_1403daea0_node*)entries)[(unsigned long long)(hash & (bucket->capacity - 1))];  // src: GUESS (medium)
     if (!node->next)
         return nullptr;
-    while (node->unk00 != (unsigned long long)key) {
+    while (node->key != (unsigned long long)key) {
         node = (Struct_1403daea0_node*)node->next;
-        if ((char*)node == (char*)bucket->unk10)
+        if ((char*)node == (char*)bucket->sentinel)
             return nullptr;
     }
-    return (Struct_14038ce30*)node->unk08;  // src: GUESS (low)
+    return (Struct_14038ce30*)node->topics;  // src: GUESS (low)
 }
 
 // sub_1403d3220  name: TESQuest::GetAlias  // src: LE_MAP (matched by reading the code, confidence: high: searches alias array by alias name string; LE map has this overload right after GetAlias by ID)

@@ -23,10 +23,10 @@ namespace {
 // Struct_140e74a50_t: the fields this code uses; src: SHAPE (9 accesses, class not known)
 struct Struct_140e74a50_t {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long probe;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned long long unk20;           // 20
-    unsigned long long unk28;           // 28
+    unsigned long long key;           // 20  src: GUESS (medium)
+    unsigned long long mappedString;           // 28  src: GUESS (low)
 };
 }
 
@@ -86,13 +86,13 @@ extern "C" void* sub_140e74a50(Struct_140e743f0* tablePtr /* src: GUESS (medium)
             unsigned long long cnt = old->unk08 + 1;  // src: GUESS (medium)
             do {
                 char* t = (char*)tablePtr->unk00;  // src: GUESS (medium)
-                if (((Struct_140e74a50_t*)((char*)t + off))->unk10 != -2) {
-                    unsigned long long keyNode = ((Struct_140e74a50_t*)((char*)t + off))->unk20 & ~3ull;  // src: GUESS (medium)
+                if (((Struct_140e74a50_t*)((char*)t + off))->probe != -2) {
+                    unsigned long long keyNode = ((Struct_140e74a50_t*)((char*)t + off))->key & ~3ull;  // src: GUESS (medium)
                     long long h = GString_BernsteinHashFunctionCIS((const void*)(keyNode + 0xC), *(unsigned long long*)keyNode & 0x7FFFFFFFFFFFFFFFull, 0x1505);  // src: GUESS (medium)
                     sub_140e73df0(&tab, heap, off + t + 0x20, h);
-                    ReleaseNode(((Struct_140e74a50_t*)((char*)t + off))->unk28);
-                    ReleaseNode(((Struct_140e74a50_t*)((char*)t + off))->unk20);
-                    ((Struct_140e74a50_t*)((char*)t + off))->unk10 = -2;
+                    ReleaseNode(((Struct_140e74a50_t*)((char*)t + off))->mappedString);
+                    ReleaseNode(((Struct_140e74a50_t*)((char*)t + off))->key);
+                    ((Struct_140e74a50_t*)((char*)t + off))->probe = -2;
                 }
                 off += 0x30;
                 --cnt;
@@ -108,10 +108,10 @@ extern "C" void* sub_140e74a50(Struct_140e743f0* tablePtr /* src: GUESS (medium)
         unsigned long long cnt = currentTable->unk08 + 1;  // src: GUESS (medium)
         do {
             char* t = (char*)tablePtr->unk00;  // src: GUESS (medium)
-            if (((Struct_140e74a50_t*)((char*)t + off))->unk10 != -2) {
-                ReleaseNode(((Struct_140e74a50_t*)((char*)t + off))->unk28);
-                ReleaseNode(((Struct_140e74a50_t*)((char*)t + off))->unk20);
-                ((Struct_140e74a50_t*)((char*)t + off))->unk10 = -2;
+            if (((Struct_140e74a50_t*)((char*)t + off))->probe != -2) {
+                ReleaseNode(((Struct_140e74a50_t*)((char*)t + off))->mappedString);
+                ReleaseNode(((Struct_140e74a50_t*)((char*)t + off))->key);
+                ((Struct_140e74a50_t*)((char*)t + off))->probe = -2;
             }
             off += 0x30;
             --cnt;

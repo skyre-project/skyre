@@ -9,7 +9,7 @@ namespace {
 // Struct_140bdc370_row: the fields this code uses; src: SHAPE (class not known)
 struct Struct_140bdc370_row {
     unsigned char _pad_0[0x50];
-    unsigned long long* unk50;  // 50
+    unsigned long long* node;  // 50  src: GUESS (low)
     unsigned char _pad_58[0x38];
 };
 static_assert(sizeof(Struct_140bdc370_row) == 0x90, "Struct_140bdc370_row layout");
@@ -27,7 +27,7 @@ namespace {
 // Struct_140bdc370_entry: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140bdc370_entry {
     unsigned char _pad_0[0x38];
-    unsigned long long unk38;  // 38
+    unsigned long long animationName;  // 38  src: GUESS (medium)
 };
 }
 
@@ -44,7 +44,7 @@ namespace {
 // Struct_140bdc370_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bdc370_owner {
     unsigned char _pad_0[0x58];
-    long long unk58;  // 58
+    long long behaviorGraph;  // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bdc370_owner) == 0x60, "Struct_140bdc370_owner layout");
 }
@@ -52,7 +52,7 @@ static_assert(sizeof(Struct_140bdc370_owner) == 0x60, "Struct_140bdc370_owner la
 namespace {
 // Struct_140bdc370_entries: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bdc370_entries {
-    long long unk00;                    // 00
+    long long entries;                    // 00  src: GUESS (medium)
     unsigned int entryCount;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
@@ -189,16 +189,16 @@ extern "C" long long sub_140bdc370(_A0xfa78e63f__SynchronizedClipNameVisitor* se
     Struct_140bdc370_manager* manager;  // src: GUESS (medium)
     if ((iterFlags & 1) != 0 &&
         (owner = (Struct_140bdc370_owner*)*(long long*)&self->character) != 0 &&
-        (manager = (Struct_140bdc370_manager*)owner->unk58) != 0) {
+        (manager = (Struct_140bdc370_manager*)owner->behaviorGraph) != 0) {
         // Fast path: walk the manager's entry array directly
         Struct_140bdc370_entries* entries = (Struct_140bdc370_entries*)manager->entries;  // src: GUESS (medium)
         unsigned int entryCount = entries->entryCount;  // src: GUESS (medium)
         for (unsigned int idx = 0; idx < entryCount; ++idx) {  // src: GUESS (high)
-            uint64_t* entry = (uint64_t*)((Struct_140bdc370_row*)entries->unk00)[static_cast<int>(idx)].unk50;  // src: GUESS (medium)
+            uint64_t* entry = (uint64_t*)((Struct_140bdc370_row*)entries->entries)[static_cast<int>(idx)].node;  // src: GUESS (medium)
             if (entry) {
                 void* entryType = ((hkReferencedObject*)entry)->getClassType();  // src: GUESS (medium)
                 if (entryType == GetGlobal_afd50()) {
-                    const char* rawPath = reinterpret_cast<const char*>(((Struct_140bdc370_entry*)entry)->unk38 & ~1ULL);  // src: GUESS (medium)
+                    const char* rawPath = reinterpret_cast<const char*>(((Struct_140bdc370_entry*)entry)->animationName & ~1ULL);  // src: GUESS (medium)
                     if (rawPath) {
                         FixedStr path(rawPath);  // src: GUESS (medium)
                         long long outVal;  // src: GUESS (low)
@@ -219,7 +219,7 @@ extern "C" long long sub_140bdc370(_A0xfa78e63f__SynchronizedClipNameVisitor* se
              entry = reinterpret_cast<uint64_t*>(GraphTraverser_Next(reinterpret_cast<char*>(&iter)))) {
             void* entryType = ((hkReferencedObject*)entry)->getClassType();  // src: GUESS (medium)
             if (entryType == GetGlobal_afd50()) {
-                const char* rawPath = reinterpret_cast<const char*>(((Struct_140bdc370_entry*)entry)->unk38 & ~1ULL);  // src: GUESS (medium)
+                const char* rawPath = reinterpret_cast<const char*>(((Struct_140bdc370_entry*)entry)->animationName & ~1ULL);  // src: GUESS (medium)
                 if (rawPath) {
                     FixedStr path(rawPath);  // src: GUESS (medium)
                     long long outVal;  // src: GUESS (low)

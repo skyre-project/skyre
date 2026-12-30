@@ -23,14 +23,14 @@ namespace {
 // Struct_1414de350_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414de350_this {
     unsigned char _pad_0[0x30];
-    long long unk30;                    // 30
-    int unk38;                          // 38
+    long long loadedParentsBuffer;                    // 30  src: GUESS (medium)
+    int loadedParentsCapacity;                          // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x14];
-    long long unk50;                    // 50
-    int unk58;                          // 58
+    long long typecheckBuffer;                    // 50  src: GUESS (medium)
+    int typecheckCapacity;                          // 58  src: GUESS (medium)
     unsigned char _pad_5C[0x14];
-    long long unk70;                    // 70
-    int unk78;                          // 78
+    long long processQueueBuffer;                    // 70  src: GUESS (medium)
+    int processQueueCapacity;                          // 78  src: GUESS (medium)
     unsigned char _pad_7C[0x4];
 };
 static_assert(sizeof(Struct_1414de350_this) == 0x80, "Struct_1414de350_this layout");
@@ -40,7 +40,7 @@ namespace {
 // Struct_1414dece0_classMap: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414dece0_classMap {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char table[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414dece0_classMap) == 0x10, "Struct_1414dece0_classMap layout");
 }
@@ -49,8 +49,8 @@ namespace {
 // Struct_1414dece0_v17: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414dece0_v17 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // +08
-    unsigned long long unk10;  // 10
+    unsigned char flagIndex[0x8];  // +08  src: GUESS (low)
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414dece0_v17) == 0x18, "Struct_1414dece0_v17 layout");
 }
@@ -59,8 +59,8 @@ namespace {
 // Struct_1414dece0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414dece0_this {
     unsigned char _pad_0[0x50];
-    unsigned long long unk50;           // 50
-    unsigned int unk58;                 // 58
+    unsigned long long typecheckBuffer;           // 50  src: GUESS (medium)
+    unsigned int typecheckCapacity;                 // 58  src: GUESS (medium)
     unsigned char _pad_5C[0x4];
 };
 static_assert(sizeof(Struct_1414dece0_this) == 0x60, "Struct_1414dece0_this layout");
@@ -71,7 +71,7 @@ namespace {
 struct Struct_1414dece0_v34 {
     unsigned long long unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414dece0_v34) == 0x18, "Struct_1414dece0_v34 layout");
 }
@@ -225,16 +225,16 @@ BSScript__LinkerProcessor* BSScript__LinkerProcessor::LinkerProcessor(SkyrimScri
         this->loader = nullptr;
         this->allowRelinking = false;
         *(long long*)&this->loadedParents = 0;
-        ((Struct_1414de350_this*)this)->unk30 = 0;
-        ((Struct_1414de350_this*)this)->unk38 = 0;
+        ((Struct_1414de350_this*)this)->loadedParentsBuffer = 0;
+        ((Struct_1414de350_this*)this)->loadedParentsCapacity = 0;
         BSTArrayBase_ctor(&this->loadedParentsSize);  // src: GUESS (low)
         *(long long*)&this->objectsToTypecheck = 0;
-        ((Struct_1414de350_this*)this)->unk50 = 0;
-        ((Struct_1414de350_this*)this)->unk58 = 0;
+        ((Struct_1414de350_this*)this)->typecheckBuffer = 0;
+        ((Struct_1414de350_this*)this)->typecheckCapacity = 0;
         BSTArrayBase_ctor(&this->objectsToTypechecksSize);  // src: GUESS (low)
         *(long long*)&this->processQueue = 0;
-        ((Struct_1414de350_this*)this)->unk70 = 0;
-        ((Struct_1414de350_this*)this)->unk78 = 0;
+        ((Struct_1414de350_this*)this)->processQueueBuffer = 0;
+        ((Struct_1414de350_this*)this)->processQueueCapacity = 0;
         BSTArrayBase_ctor(&this->processQueuesSize);  // src: GUESS (low)
         this->classMap = context;
         return this;  // src: GUESS (low)
@@ -273,7 +273,7 @@ void BSScript__LinkerProcessor::LinkType(unsigned long long* asName /* name src:
                 currentType = typeInfoRef;
             }
         }
-        BSTHashMap_Insert_c5840((Map*)((Struct_1414dece0_classMap*)this->classMap)->unk08, (void**)asName, (long**)&typeInfoRef, &stack_dummy);
+        BSTHashMap_Insert_c5840((Map*)((Struct_1414dece0_classMap*)this->classMap)->table, (void**)asName, (long**)&typeInfoRef, &stack_dummy);
     }
 
     unsigned int state_bits = currentType[8] & 3;
@@ -341,7 +341,7 @@ void BSScript__LinkerProcessor::LinkType(unsigned long long* asName /* name src:
                 do {
                     if (offset >= tableEnd)
                         break;
-                    if (((Struct_1414dece0_v17*)offset)->unk10)
+                    if (((Struct_1414dece0_v17*)offset)->next)
                         isEntryFound = 1;
                     else
                         offset += 0x18;
@@ -355,10 +355,10 @@ void BSScript__LinkerProcessor::LinkType(unsigned long long* asName /* name src:
             }
 
             while (offset != tableStop) {
-                UserFlagTable_InsertOrAssign_a7760(st.v56, (unsigned long long*)offset, (unsigned char*)&((Struct_1414dece0_v17*)offset)->unk08[0], &stack_dummy);
+                UserFlagTable_InsertOrAssign_a7760(st.v56, (unsigned long long*)offset, (unsigned char*)&((Struct_1414dece0_v17*)offset)->flagIndex[0], &stack_dummy);
                 do {
                     offset += 0x18;
-                } while (offset < tableEnd && !((Struct_1414dece0_v17*)offset)->unk10);
+                } while (offset < tableEnd && !((Struct_1414dece0_v17*)offset)->next);
             }
 
             unsigned char isInitialsConverted = this->ConvertInitialValues((BSScript__UnlinkedTypes__Object*)ctx.v78, st.v52);
@@ -405,7 +405,7 @@ void BSScript__LinkerProcessor::LinkType(unsigned long long* asName /* name src:
                     st.v71 = remaining;
                     st.v72 = remaining;
                     if (remaining) {
-                        u64* unk10 = &memory->unk10;
+                        u64* unk10 = &memory->next;
                         do {
                             *unk10 = 0;
                             unk10 += 3;
@@ -457,10 +457,10 @@ void BSScript__LinkerProcessor::LinkType(unsigned long long* asName /* name src:
                 IAllocatorFunctor allocatorFunctor;
                 allocatorFunctor.vtbl = vtbl_1417efb40;
                 allocatorFunctor.alloc = &this->objectsToTypecheck;
-                unsigned int typecheckIndex = BSTArrayBase_AddUninitialized(&this->objectsToTypechecksSize, &allocatorFunctor, ((Struct_1414dece0_this*)this)->unk58, 8);
+                unsigned int typecheckIndex = BSTArrayBase_AddUninitialized(&this->objectsToTypechecksSize, &allocatorFunctor, ((Struct_1414dece0_this*)this)->typecheckCapacity, 8);
                 allocatorFunctor.vtbl = vtbl_1417e1408;
                 if (typecheckIndex != 0xFFFFFFFF) {
-                    BSFixedString_ctor_b1040(&((void**)(((Struct_1414dece0_this*)this)->unk50))[typecheckIndex], &ctx.v81);
+                    BSFixedString_ctor_b1040(&((void**)(((Struct_1414dece0_this*)this)->typecheckBuffer))[typecheckIndex], &ctx.v81);
                 }
             }
         } else {

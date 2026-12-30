@@ -426,7 +426,7 @@ namespace {
 // Struct_1406f2c20_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406f2c20_data {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* weaponRequest;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406f2c20_data) == 0x48, "Struct_1406f2c20_data layout");
 }
@@ -436,7 +436,7 @@ namespace {
 // Struct_1406f2c20_renderData2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406f2c20_renderData2 {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* weaponRequest;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406f2c20_renderData2) == 0x48, "Struct_1406f2c20_renderData2 layout");
 }
@@ -444,8 +444,8 @@ namespace {
 // Struct_1406f2c20_renderData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406f2c20_renderData {
     unsigned char _pad_0[0x40];
-    void* unk40;                        // 40
-    unsigned char unk48[0x10];          // 48
+    void* weaponRequest;                        // 40  src: GUESS (medium)
+    unsigned char objectArray[0x10];          // 48  src: GUESS (medium)
     int hasLiveTarget;                          // 58  src: GUESS (low)
     unsigned char _pad_5C[0x4];
 };
@@ -1927,12 +1927,12 @@ bool AIProcess::RequestLoadAnimationsForWeaponChange(Actor* target /* src: GUESS
     Struct_1406f2c20_renderData* renderData = (Struct_1406f2c20_renderData*)state->subGraphHandles.data;  // src: GUESS (medium) render data block
     int hasLiveTarget = renderData->hasLiveTarget;  // src: GUESS (medium) nonzero when a target is live
 
-    if (hasLiveTarget || renderData->unk40) {
+    if (hasLiveTarget || renderData->weaponRequest) {
         if (w == state->requestedLeftHandEquipType && h == state->requestedRightHandEquipType) {
             updated = (hasLiveTarget != 0);
             return updated;  // src: GUESS (low)
         }
-        Opaque_1406f2c20_oldTarget* oldTarget = (Opaque_1406f2c20_oldTarget*)renderData->unk40;  // src: GUESS (medium) current render target
+        Opaque_1406f2c20_oldTarget* oldTarget = (Opaque_1406f2c20_oldTarget*)renderData->weaponRequest;  // src: GUESS (medium) current render target
         if (oldTarget && !hasLiveTarget) {
             AnimationFileManagerSingleton_CancelRequest(g_pAnimationFileManagerSingleton, oldTarget);
             ((Struct_MiddleHighProcessData_unk1B8_data*)(((MiddleHighProcessData*)this->middleHigh)->subGraphHandles.data))->unk40 = nullptr;
@@ -1945,7 +1945,7 @@ bool AIProcess::RequestLoadAnimationsForWeaponChange(Actor* target /* src: GUESS
                 }
             }
         } else {
-            ReturnObjectArrayToPool((char*)&renderData->unk48, 1);
+            ReturnObjectArrayToPool((char*)&renderData->objectArray, 1);
         }
     }
 
@@ -1965,10 +1965,10 @@ bool AIProcess::RequestLoadAnimationsForWeaponChange(Actor* target /* src: GUESS
     int flags = 2;  // src: GUESS (low) creation flags passed by address
     MiddleHighProcessData* view3 = this->middleHigh;  // src: GUESS (medium) view state
     Struct_1406f2c20_renderData2* renderData2 = (Struct_1406f2c20_renderData2*)view3->subGraphHandles.data;  // src: GUESS (medium) render data block
-    renderData2->unk40 = RequestWeaponAnimationChange_1f500(target, renderFlag, w, h, &flags, view3->weaponAnimationCallback, view3);
+    renderData2->weaponRequest = RequestWeaponAnimationChange_1f500(target, renderFlag, w, h, &flags, view3->weaponAnimationCallback, view3);
 
     MiddleHighProcessData* view4 = this->middleHigh;  // src: GUESS (medium) view state
-    if (((Struct_1406f2c20_data*)view4->subGraphHandles.data)->unk40) {
+    if (((Struct_1406f2c20_data*)view4->subGraphHandles.data)->weaponRequest) {
         view4->requestedLeftHandEquipType = w;
         ((MiddleHighProcessData*)this->middleHigh)->requestedRightHandEquipType = h;
     } else {

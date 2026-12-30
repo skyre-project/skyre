@@ -6,7 +6,7 @@ namespace {
 // Struct_140d115b0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d115b0_obj {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d115b0_obj) == 0x18, "Struct_140d115b0_obj layout");
@@ -16,7 +16,7 @@ namespace {
 // Struct_140d115b0_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d115b0_result {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long sizeMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d115b0_result) == 0x10, "Struct_140d115b0_result layout");
 }
@@ -25,8 +25,8 @@ namespace {
 // Struct_140d115b0_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d115b0_rec {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
-    long long unk18;                    // 18
+    long long nextIndex;                    // 10  src: GUESS (medium)
+    long long name;                    // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d115b0_rec) == 0x20, "Struct_140d115b0_rec layout");
 }
@@ -40,15 +40,15 @@ extern "C" long long sub_140d115b0(long long* tableRef /* src: GUESS (high) */) 
     Struct_140d115b0_result* result = (Struct_140d115b0_result*)(*tableRef);
     if (*tableRef) {
         long long i = 0;
-        long long n = result->unk08 + 1;
+        long long n = result->sizeMask + 1;
         do {
             Struct_140d115b0_rec* rec = (Struct_140d115b0_rec*)(i + *tableRef);
-            if (rec->unk10 != -2) {
-                Struct_140d115b0_obj* obj = (Struct_140d115b0_obj*)rec->unk18;
-                if ((obj->unk10)-- == 1)
+            if (rec->nextIndex != -2) {
+                Struct_140d115b0_obj* obj = (Struct_140d115b0_obj*)rec->name;
+                if ((obj->refCount)-- == 1)
                     GASStringNode_ReleaseNode((Obj*)obj);
                 GASValue_DropRefs_IfNeeded((void*)((long long)rec + 0x38));
-                rec->unk10 = -2;
+                rec->nextIndex = -2;
             }
             i += 0x48;
             --n;

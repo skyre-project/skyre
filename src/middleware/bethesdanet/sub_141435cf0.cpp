@@ -15,12 +15,12 @@ namespace {
 // Struct_141435cf0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141435cf0_a1 {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long resultCode;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x30];
-    char* unk40;  // 40
+    char* session;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0x8];
-    unsigned char unk50[0x8];           // 50  src: SHAPE (embedded object: address only)
-    Struct_141435cf0_unk58* unk58;      // 58
+    unsigned char jobQueues[0x8];           // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    Struct_141435cf0_unk58* operation;      // 58  src: GUESS (low)
     unsigned char unk60[0x8];           // 60  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_141435cf0_a1) == 0x68, "Struct_141435cf0_a1 layout");
@@ -49,15 +49,15 @@ struct ScopedRecord {
 }  // namespace
 
 extern "C" void sub_141435cf0(Struct_141435cf0_a1* self /* src: GUESS (medium) */) {
-    if (self->unk58) {
-        unsigned long long connection = bnet_Session_GetNotifications(self->unk40);
+    if (self->operation) {
+        unsigned long long connection = bnet_Session_GetNotifications(self->session);
         if (sub_1413966d0((char*)connection)) {
             ScopedRecord rec(((char*)self));
-            bnet_JobQueueSet_Push_dd9e0((char**)&self->unk50, &rec.ptr);
-        } else if (self->unk08) {
-            self->unk58->unk88 = self->unk08;
+            bnet_JobQueueSet_Push_dd9e0((char**)&self->jobQueues, &rec.ptr);
+        } else if (self->resultCode) {
+            self->operation->unk88 = self->resultCode;
             ScopedRecord rec(((char*)self));
-            bnet_JobQueueSet_Push_dd9e0((char**)&self->unk50, &rec.ptr);
+            bnet_JobQueueSet_Push_dd9e0((char**)&self->jobQueues, &rec.ptr);
         }
     }
 }

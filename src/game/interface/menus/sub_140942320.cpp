@@ -5,7 +5,7 @@ namespace {
 // Struct_140942320_other: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140942320_other {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A[0x6];  // 1A  src: SHAPE (embedded object: address only)
+    unsigned char formType[0x6];  // 1A  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESForm)
 };
 static_assert(sizeof(Struct_140942320_other) == 0x20, "Struct_140942320_other layout");
 }
@@ -13,25 +13,25 @@ static_assert(sizeof(Struct_140942320_other) == 0x20, "Struct_140942320_other la
 namespace {
 // Struct_140942320_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140942320_self {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    unsigned char unk10;                // 10
+    void* selectedForm;                        // 00  src: GUESS (low)
+    void* selector;                        // 08  src: GUESS (low)
+    unsigned char isSelected;                // 10  src: GUESS (medium)
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_140942320_self) == 0x18, "Struct_140942320_self layout");
 }
 extern "C" int sub_140942320(Struct_140942320_self* self /* src: GUESS (medium) */, Struct_140942320_other* other /* src: GUESS (medium) */) {
-    if (*((char*)other->unk1A) == 4) {
-        void* target = self->unk08;  // src: GUESS (medium)
+    if (*((char*)other->formType) == 4) {
+        void* target = self->selector;  // src: GUESS (medium)
         if (target) {
             // target reports its own selection state; mirror it into self
             bool isSelected = (*(bool (**)(void*))(*(char**)target + 0x20))(target);  // src: GUESS (medium)
-            self->unk10 = isSelected;
+            self->isSelected = isSelected;
             return !isSelected;
         }
     }
     // no target: compare the stored pointer against other
-    bool isSame = (self->unk00 == other);  // src: GUESS (medium)
-    self->unk10 = isSame;
+    bool isSame = (self->selectedForm == other);  // src: GUESS (medium)
+    self->isSelected = isSame;
     return !isSame;
 }

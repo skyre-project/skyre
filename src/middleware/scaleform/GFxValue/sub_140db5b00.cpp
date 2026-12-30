@@ -7,7 +7,7 @@ namespace {
 // Struct_140db5b00_unk18: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140db5b00_unk18 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db5b00_unk18) == 0x10, "Struct_140db5b00_unk18 layout");
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_140db5b00_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140db5b00_unk08 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* prev;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db5b00_unk08) == 0x20, "Struct_140db5b00_unk08 layout");
 }
@@ -37,7 +37,7 @@ namespace {
 // Struct_140db5b00_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140db5b00_v4 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long count;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db5b00_v4) == 0x10, "Struct_140db5b00_v4 layout");
 }
@@ -54,7 +54,7 @@ extern "C" void sub_140db5b00(long long objectBase /* src: GUESS (medium) */, lo
     GASFunctionRefBase_ForEachChild_GC_15c20(objectBase + 0x90, collectorRef);
     Struct_140db5b00_v4* nodeArray = self->nodeArray;
     if (nodeArray) {
-        unsigned long long n = nodeArray->unk08;
+        unsigned long long n = nodeArray->count;
         for (unsigned long long i = 0; i < n; ++i) {
             Struct_140db5930* nodeEntry = (Struct_140db5930*)((char**)(*(char**)(self->nodeArray)))[i];
             if (nodeEntry) {
@@ -63,8 +63,8 @@ extern "C" void sub_140db5b00(long long objectBase /* src: GUESS (medium) */, lo
                     unsigned maskedCount = bumpedCount & 0x8fffffff;
                     nodeEntry->unk10 = maskedCount;
                     if (maskedCount & 0x8000000) {
-                        ((Struct_140db5b00_unk18*)nodeEntry->unk18)->unk08 = nodeEntry->unk08;
-                        ((Struct_140db5b00_unk08*)nodeEntry->unk08)->unk18 = nodeEntry->unk18;
+                        ((Struct_140db5b00_unk18*)nodeEntry->unk18)->next = nodeEntry->unk08;
+                        ((Struct_140db5b00_unk08*)nodeEntry->unk08)->prev = nodeEntry->unk18;
                         nodeEntry->unk18 = (void*)((GRefCountBaseGC_323*)((char*)a->pLastPtr->pNext))->pPrev;
                         nodeEntry->unk08 = (char*)a->pLastPtr->pNext;
                         *(void**)&((GRefCountBaseGC_323*)((char*)a->pLastPtr->pNext))->pPrev = nodeEntry;

@@ -8,7 +8,7 @@ namespace {
 // Struct_140c6e3f0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c6e3f0_a1 {
     unsigned char _pad_0[0xE8];
-    unsigned char unkE8[0x8];  // E8  src: SHAPE (embedded object: address only)
+    unsigned char internedStrings[0x8];  // E8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c6e3f0_a1) == 0xF0, "Struct_140c6e3f0_a1 layout");
 }
@@ -50,16 +50,16 @@ extern "C" long long sub_140c6e3f0(Struct_140c6e3f0_a1* reader /* src: GUESS (lo
     s.len = textLen + 1;
     hkString_strNcpy(s.p, (char*)textBegin, (char*)(long long)textLen);
     s.p[textLen] = 0;
-    unsigned long long slotIdx = hkCachedHashMap_findKey_b5750((char**)&reader->unkE8, s.p);
+    unsigned long long slotIdx = hkCachedHashMap_findKey_b5750((char**)&reader->internedStrings, s.p);
     bool hasEntry;
-    hkCachedHashMap_isValid((char*)&reader->unkE8, (char*)&hasEntry, (char*)slotIdx);
+    hkCachedHashMap_isValid((char*)&reader->internedStrings, (char*)&hasEntry, (char*)slotIdx);
     long long internedStr;
     if (hasEntry) {
-        internedStr = (long long)hkCachedHashMap_getKey((char*)&reader->unkE8, (char*)slotIdx);
-        sub_140ab5fe0((char*)&reader->unkE8, (char*)slotIdx, (char*)1);
+        internedStr = (long long)hkCachedHashMap_getKey((char*)&reader->internedStrings, (char*)slotIdx);
+        sub_140ab5fe0((char*)&reader->internedStrings, (char*)slotIdx, (char*)1);
     } else {
         internedStr = (long long)hkString_strDup_a5d70(s.p, hkContainerHeapAllocator_s_alloc);
-        hkCachedHashMap_insert_b5b10((Tab140ab5b10*)&reader->unkE8, (const char*)internedStr, (void*)1);
+        hkCachedHashMap_insert_b5b10((Tab140ab5b10*)&reader->internedStrings, (const char*)internedStr, (void*)1);
     }
     s.len = 0;
     if (s.cap >= 0)

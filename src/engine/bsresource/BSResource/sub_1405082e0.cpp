@@ -12,17 +12,17 @@ namespace {
 // Struct_1405082e0_self_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1405082e0_self_h {
     unsigned char _pad_0[0x128];
-    unsigned char unk128[0x8];  // 128
+    unsigned char lanes[0x8];  // 128  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_1405082e0_self_el: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_1405082e0_self_el {
-    int unk00;  // 00
+    int lock;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];           // 08
-    unsigned char unk10[0x8];           // 10
+    unsigned char head[0x8];           // 08  src: GUESS (medium)
+    unsigned char tail[0x8];           // 10  src: GUESS (medium)
 };
 }
 
@@ -47,11 +47,11 @@ extern "C" char sub_1405082e0(char* self) {
     } while (stripe != (unsigned)_InterlockedCompareExchange((volatile long*)stripeIndexPtr, (stripe - 1) & 1, stripe));
 
     Struct_1405082e0_node* node = 0;
-    s64* stripeHead = (s64*)&((Struct_1405082e0_self_el*)((Struct_1405082e0_self_h*)self)->unk128)[stripe].unk08[0];  // src: GUESS (medium)
+    s64* stripeHead = (s64*)&((Struct_1405082e0_self_el*)((Struct_1405082e0_self_h*)self)->lanes)[stripe].head[0];  // src: GUESS (medium)
     char result;
     for (;;) {
         // Spin until the stripe's lock word is acquired.
-        while (_InterlockedCompareExchange((volatile long*)&((Struct_1405082e0_self_el*)((Struct_1405082e0_self_h*)self)->unk128)[stripe], 1, 0))
+        while (_InterlockedCompareExchange((volatile long*)&((Struct_1405082e0_self_el*)((Struct_1405082e0_self_h*)self)->lanes)[stripe], 1, 0))
             Sleep(0);
         _mm_mfence();
         Struct_1405082e0_node* popped = (Struct_1405082e0_node*)(*stripeHead);  // src: GUESS (medium)
@@ -62,11 +62,11 @@ extern "C" char sub_1405082e0(char* self) {
             popped->stripeHead = 0;
             // List became empty: tail pointer must point back at the head slot.
             if (!*stripeHead)
-                *(long long**)&((Struct_1405082e0_self_el*)((Struct_1405082e0_self_h*)self)->unk128)[stripe].unk10[0] = stripeHead;
+                *(long long**)&((Struct_1405082e0_self_el*)((Struct_1405082e0_self_h*)self)->lanes)[stripe].tail[0] = stripeHead;
         } else {
             result = 0;
         }
-        *(volatile long*)&((Struct_1405082e0_self_el*)((Struct_1405082e0_self_h*)self)->unk128)[stripe].unk00 = 0;
+        *(volatile long*)&((Struct_1405082e0_self_el*)((Struct_1405082e0_self_h*)self)->lanes)[stripe].lock = 0;
         _mm_mfence();
         if (!result)
             break;

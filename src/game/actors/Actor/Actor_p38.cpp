@@ -76,9 +76,9 @@ namespace {
 // Struct_140671ed0_nodeData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140671ed0_nodeData {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_140671ed0_nodeData) == 0x128, "Struct_140671ed0_nodeData layout");
@@ -176,7 +176,7 @@ namespace {
 // Struct_14069c5f0_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14069c5f0_found {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long factionChanges;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14069c5f0_found) == 0x18, "Struct_14069c5f0_found layout");
 }
@@ -184,7 +184,7 @@ namespace {
 // Struct_14069c5f0_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14069c5f0_list {
     unsigned char _pad_0[0x70];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char factions[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14069c5f0_list) == 0x78, "Struct_14069c5f0_list layout");
 }
@@ -194,7 +194,7 @@ struct Struct_14069c5f0_self {
     unsigned char _pad_0[0x40];
     char* list;  // 40  src: GUESS (low)
     unsigned char _pad_48[0x28];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_14069c5f0_self) == 0x78, "Struct_14069c5f0_self layout");
 }
@@ -255,7 +255,7 @@ namespace {
 // Struct_14069c700_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14069c700_found {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long factionChanges;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14069c700_found) == 0x18, "Struct_14069c700_found layout");
 }
@@ -263,7 +263,7 @@ namespace {
 // Struct_14069c700_refData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14069c700_refData {
     unsigned char _pad_0[0x70];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char factions[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14069c700_refData) == 0x78, "Struct_14069c700_refData layout");
 }
@@ -273,7 +273,7 @@ struct Struct_14069c700_self {
     unsigned char _pad_0[0x40];
     char* refData;  // 40  src: GUESS (low)
     unsigned char _pad_48[0x28];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_14069c700_self) == 0x78, "Struct_14069c700_self layout");
 }
@@ -300,7 +300,7 @@ namespace {
 // Struct_1406a6cb0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406a6cb0_self {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+    unsigned char graphManagerHolder[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406a6cb0_self) == 0x40, "Struct_1406a6cb0_self layout");
 }
@@ -310,12 +310,12 @@ namespace {
 // Struct_1406a6cb0_refData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406a6cb0_refData {
     unsigned char _pad_0[0x40];
-    int unk40;  // 40
+    int capacity;  // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
-    void* unk48;                        // 48
-    unsigned int unk50;                 // 50
+    void* graphs;                        // 48  src: GUESS (medium)
+    unsigned int size;                 // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4C];
-    unsigned char unkA0[0x10];          // A0  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x10];          // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int index;                 // B0  src: GUESS (low)
     unsigned char _pad_B4[0x4];
 };
@@ -411,14 +411,14 @@ namespace {
 // Struct_1406bcea0_ctrlObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406bcea0_ctrlObj {
     unsigned char _pad_0[0x430];
-    char* unk430;  // 430
+    char* worldLock;  // 430  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406bcea0_ctrlObj) == 0x438, "Struct_1406bcea0_ctrlObj layout");
 }
 namespace {
 // Struct_1406bcea0_smallArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406bcea0_smallArr {
-    int unk00;  // 00
+    int capacity;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* items;  // 08  src: GUESS (low)
 };
@@ -432,7 +432,7 @@ namespace {
 // Struct_1406bcea0_ctrlObj2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406bcea0_ctrlObj2 {
     unsigned char _pad_0[0x208];
-    void* unk208;                       // 208
+    void* listeners;                       // 208  src: GUESS (medium)
     int listCount;                         // 210  src: GUESS (low)
     unsigned char _pad_214[0x4];
 };
@@ -657,13 +657,13 @@ namespace {
 // Struct_1406c61b0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406c61b0_self {
     unsigned char _pad_0[0xB8];
-    char* unkB8;  // B8
+    char* actorValueOwner;  // B8  src: GUESS (medium)
     unsigned char _pad_C0[0x148];
-    unsigned char unk208[0x28];         // 208  src: SHAPE (embedded object: address only)
-    unsigned char unk230[0xC];          // 230  src: SHAPE (embedded object: address only)
-    unsigned char unk23C[0xC];          // 23C  src: SHAPE (embedded object: address only)
-    unsigned char unk248[0xC];          // 248  src: SHAPE (embedded object: address only)
-    unsigned char unk254[0x4];          // 254  src: SHAPE (embedded object: address only)
+    unsigned char avStorage[0x28];         // 208  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of Actor)
+    unsigned char healthModifiers[0xC];          // 230  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of Actor)
+    unsigned char magickaModifiers[0xC];          // 23C  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of Actor)
+    unsigned char staminaModifiers[0xC];          // 248  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of Actor)
+    unsigned char voicePointsModifiers[0x4];          // 254  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_1406c61b0_self) == 0x258, "Struct_1406c61b0_self layout");
 }
@@ -829,7 +829,7 @@ namespace {
 // Struct_1407dc760_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407dc760_refObj {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1407dc760_refObj) == 0x10, "Struct_1407dc760_refObj layout");
@@ -839,13 +839,13 @@ namespace {
 struct Struct_1407dc760_owner {
     void* unk00;  // 00
     unsigned char _pad_8[0x38];
-    int unk40;  // 40
+    int capacity;  // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
-    void* unk48;                        // 48
-    unsigned int unk50;                 // 50
+    void* graphs;                        // 48  src: GUESS (medium)
+    unsigned int size;                 // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4];
     unsigned char _pad_58[0x48];
-    unsigned char unkA0[0x1];  // A0 only its address is used: extent unknown
+    unsigned char lock[0x1];  // A0 only its address is used: extent unknown  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407dc760_owner) == 0xA8, "Struct_1407dc760_owner layout");
 }
@@ -910,12 +910,12 @@ unsigned long long Actor::FadeSkins(void* node /* src: GUESS (medium) */, float 
     Struct_140671ed0_nodeData* nodeData = (Struct_140671ed0_nodeData*)result;  // src: GUESS (low)
     if (result) {
         unsigned int index = 0;  // src: GUESS (medium)
-        if (nodeData->unk122) {
+        if (nodeData->childCount) {
             do {
-                Opaque_140671ed0_child* child = (Opaque_140671ed0_child*)((void**)nodeData->unk118)[index];  // src: GUESS (medium)
+                Opaque_140671ed0_child* child = (Opaque_140671ed0_child*)((void**)nodeData->children)[index];  // src: GUESS (medium)
                 if (child)
                     Actor_FadeSkins(ctx, child, delta);
-                result = nodeData->unk122;
+                result = nodeData->childCount;
                 index = index + 1;
             } while (index < (unsigned int)result);
         }
@@ -1032,11 +1032,11 @@ unsigned int Actor::SumCollectedElementCounts() {
 
     Struct_14069c5f0_list* list = (Struct_14069c5f0_list*)self->list;  // src: GUESS (low)
     typedef char* (*Fn171100)(char*);
-    Struct_14069c5f0_found* found = (Struct_14069c5f0_found*)((Fn171100)(uintptr_t)&ExtraDataList_GetFactionChangesExtra)((char*)&self->unk70);  // src: GUESS (low)
+    Struct_14069c5f0_found* found = (Struct_14069c5f0_found*)((Fn171100)(uintptr_t)&ExtraDataList_GetFactionChangesExtra)((char*)&self->extraList);  // src: GUESS (low)
     if (found) {
-        FactionUtil_IntegrateFactionArrays(&arr.cap, &list->unk70, &found->unk10);
+        FactionUtil_IntegrateFactionArrays(&arr.cap, &list->factions, &found->factionChanges);
     } else {
-        FactionUtil_CopyFactionArray(&arr.cap, &list->unk70);
+        FactionUtil_CopyFactionArray(&arr.cap, &list->factions);
     }
 
     for (char** it = arr.begin(); it != arr.end(); ++it) {  // src: GUESS (high)
@@ -1059,11 +1059,11 @@ unsigned int Actor::GetTotalInventoryValue() {
 
     Struct_14069c700_refData* refData = (Struct_14069c700_refData*)self->refData;  // src: GUESS (low)
     typedef char* (*Fn171100)(char*);
-    Struct_14069c700_found* found = (Struct_14069c700_found*)((Fn171100)(uintptr_t)&ExtraDataList_GetFactionChangesExtra)((char*)&self->unk70);  // src: GUESS (low)
+    Struct_14069c700_found* found = (Struct_14069c700_found*)((Fn171100)(uintptr_t)&ExtraDataList_GetFactionChangesExtra)((char*)&self->extraList);  // src: GUESS (low)
     if (found) {
-        FactionUtil_IntegrateFactionArrays(&collected.cap, &refData->unk70, &found->unk10);
+        FactionUtil_IntegrateFactionArrays(&collected.cap, &refData->factions, &found->factionChanges);
     } else {
-        FactionUtil_CopyFactionArray(&collected.cap, &refData->unk70);
+        FactionUtil_CopyFactionArray(&collected.cap, &refData->factions);
     }
 
     for (char** it = collected.begin(); it != collected.end(); ++it) {
@@ -1121,7 +1121,7 @@ uint8_t Actor::VisitActiveSlotLocked(void* visitorArg__p) {
     Opaque_1406a6cb0_visitorArg* visitorArg /* src: GUESS (medium) */ = (Opaque_1406a6cb0_visitorArg*)visitorArg__p;
     uint8_t res = 0;  // src: GUESS (medium)
     RefGuard ref;  // src: GUESS (medium)
-    char* animHolder = (char*)&self->unk38;  // src: GUESS (medium)
+    char* animHolder = (char*)&self->graphManagerHolder;  // src: GUESS (medium)
     if ((*(bool (**)(char*, char**))(*(char**)animHolder + 0x10))(animHolder, &ref.p)) {
         Visitor vis;  // src: GUESS (medium)
         vis.arg = visitorArg;
@@ -1130,10 +1130,10 @@ uint8_t Actor::VisitActiveSlotLocked(void* visitorArg__p) {
         {
             TagScope tag(0x3A);  // src: GUESS (low)
             {
-                LockGuard lg((volatile unsigned long*)&refData->unkA0);  // src: GUESS (low)
+                LockGuard lg((volatile unsigned long*)&refData->lock);  // src: GUESS (low)
                 uint32_t idx = refData->index;  // src: GUESS (medium)
-                if (idx < refData->unk50) {
-                    void** base = (refData->unk40 < 0) ? (void**)&refData->unk48 : (void**)refData->unk48;  // src: GUESS (low)
+                if (idx < refData->size) {
+                    void** base = (refData->capacity < 0) ? (void**)&refData->graphs : (void**)refData->graphs;  // src: GUESS (low)
                     AnimationSystemUtils_GetMotionStateFunctor_call(&vis, base + idx);
                 }
             }
@@ -1208,7 +1208,7 @@ void Actor::AddTrackedRef(void* ref__p) {
                 if (foundIdx != 0xFFFFFFFF)
                     break;
                 RefObj** items = (RefObj**)&smallArr->items;  // src: GUESS (medium) inline storage
-                if (smallArr->unk00 >= 0)
+                if (smallArr->capacity >= 0)
                     items = (RefObj**)smallArr->items;
                 foundIdx = i;
                 if (items[i] != ref)
@@ -1219,13 +1219,13 @@ void Actor::AddTrackedRef(void* ref__p) {
         if (foundIdx == 0xFFFFFFFF) {
             unsigned int allocIdx;  // src: GUESS (medium) slot index returned by the grow call
             {
-                SmallAllocFunctor allocFunc((&smallArr->unk00));  // src: GUESS (medium) allocator for the grow call
-                unsigned int capacity = (unsigned int)smallArr->unk00 & 0x7FFFFFFFu;  // src: GUESS (medium) current capacity
+                SmallAllocFunctor allocFunc((&smallArr->capacity));  // src: GUESS (medium) allocator for the grow call
+                unsigned int capacity = (unsigned int)smallArr->capacity & 0x7FFFFFFFu;  // src: GUESS (medium) current capacity
                 allocIdx = BSTArrayBase_AddUninitialized(&self->dialogueItemTarget, &allocFunc.base, capacity, 8);
             }
             if (allocIdx != 0xFFFFFFFF) {
                 RefObj** items;  // src: GUESS (medium) element storage
-                if (smallArr->unk00 < 0)
+                if (smallArr->capacity < 0)
                     items = (RefObj**)&smallArr->items;
                 else
                     items = (RefObj**)smallArr->items;
@@ -1245,7 +1245,7 @@ void Actor::AddTrackedRef(void* ref__p) {
         ctrlObj = (Struct_1406bcea0_ctrlObj*)(*(char* (**)(char*))(*(char**)ctrl + 0x140))(ctrl);
         innerGuard.obj = (char*)ctrlObj;
         if (ctrlObj) {
-            Opaque_1406bcea0_c* c = (Opaque_1406bcea0_c*)ctrlObj->unk430;
+            Opaque_1406bcea0_c* c = (Opaque_1406bcea0_c*)ctrlObj->worldLock;
             if (c)
                 bhkWorld_LockForWrite((char*)c);
         }
@@ -1260,7 +1260,7 @@ void Actor::AddTrackedRef(void* ref__p) {
     int matchIdx = 0;  // src: GUESS (medium) scan position of self in the list
     if (listCount > 0) {
         s64 k = 0;  // src: GUESS (high) loop index
-        char** entry = (char**)ctrlObj2->unk208;  // src: GUESS (medium) registered-entry array
+        char** entry = (char**)ctrlObj2->listeners;  // src: GUESS (medium) registered-entry array
         while (*entry != (char*)self) {
             ++matchIdx;
             ++k;
@@ -1343,23 +1343,23 @@ char* Actor::FaceGen_GetKeyedSubBlock(int key) {
 float Actor::GetKeyedSubobjectValueSum(unsigned int key) {
     SKD_FN(1406c61b0);
     Struct_1406c61b0_self* self = (Struct_1406c61b0_self*)this;
-    float base = (*(float (**)(char*))(self->unkB8 + 0x18))((char*)&self->unkB8);
+    float base = (*(float (**)(char*))(self->actorValueOwner + 0x18))((char*)&self->actorValueOwner);
     char* p;
     switch (key) {
     case 0x18u:
-        p = (char*)&self->unk230;
+        p = (char*)&self->healthModifiers;
         break;
     case 0x19u:
-        p = (char*)&self->unk23C;
+        p = (char*)&self->magickaModifiers;
         break;
     case 0x1Au:
-        p = (char*)&self->unk248;
+        p = (char*)&self->staminaModifiers;
         break;
     case 0x25u:
-        p = (char*)&self->unk254;
+        p = (char*)&self->voicePointsModifiers;
         break;
     default:
-        p = ActorValueStorage_GetModifiers(&self->unk208, key);
+        p = ActorValueStorage_GetModifiers(&self->avStorage, key);
         break;
     }
     float r = p ? sub_1406e29f0(p) : 0.0f;
@@ -1591,15 +1591,15 @@ unsigned long long Actor::UpdateRagdollConstraints() {
                 unsigned int savedWord = *tlsWord;  // src: GUESS (medium) saved value restored below
                 *tlsWord = 0x3A;
                 {
-                    LockHold hold((char*)&owner->unkA0);  // src: GUESS (medium) scoped lock guard
+                    LockHold hold((char*)&owner->lock);  // src: GUESS (medium) scoped lock guard
                     int walkResult = 1;  // src: GUESS (medium) result of last step
                     char* entry = 0;  // src: GUESS (medium) current list entry
-                    for (unsigned int idx = 0; idx < owner->unk50; walkResult = RagdollSystemUtils_RemoveRagdollFromWorldFunctor_call(&walkFlag, entry + 8 * (unsigned long long)idx++)) {  // src: GUESS (medium) loop index
+                    for (unsigned int idx = 0; idx < owner->size; walkResult = RagdollSystemUtils_RemoveRagdollFromWorldFunctor_call(&walkFlag, entry + 8 * (unsigned long long)idx++)) {  // src: GUESS (medium) loop index
                         if (walkResult != 1)
                             break;
-                        entry = (char*)&owner->unk48;
-                        if (owner->unk40 >= 0)
-                            entry = (char*)owner->unk48;
+                        entry = (char*)&owner->graphs;
+                        if (owner->capacity >= 0)
+                            entry = (char*)owner->graphs;
                     }
                 }
                 returnValue = savedWord;
@@ -1607,7 +1607,7 @@ unsigned long long Actor::UpdateRagdollConstraints() {
             }
             if (refObj) {
                 // Drop the reference taken above; release when the count hits zero.
-                returnValue = (unsigned int)_InterlockedExchangeAdd((volatile long*)&refObj->unk08, -1);
+                returnValue = (unsigned int)_InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1);
                 if ((unsigned int)returnValue == 1)
                     ((PolymorphicObject*)refObj)->DeletingDtor(1);
             }

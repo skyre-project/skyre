@@ -9,7 +9,7 @@ namespace {
 // Struct_141425c00_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141425c00_v10 {
     unsigned char _pad_0[0x88];
-    long long unk88;  // 88
+    long long resultCode;  // 88  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141425c00_v10) == 0x90, "Struct_141425c00_v10 layout");
 }
@@ -58,7 +58,7 @@ extern "C" unsigned long long* sub_141425c00(void* object /* src: GUESS (low) */
         bool zf = bnet_JsonNode_ReadBool(json, str_accepted, &accepted) == 0;
         Struct_141425c00_v10* unk23028 = (Struct_141425c00_v10*)self->unk23028;
         if (zf) {
-            unk23028->unk88 = unk1E30;
+            unk23028->resultCode = unk1E30;
             char* operation = self->unk23028;
             operation[0x80] = accepted;
             operation[0x4C0] = 1;

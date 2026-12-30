@@ -27,8 +27,8 @@ namespace {
 // Struct_1410817f0_a1: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_1410817f0_a1 {
     unsigned char _pad_0[0x50];
-    unsigned char unk50[0x10];          // 50
-    unsigned char unk60[0x8];           // 60
+    unsigned char translation[0x10];          // 50  src: GUESS (medium)
+    unsigned char rotation[0x8];           // 60  src: GUESS (medium)
 };
 }
 
@@ -62,9 +62,9 @@ namespace {
 // Struct_141081040_xform: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141081040_xform {
     unsigned char _pad_0[0x50];
-    float unk50;  // 50
+    float translation;  // 50  src: GUESS (medium)
     unsigned char _pad_54[0xC];
-    float unk60;  // 60
+    float rotation;  // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141081040_xform) == 0x64, "Struct_141081040_xform layout");
 }
@@ -94,7 +94,7 @@ namespace {
 struct Struct_141081040_clone {
     void* unk00;  // 00
     unsigned char _pad_8[0x18];
-    unsigned short unk20;  // 20
+    unsigned short world;  // 20  src: GUESS (low) (field of bhkRigidBodyT)
     unsigned char _pad_22[0x6];
 };
 static_assert(sizeof(Struct_141081040_clone) == 0x28, "Struct_141081040_clone layout");
@@ -210,7 +210,7 @@ NiObject* bhkRigidBodyT::CreateClone(void* source__p /* src: GUESS (medium) */) 
     if (mem) {
         mem->Construct_14105c530();
         clone->unk00 = bhkRigidBodyT_vftable;
-        clone->unk20 = 0;
+        clone->world = 0;
         ++g_bhkRigidBodyT_count;
     } else {
         clone = 0;
@@ -218,12 +218,12 @@ NiObject* bhkRigidBodyT::CreateClone(void* source__p /* src: GUESS (medium) */) 
     SpinLock_Acquire();
     ((void (*)(char*, bool))(*(const bhkRigidBodyT_vtbl**)this)->SetHavokAssertState)((char*)this, false);
     Struct_141081040_xform* xform = (Struct_141081040_xform*)this->CreateCinfo((bool*)&mem);  // src: GUESS (medium)
-    _mm_storeu_ps(&xform->unk60, _mm_loadu_ps((float*)this->rotation));
+    _mm_storeu_ps(&xform->rotation, _mm_loadu_ps((float*)this->rotation));
     __m128 xlate = _mm_loadu_ps((float*)this->translation);  // src: GUESS (low)
-    _mm_storeu_ps(&xform->unk50, xlate);
+    _mm_storeu_ps(&xform->translation, xlate);
     __m128 scale = _mm_load_ss((float*)&source->scale);  // src: GUESS (medium)
     if (_mm_cvtss_f32(scale) != 1.0f)
-        _mm_storeu_ps(&xform->unk50, _mm_mul_ps(_mm_shuffle_ps(scale, scale, 0), xlate));
+        _mm_storeu_ps(&xform->translation, _mm_mul_ps(_mm_shuffle_ps(scale, scale, 0), xlate));
     sub_141058280(this, clone, source);  // src: GUESS (low)
     ((void (*)(char*, bool))(*(const bhkRigidBodyT_vtbl**)this)->SetHavokAssertState)((char*)this, true);
     SpinLock_Release();
@@ -363,15 +363,15 @@ char* bhkRigidBodyT::GetTransform(char* outTransform /* src: GUESS (medium) */) 
 // Copies src+0x50/0x60 blocks into self, resets src's blocks to constants, calls two helpers, then tail-jumps to sub_141082bd0.
 void bhkRigidBodyT::PostInit(char* src /* src: GUESS (medium) */) {
     SKD_FN(1410817f0);
-    __m128 translation_block = _mm_loadu_ps((float*)&((Struct_1410817f0_a1*)src)->unk50[0]);  // src: GUESS (medium)
+    __m128 translation_block = _mm_loadu_ps((float*)&((Struct_1410817f0_a1*)src)->translation[0]);  // src: GUESS (medium)
     _mm_storeu_ps((float*)&this->translation, translation_block);
-    __m128 rotation_block = _mm_loadu_ps((float*)&((Struct_1410817f0_a1*)src)->unk60[0]);  // src: GUESS (medium)
+    __m128 rotation_block = _mm_loadu_ps((float*)&((Struct_1410817f0_a1*)src)->rotation[0]);  // src: GUESS (medium)
     _mm_storeu_ps((float*)&this->rotation, rotation_block);
     // Reset the source blocks to constants before the helpers run.
-    _mm_storeu_ps((float*)&((Struct_1410817f0_a1*)src)->unk50[0], _mm_load_ps((float*)kVec4_Zero_copy2));
-    _mm_storeu_ps((float*)&((Struct_1410817f0_a1*)src)->unk60[0], _mm_load_ps((float*)kVec4_0_0_0_1_copy2));
-    this->bhkRigidBody::SetPosition((char*)&((Struct_1410817f0_a1*)src)->unk50[0]);  // bhkRigidBody::SetPosition
-    this->bhkRigidBody::SetRotation((char*)&((Struct_1410817f0_a1*)src)->unk60[0]);  // bhkRigidBody::SetRotation
+    _mm_storeu_ps((float*)&((Struct_1410817f0_a1*)src)->translation[0], _mm_load_ps((float*)kVec4_Zero_copy2));
+    _mm_storeu_ps((float*)&((Struct_1410817f0_a1*)src)->rotation[0], _mm_load_ps((float*)kVec4_0_0_0_1_copy2));
+    this->bhkRigidBody::SetPosition((char*)&((Struct_1410817f0_a1*)src)->translation[0]);  // bhkRigidBody::SetPosition
+    this->bhkRigidBody::SetRotation((char*)&((Struct_1410817f0_a1*)src)->rotation[0]);  // bhkRigidBody::SetRotation
     return bhkSerializable_PostInit((char*)this, src);
 }
 

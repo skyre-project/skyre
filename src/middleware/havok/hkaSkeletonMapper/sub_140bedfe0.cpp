@@ -15,9 +15,9 @@ namespace {
 // Struct_140bedfe0_base: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140bedfe0_base {
     unsigned char _pad_0[0x2];
-    short unk02;                        // 02
-    short unk04;                        // 04
-    short unk06;                        // 06
+    short endBoneA;                        // 02  src: GUESS (medium)
+    short startBoneB;                        // 04  src: GUESS (medium)
+    short endBoneB;                        // 06  src: GUESS (medium)
 };
 }
 
@@ -25,8 +25,8 @@ namespace {
 // Struct_140bedfe0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bedfe0_a2 {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
-    int unk28;                          // 28
+    void* boneIndices;                        // 20  src: GUESS (medium)
+    int boneCount;                          // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_140bedfe0_a2) == 0x30, "Struct_140bedfe0_a2 layout");
@@ -40,10 +40,10 @@ struct Struct_140bedfe0_a1 {
     void* mapping_skeletonA;                        // 10
     void* mapping_skeletonB;                        // 18
     void* mapping_simpleMappings;                        // 20
-    int unk28;                          // 28
+    int simpleMappingCount;                          // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
     void* mapping_chainMappings;                        // 30
-    int unk38;                          // 38
+    int chainMappingCount;                          // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_140bedfe0_a1) == 0x40, "Struct_140bedfe0_a1 layout");
@@ -119,8 +119,8 @@ extern "C" void sub_140bedfe0(Struct_140bedfe0_a1* mapper /* src: GUESS (medium)
     remapA->size = 0;
     resizeFillMinusOne(remapA, g1->bones.size);
 
-    for (short j = 0; j < boneList->unk28; ++j) {
-        short idx = ((short*)boneList->unk20)[j];
+    for (short j = 0; j < boneList->boneCount; ++j) {
+        short idx = ((short*)boneList->boneIndices)[j];
         remapA->data[idx] = j;
     }
 
@@ -128,14 +128,14 @@ extern "C" void sub_140bedfe0(Struct_140bedfe0_a1* mapper /* src: GUESS (medium)
     remapB->size = 0;
     resizeFillMinusOne(remapB, g2->bones.size);
 
-    for (short m = 0; m < mapper->unk28; ++m) {
+    for (short m = 0; m < mapper->simpleMappingCount; ++m) {
         short* entry = (short*)&((Struct_140bedfe0_unk20_el*)mapper->mapping_simpleMappings)[(int64_t)m];
         if (remapA->data[entry[0]] >= 0) {
             pushBackShort(outBones, entry[1]);
         }
     }
 
-    for (short i = 0; i < mapper->unk38; ++i) {
+    for (short i = 0; i < mapper->chainMappingCount; ++i) {
         ShortArr arr1;
         arr1.data = nullptr;
         arr1.size = 0;
@@ -150,9 +150,9 @@ extern "C" void sub_140bedfe0(Struct_140bedfe0_a1* mapper /* src: GUESS (medium)
         bool ok1;
         bool ok2;
         char* base = (char*)mapper->mapping_chainMappings;
-        if (*hkaSkeletonUtils_getBoneChain(&ok1, g1, *(short*)(base + off), ((Struct_140bedfe0_base*)((char*)base + off))->unk02, &arr1)) {
+        if (*hkaSkeletonUtils_getBoneChain(&ok1, g1, *(short*)(base + off), ((Struct_140bedfe0_base*)((char*)base + off))->endBoneA, &arr1)) {
             base = (char*)mapper->mapping_chainMappings;
-            if (*hkaSkeletonUtils_getBoneChain(&ok2, g2, ((Struct_140bedfe0_base*)((char*)base + off))->unk04, ((Struct_140bedfe0_base*)((char*)base + off))->unk06, &arr2)) {
+            if (*hkaSkeletonUtils_getBoneChain(&ok2, g2, ((Struct_140bedfe0_base*)((char*)base + off))->startBoneB, ((Struct_140bedfe0_base*)((char*)base + off))->endBoneB, &arr2)) {
                 int k = 0;
                 if (arr1.size > 0) {
                     short* p = arr1.data;

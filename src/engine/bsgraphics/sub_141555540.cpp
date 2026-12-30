@@ -5,7 +5,7 @@ namespace {
 // Struct_141555540_lastNode_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141555540_lastNode_2 {
     unsigned char _pad_0[0x30];
-    long long unk30;  // 30
+    long long next;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141555540_lastNode_2) == 0x38, "Struct_141555540_lastNode_2 layout");
 }
@@ -16,7 +16,7 @@ struct Struct_141555540_headNode {
     unsigned char _pad_0[0x10];
     void* nodeAData;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x18];
-    long long unk30;  // 30
+    long long next;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141555540_headNode) == 0x38, "Struct_141555540_headNode layout");
 }
@@ -28,7 +28,7 @@ struct Struct_141555540_lastNode {
     unsigned char _pad_0[0x10];
     void* nodeBData;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x18];
-    long long unk30;  // 30
+    long long next;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141555540_lastNode) == 0x38, "Struct_141555540_lastNode layout");
 }
@@ -70,7 +70,7 @@ extern "C" long long sub_141555540(s64* nodeList /* src: GUESS (medium) */, floa
             for (result = 0; (unsigned int)result < runLength; result = (unsigned int)(result + 1)) {
                 if (!probeNode)
                     break;
-                probeNode = (Struct_141555540_lastNode*)probeNode->unk30;
+                probeNode = (Struct_141555540_lastNode*)probeNode->next;
                 ++skipLeft;
             }
             remaining = runLength;
@@ -96,17 +96,17 @@ extern "C" long long sub_141555540(s64* nodeList /* src: GUESS (medium) */, floa
                     cmp = 1;
                 if (cmp > 0) {
                 LABEL_10:
-                    result = (long long)&probeNode->unk30;
+                    result = (long long)&probeNode->next;
                     lastNode = (Struct_141555540_lastNode_2*)probeNode;
-                    probeNode = (Struct_141555540_lastNode*)probeNode->unk30;
+                    probeNode = (Struct_141555540_lastNode*)probeNode->next;
                     --remaining;
                     *writeSlot = (long long)lastNode;
                     writeSlot = (long long*)result;
                 } else {
                 LABEL_21:
-                    result = (long long)&headNode->unk30;
+                    result = (long long)&headNode->next;
                     lastNode = (Struct_141555540_lastNode_2*)headNode;
-                    headNode = (Struct_141555540_headNode*)headNode->unk30;
+                    headNode = (Struct_141555540_headNode*)headNode->next;
                     --skipLeft;
                     *writeSlot = (long long)lastNode;
                     writeSlot = (long long*)result;
@@ -117,7 +117,7 @@ extern "C" long long sub_141555540(s64* nodeList /* src: GUESS (medium) */, floa
             headNode = (Struct_141555540_headNode*)probeNode;
         } while (probeNode);
     LABEL_23:
-        lastNode->unk30 = 0;
+        lastNode->next = 0;
         if (runCount <= 1)
             sortDone = true;
         runLength *= 2;

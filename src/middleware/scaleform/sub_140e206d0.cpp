@@ -8,12 +8,12 @@ namespace {
 // Struct_140e206d0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e206d0_obj {
     unsigned char _pad_0[0x34];
-    unsigned char unk34[0xC];  // +34
-    int unk40;                          // 40
-    int unk44;                          // 44
+    unsigned char edgeKind[0xC];  // +34  src: GUESS (low)
+    int startX;                          // 40  src: GUESS (low)
+    int startY;                          // 44  src: GUESS (low)
     unsigned char _pad_48[0x38];
-    float unk80;                        // 80
-    char unk84;                         // 84
+    float scale;                        // 80  src: GUESS (medium)
+    char pathFlags;                         // 84  src: GUESS (low)
     unsigned char _pad_85[0x3];
 };
 static_assert(sizeof(Struct_140e206d0_obj) == 0x88, "Struct_140e206d0_obj layout");
@@ -38,7 +38,7 @@ struct Seg {
 inline float minf(float a, float b) { return a < b ? a : b; }
 inline float maxf(float a, float b) { return a > b ? a : b; }
 
-inline long long stateWord(char* obj) { return *(long long*)&((Struct_140e206d0_obj*)obj)->unk34[0]; }
+inline long long stateWord(char* obj) { return *(long long*)&((Struct_140e206d0_obj*)obj)->edgeKind[0]; }
 }  // namespace
 
 // locals: src: GUESS (confidence: medium) (named from their use)
@@ -66,11 +66,11 @@ extern "C" long long sub_140e206d0(char* shapeBase /* src: GUESS (medium) */, fl
                     GFxSwfPathData_PathsIterator_ReadNext(obj);
                 while (obj[0x34] == 3);
             }
-            float startX = ((Struct_140e206d0_obj*)obj)->unk40;
-            float startY = ((Struct_140e206d0_obj*)obj)->unk44;
-            if (((Struct_140e206d0_obj*)obj)->unk84 < 0) {
-                startX = startX * ((Struct_140e206d0_obj*)obj)->unk80;
-                startY = startY * ((Struct_140e206d0_obj*)obj)->unk80;
+            float startX = ((Struct_140e206d0_obj*)obj)->startX;
+            float startY = ((Struct_140e206d0_obj*)obj)->startY;
+            if (((Struct_140e206d0_obj*)obj)->pathFlags < 0) {
+                startX = startX * ((Struct_140e206d0_obj*)obj)->scale;
+                startY = startY * ((Struct_140e206d0_obj*)obj)->scale;
             }
             float t0 = minf(bounds[0], startX);
             float t1 = minf(bounds[1], startY);

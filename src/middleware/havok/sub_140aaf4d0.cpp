@@ -10,9 +10,9 @@
 namespace {
 // Struct_140aaf4d0_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140aaf4d0_v3 {
-    void* unk00;                        // 00
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    void* bytes;                        // 00  src: GUESS (medium)
+    int byteCount;                          // 08  src: GUESS (medium)
+    int capacityAndFlags;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140aaf4d0_v3) == 0x10, "Struct_140aaf4d0_v3 layout");
 }
@@ -28,12 +28,12 @@ extern "C" void** sub_140aaf4d0(hkArrayStreamWriter* self) {
     if (isBorrowed) {
         Struct_140aaf4d0_v3* array = (Struct_140aaf4d0_v3*)self->arr;
         if (array) {
-            int unk0C = array->unk0C;
-            array->unk08 = 0;
+            int unk0C = array->capacityAndFlags;
+            array->byteCount = 0;
             if (unk0C >= 0)
-                ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(array->unk00, unk0C & 0x3FFFFFFF);
-            array->unk00 = 0;
-            array->unk0C = 0x80000000;
+                ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(array->bytes, unk0C & 0x3FFFFFFF);
+            array->bytes = 0;
+            array->capacityAndFlags = 0x80000000;
             hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             value->heap->blockFree((char*)array, 0x10);
             *(void**)self = hkBaseObject_vftable;

@@ -12,7 +12,7 @@ namespace {
 // Struct_1410912f0_tv: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410912f0_tv {
     unsigned char _pad_0[0x58];
-    char* unk58;  // 58
+    char* heapAllocator;  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410912f0_tv) == 0x60, "Struct_1410912f0_tv layout");
 }
@@ -21,7 +21,7 @@ namespace {
 // Struct_1410912f0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410912f0_p {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short memSizeAndFlags;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410912f0_p) == 0xA, "Struct_1410912f0_p layout");
 }
@@ -61,9 +61,9 @@ extern "C" void* sub_1410912f0(void* unusedArg /* src: GUESS (low) */, NiStream*
     switch (motorType) {
     case 1: {
         Struct_1410912f0_tv* tv = (Struct_1410912f0_tv*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        char* mm = tv->unk58;
+        char* mm = tv->heapAllocator;
         Struct_1410912f0_p* p = (Struct_1410912f0_p*)((hkMemoryAllocator*)mm)->blockAlloc(0x30);
-        p->unk08 = 0x30;
+        p->memSizeAndFlags = 0x30;
         curP = (long long)p;
         positionConstraintMotor = bhkPositionConstraintMotor_ctor(p);
         bhkPositionConstraintMotor_LoadBinary(positionConstraintMotor, stream);
@@ -71,9 +71,9 @@ extern "C" void* sub_1410912f0(void* unusedArg /* src: GUESS (low) */, NiStream*
     }
     case 2: {
         Struct_1410912f0_tv* tv = (Struct_1410912f0_tv*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        char* mm = tv->unk58;
+        char* mm = tv->heapAllocator;
         Struct_1410912f0_p* p = (Struct_1410912f0_p*)((hkMemoryAllocator*)mm)->blockAlloc(0x30);
-        p->unk08 = 0x30;
+        p->memSizeAndFlags = 0x30;
         curP = (long long)p;
         positionConstraintMotor = bhkVelocityConstraintMotor_ctor(p);
         bhkVelocityConstraintMotor_LoadBinary(positionConstraintMotor, stream);
@@ -81,9 +81,9 @@ extern "C" void* sub_1410912f0(void* unusedArg /* src: GUESS (low) */, NiStream*
     }
     case 3: {
         Struct_1410912f0_tv* tv = (Struct_1410912f0_tv*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        char* mm = tv->unk58;
+        char* mm = tv->heapAllocator;
         Struct_1410912f0_p* p = (Struct_1410912f0_p*)((hkMemoryAllocator*)mm)->blockAlloc(0x28);
-        p->unk08 = 0x28;
+        p->memSizeAndFlags = 0x28;
         curP = (long long)p;
         positionConstraintMotor = bhkSpringDamperConstraintMotor_ctor(p);
         bhkSpringDamperConstraintMotor_LoadBinary(positionConstraintMotor, stream);

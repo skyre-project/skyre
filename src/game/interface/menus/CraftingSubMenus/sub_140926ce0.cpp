@@ -39,8 +39,8 @@ struct Struct_140926ce0_params {
     unsigned char _pad_0[0x18];
     Struct_140926ce0_menu* menu;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
-    Struct_140926ce0_params_unk28* unk28;  // 28
-    unsigned int unk30;                    // 30
+    Struct_140926ce0_params_unk28* args;  // 28  src: GUESS (medium)
+    unsigned int argCount;                    // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_140926ce0_params) == 0x38, "Struct_140926ce0_params layout");
@@ -50,10 +50,10 @@ namespace {
 // Struct_140926ce0_menu: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140926ce0_menu {
     unsigned char _pad_0[0x100];
-    Struct_140926ce0_unk100_el* unk100;  // 100
+    Struct_140926ce0_unk100_el* entries;  // 100  src: GUESS (medium)
     unsigned char _pad_108[0x48];
-    unsigned int unk150;                // 150
-    unsigned int unk154;                // 154
+    unsigned int selectedIndex;                // 150  src: GUESS (medium)
+    unsigned int pendingIndex;                // 154  src: GUESS (low)
     unsigned char _pad_158[0x8];
     void* unk160;  // 160
 };
@@ -65,22 +65,22 @@ extern "C" void Inventory3DManager_UnloadInventoryItem(Inventory3DManager* mgr);
 
 // body: MUDCRAB (unmapped/support/FreeFunction_926ce0.cpp)
 extern "C" void sub_140926ce0(Struct_140926ce0_params* params /* src: GUESS (medium) */) {
-    if (params->unk30 <= 0)
+    if (params->argCount <= 0)
         return;
     Struct_140926ce0_menu* menu = params->menu;  // src: GUESS (medium) submenu object
     unsigned sel;  // src: GUESS (medium) selected item index
     if (!menu->unk160) {
-        if (params->unk28->unk10) {
-            sel = menu->unk150;
+        if (params->args->unk10) {
+            sel = menu->selectedIndex;
         } else {
             Inventory3DManager_UnloadInventoryItem(g_pInventory3DManager);
             return;
         }
     } else {
-        sel = menu->unk154;
+        sel = menu->pendingIndex;
         if (sel == 0xffffffffu)
             return;
     }
-    InventoryEntryData* item = (InventoryEntryData*)(menu->unk100[sel].unk00);  // src: GUESS (medium) 48-byte entry
+    InventoryEntryData* item = (InventoryEntryData*)(menu->entries[sel].unk00);  // src: GUESS (medium) 48-byte entry
     Inventory3DManager_LoadInventoryItem_3ddd0(g_pInventory3DManager, item);
 }

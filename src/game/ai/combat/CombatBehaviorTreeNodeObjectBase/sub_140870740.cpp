@@ -11,9 +11,9 @@ namespace {
 // Struct_140870740_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140870740_ctx {
     unsigned char _pad_0[0x138];
-    void* unk138;  // 138
+    void* currentNode;  // 138  src: GUESS (medium)
     unsigned char _pad_140[0x18];
-    long long unk158;  // 158
+    long long controller;  // 158  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140870740_ctx) == 0x160, "Struct_140870740_ctx layout");
 }
@@ -22,7 +22,7 @@ namespace {
 // Struct_140870740_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140870740_self {
     long long slotArray;                    // 00  src: GUESS (low)
-    unsigned int unk08;                 // 08
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -52,10 +52,10 @@ extern "C" long long sub_140870740(Struct_140870740_self* self /* src: GUESS (hi
     long long ret = stream->ReadVarCount();  // src: GUESS (medium) read count
     unsigned count = ret;  // src: GUESS (medium) element count from stream
     // Grow the slot array only when the count actually changes capacity.
-    if (!count || (count == self->count) || count <= self->unk08 ||
-        ((self->unk08)
+    if (!count || (count == self->count) || count <= self->capacity ||
+        ((self->capacity)
              ? (BSTArrayHeapAllocator_Reallocate(self, count, self->count, 0, 0, 8))
-             : (BSTArrayHeapAllocator_Allocate(self, count, self->unk08 + 8)))) {
+             : (BSTArrayHeapAllocator_Allocate(self, count, self->capacity + 8)))) {
         self->count = count;
     }
     if (count) {
@@ -68,9 +68,9 @@ extern "C" long long sub_140870740(Struct_140870740_self* self /* src: GUESS (hi
             // Each slot holds a CombatBehaviorTreeNodeObjectBase constructed in place.
             CombatBehaviorTreeNodeObjectBase* obj = (CombatBehaviorTreeNodeObjectBase*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x198, 0, false);  // src: GUESS (medium) 0x198-byte object
             if (obj)
-                obj = (CombatBehaviorTreeNodeObjectBase*)CombatBehaviorThread_ctor((void**)obj, ctx->unk158, ctx);
+                obj = (CombatBehaviorTreeNodeObjectBase*)CombatBehaviorThread_ctor((void**)obj, ctx->controller, ctx);
             *(void**)(slotArray + offset) = obj;
-            CombatBehaviorThread_SetCurrentNode(obj, ctx->unk138);
+            CombatBehaviorThread_SetCurrentNode(obj, ctx->currentNode);
             ret = CombatBehaviorThread_Load(stream, *(long long*)(slotArray + offset));  // src: GUESS (low)
             offset += 8;
             --remaining;

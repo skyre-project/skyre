@@ -9,7 +9,7 @@ struct Struct_14159d890_self {
     unsigned char _pad_0[0x170];
     unsigned int unk170;  // 170
     unsigned char _pad_174[0xA6C];
-    unsigned int unkBE0;  // BE0
+    unsigned int total;  // BE0  src: GUESS (low)
     unsigned char _pad_BE4[0x4];
 };
 static_assert(sizeof(Struct_14159d890_self) == 0xBE8, "Struct_14159d890_self layout");
@@ -20,10 +20,10 @@ extern "C" uint32_t DAT_141a41404;
 
 extern "C" void sub_14159d890(Struct_14159d890_self* self, uint32_t val) {
     if (kInt32_1 == kInt32_0) {
-        self->unkBE0 = val;
+        self->total = val;
         self->unk170 = val;
     } else {
-        self->unkBE0 += val;
-        self->unk170 = self->unkBE0;
+        self->total += val;
+        self->unk170 = self->total;
     }
 }

@@ -43,7 +43,7 @@ namespace {
 // Struct_1406ff780_idx: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1406ff780_idx {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int refCountAndIndex;  // 08  src: GUESS (low)
 };
 }
 
@@ -60,7 +60,7 @@ namespace {
 // Struct_1406ff780_cur: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1406ff780_cur {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* knowledge;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406ff780_cur) == 0x10, "Struct_1406ff780_cur layout");
 }
@@ -69,7 +69,7 @@ namespace {
 // Struct_1406ff780_arrData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406ff780_arrData {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char firstKnowledge[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406ff780_arrData) == 0x10, "Struct_1406ff780_arrData layout");
 }
@@ -86,7 +86,7 @@ static_assert(sizeof(Struct_14070a780_targetRef) == 0x28, "Struct_14070a780_targ
 namespace {
 // Struct_1406ff780_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406ff780_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char entry[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_1406ff780_data_el) == 0x10, "Struct_1406ff780_data_el layout");
@@ -280,15 +280,15 @@ void AIProcess::UpdateDetection(Actor* skipRef /* src: GUESS (medium) */) {
     for (;;) {
         HighProcessData* highData = this->high;  // src: GUESS (medium)
         unsigned count = highData->knowledgeArray.size;  // src: GUESS (medium)
-        char* endPtr = count ? (char*)((Struct_1406ff780_data_el*)highData->knowledgeArray.data)[(unsigned long long)count].unk00 : 0;  // src: GUESS (medium)
+        char* endPtr = count ? (char*)((Struct_1406ff780_data_el*)highData->knowledgeArray.data)[(unsigned long long)count].entry : 0;  // src: GUESS (medium)
         if (cur == endPtr) break;
-        ActorKnowledge* ent = (ActorKnowledge*)((Struct_1406ff780_cur*)cur)->unk08;  // src: GUESS (medium)
+        ActorKnowledge* ent = (ActorKnowledge*)((Struct_1406ff780_cur*)cur)->knowledge;  // src: GUESS (medium)
         unsigned handle = ent->target;  // src: GUESS (medium)
         unsigned idx = handle & 0xFFFFF;  // src: GUESS (medium)
         unsigned generation = handle & 0x3F00000;  // src: GUESS (medium)
         unsigned flagsWord = F_(unsigned, BSPointerHandleManager_5_HandleEntries, idx * 16);  // src: GUESS (medium)
         if (((flagsWord >> 26) & 1) && (flagsWord & 0x3F00000) == generation &&
-            (((Struct_1406ff780_idx*)(F_(char*, BSPointerHandleManager_5_HandleEntries, idx * 16 + 8)))->unk08 >> 11) == idx) {
+            (((Struct_1406ff780_idx*)(F_(char*, BSPointerHandleManager_5_HandleEntries, idx * 16 + 8)))->refCountAndIndex >> 11) == idx) {
             char* obj = ((char*)ent->detectionState);  // src: GUESS (low)
             if (obj) _InterlockedIncrement((volatile long*)&((DetectionState*)obj)->_refCount);
             if (obj && (AITimer_fTimer - ((DetectionState*)obj)->detectionRunTimeStamp) > fDetectionStateExpireTime)
@@ -306,7 +306,7 @@ void AIProcess::UpdateDetection(Actor* skipRef /* src: GUESS (medium) */) {
             if (count == 1) {
                 remaining = 1;
                 if (arrData) {
-                    char** ptrCursor = (char**)&arrData->unk08;  // src: GUESS (low)
+                    char** ptrCursor = (char**)&arrData->firstKnowledge;  // src: GUESS (low)
                     u64 remainingCount = 1;  // src: GUESS (low)
                     do {
                         char* item = *ptrCursor;  // src: GUESS (low)
@@ -328,7 +328,7 @@ void AIProcess::UpdateDetection(Actor* skipRef /* src: GUESS (medium) */) {
                                        highData->knowledgeArray.size - slotIndex - 1, 0x10);
                 remaining = --*(int*)&highData->knowledgeArray.size;
             }
-            cur = remaining ? (char*)((Struct_1406ff780_data_el*)highData->knowledgeArray.data)[slot].unk00 : 0;
+            cur = remaining ? (char*)((Struct_1406ff780_data_el*)highData->knowledgeArray.data)[slot].entry : 0;
         }
     }
 }

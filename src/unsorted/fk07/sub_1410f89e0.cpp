@@ -8,14 +8,14 @@ namespace {
 // Struct_1410f89e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410f89e0_self {
     unsigned char _pad_0[0x28];
-    void* unk28;                        // 28
+    void* vertexList;                        // 28  src: GUESS (medium)
     int count;                          // 30  src: GUESS (low)
     unsigned char _pad_34[0x5C];
-    unsigned char unk90[0xC];           // 90  src: SHAPE (embedded object: address only)
-    float unk9C;                        // 9C
+    unsigned char center[0xC];           // 90  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    float dirtyMarker;                        // 9C  src: GUESS (low)
     unsigned char _pad_A0[0x60];
-    unsigned char unk100[0x20];         // 100  src: SHAPE (embedded object: address only)
-    unsigned char unk120[0x8];          // 120  src: SHAPE (embedded object: address only)
+    unsigned char offset[0x20];         // 100  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char scale[0x8];          // 120  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410f89e0_self) == 0x128, "Struct_1410f89e0_self layout");
 }
@@ -35,16 +35,16 @@ struct Node {
 }  // namespace
 
 extern "C" __m128* sub_1410f89e0(Struct_1410f89e0_self* self) {
-    __m128* result = reinterpret_cast<__m128*>((char*)&self->unk90);
-    if (self->unk9C == kFloat_3p40282e38) {
+    __m128* result = reinterpret_cast<__m128*>((char*)&self->center);
+    if (self->dirtyMarker == kFloat_3p40282e38) {
         *result = kVec4_Zero_copy2;
-        for (Node* i = (Node*)self->unk28; i != nullptr; i = i->next) {
+        for (Node* i = (Node*)self->vertexList; i != nullptr; i = i->next) {
             __m128 vx = _mm_cvtepi32_ps(_mm_cvtsi32_si128(i->x));
             __m128 vy = _mm_cvtepi32_ps(_mm_cvtsi32_si128(i->y));
             __m128 vz = _mm_cvtepi32_ps(_mm_cvtsi32_si128(i->z));
             __m128 v = _mm_unpacklo_ps(_mm_unpacklo_ps(vx, vz), _mm_unpacklo_ps(vy, _mm_setzero_ps()));
-            v = _mm_mul_ps(v, *reinterpret_cast<const __m128*>((char*)&self->unk120));
-            v = _mm_add_ps(v, *reinterpret_cast<const __m128*>((char*)&self->unk100));
+            v = _mm_mul_ps(v, *reinterpret_cast<const __m128*>((char*)&self->scale));
+            v = _mm_add_ps(v, *reinterpret_cast<const __m128*>((char*)&self->offset));
             *result = _mm_add_ps(v, *result);
         }
         int32_t count = self->count;
@@ -52,7 +52,7 @@ extern "C" __m128* sub_1410f89e0(Struct_1410f89e0_self* self) {
             __m128 inv = _mm_div_ss(_mm_load_ss(&kFloat_1_copy10), _mm_cvtepi32_ps(_mm_cvtsi32_si128(count)));
             *result = _mm_mul_ps(_mm_shuffle_ps(inv, inv, 0), *result);
         }
-        *(uint32_t*)&self->unk9C = 0;
+        *(uint32_t*)&self->dirtyMarker = 0;
     }
     return result;
 }

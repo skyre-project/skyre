@@ -9,11 +9,11 @@ namespace {
 // Struct_140a44940_functor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a44940_functor {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned int flags;                 // 0C  src: GUESS (low)
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
-    void* unk18;                        // 18
+    unsigned int sourceHandle;                 // 10  src: GUESS (medium)
+    unsigned int targetHandle;                 // 14  src: GUESS (medium)
+    void* virtualMachine;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a44940_functor) == 0x20, "Struct_140a44940_functor layout");
 }
@@ -46,13 +46,13 @@ extern "C" __int64 sub_140a44940(volatile int* owner /* src: GUESS (medium) */, 
     if (functor) {
         unsigned* targetVec = target->GetHandle(&targetOut);  // src: GUESS (low)
         unsigned* sourceVec = source->GetHandle(&sourceOut);  // src: GUESS (low)
-        functor->unk08 = 0;
+        functor->refCount = 0;
         functor->flags = flags;
         functor->unk00 = SkyrimScript_TetherFunctor_vftable;
-        functor->unk10 = *sourceVec;
-        functor->unk14 = *targetVec;
+        functor->sourceHandle = *sourceVec;
+        functor->targetHandle = *targetVec;
         // Functor holds a reference on the owner.
-        *(volatile int**)&functor->unk18 = owner;
+        *(volatile int**)&functor->virtualMachine = owner;
         if (owner)
             _InterlockedIncrement((volatile long*)(owner + 2));
     } else {
@@ -60,7 +60,7 @@ extern "C" __int64 sub_140a44940(volatile int* owner /* src: GUESS (medium) */, 
     }
     dispatchArgs[0] = functor;
     if (functor)
-        _InterlockedIncrement((volatile long*)&functor->unk08);
+        _InterlockedIncrement((volatile long*)&functor->refCount);
     __int64 dispatchResult = SkyrimVM_QueueRenderSafeCall(GameVM_pInstance, dispatchArgs);  // src: GUESS (medium)
     if (dispatchArgs[0]) {
         // Release our reference; destroy the functor when the count hits zero.

@@ -5,7 +5,7 @@ namespace {
 // Struct_140e7e200_tbl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e7e200_tbl {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long sizeMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e7e200_tbl) == 0x10, "Struct_140e7e200_tbl layout");
 }
@@ -15,9 +15,9 @@ namespace {
 struct Struct_140e7e200_a1 {
     unsigned char _pad_0[0x90];
     char* table;                        // 90  src: GUESS (low)
-    unsigned int unk98;                 // 98
+    unsigned int kerningPairCount;                 // 98  src: GUESS (low)
     unsigned char _pad_9C[0x14];
-    char* unkB0;  // B0
+    char* kerningPages;  // B0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e7e200_a1) == 0xB8, "Struct_140e7e200_a1 layout");
 }
@@ -26,8 +26,8 @@ namespace {
 // Struct_140e7e200_ep: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e7e200_ep {
     unsigned long long nextEntry;           // 00  src: GUESS (low)
-    unsigned long long unk08;           // 08
-    unsigned short unk10;               // 10
+    unsigned long long hashValue;           // 08  src: GUESS (medium)
+    unsigned short key;               // 10  src: GUESS (medium)
     unsigned char _pad_12[0x6];
 };
 static_assert(sizeof(Struct_140e7e200_ep) == 0x18, "Struct_140e7e200_ep layout");
@@ -50,10 +50,10 @@ extern "C" long long sub_140e7e200(Struct_140e7e200_a1* self /* src: GUESS (medi
     long long nextEntry;
 
     result = GFxFontCompactor_SerializeGlyph(self, serializeFlag);
-    n = self->unk98 - 1;
-    cnt = *(unsigned long long*)&self->unk98;
+    n = self->kerningPairCount - 1;
+    cnt = *(unsigned long long*)&self->kerningPairCount;
     if (n < cnt) {
-        blk = ((long long**)self->unkB0)[(n >> 6)];
+        blk = ((long long**)self->kerningPages)[(n >> 6)];
         sp = (unsigned short*)(&((unsigned long long*)blk)[n & 0x3f]);
         pairCode = leftCode;
         sp[0] = leftCode;
@@ -61,12 +61,12 @@ extern "C" long long sub_140e7e200(Struct_140e7e200_a1* self /* src: GUESS (medi
         tbl = (Struct_140e7e200_tbl*)self->table;
         if (!tbl)
             goto fail;
-        k = ((unsigned char)leftCode + 0x1003F * (((unsigned char*)&pairCode)[1] + 0x150A2C3BULL)) & tbl->unk08;
+        k = ((unsigned char)leftCode + 0x1003F * (((unsigned char*)&pairCode)[1] + 0x150A2C3BULL)) & tbl->sizeMask;
         e = k + 2 * (k + 1);
         ep = (Struct_140e7e200_ep*)(&((unsigned long long*)tbl)[e]);
-        if (ep->nextEntry == 0xFFFFFFFFFFFFFFFEULL || ep->unk08 != k)
+        if (ep->nextEntry == 0xFFFFFFFFFFFFFFFEULL || ep->hashValue != k)
             goto fail;
-        while (ep->unk08 != k || ep->unk10 != (unsigned short)leftCode) {
+        while (ep->hashValue != k || ep->key != (unsigned short)leftCode) {
             nextEntry = ep->nextEntry;
             if (nextEntry == -1)
                 goto fail;

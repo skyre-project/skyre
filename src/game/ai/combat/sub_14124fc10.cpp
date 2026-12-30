@@ -21,10 +21,10 @@ struct Struct_14124fc10_node {
     char flagA;                         // 02  src: GUESS (low)
     char flagB;                         // 03  src: GUESS (low)
     char flagC;                         // 04  src: GUESS (low)
-    char unk05;                         // 05
+    char isInOverlappedArea;                         // 05  src: GUESS (medium)
     unsigned char _pad_6[0x2];
-    unsigned char unk08[0x7F8];         // 08
-    void* unk800;                       // 800
+    unsigned char nodes[0x7F8];         // 08  src: GUESS (low)
+    void* nextBlock;                       // 800  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14124fc10_node) == 0x808, "Struct_14124fc10_node layout");
 }
@@ -36,17 +36,17 @@ extern "C" char* sub_14124fc10(Struct_14124b080* self /* src: GUESS (medium) */,
     Struct_14124fc10* pool = self->unk08;  // src: GUESS (medium)
     Struct_14124fc10_node* curBlock = (Struct_14124fc10_node*)pool->unk18;  // src: GUESS (medium)
     Struct_14124fc10_node* node;  // src: GUESS (medium)
-    if (!curBlock || (node = (Struct_14124fc10_node*)pool->unk28, (char*)node == (char*)&curBlock->unk800)) {
+    if (!curBlock || (node = (Struct_14124fc10_node*)pool->unk28, (char*)node == (char*)&curBlock->nextBlock)) {
         // current block is full or missing: take a free block or allocate a new one
         node = (Struct_14124fc10_node*)pool->unk20;
         if (node)
-            pool->unk20 = node->unk800;
+            pool->unk20 = node->nextBlock;
         else {
             node = (Struct_14124fc10_node*)AllocateFromScrapHeap((char*)pool, (char*)0x808);  // src: GUESS (low)
         }
-        node->unk800 = 0;
+        node->nextBlock = 0;
         *(char**)pool->unk10 = (char*)node;
-        pool->unk10 = &node->unk800;
+        pool->unk10 = &node->nextBlock;
         {
             bool wasEmpty = pool->unk30 == nullptr;  // src: GUESS (medium)
             pool->unk18 = node;
@@ -56,17 +56,17 @@ extern "C" char* sub_14124fc10(Struct_14124b080* self /* src: GUESS (medium) */,
         }
     }
     ++pool->unk38;
-    pool->unk28 = &node->unk08;
+    pool->unk28 = &node->nodes;
     node->flagC = flagC;
     node->nodeType = nodeType;
     node->flagA = flagA;
     node->flagB = flagB;
-    *(unsigned short*)&node->unk05 = 0;
+    *(unsigned short*)&node->isInOverlappedArea = 0;
     if (flagB || flagC)
-        node->unk05 = 1;
+        node->isInOverlappedArea = 1;
     else {
         char* entry = (char*)((BSNavmesh*)self->navmesh)->vertices.data;  // src: GUESS (low)
-        node->unk05 = BSNavmeshObstacleCutter_IsPointInOverlappedArea(self, (char*)ARRAY_ELEMENT(Struct_14124fc10_a1_el, entry, (unsigned)nodeType));  // src: GUESS (low)
+        node->isInOverlappedArea = BSNavmeshObstacleCutter_IsPointInOverlappedArea(self, (char*)ARRAY_ELEMENT(Struct_14124fc10_a1_el, entry, (unsigned)nodeType));  // src: GUESS (low)
     }
     return (char*)node;  // src: GUESS (low)
 }

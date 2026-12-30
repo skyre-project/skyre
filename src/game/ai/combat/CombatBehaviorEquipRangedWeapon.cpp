@@ -17,7 +17,7 @@ namespace {
 // Struct_14088d360_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14088d360_unk158 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* context;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14088d360_unk158) == 0x28, "Struct_14088d360_unk158 layout");
 }
@@ -43,7 +43,7 @@ namespace {
 // Struct_14088d360_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14088d360_entry {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* rangedItem;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14088d360_entry) == 0x10, "Struct_14088d360_entry layout");
 }
@@ -51,11 +51,11 @@ namespace {
 // Struct_14088d360_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14088d360_ctx {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int actorHandle;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x9C];
-    unsigned int unkC8;  // C8
+    unsigned int useActorPointers;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x4];
-    void* unkD0;  // D0
+    void* actorPointer;  // D0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14088d360_ctx) == 0xD8, "Struct_14088d360_ctx layout");
 }
@@ -105,15 +105,15 @@ void CombatBehaviorEquipRangedWeapon::Enter() {
     (void)unused;
     // TLS-indexed per-thread context slot
     Struct_14088d360_tls_slot* tls_slot = (Struct_14088d360_tls_slot*)(((char**)__readgsqword(0x58))[_tls_index] + 0x6A0);  // src: GUESS (medium)
-    Struct_14088d360_ctx* ctx = (Struct_14088d360_ctx*)((Struct_14088d360_unk158*)tls_slot->thread->unk158)->unk20;  // src: GUESS (medium)
+    Struct_14088d360_ctx* ctx = (Struct_14088d360_ctx*)((Struct_14088d360_unk158*)tls_slot->thread->unk158)->context;  // src: GUESS (medium)
 
     Character* obj;  // src: GUESS (medium) (actor/ref pointer, or null when handle is used) [retyped obj -> Character: GUESS (confidence: medium), read off the code]
     unsigned int h;  // src: GUESS (medium) (form handle)
-    if (ctx->unkC8 != 0) {
-        obj = (Character*)ctx->unkD0;
+    if (ctx->useActorPointers != 0) {
+        obj = (Character*)ctx->actorPointer;
         h = 0;
     } else {
-        h = ctx->unk28;
+        h = ctx->actorHandle;
         obj = nullptr;
     }
 
@@ -136,7 +136,7 @@ void CombatBehaviorEquipRangedWeapon::Enter() {
         Struct_14088d360_entry* entry = (Struct_14088d360_entry*)(p.base ? (*p.base + p.offset) : nullptr);  // src: GUESS (low)
 
         unsigned long long curId = (unsigned long long)((TESObjectREFR*)obj)->GetCurrentAmmo();  // src: GUESS (low) (virtual getter on obj)
-        TESBoundObject* wantId = (TESBoundObject*)CombatInventoryItemRanged_QAmmo((CombatInventoryItemRanged*)entry->unk08);  // src: GUESS (low)
+        TESBoundObject* wantId = (TESBoundObject*)CombatInventoryItemRanged_QAmmo((CombatInventoryItemRanged*)entry->rangedItem);  // src: GUESS (low)
         if (curId != (unsigned long long)wantId) {
             Struct_1406de5c0* mgr = (Struct_1406de5c0*)ActorEquipManager_pInstance;  // src: GUESS (medium) (equip manager singleton)
             unsigned int itemCount = (unsigned int)(uintptr_t)PlayerCharacter_GetItemCount(obj, wantId);  // src: GUESS (low)

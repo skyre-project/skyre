@@ -9,10 +9,10 @@ struct Struct_141435bd0_self {
     unsigned char _pad_8[0x10];
     void* unk18;  // 18
     unsigned char _pad_20[0x28];
-    void* unk48;  // 48
+    void* controlBlock;  // 48  src: GUESS (medium)
     unsigned char _pad_50[0x8];
-    void* unk58;                        // 58
-    unsigned char unk60[0x8];           // 60  src: SHAPE (embedded object: address only)
+    void* userData;                        // 58  src: GUESS (low)
+    unsigned char deleter[0x8];           // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141435bd0_self) == 0x68, "Struct_141435bd0_self layout");
 }
@@ -28,11 +28,11 @@ extern "C" void* sub_141435bd0(Struct_141435bd0_self* self, char flags /* src: G
     *(void**)self = bnet_TerminateNotificationsOperation_vftable;
     self->unk18 = bnet_TerminateNotificationsOperation_vftable_for_Observable;
     bnet_Subscription_Detach((char*)&self->unk18);
-    void (*f)(void*) = *(void (**)(void*))(&self->unk60);
+    void (*f)(void*) = *(void (**)(void*))(&self->deleter);
     if (f)
-        f(self->unk58);
-    self->unk58 = nullptr;
-    volatile long* rc = *(volatile long**)&self->unk48;
+        f(self->userData);
+    self->userData = nullptr;
+    volatile long* rc = *(volatile long**)&self->controlBlock;
     if (rc) {
         if (_InterlockedExchangeAdd(rc + 2, -1) == 1) {
             (**(void (***)(volatile long*))rc)(rc);

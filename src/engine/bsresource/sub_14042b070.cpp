@@ -5,9 +5,9 @@
 namespace {
 // Struct_14042b070_container: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14042b070_container {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long entries;                    // 00  src: GUESS (medium)
+    long long entriesEnd;                    // 08  src: GUESS (medium)
+    long long capacityEnd;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14042b070_container) == 0x18, "Struct_14042b070_container layout");
 }
@@ -15,9 +15,9 @@ extern "C" void operator_delete_sized(void* p);  // 1415a743c
 extern "C" __declspec(noreturn) void _invalid_parameter_noinfo_noreturn();
 
 extern "C" long long sub_14042b070(Struct_14042b070_container* container /* src: GUESS (medium) */) {
-    long long begin = container->unk00;  // src: GUESS (medium)
+    long long begin = container->entries;  // src: GUESS (medium)
     if (begin) {
-        unsigned long long bytes = ((unsigned long long)container->unk10 - (unsigned long long)begin) & ~3ULL;  // src: GUESS (medium)
+        unsigned long long bytes = ((unsigned long long)container->capacityEnd - (unsigned long long)begin) & ~3ULL;  // src: GUESS (medium)
         if (bytes >= 0x1000) {
             // Large blocks store the real allocation pointer just before the data.
             long long header = *(long long*)(begin - 8);  // src: GUESS (medium)
@@ -27,9 +27,9 @@ extern "C" long long sub_14042b070(Struct_14042b070_container* container /* src:
             begin = header;
         }
         operator_delete_sized((void*)begin);  // src: GUESS (low)
-        container->unk00 = 0;
-        container->unk08 = 0;
-        container->unk10 = 0;
+        container->entries = 0;
+        container->entriesEnd = 0;
+        container->capacityEnd = 0;
         return 0;
     }
     // begin is null here, so there is nothing to free.

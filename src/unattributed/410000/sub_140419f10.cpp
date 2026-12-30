@@ -8,8 +8,8 @@ namespace {
 // Struct_140419f10_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140419f10_block {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0xF8];          // 08  src: SHAPE (embedded object: address only)
-    char* unk100;                       // 100
+    unsigned char slots[0xF8];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    char* next;                       // 100  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140419f10_block) == 0x108, "Struct_140419f10_block layout");
 }
@@ -20,12 +20,12 @@ extern "C" char* sub_140419f10(Struct_14040d030* self /* src: GUESS (medium) */)
     if (!curBlock || (block = (Struct_140419f10_block*)*(char**)&self->unk28, (char*)block == (char*)&curBlock->unk100)) {
         block = (Struct_140419f10_block*)*(char**)&self->unk20;  // reuse from free list first
         if (block)
-            self->unk20 = block->unk100;
+            self->unk20 = block->next;
         else
             block = (Struct_140419f10_block*)((char* (*)(char*, char*))AllocateFromScrapHeap)((char*)self, (char*)(uintptr_t)0x108);
-        block->unk100 = 0;
+        block->next = 0;
         *(char**)self->unk10 = (char*)block;
-        self->unk10 = &block->unk100;
+        self->unk10 = &block->next;
         bool hadNoTail = (char*)self->unk30 == 0;  // src: GUESS (low) list tail empty before append
         *(char**)&self->unk18 = (char*)block;
         *(char**)&self->unk28 = (char*)block;
@@ -33,6 +33,6 @@ extern "C" char* sub_140419f10(Struct_14040d030* self /* src: GUESS (medium) */)
             *(char**)&self->unk30 = (char*)block;
     }
     ++*(int*)&self->unk38;
-    *(char**)&self->unk28 = (char*)&block->unk08;
+    *(char**)&self->unk28 = (char*)&block->slots;
     return (char*)block;  // src: GUESS (low)
 }

@@ -8,18 +8,18 @@
 namespace {
 // Struct_140bfa3f0_unk00_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140bfa3f0_unk00_el {
-    unsigned char unk00[0x100];  // 00
+    unsigned char entry[0x100];  // 00  src: GUESS (low)
 };
 }
 
 namespace {
 // Struct_140bfa3f0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bfa3f0_a1 {
-    void* unk00;                        // 00
-    int unk08;                          // 08
+    void* entries;                        // 00  src: GUESS (medium)
+    int capacity;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    int unk10;                          // 10
-    int unk14;                          // 14
+    int tail;                          // 10  src: GUESS (medium)
+    int count;                          // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bfa3f0_a1) == 0x18, "Struct_140bfa3f0_a1 layout");
 }
@@ -28,17 +28,17 @@ extern "C" void hkQueue_hkJobQueue_JobQueueEntry_setCapacity(void* self, int new
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_140bfa3f0(Struct_140bfa3f0_a1* self, __m128i* element /* name src: FO4_PDB */) {
-    int unk08 = self->unk08;
-    if (self->unk14 >= unk08) {
+    int unk08 = self->capacity;
+    if (self->count >= unk08) {
         if (unk08)
             unk08 += unk08;
         else
             unk08 = 8;
         hkQueue_hkJobQueue_JobQueueEntry_setCapacity(self, unk08);
     }
-    if (self->unk10 == self->unk08)
-        self->unk10 = 0;
-    char* result = (char*)&((Struct_140bfa3f0_unk00_el*)self->unk00)[(__int64)self->unk10];
+    if (self->tail == self->capacity)
+        self->tail = 0;
+    char* result = (char*)&((Struct_140bfa3f0_unk00_el*)self->entries)[(__int64)self->tail];
     int remaining = 2;
     do {
         result += 0x80;
@@ -54,7 +54,7 @@ extern "C" __int64 sub_140bfa3f0(Struct_140bfa3f0_a1* self, __m128i* element /* 
         _mm_storeu_si128((__m128i*)(result - 0x10), _mm_loadu_si128(element - 1));
         --remaining;
     } while (remaining);
-    ++self->unk10;
-    ++self->unk14;
+    ++self->tail;
+    ++self->count;
     return (__int64)result;
 }

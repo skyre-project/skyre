@@ -8,12 +8,12 @@ namespace {
 // Struct_140d7be00_base: the fields this code uses; src: SHAPE (5 accesses, class not known)
 struct Struct_140d7be00_base {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long nextIndex;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    void* unk20;                        // 20
-    int unk28;                          // 28
+    void* name;                        // 20  src: GUESS (medium)
+    int resourceKind;                          // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
-    void* unk30;  // 30
+    void* resource;  // 30  src: GUESS (medium)
 };
 }
 
@@ -21,7 +21,7 @@ namespace {
 // Struct_140d7be00_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d7be00_obj {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d7be00_obj) == 0xC, "Struct_140d7be00_obj layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_140d7be00_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d7be00_result {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long sizeMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d7be00_result) == 0x10, "Struct_140d7be00_result layout");
 }
@@ -43,19 +43,19 @@ extern "C" long long sub_140d7be00(Struct_140d7e9d0* hashTable /* src: GUESS (hi
     Struct_140d7be00_result* result = (Struct_140d7be00_result*)hashTable->unk00;
     if (hashTable->unk00) {
         long long off = 0;
-        long long n = result->unk08 + 1;
+        long long n = result->sizeMask + 1;
         do {
             char* base = (char*)hashTable->unk00;
-            if (((Struct_140d7be00_base*)((char*)base + off))->unk10 != -2) {
-                if (!((Struct_140d7be00_base*)((char*)base + off))->unk28) {
-                    void* p = ((Struct_140d7be00_base*)((char*)base + off))->unk30;
+            if (((Struct_140d7be00_base*)((char*)base + off))->nextIndex != -2) {
+                if (!((Struct_140d7be00_base*)((char*)base + off))->resourceKind) {
+                    void* p = ((Struct_140d7be00_base*)((char*)base + off))->resource;
                     if (p)
                         GFxResource_Release_07fb0((void**)p);
                 }
-                Struct_140d7be00_obj* obj = (Struct_140d7be00_obj*)((unsigned long long)((Struct_140d7be00_base*)((char*)base + off))->unk20 & ~(unsigned long long)3);
-                if (_InterlockedExchangeAdd((volatile long*)&obj->unk08, -1) == 1)
+                Struct_140d7be00_obj* obj = (Struct_140d7be00_obj*)((unsigned long long)((Struct_140d7be00_base*)((char*)base + off))->name & ~(unsigned long long)3);
+                if (_InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) == 1)
                     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, obj);
-                ((Struct_140d7be00_base*)((char*)base + off))->unk10 = -2;
+                ((Struct_140d7be00_base*)((char*)base + off))->nextIndex = -2;
             }
             off += 0x28;
             --n;

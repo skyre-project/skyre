@@ -37,7 +37,7 @@ namespace {
 // Struct_1404014b0_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404014b0_elem {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* reference;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404014b0_elem) == 0x20, "Struct_1404014b0_elem layout");
 }
@@ -48,8 +48,8 @@ struct Struct_1404014b0_v10 {
     unsigned char _pad_0[0x20];
     char* islandWorld;  // 20  src: GUESS (low)
     unsigned char _pad_28[0x38];
-    void* unk60;                        // 60
-    int unk68;                          // 68
+    void* entities;                        // 60  src: GUESS (medium)
+    int entityCount;                          // 68  src: GUESS (medium)
     unsigned char _pad_6C[0x4];
 };
 static_assert(sizeof(Struct_1404014b0_v10) == 0x70, "Struct_1404014b0_v10 layout");
@@ -58,14 +58,14 @@ static_assert(sizeof(Struct_1404014b0_v10) == 0x70, "Struct_1404014b0_v10 layout
 namespace {
 // Struct_1404014b0_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404014b0_v14 {
-    long long unk00;  // 00
+    long long shape;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x18];
-    signed char unk20;  // 20
+    signed char ownerOffset;  // 20  src: GUESS (medium)
     unsigned char _pad_21[0x3];
-    unsigned char unk24[0x4];           // 24  src: SHAPE (embedded object: address only)
-    unsigned char unk28;                // 28
+    unsigned char broadPhaseHandle[0x4];           // 24  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char ownerType;                // 28  src: GUESS (medium)
     unsigned char _pad_29[0x3];
-    unsigned int unk2C;  // 2C
+    unsigned int filterInfo;  // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404014b0_v14) == 0x30, "Struct_1404014b0_v14 layout");
 }
@@ -74,7 +74,7 @@ namespace {
 // Struct_1404014b0_v21: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404014b0_v21 {
     unsigned char _pad_0[0x160];
-    unsigned char unk160;  // 160
+    unsigned char motionType;  // 160  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404014b0_v21) == 0x161, "Struct_1404014b0_v21 layout");
 }
@@ -178,9 +178,9 @@ extern "C" void sub_1404014b0(LoadedAreaBound* areaBound /* src: GUESS (medium) 
     for (int i = 0; i < count; ++i) {
         Struct_1404014b0_v10* island = (Struct_1404014b0_v10*)((char**)*(char**)islands)[i];
         ahkpWorld* islandWorld = (ahkpWorld*)island->islandWorld;
-        for (int j = 0; j < island->unk68; ++j) {
-            Struct_1404014b0_v14* entry = (Struct_1404014b0_v14*)(((char**)island->unk60)[j] + 0x20);
-            if (entry->unk00 == 0) continue;
+        for (int j = 0; j < island->entityCount; ++j) {
+            Struct_1404014b0_v14* entry = (Struct_1404014b0_v14*)(((char**)island->entities)[j] + 0x20);
+            if (entry->shape == 0) continue;
             __m128 box[2];
             bhkSerializable* serializable = islandWorld->GetUserData();
             Guard g;
@@ -194,7 +194,7 @@ extern "C" void sub_1404014b0(LoadedAreaBound* areaBound /* src: GUESS (medium) 
                 g.v = 0;
             }
             hkpBroadPhase* intf = islandWorld->broadPhase;
-            intf->getAabb(&entry->unk24, box);
+            intf->getAabb(&entry->broadPhaseHandle, box);
             if (lockedWorld) {
                 if (lockedWorld->userData) bhkWorld_UnlockForRead((char*)lockedWorld->userData);
                 g.v = 0;
@@ -205,14 +205,14 @@ extern "C" void sub_1404014b0(LoadedAreaBound* areaBound /* src: GUESS (medium) 
             bool in1 = (_mm_movemask_ps(_mm_and_ps(_mm_cmple_ps(box[1], mx), _mm_cmple_ps(mn, box[0]))) & 7) == 7;
             bool in2 = in1 && (_mm_movemask_ps(_mm_and_ps(_mm_cmple_ps(box[0], mx), _mm_cmple_ps(mn, box[1]))) & 7) == 7;
             if (in1 && in2) continue;
-            if (entry->unk28 == 1) {
-                Struct_1404014b0_v21* candidate = (Struct_1404014b0_v21*)((char*)entry + entry->unk20);
+            if (entry->ownerType == 1) {
+                Struct_1404014b0_v21* candidate = (Struct_1404014b0_v21*)((char*)entry + entry->ownerOffset);
                 if (candidate) {
-                    unsigned char c = candidate->unk160;
+                    unsigned char c = candidate->motionType;
                     if ((((c - 4) & 0xfc) != 0) || c == 6) pushBack(candidates, (char*)candidate);
                 }
             }
-            if ((entry->unk2C & 0x7f) == 0x1e) {
+            if ((entry->filterInfo & 0x7f) == 0x1e) {
                 TESObjectREFR* collidableRef = (TESObjectREFR*)TESHavokUtilities_FindCollidableRef((char*)entry);
                 if (collidableRef) {
                     char* ref = (collidableRef->formType == 0x3e) ? (char*)collidableRef : 0;
@@ -244,7 +244,7 @@ extern "C" void sub_1404014b0(LoadedAreaBound* areaBound /* src: GUESS (medium) 
             }
         }
         if (found == -1) {
-            char* refObj = elem ? elem->unk18 : 0;
+            char* refObj = elem ? elem->reference : 0;
             ArrData warpItems;
             initArr(warpItems);
             LoadedAreaBound_WarpBody(areaBound, refObj, &warpItems);

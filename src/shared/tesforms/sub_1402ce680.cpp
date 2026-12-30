@@ -26,7 +26,7 @@ namespace {
 // Struct_1402ce680_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402ce680_entry {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402ce680_entry) == 0x10, "Struct_1402ce680_entry layout");
 }
@@ -34,8 +34,8 @@ static_assert(sizeof(Struct_1402ce680_entry) == 0x10, "Struct_1402ce680_entry la
 namespace {
 // Struct_1402ce680_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402ce680_ctx {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* actors;                        // 00  src: GUESS (medium)
+    void* needsUpdate;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402ce680_ctx) == 0x10, "Struct_1402ce680_ctx layout");
 }
@@ -44,7 +44,7 @@ namespace {
 // Struct_1402ce680_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402ce680_self {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int capacity;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x18];
     void* tableBase;  // 20  src: GUESS (low)
 };
@@ -63,13 +63,13 @@ extern "C" long long sub_1402ce680(Struct_1402ce680_self* self, char*** ctxp /* 
     Struct_1402ce680_entry* entry = 0;  // src: GUESS (medium) current occupied entry
     char* entryEnd = 0;  // src: GUESS (medium) one past the last table entry
     if (tableBase) {
-        entryEnd = (char*)&((Struct_1402ce680_tableBase_el*)tableBase)[(unsigned long long)self->unk04];
+        entryEnd = (char*)&((Struct_1402ce680_tableBase_el*)tableBase)[(unsigned long long)self->capacity];
         entry = (Struct_1402ce680_entry*)tableBase;
         unsigned char foundOccupied = 0;  // src: GUESS (medium) set once an occupied entry is located
         do {
             if ((char*)entry >= entryEnd)
                 break;
-            if (entry->unk08)
+            if (entry->next)
                 foundOccupied = 1;
             else
                 ++entry;
@@ -89,14 +89,14 @@ extern "C" long long sub_1402ce680(Struct_1402ce680_self* self, char*** ctxp /* 
                     if (entryObj->formType == 0x3E)
                         typedRef = entryObj;
                     if (typedRef)
-                        BSTArray_NiPointer_T_push_back((char*)ctx->unk00, &((long long)heldObj));
+                        BSTArray_NiPointer_T_push_back((char*)ctx->actors, &((long long)heldObj));
                     else
                         TESObjectREFR_UpdateReference3D(entryObj);
                     TESObjectREFR* heldRaw = heldObj;  // src: GUESS (medium) same object as heldObj, as a byte pointer
                     TESBoundObject* heldType = heldRaw->data.objectReference;  // src: GUESS (medium) type record of the held object
                     if ((heldType->formFlags & 0x40) != 0 || heldType->formType == 0x26) {
                         if (heldObj->Get3D2())
-                            *(unsigned char*)ctx->unk08 = 1;
+                            *(unsigned char*)ctx->needsUpdate = 1;
                     }
                     if (TESObjectREFR_GetVisibleDistant(heldObj)) {
                         if (heldObj->Get3D2()) {
@@ -119,7 +119,7 @@ extern "C" long long sub_1402ce680(Struct_1402ce680_self* self, char*** ctxp /* 
             }
             do
                 ++entry;
-            while ((char*)entry < entryEnd && !entry->unk08);
+            while ((char*)entry < entryEnd && !entry->next);
         } while ((char*)entry != entryEnd);
     }
     return 1;

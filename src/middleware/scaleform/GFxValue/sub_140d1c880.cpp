@@ -6,8 +6,8 @@ namespace {
 // Struct_140d1c880_b: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140d1c880_b {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
-    char* unk18;                        // 18
+    long long nextIndex;                    // 10  src: GUESS (medium)
+    char* name;                        // 18  src: GUESS (medium)
 };
 }
 
@@ -15,7 +15,7 @@ namespace {
 // Struct_140d1c880_rc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d1c880_rc {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d1c880_rc) == 0x18, "Struct_140d1c880_rc layout");
@@ -25,7 +25,7 @@ namespace {
 // Struct_140d1c880_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d1c880_result {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long sizeMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d1c880_result) == 0x10, "Struct_140d1c880_result layout");
 }
@@ -38,14 +38,14 @@ extern "C" long long sub_140d1c880(long long* tableRef /* src: GUESS (high) */) 
     Struct_140d1c880_result* result = (Struct_140d1c880_result*)(*tableRef);
     if (result) {
         long long off = 0;
-        long long n = result->unk08 + 1;
+        long long n = result->sizeMask + 1;
         do {
             char* b = (char*)*tableRef;
-            if (((Struct_140d1c880_b*)((char*)b + off))->unk10 != -2) {
-                Struct_140d1c880_rc* rc = (Struct_140d1c880_rc*)((Struct_140d1c880_b*)((char*)b + off))->unk18;
-                if ((rc->unk10)-- == 1)
+            if (((Struct_140d1c880_b*)((char*)b + off))->nextIndex != -2) {
+                Struct_140d1c880_rc* rc = (Struct_140d1c880_rc*)((Struct_140d1c880_b*)((char*)b + off))->name;
+                if ((rc->refCount)-- == 1)
                     GASStringNode_ReleaseNode((Obj*)rc);
-                ((Struct_140d1c880_b*)((char*)b + off))->unk10 = -2;
+                ((Struct_140d1c880_b*)((char*)b + off))->nextIndex = -2;
             }
             off += 0x18;
             --n;

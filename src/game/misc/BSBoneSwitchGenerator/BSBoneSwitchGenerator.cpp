@@ -16,9 +16,9 @@
 namespace {
 // Struct_140bb3280_dst_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140bb3280_dst_b {
-    long long unk00;  // 00
+    long long generator;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x2];
-    signed char unk0A;                  // 0A
+    signed char isActive;                  // 0A  src: GUESS (low)
     unsigned char _pad_B[0x5];          // 0B
 };
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_140bb3280_dst: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140bb3280_dst {
     unsigned char _pad_0[0xA];
-    signed char unk0A;  // 0A
+    signed char isActive;  // 0A  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bb3280_dst) == 0xB, "Struct_140bb3280_dst layout");
 }
@@ -45,7 +45,7 @@ namespace {
 // Struct_140bb3280_srcRecord: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bb3280_srcRecord {
     unsigned char _pad_0[0x30];
-    long long unk30;  // 30
+    long long generator;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bb3280_srcRecord) == 0x38, "Struct_140bb3280_srcRecord layout");
 }
@@ -83,7 +83,7 @@ namespace {
 struct Struct_140bb3280_obj {
     unsigned char _pad_0[0x8];
     int size;                          // 08  src: GUESS (low)
-    int unk0C;                          // 0C
+    int capacityAndFlags;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bb3280_obj) == 0x10, "Struct_140bb3280_obj layout");
 }
@@ -168,7 +168,7 @@ long long BSBoneSwitchGenerator::getChildren(Opaque_140bb3280_context* context /
     int count = ((int (*)(void*))(*(const BSBoneSwitchGenerator_vtbl**)this)->getMaxNumChildren)(this);  // src: GUESS (medium)
     Struct_140bb3280_obj* obj = (Struct_140bb3280_obj*)arrayRef->unk00;  // src: GUESS (medium)
     int size = count;  // src: GUESS (medium)
-    int cap = obj->unk0C & 0x3fffffff;  // src: GUESS (medium)
+    int cap = obj->capacityAndFlags & 0x3fffffff;  // src: GUESS (medium)
     if (cap < count) {
         int doubledCap = 2 * cap;  // src: GUESS (medium)
         int allocCount = count;  // src: GUESS (medium)
@@ -183,7 +183,7 @@ long long BSBoneSwitchGenerator::getChildren(Opaque_140bb3280_context* context /
         char* dst = *(char**)arrayRef->unk00;  // src: GUESS (low)
         ret = 1;
         *(char**)dst = headRecord;
-        ((Struct_140bb3280_dst*)dst)->unk0A = 0;
+        ((Struct_140bb3280_dst*)dst)->isActive = 0;
         arrayRef->unk0A = 0;
     }
     int boneCount = this->childrenASize;  // src: GUESS (medium)
@@ -193,9 +193,9 @@ long long BSBoneSwitchGenerator::getChildren(Opaque_140bb3280_context* context /
             byteOffset += 0x10;
             char* dst = *(char**)arrayRef->unk00;  // src: GUESS (low)
             Struct_140bb3280_srcRecord* srcRecord = (Struct_140bb3280_srcRecord*)((char**)this->childrenAData)[index++];  // src: GUESS (medium)
-            ret = srcRecord->unk30;
-            ((Struct_140bb3280_dst_b*)((char*)dst + byteOffset))[-1].unk00 = ret;
-            *(char*)&((Struct_140bb3280_dst_b*)((char*)dst + byteOffset))[-1].unk0A = 0;
+            ret = srcRecord->generator;
+            ((Struct_140bb3280_dst_b*)((char*)dst + byteOffset))[-1].generator = ret;
+            *(char*)&((Struct_140bb3280_dst_b*)((char*)dst + byteOffset))[-1].isActive = 0;
         } while (index < boneCount);
     }
     return ret;  // src: GUESS (low)

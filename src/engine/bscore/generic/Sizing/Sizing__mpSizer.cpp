@@ -58,15 +58,15 @@ struct Opaque_1415f9590_removed;
 namespace {
 // Struct_1415f9ba0_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415f9ba0_record {
-    void* unk00;                        // 00
+    void* source;                        // 00  src: GUESS (medium)
     int extraId;                          // 08  src: GUESS (low)
-    int unk0C;                          // 0C
+    int recordTag;                          // 0C  src: GUESS (low)
     unsigned int flags;                 // 10  src: GUESS (low)
     float unk14;                        // 14
     unsigned char _pad_18[0x4];
     unsigned char unk1C[0x8];  // 1C
     unsigned char _pad_24[0x4];
-    void* unk28;  // 28
+    void* owner;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415f9ba0_record) == 0x30, "Struct_1415f9ba0_record layout");
 }
@@ -443,13 +443,13 @@ long long Sizing__mpSizer::AddRecord(char* src /* src: GUESS (low) */, int tag /
     long long ret = (long long)record;  // src: GUESS (low)
     // record layout: +0 src ptr, +8 extraId, +0xC tag, +0x10 flags, +0x14 copy of src+0xC, +0x28 owner this
     if (record) {
-        record->unk00 = src;
+        record->source = src;
         *(long long*)&record->unk14 = 0;  // src: GUESS (confidence: medium) (read off the code: member none)
         (*(long long*)&record->unk1C) = 0;
         ret = flags;
         record->flags = flags;
-        record->unk28 = this;
-        record->unk0C = tag;
+        record->owner = this;
+        record->recordTag = tag;
         record->extraId = extraId;
         _mm_storeu_ps(&record->unk14, _mm_loadu_ps((const float*)(src + 0xc)));
     } else {

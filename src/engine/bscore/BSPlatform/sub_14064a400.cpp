@@ -7,8 +7,8 @@ namespace {
 // Struct_14064a400_state: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14064a400_state {
     unsigned char _pad_0[0x98];
-    unsigned char unk98[0x38];          // 98  src: SHAPE (embedded object: address only)
-    unsigned char unkD0[0x34];          // D0  src: SHAPE (embedded object: address only)
+    unsigned char version[0x38];          // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char contentId[0x34];          // D0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk104;               // 104
     unsigned char unk105;               // 105
     unsigned char _pad_106[0x192];
@@ -43,11 +43,11 @@ extern "C" char sub_14064a400(char* a1 /* src: GUESS (low) — unused by the bod
             char recA[40];  // src: GUESS (low) — first temporary copy of state+0xd0
             char recB[24];  // src: GUESS (low) — temporary copy of state+0x98
             char recC[48];  // src: GUESS (low) — second temporary copy of state+0xd0
-            BSPlatform_ContentId_ContentId_Copy(recA, &state->unkD0);
+            BSPlatform_ContentId_ContentId_Copy(recA, &state->contentId);
             if (InstalledContent_HasEntry(DAT_143210EB0, recA)) {
-                BSPlatform_ContentId_ContentId_Copy(recC, &state->unkD0);
+                BSPlatform_ContentId_ContentId_Copy(recC, &state->contentId);
                 GetInstalledContentVersion(DAT_1421A36F8, recA, recC);
-                Rec_ctor_e7ac0(recB, &state->unk98);
+                Rec_ctor_e7ac0(recB, &state->version);
                 sub_140ce82f0(recA, recB);
                 FreeBlockAndNull_Member08(recB);
                 FreeBlockAndNull_Member08(recA);

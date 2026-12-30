@@ -289,10 +289,10 @@ namespace {
 struct Struct_1415ca750_button {
     Struct_1415ca750_unk00* unk00;  // 00
     unsigned char _pad_8[0x1];
-    unsigned char unk09;  // 09
+    unsigned char enabled;  // 09  src: GUESS (low) (field of UI_Button3)
     unsigned char _pad_A[0x5A];
-    unsigned int unk64;                    // 64
-    void* unk68;                           // 68
+    unsigned int state;                    // 64  src: GUESS (low)
+    void* label;                           // 68  src: GUESS (medium)
     Struct_1415ca750_button_unk70* lastResult;  // 70  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415ca750_button) == 0x78, "Struct_1415ca750_button layout");
@@ -2146,9 +2146,9 @@ __int64 UI_detailsPage::ResetButtons(__int64 unused /* src: GUESS (low) */) {
         Struct_1415ca750_button* button = (Struct_1415ca750_button*)*(char**)(slotOffset + (long long)this->unk70.data);  // src: GUESS (medium) slot object
         if ((char*)button->unk00 == UI_Button3_vftable) {
             // UI_Button3 path: reset state and set the three 0.1f values
-            UI_Text* child = (UI_Text*)button->unk68;  // src: GUESS (low) sub-object passed to sub_1415f51f0
-            button->unk09 = 0;
-            button->unk64 = 2;
+            UI_Text* child = (UI_Text*)button->label;  // src: GUESS (low) sub-object passed to sub_1415f51f0
+            button->enabled = 0;
+            button->state = 2;
             if (child)
                 UI_Text_SetColor((char*)child, 0x61a0a0a0);
             lastResult = (Struct_1415ca750_lastResult*)button->lastResult;

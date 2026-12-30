@@ -366,15 +366,15 @@ namespace {
 // Struct_140ff7c60_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ff7c60_self {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x70];          // 30
-    unsigned int unkA0;                 // A0
-    unsigned int unkA4;                 // A4
-    unsigned int unkA8;                 // A8
+    unsigned char viewFrustum[0x70];          // 30  src: GUESS (low) (field of BSCompoundFrustum)
+    unsigned int cameraX;                 // A0  src: GUESS (low)
+    unsigned int cameraY;                 // A4  src: GUESS (low)
+    unsigned int cameraZ;                 // A8  src: GUESS (low)
     unsigned char _pad_AC[0x4];
     void* camera;                       // B0  // src: FO4_PDB (confidence: medium) (BSCompoundFrustum::pCamera)
-    unsigned long long unkB8;           // B8
-    unsigned int unkC0;                 // C0
-    unsigned short unkC4;               // C4
+    unsigned long long freePlane;           // B8  src: GUESS (low) (field of BSCompoundFrustum)
+    unsigned int firstOp;                 // C0  src: GUESS (low) (field of BSCompoundFrustum)
+    unsigned short skipViewFrustum;               // C4  src: GUESS (low) (field of BSCompoundFrustum)
     unsigned char _pad_C6[0x2];
 };
 static_assert(sizeof(Struct_140ff7c60_self) == 0xC8, "Struct_140ff7c60_self layout");
@@ -910,15 +910,15 @@ void BSCompoundFrustum::SetCamera(NiCamera* obj) {
     SKD_FN(140ff7c60);
     Struct_140ff7c60_self* self = (Struct_140ff7c60_self*)this;
     if (obj) {
-        NiCamera_ComputeFrustumPlanes(&self->unk30, &obj->viewFrustum, &obj->world);
-        self->unkA0 = *(unsigned int*)&obj->world.translate.x;
-        self->unkA4 = *(unsigned int*)&obj->world.translate.y;
-        self->unkA8 = *(unsigned int*)&obj->world.translate.z;
+        NiCamera_ComputeFrustumPlanes(&self->viewFrustum, &obj->viewFrustum, &obj->world);
+        self->cameraX = *(unsigned int*)&obj->world.translate.x;
+        self->cameraY = *(unsigned int*)&obj->world.translate.y;
+        self->cameraZ = *(unsigned int*)&obj->world.translate.z;
     }
     self->camera = obj;
-    self->unkB8 = 0;
-    self->unkC4 = 0;
-    self->unkC0 = 0;
+    self->freePlane = 0;
+    self->skipViewFrustum = 0;
+    self->firstOp = 0;
 }
 
 // sub_140ff7d30  name: BSCompoundFrustum::StartGroupUnion  // src: FO4_PDB (BSCompoundFrustum::StartGroupUnion, grow rv6 G3)

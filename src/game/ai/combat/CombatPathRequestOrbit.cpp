@@ -30,7 +30,7 @@ namespace {
 // Struct_1408daf80_held_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408daf80_held_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408daf80_held_2) == 0x10, "Struct_1408daf80_held_2 layout");
 }
@@ -48,7 +48,7 @@ namespace {
 // Struct_1408daf80_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408daf80_self {
     Struct_1408daf80_unk00* unk00;      // 00
-    unsigned int unk08;                 // 08
+    unsigned int orbitRadius;                 // 08  src: GUESS (low) (field of CombatPathRequestOrbit)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1408daf80_self) == 0x10, "Struct_1408daf80_self layout");
@@ -85,10 +85,10 @@ void CombatPathRequestOrbit::SetupRequest(CombatPathT* other /* src: GUESS (medi
     Struct_1408daf80_self* self /* src: GUESS (medium) */ = (Struct_1408daf80_self*)this;
     Struct_1408daf80_held* held = (self->unk00)->unk118;  // src: GUESS (medium)
     if (held)
-        _InterlockedIncrement((volatile long*)((Struct_1408daf80_held_2*)held)->unk08);
-    held->unk128 = self->unk08;
+        _InterlockedIncrement((volatile long*)((Struct_1408daf80_held_2*)held)->refCount);
+    held->unk128 = self->orbitRadius;
     held->actor = other->actor;
     // Drop the temporary reference; the last release runs the object's slot-0 virtual (destructor).
-    if (_InterlockedExchangeAdd((volatile long*)((Struct_1408daf80_held_2*)held)->unk08, -1) == 1)
+    if (_InterlockedExchangeAdd((volatile long*)((Struct_1408daf80_held_2*)held)->refCount, -1) == 1)
         ((PolymorphicObject*)((char*)held))->DeletingDtor(1);
 }

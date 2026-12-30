@@ -8,10 +8,10 @@ namespace {
 // Struct_140ae4fe0_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ae4fe0_p {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short memSize;  // 08  src: GUESS (medium)
     unsigned char _pad_A[0x2E];
-    unsigned char unk38[0x58];          // 38  src: SHAPE (embedded object: address only)
-    void* unk90;                        // 90
+    unsigned char name[0x58];          // 38  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    void* referencedObject;                        // 90  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ae4fe0_p) == 0x98, "Struct_140ae4fe0_p layout");
 }
@@ -27,10 +27,10 @@ extern "C" unsigned long DAT_14325a844;
 // locals: src: GUESS (confidence: high) (named from their use)
 extern "C" Obj* sub_140ae4fe0(Obj* self, unsigned char flags) {
     Struct_140ae4fe0_p* p = (Struct_140ae4fe0_p*)self;
-    if (p->unk90)
-        hkReferencedObject_RemoveReference((RefObj*)p->unk90);
-    p->unk90 = 0;
-    hkStringPtr_dtor(&p->unk38);
+    if (p->referencedObject)
+        hkReferencedObject_RemoveReference((RefObj*)p->referencedObject);
+    p->referencedObject = 0;
+    hkStringPtr_dtor(&p->name);
     hkbNode_dtor_d1a70(self);
     if ((flags & 1) == 0)
         return self;
@@ -39,7 +39,7 @@ extern "C" Obj* sub_140ae4fe0(Obj* self, unsigned char flags) {
         return self;
     }
     unsigned int allocSize;
-    unsigned short w = p->unk08;
+    unsigned short w = p->memSize;
     if (w == 0xFFFF)
         allocSize = 0xA0;
     else

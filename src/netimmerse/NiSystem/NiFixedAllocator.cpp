@@ -8,14 +8,14 @@ namespace {
 // Struct_140eb0570_head: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140eb0570_head {
     unsigned char _pad_0[0x9];
-    unsigned char unk09;  // 09
+    unsigned char freeBlockCount;  // 09  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140eb0570_head) == 0xA, "Struct_140eb0570_head layout");
 }
 namespace {
 // Struct_140eb0570_outByte: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140eb0570_outByte {
-    unsigned char unk00;  // 00
+    unsigned char nextFreeIndex;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x7];
 };
 static_assert(sizeof(Struct_140eb0570_outByte) == 0x8, "Struct_140eb0570_outByte layout");
@@ -23,9 +23,9 @@ static_assert(sizeof(Struct_140eb0570_outByte) == 0x8, "Struct_140eb0570_outByte
 namespace {
 // Struct_140eb0570_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140eb0570_cur {
-    unsigned long long unk00;           // 00
-    unsigned char unk08;                // 08
-    unsigned char unk09;                // 09
+    unsigned long long chunkStart;           // 00  src: GUESS (medium)
+    unsigned char firstFreeIndex;                // 08  src: GUESS (medium)
+    unsigned char freeBlockCount;                // 09  src: GUESS (medium)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_140eb0570_cur) == 0x10, "Struct_140eb0570_cur layout");
@@ -43,13 +43,13 @@ long long NiFixedAllocator::DoDeallocate(void* p__p) {
     Struct_140eb0570_outByte* p /* name src: FO4_PDB */ = (Struct_140eb0570_outByte*)p__p;
     Struct_140eb0570_cur* cur = (Struct_140eb0570_cur*)ring->deallocChunk;  // src: GUESS (medium)
     unsigned long long divisor = ring->stBlockSize;  // src: GUESS (low)
-    p->unk00 = cur->unk08;
-    unsigned long long delta = (unsigned long long)p - cur->unk00;  // src: GUESS (low)
-    ++cur->unk09;
-    cur->unk08 = delta / divisor;
+    p->nextFreeIndex = cur->firstFreeIndex;
+    unsigned long long delta = (unsigned long long)p - cur->chunkStart;  // src: GUESS (low)
+    ++cur->freeBlockCount;
+    cur->firstFreeIndex = delta / divisor;
     Struct_140eb0570_head* head = (Struct_140eb0570_head*)ring->deallocChunk;  // src: GUESS (medium)
     long long ret = ring->numBlocks;  // src: GUESS (medium)
-    if (head->unk09 == (unsigned char)ret) {
+    if (head->freeBlockCount == (unsigned char)ret) {
         char* spare = (char*)ring->emptyChunk;  // src: GUESS (medium)
         if (spare) {
             // last node in the ring, swapped with the spare slot before unlinking

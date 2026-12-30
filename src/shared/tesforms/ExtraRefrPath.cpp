@@ -43,11 +43,11 @@ namespace {
 // Struct_14018b4c0_xformA: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14018b4c0_xformA {
     unsigned char _pad_0[0x4];
-    float unk04;  // 04
+    float tangentX;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int tangentY;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x8];
-    unsigned int unk1C;  // 1C
+    unsigned int tangentZ;  // 1C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14018b4c0_xformA) == 0x20, "Struct_14018b4c0_xformA layout");
 }
@@ -159,16 +159,16 @@ void ExtraRefrPath::SetupSpline(float* vecA /* src: GUESS (medium) */, float* ve
     this->goalPos.z = vecC[2];
 
     NiMatrix3_FromEulerAnglesXYZ(xformA, vecB[0], vecB[1], vecB[2]);
-    *(unsigned int*)&this->startTangent.y = ((Struct_14018b4c0_xformA*)xformA)->unk10;
-    *(unsigned int*)&this->startTangent.z = ((Struct_14018b4c0_xformA*)xformA)->unk1C;
-    this->startTangent.x = scale * ((Struct_14018b4c0_xformA*)xformA)->unk04;
+    *(unsigned int*)&this->startTangent.y = ((Struct_14018b4c0_xformA*)xformA)->tangentY;
+    *(unsigned int*)&this->startTangent.z = ((Struct_14018b4c0_xformA*)xformA)->tangentZ;
+    this->startTangent.x = scale * ((Struct_14018b4c0_xformA*)xformA)->tangentX;
     this->startTangent.z = scale * this->startTangent.z;
     this->startTangent.y = scale * this->startTangent.y;
 
     NiMatrix3_FromEulerAnglesXYZ(xformD, vecD[0], vecD[1], vecD[2]);
-    *(unsigned int*)&this->goalTangent.y = ((Struct_14018b4c0_xformA*)xformD)->unk10;
-    *(unsigned int*)&this->goalTangent.z = ((Struct_14018b4c0_xformA*)xformD)->unk1C;
-    this->goalTangent.x = scale * ((Struct_14018b4c0_xformA*)xformD)->unk04;
+    *(unsigned int*)&this->goalTangent.y = ((Struct_14018b4c0_xformA*)xformD)->tangentY;
+    *(unsigned int*)&this->goalTangent.z = ((Struct_14018b4c0_xformA*)xformD)->tangentZ;
+    this->goalTangent.x = scale * ((Struct_14018b4c0_xformA*)xformD)->tangentX;
     this->goalTangent.y = scale * this->goalTangent.y;
     this->goalTangent.z = scale * this->goalTangent.z;
 

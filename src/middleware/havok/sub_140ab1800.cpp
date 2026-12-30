@@ -18,8 +18,8 @@ struct Struct_140ab1800_v3 {
     unsigned char _pad_0[0x8];
     void* next;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    Struct_140ab1800_unk18_el* unk18;   // 18
-    int unk20;                          // 20
+    Struct_140ab1800_unk18_el* declaredEnums;   // 18  src: GUESS (medium)
+    int enumCount;                          // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140ab1800_v3) == 0x28, "Struct_140ab1800_v3 layout");
@@ -31,14 +31,14 @@ extern "C" void* sub_140ab1800(Struct_140ab1800_v3* self, int idx /* src: GUESS 
     Struct_140ab1800_v3* unk08 = self;
     int sum = idx - hkClass_getNumEnums(self);
     if (!unk08)
-        return self->unk18;
+        return self->declaredEnums;
     for (;;) {
-        sum += unk08->unk20;
+        sum += unk08->enumCount;
         if (sum >= 0)
             break;
         unk08 = (Struct_140ab1800_v3*)unk08->next;
         if (!unk08)
-            return self->unk18;
+            return self->declaredEnums;
     }
-    return (unk08->unk18)[sum].unk00;
+    return (unk08->declaredEnums)[sum].unk00;
 }

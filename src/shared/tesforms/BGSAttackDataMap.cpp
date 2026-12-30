@@ -124,8 +124,8 @@ namespace {
 // Struct_14044ab20_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14044ab20_entry {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    char* unk10;                        // 10
+    char* attackData;                        // 08  src: GUESS (medium)
+    char* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14044ab20_entry) == 0x18, "Struct_14044ab20_entry layout");
 }
@@ -140,7 +140,7 @@ namespace {
 // Struct_14044ab20_best: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14044ab20_best {
     unsigned char _pad_0[0x18];
-    float unk18;  // 18
+    float attackChance;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14044ab20_best) == 0x20, "Struct_14044ab20_best layout");
@@ -673,7 +673,7 @@ bool BGSAttackDataMap::GetBestAttackData(void** slot /* src: GUESS (high) */) {
         do {
             if ((char*)entry >= entryEnd)
                 break;
-            if (entry->unk10)
+            if (entry->next)
                 found = true;
             else
                 ++entry;
@@ -687,7 +687,7 @@ bool BGSAttackDataMap::GetBestAttackData(void** slot /* src: GUESS (high) */) {
         Struct_14044ab20_best* best = 0;  // src: GUESS (medium) (candidate object for the slot)
         Struct_14044ab20_best* bestRef = 0;  // src: GUESS (medium) (extra reference held on the candidate)
         if (entry) {
-            Struct_14044ab20_best* data = (Struct_14044ab20_best*)entry->unk08;  // src: GUESS (medium) (object at entry+8)
+            Struct_14044ab20_best* data = (Struct_14044ab20_best*)entry->attackData;  // src: GUESS (medium) (object at entry+8)
             if (data) {
                 best = data;
                 ref_add((char*)data);
@@ -696,9 +696,9 @@ bool BGSAttackDataMap::GetBestAttackData(void** slot /* src: GUESS (high) */) {
         }
         do {
             ++entry;
-        } while ((char*)entry < entryEnd && !entry->unk10);
+        } while ((char*)entry < entryEnd && !entry->next);
         Struct_14044ab20_best* current = (Struct_14044ab20_best*)*slot;  // src: GUESS (medium) (object currently in the slot)
-        if ((!current || current->unk18 < best->unk18) && current != best) {
+        if ((!current || current->attackChance < best->attackChance) && current != best) {
             if (best) {
                 ref_add((char*)best);
                 best = bestRef;

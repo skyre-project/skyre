@@ -24,14 +24,14 @@ namespace {
 // Struct_1410ddad0_base: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1410ddad0_base {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int hitType;  // 28  src: GUESS (low)
 };
 }
 
 namespace {
 // Struct_1410ddad0_elem_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1410ddad0_elem_b {
-    unsigned char unk00[0x10];  // 00
+    unsigned char position[0x10];  // 00  src: GUESS (medium)
 };
 }
 
@@ -39,8 +39,8 @@ namespace {
 // Struct_1410ddad0_baseB: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1410ddad0_baseB {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x18];          // 10
-    int unk28;                          // 28
+    unsigned char normal[0x18];          // 10  src: GUESS (medium)
+    int hitType;                          // 28  src: GUESS (low)
 };
 }
 
@@ -48,7 +48,7 @@ namespace {
 // Struct_1410ddad0_baseA: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1410ddad0_baseA {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int hitType;  // 28  src: GUESS (low)
 };
 }
 
@@ -111,7 +111,7 @@ namespace {
 // Struct_1410ddad0_elem: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_1410ddad0_elem {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int hitType;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x24];
 };
 static_assert(sizeof(Struct_1410ddad0_elem) == 0x40, "Struct_1410ddad0_elem layout");
@@ -121,7 +121,7 @@ namespace {
 // Struct_1410dd460_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410dd460_o {
     unsigned char _pad_0[0x20];
-    signed char unk20;  // 20
+    signed char ownerOffset;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410dd460_o) == 0x21, "Struct_1410dd460_o layout");
 }
@@ -150,7 +150,7 @@ static_assert(sizeof(Struct_1410dd8a0_world) == 0xC5C8, "Struct_1410dd8a0_world 
 namespace {
 // Struct_1410dd460_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410dd460_arr {
-    Struct_1410dd460_unk00_el* unk00;  // 00
+    Struct_1410dd460_unk00_el* items;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -271,21 +271,21 @@ void* bhkCharacterPointCollector::Destruct() {
     unsigned saved = *tag;  // src: GUESS (medium) (previous tag, restored below)
     *tag = 0x37;  // tag used while the array storage is released
     Struct_1410dd460_arr* arr = (Struct_1410dd460_arr*)&this->collisions;  // src: GUESS (medium) (point-collector entry array: data +0, count +0x10)
-    Struct_1410dd460_cur* cur = (Struct_1410dd460_cur*)((arr->count) ? (char*)arr->unk00 : 0);  // src: GUESS (medium) (iterator over 0x50-byte entries)
+    Struct_1410dd460_cur* cur = (Struct_1410dd460_cur*)((arr->count) ? (char*)arr->items : 0);  // src: GUESS (medium) (iterator over 0x50-byte entries)
     for (;;) {
         unsigned cnt = arr->count;  // src: GUESS (low) (current entry count)
-        char* end = cnt ? (char*)(arr->unk00)[cnt].unk00 : 0;  // src: GUESS (low) (one past last entry)
+        char* end = cnt ? (char*)(arr->items)[cnt].unk00 : 0;  // src: GUESS (low) (one past last entry)
         if ((char*)cur == end) break;
         Struct_1410dd460_o* o = (Struct_1410dd460_o*)cur->refr;  // src: GUESS (medium) (referenced object of this entry)
-        hkReferencedObject_RemoveReference((char*)o + o->unk20);  // release reference
+        hkReferencedObject_RemoveReference((char*)o + o->ownerOffset);  // release reference
         ++cur;
     }
-    if (arr->unk00) {
+    if (arr->items) {
         BSTAlignedHeapArrayAllocatorBase_Deallocate(arr);
         arr->count = 0;
     }
     *tag = saved;  // restore the caller's tag
-    if (arr->unk00) {
+    if (arr->items) {
         BSTAlignedHeapArrayAllocatorBase_Deallocate(arr);
         arr->count = 0;
     }
@@ -404,9 +404,9 @@ unsigned bhkCharacterPointCollector::filterOutEdgeHits() {
                 for (;;) {
                     --remain;
                     --elem;
-                    if (elem->unk18 == 1 && ((Struct_1410ddad0_base*)((char*)base + offA))->unk28 != 1) {
+                    if (elem->hitType == 1 && ((Struct_1410ddad0_base*)((char*)base + offA))->hitType != 1) {
                         __m128 r = _mm_mul_ps(
-                            _mm_sub_ps(_mm_loadu_ps((float*)&((Struct_1410ddad0_elem_b*)elem)[-1].unk00[0]), _mm_loadu_ps((float*)(base + offA))),
+                            _mm_sub_ps(_mm_loadu_ps((float*)&((Struct_1410ddad0_elem_b*)elem)[-1].position[0]), _mm_loadu_ps((float*)(base + offA))),
                             _mm_loadu_ps((float*)elem));
                         if (MetricOf(r) > 0.0f) {
                             hit = true;
@@ -455,10 +455,10 @@ unsigned bhkCharacterPointCollector::filterOutEdgeHits() {
                         cnt3 = cnt3 - 1;
                         --rem;
                         char* baseB = ((char*)this->startCollector->hits.data);  // src: GUESS (medium) second array
-                        if (((Struct_1410ddad0_baseB*)((char*)baseB + off2))->unk28 == 1 && ((Struct_1410ddad0_baseA*)((char*)baseA + off3))->unk28 != 1) {
+                        if (((Struct_1410ddad0_baseB*)((char*)baseB + off2))->hitType == 1 && ((Struct_1410ddad0_baseA*)((char*)baseA + off3))->hitType != 1) {
                             __m128 r = _mm_mul_ps(
                                 _mm_sub_ps(_mm_loadu_ps((float*)(baseB + off2)), _mm_loadu_ps((float*)(baseA + off3))),
-                                _mm_loadu_ps((float*)&((Struct_1410ddad0_baseB*)((char*)baseB + off2))->unk10[0]));
+                                _mm_loadu_ps((float*)&((Struct_1410ddad0_baseB*)((char*)baseB + off2))->normal[0]));
                             if (MetricOf(r) > 0.0f) {
                                 int cnt4 = this->hits.size;  // src: GUESS (medium) current count
                                 this->hits.size = cnt4 - 1;

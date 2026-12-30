@@ -11,15 +11,15 @@
 namespace {
 // Struct_14020f130_entry_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14020f130_entry_el {
-    unsigned char unk00[0xC];  // 00
+    unsigned char leafEntry[0xC];  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_14020f130_leftLeaf_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14020f130_leftLeaf_el {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int keyHigh;                 // 00  src: GUESS (medium)
+    unsigned int keyLow;                 // 04  src: GUESS (medium)
     unsigned char _pad_8[0x4];
 };
 static_assert(sizeof(Struct_14020f130_leftLeaf_el) == 0xC, "Struct_14020f130_leftLeaf_el layout");
@@ -29,7 +29,7 @@ namespace {
 // Struct_14020f130_leftLeaf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14020f130_leftLeaf {
     unsigned char _pad_0[0x3FC];
-    unsigned int unk3FC;  // 3FC
+    unsigned int entryCount;  // 3FC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14020f130_leftLeaf) == 0x400, "Struct_14020f130_leftLeaf layout");
 }
@@ -41,7 +41,7 @@ extern "C" char sub_14020f130(Struct_14020f130_leftLeaf* leftLeaf /* src: GUESS 
     unsigned leftCount;  // src: GUESS (medium) count at +0x3fc of left sibling
     unsigned rightCount;  // src: GUESS (medium) count at a2[0xff] of right sibling
     if (leftLeaf)
-        leftCount = leftLeaf->unk3FC & 0x7fffffffu;
+        leftCount = leftLeaf->entryCount & 0x7fffffffu;
     else
         leftCount = 0x54;  // src: GUESS (low)
     if (rightLeaf)
@@ -91,7 +91,7 @@ extern "C" char sub_14020f130(Struct_14020f130_leftLeaf* leftLeaf /* src: GUESS 
             unsigned splitRight = 0x54 - splitLeft;  // src: GUESS (medium) entries kept in leaf
             unsigned newSep;  // src: GUESS (medium) count stored into leaf after shift
             if (0x54 - splitLeft > pos) {
-                if (pos) crt_memcpy_s_0c240(&((Struct_14020f130_leftLeaf_el*)leftLeaf)[leftCount].unk00, 0xc * pos, leaf, 0xc * pos);  // src: GUESS (low)
+                if (pos) crt_memcpy_s_0c240(&((Struct_14020f130_leftLeaf_el*)leftLeaf)[leftCount].keyHigh, 0xc * pos, leaf, 0xc * pos);  // src: GUESS (low)
                 unsigned* newEntry = (unsigned*)&((Struct_14020f130_entry_el*)leftBase)[(leftCount + pos)];  // src: GUESS (medium) new entry slot in left sibling
                 *newEntry = *entry;
                 newEntry[1] = entry[1];
@@ -101,7 +101,7 @@ extern "C" char sub_14020f130(Struct_14020f130_leftLeaf* leftLeaf /* src: GUESS 
                 newSep = splitLeft + 1;
                 if (splitRight != 1) crt_memmove_s_0c1d0(leaf, 0xc * (splitLeft + 1), &leaf[3 * (unsigned long long)(splitRight - 1)], 0xc * (splitLeft + 1));
             } else {
-                if (splitRight) crt_memcpy_s_0c240(&((Struct_14020f130_leftLeaf_el*)leftLeaf)[leftCount].unk00, 0xc * splitRight, leaf, 0xc * splitRight);  // src: GUESS (low)
+                if (splitRight) crt_memcpy_s_0c240(&((Struct_14020f130_leftLeaf_el*)leftLeaf)[leftCount].keyHigh, 0xc * splitRight, leaf, 0xc * splitRight);  // src: GUESS (low)
                 unsigned remain = pos - splitRight;  // src: GUESS (medium) entries left after the moved block
                 if (splitRight && remain) crt_memmove_s_0c1d0(leaf, 0xc * remain, &leaf[3 * (unsigned long long)splitRight], 0xc * remain);
                 u64 slot = 3 * (pos - (unsigned long long)splitRight);  // src: GUESS (medium) offset of new entry in leaf
@@ -115,9 +115,9 @@ extern "C" char sub_14020f130(Struct_14020f130_leftLeaf* leftLeaf /* src: GUESS 
                 newSep = splitLeft + 1;
             }
             leaf[0xff] = newSep | 0x80000000u;
-            leftLeaf->unk3FC = (splitRight + leftCount) | 0x80000000u;
+            leftLeaf->entryCount = (splitRight + leftCount) | 0x80000000u;
             ((unsigned long long*)parentSeps)[(sepSlot - 1)] =
-                ((unsigned long long)((Struct_14020f130_leftLeaf_el*)leftLeaf)[splitRight + leftCount - 1].unk00 << 0x20) | ((Struct_14020f130_leftLeaf_el*)leftLeaf)[splitRight + leftCount - 1].unk04;
+                ((unsigned long long)((Struct_14020f130_leftLeaf_el*)leftLeaf)[splitRight + leftCount - 1].keyHigh << 0x20) | ((Struct_14020f130_leftLeaf_el*)leftLeaf)[splitRight + leftCount - 1].keyLow;
             *outCase = 1;
             return 1;
         }

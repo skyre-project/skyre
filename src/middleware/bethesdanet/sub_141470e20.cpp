@@ -18,9 +18,9 @@ namespace {
 // Struct_141470e20_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141470e20_v3 {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
-    void* unk20;                        // 20
-    void* unk28;                        // 28
+    void* first;                        // 18  src: GUESS (low)
+    void* last;                        // 20  src: GUESS (low)
+    void* end;                        // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141470e20_v3) == 0x30, "Struct_141470e20_v3 layout");
 }
@@ -41,16 +41,16 @@ extern "C" long long sub_141470e20(Struct_141470e20_a1* self /* src: GUESS (medi
     Scratch s;
     Struct_141470e20_v3* callbackParams = (Struct_141470e20_v3*)bnet_CallbackParams_ctor_70120(&s, other);
     long long result = sub_141470f60(self->unk08, callbackParams);
-    void* unk18 = callbackParams->unk18;
+    void* unk18 = callbackParams->first;
     if (unk18) {
         if (g_bnet_ModDetails_dtor_pItem) {
             void* fn = g_bnet_ModDetails_dtor_ptr;
             if (fn)
                 ((void (*)(void*))fn)(unk18);
         }
-        callbackParams->unk18 = 0;
-        callbackParams->unk20 = 0;
-        callbackParams->unk28 = 0;
+        callbackParams->first = 0;
+        callbackParams->last = 0;
+        callbackParams->end = 0;
         return 0;
     }
     return result;

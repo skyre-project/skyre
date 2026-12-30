@@ -11,7 +11,7 @@ namespace {
 // Struct_140ea0f60_unk90: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140ea0f60_unk90 {
     unsigned char _pad_0[0x28];
-    long long unk28;  // 28
+    long long nextActive;  // 28  src: GUESS (medium)
 };
 }
 
@@ -62,7 +62,7 @@ extern "C" long long sub_140ea0f60(GFxGlyphSlotQueue* self, unsigned glyphWidth 
                                 ++*(int*)&self->SlotQueueSize;
                                 *(long long*)&newSlot->unk30 = (long long)self->unk90;
                                 *(long long*)&newSlot->unk28 = (long long)&self->ActiveSlots;
-                                ((Struct_140ea0f60_unk90*)self->unk90)->unk28 = (long long)newSlot;
+                                ((Struct_140ea0f60_unk90*)self->unk90)->nextActive = (long long)newSlot;
                                 self->unk90 = newSlot;
                             }
                         }
@@ -89,7 +89,7 @@ extern "C" long long sub_140ea0f60(GFxGlyphSlotQueue* self, unsigned glyphWidth 
                 glyphSlot->unk20 = rightSlot;
                 *(long long*)&rightSlot->unk30 = (long long)self->unk90;
                 *(long long*)&rightSlot->unk28 = (long long)&self->ActiveSlots;
-                ((Struct_140ea0f60_unk90*)self->unk90)->unk28 = (long long)rightSlot;
+                ((Struct_140ea0f60_unk90*)self->unk90)->nextActive = (long long)rightSlot;
                 self->unk90 = rightSlot;
             }
         }

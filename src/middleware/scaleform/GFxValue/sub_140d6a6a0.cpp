@@ -7,7 +7,7 @@ namespace {
 // Struct_140d6a6a0_a4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d6a6a0_a4 {
     unsigned char _pad_0[0x20];
-    long long unk20;  // 20
+    long long functors;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d6a6a0_a4) == 0x28, "Struct_140d6a6a0_a4 layout");
 }
@@ -15,8 +15,8 @@ static_assert(sizeof(Struct_140d6a6a0_a4) == 0x28, "Struct_140d6a6a0_a4 layout")
 namespace {
 // Struct_140d6a6a0_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d6a6a0_p {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* leftEntry;                        // 00  src: GUESS (medium)
+    void* rightEntry;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d6a6a0_p) == 0x10, "Struct_140d6a6a0_p layout");
 }
@@ -63,14 +63,14 @@ extern "C" bool sub_140d6a6a0(char*** view /* src: GUESS (low) */, long long low
                 for (;;) {
                     do {
                         if (++i >= hi) {
-                            GArray_GASArraySortFunctor_dtor(&less->unk20);
+                            GArray_GASArraySortFunctor_dtor(&less->functors);
                             return false;
                         }
                     } while ((int)GASArraySortOnFunctor_Compare((unsigned long long*)less, (*view)[i], (*view)[lo]) < 0);
 
                     do {
                         if (--j < 0) {
-                            GArray_GASArraySortFunctor_dtor(&less->unk20);
+                            GArray_GASArraySortFunctor_dtor(&less->functors);
                             return false;
                         }
                     } while ((int)GASArraySortOnFunctor_Compare((unsigned long long*)less, (*view)[lo], (*view)[j]) < 0);
@@ -104,10 +104,10 @@ extern "C" bool sub_140d6a6a0(char*** view /* src: GUESS (low) */, long long low
                 for (long long k = lo; i < hi; ++i) {
                     for (; (int)GASArraySortOnFunctor_Compare((unsigned long long*)less, (*view)[k + 1], (*view)[k]) < 0; --k) {
                         Struct_140d6a6a0_p* p = (Struct_140d6a6a0_p*)(*view + k);
-                        char* t0 = (char*)p->unk00;
-                        char* t1 = (char*)p->unk08;
-                        p->unk08 = t0;
-                        p->unk00 = t1;
+                        char* t0 = (char*)p->leftEntry;
+                        char* t1 = (char*)p->rightEntry;
+                        p->rightEntry = t0;
+                        p->leftEntry = t1;
                         if (k == lo)
                             break;
                     }
@@ -122,6 +122,6 @@ extern "C" bool sub_140d6a6a0(char*** view /* src: GUESS (low) */, long long low
         }
     }
 
-    GArray_GASArraySortFunctor_dtor(&less->unk20);
+    GArray_GASArraySortFunctor_dtor(&less->functors);
     return true;
 }

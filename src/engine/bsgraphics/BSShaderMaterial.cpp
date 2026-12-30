@@ -13,15 +13,15 @@ struct MemoryManager;
 namespace {
 // Struct_141575620_material: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141575620_material {
-    void* unk00;                        // 00
+    void* _refCount;                        // 00  src: GUESS (low) (field of BSShaderMaterial)
     unsigned long long unk08;           // 08
     unsigned long long unk10;           // 10
     unsigned int unk18;                 // 18
-    unsigned int unk1C;                 // 1C
-    unsigned int unk20;                 // 20
-    unsigned int unk24;                 // 24
-    unsigned int unk28;                 // 28
-    int unk2C;                          // 2C
+    unsigned int colorRed;                 // 1C  src: GUESS (low)
+    unsigned int colorGreen;                 // 20  src: GUESS (low)
+    unsigned int colorBlue;                 // 24  src: GUESS (low)
+    unsigned int colorAlpha;                 // 28  src: GUESS (low)
+    int hashKey;                          // 2C  src: GUESS (low) (field of BSShaderMaterial)
 };
 static_assert(sizeof(Struct_141575620_material) == 0x30, "Struct_141575620_material layout");
 }
@@ -89,14 +89,14 @@ void* BSShaderMaterial::Create() {
     if (material) {
         // Initialise the 0x38-byte material: vtable, default white colour, cleared fields.
         material->unk08 = 0;
-        material->unk00 = BSShaderMaterial_vftable;
-        material->unk2C = -1;
+        material->_refCount = BSShaderMaterial_vftable;
+        material->hashKey = -1;
         material->unk10 = 0;
         material->unk18 = 0;
-        material->unk1C = 0x3F800000;
-        material->unk24 = 0x3F800000;
-        material->unk20 = 0x3F800000;
-        material->unk28 = 0x3F800000;
+        material->colorRed = 0x3F800000;
+        material->colorBlue = 0x3F800000;
+        material->colorGreen = 0x3F800000;
+        material->colorAlpha = 0x3F800000;
         return material;  // src: GUESS (low)
     }
     return nullptr;

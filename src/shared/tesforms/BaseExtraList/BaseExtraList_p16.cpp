@@ -13,7 +13,7 @@ namespace {
 // Struct_1401678f0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401678f0_this {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401678f0_this) == 0x20, "Struct_1401678f0_this layout");
 }
@@ -21,11 +21,11 @@ static_assert(sizeof(Struct_1401678f0_this) == 0x20, "Struct_1401678f0_this layo
 namespace {
 // Struct_1401678f0_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401678f0_record {
-    int unk00;  // 00
+    int capacityBits;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned long long unk08;  // 08
+    unsigned long long entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    int unk18;  // 18
+    int entryCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1401678f0_record) == 0x20, "Struct_1401678f0_record layout");
@@ -74,19 +74,19 @@ struct SmartPtr {
 // Lock-guarded record release: acquire this+0x18, find/clear 0x50 record, release, unlock.
 void BaseExtraList::ClearExtraByTypeLocked() {
     SKD_FN(1401678f0);
-    char* lock = (char*)((Struct_1401678f0_this*)this)->unk18;  // src: GUESS (medium)
+    char* lock = (char*)((Struct_1401678f0_this*)this)->lock;  // src: GUESS (medium)
     BSReadWriteLock_LockForWrite(lock);
     LockRel guard;  // src: GUESS (low)
     guard.lock = lock;
     ExtraLinkedRef* found = (ExtraLinkedRef*)this->GetExtraByType(0x50);  // src: GUESS (medium)
     if (found) {
         Struct_1401678f0_record* record = (Struct_1401678f0_record*)&found->linkedRefs;  // src: GUESS (medium)
-        unsigned long long target = (unsigned long long)&record->unk08;  // src: GUESS (low)
-        if (record->unk00 >= 0)
-            target = record->unk08;
+        unsigned long long target = (unsigned long long)&record->entries;  // src: GUESS (low)
+        if (record->capacityBits >= 0)
+            target = record->entries;
         if (target) {
             BSTSmallArrayHeapAllocatorCore_Deallocate(record);
-            record->unk18 = 0;
+            record->entryCount = 0;
         }
         this->RemoveExtraByType(0x50);
     }

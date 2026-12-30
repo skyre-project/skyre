@@ -27,7 +27,7 @@ namespace {
 // Struct_140d3e530_a5: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d3e530_a5 {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* xmlLoader;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d3e530_a5) == 0x28, "Struct_140d3e530_a5 layout");
 }
@@ -55,14 +55,14 @@ extern "C" char* sub_140d3e530(Struct_140d3e530_a1* self, char* pls /* src: GUES
     self->pLoadStates = pls;
     GString_ctor_fc640(&self->Level0Path, level0Path);
     GString_ctor_fc640(&self->Url, url);
-    unk20 = (char*)xmlholder->unk20;
+    unk20 = (char*)xmlholder->xmlLoader;
     if (unk20) {
         RefCountImpl_AddRef(unk20);
-        unk20 = (char*)xmlholder->unk20;
+        unk20 = (char*)xmlholder->xmlLoader;
     }
     self->pXMLLoader = unk20;
     self->Done = 0;
-    oldHolder = (char*)xmlholder->unk20;
+    oldHolder = (char*)xmlholder->xmlLoader;
     if (oldHolder)
         RefCountImpl_Release(oldHolder);
     GASValue_dtor((char*)xmlholder);

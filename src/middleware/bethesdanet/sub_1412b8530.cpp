@@ -10,10 +10,10 @@ namespace {
 // Struct_1412b8530_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412b8530_a1 {
     char* client;                        // 00  src: GUESS (low)
-    unsigned long long unk08;           // 08
-    unsigned int unk10;                 // 10
+    unsigned long long requestId;           // 08  src: GUESS (medium)
+    unsigned int state;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x74];
-    long long unk88;  // 88
+    long long retryTime;  // 88  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412b8530_a1) == 0x90, "Struct_1412b8530_a1 layout");
 }
@@ -124,16 +124,16 @@ extern "C" void sub_1412b8530(Struct_1412b8530_a1* self /* src: GUESS (medium) *
             Q(F(0x5d8)) = 0;
         }
         unsigned long long id = Q(S(0x30));
-        self->unk08 = id;
+        self->requestId = id;
         if (id == 0xFFFFFFFFFFFFFFFFull) {
             long long ticks = crt_Xtime_get_ticks();
-            if (self->unk88 < ticks) {
-                self->unk88 = ticks + 0x5f5e100;
-                self->unk08 = 0xFFFFFFFFFFFFFFFFull;
+            if (self->retryTime < ticks) {
+                self->retryTime = ticks + 0x5f5e100;
+                self->requestId = 0xFFFFFFFFFFFFFFFFull;
             }
-            self->unk10 = 2;
+            self->state = 2;
         } else {
-            self->unk10 = 0x2f;
+            self->state = 0x2f;
             BSPlatform_BSAsyncRequestMap_SetRequestName((void*)id, "BSBlacklist--bnet::Mods::SearchDefaultContent", 0, 0);
         }
         std_shared_ptr_dtor_84e80((void**)S(0x38));
@@ -167,6 +167,6 @@ extern "C" void sub_1412b8530(Struct_1412b8530_a1* self /* src: GUESS (medium) *
         B(F(0x2a9)) = 0;
         bnet_SearchParams_Clear(S(0x50));
     } else {
-        self->unk10 = 3;
+        self->state = 3;
     }
 }

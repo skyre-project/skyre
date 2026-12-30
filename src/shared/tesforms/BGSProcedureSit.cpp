@@ -29,7 +29,7 @@ namespace {
 // Struct_140485e60_smartPtr: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140485e60_smartPtr {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28
+    unsigned char handleRefCount[0x8];  // 28  src: GUESS (medium)
 };
 }
 
@@ -57,7 +57,7 @@ namespace {
 // Struct_140485e60_actor: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140485e60_actor {
     unsigned char _pad_0[0xF8];
-    long long unkF8;  // F8
+    long long currentProcess;  // F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140485e60_actor) == 0x100, "Struct_140485e60_actor layout");
 }
@@ -89,7 +89,7 @@ namespace {
 // Struct_140485e60_heldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140485e60_heldRef {
     unsigned char _pad_0[0x20];
-    long long unk20;  // 20
+    long long handleRefObject;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140485e60_heldRef) == 0x28, "Struct_140485e60_heldRef layout");
 }
@@ -339,7 +339,7 @@ char BGSProcedureSit::InitActorLocation(void** ownerPair /* src: GUESS (low) */,
                     secondaryArg = (((long long*)(*ownerPair)))[1];
                     callArgs[0] = (long long)actor;
                     callArgs[1] = secondaryArg;
-                    smartHandle = (int*)AIProcess_GetOccupiedFurniture((AIProcess*)actor->unkF8, &handleBuf);  // src: GUESS (low)
+                    smartHandle = (int*)AIProcess_GetOccupiedFurniture((AIProcess*)actor->currentProcess, &handleBuf);  // src: GUESS (low)
                     smartPtr = 0;
                     BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)smartHandle, (char**)&smartPtr);
                     heldRef = smartPtr;
@@ -358,15 +358,15 @@ char BGSProcedureSit::InitActorLocation(void** ownerPair /* src: GUESS (low) */,
                             // Drop the reference taken by the handle lookup; destroy when count reaches zero.
                             int old = _InterlockedExchangeAdd((volatile long*)&((Struct_VATS_target*)releaseRef)->unk28[0], -1);  // src: GUESS (high)
                             if (((old - 1) & 0x3FF) == 0)
-                                status = ((long long (*)(long long))(*(const NiRefObject_vtbl**)((long long)&releaseRef->unk20))->DeleteThis)((long long)&releaseRef->unk20);
+                                status = ((long long (*)(long long))(*(const NiRefObject_vtbl**)((long long)&releaseRef->handleRefObject))->DeleteThis)((long long)&releaseRef->handleRefObject);
                             heldRef = smartPtr;
                         }
                     }
                     if (heldRef) {
                         // Release the held smart pointer the same way.
-                        int old2 = _InterlockedExchangeAdd((volatile long*)&((Struct_140485e60_smartPtr*)heldRef)->unk28[0], -1);  // src: GUESS (high)
+                        int old2 = _InterlockedExchangeAdd((volatile long*)&((Struct_140485e60_smartPtr*)heldRef)->handleRefCount[0], -1);  // src: GUESS (high)
                         if (((old2 - 1) & 0x3FF) == 0)
-                            status = ((long long (*)(long long))(*(const NiRefObject_vtbl**)((long long)&heldRef->unk20))->DeleteThis)((long long)&heldRef->unk20);
+                            status = ((long long (*)(long long))(*(const NiRefObject_vtbl**)((long long)&heldRef->handleRefObject))->DeleteThis)((long long)&heldRef->handleRefObject);
                     }
                 }
             }

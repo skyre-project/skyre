@@ -18,7 +18,7 @@ namespace {
 // Struct_140da78a0_env: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140da78a0_env {
     unsigned char _pad_0[0xF0];
-    Struct_140da78a0_unkF0* unkF0;  // F0
+    Struct_140da78a0_unkF0* globalContext;  // F0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140da78a0_env) == 0xF8, "Struct_140da78a0_env layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_140da78a0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140da78a0_v4 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140da78a0_v4) == 0x14, "Struct_140da78a0_v4 layout");
 }
@@ -114,7 +114,7 @@ extern "C" void sub_140da78a0(Struct_140da78a0_a1* fnCall /* src: GUESS (medium)
     char* thisBase = thisPointer ? (thisPointer - 0x20) : 0;
 
     Struct_140da78a0_env* env = (Struct_140da78a0_env*)fnCall->Env;
-    void* heap = env->unkF0->unk520;
+    void* heap = env->globalContext->unk520;
     void** mem = (*(void** (**)(void*, size_t, size_t))(*(char**)heap + 0x50))(heap, 0x68, 0);
     if (mem) {
         resultObject = (Struct_140da78a0_v4*)GASRectangleObject_ctor(mem, (char*)fnCall->Env);
@@ -168,9 +168,9 @@ extern "C" void sub_140da78a0(Struct_140da78a0_a1* fnCall /* src: GUESS (medium)
     }
 
     if (resultObject) {
-        int rc = resultObject->unk10;
+        int rc = resultObject->refCount;
         if (rc & 0x3FFFFFF) {
-            resultObject->unk10 = rc - 1;
+            resultObject->refCount = rc - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)resultObject);
         }
     }

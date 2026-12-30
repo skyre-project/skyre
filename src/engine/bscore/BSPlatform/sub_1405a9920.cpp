@@ -17,8 +17,8 @@ static_assert(sizeof(Struct_1405a9920_holder_unk00) == 0x40, "Struct_1405a9920_h
 namespace {
 // Struct_1405a9920_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405a9920_holder {
-    Struct_1405a9920_holder_unk00* unk00;  // 00
-    void* unk08;                           // 08
+    Struct_1405a9920_holder_unk00* result;  // 00  src: GUESS (low)
+    void* refBlock;                           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405a9920_holder) == 0x10, "Struct_1405a9920_holder layout");
 }
@@ -48,15 +48,15 @@ struct ReleaseGuard {
 }
 
 extern "C" char sub_1405a9920(Struct_1405a9920_holder* holder /* src: GUESS (low) */) {
-    if (BSPlatform_IsErrorResult(holder->unk00->unk18)) {
+    if (BSPlatform_IsErrorResult(holder->result->unk18)) {
         ReleaseGuard guard;  // src: GUESS (medium) releases held ref on early return
-        guard.p = (RC*)holder->unk08;
+        guard.p = (RC*)holder->refBlock;
         return 0;
     }
     // inner+0x18 is zero here: lazily initialise the sub-object at inner+0x38
-    if (holder->unk00->unk18 == 0)
-        BSPlatform_UpdateMarketplaceContent((MarketplaceContentRecord*)&holder->unk00->unk38);
+    if (holder->result->unk18 == 0)
+        BSPlatform_UpdateMarketplaceContent((MarketplaceContentRecord*)&holder->result->unk38);
     ReleaseGuard guard;  // src: GUESS (medium) releases held ref on success path
-    guard.p = (RC*)holder->unk08;
+    guard.p = (RC*)holder->refBlock;
     return 1;
 }

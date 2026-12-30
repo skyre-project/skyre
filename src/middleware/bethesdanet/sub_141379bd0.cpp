@@ -9,7 +9,7 @@ namespace {
 // Struct_141379bd0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141379bd0_obj {
     unsigned char _pad_0[0xA0];
-    unsigned char unkA0[0x8];  // A0  src: SHAPE (embedded object: address only)
+    unsigned char responseInfo[0x8];  // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141379bd0_obj) == 0xA8, "Struct_141379bd0_obj layout");
 }
@@ -21,7 +21,7 @@ struct Struct_141379bd0_a3 {
     unsigned int status;                 // 0C
     unsigned int code;                 // 10
     unsigned char _pad_14[0x1E14];
-    char* unk1E28;                      // 1E28
+    char* body;                      // 1E28  src: GUESS (medium)
     long long context;                  // 1E30
 };
 static_assert(sizeof(Struct_141379bd0_a3) == 0x1E38, "Struct_141379bd0_a3 layout");
@@ -40,8 +40,8 @@ namespace {
 // Struct_141379bd0_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141379bd0_v10 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    char unk10;                         // 10
+    unsigned long long length;           // 08  src: GUESS (medium)
+    char inlineText;                         // 10  src: GUESS (medium)
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_141379bd0_v10) == 0x18, "Struct_141379bd0_v10 layout");
@@ -51,8 +51,8 @@ namespace {
 // Struct_141379bd0_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141379bd0_v14 {
     unsigned char _pad_0[0x80];
-    unsigned char unk80[0x450];         // 80  src: SHAPE (embedded object: address only)
-    unsigned char unk4D0;               // 4D0
+    unsigned char body[0x450];         // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char hasBody;               // 4D0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141379bd0_v14) == 0x4D1, "Struct_141379bd0_v14 layout");
 }
@@ -110,16 +110,16 @@ extern "C" void** sub_141379bd0(void** self /* src: GUESS (medium) */, void** ou
     entry.b = unk10;
     entry.s1_len = 0;
     entry.s1_buf[0] = 0;
-    FixedString_Append_8baf0((char*)&entry.s1_ptr, &escapedMessage->unk10, escapedMessage->unk08);
-    escapedMessage->unk08 = 0;
-    escapedMessage->unk10 = 0;
+    FixedString_Append_8baf0((char*)&entry.s1_ptr, &escapedMessage->inlineText, escapedMessage->length);
+    escapedMessage->length = 0;
+    escapedMessage->inlineText = 0;
 
     entry.s2_len = 0;
     entry.s2_buf[0] = 0;
     FixedString_Append_28a50((char*)&entry.s2_ptr, text);
 
     Struct_141379bd0_obj* obj = (Struct_141379bd0_obj*)self[0x43fa];
-    bnet_HttpResponseInfo_ctor((char*)&obj->unkA0, (char*)&entry);
+    bnet_HttpResponseInfo_ctor((char*)&obj->responseInfo, (char*)&entry);
 
     void* resultObject;
     {
@@ -127,7 +127,7 @@ extern "C" void** sub_141379bd0(void** self /* src: GUESS (medium) */, void** ou
         resultObject = ((Fn33f8a0)(void*)&bnet_ResultFromHttpStatus_Thunk)(object->status, object->code, object->context);
     }
 
-    unsigned char* unk1E28 = (unsigned char*)object->unk1E28;
+    unsigned char* unk1E28 = (unsigned char*)object->body;
     unsigned char* rangeEnd = unk1E28 + (uint64_t)object->context;
 
     {
@@ -138,7 +138,7 @@ extern "C" void** sub_141379bd0(void** self /* src: GUESS (medium) */, void** ou
         std_vector_ctor_767a0((uint64_t*)&vec, unk1E28, rangeEnd);
 
         Struct_141379bd0_v14* operation = (Struct_141379bd0_v14*)self[0x43fa];
-        Vec24* unk80 = (Vec24*)&operation->unk80;
+        Vec24* unk80 = (Vec24*)&operation->body;
         if (unk80 != &vec) {
             if (unk80->p0 && g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
                 g_bnet_ModDetails_dtor_ptr(unk80->p0);
@@ -147,7 +147,7 @@ extern "C" void** sub_141379bd0(void** self /* src: GUESS (medium) */, void** ou
             unk80->p2 = vec.p2;
             vec.p0 = nullptr;
         }
-        operation->unk4D0 = 1;
+        operation->hasBody = 1;
     }
 
     if (bnet_HttpResponse_HasError((char*)object)) {

@@ -343,7 +343,7 @@ namespace {
 // Struct_141067e90_curShape: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141067e90_curShape {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int shapeType;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_141067e90_curShape) == 0x20, "Struct_141067e90_curShape layout");
@@ -353,7 +353,7 @@ namespace {
 // Struct_141067e90_v16: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141067e90_v16 {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int shapeType;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
     float radiusVal;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
@@ -414,8 +414,8 @@ namespace {
 // Struct_141067e90_queryBytes: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141067e90_queryBytes {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10
-    void* unk20;                        // 20
+    unsigned char contactNormal[0x10];          // 10  src: GUESS (medium)
+    void* otherCollidable;                        // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
     void* queryCollidable;                        // 30  src: GUESS (low)
     unsigned int keyIndex;                 // 38  src: GUESS (low)
@@ -715,7 +715,7 @@ namespace {
 // Struct_141063880_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141063880_self {
     unsigned char _pad_0[0xC0];
-    float unkC0;  // C0
+    float rotCenter;  // C0  src: GUESS (medium)
     unsigned char _pad_C4[0xFC];
     float unk1C0;  // 1C0
 };
@@ -1645,7 +1645,7 @@ bool bhkCharacterController::IsStep(void* query /* src: GUESS (medium) */) {
     SKD_FN(141067e90);
     Struct_141067e90_queryBytes* queryBytes = (Struct_141067e90_queryBytes*)query;  // src: GUESS (low) raw byte view of query
 
-    char* ownerBytes = (char*)queryBytes->unk20;
+    char* ownerBytes = (char*)queryBytes->otherCollidable;
     Opaque_141067e90_v5* ownerAddr = (Opaque_141067e90_v5*)(ownerBytes + (intptr_t)((hkpCollidable*)ownerBytes)->ownerOffset);
 
     hkpCollidable* queryCollidable = (hkpCollidable*)queryBytes->queryCollidable;
@@ -1688,9 +1688,9 @@ bool bhkCharacterController::IsStep(void* query /* src: GUESS (medium) */) {
     hkpShape* shapeObj = (hkpShape*)*(void**)queryBytes->queryCollidable;
     void* shapeCopy = shapeObj;
     float radiusVal = this->radius;
-    Struct_141067e90_v16* contactHolder = (Struct_141067e90_v16*)*(char**)queryBytes->unk20;
+    Struct_141067e90_v16* contactHolder = (Struct_141067e90_v16*)*(char**)queryBytes->otherCollidable;
     void* v71_ptr = contactHolder;
-    uint32_t type89 = contactHolder->unk18;
+    uint32_t type89 = contactHolder->shapeType;
     if (type89 == 5) {
         radiusVal = contactHolder->radiusVal;
     }
@@ -1730,12 +1730,12 @@ bool bhkCharacterController::IsStep(void* query /* src: GUESS (medium) */) {
     __m128 masked = _mm_andnot_ps(zeroLen, invLen);
     moveDir = _mm_mul_ps(moveDir, _mm_shuffle_ps(masked, masked, 0));
 
-    __m128 dirDotVec = _mm_mul_ps((*(__m128*)&queryBytes->unk10), moveDir);
+    __m128 dirDotVec = _mm_mul_ps((*(__m128*)&queryBytes->contactNormal), moveDir);
     float dot = _mm_cvtss_f32(_mm_add_ss(_mm_shuffle_ps(dirDotVec, dirDotVec, 0xAA), _mm_add_ss(_mm_shuffle_ps(dirDotVec, dirDotVec, 0x55), dirDotVec)));
     float dotScalar = dot;
 
     if (dot < 0.0f) {
-        hkpCollidable* backCollidable = (hkpCollidable*)queryBytes->unk20;
+        hkpCollidable* backCollidable = (hkpCollidable*)queryBytes->otherCollidable;
         if ((unsigned char)backCollidable->broadPhaseHandle.type != 1 || ((char*)backCollidable + (intptr_t)(int8_t)(unsigned char)backCollidable->ownerOffset) == nullptr) {
             tooHighFlag = true;
         }
@@ -1868,7 +1868,7 @@ bool bhkCharacterController::IsStep(void* query /* src: GUESS (medium) */) {
             }
             void** dataPtr = arr.d.data;
             Struct_141067e90_curShape* curShape;
-            if (!prevWasTag && (curShape = (Struct_141067e90_curShape*)*(void**)((char*)dataPtr + byteOffset), curShape->unk18 == 0xA)) {
+            if (!prevWasTag && (curShape = (Struct_141067e90_curShape*)*(void**)((char*)dataPtr + byteOffset), curShape->shapeType == 0xA)) {
                 if (curSize == (arr.d.capAndFlags & 0x3FFFFFFF)) {
                     hkArrayUtil_reserveMore((void***)&hkContainerHeapAllocator_s_alloc, &arr.d, 8);
                     curShape = (Struct_141067e90_curShape*)*(void**)((char*)dataPtr + byteOffset);
@@ -1954,7 +1954,7 @@ char* bhkCharacterController::Construct_141063880(bhkCharacterControllerCinfo* c
     vput((char*)&((bhkCharacterController*)self)->outVelocity, kVec4_Zero_copy2);
     vput((char*)((bhkCharacterController*)self)->initialVelocity, kVec4_Zero_copy2);
     vput((char*)((bhkCharacterController*)self)->velocityMod, kVec4_Zero_copy2);
-    _mm_storeu_ps(&((Struct_141063880_self*)self)->unkC0, _mm_loadu_ps((const float*)&cinfo->rotCenter));
+    _mm_storeu_ps(&((Struct_141063880_self*)self)->rotCenter, _mm_loadu_ps((const float*)&cinfo->rotCenter));
     vput((char*)((bhkCharacterController*)self)->pushDelta, kVec4_Zero_copy2);
     vput((char*)((bhkCharacterController*)self)->fakeSupportStart, kVec4_0_0_1_0);
     vput((char*)((bhkCharacterController*)self)->up, kVec4_Zero_copy2);

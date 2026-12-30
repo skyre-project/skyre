@@ -16,7 +16,7 @@ namespace {
 // Struct_140b3aab0_out_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b3aab0_out_h {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20
+    unsigned char shapeKeys[0x8];  // 20  src: GUESS (medium)
 };
 }
 
@@ -32,9 +32,9 @@ namespace {
 // Struct_140b3aab0_out_3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b3aab0_out_3 {
     unsigned char _pad_0[0x60];
-    float unk60;  // 60
+    float secondHitFraction;  // 60  src: GUESS (medium)
     unsigned char _pad_64[0x4C];
-    float unkB0;  // B0
+    float thirdHitFraction;  // B0  src: GUESS (medium)
     unsigned char _pad_B4[0x4C];
     float unk100;  // 100
 };
@@ -47,7 +47,7 @@ struct Struct_140b3aab0_out_2 {
     unsigned char _pad_0[0x10];
     unsigned int frac;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x2C];
-    int unk40;  // 40
+    int shapeKeyIndex;  // 40  src: GUESS (medium)
     unsigned char _pad_44[0xC];
 };
 static_assert(sizeof(Struct_140b3aab0_out_2) == 0x50, "Struct_140b3aab0_out_2 layout");
@@ -57,9 +57,9 @@ namespace {
 // Struct_140b3aab0_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b3aab0_out {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int hitFraction;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x2C];
-    int unk40;  // 40
+    int shapeKeyIndex;  // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_140b3aab0_out) == 0x48, "Struct_140b3aab0_out layout");
@@ -138,8 +138,8 @@ extern "C" void* sub_140b3aab0(hkpSphereShape* self, void* result, void* input, 
     __m128 root = _mm_or_ps(_mm_and_ps(_mm_mul_ps(nr, disc), pos), _mm_andnot_ps(pos, zero));
 
     __m128 f0 = _mm_load_ss((float*)&out->frac);
-    __m128 f2 = _mm_load_ss((float*)&((Struct_140b3aab0_out_3*)out)->unkB0);
-    __m128 f1 = _mm_load_ss((float*)&((Struct_140b3aab0_out_3*)out)->unk60);
+    __m128 f2 = _mm_load_ss((float*)&((Struct_140b3aab0_out_3*)out)->thirdHitFraction);
+    __m128 f1 = _mm_load_ss((float*)&((Struct_140b3aab0_out_3*)out)->secondHitFraction);
     __m128 f3 = _mm_load_ss((float*)&((Struct_140b3aab0_out_3*)out)->unk100);
     __m128 fractions = _mm_unpacklo_ps(_mm_unpacklo_ps(f0, f2), _mm_unpacklo_ps(f1, f3));
     __m128 active = _mm_and_ps(*res, pos);
@@ -173,7 +173,7 @@ extern "C" void* sub_140b3aab0(hkpSphereShape* self, void* result, void* input, 
             uint32_t frac = ((uint32_t*)&loc.t)[k];
             *(__m128*)out = loc.v[k];
             *(uint32_t*)&out->frac = frac;
-            ((uint32_t*)((Struct_140b3aab0_out_h*)out)->unk20)[(long long)out->unk40] = 0xffffffff;
+            ((uint32_t*)((Struct_140b3aab0_out_h*)out)->shapeKeys)[(long long)out->shapeKeyIndex] = 0xffffffff;
         }
     }
 

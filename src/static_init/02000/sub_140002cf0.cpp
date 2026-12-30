@@ -8,7 +8,7 @@ namespace {
 // Struct_140002cf0_a0: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140002cf0_a0 {
     unsigned char _pad_0[0x2];
-    unsigned short unk02;               // 02
+    unsigned short channelCount;               // 02  src: GUESS (medium)
 };
 }
 
@@ -16,7 +16,7 @@ namespace {
 // Struct_140002cf0_dstArr: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140002cf0_dstArr {
     unsigned char _pad_0[0x2];
-    unsigned short unk02;               // 02
+    unsigned short channelCount;               // 02  src: GUESS (medium)
 };
 }
 
@@ -33,7 +33,7 @@ namespace {
 // Struct_140002cf0_sw: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140002cf0_sw {
     unsigned char _pad_0[0x14];
-    int unk14;                          // 14
+    int channelMask;                          // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140002cf0_sw) == 0x18, "Struct_140002cf0_sw layout");
 }
@@ -75,9 +75,9 @@ extern "C" int sub_140002cf0(MixOwner* self, unsigned n, void** srcArr, void* un
     if ((unsigned char)(self->engine->unk418 & 2) != 2) goto done;
 
     {
-        unsigned short srcCh = ((Struct_140002cf0_a0*)(*srcArr))->unk02;
+        unsigned short srcCh = ((Struct_140002cf0_a0*)(*srcArr))->channelCount;
         unsigned long long uSrc = srcCh;
-        unsigned short dstCh = ((Struct_140002cf0_dstArr*)(*dstArr))->unk02;
+        unsigned short dstCh = ((Struct_140002cf0_dstArr*)(*dstArr))->channelCount;
         unsigned long long uDst = dstCh;
         float* mem = (float*)CoTaskMemAlloc((unsigned long long)((unsigned)dstCh * (unsigned)srcCh) << 2);  // src: GUESS (confidence: low) (read off the code: mem -> float*)
         self->matrix = (float*)mem;
@@ -89,7 +89,7 @@ extern "C" int sub_140002cf0(MixOwner* self, unsigned n, void** srcArr, void* un
             short bits = ((short*)sw)[7];
             short valid = bits;
             if (*(short*)sw == -2) {
-                hr = sw->unk14;
+                hr = sw->channelMask;
                 valid = ((short*)sw)[9];
             }
             int dstMask = 0;

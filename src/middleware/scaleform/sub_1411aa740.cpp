@@ -9,7 +9,7 @@ namespace {
 // Struct_1411aa740_png: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_1411aa740_png {
     unsigned char _pad_0[0x14C];
-    unsigned int unk14C;  // 14C
+    unsigned int mode;  // 14C  src: GUESS (medium)
 };
 }
 
@@ -19,8 +19,8 @@ struct Struct_1411aa740_rec {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     char* buffer;                        // 08  src: GUESS (low)
-    char* unk10;                        // 10
-    long long unk18;                    // 18
+    char* text;                        // 10  src: GUESS (medium)
+    long long textLength;                    // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411aa740_rec) == 0x20, "Struct_1411aa740_rec layout");
 }
@@ -36,10 +36,10 @@ extern "C" int png_set_text_2(void*, void*, void*, int);  // 1411a3940
 
 extern "C" void sub_1411aa740(char* png, PngInfoStruct* info, unsigned length) {
     unsigned long long len = length;
-    if ((*(unsigned char*)&((Struct_1411aa740_png*)png)->unk14C & 1) == 0)
+    if ((*(unsigned char*)&((Struct_1411aa740_png*)png)->mode & 1) == 0)
         png_error(png, "Missing IHDR before tEXt");
-    if ((*(unsigned*)&((Struct_1411aa740_png*)png)->unk14C & 4) != 0)
-        *(unsigned*)&((Struct_1411aa740_png*)png)->unk14C |= 8;
+    if ((*(unsigned*)&((Struct_1411aa740_png*)png)->mode & 4) != 0)
+        *(unsigned*)&((Struct_1411aa740_png*)png)->mode |= 8;
     char* buf = (char*)png_malloc_warn(png, length + 1);
     if (buf == 0) {
         png_warning_a16f0(png, "No memory to process text chunk.");
@@ -66,9 +66,9 @@ extern "C" void sub_1411aa740(char* png, PngInfoStruct* info, unsigned length) {
     long long n = -1;
     rec->buffer = buf;
     rec->unk00 = 0xffffffffu;
-    rec->unk10 = p;
+    rec->text = p;
     do { n++; } while (p[n] != 0);
-    rec->unk18 = n;
+    rec->textLength = n;
     int r = png_set_text_2(png, info, rec, 1);
     png_free(png, buf);
     png_free(png, rec);

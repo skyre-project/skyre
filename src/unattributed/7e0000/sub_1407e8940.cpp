@@ -8,7 +8,7 @@ namespace {
 // Struct_1407e8940_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407e8940_elem {
     unsigned char _pad_0[0x4];
-    float unk04;  // 04
+    float priority;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407e8940_elem) == 0x8, "Struct_1407e8940_elem layout");
 }
@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_1407e8940_elem) == 0x8, "Struct_1407e8940_elem layou
 namespace {
 // Struct_1407e8940_best: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407e8940_best {
-    int unk00;                          // 00
+    int key;                          // 00  src: GUESS (medium)
     float priority;                        // 04  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407e8940_best) == 0x8, "Struct_1407e8940_best layout");
@@ -60,16 +60,16 @@ extern "C" long long sub_1407e8940(long long ignored /* src: GUESS (low) */, lon
     // Scan the list: stop on the tail or on an exact key match; otherwise keep the lowest-priority entry seen.
     do {
         nextLink = cur->next;
-        if ((!nextLink && !cur->elem) || (best && best->unk00 == key))
+        if ((!nextLink && !cur->elem) || (best && best->key == key))
             break;
         ++count;
         elem = (Struct_1407e8940_elem*)cur->elem;
         cur = cur->next;
-        if (!best || elem->unk04 < best->priority || best->unk00 == key)
+        if (!best || elem->priority < best->priority || best->key == key)
             best = (Struct_1407e8940_best*)elem;
     } while (nextLink);
     if (best && count >= 2) {
-        best->unk00 = key;
+        best->key = key;
         best->priority = priority;
     } else {
     L14:
@@ -77,7 +77,7 @@ extern "C" long long sub_1407e8940(long long ignored /* src: GUESS (low) */, lon
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         best = (Struct_1407e8940_best*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 8, 0, 0);
         created = (char*)best;
-        best->unk00 = key;
+        best->key = key;
         best->priority = priority;
         if (head->elem) {
             if (MemoryManager_Instance_uiinitFence != 2)

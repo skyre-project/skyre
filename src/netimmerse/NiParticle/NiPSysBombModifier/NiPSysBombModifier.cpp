@@ -38,7 +38,7 @@ namespace {
 // Struct_140fa77f0_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fa77f0_found {
     unsigned char _pad_0[0x30];
-    unsigned long long unk30;  // 30
+    unsigned long long bombObj;  // 30  src: GUESS (low) (field of NiPSysBombModifier)
 };
 static_assert(sizeof(Struct_140fa77f0_found) == 0x38, "Struct_140fa77f0_found layout");
 }
@@ -46,8 +46,8 @@ static_assert(sizeof(Struct_140fa77f0_found) == 0x38, "Struct_140fa77f0_found la
 namespace {
 // Struct_140fa77f0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fa77f0_entry {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned long long clone;           // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fa77f0_entry) == 0x18, "Struct_140fa77f0_entry layout");
@@ -57,9 +57,9 @@ namespace {
 // Struct_140fa77f0_map: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fa77f0_map {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int mapCapacity;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* mapSentinel;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
     void* buckets;  // 28  src: GUESS (low)
 };
@@ -483,30 +483,30 @@ void NiPSysBombModifier::ProcessClone(long long kCloning /* name src: FO4_PDB */
     // map lookup: buckets at +0x28, bucket count at +0xC, chain sentinel at +0x18, 0x18-byte nodes
     buckets = (char*)map->buckets;
     if (buckets) {
-        entry = &((Struct_140fa77f0_entry*)buckets)[(bucketHash & (map->unk0C - 1))];
+        entry = &((Struct_140fa77f0_entry*)buckets)[(bucketHash & (map->mapCapacity - 1))];
         if (entry->next) {
-            while (entry->unk00 != (unsigned long long)this) {
+            while (entry->key != (unsigned long long)this) {
                 entry = (Struct_140fa77f0_entry*)entry->next;
-                if ((char*)entry == (char*)map->unk18) goto L7;
+                if ((char*)entry == (char*)map->mapSentinel) goto L7;
             }
-            found = (Struct_140fa77f0_found*)entry->unk08;
+            found = (Struct_140fa77f0_found*)entry->clone;
         }
     }
 L7:
     key = (unsigned long long)this->bombObj;
     BSCRC32_CRC_8Bytes(&bucketHash, key);
     buckets = (char*)map->buckets;
-    if (buckets && (entry = &((Struct_140fa77f0_entry*)buckets)[(bucketHash & (map->unk0C - 1))], entry->next)) {
-        while (entry->unk00 != key) {
+    if (buckets && (entry = &((Struct_140fa77f0_entry*)buckets)[(bucketHash & (map->mapCapacity - 1))], entry->next)) {
+        while (entry->key != key) {
             entry = (Struct_140fa77f0_entry*)entry->next;
-            if ((char*)entry == (char*)map->unk18) goto L11;
+            if ((char*)entry == (char*)map->mapSentinel) goto L11;
         }
-        result = entry->unk08;
+        result = entry->clone;
     } else {
     L11:
         result = (unsigned long long)this->bombObj;
     }
-    found->unk30 = result;
+    found->bombObj = result;
     return;
 }
 

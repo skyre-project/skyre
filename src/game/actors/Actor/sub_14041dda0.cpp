@@ -8,7 +8,7 @@ namespace {
 // Struct_14041dda0_unk00: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14041dda0_unk00 {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float bonus;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14041dda0_unk00) == 0xC, "Struct_14041dda0_unk00 layout");
 }
@@ -78,7 +78,7 @@ extern "C" float sub_14041dda0(TESObjectARMO* self /* src: GUESS (medium) */) {
         return 0.0f;
     float sum = 0.0f;  // src: GUESS (medium)
     if (bitMask & 1)
-        sum = ((Struct_14041dda0_unk00*)entries->unk00)->unk08;
+        sum = ((Struct_14041dda0_unk00*)entries->unk00)->bonus;
     if (bitMask & 2)
         sum = sum + entries->unk08->unk08;
     if (bitMask & 4)

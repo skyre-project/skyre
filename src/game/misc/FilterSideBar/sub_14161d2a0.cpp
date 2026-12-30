@@ -8,7 +8,7 @@ namespace {
 // Struct_14161d2a0_focusObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14161d2a0_focusObj {
     void* unk00;                        // 00
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char isEnabled[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14161d2a0_focusObj) == 0x10, "Struct_14161d2a0_focusObj layout");
 }
@@ -46,7 +46,7 @@ extern "C" void** sub_14161d2a0(FilterSideBar* self /* src: GUESS (high) */) {
     float clampedMin = -(maxScroll * scrollStep);  // src: GUESS (low)
     if (scrollDelta >= clampedMin) {
         if ((void**)focusVtbl == (void**)ArrowScroller_vftable) {
-            *(char*)&focusObj->unk08 = 1;
+            *(char*)&focusObj->isEnabled = 1;
         } else {
             (*(void* (**)(void*, bool))focusVtbl->unk28)(focusObj, true);
         }
@@ -63,7 +63,7 @@ extern "C" void** sub_14161d2a0(FilterSideBar* self /* src: GUESS (high) */) {
     } else {
         scrollDelta = clampedMin;
         if ((void**)focusVtbl == (void**)ArrowScroller_vftable)
-            *(char*)&focusObj->unk08 = 0;
+            *(char*)&focusObj->isEnabled = 0;
         else
             focusVtbl = (Struct_14161d2a0_focusVtbl*)(*(void* (**)(void*, bool))focusVtbl->unk28)(focusObj, false);
     }

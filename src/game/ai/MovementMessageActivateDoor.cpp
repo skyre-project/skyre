@@ -33,7 +33,7 @@ struct Struct_1412175d0_self {
 namespace {
 // Struct_1412176b0_self: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_1412176b0_self {
-    char* unk00;  // 00
+    char* door;  // 00  src: GUESS (medium)
 };
 }
 
@@ -41,7 +41,7 @@ namespace {
 // Struct_1412176b0_held: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412176b0_held {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1412176b0_held) == 0x10, "Struct_1412176b0_held layout");
@@ -51,7 +51,7 @@ namespace {
 // Struct_1412176b0_ownerRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412176b0_ownerRef {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412176b0_ownerRef) == 0xC, "Struct_1412176b0_ownerRef layout");
 }
@@ -174,7 +174,7 @@ bool MovementMessageActivateDoor::Init(Struct_1412175d0* ctx /* src: GUESS (low)
 char MovementMessageActivateDoor::Prepare(Struct_1412176b0* ctx /* src: GUESS (low) */, unsigned* outResult /* src: GUESS (medium) */) {
     SKD_FN(1412176b0);
     IPathFollowerAction* self /* src: GUESS (medium) */ = (IPathFollowerAction*)(void*)this;
-    PathingDoor* owner = (PathingDoor*)((Struct_1412176b0_self*)self)[-1].unk00;  // src: GUESS (medium) [retyped owner -> PathingDoor: GUESS (confidence: medium), read off the code]
+    PathingDoor* owner = (PathingDoor*)((Struct_1412176b0_self*)self)[-1].door;  // src: GUESS (medium) [retyped owner -> PathingDoor: GUESS (confidence: medium), read off the code]
     if (!owner) {
         *outResult = 0;
         return 1;
@@ -204,10 +204,10 @@ char MovementMessageActivateDoor::Prepare(Struct_1412176b0* ctx /* src: GUESS (l
             if (msg) {
                 msg->_refCount = 0;
                 *(void**)msg = MovementMessageDoor_vftable;
-                *(void**)&msg->door = *(void**)&((Struct_1412176b0_self*)self)[-1].unk00;
-                Struct_1412176b0_ownerRef* ownerRef = (Struct_1412176b0_ownerRef*)((Struct_1412176b0_self*)self)[-1].unk00;  // src: GUESS (medium)
+                *(void**)&msg->door = *(void**)&((Struct_1412176b0_self*)self)[-1].door;
+                Struct_1412176b0_ownerRef* ownerRef = (Struct_1412176b0_ownerRef*)((Struct_1412176b0_self*)self)[-1].door;  // src: GUESS (medium)
                 if (ownerRef)
-                    _InterlockedIncrement((volatile long*)&ownerRef->unk08);
+                    _InterlockedIncrement((volatile long*)&ownerRef->refCount);
                 *(void**)msg = MovementMessageApproachingDoor_vftable;
             } else {
                 msgRef = 0;
@@ -221,7 +221,7 @@ char MovementMessageActivateDoor::Prepare(Struct_1412176b0* ctx /* src: GUESS (l
                 _InterlockedIncrement((volatile long*)&msgRef->_refCount);
             msgSink->PostMessage(&messageSlot);
             Struct_1412176b0_held* held = (Struct_1412176b0_held*)messageSlot;  // src: GUESS (medium)
-            if (held && _InterlockedExchangeAdd((volatile long*)&held->unk08, -1) == 1)
+            if (held && _InterlockedExchangeAdd((volatile long*)&held->refCount, -1) == 1)
                 ((PolymorphicObject*)held)->DeletingDtor(1);
             if (msgRef && _InterlockedExchangeAdd((volatile long*)&msgRef->_refCount, -1) == 1)
                 ((PolymorphicObject*)msgRef)->DeletingDtor(1);

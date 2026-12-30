@@ -24,10 +24,10 @@ namespace {
 // Struct_140d06990_v4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d06990_v4 {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
-    unsigned char unk18[0x28];          // 18  src: SHAPE (embedded object: address only)
+    void* ownerLib;                        // 10  src: GUESS (medium)
+    unsigned char lock[0x28];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* unk40;                        // 40
     void* img;                        // 48  src: GUESS (low)
 };
@@ -52,12 +52,12 @@ extern "C" void* sub_140d06990(GFxResourceLib* self, bool debugFlag /* src: GUES
     Struct_140d06990_v4* weakLibNode = (Struct_140d06990_v4*)mm->vtbl->Alloc_A(mm, 0x50, 0);
     if (weakLibNode) {
         weakLibNode->unk00 = GRefCountImplCore_vftable;
-        weakLibNode->unk08 = 1;
+        weakLibNode->refCount = 1;
         weakLibNode->unk00 = GFxResourceWeakLib_vftable;
-        GLock_ctor(&weakLibNode->unk18, 0);
+        GLock_ctor(&weakLibNode->lock, 0);
         weakLibNode->unk40 = 0;
         weakLibNode->img = 0;
-        weakLibNode->unk10 = self;
+        weakLibNode->ownerLib = self;
         unsigned imageFlags = 0x1004;
         if (((char*)self)[0x20] == 0)
             imageFlags = 4;

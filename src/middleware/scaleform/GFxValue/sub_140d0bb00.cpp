@@ -11,8 +11,8 @@ namespace {
 // Struct_140d0bb00_out: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d0bb00_out {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    unsigned char unk18;                // 18
+    void* localFrame;                        // 10  src: GUESS (medium)
+    unsigned char flags;                // 18  src: GUESS (medium)
     unsigned char _pad_19[0x7];
 };
 static_assert(sizeof(Struct_140d0bb00_out) == 0x20, "Struct_140d0bb00_out layout");
@@ -22,7 +22,7 @@ namespace {
 // Struct_140d0bb00_a: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d0bb00_a {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d0bb00_a) == 0x14, "Struct_140d0bb00_a layout");
 }
@@ -31,7 +31,7 @@ namespace {
 // Struct_140d0bb00_x: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d0bb00_x {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d0bb00_x) == 0x18, "Struct_140d0bb00_x layout");
@@ -56,19 +56,19 @@ extern "C" GFxTaggedValueSlot* sub_140d0bb00(GFxTaggedValueSlot* out, GASObject*
     }
     out->valueType = 8;
     RefPair* p = ((RefPair * (*)(void*, void*))((void**)o->objectInterfaceVtable)[0x60 / 8])(&o->objectInterfaceVtable, &r);
-    (((Struct_140d0bb00_out*)out)->unk18) = 0;
+    (((Struct_140d0bb00_out*)out)->flags) = 0;
     Struct_140d0bb00_x* x = (Struct_140d0bb00_x*)p->a;
     out->valueData = x;
-    if (x) x->unk10 = (x->unk10 + 1U) & 0x8fffffff;
-    (((Struct_140d0bb00_out*)out)->unk10) = 0;
+    if (x) x->refCount = (x->refCount + 1U) & 0x8fffffff;
+    (((Struct_140d0bb00_out*)out)->localFrame) = 0;
     if (p->b) GASFunctionRefBase_SetLocalFrame(&out->valueData, p->b, p->fl & 1);
-    if (!(r.fl & 2) && r.a && (((Struct_140d0bb00_a*)r.a)->unk10 & 0x3ffffff)) {
-        ((Struct_140d0bb00_a*)r.a)->unk10 -= 1;
+    if (!(r.fl & 2) && r.a && (((Struct_140d0bb00_a*)r.a)->refCount & 0x3ffffff)) {
+        ((Struct_140d0bb00_a*)r.a)->refCount -= 1;
         GRefCountBaseGC_323_ReleaseInternal(r.a);
     }
     r.a = 0;
-    if (!(r.fl & 1) && r.b && (r.b->unk10 & 0x3ffffff)) {
-        r.b->unk10 -= 1;
+    if (!(r.fl & 1) && r.b && (r.b->refCount & 0x3ffffff)) {
+        r.b->refCount -= 1;
         GRefCountBaseGC_323_ReleaseInternal(r.b);
     }
     return out;

@@ -22,7 +22,7 @@ struct Struct_hkbBehaviorGraph_rootGenerator_el_2 {
 namespace {
 // Struct_140bf6460_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bf6460_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char transform[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x28];
 };
 static_assert(sizeof(Struct_140bf6460_data_el) == 0x30, "Struct_140bf6460_data_el layout");
@@ -32,7 +32,7 @@ namespace {
 // Struct_140bf6460_v9: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bf6460_v9 {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int trackCount;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bf6460_v9) == 0x1C, "Struct_140bf6460_v9 layout");
 }
@@ -50,8 +50,8 @@ namespace {
 // Struct_140bf6460_src: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bf6460_src {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char rotation[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char scale[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bf6460_src) == 0x28, "Struct_140bf6460_src layout");
 }
@@ -60,8 +60,8 @@ namespace {
 // Struct_140bf6460_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bf6460_dst {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char rotation[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char scale[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bf6460_dst) == 0x28, "Struct_140bf6460_dst layout");
 }
@@ -106,7 +106,7 @@ extern "C" void* sub_140bf6460(hkaDefaultAnimationControl* self, char* poseB /* 
         return ((VFn)(*(void**)(*(char**)animation + 0x18)))(animation, self->localTime, poseB, poseB, floatSlots, chunkCache);
     }
     Struct_140bf6460_v9* animHeader = (Struct_140bf6460_v9*)*(char**)&self->binding->animation;
-    int unk18 = animHeader->unk18;
+    int unk18 = animHeader->trackCount;
     hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int poseBytes = 0x30 * unk18 + 0x7F;
     int alignedBytes = poseBytes & 0xFFFFFF80;
@@ -129,11 +129,11 @@ extern "C" void* sub_140bf6460(hkaDefaultAnimationControl* self, char* poseB /* 
         do {
             long long trackIndex = idx++;
             short sidx = ((short*)(*(char**)&self->mapper->dstTrackToBoneIndices.data))[trackIndex];
-            Struct_140bf6460_src* src = (Struct_140bf6460_src*)((Struct_140bf6460_data_el*)skeleton->referencePose.data)[(long long)sidx].unk00;
+            Struct_140bf6460_src* src = (Struct_140bf6460_src*)((Struct_140bf6460_data_el*)skeleton->referencePose.data)[(long long)sidx].transform;
             Struct_140bf6460_dst* dst = (Struct_140bf6460_dst*)&((Struct_hkbBehaviorGraph_rootGenerator_el_2*)poseB)[trackIndex];
             *(__m128*)dst = *(__m128*)src;
-            (*(__m128*)&dst->unk10) = *(__m128*)src->unk10;
-            *(__m128*)&dst->unk20 = *(__m128*)src->unk20;
+            (*(__m128*)&dst->rotation) = *(__m128*)src->rotation;
+            *(__m128*)&dst->scale = *(__m128*)src->scale;
         } while ((int)idx < size);
     }
 

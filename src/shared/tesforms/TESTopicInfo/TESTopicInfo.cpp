@@ -26,7 +26,7 @@
 namespace {
 // Struct_1403f22c0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403f22c0_node {
-    void* unk00;                        // 00
+    void* item;                        // 00  src: GUESS (medium)
     void* unlinked;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403f22c0_node) == 0x10, "Struct_1403f22c0_node layout");
@@ -45,8 +45,8 @@ static_assert(sizeof(Struct_1403f1b90_bucket) == 0x18, "Struct_1403f1b90_bucket 
 namespace {
 // Struct_1403f22c0_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403f22c0_bucket {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* key;                        // 00  src: GUESS (medium)
+    void* entryList;                        // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403f22c0_bucket) == 0x18, "Struct_1403f22c0_bucket layout");
@@ -666,23 +666,23 @@ void TESTopicInfo::ClearData() {
                     bucket = &((Struct_1403f22c0_bucket*)g_TESTopicInfo_KillSDM_ptr)[((g_TESTopicInfo_KillSDM_qword - 1) & *(unsigned*)&key)];
                     if (bucket->next) {
                         void* sent = g_TESTopic_RebuildRandomizedChainList_pBucketEntry;  // src: GUESS (low) sentinel end of bucket chain
-                        while ((char*)bucket->unk00 != (char*)this) {
+                        while ((char*)bucket->key != (char*)this) {
                             bucket = (Struct_1403f22c0_bucket*)bucket->next;
                             if (bucket == sent) goto LABEL_13;
                         }
-                        node = (Struct_1403f22c0_node*)bucket->unk08;
+                        node = (Struct_1403f22c0_node*)bucket->entryList;
                     }
                 }
             LABEL_13:
                 unlinked = (Struct_1403f22c0_node*)node->unlinked;
                 if (unlinked) {
                     node->unlinked = unlinked->unlinked;
-                    node->unk00 = unlinked->unk00;
+                    node->item = unlinked->item;
                     unlinked->unlinked = 0;
-                    unlinked->unk00 = 0;
+                    unlinked->item = 0;
                     operator_delete_sized(unlinked, 0x10);
                 } else {
-                    node->unk00 = 0;
+                    node->item = 0;
                 }
             }
             for (cur = list->next; cur; list->next = cur) {

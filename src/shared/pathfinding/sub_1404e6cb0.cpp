@@ -10,15 +10,15 @@ namespace {
 // Struct_1404e6cb0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404e6cb0_self {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int doorCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    void* unk18;  // 18
+    void* waypoints;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    unsigned int unk28;  // 28
+    unsigned int waypointCount;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char startPosition[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_38[0x4];
-    unsigned char unk3C[0x4];  // 3C  src: SHAPE (embedded object: address only)
+    unsigned char endPosition[0x4];  // 3C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404e6cb0_self) == 0x40, "Struct_1404e6cb0_self layout");
 }
@@ -37,14 +37,14 @@ __forceinline float Dist(float dx /* src: GUESS (high) */, float dy /* src: GUES
 }
 
 extern "C" float sub_1404e6cb0(Struct_1404e6cb0_self* self) {
-    if (!self->unk10)
+    if (!self->doorCount)
         return -1.0f;
-    unsigned n = self->unk28;  // src: GUESS (medium) waypoint count
-    float* start = (float*)&self->unk30;  // src: GUESS (medium) route start point
-    float* end = (float*)&self->unk3C;  // src: GUESS (medium) route end point
+    unsigned n = self->waypointCount;  // src: GUESS (medium) waypoint count
+    float* start = (float*)&self->startPosition;  // src: GUESS (medium) route start point
+    float* end = (float*)&self->endPosition;  // src: GUESS (medium) route end point
     if (!n)
         return Dist(end[0] - start[0], end[1] - start[1], end[2] - start[2]);
-    Waypoint* w = (Waypoint*)self->unk18;  // src: GUESS (medium) waypoint array
+    Waypoint* w = (Waypoint*)self->waypoints;  // src: GUESS (medium) waypoint array
     float* p = w[0].ref;  // src: GUESS (low) reference object of the current waypoint
     float total = Dist(p[0x15] - start[0], p[0x16] - start[1], p[0x17] - start[2]);  // src: GUESS (medium) accumulated route length
     for (unsigned i = 1; i < n; ++i) {  // src: GUESS (high) loop index

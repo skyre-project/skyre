@@ -14,7 +14,7 @@
 namespace {
 // Struct_140ed2390_found: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ed2390_found {
-    void* unk00;                        // 00
+    void* next;                        // 00  src: GUESS (medium)
     void* loc;                        // 08  src: GUESS (low)
     unsigned int pri;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -74,11 +74,11 @@ extern "C" void sub_140ed2390(BSResource___A0xac99f91c__GlobalLocations* self /*
         if (cur->pri >= pri) break;
         if (cur->loc == (char*)loc) {
             found = cur;
-            cur = (Struct_140ed2390_found*)cur->unk00;
+            cur = (Struct_140ed2390_found*)cur->next;
             *link = cur;
         } else {
             link = (void**)cur;
-            cur = (Struct_140ed2390_found*)cur->unk00;
+            cur = (Struct_140ed2390_found*)cur->next;
         }
     }
     void** insertAfter = link;  // src: GUESS (medium) position where the scan stopped
@@ -87,7 +87,7 @@ extern "C" void sub_140ed2390(BSResource___A0xac99f91c__GlobalLocations* self /*
         while ((probe = (Struct_140ed2390_found*)*link) != 0) {
             if (probe->loc == (char*)loc) {
                 found = (Struct_140ed2390_found*)*link;
-                *link = probe->unk00;
+                *link = probe->next;
             } else {
                 link = (void**)*link;
             }
@@ -96,7 +96,7 @@ extern "C" void sub_140ed2390(BSResource___A0xac99f91c__GlobalLocations* self /*
         // No match in the list: reuse a free node, or allocate one.
         found = (Struct_140ed2390_found*)(self->free);
         if (found) {
-            self->free = found->unk00;
+            self->free = found->next;
         } else {
             found = (Struct_140ed2390_found*)new Node();
         }
@@ -115,7 +115,7 @@ extern "C" void sub_140ed2390(BSResource___A0xac99f91c__GlobalLocations* self /*
         if (!probeOk) head = insertAfter;
         found->loc = loc;
         found->pri = pri;
-        found->unk00 = *head;
+        found->next = *head;
         *head = found;
     }
 }

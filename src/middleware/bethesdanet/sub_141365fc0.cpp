@@ -10,8 +10,8 @@ namespace {
 // Struct_141365fc0_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141365fc0_v12 {
     char* unk00;                        // 00
-    unsigned char unk08[0x4];           // 08  src: SHAPE (embedded object: address only)
-    int unk0C;                          // 0C
+    unsigned char refCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int weakCount;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141365fc0_v12) == 0x10, "Struct_141365fc0_v12 layout");
 }
@@ -19,9 +19,9 @@ static_assert(sizeof(Struct_141365fc0_v12) == 0x10, "Struct_141365fc0_v12 layout
 namespace {
 // Struct_141365fc0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141365fc0_v8 {
-    unsigned long long unk00;  // 00
+    unsigned long long heapText;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x18];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char inlineText[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141365fc0_v8) == 0x28, "Struct_141365fc0_v8 layout");
 }
@@ -66,10 +66,10 @@ extern "C" void* sub_141365fc0(Struct_14134b2f0* rbx, unsigned long long* shared
     bnet_Url_AppendParameter(urlStorage, str_keepBinaries, (void*)boolText);
 
     void* arg;
-    if (((unsigned long long*)url)[2] == url->unk00)
-        arg = &url->unk20;
+    if (((unsigned long long*)url)[2] == url->heapText)
+        arg = &url->inlineText;
     else
-        arg = (void*)url->unk00;
+        arg = (void*)url->heapText;
     bnet_Request_ctor_d39a0(rbx, 10, arg, 2, 0, 0);
 
     rbx->unk00 = bnet_Mods_ContentRequest_Base_vftable;
@@ -108,10 +108,10 @@ extern "C" void* sub_141365fc0(Struct_14134b2f0* rbx, unsigned long long* shared
 
     controlBlock = (Struct_141365fc0_v12*)sharedSession[1];
     if (controlBlock) {
-        rc = (volatile long*)&controlBlock->unk08;
+        rc = (volatile long*)&controlBlock->refCount;
         if (_InterlockedExchangeAdd(rc, -1) == 1) {
             (*(void (**)(char*))(controlBlock->unk00))((char*)controlBlock);
-            rc = (volatile long*)&controlBlock->unk0C;
+            rc = (volatile long*)&controlBlock->weakCount;
             if (_InterlockedExchangeAdd(rc, -1) == 1)
                 (*(void (**)(char*))(controlBlock->unk00 + 8))((char*)controlBlock);
         }

@@ -17,7 +17,7 @@ namespace {
 // Struct_1409e6a10_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409e6a10_self {
     unsigned char _pad_0[0x338];
-    Struct_1409e6a10_unk338* unk338;  // 338
+    Struct_1409e6a10_unk338* handlePolicy;  // 338  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409e6a10_self) == 0x340, "Struct_1409e6a10_self layout");
 }
@@ -62,7 +62,7 @@ extern "C" long long sub_1409e6a10(Struct_1409e6a10_self* self /* src: GUESS (me
             value = _byteswap_ulong(value);
         count = value;
     }
-    long long item = (*(long long (**)(long long))(self->unk338)->unk18)((long long)&self->unk338);  // src: GUESS (medium)
+    long long item = (*(long long (**)(long long))(self->handlePolicy)->unk18)((long long)&self->handlePolicy);  // src: GUESS (medium)
     if (count) {
         do {
             if (!ok)
@@ -70,7 +70,7 @@ extern "C" long long sub_1409e6a10(Struct_1409e6a10_self* self /* src: GUESS (me
             ok = (*(unsigned char (**)(long long, char*, long long*))(*(char**)visitor + 0x18))(visitor, stream, &item);
             if (ok) {
                 BSTScatterTable_Insert_4f8c0((void*)((long long)self + 0x7B0), &item);
-                (*(void (**)(long long, long long))(self->unk338)->unk48)((long long)&self->unk338, item);
+                (*(void (**)(long long, long long))(self->handlePolicy)->unk48)((long long)&self->handlePolicy, item);
             }
             ++index;
         } while (index < count);

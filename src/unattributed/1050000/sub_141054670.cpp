@@ -13,7 +13,7 @@ namespace {
 // Struct_141054670_ref_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141054670_ref_target {
     unsigned char _pad_0[0x150];
-    unsigned char unk150[0x8];  // 150  src: SHAPE (embedded object: address only)
+    unsigned char motion[0x8];  // 150  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141054670_ref_target) == 0x158, "Struct_141054670_ref_target layout");
 }
@@ -39,7 +39,7 @@ namespace {
 struct Struct_141054670_owner {
     void* unk00;  // 00
     unsigned char _pad_8[0x38];
-    void* unk40;  // 40
+    void* collisionObject;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141054670_owner) == 0x48, "Struct_141054670_owner layout");
 }
@@ -48,9 +48,9 @@ namespace {
 // Struct_141054670_child_container: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141054670_child_container {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_141054670_child_container) == 0x128, "Struct_141054670_child_container layout");
@@ -66,7 +66,7 @@ extern "C" unsigned long long sub_141054670(Struct_141054670_owner* owner /* src
 extern "C" unsigned long long sub_141054670(Struct_141054670_owner* owner /* src: GUESS (low) */, float* scale_ptr /* src: GUESS (low) */) {
     unsigned long long ret = 0;  // src: GUESS (medium) accumulated early-out flag
     if (owner == 0) return 0;
-    char* list_head = (char*)owner->unk40;  // src: GUESS (medium) sentinel list head
+    char* list_head = (char*)owner->collisionObject;  // src: GUESS (medium) sentinel list head
     if (list_head != 0) {
         Struct_141054670_entry* entry = (Struct_141054670_entry*)((void* (*)(void*))((void**)*(void**)list_head)[2])(list_head);  // src: GUESS (medium) list walk cursor
         bool found = false;  // src: GUESS (high)
@@ -84,7 +84,7 @@ extern "C" unsigned long long sub_141054670(Struct_141054670_owner* owner /* src
             if (coll_obj != 0 && coll_obj->referencedObject != nullptr) {
                 Struct_141054670_ref_target* ref_target = (Struct_141054670_ref_target*)*(char**)&coll_obj->referencedObject;  // src: GUESS (medium) referenced object
                 hkpMotion* override_obj = hkpRigidBody_getStoredDynamicMotion(ref_target);  // retail passes it (Hex-Rays dropped the argument, 2026-11-11) (src: GUESS (low))
-                hkpMotion* payload_owner = (hkpMotion*)((override_obj == 0) ? (char*)&ref_target->unk150 : (char*)override_obj);  // src: GUESS (medium) payload owner
+                hkpMotion* payload_owner = (hkpMotion*)((override_obj == 0) ? (char*)&ref_target->motion : (char*)override_obj);  // src: GUESS (medium) payload owner
                 float payload_scalar = bhkRigidBody_GetInverseMass(payload_owner);  // src: GUESS (medium) payload scalar
                 if (payload_scalar > 0.0f) {
                     float scale = *scale_ptr;  // src: GUESS (medium) caller-supplied multiplier
@@ -101,13 +101,13 @@ extern "C" unsigned long long sub_141054670(Struct_141054670_owner* owner /* src
     }
     Struct_141054670_child_container* child_container = (Struct_141054670_child_container*)((void* (*)(void*))((void**)owner->unk00)[3])(owner);  // src: GUESS (medium) child container
     if (child_container != 0) {
-        unsigned short child_count = child_container->unk122;  // src: GUESS (medium) number of children
+        unsigned short child_count = child_container->childCount;  // src: GUESS (medium) number of children
         if (child_count != 0) {
             unsigned int i = 0;  // src: GUESS (high) loop index
             u64 byte_off = 0;  // src: GUESS (high) byte offset into child array
             do {
                 if ((unsigned int)ret == 1) return ret;
-                Opaque_141054670_child_node* child_node = (Opaque_141054670_child_node*)*(void**)((char*)child_container->unk118 + byte_off);  // src: GUESS (medium) child node
+                Opaque_141054670_child_node* child_node = (Opaque_141054670_child_node*)*(void**)((char*)child_container->children + byte_off);  // src: GUESS (medium) child node
                 ret = sub_141054670((Struct_141054670_owner*)child_node, scale_ptr);  // src: GUESS (low)
                 byte_off += 8;
                 ++i;

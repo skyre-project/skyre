@@ -31,7 +31,7 @@ namespace {
 // Struct_141488da0_j: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141488da0_j {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long name;  // 08  src: GUESS (medium)
 };
 }
 
@@ -349,17 +349,17 @@ struct LockRel {
 namespace {
 // Struct_141488da0_sItem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141488da0_sItem {
-    int unk00;  // 00
+    int refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned long long unk08;  // 08
+    unsigned long long name;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141488da0_sItem) == 0x10, "Struct_141488da0_sItem layout");
 }
 namespace {
 // Struct_141488da0_lockPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141488da0_lockPtr {
-    unsigned int unk00;                 // 00
-    int unk04;                          // 04
+    unsigned int owningThread;                 // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141488da0_lockPtr) == 0x8, "Struct_141488da0_lockPtr layout");
 }
@@ -618,13 +618,13 @@ namespace {
 // Struct_1414897b0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414897b0_self {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* vm;                        // 08  src: GUESS (low) (field of BSScript__ObjectBindPolicy)
     void* handler;                        // 10  src: GUESS (low)
-    unsigned long unk18;                // 18
+    unsigned long lock;                // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x10];
-    unsigned int unk2C;                 // 2C
-    unsigned int unk30;                 // 30
-    unsigned int unk34;                 // 34
+    unsigned int capacity;                 // 2C  src: GUESS (medium)
+    unsigned int freeCount;                 // 30  src: GUESS (medium)
+    unsigned int lastFreeIndex;                 // 34  src: GUESS (low)
     unsigned char _pad_38[0x10];
     void* entries;  // 48  src: GUESS (low)
 };
@@ -1408,16 +1408,16 @@ unsigned long long BSScript__ObjectBindPolicy::AddBoundInfo(unsigned long long f
                         do {
                             Struct_141488da0_sItem* sItem = (Struct_141488da0_sItem*)scrap.data[i];
                             int** list = (curCount > 1) ? (int**)curPtr : (int**)&entry.ptr;
-                            existingKey = ((Struct_141488da0_j*)list[j])->unk08;
-                            k2 = sItem->unk08;
+                            existingKey = ((Struct_141488da0_j*)list[j])->name;
+                            k2 = sItem->name;
                             found = (existingKey == k2);
                             if (existingKey == k2) {
                                 int** dstList = (curCount > 1) ? (int**)curPtr : (int**)&entry.ptr;
                                 int* oldItem = dstList[j];
-                                if (&sItem->unk00 != oldItem) {
+                                if (&sItem->refCount != oldItem) {
                                     if (sItem)
                                         _InterlockedIncrement((volatile long*)sItem);
-                                    dstList[j] = &sItem->unk00;
+                                    dstList[j] = &sItem->refCount;
                                     BSScript_BoundScript_DecRef(oldItem);
                                     curPtr = entry.ptr;
                                     curCount = entry.count;
@@ -1524,10 +1524,10 @@ unsigned long long BSScript__ObjectBindPolicy::AddBoundInfo(unsigned long long f
 
         if (lockPtr) {
             _mm_lfence();
-            if ((unsigned long)lockPtr->unk00 == GetCurrentThreadId()) {
-                volatile long* cnt = (volatile long*)&lockPtr->unk04;
+            if ((unsigned long)lockPtr->owningThread == GetCurrentThreadId()) {
+                volatile long* cnt = (volatile long*)&lockPtr->lockCount;
                 if (*cnt == 1) {
-                    lockPtr->unk00 = 0;
+                    lockPtr->owningThread = 0;
                     _mm_mfence();
                     _InterlockedCompareExchange(cnt, 0, 1);
                 } else {
@@ -1802,9 +1802,9 @@ void BSScript__ObjectBindPolicy::Reset() {
     TagScope_1414897b0 tag1(0x18);  // src: GUESS (low)
     (*(void (**)(char*))((void**)self->unk00 + 4))((char*)self);
 
-    SpinLockGuard_1414897b0 lockGuard((volatile unsigned long*)&self->unk18);  // src: GUESS (low)
+    SpinLockGuard_1414897b0 lockGuard((volatile unsigned long*)&self->lock);  // src: GUESS (low)
 
-    void* holder = self->unk08;  // src: GUESS (low)
+    void* holder = self->vm;  // src: GUESS (low)
     void* listObj = (*(void* (**)(void*))(*(void***)holder + 0x2D))(holder);  // src: GUESS (low)
     Opaque_1414897b0_keyTarget* keyTarget = (Opaque_1414897b0_keyTarget*)(*(void* (**)(void*))(*(void***)listObj + 3))(listObj);  // src: GUESS (low)
 
@@ -1813,7 +1813,7 @@ void BSScript__ObjectBindPolicy::Reset() {
     uint32_t count = 0;  // src: GUESS (medium)
 
     if (entries) {
-        count = self->unk2C;
+        count = self->capacity;
         if (count) {
             do {
                 --count;
@@ -1830,12 +1830,12 @@ void BSScript__ObjectBindPolicy::Reset() {
                 }
                 ++entries;
             } while (count);
-            count = self->unk2C;
+            count = self->capacity;
         }
     } else {
-        self->unk2C = 0;
+        self->capacity = 0;
     }
 
-    self->unk30 = count;
-    self->unk34 = count;
+    self->freeCount = count;
+    self->lastFreeIndex = count;
 }

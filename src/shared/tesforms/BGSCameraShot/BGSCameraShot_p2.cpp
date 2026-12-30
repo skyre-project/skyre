@@ -33,9 +33,9 @@ namespace {
 // Struct_1403189e0_a0: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_1403189e0_a0 {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* modelVtable;  // 20  src: GUESS (low)
     unsigned char _pad_28[0x20];
-    void* unk48;  // 48
+    void* imageSpaceVtable;  // 48  src: GUESS (low)
 };
 }
 
@@ -259,8 +259,8 @@ namespace {
 void BGSCameraShot::Destruct() {
     SKD_FN(1403189e0);
     *(void**)this = BGSCameraShot_vftable;
-    (((Struct_1403189e0_a0*)this)->unk20) = BGSCameraShot_vftable_TESModel;
-    (((Struct_1403189e0_a0*)this)->unk48) = BGSCameraShot_vftable_TESImageSpaceModifiableForm;
+    (((Struct_1403189e0_a0*)this)->modelVtable) = BGSCameraShot_vftable_TESModel;
+    (((Struct_1403189e0_a0*)this)->imageSpaceVtable) = BGSCameraShot_vftable_TESImageSpaceModifiableForm;
     release_zero((char*)&this->locationNode);
     release_zero((char*)&this->targetNode);
     this->targetRefHandle = BSUntypedPointerHandle_16_10_hNull;
@@ -284,8 +284,8 @@ void BGSCameraShot::Destruct() {
     release_keep((char*)&this->cameraNode);
     release_keep((char*)&this->targetNode);
     release_keep((char*)&this->locationNode);
-    (((Struct_1403189e0_a0*)this)->unk48) = BaseFormComponent_vftable;
-    TESModel_dtor_ea9e0(&(((Struct_1403189e0_a0*)this)->unk20));
+    (((Struct_1403189e0_a0*)this)->imageSpaceVtable) = BaseFormComponent_vftable;
+    TESModel_dtor_ea9e0(&(((Struct_1403189e0_a0*)this)->modelVtable));
     this->TESForm::Destruct();
 }
 

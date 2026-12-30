@@ -18,9 +18,9 @@ struct Struct_140b80320_a1 {
     unsigned char _pad_0[0x10];
     Struct_140b80320_unk10* unk10;  // 10
     unsigned char _pad_18[0x10];
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
-    int unk30;                          // 30
-    int unk34;                          // 34
+    unsigned char pendingPairs[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int pendingCount;                          // 30  src: GUESS (medium)
+    int capacityAndFlags;                          // 34  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b80320_a1) == 0x38, "Struct_140b80320_a1 layout");
 }
@@ -44,18 +44,18 @@ extern "C" void sub_140b80320(Struct_140b80320_a1* pending /* src: GUESS (medium
     h.p = nullptr;
     h.n = 0;
     h.cap = 0x80000000;
-    while (pending->unk30) {
+    while (pending->pendingCount) {
         h.p = nullptr;
         h.n = 0;
         h.cap = 0x80000000;
-        sub_140b80a00((char*)&h, (char*)&pending->unk28);
+        sub_140b80a00((char*)&h, (char*)&pending->pendingPairs);
         pending->unk10->unkF4 = 0;
-        int cnt = pending->unk34 & 0x3fffffff;
+        int cnt = pending->capacityAndFlags & 0x3fffffff;
         if (cnt < 0x10) {
             int newCap = 0x10;
             if (cnt * 2 > 0x10)
                 newCap = cnt * 2;
-            hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&pending->unk28, newCap, 0x18);
+            hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&pending->pendingPairs, newCap, 0x18);
         }
         int n = h.n;
         void** arr = h.p;

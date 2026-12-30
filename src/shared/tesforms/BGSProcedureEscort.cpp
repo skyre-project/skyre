@@ -83,7 +83,7 @@ namespace {
 // Struct_140466c20_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140466c20_v14 {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float radius;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140466c20_v14) == 0x18, "Struct_140466c20_v14 layout");
@@ -93,7 +93,7 @@ namespace {
 // Struct_140466c20_v33: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140466c20_v33 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08;  // 08
+    unsigned char flags;  // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_140466c20_v33) == 0x10, "Struct_140466c20_v33 layout");
@@ -110,7 +110,7 @@ long long CallInitExecState_1404655e0(BGSProcedureEscort* self, void* arContext)
 
 struct Struct_1404655e0_ctx {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* location;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404655e0_ctx) == 0x10, "Struct_1404655e0_ctx layout");
 }
@@ -518,10 +518,10 @@ void BGSProcedureEscort::InitActorLocation(Struct_1404655e0* arContext /* name s
     SKD_FN(1404655e0);
     Struct_1404655e0_ctx* ctx = (Struct_1404655e0_ctx*)arContext->execState;  // src: GUESS (low)
     // Fall back to the class's own vf9 handler when there is no target or it declines.
-    if (!ctx->unk08 || !(*(char (**)(void*))(*(char**)ctx->unk08 + 0x90))(ctx->unk08))
+    if (!ctx->location || !(*(char (**)(void*))(*(char**)ctx->location + 0x90))(ctx->location))
         (*(void (**)(void*, void*))(*(char**)this + 0x48))(this, arContext);  // vf9: InitExecState
-    if (ctx->unk08 && (*(char (**)(void*))(*(char**)ctx->unk08 + 0x90))(ctx->unk08))
-        BGSVisitProceduresInitActorLocation_SetInitialLocation(arVisitor, ctx->unk08);
+    if (ctx->location && (*(char (**)(void*))(*(char**)ctx->location + 0x90))(ctx->location))
+        BGSVisitProceduresInitActorLocation_SetInitialLocation(arVisitor, ctx->location);
 }
 
 namespace {
@@ -607,7 +607,7 @@ void BGSProcedureEscort::InitFollowers(char*** pkgData /* src: GUESS (low) */) {
     float radiusA /* src: GUESS (low) */;
     Struct_140466c20_v14* radiusInput = (Struct_140466c20_v14*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 4u, (Struct_14044bcd0*)(*pkgData)[2]);
     if (radiusInput) {
-        radiusA = radiusInput->unk10;
+        radiusA = radiusInput->radius;
     } else {
         radiusA = (*(float(__fastcall**)(void*))(*(void***)listData->execState + 0xA))(listData->execState);
     }
@@ -615,7 +615,7 @@ void BGSProcedureEscort::InitFollowers(char*** pkgData /* src: GUESS (low) */) {
     float radiusB /* src: GUESS (low) */;
     Struct_140466c20_v14* heightInput = (Struct_140466c20_v14*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 5u, (Struct_14044bcd0*)(*pkgData)[2]);
     if (heightInput) {
-        radiusB = heightInput->unk10;
+        radiusB = heightInput->radius;
     } else {
         radiusB = (*(float(__fastcall**)(void*))(*(void***)listData->execState + 0xA))(listData->execState) + 100.0f;
     }
@@ -671,7 +671,7 @@ void BGSProcedureEscort::InitFollowers(char*** pkgData /* src: GUESS (low) */) {
                                 char* followSlot = (char*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 2u, (Struct_14044bcd0*)(*pkgData)[2]);
                                 BGSPackageDataLocation* followLocation = (BGSPackageDataLocation*)(followSlot ? (followSlot - 8) : nullptr);
                                 Struct_140466c20_v33* mountInput = (Struct_140466c20_v33*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 6u, (Struct_14044bcd0*)(*pkgData)[2]);
-                                unsigned char flag /* src: GUESS (low) */ = mountInput ? ((mountInput->unk08 >> 1) & 1) : 0;
+                                unsigned char flag /* src: GUESS (low) */ = mountInput ? ((mountInput->flags >> 1) & 1) : 0;
                                 this->CreateFollower((Actor*)target, actor, followLocation, (TESPackage*)pathData, radiusA, radiusB, flag);
                                 if (lastHandle == BSUntypedPointerHandle_16_10_hNull)
                                     lastHandle = handle;

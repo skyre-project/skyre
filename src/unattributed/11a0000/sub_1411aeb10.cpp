@@ -10,14 +10,14 @@ struct PngReadContext;
 namespace {
 // Struct_1411aeb10_body: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411aeb10_body {
-    unsigned char unk00;                // 00
-    unsigned char unk01;                // 01
-    unsigned char unk02;                // 02
-    unsigned char unk03;                // 03
-    unsigned char unk04;                // 04
-    unsigned char unk05;                // 05
-    unsigned char unk06;                // 06
-    unsigned char unk07;                // 07
+    unsigned char firstOffsetHigh;                // 00  src: GUESS (medium)
+    unsigned char firstOffsetUpperMid;                // 01  src: GUESS (medium)
+    unsigned char firstOffsetLowerMid;                // 02  src: GUESS (medium)
+    unsigned char firstOffsetLow;                // 03  src: GUESS (medium)
+    unsigned char secondOffsetHigh;                // 04  src: GUESS (medium)
+    unsigned char secondOffsetUpperMid;                // 05  src: GUESS (medium)
+    unsigned char secondOffsetLowerMid;                // 06  src: GUESS (medium)
+    unsigned char secondOffsetLow;                // 07  src: GUESS (medium)
     unsigned char unitType;                // 08  src: GUESS (low)
     unsigned char _pad_9[0x7];
 };
@@ -38,14 +38,14 @@ extern "C" void sub_1411aeb10(Struct_141196a30* stream /* src: GUESS (medium) */
     u64 cookie = security_cookie ^ (unsigned long long)header;  // src: GUESS (medium) [retyped cookie -> u64: GUESS (confidence: low), read off the code]
     if (unitType >= 2)
         png_warning_a16f0((PngReadContext*)stream, "Unrecognized unit type for oFFs chunk");
-    body->unk03 = value0;
-    body->unk00 = value0 >> 24;
-    body->unk01 = value0 >> 16;
-    body->unk02 = value0 >> 8;
-    body->unk04 = value1 >> 24;
-    body->unk05 = value1 >> 16;
-    body->unk06 = value1 >> 8;
-    body->unk07 = value1;
+    body->firstOffsetLow = value0;
+    body->firstOffsetHigh = value0 >> 24;
+    body->firstOffsetUpperMid = value0 >> 16;
+    body->firstOffsetLowerMid = value0 >> 8;
+    body->secondOffsetHigh = value1 >> 24;
+    body->secondOffsetUpperMid = value1 >> 16;
+    body->secondOffsetLowerMid = value1 >> 8;
+    body->secondOffsetLow = value1;
     body->unitType = unitType;
     if (stream) {
         *(unsigned*)header = 0x9000000u;

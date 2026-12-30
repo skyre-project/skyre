@@ -91,8 +91,8 @@ namespace {
 // Struct_14105d680_out: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14105d680_out {
     unsigned char _pad_0[0x4];
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float y;                        // 04  src: GUESS (medium)
+    float z;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14105d680_out) == 0xC, "Struct_14105d680_out layout");
 }
@@ -101,7 +101,7 @@ namespace {
 // Struct_14105d680_src: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14105d680_src {
     unsigned char _pad_0[0x230];
-    unsigned char unk230[0x8];  // 230  src: SHAPE (embedded object: address only)
+    unsigned char linearVelocity[0x8];  // 230  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14105d680_src) == 0x238, "Struct_14105d680_src layout");
 }
@@ -339,7 +339,7 @@ namespace {
 // Struct_1402e2150_base: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402e2150_base {
     unsigned char _pad_0[0x160];
-    unsigned char unk160;  // 160
+    unsigned char motionType;  // 160  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402e2150_base) == 0x161, "Struct_1402e2150_base layout");
 }
@@ -356,7 +356,7 @@ namespace {
 struct Struct_1402e2150_counters {
     unsigned char _pad_0[0x10];
     void* statsRec;                        // 10  src: GUESS (low)
-    int unk18;                          // 18
+    int flaggedCount;                          // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1402e2150_counters) == 0x20, "Struct_1402e2150_counters layout");
@@ -364,13 +364,13 @@ static_assert(sizeof(Struct_1402e2150_counters) == 0x20, "Struct_1402e2150_count
 namespace {
 // Struct_1402e2150_statsRec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402e2150_statsRec {
-    unsigned char unk00;  // 00
+    unsigned char flags;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x3];
-    int unk04;                          // 04
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    int activeCount;                          // 04  src: GUESS (medium)
+    int inactiveCount;                          // 08  src: GUESS (medium)
+    int movingBodyCount;                          // 0C  src: GUESS (low)
     unsigned char _pad_10[0x10];
-    void* unk20;  // 20
+    void* collisionObject;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402e2150_statsRec) == 0x28, "Struct_1402e2150_statsRec layout");
 }
@@ -799,7 +799,7 @@ void* bhkCollisionObject::GetVelocity(char* out /* src: GUESS (medium) */) {
     bhkWorldObject* body = this->body;  // src: GUESS (medium)
     bhkWorldObject* obj = 0;  // src: GUESS (medium)
     *(void**)out = 0;
-    *(unsigned*)&((Struct_14105d680_out*)out)->unk08 = 0;
+    *(unsigned*)&((Struct_14105d680_out*)out)->z = 0;
     if (body) {
         Struct_14105d680_rtti* rtti = (Struct_14105d680_rtti*)body->GetRTTI();  // src: GUESS (medium)
         bool found = false;  // src: GUESS (medium)
@@ -815,18 +815,18 @@ void* bhkCollisionObject::GetVelocity(char* out /* src: GUESS (medium) */) {
     }
     if (obj) {
         hkReferencedObject* src = obj->referencedObject;  // src: GUESS (medium)
-        char* data = src ? ((char*)((Struct_14105d680_src*)src)->unk230) : kVec4_Zero_copy2;  // src: GUESS (low)
+        char* data = src ? ((char*)((Struct_14105d680_src*)src)->linearVelocity) : kVec4_Zero_copy2;  // src: GUESS (low)
         __m128 vec = _mm_loadu_ps((float*)data);  // src: GUESS (low)
         float k = (*(float*)&kFloat_69p99125);  // src: GUESS (low)
-        ((Struct_14105d680_out*)out)->unk08 = _mm_cvtss_f32(_mm_shuffle_ps(vec, vec, 0xAA)) * k;
+        ((Struct_14105d680_out*)out)->z = _mm_cvtss_f32(_mm_shuffle_ps(vec, vec, 0xAA)) * k;
         *(float*)out = _mm_cvtss_f32(vec) * k;
-        ((Struct_14105d680_out*)out)->unk04 = _mm_cvtss_f32(_mm_shuffle_ps(vec, vec, 0x55)) * k;
+        ((Struct_14105d680_out*)out)->y = _mm_cvtss_f32(_mm_shuffle_ps(vec, vec, 0x55)) * k;
         return out;  // src: GUESS (low)
     } else {
         // no usable body: write the default constants
         *(float*)out = NiPoint3_ZERO;
-        ((Struct_14105d680_out*)out)->unk04 = g_HighProcessData_ctor_float;
-        ((Struct_14105d680_out*)out)->unk08 = g_HighProcessData_ctor_float_2;
+        ((Struct_14105d680_out*)out)->y = g_HighProcessData_ctor_float;
+        ((Struct_14105d680_out*)out)->z = g_HighProcessData_ctor_float_2;
         return out;  // src: GUESS (low)
     }
 }
@@ -857,18 +857,18 @@ void bhkCollisionObject::UpdateReferenceStatistics(void* counters__p) {
         if (found)
             match = refHandle;
         if (match) {
-            if (((char*)this) == (char*)statsRec->unk20)
-                statsRec->unk00 |= 2u;
+            if (((char*)this) == (char*)statsRec->collisionObject)
+                statsRec->flags |= 2u;
             hkpEntity* baseForm = (hkpEntity*)match->referencedObject;  // src: GUESS (low)
             if (baseForm && *(unsigned char*)hkpEntity_isActive(baseForm, &probe))
-                ++statsRec->unk04;
+                ++statsRec->activeCount;
             else
-                ++statsRec->unk08;
+                ++statsRec->inactiveCount;
             Struct_1402e2150_base* base = (Struct_1402e2150_base*)match->referencedObject;  // src: GUESS (low)
-            if (base && base->unk160 == 4 && (*(unsigned short*)&match->world & 0x200) == 0)
-                ++statsRec->unk0C;
+            if (base && base->motionType == 4 && (*(unsigned short*)&match->world & 0x200) == 0)
+                ++statsRec->movingBodyCount;
             if (((*(uint16_t*)&this->flags) & 0x400) != 0)
-                ++counters->unk18;
+                ++counters->flaggedCount;
         }
     }
 }

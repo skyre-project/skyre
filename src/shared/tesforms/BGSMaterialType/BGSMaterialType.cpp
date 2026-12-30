@@ -21,9 +21,9 @@ namespace {
 // Struct_140322a60_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140322a60_this {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int capacity;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x4];
-    int unk0C;  // 0C
+    int lastFree;  // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140322a60_this) == 0x10, "Struct_140322a60_this layout");
 }
@@ -33,7 +33,7 @@ namespace {
 struct Struct_140322a60_arr {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    long long unk10;                    // 10
+    long long next;                    // 10  src: GUESS (medium)
     unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140322a60_arr) == 0x20, "Struct_140322a60_arr layout");
@@ -124,13 +124,13 @@ void BGSMaterialType::dtor() noexcept {
     Struct_140322a60_arr* arr = (Struct_140322a60_arr*)*(long long*)&this->parentType;
     long long zero = 0;
     if (arr != 0) {
-        int n = ((Struct_140322a60_this*)this)->unk04;
+        int n = ((Struct_140322a60_this*)this)->capacity;
         if (n != 0) {
             do {
                 n = n - 1;
-                if (arr->unk10 != 0) {
+                if (arr->next != 0) {
                     EmptyFunction_22ca0(arr, &arr->unk08);
-                    arr->unk10 = zero;
+                    arr->next = zero;
                 }
                 arr = (Struct_140322a60_arr*)(&arr->unk18);
             } while (n != 0);
@@ -138,13 +138,13 @@ void BGSMaterialType::dtor() noexcept {
         }
         if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(arr, 0);
-        *(long long*)&((Struct_140322a60_this*)this)->unk04 = zero;
+        *(long long*)&((Struct_140322a60_this*)this)->capacity = zero;
         *(long long*)&this->parentType = zero;
-        ((Struct_140322a60_this*)this)->unk0C = zero;
+        ((Struct_140322a60_this*)this)->lastFree = zero;
         return;
     }
-    *(long long*)&((Struct_140322a60_this*)this)->unk04 = zero;
-    ((Struct_140322a60_this*)this)->unk0C = zero;
+    *(long long*)&((Struct_140322a60_this*)this)->capacity = zero;
+    ((Struct_140322a60_this*)this)->lastFree = zero;
 }
 
 // sub_140322b60  name: BGSMaterialType::~BGSMaterialType  // src: COMMONLIB (vtable slot 0x0: ~BGSMaterialType() override)

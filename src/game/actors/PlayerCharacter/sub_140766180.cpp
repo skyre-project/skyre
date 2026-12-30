@@ -17,7 +17,7 @@ namespace {
 // Struct_140766180_node_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140766180_node_2 {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char mapped[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140766180_node_2) == 0x8, "Struct_140766180_node_2 layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_140766180_candidate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140766180_candidate {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140766180_candidate) == 0x18, "Struct_140766180_candidate layout");
 }
@@ -43,7 +43,7 @@ static_assert(sizeof(Struct_140766180_homeBucket) == 0x18, "Struct_140766180_hom
 namespace {
 // Struct_140766180_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140766180_node {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];
     char* next;  // 10  src: GUESS (medium)
 };
@@ -53,7 +53,7 @@ static_assert(sizeof(Struct_140766180_node) == 0x18, "Struct_140766180_node layo
 namespace {
 // Struct_140766180_freeNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140766180_freeNode {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];
     long long nextLink;  // 10  src: GUESS (low)
 };
@@ -75,8 +75,8 @@ extern "C" char sub_140766180(clib::BSTScatterTableBody* map /* src: GUESS (medi
             if (*(long long*)&((HashTableSlot*)bucket)->next) {
                 Struct_140766180_node* node = (Struct_140766180_node*)bucket;  // src: GUESS (medium)
                 do {
-                    if (node->unk00 == *key) {
-                        *(long long*)((Struct_140766180_node_2*)node)->unk04 = *value;
+                    if (node->key == *key) {
+                        *(long long*)((Struct_140766180_node_2*)node)->mapped = *value;
                         return 1;
                     }
                     node = (Struct_140766180_node*)node->next;
@@ -90,7 +90,7 @@ extern "C" char sub_140766180(clib::BSTScatterTableBody* map /* src: GUESS (medi
                     freeIndex = mask & (freeIndex - 1);
                     map->good = freeIndex;
                     candidate = (Struct_140766180_candidate*)&((Struct_Holder_cap_el*)nodes)[freeIndex];
-                    if (candidate->unk10) candidate = (Struct_140766180_candidate*)freeNode;
+                    if (candidate->next) candidate = (Struct_140766180_candidate*)freeNode;
                     freeNode = (Struct_140766180_freeNode*)candidate;
                 } while (!candidate);
                 map->free = freeCount - 1;
@@ -100,8 +100,8 @@ extern "C" char sub_140766180(clib::BSTScatterTableBody* map /* src: GUESS (medi
                 Struct_140766180_homeBucket* homeBucket = (Struct_140766180_homeBucket*)&((Struct_Holder_cap_el*)nodes)[(unsigned)(scratchHash[0] & (unsigned)(map->capacity - 1))];  // src: GUESS (low)
                 if ((char*)bucket == (char*)homeBucket) {
                     long long nextLink = *(long long*)&((HashTableSlot*)bucket)->next;  // src: GUESS (low)
-                    freeNode->unk00 = *key;
-                    *(long long*)((Struct_140766180_node_2*)freeNode)->unk04 = *value;
+                    freeNode->key = *key;
+                    *(long long*)((Struct_140766180_node_2*)freeNode)->mapped = *value;
                     freeNode->nextLink = nextLink;
                     *(long long*)&((HashTableSlot*)bucket)->next = (long long)freeNode;
                 } else {
@@ -112,13 +112,13 @@ extern "C" char sub_140766180(clib::BSTScatterTableBody* map /* src: GUESS (medi
                     homeBucket->freeNode = (long long)freeNode;
                     long long headLink = (long long)map->sentinel;  // src: GUESS (low)
                     *(unsigned*)bucket = *key;
-                    *(long long*)bucket->unk04 = *value;
+                    *(long long*)bucket->mapped = *value;
                     *(long long*)&((HashTableSlot*)bucket)->next = headLink;
                 }
             } else {
                 long long oldHead = (long long)map->sentinel;  // src: GUESS (low)
                 *(unsigned*)bucket = *key;
-                *(long long*)bucket->unk04 = *value;
+                *(long long*)bucket->mapped = *value;
                 *(long long*)&((HashTableSlot*)bucket)->next = oldHead;
                 --*(int*)&map->free;
             }

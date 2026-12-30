@@ -7,7 +7,7 @@ namespace {
 // Struct_1409cb6b0_slotEntries: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409cb6b0_slotEntries {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char notifyTarget[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409cb6b0_slotEntries) == 0x10, "Struct_1409cb6b0_slotEntries layout");
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_1409cb6b0_slotItem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409cb6b0_slotItem {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1409cb6b0_slotItem) == 0x10, "Struct_1409cb6b0_slotItem layout");
@@ -34,7 +34,7 @@ static_assert(sizeof(Struct_1409cb6b0_tableHeader) == 0x14, "Struct_1409cb6b0_ta
 namespace {
 // Struct_1409cb6b0_entryPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409cb6b0_entryPtr {
-    int unk00;  // 00
+    int stackId;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* notifyTarget;  // 08  src: GUESS (low)
 };
@@ -47,8 +47,8 @@ struct Opaque_1409cb6b0_eraseOut;
 namespace {
 // Struct_1409cb6b0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409cb6b0_node {
-    unsigned int unk00;                 // 00
-    char unk04;                         // 04
+    unsigned int key;                 // 00  src: GUESS (medium)
+    char isDone;                         // 04  src: GUESS (low)
     unsigned char _pad_5[0x3];
     void* next;  // 08  src: GUESS (medium)
 };
@@ -61,12 +61,12 @@ struct Struct_1409cb6b0_self {
     unsigned char _pad_0[0x8];
     void* slotEntries;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int entryCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0xC];
-    unsigned char unk28[0x4];           // 28
-    unsigned int unk2C;                 // 2C
+    unsigned char stateMap[0x4];           // 28  src: GUESS (low)
+    unsigned int capacity;                 // 2C  src: GUESS (medium)
     unsigned char _pad_30[0x8];
-    void* unk38;  // 38
+    void* sentinel;  // 38  src: GUESS (medium)
     unsigned char _pad_40[0x8];
     void* bucketArray;                        // 48  src: GUESS (low)
     unsigned int count;                 // 50  src: GUESS (medium)
@@ -94,13 +94,13 @@ extern "C" long long sub_1409cb6b0(Struct_1409cb6b0_self* self /* src: GUESS (me
     BSCRC32_CRC_4Bytes(&hash, key);
     char* bucketArray = (char*)self->bucketArray;  // src: GUESS (medium) -- bucket array
     if (bucketArray) {
-        Struct_1409cb6b0_node* node = &((Struct_1409cb6b0_node*)bucketArray)[(hash & (unsigned long long)(self->unk2C - 1))];
+        Struct_1409cb6b0_node* node = &((Struct_1409cb6b0_node*)bucketArray)[(hash & (unsigned long long)(self->capacity - 1))];
         bool atEnd = node->next == nullptr;  // src: GUESS (low) -- chain end flag
-        for (; !atEnd; atEnd = ((char*)node == (char*)self->unk38)) {
-            if (node->unk00 == keyValue) {
-                if (!node->unk04) {
+        for (; !atEnd; atEnd = ((char*)node == (char*)self->sentinel)) {
+            if (node->key == keyValue) {
+                if (!node->isDone) {
                     eraseNeeded = 1;
-                    BSTScatterTable_Insert_c5ad0(&self->unk28, &keyCopy, &eraseNeeded, (void**)&eraseOut);
+                    BSTScatterTable_Insert_c5ad0(&self->stateMap, &keyCopy, &eraseNeeded, (void**)&eraseOut);
                     prevCount = self->count;
                     if ((unsigned)prevCount) {
                         prevCount = (unsigned)(prevCount - 1);
@@ -114,12 +114,12 @@ extern "C" long long sub_1409cb6b0(Struct_1409cb6b0_self* self /* src: GUESS (me
     }
     if (!self->count) {
         // Notify every remaining entry, then release the table.
-        for (unsigned int index = 0; index < self->unk18; ++index) {
+        for (unsigned int index = 0; index < self->entryCount; ++index) {
             Struct_1409cb6b0_entryPtr* entryPtr = &((Struct_1409cb6b0_entryPtr*)self->slotEntries)[index];  // src: GUESS (medium)
             BSScript__IVirtualMachine* notifyTarget = (BSScript__IVirtualMachine*)entryPtr->notifyTarget;  // src: GUESS (medium) -- object with virtual notify
             notifyArgs.w[0] = 5;
             notifyArgs.w[1] = 1;
-            notifyTarget->ReturnFromLatent(entryPtr->unk00, &notifyArgs);
+            notifyTarget->ReturnFromLatent(entryPtr->stackId, &notifyArgs);
             BSScript_Variable_Cleanup(&notifyArgs);
         }
         Struct_1409cb6b0_tableHeader* tableHeader = (Struct_1409cb6b0_tableHeader*)&self->slotEntries;  // src: GUESS (medium) -- table header
@@ -127,12 +127,12 @@ extern "C" long long sub_1409cb6b0(Struct_1409cb6b0_self* self /* src: GUESS (me
         if (slotEntries) {
             unsigned int slotEntryCount = tableHeader->slotEntryCount;  // src: GUESS (medium)
             if (slotEntryCount) {
-                char* slotCursor = (char*)&slotEntries->unk08;  // src: GUESS (medium)
+                char* slotCursor = (char*)&slotEntries->notifyTarget;  // src: GUESS (medium)
                 unsigned int slotsLeft = slotEntryCount;  // src: GUESS (medium)
                 do {
                     Struct_1409cb6b0_slotItem* slotItem = (Struct_1409cb6b0_slotItem*)*(char**)slotCursor;  // src: GUESS (medium)
                     if (slotItem) {
-                        if (_InterlockedExchangeAdd((volatile long*)&slotItem->unk08, -1) == 1)
+                        if (_InterlockedExchangeAdd((volatile long*)&slotItem->refCount, -1) == 1)
                             ((PolymorphicObject*)slotItem)->DeletingDtor(1);
                     }
                     slotCursor += 0x10;

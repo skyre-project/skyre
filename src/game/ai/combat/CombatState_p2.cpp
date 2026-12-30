@@ -263,7 +263,7 @@ namespace {
 // Struct_140855c70_DAT_143254a78: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140855c70_DAT_143254a78 {
     unsigned char _pad_0[0x28];
-    char* unk28;  // 28
+    char* threatMap;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140855c70_DAT_143254a78) == 0x30, "Struct_140855c70_DAT_143254a78 layout");
 }
@@ -271,7 +271,7 @@ namespace {
 // Struct_140855c70_mgr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140855c70_mgr {
     unsigned char _pad_0[0x38];
-    float unk38;  // 38
+    float lastChangeTime;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140855c70_mgr) == 0x3C, "Struct_140855c70_mgr layout");
 }
@@ -642,7 +642,7 @@ namespace {
 // Struct_140856190_unk98: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140856190_unk98 {
     unsigned char _pad_0[0x18];
-    Struct_140856190_manager* unk18;  // 18
+    Struct_140856190_manager* blackboard;  // 18  src: GUESS (low) (field of CombatController)
 };
 static_assert(sizeof(Struct_140856190_unk98) == 0x20, "Struct_140856190_unk98 layout");
 }
@@ -663,13 +663,13 @@ namespace {
 // Struct_140856190_manager: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140856190_manager {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x4];           // 08
-    unsigned int unk0C;                 // 0C
+    unsigned char timeStampMap[0x4];           // 08  src: GUESS (medium)
+    unsigned int capacity;                 // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     void* sentinel;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
     void* buckets;                        // 28  src: GUESS (low)
-    void* unk30;                        // 30
+    void* valueBuffer;                        // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140856190_manager) == 0x38, "Struct_140856190_manager layout");
 }
@@ -919,8 +919,8 @@ void CombatState::Update() {
 
     float lastUpdate = self->unkB4;  // src: GUESS (medium) (last sync timestamp)
     if (now - lastUpdate > fCombatThreatUpdateTimeMin) {
-        Struct_140855c70_mgr* mgr = (Struct_140855c70_mgr*)((Struct_140855c70_DAT_143254a78*)pCombatManager)->unk28;  // src: GUESS (medium) (manager singleton)
-        if (mgr->unk38 > lastUpdate || (now - lastUpdate) > self->combatThreatUpdateTimeMax) {
+        Struct_140855c70_mgr* mgr = (Struct_140855c70_mgr*)((Struct_140855c70_DAT_143254a78*)pCombatManager)->threatMap;  // src: GUESS (medium) (manager singleton)
+        if (mgr->lastChangeTime > lastUpdate || (now - lastUpdate) > self->combatThreatUpdateTimeMax) {
             CombatController* owner = (CombatController*)self->unk98;  // src: GUESS (medium) (owning actor ref) [retyped owner -> CombatController: GUESS (confidence: medium), read off the code]
             char* target;  // src: GUESS (medium) (resolved target ref)
             unsigned int h;  // src: GUESS (medium) (target handle)
@@ -948,7 +948,7 @@ void CombatState::Update() {
 
             {
                 ScrapPtrArray threatArray;  // src: GUESS (medium) (detection list)
-                char* mgr2 = ((Struct_140855c70_DAT_143254a78*)pCombatManager)->unk28;  // src: GUESS (medium) (manager singleton)
+                char* mgr2 = ((Struct_140855c70_DAT_143254a78*)pCombatManager)->threatMap;  // src: GUESS (medium) (manager singleton)
                 self->unk4C = CombatThreatMap_FindAnticipatedThreats(mgr2, target, fCombatThreatAnticipateTime, &threatArray);
 
                 unsigned int newCount = threatArray.size;  // src: GUESS (medium) (new list size)
@@ -1497,7 +1497,7 @@ void CombatState::RegisterTrackedReference(TESObjectREFR* ref /* src: GUESS (med
     if (!((uintptr_t (*)(char*))TESObjectREFR_GetTeleport)((char*)ref))
         return;
 
-    Struct_140856190_manager* manager = ((Struct_140856190_unk98*)self->unk98)->unk18;  // src: GUESS (medium)
+    Struct_140856190_manager* manager = ((Struct_140856190_unk98*)self->unk98)->blackboard;  // src: GUESS (medium)
     Opaque_140856190_targetKey* targetKey = (Opaque_140856190_targetKey*)&g_CombatBlackboardKey_BSTTuple_TESObjectREFR_Ptr_AITimeStamp;  // src: GUESS (medium) (address of the static key)
     float initVal = AITimer_fTimer;  // src: GUESS (medium) (-FLT_MAX initial value)
     unsigned hash;  // src: GUESS (medium) (hash of targetKey, filled by sub_140ce25f0)
@@ -1506,7 +1506,7 @@ void CombatState::RegisterTrackedReference(TESObjectREFR* ref /* src: GUESS (med
     uint32_t slotOffset;  // src: GUESS (medium) (table offset of the key's slot)
     Entry* buckets = (Entry*)manager->buckets;  // src: GUESS (medium)
     if (buckets) {
-        uint32_t mask = manager->unk0C - 1;  // src: GUESS (low)
+        uint32_t mask = manager->capacity - 1;  // src: GUESS (low)
         Entry* cur = &buckets[hash & mask];  // src: GUESS (medium)
         if (cur->next != nullptr) {
             Entry* sentinel = (Entry*)manager->sentinel;  // src: GUESS (low)
@@ -1522,18 +1522,18 @@ void CombatState::RegisterTrackedReference(TESObjectREFR* ref /* src: GUESS (med
 
 allocate_slot: {
     AllocOut allocOut;  // src: GUESS (medium)
-    ByteBuffer_ReserveAdvance(&manager->unk30, &allocOut, 0x10);
-    char* base = (char*)manager->unk30;  // src: GUESS (medium)
+    ByteBuffer_ReserveAdvance(&manager->valueBuffer, &allocOut, 0x10);
+    char* base = (char*)manager->valueBuffer;  // src: GUESS (medium)
     slotOffset = allocOut.offset;
     unsigned idx = slotOffset;  // src: GUESS (low)
     allocOut.key = targetKey;
     *(uint32_t*)(base + slotOffset + 0x8) = 0xFF7FFFFF;
     ((char (*)(void*, unsigned long long*, unsigned*, unsigned*))BSTHashMap_Insert_644c0)(
-        &manager->unk08, (unsigned long long*)&allocOut, &idx, &hash);
+        &manager->timeStampMap, (unsigned long long*)&allocOut, &idx, &hash);
 }
 
 store_result:
-    Struct_140856190_dst* dst = (Struct_140856190_dst*)((char*)manager->unk30 + slotOffset);  // src: GUESS (medium)
+    Struct_140856190_dst* dst = (Struct_140856190_dst*)((char*)manager->valueBuffer + slotOffset);  // src: GUESS (medium)
     dst->initVal = initVal;
     dst->ref = ref;
 }

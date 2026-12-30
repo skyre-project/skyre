@@ -95,14 +95,14 @@ namespace {
 // Struct_1403881c0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403881c0_entry {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char wordText[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403881c0_entry) == 0x38, "Struct_1403881c0_entry layout");
 }
 namespace {
 // Struct_1403881c0_self_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403881c0_self_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char variation[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x10];
 };
 static_assert(sizeof(Struct_1403881c0_self_el) == 0x18, "Struct_1403881c0_self_el layout");
@@ -110,7 +110,7 @@ static_assert(sizeof(Struct_1403881c0_self_el) == 0x18, "Struct_1403881c0_self_e
 namespace {
 // Struct_1403881c0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403881c0_slot {
-    void* unk00;  // 00
+    void* word;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403881c0_slot) == 0x8, "Struct_1403881c0_slot layout");
 }
@@ -336,14 +336,14 @@ TESShout* TESShout::DeletingDtor(unsigned int flags /* src: GUESS (high) */) {
 char* TESShout::GetWordText(int index /* src: GUESS (medium) */, int* outValue /* src: GUESS (medium) */) {
     SKD_FN(1403881c0);
     long long idx = index + 4;  // src: GUESS (medium) table slot index, biased by 4
-    Struct_1403881c0_slot* slot = (Struct_1403881c0_slot*)((Struct_1403881c0_self_el*)this)[idx].unk00;  // src: GUESS (medium) 0x18-byte table entries
-    Struct_1403881c0_entry* entry = (Struct_1403881c0_entry*)slot->unk00;  // src: GUESS (medium) entry holding a sub-object at +0x30
+    Struct_1403881c0_slot* slot = (Struct_1403881c0_slot*)((Struct_1403881c0_self_el*)this)[idx].variation;  // src: GUESS (medium) 0x18-byte table entries
+    Struct_1403881c0_entry* entry = (Struct_1403881c0_entry*)slot->word;  // src: GUESS (medium) entry holding a sub-object at +0x30
     if (entry) {
         if (outValue) {
-            *outValue = BGSLocalizedString_QLength((char**)&entry->unk30);
-            entry = (Struct_1403881c0_entry*)slot->unk00;  // reload in case the callee changed the table
+            *outValue = BGSLocalizedString_QLength((char**)&entry->wordText);
+            entry = (Struct_1403881c0_entry*)slot->word;  // reload in case the callee changed the table
         }
-        return SkipIDTagPrefix((char**)&entry->unk30);
+        return SkipIDTagPrefix((char**)&entry->wordText);
     }
     return nullptr;
 }

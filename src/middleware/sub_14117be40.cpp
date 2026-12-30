@@ -6,9 +6,9 @@ namespace {
 // Struct_14117be40_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14117be40_p {
     unsigned char _pad_0[0x168];
-    unsigned char unk168[0xC8];         // 168  src: SHAPE (embedded object: address only)
-    unsigned char unk230[0x658];        // 230  src: SHAPE (embedded object: address only)
-    unsigned char unk888[0x28];         // 888  src: SHAPE (embedded object: address only)
+    unsigned char heapStarter[0xC8];         // 168  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char bookkeeper[0x658];        // 230  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char lock[0x28];         // 888  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned long long unk8B0;          // 8B0
     unsigned long long unk8B8;          // 8B8
 };
@@ -24,12 +24,12 @@ extern "C" void* DAT_14333fdf0;
 extern "C" void* sub_14117be40(void* self, void* sysAlloc) {
     Struct_14117be40_p* p = (Struct_14117be40_p*)self;
     GSysAllocWrapper_ctor(self, sysAlloc);
-    GHeapStarter_ctor(&p->unk168, self, 0x8000, 0x2000);
-    GHeapBookkeeper_ctor(&p->unk230, self, 0x8000);
-    GLock_ctor(&p->unk888, 0);
+    GHeapStarter_ctor(&p->heapStarter, self, 0x8000, 0x2000);
+    GHeapBookkeeper_ctor(&p->bookkeeper, self, 0x8000);
+    GLock_ctor(&p->lock, 0);
     p->unk8B0 = 0;
     p->unk8B8 = 0;
-    *(void**)Scaleform_HeapPT_GlobalPageTable = &p->unk168;
+    *(void**)Scaleform_HeapPT_GlobalPageTable = &p->heapStarter;
     Scaleform_HeapPT_GlobalRoot = self;
     return self;
 }

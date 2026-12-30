@@ -11,13 +11,13 @@ namespace {
 // Struct_140c9ae20_v37: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c9ae20_v37 {
     unsigned char _pad_0[0xC0];
-    unsigned char unkC0[0x10];          // C0  src: SHAPE (embedded object: address only)
-    unsigned char unkD0[0x10];          // D0  src: SHAPE (embedded object: address only)
-    unsigned char unkE0[0x10];          // E0  src: SHAPE (embedded object: address only)
-    unsigned char unkF0[0x10];          // F0  src: SHAPE (embedded object: address only)
-    unsigned char unk100[0x10];         // 100  src: SHAPE (embedded object: address only)
-    unsigned char unk110[0x10];         // 110  src: SHAPE (embedded object: address only)
-    unsigned char unk120[0x8];          // 120  src: SHAPE (embedded object: address only)
+    unsigned char separatingPlane[0x10];          // C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char planePoint[0x10];          // D0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char relativeVelocity[0x10];          // E0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char angularVelocityA[0x10];          // F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char angularVelocityB[0x10];         // 100  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char centerA[0x10];         // 110  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char centerB[0x8];          // 120  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c9ae20_v37) == 0x128, "Struct_140c9ae20_v37 layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_140c9ae20_a3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c9ae20_a3 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char contactVertex[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c9ae20_a3) == 0x18, "Struct_140c9ae20_a3 layout");
 }
@@ -64,13 +64,13 @@ extern "C" void sub_140c9ae20(Struct_140c9ae20* object /* src: GUESS (low) */, f
         int remaining = (int)vertexCount - 1;
         float curFindTimeOfDistance = time;
         float movedDistance = remainingFraction * object->unk58;
-        const __m128 normalDir = *(__m128*)((Struct_140c9ae20_v37*)buffer)->unkC0;
-        const __m128 centerA = *(__m128*)((Struct_140c9ae20_v37*)buffer)->unkD0;
-        const __m128 velocityDifference = *(__m128*)((Struct_140c9ae20_v37*)buffer)->unkE0;
-        const __m128 angularVelocityA = *(__m128*)((Struct_140c9ae20_v37*)buffer)->unkF0;
-        const __m128 angularVelocityB = *(__m128*)((Struct_140c9ae20_v37*)buffer)->unk100;
-        const __m128 positionA = *(__m128*)((Struct_140c9ae20_v37*)buffer)->unk110;
-        const __m128 positionB = *(__m128*)((Struct_140c9ae20_v37*)buffer)->unk120;
+        const __m128 normalDir = *(__m128*)((Struct_140c9ae20_v37*)buffer)->separatingPlane;
+        const __m128 centerA = *(__m128*)((Struct_140c9ae20_v37*)buffer)->planePoint;
+        const __m128 velocityDifference = *(__m128*)((Struct_140c9ae20_v37*)buffer)->relativeVelocity;
+        const __m128 angularVelocityA = *(__m128*)((Struct_140c9ae20_v37*)buffer)->angularVelocityA;
+        const __m128 angularVelocityB = *(__m128*)((Struct_140c9ae20_v37*)buffer)->angularVelocityB;
+        const __m128 positionA = *(__m128*)((Struct_140c9ae20_v37*)buffer)->centerA;
+        const __m128 positionB = *(__m128*)((Struct_140c9ae20_v37*)buffer)->centerB;
         for (; remaining >= 0; ++unk10, --remaining) {
             __m128 vertex = *unk10;
             float smallestSeparation = *goal;
@@ -123,7 +123,7 @@ extern "C" void sub_140c9ae20(Struct_140c9ae20* object /* src: GUESS (low) */, f
             } else {
                 *(float*)hit = unk90;
                 time = unk90;
-                *(__m128*)hit->unk10 = *unk10;
+                *(__m128*)hit->contactVertex = *unk10;
             }
         }
         if (unk90 > time)

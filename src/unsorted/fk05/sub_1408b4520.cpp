@@ -11,7 +11,7 @@ namespace {
 // Struct_1408b4520_unk158: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1408b4520_unk158 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* combatContext;  // 20  src: GUESS (low)
 };
 }
 
@@ -19,7 +19,7 @@ namespace {
 // Struct_1408b4520_unk6A0: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1408b4520_unk6A0 {
     unsigned char _pad_0[0x158];
-    char* unk158;  // 158
+    char* currentThread;  // 158  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408b4520_unk6A0) == 0x160, "Struct_1408b4520_unk6A0 layout");
 }
@@ -31,9 +31,9 @@ namespace {
 // Struct_1408b4520_state: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408b4520_state {
     unsigned char _pad_0[0x3C];
-    unsigned int unk3C;  // 3C
+    unsigned int flags;  // 3C  src: GUESS (medium)
     unsigned char _pad_40[0x58];
-    float unk98;  // 98
+    float timer;  // 98  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408b4520_state) == 0x9C, "Struct_1408b4520_state layout");
 }
@@ -42,7 +42,7 @@ namespace {
 // Struct_1408b4520_children: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408b4520_children {
     unsigned char _pad_0[0x98];
-    float unk98;  // 98
+    float timer;  // 98  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408b4520_children) == 0x9C, "Struct_1408b4520_children layout");
 }
@@ -56,7 +56,7 @@ struct Struct_1408b4520_mgr {
     unsigned char _pad_0[0x28];
     unsigned int handleVal;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x9C];
-    unsigned int unkC8;  // C8
+    unsigned int targetCount;  // C8  src: GUESS (low)
     unsigned char _pad_CC[0x4];
     void* targetPtr;  // D0  src: GUESS (low)
 };
@@ -168,18 +168,18 @@ extern "C" void sub_1408b4520(CombatBehaviorTreeNode* node /* src: GUESS (low) *
     if (!state)
         return;
 
-    state->unk3C |= 0x100u;
+    state->flags |= 0x100u;
 
     state = (Struct_1408b4520_state*)node->children;
-    if (fabsf(state->unk98) > 0.000099999997f)
+    if (fabsf(state->timer) > 0.000099999997f)
         return;
 
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];
-    Struct_1408b4520_mgr* mgr = (Struct_1408b4520_mgr*)((Struct_1408b4520_unk158*)(((Struct_1408b4520_unk6A0*)tlsBase->unk6A0)->unk158))->unk20;
+    Struct_1408b4520_mgr* mgr = (Struct_1408b4520_mgr*)((Struct_1408b4520_unk158*)(((Struct_1408b4520_unk6A0*)tlsBase->unk6A0)->currentThread))->combatContext;
 
     char* targetPtr;
     unsigned int handleVal;
-    if (mgr->unkC8 != 0) {
+    if (mgr->targetCount != 0) {
         targetPtr = (char*)mgr->targetPtr;
         handleVal = 0;
     } else {
@@ -207,7 +207,7 @@ extern "C" void sub_1408b4520(CombatBehaviorTreeNode* node /* src: GUESS (low) *
     if (CombatAnimation_Check((char*)&actionData)) {
         void* caster = sub_1405c12a0((ActorMagicCaster*)(*(void**)node));
         if (sub_14080e1d0(&actionData, caster, &outVal)) {
-            ((Struct_1408b4520_children*)node->children)->unk98 = outVal;
+            ((Struct_1408b4520_children*)node->children)->timer = outVal;
         }
     }
 }

@@ -9,9 +9,9 @@ namespace {
 struct Struct_140ea5aa0_i {
     char* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    char* unk10;  // 10
+    char* right;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x1];
-    unsigned char unk19[0x7];  // 19  src: SHAPE (embedded object: address only)
+    unsigned char isNil[0x7];  // 19  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ea5aa0_i) == 0x20, "Struct_140ea5aa0_i layout");
 }
@@ -20,10 +20,10 @@ namespace {
 // Struct_140ea5aa0_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ea5aa0_v2 {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* chars;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
-    void* unk30;                        // 30
-    unsigned long long unk38;           // 38
+    void* length;                        // 30  src: GUESS (medium)
+    unsigned long long capacity;           // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ea5aa0_v2) == 0x40, "Struct_140ea5aa0_v2 layout");
 }
@@ -33,11 +33,11 @@ extern "C" void free(void* p);
 
 extern "C" void sub_140ea5aa0(long long heapOwner /* src: GUESS (medium) */, char* node /* src: GUESS (low) */) {
     Struct_140ea5aa0_v2* object = (Struct_140ea5aa0_v2*)node;
-    for (Struct_140ea5aa0_i* i = (Struct_140ea5aa0_i*)node; !*(char*)&i->unk19; object = (Struct_140ea5aa0_v2*)i) {
-        sub_140ea5aa0(heapOwner, i->unk10);
+    for (Struct_140ea5aa0_i* i = (Struct_140ea5aa0_i*)node; !*(char*)&i->isNil; object = (Struct_140ea5aa0_v2*)i) {
+        sub_140ea5aa0(heapOwner, i->right);
         i = (Struct_140ea5aa0_i*)i->next;
-        if (object->unk38 >= 8u) {
-            void* p = object->unk20;
+        if (object->capacity >= 8u) {
+            void* p = object->chars;
             if (p) {
                 if (g_scePad_Shutdown_data)
                     ((void (*)(void*))g_scePad_Shutdown_data)(p);
@@ -45,9 +45,9 @@ extern "C" void sub_140ea5aa0(long long heapOwner /* src: GUESS (medium) */, cha
                     free(p);
             }
         }
-        object->unk30 = 0;
-        object->unk38 = 7;
-        *(unsigned short*)&object->unk20 = 0;
+        object->length = 0;
+        object->capacity = 7;
+        *(unsigned short*)&object->chars = 0;
         if (object) {
             if (g_scePad_Shutdown_data)
                 ((void (*)(void*))g_scePad_Shutdown_data)(object);

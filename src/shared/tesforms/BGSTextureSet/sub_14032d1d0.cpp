@@ -14,7 +14,7 @@ namespace {
 struct Struct_14032d1d0_self {
     unsigned char _pad_0[0x40];
     unsigned char textures[0x8];           // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
+    unsigned char texturePath[0x8];           // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk50[0x10];          // 50  src: SHAPE (embedded object: address only)
     unsigned char unk60[0x10];          // 60  src: SHAPE (embedded object: address only)
     unsigned char unk70[0x10];          // 70  src: SHAPE (embedded object: address only)
@@ -161,7 +161,7 @@ extern "C" bool sub_14032d1d0(Struct_14032d1d0_self* self /* src: GUESS (high) *
     }
 
     // texture paths at +0x48 and their hash slots at +0xCC, 8 entries
-    const char** texPath /* src: GUESS (medium) */ = (const char**)&self->unk48;
+    const char** texPath /* src: GUESS (medium) */ = (const char**)&self->texturePath;
     unsigned* fileHash /* src: GUESS (medium) */ = (unsigned*)&self->textureFileIDs;
     do {
         BSTextureDB_GetDBID(*texPath, fileHash);

@@ -21,10 +21,10 @@ namespace {
 struct Struct_1415f2a10_frameWidget {
     char* unk00;  // 00
     unsigned char _pad_8[0x4];
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
+    unsigned int left;                 // 0C  src: GUESS (medium)
+    unsigned int top;                 // 10  src: GUESS (medium)
     float progress;                        // 14  src: GUESS (low)
-    unsigned int unk18;                 // 18
+    unsigned int bottom;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1415f2a10_frameWidget) == 0x20, "Struct_1415f2a10_frameWidget layout");
@@ -97,9 +97,9 @@ long long LoadOrder_SSB::UpdateLoadingAnimation(float deltaTime /* src: GUESS (m
     // default-vtable widgets are patched directly; others get a virtual update call
     if ((char*)frameWidget->unk00 == UI_image3_vftable) {
         frameWidget->progress = progress;
-        frameWidget->unk0C = 0;
-        frameWidget->unk10 = 0x42a00000u;
-        frameWidget->unk18 = 0x430c0000u;
+        frameWidget->left = 0;
+        frameWidget->top = 0x42a00000u;
+        frameWidget->bottom = 0x430c0000u;
     } else {
         (*(void (**)(void*, void*))(frameWidget->unk00 + 0x40))(frameWidget, &args);
     }

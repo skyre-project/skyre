@@ -12,7 +12,7 @@ namespace {
 // Struct_1412351c0_query: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1412351c0_query {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x8];           // 04  src: SHAPE (embedded object: address only)
+    unsigned char lookupKey[0x8];           // 04  src: SHAPE (embedded object: address only); name src: GUESS (low)
     int unk0C;                          // 0C
     unsigned char _pad_10[0x30];
     long long unk40;                    // 40
@@ -116,7 +116,7 @@ unsigned char MovementHandlerAgentStandard::LoadGame(void** visitor /* src: GUES
     ZeroInit_0x78(ctx23);
     unsigned char success = 0;  // src: GUESS (high) returned as success flag
     __declspec(align(16)) char query[0x4c];  // src: GUESS (low)
-    *(long long*)((Struct_1412351c0_query*)query)->unk04 = 0;
+    *(long long*)((Struct_1412351c0_query*)query)->lookupKey = 0;
     ((Struct_1412351c0_query*)query)->unk0C = 0;
     _mm_store_ps((float*)(query + 0x10), _mm_setzero_ps());
     _mm_store_ps((float*)(query + 0x20), _mm_setzero_ps());

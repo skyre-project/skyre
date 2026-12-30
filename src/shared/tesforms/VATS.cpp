@@ -52,13 +52,13 @@ struct Struct_140808920_radBufB {
 namespace {
 // Struct_1408066d0_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408066d0_record {
-    unsigned long long unk00;           // 00
+    unsigned long long commandType;           // 00  src: GUESS (medium)
     unsigned short unk08;               // 08
     unsigned char _pad_A[0x2];
     unsigned int hPlayer;                 // 0C  src: GUESS (low)
     int unk10;                          // 10
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x90];          // 18  src: SHAPE (embedded object: address only)
+    unsigned char hitData[0x90];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned long long unkA8;           // A8
     unsigned int unkB0;                 // B0
     unsigned char _pad_B4[0x4];
@@ -106,9 +106,9 @@ namespace {
 // Struct_140806db0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140806db0_entry {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int targetHandle;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char hitData[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140806db0_entry) == 0x20, "Struct_140806db0_entry layout");
 }
@@ -116,7 +116,7 @@ namespace {
 // Struct_140806db0_newRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140806db0_newRef {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140806db0_newRef) == 0x2C, "Struct_140806db0_newRef layout");
 }
@@ -124,7 +124,7 @@ namespace {
 // Struct_140806db0_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140806db0_oldRef {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char handleRefBase[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140806db0_oldRef) == 0x28, "Struct_140806db0_oldRef layout");
 }
@@ -132,8 +132,8 @@ namespace {
 // Struct_140806db0_curRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140806db0_curRef {
     unsigned char _pad_0[0x20];
-    char* unk20;                        // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    char* handleRefBase;                        // 20  src: GUESS (medium)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140806db0_curRef) == 0x30, "Struct_140806db0_curRef layout");
 }
@@ -141,8 +141,8 @@ namespace {
 // Struct_140806db0_entryRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140806db0_entryRef {
     unsigned char _pad_0[0x20];
-    char* unk20;                        // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    char* handleRefBase;                        // 20  src: GUESS (medium)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140806db0_entryRef) == 0x30, "Struct_140806db0_entryRef layout");
 }
@@ -810,9 +810,9 @@ namespace {
 // Struct_140808ca0_bodyOrigin: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140808ca0_bodyOrigin {
     unsigned char _pad_0[0xE4];
-    float unkE4;                        // E4
-    float unkE8;                        // E8
-    float unkEC;                        // EC
+    float positionX;                        // E4  src: GUESS (medium)
+    float positionY;                        // E8  src: GUESS (medium)
+    float positionZ;                        // EC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140808ca0_bodyOrigin) == 0xF0, "Struct_140808ca0_bodyOrigin layout");
 }
@@ -878,8 +878,8 @@ L9:
         if (mem) {
             record = (Struct_1408066d0_record*)mem;
             record->hPlayer = 0;
-            HitData_ctor_ef7d0((char*)&record->unk18);
-            record->unk00 = 0xc;
+            HitData_ctor_ef7d0((char*)&record->hitData);
+            record->commandType = 0xc;
             record->unk08 = 0;
             record->hPlayer = 0;
             record->unk10 = -1;
@@ -963,19 +963,19 @@ long long VATS::RemoveAttachedEntriesForRef(TESObjectREFR* ref /* src: GUESS (me
         Struct_140806db0_curRef* curRef = (Struct_140806db0_curRef*)newRef;  // src: GUESS (medium) ref to store back into +0x98
         if ((char*)oldRef != (char*)curRef) {
             if (newRef) {
-                _InterlockedIncrement((volatile long*)&newRef->unk28);
+                _InterlockedIncrement((volatile long*)&newRef->refCount);
                 curRef = (Struct_140806db0_curRef*)newRef;
             }
             *(char**)&this->target = (char*)curRef;
             if (oldRef) {
-                NiRefObject* oldRefCtl = (NiRefObject*)&oldRef->unk20;  // src: GUESS (medium) control block of old ref
+                NiRefObject* oldRefCtl = (NiRefObject*)&oldRef->handleRefBase;  // src: GUESS (medium) control block of old ref
                 if ((_InterlockedDecrement((volatile long*)&oldRefCtl->_refCount) & 0x3ff) == 0)
                     oldRefCtl->DeleteThis();
                 curRef = (Struct_140806db0_curRef*)newRef;
             }
         }
-        if (curRef && (_InterlockedDecrement((volatile long*)&curRef->unk28) & 0x3ff) == 0)
-            ((NiRefObject*)&curRef->unk20)->DeleteThis();
+        if (curRef && (_InterlockedDecrement((volatile long*)&curRef->refCount) & 0x3ff) == 0)
+            ((NiRefObject*)&curRef->handleRefBase)->DeleteThis();
     }
     char** it = 0;  // src: GUESS (medium) cursor over the array at +0x8
     if (this->commandList.size)
@@ -988,10 +988,10 @@ long long VATS::RemoveAttachedEntriesForRef(TESObjectREFR* ref /* src: GUESS (me
             break;
         Struct_140806db0_entry* entry = (Struct_140806db0_entry*)*it;  // src: GUESS (medium) current array element
         Struct_140806db0_entryRef* entryRef = 0;  // src: GUESS (medium) shared ref held by the entry
-        BSPointerHandleManagerInterface_GetSmartPointer(&entry->unk0C, (char**)&entryRef);
+        BSPointerHandleManagerInterface_GetSmartPointer(&entry->targetHandle, (char**)&entryRef);
         if ((char*)entryRef == (char*)ref) {
             if (entry) {
-                HitData_ctor_ef9e0((char*)&entry->unk18);
+                HitData_ctor_ef9e0((char*)&entry->hitData);
                 operator_delete_sized(entry, 0xb8);
             }
             char* arr = (char*)this->commandList.data;  // src: GUESS (medium) array base
@@ -1014,8 +1014,8 @@ long long VATS::RemoveAttachedEntriesForRef(TESObjectREFR* ref /* src: GUESS (me
             ++it;
         }
         if (entryRef) {
-            if ((_InterlockedDecrement((volatile long*)&entryRef->unk28) & 0x3ff) == 0)
-                ((NiRefObject*)&entryRef->unk20)->DeleteThis();
+            if ((_InterlockedDecrement((volatile long*)&entryRef->refCount) & 0x3ff) == 0)
+                ((NiRefObject*)&entryRef->handleRefBase)->DeleteThis();
         }
     }
     return endPtr;  // src: GUESS (low)
@@ -1277,9 +1277,9 @@ void VATS::UpdateVATSLight(Actor* ref) {
     float paramK2 = fVatsLightColorB_VATS;  // src: GUESS (low)
     float paramK3 = fVatsLightColorG_VATS;  // src: GUESS (low)
     float paramK4 = fVatsLightColorR_VATS;  // src: GUESS (low)
-    float targetX = (cosA * dirX - sinA * dirY) * offsetScale + bodyOrigin->unkE4;  // src: GUESS (medium)
-    float targetY = (cosA * dirY + sinA * dirX) * offsetScale + bodyOrigin->unkE8;  // src: GUESS (medium)
-    float targetZ = offsetScale * dirZ + bodyOrigin->unkEC + fVATSLightElevation_VATS;  // src: GUESS (medium)
+    float targetX = (cosA * dirX - sinA * dirY) * offsetScale + bodyOrigin->positionX;  // src: GUESS (medium)
+    float targetY = (cosA * dirY + sinA * dirX) * offsetScale + bodyOrigin->positionY;  // src: GUESS (medium)
+    float targetZ = offsetScale * dirZ + bodyOrigin->positionZ + fVATSLightElevation_VATS;  // src: GUESS (medium)
     int hitIdx0 = 0;  // src: GUESS (low)
     int hitIdx1 = 0;  // src: GUESS (low)
     int hitIdx2 = 0;  // src: GUESS (low)
@@ -1297,9 +1297,9 @@ void VATS::UpdateVATSLight(Actor* ref) {
     float scaledParam1 = paramK3 * factor;  // src: GUESS (low)
     float scaledParam2 = paramK4 * factor;  // src: GUESS (low)
     Struct_140808ca0_bodyOrigin* bodyOrigin2 = (Struct_140808ca0_bodyOrigin*)(char*)ref->Get3D2();  // src: GUESS (low)
-    float errX = targetY - bodyOrigin2->unkE8;  // src: GUESS (low)
-    float errY = targetX - bodyOrigin2->unkE4;  // src: GUESS (low)
-    float errZ = targetZ - bodyOrigin2->unkEC;  // src: GUESS (low)
+    float errX = targetY - bodyOrigin2->positionY;  // src: GUESS (low)
+    float errY = targetX - bodyOrigin2->positionX;  // src: GUESS (low)
+    float errZ = targetZ - bodyOrigin2->positionZ;  // src: GUESS (low)
     NiLight* agentRec = (NiLight*)(*(char**)&((BSLight*)(*(char**)&this->VATSLight))->light);  // src: GUESS (medium)
     agentRec->world.translate.x = targetX;
     agentRec->world.translate.y = targetY;

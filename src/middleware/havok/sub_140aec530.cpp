@@ -8,9 +8,9 @@ namespace {
 // Struct_140aec530_curBase_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140aec530_curBase_b {
     unsigned char _pad_0[0x14];
-    short unk14;  // 14
+    short dataOffset;  // 14  src: GUESS (medium)
     unsigned char _pad_16[0x2];
-    float unk18;  // 18
+    float weight;  // 18  src: GUESS (low)
 };
 }
 
@@ -18,8 +18,8 @@ namespace {
 // Struct_140aec530_entry: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140aec530_entry {
     unsigned char _pad_0[0xC];
-    signed char unk0C;                  // 0C
-    unsigned char unk0D;                // 0D
+    signed char flags;                  // 0C  src: GUESS (medium)
+    unsigned char trackType;                // 0D  src: GUESS (medium)
 };
 }
 
@@ -27,7 +27,7 @@ namespace {
 // Struct_140aec530_dataPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140aec530_dataPtr {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char firstRotation[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140aec530_dataPtr) == 0x18, "Struct_140aec530_dataPtr layout");
 }
@@ -35,7 +35,7 @@ static_assert(sizeof(Struct_140aec530_dataPtr) == 0x18, "Struct_140aec530_dataPt
 namespace {
 // Struct_140aec530_curBase_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140aec530_curBase_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char trackHeader[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_140aec530_curBase_el) == 0x10, "Struct_140aec530_curBase_el layout");
@@ -45,7 +45,7 @@ namespace {
 // Struct_140aec530_curBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140aec530_curBase {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int trackCount;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140aec530_curBase) == 0x8, "Struct_140aec530_curBase layout");
 }
@@ -77,15 +77,15 @@ extern "C" void sub_140aec530(const float* weights1, const float* weights2, char
 
     for (intptr_t byteOff = 0; wIdx < count; ++idx, ++wIdx, byteOff += 0x10) {
         Struct_140aec530_curBase* curBase = (Struct_140aec530_curBase*)*trackDataPtr;
-        int16_t* entry = (int16_t*)((Struct_140aec530_curBase_el*)curBase)[((intptr_t)idx + 1)].unk00;
-        Struct_140aec530_dataPtr* dataPtr = (Struct_140aec530_dataPtr*)((char*)curBase + *(int16_t*)&((Struct_140aec530_curBase_b*)((char*)curBase + byteOff))->unk14);
+        int16_t* entry = (int16_t*)((Struct_140aec530_curBase_el*)curBase)[((intptr_t)idx + 1)].trackHeader;
+        Struct_140aec530_dataPtr* dataPtr = (Struct_140aec530_dataPtr*)((char*)curBase + *(int16_t*)&((Struct_140aec530_curBase_b*)((char*)curBase + byteOff))->dataOffset);
 
-        if (idx < curBase->unk04 && !(((Struct_140aec530_curBase_b*)((char*)curBase + byteOff))->unk18 <= 0.0f)) {
+        if (idx < curBase->trackCount && !(((Struct_140aec530_curBase_b*)((char*)curBase + byteOff))->weight <= 0.0f)) {
             float w = weights1[wIdx];
             if (w != 0.0f) {
                 uint8_t flags = entry[6];
                 if ((flags & 6) == 0) {
-                    if (((Struct_140aec530_entry*)entry)->unk0D == 0) {
+                    if (((Struct_140aec530_entry*)entry)->trackType == 0) {
                         int n = entry[1];
                         float invW = 1.0f / w;
                         float* fptr = (float*)dataPtr;
@@ -95,10 +95,10 @@ extern "C" void sub_140aec530(const float* weights1, const float* weights2, char
                         }
                     }
                 } else {
-                    uint8_t type = ((Struct_140aec530_entry*)entry)->unk0D;
+                    uint8_t type = ((Struct_140aec530_entry*)entry)->trackType;
                     intptr_t numItems = entry[1];
                     if (type == 1) {
-                        __m128* vecPtr = (__m128*)&dataPtr->unk10;
+                        __m128* vecPtr = (__m128*)&dataPtr->firstRotation;
                         for (intptr_t k = 0; k < numItems; ++k, vecPtr += 3) {
                             float w2 = weights2[k];
                             if (w2 == 0.0f)
@@ -176,7 +176,7 @@ extern "C" void sub_140aec530(const float* weights1, const float* weights2, char
             }
         }
 
-        int8_t flagByte = *(char*)&((Struct_140aec530_entry*)entry)->unk0C;
+        int8_t flagByte = *(char*)&((Struct_140aec530_entry*)entry)->flags;
         if (((flagByte >> 1) & 1) != 0 || ((flagByte >> 2) & 1) != 0) {
             weights2 += entry[0];
         }

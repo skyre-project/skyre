@@ -15,7 +15,7 @@ namespace {
 // Struct_140f6d060_subBytes: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f6d060_subBytes {
     unsigned char _pad_0[0x28];
-    float unk28;  // 28
+    float frequency;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f6d060_subBytes) == 0x2C, "Struct_140f6d060_subBytes layout");
 }
@@ -28,9 +28,9 @@ namespace {
 struct Struct_140f6d060_entry {
     void* subBytes;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x4];
-    float unk0C;  // 0C
+    float normalizedWeight;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    float unk18;  // 18
+    float updateTime;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140f6d060_entry) == 0x20, "Struct_140f6d060_entry layout");
@@ -191,7 +191,7 @@ bool BSBlendTreadTransfInterpolator::Update1(float time /* src: GUESS (medium) *
             } else {
                 Struct_140f6d060_subBytes* subBytes = (Struct_140f6d060_subBytes*)this->singleInterpolator;  // src: GUESS (medium)
                 float one = kFloat_1_copy10;  // src: GUESS (medium)
-                float phase = subBytes->unk28 + this->currLerp;  // src: GUESS (medium)
+                float phase = subBytes->frequency + this->currLerp;  // src: GUESS (medium)
                 this->currLerp = phase;
                 if (phase > one) {
                     this->currLerp = phase - one;
@@ -236,10 +236,10 @@ bool BSBlendTreadTransfInterpolator::Update1(float time /* src: GUESS (medium) *
         for (; i < this->arraySize; ++i) {
             Struct_140f6d060_entry* entry = (Struct_140f6d060_entry*)((char*)this->interpArray + ((size_t)i << 5));  // src: GUESS (medium)
             void* sub = entry->subBytes;  // src: GUESS (medium)
-            if (sub != nullptr && entry->unk0C > 0.0f) {
+            if (sub != nullptr && entry->normalizedWeight > 0.0f) {
                 float t = time;  // src: GUESS (medium)
                 if ((this->flags & 1) != 0) {
-                    t = entry->unk18;
+                    t = entry->updateTime;
                 }
                 if (t != kFloat_NegMax_copy2) {
                     StackTransform localOut;  // src: GUESS (medium)
@@ -252,7 +252,7 @@ bool BSBlendTreadTransfInterpolator::Update1(float time /* src: GUESS (medium) *
                     VFunc128 fn = *(VFunc128*)(*(char**)sub + 0x128);  // src: GUESS (medium)
                     if (fn(sub, t, interpTarget, &localOut)) {
                         Struct_140f6d060_subBytes* subBytes = (Struct_140f6d060_subBytes*)entry->subBytes;  // src: GUESS (medium)
-                        accum += subBytes->unk28 * entry->unk0C;
+                        accum += subBytes->frequency * entry->normalizedWeight;
                     }
                 }
             }

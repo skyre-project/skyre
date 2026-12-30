@@ -8,12 +8,12 @@ namespace {
 struct Struct_141034120_block {
     unsigned char endpointAByte;                // 00  src: GUESS (low)
     unsigned char endpointBByte;                // 01  src: GUESS (low)
-    unsigned char unk02;                // 02
-    unsigned char unk03;                // 03
-    unsigned char unk04;                // 04
-    unsigned char unk05;                // 05
-    unsigned char unk06;                // 06
-    unsigned char unk07;                // 07
+    unsigned char firstIndexLow;                // 02  src: GUESS (medium)
+    unsigned char firstIndexMid;                // 03  src: GUESS (medium)
+    unsigned char firstIndexHigh;                // 04  src: GUESS (medium)
+    unsigned char secondIndexLow;                // 05  src: GUESS (medium)
+    unsigned char secondIndexMid;                // 06  src: GUESS (medium)
+    unsigned char secondIndexHigh;                // 07  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141034120_block) == 0x8, "Struct_141034120_block layout");
 }
@@ -61,7 +61,7 @@ extern "C" void sub_141034120(__m128* outPixels, const Struct_141034120_block* b
         alpha[5] = (endpointA * 0.00078431377f) + (scaledB * 0.2f);
     }
 
-    uint32_t bits0 = ((uint32_t)(const uint8_t)block->unk04 << 16) | ((uint32_t)(const uint8_t)block->unk03 << 8) | (uint32_t)(const uint8_t)block->unk02;
+    uint32_t bits0 = ((uint32_t)(const uint8_t)block->firstIndexHigh << 16) | ((uint32_t)(const uint8_t)block->firstIndexMid << 8) | (uint32_t)(const uint8_t)block->firstIndexLow;
     SetAlpha(outPixels[0], alpha[bits0 & 7]);
     bits0 >>= 3;
     SetAlpha(outPixels[1], alpha[bits0 & 7]);
@@ -78,7 +78,7 @@ extern "C" void sub_141034120(__m128* outPixels, const Struct_141034120_block* b
     bits0 >>= 3;
     SetAlpha(outPixels[7], alpha[bits0]);
 
-    uint32_t bits1 = ((uint32_t)(const uint8_t)block->unk07 << 16) | ((uint32_t)(const uint8_t)block->unk06 << 8) | (uint32_t)(const uint8_t)block->unk05;
+    uint32_t bits1 = ((uint32_t)(const uint8_t)block->secondIndexHigh << 16) | ((uint32_t)(const uint8_t)block->secondIndexMid << 8) | (uint32_t)(const uint8_t)block->secondIndexLow;
     SetAlpha(outPixels[8], alpha[bits1 & 7]);
     bits1 >>= 3;
     SetAlpha(outPixels[9], alpha[bits1 & 7]);

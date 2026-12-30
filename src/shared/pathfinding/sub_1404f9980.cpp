@@ -30,9 +30,9 @@ namespace {
 // Struct_1404f9980_mesh: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404f9980_mesh {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* vertices;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x10];
-    Struct_1404f9980_unk28_el* unk28;  // 28
+    Struct_1404f9980_unk28_el* triangles;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404f9980_mesh) == 0x30, "Struct_1404f9980_mesh layout");
 }
@@ -216,21 +216,21 @@ extern "C" uint8_t sub_1404f9980(void* ignoredPointer /* src: GUESS (low) */, Pa
                     float verts[9] = {0.0f};
                     float center[3] = {0.0f};
 
-                    uint16_t* triPtr = (uint16_t*)(mesh->unk28)[triIdx].unk00;
+                    uint16_t* triPtr = (uint16_t*)(mesh->triangles)[triIdx].unk00;
 
-                    float* vbase0 = (float*)mesh->unk10;
+                    float* vbase0 = (float*)mesh->vertices;
                     uint32_t offsetA = triPtr[0] * 3;
                     verts[0] = vbase0[offsetA];
                     verts[1] = vbase0[offsetA + 1];
                     verts[2] = vbase0[offsetA + 2];
 
-                    float* vbase1 = (float*)mesh->unk10;
+                    float* vbase1 = (float*)mesh->vertices;
                     uint32_t offsetB = triPtr[1] * 3;
                     verts[3] = vbase1[offsetB];
                     verts[4] = vbase1[offsetB + 1];
                     verts[5] = vbase1[offsetB + 2];
 
-                    float* vbase2 = (float*)mesh->unk10;
+                    float* vbase2 = (float*)mesh->vertices;
                     uint32_t offsetC = triPtr[2] * 3;
                     verts[6] = vbase2[offsetC];
                     verts[7] = vbase2[offsetC + 1];

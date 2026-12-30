@@ -36,7 +36,7 @@ namespace {
 // Struct_140987c00_base: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140987c00_base {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* modelPath;  // 08  src: GUESS (medium)
 };
 }
 struct UIBlurManager;
@@ -109,7 +109,7 @@ namespace {
 // Struct_140987c00_DAT_1431a5720: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140987c00_DAT_1431a5720 {
     unsigned char _pad_0[0x20];
-    int unk20;  // 20
+    int mode;  // 20  src: GUESS (low) (field of VATS)
 };
 static_assert(sizeof(Struct_140987c00_DAT_1431a5720) == 0x24, "Struct_140987c00_DAT_1431a5720 layout");
 }
@@ -117,7 +117,7 @@ namespace {
 // Struct_140987c00_arrBase_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140987c00_arrBase_2 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140987c00_arrBase_2) == 0x14, "Struct_140987c00_arrBase_2 layout");
 }
@@ -125,7 +125,7 @@ namespace {
 // Struct_140987c00_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140987c00_data {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* eventName;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140987c00_data) == 0x20, "Struct_140987c00_data layout");
 }
@@ -133,7 +133,7 @@ namespace {
 // Struct_140987c00_ev: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140987c00_ev {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* userEvent;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140987c00_ev) == 0x18, "Struct_140987c00_ev layout");
 }
@@ -141,7 +141,7 @@ namespace {
 // Struct_140987c00_arrBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140987c00_arrBase {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140987c00_arrBase) == 0xC, "Struct_140987c00_arrBase layout");
 }
@@ -150,7 +150,7 @@ struct Opaque_140987c00_id;
 namespace {
 // Struct_140987c00_elem: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140987c00_elem {
-    void* unk00;                        // 00
+    void* model;                        // 00  src: GUESS (medium)
     void* name;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140987c00_elem) == 0x10, "Struct_140987c00_elem layout");
@@ -527,7 +527,7 @@ __int64 TweenMenu::ProcessMessage(UIMessage* uiMessage /* src: GUESS (medium) */
             return 2;
         }
     } else if (msgType == 1) {
-        if (((Struct_140987c00_DAT_1431a5720*)VATS_pInstance)->unk20 != 0) {
+        if (((Struct_140987c00_DAT_1431a5720*)VATS_pInstance)->mode != 0) {
             return 1;
         }
         PlayerCamera_StartTweenMenuMode((*(char**)&PlayerCamera_pInstance));
@@ -542,11 +542,11 @@ __int64 TweenMenu::ProcessMessage(UIMessage* uiMessage /* src: GUESS (medium) */
             unsigned int idx;
             {
                 AllocFunctor_140987c00 fn(((char*)arrBase));
-                idx = BSTArrayBase_AddUninitialized(&((Struct_140987c00_arrBase_2*)arrBase)->unk10, reinterpret_cast<IAllocatorFunctor*>(&fn), arrBase->unk08, 0x10);
+                idx = BSTArrayBase_AddUninitialized(&((Struct_140987c00_arrBase_2*)arrBase)->count, reinterpret_cast<IAllocatorFunctor*>(&fn), arrBase->capacity, 0x10);
             }
             if (idx != 0xFFFFFFFF) {
                 Struct_140987c00_elem* elem = &((Struct_140987c00_elem*)(*(char**)arrBase))[(unsigned long long)idx];
-                elem->unk00 = nullptr;
+                elem->model = nullptr;
                 elem->name = name;
             }
         }
@@ -560,7 +560,7 @@ __int64 TweenMenu::ProcessMessage(UIMessage* uiMessage /* src: GUESS (medium) */
     } else if (msgType == 7) {
         Struct_140987c00_data* data = (Struct_140987c00_data*)*(char**)&uiMessage->data;
         if (data) {
-            Opaque_140987c00_id* id = (Opaque_140987c00_id*)data->unk18;
+            Opaque_140987c00_id* id = (Opaque_140987c00_id*)data->eventName;
             if (id == ((void*)g_pInterfaceStrings->menuTextureDegradeEvent.data)) {
                 long long off1 = 0;
                 long long off2 = 0;
@@ -570,7 +570,7 @@ __int64 TweenMenu::ProcessMessage(UIMessage* uiMessage /* src: GUESS (medium) */
                     desc.b = 3;
                     desc.c = 0x1010001;
                     char* base = (char*)self_->perkData.data;
-                    BSModelDB_Request(((Struct_140987c00_base*)((char*)base + off1))->unk08, base + off2, &desc, 1);
+                    BSModelDB_Request(((Struct_140987c00_base*)((char*)base + off1))->modelPath, base + off2, &desc, 1);
                     off2 += 0x10;
                     off1 += 0x10;
                 }
@@ -588,7 +588,7 @@ __int64 TweenMenu::ProcessMessage(UIMessage* uiMessage /* src: GUESS (medium) */
     } else if (msgType == 12) {
         char* ev = (char*)uiMessage->data;
         if (ev) {
-            void* evtName = ((Struct_140987c00_ev*)ev)->unk10;
+            void* evtName = ((Struct_140987c00_ev*)ev)->userEvent;
             UserEvents* strHolder = g_pUserEvents;
             if (evtName == (void*)strHolder->quickStats.data) {
                 TweenMenu_OpenHighlightedMenu(this, 1);

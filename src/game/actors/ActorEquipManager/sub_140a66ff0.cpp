@@ -19,8 +19,8 @@ namespace {
 // Struct_140a66ff0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a66ff0_self {
     unsigned char _pad_0[0x30];
-    void* unk30;                        // 30
-    void* unk38;                        // 38
+    void* previousShout;                        // 30  src: GUESS (low)
+    void* previousItem;                        // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a66ff0_self) == 0x40, "Struct_140a66ff0_self layout");
 }
@@ -32,24 +32,24 @@ extern "C" void ActorEquipManager_EquipSpell(void* a, Actor* b, SpellItem* c, co
 extern "C" void* BGSEquipSlot_GetVoiceSlot();  // 14038fa60
 
 extern "C" void sub_140a66ff0(Struct_140a66ff0_self* self) {
-    TESForm* object = (TESForm*)self->unk38;  // src: GUESS (medium)
+    TESForm* object = (TESForm*)self->previousItem;  // src: GUESS (medium)
     if (object != 0) {
         // type byte at +0x1a; 'w' selects the first helper
         if (object->formType == 'w') {
             ActorEquipManager_EquipShout(ActorEquipManager_pInstance, g_pPlayer, (TESShout*)object);
-            self->unk30 = 0;
-            self->unk38 = 0;
+            self->previousShout = 0;
+            self->previousItem = 0;
             return;
         }
         PlayerCharacter* contextB = g_pPlayer;  // src: GUESS (low)
         Struct_1406de5c0* contextA = (Struct_1406de5c0*)ActorEquipManager_pInstance;  // src: GUESS (low)
         Opaque_140a66ff0_key* key = (Opaque_140a66ff0_key*)BGSEquipSlot_GetVoiceSlot();  // src: GUESS (medium)
-        ActorEquipManager_EquipSpell(contextA, contextB, (SpellItem*)self->unk38, (const BGSEquipSlot*)key);
-        self->unk30 = 0;
-        self->unk38 = 0;
+        ActorEquipManager_EquipSpell(contextA, contextB, (SpellItem*)self->previousItem, (const BGSEquipSlot*)key);
+        self->previousShout = 0;
+        self->previousItem = 0;
         return;
     }
-    ActorEquipManager_UnequipShout(ActorEquipManager_pInstance, g_pPlayer, self->unk30);
-    self->unk30 = 0;
-    self->unk38 = 0;
+    ActorEquipManager_UnequipShout(ActorEquipManager_pInstance, g_pPlayer, self->previousShout);
+    self->previousShout = 0;
+    self->previousItem = 0;
 }

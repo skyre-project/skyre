@@ -37,8 +37,8 @@ struct Opaque_1413a0860_res;
 namespace {
 // Struct_1413a0860_a4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1413a0860_a4 {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long handler;           // 00  src: GUESS (low)
+    unsigned long long refBlock;           // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1413a0860_a4) == 0x10, "Struct_1413a0860_a4 layout");
 }
@@ -143,10 +143,10 @@ void* MtxPurchaseRequest::Construct_1413a0860(void* a2__p, uint64_t* entry /* sr
     char* json = (char*)owner->jsonWriter;
     SubJson sub(json);
 
-    (((Struct_1413a0860_a1_3*)owner)->unk23028) = handler->unk00;
-    (((Struct_1413a0860_a1_3*)owner)->unk23030) = handler->unk08;
-    handler->unk00 = 0;
-    handler->unk08 = 0;
+    (((Struct_1413a0860_a1_3*)owner)->unk23028) = handler->handler;
+    (((Struct_1413a0860_a1_3*)owner)->unk23030) = handler->refBlock;
+    handler->handler = 0;
+    handler->refBlock = 0;
     (((Struct_1413a0860_a1_3*)owner)->unk23038) = 0;
 
     bnet_Request_AddAgentHeader_73540((char*)owner);

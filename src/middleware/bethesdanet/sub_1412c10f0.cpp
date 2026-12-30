@@ -6,13 +6,13 @@ namespace {
 // Struct_1412c10f0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412c10f0_a1 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* callback;  // 38  src: GUESS (medium)
     unsigned char _pad_40[0x20];
-    void* unk60;  // 60
+    void* handles;  // 60  src: GUESS (medium)
     unsigned char _pad_68[0x8];
-    unsigned int unk70;  // 70
+    unsigned int count;  // 70  src: GUESS (medium)
     unsigned char _pad_74[0x4];
-    unsigned char unk78[0x18];          // 78  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x18];          // 78  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unk90[0x8];           // 90  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1412c10f0_a1) == 0x98, "Struct_1412c10f0_a1 layout");
@@ -27,17 +27,17 @@ extern "C" void sub_1412c10f0(void* self) {
     Struct_1412c10f0_a1* contentQuery = (Struct_1412c10f0_a1*)self;
     try {
         FreeBlockAndNull((void**)&contentQuery->unk90);
-        BSTArray_dtor_85690(&contentQuery->unk78);
-        if (contentQuery->unk60) {
-            BSTArrayHeapAllocator_Deallocate(&contentQuery->unk60);
-            contentQuery->unk70 = 0;
+        BSTArray_dtor_85690(&contentQuery->entries);
+        if (contentQuery->handles) {
+            BSTArrayHeapAllocator_Deallocate(&contentQuery->handles);
+            contentQuery->count = 0;
         }
-        ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(&contentQuery->unk70);
-        ((void (*)(void*))BSTArrayHeapAllocator_dtor)(&contentQuery->unk60);
-        void* unk38 = contentQuery->unk38;
+        ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(&contentQuery->count);
+        ((void (*)(void*))BSTArrayHeapAllocator_dtor)(&contentQuery->handles);
+        void* unk38 = contentQuery->callback;
         if (unk38) {
             (*(void (**)(void*, bool))(*(char**)unk38 + 0x20))(unk38, unk38 != self);
-            contentQuery->unk38 = 0;
+            contentQuery->callback = 0;
         }
     } catch (...) {
         throw;

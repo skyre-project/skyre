@@ -7,7 +7,7 @@
 namespace {
 // Struct_140e7e310_unk20_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140e7e310_unk20_el {
-    unsigned char unk00[0x20];  // 00
+    unsigned char entries[0x20];  // 00  src: GUESS (low)
 };
 }
 
@@ -15,9 +15,9 @@ namespace {
 // Struct_140e7e310_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e7e310_a1 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x18];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk28[0x70];          // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk98[0x8];           // 98  src: SHAPE (embedded object: address only)
+    unsigned char encoder[0x18];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char glyphHashTable[0x70];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char glyphRecords[0x8];           // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e7e310_a1) == 0xA0, "Struct_140e7e310_a1 layout");
 }
@@ -35,7 +35,7 @@ namespace {
 // Struct_140e7e310_otherOwner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e7e310_otherOwner {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* stream;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e7e310_otherOwner) == 0x20, "Struct_140e7e310_otherOwner layout");
 }
@@ -137,7 +137,7 @@ __forceinline void WriteVarInt15(BytePageArray** streamPtr, int val) {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" uint64_t sub_140e7e310(Struct_140e7e310* self /* src: GUESS (medium) */, char dedupe /* src: GUESS (medium) */) {
-    BytePageArray** streamPtr = (BytePageArray**)((Struct_140e7e310_a1*)self)->unk10;
+    BytePageArray** streamPtr = (BytePageArray**)((Struct_140e7e310_a1*)self)->encoder;
     RecordEntry rec;
     rec.idx = *(uint16_t*)&self->unkDC;
     rec.pad = 0;
@@ -334,7 +334,7 @@ extern "C" uint64_t sub_140e7e310(Struct_140e7e310* self /* src: GUESS (medium) 
         key.hash = hash;
         key.pos = startPos;
 
-        HashTable** htSlot = (HashTable**)((Struct_140e7e310_a1*)self)->unk28;
+        HashTable** htSlot = (HashTable**)((Struct_140e7e310_a1*)self)->glyphHashTable;
         HashTable* ht = *htSlot;
         if (ht != nullptr) {
             uint64_t bucket = hash & ht->mask;
@@ -352,7 +352,7 @@ extern "C" uint64_t sub_140e7e310(Struct_140e7e310* self /* src: GUESS (medium) 
                             uint32_t compareB = startPos;
                             if (compareA < otherEnd) {
                                 uint8_t** pages2 = ((BytePageArray*)self->unk18)->pages;
-                                uint8_t** pages1 = ((BytePageArray*)otherOwner->unk18)->pages;
+                                uint8_t** pages1 = ((BytePageArray*)otherOwner->stream)->pages;
                                 while (pages1[compareA >> 12][compareA & 0xFFF] == pages2[compareB >> 12][compareB & 0xFFF]) {
                                     ++compareA;
                                     ++compareB;
@@ -395,7 +395,7 @@ finish:
     GFxPathDataEncoder_UpdateUInt32fixlen(streamPtr, self->unkE4, self->unkDC);
     GFxPathDataEncoder_UpdateUInt32fixlen(streamPtr, self->unkE4 + 4, self->unkE0);
 
-    QwordPageArray* recArr = (QwordPageArray*)((Struct_140e7e310_a1*)self)->unk98;
+    QwordPageArray* recArr = (QwordPageArray*)((Struct_140e7e310_a1*)self)->glyphRecords;
     uint64_t rIdx = recArr->size;
     uint64_t rPage = rIdx >> 6;
     if (rPage >= recArr->cap) {

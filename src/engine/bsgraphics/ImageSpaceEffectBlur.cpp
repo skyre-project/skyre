@@ -61,11 +61,11 @@ namespace {
 // Struct_141583400_desc: render-target description whose interior pointer (+0x90) the effect table stores; src: SHAPE (class not known)
 struct Struct_141583400_desc {
     unsigned char _pad_0[0x90];
-    unsigned char unk90;  // 90
+    unsigned char imageSpaceEffect;  // 90  src: GUESS (medium)
     unsigned char _pad_91[0xB7];
-    int unk148;  // 148
+    int vertexConstantCount;  // 148  src: GUESS (medium)
     unsigned char _pad_14C[0x14];
-    int unk160;  // 160
+    int pixelConstantCount;  // 160  src: GUESS (medium)
 };
 }
 namespace {
@@ -172,7 +172,7 @@ void ImageSpaceEffectBlur::Setup(ImageSpaceManager* srcTargets__p /* src: GUESS 
     ImageSpaceEffect* firstTarget = srcTargets->effects.data[slotIdx0];  // src: GUESS (low)
     Struct_141583400_desc* desc0 = (Struct_141583400_desc*)((char*)firstTarget - 0x90);  // src: GUESS (low)
     if (!firstTarget) desc0 = 0;
-    ImageSpaceShaderParam_AllocateConstantGroups(pass0, desc0->unk148 - 1, desc0->unk160);
+    ImageSpaceShaderParam_AllocateConstantGroups(pass0, desc0->vertexConstantCount - 1, desc0->pixelConstantCount);
     ImageSpaceShaderParam_SetBlurClearMode(pass0);
     Struct_14153d860* paramSlots;  // src: GUESS (low) effectParams slot pointer
     if (this->effectParams.freeIdx) {
@@ -192,13 +192,13 @@ void ImageSpaceEffectBlur::Setup(ImageSpaceManager* srcTargets__p /* src: GUESS 
         this->SetEffectInputs(0, 1, 3, 0, 0);
     else
         this->SetEffectInputs(0, 1, 0);
-    this->SetEffect(0, (__int64)(desc0 ? (void*)&desc0->unk90 : (void*)0), (ImageSpaceShaderParam*)pass0, 2);
+    this->SetEffect(0, (__int64)(desc0 ? (void*)&desc0->imageSpaceEffect : (void*)0), (ImageSpaceShaderParam*)pass0, 2);
 
     Shared* pass1 = new Shared;  // src: GUESS (medium) second shared data object
     ImageSpaceEffect* secondTarget = srcTargets->effects.data[slotIdx1];  // src: GUESS (low)
     Struct_141583400_desc* desc1 = (Struct_141583400_desc*)((char*)secondTarget - 0x90);  // src: GUESS (low)
     if (!secondTarget) desc1 = 0;
-    ImageSpaceShaderParam_AllocateConstantGroups(pass1, desc1->unk148 - 1, desc1->unk160);
+    ImageSpaceShaderParam_AllocateConstantGroups(pass1, desc1->vertexConstantCount - 1, desc1->pixelConstantCount);
     ImageSpaceShaderParam_SetBlurClearMode(pass1);
     Struct_14153d860* paramSlots1;  // src: GUESS (low) second effectParams slot
     if (this->effectParams.freeIdx > 1) {
@@ -215,7 +215,7 @@ void ImageSpaceEffectBlur::Setup(ImageSpaceManager* srcTargets__p /* src: GUESS 
     }
     paramSlots1->unk08 = pass1;
     this->SetEffectInputs(1, 2, 0);
-    this->SetEffect(1, (__int64)(desc1 ? (void*)&desc1->unk90 : (void*)0), (ImageSpaceShaderParam*)pass1, 0);
+    this->SetEffect(1, (__int64)(desc1 ? (void*)&desc1->imageSpaceEffect : (void*)0), (ImageSpaceShaderParam*)pass1, 0);
 }
 
 // sub_1415836d0  name: ImageSpaceEffectBlur::UpdateParams  // src: FO4_PDB (order: between 141583400 and 141583e00; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 2031, here 1823)

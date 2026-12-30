@@ -4,7 +4,7 @@ namespace {
 // Struct_1403db040_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403db040_self {
     unsigned char _pad_0[0xF8];
-    unsigned char unkF8[0x8];  // F8  src: SHAPE (embedded object: address only)
+    unsigned char items[0x8];  // F8  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403db040_self) == 0x100, "Struct_1403db040_self layout");
 }
@@ -15,7 +15,7 @@ struct Opaque_1403e06b0_arg;
 namespace {
 // Struct_1403db040_next: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403db040_next {
-    long long unk00;                    // 00
+    long long item;                    // 00  src: GUESS (medium)
     long long next;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403db040_next) == 0x10, "Struct_1403db040_next layout");
@@ -26,10 +26,10 @@ extern "C" void ClearIntrusiveList_e06b0(void* node, int param1, Opaque_1403e06b
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 extern "C" void sub_1403db040(Struct_1403db040_self* self /* src: GUESS (high) */) {
-    Struct_1403db040_next* nodeList = (Struct_1403db040_next*)&self->unkF8;  // src: GUESS (medium) list head slot at +0xf8
+    Struct_1403db040_next* nodeList = (Struct_1403db040_next*)&self->items;  // src: GUESS (medium) list head slot at +0xf8
     if (nodeList) {
         while (!sub_1403df9d0(nodeList)) {
-            long long node = nodeList->unk00;  // src: GUESS (medium) first node in the list
+            long long node = nodeList->item;  // src: GUESS (medium) first node in the list
             if (node) {
                 Obj_dtor((void*)node);
                 operator_delete_sized((void*)node, 0x28);
@@ -38,12 +38,12 @@ extern "C" void sub_1403db040(Struct_1403db040_self* self /* src: GUESS (high) *
             if (next) {
                 // unlink the successor: copy its link into the head, then free it
                 nodeList->next = next->next;
-                nodeList->unk00 = next->unk00;
+                nodeList->item = next->item;
                 next->next = 0;
                 ClearIntrusiveList_e06b0(next, 0, 0);
                 operator_delete_sized(next, 0x10);
             } else {
-                nodeList->unk00 = 0;
+                nodeList->item = 0;
             }
         }
     }

@@ -6,10 +6,10 @@
 namespace {
 // Struct_1409b8f50_child10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b8f50_child10 {
-    long unk00;  // 00
+    long refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char firstName[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char secondName[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409b8f50_child10) == 0x18, "Struct_1409b8f50_child10 layout");
 }
@@ -17,10 +17,10 @@ static_assert(sizeof(Struct_1409b8f50_child10) == 0x18, "Struct_1409b8f50_child1
 namespace {
 // Struct_1409b8f50_child8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b8f50_child8 {
-    long unk00;  // 00
+    long refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char firstName[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char secondName[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409b8f50_child8) == 0x18, "Struct_1409b8f50_child8 layout");
 }
@@ -29,8 +29,8 @@ namespace {
 // Struct_1409b8f50_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b8f50_record {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* firstChild;                        // 08  src: GUESS (low)
+    void* secondChild;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409b8f50_record) == 0x18, "Struct_1409b8f50_record layout");
 }
@@ -43,17 +43,17 @@ extern "C" long long sub_1409b8f50(Struct_1409b8f50_record* record /* src: GUESS
     if (record) {
         prevCount = (unsigned int)_InterlockedExchangeAdd((volatile long*)record, -1);
         if ((int)prevCount == 1) {
-            volatile Struct_1409b8f50_child10* child10 = (Struct_1409b8f50_child10*)record->unk10;  // src: GUESS (low)
-            if (child10 && _InterlockedExchangeAdd(&child10->unk00, -1) == 1) {
-                BSFixedString_Release((char*)&child10->unk10);
-                BSFixedString_Release((char*)&child10->unk08);
+            volatile Struct_1409b8f50_child10* child10 = (Struct_1409b8f50_child10*)record->secondChild;  // src: GUESS (low)
+            if (child10 && _InterlockedExchangeAdd(&child10->refCount, -1) == 1) {
+                BSFixedString_Release((char*)&child10->secondName);
+                BSFixedString_Release((char*)&child10->firstName);
                 operator_delete_sized((void*)child10, 0x18);
             }
-            volatile Struct_1409b8f50_child8* child8 = (Struct_1409b8f50_child8*)record->unk08;  // src: GUESS (low)
+            volatile Struct_1409b8f50_child8* child8 = (Struct_1409b8f50_child8*)record->firstChild;  // src: GUESS (low)
             if (child8) {
-                if (_InterlockedExchangeAdd(&child8->unk00, -1) == 1) {
-                    BSFixedString_Release((char*)&child8->unk10);
-                    BSFixedString_Release((char*)&child8->unk08);
+                if (_InterlockedExchangeAdd(&child8->refCount, -1) == 1) {
+                    BSFixedString_Release((char*)&child8->secondName);
+                    BSFixedString_Release((char*)&child8->firstName);
                     operator_delete_sized((void*)child8, 0x18);
                 }
             }

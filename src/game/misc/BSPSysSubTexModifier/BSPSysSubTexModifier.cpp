@@ -20,11 +20,11 @@ namespace {
 // Struct_141003440_particleBase: the fields this code uses; src: SHAPE (6 accesses, class not known)
 struct Struct_141003440_particleBase {
     unsigned char _pad_0[0xC];
-    float unk0C;                        // 0C
-    float unk10;                        // 10
+    float age;                        // 0C  src: GUESS (medium)
+    float lifeSpan;                        // 10  src: GUESS (medium)
     unsigned char _pad_14[0x8];
-    short unk1C;                        // 1C
-    unsigned short unk1E;               // 1E
+    short lastFrame;                        // 1C  src: GUESS (medium)
+    unsigned short frameTotal;               // 1E  src: GUESS (medium)
 };
 }
 
@@ -257,7 +257,7 @@ unsigned int BSPSysSubTexModifier::Update(float time /* src: GUESS (medium) */, 
             float scale = kFloat_2p328306em10;  // src: GUESS (low)
             do {
                 char* particleBase = (char*)particleData->particleInfo;  // src: GUESS (medium)
-                int ticks = ((Struct_141003440_particleBase*)((char*)particleBase + offset))->unk1C;  // src: GUESS (low)
+                int ticks = ((Struct_141003440_particleBase*)((char*)particleBase + offset))->lastFrame;  // src: GUESS (low)
                 uint16_t newTick;  // src: GUESS (low)
                 if (ticks == -1) {
                     float spawnRange = this->frameCountFudge;  // src: GUESS (low)
@@ -271,13 +271,13 @@ unsigned int BSPSysSubTexModifier::Update(float time /* src: GUESS (medium) */, 
                     }
                     unsigned rawRand = BSRandom_UnsignedInt(g_MersenneTwister, 0xFFFFFFFFu);  // src: GUESS (low)
                     newTick = (uint16_t)(int)((float)(int64_t)rawRand * scale * spawnRange + this->frameCount);
-                    ((Struct_141003440_particleBase*)((char*)particleBase + offset))->unk1E = newTick;
+                    ((Struct_141003440_particleBase*)((char*)particleBase + offset))->frameTotal = newTick;
                 } else {
-                    newTick = ((Struct_141003440_particleBase*)((char*)particleBase + offset))->unk1E;
+                    newTick = ((Struct_141003440_particleBase*)((char*)particleBase + offset))->frameTotal;
                 }
-                int newCount = (int)(int64_t)((((Struct_141003440_particleBase*)((char*)particleBase + offset))->unk0C / ((Struct_141003440_particleBase*)((char*)particleBase + offset))->unk10) * (float)(int)newTick);  // src: GUESS (medium)
+                int newCount = (int)(int64_t)((((Struct_141003440_particleBase*)((char*)particleBase + offset))->age / ((Struct_141003440_particleBase*)((char*)particleBase + offset))->lifeSpan) * (float)(int)newTick);  // src: GUESS (medium)
                 if (newCount > ticks) {
-                    ((Struct_141003440_particleBase*)((char*)particleBase + offset))->unk1C = newCount;
+                    ((Struct_141003440_particleBase*)((char*)particleBase + offset))->lastFrame = newCount;
                     if (ticks == -1) {
                         float jitter = BSRandom_Float(0.0f, this->startFrameFudge);  // src: GUESS (low)
                         *texIndex = (uint8_t)(int)(jitter + this->startFrame);

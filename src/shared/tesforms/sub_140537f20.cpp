@@ -7,8 +7,8 @@ namespace {
 // Struct_140537f20_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140537f20_self {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x10];          // 48  src: SHAPE (embedded object: address only)
-    unsigned int unk58;                 // 58
+    unsigned char elements[0x10];          // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int elementCount;                 // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140537f20_self) == 0x5C, "Struct_140537f20_self layout");
 }
@@ -16,8 +16,8 @@ static_assert(sizeof(Struct_140537f20_self) == 0x5C, "Struct_140537f20_self layo
 namespace {
 // Struct_140537f20_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140537f20_arr {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* entries;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -45,7 +45,7 @@ struct Functor {
 extern "C" void sub_140537f20(Struct_140537f20_self* self /* src: GUESS (low) */, Opaque_140537f20_elem* elem /* src: GUESS (medium) */, unsigned index /* src: GUESS (medium) */) {
     if (!elem)
         return;
-    Struct_140537f20_arr* arr = (Struct_140537f20_arr*)&self->unk48;  // src: GUESS (medium) BSTArray at +0x48
+    Struct_140537f20_arr* arr = (Struct_140537f20_arr*)&self->elements;  // src: GUESS (medium) BSTArray at +0x48
     unsigned foundIdx = 0xFFFFFFFF;  // src: GUESS (medium) index of elem, or -1 if absent
     unsigned count = arr->count;  // src: GUESS (medium)
     if (count) {
@@ -54,7 +54,7 @@ extern "C" void sub_140537f20(Struct_140537f20_self* self /* src: GUESS (low) */
             if (foundIdx != 0xFFFFFFFF)
                 return;
             foundIdx = idx;
-            if (((void**)arr->unk00)[idx] != elem)
+            if (((void**)arr->entries)[idx] != elem)
                 foundIdx = 0xFFFFFFFF;
             idx++;
         } while (idx < count);
@@ -67,13 +67,13 @@ extern "C" void sub_140537f20(Struct_140537f20_self* self /* src: GUESS (low) */
         functor.p = arr;
         if (index == 0xFFFFFFFF) {
             // append: grow if needed, then store at returned slot
-            unsigned newIdx = BSTArrayBase_AddUninitialized(&self->unk58, &functor,  // src: GUESS (low)
-                                                            arr->unk08, index + 9);
+            unsigned newIdx = BSTArrayBase_AddUninitialized(&self->elementCount, &functor,  // src: GUESS (low)
+                                                            arr->capacity, index + 9);
             if (newIdx != 0xFFFFFFFF)
-                ((void**)arr->unk00)[newIdx] = elem;
-        } else if (BSTArrayBase_InsertUninitialized(&self->unk58, &functor, arr->unk00,
-                                                    arr->unk08, index, 8)) {
-            ((void**)arr->unk00)[index] = elem;
+                ((void**)arr->entries)[newIdx] = elem;
+        } else if (BSTArrayBase_InsertUninitialized(&self->elementCount, &functor, arr->entries,
+                                                    arr->capacity, index, 8)) {
+            ((void**)arr->entries)[index] = elem;
         }
     }
 }

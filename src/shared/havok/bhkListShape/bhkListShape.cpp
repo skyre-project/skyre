@@ -49,7 +49,7 @@ namespace {
 // Struct_1410b5190_arg3: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1410b5190_arg3 {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long referencedObject;  // 10  src: GUESS (medium)
 };
 }
 
@@ -57,7 +57,7 @@ namespace {
 // Struct_1410b4e40_shape: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410b4e40_shape {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char shapeContainer[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410b4e40_shape) == 0x28, "Struct_1410b4e40_shape layout");
 }
@@ -93,10 +93,10 @@ namespace {
 // Struct_1410b4d10_serializable: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410b4d10_serializable {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int childCapacity;  // 14  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    int unk20;                          // 20
-    int unk24;                          // 24
+    int filterCount;                          // 20  src: GUESS (medium)
+    int filterCapacity;                          // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410b4d10_serializable) == 0x28, "Struct_1410b4d10_serializable layout");
 }
@@ -105,10 +105,10 @@ namespace {
 // Struct_1410b4e40_ctorArgs: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410b4e40_ctorArgs {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    int unk10;                          // 10
+    char* children;                        // 08  src: GUESS (medium)
+    int childCount;                          // 10  src: GUESS (medium)
     unsigned char _pad_14[0xC];
-    int unk20;  // 20
+    int filterCount;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_1410b4e40_ctorArgs) == 0x28, "Struct_1410b4e40_ctorArgs layout");
@@ -156,8 +156,8 @@ namespace {
 // Struct_1410b5190_container: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410b5190_container {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    int unk10;                          // 10
+    long long children;                    // 08  src: GUESS (medium)
+    int childCount;                          // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1410b5190_container) == 0x18, "Struct_1410b5190_container layout");
@@ -375,7 +375,7 @@ struct bhkListShapeObj {
 namespace {
 // Struct_1410b5490_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410b5490_data_el {
-    long long unk00;  // 00
+    long long shape;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x18];
 };
 static_assert(sizeof(Struct_1410b5490_data_el) == 0x20, "Struct_1410b5490_data_el layout");
@@ -384,7 +384,7 @@ namespace {
 // Struct_1410b5490_iter: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410b5490_iter {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* shapeContainer;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410b5490_iter) == 0x28, "Struct_1410b5490_iter layout");
 }
@@ -693,18 +693,18 @@ void bhkListShape::KillCinfo(char freeArrays /* src: GUESS (medium) */) {
     if (freeArrays) {
         bhkSerializable* serializable = this->serializable;
         if (serializable) {
-            ((Struct_1410b4d10_serializable*)serializable)->unk20 = 0;
-            int capFlags = ((Struct_1410b4d10_serializable*)serializable)->unk24;  // src: GUESS (medium)
+            ((Struct_1410b4d10_serializable*)serializable)->filterCount = 0;
+            int capFlags = ((Struct_1410b4d10_serializable*)serializable)->filterCapacity;  // src: GUESS (medium)
             if (capFlags >= 0)
                 heap_release(serializable->serializable, 4 * ((unsigned)capFlags & 0x3fffffff));
             serializable->serializable = nullptr;
-            ((Struct_1410b4d10_serializable*)serializable)->unk24 = 0x80000000u;
+            ((Struct_1410b4d10_serializable*)serializable)->filterCapacity = 0x80000000u;
             *(int*)&serializable->referencedObject = 0;
-            int capFlags8 = ((Struct_1410b4d10_serializable*)serializable)->unk14;  // src: GUESS (medium)
+            int capFlags8 = ((Struct_1410b4d10_serializable*)serializable)->childCapacity;  // src: GUESS (medium)
             if (capFlags8 >= 0)
                 heap_release(*(void**)&serializable->_refCount, 8 * ((unsigned)capFlags8 & 0x3fffffff));
             *(void**)&serializable->_refCount = 0;
-            ((Struct_1410b4d10_serializable*)serializable)->unk14 = 0x80000000u;
+            ((Struct_1410b4d10_serializable*)serializable)->childCapacity = 0x80000000u;
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (high)
@@ -721,11 +721,11 @@ void bhkListShape::Init_1410b4e40(char* ctorArgs /* src: GUESS (low) */) {
     SKD_FN(1410b4e40);
     TagScope_1410b4e40 scope(0x35);  // src: GUESS (low)
 
-    char* children = ((Struct_1410b4e40_ctorArgs*)ctorArgs)->unk08;  // src: GUESS (medium)
-    int64_t count = ((Struct_1410b4e40_ctorArgs*)ctorArgs)->unk10;  // src: GUESS (medium)
+    char* children = ((Struct_1410b4e40_ctorArgs*)ctorArgs)->children;  // src: GUESS (medium)
+    int64_t count = ((Struct_1410b4e40_ctorArgs*)ctorArgs)->childCount;  // src: GUESS (medium)
 
     Struct_1410b4e40_shape* shape = (Struct_1410b4e40_shape*)new ListShape(children, (int)count);  // src: GUESS (medium)
-    hkpShapeContainer* container = (hkpShapeContainer*)&shape->unk20;  // src: GUESS (medium)
+    hkpShapeContainer* container = (hkpShapeContainer*)&shape->shapeContainer;  // src: GUESS (medium)
     unsigned int key = ((unsigned int (*)(char*))(*(const hkpShapeContainer_vtbl**)container)->getFirstKey)((char*)container);  // src: GUESS (low)
 
     int idx32 = 0;  // src: GUESS (low)
@@ -733,13 +733,13 @@ void bhkListShape::Init_1410b4e40(char* ctorArgs /* src: GUESS (low) */) {
         for (int64_t i = 0; i < count; ++i) {  // src: GUESS (high)
             if (!this->hasContainerChild) {
                 // Lazily computes the flag at 0x28 from the first child.
-                hkpShape* child = (hkpShape*)((char**)(*(uintptr_t*)&((Struct_1410b4e40_ctorArgs*)ctorArgs)->unk08))[i];  // src: GUESS (medium)
+                hkpShape* child = (hkpShape*)((char**)(*(uintptr_t*)&((Struct_1410b4e40_ctorArgs*)ctorArgs)->children))[i];  // src: GUESS (medium)
                 int type = child->type;  // src: GUESS (medium)
                 bool isSpecial = (((type - 0xB) & 0xFFFFFFFA) == 0 && type != 0x10);  // src: GUESS (medium)
                 uint64_t vret = (uint64_t)child->getContainer();  // src: GUESS (low)
                 this->hasContainerChild = (vret != 0 && !isSpecial);
             }
-            if (idx32 < ((Struct_1410b4e40_ctorArgs*)ctorArgs)->unk20) {
+            if (idx32 < ((Struct_1410b4e40_ctorArgs*)ctorArgs)->filterCount) {
                 int info = ((int*)(*(uintptr_t*)&((bhkSerializable*)ctorArgs)->serializable))[i];  // src: GUESS (low)
                 sub_140b40390((char*)shape, (char*)(uintptr_t)key, (char*)(uintptr_t)info);
             }
@@ -812,22 +812,22 @@ void bhkListShape::CopyMembers(bhkListShape* otherList /* src: GUESS (low) */, v
     int entryIndex = 0;  // src: GUESS (medium)
     char containerOut;  // src: GUESS (low) out-param for the container getter
     Struct_1410b5190_container* container = (Struct_1410b5190_container*)this->CreateCinfo((bool*)&containerOut);  // src: GUESS (low) // vfunc +0x178 returns the entry list
-    if (container->unk10 > 0) {
+    if (container->childCount > 0) {
         long long byteOffset = 0;  // src: GUESS (medium) 8-byte stride over entries
         do {
-            Struct_1410b4730_entry* entry = (Struct_1410b4730_entry*)*(void**)(byteOffset + container->unk08);  // src: GUESS (medium)
+            Struct_1410b4730_entry* entry = (Struct_1410b4730_entry*)*(void**)(byteOffset + container->children);  // src: GUESS (medium)
             if (entry) {
                 bhkShape* child = (bhkShape*)entry->unk10;  // src: GUESS (medium)
                 if (child) {
                     // replace the child with its substitute unless the vfunc +0x1a8 check accepts it
                     if (!((unsigned char (*)(void*, void*))(*(bhkShape_vtbl**)child)->CanShare)(child, cloneContext))
-                        *(long long*)(byteOffset + container->unk08) =
-                            ((Struct_1410b5190_arg3*)(child->CreateClone(cloneContext)))->unk10;
+                        *(long long*)(byteOffset + container->children) =
+                            ((Struct_1410b5190_arg3*)(child->CreateClone(cloneContext)))->referencedObject;
                 }
             }
             ++entryIndex;
             byteOffset += 8;
-        } while (entryIndex < container->unk10);
+        } while (entryIndex < container->childCount);
     }
     this->bhkShape::CopyMembers(otherList, cloneContext);
 }
@@ -985,23 +985,23 @@ void bhkListShape::BuildChildArrays(Struct_1410b5490* out /* src: GUESS (medium)
     Struct_1410b5490_iter* iter = (Struct_1410b5490_iter*)self->referencedObject;  // src: GUESS (medium)
     unsigned iterHandle;  // src: GUESS (medium)
     if (iter)
-        iterHandle = ((unsigned int (*)(void*))(*(const hkpShapeContainer_vtbl**)&iter->unk20)->getFirstKey)(&iter->unk20);
+        iterHandle = ((unsigned int (*)(void*))(*(const hkpShapeContainer_vtbl**)&iter->shapeContainer)->getFirstKey)(&iter->shapeContainer);
     else
         iterHandle = 0;
     if (count != 0) {
         unsigned index = 0;  // src: GUESS (high)
         do {
             hkpListShape* src = (hkpListShape*)self->referencedObject;  // src: GUESS (medium)
-            long long srcEntry = src ? ((Struct_1410b5490_data_el*)src->childInfo.data)[(long long)(int)index].unk00 : 0;  // src: GUESS (medium)
+            long long srcEntry = src ? ((Struct_1410b5490_data_el*)src->childInfo.data)[(long long)(int)index].shape : 0;  // src: GUESS (medium)
             (*(long long**)data8)[(int)index] = srcEntry;
             Struct_1410b5490_iter* src2 = (Struct_1410b5490_iter*)self->referencedObject;  // src: GUESS (medium)
             unsigned iterValue = 0;  // src: GUESS (medium)
             if (src2)
-                iterValue = ((unsigned int (*)(void*, unsigned int))(*(const hkpShapeContainer_vtbl**)&src2->unk20)->getCollisionFilterInfo)(&src2->unk20, iterHandle);
+                iterValue = ((unsigned int (*)(void*, unsigned int))(*(const hkpShapeContainer_vtbl**)&src2->shapeContainer)->getCollisionFilterInfo)(&src2->shapeContainer, iterHandle);
             (*(unsigned**)data4)[(int)index] = iterValue;
             Struct_1410b5490_iter* src3 = (Struct_1410b5490_iter*)self->referencedObject;  // src: GUESS (medium)
             if (src3)
-                iterHandle = ((unsigned int (*)(void*, unsigned int))(*(const hkpShapeContainer_vtbl**)&src3->unk20)->getNextKey)(&src3->unk20, iterHandle);
+                iterHandle = ((unsigned int (*)(void*, unsigned int))(*(const hkpShapeContainer_vtbl**)&src3->shapeContainer)->getNextKey)(&src3->shapeContainer, iterHandle);
             else
                 iterHandle = 0;
             ++index;

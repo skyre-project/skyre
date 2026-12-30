@@ -12,8 +12,8 @@ struct SynchronizedQueue;
 namespace {
 // Struct_14019c3a0_lockRec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14019c3a0_lockRec {
-    unsigned int unk00;                 // 00
-    int unk04;                          // 04
+    unsigned int ownerThread;                 // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14019c3a0_lockRec) == 0x8, "Struct_14019c3a0_lockRec layout");
 }
@@ -38,13 +38,13 @@ extern "C" void sub_14019c3a0(Struct_140195980* owner /* src: GUESS (low) */, Qu
     Struct_14019c3a0_lockRec* lockRec = lockState;  // src: GUESS (low)
     if (lockRec) {
         _mm_lfence();
-        if ((DWORD)lockRec->unk00 == GetCurrentThreadId()) {
-            if ((long)lockRec->unk04 == 1) {
-                lockRec->unk00 = 0;
+        if ((DWORD)lockRec->ownerThread == GetCurrentThreadId()) {
+            if ((long)lockRec->lockCount == 1) {
+                lockRec->ownerThread = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&lockRec->unk04, 0, 1);
+                _InterlockedCompareExchange((volatile long*)&lockRec->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&lockRec->unk04);
+                _InterlockedDecrement((volatile long*)&lockRec->lockCount);
             }
         }
     }

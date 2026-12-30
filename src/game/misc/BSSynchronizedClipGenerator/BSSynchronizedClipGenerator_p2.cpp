@@ -22,9 +22,9 @@ namespace {
 // Struct_140bb1300_vtable: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bb1300_vtable {
     unsigned char _pad_0[0x50];
-    Struct_140bb1300_v17* unk50;  // 50
+    Struct_140bb1300_v17* character;  // 50  src: GUESS (low)
     unsigned char _pad_58[0x10];
-    Struct_140bb1300_v17* unk68;  // 68
+    Struct_140bb1300_v17* bindingSet;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bb1300_vtable) == 0x70, "Struct_140bb1300_vtable layout");
 }
@@ -34,8 +34,8 @@ namespace {
 struct Struct_140bb1300_syncClip {
     void* unk00;  // 00
     unsigned char _pad_8[0x20];
-    char* unk28;                        // 28
-    int unk30;                          // 30
+    char* annotationTracks;                        // 28  src: GUESS (medium)
+    int trackCount;                          // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_140bb1300_syncClip) == 0x38, "Struct_140bb1300_syncClip layout");
@@ -45,10 +45,10 @@ namespace {
 // Struct_140bb1300_v17: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bb1300_v17 {
     unsigned char _pad_0[0x10];
-    char* unk10;                        // 10
-    int unk18;                          // 18
+    char* bindings;                        // 10  src: GUESS (medium)
+    int bindingCount;                          // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x1C];
-    Struct_140bb1300_v17* unk38;  // 38
+    Struct_140bb1300_v17* bindingSet;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bb1300_v17) == 0x40, "Struct_140bb1300_v17 layout");
 }
@@ -60,7 +60,7 @@ namespace {
 // Struct_140bb1300_v19: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bb1300_v19 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* binding;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bb1300_v19) == 0x18, "Struct_140bb1300_v19 layout");
 }
@@ -209,16 +209,16 @@ unsigned char BSSynchronizedClipGenerator::computeStartMarkMS(BSSynchronizedClip
             matchResult = ((Fn8)(*(void***)IAnimationClipLoaderSingleton_pInstance)[1])(IAnimationClipLoaderSingleton_pInstance, context, clipGen, this);
             animationFiles = IAnimationClipLoaderSingleton_pInstance;
         }
-        unk68 = ((Struct_140bb1300_vtable*)context->vtable)->unk68;
+        unk68 = ((Struct_140bb1300_vtable*)context->vtable)->bindingSet;
         if (!unk68) {
-            unk68 = ((Struct_140bb1300_vtable*)context->vtable)->unk50;
+            unk68 = ((Struct_140bb1300_vtable*)context->vtable)->character;
             if (unk68)
-                unk68 = unk68->unk38;
+                unk68 = unk68->bindingSet;
         }
         animationBindingIndex = (short)clipGen->animationBindingIndex;
-        if (animationBindingIndex < unk68->unk18 &&
-            (bindingEntry = (Struct_140bb1300_v19*)*(char**)(unk68->unk10 + 8LL * (short)animationBindingIndex)) != 0 &&
-            (unk10 = (hkaAnimationBinding*)bindingEntry->unk10) != 0) {
+        if (animationBindingIndex < unk68->bindingCount &&
+            (bindingEntry = (Struct_140bb1300_v19*)*(char**)(unk68->bindings + 8LL * (short)animationBindingIndex)) != 0 &&
+            (unk10 = (hkaAnimationBinding*)bindingEntry->binding) != 0) {
             animation = unk10->animation;
             cleanupFlags = flags | 4;
             if (animation) {
@@ -251,7 +251,7 @@ unsigned char BSSynchronizedClipGenerator::computeStartMarkMS(BSSynchronizedClip
     }
     {
         void* nm = this->syncAnimPrefix;
-        unk30 = syncClip->unk30;
+        unk30 = syncClip->trackCount;
         matchIndex = 0xFFFF;
         if (!nm)
             nm = g_pszNPC;
@@ -259,7 +259,7 @@ unsigned char BSSynchronizedClipGenerator::computeStartMarkMS(BSSynchronizedClip
         index = 0;
         if (unk30 > 0) {
             while (matchIndex == (short)0xFFFF) {
-                if (!hkString_strCmp((const char*)(*(unsigned long long*)(syncClip->unk28 + 0x18LL * index) & 0xFFFFFFFFFFFFFFFEull), (const char*)text.p))
+                if (!hkString_strCmp((const char*)(*(unsigned long long*)(syncClip->annotationTracks + 0x18LL * index) & 0xFFFFFFFFFFFFFFFEull), (const char*)text.p))
                     matchIndex = index;
                 if (++index >= unk30) {
                     if (matchIndex == (short)0xFFFF)

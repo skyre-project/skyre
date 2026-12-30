@@ -16,8 +16,8 @@ static_assert(sizeof(Struct_1415613c0_listHead) == 0x8, "Struct_1415613c0_listHe
 namespace {
 // Struct_1415613c0_lockRec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415613c0_lockRec {
-    unsigned int unk00;                 // 00
-    int unk04;                          // 04
+    unsigned int ownerThread;                 // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415613c0_lockRec) == 0x8, "Struct_1415613c0_lockRec layout");
 }
@@ -53,13 +53,13 @@ extern "C" int sub_1415613c0(BSSimpleListNode* node /* src: GUESS (medium) */, S
             if (lockRec) {
                 _mm_lfence();
                 result = GetCurrentThreadId();
-                if (lockRec->unk00 == (unsigned int)result) {
-                    if (lockRec->unk04 == 1) {
-                        lockRec->unk00 = 0;
+                if (lockRec->ownerThread == (unsigned int)result) {
+                    if (lockRec->lockCount == 1) {
+                        lockRec->ownerThread = 0;
                         _mm_mfence();
-                        result = _InterlockedCompareExchange((volatile long*)&lockRec->unk04, 0, 1);
+                        result = _InterlockedCompareExchange((volatile long*)&lockRec->lockCount, 0, 1);
                     } else {
-                        _InterlockedDecrement((volatile long*)&lockRec->unk04);
+                        _InterlockedDecrement((volatile long*)&lockRec->lockCount);
                     }
                 }
             }

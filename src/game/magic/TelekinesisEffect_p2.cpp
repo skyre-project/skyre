@@ -30,7 +30,7 @@ namespace {
 // Struct_1405e6450_bhkWorld_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405e6450_bhkWorld_2 {
     unsigned char _pad_0[0x1A0];
-    float unk1A0;  // 1A0
+    float position;  // 1A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405e6450_bhkWorld_2) == 0x1A4, "Struct_1405e6450_bhkWorld_2 layout");
 }
@@ -39,7 +39,7 @@ namespace {
 // Struct_1405e6450_actor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405e6450_actor {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char handleRef[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405e6450_actor) == 0x28, "Struct_1405e6450_actor layout");
 }
@@ -58,7 +58,7 @@ namespace {
 struct Struct_1405e6450_rootBody {
     unsigned char _pad_0[0x18];
     void* userData;                        // 18  src: GUESS (low)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char collidable[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405e6450_rootBody) == 0x28, "Struct_1405e6450_rootBody layout");
 }
@@ -90,9 +90,9 @@ namespace {
 // Struct_1405e6450_cdBody: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405e6450_cdBody {
     unsigned char _pad_0[0x20];
-    signed char unk20;  // 20
+    signed char ownerOffset;  // 20  src: GUESS (medium)
     unsigned char _pad_21[0x7];
-    char unk28;  // 28
+    char broadphaseType;  // 28  src: GUESS (low)
     unsigned char _pad_29[0x7];
 };
 static_assert(sizeof(Struct_1405e6450_cdBody) == 0x30, "Struct_1405e6450_cdBody layout");
@@ -407,7 +407,7 @@ unsigned char TelekinesisEffect::TryGrabTarget() {
     bool ok = (actor != nullptr) && MagicUtilities_IsValidTelekinesisRef(obj);
 
     if (actor) {
-        NiRefObject* base = (NiRefObject*)&actor->unk20;
+        NiRefObject* base = (NiRefObject*)&actor->handleRef;
         if (((_InterlockedExchangeAdd((volatile long*)&base->_refCount, -1) - 1) & 0x3FF) == 0) {
             base->DeleteThis();
         }
@@ -458,7 +458,7 @@ unsigned char TelekinesisEffect::TryGrabTarget() {
                 ((float*)&xf[0])[0] = 1.0f;
                 ((float*)&xf[1])[1] = 1.0f;
                 ((float*)&xf[2])[2] = 1.0f;
-                xf[3] = _mm_loadu_ps(&((Struct_1405e6450_bhkWorld_2*)bhkWorld)->unk1A0);
+                xf[3] = _mm_loadu_ps(&((Struct_1405e6450_bhkWorld_2*)bhkWorld)->position);
 
                 CollidableWrap coll(sphereShape, xf, 0);
                 {
@@ -515,11 +515,11 @@ unsigned char TelekinesisEffect::TryGrabTarget() {
                         if (count >= 4)
                             break;
                         Struct_1405e6450_cdBody* cdBody = (Struct_1405e6450_cdBody*)*(char**)(collector.data + offset + 0x10);
-                        if (cdBody->unk28 == 1) {
-                            Struct_1405e6450_rootBody* rootBody = (Struct_1405e6450_rootBody*)((char*)cdBody + cdBody->unk20);
+                        if (cdBody->broadphaseType == 1) {
+                            Struct_1405e6450_rootBody* rootBody = (Struct_1405e6450_rootBody*)((char*)cdBody + cdBody->ownerOffset);
                             if (rootBody) {
                                 Opaque_1405e6450_userData* userData = (Opaque_1405e6450_userData*)rootBody->userData;
-                                TESObjectREFR* otherRef = TESHavokUtilities_FindCollidableRef((char*)&rootBody->unk20);  // src: GUESS (confidence: medium) (read off the code: member TESObjectREFR)
+                                TESObjectREFR* otherRef = TESHavokUtilities_FindCollidableRef((char*)&rootBody->collidable);  // src: GUESS (confidence: medium) (read off the code: member TESObjectREFR)
                                 if (userData && ((char*)otherRef) != (char*)obj && MagicUtilities_IsValidTelekinesisRef(otherRef)) {
                                     if (PlayerCharacter_CreateMouseSpring(g_pPlayer, otherRef, 2, dist, 0)) {
                                         otherRef->AddChange(4);

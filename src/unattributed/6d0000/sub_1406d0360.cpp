@@ -18,7 +18,7 @@ namespace {
 // Struct_1406d0360_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406d0360_list {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* head;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406d0360_list) == 0x10, "Struct_1406d0360_list layout");
 }
@@ -28,19 +28,19 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size) thro
 extern "C" void sub_1406d0360(Struct_1406d0360_list* list /* src: GUESS (medium) */) throw(...);
 
 extern "C" void sub_1406d0360(Struct_1406d0360_list* list /* src: GUESS (medium) */) throw(...) {
-    Struct_1406d0360_node* node = (Struct_1406d0360_node*)list->unk08;  // src: GUESS (medium) current node in the chain
+    Struct_1406d0360_node* node = (Struct_1406d0360_node*)list->head;  // src: GUESS (medium) current node in the chain
     char* lastLink = 0;  // src: GUESS (medium) link field of the last node visited
     if (node) {
         do {
             lastLink = (char*)&node->next;
             node = node->next;
             *(void**)lastLink = 0;
-            Struct_1406d0360_node* oldHead = (Struct_1406d0360_node*)list->unk08;  // src: GUESS (medium) head before this node is pushed
+            Struct_1406d0360_node* oldHead = (Struct_1406d0360_node*)list->head;  // src: GUESS (medium) head before this node is pushed
             if (oldHead) {
-                CallNoexcept(sub_1406d0360, (Struct_1406d0360_list*)(list->unk08));
+                CallNoexcept(sub_1406d0360, (Struct_1406d0360_list*)(list->head));
                 CallNoexcept(operator_delete_sized, (void*)(oldHead), 0x10u);
             }
-            list->unk08 = node;
+            list->head = node;
         } while (node);
         list->unk00 = 0;
     } else {

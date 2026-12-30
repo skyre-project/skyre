@@ -51,9 +51,9 @@ struct Struct_1407ed880_self {
     void* unk30;                        // 30
     void* unk38;                        // 38
     unsigned char _pad_40[0x68];
-    unsigned long long unkA8;           // A8
-    unsigned long long unkB0;           // B0
-    unsigned long long unkB8;           // B8
+    unsigned long long ownerActor;           // A8  src: GUESS (low) (field of Hazard)
+    unsigned long long lifetime;           // B0  src: GUESS (low) (field of Hazard)
+    unsigned long long radius;           // B8  src: GUESS (low) (field of Hazard)
     unsigned char _pad_C0[0x18];
     unsigned long long unkD8;  // D8
 };
@@ -98,15 +98,15 @@ namespace {
 // Struct_1407ee680_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407ee680_self {
     unsigned char _pad_0[0xA8];
-    int unkA8;                          // A8
-    unsigned char unkAC[0x8];           // AC
-    unsigned char unkB4[0x8];           // B4
-    int unkBC;                          // BC
+    int ownerActor;                          // A8  src: GUESS (low) (field of Hazard)
+    unsigned char age[0x8];           // AC  src: GUESS (low) (field of Hazard)
+    unsigned char targetTimer[0x8];           // B4  src: GUESS (low) (field of Hazard)
+    int magnitude;                          // BC  src: GUESS (low) (field of Hazard)
     unsigned char _pad_C0[0x8];
-    void* unkC8;                        // C8
-    int unkD0;                          // D0
+    void* light;                        // C8  src: GUESS (low) (field of Hazard)
+    int soundHandle;                          // D0  src: GUESS (medium)
     unsigned char _pad_D4[0x8];
-    int unkDC;  // DC
+    int flags;  // DC  src: GUESS (low) (field of Hazard)
 };
 static_assert(sizeof(Struct_1407ee680_self) == 0xE0, "Struct_1407ee680_self layout");
 }
@@ -240,9 +240,9 @@ Hazard* Hazard::Construct_1407ed880() {
     self->unk38 = Hazard_vftable_IAnimationGraphManagerHolder;
     // Clear the state block (0xA0-0xD8) before the -1 sentinel at 0xD0.
     this->hazardDBHandle.entry = nullptr;
-    self->unkA8 = 0;
-    self->unkB0 = 0;
-    self->unkB8 = 0;
+    self->ownerActor = 0;
+    self->lifetime = 0;
+    self->radius = 0;
     this->hazard = nullptr;
     this->light = nullptr;
     *(unsigned char*)&this->sound.assumeSuccess = 0;
@@ -427,21 +427,21 @@ void Hazard::Revert(BGSLoadFormBuffer* apLoadGameBuffer /* name src: FO4_PDB */)
     Struct_1407ee680_self* self = (Struct_1407ee680_self*)hazard;
     // Base TESObjectREFR::Revert runs first, then this class resets its own fields.
     hazard->TESObjectREFR::Revert(apLoadGameBuffer);
-    self->unkA8 = BSUntypedPointerHandle_16_10_hNull;
-    (*(unsigned long long*)&self->unkAC) = 0;
-    (*(unsigned long long*)&self->unkB4) = 0;
-    self->unkBC = 0;
-    self->unkDC = 0;
+    self->ownerActor = BSUntypedPointerHandle_16_10_hNull;
+    (*(unsigned long long*)&self->age) = 0;
+    (*(unsigned long long*)&self->targetTimer) = 0;
+    self->magnitude = 0;
+    self->flags = 0;
     // Release the refcounted object held at +0xC8 before the final reset call.
-    NiRefObject* refObj = (NiRefObject*)self->unkC8;  // src: GUESS (medium) (refcounted object at +0xC8)
+    NiRefObject* refObj = (NiRefObject*)self->light;  // src: GUESS (medium) (refcounted object at +0xC8)
     if (refObj) {
-        self->unkC8 = 0;
+        self->light = 0;
         // Drop the reference; the last holder calls the object's release slot.
         if (_InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) == 1)
             refObj->DeleteThis();
     }
     // Tail call: reset the sound handle at +0xD0 (BSSoundHandle::Stop).
-    return (void)(BSSoundHandle_Stop(&self->unkD0));
+    return (void)(BSSoundHandle_Stop(&self->soundHandle));
 }
 
 // sub_1407ee700  name: Hazard::ProcessEvent  // src: COMMONLIB (vtable slot 0x1: BSEventNotifyControl ProcessEvent(const BSAnimationGraphEvent* a_event, BSTEventSource<BSAnimationGraphEvent>* a_dispatcher) override)

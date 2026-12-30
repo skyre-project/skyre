@@ -29,7 +29,7 @@ namespace {
 // Struct_140a2fba0_kindRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a2fba0_kindRef {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long name;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a2fba0_kindRef) == 0x10, "Struct_140a2fba0_kindRef layout");
 }
@@ -38,7 +38,7 @@ namespace {
 // Struct_140a2fba0_foundObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a2fba0_foundObj {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* typeInfo;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a2fba0_foundObj) == 0x10, "Struct_140a2fba0_foundObj layout");
 }
@@ -46,9 +46,9 @@ static_assert(sizeof(Struct_140a2fba0_foundObj) == 0x10, "Struct_140a2fba0_found
 namespace {
 // Struct_140a2fba0_objRc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a2fba0_objRc {
-    long unk00;  // 00
+    long refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a2fba0_objRc) == 0x10, "Struct_140a2fba0_objRc layout");
 }
@@ -91,7 +91,7 @@ extern "C" u64* sub_140a2fba0(u64* out /* src: GUESS (high) */, u64 typeInfo /* 
     u64 foundObj = 0;  // src: GUESS (medium)
     void* policy = vm->GetObjectHandlePolicy1();  // src: GUESS (medium)
     void* handle = (void*)((BSScript__IObjectHandlePolicy*)policy)->GetHandleForObject(0, (void*)typeInfo);  // src: GUESS (medium)
-    bool skip = ((char (*)(char*, void*, u64, u64*, int))(*(BSScript__IVirtualMachine_vtbl**)vm)->FindBoundObject)((char*)vm, handle, ((Struct_140a2fba0_kindRef*)kindRef)->unk08, &foundObj, 1) ||  // src: GUESS (medium)
+    bool skip = ((char (*)(char*, void*, u64, u64*, int))(*(BSScript__IVirtualMachine_vtbl**)vm)->FindBoundObject)((char*)vm, handle, ((Struct_140a2fba0_kindRef*)kindRef)->name, &foundObj, 1) ||  // src: GUESS (medium)
                 !((char (*)(char*, u64, u64*))(*(BSScript__IVirtualMachine_vtbl**)vm)->CreateObject2)((char*)vm, kindRef + 8, &foundObj);
     u64 result = foundObj;  // src: GUESS (medium)
     if (!skip) {
@@ -102,13 +102,13 @@ extern "C" u64* sub_140a2fba0(u64* out /* src: GUESS (high) */, u64 typeInfo /* 
         unsigned typeId = 0;  // src: GUESS (low)
         volatile Struct_140a2fba0_objRc* objRc = nullptr;  // src: GUESS (medium)
         BSScript__ObjectTypeInfo* objHeld = nullptr;  // src: GUESS (medium)
-        BSScript__ObjectTypeInfo* objPtr = (BSScript__ObjectTypeInfo*)((Struct_140a2fba0_foundObj*)foundObj)->unk08;  // src: GUESS (medium)
+        BSScript__ObjectTypeInfo* objPtr = (BSScript__ObjectTypeInfo*)((Struct_140a2fba0_foundObj*)foundObj)->typeInfo;  // src: GUESS (medium)
         if (objPtr) {
             objRc = (Struct_140a2fba0_objRc*)objPtr;
             _InterlockedIncrement((volatile long*)objPtr);
             objHeld = objPtr;
         }
-        if (vm->GetTypeIDForScriptObject((void*)&objRc->unk08, &typeId)) {
+        if (vm->GetTypeIDForScriptObject((void*)&objRc->name, &typeId)) {
             u64 handle2 = (u64)(void*)((BSScript__IObjectHandlePolicy*)policy2)->GetHandleForObject(0, (void*)typeInfo);  // src: GUESS (medium)
             if (((BSScript__IObjectHandlePolicy*)policy2)->HandleIsType(typeId, handle2) ||
                 handle2 == (u64)(void*)((BSScript__IObjectHandlePolicy*)policy2)->EmptyHandle()) {  // class: GUESS (confidence: medium) (read, not recorded)
@@ -116,7 +116,7 @@ extern "C" u64* sub_140a2fba0(u64* out /* src: GUESS (high) */, u64 typeInfo /* 
                 bindPolicy->BindObject(&foundObj, (void*)handle2);
             }
         }
-        if (objRc && _InterlockedExchangeAdd(&objRc->unk00, -1) == 1) {
+        if (objRc && _InterlockedExchangeAdd(&objRc->refCount, -1) == 1) {
             objHeld->Destruct_141491e00();
             operator_delete_sized(objHeld, 0x38);
         }

@@ -7,10 +7,10 @@ namespace {
 // Struct_140d72a30_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d72a30_v4 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* heapRecords;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x10];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    unsigned char recordKinds[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char inlineRecords[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d72a30_v4) == 0x30, "Struct_140d72a30_v4 layout");
 }
@@ -18,8 +18,8 @@ static_assert(sizeof(Struct_140d72a30_v4) == 0x30, "Struct_140d72a30_v4 layout")
 namespace {
 // Struct_140d72a30_v10: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d72a30_v10 {
-    void* unk00;                        // 00
-    unsigned char unk08;                // 08
+    void* content;                        // 00  src: GUESS (low)
+    unsigned char length;                // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_140d72a30_v10) == 0x10, "Struct_140d72a30_v10 layout");
@@ -37,20 +37,20 @@ extern "C" void sub_140d72a30(GMsgFormat* self, char* outBuf /* src: GUESS (medi
     for (;;) {
         if (index >= recordCount)
             return;
-        char* textBase = (index >= 0x10) ? (data->unk08 - 0x178) : (char*)&data->unk28;
+        char* textBase = (index >= 0x10) ? (data->heapRecords - 0x178) : (char*)&data->inlineRecords;
         Struct_140d72a30_v10* textRecord = (Struct_140d72a30_v10*)(offset + textBase);
-        char* typeBase = (index >= 0x10) ? (data->unk08 - 0x180) : (char*)&data->unk20;
+        char* typeBase = (index >= 0x10) ? (data->heapRecords - 0x180) : (char*)&data->recordKinds;
         int recordType = *(int*)(offset + typeBase);
         unsigned long long unk08;
         const void* unk00;
         if (recordType == 0) {
-            unk08 = textRecord->unk08;
-            unk00 = textRecord->unk00;
+            unk08 = textRecord->length;
+            unk00 = textRecord->content;
         } else {
-            if (!(recordType == 2 && textRecord->unk00))
+            if (!(recordType == 2 && textRecord->content))
                 goto next;
             unsigned long long out[2];
-            void* obj = textRecord->unk00;
+            void* obj = textRecord->content;
             (*(void (**)(void*, void*))(*(char**)obj + 0x20))(obj, out);
             unk00 = (const void*)out[0];
             unk08 = out[1];

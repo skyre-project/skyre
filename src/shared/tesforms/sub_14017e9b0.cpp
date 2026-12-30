@@ -11,8 +11,8 @@ namespace {
 struct Struct_14017e9b0_hostNode {
     unsigned char _pad_0[0x10];
     long long next;                    // 10  src: GUESS (medium)
-    long long unk18;                    // 18
-    char unk20;                         // 20
+    long long nextLinkedRoom;                    // 18  src: GUESS (low)
+    char isLeafRoom;                         // 20  src: GUESS (low)
     unsigned char _pad_21[0x7];
 };
 static_assert(sizeof(Struct_14017e9b0_hostNode) == 0x28, "Struct_14017e9b0_hostNode layout");
@@ -30,7 +30,7 @@ static_assert(sizeof(Struct_14017e9b0_bucket) == 0x10, "Struct_14017e9b0_bucket 
 namespace {
 // Struct_14017e9b0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14017e9b0_cur {
-    int unk00;  // 00
+    int roomHandle;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* next;  // 08  src: GUESS (medium)
 };
@@ -41,11 +41,11 @@ namespace {
 // Struct_14017e9b0_visited: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14017e9b0_visited {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int capacity;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    long long unk18;  // 18
+    long long sentinel;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x1000];
-    long long unk1020;  // 1020
+    long long entries;  // 1020  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14017e9b0_visited) == 0x1028, "Struct_14017e9b0_visited layout");
 }
@@ -65,7 +65,7 @@ extern "C" int* sub_14017e9b0(int* outState /* src: GUESS (medium) */, BaseExtra
             // pass 1: terminal-leaf scan over the linked-ref children
             Struct_14017e9b0_cur* cur = (Struct_14017e9b0_cur*)((long long)holder->data + 0x10);  // src: GUESS (low) walks linked-ref list
             int key;  // src: GUESS (medium) child form id
-            while (cur != 0 && (key = cur->unk00) != 0 && *outState == BSUntypedPointerHandle_16_10_hNull) {
+            while (cur != 0 && (key = cur->roomHandle) != 0 && *outState == BSUntypedPointerHandle_16_10_hNull) {
                 long long childRef = 0;  // src: GUESS (medium) resolved child ref
                 BSPointerHandleManagerInterface_GetSmartPointer(&key, &childRef);
                 BaseExtraList* refToRelease = (BaseExtraList*)childRef;  // src: GUESS (medium) kept for release
@@ -76,10 +76,10 @@ extern "C" int* sub_14017e9b0(int* outState /* src: GUESS (medium) */, BaseExtra
                         isLeaf = true;
                     else {
                         hostNode = (Struct_14017e9b0_hostNode*)hostNode->next;
-                        if (hostNode->unk20 != 0)
+                        if (hostNode->isLeafRoom != 0)
                             isLeaf = true;
                         else
-                            isLeaf = (hostNode->unk18 == 0 && *(int*)&hostNode->next == 0);  // src: GUESS (low)
+                            isLeaf = (hostNode->nextLinkedRoom == 0 && *(int*)&hostNode->next == 0);  // src: GUESS (low)
                     }
                     if (isLeaf) *outState = key;
                 }
@@ -90,17 +90,17 @@ extern "C" int* sub_14017e9b0(int* outState /* src: GUESS (medium) */, BaseExtra
             // pass 2: recursive DFS, memoised through the visited-set
             unsigned char flag = 1;  // src: GUESS (medium) cached result of recursive DFS
             cur = (Struct_14017e9b0_cur*)((long long)holder->data + 0x10);
-            while (cur != 0 && (key = cur->unk00) != 0 && *outState == BSUntypedPointerHandle_16_10_hNull) {
+            while (cur != 0 && (key = cur->roomHandle) != 0 && *outState == BSUntypedPointerHandle_16_10_hNull) {
                 long long childRef2 = 0;  // src: GUESS (medium) resolved child ref
                 BSPointerHandleManagerInterface_GetSmartPointer(&key, &childRef2);
                 if (childRef2 != 0) {
                     unsigned hash[2];  // src: GUESS (low) CRC32 of key
                     BSCRC32_CRC_4Bytes(hash, key);
                     bool hit = false;  // src: GUESS (medium) visited-set lookup hit
-                    if (visited->unk1020 != 0) {
+                    if (visited->entries != 0) {
                         // walk the hash bucket chain looking for key
-                        Struct_14017e9b0_bucket* bucket = (Struct_14017e9b0_bucket*)((unsigned long long)((visited->unk0C - 1U) & hash[0]) * 0x10 +  // src: GUESS (low)
-                                                                                     visited->unk1020);  // src: GUESS (medium) hash bucket
+                        Struct_14017e9b0_bucket* bucket = (Struct_14017e9b0_bucket*)((unsigned long long)((visited->capacity - 1U) & hash[0]) * 0x10 +  // src: GUESS (low)
+                                                                                     visited->entries);  // src: GUESS (medium) hash bucket
                         long long nextNode = bucket->nextNode;  // src: GUESS (low)
                         while (nextNode != 0) {
                             if (*(int*)bucket == key) {
@@ -109,7 +109,7 @@ extern "C" int* sub_14017e9b0(int* outState /* src: GUESS (medium) */, BaseExtra
                                 break;
                             }
                             bucket = (Struct_14017e9b0_bucket*)*(int**)&bucket->nextNode;
-                            nextNode = (long long)bucket - visited->unk18;
+                            nextNode = (long long)bucket - visited->sentinel;
                         }
                     }
                     if (!hit) {

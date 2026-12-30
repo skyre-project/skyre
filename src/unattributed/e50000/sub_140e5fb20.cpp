@@ -25,7 +25,7 @@ static_assert(sizeof(Struct_140e5fb20_elem) == 0x20, "Struct_140e5fb20_elem layo
 namespace {
 // Struct_140e5fb20_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e5fb20_self {
-    Struct_140e5fb20_unk00_el* unk00;   // 00
+    Struct_140e5fb20_unk00_el* entries;   // 00  src: GUESS (medium)
     unsigned long long size;           // 08  src: GUESS (medium)
     unsigned long long capacity;           // 10  src: GUESS (low)
 };
@@ -47,7 +47,7 @@ extern "C" void sub_140e5fb20(Struct_140e5fb20_self* self, unsigned long long ne
     }
     self->size = newSize;
     if (newSize > oldSize) {
-        Struct_140e5fb20_elem* elem = (Struct_140e5fb20_elem*)(self->unk00)[oldSize].unk00;  // src: GUESS (medium)
+        Struct_140e5fb20_elem* elem = (Struct_140e5fb20_elem*)(self->entries)[oldSize].unk00;  // src: GUESS (medium)
         for (u64 remaining = newSize - oldSize; remaining; --remaining) {  // src: GUESS (high)
             *(unsigned long long*)elem = 0;
             elem->unk08 = 0;

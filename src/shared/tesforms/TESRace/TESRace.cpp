@@ -210,9 +210,9 @@ namespace {
 // Struct_1403e7bd0_container: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403e7bd0_container {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_1403e7bd0_container) == 0x128, "Struct_1403e7bd0_container layout");
@@ -225,7 +225,7 @@ struct Struct_1403e7bd0_target {
     unsigned char _pad_8[0x30];
     unsigned long long flags;  // 38  src: GUESS (low)
     unsigned char _pad_40[0x38];
-    void* unk78;  // 78
+    void* material;  // 78  src: GUESS (low) (field of BSLightingShaderProperty)
 };
 static_assert(sizeof(Struct_1403e7bd0_target) == 0x80, "Struct_1403e7bd0_target layout");
 }
@@ -1901,11 +1901,11 @@ void TESRace::StripFacegenTextures(void* node /* src: GUESS (medium) */) {
     Struct_1403e7bd0_container* container = (Struct_1403e7bd0_container*)(*(void* (**)(void*))(*(char**)node + 0x18))(node);  // src: GUESS (medium)
     if (container) {
         unsigned index = 0;  // src: GUESS (high)
-        if (container->unk122) {
+        if (container->childCount) {
             do {
-                ((void (*)(TESRace*, void* node /* src: GUESS (medium) */))::TESRace_StripFacegenTextures)(this, *(void**)((char*)container->unk118 + 8 * index));
+                ((void (*)(TESRace*, void* node /* src: GUESS (medium) */))::TESRace_StripFacegenTextures)(this, *(void**)((char*)container->children + 8 * index));
                 index = index + 1;
-            } while (index < container->unk122);
+            } while (index < container->childCount);
         }
     } else if ((*(void* (**)(void*))(*(char**)node + 0x38))(node)) {
         // vfunc+0x38 is called twice in the original; both calls are kept as-is
@@ -1914,7 +1914,7 @@ void TESRace::StripFacegenTextures(void* node /* src: GUESS (medium) */) {
             if ((*(void* (**)(void*))(target->unk00)->unk10)(target) == (void*)BSLightingShaderProperty_ms_RTTI) {
                 unsigned long long flags = target->flags;  // src: GUESS (medium)
                 if ((flags & 0x200000) != 0 || (flags & 0x400) != 0) {
-                    char* owner = (char*)target->unk78;  // src: GUESS (low)
+                    char* owner = (char*)target->material;  // src: GUESS (low)
                     (*(void (**)(void*))(*(char**)owner + 0x48))(owner);
                 }
             }

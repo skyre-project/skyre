@@ -615,10 +615,10 @@ namespace {
 // Struct_14047ac50_refCounted: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14047ac50_refCounted {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int formFlags;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0xC];
-    Struct_14047ac50_unk20* unk20;      // 20
-    long unk28;                         // 28
+    Struct_14047ac50_unk20* handleRefObject;      // 20  src: GUESS (medium)
+    long handleRefCount;                         // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_14047ac50_refCounted) == 0x30, "Struct_14047ac50_refCounted layout");
@@ -1887,7 +1887,7 @@ char BGSProcedurePatrol::ProcessLow(Struct_1404797c0* ctx /* src: GUESS (low) */
         Struct_14047ac50_refCounted* smartPtr = 0;  // src: GUESS (medium)
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)formRef, (char**)&smartPtr);
         Struct_14047ac50_refCounted* refCounted = smartPtr;  // src: GUESS (medium)
-        bool hasFlagA = refCounted && ((refCounted->unk10 >> 13) & 1);  // src: GUESS (low)
+        bool hasFlagA = refCounted && ((refCounted->formFlags >> 13) & 1);  // src: GUESS (low)
         TESObjectCELL* other = refData->parentCell;  // src: GUESS (low)
         bool hasFlagB = other && (((int)other->formFlags >> 13) & 1);  // src: GUESS (low)
         if (hasFlagA) {
@@ -1897,11 +1897,11 @@ char BGSProcedurePatrol::ProcessLow(Struct_1404797c0* ctx /* src: GUESS (low) */
             refData->StopFlight(true);
         }
         if (refCounted) {
-            long prevCount = _InterlockedExchangeAdd(&refCounted->unk28, -1);  // src: GUESS (medium)
+            long prevCount = _InterlockedExchangeAdd(&refCounted->handleRefCount, -1);  // src: GUESS (medium)
             unsigned newCount = prevCount - 1;  // src: GUESS (medium)
             result = newCount;
             if ((newCount & 0x3ff) == 0)
-                ((NiRefObject*)&refCounted->unk20)->DeleteThis();
+                ((NiRefObject*)&refCounted->handleRefObject)->DeleteThis();
         }
     }
     return result;

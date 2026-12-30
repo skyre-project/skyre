@@ -5,7 +5,7 @@ namespace {
 // Struct_14013e010_dst_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14013e010_dst_2 {
     unsigned char _pad_0[0x98];
-    unsigned char unk98[0x8];           // 98  src: SHAPE (embedded object: address only)
+    unsigned char textParams[0x8];           // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14013e010_dst_2) == 0xA0, "Struct_14013e010_dst_2 layout");
 }
@@ -45,7 +45,7 @@ extern "C" char* sub_14013e010(char* first, char* last, Struct_14013e010_dst* ds
         dst->unk88 = 0;
         dst->unk90 = 0xF;
         dst->unk78 = 0;
-        GFxDrawTextManager_TextParams_ctor((char*)((Struct_14013e010_dst_2*)dst)->unk98);
+        GFxDrawTextManager_TextParams_ctor((char*)((Struct_14013e010_dst_2*)dst)->textParams);
         dst->debugText = 0;
         UI_Text_assign((char*)dst, i);
         ++dst;

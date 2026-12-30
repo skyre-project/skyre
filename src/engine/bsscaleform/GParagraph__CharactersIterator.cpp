@@ -7,8 +7,8 @@
 namespace {
 // Struct_140e3af10_base_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140e3af10_base_el {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long rangeStart;                    // 00  src: GUESS (medium)
+    long long rangeLength;                    // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];         // 10
 };
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_140e3af10_unk20: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e3af10_unk20 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long count;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e3af10_unk20) == 0x10, "Struct_140e3af10_unk20 layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_140e3af10_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e3af10_owner {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char rangeArray[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e3af10_owner) == 0x28, "Struct_140e3af10_owner layout");
 }
@@ -55,19 +55,19 @@ long long* GParagraph__CharactersIterator::CharactersIterator(void* owner__p, lo
     self->unk00 = 0;
     self->unk08 = 0;
     self->unk10 = 0;
-    self->rangeArray = (long long)&owner->unk20;
+    self->rangeArray = (long long)&owner->rangeArray;
     // BSTArrayBase::GetClampedIterator (sub_140e40730)
-    GRangeDataArray_GetIteratorByNearestIndex((IntervalRangeArray*)&owner->unk20, &self->iteratorArray, (void*)n);
+    GRangeDataArray_GetIteratorByNearestIndex((IntervalRangeArray*)&owner->rangeArray, &self->iteratorArray, (void*)n);
     self->unk30 = (long long)owner;
     self->textPosition = n;
     unsigned long long idx = self->rangeIndex;  // src: GUESS (medium) current chunk index
     if ((long long)idx >= 0) {
-        unsigned long long cnt = ((Struct_140e3af10_unk20*)self->iteratorArray)->unk08;  // src: GUESS (medium) chunk count
+        unsigned long long cnt = ((Struct_140e3af10_unk20*)self->iteratorArray)->count;  // src: GUESS (medium) chunk count
         if (idx < cnt) {
             char* base = *(char**)self->iteratorArray;  // src: GUESS (low) chunk table base
-            long long lo = ((Struct_140e3af10_base_el*)base)[idx].unk00;  // src: GUESS (low) chunk range start
+            long long lo = ((Struct_140e3af10_base_el*)base)[idx].rangeStart;  // src: GUESS (low) chunk range start
             // advance the cursor only when n lies outside the chunk's range and the bounds check passes
-            if (((n < lo) || (lo - 1 + ((Struct_140e3af10_base_el*)base)[idx].unk08 < n)) && lo < (int)n &&
+            if (((n < lo) || (lo - 1 + ((Struct_140e3af10_base_el*)base)[idx].rangeLength < n)) && lo < (int)n &&
                 (long long)idx < (long long)cnt)
                 self->rangeIndex = idx + 1;
         }

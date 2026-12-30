@@ -11,7 +11,7 @@ namespace {
 struct Struct_140ed8180_owned {
     void* unk00;  // 00
     unsigned char _pad_8[0x48];
-    int unk50;  // 50
+    int refCount;  // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_140ed8180_owned) == 0x58, "Struct_140ed8180_owned layout");
@@ -23,7 +23,7 @@ namespace {
 // Struct_140ed8180_handle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ed8180_handle {
     unsigned char _pad_0[0x70];
-    int unk70;  // 70
+    int state;  // 70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ed8180_handle) == 0x74, "Struct_140ed8180_handle layout");
 }
@@ -32,11 +32,11 @@ namespace {
 // Struct_140ed8180_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ed8180_obj {
     unsigned char _pad_0[0x40];
-    unsigned int unk40;  // 40
+    unsigned int ownerThread;  // 40  src: GUESS (medium)
     unsigned char _pad_44[0x44];
     void* waitEvent;                        // 88  src: GUESS (low)
-    unsigned char unk90[0x4];           // 90  src: SHAPE (embedded object: address only)
-    char unk94;                         // 94
+    unsigned char flags[0x4];           // 90  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char isWaiting;                         // 94  src: GUESS (medium)
     unsigned char _pad_95[0x3];
 };
 static_assert(sizeof(Struct_140ed8180_obj) == 0x98, "Struct_140ed8180_obj layout");
@@ -64,30 +64,30 @@ int BSResource__CacheDrive::ReleaseHeldEntry(char wait /* src: GUESS (medium) */
     Struct_140ed8180_handle* handle = (Struct_140ed8180_handle*)this->impl;  // src: GUESS (high) held object at this[+0x10]
     int result = 0;  // src: GUESS (medium) return value
     if (handle) {
-        result = handle->unk70;
+        result = handle->state;
         if (result == 4) {
             // state 4: drop the reference and release the object
             Struct_140ed8180_owned* owned = (Struct_140ed8180_owned*)this->impl;  // src: GUESS (medium) re-read of handle
             if (owned) {
                 this->impl = nullptr;
-                result = _InterlockedExchangeAdd((volatile long*)&owned->unk50, -1);
+                result = _InterlockedExchangeAdd((volatile long*)&owned->refCount, -1);
                 if (result == 1) result = (int)((PolymorphicObject*)owned)->DeletingDtor(1);
             }
         } else {
             // not in state 4: only proceed if this is not the owning thread
             Struct_140ed8180_obj* obj = (Struct_140ed8180_obj*)this->impl;  // src: GUESS (medium) same object as handle
             result = GetCurrentThreadId();
-            if ((unsigned)result != obj->unk40) {
-                _m_prefetchw(&obj->unk90);
+            if ((unsigned)result != obj->ownerThread) {
+                _m_prefetchw(&obj->flags);
                 long oldFlags, newFlags;  // src: GUESS (medium) flag word CAS pair
                 do {
-                    oldFlags = *(volatile long*)&obj->unk90;
-                    newFlags = _InterlockedCompareExchange((volatile long*)&obj->unk90, oldFlags | 1, oldFlags);
+                    oldFlags = *(volatile long*)&obj->flags;
+                    newFlags = _InterlockedCompareExchange((volatile long*)&obj->flags, oldFlags | 1, oldFlags);
                 } while (oldFlags != newFlags);
                 result = newFlags;
-                if (wait && !obj->unk94) {
+                if (wait && !obj->isWaiting) {
                     Opaque_140ed8180_waitEvent* waitEvent = (Opaque_140ed8180_waitEvent*)obj->waitEvent;  // src: GUESS (medium) event handle
-                    obj->unk94 = 1;
+                    obj->isWaiting = 1;
                     result = WaitForSingleObject(waitEvent, 0xFFFFFFFF);
                 }
             }

@@ -11,8 +11,8 @@ namespace {
 // Struct_14129b6f0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14129b6f0_p {
     unsigned long long unk00;           // 00
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char length[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char inlineText[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14129b6f0_p) == 0x18, "Struct_14129b6f0_p layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_14129b6f0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14129b6f0_a1 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
+    unsigned long long requestId;           // 08  src: GUESS (medium)
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
 };
@@ -88,8 +88,8 @@ extern "C" void sub_14129b6f0(Struct_14129b6f0_a1* out /* src: GUESS (low) */) {
     char* sess = (char*)sub_1412b4b20();
     if (B(F(0xa0))) {
         Struct_14129b6f0_p* p = (Struct_14129b6f0_p*)bnet_Optional_value_84170(F(-0x70));
-        *(unsigned long long*)&p->unk08 = 0;
-        *(unsigned char*)&p->unk10 = 0;
+        *(unsigned long long*)&p->length = 0;
+        *(unsigned char*)&p->inlineText = 0;
         FixedString_Assign_OrWarn_70690((char*)p, sess);
     } else {
         Q(F(-0x68)) = 0;
@@ -132,7 +132,7 @@ extern "C" void sub_14129b6f0(Struct_14129b6f0_a1* out /* src: GUESS (low) */) {
         Q(F(0x168)) = 0;
     }
     unsigned long long id = Q(S(0x30));
-    out->unk08 = id;
+    out->requestId = id;
     if (id != 0xFFFFFFFFFFFFFFFFull) {
         if (MemoryManager_Instance_uiinitFence != 2)
             ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -146,11 +146,11 @@ extern "C" void sub_14129b6f0(Struct_14129b6f0_a1* out /* src: GUESS (low) */) {
         } else {
             savedRef = (char*)Q(F(0x158));
         }
-        BSPlatform_BSAsyncRequestMap_Add(out->unk08, (unsigned long long)obj);
+        BSPlatform_BSAsyncRequestMap_Add(out->requestId, (unsigned long long)obj);
         if ((status & 1) && savedRef) {
             (*(void (**)(char*, bool))(*(char**)savedRef + 0x20))(savedRef, savedRef != F(0x120));
         }
-        BSPlatform_BSAsyncRequestMap_SetRequestName((void*)out->unk08, "bnet::Mods::SearchDefaultCuratedLists", 0, 0);
+        BSPlatform_BSAsyncRequestMap_SetRequestName((void*)out->requestId, "bnet::Mods::SearchDefaultCuratedLists", 0, 0);
     }
     std_shared_ptr_dtor_84e80((void**)S(0x38));
     bnet_Buffer_Close_6dff0((void**)F(0xb8));

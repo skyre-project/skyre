@@ -6,7 +6,7 @@ namespace {
 // Struct_141131b40_a2: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141131b40_a2 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10
+    unsigned char maxCorner[0x8];  // 10  src: GUESS (medium)
 };
 }
 
@@ -14,7 +14,7 @@ namespace {
 // Struct_141131b40_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141131b40_a1 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char nodeManager[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141131b40_a1) == 0x28, "Struct_141131b40_a1 layout");
 }
@@ -23,8 +23,8 @@ namespace {
 // Struct_141131b40_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141131b40_v9 {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;                 // 28
-    unsigned int unk2C;                 // 2C
+    unsigned int rightIndex;                 // 28  src: GUESS (low)
+    unsigned int nextIndex;                 // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141131b40_v9) == 0x30, "Struct_141131b40_v9 layout");
 }
@@ -43,22 +43,22 @@ extern "C" unsigned int sub_141131b40(Struct_141131b40* tree /* src: GUESS (medi
         unsigned int d;
     };
     Key k;
-    __m128i x0 = _mm_loadu_si128((const __m128i*)&((Struct_141131b40_a2*)boxIn)->unk10[0]);
+    __m128i x0 = _mm_loadu_si128((const __m128i*)&((Struct_141131b40_a2*)boxIn)->maxCorner[0]);
     __m128i x1 = _mm_loadu_si128((const __m128i*)boxIn);
     k.hi = x0;
     k.lo = x1;
     k.c = userVal;
     k.d = 0x80000000;
     unsigned int internalIdx;
-    unsigned int leafIdx = hkAabbTreeNodeManager_pushBack_363f0(((Struct_141131b40_a1*)tree)->unk20, &tree->unk10, &tree->unk18, &k);
+    unsigned int leafIdx = hkAabbTreeNodeManager_pushBack_363f0(((Struct_141131b40_a1*)tree)->nodeManager, &tree->unk10, &tree->unk18, &k);
     if (tree->unk18 == 0x7fffffff) {
-        Struct_141131b40_v9* leafRec = (Struct_141131b40_v9*)sub_141135e80((char*)((Struct_141131b40_a1*)tree)->unk20, (char*)(unsigned long long)leafIdx);
-        leafRec->unk28 |= 0x7fffffff;
-        leafRec->unk2C = 0x7fffffff;
+        Struct_141131b40_v9* leafRec = (Struct_141131b40_v9*)sub_141135e80((char*)((Struct_141131b40_a1*)tree)->nodeManager, (char*)(unsigned long long)leafIdx);
+        leafRec->rightIndex |= 0x7fffffff;
+        leafRec->nextIndex = 0x7fffffff;
         tree->unk10 = leafRec;
         tree->unk18 = leafIdx;
     } else {
-        hkAabbTreeNodeManager_allocNode_36230(((Struct_141131b40_a1*)tree)->unk20, &tree->unk10, &tree->unk18, &internalIdx);
+        hkAabbTreeNodeManager_allocNode_36230(((Struct_141131b40_a1*)tree)->nodeManager, &tree->unk10, &tree->unk18, &internalIdx);
         hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_u32_linkLeaf(tree, tree->unk18, leafIdx, internalIdx);
     }
     ++tree->unk1C;

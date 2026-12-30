@@ -19,7 +19,7 @@ namespace {
 // Struct_140adb300_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140adb300_owner {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* idArray;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140adb300_owner) == 0x18, "Struct_140adb300_owner layout");
 }
@@ -37,7 +37,7 @@ namespace {
 // Struct_140adb300_v17: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140adb300_v17 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* lock;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140adb300_v17) == 0x20, "Struct_140adb300_v17 layout");
 }
@@ -46,7 +46,7 @@ namespace {
 // Struct_140adb300_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140adb300_v5 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* lock;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140adb300_v5) == 0x20, "Struct_140adb300_v5 layout");
 }
@@ -72,7 +72,7 @@ struct Opaque_140adb300_a3;  // src: SHAPE (opaque placeholder: the pointer is o
 extern "C" void sub_140adb300(hkbWorld* self, void* character, Opaque_140adb300_a3* eventQueue, unsigned char raisedBySdk) {
     Struct_140adb300_v5* unk140 = (Struct_140adb300_v5*)self->unk140;
     if (unk140) {
-        CRITICAL_SECTION* cs = (CRITICAL_SECTION*)unk140->unk18;
+        CRITICAL_SECTION* cs = (CRITICAL_SECTION*)unk140->lock;
         if (cs) EnterCriticalSection(cs);
     }
     int innerIndex = 0;
@@ -104,7 +104,7 @@ extern "C" void sub_140adb300(hkbWorld* self, void* character, Opaque_140adb300_
                     } else {
                         r = *(int*)buffer;
                         if (*(int*)buffer >= 0)
-                            r = ((int*)(((Struct_140adb300_owner*)it.owner)->unk10))[*(int*)buffer];
+                            r = ((int*)(((Struct_140adb300_owner*)it.owner)->idArray))[*(int*)buffer];
                     }
                 } else {
                     r = *(int*)buffer;
@@ -123,7 +123,7 @@ extern "C" void sub_140adb300(hkbWorld* self, void* character, Opaque_140adb300_
     }
     Struct_140adb300_v17* eventLock = (Struct_140adb300_v17*)self->unk140;
     if (eventLock) {
-        CRITICAL_SECTION* cs2 = (CRITICAL_SECTION*)eventLock->unk18;
+        CRITICAL_SECTION* cs2 = (CRITICAL_SECTION*)eventLock->lock;
         if (cs2) LeaveCriticalSection(cs2);
     }
 }

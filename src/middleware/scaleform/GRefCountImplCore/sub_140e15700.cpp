@@ -8,13 +8,13 @@ namespace {
 // Struct_140e15700_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e15700_self {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
+    void* sourceFile;                        // 10  src: GUESS (medium)
     void* bufferStorage;                        // 18  src: GUESS (low)
     unsigned int unk20;                 // 20
     unsigned char _pad_24[0xC];
-    void* unk30;  // 30
+    void* filePosition;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e15700_self) == 0x38, "Struct_140e15700_self layout");
 }
@@ -29,15 +29,15 @@ extern "C" void* sub_140e15700(GBufferedFile* bufferedFile, void* object /* src:
     Struct_140e15700_self* self = (Struct_140e15700_self*)bufferedFile;
     self->unk00 = GRefCountImplCore_vftable;
     self->unk00 = DAT_141a3dd18;
-    self->unk08 = 1;
+    self->refCount = 1;
     if (object)
         RefCountImpl_AddRef(object);
-    self->unk10 = object;
+    self->sourceFile = object;
     self->unk00 = GBufferedFile_vftable;
     void* bufferStorage = GMemory_pGlobalHeap->vtbl->Alloc(GMemory_pGlobalHeap, 0x1ff8, 0x20, 0);
     self->unk20 = 0;
     self->bufferStorage = bufferStorage;
-    self->unk30 = (*(void* (**)(void*))(*(char**)object + 0x28))(object);
+    self->filePosition = (*(void* (**)(void*))(*(char**)object + 0x28))(object);
     *(unsigned long long*)&((GBufferedFile*)self)->Pos = 0;
     return bufferedFile;
 }

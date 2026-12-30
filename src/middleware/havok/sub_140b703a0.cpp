@@ -5,7 +5,7 @@ namespace {
 // Struct_140b703a0_q: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b703a0_q {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int byteSize;  // 04  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b703a0_q) == 0x8, "Struct_140b703a0_q layout");
 }
@@ -20,18 +20,18 @@ extern "C" int sub_140b703a0(unsigned short* p, Struct_140b703a0_q* q, unsigned 
         *flags = *flags | 8;
         break;
     case 0x1b:
-        q->unk04 = q->unk04 + 0x60;
+        q->byteSize = q->byteSize + 0x60;
         *flags = *flags | 1;
         break;
     case 0x1d:
-        q->unk04 = q->unk04 + 0x60;
+        q->byteSize = q->byteSize + 0x60;
         *flags = *flags | 4;
         break;
     case 0x1e:
         r = hkpIgnoreModifierConstraintAtom_getConstraintInfo(p, (char*)q);  // retail +0x61: rcx/rdx = p/q untouched through the jump table
         break;
     case 0x1f:
-        q->unk04 = q->unk04 + 0xe0;
+        q->byteSize = q->byteSize + 0xe0;
         *flags = *flags | 2;
         break;
     }

@@ -6,7 +6,7 @@ namespace {
 struct Struct_140a7e7f0_i {
     char* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* right;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a7e7f0_i) == 0x18, "Struct_140a7e7f0_i layout");
 }
@@ -15,10 +15,10 @@ namespace {
 // Struct_140a7e7f0_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a7e7f0_v2 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* keyChars;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
-    unsigned long long unk30;           // 30
-    unsigned long long unk38;           // 38
+    unsigned long long keyLength;           // 30  src: GUESS (medium)
+    unsigned long long keyCapacity;           // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a7e7f0_v2) == 0x40, "Struct_140a7e7f0_v2 layout");
 }
@@ -31,11 +31,11 @@ extern "C" void sub_140a7e7f0(void* object /* src: GUESS (low) */, void* root /*
     Struct_140a7e7f0_v2* node = (Struct_140a7e7f0_v2*)root;
     Struct_140a7e7f0_i* i = (Struct_140a7e7f0_i*)root;
     while (!((char*)i)[0x19]) {
-        sub_140a7e7f0(object, i->unk10);
-        unsigned long long unk38 = node->unk38;
+        sub_140a7e7f0(object, i->right);
+        unsigned long long unk38 = node->keyCapacity;
         i = (Struct_140a7e7f0_i*)i->next;
         if (unk38 >= 0x10) {
-            char* unk20 = node->unk20;
+            char* unk20 = node->keyChars;
             if (unk38 + 1 >= 0x1000) {
                 unsigned long long hdr = *(unsigned long long*)(unk20 - 8);
                 if ((unsigned long long)(unk20 - hdr - 8) > 0x1F)
@@ -44,8 +44,8 @@ extern "C" void sub_140a7e7f0(void* object /* src: GUESS (low) */, void* root /*
             }
             ((void (*)(void*))operator_delete_sized)(unk20);
         }
-        node->unk30 = 0;
-        node->unk38 = 0xF;
+        node->keyLength = 0;
+        node->keyCapacity = 0xF;
         ((char*)node)[0x20] = 0;
         ((void (*)(void*))operator_delete_sized)(node);
         node = (Struct_140a7e7f0_v2*)i;

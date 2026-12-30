@@ -8,7 +8,7 @@ namespace {
 // Struct_1408dea30_ownerBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408dea30_ownerBase {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1408dea30_ownerBase) == 0x10, "Struct_1408dea30_ownerBase layout");
@@ -18,7 +18,7 @@ namespace {
 // Struct_1408dea30_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408dea30_owner {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408dea30_owner) == 0xC, "Struct_1408dea30_owner layout");
 }
@@ -26,12 +26,12 @@ static_assert(sizeof(Struct_1408dea30_owner) == 0xC, "Struct_1408dea30_owner lay
 namespace {
 // Struct_1408dea30_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408dea30_self {
-    void* unk00;                        // 00
-    unsigned char unk08[0x30];          // 08
-    unsigned char unk38[0x30];          // 38
-    unsigned int unk68;                 // 68
+    void* request;                        // 00  src: GUESS (medium)
+    unsigned char startLocation[0x30];          // 08  src: GUESS (low)
+    unsigned char goalLocation[0x30];          // 38  src: GUESS (low)
+    unsigned int pathStatus;                 // 68  src: GUESS (medium)
     unsigned char _pad_6C[0x4];
-    unsigned char unk70[0x1];  // 70 only its address is used: extent unknown
+    unsigned char pathPoints[0x1];  // 70 only its address is used: extent unknown  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408dea30_self) == 0x78, "Struct_1408dea30_self layout");
 }
@@ -58,22 +58,22 @@ static_assert(sizeof(Loc) == 0x20, "BSScrapArray");
 
 }  // namespace
 extern "C" bool sub_1408dea30(Struct_1408dea30_self* self) {
-    unsigned cachedFlag = self->unk68;  // src: GUESS (medium)
+    unsigned cachedFlag = self->pathStatus;  // src: GUESS (medium)
     if (!cachedFlag) {
         Loc loc;  // src: GUESS (medium)
         loc.p0 = 0;
         loc.data = 0;
         loc.v11 = 0;
         BSTArrayBase_ctor(&loc.cnt);
-        Struct_1408dea30_owner* owner = (Struct_1408dea30_owner*)self->unk00;  // src: GUESS (medium)
+        Struct_1408dea30_owner* owner = (Struct_1408dea30_owner*)self->request;  // src: GUESS (medium)
         if (owner)
-            _InterlockedIncrement((volatile long*)&owner->unk08);
+            _InterlockedIncrement((volatile long*)&owner->refCount);
         Struct_140650a90* factory = BSPathManager_GetSingleton();  // src: GUESS (low)
-        self->unk68 = BSPathManager_GetRayCastPath(factory, &owner, &self->unk08, &self->unk38, &loc);
+        self->pathStatus = BSPathManager_GetRayCastPath(factory, &owner, &self->startLocation, &self->goalLocation, &loc);
         Struct_1408dea30_ownerBase* ownerBase = (Struct_1408dea30_ownerBase*)owner;  // src: GUESS (low)
-        if (owner && _InterlockedExchangeAdd((volatile long*)&ownerBase->unk08, -1) == 1)
+        if (owner && _InterlockedExchangeAdd((volatile long*)&ownerBase->refCount, -1) == 1)
             ((PolymorphicObject*)ownerBase)->DeletingDtor(1);
-        BSTArray_CopyTo_f3240(&loc, &self->unk70);
+        BSTArray_CopyTo_f3240(&loc, &self->pathPoints);
         char* entry = (char*)loc.data;  // src: GUESS (medium)
         if (entry) {
             if (loc.cnt) {
@@ -88,7 +88,7 @@ extern "C" bool sub_1408dea30(Struct_1408dea30_self* self) {
             loc.cnt = 0;
         }
         BSTArrayBase_dtor_e0ca0();
-        cachedFlag = self->unk68;
+        cachedFlag = self->pathStatus;
     }
     return cachedFlag == 1;  // src: GUESS (low)
 }

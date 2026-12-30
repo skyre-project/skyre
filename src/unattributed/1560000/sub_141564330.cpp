@@ -8,7 +8,7 @@ namespace {
 // Struct_141564330_entry_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141564330_entry_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char entryValue[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141564330_entry_2) == 0x10, "Struct_141564330_entry_2 layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_141564330_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141564330_entry {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141564330_entry) == 0x18, "Struct_141564330_entry layout");
 }
@@ -49,10 +49,10 @@ extern "C" void sub_141564330(Struct_141564330_self* self) {
             Struct_141564330_entry* entry = (Struct_141564330_entry*)entries;  // src: GUESS (medium) walking pointer over 0x18-byte entries
             do {
                 --count;
-                if (entry->unk10) {
+                if (entry->next) {
                     // Release the per-entry payload before the array itself is freed.
-                    ((void (*)(void*, void*))EmptyFunction_643f0)(entry, ((Struct_141564330_entry_2*)entry)->unk08);
-                    entry->unk10 = 0;
+                    ((void (*)(void*, void*))EmptyFunction_643f0)(entry, ((Struct_141564330_entry_2*)entry)->entryValue);
+                    entry->next = 0;
                 }
                 ++entry;
             } while (count);

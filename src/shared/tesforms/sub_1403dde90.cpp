@@ -30,11 +30,11 @@ struct Opaque_1403dde90_field3Init;
 namespace {
 // Struct_1403dde90_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403dde90_self {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* alias;                        // 00  src: GUESS (medium)
+    void* testRef;                        // 08  src: GUESS (medium)
     void* unk10;                        // 10
     void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* quest;                        // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403dde90_self) == 0x28, "Struct_1403dde90_self layout");
 }
@@ -75,12 +75,12 @@ struct AllocObj {
 
 // The function fills slots of the 5-entry array and keeps slot 1 pointing at the singleton.
 extern "C" void* sub_1403dde90(Struct_1403dde90_self* self /* src: GUESS (medium) */, BGSLocAlias* field0Init /* src: GUESS (low) */, TESQuest* field4Init /* src: GUESS (low) */, Opaque_1403dde90_field2Init* field2Init /* src: GUESS (low) */, Opaque_1403dde90_field3Init* field3Init /* src: GUESS (low) */) {
-    self->unk00 = field0Init;
+    self->alias = field0Init;
     RefPtr memberGuard;
-    self->unk08 = 0;
+    self->testRef = 0;
     self->unk10 = field2Init;
     self->unk18 = field3Init;
-    self->unk20 = field4Init;
+    self->quest = field4Init;
 
     RefPtr localGuard;
     unsigned* tlsSlot = &core1_tlsAllocTag;
@@ -123,11 +123,11 @@ skip_inc:
     localGuard.p = (char*)instance;
     *tlsSlot = oldTag;
 
-    TESObjectREFR* prevInstance = (TESObjectREFR*)self->unk08;  // src: GUESS (medium)
+    TESObjectREFR* prevInstance = (TESObjectREFR*)self->testRef;  // src: GUESS (medium)
     if (prevInstance != instance) {
         if (instance)
             _InterlockedIncrement((volatile long*)&instance->_refCount);
-        self->unk08 = instance;
+        self->testRef = instance;
         if (prevInstance) {
             // Release the reference previously held in slot 1.
             volatile long* refCount = (volatile long*)&static_cast<BSHandleRefObject&>(*prevInstance);  // src: GUESS (medium)

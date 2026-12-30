@@ -7,7 +7,7 @@ namespace {
 // Struct_14044b400_link: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14044b400_link {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14044b400_link) == 0x18, "Struct_14044b400_link layout");
 }
@@ -15,8 +15,8 @@ static_assert(sizeof(Struct_14044b400_link) == 0x18, "Struct_14044b400_link layo
 namespace {
 // Struct_14044b400_it: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14044b400_it {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long node;           // 00  src: GUESS (medium)
+    unsigned long long end;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14044b400_it) == 0x10, "Struct_14044b400_it layout");
 }
@@ -38,7 +38,7 @@ extern "C" unsigned long long* sub_14044b400(clib::BSTScatterTableBody* self /* 
     unsigned hash;  // src: GUESS (medium)
     unsigned char stop;  // src: GUESS (low)
 
-    node = (unsigned long long*)it->unk00;
+    node = (unsigned long long*)it->node;
     if (!node)
         goto L27;
     next = (unsigned long long*)node[2];
@@ -48,9 +48,9 @@ extern "C" unsigned long long* sub_14044b400(clib::BSTScatterTableBody* self /* 
             BSCRC32_CRC_8Bytes(&hash, node[0]);
             link = (Struct_14044b400_link*)((unsigned long long)self->entries + 0x18ULL * (hash & (unsigned)(self->capacity - 1)));
             if ((unsigned long long)link != (unsigned long long)node) {
-                for (prev = (unsigned long long*)link->unk10; prev != node; prev = (unsigned long long*)prev[2])
+                for (prev = (unsigned long long*)link->next; prev != node; prev = (unsigned long long*)prev[2])
                     link = (Struct_14044b400_link*)prev;
-                link->unk10 = self->sentinel;
+                link->next = self->sentinel;
             }
             next = node;
         } else {
@@ -78,7 +78,7 @@ extern "C" unsigned long long* sub_14044b400(clib::BSTScatterTableBody* self /* 
         ++*(int*)&self->free;
     }
     stop = 0;
-    end = it->unk08;
+    end = it->end;
     do {
         if ((unsigned long long)node >= end)
             break;
@@ -88,7 +88,7 @@ extern "C" unsigned long long* sub_14044b400(clib::BSTScatterTableBody* self /* 
             node += 3;
     } while (!stop);
 L27:
-    outIt->unk00 = (unsigned long long)node;
-    outIt->unk08 = it->unk08;
+    outIt->node = (unsigned long long)node;
+    outIt->end = it->end;
     return (unsigned long long*)outIt;  // src: GUESS (low)
 }

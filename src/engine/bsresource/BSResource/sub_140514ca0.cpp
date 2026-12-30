@@ -5,7 +5,7 @@
 namespace {
 // Struct_140514ca0_tail: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140514ca0_tail {
-    void* unk00;  // 00
+    void* next;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140514ca0_tail) == 0x8, "Struct_140514ca0_tail layout");
 }
@@ -13,9 +13,9 @@ static_assert(sizeof(Struct_140514ca0_tail) == 0x8, "Struct_140514ca0_tail layou
 namespace {
 // Struct_140514ca0_lk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140514ca0_lk {
-    long unk00;  // 00
+    long lock;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];
-    void* unk10;  // 10
+    void* tail;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140514ca0_lk) == 0x18, "Struct_140514ca0_lk layout");
 }
@@ -25,14 +25,14 @@ extern "C" void sub_140514ca0(char* base /* src: GUESS (low) */, char* val /* sr
     if (val != 0) {
         volatile Struct_140514ca0_lk* lk = &((Struct_140514ca0_lk*)base)[(unsigned long long)(slotIndex & 1)];  // src: GUESS (medium) lock word of a 0x18-byte slot
         // spin until the lock word is acquired (0 -> 1)
-        while (_InterlockedCompareExchange(&lk->unk00, 1, 0) != 0) {
+        while (_InterlockedCompareExchange(&lk->lock, 1, 0) != 0) {
             Sleep(0);
         }
         _mm_mfence();
-        Struct_140514ca0_tail* tail = (Struct_140514ca0_tail*)lk->unk10;  // src: GUESS (medium) list tail pointer
-        tail->unk00 = val;
-        lk->unk10 = val + 0x18;
-        lk->unk00 = 0;
+        Struct_140514ca0_tail* tail = (Struct_140514ca0_tail*)lk->tail;  // src: GUESS (medium) list tail pointer
+        tail->next = val;
+        lk->tail = val + 0x18;
+        lk->lock = 0;
         _mm_mfence();
     }
 }

@@ -10,7 +10,7 @@ namespace {
 // Struct_1405ff540_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405ff540_obj {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x108];         // 38  src: SHAPE (embedded object: address only)
+    unsigned char path[0x108];         // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned long long unk140;          // 140
     int unk148;                         // 148
     unsigned char _pad_14C[0x4];
@@ -77,7 +77,7 @@ extern "C" __int64 sub_1405ff540(char* src /* src: GUESS (medium) */, __int64 si
             obj->unk148 = 0;
             if (String)
                 fallbackName = String;
-            BSString_Assign_9ebc0((char*)&obj->unk38, fallbackName, 0);
+            BSString_Assign_9ebc0((char*)&obj->path, fallbackName, 0);
             obj->size = size;
             obj->unk158 = 0;
         } else {

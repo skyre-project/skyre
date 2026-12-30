@@ -15,16 +15,16 @@ struct Struct_msvc_free_block_p {
 namespace {
 // Struct_1401243b0_n: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401243b0_n {
-    char* unk00;                        // 00
+    char* left;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    char* unk10;                        // 10
+    char* right;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x1];
-    signed char unk19;  // +19
+    signed char isNil;  // +19  src: GUESS (medium)
     unsigned char _pad_1A[0x6];
-    char* unk20;                        // 20
+    char* keyText;                        // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
+    unsigned char keyLength[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char keyCapacity[0x8];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401243b0_n) == 0x40, "Struct_1401243b0_n layout");
 }
@@ -57,14 +57,14 @@ extern "C" void* DAT_14369ae40;
 extern "C" void sub_1401243b0(void* hdr, char* node) {
     Struct_1401243b0_n* n = (Struct_1401243b0_n*)node;
     for (;;) {
-        if (n->unk19) return;
-        sub_1401243b0((void*)&g_pMapNode, n->unk10);
-        size_t cap = *(size_t*)&n->unk38;
-        char* left = n->unk00;
-        if (cap > 0xf) msvc_free_block(n->unk20, cap + 1);
-        *(size_t*)&n->unk30 = 0;
-        *(size_t*)&n->unk38 = 0xf;
-        *(char*)&n->unk20 = 0;
+        if (n->isNil) return;
+        sub_1401243b0((void*)&g_pMapNode, n->right);
+        size_t cap = *(size_t*)&n->keyCapacity;
+        char* left = n->left;
+        if (cap > 0xf) msvc_free_block(n->keyText, cap + 1);
+        *(size_t*)&n->keyLength = 0;
+        *(size_t*)&n->keyCapacity = 0xf;
+        *(char*)&n->keyText = 0;
         operator_delete_sized(n, 0x48);
         n = (Struct_1401243b0_n*)left;
     }

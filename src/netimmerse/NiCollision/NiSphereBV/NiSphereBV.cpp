@@ -52,9 +52,9 @@ namespace {
 // Struct_140f3bf20_stream: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f3bf20_stream {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int currentPos;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char readFn[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f3bf20_stream) == 0x18, "Struct_140f3bf20_stream layout");
 }
@@ -229,22 +229,22 @@ NiSphereBV* NiSphereBV::ConvertLozengeToSphereBoundingVolume(NiStream* self) {
         Struct_140f3bf20_stream* stream = (Struct_140f3bf20_stream*)self->iStr;  // src: GUESS (medium) NiBinaryStream being read
         bufSize = 4;
         typedef int (*Fn)(void*, void*, unsigned long long, unsigned*, int);
-        int readResult = (*(Fn*)stream->unk10)(stream, buf1, 4, &bufSize, 1);  // src: GUESS (low)
+        int readResult = (*(Fn*)stream->readFn)(stream, buf1, 4, &bufSize, 1);  // src: GUESS (low)
         bufSize = 4;
-        stream->unk08 += readResult;
+        stream->currentPos += readResult;
     }
     {
         Struct_140f3bf20_stream* stream = (Struct_140f3bf20_stream*)self->iStr;  // src: GUESS (medium) NiBinaryStream being read
         typedef int (*Fn)(void*, void*, unsigned long long, unsigned*, int);
-        int readResult = (*(Fn*)stream->unk10)(stream, buf2, 4, &bufSize, 1);  // src: GUESS (low)
+        int readResult = (*(Fn*)stream->readFn)(stream, buf2, 4, &bufSize, 1);  // src: GUESS (low)
         bufSize = 4;
-        stream->unk08 += readResult;
+        stream->currentPos += readResult;
     }
     {
         Struct_140f3bf20_stream* stream = (Struct_140f3bf20_stream*)self->iStr;  // src: GUESS (medium) NiBinaryStream being read
         typedef int (*Fn)(void*, void*, unsigned long long, unsigned*, int);
-        int readResult = (*(Fn*)stream->unk10)(stream, &radius, 4, &bufSize, 1);  // src: GUESS (low)
-        stream->unk08 += readResult;
+        int readResult = (*(Fn*)stream->readFn)(stream, &radius, 4, &bufSize, 1);  // src: GUESS (low)
+        stream->currentPos += readResult;
     }
 
     if (MemoryManager_Instance_uiinitFence != 2)

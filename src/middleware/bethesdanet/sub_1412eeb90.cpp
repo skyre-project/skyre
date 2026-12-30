@@ -6,11 +6,11 @@ namespace {
 // Struct_1412eeb90_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412eeb90_a1 {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
-    void* unk20;                        // 20
-    void* unk28;                        // 28
+    void* begin;                        // 18  src: GUESS (low)
+    void* end;                        // 20  src: GUESS (low)
+    void* capacityEnd;                        // 28  src: GUESS (low)
     unsigned char _pad_30[0xFB0];
-    unsigned char unkFE0[0x20420];      // FE0  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x20420];      // FE0  src: SHAPE (embedded object: address only); name src: GUESS (low)
     void* unk21400;                     // 21400
     unsigned char _pad_21408[0x1E0];
     void* unk215E8;  // 215E8
@@ -31,17 +31,17 @@ extern "C" void* sub_1412eeb90(Struct_1412eeb90_a1* self /* src: GUESS (medium) 
         self->unk217D0 = 0;
         self->unk215E8 = 0;
         self->unk21400 = 0;
-        void* result = bnet_FixedVector_dtor_93bc0(&self->unkFE0);
-        void* unk18 = self->unk18;
+        void* result = bnet_FixedVector_dtor_93bc0(&self->entries);
+        void* unk18 = self->begin;
         if (unk18) {
             if (g_bnet_ModDetails_dtor_pItem) {
                 result = g_bnet_ModDetails_dtor_ptr;
                 if (g_bnet_ModDetails_dtor_ptr)
                     result = ((void* (*)(void*))g_bnet_ModDetails_dtor_ptr)(unk18);
             }
-            self->unk18 = 0;
-            self->unk20 = 0;
-            self->unk28 = 0;
+            self->begin = 0;
+            self->end = 0;
+            self->capacityEnd = 0;
         }
         return result;
     } catch (...) {

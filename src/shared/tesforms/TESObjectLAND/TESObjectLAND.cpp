@@ -143,7 +143,7 @@ namespace {
 // Struct_1402b3380_loadedData: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1402b3380_loadedData {
     unsigned char _pad_0[0x4890];
-    char* unk4890;  // 4890
+    char* baseTextures;  // 4890  src: GUESS (medium)
 };
 }
 
@@ -348,7 +348,7 @@ namespace {
 // Struct_1402b3380_shaderProp: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402b3380_shaderProp {
     unsigned char _pad_0[0x108];
-    unsigned int unk108;  // 108
+    unsigned int landBlendFade;  // 108  src: GUESS (low) (field of BSLightingShaderProperty)
 };
 static_assert(sizeof(Struct_1402b3380_shaderProp) == 0x10C, "Struct_1402b3380_shaderProp layout");
 }
@@ -440,7 +440,7 @@ static_assert(sizeof(Struct_1402b2c60_prop) == 0x80, "Struct_1402b2c60_prop layo
 namespace {
 // Struct_1402b3380_descSharedSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402b3380_descSharedSlot {
-    void* unk00;  // 00
+    void* noiseTexture;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402b3380_descSharedSlot) == 0x8, "Struct_1402b3380_descSharedSlot layout");
 }
@@ -2221,18 +2221,18 @@ unsigned char TESObjectLAND::InitLandscape() {
             Struct_1402b3380_descSharedSlot* descSharedSlot = (Struct_1402b3380_descSharedSlot*)&((BSLightingShaderMaterialLandscape*)descriptor)->terrainNoiseTexture;  // src: GUESS (medium)
             {
                 NiSourceTexture* sharedProp = g_pNiSourceTexture_12;  // src: GUESS (medium)
-                NiRefObject* oldProp = (NiRefObject*)descSharedSlot->unk00;  // src: GUESS (medium)
+                NiRefObject* oldProp = (NiRefObject*)descSharedSlot->noiseTexture;  // src: GUESS (medium)
                 if ((char*)oldProp != (char*)sharedProp) {
                     if (sharedProp)
                         _InterlockedIncrement((volatile long*)&sharedProp->_refCount);
-                    descSharedSlot->unk00 = sharedProp;
+                    descSharedSlot->noiseTexture = sharedProp;
                     if (oldProp && _InterlockedExchangeAdd((volatile long*)&oldProp->_refCount, -1) == 1)
                         oldProp->DeleteThis();
                 }
             }
             BSShaderProperty_SetMaterial(shaderProp, descriptor, true);
 
-            TESLandTexture* entry = (TESLandTexture*)((Struct_1402b3380_loadedData*)((char*)this->loadedData + slotOff))->unk4890;  // src: GUESS (medium)
+            TESLandTexture* entry = (TESLandTexture*)((Struct_1402b3380_loadedData*)((char*)this->loadedData + slotOff))->baseTextures;  // src: GUESS (medium)
             BGSTextureSet* texSet;  // src: GUESS (medium)
             if (entry && (texSet = (BGSTextureSet*)entry->textureSet) != 0) {
                 unsigned char flagA = TESLandTexture_HasShaderTextureIndex((char*)entry);  // src: GUESS (low)
@@ -2258,7 +2258,7 @@ unsigned char TESObjectLAND::InitLandscape() {
                 texOff += 8;
             }
             if (bEnableLandFade_Display)
-                ((Struct_1402b3380_shaderProp*)shaderProp)->unk108 = 0;
+                ((Struct_1402b3380_shaderProp*)shaderProp)->landBlendFade = 0;
             unsigned char bitValue;  // src: GUESS (low)
             if (TES_GetWorldSpace(g_tes) && ((char* (*)(unsigned long long p))TESWorldSpace_GetTerrainManager)(TES_GetWorldSpace(g_tes)))
                 bitValue = ((Struct_1402b3380_g_tes*)(((char* (*)(unsigned long long p))TESWorldSpace_GetTerrainManager)(TES_GetWorldSpace(g_tes))))->unk36;

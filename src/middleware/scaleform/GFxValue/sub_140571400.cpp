@@ -11,12 +11,12 @@ namespace {
 // Struct_140571400_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140571400_a1 {
     unsigned char _pad_0[0x50];
-    void* unk50;                        // 50
-    unsigned int unk58;                 // 58
+    void* rootInterface;                        // 50  src: GUESS (medium)
+    unsigned int rootType;                 // 58  src: GUESS (medium)
     unsigned char _pad_5C[0x4];
-    char* unk60;  // 60
+    char* rootObject;  // 60  src: GUESS (medium)
     unsigned char _pad_68[0xF8];
-    unsigned char unk160[0x8];  // 160  src: SHAPE (embedded object: address only)
+    unsigned char imageLoader[0x8];  // 160  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140571400_a1) == 0x168, "Struct_140571400_a1 layout");
 }
@@ -69,7 +69,7 @@ extern "C" char sub_140571400(Struct_140571400_a1* menu /* src: GUESS (medium) *
     char result = pval.f & 0x8f;
     if (result == 4) {
         void* imageName = (pval.f & 0x40) ? *(void**)pval.p : pval.p;
-        void* slotByName = ImageLoader_FindSlotByName((char*)&menu->unk160, imageName);
+        void* slotByName = ImageLoader_FindSlotByName((char*)&menu->imageLoader, imageName);
         if (slotByName)
             sub_140576400(slotByName);
         SName sName;
@@ -81,13 +81,13 @@ extern "C" char sub_140571400(Struct_140571400_a1* menu /* src: GUESS (medium) *
             const char* requestName = str_Empty_19;
             if (sName.s)
                 requestName = sName.s;
-            ImageLoader_DeleteEntryByName((char*)&menu->unk160, requestName);
+            ImageLoader_DeleteEntryByName((char*)&menu->imageLoader, requestName);
         }
         void* finalName = (pval.f & 0x40) ? *(void**)pval.p : pval.p;
         if (sub_1405f69e0(g_pRequester, 0x6c, finalName, &sName)) {
             if (sName.s)
                 entryName = sName.s;
-            ImageLoader_DeleteEntryByName((char*)&menu->unk160, entryName);
+            ImageLoader_DeleteEntryByName((char*)&menu->imageLoader, entryName);
         }
         Trip w;
         w.a = 0;
@@ -96,9 +96,9 @@ extern "C" char sub_140571400(Struct_140571400_a1* menu /* src: GUESS (medium) *
         GFxValue_ObjectInterface_SetMember(pargs->unk00, pargs->unk10, "imageLoadState", &w, (pargs->unk08 & 0x8f) == 8);
         if (w.b & 0x40)
             GFxValue_ObjectInterface_ObjectRelease(w.a, (char*)&w, (int*)w.c);
-        result = GFxValue_ObjectInterface_Invoke((void**)menu->unk50, menu->unk60, 0,
+        result = GFxValue_ObjectInterface_Invoke((void**)menu->rootInterface, menu->rootObject, 0,
                                                  "onDataObjectChange", (char*)pargs, 1,
-                                                 (menu->unk58 & 0x8f) == 8);
+                                                 (menu->rootType & 0x8f) == 8);
         const char* ownedName = sName.s;
         if (ownedName) {
             if (MemoryManager_Instance_uiinitFence != 2)

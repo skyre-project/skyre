@@ -80,7 +80,7 @@ namespace {
 struct Struct_1415df5d0_mod {
     Struct_1415df5d0_modVtbl* unk00;  // 00
     unsigned char _pad_8[0x98];
-    Struct_1415df5d0_modState* unkA0;  // A0
+    Struct_1415df5d0_modState* modData;  // A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415df5d0_mod) == 0xA8, "Struct_1415df5d0_mod layout");
 }
@@ -130,14 +130,14 @@ void OfflineLoadOrder::ToggleSelectedModEnabled() {
     Struct_1415df5d0_mod* mod = (Struct_1415df5d0_mod*)*(char**)((char*)owner->entries.data + modIndex * 8);  // src: GUESS (medium)
     Struct_1415df5d0_modVtbl* modVtbl = mod->unk00;  // src: GUESS (high)
     void* toggleFn = modVtbl->toggleFn;  // src: GUESS (medium)
-    Struct_1415df5d0_modState* modData = mod->unkA0;  // src: GUESS (medium)
+    Struct_1415df5d0_modState* modData = mod->modData;  // src: GUESS (medium)
     bool newEnabled = (modData->enabled == 0);  // src: GUESS (medium)
     // stock toggle is inlined; any other handler is called virtually
     if (toggleFn == (void*)sub_141600750)
         modData->enabled = newEnabled;
     else
         ((void (*)(void*, bool))toggleFn)(mod, newEnabled);
-    Struct_1415df5d0_modState* modState = mod->unkA0;  // src: GUESS (low)
+    Struct_1415df5d0_modState* modState = mod->modData;  // src: GUESS (low)
     char* msgKey = str_EnableMod;  // src: GUESS (medium)
     // pick the message string from the post-toggle enabled state
     if (modState->enabled != 0)

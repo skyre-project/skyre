@@ -6,9 +6,9 @@ namespace {
 // Struct_140d98e30_data: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140d98e30_data {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* target;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x8];  // 20
+    unsigned char nextEntries[0x8];  // 20  src: GUESS (low)
 };
 }
 
@@ -47,11 +47,11 @@ extern "C" void sub_140d98e30(Struct_140d99140* self) {
     }
     char* data = (char*)arr->unk00;
     long long off = idx << 5;
-    void* p = ((Struct_140d98e30_data*)((char*)data + off))->unk10;
+    void* p = ((Struct_140d98e30_data*)((char*)data + off))->target;
     if (p)
         GRefCountNTSImpl_Release(p);
     data = (char*)arr->unk00;
     n = arr->unk08;
-    crt_memmove(data + off, (char*)&((Struct_140d98e30_data*)((char*)data + off))->unk20[0], ((n - idx) << 5) - 0x20);
+    crt_memmove(data + off, (char*)&((Struct_140d98e30_data*)((char*)data + off))->nextEntries[0], ((n - idx) << 5) - 0x20);
     --arr->unk08;
 }

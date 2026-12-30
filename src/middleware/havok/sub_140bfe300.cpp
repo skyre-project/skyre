@@ -5,9 +5,9 @@
 namespace {
 // Struct_140bfe300_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bfe300_p {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float radius;                        // 00  src: GUESS (medium)
+    float azimuth;                        // 04  src: GUESS (medium)
+    float elevation;                        // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140bfe300_p) == 0x10, "Struct_140bfe300_p layout");
@@ -19,15 +19,15 @@ extern "C" float crt_sinf(float);  // 1415a98ee
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140bfe300(Struct_140bfe300_p* vector /* src: GUESS (low) */) {
     Struct_140bfe300_p* p = vector;
-    float y = p->unk04;
-    float c1 = crt_cosf(p->unk08);
-    float horizLen = c1 * p->unk00;
+    float y = p->azimuth;
+    float c1 = crt_cosf(p->elevation);
+    float horizLen = c1 * p->radius;
     float c2 = crt_cosf(y);
     float xComp = c2 * horizLen;
     float s1 = crt_sinf(y);
     float zComp = s1 * horizLen;
-    float s2 = crt_sinf(p->unk08);
-    float yComp = s2 * p->unk00;
+    float s2 = crt_sinf(p->elevation);
+    float yComp = s2 * p->radius;
     *(__m128*)p = _mm_unpacklo_ps(_mm_unpacklo_ps(_mm_set_ss(xComp), _mm_set_ss(yComp)),
                                   _mm_unpacklo_ps(_mm_set_ss(zComp), _mm_setzero_ps()));
 }

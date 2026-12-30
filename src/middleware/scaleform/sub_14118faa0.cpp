@@ -7,7 +7,7 @@ namespace {
 // Struct_14118faa0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14118faa0_v9 {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14118faa0_v9) == 0x10, "Struct_14118faa0_v9 layout");
@@ -29,7 +29,7 @@ extern "C" void sub_14118faa0(Struct_14118f7e0* refArray /* src: GUESS (medium) 
         if (size != newCapacity) {
             do {
                 Struct_14118faa0_v9* object = (Struct_14118faa0_v9*)*cursor;
-                if (object && _InterlockedExchangeAdd((volatile long*)&object->unk08, -1) == 1 && object) {
+                if (object && _InterlockedExchangeAdd((volatile long*)&object->refCount, -1) == 1 && object) {
                     (*(void (**)(void*, int))(object->unk00))(object, 1);
                 }
                 cursor -= 1;

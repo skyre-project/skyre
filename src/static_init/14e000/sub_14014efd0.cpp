@@ -9,8 +9,8 @@ namespace {
 // Struct_14014efd0_self: the fields this code uses; src: SHAPE (6 accesses, class not known)
 struct Struct_14014efd0_self {
     unsigned char _pad_0[0x138];
-    unsigned short unk138;              // 138
-    short unk13A;                       // 13A
+    unsigned short levelFlags;              // 138  src: GUESS (low)
+    short progress;                       // 13A  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14014efd0_self) == 0x13C, "Struct_14014efd0_self layout");
 }
@@ -18,15 +18,15 @@ static_assert(sizeof(Struct_14014efd0_self) == 0x13C, "Struct_14014efd0_self lay
 struct Opaque_14014efd0_self;
 extern "C" int DAT_142076680;
 extern "C" unsigned sub_14014efd0(Opaque_14014efd0_self* self, short delta) {
-  *(short*)&((Struct_14014efd0_self*)self)->unk13A = (short)(*(short*)&((Struct_14014efd0_self*)self)->unk13A + delta);
+  *(short*)&((Struct_14014efd0_self*)self)->progress = (short)(*(short*)&((Struct_14014efd0_self*)self)->progress + delta);
   unsigned r = 0xffffffffu;
-  int diff = (int)*(unsigned short*)&((Struct_14014efd0_self*)self)->unk13A - DAT_142076680;
+  int diff = (int)*(unsigned short*)&((Struct_14014efd0_self*)self)->progress - DAT_142076680;
   if (diff >= 0) {
     unsigned i = 0;
     do {
-      if (((*(unsigned short*)&((Struct_14014efd0_self*)self)->unk138 >> (i & 31)) & 1) == 0) {
+      if (((*(unsigned short*)&((Struct_14014efd0_self*)self)->levelFlags >> (i & 31)) & 1) == 0) {
         if (i < 4) {
-          *(unsigned short*)&((Struct_14014efd0_self*)self)->unk138 |= (unsigned short)(1u << (i & 31));
+          *(unsigned short*)&((Struct_14014efd0_self*)self)->levelFlags |= (unsigned short)(1u << (i & 31));
           ((void (*)(void *, unsigned int))(*(const TESForm_vtbl**)self)->AddChange)(self, 0x80000000u);  // class: GUESS (confidence: medium) (read, not recorded)
           r = i;
         }
@@ -34,7 +34,7 @@ extern "C" unsigned sub_14014efd0(Opaque_14014efd0_self* self, short delta) {
       }
       ++i;
     } while (i < 4);
-    *(unsigned short*)&((Struct_14014efd0_self*)self)->unk13A = (unsigned short)diff;
+    *(unsigned short*)&((Struct_14014efd0_self*)self)->progress = (unsigned short)diff;
   }
   ((void (*)(void *, unsigned int))(*(const TESForm_vtbl**)self)->AddChange)(self, 0x80000000u);  // class: GUESS (confidence: medium) (read, not recorded)
   return r;

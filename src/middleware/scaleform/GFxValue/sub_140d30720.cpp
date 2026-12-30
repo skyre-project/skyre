@@ -12,7 +12,7 @@ namespace {
 // Struct_140d30720_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d30720_v4 {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140d30720_v4) == 0x10, "Struct_140d30720_v4 layout");
@@ -22,7 +22,7 @@ namespace {
 // Struct_140d30720_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d30720_v6 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d30720_v6) == 0x18, "Struct_140d30720_v6 layout");
@@ -32,7 +32,7 @@ namespace {
 // Struct_140d30720_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d30720_v8 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d30720_v8) == 0x18, "Struct_140d30720_v8 layout");
@@ -42,7 +42,7 @@ namespace {
 // Struct_140d30720_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d30720_v9 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d30720_v9) == 0x18, "Struct_140d30720_v9 layout");
@@ -80,7 +80,7 @@ extern "C" long long sub_140d30720(GVClass_141a29f00* self) {
     if (unkF8) {
         vcall60(GMemory_pGlobalHeap, unkF8->unk40);
         Struct_140d30720_v4* unk20 = (Struct_140d30720_v4*)unkF8->unk20;
-        if (unk20 && _InterlockedExchangeAdd((volatile long*)&unk20->unk08, -1) == 1)
+        if (unk20 && _InterlockedExchangeAdd((volatile long*)&unk20->refCount, -1) == 1)
             (*(void (**)(void*, int))(unk20->unk00))(unk20, 1);
         vcall60(GMemory_pGlobalHeap, unkF8->unk00);
         vcall60(GMemory_pGlobalHeap, unkF8);
@@ -90,13 +90,13 @@ extern "C" long long sub_140d30720(GVClass_141a29f00* self) {
     if (activeMasks) {
         if (--activeMasks->unk00 <= 0) {
             Struct_140d30720_v6* unk20 = (Struct_140d30720_v6*)activeMasks->unk20;
-            if (--unk20->unk10 == 0)
+            if (--unk20->refCount == 0)
                 GASStringNode_ReleaseNode((Obj*)unk20);
             Struct_140d30720_v8* unk18 = (Struct_140d30720_v8*)activeMasks->unk18;
-            if (--unk18->unk10 == 0)
+            if (--unk18->refCount == 0)
                 GASStringNode_ReleaseNode((Obj*)unk18);
             Struct_140d30720_v9* unk10 = (Struct_140d30720_v9*)activeMasks->unk10;
-            if (--unk10->unk10 == 0)
+            if (--unk10->refCount == 0)
                 GASStringNode_ReleaseNode((Obj*)unk10);
             vcall60(GMemory_pGlobalHeap, activeMasks);
         }

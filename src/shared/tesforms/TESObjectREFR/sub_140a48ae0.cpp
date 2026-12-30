@@ -24,9 +24,9 @@ namespace {
 // Struct_140a48ae0_functor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a48ae0_functor {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned int actionId;                 // 0C  src: GUESS (low)
-    unsigned int unk10;                 // 10
+    unsigned int refHandle;                 // 10  src: GUESS (medium)
     float rotXRad;                        // 14  src: GUESS (low)
     float rotYRad;                        // 18  src: GUESS (low)
     float rotZRad;                        // 1C  src: GUESS (low)
@@ -82,10 +82,10 @@ extern "C" char sub_140a48ae0(BSScript__IVirtualMachine* taskQueue /* src: GUESS
     functor = (Struct_140a48ae0_functor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);
     if (functor) {
         unsigned* refHandle = targetRef->GetHandle((unsigned*)&rotY);  // src: GUESS (low)
-        functor->unk08 = 0;
+        functor->refCount = 0;
         functor->actionId = actionId;
         functor->unk00 = SkyrimScript_SetAngleFunctor_vftable;
-        functor->unk10 = *refHandle;
+        functor->refHandle = *refHandle;
         functor->rotXRad = rotXRad;
         functor->rotYRad = rotYRad;
         functor->rotZRad = rotZRad;
@@ -97,10 +97,10 @@ extern "C" char sub_140a48ae0(BSScript__IVirtualMachine* taskQueue /* src: GUESS
     }
     functorRef = functor;
     if (functor)
-        _InterlockedIncrement((volatile long*)&functor->unk08);
+        _InterlockedIncrement((volatile long*)&functor->refCount);
     queued = GameVM_pInstance->QueuePostRenderCall((void**)&functorRef);  // src: GUESS (low)
     if (functorRef) {
-        if (_InterlockedExchangeAdd((volatile long*)&functorRef->unk08, -1) == 1) {
+        if (_InterlockedExchangeAdd((volatile long*)&functorRef->refCount, -1) == 1) {
             void** vt = (void**)functorRef->unk00;  // src: GUESS (medium)
             ((PolymorphicObject*)functorRef)->DeletingDtor(1);
         }

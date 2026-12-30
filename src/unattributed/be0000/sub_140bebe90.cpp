@@ -12,14 +12,14 @@ namespace {
 // Struct_140bebe90_ownerSrc: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140bebe90_ownerSrc {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140bebe90_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bebe90_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char variableName[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_140bebe90_data_el) == 0x10, "Struct_140bebe90_data_el layout");
@@ -41,10 +41,10 @@ struct Struct_140bebe90_self {
     Struct_140bebe90_dst* variableCache;        // 00
     unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
     void* updateLock;                        // 18
-    unsigned char unk20[0x8];           // 20
+    unsigned char cacheLock[0x8];           // 20  src: GUESS (medium)
     void* animationGraph;                        // 28
 };
 static_assert(sizeof(Struct_140bebe90_self) == 0x30, "Struct_140bebe90_self layout");
@@ -90,12 +90,12 @@ extern "C" void sub_140bebe90(Struct_140bebe90_self* self, s64* ownerSrc /* src:
     long long oldOwner = (long long)self->animationGraph;  // src: GUESS (medium)
     long long newOwner = *ownerSrc;  // src: GUESS (medium)
     if (newOwner != oldOwner) {
-        if (newOwner) _InterlockedIncrement((volatile long*)&((Struct_140bebe90_ownerSrc*)newOwner)->unk08[0]);
+        if (newOwner) _InterlockedIncrement((volatile long*)&((Struct_140bebe90_ownerSrc*)newOwner)->refCount[0]);
         *(long long*)&self->animationGraph = newOwner;
         if (oldOwner && _InterlockedExchangeAdd((volatile long*)&((BShkbAnimationGraph*)oldOwner)->_refCount, -1) == 1)
             ((PolymorphicObject*)oldOwner)->DeletingDtor(1);
     }
-    SpinG lk2((char*)&self->unk20);  // src: GUESS (low)
+    SpinG lk2((char*)&self->cacheLock);  // src: GUESS (low)
     if (self->animationGraph != nullptr) {
         if (oldOwner) {
             unsigned cap = self->capacity;  // src: GUESS (medium)
@@ -109,8 +109,8 @@ extern "C" void sub_140bebe90(Struct_140bebe90_self* self, s64* ownerSrc /* src:
             fn.vt = vtbl_1417e16e8;
             fn.arr = &oldItems;
             BSTArrayBase_InitialReserve(&tempCount, &fn, cap, 0x10);
-            unsigned savedSize = self->unk10;  // src: GUESS (medium)
-            self->unk10 = tempCount.size;
+            unsigned savedSize = self->count;  // src: GUESS (medium)
+            self->count = tempCount.size;
             tempCount.size = savedSize;
             int savedCap = self->capacity;  // src: GUESS (medium)
             self->capacity = oldItems.cap;
@@ -122,7 +122,7 @@ extern "C" void sub_140bebe90(Struct_140bebe90_self* self, s64* ownerSrc /* src:
             for (unsigned i = 0; i < tempCount.size; ++i) {  // src: GUESS (low)
                 BShkbAnimationGraph* owner = (BShkbAnimationGraph*)self->animationGraph;  // src: GUESS (low)
                 long long resolved = 0;  // src: GUESS (low)
-                if (*BShkbAnimationGraph_GetClassID(owner) == BShkbAnimationGraph_GraphTypeName) resolved = (long long)owner->GetVariableSlot((long long*)((Struct_140bebe90_data_el*)oldItems.data)[(unsigned long long)i].unk00);
+                if (*BShkbAnimationGraph_GetClassID(owner) == BShkbAnimationGraph_GraphTypeName) resolved = (long long)owner->GetVariableSlot((long long*)((Struct_140bebe90_data_el*)oldItems.data)[(unsigned long long)i].variableName);
                 Struct_140bebe90_data_el* oldData = (Struct_140bebe90_data_el*)oldItems.data;  // src: GUESS (low)
                 struct {
                     void* vt;
@@ -130,10 +130,10 @@ extern "C" void sub_140bebe90(Struct_140bebe90_self* self, s64* ownerSrc /* src:
                 } fn2;  // src: GUESS (low)
                 fn2.vt = vtbl_1417e16e8;
                 fn2.arr = self;
-                unsigned idx = BSTArrayBase_AddUninitialized(&self->unk10, &fn2, self->capacity, 0x10);  // src: GUESS (low)
+                unsigned idx = BSTArrayBase_AddUninitialized(&self->count, &fn2, self->capacity, 0x10);  // src: GUESS (low)
                 if (idx != 0xFFFFFFFFu) {
                     Struct_140bebe90_dst* dst = &self->variableCache[(unsigned long long)idx];  // src: GUESS (low)
-                    BSFixedString_ctor_b1040(dst, oldData[(unsigned long long)i].unk00);
+                    BSFixedString_ctor_b1040(dst, oldData[(unsigned long long)i].variableName);
                     dst->resolved = resolved;
                 }
             }
@@ -147,9 +147,9 @@ extern "C" void sub_140bebe90(Struct_140bebe90_self* self, s64* ownerSrc /* src:
     } else {
         char* elem = (char*)self->variableCache;  // src: GUESS (medium)
         if (elem) {
-            unsigned count = self->unk10;  // src: GUESS (medium)
+            unsigned count = self->count;  // src: GUESS (medium)
             for (u64 k = count; k; --k, elem += 0x10) BSFixedString_Release(elem);  // src: GUESS (low)
-            self->unk10 = 0;
+            self->count = 0;
         }
     }
 }

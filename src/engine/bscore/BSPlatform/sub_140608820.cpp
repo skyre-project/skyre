@@ -9,10 +9,10 @@ namespace {
 struct Struct_140608820_rec {
     unsigned int unk00;                 // 00
     unsigned int unk04;                 // 04
-    void* unk08;                        // 08
+    void* name;                        // 08  src: GUESS (low)
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
-    void* unk18;                        // 18
+    void* altName;                        // 18  src: GUESS (low)
     unsigned int unk20;                 // 20
     unsigned char _pad_24[0x4];
 };
@@ -83,14 +83,14 @@ extern "C" unsigned sub_140608820(InstalledContent* ctx /* src: GUESS (low) */, 
                 Struct_140608820_rec* rec = &arr.data[(size_t)idx];  // src: GUESS (medium)
                 rec->unk00 = tmp.a;
                 rec->unk04 = tmp.b;
-                rec->unk08 = 0;
+                rec->name = 0;
                 rec->unk10 = 0;
                 const char* str = tmp.s1 ? tmp.s1 : str_Empty_19;  // src: GUESS (medium)
-                BSString_Set_0d710(&rec->unk08, str, 0);
-                rec->unk18 = 0;
+                BSString_Set_0d710(&rec->name, str, 0);
+                rec->altName = 0;
                 rec->unk20 = 0;
                 str = tmp.s2 ? tmp.s2 : str_Empty_19;
-                BSString_Set_0d710(&rec->unk18, str, 0);
+                BSString_Set_0d710(&rec->altName, str, 0);
             }
         }
         BSPlatform_ContentId_dtor(&tmp);

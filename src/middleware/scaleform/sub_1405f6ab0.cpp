@@ -11,7 +11,7 @@ namespace {
 // Struct_1405f6ab0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405f6ab0_v9 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f6ab0_v9) == 0xC, "Struct_1405f6ab0_v9 layout");
 }
@@ -20,8 +20,8 @@ namespace {
 // Struct_1405f6ab0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405f6ab0_a1 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    unsigned char cancelledList[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char lock[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f6ab0_a1) == 0x20, "Struct_1405f6ab0_a1 layout");
 }
@@ -48,7 +48,7 @@ extern "C" unsigned char sub_1405f6ab0(Struct_1405f3c30* self /* src: GUESS (med
     if (r)
         return r;
     CsGuard g;
-    g.p = (CRITICAL_SECTION*)((Struct_1405f6ab0_a1*)self)->unk18;
+    g.p = (CRITICAL_SECTION*)((Struct_1405f6ab0_a1*)self)->lock;
     EnterCriticalSection(g.p);
     --*(int*)&self->unk40;
     Struct_1405f3e70* unk08 = (Struct_1405f3e70*)self->unk08;
@@ -66,12 +66,12 @@ extern "C" unsigned char sub_1405f6ab0(Struct_1405f3c30* self /* src: GUESS (med
             _mm_storeu_si128((__m128i*)cancelledPair, _mm_setzero_si128());
             Struct_1405f6ab0_v9* unk40 = (Struct_1405f6ab0_v9*)unk08->unk40;
             if (unk40) {
-                _InterlockedIncrement((volatile long*)&unk40->unk08);
-                g.p = (CRITICAL_SECTION*)((Struct_1405f6ab0_a1*)self)->unk18;
+                _InterlockedIncrement((volatile long*)&unk40->refCount);
+                g.p = (CRITICAL_SECTION*)((Struct_1405f6ab0_a1*)self)->lock;
             }
             cancelledPair[0] = (unsigned long long)unk08->unk38;
             cancelledPair[1] = (unsigned long long)unk08->unk40;
-            BNETRequestList_AppendCancelled((char*)unk08->unk30, cancelledPair, (char*)((Struct_1405f6ab0_a1*)self)->unk10);
+            BNETRequestList_AppendCancelled((char*)unk08->unk30, cancelledPair, (char*)((Struct_1405f6ab0_a1*)self)->cancelledList);
         } else {
             BSPlatform_BSBethesdaPlatform_CancelRequest_Thunk(g_pBSPlatform_BSBethesdaPlatform, 0);
         }

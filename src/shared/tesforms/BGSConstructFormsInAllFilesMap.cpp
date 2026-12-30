@@ -49,12 +49,12 @@ namespace {
 // Struct_1401fb5f0_base: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401fb5f0_base {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x8];           // 0C
-    unsigned int unk14;                 // 14
-    void* unk18;                        // 18
+    unsigned char mapCapacityAndFree[0x8];           // 0C  src: GUESS (low)
+    unsigned int lastFree;                 // 14  src: GUESS (low)
+    void* sentinel;                        // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    unsigned long long unk28;           // 28
-    unsigned char unk30[0x48];          // 30
+    unsigned long long mapEntries;           // 28  src: GUESS (medium)
+    unsigned char constructedForms[0x48];          // 30  src: GUESS (medium)
     unsigned int unk78;                 // 78
     unsigned char _pad_7C[0x4];
 };
@@ -262,11 +262,11 @@ void* BGSConstructFormsInAllFilesMap::Construct_1401fb5f0() {
     Struct_1401fb5f0_base* self = (Struct_1401fb5f0_base*)this;
     Struct_1401fb5f0_base* base = self;  // src: GUESS (medium) byte view of self for fixed offsets
     try {
-        (*(unsigned long long*)&base->unk0C) = 0;
-        base->unk14 = 0;
-        base->unk18 = g_BGSConstructFormsInAllFilesMap_ctor_data;  // vtable pointer
-        base->unk28 = 0;
-        EHVectorConstructorIterator(&base->unk30, 0x18, 3, sub_1401fd430, BGSConstructedForms_dtor);  // 3-element array at +0x30
+        (*(unsigned long long*)&base->mapCapacityAndFree) = 0;
+        base->lastFree = 0;
+        base->sentinel = g_BGSConstructFormsInAllFilesMap_ctor_data;  // vtable pointer
+        base->mapEntries = 0;
+        EHVectorConstructorIterator(&base->constructedForms, 0x18, 3, sub_1401fd430, BGSConstructedForms_dtor);  // 3-element array at +0x30
     } catch (...) {
         throw;
     }

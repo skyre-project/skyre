@@ -13,7 +13,7 @@ namespace {
 struct Struct_141100aa0_next {
     unsigned char _pad_0[0x1008];
     Struct_141100aa0_prev* prev;     // 1008  src: GUESS (medium)
-    Struct_141100aa0_next* unk1010;     // 1010
+    Struct_141100aa0_next* next;     // 1010  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141100aa0_next) == 0x1018, "Struct_141100aa0_next layout");
 }
@@ -32,7 +32,7 @@ namespace {
 struct Struct_141100aa0_node {
     unsigned char _pad_0[0x1008];
     void* prev;                      // 1008  src: GUESS (low)
-    void* unk1010;                      // 1010
+    void* next;                      // 1010  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141100aa0_node) == 0x1018, "Struct_141100aa0_node layout");
 }
@@ -54,13 +54,13 @@ extern "C" __int64 sub_141100aa0(Struct_141100aa0_listHead* listHead /* src: GUE
         do {
             Struct_141100aa0_node* node = (Struct_141100aa0_node*)listHead->next;  // src: GUESS (medium)
             Struct_141100aa0_prev* prev = (Struct_141100aa0_prev*)node->prev;  // src: GUESS (medium)
-            __int64 next = (long long)node->unk1010;  // src: GUESS (medium)
+            __int64 next = (long long)node->next;  // src: GUESS (medium)
             // unlink node: update predecessor's next or the list head
             if (prev)
                 prev->next = next;
             else
                 listHead->next = next;
-            Struct_141100aa0_next* nextNode = (Struct_141100aa0_next*)node->unk1010;  // src: GUESS (medium)
+            Struct_141100aa0_next* nextNode = (Struct_141100aa0_next*)node->next;  // src: GUESS (medium)
             if (nextNode)
                 *(long long*)&nextNode->prev = (long long)node->prev;
             // free node (0x1020 bytes) through the global allocator's vtbl slot 2

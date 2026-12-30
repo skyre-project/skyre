@@ -9,7 +9,7 @@ struct Struct_140baf2a0_a1 {
     unsigned char _pad_4[0x4];
     int unk08;  // 08
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* payload;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140baf2a0_a1) == 0x18, "Struct_140baf2a0_a1 layout");
 }
@@ -21,7 +21,7 @@ struct Struct_140baf2a0_a2 {
     unsigned char _pad_4[0x4];
     int unk08;  // 08
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* payload;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140baf2a0_a2) == 0x18, "Struct_140baf2a0_a2 layout");
 }
@@ -32,13 +32,13 @@ extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" char* sub_140baf2a0(Struct_140baf2a0_a1* self /* src: GUESS (medium) */, Struct_140baf2a0_a2* object /* src: GUESS (low) */) {
     self->unk00 = object->unk00;
     self->unk08 = object->unk08;
-    self->unk10 = 0;
-    void* unk10 = object->unk10;
+    self->payload = 0;
+    void* unk10 = object->payload;
     if (unk10)
         hkReferencedObject_AddReference((char*)unk10);
-    void* oldPayload = self->unk10;
+    void* oldPayload = self->payload;
     if (oldPayload)
         hkReferencedObject_RemoveReference((RefObj*)oldPayload);
-    self->unk10 = unk10;
+    self->payload = unk10;
     return (char*)self;
 }

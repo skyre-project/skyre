@@ -9,11 +9,11 @@ namespace {
 // Struct_14127cd00_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14127cd00_a1 {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int status;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x3C];
     void* callback;                        // 68  src: GUESS (low)
-    unsigned char unk70[0x10];          // 70  src: SHAPE (embedded object: address only)
-    char unk80;                         // 80
+    unsigned char message[0x10];          // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char isCreditsAvailable;                         // 80  src: GUESS (medium)
     unsigned char _pad_81[0x7];
 };
 static_assert(sizeof(Struct_14127cd00_a1) == 0x88, "Struct_14127cd00_a1 layout");
@@ -162,7 +162,7 @@ struct IntArray : AllocBase, SizeBase {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14127cd00(Struct_14127cd00_a1* self /* src: GUESS (medium) */, int idx /* src: GUESS (low) */, const char* jsonText /* src: GUESS (medium) */) {
     if (idx == 0) {
-        self->unk28 = 0;
+        self->status = 0;
         JsonValue root(0);
         JsonReader reader;
         bool parsed;
@@ -184,7 +184,7 @@ extern "C" void sub_14127cd00(Struct_14127cd00_a1* self /* src: GUESS (medium) *
                     if (supportedVersion.size >= 2 && currentVersion.size >= 2) {
                         unsigned int* supportedParts = supportedVersion.data;
                         if (supportedParts[0] > currentParts[0] || (supportedParts[0] == currentParts[0] && (int)supportedParts[1] > (int)currentParts[1])) {
-                            self->unk28 = 2;
+                            self->status = 2;
                         }
                     }
                 }
@@ -193,26 +193,26 @@ extern "C" void sub_14127cd00(Struct_14127cd00_a1* self /* src: GUESS (medium) *
             if (!Json_Value_isNull((char*)&msgVal)) {
                 StdString msgStr;
                 if (BSPlatform_Translations_TranslateToString((char*)&msgVal, (__m128i*)&msgStr)) {
-                    BSString_Set_0d710((BSStr*)&self->unk70, msgStr.c_str(), 0);
+                    BSString_Set_0d710((BSStr*)&self->message, msgStr.c_str(), 0);
                 }
             }
-            self->unk80 = 1;
+            self->isCreditsAvailable = 1;
             JsonValue credVal(Json_Value_at_7d8b0(&root, "CreditsAvailableForPurchase"));
             if (!Json_Value_isNull((char*)&credVal) && Json_Value_isBool((char*)&credVal)) {
-                self->unk80 = Json_Value_asBool((char*)&credVal);
+                self->isCreditsAvailable = Json_Value_asBool((char*)&credVal);
             }
         }
     } else {
         if ((unsigned int)(idx - 0x26) <= 1 || idx == 0x2d) {
-            self->unk28 = 0;
+            self->status = 0;
         } else {
-            self->unk28 = 1;
+            self->status = 1;
         }
     }
 
     void* cb = self->callback;
     if (cb) {
-        int status = self->unk28;
+        int status = self->status;
         (*(void (**)(void*, int*))(*(char**)cb + 0x10))(cb, &status);
     }
 }

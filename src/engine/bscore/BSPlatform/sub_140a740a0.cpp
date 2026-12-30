@@ -11,10 +11,10 @@ namespace {
 // Struct_140a740a0_cache: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a740a0_cache {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    unsigned long long unk18;           // 18
+    void* facets;                        // 10  src: GUESS (medium)
+    unsigned long long facetCount;           // 18  src: GUESS (medium)
     unsigned char _pad_20[0x4];
-    char unk24;  // 24
+    char useGlobalLocale;  // 24  src: GUESS (medium)
     unsigned char _pad_25[0x3];
 };
 static_assert(sizeof(Struct_140a740a0_cache) == 0x28, "Struct_140a740a0_cache layout");
@@ -33,8 +33,8 @@ namespace {
 // Struct_140a740a0_tlsCache: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a740a0_tlsCache {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    unsigned long long unk18;           // 18
+    void* facets;                        // 10  src: GUESS (medium)
+    unsigned long long facetCount;           // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a740a0_tlsCache) == 0x20, "Struct_140a740a0_tlsCache layout");
 }
@@ -74,16 +74,16 @@ extern "C" long long sub_140a740a0(Struct_140a740a0_ctx* ctx /* src: GUESS (low)
     long long facet;  // src: GUESS (medium) facet found in cache
     unsigned long long catId = sub_1000000000000014c(import_id_codecvt_DDU_Mbstatet_std_2V0locale_2_A);  // src: GUESS (medium) category id from locale::id
     Struct_140a740a0_cache* cache = ctx->cache;  // src: GUESS (low) cache table owner
-    if (catId >= cache->unk18) {
+    if (catId >= cache->facetCount) {
         facet = 0;
     } else {
-        facet = ((long long*)cache->unk10)[catId];
+        facet = ((long long*)cache->facets)[catId];
         if (facet) goto L13;
     }
-    if (!cache->unk24) goto L8;
+    if (!cache->useGlobalLocale) goto L8;
     tlsCache = (Struct_140a740a0_tlsCache*)Getgloballocale_locale_std_CAPEAV_Locimp_12_XZ();
-    if (catId < tlsCache->unk18)
-        facet = ((long long*)tlsCache->unk10)[catId];
+    if (catId < tlsCache->facetCount)
+        facet = ((long long*)tlsCache->facets)[catId];
 L8:
     if (facet) goto L13;
     facet = cachedFacet;

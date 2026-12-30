@@ -9,8 +9,8 @@
 namespace {
 // Struct_14124f9f0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14124f9f0_entry {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long startVertex;                    // 00  src: GUESS (medium)
+    long long endVertex;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14124f9f0_entry) == 0x10, "Struct_14124f9f0_entry layout");
 }
@@ -33,12 +33,12 @@ extern "C" int sub_14124f9f0(Struct_14124f9f0_self* self /* src: GUESS (medium) 
     if (!count)
         return -1;
     long long** entries = (long long**)self->entries;  // src: GUESS (medium)
-    long long key0 = key->unk00;  // src: GUESS (high)
+    long long key0 = key->startVertex;  // src: GUESS (high)
     while (1) {
         Struct_14124f9f0_entry* entry = (Struct_14124f9f0_entry*)entries[index];  // src: GUESS (medium)
-        if (entry->unk00 == key0 && entry->unk08 == key->unk08)
+        if (entry->startVertex == key0 && entry->endVertex == key->endVertex)
             break;
-        if (entry->unk00 == key->unk08 && entry->unk08 == key0)
+        if (entry->startVertex == key->endVertex && entry->endVertex == key0)
             break;
         index++;
         if (index >= count)

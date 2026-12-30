@@ -38,9 +38,9 @@ namespace {
 // Struct_140fc6b30_request: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fc6b30_request {
     unsigned char _pad_0[0xC];
-    int unk0C;                          // 0C
-    unsigned char unk10[0x2];           // 10  src: SHAPE (embedded object: address only)
-    char unk12;                         // 12
+    int taskState;                          // 0C  src: GUESS (low) (field of IOTask)
+    unsigned char taskKey[0x2];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char priority;                         // 12  src: GUESS (medium)
     unsigned char _pad_13[0x1];
 };
 static_assert(sizeof(Struct_140fc6b30_request) == 0x14, "Struct_140fc6b30_request layout");
@@ -89,7 +89,7 @@ namespace {
 // Struct_140fc2f60_apTask: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fc2f60_apTask {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int taskState;  // 0C  src: GUESS (low) (field of BSTask)
 };
 static_assert(sizeof(Struct_140fc2f60_apTask) == 0x10, "Struct_140fc2f60_apTask layout");
 }
@@ -100,7 +100,7 @@ namespace {
 struct Struct_140fc2f60_job {
     void* unk00;                        // 00
     long long refs;                    // 08  src: GUESS (low)
-    long long unk10;                    // 10
+    long long taskKey;                    // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fc2f60_job) == 0x18, "Struct_140fc2f60_job layout");
 }
@@ -254,16 +254,16 @@ char IOManager::AddTask(char* request /* src: GUESS (low) */) {
     SKD_FN(140fc6b30);
     int ioPriority = this->loadingQueuedPriority;  // src: GUESS (medium) (copy of loadingQueuedPriority)
     // Priority 6 is a sentinel; otherwise clear the request flag when the level is at or below it.
-    if (ioPriority != 6 && (int)(unsigned char)(*(long long*)((Struct_140fc6b30_request*)request)->unk10 >> 16) <= ioPriority)
-        ((Struct_140fc6b30_request*)request)->unk12 = 0;
+    if (ioPriority != 6 && (int)(unsigned char)(*(long long*)((Struct_140fc6b30_request*)request)->taskKey >> 16) <= ioPriority)
+        ((Struct_140fc6b30_request*)request)->priority = 0;
     ((IOTask*)request)->GenerateKey();
-    while (((Struct_140fc6b30_request*)request)->unk0C != 6) {
+    while (((Struct_140fc6b30_request*)request)->taskState != 6) {
         if (this->BSTaskManager::AddTask(request))
             break;
         // Take a unique ticket from the global counter and store it in the low 16 bits of the request's id field.
         long long ticket = (unsigned short)_InterlockedIncrement(&IOTask_iStaticCounter);  // src: GUESS (medium) (sequence ticket)
-        *(unsigned long long*)((Struct_140fc6b30_request*)request)->unk10 =
-            ticket + (*(unsigned long long*)((Struct_140fc6b30_request*)request)->unk10 & 0xFFFFFFFFFFFF0000ULL);
+        *(unsigned long long*)((Struct_140fc6b30_request*)request)->taskKey =
+            ticket + (*(unsigned long long*)((Struct_140fc6b30_request*)request)->taskKey & 0xFFFFFFFFFFFF0000ULL);
     }
     return 1;
 }
@@ -426,9 +426,9 @@ unsigned long long IOManager::TryCancelTask(void* apTask__p, void* apTaskOwner__
     Struct_140fc2f60_job* apTask /* name src: FO4_PDB */ = (Struct_140fc2f60_job*)apTask__p;
     Opaque_140fc2f60_ctx* apTaskOwner /* name src: FO4_PDB */ = (Opaque_140fc2f60_ctx*)apTaskOwner__p;
     for (;;) {
-        switch (*(unsigned*)&((Struct_140fc2f60_apTask*)apTask)->unk0C) {
+        switch (*(unsigned*)&((Struct_140fc2f60_apTask*)apTask)->taskState) {
         case 0: {
-            bool claimed = (_InterlockedCompareExchange((long*)&((Struct_140fc2f60_apTask*)apTask)->unk0C, 6, 0) == 0);  // src: GUESS (high)
+            bool claimed = (_InterlockedCompareExchange((long*)&((Struct_140fc2f60_apTask*)apTask)->taskState, 6, 0) == 0);  // src: GUESS (high)
             if (claimed) {
                 long long jobVtbl = (long long)apTask->unk00;  // src: GUESS (high)
                 ((void (*)(long long*, unsigned long long, void*))(*(const BSTask_vtbl**)apTask)->Cancel)((long long*)apTask, 0, apTaskOwner);
@@ -437,11 +437,11 @@ unsigned long long IOManager::TryCancelTask(void* apTask__p, void* apTaskOwner__
             break;
         }
         case 1: {
-            bool claimed = (_InterlockedCompareExchange((long*)&((Struct_140fc2f60_apTask*)apTask)->unk0C, 6, 1) == 1);  // src: GUESS (high)
+            bool claimed = (_InterlockedCompareExchange((long*)&((Struct_140fc2f60_apTask*)apTask)->taskState, 6, 1) == 1);  // src: GUESS (high)
             if (claimed) {
                 _InterlockedExchangeAdd((long*)&apTask->refs, 1);
-                unsigned bucket = ((unsigned int (*)(long long*, long long))(*(const BSTaskManager_vtbl**)this)->vf8)((long long*)this, apTask->unk10);  // src: GUESS (medium)
-                char ok = ((char (*)(long long*, long long))(*(const BSTaskManager_vtbl**)this)->vf5)((long long*)this, apTask->unk10);  // src: GUESS (medium)
+                unsigned bucket = ((unsigned int (*)(long long*, long long))(*(const BSTaskManager_vtbl**)this)->vf8)((long long*)this, apTask->taskKey);  // src: GUESS (medium)
+                char ok = ((char (*)(long long*, long long))(*(const BSTaskManager_vtbl**)this)->vf5)((long long*)this, apTask->taskKey);  // src: GUESS (medium)
                 if (ok != 0) {
                     _InterlockedExchangeAdd(&((long*)this->unkB0)[(unsigned long long)bucket], -1);
                     _InterlockedExchangeAdd((long*)((long long*)this + 0x17), -1);
@@ -464,7 +464,7 @@ unsigned long long IOManager::TryCancelTask(void* apTask__p, void* apTaskOwner__
         case 4:
             return 0;
         case 5: {
-            bool claimed = (_InterlockedCompareExchange((long*)&((Struct_140fc2f60_apTask*)apTask)->unk0C, 6, 5) == 5);  // src: GUESS (high)
+            bool claimed = (_InterlockedCompareExchange((long*)&((Struct_140fc2f60_apTask*)apTask)->taskState, 6, 5) == 5);  // src: GUESS (high)
             if (claimed) {
                 long long jobVtbl = (long long)apTask->unk00;  // src: GUESS (high)
                 ((void (*)(long long*, unsigned long long, void*))(*(const BSTask_vtbl**)apTask)->Cancel)((long long*)apTask, 5, apTaskOwner);

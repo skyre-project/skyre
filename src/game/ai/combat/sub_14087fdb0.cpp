@@ -23,7 +23,7 @@ namespace {
 // Struct_14087fdb0_curCtx_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14087fdb0_curCtx_2 {
     unsigned char _pad_0[0x128];
-    unsigned char unk128[0x8];  // 128  src: SHAPE (embedded object: address only)
+    unsigned char currentContextPtr[0x8];  // 128  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of CombatBehaviorThread)
 };
 static_assert(sizeof(Struct_14087fdb0_curCtx_2) == 0x130, "Struct_14087fdb0_curCtx_2 layout");
 }
@@ -32,7 +32,7 @@ namespace {
 // Struct_14087fdb0_curCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14087fdb0_curCtx {
     unsigned char _pad_0[0x158];
-    Struct_14087fdb0_unk158* unk158;  // 158
+    Struct_14087fdb0_unk158* controller;  // 158  src: GUESS (low) (field of CombatBehaviorThread)
 };
 static_assert(sizeof(Struct_14087fdb0_curCtx) == 0x160, "Struct_14087fdb0_curCtx layout");
 }
@@ -43,9 +43,9 @@ struct Struct_14087fdb0_ascendOwner {
     unsigned char _pad_0[0x2C];
     unsigned int targetHandle;  // 2C  src: GUESS (low)
     unsigned char _pad_30[0x98];
-    unsigned int unkC8;  // C8
+    unsigned int cacheCount;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0xC];
-    void* unkD8;  // D8
+    void* cachedTarget;  // D8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14087fdb0_ascendOwner) == 0xE0, "Struct_14087fdb0_ascendOwner layout");
 }
@@ -90,12 +90,12 @@ struct RelPtr128 {
 extern "C" void sub_14087fdb0(float* ascendTimers /* src: GUESS (medium) */) {
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium)
     Struct_14087fdb0_curCtx* threadCtx = (Struct_14087fdb0_curCtx*)tlsBase->unk6A0;  // src: GUESS (medium)
-    Struct_14087fdb0_ascendOwner* ascendOwner = (threadCtx->unk158)->unk20;  // src: GUESS (low)
+    Struct_14087fdb0_ascendOwner* ascendOwner = (threadCtx->controller)->unk20;  // src: GUESS (low)
 
     char* target;  // src: GUESS (low)
     unsigned int targetHandle;  // src: GUESS (low)
-    if (ascendOwner->unkC8 != 0) {
-        target = (char*)ascendOwner->unkD8;
+    if (ascendOwner->cacheCount != 0) {
+        target = (char*)ascendOwner->cachedTarget;
         targetHandle = 0;
     } else {
         targetHandle = ascendOwner->targetHandle;
@@ -129,7 +129,7 @@ extern "C" void sub_14087fdb0(float* ascendTimers /* src: GUESS (medium) */) {
     } else {
         if (now - ascendTimers[0] > ascendTimers[1] || CombatUtilities_IsStaggeredOrRecoiling((const Actor*)target)) {
             Struct_14087fdb0_curCtx_2* curCtx = (Struct_14087fdb0_curCtx_2*)tlsBase->unk6A0;  // src: GUESS (medium)
-            RelPtr128 relPtr = *(RelPtr128*)curCtx->unk128;  // src: GUESS (low)
+            RelPtr128 relPtr = *(RelPtr128*)curCtx->currentContextPtr;  // src: GUESS (low)
             char* arg = nullptr;  // src: GUESS (low)
             if (relPtr.base) {
                 arg = *relPtr.base + relPtr.offset;

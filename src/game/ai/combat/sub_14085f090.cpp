@@ -10,9 +10,9 @@ namespace {
 // Struct_14085f090_elems: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14085f090_elems {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float startAngle;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    long long unk10;  // 10
+    long long reserver;  // 10  src: GUESS (low)
 };
 }
 
@@ -28,8 +28,8 @@ struct Struct_14085bcc0_unk08_el {
 namespace {
 // Struct_14085f090_elems_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14085f090_elems_b {
-    unsigned char unk00[0x10];          // 00
-    long long unk10;                    // 10
+    unsigned char angles[0x10];          // 00  src: GUESS (medium)
+    long long reserver;                    // 10  src: GUESS (low)
 };
 }
 
@@ -53,11 +53,11 @@ extern "C" void sub_14085f090(Struct_14085bcc0* self /* src: GUESS (medium) */, 
     if (idx >= last)
         nextIdx = 0;
     __int64 slot = 3LL * prevIdx;  // src: GUESS (medium) element offset in qwords
-    __int64 prevLink = ((Struct_14085f090_elems*)(&((unsigned long long*)elems)[slot]))->unk10;  // src: GUESS (medium) link flag of prev element
+    __int64 prevLink = ((Struct_14085f090_elems*)(&((unsigned long long*)elems)[slot]))->reserver;  // src: GUESS (medium) link flag of prev element
     __int64 nextLink = *(__int64*)&((Struct_14085bcc0_unk08_el*)elems)[(__int64)nextIdx].unk10;  // src: GUESS (medium) link flag of next element
     if (prevLink)
         slot = 3LL * idx;
-    float startAngle = ((Struct_14085f090_elems*)(&((unsigned long long*)elems)[slot]))->unk08;  // src: GUESS (medium) start angle
+    float startAngle = ((Struct_14085f090_elems*)(&((unsigned long long*)elems)[slot]))->startAngle;  // src: GUESS (medium) start angle
     float endAngle;  // src: GUESS (medium) end angle
     if (nextLink)
         endAngle = ((Struct_14085bcc0_unk08_el*)elems)[idx].unk0C;
@@ -99,8 +99,8 @@ extern "C" void sub_14085f090(Struct_14085bcc0* self /* src: GUESS (medium) */, 
     unsigned int notifyIdx2 = prevIdxU;  // src: GUESS (medium) neighbour to notify
     __m128 rot = _mm_shuffle_ps(lanes, lanes, 0x93);  // src: GUESS (medium) lanes rotated for store
     rot.m128_f32[0] = sum;
-    *(__m128*)&((Struct_14085f090_elems_b*)(&((unsigned long long*)elems)[base3]))->unk00[0] = _mm_shuffle_ps(rot, rot, 0x39);
-    ((Struct_14085f090_elems_b*)(&((unsigned long long*)elems)[base3]))->unk10 = 0;
+    *(__m128*)&((Struct_14085f090_elems_b*)(&((unsigned long long*)elems)[base3]))->angles[0] = _mm_shuffle_ps(rot, rot, 0x39);
+    ((Struct_14085f090_elems_b*)(&((unsigned long long*)elems)[base3]))->reserver = 0;
 
     if (!prevLink && !nextLink && prevIdxU > (unsigned int)nextIdx) {
         notifyIdx = prevIdxU;

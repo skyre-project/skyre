@@ -10,7 +10,7 @@ namespace {
 // Struct_140cfa650_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cfa650_self {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSInputDeviceManager)
 };
 static_assert(sizeof(Struct_140cfa650_self) == 0x50, "Struct_140cfa650_self layout");
 }
@@ -18,8 +18,8 @@ static_assert(sizeof(Struct_140cfa650_self) == 0x50, "Struct_140cfa650_self layo
 namespace {
 // Struct_140cfa650_guardObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cfa650_guardObj {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int ownerThread;                 // 00  src: GUESS (medium)
+    unsigned int lockCount;                 // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cfa650_guardObj) == 0x8, "Struct_140cfa650_guardObj layout");
 }
@@ -49,7 +49,7 @@ extern "C" void sub_140cfa650(clib::BSTArray<void>* self /* src: GUESS (medium) 
     Struct_140cfa650_guardObj* lockGuard = 0;  // src: GUESS (medium)
     char* callbackArg = arg;  // src: GUESS (low)
     try {
-        BSAutoLock_BSSpinLock_ctor(&lockGuard, ((Struct_140cfa650_self*)self)->unk48);
+        BSAutoLock_BSSpinLock_ctor(&lockGuard, ((Struct_140cfa650_self*)self)->lock);
     } catch (...) { throw; }
     unsigned char prevFlag = *(unsigned char*)&self_->notifying;  // src: GUESS (medium)
     *(unsigned char*)&self_->notifying = 1;
@@ -127,13 +127,13 @@ extern "C" void sub_140cfa650(clib::BSTArray<void>* self /* src: GUESS (medium) 
     Struct_140cfa650_guardObj* guardObj = lockGuard;  // src: GUESS (medium)
     if (guardObj) {
         _mm_lfence();
-        if (guardObj->unk00 == GetCurrentThreadId()) {
-            if (guardObj->unk04 == 1) {
-                guardObj->unk00 = 0;
+        if (guardObj->ownerThread == GetCurrentThreadId()) {
+            if (guardObj->lockCount == 1) {
+                guardObj->ownerThread = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&guardObj->unk04, 0, 1);
+                _InterlockedCompareExchange((volatile long*)&guardObj->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&guardObj->unk04);
+                _InterlockedDecrement((volatile long*)&guardObj->lockCount);
             }
         }
     }

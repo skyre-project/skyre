@@ -18,7 +18,7 @@ namespace {
 // Struct_1406f41d0_holder_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406f41d0_holder_2 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char capacity[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406f41d0_holder_2) == 0x18, "Struct_1406f41d0_holder_2 layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_1406f41d0_holder: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406f41d0_holder {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406f41d0_holder) == 0xC, "Struct_1406f41d0_holder layout");
 }
@@ -38,7 +38,7 @@ struct Opaque_1406f41d0_mem;
 namespace {
 // Struct_1406f41d0_sphereList: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406f41d0_sphereList {
-    void* unk00;  // 00
+    void* avoidNodes;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406f41d0_sphereList) == 0x8, "Struct_1406f41d0_sphereList layout");
 }
@@ -89,15 +89,15 @@ extern "C" void sub_1406f41d0(AIProcess* self, Actor* unused /* src: GUESS (low)
     if (self->processLevel) return;
     TESObjectREFR* target = (TESObjectREFR*)MenuTopicManager_GetActorIsInDialogue(MenuTopicManager_pInstance);  // src: GUESS (high)
     if (!target) return;
-    if (!sphereList->unk00) {
+    if (!sphereList->avoidNodes) {
         if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         Opaque_1406f41d0_mem* mem = (Opaque_1406f41d0_mem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)
         Struct_1406f41d0_holder* holder = (Struct_1406f41d0_holder*)(mem ? BSPathingAvoidNodeArray_ctor(mem) : 0);  // src: GUESS (medium)
-        sphereList->unk00 = holder;
+        sphereList->avoidNodes = holder;
         Functor f;
         f.vtbl = vtbl_1417e16e8;
         f.arr = holder;
-        BSTArrayBase_SetAllocSize(((Struct_1406f41d0_holder_2*)holder)->unk10, &f, holder->unk08, 1, 0x24);
+        BSTArrayBase_SetAllocSize(((Struct_1406f41d0_holder_2*)holder)->capacity, &f, holder->capacity, 1, 0x24);
     }
     PlayerCharacter* player = (PlayerCharacter*)g_pPlayer;  // src: GUESS (high)
     float dx = target->data.location.x - player->data.location.x;
@@ -125,13 +125,13 @@ extern "C" void sub_1406f41d0(AIProcess* self, Actor* unused /* src: GUESS (low)
     float px = dx * offset + player->data.location.x;  // src: GUESS (medium)
     float py = dy * offset + player->data.location.y;  // src: GUESS (medium)
     float pz = dz * offset + player->data.location.z;  // src: GUESS (medium)
-    Struct_1406f41d0_holder* holder = (Struct_1406f41d0_holder*)sphereList->unk00;  // src: GUESS (medium)
+    Struct_1406f41d0_holder* holder = (Struct_1406f41d0_holder*)sphereList->avoidNodes;  // src: GUESS (medium)
     unsigned idx;  // src: GUESS (medium)
     {
         Functor f;
         f.vtbl = vtbl_1417e16e8;
         f.arr = holder;
-        idx = BSTArrayBase_AddUninitialized(((Struct_1406f41d0_holder_2*)holder)->unk10, &f, holder->unk08, 0x24);
+        idx = BSTArrayBase_AddUninitialized(((Struct_1406f41d0_holder_2*)holder)->capacity, &f, holder->capacity, 0x24);
     }
     if (idx != 0xffffffff) {
         Sphere* s = (Sphere*)(*(char**)holder) + idx;  // src: GUESS (medium)

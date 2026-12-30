@@ -15,7 +15,7 @@ namespace {
 // Struct_140918f50_it: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140918f50_it {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140918f50_it) == 0x10, "Struct_140918f50_it layout");
 }
@@ -24,10 +24,10 @@ namespace {
 // Struct_140918f50_hdr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140918f50_hdr {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
-    long long unk10;                    // 10
+    unsigned int capacity;                 // 04  src: GUESS (medium)
+    unsigned int freeCount;                 // 08  src: GUESS (medium)
+    unsigned int freeCursor;                 // 0C  src: GUESS (medium)
+    long long endSentinel;                    // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
     long long slots;  // 20  src: GUESS (low)
 };
@@ -57,10 +57,10 @@ extern "C" long long sub_140918f50(s64 owner /* src: GUESS (medium) table owner 
     } else {
         capacity = 0;
     }
-    hdr->unk04 = capacity;
-    hdr->unk08 = capacity;
-    hdr->unk0C = capacity;
-    hdr->unk10 = (long long)BSTScatterTableKernel_QTerminatorAddr_deadbeef_2;
+    hdr->capacity = capacity;
+    hdr->freeCount = capacity;
+    hdr->freeCursor = capacity;
+    hdr->endSentinel = (long long)BSTScatterTableKernel_QTerminatorAddr_deadbeef_2;
     long long slots;  // src: GUESS (medium) slot table
     if (count) {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -72,7 +72,7 @@ extern "C" long long sub_140918f50(s64 owner /* src: GUESS (medium) table owner 
     hdr->slots = slots;
     if (count) {
         if (slots) {
-            int remaining = hdr->unk04;  // src: GUESS (medium) slot count to clear
+            int remaining = hdr->capacity;  // src: GUESS (medium) slot count to clear
             if (remaining) {
                 unsigned long long* cursor = (unsigned long long*)(slots + 8);
                 do {
@@ -93,7 +93,7 @@ extern "C" long long sub_140918f50(s64 owner /* src: GUESS (medium) table owner 
         do {
             if ((unsigned long long)it >= limit)
                 break;
-            if (it->unk08)
+            if (it->next)
                 found = 1;
             else
                 ++it;
@@ -104,7 +104,7 @@ extern "C" long long sub_140918f50(s64 owner /* src: GUESS (medium) table owner 
         ((Fn4)BSTScatterTable_int_int_InsertOrAssign)((long long)hdr, it, (void*)((unsigned long long)it + 4), &hdrRef);
         do
             ++it;
-        while ((unsigned long long)it < limit && !it->unk08);
+        while ((unsigned long long)it < limit && !it->next);
     }
     return owner;  // src: GUESS (low)
 }

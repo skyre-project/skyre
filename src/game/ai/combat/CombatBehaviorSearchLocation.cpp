@@ -16,7 +16,7 @@ namespace {
 // Struct_1408c7be0_unk6A0: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1408c7be0_unk6A0 {
     unsigned char _pad_0[0x158];
-    unsigned long long unk158;  // 158
+    unsigned long long controller;  // 158  src: GUESS (medium)
 };
 }
 
@@ -32,7 +32,7 @@ namespace {
 // Struct_1408c7be0_x158: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1408c7be0_x158 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* context;  // 20  src: GUESS (medium)
 };
 }
 
@@ -40,14 +40,14 @@ namespace {
 // Struct_1408c7be0_unk158: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1408c7be0_unk158 {
     unsigned char _pad_0[0x20];
-    char** unk20;  // 20
+    char** context;  // 20  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_1408c7be0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408c7be0_unk00 {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int state;  // 14  src: GUESS (medium)
 };
 }
 namespace {
@@ -65,7 +65,7 @@ namespace {
 // Struct_1408c7be0_threadState: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408c7be0_threadState {
     unsigned char _pad_0[0x158];
-    unsigned long long unk158;  // 158
+    unsigned long long controller;  // 158  src: GUESS (medium)
 };
 }
 namespace {
@@ -74,7 +74,7 @@ struct Struct_1408c7be0_ctx {
     unsigned char _pad_0[0x28];
     unsigned int handleId;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x9C];
-    unsigned int unkC8;  // C8
+    unsigned int useActorPointers;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x4];
     void* handleObj;  // D0  src: GUESS (low)
 };
@@ -267,7 +267,7 @@ void CombatBehaviorSearchLocation::Update() {
     CombatPathState* self = (CombatPathState*)this;
     CombatPath_Update((char*)self->path);
     bool changed = false;  // src: GUESS (low)
-    int state = ((Struct_1408c7be0_unk00*)self->path)->unk14;  // src: GUESS (medium)
+    int state = ((Struct_1408c7be0_unk00*)self->path)->state;  // src: GUESS (medium)
     if (state == 5) {
         Struct_1408c7be0_tlsBlock* tlsBlock = (Struct_1408c7be0_tlsBlock*)((uintptr_t*)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
         Opaque_1408c7be0_combatThread* combatThread = (Opaque_1408c7be0_combatThread*)tlsBlock->combatThread;  // src: GUESS (medium)
@@ -281,10 +281,10 @@ void CombatBehaviorSearchLocation::Update() {
         }
         {
             Struct_1408c7be0_tlsBlock* tlsBlock = (Struct_1408c7be0_tlsBlock*)((uintptr_t*)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
-            Struct_1408c7be0_ctx* ctx = (Struct_1408c7be0_ctx*)((Struct_1408c7be0_x158*)(((Struct_1408c7be0_unk6A0*)tlsBlock->combatThread)->unk158))->unk20;  // src: GUESS (low)
+            Struct_1408c7be0_ctx* ctx = (Struct_1408c7be0_ctx*)((Struct_1408c7be0_x158*)(((Struct_1408c7be0_unk6A0*)tlsBlock->combatThread)->controller))->context;  // src: GUESS (low)
             TESObjectREFR* handleObj;  // src: GUESS (low) [retyped handleObj -> TESObjectREFR: GUESS (confidence: medium), read off the code]
             unsigned int handleId;  // src: GUESS (low)
-            if (ctx->unkC8 != 0) {
+            if (ctx->useActorPointers != 0) {
                 handleObj = (TESObjectREFR*)ctx->handleObj;
                 handleId = 0;
             } else {
@@ -317,7 +317,7 @@ void CombatBehaviorSearchLocation::Update() {
     }
     Struct_1408c7be0_tlsBlock* tlsBlock = (Struct_1408c7be0_tlsBlock*)((uintptr_t*)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
     Struct_1408c7be0_threadState* threadState = (Struct_1408c7be0_threadState*)*(uintptr_t*)&tlsBlock->combatThread;  // src: GUESS (low)
-    Opaque_1408c7be0_inner* inner = (Opaque_1408c7be0_inner*)*((Struct_1408c7be0_unk158*)threadState->unk158)->unk20;  // src: GUESS (low)
+    Opaque_1408c7be0_inner* inner = (Opaque_1408c7be0_inner*)*((Struct_1408c7be0_unk158*)threadState->controller)->context;  // src: GUESS (low)
     CombatGroup_InvestigatedSearchLocation((char*)inner, &self->searchLocation);
     CombatBehaviorThread_Ascend(tlsBlock->combatThread);  // src: GUESS (low)
 }

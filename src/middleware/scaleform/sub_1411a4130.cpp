@@ -12,9 +12,9 @@ namespace {
 // Struct_1411a4130_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411a4130_self {
     unsigned char _pad_0[0x28];
-    char unk28;  // 28
+    char isArray;  // 28  src: GUESS (medium)
     unsigned char _pad_29[0x7];
-    void* unk30;  // 30
+    void* handlers;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411a4130_self) == 0x38, "Struct_1411a4130_self layout");
 }
@@ -51,12 +51,12 @@ __forceinline void vpush(Vec* v, void* val) {
 
 extern "C" void sub_1411a4130(Struct_1411a4130_self* renderTarget /* src: GUESS (medium) */, Opaque_1411a4130_a2* item /* src: GUESS (low) */) {
     Struct_1411a4130_self* self = renderTarget;
-    Opaque_1411a4130_v2* unk30 = (Opaque_1411a4130_v2*)(self->unk30);
+    Opaque_1411a4130_v2* unk30 = (Opaque_1411a4130_v2*)(self->handlers);
     if (!unk30) {
-        self->unk30 = item;
+        self->handlers = item;
         return;
     }
-    if (!self->unk28) {
+    if (!self->isArray) {
         GMemoryHeap* obj = GMemory_pGlobalHeap;
         Vec* vec = (Vec*)obj->vtbl->Alloc_A(obj, 0x18, 0);
         if (vec) {
@@ -66,10 +66,10 @@ extern "C" void sub_1411a4130(Struct_1411a4130_self* renderTarget /* src: GUESS 
         } else {
             vec = 0;
         }
-        self->unk30 = vec;
+        self->handlers = vec;
         if (!vec) return;
         vpush(vec, unk30);
-        self->unk28 = 1;
+        self->isArray = 1;
     }
-    vpush((Vec*)self->unk30, item);
+    vpush((Vec*)self->handlers, item);
 }

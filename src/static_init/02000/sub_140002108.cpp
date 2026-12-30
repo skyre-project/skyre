@@ -10,9 +10,9 @@ namespace {
 struct Struct_140002108_w {
     unsigned char _pad_0[0x4];
     int rate;                          // 04  src: GUESS (low)
-    unsigned int unk08;                 // 08
+    unsigned int avgBytesPerSec;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x8];
-    unsigned int unk14;                 // 14
+    unsigned int channelMask;                 // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140002108_w) == 0x18, "Struct_140002108_w layout");
 }
@@ -46,12 +46,12 @@ extern "C" void sub_140002108(Struct_140002108_w* w, ptrdiff_t size, unsigned sh
     ((unsigned short*)w)[1] = ch;
     w->rate = rate;
     if (tag == 2) {
-        *(unsigned short*)&w->unk14 = 7;
+        *(unsigned short*)&w->channelMask = 7;
         ((unsigned short*)w)[9] = spb;
         int t = (spb - 2) * (unsigned)ch * 4;
         unsigned short ba = (unsigned short)((t + ((t >> 31) & 7)) >> 3) + ch * 7;
         ((unsigned short*)w)[6] = ba;
-        *(unsigned*)&w->unk08 = ((unsigned)ba * rate) / (unsigned)spb;
+        *(unsigned*)&w->avgBytesPerSec = ((unsigned)ba * rate) / (unsigned)spb;
         for (int i = 0; i < 7; ++i) {
             ((unsigned short*)w)[11 + 2 * i] = ByteTable_00010002[i];
             ((unsigned short*)w)[12 + 2 * i] = ByteTable_000000FF[i];
@@ -60,7 +60,7 @@ extern "C" void sub_140002108(Struct_140002108_w* w, ptrdiff_t size, unsigned sh
         int t = (unsigned)b * (unsigned)ch;
         unsigned ba = (t + ((t >> 31) & 7)) >> 3;
         ((unsigned short*)w)[6] = (unsigned short)ba;
-        *(unsigned*)&w->unk08 = (ba & 0xffff) * rate;
+        *(unsigned*)&w->avgBytesPerSec = (ba & 0xffff) * rate;
     }
     if (size == 0x28) {
         ((unsigned short*)w)[0] = 0xfffe;
@@ -72,9 +72,9 @@ extern "C" void sub_140002108(Struct_140002108_w* w, ptrdiff_t size, unsigned sh
         memcpy((unsigned short*)w + 12, &g, 16);
         if (mask == -1) {
             if ((unsigned)(ch - 1) < 8) guidmask = XAPOBaseWaveHlpNameSpace_GetPseudoChannelMask_ChannelMaskTable[ch - 1];
-            *(unsigned*)&w->unk14 = guidmask;
+            *(unsigned*)&w->channelMask = guidmask;
         } else {
-            *(int*)&w->unk14 = mask;
+            *(int*)&w->channelMask = mask;
         }
     } else {
         ((unsigned short*)w)[0] = tag;

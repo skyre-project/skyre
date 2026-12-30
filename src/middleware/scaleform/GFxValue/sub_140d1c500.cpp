@@ -30,10 +30,10 @@ namespace {
 struct Struct_140d1c500_v6 {
     Struct_140d1c500_unk00* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned char unk10[0x138];         // 10  src: SHAPE (embedded object: address only)
+    unsigned char stateBag[0x138];         // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* pLog;                       // 148  src: GUESS (medium)
     unsigned char _pad_150[0x2490];
-    unsigned int unk25E0;  // 25E0
+    unsigned int flags;  // 25E0  src: GUESS (medium)
     unsigned char _pad_25E4[0x4];
 };
 static_assert(sizeof(Struct_140d1c500_v6) == 0x25E8, "Struct_140d1c500_v6 layout");
@@ -47,8 +47,8 @@ extern "C" void* sub_140d1c500(Struct_140d1c500_o* self, void* character /* src:
     Struct_140d1c500_o* o = self;
     o->__vftable = DAT_141a28cf8;
     Struct_140d1c500_v6* settings = (Struct_140d1c500_v6*)(*(void* (**)(void*))(*(char**)character + 0xa8))(character);
-    o->VerboseAction = (settings->unk25E0 >> 2) & 1;
-    unsigned f2 = settings->unk25E0 >> 6;
+    o->VerboseAction = (settings->flags >> 2) & 1;
+    unsigned f2 = settings->flags >> 6;
     *(const char**)&o->LogSuffix = suffix;
     o->VerboseActionErrors = ~(unsigned char)f2 & 1;
     char r;
@@ -56,7 +56,7 @@ extern "C" void* sub_140d1c500(Struct_140d1c500_o* self, void* character /* src:
         void* t = (*(void* (**)(void*))(settings->unk00)->unk08)(settings);
         const char* base = (const char*)o->LogSuffix;
         const unsigned char* p = (const unsigned char*)(*(void* (**)(void*))(*(char**)t + 0x60))(t);
-        unsigned fl = settings->unk25E0;
+        unsigned fl = settings->flags;
         long long d = (const unsigned char*)base - p;
         int c, diff;
         do {
@@ -71,8 +71,8 @@ extern "C" void* sub_140d1c500(Struct_140d1c500_o* self, void* character /* src:
         r = 0;
     }
     o->UseSuffix = r;
-    if (!((settings->unk25E0 >> 1) & 1)) {
-        void* sub = &settings->unk10;
+    if (!((settings->flags >> 1) & 1)) {
+        void* sub = &settings->stateBag;
         void* nw = (*(void* (**)(void*, int))(*(char**)sub + 0x18))(sub, 4);
         if (nw) RefCountImpl_AddRef(nw);
         void* old = settings->pLog;
@@ -82,7 +82,7 @@ extern "C" void* sub_140d1c500(Struct_140d1c500_o* self, void* character /* src:
     }
     bool z = o->UseSuffix == 0;
     o->pLog = settings->pLog;
-    if (!z && !((settings->unk25E0 >> 5) & 1)) {
+    if (!z && !((settings->flags >> 5) & 1)) {
         long long n = -1;
         do { ++n; } while (suffix[n]);
         if (n > 0) {

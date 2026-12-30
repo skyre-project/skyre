@@ -10,9 +10,9 @@ namespace {
 // Struct_140895270_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140895270_this {
     unsigned char _pad_0[0x118];
-    unsigned char unk118[0x30];         // 118  src: SHAPE (embedded object: address only)
+    unsigned char goalPolicy[0x30];         // 118  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* unk148;                       // 148
-    long long unk150;                   // 150
+    long long searchPolicy;                   // 150  src: GUESS (medium)
     unsigned char _pad_158[0x8];
     void* unk160;                       // 160
     void* unk168;                       // 168
@@ -32,9 +32,9 @@ extern "C" void CombatPathingSearchPolicyStandard_SaveGame(void* self, BGSSaveGa
 void CombatPathingRequestGeneric::SaveGame_CombatPathingGoalPolicyFlank(BGSSaveGameBuffer* apSaveGameBuffer /* name src: FO4_PDB */) {
     SKD_FN(140895270);
     this->CombatPathingRequest::SaveGame(apSaveGameBuffer);
-    CombatPathingGoalPolicyFindTargetLocation_SaveGame(((Struct_140895270_this*)this)->unk118, apSaveGameBuffer);
+    CombatPathingGoalPolicyFindTargetLocation_SaveGame(((Struct_140895270_this*)this)->goalPolicy, apSaveGameBuffer);
     CombatObject_Save(apSaveGameBuffer, ((Struct_140895270_this*)this)->unk148);
-    CombatPathingSearchPolicyStandard_SaveGame(&((Struct_140895270_this*)this)->unk150, apSaveGameBuffer);
+    CombatPathingSearchPolicyStandard_SaveGame(&((Struct_140895270_this*)this)->searchPolicy, apSaveGameBuffer);
     CombatObject_Save(apSaveGameBuffer, ((Struct_140895270_this*)this)->unk160);
     CombatObject_Save(apSaveGameBuffer, ((Struct_140895270_this*)this)->unk168);
 }

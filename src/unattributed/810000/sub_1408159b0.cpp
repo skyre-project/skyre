@@ -6,10 +6,10 @@ namespace {
 // Struct_1408159b0_probe: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408159b0_probe {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    float unk08;                        // 08
+    unsigned int probeType;                 // 04  src: GUESS (low)
+    float radius;                        // 08  src: GUESS (low)
     unsigned char _pad_C[0x5];
-    unsigned char unk11;  // 11
+    unsigned char coverHeight;  // 11  src: GUESS (low)
     unsigned char _pad_12[0x6];
 };
 static_assert(sizeof(Struct_1408159b0_probe) == 0x18, "Struct_1408159b0_probe layout");
@@ -27,7 +27,7 @@ extern "C" char sub_1408159b0(Struct_140812370* self /* src: GUESS (low) */, Str
     *outPos = posX;
     outPos[1] = posY;
     outPos[2] = posZ;
-    float scale = *(float*)fCombatCoverEdgeOffsetDistance + probe->unk08;  // src: GUESS (low)
+    float scale = *(float*)fCombatCoverEdgeOffsetDistance + probe->radius;  // src: GUESS (low)
     float offX = scale * self->unk3C;  // src: GUESS (low)
     float offY = scale * self->unk40;  // src: GUESS (low)
     float offZ = scale * self->unk44;  // src: GUESS (low)
@@ -46,13 +46,13 @@ extern "C" char sub_1408159b0(Struct_140812370* self /* src: GUESS (low) */, Str
         outPos[2] = zAdj;
         *outPos = xAdj;
         return 1;
-    } else if (probe->unk04 != 0 || self->unk00 <= probe->unk11) {
+    } else if (probe->probeType != 0 || self->unk00 <= probe->coverHeight) {
         *outAlt = outX;
         outAlt[1] = outPos[1];
         outAlt[2] = outPos[2];
         return 0;
     } else {
-        float step = (probe->unk08 + probe->unk08) + *(float*)fCombatCoverAttackOffsetDistance;  // src: GUESS (low)
+        float step = (probe->radius + probe->radius) + *(float*)fCombatCoverAttackOffsetDistance;  // src: GUESS (low)
         float dX = step * self->unk48;  // src: GUESS (low)
         float dY = step * self->unk4C;  // src: GUESS (low)
         float dZ = step * self->unk50;  // src: GUESS (low)

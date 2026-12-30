@@ -5,12 +5,12 @@
 namespace {
 // Struct_1400dc990_DAT_143266970: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1400dc990_DAT_143266970 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* className;                        // 00  src: GUESS (medium)
+    void* scopedName;                        // 08  src: GUESS (medium)
+    void* finishFunction;                        // 10  src: GUESS (medium)
+    void* cleanupFunction;                        // 18  src: GUESS (medium)
     void* unk20;                        // 20
-    unsigned long long unk28;           // 28
+    unsigned long long classSize;           // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1400dc990_DAT_143266970) == 0x30, "Struct_1400dc990_DAT_143266970 layout");
 }
@@ -24,10 +24,10 @@ extern "C" char str_141a00e48[];
 extern "C" void* sub_1400dc990(void) {
     void* result = BSDecomposeVectorModifier_getVtable();
     ((Struct_1400dc990_DAT_143266970*)BSDecomposeVectorModifierTypeInfo)->unk20 = result;
-    ((Struct_1400dc990_DAT_143266970*)BSDecomposeVectorModifierTypeInfo)->unk00 = (void*)str_BSDecomposeVectorModifier;
-    ((Struct_1400dc990_DAT_143266970*)BSDecomposeVectorModifierTypeInfo)->unk08 = (void*)str_BSDecomposeVectorModifier_2;
-    ((Struct_1400dc990_DAT_143266970*)BSDecomposeVectorModifierTypeInfo)->unk10 = (void*)sub_140bafdc0;
-    ((Struct_1400dc990_DAT_143266970*)BSDecomposeVectorModifierTypeInfo)->unk18 = (void*)sub_140bafdd0;
-    ((Struct_1400dc990_DAT_143266970*)BSDecomposeVectorModifierTypeInfo)->unk28 = 0x70;
+    ((Struct_1400dc990_DAT_143266970*)BSDecomposeVectorModifierTypeInfo)->className = (void*)str_BSDecomposeVectorModifier;
+    ((Struct_1400dc990_DAT_143266970*)BSDecomposeVectorModifierTypeInfo)->scopedName = (void*)str_BSDecomposeVectorModifier_2;
+    ((Struct_1400dc990_DAT_143266970*)BSDecomposeVectorModifierTypeInfo)->finishFunction = (void*)sub_140bafdc0;
+    ((Struct_1400dc990_DAT_143266970*)BSDecomposeVectorModifierTypeInfo)->cleanupFunction = (void*)sub_140bafdd0;
+    ((Struct_1400dc990_DAT_143266970*)BSDecomposeVectorModifierTypeInfo)->classSize = 0x70;
     return result;
 }

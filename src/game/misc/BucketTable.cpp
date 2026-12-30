@@ -8,7 +8,7 @@ struct Opaque_140eb2af0_buf;
 namespace {
 // Struct_140eb2bb0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140eb2bb0_node {
-    void* unk00;  // 00
+    void* head;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140eb2bb0_node) == 0x8, "Struct_140eb2bb0_node layout");
 }
@@ -17,10 +17,10 @@ namespace {
 // Struct_140eb2bb0_n: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140eb2bb0_n {
     void* next;                        // 00  src: GUESS (medium)
-    unsigned int unk08;                 // 08
+    unsigned int header;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned char _pad_10[0x8];
-    unsigned char unk18[0x1];  // 18 only its address is used: extent unknown
+    unsigned char chars[0x1];  // 18 only its address is used: extent unknown  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140eb2bb0_n) == 0x20, "Struct_140eb2bb0_n layout");
 }
@@ -88,16 +88,16 @@ void** BucketTable::FindOrInsertString(const char* name /* src: GUESS (high) */,
     SpinG21 g;  // src: GUESS (medium) -- RAII guard for the table lock
     BSAutoLock_BSSpinLock_ctor(&g.l, BucketTable_GetSingleton() + ((unsigned long long)(hash & 0x1f) + 0x10000) * 8);
     Struct_140eb2bb0_node* node = &((Struct_140eb2bb0_node*)(BucketTable_GetSingleton()))[(unsigned long long)hash];  // src: GUESS (medium) -- bucket slot for hash
-    Struct_140eb2bb0_n* n = (Struct_140eb2bb0_n*)node->unk00;  // src: GUESS (medium) -- current entry in the bucket chain
-    while (n != 0 && (((n->unk08 >> 15) & 1) != 0 || _stricmp((char*)&n->unk18, name) != 0)) n = (Struct_140eb2bb0_n*)n->next;
+    Struct_140eb2bb0_n* n = (Struct_140eb2bb0_n*)node->head;  // src: GUESS (medium) -- current entry in the bucket chain
+    while (n != 0 && (((n->header >> 15) & 1) != 0 || _stricmp((char*)&n->chars, name) != 0)) n = (Struct_140eb2bb0_n*)n->next;
     if (n == 0) {
         BSStringPool_CreateEntry_b27d0(&n, name, hash, len, len + 1, 0);
     } else {
-        unsigned old = n->unk08;  // src: GUESS (medium) -- observed header word before CAS
+        unsigned old = n->header;  // src: GUESS (medium) -- observed header word before CAS
         bool again;  // src: GUESS (high) -- CAS retry flag
         do {
             if ((old & 0x7fff) > 0x7ffe) break;
-            unsigned cur = _InterlockedCompareExchange((long*)&n->unk08, old + 1, old);  // src: GUESS (medium) -- value seen by CAS
+            unsigned cur = _InterlockedCompareExchange((long*)&n->header, old + 1, old);  // src: GUESS (medium) -- value seen by CAS
             again = cur != old;
             old = cur;
         } while (again);

@@ -106,13 +106,13 @@ namespace {
 struct Struct_140bb6e50_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x28];
-    unsigned long long unk30;  // 30
+    unsigned long long userData;  // 30  src: GUESS (low) (field of BSDistTriggerModifier)
     unsigned char _pad_38[0x10];
     unsigned char enable;  // 48  src: GUESS (medium)
     unsigned char _pad_49[0x7];
-    unsigned char unk50[0x10];          // 50
-    unsigned int unk60;                 // 60
-    unsigned int unk64;                 // 64
+    unsigned char targetPosition[0x10];          // 50  src: GUESS (low) (field of BSDistTriggerModifier)
+    unsigned int distance;                 // 60  src: GUESS (low) (field of BSDistTriggerModifier)
+    unsigned int distanceTrigger;                 // 64  src: GUESS (low) (field of BSDistTriggerModifier)
     unsigned int triggerEventId;                 // 68  src: GUESS (medium)
     unsigned char _pad_6C[0x4];
     void* ref;  // 70  src: GUESS (medium)
@@ -280,9 +280,9 @@ char* BSDistTriggerModifier::Construct_140bb6e50(BSDistTriggerModifier* mod /* n
     self->unk00 = hkbModifier_vftable;
     self->enable = mod->enable;
     self->unk00 = BSDistTriggerModifier_vftable;
-    (*(__m128*)&self->unk50) = *(__m128*)&mod->targetPosition;
-    self->unk60 = *(unsigned int*)&mod->distance;
-    self->unk64 = *(unsigned int*)&mod->distanceTrigger;
+    (*(__m128*)&self->targetPosition) = *(__m128*)&mod->targetPosition;
+    self->distance = *(unsigned int*)&mod->distance;
+    self->distanceTrigger = *(unsigned int*)&mod->distanceTrigger;
     self->triggerEventId = mod->triggerEventId;
     self->ref = 0;
     hkReferencedObject* newRef = (hkReferencedObject*)mod->triggerEventPayload;  // src: GUESS (medium) (ref copied from source at +0x70) [retyped newRef -> hkReferencedObject: GUESS (confidence: medium), read off the code]
@@ -292,6 +292,6 @@ char* BSDistTriggerModifier::Construct_140bb6e50(BSDistTriggerModifier* mod /* n
     if (oldRef)
         ((void (*)(hkReferencedObject* obj))hkReferencedObject_RemoveReference)((hkReferencedObject*)oldRef);  // RemoveReference on the old ref
     self->ref = newRef;
-    self->unk30 |= 1ULL;
+    self->userData |= 1ULL;
     return (char*)self;
 }

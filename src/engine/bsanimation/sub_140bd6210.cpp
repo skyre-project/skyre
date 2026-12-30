@@ -8,8 +8,8 @@ namespace {
 // Struct_140bd6210_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bd6210_node {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x98];          // 08  src: SHAPE (embedded object: address only)
-    char* unkA0;                        // A0
+    unsigned char storedValue[0x98];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    char* next;                        // A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bd6210_node) == 0xA8, "Struct_140bd6210_node layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_140bd6210_candidate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bd6210_candidate {
     unsigned char _pad_0[0xA0];
-    unsigned long long unkA0;  // A0
+    unsigned long long next;  // A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bd6210_candidate) == 0xA8, "Struct_140bd6210_candidate layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_140bd6210_homeBucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bd6210_homeBucket {
     unsigned char _pad_0[0xA0];
-    char* unkA0;  // A0
+    char* next;  // A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bd6210_homeBucket) == 0xA8, "Struct_140bd6210_homeBucket layout");
 }
@@ -36,7 +36,7 @@ namespace {
 // Struct_140bd6210_walker: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bd6210_walker {
     unsigned char _pad_0[0xA0];
-    char* unkA0;  // A0
+    char* next;  // A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bd6210_walker) == 0xA8, "Struct_140bd6210_walker layout");
 }
@@ -79,10 +79,10 @@ extern "C" char sub_140bd6210(clib::BSTScatterTableBody* self, uint64_t* key /* 
         do {
             if (*(uint64_t*)node == keyValue) {
                 // Key already present: overwrite its value.
-                *(Blob*)node->unk08 = *val;
+                *(Blob*)node->storedValue = *val;
                 return 1;
             }
-            node = (Struct_140bd6210_node*)node->unkA0;
+            node = (Struct_140bd6210_node*)node->next;
         } while ((char*)node != (char*)self->sentinel);
 
         uint32_t freeCount = self->free;  // src: GUESS (medium) (free slot counter)
@@ -97,7 +97,7 @@ extern "C" char sub_140bd6210(clib::BSTScatterTableBody* self, uint64_t* key /* 
             freeCursor = (freeCursor - 1) & bucketMask;
             self->good = freeCursor;
             Struct_140bd6210_candidate* candidate = (Struct_140bd6210_candidate*)(buckets + 0xA8ULL * freeCursor);  // src: GUESS (medium) (scan candidate)
-            if (candidate->unkA0 == 0)
+            if (candidate->next == 0)
                 freeSlot = (char*)candidate;
         } while (!freeSlot);
 
@@ -112,10 +112,10 @@ extern "C" char sub_140bd6210(clib::BSTScatterTableBody* self, uint64_t* key /* 
             *(char**)&bucket->unkA0 = freeSlot;
         } else {
             // Occupant is displaced: find its predecessor, move it to the free slot, then insert the new node.
-            for (Struct_140bd6210_walker* walker = (Struct_140bd6210_walker*)homeBucket->unkA0; (char*)walker != (char*)bucket; walker = (Struct_140bd6210_walker*)walker->unkA0)  // src: GUESS (medium) (chain walker)
+            for (Struct_140bd6210_walker* walker = (Struct_140bd6210_walker*)homeBucket->next; (char*)walker != (char*)bucket; walker = (Struct_140bd6210_walker*)walker->next)  // src: GUESS (medium) (chain walker)
                 homeBucket = (Struct_140bd6210_homeBucket*)walker;
             *(NodeA8*)freeSlot = *(NodeA8*)bucket;
-            homeBucket->unkA0 = freeSlot;
+            homeBucket->next = freeSlot;
             ScatterTable_Entry_ctor(bucket, (uint64_t)self->sentinel, key, val);
         }
         return 1;

@@ -13,9 +13,9 @@ namespace {
 // Struct_14048c090_singleton: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14048c090_singleton {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int bucketCount;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* sentinel;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x1800];
     void* bucketTable;  // 1820  src: GUESS (low)
 };
@@ -24,8 +24,8 @@ static_assert(sizeof(Struct_14048c090_singleton) == 0x1828, "Struct_14048c090_si
 namespace {
 // Struct_14048c090_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14048c090_entry {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned long long creator;           // 08  src: GUESS (medium)
     unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14048c090_entry) == 0x18, "Struct_14048c090_entry layout");
@@ -80,16 +80,16 @@ void BGSProcedureTreeSimultaneousExecState__ChildInfo::LoadGame(BGSLoadGameBuffe
     BSCRC32_CRC_8Bytes(&hash, keyGuard.key);
     bucketTable = (char*)singleton->bucketTable;
     if (bucketTable) {
-        unsigned long long idx = hash & (unsigned)(singleton->unk0C - 1);  // src: GUESS (medium)
+        unsigned long long idx = hash & (unsigned)(singleton->bucketCount - 1);  // src: GUESS (medium)
         entry = (Struct_14048c090_entry*)(bucketTable + 0x18 * idx);
         if (entry->next) {
-            while (entry->unk00 != keyGuard.key) {
+            while (entry->key != keyGuard.key) {
                 entry = (Struct_14048c090_entry*)entry->next;
-                if ((unsigned long long*)entry == (unsigned long long*)singleton->unk18)
+                if ((unsigned long long*)entry == (unsigned long long*)singleton->sentinel)
                     goto LABEL_8;
             }
             {
-                void* obj = (void*)entry->unk08;  // src: GUESS (medium)
+                void* obj = (void*)entry->creator;  // src: GUESS (medium)
                 if (obj)
                     resolved = (unsigned long long)(*(void* (**)(void*))(*(char**)obj + 8))(obj);
             }

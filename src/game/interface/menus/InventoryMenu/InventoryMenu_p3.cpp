@@ -23,7 +23,7 @@ namespace {
 // Struct_1409457b0_heldRef_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409457b0_heldRef_2 {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409457b0_heldRef_2) == 0x30, "Struct_1409457b0_heldRef_2 layout");
 }
@@ -32,7 +32,7 @@ namespace {
 // Struct_1409457b0_listEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409457b0_listEntry {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char gfxValue[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409457b0_listEntry) == 0x20, "Struct_1409457b0_listEntry layout");
 }
@@ -41,7 +41,7 @@ namespace {
 // Struct_1409457b0_heldRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409457b0_heldRef {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
     unsigned char _pad_1B[0x5];
     char* unk20;  // 20
 };
@@ -133,7 +133,7 @@ long long InventoryMenu::PerformPartialUpdate() {
             BSPointerHandleManagerInterface_GetSmartPointer(&handle, &refObj);
             Struct_1409457b0_heldRef* heldRef = (Struct_1409457b0_heldRef*)refObj;  // src: GUESS (low)
             if (heldRef) {
-                if (heldRef->unk1A == 0x3e)
+                if (heldRef->formType == 0x3e)
                     matchedRef = (char*)heldRef;
                 if (matchedRef)
                     InventoryChanges_RefreshEnchantedWeapons(matchedRef, invChanges);
@@ -142,7 +142,7 @@ long long InventoryMenu::PerformPartialUpdate() {
             for (unsigned index = 1; entry; ++index) {  // src: GUESS (medium)
                 if (InventoryEntryData_IsPlayable(entry)) {
                     Struct_1409457b0_listEntry* listEntry = (Struct_1409457b0_listEntry*)Menu_AddListEntry(itemList, entry, &handle);  // src: GUESS (low)
-                    ItemList_WriteSoulLevel(entry, &listEntry->unk18);
+                    ItemList_WriteSoulLevel(entry, &listEntry->gfxValue);
                 } else if (entry) {
                     InventoryEntryData_dtor((Owner*)entry);
                     operator_delete_sized(entry, 0x18);
@@ -150,7 +150,7 @@ long long InventoryMenu::PerformPartialUpdate() {
                 entry = (Struct_1406eb9f0*)invChanges->GetInventoryItemAt(index);
             }
             if (heldRef) {
-                unsigned refCount = (unsigned)_InterlockedExchangeAdd((volatile long*)((Struct_1409457b0_heldRef_2*)heldRef)->unk28, -1) - 1;  // src: GUESS (high)
+                unsigned refCount = (unsigned)_InterlockedExchangeAdd((volatile long*)((Struct_1409457b0_heldRef_2*)heldRef)->refCount, -1) - 1;  // src: GUESS (high)
                 if ((refCount & 0x3FF) == 0)
                     return ((long long (*)(void*))(*(const NiRefObject_vtbl**)&heldRef->unk20)->DeleteThis)(&heldRef->unk20);
             }

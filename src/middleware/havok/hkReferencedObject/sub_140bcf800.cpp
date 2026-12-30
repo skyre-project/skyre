@@ -10,9 +10,9 @@ namespace {
 // Struct_140bcf800_mp: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bcf800_mp {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* idArray;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char idMap[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bcf800_mp) == 0x28, "Struct_140bcf800_mp layout");
 }
@@ -20,8 +20,8 @@ static_assert(sizeof(Struct_140bcf800_mp) == 0x28, "Struct_140bcf800_mp layout")
 namespace {
 // Struct_140bcf800_n: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bcf800_n {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long key;                    // 00  src: GUESS (medium)
+    long long eventId;                    // 08  src: GUESS (medium)
     long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bcf800_n) == 0x18, "Struct_140bcf800_n layout");
@@ -60,12 +60,12 @@ extern "C" bool sub_140bcf800(BShkbAnimationGraph* self, long long* key) {
                 Struct_140bcf800_n* n = &((Struct_140bcf800_n*)b)[idx];
                 if (n->next != 0) {
                     long long k = *key;
-                    while (n->unk00 != k) {
+                    while (n->key != k) {
                         n = (Struct_140bcf800_n*)n->next;
                         if ((long long*)n == (long long*)m->eventIdMapSentinel) return r;
                     }
                     Q* q = (Q*)self->characterInstance.unk80;
-                    int target = n->unk08;
+                    int target = n->eventId;
                     if (q && q->count != 0) {
                         unsigned long long cnt = (unsigned)q->count;
                         do {
@@ -79,9 +79,9 @@ extern "C" bool sub_140bcf800(BShkbAnimationGraph* self, long long* key) {
                             Struct_140bcf800_mp* mp = (Struct_140bcf800_mp*)q->map;
                             if (mp) {
                                 if (q->flag == 0) {
-                                    if (v >= 0) v = ((int*)mp->unk10)[(long long)v];
+                                    if (v >= 0) v = ((int*)mp->idArray)[(long long)v];
                                 } else if (v >= 0) {
-                                    v = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&mp->unk20, v + 1, -1);
+                                    v = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&mp->idMap, v + 1, -1);
                                 }
                             }
                             if (v == target) {
@@ -90,9 +90,9 @@ extern "C" bool sub_140bcf800(BShkbAnimationGraph* self, long long* key) {
                                 mp = (Struct_140bcf800_mp*)q->map;
                                 if (mp) {
                                     if (q->flag == 0) {
-                                        if (v >= 0) v = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&mp->unk20, v + 1, -1);
+                                        if (v >= 0) v = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&mp->idMap, v + 1, -1);
                                     } else if (v >= 0) {
-                                        v = ((int*)mp->unk10)[(long long)v];
+                                        v = ((int*)mp->idArray)[(long long)v];
                                     }
                                 }
                                 int c = q->cap;

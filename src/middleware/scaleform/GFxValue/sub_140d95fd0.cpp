@@ -12,7 +12,7 @@ namespace {
 // Struct_140d95fd0_v6_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d95fd0_v6_b {
     unsigned char _pad_0[0x2B4C];
-    unsigned char unk2B4C;  // 2B4C
+    unsigned char focusGroupIndexes;  // 2B4C  src: GUESS (medium)
 };
 }
 
@@ -20,7 +20,7 @@ namespace {
 // Struct_140d95fd0_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d95fd0_v6 {
     unsigned char _pad_0[0x2510];
-    unsigned char unk2510[0x8];  // 2510  src: SHAPE (embedded object: address only)
+    unsigned char actionQueue[0x8];  // 2510  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d95fd0_v6) == 0x2518, "Struct_140d95fd0_v6 layout");
 }
@@ -28,9 +28,9 @@ static_assert(sizeof(Struct_140d95fd0_v6) == 0x2518, "Struct_140d95fd0_v6 layout
 namespace {
 // Struct_140d95fd0_v12: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d95fd0_v12 {
-    unsigned int unk00;  // 00
+    unsigned int refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* character;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d95fd0_v12) == 0x10, "Struct_140d95fd0_v12 layout");
 }
@@ -67,7 +67,7 @@ struct Val32 {
 extern "C" char sub_140d95fd0(GFxEditTextCharacter* self, int* eventData /* src: GUESS (low) */, uint32_t* keyMaskWord /* src: GUESS (low) */) {
     Struct_140d95fd0_v6* movieRoot = (Struct_140d95fd0_v6*)((char* (*)(char*))((const GFxEditTextCharacter_vtbl*)self->__vftable)->GetMovieRoot)((char*)self);
     int v9_off = ((signed char*)eventData)[0xB];
-    uint64_t keyboardGroup = *(uint8_t*)&((Struct_140d95fd0_v6_b*)((char*)movieRoot + v9_off))->unk2B4C;
+    uint64_t keyboardGroup = *(uint8_t*)&((Struct_140d95fd0_v6_b*)((char*)movieRoot + v9_off))->focusGroupIndexes;
     uint32_t keyMaskBit = 1u << (uint8_t)keyboardGroup;
 
     if ((uint16_t)(*keyMaskWord & keyMaskBit) != 0 || !movieRoot)
@@ -77,7 +77,7 @@ extern "C" char sub_140d95fd0(GFxEditTextCharacter* self, int* eventData /* src:
     GFxEditTextCharacter* editTextCharacter = nullptr;
     Struct_140d95fd0_v12* object = (Struct_140d95fd0_v12*)((char**)movieRoot)[groupOffset];
     if (object) {
-        GFxEditTextCharacter* unk08 = (GFxEditTextCharacter*)object->unk08;
+        GFxEditTextCharacter* unk08 = (GFxEditTextCharacter*)object->character;
         if (unk08) {
             editTextCharacter = unk08;
             editTextCharacter->RefCount = unk08->RefCount + 1;
@@ -85,7 +85,7 @@ extern "C" char sub_140d95fd0(GFxEditTextCharacter* self, int* eventData /* src:
             GRefCountNTSImpl_Release(editTextCharacter);
             GRefCountNTSImpl_Release(editTextCharacter);
         } else {
-            if (--(object->unk00) == 0) {
+            if (--(object->refCount) == 0) {
                 GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, object);
             }
             ((char**)movieRoot)[groupOffset] = (char*)editTextCharacter;
@@ -133,7 +133,7 @@ extern "C" char sub_140d95fd0(GFxEditTextCharacter* self, int* eventData /* src:
         GASValue_ctor_0b700(arr.data - 0x20 + (arr.size << 5), (char*)&keyCodeValue);
         GASValue_dtor((char*)&keyCodeValue);
 
-        Struct_140d4aca0* queuedAction = (Struct_140d4aca0*)GFxMovieRoot_ActionQueueType_InsertEntry((char*)&movieRoot->unk2510, 4);
+        Struct_140d4aca0* queuedAction = (Struct_140d4aca0*)GFxMovieRoot_ActionQueueType_InsertEntry((char*)&movieRoot->actionQueue, 4);
         queuedAction->unk08 = 4;
         *(uint32_t*)&self->RefCount += 1;
         void* unk10 = queuedAction->unk10;

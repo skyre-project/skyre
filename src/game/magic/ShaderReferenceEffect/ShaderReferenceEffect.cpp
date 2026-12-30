@@ -152,7 +152,7 @@ namespace {
 // Struct_1405e1440_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405e1440_oldRef {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405e1440_oldRef) == 0x10, "Struct_1405e1440_oldRef layout");
 }
@@ -339,7 +339,7 @@ namespace {
 // Struct_1405e1440_shaderObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405e1440_shaderObj {
     unsigned char _pad_0[0x70];
-    unsigned long long unk70;           // 70
+    unsigned long long keywordForm;           // 70  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405e1440_shaderObj) == 0x78, "Struct_1405e1440_shaderObj layout");
 }
@@ -381,7 +381,7 @@ namespace {
 struct Struct_1405e1440_emitter {
     unsigned long long unk00;           // 00
     unsigned char _pad_8[0xEC8];
-    void* unkED0;                       // ED0
+    void* attachRoot;                       // ED0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405e1440_emitter) == 0xED8, "Struct_1405e1440_emitter layout");
 }
@@ -2083,7 +2083,7 @@ BSParticleShaderObjectEmitter* ShaderReferenceEffect::CreateEmitter(BSShaderProp
                     }
                 }
                 if (g_ShaderReferenceEffect_CreateEmitter_flag && g_ShaderReferenceEffect_CreateEmitter_ptr &&
-                    (*(bool (**)(char*, void*))((uintptr_t)shaderObj->unk70 + 0x20))((char*)&shaderObj->unk70, g_ShaderReferenceEffect_CreateEmitter_ptr)) {
+                    (*(bool (**)(char*, void*))((uintptr_t)shaderObj->keywordForm + 0x20))((char*)&shaderObj->keywordForm, g_ShaderReferenceEffect_CreateEmitter_ptr)) {
                 label_30:
                     emitter = (Struct_1405e1440_emitter*)new GeometryEmitterMM();
                 } else {
@@ -2121,12 +2121,12 @@ BSParticleShaderObjectEmitter* ShaderReferenceEffect::CreateEmitter(BSShaderProp
         TESEffectShader* effectShader = this->effectData;  // src: GUESS (low)
         (*(void (**)(char*, char*, unsigned int, uint64_t, bool (*)(void*)))((uintptr_t)emitter->unk00 + 0x20))(
             (char*)emitter, (char*)attachRoot, *(unsigned short*)&effectShader->data.sceneGraphEmitDepthLimit, 0, CombinedNodeFilterFunction);
-        Struct_1405e1440_oldRef* oldRef = (Struct_1405e1440_oldRef*)emitter->unkED0; // src: GUESS (medium) previously held ref
+        Struct_1405e1440_oldRef* oldRef = (Struct_1405e1440_oldRef*)emitter->attachRoot; // src: GUESS (medium) previously held ref
         if ((char*)oldRef != (char*)attachRoot) {
             if (attachRoot)
                 _InterlockedIncrement((volatile long*)&attachRoot->_refCount);
-            emitter->unkED0 = attachRoot;
-            if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->unk08, -1) == 1) {
+            emitter->attachRoot = attachRoot;
+            if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->refCount, -1) == 1) {
                 ((NiRefObject*)oldRef)->DeleteThis();
             }
         }

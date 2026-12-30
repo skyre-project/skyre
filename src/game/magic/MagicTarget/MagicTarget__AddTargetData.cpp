@@ -11,7 +11,7 @@ namespace {
 // Struct_1405d1c10_effect_v: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1405d1c10_effect_v {
     unsigned char _pad_0[0x28];
-    signed char unk28;  // 28
+    signed char isDualCast;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405d1c10_effect_v) == 0x29, "Struct_1405d1c10_effect_v layout");
 }
@@ -24,9 +24,9 @@ namespace {
 // Struct_1405d1c10_effect: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405d1c10_effect {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* caster;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x1C];
-    int unk2C;  // 2C
+    int resultCode;  // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405d1c10_effect) == 0x30, "Struct_1405d1c10_effect layout");
 }
@@ -35,8 +35,8 @@ namespace {
 // Struct_1405d1c10_resultsCollector: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405d1c10_resultsCollector {
     unsigned char _pad_0[0x18];
-    unsigned short unk18;               // 18
-    unsigned short unk1A;               // 1A
+    unsigned short failedCount;               // 18  src: GUESS (medium)
+    unsigned short testedCount;               // 1A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405d1c10_resultsCollector) == 0x1C, "Struct_1405d1c10_resultsCollector layout");
 }
@@ -63,10 +63,10 @@ char MagicTarget__AddTargetData::CheckAddEffect(char* effect /* src: GUESS (low)
     SKD_FN(1405d1c10);
     MagicTarget* obj = *(MagicTarget**)effect;  // src: GUESS (low) object the effect points at
     char* target = (char*)obj->GetTargetStatsObject();  // src: GUESS (medium) target from obj vtbl slot 2
-    Actor* targetRef = (Actor*)((Struct_1405d1c10_effect*)effect)->unk08;  // src: GUESS (low) reference held by effect
+    Actor* targetRef = (Actor*)((Struct_1405d1c10_effect*)effect)->caster;  // src: GUESS (low) reference held by effect
     if (targetRef) {
         unsigned flags = targetRef->boolFlags;  // src: GUESS (medium) flag word
-        if (((Struct_1405d1c10_effect_v*)effect)->unk28)
+        if (((Struct_1405d1c10_effect_v*)effect)->isDualCast)
             flags |= 0x40000000u;
         else
             flags &= 0xBFFFFFFFu;
@@ -74,16 +74,16 @@ char MagicTarget__AddTargetData::CheckAddEffect(char* effect /* src: GUESS (low)
     }
     EffectSetting* targetOwner = this->effect->baseEffect;  // src: GUESS (low) owner of the magic target
     bool canApply = (targetOwner->conditions.head == nullptr) ||  // src: GUESS (low) no gate object means always apply
-                    (sub_14014b890_3((char*)targetOwner, target, ((Struct_1405d1c10_effect*)effect)->unk08) != 0);
-    targetRef = (Actor*)((Struct_1405d1c10_effect*)effect)->unk08;
+                    (sub_14014b890_3((char*)targetOwner, target, ((Struct_1405d1c10_effect*)effect)->caster) != 0);
+    targetRef = (Actor*)((Struct_1405d1c10_effect*)effect)->caster;
     if (targetRef)
         targetRef->boolFlags &= 0xBFFFFFFFu;  // clear the flag set above
-    if (this->resultsCollector && EffectItem_GetCost(this->effect, (PlayerCharacter*)((Struct_1405d1c10_effect*)effect)->unk08) > 0.0f) {
+    if (this->resultsCollector && EffectItem_GetCost(this->effect, (PlayerCharacter*)((Struct_1405d1c10_effect*)effect)->caster) > 0.0f) {
         if ((!canApply && target != TESObjectREFR_pPlayerRefr) ||
             (magnitude <= 0.0f && (int)(this->effect->baseEffect->data).resistVariable != -1)) {
-            ++((Struct_1405d1c10_resultsCollector*)this->resultsCollector)->unk18;
+            ++((Struct_1405d1c10_resultsCollector*)this->resultsCollector)->failedCount;
         }
-        ++((Struct_1405d1c10_resultsCollector*)this->resultsCollector)->unk1A;
+        ++((Struct_1405d1c10_resultsCollector*)this->resultsCollector)->testedCount;
     }
     if (magnitude > 0.0f &&
         (!obj->IsInvulnerable() ||
@@ -95,8 +95,8 @@ char MagicTarget__AddTargetData::CheckAddEffect(char* effect /* src: GUESS (low)
             if (!handler || ((unsigned char (*)(char*))handler)(effect))
                 return 1;
         }
-        if (((Struct_1405d1c10_effect*)effect)->unk2C == 0)
-            ((Struct_1405d1c10_effect*)effect)->unk2C = 1;
+        if (((Struct_1405d1c10_effect*)effect)->resultCode == 0)
+            ((Struct_1405d1c10_effect*)effect)->resultCode = 1;
     }
     return 0;
 }

@@ -11,10 +11,10 @@ namespace {
 // Struct_140d321a0_ret: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140d321a0_ret {
     unsigned char _pad_0[0x100];
-    long long unk100;                   // 100
-    long long unk108;                   // 108
+    long long perspectiveMatrix;                   // 100  src: GUESS (medium)
+    long long viewMatrix;                   // 108  src: GUESS (medium)
     unsigned char _pad_110[0x20];
-    void* unk130;  // 130
+    void* worldMatrix;  // 130  src: GUESS (medium)
 };
 }
 
@@ -22,9 +22,9 @@ namespace {
 // Struct_140d321a0_parent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d321a0_parent {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* parent;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x20];
-    unsigned char unk58[0x8];  // 58  src: SHAPE (embedded object: address only)
+    unsigned char localMatrix[0x8];  // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d321a0_parent) == 0x60, "Struct_140d321a0_parent layout");
 }
@@ -33,10 +33,10 @@ namespace {
 // Struct_140d321a0_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d321a0_ctx {
     unsigned char _pad_0[0x9C8];
-    float unk9C8;                       // 9C8
-    float unk9CC;                       // 9CC
+    float mouseX;                       // 9C8  src: GUESS (medium)
+    float mouseY;                       // 9CC  src: GUESS (medium)
     unsigned char _pad_9D0[0x1B10];
-    void* unk24E0;  // 24E0
+    void* dragCharacter;  // 24E0  src: GUESS (medium)
     unsigned char _pad_24E8[0x1];
     char bounded;  // 24E9  src: GUESS (low)
     unsigned char _pad_24EA[0x2];
@@ -91,25 +91,25 @@ extern "C" void* sub_140d321a0(GFxASCharacter* character /* src: GUESS (medium) 
     float ymax = ctx->ymax;
     float offx = ctx->offx;
     float offy = ctx->offy;
-    if ((void**)character != (void**)ctx->unk24E0)
+    if ((void**)character != (void**)ctx->dragCharacter)
         return ctx;
 
     float mouse[2];
-    mouse[0] = ctx->unk9C8;
-    mouse[1] = ctx->unk9CC;
+    mouse[0] = ctx->mouseX;
+    mouse[1] = ctx->mouseY;
     float m[6];
     GFxMatrix2D_SetIdentity(m);
     Struct_140d321a0_parent* parent = (Struct_140d321a0_parent*)character->pParent;
     Slot t;
     if (parent) {
         GFxMatrix2D_SetIdentity(t.m);
-        void* pn = parent->unk30;
+        void* pn = parent->parent;
         if (pn) {
             GFxCharacter_GetWorldMatrix_35960(pn, t.m);
-            GMatrix2D_Prepend(t.m, (const float*)&parent->unk58);
+            GMatrix2D_Prepend(t.m, (const float*)&parent->localMatrix);
         } else {
             for (int i = 0; i < 6; ++i)
-                t.m[i] = ((float*)(&parent->unk58))[i];
+                t.m[i] = ((float*)(&parent->localMatrix))[i];
         }
         for (int i = 0; i < 6; ++i)
             m[i] = t.m[i];
@@ -123,7 +123,7 @@ extern "C" void* sub_140d321a0(GFxASCharacter* character /* src: GUESS (medium) 
             if (character->pParent) {
                 z = GFxCharacter_GetPerspective3D(character->pParent, 1);
             } else if (Ctx(character)) {
-                z = ((Struct_140d321a0_ret*)(Ctx(character)))->unk100;
+                z = ((Struct_140d321a0_ret*)(Ctx(character)))->perspectiveMatrix;
             } else {
                 z = 0;
             }
@@ -132,7 +132,7 @@ extern "C" void* sub_140d321a0(GFxASCharacter* character /* src: GUESS (medium) 
         if (!w) {
             if (!character->pParent) {
                 if (Ctx(character))
-                    y = ((Struct_140d321a0_ret*)(Ctx(character)))->unk108;
+                    y = ((Struct_140d321a0_ret*)(Ctx(character)))->viewMatrix;
                 goto have_y;
             }
             w = GFxCharacter_GetView3D(character->pParent, 1);
@@ -146,7 +146,7 @@ extern "C" void* sub_140d321a0(GFxASCharacter* character /* src: GUESS (medium) 
         void* pn = character->pParent;
         NiMatrix4_SetIdentity(t.m);
         GFxCharacter_GetWorldMatrix3D(pn, t.m);
-        ((Struct_140d321a0_ret*)(Ctx(character)))->unk130 = t.m;
+        ((Struct_140d321a0_ret*)(Ctx(character)))->worldMatrix = t.m;
         GScreenToWorld_GetWorldPoint(Ctx(character) + 0x110, out);
     }
     float x = offx + out[0];

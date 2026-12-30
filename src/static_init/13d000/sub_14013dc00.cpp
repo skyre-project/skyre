@@ -5,7 +5,7 @@ namespace {
 // Struct_14013dc00_rbx_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14013dc00_rbx_2 {
     unsigned char _pad_0[0x98];
-    unsigned char unk98[0x8];           // 98  src: SHAPE (embedded object: address only)
+    unsigned char textParams[0x8];           // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14013dc00_rbx_2) == 0xA0, "Struct_14013dc00_rbx_2 layout");
 }
@@ -46,7 +46,7 @@ extern "C" char* sub_14013dc00(char* srcBegin /* src: GUESS (medium) */, char* s
         rbx->unk88 = 0;
         rbx->unk90 = 0xF;
         rbx->unk78 = 0;
-        GFxDrawTextManager_TextParams_ctor((char*)((Struct_14013dc00_rbx_2*)rbx)->unk98);
+        GFxDrawTextManager_TextParams_ctor((char*)((Struct_14013dc00_rbx_2*)rbx)->textParams);
         rbx->unkD8 = 0;
         UI_Text_assign((char*)rbx, i);
         ++rbx;

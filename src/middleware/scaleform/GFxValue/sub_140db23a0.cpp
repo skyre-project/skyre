@@ -10,7 +10,7 @@ namespace {
 // Struct_140db23a0_v16: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140db23a0_v16 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db23a0_v16) == 0x14, "Struct_140db23a0_v16 layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_140db23a0_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140db23a0_v10 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db23a0_v10) == 0x14, "Struct_140db23a0_v10 layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_140db23a0_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140db23a0_v14 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db23a0_v14) == 0x14, "Struct_140db23a0_v14 layout");
 }
@@ -37,7 +37,7 @@ namespace {
 // Struct_140db23a0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140db23a0_v4 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db23a0_v4) == 0x14, "Struct_140db23a0_v4 layout");
 }
@@ -60,7 +60,7 @@ extern "C" void sub_140db23a0(GASFnCall* self) {
         long long thisPtr = (long long)self->ThisPtr;
         long long delimiterNode = 0;
         Struct_140db23a0_v4* stringProto = (Struct_140db23a0_v4*)*(char**)&self->Env->StringContext_pContext->Builtins;
-        ++stringProto->unk10;
+        ++stringProto->refCount;
         int argCount = self->NArgs;
         if (argCount >= 1) {
             GASEnvironment* env = self->Env;
@@ -68,12 +68,12 @@ extern "C" void sub_140db23a0(GASFnCall* self) {
             Struct_140db23a0_v16* delimiterText = 0;
             GASValue_ToStringImpl(delimiterArg, (long long*)&delimiterText, (long long)env, -1, 0);
             char* copy = (char*)delimiterText;
-            ++delimiterText->unk10;
-            if (--stringProto->unk10 == 0)
+            ++delimiterText->refCount;
+            if (--stringProto->refCount == 0)
                 GASStringNode_ReleaseNode((Obj*)stringProto);
             Struct_140db23a0_v10* heldNode = (Struct_140db23a0_v10*)delimiterText;
             stringProto = (Struct_140db23a0_v4*)copy;
-            if (--heldNode->unk10 == 0)
+            if (--heldNode->refCount == 0)
                 GASStringNode_ReleaseNode((Obj*)heldNode);
             delimiterNode = *(long long*)copy;
             argCount = self->NArgs;
@@ -91,13 +91,13 @@ extern "C" void sub_140db23a0(GASFnCall* self) {
         Struct_140db23a0_v14* heldArray = (Struct_140db23a0_v14*)splitArray;
         GASValue_SetAsObject((char*)self->Result, (char*)splitArray);
         if (heldArray) {
-            int unk10 = heldArray->unk10;
+            int unk10 = heldArray->refCount;
             if ((unk10 & 0x3ffffff) != 0) {
-                heldArray->unk10 = unk10 - 1;
+                heldArray->refCount = unk10 - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)heldArray);
             }
         }
-        if (--stringProto->unk10 == 0)
+        if (--stringProto->refCount == 0)
             GASStringNode_ReleaseNode((Obj*)stringProto);
     } else {
         GASFnCall_ThisPtrError((char*)self, str_String, 0, 0);

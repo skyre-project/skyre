@@ -8,7 +8,7 @@ namespace {
 // Struct_140632550_entries_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140632550_entries_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char mappedItem[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140632550_entries_2) == 0x10, "Struct_140632550_entries_2 layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_140632550_entries: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140632550_entries {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140632550_entries) == 0x18, "Struct_140632550_entries layout");
 }
@@ -28,7 +28,7 @@ struct Struct_140632550_array {
     unsigned char _pad_0[0x4];
     unsigned int count;  // 04  src: GUESS (low)
     unsigned char _pad_8[0x4];
-    unsigned int unk0C;  // 0C
+    unsigned int good;  // 0C  src: GUESS (low)
     unsigned char _pad_10[0x10];
     void* entries;  // 20  src: GUESS (low)
 };
@@ -46,10 +46,10 @@ extern "C" void sub_140632550(Struct_140632550_array* array /* src: GUESS (mediu
         if (count) {
             do {
                 --count;
-                if (entries->unk10) {
+                if (entries->next) {
                     // per-entry cleanup; 0x18-byte stride
-                    ((void (*)(void*, void*))EmptyFunction_32620)(entries, ((Struct_140632550_entries_2*)entries)->unk08);
-                    entries->unk10 = 0;
+                    ((void (*)(void*, void*))EmptyFunction_32620)(entries, ((Struct_140632550_entries_2*)entries)->mappedItem);
+                    entries->next = 0;
                 }
                 ++entries;
             } while (count);
@@ -62,9 +62,9 @@ extern "C" void sub_140632550(Struct_140632550_array* array /* src: GUESS (mediu
         MemoryManager_Instance_cbuffer.Deallocate(entries, false);
         *(uint64_t*)&array->count = 0;
         array->entries = 0;
-        array->unk0C = 0;
+        array->good = 0;
     } else {
         *(uint64_t*)&array->count = 0;
-        array->unk0C = 0;
+        array->good = 0;
     }
 }

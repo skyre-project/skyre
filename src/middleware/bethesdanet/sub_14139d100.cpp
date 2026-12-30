@@ -9,7 +9,7 @@ namespace {
 // Struct_14139d100_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14139d100_v12 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14139d100_v12) == 0xC, "Struct_14139d100_v12 layout");
 }
@@ -18,8 +18,8 @@ namespace {
 // Struct_14139d100_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14139d100_v13 {
     void* unk00;                        // 00
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    int refCount;                          // 08  src: GUESS (medium)
+    int weakCount;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14139d100_v13) == 0x10, "Struct_14139d100_v13 layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_14139d100_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14139d100_v9 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char inlineText[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14139d100_v9) == 0x28, "Struct_14139d100_v9 layout");
 }
@@ -76,7 +76,7 @@ extern "C" void* sub_14139d100(void* self, void** sessionPair /* src: GUESS (med
     hasFlag = 0;
     char* unk20 = (char*)((void**)url)[0];
     if (((void**)url)[2] == ((void**)url)[0])
-        unk20 = (char*)&url->unk20;
+        unk20 = (char*)&url->inlineText;
     bnet_Wallet_BalanceRequest_Base_ctor(self, 0x13, unk20, 0, contentType, false, false);
     if (urlBuffer[0]) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
@@ -91,7 +91,7 @@ extern "C" void* sub_14139d100(void* self, void** sessionPair /* src: GUESS (med
     sessionToken.rc = 0;
     Struct_14139d100_v12* sessionBlock = (Struct_14139d100_v12*)sessionPair[1];
     if (sessionBlock) {
-        _InterlockedIncrement((volatile long*)&sessionBlock->unk08);
+        _InterlockedIncrement((volatile long*)&sessionBlock->refCount);
         sessionBlock = (Struct_14139d100_v12*)sessionPair[1];
     }
     sessionToken.p = sessionPair[0];
@@ -100,10 +100,10 @@ extern "C" void* sub_14139d100(void* self, void** sessionPair /* src: GUESS (med
     sub_1413d4070(self);
     Struct_14139d100_v13* releasedBlock = (Struct_14139d100_v13*)sessionPair[1];
     if (releasedBlock) {
-        if (_InterlockedExchangeAdd((volatile long*)&releasedBlock->unk08, -1) == 1) {
+        if (_InterlockedExchangeAdd((volatile long*)&releasedBlock->refCount, -1) == 1) {
             void** vt = (void**)releasedBlock->unk00;
             ((void (*)(void*))vt[0])(releasedBlock);
-            if (_InterlockedExchangeAdd((volatile long*)&releasedBlock->unk0C, -1) == 1) {
+            if (_InterlockedExchangeAdd((volatile long*)&releasedBlock->weakCount, -1) == 1) {
                 vt = (void**)releasedBlock->unk00;
                 ((void (*)(void*))vt[1])(releasedBlock);
             }

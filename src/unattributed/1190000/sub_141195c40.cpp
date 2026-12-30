@@ -15,7 +15,7 @@ namespace {
 struct Struct_141195c40_self {
     const Struct_141195c40_vt* unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* file;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141195c40_self) == 0x18, "Struct_141195c40_self layout");
 }
@@ -24,17 +24,17 @@ namespace {
 // Struct_141195c40_sub: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141195c40_sub {
     unsigned char _pad_0[0x6C];
-    int unk6C;                          // 6C
-    unsigned int unk70;                 // 70
+    int errorCode;                          // 6C  src: GUESS (medium)
+    unsigned int position;                 // 70  src: GUESS (medium)
     unsigned char _pad_74[0x4];
 };
 static_assert(sizeof(Struct_141195c40_sub) == 0x78, "Struct_141195c40_sub layout");
 }
 extern "C" int sub_141195c40(Struct_141195c40_self* self /* src: GUESS (medium) */) {
-    Struct_141195c40_sub* sub = (Struct_141195c40_sub*)self->unk10;  // src: GUESS (medium)
-    if (!sub || sub->unk6C)
+    Struct_141195c40_sub* sub = (Struct_141195c40_sub*)self->file;  // src: GUESS (medium)
+    if (!sub || sub->errorCode)
         return 0;
-    unsigned saved = sub->unk70;  // src: GUESS (low) saved value restored by second vcall
+    unsigned saved = sub->position;  // src: GUESS (low) saved value restored by second vcall
     int end = self->unk00->vf0E(self, 0, 2);  // src: GUESS (medium) vcall returns position
     self->unk00->vf0E(self, saved, 0);
     return end - (int)saved;

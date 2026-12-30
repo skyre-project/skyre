@@ -45,10 +45,10 @@ namespace {
 // Struct_140733ff0_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140733ff0_cur {
     void* next;                         // 00  // src: FO4_PDB (confidence: medium) (QueuedItem::pNext)
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long form;           // 08  src: GUESS (low)
+    unsigned long long extraList;           // 10  src: GUESS (low)
     unsigned char _pad_18[0x28];
-    unsigned char unk40[0x1];  // 40 only its address is used: extent unknown
+    unsigned char equipFlag[0x1];  // 40 only its address is used: extent unknown  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140733ff0_cur) == 0x48, "Struct_140733ff0_cur layout");
 }
@@ -161,18 +161,18 @@ unsigned MiddleHighUtil::SaveQueuedItems(void* node__p, BGSSaveGameBuffer* buf /
     unsigned nodeCount = 0;  // src: GUESS (high) returned count
     while (cur) {
         Actor* actor = buf->GetActor();  // src: GUESS (medium) owning actor of the buffer
-        buf->WriteTag3(cur->unk08);
+        buf->WriteTag3(cur->form);
         unsigned lookupResult = 0xFFFFFFFF;  // src: GUESS (medium) -1 when no lookup happens
-        if (cur->unk10) {
+        if (cur->extraList) {
             if (actor) {
                 InventoryChanges* extra = (InventoryChanges*)ExtraDataList_GetInventoryChanges(&actor->extraList);  // src: GUESS (medium) ExtraDataList of actor
                 if (extra)
-                    lookupResult = sub_14023e490(extra, (void*)cur->unk08, (void*)cur->unk10);
+                    lookupResult = sub_14023e490(extra, (void*)cur->form, (void*)cur->extraList);
             }
         }
         buf->SaveDataEndian(&lookupResult, 4);
-        buf->SaveDataEndian(&cur->unk40, 1);
-        ObjectEquipParams_SaveGame(&cur->unk10, buf);
+        buf->SaveDataEndian(&cur->equipFlag, 1);
+        ObjectEquipParams_SaveGame(&cur->extraList, buf);
         cur = (Struct_140733ff0_cur*)cur->next;
         ++nodeCount;
     }

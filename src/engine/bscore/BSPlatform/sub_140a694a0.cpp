@@ -9,11 +9,11 @@ namespace {
 // Struct_140a694a0_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a694a0_rec {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x18];          // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
+    unsigned char version[0x18];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char name[0x8];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long flags;                    // 48  src: GUESS (low)
-    unsigned char unk50[0x28];          // 50  src: SHAPE (embedded object: address only)
-    unsigned char unk78[0x8];           // 78  src: SHAPE (embedded object: address only)
+    unsigned char altContentId[0x28];          // 50  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char altName[0x8];           // 78  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a694a0_rec) == 0x80, "Struct_140a694a0_rec layout");
 }
@@ -24,10 +24,10 @@ struct Struct_140a694a0_entry {
     unsigned char _pad_0[0x20];
     void* name;  // 20  src: GUESS (low)
     unsigned char _pad_28[0x20];
-    unsigned char unk48[0x28];          // 48
+    unsigned char contentId[0x28];          // 48  src: GUESS (medium)
     long long flags;                    // 70  src: GUESS (low)
-    unsigned char unk78[0x20];          // 78
-    void* unk98;                        // 98
+    unsigned char version[0x20];          // 78  src: GUESS (medium)
+    void* altName;                        // 98  src: GUESS (low)
     unsigned char _pad_A0[0x9];
     char flagB;                         // A9  src: GUESS (low)
     char flagA;                         // AA  src: GUESS (low)
@@ -80,8 +80,8 @@ extern "C" unsigned sub_140a694a0(Struct_140a67fa0* entries /* src: GUESS (mediu
         G8 nameBuf2;  // src: GUESS (low)
         char flagHi;  // src: GUESS (low)
         char flagLo;  // src: GUESS (low)
-        BSPlatform_ContentId_ContentId_Copy(keyBuf.d, &entry->unk48);
-        Rec_ctor_e7ac0(valueBuf.d, &entry->unk78);
+        BSPlatform_ContentId_ContentId_Copy(keyBuf.d, &entry->contentId);
+        Rec_ctor_e7ac0(valueBuf.d, &entry->version);
         const char* name = str_Empty_19;  // src: GUESS (medium) default name
         if (entry->name)
             name = (char*)entry->name;
@@ -89,12 +89,12 @@ extern "C" unsigned sub_140a694a0(Struct_140a67fa0* entries /* src: GUESS (mediu
         flags = entry->flags;
         {
             G40 tmpKey;  // src: GUESS (low)
-            BSPlatform_ContentId_ContentId_Copy(tmpKey.d, &entry->unk48);
+            BSPlatform_ContentId_ContentId_Copy(tmpKey.d, &entry->contentId);
             char flagA = entry->flagA;  // src: GUESS (low)
             char flagB = entry->flagB;  // src: GUESS (low)
             const char* name2 = str_Empty_19;  // src: GUESS (low)
-            if (entry->unk98)
-                name2 = (const char*)entry->unk98;
+            if (entry->altName)
+                name2 = (const char*)entry->altName;
             BSPlatform_ContentId_ContentId_Copy(keyBuf2.d, tmpKey.d);
             BSFixedString_ctor_b0f90(nameBuf2.d, name2);
             flagHi = flagB;
@@ -106,11 +106,11 @@ extern "C" unsigned sub_140a694a0(Struct_140a67fa0* entries /* src: GUESS (mediu
         allocArgs[0] = BSTArrayBase_IAllocatorFunctor_vftable;
         Struct_140a694a0_rec* rec = (Struct_140a694a0_rec*)(*(char**)dst + (unsigned long long)newIndex * 0x88);  // src: GUESS (medium) new record
         BSPlatform_ContentId_ContentId_Copy(rec, keyBuf.d);
-        Rec_ctor_e7ac0(&rec->unk28, valueBuf.d);
-        BSFixedString_ctor_b1090(&rec->unk40, (BSStringPool__Entry*)nameBuf.d);
+        Rec_ctor_e7ac0(&rec->version, valueBuf.d);
+        BSFixedString_ctor_b1090(&rec->name, (BSStringPool__Entry*)nameBuf.d);
         rec->flags = flags;
-        BSPlatform_ContentId_ContentId_Copy(&rec->unk50, keyBuf2.d);
-        BSFixedString_ctor_b1090(&rec->unk78, (BSStringPool__Entry*)nameBuf2.d);
+        BSPlatform_ContentId_ContentId_Copy(&rec->altContentId, keyBuf2.d);
+        BSFixedString_ctor_b1090(&rec->altName, (BSStringPool__Entry*)nameBuf2.d);
         ((char*)rec)[0x80] = flagHi;
         ((char*)rec)[0x81] = flagLo;
         i = i + 1;

@@ -34,7 +34,7 @@ static_assert(sizeof(Struct_1413295b0_holder) == 0x10, "Struct_1413295b0_holder 
 // the object the holder owns; only the field this function sets; src: SHAPE
 struct Struct_1413295b0_holderValue {
     unsigned char _pad_0[0x4B8];
-    void* unk4B8;  // 4B8  // src: GUESS (confidence: medium) (gets the ctx the request is for)
+    void* account;  // 4B8  // src: GUESS (confidence: medium) (gets the ctx the request is for); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1413295b0_holderValue) == 0x4C0, "Struct_1413295b0_holderValue layout");
 
@@ -42,7 +42,7 @@ static_assert(sizeof(Struct_1413295b0_holderValue) == 0x4C0, "Struct_1413295b0_h
 struct Struct_1413295b0_request {
     void* unk0;                         // 00
     const char* unk8;                   // 08  // src: GUESS (confidence: medium) (written as the first event field)
-    void* unk10;                        // 10  // src: GUESS (confidence: medium) (an identifier; sub_14128efa0 gives its text)
+    void* authorId;                        // 10  // src: GUESS (confidence: medium) (an identifier; sub_14128efa0 gives its text); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413295b0_request) == 0x18, "Struct_1413295b0_request layout");
 
@@ -59,7 +59,7 @@ struct Struct_1413295b0_callback {
 struct Struct_1413295b0_eventSource {
     void* unk0;                         // 00
     const char* unk8;                   // 08
-    void* unk10;                        // 10
+    void* persistentUuid;                        // 10  src: GUESS (medium)
     int unk18;                          // 18
     void* unk20;                        // 20
 };
@@ -104,7 +104,7 @@ struct Struct_1413295b0_cleared {
 
 struct Struct_1413295b0_engine {
     unsigned char _pad_0[0x1A70];
-    void* unk1A70;  // 1A70  // src: GUESS (confidence: medium) (the request queue)
+    void* network;  // 1A70  // src: GUESS (confidence: medium) (the request queue); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413295b0_engine) == 0x1A78, "Struct_1413295b0_engine layout");
 }
@@ -184,7 +184,7 @@ extern "C" void* sub_1413295b0(void* out /* src: GUESS (high) */, void* ctx /* s
     Struct_1413295b0_escaped escapedSecond;
 
     cb->vtbl->getHolder(cb, &holder);
-    ((Struct_1413295b0_holderValue*)holder.value)->unk4B8 = ctx;
+    ((Struct_1413295b0_holderValue*)holder.value)->account = ctx;
 
     bnet_UserRegistry_Find(&session, ctx);
 
@@ -200,7 +200,7 @@ extern "C" void* sub_1413295b0(void* out /* src: GUESS (high) */, void* ctx /* s
 
     source.unk0 = req->unk0;
     source.unk8 = bnet_User_GetText_Locked_051c0(session.ptr);
-    source.unk10 = bnet_User_GetPersistentUuid(session.ptr);
+    source.persistentUuid = bnet_User_GetPersistentUuid(session.ptr);
     source.unk18 = 0;
     source.unk20 = nullptr;
 
@@ -211,7 +211,7 @@ extern "C" void* sub_1413295b0(void* out /* src: GUESS (high) */, void* ctx /* s
     const char* firstValue = req->unk8;
     WriteStringField(json, str_ContentId, firstValue, escapedFirst);
 
-    const char* secondValue = bnet_TextOrEmpty(req->unk10);
+    const char* secondValue = bnet_TextOrEmpty(req->authorId);
     WriteStringField(json, str_AuthorBuid, secondValue, escapedSecond);
 
     JsonWriter_EndObject(&json);
@@ -229,7 +229,7 @@ extern "C" void* sub_1413295b0(void* out /* src: GUESS (high) */, void* ctx /* s
     cleared.unk8 = nullptr;
 
     Struct_1413295b0_engine* engine = bnet_GetGlobalContext();
-    bnet_Network_StartRequest(engine->unk1A70, out, &request);
+    bnet_Network_StartRequest(engine->network, out, &request);
     if (request.deleter)
         request.deleter(request.ptr);
     request.ptr = nullptr;

@@ -7,9 +7,9 @@
 namespace {
 // Struct_140f08610_haystack: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f08610_haystack {
-    unsigned short* unk00;  // 00; src: GUESS (confidence: low) (read off the code: haystack->unk00 -> unsigned short*)
+    unsigned short* bones;  // 00; src: GUESS (confidence: low) (read off the code: haystack->unk00 -> unsigned short*); name src: GUESS (medium)
     unsigned char _pad_8[0x4];
-    unsigned int unk0C;  // 0C
+    unsigned int boneCount;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f08610_haystack) == 0x10, "Struct_140f08610_haystack layout");
 }
@@ -17,18 +17,18 @@ static_assert(sizeof(Struct_140f08610_haystack) == 0x10, "Struct_140f08610_hayst
 namespace {
 // Struct_140f086b0_lhs: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f086b0_lhs {
-    void* unk00;  // 00
+    void* bones;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x4];
-    unsigned int unk0C;  // 0C
+    unsigned int boneCount;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f086b0_lhs) == 0x10, "Struct_140f086b0_lhs layout");
 }
 namespace {
 // Struct_140f08760_listB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f08760_listB {
-    void* unk00;  // 00
+    void* bones;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x4];
-    unsigned int unk0C;  // 0C
+    unsigned int boneCount;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f08760_listB) == 0x10, "Struct_140f08760_listB layout");
 }
@@ -42,24 +42,24 @@ char NiSkinPartition__BoneSet::Contains(void* haystack__p, void* kThat__p) {
     SKD_FN(140f08610);
     Struct_140f08610_haystack* haystack /* src: GUESS (medium) */ = (Struct_140f08610_haystack*)haystack__p;
     Struct_140f08610_haystack* kThat /* name src: FO4_PDB */ = (Struct_140f08610_haystack*)kThat__p;
-    unsigned int needleCount = kThat->unk0C;  // src: GUESS (medium)
+    unsigned int needleCount = kThat->boneCount;  // src: GUESS (medium)
     unsigned int i = 0;  // src: GUESS (low)
     unsigned int j = 0;  // src: GUESS (low)
     if (!needleCount)
         return 1;
-    unsigned int haystackCount = haystack->unk0C;  // src: GUESS (medium)
+    unsigned int haystackCount = haystack->boneCount;  // src: GUESS (medium)
     for (;;) {
         bool atEnd = (i == haystackCount);  // src: GUESS (low)
         // advance haystack to the next element >= the current needle element
         if (i < haystackCount) {
             do {
-                if (haystack->unk00[i] >= kThat->unk00[j])
+                if (haystack->bones[i] >= kThat->bones[j])
                     break;
                 i = i + 1;
             } while (i < haystackCount);
             atEnd = (i == haystackCount);
         }
-        if (atEnd || haystack->unk00[i] != kThat->unk00[j])
+        if (atEnd || haystack->bones[i] != kThat->bones[j])
             break;
         i = i + 1;
         if (++j >= needleCount)
@@ -74,8 +74,8 @@ unsigned int NiSkinPartition__BoneSet::MergedSize(void* rhs__p) {
     SKD_FN(140f086b0);
     Struct_140f086b0_lhs* lhs /* src: GUESS (low) */ = (Struct_140f086b0_lhs*)this;
     Struct_140f086b0_lhs* rhs /* src: GUESS (low) */ = (Struct_140f086b0_lhs*)rhs__p;
-    unsigned short* lhsKeys = (unsigned short*)lhs->unk00;  // src: GUESS (medium)
-    unsigned short* rhsKeys = (unsigned short*)rhs->unk00;  // src: GUESS (medium)
+    unsigned short* lhsKeys = (unsigned short*)lhs->bones;  // src: GUESS (medium)
+    unsigned short* rhsKeys = (unsigned short*)rhs->bones;  // src: GUESS (medium)
     unsigned int lhsIdx = 0;  // src: GUESS (medium)
     unsigned int rhsIdx = 0;  // src: GUESS (medium)
     unsigned int steps = 0;  // src: GUESS (medium)
@@ -85,20 +85,20 @@ unsigned int NiSkinPartition__BoneSet::MergedSize(void* rhs__p) {
         if (rhsKey >= lhsKey) {
             if (rhsKey == lhsKey) {
                 rhsIdx = rhsIdx + 1;
-                if (rhsIdx >= rhs->unk0C)
+                if (rhsIdx >= rhs->boneCount)
                     rhsKey = 0xFFFF;
                 else
                     rhsKey = rhsKeys[rhsIdx];
             }
             lhsIdx = lhsIdx + 1;
-            if (lhsIdx >= lhs->unk0C)
+            if (lhsIdx >= lhs->boneCount)
                 lhsKey = 0xFFFF;
             else
                 lhsKey = lhsKeys[lhsIdx];
             steps++;
         } else {
             rhsIdx = rhsIdx + 1;
-            if (rhsIdx >= rhs->unk0C)
+            if (rhsIdx >= rhs->boneCount)
                 rhsKey = 0xFFFF;
             else
                 rhsKey = rhsKeys[rhsIdx];
@@ -117,18 +117,18 @@ long long NiSkinPartition__BoneSet::Merge(void* listB__p) {
     unsigned int idxA = 0;  // src: GUESS (medium) read index into listA
     unsigned int outCount = 0;  // src: GUESS (medium) number of values written to merged buffer
     uint16_t headA = **(uint16_t**)((NiRefObject*)this);  // src: GUESS (medium) current head value of listA
-    uint16_t headB = *(uint16_t*)listB->unk00;  // src: GUESS (medium) current head value of listB
-    unsigned int total = listB->unk0C + *(uint32_t*)&((NiRefObject*)this)->unk0C;  // src: GUESS (medium) combined count, sizes the new buffer
+    uint16_t headB = *(uint16_t*)listB->bones;  // src: GUESS (medium) current head value of listB
+    unsigned int total = listB->boneCount + *(uint32_t*)&((NiRefObject*)this)->unk0C;  // src: GUESS (medium) combined count, sizes the new buffer
     uint16_t* merged = (uint16_t*)crt_NiMalloc(2LL * total);  // src: GUESS (medium) new u16 buffer [retyped merged -> uint16_t*: GUESS (confidence: low), read off the code]
     while (headA != 0xFFFF || headB != 0xFFFF) {
         if (headB >= headA) {
             uint16_t taken = headA;  // src: GUESS (medium) value emitted this step
             if (headB == headA) {
                 idxB = idxB + 1;
-                if (idxB >= listB->unk0C)
+                if (idxB >= listB->boneCount)
                     headB = 0xFFFF;
                 else
-                    headB = ((uint16_t*)listB->unk00)[idxB];
+                    headB = ((uint16_t*)listB->bones)[idxB];
             }
             idxA = idxA + 1;
             if (idxA >= *(uint32_t*)&((NiRefObject*)this)->unk0C) {
@@ -141,10 +141,10 @@ long long NiSkinPartition__BoneSet::Merge(void* listB__p) {
         } else {
             idxB = idxB + 1;
             uint16_t taken = headB;  // src: GUESS (medium) value emitted this step
-            if (idxB >= listB->unk0C) {
+            if (idxB >= listB->boneCount) {
                 headB = 0xFFFF;
             } else {
-                headB = ((uint16_t*)listB->unk00)[idxB];
+                headB = ((uint16_t*)listB->bones)[idxB];
             }
             merged[outCount] = taken;
             outCount++;

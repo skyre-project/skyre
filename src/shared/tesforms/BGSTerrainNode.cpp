@@ -529,26 +529,26 @@ namespace {
 // Struct_1405175a0_children: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405175a0_children {
     unsigned char _pad_0[0x50];
-    unsigned char unk50[0x50];          // 50  src: SHAPE (embedded object: address only)
-    unsigned char unkA0[0x50];          // A0  src: SHAPE (embedded object: address only)
-    unsigned char unkF0[0x8];           // F0  src: SHAPE (embedded object: address only)
+    unsigned char farYChild[0x50];          // 50  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char farXChild[0x50];          // A0  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char farCornerChild[0x8];           // F0  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 }
 namespace {
 // Struct_1405175a0_leaf_array: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405175a0_leaf_array {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char entryCount[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 }
 namespace {
 // Struct_1405175a0_own: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405175a0_own {
     unsigned char _pad_0[0x1C];
-    unsigned int unk1C;                 // 1C
-    unsigned int unk20;                 // 20
+    unsigned int maxLevel;                 // 1C  src: GUESS (low) (field of BGSTerrainManager)
+    unsigned int minLevel;                 // 20  src: GUESS (low) (field of BGSTerrainManager)
     unsigned char _pad_24[0xA4];
     unsigned int nodeCount;  // C8  // src: FO4_PDB (confidence: medium) (BGSTerrainManager::uiNodeCount)
     unsigned char _pad_CC[0x4];
@@ -1843,9 +1843,9 @@ SpatialQuadNode* BGSTerrainNode::Construct(Struct_1405175a0* owner, SpatialQuadN
         SpatialQuadNode* children = BGSTerrainManager_AllotChildNodes(own2);  // src: GUESS (medium) block of four children
         if (children) {
             self->children = ((BGSTerrainNode*)children)->Construct((Struct_1405175a0*)self->terrainManager, self, self->depth, self->flags, half);  // src: GUESS (low)
-            ((BGSTerrainNode*)((SpatialQuadNode*)((Struct_1405175a0_children*)children)->unk50))->Construct((Struct_1405175a0*)self->terrainManager, self, self->depth, ny, half);  // src: GUESS (low)
-            ((BGSTerrainNode*)((SpatialQuadNode*)((Struct_1405175a0_children*)children)->unkA0))->Construct((Struct_1405175a0*)self->terrainManager, self, nx, self->flags, half);  // src: GUESS (low)
-            ((BGSTerrainNode*)((SpatialQuadNode*)((Struct_1405175a0_children*)children)->unkF0))->Construct((Struct_1405175a0*)self->terrainManager, self, nx, ny, half);  // src: GUESS (low)
+            ((BGSTerrainNode*)((SpatialQuadNode*)((Struct_1405175a0_children*)children)->farYChild))->Construct((Struct_1405175a0*)self->terrainManager, self, self->depth, ny, half);  // src: GUESS (low)
+            ((BGSTerrainNode*)((SpatialQuadNode*)((Struct_1405175a0_children*)children)->farXChild))->Construct((Struct_1405175a0*)self->terrainManager, self, nx, self->flags, half);  // src: GUESS (low)
+            ((BGSTerrainNode*)((SpatialQuadNode*)((Struct_1405175a0_children*)children)->farCornerChild))->Construct((Struct_1405175a0*)self->terrainManager, self, nx, ny, half);  // src: GUESS (low)
         }
     } else {
         self->children = 0;
@@ -1856,7 +1856,7 @@ SpatialQuadNode* BGSTerrainNode::Construct(Struct_1405175a0* owner, SpatialQuadN
     if (size == own3->maxLevel) {
         Struct_1405175a0_leaf_array* leaf_array = (Struct_1405175a0_leaf_array*)&own3->updateNodes;  // src: GUESS (medium) leaf registration array
         HeapAllocFunctor alloc_functor(((char*)leaf_array));  // src: GUESS (medium) heap allocator for the array
-        unsigned slot_index = BSTArrayBase_AddUninitialized((unsigned*)&leaf_array->unk10, (IAllocatorFunctor*)&alloc_functor, leaf_array->unk08, 8);  // src: GUESS (medium) slot index
+        unsigned slot_index = BSTArrayBase_AddUninitialized((unsigned*)&leaf_array->entryCount, (IAllocatorFunctor*)&alloc_functor, leaf_array->capacity, 8);  // src: GUESS (medium) slot index
         if (slot_index != 0xFFFFFFFFu) {
             ((void**)(*(char**)leaf_array))[slot_index] = self;
         }

@@ -69,7 +69,7 @@ namespace {
 // Struct_140462340_vtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140462340_vtbl {
     unsigned char _pad_0[0xF8];
-    long long unkF8;  // F8
+    long long currentProcess;  // F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140462340_vtbl) == 0x100, "Struct_140462340_vtbl layout");
 }
@@ -77,8 +77,8 @@ namespace {
 // Struct_140462340_childC: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140462340_childC {
     unsigned char _pad_0[0x20];
-    char* unk20;                        // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    char* handleRefObject;                        // 20  src: GUESS (medium)
+    unsigned char handleRefCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140462340_childC) == 0x30, "Struct_140462340_childC layout");
 }
@@ -86,8 +86,8 @@ namespace {
 // Struct_140462340_childD: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140462340_childD {
     unsigned char _pad_0[0x20];
-    char* unk20;                        // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    char* handleRefObject;                        // 20  src: GUESS (medium)
+    unsigned char handleRefCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140462340_childD) == 0x30, "Struct_140462340_childD layout");
 }
@@ -224,7 +224,7 @@ void BGSProcedureDialogueExecState::ProcessLow(Struct_14045c070* ctx /* src: GUE
     BGSProcedureDialogueExecState* self /* src: GUESS (medium) */ = (BGSProcedureDialogueExecState*)this;
     Struct_14045c6b0* obj = ctx->params;  // src: GUESS (low)
     Struct_140462340_vtbl* vtbl = (Struct_140462340_vtbl*)obj->processingActor;  // src: GUESS (medium) vtable pointer
-    if (vtbl->unkF8) {
+    if (vtbl->currentProcess) {
         char* rawC = 0;  // src: GUESS (medium) out-param of GetSmartPointer for +0xC handle
         BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&self->initiatingActorHandle, &rawC);
         Struct_140462340_childC* childC = (Struct_140462340_childC*)rawC;  // src: GUESS (medium)
@@ -238,15 +238,15 @@ void BGSProcedureDialogueExecState::ProcessLow(Struct_14045c070* ctx /* src: GUE
         self->completed[0] = 1;
         BGSProcessContext_SetNodeSucceeded(ctx);
         if (childD) {
-            long refsD = _InterlockedExchangeAdd((volatile long*)&childD->unk28, -1) - 1;  // src: GUESS (medium) remaining refcount
+            long refsD = _InterlockedExchangeAdd((volatile long*)&childD->handleRefCount, -1) - 1;  // src: GUESS (medium) remaining refcount
             if ((refsD & 0x3ff) == 0)  // Release the child's controller only when its count hits a 1024 boundary
-                ((NiRefObject*)&childD->unk20)->DeleteThis();
+                ((NiRefObject*)&childD->handleRefObject)->DeleteThis();
             childC = (Struct_140462340_childC*)rawC;
         }
         if (childC) {
-            long refsC = _InterlockedExchangeAdd((volatile long*)&childC->unk28, -1) - 1;  // src: GUESS (medium) remaining refcount
+            long refsC = _InterlockedExchangeAdd((volatile long*)&childC->handleRefCount, -1) - 1;  // src: GUESS (medium) remaining refcount
             if ((refsC & 0x3ff) == 0)  // Same masked release check for the first child
-                ((NiRefObject*)&childC->unk20)->DeleteThis();
+                ((NiRefObject*)&childC->handleRefObject)->DeleteThis();
         }
     }
 }

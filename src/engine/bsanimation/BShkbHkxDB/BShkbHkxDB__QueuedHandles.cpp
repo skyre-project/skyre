@@ -19,7 +19,7 @@ struct Struct_140bc5560_self {
     unsigned char _pad_8[0x30];
     void* unk38;  // 38
     unsigned char _pad_40[0x40];
-    unsigned char unk80[0x8];  // 80  src: SHAPE (embedded object: address only)
+    unsigned char handles[0x8];  // 80  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bc5560_self) == 0x88, "Struct_140bc5560_self layout");
 }
@@ -100,7 +100,7 @@ BShkbHkxDB__QueuedHandles* BShkbHkxDB__QueuedHandles::QueuedHandles(void* ctorAr
         self->unk00 = BSQueuedResourceCollection_BSResource_EntryDB_BShkbHkxDB_DBTraits_2_vftable;
         self->unk38 = BSQueuedResourceCollection_BSResource_EntryDB_BShkbHkxDB_DBTraits_2_vftable_BSResource_IEntryDB_PostFlushNotif;
         this->entryCapacity = 0x80000000u;
-        BSTArrayBase_ctor(&self->unk80);
+        BSTArrayBase_ctor(&self->handles);
         self->unk00 = BShkbHkxDB_QueuedHandles_vftable;
         self->unk38 = BShkbHkxDB_QueuedHandles_vftable_BSResource_IEntryDB_PostFlushNotify;
         this->arg = 0;

@@ -14,7 +14,7 @@ namespace {
 // Struct_1411780d0_subObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411780d0_subObj {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411780d0_subObj) == 0x18, "Struct_1411780d0_subObj layout");
 }
@@ -25,8 +25,8 @@ struct Struct_1411780d0_entry {
     unsigned char _pad_0[0x4];
     unsigned int unk04;  // 04
     unsigned char _pad_8[0x4];
-    unsigned char unk0C[0x18];          // 0C  src: SHAPE (embedded object: address only)
-    unsigned int unk24;                 // 24
+    unsigned char reference[0x18];          // 0C  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned int lifetime;                 // 24  src: GUESS (low)
     unsigned char _pad_28[0x20];
 };
 static_assert(sizeof(Struct_1411780d0_entry) == 0x48, "Struct_1411780d0_entry layout");
@@ -112,7 +112,7 @@ DebugText* DebugText::Construct() {
 
     Struct_1411780d0_subObj* subObj = (Struct_1411780d0_subObj*)&this->printData;  // src: GUESS (medium)
     BSTArrayHeapAllocator_ctor((char*)subObj);
-    BSTArrayBase_ctor((char*)&subObj->unk10);
+    BSTArrayBase_ctor((char*)&subObj->count);
     this->printLock = 0;
 
     // Walk the two parallel per-entry tables (0x48-byte stride, 200 entries).
@@ -122,15 +122,15 @@ DebugText* DebugText::Construct() {
     do {
         *(uint64_t*)((char*)entry - 4) = 0;
         entry->unk04 = 0;
-        volatile long* refCounted = *(volatile long**)entry->unk0C;  // src: GUESS (low)
+        volatile long* refCounted = *(volatile long**)entry->reference;  // src: GUESS (low)
         if (refCounted) {
-            *(uint64_t*)entry->unk0C = 0;
+            *(uint64_t*)entry->reference = 0;
             if (_InterlockedExchangeAdd(refCounted + 2, -1) == 1) {
                 ((NiRefObject*)refCounted)->DeleteThis();
             }
         }
         BSString_Set_0d710((BSStr*)strPtr, nullptr, 0);
-        entry->unk24 = 0xBF800000u;
+        entry->lifetime = 0xBF800000u;
         strPtr += 0x48;
         ++entry;
         --remaining;

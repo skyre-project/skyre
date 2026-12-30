@@ -20,10 +20,10 @@ struct Struct_1412cc730_node {
     unsigned char _pad_0[0x10];
     unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
     char* next;                        // 20  src: GUESS (low)
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
+    unsigned char begin[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char end[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char capacityEnd[0x8];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char texts[0x8];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412cc730_node) == 0x48, "Struct_1412cc730_node layout");
 }
@@ -44,10 +44,10 @@ extern "C" long long sub_1412cc730(Struct_1412cc730_a1* self /* src: GUESS (medi
     if (node) {
         do {
             char* next = node->next;
-            StringList_Clear((void***)&node->unk40);
-            uintptr_t buf = *(uintptr_t*)&node->unk28;
+            StringList_Clear((void***)&node->texts);
+            uintptr_t buf = *(uintptr_t*)&node->begin;
             if (buf) {
-                uintptr_t capBytes = (*(uintptr_t*)&node->unk38 - buf) & ~(uintptr_t)7;
+                uintptr_t capBytes = (*(uintptr_t*)&node->capacityEnd - buf) & ~(uintptr_t)7;
                 if (capBytes >= 0x1000) {
                     uintptr_t raw = *(uintptr_t*)(buf - 8);
                     if ((uintptr_t)(buf - raw - 8) > 0x1F)
@@ -55,9 +55,9 @@ extern "C" long long sub_1412cc730(Struct_1412cc730_a1* self /* src: GUESS (medi
                     buf = raw;
                 }
                 operator_delete_sized(buf);
-                *(uintptr_t*)&node->unk28 = 0;
-                *(uintptr_t*)&node->unk30 = 0;
-                *(uintptr_t*)&node->unk38 = 0;
+                *(uintptr_t*)&node->begin = 0;
+                *(uintptr_t*)&node->end = 0;
+                *(uintptr_t*)&node->capacityEnd = 0;
             }
             FreeBlockAndNull((void**)&node->unk10);
             FreeBlockAndNull((void**)node);

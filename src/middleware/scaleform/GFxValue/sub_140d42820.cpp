@@ -25,7 +25,7 @@ namespace {
 // Struct_140d42820_prefixData: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d42820_prefixData {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C;  // 0C
+    unsigned char chars;  // 0C  src: GUESS (medium)
 };
 }
 
@@ -33,7 +33,7 @@ namespace {
 // Struct_140d42820_blk: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d42820_blk {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d42820_blk) == 0x10, "Struct_140d42820_blk layout");
 }
@@ -79,7 +79,7 @@ extern "C" long long sub_140d42820(GFxMovieRoot* self, Struct_140d3db60* pentry)
         unsigned long long prefixData = *(unsigned long long*)GString_Substring(&lowerStr, (void**)&shortPrefix, 0, 6) & ~3ULL;
         bool match = false;
         for (;;) {
-            unsigned char c = ((Struct_140d42820_prefixData*)((char*)prefixData + index))->unk0C;
+            unsigned char c = ((Struct_140d42820_prefixData*)((char*)prefixData + index))->chars;
             index++;
             if (c != (unsigned char)"img://"[index - 1]) break;
             if (index == 7) {
@@ -97,16 +97,16 @@ extern "C" long long sub_140d42820(GFxMovieRoot* self, Struct_140d3db60* pentry)
         if ((cleanupFlags & 2) != 0) {
             cleanupFlags &= ~2;
             Struct_140d42820_blk* blk = (Struct_140d42820_blk*)(longPrefix & ~3ULL);
-            if (_InterlockedExchangeAdd((volatile long*)blk->unk08, -1) == 1) HFree(blk);
+            if (_InterlockedExchangeAdd((volatile long*)blk->refCount, -1) == 1) HFree(blk);
         }
         remainingFlags = cleanupFlags & 0xfe;
         {
             Struct_140d42820_blk* blk = (Struct_140d42820_blk*)(shortPrefix & ~3ULL);
-            if (_InterlockedExchangeAdd((volatile long*)blk->unk08, -1) == 1) HFree(blk);
+            if (_InterlockedExchangeAdd((volatile long*)blk->refCount, -1) == 1) HFree(blk);
         }
         {
             Struct_140d42820_blk* blk = (Struct_140d42820_blk*)(lowerStr & ~3ULL);
-            if (_InterlockedExchangeAdd((volatile long*)blk->unk08, -1) == 1) HFree(blk);
+            if (_InterlockedExchangeAdd((volatile long*)blk->refCount, -1) == 1) HFree(blk);
         }
     }
 

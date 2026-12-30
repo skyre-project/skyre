@@ -11,11 +11,11 @@ namespace {
 // field names: those of BSTEventSource at the same offsets
 struct Struct_1406c0230_self {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int sinkCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x18];          // 18
-    unsigned char unk30[0x18];          // 30
-    unsigned char unk48[0x8];           // 48
+    unsigned char pendingAdds[0x18];          // 18  src: GUESS (medium)
+    unsigned char pendingRemoves[0x18];          // 30  src: GUESS (medium)
+    unsigned char lock[0x8];           // 48  src: GUESS (medium)
     char notifying;                         // 50
     unsigned char _pad_51[0x7];
 };
@@ -48,10 +48,10 @@ static __forceinline unsigned Find(Arr* a, unsigned long long v) {
 extern "C" int sub_1406c0230(Struct_1406c0230_self* self, Opaque_1406c0230_eventData* eventData /* src: GUESS (low) */) {
     int result = 0;  // src: GUESS (medium)
     SpinG lock;  // src: GUESS (medium) (BSAutoLock guard for self+0x48)
-    BSAutoLock_BSSpinLock_ctor(&lock.l, &self->unk48);
+    BSAutoLock_BSSpinLock_ctor(&lock.l, &self->lock);
     Arr* listeners = (Arr*)self;  // src: GUESS (medium)
-    Arr* added = (Arr*)&self->unk18;  // src: GUESS (medium)
-    Arr* removed = (Arr*)&self->unk30;  // src: GUESS (medium)
+    Arr* added = (Arr*)&self->pendingAdds;  // src: GUESS (medium)
+    Arr* removed = (Arr*)&self->pendingRemoves;  // src: GUESS (medium)
     // reentrancy flag: nested sends only queue changes, they do not flush
     char saved = self->notifying;  // src: GUESS (medium) (reentrancy flag)
     self->notifying = 1;
@@ -97,8 +97,8 @@ extern "C" int sub_1406c0230(Struct_1406c0230_self* self, Opaque_1406c0230_event
                     unsigned sz = listeners->size;
                     unsigned c = 1;
                     if (sz - f == 1) c = sz - f - 1;
-                    BSTArrayBase_MoveItems(&self->unk10, listeners->data, f, sz - c, c, 8);
-                    self->unk10 += 0xFFFFFFFF;
+                    BSTArrayBase_MoveItems(&self->sinkCount, listeners->data, f, sz - c, c, 8);
+                    self->sinkCount += 0xFFFFFFFF;
                 }
             }
         }

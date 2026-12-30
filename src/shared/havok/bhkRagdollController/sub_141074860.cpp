@@ -9,9 +9,9 @@ namespace {
 struct Struct_141074860_buf {
     unsigned char _pad_0[0x20];
     int unk20;                          // 20
-    float unk24;                        // 24
-    float unk28;                        // 28
-    float unk2C;                        // 2C
+    float translateX;                        // 24  src: GUESS (medium)
+    float translateY;                        // 28  src: GUESS (medium)
+    float translateZ;                        // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141074860_buf) == 0x30, "Struct_141074860_buf layout");
 }
@@ -30,9 +30,9 @@ extern "C" long long sub_141074860(Struct_141075be0* object /* src: GUESS (low) 
     _mm_storeu_si128((__m128i*)(buf + 0x00), _mm_loadu_si128((const __m128i*)&unk68->unk7C));
     _mm_storeu_si128((__m128i*)(buf + 0x10), _mm_loadu_si128((const __m128i*)&unk68->unk8C));
     ((Struct_141074860_buf*)buf)->unk20 = unk68->unk9C;
-    ((Struct_141074860_buf*)buf)->unk24 = unk68->unkA0;
-    ((Struct_141074860_buf*)buf)->unk28 = unk68->unkA4;
-    ((Struct_141074860_buf*)buf)->unk2C = unk68->unkA8;
+    ((Struct_141074860_buf*)buf)->translateX = unk68->unkA0;
+    ((Struct_141074860_buf*)buf)->translateY = unk68->unkA4;
+    ((Struct_141074860_buf*)buf)->translateZ = unk68->unkA8;
     *(float*)(buf + 0x30 - 0x10 + 0x10) = 1.0f;
     NI2HK(&object->unk20[0], buf);
     bhkRagdollController_ReadPoseFromNodes(object);

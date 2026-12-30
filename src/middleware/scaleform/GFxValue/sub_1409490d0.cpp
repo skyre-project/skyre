@@ -15,9 +15,9 @@ struct Struct_SetMember_a0_3 {
 namespace {
 // Struct_1409490d0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409490d0_a1 {
-    void* unk00;                        // 00
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x28];          // 10  src: SHAPE (embedded object: address only)
+    void* objectInterface;                        // 00  src: GUESS (medium)
+    unsigned char type[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char objectHandle[0x28];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* mgr;                        // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409490d0_a1) == 0x40, "Struct_1409490d0_a1 layout");
@@ -27,9 +27,9 @@ namespace {
 // Struct_1409490d0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409490d0_a2 {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long items;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int itemCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1409490d0_a2) == 0x20, "Struct_1409490d0_a2 layout");
@@ -84,17 +84,17 @@ extern "C" void sub_1409490d0(Struct_1409490d0_a1* entry /* src: GUESS (medium) 
         SetMember((char*)entry, "upperCaseName", v);
     }
 
-    if (source->unk18 > 0) {
+    if (source->itemCount > 0) {
         GFxValue arr;
         void* mgr2 = entry->mgr;
         (*(void(__fastcall**)(void*, GFxValue*))(*(char**)mgr2 + 0x70))(mgr2, &arr);
-        GFxValue_ObjectInterface_SetArraySize(arr.pInterface, arr.value, source->unk18);
+        GFxValue_ObjectInterface_SetArraySize(arr.pInterface, arr.value, source->itemCount);
         unsigned int i = 0;
-        if (source->unk18 > 0) {
+        if (source->itemCount > 0) {
             do {
-                GFxValue_ObjectInterface_SetElement((__int64*)arr.pInterface, arr.value, i, source->unk08 + 0x18LL * i);
+                GFxValue_ObjectInterface_SetElement((__int64*)arr.pInterface, arr.value, i, source->items + 0x18LL * i);
                 ++i;
-            } while (i < source->unk18);
+            } while (i < source->itemCount);
         }
         SetMember((char*)entry, "listItems", arr);
     }

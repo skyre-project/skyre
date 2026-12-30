@@ -1921,7 +1921,7 @@ namespace {
 // Struct_1407309b0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407309b0_p {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int formID;  // 14  src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_1407309b0_p) == 0x18, "Struct_1407309b0_p layout");
 }
@@ -1929,7 +1929,7 @@ namespace {
 // Struct_1407309b0_v37: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407309b0_v37 {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_1407309b0_v37) == 0x1B, "Struct_1407309b0_v37 layout");
 }
@@ -1937,9 +1937,9 @@ namespace {
 // Struct_1407309b0_v32: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407309b0_v32 {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* baseObject;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0xC];
-    unsigned char unk54[0x4];  // 54  src: SHAPE (embedded object: address only)
+    unsigned char position[0x4];  // 54  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407309b0_v32) == 0x58, "Struct_1407309b0_v32 layout");
 }
@@ -1952,7 +1952,7 @@ namespace {
 // Struct_1407309b0_f8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407309b0_f8 {
     unsigned char _pad_0[0x20];
-    Struct_1407309b0_v11* unk20;  // 20
+    Struct_1407309b0_v11* currentPackage;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407309b0_f8) == 0x28, "Struct_1407309b0_f8 layout");
 }
@@ -1960,7 +1960,7 @@ namespace {
 // Struct_1407309b0_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407309b0_v11 {
     unsigned char _pad_0[0x24];
-    unsigned char unk24;  // 24
+    unsigned char packageType;  // 24  src: GUESS (low)
     unsigned char _pad_25[0x3];
 };
 static_assert(sizeof(Struct_1407309b0_v11) == 0x28, "Struct_1407309b0_v11 layout");
@@ -5346,9 +5346,9 @@ void AIProcess::ProcessEscort_MiddleHigh(TESObjectREFR* target /* src: GUESS (me
         if (targetActor && (char*)refr != (char*)target) {
             isActorTarget = true;
             Struct_1407309b0_f8* targetInfo = (Struct_1407309b0_f8*)targetActor->targetInfo;
-            Struct_1407309b0_v11* unk20 = targetInfo->unk20;
+            Struct_1407309b0_v11* unk20 = targetInfo->currentPackage;
             if ((char*)refr != (*(char**)&g_pPlayer)) {
-                if (!unk20 || (unk20->unk24 != 1 && !TESPackage_GetIsCreated((char*)unk20))) {
+                if (!unk20 || (unk20->packageType != 1 && !TESPackage_GetIsCreated((char*)unk20))) {
                     this->SetProcedureIndexRunning(0);
                     return;
                 }
@@ -5399,7 +5399,7 @@ void AIProcess::ProcessEscort_MiddleHigh(TESObjectREFR* target /* src: GUESS (me
                     RefPtr_1407309b0 containerRef;
                     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(count, &containerRef.p);
                     if (containerRef.p) {
-                        unk14 = ((Struct_1407309b0_p*)containerRef.p)->unk14;
+                        unk14 = ((Struct_1407309b0_p*)containerRef.p)->formID;
                     }
                 }
                 TESObjectREFR* reference = (TESObjectREFR*)((PackageLocation*)*(char**)&pkg->packLoc)->GetLocReference();
@@ -5430,9 +5430,9 @@ void AIProcess::ProcessEscort_MiddleHigh(TESObjectREFR* target /* src: GUESS (me
                             locationRefInfo = (Struct_1407309b0_v32*)arrestGuard.p;
                         }
                         if (locationRefInfo) {
-                            Opaque_1407309b0_v33* unk40 = (Opaque_1407309b0_v33*)locationRefInfo->unk40;
+                            Opaque_1407309b0_v33* unk40 = (Opaque_1407309b0_v33*)locationRefInfo->baseObject;
                             if (unk40 == pXMarker || unk40 == (*(void**)&pXMarkerHeading)) {
-                                unk54 = (char*)&locationRefInfo->unk54;
+                                unk54 = (char*)&locationRefInfo->position;
                             }
                         }
                     }
@@ -5455,7 +5455,7 @@ void AIProcess::ProcessEscort_MiddleHigh(TESObjectREFR* target /* src: GUESS (me
             ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer)(&this->target, &selfGuard.p);
             Struct_1407309b0_v37* targetHolder = (Struct_1407309b0_v37*)selfGuard.p;
             if (targetHolder) {
-                Struct_1407309b0_v10* escortActor = (Struct_1407309b0_v10*)((targetHolder->unk1A == 0x3E) ? (char*)targetHolder : nullptr);
+                Struct_1407309b0_v10* escortActor = (Struct_1407309b0_v10*)((targetHolder->formType == 0x3E) ? (char*)targetHolder : nullptr);
                 if (escortActor) {
                     if (AIProcess_GetPackageThatIsRunning(escortActor->targetInfo)) {
                         ((AIProcess*)escortActor->targetInfo)->AddToProcedureIndexRunning((Actor*)target, 1);

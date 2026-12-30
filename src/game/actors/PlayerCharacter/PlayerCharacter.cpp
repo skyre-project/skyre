@@ -350,7 +350,7 @@ namespace {
 // Struct_1407482b0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407482b0_this {
     unsigned char _pad_0[0x484];
-    unsigned char unk484[0x4];  // 484  src: SHAPE (embedded object: address only)
+    unsigned char lastGoodPosition[0x4];  // 484  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407482b0_this) == 0x488, "Struct_1407482b0_this layout");
 }
@@ -359,7 +359,7 @@ namespace {
 // Struct_1407482b0_cell: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407482b0_cell {
     unsigned char _pad_0[0x40];
-    unsigned char unk40;  // 40
+    unsigned char cellFlags;  // 40  src: GUESS (low) (field of TESObjectCELL)
 };
 static_assert(sizeof(Struct_1407482b0_cell) == 0x41, "Struct_1407482b0_cell layout");
 }
@@ -368,7 +368,7 @@ namespace {
 // Struct_1407482b0_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407482b0_ptr {
     unsigned char _pad_0[0x5C];
-    unsigned int unk5C;  // 5C
+    unsigned int posZ;  // 5C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407482b0_ptr) == 0x60, "Struct_1407482b0_ptr layout");
 }
@@ -377,8 +377,8 @@ namespace {
 // Struct_1407482b0_pos: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407482b0_pos {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
+    unsigned int y;                 // 04  src: GUESS (medium)
+    unsigned int z;                 // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407482b0_pos) == 0xC, "Struct_1407482b0_pos layout");
 }
@@ -869,10 +869,10 @@ static_assert(sizeof(Struct_14075bff0_ret) == 0xB0, "Struct_14075bff0_ret layout
 namespace {
 // Struct_140759aa0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140759aa0_node {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
-    void* unk18;                        // 18
+    unsigned long long faction;           // 00  src: GUESS (medium)
+    unsigned long long violentGold;           // 08  src: GUESS (low)
+    unsigned long long nonViolentGold;           // 10  src: GUESS (low)
+    void* next;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140759aa0_node) == 0x20, "Struct_140759aa0_node layout");
 }
@@ -2764,8 +2764,8 @@ void PlayerCharacter::ReturnToLastKnownGoodPosition(bool defer) {
         }
 
         unsigned int unk = (BSUntypedPointerHandle_16_10_hNull);
-        float posX = (*(clib::NiPoint3*)((Struct_1407482b0_this*)this)->unk484).y;
-        float posY = (*(clib::NiPoint3*)((Struct_1407482b0_this*)this)->unk484).z;
+        float posX = (*(clib::NiPoint3*)((Struct_1407482b0_this*)this)->lastGoodPosition).y;
+        float posY = (*(clib::NiPoint3*)((Struct_1407482b0_this*)this)->lastGoodPosition).z;
         float posZ = (*(clib::NiPoint3*)&this->lastKnownGoodPosition.z).x;
         float rotX = this->data.angle.x;
         float rotY = this->data.angle.y;
@@ -2776,7 +2776,7 @@ void PlayerCharacter::ReturnToLastKnownGoodPosition(bool defer) {
         if (world) {
             targetWorld = world;
         } else if (cell) {
-            if ((cell->unk40 & 1) != 0) {
+            if ((cell->cellFlags & 1) != 0) {
                 targetCell = (char*)cell;
             }
         }
@@ -2806,7 +2806,7 @@ void PlayerCharacter::ReturnToLastKnownGoodPosition(bool defer) {
 
     bhkCharacterController* proc = (bhkCharacterController*)Actor_GetCharController(target.ptr);  // src: GUESS (medium) character controller of target
     if (proc && ((proc->flags >> 8) & 1) == 0) {
-        *(uint32_t*)&this->lastKnownGoodPosition.z = ((Struct_1407482b0_ptr*)target.ptr)->unk5C;
+        *(uint32_t*)&this->lastKnownGoodPosition.z = ((Struct_1407482b0_ptr*)target.ptr)->posZ;
     }
 
     float* pos = (float*)&this->lastKnownGoodPosition;  // src: GUESS (high) position vector of self
@@ -2827,7 +2827,7 @@ void PlayerCharacter::ReturnToLastKnownGoodPosition(bool defer) {
             }
             int cellX = (int)ix >> 12;
 
-            float y = (*(clib::NiPoint3*)((Struct_1407482b0_this*)this)->unk484).z;
+            float y = (*(clib::NiPoint3*)((Struct_1407482b0_this*)this)->lastGoodPosition).z;
             float iy = (float)(int)y;
             if (y - iy < 0.0f) {
                 iy -= 1.0f;
@@ -2847,8 +2847,8 @@ void PlayerCharacter::ReturnToLastKnownGoodPosition(bool defer) {
 
     NiAVObject* node0 = ((TESObjectREFR*)target.ptr)->Get3D1(0);  // src: GUESS (medium) 3D node of target
     *(unsigned int*)&node0->local.translate.x = *(uint32_t*)pos;
-    *(unsigned int*)&node0->local.translate.y = ((Struct_1407482b0_pos*)pos)->unk04;
-    *(unsigned int*)&node0->local.translate.z = ((Struct_1407482b0_pos*)pos)->unk08;
+    *(unsigned int*)&node0->local.translate.y = ((Struct_1407482b0_pos*)pos)->y;
+    *(unsigned int*)&node0->local.translate.z = ((Struct_1407482b0_pos*)pos)->z;
     bhkNiCollisionObject_ResetSim(node0, 1);
 
     UpdateArg upd;
@@ -2857,8 +2857,8 @@ void PlayerCharacter::ReturnToLastKnownGoodPosition(bool defer) {
     if (target.ptr == (char*)this) {
         BSFadeNode* node1 = (BSFadeNode*)this->Get3D1(1);  // src: GUESS (medium) 3D node of self
         *(uint32_t*)&node1->local.translate.x = *(uint32_t*)pos;
-        *(uint32_t*)&node1->local.translate.y = ((Struct_1407482b0_pos*)pos)->unk04;
-        *(uint32_t*)&node1->local.translate.z = ((Struct_1407482b0_pos*)pos)->unk08;
+        *(uint32_t*)&node1->local.translate.y = ((Struct_1407482b0_pos*)pos)->y;
+        *(uint32_t*)&node1->local.translate.z = ((Struct_1407482b0_pos*)pos)->z;
         bhkNiCollisionObject_ResetSim(node1, 1);
         NiAVObject_Update(node1, (NiUpdateData*)&upd.val);
     }
@@ -4302,14 +4302,14 @@ unsigned long long PlayerCharacter::ClearAllCrimeGold(TESFaction* faction) {
     if (table) {
         unsigned long long bucketIndex = (unsigned long long)(this->crimeGoldMap.capacity - 1u) & (unsigned long long)bucketHash;  // src: GUESS (low) (masked bucket index)
         Struct_140759aa0_node* node = (Struct_140759aa0_node*)(table + bucketIndex * 0x20);  // src: GUESS (medium) (chain node pointer)
-        if (node->unk18) {
-            while (node->unk00 != (unsigned long long)faction) {
-                node = (Struct_140759aa0_node*)node->unk18;
+        if (node->next) {
+            while (node->faction != (unsigned long long)faction) {
+                node = (Struct_140759aa0_node*)node->next;
                 if ((char*)node == (char*)this->crimeGoldMap.sentinel)
                     goto L7;
             }
-            goldPair.q[0] = node->unk08;
-            goldPair.q[1] = node->unk10;
+            goldPair.q[0] = node->violentGold;
+            goldPair.q[1] = node->nonViolentGold;
             storedLow = goldPair.d[0];
         }
     }

@@ -34,9 +34,9 @@ namespace {
 // Struct_140473c90_manager: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140473c90_manager {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int bucketCount;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* sentinel;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x180];
     void* table;  // 1A0  src: GUESS (low)
 };
@@ -46,8 +46,8 @@ static_assert(sizeof(Struct_140473c90_manager) == 0x1A8, "Struct_140473c90_manag
 namespace {
 // Struct_140473c90_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140473c90_node {
-    unsigned long long unk00;           // 00
-    void* unk08;                        // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    void* creator;                        // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140473c90_node) == 0x18, "Struct_140473c90_node layout");
@@ -152,15 +152,15 @@ void BGSProcedureGuardExecState::LoadGame(BGSLoadGameBuffer* reader /* src: GUES
         BSCRC32_CRC_8Bytes(&hash, keyGuard.key);
         char* table = (char*)manager->table;  // src: GUESS (medium)
         if (table) {
-            Struct_140473c90_node* node = (Struct_140473c90_node*)(table + 0x18 * (unsigned long long)(hash & (manager->unk0C - 1)));  // src: GUESS (medium)
+            Struct_140473c90_node* node = (Struct_140473c90_node*)(table + 0x18 * (unsigned long long)(hash & (manager->bucketCount - 1)));  // src: GUESS (medium)
             if (node->next) {
-                while (node->unk00 != keyGuard.key) {
+                while (node->key != keyGuard.key) {
                     node = (Struct_140473c90_node*)node->next;
-                    if ((char*)node == (char*)manager->unk18)
+                    if ((char*)node == (char*)manager->sentinel)
                         goto L9;
                 }
                 {
-                    Struct_140473c90_entry* entry = (Struct_140473c90_entry*)node->unk08;  // src: GUESS (medium)
+                    Struct_140473c90_entry* entry = (Struct_140473c90_entry*)node->creator;  // src: GUESS (medium)
                     if (entry)
                         handler = (IAIWorldLocation*)((char* (*)(void*))(((void**)entry->unk00))[1])(entry);
                 }

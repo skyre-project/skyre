@@ -18,7 +18,7 @@ struct Struct_1405ee040_obj {
     unsigned char unk11[0x1];           // 11  src: SHAPE (embedded object: address only)
     unsigned char unk12[0x16];          // 12  src: SHAPE (embedded object: address only)
     void* unk28;                        // 28
-    void* unk30;                        // 30
+    void* topicInfo;                        // 30  src: GUESS (medium)
     void* unk38;                        // 38
     unsigned char _pad_40[0x8];
     unsigned char unk48[0x1];           // 48  src: SHAPE (embedded object: address only)
@@ -148,6 +148,6 @@ extern "C" TESTopicInfo* sub_1405ee040(Struct_1405ee040_obj* obj /* src: GUESS (
     formId = 0;
     stream->ReadTag3(&formId);
     TESTopicInfo* res = (TESTopicInfo*)RTDynamicCast_a97da(TESForm_GetFormByNumericID(formId), 0, desc_1420db9f8, desc_1420de310, 0);  // src: GUESS (medium) -- resolved form pointer, stored at +0x30 and returned
-    obj->unk30 = res;
+    obj->topicInfo = res;
     return res;
 }

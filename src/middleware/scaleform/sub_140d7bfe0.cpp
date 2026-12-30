@@ -11,7 +11,7 @@ namespace {
 // Struct_140d7bfe0_v1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d7bfe0_v1 {
     unsigned char _pad_0[0x30];
-    long long unk30;  // 30
+    long long next;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d7bfe0_v1) == 0x38, "Struct_140d7bfe0_v1 layout");
 }
@@ -33,10 +33,10 @@ static_assert(sizeof(Struct_140d7bfe0_a1) == 0x38, "Struct_140d7bfe0_a1 layout")
 namespace {
 // Struct_140d7bfe0_v4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d7bfe0_v4 {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long keyInterface;                    // 00  src: GUESS (medium)
+    long long keyData;                    // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    long long unk18;  // 18
+    long long next;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d7bfe0_v4) == 0x20, "Struct_140d7bfe0_v4 layout");
 }
@@ -45,9 +45,9 @@ namespace {
 // Struct_140d7bfe0_v6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d7bfe0_v6 {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long font;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    long long unk18;  // 18
+    long long next;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d7bfe0_v6) == 0x20, "Struct_140d7bfe0_v6 layout");
 }
@@ -59,7 +59,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" long long sub_140d7bfe0(GFxMovieDataDef__DefBindingData* self) {
     Struct_140d7bfe0_v1* unk30 = (Struct_140d7bfe0_v1*)(*(long long*)self);
     (*(long long*)self) = 0;
-    for (; unk30; unk30 = (Struct_140d7bfe0_v1*)unk30->unk30) {
+    for (; unk30; unk30 = (Struct_140d7bfe0_v1*)unk30->next) {
     }
     while (((*(long long*)&self->pImports))) {
         Struct_140d7bbb0* importData = (Struct_140d7bbb0*)((*(long long*)&self->pImports));
@@ -72,16 +72,16 @@ extern "C" long long sub_140d7bfe0(GFxMovieDataDef__DefBindingData* self) {
     }
     while (((*(long long*)&self->pResourceNodes))) {
         Struct_140d7bfe0_v4* resourceNode = (Struct_140d7bfe0_v4*)((*(long long*)&self->pResourceNodes));
-        ((*(long long*)&self->pResourceNodes)) = resourceNode->unk18;
-        if (resourceNode->unk00) {
-            (*(void (**)(void*, void*))(*(char**)resourceNode->unk00 + 0x10))((void*)resourceNode->unk00, (void*)resourceNode->unk08);
+        ((*(long long*)&self->pResourceNodes)) = resourceNode->next;
+        if (resourceNode->keyInterface) {
+            (*(void (**)(void*, void*))(*(char**)resourceNode->keyInterface + 0x10))((void*)resourceNode->keyInterface, (void*)resourceNode->keyData);
         }
     }
     long long result;
     for (result = ((*(long long*)&self->pFonts)); result; result = ((*(long long*)&self->pFonts))) {
         Struct_140d7bfe0_v6* fontEntry = (Struct_140d7bfe0_v6*)((*(long long*)&self->pFonts));
-        ((*(long long*)&self->pFonts)) = fontEntry->unk18;
-        long long unk08 = fontEntry->unk08;
+        ((*(long long*)&self->pFonts)) = fontEntry->next;
+        long long unk08 = fontEntry->font;
         if (unk08) {
             RefCountImpl_Release((void*)unk08);
         }

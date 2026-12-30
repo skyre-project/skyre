@@ -14,7 +14,7 @@ struct Struct_1405fbe40_rec {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
     char* buffer;                        // 08  src: GUESS (low)
-    unsigned short unk10;               // 10
+    unsigned short length;               // 10  src: GUESS (medium)
     unsigned short capacity;               // 12  src: GUESS (low)
     unsigned char _pad_14[0xC];
     unsigned long long unk20;           // 20
@@ -34,7 +34,7 @@ extern "C" void* sub_1405fbe40(Struct_1405fbe40_rec* rec /* src: GUESS (high) */
     try {
         rec->unk00 = -1;
         rec->buffer = 0;
-        *(int*)&rec->unk10 = 0;
+        *(int*)&rec->length = 0;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         char* buf = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 1, 0, 0);  // src: GUESS (medium)
@@ -59,9 +59,9 @@ extern "C" void* sub_1405fbe40(Struct_1405fbe40_rec* rec /* src: GUESS (high) */
                     crt_memcpy_s_0c240(buf, capacity, emptyStr, len);
                 }
                 (rec->buffer)[len] = 0;
-                rec->unk10 = len > 0xFFFF ? (unsigned short)0xFFFF : (unsigned short)len;
+                rec->length = len > 0xFFFF ? (unsigned short)0xFFFF : (unsigned short)len;
             } else {
-                rec->unk10 = 0;
+                rec->length = 0;
             }
         }
         rec->unk20 = 0;

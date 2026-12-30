@@ -34,7 +34,7 @@ namespace {
 // Struct_1407b81c0_listHead: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407b81c0_listHead {
     void* crime;                        // 00  src: GUESS (medium)
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407b81c0_listHead) == 0x10, "Struct_1407b81c0_listHead layout");
 }
@@ -94,13 +94,13 @@ long long AlarmPackage::RemoveAlarmEntry(Opaque_1407b81c0_key* key /* src: GUESS
         BSSimpleList_RemoveAll_7f600((Struct_14017f600*)firstNode, 0, 0);
         result = operator_delete_sized(firstNode, 0x10);
     } else {
-        prev->unk08 = cur->unk08;
+        prev->next = cur->unk08;
         cur->unk08 = 0;
         BSSimpleList_RemoveAll_7f600(cur, 0, 0);
         result = operator_delete_sized(cur, 0x10);
     }
 L14:
-    if (!listHead->unk08 && !listHead->crime)
+    if (!listHead->next && !listHead->crime)
         return (long long)0 + (actor->EndInterruptPackage(0), 0);  // list empty: end the interrupt package
     return result;
 }

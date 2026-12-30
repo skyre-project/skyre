@@ -8,8 +8,8 @@ namespace {
 // Struct_140d6d900_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d6d900_self {
     unsigned char _pad_0[0x70];
-    void* unk70;                        // 70
-    int unk78;                          // 78
+    void* entries;                        // 70  src: GUESS (medium)
+    int count;                          // 78  src: GUESS (medium)
     unsigned char _pad_7C[0x18];
     unsigned char unk94;  // 94
     unsigned char _pad_95[0x3];
@@ -25,9 +25,9 @@ extern "C" void sub_140d6d900(Struct_140d6d900_self* self, int idx, GASValue* sr
     long long i = idx;
     int statId;
     self->unk94 = 0;
-    if (idx >= self->unk78)
+    if (idx >= self->count)
         GASArrayObject_Resize(self, idx + 1);
-    if (!((void**)self->unk70)[i]) {
+    if (!((void**)self->entries)[i]) {
         statId = 0x143;
         unsigned char* newElement = (unsigned char*)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, self, 0x20, &statId);
         unsigned char* newSlot = newElement;
@@ -35,7 +35,7 @@ extern "C" void sub_140d6d900(Struct_140d6d900_self* self, int idx, GASValue* sr
             *newElement = 0;
         else
             newSlot = nullptr;
-        ((void**)self->unk70)[i] = newSlot;
+        ((void**)self->entries)[i] = newSlot;
     }
-    GASValue_assign(((unsigned char**)self->unk70)[i], (unsigned char*)src);
+    GASValue_assign(((unsigned char**)self->entries)[i], (unsigned char*)src);
 }

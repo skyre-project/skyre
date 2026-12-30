@@ -24,14 +24,14 @@ namespace {
 // Struct_1408a05f0_g_tls_index: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1408a05f0_g_tls_index {
     unsigned char _pad_0[0x6A0];
-    char* unk6A0;  // 6A0
+    char* combatThread;  // 6A0  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_1408a01f0_mem60_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408a01f0_mem60_2 {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char searchState[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408a01f0_mem60_2) == 0x50, "Struct_1408a01f0_mem60_2 layout");
 }
@@ -56,7 +56,7 @@ namespace {
 // Struct_1408a01f0_subObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408a01f0_subObj {
     unsigned char _pad_0[0xD0];
-    unsigned int unkD0;  // D0
+    unsigned int flags;  // D0  src: GUESS (medium)
     unsigned char _pad_D4[0x4];
 };
 static_assert(sizeof(Struct_1408a01f0_subObj) == 0xD8, "Struct_1408a01f0_subObj layout");
@@ -67,7 +67,7 @@ struct Struct_1408a01f0_ctx {
     unsigned char _pad_0[0x28];
     unsigned int handleVal;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x9C];
-    unsigned int unkC8;  // C8
+    unsigned int useActorPointers;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x4];
     void* ptrVal;  // D0  src: GUESS (low)
 };
@@ -203,7 +203,7 @@ static_assert(sizeof(Struct_1408a05f0_unk00) == 0x130, "Struct_1408a05f0_unk00 l
 namespace {
 // Struct_1408a05f0_tlsSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408a05f0_tlsSlot {
-    Struct_1408a05f0_unk00* unk00;  // 00
+    Struct_1408a05f0_unk00* thread;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408a05f0_tlsSlot) == 0x8, "Struct_1408a05f0_tlsSlot layout");
 }
@@ -286,7 +286,7 @@ void CombatBehaviorFleeToCover::Enter() {
 
     unsigned handleVal;
     char* ptrVal;
-    if (ctx->unkC8 != 0) {
+    if (ctx->useActorPointers != 0) {
         ptrVal = (char*)ctx->ptrVal;
         handleVal = 0;
     } else {
@@ -362,7 +362,7 @@ void CombatBehaviorFleeToCover::Enter() {
         if (searchRef)
             _InterlockedIncrement(&searchRef->refCount);
         mem60->searchRef = searchRef;
-        _mm_storeu_si128((__m128i*)((Struct_1408a01f0_mem60_2*)mem60)->unk48, vecCopy);
+        _mm_storeu_si128((__m128i*)((Struct_1408a01f0_mem60_2*)mem60)->searchState, vecCopy);
         *(void***)mem60 = vtbl_14195e308;
     } else {
         obj3 = nullptr;
@@ -377,9 +377,9 @@ void CombatBehaviorFleeToCover::Enter() {
     bool flag = Actor_DoesSwim((char*)targetPtr) != 0;
     Struct_1408a01f0_subObj* subObj = (Struct_1408a01f0_subObj*)(*(char* (**)(RefObj*))(cur0->vftable)->unk28)(cur0);
     if (flag)
-        subObj->unkD0 |= 0x20u;
+        subObj->flags |= 0x20u;
     else
-        subObj->unkD0 &= ~0x20u;
+        subObj->flags &= ~0x20u;
 
     CombatBehaviorContextFlee_AddFleeAvoidNodes((char*)coverNode[0], fMax);
     CombatPath_Start((long long*)coverNode[0]);
@@ -422,7 +422,7 @@ void CombatBehaviorFleeToCover::Update() {
         char** tlsBlock = (char**)__readgsqword(0x58);  // src: GUESS (medium)
         Struct_1408a05f0_tlsSlot* tlsSlot = (Struct_1408a05f0_tlsSlot*)(tlsBlock[g_tls_index] + 0x6a0);  // src: GUESS (medium)
         Pair16 pair;  // src: GUESS (low)
-        pair.v = _mm_loadu_si128((__m128i*)(tlsSlot->unk00)->unk128);
+        pair.v = _mm_loadu_si128((__m128i*)(tlsSlot->thread)->unk128);
         volatile long** headSlot;  // src: GUESS (low)
         if (pair.s.lo)
             headSlot = (volatile long**)(*(char**)pair.s.lo + pair.s.hi);
@@ -433,14 +433,14 @@ void CombatBehaviorFleeToCover::Update() {
             *headSlot = nullptr;
             relref(head);
         }
-        char* target = (char*)tlsSlot->unk00;  // src: GUESS (medium)
+        char* target = (char*)tlsSlot->thread;  // src: GUESS (medium)
         CombatBehaviorThread_SetStatus(target, (char*)1);
         CombatBehaviorThread_Ascend(target);
     } else {
         // States 1..3 are not handled here; only the TLS target is ascended.
         if ((unsigned int)(stateType - 1) > 2) {
             char** tlsBlock = (char**)__readgsqword(0x58);  // src: GUESS (medium)
-            Opaque_1408a05f0_obj* obj = (Opaque_1408a05f0_obj*)((Struct_1408a05f0_g_tls_index*)tlsBlock[g_tls_index])->unk6A0;  // src: GUESS (medium)
+            Opaque_1408a05f0_obj* obj = (Opaque_1408a05f0_obj*)((Struct_1408a05f0_g_tls_index*)tlsBlock[g_tls_index])->combatThread;  // src: GUESS (medium)
             CombatBehaviorThread_Ascend(obj);
         }
     }

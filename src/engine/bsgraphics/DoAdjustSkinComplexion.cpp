@@ -18,7 +18,7 @@ namespace {
 // Struct_14021edf0_unk08_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14021edf0_unk08_el {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
+    void* textureSet;                        // 18  src: GUESS (medium)
     unsigned char _pad_20[0x58];        // 20
 };
 }
@@ -26,10 +26,10 @@ struct TESNPC;
 namespace {
 // Struct_14021edf0_matBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14021edf0_matBase {
-    void* unk00;  // 00
+    void* _refCount;  // 00  src: GUESS (low) (field of BSLightingShaderMaterialBase)
     unsigned char _pad_8[0x40];
-    unsigned char unk48[0x58];          // 48  src: SHAPE (embedded object: address only)
-    unsigned char unkA0[0x8];           // A0  src: SHAPE (embedded object: address only)
+    unsigned char diffuseTexture[0x58];          // 48  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSLightingShaderMaterialBase)
+    unsigned char tintColor[0x8];           // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14021edf0_matBase) == 0xA8, "Struct_14021edf0_matBase layout");
 }
@@ -94,11 +94,11 @@ unsigned DoAdjustSkinComplexion::sub_14021edf0(BSTriShape* refr /* src: GUESS (l
         unsigned long long flags = prop->flags;
         if (flags & 0x200000) {
             Struct_14021edf0_matBase* matBase = (Struct_14021edf0_matBase*)prop->material;  // src: GUESS (medium) material object
-            TESNPC_CalculateBodyTintColor(outTransform, &matBase->unkA0, 0, 0, false);
-            BGSTextureSet* entryObj = (BGSTextureSet*)((Struct_14021edf0_unk08_el*)handle->bipObj)[((int*)handle)[0]].unk18;  // src: GUESS (low) handle entry object
+            TESNPC_CalculateBodyTintColor(outTransform, &matBase->tintColor, 0, 0, false);
+            BGSTextureSet* entryObj = (BGSTextureSet*)((Struct_14021edf0_unk08_el*)handle->bipObj)[((int*)handle)[0]].textureSet;  // src: GUESS (low) handle entry object
             if (entryObj) {
-                relslot((unsigned char**)&matBase->unk48);
-                void** vt = (void**)matBase->unk00;  // src: GUESS (low) material vtable
+                relslot((unsigned char**)&matBase->diffuseTexture);
+                void** vt = (void**)matBase->_refCount;  // src: GUESS (low) material vtable
                 BSTextureSet* tex = (BSTextureSet*)BGSTextureSet_GetAsShaderTextureSet(entryObj);  // src: GUESS (low) texture from entry
                 ((void (*)(void*, int, void*, bool))((const BSLightingShaderMaterialBase_vtbl*)vt)->OnLoadTextureSet)(matBase, 0, tex, true);  // class: RECORDED (receiver seen in the original game)
                 BSLightingShaderProperty_MakeValidForRendering(prop, geom);
@@ -108,7 +108,7 @@ unsigned DoAdjustSkinComplexion::sub_14021edf0(BSTriShape* refr /* src: GUESS (l
             prop->SetMaterial(prop->material, true);
             Loc l;  // src: GUESS (low) stack-local material copy
             BSLightingShaderMaterialBase_CopyMembers(&l, prop->material);
-            BGSTextureSet* entryObj2 = (BGSTextureSet*)((Struct_14021edf0_unk08_el*)handle->bipObj)[((int*)handle)[0]].unk18;  // src: GUESS (low) handle entry object
+            BGSTextureSet* entryObj2 = (BGSTextureSet*)((Struct_14021edf0_unk08_el*)handle->bipObj)[((int*)handle)[0]].textureSet;  // src: GUESS (low) handle entry object
             if (entryObj2) {
                 relslot((unsigned char**)(l.d + 0x48));
                 BSTextureSet* tex2 = (BSTextureSet*)BGSTextureSet_GetAsShaderTextureSet(entryObj2);  // src: GUESS (low) texture from entry

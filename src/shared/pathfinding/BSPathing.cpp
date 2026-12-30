@@ -152,7 +152,7 @@ namespace {
 // Struct_1411c0530_refs: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1411c0530_refs {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -731,9 +731,9 @@ namespace {
 // Struct_1411c0530_a: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411c0530_a {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long items;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 }
@@ -1195,19 +1195,19 @@ namespace {
 struct Struct_1411be520_record {
     unsigned char _pad_0[0x38];
     unsigned int unk38;                 // 38
-    unsigned int unk3C;                 // 3C
-    unsigned int unk40;                 // 40
+    unsigned int tangentY;                 // 3C  src: GUESS (low)
+    unsigned int tangentZ;                 // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
-    float unk48;  // 48
+    float nextPosition;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411be520_record) == 0x4C, "Struct_1411be520_record layout");
 }
 namespace {
 // Struct_1411be520_result: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411be520_result {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
+    unsigned int x;                 // 00  src: GUESS (medium)
+    unsigned int y;                 // 04  src: GUESS (medium)
+    unsigned int z;                 // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411be520_result) == 0xC, "Struct_1411be520_result layout");
 }
@@ -1217,8 +1217,8 @@ namespace {
 struct Struct_1411be5f0_lastSeg {
     unsigned char _pad_0[0x38];
     int unk38;                          // 38
-    int unk3C;                          // 3C
-    int unk40;                          // 40
+    int tangentY;                          // 3C  src: GUESS (low)
+    int tangentZ;                          // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411be5f0_lastSeg) == 0x44, "Struct_1411be5f0_lastSeg layout");
 }
@@ -1226,8 +1226,8 @@ namespace {
 // Struct_1411be5f0_result: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411be5f0_result {
     unsigned char _pad_0[0x4];
-    int unk04;                          // 04
-    int unk08;                          // 08
+    int y;                          // 04  src: GUESS (medium)
+    int z;                          // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411be5f0_result) == 0xC, "Struct_1411be5f0_result layout");
 }
@@ -2131,7 +2131,7 @@ bool BSPathing::BuildNavmeshInfoPathUsingPrecomputedPaths(PathingLockData* start
             s64 cnt = n;  // src: GUESS (medium)
             do {
                 long long obj = *refs;  // src: GUESS (low)
-                if (obj && _InterlockedExchangeAdd((volatile long*)&((Struct_1411c0530_refs*)obj)->unk08[0], -1) == 1)
+                if (obj && _InterlockedExchangeAdd((volatile long*)&((Struct_1411c0530_refs*)obj)->refCount[0], -1) == 1)
                     ((PolymorphicObject*)obj)->DeletingDtor(1);
                 ++refs;
                 --cnt;
@@ -2144,7 +2144,7 @@ bool BSPathing::BuildNavmeshInfoPathUsingPrecomputedPaths(PathingLockData* start
         Walker revWalker;  // src: GUESS (medium)
         found = BSNavmeshInfoSearch_Pathfind(revWalker.b, startA, startB, endA, goalB, goalB2, (long long)&revResult, searchFlags, 1) != 0;  // src: GUESS (low)
         if (found) {
-            long long revEnd = ((long long*)(((Struct_1411c0530_a*)revResult.a)->unk08))[(((Struct_1411c0530_a*)revResult.a)->unk18 - 1)];  // src: GUESS (medium)
+            long long revEnd = ((long long*)(((Struct_1411c0530_a*)revResult.a)->items))[(((Struct_1411c0530_a*)revResult.a)->count - 1)];  // src: GUESS (medium)
             char joinOk;  // src: GUESS (low)
             if (revEnd == goalB2) {
                 joinOk = BSPrecomputedNavmeshInfoPathUtils_ReversePath(&revResult, outPath);
@@ -2648,7 +2648,7 @@ void BSPathing::AdjustPathStartTangent(BSPathingRequest* request /* src: GUESS (
     if (request->start.location.clientData == 1 && movement->firstLoadedVirtualNodeIndex == 0 && movement->unkA0 >= 2) {
         Struct_1411be520_record* record = (Struct_1411be520_record*)*(float**)&movement->unk90;  // src: GUESS (low)
         if (record) {
-            float* farPos = &record->unk48;  // src: GUESS (low)
+            float* farPos = &record->nextPosition;  // src: GUESS (low)
             if (farPos) {
                 float dy = farPos[1] - ((clib::NiPoint3*)record)->y;
                 float dx = farPos[0] - ((float*)record)[0];
@@ -2659,9 +2659,9 @@ void BSPathing::AdjustPathStartTangent(BSPathingRequest* request /* src: GUESS (
                     float resultBuf[4];  // src: GUESS (medium)
                     // retail passes request->start.tangent as the float argument (xmm2)
                     Struct_1411be520_result* result = (Struct_1411be520_result*)BSPathing_ComputeInitialTangentForActor((*(void**)&BSPathing_pInstance), resultBuf, request->start.tangent, record, farPos, request->actorAttributes.radius);  // src: GUESS (medium)
-                    record->unk38 = result->unk00;
-                    record->unk3C = result->unk04;
-                    record->unk40 = result->unk08;
+                    record->unk38 = result->x;
+                    record->tangentY = result->y;
+                    record->tangentZ = result->z;
                 }
             }
         }
@@ -2692,8 +2692,8 @@ void BSPathing::AdjustPathEndTangent(BSPathingRequest* request /* src: GUESS (me
             Struct_1411be5f0_result* result = (Struct_1411be5f0_result*)BSPathing_ComputeFinalTangentForActor(*(void**)&BSPathing_pInstance, tangent, measure, last, request->actorAttributes.radius);  // src: GUESS (low)
             Struct_1411be5f0_lastSeg* lastSeg = (Struct_1411be5f0_lastSeg*)last;
             lastSeg->unk38 = *(int*)result;
-            lastSeg->unk3C = result->unk04;
-            lastSeg->unk40 = result->unk08;
+            lastSeg->tangentY = result->y;
+            lastSeg->tangentZ = result->z;
         }
     }
 }

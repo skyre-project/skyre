@@ -30,7 +30,7 @@ namespace {
 struct Struct_140d50600_a2 {
     Struct_140d50600_unk00* unk00;  // 00
     unsigned char _pad_8[0x58];
-    void* unk60;  // 60
+    void* limit;  // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d50600_a2) == 0x68, "Struct_140d50600_a2 layout");
 }
@@ -59,7 +59,7 @@ extern "C" void* sub_140d50600(GFxMovieRoot__MemoryContextImpl__HeapLimit* self,
     GASRefCountCollector_ForceEmergencyCollect(memContext->ASGC);
     ((*(void**)&self->LastCollectionFootprint)) = (*(void* (**)(void*))(heap->unk00)->unkA0)(heap);
     (*(void (**)(void*, unsigned int))(heap->unk00)->unk30)(heap, 0x20000u);
-    void* res = heap->unk60;
+    void* res = heap->limit;
     ((*(void**)&self->CurrentLimit)) = res;
     return res;
 }

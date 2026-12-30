@@ -6,14 +6,14 @@
 namespace {
 // Struct_1401252f0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401252f0_node {
-    char* unk00;                        // 00
+    char* left;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    char* unk10;                        // 10
+    char* right;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    char* unk20;                        // 20
+    char* key;                        // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
+    unsigned char keyLength[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char keyCapacity[0x8];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401252f0_node) == 0x40, "Struct_1401252f0_node layout");
 }
@@ -51,18 +51,18 @@ extern "C" void** sub_1401252f0(void* out, char** key) {
         do {
             char* kd = key[3] > (char*)0xf ? (char*)key[0] : (char*)key;
             size_t klen = (size_t)key[2];
-            char* nd = *(size_t*)&node->unk38 > 0xf ? node->unk20 : (char*)&node->unk20;
-            size_t nlen = *(size_t*)&node->unk30;
+            char* nd = *(size_t*)&node->keyCapacity > 0xf ? node->key : (char*)&node->key;
+            size_t nlen = *(size_t*)&node->keyLength;
             size_t mn = nlen < klen ? nlen : klen;
             int c = memcmp(nd, kd, mn);
             char* next;
             if (c == 0) {
-                if (nlen < klen) next = node->unk10;
-                else { end = (void**)node; next = node->unk00; }
+                if (nlen < klen) next = node->right;
+                else { end = (void**)node; next = node->left; }
             } else if (c < 0) {
-                next = node->unk10;
+                next = node->right;
             } else {
-                end = (void**)node; next = node->unk00;
+                end = (void**)node; next = node->left;
             }
             node = (Struct_1401252f0_node*)next;
         } while (((char*)node)[0x19] == 0);

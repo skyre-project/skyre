@@ -5,8 +5,8 @@
 namespace {
 // Struct_140aad570_o: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140aad570_o {
-    void* unk00;                        // 00
-    int unk08;                          // 08
+    void* bytes;                        // 00  src: GUESS (medium)
+    int byteCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140aad570_o) == 0x10, "Struct_140aad570_o layout");
@@ -19,7 +19,7 @@ struct Struct_140aad570_s {
     void* data;                        // 00
     int size;                          // 08
     unsigned int capacityAndFlags;                 // 0C
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char inlineBytes[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140aad570_s) == 0x18, "Struct_140aad570_s layout");
 }
@@ -30,18 +30,18 @@ extern "C" void* sub_140aad570(Struct_140aad570_s* self, Struct_140aad570_o* src
     Struct_140aad570_s* s = self;
     Struct_140aad570_o* o = src;
     s->size = 0;
-    s->data = &s->unk10;
+    s->data = &s->inlineBytes;
     s->capacityAndFlags = 0x80000080u;
-    if (o->unk08 > 0x80) {
-        int v = o->unk08;
+    if (o->byteCount > 0x80) {
+        int v = o->byteCount;
         s->data = ((hkMemoryAllocator*)hkContainerTempAllocator_s_alloc)->bufAlloc(&v);
         s->capacityAndFlags = v;
     }
     char* d = (char*)s->data;
-    long long n = o->unk08;
+    long long n = o->byteCount;
     s->size = n;
     if ((int)n > 0) {
-        long long diff = (char*)o->unk00 - d;
+        long long diff = (char*)o->bytes - d;
         do {
             *d = d[diff];
             ++d;

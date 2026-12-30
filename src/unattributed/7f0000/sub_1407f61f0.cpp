@@ -25,10 +25,10 @@ namespace {
 // Struct_1407f61f0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407f61f0_self {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* parentNode;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    void* unk20;                         // 20
-    Struct_1407f61f0_self_unk28* unk28;  // 28
+    void* light;                         // 20  src: GUESS (medium)
+    Struct_1407f61f0_self_unk28* lightOwner;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407f61f0_self) == 0x30, "Struct_1407f61f0_self layout");
 }
@@ -40,16 +40,16 @@ extern "C" NiLight* TESObjectLIGH_GenDynamic(TESObjectLIGH* self, TESObjectREFR*
 
 extern "C" void sub_1407f61f0(Struct_1407f61f0_self* self /* src: GUESS (medium) object whose +0x20 slot caches the pointer */) {
     if (*(float*)appTimer_2 < *(float*)fHitEffectThresholdMod_Combat) {
-        long long* source = (long long*)self->unk10;  // src: GUESS (low) pointer at +0x10 passed as call arg
+        long long* source = (long long*)self->parentNode;  // src: GUESS (low) pointer at +0x10 passed as call arg
         if (source) {
-            Opaque_1407f61f0_owner* owner = (Opaque_1407f61f0_owner*)self->unk28->unk98;  // src: GUESS (low) chain +0x28 -> +0x98
+            Opaque_1407f61f0_owner* owner = (Opaque_1407f61f0_owner*)self->lightOwner->unk98;  // src: GUESS (low) chain +0x28 -> +0x98
             if (owner) {
                 NiPointLight* newPtr = (NiPointLight*)TESObjectLIGH_GenDynamic((TESObjectLIGH*)owner, 0, (NiAVObject*)source, 1, 0, 0);  // src: GUESS (medium) new ref-counted object
-                volatile long* oldPtr = (volatile long*)self->unk20;  // src: GUESS (medium) previously cached object
+                volatile long* oldPtr = (volatile long*)self->light;  // src: GUESS (medium) previously cached object
                 if ((void*)oldPtr != (void*)newPtr) {
                     if (newPtr)
                         _InterlockedIncrement((volatile long*)&newPtr->_refCount);
-                    self->unk20 = newPtr;
+                    self->light = newPtr;
                     if (oldPtr) {
                         // Release the old object; destroy it when the count drops to zero.
                         if (_InterlockedExchangeAdd(oldPtr + 2, -1) == 1) {

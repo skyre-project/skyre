@@ -8,7 +8,7 @@ namespace {
 // Struct_141399390_ctl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141399390_ctl {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141399390_ctl) == 0xC, "Struct_141399390_ctl layout");
 }
@@ -17,8 +17,8 @@ namespace {
 // Struct_141399390_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141399390_p {
     char* unk00;                        // 00
-    unsigned char unk08[0x4];           // 08  src: SHAPE (embedded object: address only)
-    int unk0C;                          // 0C
+    unsigned char refCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int weakCount;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141399390_p) == 0x10, "Struct_141399390_p layout");
 }
@@ -29,15 +29,15 @@ extern "C" long long sub_141399390(long long* user /* src: GUESS (low) */, long 
     long long copy[2] = {0, 0};
     Struct_141399390_ctl* ctl = (Struct_141399390_ctl*)source[1];
     if (ctl)
-        _InterlockedIncrement((volatile long*)&ctl->unk08);
+        _InterlockedIncrement((volatile long*)&ctl->refCount);
     copy[0] = source[0];
     copy[1] = source[1];
     bnet_NotificationUser_Subscribe_ByName(user, proxyOut, copy, subscriptionName, 1, a5, a6, callback, factory);
     Struct_141399390_p* p = (Struct_141399390_p*)source[1];
     if (p) {
-        if (_InterlockedExchangeAdd((volatile long*)&p->unk08, -1) == 1) {
+        if (_InterlockedExchangeAdd((volatile long*)&p->refCount, -1) == 1) {
             (*(void (**)(void*))(p->unk00))(p);
-            if (_InterlockedExchangeAdd((volatile long*)&p->unk0C, -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&p->weakCount, -1) == 1)
                 (*(void (**)(void*))(p->unk00 + 8))(p);
         }
     }

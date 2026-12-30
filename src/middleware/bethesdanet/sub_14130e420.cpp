@@ -11,7 +11,7 @@ typedef void* (*JobDeleterFn)(void* job);  // src: GUESS (confidence: medium) (s
 // Struct_14130e420_task: a queued task; src: SHAPE (fields as this function uses them)
 struct Struct_14130e420_task {
     void** vtbl;                        // 00
-    void* unk08;                        // 08  // src: GUESS (confidence: low) (result handed to the queue's slot 5)
+    void* result;                        // 08  // src: GUESS (confidence: low) (result handed to the queue's slot 5); name src: GUESS (medium)
     char started;                       // 10  // src: GUESS (confidence: medium) (set once after slot 2 is called)
 };
 static_assert(sizeof(Struct_14130e420_task) == 0x18, "Struct_14130e420_task layout");
@@ -20,7 +20,7 @@ static_assert(offsetof(Struct_14130e420_task, started) == 0x10, "started offset"
 // Struct_14130e420_entry: one 16-byte queue element; src: SHAPE
 struct Struct_14130e420_entry {
     Struct_14130e420_task* task;        // 00
-    void* unk08;                        // 08
+    void* deleter;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14130e420_entry) == 0x10, "Struct_14130e420_entry layout");
 
@@ -61,7 +61,7 @@ static_assert(sizeof(Struct_14130e420_owner) == 0x90, "Struct_14130e420_owner la
 // Struct_14130e420_queue: the object of vtbl_141ae8920; src: SHAPE
 struct Struct_14130e420_queue {
     void** vtbl;                        // 000
-    unsigned long long unk008;          // 008
+    unsigned long long status;          // 008  src: GUESS (low)
     unsigned char _pad_10[0x10];
     Struct_14130e420_entry* begin;      // 020
     Struct_14130e420_entry* end;        // 028
@@ -73,13 +73,13 @@ struct Struct_14130e420_queue {
     unsigned char _pad_150[0x8];
     Struct_14130e420_owner* owner;  // 158
     unsigned char _pad_160[0x8];
-    int unk168;  // 168
+    int pendingCount;  // 168  src: GUESS (low)
     unsigned char _pad_16c[0x4];
 };
 static_assert(offsetof(Struct_14130e420_queue, count) == 0x38, "count offset");
 static_assert(offsetof(Struct_14130e420_queue, jobResult) == 0x140, "jobResult offset");
 static_assert(offsetof(Struct_14130e420_queue, owner) == 0x158, "owner offset");
-static_assert(offsetof(Struct_14130e420_queue, unk168) == 0x168, "unk168 offset");
+static_assert(offsetof(Struct_14130e420_queue, pendingCount) == 0x168, "unk168 offset");
 static_assert(sizeof(Struct_14130e420_queue) == 0x170, "Struct_14130e420_queue layout");
 
 }  // namespace
@@ -127,16 +127,16 @@ extern "C" void sub_14130e420(Struct_14130e420_queue* self /* src: GUESS (high) 
             ((TaskFn)task->vtbl[0x18 / 8])(task);
         }
         TaskIsDone(task);
-        if (task->unk08)
-            ((QueueResultFn)self->vtbl[0x28 / 8])(self, task->unk08);
+        if (task->result)
+            ((QueueResultFn)self->vtbl[0x28 / 8])(self, task->result);
     }
 
     ((QueueFn)self->vtbl[0x38 / 8])(self);
 
-    if (self->unk168 != 0 || !self->pendingJob)
+    if (self->pendingCount != 0 || !self->pendingJob)
         return;
 
-    if (self->unk008 == kJobMarker)
+    if (self->status == kJobMarker)
         self->pendingJob->unk88 = kJobMarker;
     self->jobResult = ((JobGetFn)self->pendingJob->vtbl[0x10 / 8])(self->pendingJob);
 

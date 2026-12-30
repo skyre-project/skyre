@@ -12,9 +12,9 @@ static_assert(sizeof(Struct_140d17710_unk00_el) == 0x20, "Struct_140d17710_unk00
 namespace {
 // Struct_140d17710_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d17710_a1 {
-    Struct_140d17710_unk00_el* unk00;   // 00
+    Struct_140d17710_unk00_el* entries;   // 00  src: GUESS (medium)
     unsigned long long size;           // 08  src: GUESS (low)
-    unsigned long long unk10;           // 10
+    unsigned long long capacity;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d17710_a1) == 0x18, "Struct_140d17710_a1 layout");
 }
@@ -27,7 +27,7 @@ extern "C" void sub_140d17710(Struct_140d17710_a1* self, unsigned long long newS
     Struct_140d17710_a1* arr = self;
     unsigned long long oldSize = arr->size;
     if (newSize < oldSize) {
-        char* p = (char*)arr->unk00 + 0x20 * oldSize - 0x20;
+        char* p = (char*)arr->entries + 0x20 * oldSize - 0x20;
         unsigned long long n = oldSize - newSize;
         if (oldSize != newSize) {
             do {
@@ -36,14 +36,14 @@ extern "C" void sub_140d17710(Struct_140d17710_a1* self, unsigned long long newS
                 --n;
             } while (n);
         }
-        if (newSize < (arr->unk10 >> 1))
+        if (newSize < (arr->capacity >> 1))
             GArrayDataBase_GASValue_Reserve_17520(self, self, newSize);
-    } else if (newSize >= arr->unk10) {
+    } else if (newSize >= arr->capacity) {
         GArrayDataBase_GASValue_Reserve_17520(self, self, newSize + (newSize >> 2));
     }
     arr->size = newSize;
     if (newSize > oldSize) {
-        char* q = (char*)(arr->unk00)[oldSize].unk00;
+        char* q = (char*)(arr->entries)[oldSize].unk00;
         unsigned long long n = newSize - oldSize;
         while (n) {
             *q = 0;

@@ -128,9 +128,9 @@ namespace {
 struct Struct_14028ff50_self {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x30];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk38[0x30];          // 38  src: SHAPE (embedded object: address only)
+    unsigned char map[0x30];          // 38  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unk68[0x38];          // 68  src: SHAPE (embedded object: address only)
-    unsigned char unkA0[0x30];          // A0  src: SHAPE (embedded object: address only)
+    unsigned char table[0x30];          // A0  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unkD0[0x8];           // D0  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14028ff50_self) == 0xD8, "Struct_14028ff50_self layout");
@@ -364,9 +364,9 @@ void BGSLargeRefData::Destruct_14028ff50() {
     try {
         BGSLargeRefData_ClearAllOverlapData(self);
         sub_140293c90(&self->unkD0);
-        Table_Clear(&self->unkA0);
+        Table_Clear(&self->table);
         sub_140293bd0(&self->unk68);
-        BSTHashMap_dtor_93b10(&self->unk38);
+        BSTHashMap_dtor_93b10(&self->map);
     } catch (...) {
         throw;
     }

@@ -9,7 +9,7 @@ struct Struct_1410864c0_a {
     unsigned char _pad_8[0x18];
     void* unk20;  // 20
     unsigned char _pad_28[0x70];
-    void* unk98;  // 98
+    void* shapeData;  // 98  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410864c0_a) == 0xA0, "Struct_1410864c0_a layout");
 }
@@ -22,13 +22,13 @@ extern "C" void** sub_1410864c0(Struct_1410864c0_a* self) {
     Struct_1410864c0_a* a = self;
     a->unk00 = hkPackedNiTriStripsShape_vftable;
     a->unk20 = hkPackedNiTriStripsShape_vftable_20;
-    volatile long* v = (volatile long*)a->unk98;
+    volatile long* v = (volatile long*)a->shapeData;
     if (v) {
-        a->unk98 = 0;
+        a->shapeData = 0;
         if (_InterlockedExchangeAdd(v + 2, -1) == 1)
             (*(void (**)(void*))(*(char**)v + 8))((void*)v);
     }
-    volatile long* w = (volatile long*)a->unk98;
+    volatile long* w = (volatile long*)a->shapeData;
     if (w && _InterlockedExchangeAdd(w + 2, -1) == 1)
         (*(void (**)(void*))(*(char**)w + 8))((void*)w);
     a->unk20 = hkpShapeContainer_vftable;

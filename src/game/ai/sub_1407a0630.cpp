@@ -8,9 +8,9 @@
 namespace {
 // Struct_1407a0630_second: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407a0630_second {
-    int unk00;  // 00
+    int capacity;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x404];
-    unsigned char unk408[0x8];  // 408  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 408  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407a0630_second) == 0x410, "Struct_1407a0630_second layout");
 }
@@ -19,8 +19,8 @@ namespace {
 // Struct_1407a0630_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407a0630_self {
     unsigned char _pad_0[0x108];
-    unsigned char unk108[0x8];          // 108  src: SHAPE (embedded object: address only)
-    unsigned char unk110[0x410];        // 110  src: SHAPE (embedded object: address only)
+    unsigned char arbiterCount[0x8];          // 108  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char agents[0x410];        // 110  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk520[0x8];          // 520  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1407a0630_self) == 0x528, "Struct_1407a0630_self layout");
@@ -66,10 +66,10 @@ static_assert(sizeof(Record) == 0x20, "record layout");
 extern "C" int* sub_1407a0630(int* obj /* src: GUESS (medium) */) {
     Struct_1407a0630_self* self = (Struct_1407a0630_self*)obj;  // src: GUESS (medium) base pointer as bytes for offset access
     *obj = 0x80000000;
-    BSTArrayBase_ctor(&self->unk108);
-    Struct_1407a0630_second* second = (Struct_1407a0630_second*)&self->unk110;  // src: GUESS (medium) second table inside the object
-    second->unk00 = 0x80000000;
-    BSTArrayBase_ctor(&second->unk408);
+    BSTArrayBase_ctor(&self->arbiterCount);
+    Struct_1407a0630_second* second = (Struct_1407a0630_second*)&self->agents;  // src: GUESS (medium) second table inside the object
+    second->capacity = 0x80000000;
+    BSTArrayBase_ctor(&second->count);
     char* backRef = (char*)&self->unk520;  // src: GUESS (medium) back-pointer target
     ActiveSetForMotionDrivenFlightLo_pInstance = backRef ? backRef - 0x520 : 0;
     {

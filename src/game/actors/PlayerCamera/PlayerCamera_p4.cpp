@@ -20,7 +20,7 @@ namespace {
 // Struct_1408f9710_unk40: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1408f9710_unk40 {
     unsigned char _pad_0[0xE0];
-    signed char unkE0;  // E0
+    signed char isVehicle;  // E0  src: GUESS (low)
 };
 }
 
@@ -28,7 +28,7 @@ namespace {
 // Struct_1408f9710_owner_p: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1408f9710_owner_p {
     unsigned char _pad_0[0xF8];
-    void* unkF8;  // F8
+    void* currentProcess;  // F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408f9710_owner_p) == 0x100, "Struct_1408f9710_owner_p layout");
 }
@@ -37,7 +37,7 @@ namespace {
 // Struct_1408f9710_primary: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1408f9710_primary {
     unsigned char _pad_0[0x3C];
-    signed char unk3C;  // 3C
+    signed char isLocked;  // 3C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408f9710_primary) == 0x3D, "Struct_1408f9710_primary layout");
 }
@@ -46,7 +46,7 @@ namespace {
 // Struct_1408f9710_targetRef_p: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1408f9710_targetRef_p {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* baseObject;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408f9710_targetRef_p) == 0x48, "Struct_1408f9710_targetRef_p layout");
 }
@@ -181,7 +181,7 @@ void PlayerCamera::StopFurnitureMode(bool force /* src: GUESS (high) */) {
     SKD_FN(1408f9710);
     Struct_1408f9710_primary* primary = (Struct_1408f9710_primary*)((char*)this->cameraStates[5]);  // src: GUESS (medium) primary record at +0xe0
     if (this->currentState == this->cameraStates[8] && !force) this->StopAnimatedMode();
-    if (this->IsInFurnitureMode() && (!force || !primary->unk3C)) {
+    if (this->IsInFurnitureMode() && (!force || !primary->isLocked)) {
         if (this->currentState == this->cameraStates[5]) {
             this->SetState(this->PopState());
             return;
@@ -196,12 +196,12 @@ void PlayerCamera::StopFurnitureMode(bool force /* src: GUESS (high) */) {
         if (idx != 0xffffffff) sub_1408fc9b0(&this->tempReturnStates, idx, 1);
     } else if (!force && this->cameraStates[9]) {
         HRef owner;  // src: GUESS (medium) owner ref from +0x3c handle
-        if (BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->cameraTarget, &owner) && ((Struct_1408f9710_owner_p*)owner.p)->unkF8) {
+        if (BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->cameraTarget, &owner) && ((Struct_1408f9710_owner_p*)owner.p)->currentProcess) {
             char tmp[16];  // src: GUESS (low) scratch buffer for handle lookup
-            void* handle = AIProcess_GetOccupiedFurniture(((Struct_1408f9710_owner_p*)owner.p)->unkF8, tmp);  // src: GUESS (medium) process target handle
+            void* handle = AIProcess_GetOccupiedFurniture(((Struct_1408f9710_owner_p*)owner.p)->currentProcess, tmp);  // src: GUESS (medium) process target handle
             HRef targetRef;  // src: GUESS (medium) resolved target ref
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handle, &targetRef);
-            if (targetRef.p && ((Struct_1408f9710_targetRef_p*)targetRef.p)->unk40 && ((Struct_1408f9710_unk40*)(((Struct_1408f9710_targetRef_p*)targetRef.p)->unk40))->unkE0) {
+            if (targetRef.p && ((Struct_1408f9710_targetRef_p*)targetRef.p)->baseObject && ((Struct_1408f9710_unk40*)(((Struct_1408f9710_targetRef_p*)targetRef.p)->baseObject))->isVehicle) {
                 this->SetState(this->PopState());
                 this->allowAutoVanityMode = bDisableAutoVanityMode_Camera == 0;
             }

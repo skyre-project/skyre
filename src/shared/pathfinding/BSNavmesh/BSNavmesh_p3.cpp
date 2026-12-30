@@ -89,18 +89,18 @@ namespace {
 // Struct_1411e0100_arRetOtherEdge: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411e0100_arRetOtherEdge {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char triangleIndex[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char edgeIndex[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411e0100_arRetOtherEdge) == 0x18, "Struct_1411e0100_arRetOtherEdge layout");
 }
 namespace {
 // Struct_1411e0100_descriptor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411e0100_descriptor {
-    void* unk00;                        // 00
-    unsigned short unk08;               // 08
+    void* navmesh;                        // 00  src: GUESS (medium)
+    unsigned short triangleIndex;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
-    unsigned int unk10;  // 10
+    unsigned int edgeIndex;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1411e0100_descriptor) == 0x18, "Struct_1411e0100_descriptor layout");
@@ -427,7 +427,7 @@ unsigned char BSNavmesh::GetMatchingEdge(void* arRetOtherEdge__p) {
     Struct_1411e0100_descriptor* arThisEdge /* name src: FO4_PDB */ = (Struct_1411e0100_descriptor*)this;
     Struct_1411e0100_arRetOtherEdge* arRetOtherEdge /* name src: FO4_PDB */ = (Struct_1411e0100_arRetOtherEdge*)arRetOtherEdge__p;
     // descriptor: +0 ptr, +8 u16, +0x10 u32; outSlots: three consecutive 8-byte slots
-    return BSNavmesh_GetMatchingEdge_dfdd0(arThisEdge->unk00, arThisEdge->unk08, arThisEdge->unk10, arRetOtherEdge, &arRetOtherEdge->unk08, &arRetOtherEdge->unk10);
+    return BSNavmesh_GetMatchingEdge_dfdd0(arThisEdge->navmesh, arThisEdge->triangleIndex, arThisEdge->edgeIndex, arRetOtherEdge, &arRetOtherEdge->triangleIndex, &arRetOtherEdge->edgeIndex);
 }
 
 // sub_1411e4c50  name: BSNavmesh::SetEmptyEdgeExtraInfo  // src: FO4_PDB (?SetEmptyEdgeExtraInfo@BSNavmesh@@QEAAPEAUBSNavmeshEdgeExtraInfo@@GH@Z, matched within its source file (tools: small pool), confidence: medium: score 12.7, gap 7.9)

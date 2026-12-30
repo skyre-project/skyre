@@ -19,9 +19,9 @@ namespace {
 // Struct_14158f800_dst: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14158f800_dst {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    char* unk10;                        // 10
-    char* unk18;                        // 18
+    char* positions;                        // 08  src: GUESS (medium)
+    char* colors;                        // 10  src: GUESS (low)
+    char* lineFlags;                        // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14158f800_dst) == 0x20, "Struct_14158f800_dst layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_14158f800_srcBytes: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14158f800_srcBytes {
     unsigned char _pad_0[0x8];
-    Struct_14158f800_unk08_el* unk08;  // 08
+    Struct_14158f800_unk08_el* items;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14158f800_srcBytes) == 0x10, "Struct_14158f800_srcBytes layout");
 }
@@ -39,9 +39,9 @@ namespace {
 // Struct_14158f800_srcHeader: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14158f800_srcHeader {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* positions;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int vertexCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14158f800_srcHeader) == 0x20, "Struct_14158f800_srcHeader layout");
@@ -55,7 +55,7 @@ extern "C" long long sub_14158f800(Struct_14158f800_dst* dst /* src: GUESS (medi
                                    Struct_14158f800_srcBytes* srcVec16 /* src: GUESS (low) */,
                                    Struct_14158f800_srcBytes* srcBytes /* src: GUESS (low) */) {
     long long byteValue;  // src: GUESS (low)
-    unsigned int sum = *(unsigned int*)dst + srcHeader->unk18;  // src: GUESS (medium)
+    unsigned int sum = *(unsigned int*)dst + srcHeader->vertexCount;  // src: GUESS (medium)
     if (sum > 0xFFFF) {
         Struct_14158f5b0* grown = (Struct_14158f5b0*)BSNiLinesConstructor_CreateGeometry(dst);  // src: GUESS (medium)
         if (grown) {
@@ -77,18 +77,18 @@ extern "C" long long sub_14158f800(Struct_14158f800_dst* dst /* src: GUESS (medi
         }
     }
     long long index = 0;  // src: GUESS (medium)
-    for (index = 0; (unsigned int)index < srcHeader->unk18; ++*(unsigned int*)dst) {
-        char* srcData = (char*)srcHeader->unk08;  // src: GUESS (medium)
-        char* dstData = dst->unk08;  // src: GUESS (medium)
+    for (index = 0; (unsigned int)index < srcHeader->vertexCount; ++*(unsigned int*)dst) {
+        char* srcData = (char*)srcHeader->positions;  // src: GUESS (medium)
+        char* dstData = dst->positions;  // src: GUESS (medium)
         long long dstOffset = 3LL * *(unsigned int*)dst;  // src: GUESS (low)
         *(unsigned int*)(dstData + 4 * dstOffset) = *(unsigned int*)(srcData + 0xC * index);
         *(unsigned int*)(dstData + 4 * dstOffset + 4) = *(unsigned int*)(srcData + 0xC * index + 4);
         *(unsigned int*)(dstData + 4 * dstOffset + 8) = *(unsigned int*)(srcData + 0xC * index + 8);
-        *(__m128i*)(dst->unk10 + 0x10LL * *(unsigned int*)dst) =
-            *(__m128i*)(srcVec16->unk08)[(unsigned int)index].unk00;
-        byteValue = *(unsigned char*)(index + (char*)srcBytes->unk08);
+        *(__m128i*)(dst->colors + 0x10LL * *(unsigned int*)dst) =
+            *(__m128i*)(srcVec16->items)[(unsigned int)index].unk00;
+        byteValue = *(unsigned char*)(index + (char*)srcBytes->items);
         index = (unsigned int)(index + 1);
-        *(unsigned char*)(*(unsigned int*)dst + dst->unk18) = byteValue;
+        *(unsigned char*)(*(unsigned int*)dst + dst->lineFlags) = byteValue;
     }
     return byteValue;  // src: GUESS (low)
 }

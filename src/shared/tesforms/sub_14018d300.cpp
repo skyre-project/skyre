@@ -11,9 +11,9 @@
 namespace {
 // Struct_14018d300_14018d300_el: the fields this code uses; src: SHAPE (5 accesses, class not known)
 struct Struct_14018d300_14018d300_el {
-    unsigned int unk00;                 // 00
-    int unk04;                          // 04
-    unsigned int unk08;                 // 08
+    unsigned int actorHandle;                 // 00  src: GUESS (medium)
+    int key;                          // 04  src: GUESS (medium)
+    unsigned int expireTime;                 // 08  src: GUESS (medium)
 };
 }
 extern "C" char DAT_1417e16e8[];  // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> vtable
@@ -32,16 +32,16 @@ extern "C" unsigned long long sub_14018d300(clib::BSTArray<void>* arr /* src: GU
     unsigned long long r = i;  // src: GUESS (medium) slot index
     if (i != 0xffffffff) {
         char* d = (char*)arr->data;  // src: GUESS (medium) entry base
-        *(unsigned*)&((Struct_14018d300_14018d300_el*)d)[r].unk00 = 0;
-        *(unsigned*)&((Struct_14018d300_14018d300_el*)d)[r].unk08 = 0xff7fffff;
+        *(unsigned*)&((Struct_14018d300_14018d300_el*)d)[r].actorHandle = 0;
+        *(unsigned*)&((Struct_14018d300_14018d300_el*)d)[r].expireTime = 0xff7fffff;
         if (sourceLink != 0) {
             s64 tmp;  // src: GUESS (low)
             // TESObjectREFR::GetHandle-style resolve of the actor into a value pointer
             unsigned* v = ((Actor*)sourceLink)->GetActorHandle((unsigned*)&tmp);  // src: GUESS (low) resolved value pointer
-            *(unsigned*)&((Struct_14018d300_14018d300_el*)d)[r].unk00 = *v;
+            *(unsigned*)&((Struct_14018d300_14018d300_el*)d)[r].actorHandle = *v;
         }
-        ((Struct_14018d300_14018d300_el*)d)[r].unk04 = key;
-        *(float*)&((Struct_14018d300_14018d300_el*)d)[r].unk08 = AITimer_fTimer + t;
+        ((Struct_14018d300_14018d300_el*)d)[r].key = key;
+        *(float*)&((Struct_14018d300_14018d300_el*)d)[r].expireTime = AITimer_fTimer + t;
     }
     return r;
 }

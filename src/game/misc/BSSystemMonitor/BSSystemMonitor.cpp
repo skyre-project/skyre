@@ -59,8 +59,8 @@ __forceinline void ReleaseGuard(char* recursiveLock /* src: GUESS (medium) */) {
 namespace {
 // Struct_1415945b0_lockGuard: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415945b0_lockGuard {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int ownerThread;                 // 00  src: GUESS (medium)
+    unsigned int lockCount;                 // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415945b0_lockGuard) == 0x8, "Struct_1415945b0_lockGuard layout");
 }
@@ -68,7 +68,7 @@ namespace {
 // Struct_1415945b0_request: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415945b0_request {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int length;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415945b0_request) == 0x8, "Struct_1415945b0_request layout");
 }
@@ -79,13 +79,13 @@ struct Opaque_141594640_data1;
 namespace {
 // Struct_141594640_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141594640_entry {
-    unsigned int unk00;  // 00
+    unsigned int frameCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x200];         // 08
-    void* unk208;                       // 208
-    void* unk210;                       // 210
+    unsigned char stackFrames[0x200];         // 08  src: GUESS (medium)
+    void* address;                       // 208  src: GUESS (medium)
+    void* byteCount;                       // 210  src: GUESS (low)
     int code;                         // 218  src: GUESS (low)
-    int unk21C;                         // 21C
+    int memContext;                         // 21C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141594640_entry) == 0x220, "Struct_141594640_entry layout");
 }
@@ -95,8 +95,8 @@ extern "C" unsigned int DAT_1420da548;
 namespace {
 // Struct_1415947b0_autoLock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415947b0_autoLock {
-    int unk00;                          // 00
-    int unk04;                          // 04
+    int ownerThread;                          // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415947b0_autoLock) == 0x8, "Struct_1415947b0_autoLock layout");
 }
@@ -781,19 +781,19 @@ unsigned long BSSystemMonitor::SendClientMessage(void* request__p) {
     BSAutoLock_BSSpinLock_ctor(&lockGuard, &self->socketSendLock);
     // vfunc at self+0x70 is called with the request's length field at +4
     DWORD result = (*(DWORD(**)(void*, void*, void*, DWORD))(self->socket))(
-        &self->socket, &outBuf, request, request->unk04);
+        &self->socket, &outBuf, request, request->length);
     Struct_1415945b0_lockGuard* lockOwner = lockGuard;  // src: GUESS (medium) - owner thread id at +0, recursion count at +4
     if (lockOwner) {
         _mm_lfence();
         result = ((DWORD(*)())GetCurrentThreadId)();
-        if ((DWORD)lockOwner->unk00 == result) {
-            if ((DWORD)lockOwner->unk04 == 1) {
+        if ((DWORD)lockOwner->ownerThread == result) {
+            if ((DWORD)lockOwner->lockCount == 1) {
                 // last recursion level: clear owner and release the lock
-                lockOwner->unk00 = 0;
+                lockOwner->ownerThread = 0;
                 _mm_mfence();
-                return _InterlockedCompareExchange((volatile long*)&lockOwner->unk04, 0, 1);
+                return _InterlockedCompareExchange((volatile long*)&lockOwner->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&lockOwner->unk04);
+                _InterlockedDecrement((volatile long*)&lockOwner->lockCount);
             }
         }
     }
@@ -827,12 +827,12 @@ void BSSystemMonitor::SendClientMemOpMessage(int code /* src: GUESS (low) */, vo
     return;
 LABEL_7:
     if (*pending) {
-        entry->unk00 = 0;
-        entry->unk208 = data0;
-        entry->unk210 = data1;
+        entry->frameCount = 0;
+        entry->address = data0;
+        entry->byteCount = data1;
         entry->code = code;
-        entry->unk21C = data2;
-        entry->unk00 = RtlCaptureStackBackTrace(4, g_BSSystemMonitor_SendClientMemOpMessage_int, (PVOID*)&entry->unk08, nullptr);
+        entry->memContext = data2;
+        entry->frameCount = RtlCaptureStackBackTrace(4, g_BSSystemMonitor_SendClientMemOpMessage_int, (PVOID*)&entry->stackFrames, nullptr);
         BSTLocklessQueue_PtrMultiProdCons_Add(((unsigned char*)&((BSSystemMonitor*)queue)->unk880F0), entry);
         // ring indices are 11 bits wide (0x800 slots); compute occupancy with wraparound
         headIdx = ((BSSystemMonitor*)queue)->unk8C0F0 & 0x7FF;
@@ -872,13 +872,13 @@ unsigned long BSSystemMonitor::SendMemoryCapture() {
     if (record) {
         _mm_lfence();
         ret = GetCurrentThreadId();  // ret is reused to hold the current thread id
-        if (record->unk00 == (int)ret) {  // owner thread id matches current thread
-            if (record->unk04 == 1) {  // last recursion level: release
-                record->unk00 = 0;
+        if (record->ownerThread == (int)ret) {  // owner thread id matches current thread
+            if (record->lockCount == 1) {  // last recursion level: release
+                record->ownerThread = 0;
                 _mm_mfence();
-                return _InterlockedCompareExchange((volatile long*)&record->unk04, 0, 1);
+                return _InterlockedCompareExchange((volatile long*)&record->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&record->unk04);
+                _InterlockedDecrement((volatile long*)&record->lockCount);
             }
         }
     }

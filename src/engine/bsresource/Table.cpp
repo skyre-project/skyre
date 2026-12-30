@@ -77,7 +77,7 @@ namespace {
 // Struct_14042f6b0_lastChunk: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14042f6b0_lastChunk {
     unsigned char _pad_0[0x400];
-    unsigned long long unk400;  // 400
+    unsigned long long nextChunk;  // 400  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14042f6b0_lastChunk) == 0x408, "Struct_14042f6b0_lastChunk layout");
 }
@@ -160,7 +160,7 @@ void Table::Rehash() {
             u64* srcSlot = t->data + idx;  // src: GUESS (medium)
             if (*srcSlot && *srcSlot != (unsigned long long)g_BSResource_EntryDB_GetOrCreateEntry_2bbb0_pEntry) {
                 unsigned long long* chunk;  // src: GUESS (medium)
-                if (!lastChunk || (chunk = q.cur, q.cur == (unsigned long long*)&lastChunk->unk400)) {
+                if (!lastChunk || (chunk = q.cur, q.cur == (unsigned long long*)&lastChunk->nextChunk)) {
                     chunk = q.freeList;
                     if (q.freeList)
                         q.freeList = (unsigned long long*)chunk[0x80];
@@ -188,14 +188,14 @@ void Table::Rehash() {
             unsigned long long* iterChunk;  // src: GUESS (medium)
             if (curPos == (unsigned long long)q.cur) {
                 iterPos = q.cur;
-                if (lastChunk && q.cur >= (unsigned long long*)&lastChunk->unk400 && lastChunk->unk400) iterPos = (unsigned long long*)lastChunk->unk400;
+                if (lastChunk && q.cur >= (unsigned long long*)&lastChunk->nextChunk && lastChunk->nextChunk) iterPos = (unsigned long long*)lastChunk->nextChunk;
                 iterChunk = 0;
             } else {
                 iterPos = 0;
                 iterChunk = q.head;
                 if (iterChunk) iterPos = (unsigned long long*)curPos;
             }
-            if (lastChunk && q.cur >= (unsigned long long*)&lastChunk->unk400 && lastChunk->unk400) endCur = (unsigned long long*)lastChunk->unk400;
+            if (lastChunk && q.cur >= (unsigned long long*)&lastChunk->nextChunk && lastChunk->nextChunk) endCur = (unsigned long long*)lastChunk->nextChunk;
             memset(t->data, 0, 8ull * t->size);
             while (iterPos != endCur) {
                 unsigned* entry = (unsigned*)*iterPos;  // src: GUESS (medium)

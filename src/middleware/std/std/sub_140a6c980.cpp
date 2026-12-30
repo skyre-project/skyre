@@ -6,7 +6,7 @@ namespace {
 struct Struct_140a6c980_src {
     unsigned char _pad_0[0x8];
     void* unk08;                        // 08
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char hashMap[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a6c980_src) == 0x18, "Struct_140a6c980_src layout");
 }
@@ -16,7 +16,7 @@ namespace {
 struct Struct_140a6c980_dst {
     void* unk00;                        // 00
     void* unk08;                        // 08
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char hashMap[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a6c980_dst) == 0x18, "Struct_140a6c980_dst layout");
 }
@@ -28,6 +28,6 @@ extern "C" void* sub_140a6c980(Struct_140a6c980_src* src, Struct_140a6c980_dst* 
     Struct_140a6c980_dst* dst = dest;
     dst->unk00 = std_BSUserContent_BSTArrayHeapAllocator_Ref_vftable_3;
     dst->unk08 = src->unk08;
-    BSTHashMap_CopyFrom_84950(&dst->unk10, &src->unk10);
+    BSTHashMap_CopyFrom_84950(&dst->hashMap, &src->hashMap);
     return dst;
 }

@@ -16,11 +16,11 @@ static_assert(sizeof(Struct_140610670_entry) == 0x40, "Struct_140610670_entry la
 namespace {
 // Struct_140610670_query: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140610670_query {
-    int unk00;                          // 00
+    int contentId;                          // 00  src: GUESS (medium)
     int unk04;                          // 04
-    void* unk08;                        // 08
+    void* name;                        // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* altName;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140610670_query) == 0x20, "Struct_140610670_query layout");
 }
@@ -71,7 +71,7 @@ extern "C" char sub_140610670(void* ctx /* src: GUESS (low) */, Struct_140610670
             } rec;  // src: GUESS (medium)
             static_assert(sizeof(rec) == 0x28, "retail size");
             int(&ids)[2] = rec.ids;  // src: GUESS (medium)
-            ids[0] = query->unk00;
+            ids[0] = query->contentId;
             ids[1] = query->unk04;
             unsigned char(&slf_String1)[0x10] = rec.s1;
             using slf_String1_t0 = char*;
@@ -83,7 +83,7 @@ extern "C" char sub_140610670(void* ctx /* src: GUESS (low) */, Struct_140610670
             String1 = 0;
             s1Tail = 0;
             char* key1 = str_Empty_19;  // src: GUESS (medium)
-            if (query->unk08) key1 = (char*)query->unk08;
+            if (query->name) key1 = (char*)query->name;
             BSString_Set_0d710(&String1, key1, 0);
             auto& secondKey = rec.s3;  // src: GUESS (medium)
             secondKey.a = 0;
@@ -91,7 +91,7 @@ extern "C" char sub_140610670(void* ctx /* src: GUESS (low) */, Struct_140610670
             long long& s3a = secondKey.a;  // src: GUESS (low)
             int& s3b = secondKey.b;  // src: GUESS (low)
             char* key2 = str_Empty_19;  // src: GUESS (medium)
-            if (query->unk18) key2 = (char*)query->unk18;
+            if (query->altName) key2 = (char*)query->altName;
             BSString_Set_0d710(&s3a, key2, 0);
 
             const char* entryName = str_Empty_19;  // src: GUESS (medium)

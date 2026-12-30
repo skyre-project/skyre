@@ -91,9 +91,9 @@ namespace {
 // Struct_140399950_curForm: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140399950_curForm {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int formId;  // 14  src: GUESS (medium)
     unsigned char _pad_18[0x18];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char actorBaseData[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 }
 struct Opaque_140398d80_self;
@@ -380,22 +380,22 @@ unsigned int BGSQuestInstanceText::GetFullNameFormIDForRef(TESObjectREFR* self) 
             curForm = (Struct_140399950_curForm*)ExtraDataList_GetLevCreaOriginalBase(&self->extraList);
             if (!curForm)
                 return 0;
-            if (TESActorBaseData_GetTemplateUseFlag(&curForm->unk30, 7))
+            if (TESActorBaseData_GetTemplateUseFlag(&curForm->actorBaseData, 7))
                 curForm = (Struct_140399950_curForm*)ExtraDataList_GetLevCreaTemplate(&self->extraList);
         }
         if (curForm) {
-            while (TESActorBaseData_GetTemplateUseFlag(&curForm->unk30, 7)) {
-                char* nextForm = (char*)TESActorBaseData_QBaseTemplateForm((char*)&curForm->unk30);  // src: GUESS (medium)
+            while (TESActorBaseData_GetTemplateUseFlag(&curForm->actorBaseData, 7)) {
+                char* nextForm = (char*)TESActorBaseData_QBaseTemplateForm((char*)&curForm->actorBaseData);  // src: GUESS (medium)
                 curForm = (Struct_140399950_curForm*)nextForm;
                 if (!nextForm || nextForm[0x1a] != 0x2b)
                     return 0;
             }
             if (curForm)
-                return curForm->unk14;
+                return curForm->formId;
         }
         return 0;
     }
-    return curForm->unk14;
+    return curForm->formId;
 }
 
 // sub_140398d80  name: BGSQuestInstanceText::BGSQuestInstanceText  // src: FO4_PDB (??0BGSQuestInstanceText@@QEAA@XZ, best candidate within its source file (tools: small pool), confidence: medium: score 9.1, 8.6 above the next one)

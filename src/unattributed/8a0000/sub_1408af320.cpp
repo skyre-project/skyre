@@ -4,11 +4,11 @@
 namespace {
 // Struct_1408af320_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408af320_self {
-    int unk00;  // 00
+    int capacity;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x3F8];
-    int unk408;  // 408
+    int count;  // 408  src: GUESS (medium)
     unsigned char _pad_40C[0x4];
 };
 static_assert(sizeof(Struct_1408af320_self) == 0x410, "Struct_1408af320_self layout");
@@ -18,14 +18,14 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 
 extern "C" void sub_1408af320(Struct_1408af320_self* self /* src: GUESS (medium) */) {
     try {
-        char* candidate = (char*)&self->unk08;  // src: GUESS (low)
-        if (self->unk00 >= 0)
-            candidate = (char*)self->unk08;
+        char* candidate = (char*)&self->entries;  // src: GUESS (low)
+        if (self->capacity >= 0)
+            candidate = (char*)self->entries;
         if (candidate) {
             BSTSmallArrayHeapAllocatorCore_Deallocate(self);
-            self->unk408 = 0;
+            self->count = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&self->unk408);
+        BSTArrayBase_dtor_e0ca0(&self->count);
     } catch (...) {
         throw;
     }

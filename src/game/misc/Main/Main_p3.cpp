@@ -759,7 +759,7 @@ namespace {
 // Struct_140657930_firstWord: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140657930_firstWord {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int flags;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140657930_firstWord) == 0x10, "Struct_140657930_firstWord layout");
 }
@@ -768,7 +768,7 @@ namespace {
 struct Struct_140657930_ringBuf {
     unsigned char _pad_0[0x1808];
     int readIndex;                        // 1808  src: GUESS (low)
-    int unk180C;                        // 180C
+    int releaseIndex;                        // 180C  src: GUESS (low)
     int writeIndex;                        // 1810  src: GUESS (low)
     unsigned char _pad_1814[0x4];
 };
@@ -1987,7 +1987,7 @@ namespace {
 // Struct_140657930_ringBuf_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
 struct Struct_140657930_ringBuf_a {
     unsigned char _pad_0[0x1008];
-    void* unk1008[1];  // 1008
+    void* items[1];  // 1008  src: GUESS (medium)
 };
 }
 
@@ -2052,20 +2052,20 @@ void Main::DrawWorld_UpdateWater() {
                 if (slot == ringBuf->writeIndex)
                     goto empty_queue;
             }
-            item = *(uint32_t**)&((Struct_140657930_ringBuf_a*)ringBuf)->unk1008[(uint8_t)slot];
-            *(uint64_t*)&((Struct_140657930_ringBuf_a*)ringBuf)->unk1008[(uint8_t)slot] = 0;
-            for (int32_t cursor = ringBuf->unk180C;  // src: GUESS (low)
-                 *(uint64_t*)&((Struct_140657930_ringBuf_a*)ringBuf)->unk1008[(uint8_t)ringBuf->unk180C] == 0;
-                 cursor = ringBuf->unk180C) {
-                if (ringBuf->unk180C == ringBuf->readIndex)
+            item = *(uint32_t**)&((Struct_140657930_ringBuf_a*)ringBuf)->items[(uint8_t)slot];
+            *(uint64_t*)&((Struct_140657930_ringBuf_a*)ringBuf)->items[(uint8_t)slot] = 0;
+            for (int32_t cursor = ringBuf->releaseIndex;  // src: GUESS (low)
+                 *(uint64_t*)&((Struct_140657930_ringBuf_a*)ringBuf)->items[(uint8_t)ringBuf->releaseIndex] == 0;
+                 cursor = ringBuf->releaseIndex) {
+                if (ringBuf->releaseIndex == ringBuf->readIndex)
                     break;
-                if (cursor != _InterlockedCompareExchange((volatile long*)&ringBuf->unk180C, cursor + 1, cursor))
+                if (cursor != _InterlockedCompareExchange((volatile long*)&ringBuf->releaseIndex, cursor + 1, cursor))
                     break;
             }
         }
 
         Struct_140657930_firstWord* firstWord = (Struct_140657930_firstWord*)*(uint64_t*)item;  // src: GUESS (low)
-        if (!firstWord || (((firstWord->unk0C & 0x70000000) + 0xD0000000) & 0xEFFFFFFF) != 0) {
+        if (!firstWord || (((firstWord->flags & 0x70000000) + 0xD0000000) & 0xEFFFFFFF) != 0) {
             BSLockFreeQueue_Enqueue_22720(BGSAutoWater_pInstance + 0x1008, item);
         } else {
             SmartPtr1 textureHolder;

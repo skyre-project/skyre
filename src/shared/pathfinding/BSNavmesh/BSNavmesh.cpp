@@ -31,7 +31,7 @@
 namespace {
 // Struct_1411e3a50_verts_el_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1411e3a50_verts_el_b {
-    float unk00;                        // 00
+    float x;                        // 00  src: GUESS (medium)
     unsigned char _pad_4[0x8];          // 04
 };
 }
@@ -63,27 +63,27 @@ struct Struct_BSNavmesh_triangles_data_el_2 {
 namespace {
 // Struct_1411e38d0_verts_el: the fields this code uses; src: SHAPE (9 accesses, class not known)
 struct Struct_1411e38d0_verts_el {
-    int unk00;                          // 00
-    int unk04;                          // 04
-    int unk08;                          // 08
+    int x;                          // 00  src: GUESS (medium)
+    int y;                          // 04  src: GUESS (medium)
+    int z;                          // 08  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_1411e3a50_verts_el: the fields this code uses; src: SHAPE (9 accesses, class not known)
 struct Struct_1411e3a50_verts_el {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float x;                        // 00  src: GUESS (medium)
+    float y;                        // 04  src: GUESS (medium)
+    float z;                        // 08  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_1411e52c0_vertices_el: the fields this code uses; src: SHAPE (9 accesses, class not known)
 struct Struct_1411e52c0_vertices_el {
-    int unk00;                          // 00
-    int unk04;                          // 04
-    int unk08;                          // 08
+    int x;                          // 00  src: GUESS (medium)
+    int y;                          // 04  src: GUESS (medium)
+    int z;                          // 08  src: GUESS (medium)
 };
 }
 
@@ -106,7 +106,7 @@ struct Struct_1411e68e0_base {
 namespace {
 // Struct_1411e6bc0_unk08_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_1411e6bc0_unk08_el {
-    unsigned char unk00[0x10];  // 00
+    unsigned char bucket[0x10];  // 00  src: GUESS (medium)
 };
 }
 
@@ -239,8 +239,8 @@ static_assert(sizeof(Struct_1411e1af0_data_el) == 0x10, "Struct_1411e1af0_data_e
 namespace {
 // Struct_1411e6bc0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411e6bc0_data_el {
-    void* unk00;                        // 00
-    unsigned short unk08;               // 08
+    void* door;                        // 00  src: GUESS (medium)
+    unsigned short triangleIndex;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_1411e6bc0_data_el) == 0x10, "Struct_1411e6bc0_data_el layout");
@@ -277,8 +277,8 @@ namespace {
 // Struct_1411e6bc0_scanCur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411e6bc0_scanCur {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    unsigned long long unk08;           // 08
+    unsigned int doorCount;                 // 04  src: GUESS (medium)
+    unsigned long long next;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411e6bc0_scanCur) == 0x10, "Struct_1411e6bc0_scanCur layout");
 }
@@ -452,7 +452,7 @@ static_assert(sizeof(Struct_1411e6810_entry) == 0x18, "Struct_1411e6810_entry la
 namespace {
 // Struct_1411e6bc0_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411e6bc0_bucket {
-    unsigned short unk00;  // 00
+    unsigned short triangleIndex;  // 00  src: GUESS (medium)
     unsigned char _pad_2[0x2];
     unsigned int count;                 // 04  src: GUESS (low)
     void* next;                        // 08  src: GUESS (medium)
@@ -1465,17 +1465,17 @@ char BSNavmesh::IsPointInsideTriangle(unsigned short tri_index /* src: GUESS (hi
     unsigned short* idx = (unsigned short*)&((clib::BSNavmeshTriangle*)this->triangles.data)[(unsigned long long)tri_index];  // src: GUESS (medium) (index buffer)
     unsigned long long u;  // src: GUESS (low) (vertex index)
     u = idx[0];
-    cornerA.x = ((Struct_1411e38d0_verts_el*)verts)[u].unk00;
-    cornerA.y = ((Struct_1411e38d0_verts_el*)verts)[u].unk04;
-    cornerA.z = ((Struct_1411e38d0_verts_el*)verts)[u].unk08;
+    cornerA.x = ((Struct_1411e38d0_verts_el*)verts)[u].x;
+    cornerA.y = ((Struct_1411e38d0_verts_el*)verts)[u].y;
+    cornerA.z = ((Struct_1411e38d0_verts_el*)verts)[u].z;
     u = idx[1];
-    cornerB.x = ((Struct_1411e38d0_verts_el*)verts)[u].unk00;
-    cornerB.y = ((Struct_1411e38d0_verts_el*)verts)[u].unk04;
-    cornerB.z = ((Struct_1411e38d0_verts_el*)verts)[u].unk08;
+    cornerB.x = ((Struct_1411e38d0_verts_el*)verts)[u].x;
+    cornerB.y = ((Struct_1411e38d0_verts_el*)verts)[u].y;
+    cornerB.z = ((Struct_1411e38d0_verts_el*)verts)[u].z;
     u = idx[2];
-    cornerC.x = ((Struct_1411e38d0_verts_el*)verts)[u].unk00;
-    cornerC.y = ((Struct_1411e38d0_verts_el*)verts)[u].unk04;
-    cornerC.z = ((Struct_1411e38d0_verts_el*)verts)[u].unk08;
+    cornerC.x = ((Struct_1411e38d0_verts_el*)verts)[u].x;
+    cornerC.y = ((Struct_1411e38d0_verts_el*)verts)[u].y;
+    cornerC.z = ((Struct_1411e38d0_verts_el*)verts)[u].z;
 
     char hit = BSNavmeshMath_IsPointInsideTriangle(&cornerA, &cornerB, &cornerC, ray_point, ray_dist, 0x7f7fffff, 0x7f7fffff);  // src: GUESS (medium) (ray test result)
     if (hit != '\0') {
@@ -1506,13 +1506,13 @@ long long BSNavmesh::ComputeTriangleZForLocation(unsigned short triIndex /* src:
     unsigned short* tri = (unsigned short*)&((clib::BSNavmeshTriangle*)this->triangles.data)[(unsigned long long)triIndex];  // src: GUESS (medium) triangle record
     unsigned long long firstIndex = tri[0];  // src: GUESS (medium) vertex index 0
     unsigned long long secondIndex = tri[1];  // src: GUESS (medium) vertex index 1
-    float originY = ((Struct_1411e3a50_verts_el*)verts)[firstIndex].unk04;  // src: GUESS (medium) vertex 0 y
-    float originX = ((Struct_1411e3a50_verts_el*)verts)[firstIndex].unk00;  // src: GUESS (medium) vertex 0 x
+    float originY = ((Struct_1411e3a50_verts_el*)verts)[firstIndex].y;  // src: GUESS (medium) vertex 0 y
+    float originX = ((Struct_1411e3a50_verts_el*)verts)[firstIndex].x;  // src: GUESS (medium) vertex 0 x
     unsigned long long thirdIndex = tri[2];  // src: GUESS (medium) vertex index 2
-    float secondX = ((Struct_1411e3a50_verts_el*)verts)[secondIndex].unk00;  // src: GUESS (medium) vertex 1 x
-    float secondY = ((Struct_1411e3a50_verts_el*)verts)[secondIndex].unk04;  // src: GUESS (medium) vertex 1 y
-    float thirdY = ((Struct_1411e3a50_verts_el*)verts)[thirdIndex].unk04;  // src: GUESS (medium) vertex 2 y
-    float thirdX = ARRAY_ELEMENT(Struct_1411e3a50_verts_el_b, verts, thirdIndex)->unk00;  // src: GUESS (medium) vertex 2 x
+    float secondX = ((Struct_1411e3a50_verts_el*)verts)[secondIndex].x;  // src: GUESS (medium) vertex 1 x
+    float secondY = ((Struct_1411e3a50_verts_el*)verts)[secondIndex].y;  // src: GUESS (medium) vertex 1 y
+    float thirdY = ((Struct_1411e3a50_verts_el*)verts)[thirdIndex].y;  // src: GUESS (medium) vertex 2 y
+    float thirdX = ARRAY_ELEMENT(Struct_1411e3a50_verts_el_b, verts, thirdIndex)->x;  // src: GUESS (medium) vertex 2 x
     float cross = (secondX - originX) * (thirdY - originY) - (thirdX - originX) * (secondY - originY);  // src: GUESS (high) twice-area cross product
     unsigned long long flags = (unsigned long long)(unsigned char)(tri[2] >> 8);  // src: GUESS (medium) triangle flag byte
 
@@ -1533,11 +1533,11 @@ long long BSNavmesh::ComputeTriangleZForLocation(unsigned short triIndex /* src:
         cross = 1.0f / cross;
         // barycentric weights scaled by 1/cross, interpolate z from vertex z (offset 8)
         *outHeight = ((originY - qy) * thirdX - (originX - qx) * thirdY) * cross *
-                         ((Struct_1411e3a50_verts_el*)verts)[secondIndex].unk08 +
+                         ((Struct_1411e3a50_verts_el*)verts)[secondIndex].z +
                      (thirdY * secondX - secondY * thirdX) * cross *
-                         ((Struct_1411e3a50_verts_el*)verts)[firstIndex].unk08 +
+                         ((Struct_1411e3a50_verts_el*)verts)[firstIndex].z +
                      ((originX - qx) * secondY - (originY - qy) * secondX) * cross *
-                         ((Struct_1411e3a50_verts_el*)verts)[thirdIndex].unk08;
+                         ((Struct_1411e3a50_verts_el*)verts)[thirdIndex].z;
     }
     return ret;
 }
@@ -1592,17 +1592,17 @@ int BSNavmesh::TestTriangleEdgeCrossing(unsigned short triIndex /* src: GUESS (l
     int tri[12];  // src: GUESS (medium) -- 3 verts x 3 floats, padded to 12
     unsigned long long vi;  // src: GUESS (medium)
     vi = idx[0];
-    tri[0] = ((Struct_1411e52c0_vertices_el*)vertices)[vi].unk00;
-    tri[1] = ((Struct_1411e52c0_vertices_el*)vertices)[vi].unk04;
-    tri[2] = ((Struct_1411e52c0_vertices_el*)vertices)[vi].unk08;
+    tri[0] = ((Struct_1411e52c0_vertices_el*)vertices)[vi].x;
+    tri[1] = ((Struct_1411e52c0_vertices_el*)vertices)[vi].y;
+    tri[2] = ((Struct_1411e52c0_vertices_el*)vertices)[vi].z;
     vi = idx[1];
-    tri[3] = ((Struct_1411e52c0_vertices_el*)vertices)[vi].unk00;
-    tri[4] = ((Struct_1411e52c0_vertices_el*)vertices)[vi].unk04;
-    tri[5] = ((Struct_1411e52c0_vertices_el*)vertices)[vi].unk08;
+    tri[3] = ((Struct_1411e52c0_vertices_el*)vertices)[vi].x;
+    tri[4] = ((Struct_1411e52c0_vertices_el*)vertices)[vi].y;
+    tri[5] = ((Struct_1411e52c0_vertices_el*)vertices)[vi].z;
     vi = idx[2];
-    tri[6] = ((Struct_1411e52c0_vertices_el*)vertices)[vi].unk00;
-    tri[7] = ((Struct_1411e52c0_vertices_el*)vertices)[vi].unk04;
-    tri[8] = ((Struct_1411e52c0_vertices_el*)vertices)[vi].unk08;
+    tri[6] = ((Struct_1411e52c0_vertices_el*)vertices)[vi].x;
+    tri[7] = ((Struct_1411e52c0_vertices_el*)vertices)[vi].y;
+    tri[8] = ((Struct_1411e52c0_vertices_el*)vertices)[vi].z;
     int edge = 0;  // src: GUESS (high) -- loop counter over the 3 edges
     do {
         if (edgeHit != -1) return edgeHit;
@@ -1978,14 +1978,14 @@ char BSNavmesh::RemoveClosedDoor(int wantedResult /* src: GUESS (low) */) {
     if (this->closedDoors.size) {
         for (;;) {
             unsigned value = 0;  // src: GUESS (medium)
-            u16 entryKey = ((Struct_1411e6bc0_data_el*)this->closedDoors.data)[idx].unk08;  // src: GUESS (medium)
+            u16 entryKey = ((Struct_1411e6bc0_data_el*)this->closedDoors.data)[idx].triangleIndex;  // src: GUESS (medium)
             unsigned keyHash;  // src: GUESS (medium)
             BSCRC32_CRC_4Bytes(&keyHash, entryKey);
             unsigned oldCount = 0;  // src: GUESS (medium)
             if (entries) {
                 Struct_1411e6bc0_bucket* bucket = (Struct_1411e6bc0_bucket*)&((Struct_1411e6bc0_unk08_el*)entries)[(keyHash & (tableCap - 1))];  // src: GUESS (low)
                 for (bool chainEnd = bucket->next == nullptr; !chainEnd; chainEnd = ((char*)bucket == (char*)scatter.sentinel)) {  // src: GUESS (low)
-                    if ((u16)bucket->unk00 == entryKey) {
+                    if ((u16)bucket->triangleIndex == entryKey) {
                         oldCount = bucket->count;
                         value = oldCount;
                         break;
@@ -1993,14 +1993,14 @@ char BSNavmesh::RemoveClosedDoor(int wantedResult /* src: GUESS (low) */) {
                     bucket = (Struct_1411e6bc0_bucket*)bucket->next;
                 }
             }
-            PathingDoor* entryObj = (PathingDoor*)((Struct_1411e6bc0_data_el*)this->closedDoors.data)[idx].unk00;  // src: GUESS (medium) [retyped entryObj -> PathingDoor: GUESS (confidence: medium), read off the code]
+            PathingDoor* entryObj = (PathingDoor*)((Struct_1411e6bc0_data_el*)this->closedDoors.data)[idx].door;  // src: GUESS (medium) [retyped entryObj -> PathingDoor: GUESS (confidence: medium), read off the code]
             int result = entryObj->GetNumericID();  // src: GUESS (medium)
             if (result == wantedResult) {
                 unsigned remaining = this->closedDoors.size - idx;  // src: GUESS (medium)
                 unsigned moveCount = 1;  // src: GUESS (medium)
                 if (remaining - 1 < 1)
                     moveCount = remaining - 1;
-                volatile int* refCounted = *(volatile int**)&((Struct_1411e6bc0_data_el*)this->closedDoors.data)[idx].unk00;  // src: GUESS (low)
+                volatile int* refCounted = *(volatile int**)&((Struct_1411e6bc0_data_el*)this->closedDoors.data)[idx].door;  // src: GUESS (low)
                 if (refCounted && _InterlockedExchangeAdd((volatile long*)(refCounted + 2), -1) == 1)
                     ((PolymorphicObject*)refCounted)->DeletingDtor(1);
                 BSTArrayBase_MoveItems(&this->closedDoors.size, (char*)this->closedDoors.data, idx, this->closedDoors.size - moveCount, moveCount, 0x10);
@@ -2029,7 +2029,7 @@ char BSNavmesh::RemoveClosedDoor(int wantedResult /* src: GUESS (low) */) {
         do {
             if ((char*)scanCur >= scanLim)
                 break;
-            if (((Struct_1411e6bc0_scanCur*)scanCur)->unk08)
+            if (((Struct_1411e6bc0_scanCur*)scanCur)->next)
                 hasNonZero = true;
             else
                 scanCur += 8;
@@ -2040,7 +2040,7 @@ char BSNavmesh::RemoveClosedDoor(int wantedResult /* src: GUESS (low) */) {
         if ((char*)scanCur == tableEnd)
             break;
         unsigned zeroKey = 0xFFFF;  // src: GUESS (low)
-        if (!scanCur || (zeroKey = *scanCur, !((Struct_1411e6bc0_scanCur*)scanCur)->unk04)) {
+        if (!scanCur || (zeroKey = *scanCur, !((Struct_1411e6bc0_scanCur*)scanCur)->doorCount)) {
             if ((u16)zeroKey < this->triangles.size) {
                 Struct_1411dfdd0_faceRec* record = &((Struct_1411dfdd0_faceRec*)this->triangles.data)[(u16)zeroKey];  // src: GUESS (medium)
                 record->flags &= ~0x1000u;
@@ -2048,7 +2048,7 @@ char BSNavmesh::RemoveClosedDoor(int wantedResult /* src: GUESS (low) */) {
         }
         do
             scanCur += 8;
-        while ((char*)scanCur < scanLim && !((Struct_1411e6bc0_scanCur*)scanCur)->unk08);
+        while ((char*)scanCur < scanLim && !((Struct_1411e6bc0_scanCur*)scanCur)->next);
     }
     ClearPathEntries((char*)&scatter);
     core1_tlsAllocTag = savedAllocTag;

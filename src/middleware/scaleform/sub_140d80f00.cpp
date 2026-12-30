@@ -5,8 +5,8 @@
 namespace {
 // Struct_140d80f00_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d80f00_a2 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* resource;                        // 00  src: GUESS (medium)
+    void* binding;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d80f00_a2) == 0x10, "Struct_140d80f00_a2 layout");
 }
@@ -19,12 +19,12 @@ extern "C" long long sub_140d80f00(GFxResourceBinding* self, Struct_140d80f00_a2
     if (!self->Frozen || index >= self->ResourceCount)
         return GFxResourceBinding_GetResourceData_Locked_153d0(self, (void**)pdata, index);
     Struct_140d80f00_a2* resourceEntry = &((Struct_140d80f00_a2*)self->pResources)[(unsigned long long)index];
-    if (resourceEntry->unk00)
-        GFxResource_AddRef_077d0(resourceEntry->unk00);
-    if (pdata->unk00)
-        GFxResource_Release_07fb0((void**)pdata->unk00);
-    pdata->unk00 = resourceEntry->unk00;
-    char* result = (char*)resourceEntry->unk08;
-    pdata->unk08 = result;
+    if (resourceEntry->resource)
+        GFxResource_AddRef_077d0(resourceEntry->resource);
+    if (pdata->resource)
+        GFxResource_Release_07fb0((void**)pdata->resource);
+    pdata->resource = resourceEntry->resource;
+    char* result = (char*)resourceEntry->binding;
+    pdata->binding = result;
     return (long long)result;
 }

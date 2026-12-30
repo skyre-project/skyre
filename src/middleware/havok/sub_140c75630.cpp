@@ -9,9 +9,9 @@ namespace {
 // Struct_140c75630_tmp: the fields this code uses; src: SHAPE (5 accesses, class not known)
 struct Struct_140c75630_tmp {
     unsigned char _pad_0[0x1];
-    unsigned char unk01;                // 01
-    unsigned char unk02;                // 02
-    unsigned char unk03;                // 03
+    unsigned char secondByte;                // 01  src: GUESS (medium)
+    unsigned char thirdByte;                // 02  src: GUESS (medium)
+    unsigned char lastByte;                // 03  src: GUESS (medium)
 };
 }
 
@@ -21,9 +21,9 @@ struct Struct_140c75630_a2 {
     unsigned char _pad_0[0x28];
     void* stream;  // 28  src: GUESS (low)
     unsigned char _pad_30[0x20];
-    unsigned char unk50;  // 50
+    unsigned char classNameOffsets;  // 50  src: GUESS (medium)
     unsigned char _pad_51[0x27];
-    unsigned char unk78;  // 78
+    unsigned char isByteSwapped;  // 78  src: GUESS (medium)
     unsigned char _pad_79[0x7];
 };
 static_assert(sizeof(Struct_140c75630_a2) == 0x80, "Struct_140c75630_a2 layout");
@@ -50,15 +50,15 @@ extern "C" unsigned long long hkString_strLen(const char* s);  // 140aa5a90
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_140c75630(hkBinaryPackfileWriter* a1, Struct_140c75630_a2* writerState /* src: GUESS (medium) */, hkClass* klass /* src: GUESS (low) */, int dataStart /* src: GUESS (low) */) {
     unsigned int signature = hkClass_getSignature(klass, 0);
-    if (writerState->unk78 != 0) {
+    if (writerState->isByteSwapped != 0) {
         volatile uint32_t tmp = signature;
         uint8_t b3 = signature >> 24;
         *(uint8_t*)((char*)&tmp + 0) = b3;
-        uint8_t b1 = *(uint8_t*)&((Struct_140c75630_tmp*)(&tmp))->unk01;
-        *(uint8_t*)&((Struct_140c75630_tmp*)(&tmp))->unk03 = signature;
-        uint8_t b2 = *(uint8_t*)&((Struct_140c75630_tmp*)(&tmp))->unk02;
-        *(uint8_t*)&((Struct_140c75630_tmp*)(&tmp))->unk02 = b1;
-        *(uint8_t*)&((Struct_140c75630_tmp*)(&tmp))->unk01 = b2;
+        uint8_t b1 = *(uint8_t*)&((Struct_140c75630_tmp*)(&tmp))->secondByte;
+        *(uint8_t*)&((Struct_140c75630_tmp*)(&tmp))->lastByte = signature;
+        uint8_t b2 = *(uint8_t*)&((Struct_140c75630_tmp*)(&tmp))->thirdByte;
+        *(uint8_t*)&((Struct_140c75630_tmp*)(&tmp))->thirdByte = b1;
+        *(uint8_t*)&((Struct_140c75630_tmp*)(&tmp))->secondByte = b2;
         signature = tmp;
     }
 
@@ -71,7 +71,7 @@ extern "C" __int64 sub_140c75630(hkBinaryPackfileWriter* a1, Struct_140c75630_a2
     const char* str = (const char*)hkClass_getName((char*)klass);
     void* stream2 = writerState->stream;
     int pos = (*(int (**)(void*))(*(uint64_t*)stream2 + 0x40))(stream2);
-    hkCachedHashMap_insert_b5b10((Tab140ab5b10*)(&writerState->unk50), str, (void*)(intptr_t)(pos - dataStart));
+    hkCachedHashMap_insert_b5b10((Tab140ab5b10*)(&writerState->classNameOffsets), str, (void*)(intptr_t)(pos - dataStart));
 
     void* stream3 = writerState->stream;
     uint64_t vtbl = *(uint64_t*)stream3;

@@ -7,7 +7,7 @@ namespace {
 // Struct_140869a20_tri: the fields this code uses; src: SHAPE (class not known)
 struct Struct_140869a20_tri {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int flags;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140869a20_tri) == 0x10, "Struct_140869a20_tri layout");
 }
@@ -23,9 +23,9 @@ namespace {
 // Struct_140869a20_actor: the fields this code uses; src: SHAPE (class not known)
 struct Struct_140869a20_actor {
     unsigned char _pad_0[0x54];
-    float unk54;                        // 54
-    float unk58;                        // 58
-    float unk5C;                        // 5C
+    float positionX;                        // 54  src: GUESS (medium)
+    float positionY;                        // 58  src: GUESS (medium)
+    float positionZ;                        // 5C  src: GUESS (medium)
 };
 }
 
@@ -33,7 +33,7 @@ namespace {
 // Struct_140869a20_navInfo_mesh: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140869a20_navInfo_mesh {
     unsigned char _pad_0[0x28];
-    char* unk28;  // 28
+    char* triangles;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140869a20_navInfo_mesh) == 0x30, "Struct_140869a20_navInfo_mesh layout");
 }
@@ -42,7 +42,7 @@ namespace {
 // Struct_140869a20_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140869a20_ref {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A[0x6];  // 1A  src: SHAPE (embedded object: address only)
+    unsigned char formType[0x6];  // 1A  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_140869a20_ref) == 0x20, "Struct_140869a20_ref layout");
 }
@@ -146,7 +146,7 @@ extern "C" bool sub_140869a20(Struct_140869a20_ref* ref /* src: GUESS (medium) *
                               NiPoint3* end /* src: GUESS (medium) */,
                               float clearance /* src: GUESS (low) */) {
     char* actor = nullptr;
-    if (*(uint8_t*)&ref->unk1A == 0x3E) {
+    if (*(uint8_t*)&ref->formType == 0x3E) {
         actor = (char*)ref;
     }
 
@@ -157,9 +157,9 @@ extern "C" bool sub_140869a20(Struct_140869a20_ref* ref /* src: GUESS (medium) *
 
     // Reuse the actor's cached path point when start matches its position
     if (actor &&
-        start->x == ((Struct_140869a20_actor*)actor)->unk54 &&
-        start->y == ((Struct_140869a20_actor*)actor)->unk58 &&
-        start->z == ((Struct_140869a20_actor*)actor)->unk5C) {
+        start->x == ((Struct_140869a20_actor*)actor)->positionX &&
+        start->y == ((Struct_140869a20_actor*)actor)->positionY &&
+        start->z == ((Struct_140869a20_actor*)actor)->positionZ) {
         srcPt = static_cast<const PathPoint*>(Pathing_MakePathingLocation_d71a0(Pathing_pInstance, reinterpret_cast<PathPoint*>(temp1Buf), actor));
         initFlags = 1;
     } else {
@@ -212,8 +212,8 @@ extern "C" bool sub_140869a20(Struct_140869a20_ref* ref /* src: GUESS (medium) *
 
     if (BSPathingLocation_ResolveNavMeshInfo_b70b0(reinterpret_cast<char*>(&ptMain)) &&
         BSPathingLocation_GetFastNavMeshTriLocation(reinterpret_cast<unsigned*>(&ptMain), reinterpret_cast<long long*>(&navInfo))) {
-        char* triBase = *(char**)&((Struct_140869a20_navInfo_mesh*)navInfo.mesh)->unk28;
-        uint32_t triFlags = ((Struct_140869a20_tri*)triBase)[static_cast<size_t>(navInfo.triIndex)].unk0C;
+        char* triBase = *(char**)&((Struct_140869a20_navInfo_mesh*)navInfo.mesh)->triangles;
+        uint32_t triFlags = ((Struct_140869a20_tri*)triBase)[static_cast<size_t>(navInfo.triIndex)].flags;
         if (((triFlags >> 9) & 1) == 0) {
             float minDistSq;
             if (clearance < 0.0f) {

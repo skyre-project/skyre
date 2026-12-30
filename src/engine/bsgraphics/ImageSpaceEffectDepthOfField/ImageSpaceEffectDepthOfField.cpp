@@ -55,7 +55,7 @@ namespace {
 struct Struct_141551aa0_data {
     unsigned char _pad_0[0x18];
     void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* ownedTexture;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141551aa0_data) == 0x28, "Struct_141551aa0_data layout");
 }
@@ -775,13 +775,13 @@ void ImageSpaceEffectDepthOfField::ReturnTextures() {
     }
     ((Struct_141551aa0_data*)selfBytes->effectTextures.data)->unk18 = 0;
     // Slot at +0x20 is a RefHandle; release it before clearing.
-    ImageSpaceTexture_ClearTexture(((Struct_141551aa0_data*)selfBytes->effectTextures.data)->unk20);
+    ImageSpaceTexture_ClearTexture(((Struct_141551aa0_data*)selfBytes->effectTextures.data)->ownedTexture);
     if (selfBytes->effectTextures.freeIdx > 4) {
-        if (((Struct_141551aa0_data*)selfBytes->effectTextures.data)->unk20) --selfBytes->effectTextures.size;
+        if (((Struct_141551aa0_data*)selfBytes->effectTextures.data)->ownedTexture) --selfBytes->effectTextures.size;
     } else {
         selfBytes->effectTextures.freeIdx = 5;
     }
-    ((Struct_141551aa0_data*)selfBytes->effectTextures.data)->unk20 = 0;
+    ((Struct_141551aa0_data*)selfBytes->effectTextures.data)->ownedTexture = 0;
     slotBlock = (ImageSpaceEffectTextureSlotBlock*)selfBytes->effectTextures.data;
     if (slotBlock->unk30) {
         if (selfBytes->effectTextures.freeIdx > 6)

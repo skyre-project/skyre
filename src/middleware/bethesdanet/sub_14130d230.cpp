@@ -9,9 +9,9 @@ namespace {
 // Struct_14130d230_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14130d230_a2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
-    unsigned long long unk18;           // 18
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char authInfo[0x10];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned long long errorKey;           // 18  src: GUESS (medium)
+    unsigned char errorDetails[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14130d230_a2) == 0x28, "Struct_14130d230_a2 layout");
 }
@@ -20,8 +20,8 @@ namespace {
 // Struct_14130d230_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14130d230_base {
     unsigned char _pad_0[0x160];
-    float unk160;                       // 160
-    float unk164;                       // 164
+    float budget;                       // 160  src: GUESS (low)
+    float budgetIncrement;                       // 164  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14130d230_base) == 0x168, "Struct_14130d230_base layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_14130d230_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14130d230_ctx {
     unsigned char _pad_0[0xB571];
-    unsigned char unkB571;  // B571
+    unsigned char isStopping;  // B571  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14130d230_ctx) == 0xB572, "Struct_14130d230_ctx layout");
 }
@@ -129,15 +129,15 @@ __forceinline void ReleaseRep(RefCountBase* rep) {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14130d230(char** self /* src: GUESS (medium) */, Struct_14130d230_a2* info /* src: GUESS (medium) */) {
     Struct_14130d230_ctx* ctx = (Struct_14130d230_ctx*)*(char**)(bnet_GetGlobalContext() + 0x1A70);
-    if (ctx->unkB571) {
+    if (ctx->isStopping) {
         return;
     }
 
-    if (info->unk18 != 0) {
+    if (info->errorKey != 0) {
         char* obj = *(char**)(*self + 0x148);
         if (!(*(uint64_t (**)(char*))(*(uint64_t*)obj + 0x10))(obj)) {
-            *(uint64_t*)(*(char**)(*self + 0x148) + 0x88) = info->unk18;
-            bnet_AsyncOperation_SetResponse(*(char**)(*self + 0x148), (char*)&info->unk20);
+            *(uint64_t*)(*(char**)(*self + 0x148) + 0x88) = info->errorKey;
+            bnet_AsyncOperation_SetResponse(*(char**)(*self + 0x148), (char*)&info->errorDetails);
         }
 
         SharedPtr sp1;
@@ -154,11 +154,11 @@ extern "C" void sub_14130d230(char** self /* src: GUESS (medium) */, Struct_1413
 
         _InterlockedExchangeAdd((volatile long*)(*self + 0x168), -1);
         Struct_14130d230_base* base = (Struct_14130d230_base*)*self;
-        base->unk160 = base->unk164 + base->unk160;
+        base->budget = base->budgetIncrement + base->budget;
     } else {
         SharedPtr sp4;
         SharedPtr* authHandle = (SharedPtr*)std_shared_ptr_shared_ptr_FromAt18(self + 1, &sp4);
-        bnet_Session_SetAuthInfo_Locked(authHandle->ptr, (void**)&info->unk08);
+        bnet_Session_SetAuthInfo_Locked(authHandle->ptr, (void**)&info->authInfo);
         ReleaseRep(sp4.rep);
 
         ClosureObj c1;

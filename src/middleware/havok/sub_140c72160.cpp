@@ -8,7 +8,7 @@
 namespace {
 // Struct_140c72160_unk28_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c72160_unk28_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char objectHandle[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_140c72160_unk28_el) == 0x10, "Struct_140c72160_unk28_el layout");
@@ -18,7 +18,7 @@ namespace {
 // Struct_140c72160_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c72160_a1 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char objectIdMap[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c72160_a1) == 0x20, "Struct_140c72160_a1 layout");
 }
@@ -71,9 +71,9 @@ extern "C" void** sub_140c72160(Struct_140c71e60* self /* src: GUESS (medium) */
     void* objectWorld = ((void* (*)(void**))sub_140c5b450)(topClass);
     hkDataClass_dtor(&classStorage);
     for (j = 1; j < self->unk30; ++j) {
-        (*(void (**)(void*, void*, char*))(*(char**)objectWorld + 0x50))(objectWorld, &currentObject, (char*)((Struct_140c72160_unk28_el*)self->unk28)[(long long)j].unk00);
+        (*(void (**)(void*, void*, char*))(*(char**)objectWorld + 0x50))(objectWorld, &currentObject, (char*)((Struct_140c72160_unk28_el*)self->unk28)[(long long)j].objectHandle);
         handleVal = *(Q16*)hkDataObject_getHandle(&currentObject, &handleStorage);
-        int esi = hkMapBase_hkDataObject_Handle_int_HandleOps_getWithDefault((char*)((Struct_140c72160_a1*)self)->unk18, &handleVal, -1);
+        int esi = hkMapBase_hkDataObject_Handle_int_HandleOps_getWithDefault((char*)((Struct_140c72160_a1*)self)->objectIdMap, &handleVal, -1);
         void** objectClass = hkDataObject_getClass(&currentObject, buffer);
         char* rdi = ((char* (*)(void**))hkDataClass_getName)(objectClass);
         hkDataClass_dtor(buffer);

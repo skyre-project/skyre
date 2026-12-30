@@ -8,9 +8,9 @@
 namespace {
 // Struct_14149c330_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14149c330_entry {
-    unsigned int unk00;  // 00
+    unsigned int type;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned long long unk08;  // 08
+    unsigned long long payload;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14149c330_entry) == 0x10, "Struct_14149c330_entry layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_14149c330_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14149c330_owner {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14149c330_owner) == 0x14, "Struct_14149c330_owner layout");
 }
@@ -45,10 +45,10 @@ extern "C" void sub_14149c330(Struct_14149c330_owner* owner /* src: GUESS (low) 
     bool isObjectEntry;  // src: GUESS (low) tag falls in the object range
     int tagKindOut;  // src: GUESS (low) reclassified tag written back to entryTag
     long long* innerRef;  // src: GUESS (low) pointer read from the object handle
-    if (owner->unk10) {
+    if (owner->count) {
         for (;;) {
             entry = (Struct_14149c330_entry*)((char*)owner + 0x10 * (idx + 2));
-            entryTag = entry->unk00;
+            entryTag = entry->type;
             if (entryTag < 0x10) {
                 entryKind = entryTag;
                 entryKey = entryTag;
@@ -71,7 +71,7 @@ extern "C" void sub_14149c330(Struct_14149c330_owner* owner /* src: GUESS (low) 
                 goto L36;
             if ((unsigned)(entryKey - 0xB) > 4) {
                 if (entryTag < 0x10) {
-                    tagKind = entry->unk00;
+                    tagKind = entry->type;
                 } else {
                     if (entryTag & 1)
                         goto L20;
@@ -83,9 +83,9 @@ extern "C" void sub_14149c330(Struct_14149c330_owner* owner /* src: GUESS (low) 
                     goto L21;
             }
         L20:
-            if (entry->unk08) {
+            if (entry->payload) {
             L21:
-                if (entryTag - 0xB <= 4 || (rawValue = entry->unk00, entryTag >= 0x10) && (rawValue = *(unsigned long long*)entry, (rawValue & 1) != 0)) {
+                if (entryTag - 0xB <= 4 || (rawValue = entry->type, entryTag >= 0x10) && (rawValue = *(unsigned long long*)entry, (rawValue & 1) != 0)) {
                     innerRef = BSScript_Variable_AsArrayReference((char*)owner + 0x10 * (idx + 2));  // src: GUESS (low)
                     sub_14149c330((Struct_14149c330_owner*)(*innerRef));
                 } else {
@@ -102,7 +102,7 @@ extern "C" void sub_14149c330(Struct_14149c330_owner* owner /* src: GUESS (low) 
             }
         L36:
             idx++;
-            if (idx >= owner->unk10) {
+            if (idx >= owner->count) {
                 pendingRelease = (BSScript__Object*)pending;
                 goto L38;
             }

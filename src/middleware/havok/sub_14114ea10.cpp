@@ -11,7 +11,7 @@ namespace {
 // Struct_14114ea10_p_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14114ea10_p_h {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28
+    unsigned char links[0x8];  // 28  src: GUESS (medium)
 };
 }
 
@@ -19,22 +19,22 @@ namespace {
 // Struct_14114ea10_unk00_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14114ea10_unk00_h {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28
+    unsigned char links[0x8];  // 28  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_14114ea10_data_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14114ea10_data_el {
-    unsigned char unk00[0x10];  // 00
+    unsigned char edge[0x10];  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_14114ea10_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14114ea10_a3 {
-    long long unk00;                    // 00
-    int unk08;                          // 08
+    long long triangle;                    // 00  src: GUESS (medium)
+    int edgeIndex;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14114ea10_a3) == 0x10, "Struct_14114ea10_a3 layout");
@@ -61,9 +61,9 @@ struct Arr {
 struct Opaque_14114ea10_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char* sub_14114ea10(Opaque_14114ea10_a1* mesh /* src: GUESS (medium) */, char* outBuf /* src: GUESS (medium) */, Struct_14114ea10_a3* startEdge /* src: GUESS (medium) */) {
-    unsigned long long unk00 = startEdge->unk00;
+    unsigned long long unk00 = startEdge->triangle;
     int index = 0;
-    long long unk08 = startEdge->unk08;
+    long long unk08 = startEdge->edgeIndex;
     Pr walkEdge;
     Pr currentEdge;
     Pr startPair;
@@ -100,7 +100,7 @@ extern "C" char* sub_14114ea10(Opaque_14114ea10_a1* mesh /* src: GUESS (medium) 
         }
         a.n = ++index;
         previousIndex = (0x12 >> (2 * walkEdge.i)) & 3;
-        s = ((unsigned long long*)((Struct_14114ea10_p_h*)walkEdge.p)->unk28)[previousIndex];
+        s = ((unsigned long long*)((Struct_14114ea10_p_h*)walkEdge.p)->links)[previousIndex];
         tg = s & 3;
         twinTriangle = s & ~3ULL;
         t.p = twinTriangle;
@@ -113,7 +113,7 @@ extern "C" char* sub_14114ea10(Opaque_14114ea10_a1* mesh /* src: GUESS (medium) 
             goto LABEL_15;
     }
 
-    startLink = ((unsigned long long*)((Struct_14114ea10_unk00_h*)unk00)->unk28)[unk08];
+    startLink = ((unsigned long long*)((Struct_14114ea10_unk00_h*)unk00)->links)[unk08];
     startTwin.p = startLink & ~3ULL;
     startTwin.i = (9 >> (2 * (int)(startLink & 3))) & 3;
     currentEdge = startTwin;
@@ -130,7 +130,7 @@ extern "C" char* sub_14114ea10(Opaque_14114ea10_a1* mesh /* src: GUESS (medium) 
                 index = a.n;
             }
             a.n = ++index;
-            s2 = ((unsigned long long*)((Struct_14114ea10_p_h*)walkEdge.p)->unk28)[(long long)walkEdge.i];
+            s2 = ((unsigned long long*)((Struct_14114ea10_p_h*)walkEdge.p)->links)[(long long)walkEdge.i];
             g = s2 & 3;
             nx.p = s2 & ~3ULL;
             nx.i = (9 >> (2 * (int)g)) & 3;

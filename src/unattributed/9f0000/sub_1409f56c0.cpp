@@ -9,12 +9,12 @@ namespace {
 // Struct_1409f56c0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409f56c0_self {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x18];          // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    unsigned int unk40;                 // 40
+    unsigned char pendingRegisters[0x18];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char pendingUnregisters[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int unregisterCount;                 // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
-    unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
-    unsigned char unk50;                // 50
+    unsigned char lock[0x8];           // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char isNotifying;                // 50  src: GUESS (medium)
     unsigned char _pad_51[0x3];
 };
 static_assert(sizeof(Struct_1409f56c0_self) == 0x54, "Struct_1409f56c0_self layout");
@@ -69,11 +69,11 @@ extern "C" void sub_1409f56c0(Struct_1409f56c0_self* self /* src: GUESS (high) *
     if (!removed)
         return;
     u64 key = removed;  // src: GUESS (medium) copy whose address is passed to sub_140408c60
-    LockGuard g((char*)&self->unk48);  // src: GUESS (medium) RAII release of the spin lock at +0x48
-    BSRecursiveLock_Lock(&self->unk48, 0);
+    LockGuard g((char*)&self->lock);  // src: GUESS (medium) RAII release of the spin lock at +0x48
+    BSRecursiveLock_Lock(&self->lock, 0);
     unsigned slotIdx;  // src: GUESS (low) index of removed in the selected array
-    if (self->unk50) {
-        Arr* arr = (Arr*)&self->unk18;  // src: GUESS (medium) first array, selected by flag at +0x50
+    if (self->isNotifying) {
+        Arr* arr = (Arr*)&self->pendingRegisters;  // src: GUESS (medium) first array, selected by flag at +0x50
         slotIdx = FindIdx(arr, removed);
         if (slotIdx == 0xFFFFFFFF)
             BSTArray_AppendPointer_08c60((char*)arr, &key);
@@ -83,14 +83,14 @@ extern "C" void sub_1409f56c0(Struct_1409f56c0_self* self /* src: GUESS (high) *
         if (slotIdx == 0xFFFFFFFF)
             BSTArray_AppendPointer_08c60((char*)arr, &key);
     }
-    Arr* listB = (Arr*)&self->unk30;  // src: GUESS (medium) second array
+    Arr* listB = (Arr*)&self->pendingUnregisters;  // src: GUESS (medium) second array
     unsigned listIdx = FindIdx(listB, removed);  // src: GUESS (medium) index in second array
     if (listIdx != 0xFFFFFFFF) {
         unsigned listCount = listB->count;  // src: GUESS (medium) element count
         int shift = 1;  // src: GUESS (low) number of elements to move
         if (listCount - listIdx == 1)
             shift = listCount - listIdx - 1;
-        BSTArrayBase_MoveItems(&self->unk40, listB->data, listIdx, listCount - shift, shift, 8);
-        --self->unk40;
+        BSTArrayBase_MoveItems(&self->unregisterCount, listB->data, listIdx, listCount - shift, shift, 8);
+        --self->unregisterCount;
     }
 }

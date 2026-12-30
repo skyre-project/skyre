@@ -10,8 +10,8 @@ namespace {
 // Struct_140c238a0_a0: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140c238a0_a0 {
     unsigned char _pad_0[0x30];
-    unsigned int unk30;                 // 30
-    float unk34;                        // 34
+    unsigned int tagWord;                 // 30  src: GUESS (medium)
+    float bound;                        // 34  src: GUESS (medium)
 };
 }
 
@@ -30,12 +30,12 @@ static_assert(sizeof(Struct_140c238a0_ctx) == 0x40, "Struct_140c238a0_ctx layout
 namespace {
 // Struct_140c238a0_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c238a0_r {
-    float unk00;  // 00
+    float normalX;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x2C];
     unsigned int tagWord;                 // 30  src: GUESS (low)
     float bound;                        // 34  src: GUESS (low)
     unsigned char _pad_38[0x8];
-    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+    unsigned char nextRow[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c238a0_r) == 0x48, "Struct_140c238a0_r layout");
 }
@@ -89,13 +89,13 @@ extern "C" char* sub_140c238a0(const __m128* in, Struct_140c238a0_ctx* ctx, void
     *((float*)row + 3) = dist * scale;
 
     Struct_140c238a0_r* r = (Struct_140c238a0_r*)*out;
-    unsigned tagWord = *(unsigned*)&((Struct_140c238a0_a0*)in)->unk30;
-    float bound = ((Struct_140c238a0_a0*)in)->unk34;
-    float first = r->unk00 + kFloat_1p192093em7;
+    unsigned tagWord = *(unsigned*)&((Struct_140c238a0_a0*)in)->tagWord;
+    float bound = ((Struct_140c238a0_a0*)in)->bound;
+    float first = r->normalX + kFloat_1p192093em7;
     r->tagWord = tagWord;
-    char* next = (char*)&r->unk40;
+    char* next = (char*)&r->nextRow;
     r->bound = bound;
-    r->unk00 = first;
+    r->normalX = first;
     *(unsigned char*)r = 7;
     *out = next;
     return next;

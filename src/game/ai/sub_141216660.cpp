@@ -28,9 +28,9 @@ namespace {
 // Struct_141216660_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141216660_list {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_141216660_list) == 0x20, "Struct_141216660_list layout");
@@ -40,18 +40,18 @@ namespace {
 // Struct_141216660_container: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141216660_container {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int capacity;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    void* unk18;  // 18
+    void* entries;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141216660_container) == 0x20, "Struct_141216660_container layout");
 }
 extern "C" char sub_141216660(Struct_141216660_container* container /* src: GUESS (low) */, unsigned int (*getKey)(void* /* src: GUESS (low) */) /* src: GUESS (low) */, Struct_141216660_owner* owner /* src: GUESS (low) */, Struct_141216660_list* list /* src: GUESS (low) */) {
-    for (unsigned int i = 0; i < list->unk18; i = i + 1) {  // src: GUESS (medium)
-        unsigned int key = getKey(&((unsigned long long*)list->unk08)[i]);  // src: GUESS (medium)
-        char* base = (char*)&container->unk18;  // src: GUESS (medium)
-        if (container->unk10 >= 0)  // src: GUESS (low)
-            base = (char*)container->unk18;
+    for (unsigned int i = 0; i < list->count; i = i + 1) {  // src: GUESS (medium)
+        unsigned int key = getKey(&((unsigned long long*)list->entries)[i]);  // src: GUESS (medium)
+        char* base = (char*)&container->entries;  // src: GUESS (medium)
+        if (container->capacity >= 0)  // src: GUESS (low)
+            base = (char*)container->entries;
         Struct_141216660_queryObj* queryObj = owner->queryObj;  // src: GUESS (medium)
         char* queryVtbl = (char*)queryObj->unk00;  // src: GUESS (medium)
         void* entry = (void*)((*(unsigned long long*)(base + 8ULL * key)) & ~1ULL);  // src: GUESS (medium)

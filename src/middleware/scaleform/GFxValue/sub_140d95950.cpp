@@ -14,7 +14,7 @@ namespace {
 // Struct_140d95950_rbp: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d95950_rbp {
     unsigned char _pad_0[0x2510];
-    unsigned char unk2510[0x8];  // 2510  src: SHAPE (embedded object: address only)
+    unsigned char actionQueue[0x8];  // 2510  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d95950_rbp) == 0x2518, "Struct_140d95950_rbp layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_140d95950_rcx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d95950_rcx {
     unsigned char _pad_0[0x88];
-    unsigned short unk88;  // 88
+    unsigned short flags;  // 88  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d95950_rcx) == 0x8A, "Struct_140d95950_rcx layout");
 }
@@ -40,7 +40,7 @@ static_assert(sizeof(Struct_140d95950_r_unk00) == 0x10, "Struct_140d95950_r_unk0
 namespace {
 // Struct_140d95950_r: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d95950_r {
-    Struct_140d95950_r_unk00* unk00;    // 00
+    Struct_140d95950_r_unk00* rangeArray;    // 00  src: GUESS (medium)
     long long index;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d95950_r) == 0x10, "Struct_140d95950_r layout");
@@ -86,7 +86,7 @@ extern "C" char sub_140d95950(GFxEditTextCharacter* textField /* src: GUESS (low
     Struct_140d8f0a0* r9 = (Struct_140d8f0a0*)textField->unk118;
     Struct_140d95950_rcx* rcx = (Struct_140d95950_rcx*)r9->unk180;
     if (!rcx) return 1;
-    if (((*(char*)&rcx->unk88 & 1) != 0) && ((rcx->unk88 >> 1) & 1) == 0) return 1;
+    if (((*(char*)&rcx->flags & 1) != 0) && ((rcx->flags >> 1) & 1) == 0) return 1;
     if (textField->unk1B0 != expectedSerial) return 1;
     {
         Pos startPos;
@@ -98,14 +98,14 @@ extern "C" char sub_140d95950(GFxEditTextCharacter* textField /* src: GUESS (low
         if (arr) {
             Struct_140d95950_r* r = (Struct_140d95950_r*)GRangeDataArray_GetIteratorAt(arr, &startPos, rsi);
             long long idx = r->index;
-            if (idx < 0 || (unsigned long long)idx >= r->unk00->unk08) {
+            if (idx < 0 || (unsigned long long)idx >= r->rangeArray->unk08) {
                 int e = G_towupper(rsi);
                 int f = G_towlower(rsi);
                 if ((int)rsi != e) f = e;
                 rsi = f;
                 Struct_140d95950_r* r2 = (Struct_140d95950_r*)GRangeDataArray_GetIteratorAt(textField->unk1A0, &endPos, f);
                 long long idx2 = r2->index;
-                if (idx2 < 0 || (unsigned long long)idx2 >= r2->unk00->unk08)
+                if (idx2 < 0 || (unsigned long long)idx2 >= r2->rangeArray->unk08)
                     return 0;
             }
         }
@@ -123,7 +123,7 @@ extern "C" char sub_140d95950(GFxEditTextCharacter* textField /* src: GUESS (low
         GArrayDataBase_GASValue_ResizeNoConstruct(&valueArray, &valueArray, rbx + 1);
         GASValue_ctor_0b700(valueArray.p - 0x20 + 0x20 * valueArray.n, (char*)&e2);
         GASValue_dtor((char*)&e2);
-        Struct_140d4aca0* obj = (Struct_140d4aca0*)GFxMovieRoot_ActionQueueType_InsertEntry(&rbp->unk2510, 4);
+        Struct_140d4aca0* obj = (Struct_140d4aca0*)GFxMovieRoot_ActionQueueType_InsertEntry(&rbp->actionQueue, 4);
         obj->unk08 = 4;
         ++textField->RefCount;
         char* t = (char*)obj->unk10;

@@ -10,7 +10,7 @@ namespace {
 // Struct_140c6d1b0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c6d1b0_a1 {
     unsigned char _pad_0[0x40];
-    unsigned int unk40;  // 40
+    unsigned int classCount;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c6d1b0_a1) == 0x44, "Struct_140c6d1b0_a1 layout");
 }
@@ -19,8 +19,8 @@ namespace {
 // Struct_140c6d1b0_vtbl: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c6d1b0_vtbl {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char bufAlloc[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char bufFree[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c6d1b0_vtbl) == 0x28, "Struct_140c6d1b0_vtbl layout");
 }
@@ -102,7 +102,7 @@ extern "C" __int64 sub_140c6d1b0(char* writerState /* src: GUESS (low) */, hkDat
         char* name1 = hkDataClass_getName((char*)classDesc);
         found = (__int64)hkCachedHashMap_getWithDefault(writerState + 0x38, name1, (void*)(-1LL));
         if ((int)found == -1) {
-            __int64 curIdx = ((Struct_140c6d1b0_a1*)writerState)->unk40;
+            __int64 curIdx = ((Struct_140c6d1b0_a1*)writerState)->classCount;
             char* name2 = hkDataClass_getName((char*)classDesc);
             hkCachedHashMap_insert_b5b10((Tab140ab5b10*)(writerState + 0x38), name2, (void*)(intptr_t)(int)curIdx);
 
@@ -120,7 +120,7 @@ extern "C" __int64 sub_140c6d1b0(char* writerState /* src: GUESS (low) */, hkDat
             if (count) {
                 int reqBytes = 0x30 * count;
                 Struct_140c6d1b0_vtbl* vtbl = (Struct_140c6d1b0_vtbl*)hkContainerTempAllocator_s_alloc[0];
-                mem = (HkMemberInfo*)(*(void*(__fastcall**)(void*, int*))vtbl->unk18)(hkContainerTempAllocator_s_alloc, &reqBytes);
+                mem = (HkMemberInfo*)(*(void*(__fastcall**)(void*, int*))vtbl->bufAlloc)(hkContainerTempAllocator_s_alloc, &reqBytes);
                 allocCount = reqBytes / 0x30;
             }
 
@@ -198,7 +198,7 @@ extern "C" __int64 sub_140c6d1b0(char* writerState /* src: GUESS (low) */, hkDat
             arr.size = 0;
             if ((int)arr.capacityAndFlags >= 0) {
                 Struct_140c6d1b0_vtbl* vtbl = (Struct_140c6d1b0_vtbl*)hkContainerTempAllocator_s_alloc[0];
-                (*(void(__fastcall**)(void*, void*, unsigned int))vtbl->unk20)(
+                (*(void(__fastcall**)(void*, void*, unsigned int))vtbl->bufFree)(
                     hkContainerTempAllocator_s_alloc,
                     arr.data,
                     0x30u * (arr.capacityAndFlags & 0x3FFFFFFFu));

@@ -31,7 +31,7 @@ namespace {
 // Struct_1402911a0_loadedData: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402911a0_loadedData {
     unsigned char _pad_0[0x28];
-    unsigned char unk28;  // 28
+    unsigned char loadFlags;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402911a0_loadedData) == 0x29, "Struct_1402911a0_loadedData layout");
 }
@@ -40,9 +40,9 @@ namespace {
 // Struct_1402911a0_base: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402911a0_base {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x6];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
     unsigned char _pad_1B[0x1];
 };
 static_assert(sizeof(Struct_1402911a0_base) == 0x1C, "Struct_1402911a0_base layout");
@@ -53,9 +53,9 @@ namespace {
 // Struct_1402911a0_ctrl: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402911a0_ctrl {
     unsigned char _pad_0[0xF4];
-    unsigned int unkF4;  // F4
+    unsigned int flags;  // F4  src: GUESS (low) (field of BSFadeNode)
     unsigned char _pad_F8[0x38];
-    unsigned int unk130;  // 130
+    unsigned int currentFade;  // 130  src: GUESS (low) (field of BSFadeNode)
     unsigned char _pad_134[0x4];
 };
 static_assert(sizeof(Struct_1402911a0_ctrl) == 0x138, "Struct_1402911a0_ctrl layout");
@@ -172,22 +172,22 @@ extern "C" void sub_1402911a0(HMap* map, TESObjectCELL* cell, bool attach) {
                             flags3d(r) &= ~1u;
                             if (CallSlot<void*>(&NiObject_vtbl::AsFadeNode, CallSlot<void*>(&TESObjectREFR_vtbl::Get3D2, r))) {  // class: GUESS (confidence: medium) (read, not recorded)
                                 Struct_1402911a0_ctrl* ctrl = (Struct_1402911a0_ctrl*)CallSlot<char*>(&NiObject_vtbl::AsFadeNode, CallSlot<void*>(&TESObjectREFR_vtbl::Get3D2, r));  // src: GUESS (low) 3D controller; class: GUESS (confidence: medium) (read, not recorded)
-                                ctrl->unk130 = 0;
-                                ctrl->unkF4 &= ~0x4000u;
+                                ctrl->currentFade = 0;
+                                ctrl->flags &= ~0x4000u;
                             }
                         }
                     }
                     Struct_1402911a0_loadedData* loadedData = (Struct_1402911a0_loadedData*)r->loaded;  // src: GUESS (medium) loaded data block
                     if (attach) {
-                        if (!loadedData || !(loadedData->unk28 & 1)) CallSlot<void>(&TESObjectREFR_vtbl::InitHavok, r);  // class: GUESS (confidence: medium) (read, not recorded)
-                    } else if (loadedData && (loadedData->unk28 & 1) && !BGSLargeRefData_ShouldAttachLargeRef(r)) {
+                        if (!loadedData || !(loadedData->loadFlags & 1)) CallSlot<void>(&TESObjectREFR_vtbl::InitHavok, r);  // class: GUESS (confidence: medium) (read, not recorded)
+                    } else if (loadedData && (loadedData->loadFlags & 1) && !BGSLargeRefData_ShouldAttachLargeRef(r)) {
                         CallSlot<void>(&TESObjectREFR_vtbl::DetachHavok, r);  // class: GUESS (confidence: medium) (read, not recorded)
                     }
                 } else if (!attach) {
                     if (!BGSLargeRefData_ShouldAttachLargeRef(r)) {
                         flags3d(r) |= 1;
                         Struct_1402911a0_loadedData* loadedData = (Struct_1402911a0_loadedData*)r->loaded;  // src: GUESS (medium) loaded data block
-                        if (loadedData && (loadedData->unk28 & 1)) CallSlot<void>(&TESObjectREFR_vtbl::DetachHavok, r);  // class: GUESS (confidence: medium) (read, not recorded)
+                        if (loadedData && (loadedData->loadFlags & 1)) CallSlot<void>(&TESObjectREFR_vtbl::DetachHavok, r);  // class: GUESS (confidence: medium) (read, not recorded)
                     }
                 } else {
                     bool visible = false;  // src: GUESS (medium) desired 3D visibility
@@ -198,12 +198,12 @@ extern "C" void sub_1402911a0(HMap* map, TESObjectCELL* cell, bool attach) {
                     else
                         flags3d(r) &= ~1u;
                     Struct_1402911a0_loadedData* loadedData = (Struct_1402911a0_loadedData*)r->loaded;  // src: GUESS (medium) loaded data block
-                    if (!loadedData || !(loadedData->unk28 & 1)) CallSlot<void>(&TESObjectREFR_vtbl::InitHavok, r);  // class: GUESS (confidence: medium) (read, not recorded)
+                    if (!loadedData || !(loadedData->loadFlags & 1)) CallSlot<void>(&TESObjectREFR_vtbl::InitHavok, r);  // class: GUESS (confidence: medium) (read, not recorded)
                 }
             }
             if (TESObjectREFR_GetVisibleDistant(r)) {
                 Struct_1402911a0_base* base = (Struct_1402911a0_base*)r->base;
-                if (!((unsigned char)(base->unk10 >> 6) & 1) && base->unk1A != 0x26 &&
+                if (!((unsigned char)(base->formFlags >> 6) & 1) && base->formType != 0x26 &&
                     ModelLoader_IsReferenceQueued(ModelLoader_pInstance, r) &&
                     TESWorldSpace_GetCellFromWorldCoord(TES_GetWorldSpace(g_tes), r->loc) == (char*)cell) {
                     if (attach)

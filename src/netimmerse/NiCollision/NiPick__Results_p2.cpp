@@ -66,13 +66,13 @@ namespace {
 // Struct_140f22f60_newEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f22f60_newEntry {
     void* ref;                        // 00  src: GUESS (low)
-    float unk08;                        // 08
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
-    float unk1C;                        // 1C
-    int unk20;                          // 20
+    float pointX;                        // 08  src: GUESS (medium)
+    float pointY;                        // 0C  src: GUESS (medium)
+    float pointZ;                        // 10  src: GUESS (medium)
+    float normalX;                        // 14  src: GUESS (medium)
+    float normalY;                        // 18  src: GUESS (medium)
+    float normalZ;                        // 1C  src: GUESS (medium)
+    int distance;                          // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140f22f60_newEntry) == 0x28, "Struct_140f22f60_newEntry layout");
@@ -305,13 +305,13 @@ void* NiPick__Results::AddNew(BSTriShape* ref /* src: GUESS (medium) */) {
         } catch (...) { throw; }
         entry = (char*)newEntry;
         newEntry->ref = 0;
-        newEntry->unk08 = NiPoint3_ZERO;
-        newEntry->unk0C = g_HighProcessData_ctor_float;
-        newEntry->unk10 = g_HighProcessData_ctor_float_2;
-        newEntry->unk14 = NiPoint3_ZERO;
-        newEntry->unk18 = g_HighProcessData_ctor_float;
-        newEntry->unk1C = g_HighProcessData_ctor_float_2;
-        newEntry->unk20 = 0;
+        newEntry->pointX = NiPoint3_ZERO;
+        newEntry->pointY = g_HighProcessData_ctor_float;
+        newEntry->pointZ = g_HighProcessData_ctor_float_2;
+        newEntry->normalX = NiPoint3_ZERO;
+        newEntry->normalY = g_HighProcessData_ctor_float;
+        newEntry->normalZ = g_HighProcessData_ctor_float_2;
+        newEntry->distance = 0;
         if (ref) {
             _InterlockedIncrement((volatile long*)&ref->_refCount);
             newEntry->ref = ref;

@@ -22,11 +22,11 @@ struct Opaque_141249700_edgeList;
 namespace {
 // Struct_141249700_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141249700_ctx {
-    unsigned int unk00;  // 00
+    unsigned int capacityFlags;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* basePtr;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x298];
-    unsigned int unk2A8;  // 2A8
+    unsigned int count;  // 2A8  src: GUESS (medium)
     unsigned char _pad_2AC[0x4];
 };
 static_assert(sizeof(Struct_141249700_ctx) == 0x2B0, "Struct_141249700_ctx layout");
@@ -210,10 +210,10 @@ extern "C" bool sub_141249700(const float* pos /* src: GUESS (medium) */, float 
     {
         IAllocatorFunctorNoReset smallFunc(vtbl_1417efb18, (char*)ctx);
         BSTArrayBase_SetAllocSize(
-            &ctx->unk2A8,
+            &ctx->count,
             (void***)&smallFunc,
-            ctx->unk00 & 0x7FFFFFFFu,
-            ctx->unk2A8 + openEdgeLists.base.size,
+            ctx->capacityFlags & 0x7FFFFFFFu,
+            ctx->count + openEdgeLists.base.size,
             0xA8);
     }
 
@@ -230,14 +230,14 @@ extern "C" bool sub_141249700(const float* pos /* src: GUESS (medium) */, float 
                 {
                     IAllocatorFunctor smallFunc2(vtbl_1417efb18, (char*)ctx);
                     newIdx = BSTArrayBase_AddUninitialized(
-                        &ctx->unk2A8,
+                        &ctx->count,
                         &smallFunc2,
-                        ctx->unk00 & 0x7FFFFFFFu,
+                        ctx->capacityFlags & 0x7FFFFFFFu,
                         0xA8u);
                 }
                 if (newIdx != 0xFFFFFFFFu) {
                     char* basePtr = (char*)&ctx->basePtr;
-                    if ((int)ctx->unk00 >= 0) {
+                    if ((int)ctx->capacityFlags >= 0) {
                         basePtr = (char*)ctx->basePtr;
                     }
                     ObstacleItem* item = &((ObstacleItem*)basePtr)[(u64)newIdx];

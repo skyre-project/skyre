@@ -7,9 +7,9 @@ namespace {
 // Struct_140df1390_n: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140df1390_n {
     unsigned char _pad_0[0x17D0];
-    char* unk17D0;  // 17D0
+    char* next;  // 17D0  src: GUESS (medium)
     unsigned char _pad_17D8[0xFD8];
-    char* unk27B0;  // 27B0
+    char* nextAlternate;  // 27B0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140df1390_n) == 0x27B8, "Struct_140df1390_n layout");
 }
@@ -54,7 +54,7 @@ extern "C" void sub_140df1390(GFxMeshCache* a1) {
     Struct_140df1390_n* n = (Struct_140df1390_n*)(self->unk80);
     if (n) {
         do {
-            char* nx = n->unk27B0;
+            char* nx = n->nextAlternate;
             char* mgr = (char*)GMemory_pGlobalHeap;
             ((GMemoryHeap*)mgr)->vtbl->Free((GMemoryHeap*)mgr, n);
             n = (Struct_140df1390_n*)nx;
@@ -63,7 +63,7 @@ extern "C" void sub_140df1390(GFxMeshCache* a1) {
     n = (Struct_140df1390_n*)(self->unk38);
     if (n) {
         do {
-            char* nx = n->unk17D0;
+            char* nx = n->next;
             char* mgr = (char*)GMemory_pGlobalHeap;
             ((GMemoryHeap*)mgr)->vtbl->Free((GMemoryHeap*)mgr, n);
             n = (Struct_140df1390_n*)nx;

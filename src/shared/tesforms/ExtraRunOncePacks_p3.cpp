@@ -17,7 +17,7 @@ struct Struct_RunOncePackListNode_data {
 namespace {
 // Struct_1401827d0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401827d0_entry {
-    long long unk00;                    // 00
+    long long package;                    // 00  src: GUESS (medium)
     char unk08;                         // 08
     unsigned char _pad_9[0x7];
 };
@@ -36,7 +36,7 @@ void ExtraRunOncePacks::AddRunOncePack(TESPackage* key /* src: GUESS (medium) */
     for (RunOncePackListNode* it = (RunOncePackListNode*)*(long long**)&this->packages;  // src: GUESS (medium)
          it != 0 && (entry = (Struct_1401827d0_entry*)it->data) != 0;
          it = it->next) {
-        if (entry->unk00 == (long long)key) goto done;  // dedup: existing key found, just overwrite its byte
+        if (entry->package == (long long)key) goto done;  // dedup: existing key found, just overwrite its byte
     }
     entry = (Struct_1401827d0_entry*)MMAlloc(0x10);
     {
@@ -55,6 +55,6 @@ void ExtraRunOncePacks::AddRunOncePack(TESPackage* key /* src: GUESS (medium) */
         }
     }
 done:
-    entry->unk00 = (long long)key;
+    entry->package = (long long)key;
     entry->unk08 = byte_val;
 }

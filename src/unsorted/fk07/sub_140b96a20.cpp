@@ -9,7 +9,7 @@ struct Struct_140b96a20_self {
     unsigned char _pad_0[0x38];
     unsigned long long unk38;           // 38
     unsigned int unk40;                 // 40
-    unsigned int unk44;                 // 44
+    unsigned int capacityAndFlags;                 // 44  src: GUESS (low)
     unsigned char _pad_48[0x74];
     unsigned char unkBC;  // BC
     unsigned char _pad_BD[0x3];
@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_140b96a20_self) == 0xD0, "Struct_140b96a20_self layo
 }
 
 extern "C" void* sub_140b96a20(Struct_140b96a20_self* self) {
-    self->unk44 = 0x80000000u;
+    self->capacityAndFlags = 0x80000000u;
     _ReadWriteBarrier();
     self->unk38 = 0;
     _ReadWriteBarrier();

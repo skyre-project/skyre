@@ -12,7 +12,7 @@ namespace {
 // Struct_1411cc8d0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411cc8d0_owner {
     unsigned char _pad_0[0x83];
-    unsigned char unk83;  // 83
+    unsigned char stateFlags;  // 83  src: GUESS (low)
     unsigned char _pad_84[0x4];
 };
 static_assert(sizeof(Struct_1411cc8d0_owner) == 0x88, "Struct_1411cc8d0_owner layout");
@@ -31,9 +31,9 @@ namespace {
 // Struct_1411cc8d0_info: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411cc8d0_info {
     unsigned char _pad_0[0x18];
-    void* unk18;                         // 18
-    Struct_1411cc8d0_info_unk20* unk20;  // 20
-    void* unk28;                         // 28
+    void* request;                         // 18  src: GUESS (low)
+    Struct_1411cc8d0_info_unk20* solution;  // 20  src: GUESS (low)
+    void* movementState;                         // 28  src: GUESS (medium)
     unsigned char _pad_30[0x10];
     float dist;  // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
@@ -64,13 +64,13 @@ bool CheckGoalReachedFunctor::IsEndReached(void* probe /* src: GUESS (low) */) {
     float dist = info->dist;  // src: GUESS (low)
     if (dist < this->pointOnRadiusParameter)
         return false;
-    Struct_1411cc8d0_owner* owner = (Struct_1411cc8d0_owner*)info->unk18;  // src: GUESS (low)
-    if ((owner->unk83 & 3) != 1)
+    Struct_1411cc8d0_owner* owner = (Struct_1411cc8d0_owner*)info->request;  // src: GUESS (low)
+    if ((owner->stateFlags & 3) != 1)
         return true;
-    int count = info->unk20->unkA0 - 1;  // src: GUESS (low)
+    int count = info->solution->unkA0 - 1;  // src: GUESS (low)
     if (dist >= (float)(unsigned int)count)
         return true;
-    IMovementState* target = (IMovementState*)info->unk28;  // src: GUESS (low)
+    IMovementState* target = (IMovementState*)info->movementState;  // src: GUESS (low)
     float value = target->DoGetMovementSpeed();  // src: GUESS (low)
     return value < kFloat_5_copy2;
 }

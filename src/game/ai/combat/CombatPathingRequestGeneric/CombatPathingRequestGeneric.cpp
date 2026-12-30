@@ -212,7 +212,7 @@ struct Struct_1408a48d0_this {
     unsigned int unk118;  // 118
     unsigned char _pad_11C[0xC];
     unsigned long long unk128;          // 128
-    float unk130;                       // 130
+    float searchPolicy;                       // 130  src: GUESS (medium)
     unsigned char _pad_134[0x4];
 };
 static_assert(sizeof(Struct_1408a48d0_this) == 0x138, "Struct_1408a48d0_this layout");
@@ -263,11 +263,11 @@ namespace {
 // Struct_1408c00a0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408c00a0_this {
     unsigned char _pad_0[0x118];
-    long long unk118;  // 118
+    long long goalPolicy;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x8];
     unsigned int unk128;  // 128
     unsigned char _pad_12C[0x4];
-    unsigned char unk130[0x8];  // 130  src: SHAPE (embedded object: address only)
+    unsigned char searchPolicy[0x8];  // 130  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408c00a0_this) == 0x138, "Struct_1408c00a0_this layout");
 }
@@ -276,12 +276,12 @@ namespace {
 // Struct_1408c0150_dst: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408c0150_dst {
     unsigned char _pad_0[0x118];
-    long long unk118;                   // 118
+    long long goalPolicy;                   // 118  src: GUESS (medium)
     int unk120;                         // 120
     int unk124;                         // 124
     unsigned int unk128;                // 128
     unsigned char _pad_12C[0x4];
-    float unk130;  // 130
+    float searchPolicy;  // 130  src: GUESS (medium)
     unsigned char _pad_134[0x4];
 };
 static_assert(sizeof(Struct_1408c0150_dst) == 0x138, "Struct_1408c0150_dst layout");
@@ -362,7 +362,7 @@ namespace {
 // Struct_1408d5b90_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408d5b90_this {
     unsigned char _pad_0[0x118];
-    char* unk118;  // 118
+    char* goalPolicy;  // 118  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408d5b90_this) == 0x120, "Struct_1408d5b90_this layout");
 }
@@ -371,8 +371,8 @@ namespace {
 // Struct_1408d5c50_dst: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408d5c50_dst {
     unsigned char _pad_0[0x118];
-    void* unk118;                       // 118
-    unsigned char unk120[0x8];          // 120  src: SHAPE (embedded object: address only)
+    void* goalPolicy;                       // 118  src: GUESS (medium)
+    unsigned char searchPolicy[0x8];          // 120  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408d5c50_dst) == 0x128, "Struct_1408d5c50_dst layout");
 }
@@ -381,9 +381,9 @@ namespace {
 // Struct_1408951c0_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408951c0_dst {
     unsigned char _pad_0[0x118];
-    unsigned char unk118[0x30];         // 118  src: SHAPE (embedded object: address only)
+    unsigned char goalPolicy[0x30];         // 118  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* unk148;                       // 148
-    unsigned char unk150[0x8];          // 150  src: SHAPE (embedded object: address only)
+    unsigned char searchPolicy[0x8];          // 150  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408951c0_dst) == 0x158, "Struct_1408951c0_dst layout");
 }
@@ -392,9 +392,9 @@ namespace {
 // Struct_1408951c0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408951c0_self {
     unsigned char _pad_0[0x118];
-    unsigned char unk118[0x30];         // 118  src: SHAPE (embedded object: address only)
+    unsigned char goalPolicy[0x30];         // 118  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* unk148;                       // 148
-    unsigned char unk150[0x8];          // 150  src: SHAPE (embedded object: address only)
+    unsigned char searchPolicy[0x8];          // 150  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408951c0_self) == 0x158, "Struct_1408951c0_self layout");
 }
@@ -414,7 +414,7 @@ namespace {
 struct Struct_1408d5c50_oldRef {
     long unk00;  // 00
     unsigned char _pad_4[0x4];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408d5c50_oldRef) == 0xC, "Struct_1408d5c50_oldRef layout");
 }
@@ -944,7 +944,7 @@ __int64 CombatPathingRequestGeneric::CopyTo_CombatPathingGoalPolicyFlank(CombatP
     Struct_1408951c0_dst* dst = (Struct_1408951c0_dst*)dstAddr;  // src: GUESS (medium)
     // base class copy first
     this->CombatPathingRequest::CopyTo(dstAddr);
-    sub_140860ba0((BSTArrayAllocatorFunctor*)&dst->unk118, (char*)&self->unk118);
+    sub_140860ba0((BSTArrayAllocatorFunctor*)&dst->goalPolicy, (char*)&self->goalPolicy);
     NiRefObject* oldPtr = (NiRefObject*)dst->unk148;  // src: GUESS (medium) (refcounted target, old)
     volatile long* newPtr = (volatile long*)self->unk148;  // src: GUESS (medium) (refcounted target, new)
     if ((volatile long*)oldPtr != newPtr) {
@@ -955,7 +955,7 @@ __int64 CombatPathingRequestGeneric::CopyTo_CombatPathingGoalPolicyFlank(CombatP
         if (oldPtr && _InterlockedExchangeAdd((volatile long*)&oldPtr->_refCount, -1) == 1)
             oldPtr->DeleteThis();
     }
-    return CombatPathingSearchPolicyFlank_assign(&dst->unk150, &self->unk150);
+    return CombatPathingSearchPolicyFlank_assign(&dst->searchPolicy, &self->searchPolicy);
 }
 
 // sub_1408952f0  name: CombatPathingRequestGeneric<CombatPathingGoalPolicyFlank,CombatPathingSearchPolicyFlank>::LoadGame  // src: LE_MAP (?LoadGame@?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyFlank@@VCombatPathingSearchPolicyFlank@@@@UAEXPAVBGSLoadGameBuffer@@@Z, matched by vtable slot 0xc of ?$CombatPathingRequestGeneric@VCombatPathingGoalPolicyFlank@@VCombatPathingSearchPolicyFlank@@)
@@ -1015,7 +1015,7 @@ unsigned int CombatPathingRequestGeneric::SetupSearch_CombatPathingGoalPolicyFle
         unsigned recordKindB = CombatNavmeshSearch_GetSearchPolicy();  // src: GUESS (low)
         Opaque_1408a48d0_recordB* recordB = (Opaque_1408a48d0_recordB*)(((void* (*)(void*, unsigned int))vtblB->unk38))(dispatch, recordKindB);  // src: GUESS (low)
         if (recordB) {
-            _mm_storeu_ps((float*)recordB, _mm_loadu_ps(&((Struct_1408a48d0_this*)this)->unk130));
+            _mm_storeu_ps((float*)recordB, _mm_loadu_ps(&((Struct_1408a48d0_this*)this)->searchPolicy));
         }
     }
     return (unsigned int)(bool)(gateOpen);
@@ -1203,7 +1203,7 @@ unsigned int CombatPathingRequestGeneric::SetupSearch_CombatPathingGoalPolicyExi
         Struct_1408c00a0_recA* recA = (Struct_1408c00a0_recA*)(((void* (*)(void*, unsigned int))vtbl->unk30))(host, recordId);  // src: GUESS (medium)
         if (recA) {
             // copy the 0x118..0x12C block of this into the first record
-            recA->unk00 = ((Struct_1408c00a0_this*)this)->unk118;
+            recA->unk00 = ((Struct_1408c00a0_this*)this)->goalPolicy;
             recA->unk08 = this->unk120;
             recA->unk0C = this->unk124;
             recA->unk10 = ((Struct_1408c00a0_this*)this)->unk128;
@@ -1213,7 +1213,7 @@ unsigned int CombatPathingRequestGeneric::SetupSearch_CombatPathingGoalPolicyExi
         unsigned recordId2 = CombatNavmeshSearch_GetSearchPolicy();  // src: GUESS (medium)
         Opaque_1408c00a0_recB* recB = (Opaque_1408c00a0_recB*)(((void* (*)(void*, unsigned int))vtbl2->unk38))(host, recordId2);  // src: GUESS (medium)
         if (recB)
-            _mm_storeu_si128((__m128i*)recB, _mm_loadu_si128((const __m128i*)((Struct_1408c00a0_this*)this)->unk130));
+            _mm_storeu_si128((__m128i*)recB, _mm_loadu_si128((const __m128i*)((Struct_1408c00a0_this*)this)->searchPolicy));
     }
     return (unsigned int)(bool)(hasGate);
 }
@@ -1223,13 +1223,13 @@ unsigned int CombatPathingRequestGeneric::SetupSearch_CombatPathingGoalPolicyExi
 __int64 CombatPathingRequestGeneric::CopyTo(__int64 dst /* src: GUESS (medium) */) {
     SKD_FN(1408c0150);
     this->CombatPathingRequest::CopyTo((CombatPathingRequest*)dst);
-    ((Struct_1408c0150_dst*)dst)->unk118 = *(__int64*)((char*)this + 0x118);
+    ((Struct_1408c0150_dst*)dst)->goalPolicy = *(__int64*)((char*)this + 0x118);
     ((Struct_1408c0150_dst*)dst)->unk120 = *(int*)((char*)this + 0x120);
     ((Struct_1408c0150_dst*)dst)->unk124 = *(int*)((char*)this + 0x124);
     unsigned int flags = *(unsigned int*)((char*)this + 0x128);  // src: GUESS (low) returned as the result
     ((Struct_1408c0150_dst*)dst)->unk128 = flags;
     __m128 block = _mm_loadu_ps((float*)((char*)this + 0x130));  // src: GUESS (low) 16-byte block at +0x130
-    _mm_storeu_ps(&((Struct_1408c0150_dst*)dst)->unk130, block);
+    _mm_storeu_ps(&((Struct_1408c0150_dst*)dst)->searchPolicy, block);
     return flags;
 }
 
@@ -1494,7 +1494,7 @@ unsigned int CombatPathingRequestGeneric::SetupSearch_CombatPathingGoalPolicyFin
         Struct_1408d5b90_obj* slot = (Struct_1408d5b90_obj*)((void* (*)(void*, unsigned int))((const CombatNavmeshSearch_vtbl*)vtbl)->GetGoalPolicy)(obj, findCoverId);  // src: GUESS (medium) (vtbl+0x30 lookup result); class: GUESS (confidence: medium) (read, not recorded)
         if (slot) {
             NiRefObject* oldPtr = (NiRefObject*)slot->unk00;  // src: GUESS (medium) (refcounted pointer being replaced)
-            NiRefObject* newPtr = (NiRefObject*)((Struct_1408d5b90_this*)this)->unk118;  // src: GUESS (medium) (refcounted pointer from self+0x118)
+            NiRefObject* newPtr = (NiRefObject*)((Struct_1408d5b90_this*)this)->goalPolicy;  // src: GUESS (medium) (refcounted pointer from self+0x118)
             if (oldPtr != newPtr) {
                 if (newPtr)
                     _InterlockedIncrement((volatile long*)&newPtr->_refCount);
@@ -1517,20 +1517,20 @@ unsigned int CombatPathingRequestGeneric::SetupSearch_CombatPathingGoalPolicyFin
 long long CombatPathingRequestGeneric::CopyTo_CombatPathingGoalPolicyFindCover(char* dst /* src: GUESS (medium) */) {
     SKD_FN(1408d5c50);
     this->CombatPathingRequest::CopyTo((CombatPathingRequest*)dst);
-    volatile Struct_1408d5c50_oldRef* oldRef = (Struct_1408d5c50_oldRef*)*(volatile long**)&((Struct_1408d5c50_dst*)dst)->unk118;  // previous refcounted pointer held by dst; this: GUESS (medium)
+    volatile Struct_1408d5c50_oldRef* oldRef = (Struct_1408d5c50_oldRef*)*(volatile long**)&((Struct_1408d5c50_dst*)dst)->goalPolicy;  // previous refcounted pointer held by dst; this: GUESS (medium)
     long long ret = ((Struct_1408a51e0_this*)this)->unk118;  // new refcounted pointer from this; this: GUESS (medium)
     if (&oldRef->unk00 != (volatile long*)ret) {
         if (ret)
             _InterlockedIncrement((volatile long*)(ret + 8));
-        *(long long*)&((Struct_1408d5c50_dst*)dst)->unk118 = ret;
+        *(long long*)&((Struct_1408d5c50_dst*)dst)->goalPolicy = ret;
         if (oldRef) {
             // release the previous reference; destroy it when the count hits zero
-            ret = (unsigned int)_InterlockedExchangeAdd((volatile long*)&oldRef->unk08, -1);
+            ret = (unsigned int)_InterlockedExchangeAdd((volatile long*)&oldRef->refCount, -1);
             if ((int)ret == 1)
                 ret = ((long long (*)(volatile long*))(*(NiRefObject_vtbl**)oldRef)->DeleteThis)(&oldRef->unk00);
         }
     }
-    *(__m128i*)((Struct_1408d5c50_dst*)dst)->unk120 = *(__m128i*)&this->unk120;
+    *(__m128i*)((Struct_1408d5c50_dst*)dst)->searchPolicy = *(__m128i*)&this->unk120;
     return ret;  // value left in ret after the release path; this: GUESS (low)
 }
 

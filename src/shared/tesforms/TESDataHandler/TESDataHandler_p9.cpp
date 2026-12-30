@@ -55,8 +55,8 @@ namespace {
 // Struct_1401b6290_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401b6290_self {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0xD60];         // 10  src: SHAPE (embedded object: address only)
-    unsigned char unkD70[0x10];         // D70  src: SHAPE (embedded object: address only)
+    unsigned char formArrays[0xD60];         // 10  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESDataHandler)
+    unsigned char compiledFileCollection[0x10];         // D70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESDataHandler)
     unsigned char unkD80[0x8];          // D80  src: SHAPE (embedded object: address only)
     unsigned char unkD88[0x10];         // D88  src: SHAPE (embedded object: address only)
     unsigned char unkD98[0x28];         // D98  src: SHAPE (embedded object: address only)
@@ -629,7 +629,7 @@ char* TESDataHandler::Construct_1401b6290() {
     SKD_FN(1401b6290);
     Struct_1401b6290_self* self = (Struct_1401b6290_self*)this;
     g_pTESDataHandler = (char*)self;
-    EHVectorConstructorIterator(&self->unk10, 0x18, 0x8a, (void (*)())sub_1401c6150, (void (*)())BSTArray_dtor_c64b0);
+    EHVectorConstructorIterator(&self->formArrays, 0x18, 0x8a, (void (*)())sub_1401c6150, (void (*)())BSTArray_dtor_c64b0);
 
     ((Struct_g_TESDataHandler*)self)->unkD18 = 0;
     *(uint*)&((Struct_g_TESDataHandler*)self)->unkD1C = 0x10000;
@@ -644,7 +644,7 @@ char* TESDataHandler::Construct_1401b6290() {
     ((Struct_g_TESDataHandler*)self)->unkD40 = 0;
     ((Struct_g_TESDataHandler*)self)->files = 0;
     ((Struct_g_TESDataHandler*)self)->unkD68 = 0;
-    BSTArrayHeapAllocator_ctor(&self->unkD70);
+    BSTArrayHeapAllocator_ctor(&self->compiledFileCollection);
     BSTArrayBase_ctor(&self->unkD80);
     BSTArrayHeapAllocator_ctor(&self->unkD88);
     BSTArrayBase_ctor(&self->unkD98);

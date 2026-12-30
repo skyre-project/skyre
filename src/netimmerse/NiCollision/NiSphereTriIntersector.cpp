@@ -11,8 +11,8 @@ namespace {
 // Struct_140f49d30_pt0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f49d30_pt0 {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
+    unsigned int y;                 // 04  src: GUESS (medium)
+    unsigned int z;                 // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f49d30_pt0) == 0xC, "Struct_140f49d30_pt0 layout");
 }
@@ -65,8 +65,8 @@ NiSphereTriIntersector* NiSphereTriIntersector::Construct(NiSphereBV* sphere /* 
     this->tri.unk1C = g_HighProcessData_ctor_float;
     this->tri.unk20 = g_HighProcessData_ctor_float_2;
     *(unsigned int*)&this->tri.unk00 = *(unsigned*)triFirst;
-    *(unsigned int*)&this->tri.unk04 = ((Struct_140f49d30_pt0*)triFirst)->unk04;
-    *(unsigned int*)&this->tri.unk08 = ((Struct_140f49d30_pt0*)triFirst)->unk08;
+    *(unsigned int*)&this->tri.unk04 = ((Struct_140f49d30_pt0*)triFirst)->y;
+    *(unsigned int*)&this->tri.unk08 = ((Struct_140f49d30_pt0*)triFirst)->z;
     // edge vectors from triFirst to triSecond and triFirst to triThird
     float edge01Z = triSecond[2] - triFirst[2];  // src: GUESS (medium)
     float edge01X = triSecond[0] - triFirst[0];  // src: GUESS (medium)

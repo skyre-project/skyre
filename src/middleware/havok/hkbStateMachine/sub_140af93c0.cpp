@@ -8,14 +8,14 @@ namespace {
 // Struct_140af93c0_base: the fields this code uses; src: SHAPE (5 accesses, class not known)
 struct Struct_140af93c0_base {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int exitEventId;  // 04  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    int unk10;                          // 10
-    int unk14;                          // 14
+    int enterEventId;                          // 10  src: GUESS (low)
+    int endEventId;                          // 14  src: GUESS (low)
     unsigned char _pad_18[0x18];
-    int unk30;  // 30
+    int eventId;  // 30  src: GUESS (medium)
     unsigned char _pad_34[0xE];
-    unsigned short unk42;  // 42
+    unsigned short flags;  // 42  src: GUESS (medium)
 };
 }
 
@@ -48,26 +48,26 @@ extern "C" void sub_140af93c0(hkbStateMachine__TransitionInfoArray* transitions 
     int64_t offset = 0;
     do {
         char* base = (char*)transitions->transitions.data;
-        int64_t id0 = *(int32_t*)&((Struct_140af93c0_base*)((char*)base + offset))->unk30;
+        int64_t id0 = *(int32_t*)&((Struct_140af93c0_base*)((char*)base + offset))->eventId;
         if ((int32_t)id0 >= 0)
             hkMapBase_insert_a6a60(activeEvents, &hkContainerHeapAllocator_s_alloc, id0, 1);
 
-        uint16_t flags = *(uint16_t*)&((Struct_140af93c0_base*)((char*)base + offset))->unk42;
+        uint16_t flags = *(uint16_t*)&((Struct_140af93c0_base*)((char*)base + offset))->flags;
         if (flags & 1) {
             int64_t id1 = *(int32_t*)(base + offset + 0x00);
             if ((int32_t)id1 >= 0)
                 hkMapBase_insert_a6a60(activeEvents, &hkContainerHeapAllocator_s_alloc, id1, 1);
 
-            int64_t id2 = *(int32_t*)&((Struct_140af93c0_base*)((char*)base + offset))->unk04;
+            int64_t id2 = *(int32_t*)&((Struct_140af93c0_base*)((char*)base + offset))->exitEventId;
             if ((int32_t)id2 >= 0)
                 hkMapBase_insert_a6a60(activeEvents, &hkContainerHeapAllocator_s_alloc, id2, 1);
         }
         if (flags & 2) {
-            int64_t id3 = *(int32_t*)&((Struct_140af93c0_base*)((char*)base + offset))->unk10;
+            int64_t id3 = *(int32_t*)&((Struct_140af93c0_base*)((char*)base + offset))->enterEventId;
             if ((int32_t)id3 >= 0)
                 hkMapBase_insert_a6a60(activeEvents, &hkContainerHeapAllocator_s_alloc, id3, 1);
 
-            int64_t id4 = *(int32_t*)&((Struct_140af93c0_base*)((char*)base + offset))->unk14;
+            int64_t id4 = *(int32_t*)&((Struct_140af93c0_base*)((char*)base + offset))->endEventId;
             if ((int32_t)id4 >= 0)
                 hkMapBase_insert_a6a60(activeEvents, &hkContainerHeapAllocator_s_alloc, id4, 1);
         }

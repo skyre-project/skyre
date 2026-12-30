@@ -16,8 +16,8 @@ namespace {
 // Struct_1407c0320_heldA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407c0320_heldA {
     unsigned char _pad_0[0x20];
-    char* unk20;                        // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    char* handleRefObject;                        // 20  src: GUESS (medium)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407c0320_heldA) == 0x30, "Struct_1407c0320_heldA layout");
 }
@@ -25,8 +25,8 @@ namespace {
 // Struct_1407c0320_heldD: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407c0320_heldD {
     unsigned char _pad_0[0x20];
-    char* unk20;                        // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    char* handleRefObject;                        // 20  src: GUESS (medium)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407c0320_heldD) == 0x30, "Struct_1407c0320_heldD layout");
 }
@@ -34,7 +34,7 @@ namespace {
 // Struct_1407c0320_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407c0320_src {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int refCount;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0xD8];
     unsigned int currentCombatTargetHandle;  // 104  // src: FO4_PDB (confidence: medium) (Actor::hCurrentCombatTarget)
 };
@@ -110,7 +110,7 @@ long long SpectatorThreatInfo::SetupThreatFromActorToCombatTarget(void* src__p) 
     Struct_1407c0320_heldD* heldD;  // src: GUESS (medium)
     long long result;  // src: GUESS (medium)
     // Fall back to the default handle when src is null or its flags have the low bits set.
-    if (!src || (src->unk28 & 0x3ff) != 0) {
+    if (!src || (src->refCount & 0x3ff) != 0) {
         BSPointerHandleManager_GetHandle(&tmpId, (TESObjectREFR*)src);
         handleId = tmpId;
     } else {
@@ -134,17 +134,17 @@ long long SpectatorThreatInfo::SetupThreatFromActorToCombatTarget(void* src__p) 
     result = 0;
     // Drop the temporary reference on heldD; the callee frees it when the count reaches zero.
     if (heldD) {
-        long newCountD /* src: GUESS (low) */ = _InterlockedExchangeAdd((volatile long*)&heldD->unk28, -1) - 1;
+        long newCountD /* src: GUESS (low) */ = _InterlockedExchangeAdd((volatile long*)&heldD->refCount, -1) - 1;
         result = (unsigned)newCountD;
         if ((newCountD & 0x3ff) == 0)
-            result = ((long long (*)(char*))(*(const NiRefObject_vtbl**)((char*)&heldD->unk20))->DeleteThis)((char*)&heldD->unk20);
+            result = ((long long (*)(char*))(*(const NiRefObject_vtbl**)((char*)&heldD->handleRefObject))->DeleteThis)((char*)&heldD->handleRefObject);
         heldA = (Struct_1407c0320_heldA*)dstHandleRef;
     }
     // Drop the temporary reference on heldA, returning the release result when it hits zero.
     if (heldA) {
-        long newCountA /* src: GUESS (low) */ = _InterlockedExchangeAdd((volatile long*)&heldA->unk28, -1) - 1;
+        long newCountA /* src: GUESS (low) */ = _InterlockedExchangeAdd((volatile long*)&heldA->refCount, -1) - 1;
         if ((newCountA & 0x3ff) == 0)
-            return ((long long (*)(char*))(*(const NiRefObject_vtbl**)((char*)&heldA->unk20))->DeleteThis)((char*)&heldA->unk20);
+            return ((long long (*)(char*))(*(const NiRefObject_vtbl**)((char*)&heldA->handleRefObject))->DeleteThis)((char*)&heldA->handleRefObject);
     }
     return result;
 }

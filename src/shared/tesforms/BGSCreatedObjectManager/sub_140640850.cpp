@@ -25,9 +25,9 @@ namespace {
 // Struct_140640850_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140640850_entry {
     unsigned char _pad_0[0x58];
-    void* unk58;  // 58
+    void* effects;  // 58  src: GUESS (medium)
     unsigned char _pad_60[0x8];
-    unsigned int unk68;  // 68
+    unsigned int effectCount;  // 68  src: GUESS (medium)
     unsigned char _pad_6C[0x4];
 };
 static_assert(sizeof(Struct_140640850_entry) == 0x70, "Struct_140640850_entry layout");
@@ -48,7 +48,7 @@ namespace {
 // Struct_140640850_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140640850_slot {
     long long created;                    // 00  src: GUESS (low)
-    unsigned int unk08;                 // 08
+    unsigned int useCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140640850_slot) == 0x10, "Struct_140640850_slot layout");
@@ -86,7 +86,7 @@ extern "C" EnchantmentItem* sub_140640850(clib::BSTArray<void>* container /* src
         entry = (Struct_140640850_entry*)*(char**)((char*)container->data + ((unsigned long long)index << 4));
         if (entry) {
             keyCount = argList->unk10;
-            if (keyCount == entry->unk68)
+            if (keyCount == entry->effectCount)
                 break;
         }
     LABEL_11:
@@ -99,10 +99,10 @@ extern "C" EnchantmentItem* sub_140640850(clib::BSTArray<void>* container /* src
     i = 0;
     if (keyCount) {
         while (match) {
-            if ((unsigned)i >= entry->unk68)
+            if ((unsigned)i >= entry->effectCount)
                 otherArg = 0;
             else
-                otherArg = (Effect*)((char**)entry->unk58)[i];
+                otherArg = (Effect*)((char**)entry->effects)[i];
             match = EffectItem_Compare((Effect*)((Struct_140640850_unk00_el*)argList->unk00)[(unsigned)i].unk00, otherArg) == 0;
             i = (unsigned)(i + 1);
             if ((unsigned)i >= argList->unk10) {
@@ -134,7 +134,7 @@ LABEL_15:
         if (newIndex != 0xFFFFFFFF) {
             slot = (Struct_140640850_slot*)((long long)container->data + ((unsigned long long)newIndex << 4));
             slot->created = (long long)created;
-            slot->unk08 = 1;
+            slot->useCount = 1;
         }
         return created;  // src: GUESS (low)
     }

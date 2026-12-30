@@ -11,16 +11,16 @@
 namespace {
 // Struct_140bdf110_unk00_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140bdf110_unk00_el {
-    unsigned char unk00[0x20];  // 00
+    unsigned char resourceId[0x20];  // 00  src: GUESS (low)
 };
 }
 
 namespace {
 // Struct_140bdf110_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bdf110_dst {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
+    unsigned int x;                 // 00  src: GUESS (medium)
+    unsigned int y;                 // 04  src: GUESS (medium)
+    unsigned int z;                 // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bdf110_dst) == 0xC, "Struct_140bdf110_dst layout");
 }
@@ -29,9 +29,9 @@ namespace {
 // Struct_140bdf110_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bdf110_v4 {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* setupData;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0x50];
-    char* unk98;  // 98
+    char* stringData;  // 98  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bdf110_v4) == 0xA0, "Struct_140bdf110_v4 layout");
 }
@@ -39,7 +39,7 @@ static_assert(sizeof(Struct_140bdf110_v4) == 0xA0, "Struct_140bdf110_v4 layout")
 namespace {
 // Struct_140bdf110_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bdf110_a3 {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -93,8 +93,8 @@ struct Vec3 {
 extern "C" void sub_140bdf110(const char* object /* src: GUESS (low) */, hkbCharacter* character, Struct_140bdf110_a3* animationIds /* src: GUESS (medium) */) {
     Struct_140bdf110_v4* unk40 = (Struct_140bdf110_v4*)*(char**)&character->setup;
     hkbCharacterStringData* unk98;
-    if (unk40 && (unk40 = (Struct_140bdf110_v4*)unk40->unk40) != nullptr)
-        unk98 = (hkbCharacterStringData*)unk40->unk98;
+    if (unk40 && (unk40 = (Struct_140bdf110_v4*)unk40->setupData) != nullptr)
+        unk98 = (hkbCharacterStringData*)unk40->stringData;
     else
         unk98 = nullptr;
 
@@ -169,14 +169,14 @@ extern "C" void sub_140bdf110(const char* object /* src: GUESS (low) */, hkbChar
                                 const void* path;
                             } nameContext;  // one object: sub_140bc4f00 stores +0x108
                             BShkbHkxDB_NameContext_ctor(nameContext.buf, text);
-                            char* unk00 = (char*)animationIds->unk00;
+                            char* unk00 = (char*)animationIds->entries;
                             long long idStorage[3];
                             Vec3* id = (Vec3*)BSResource_ID_ctor(idStorage, nameContext.path);
                             Struct_140bdf110_dst* dst = (Struct_140bdf110_dst*)&((Struct_140bdf110_unk00_el*)unk00)[i];
-                            dst->unk08 = id->z;
+                            dst->z = id->z;
                             unsigned long long xy = ((unsigned long long)id->y << 32) | id->x;
-                            dst->unk00 = xy;
-                            dst->unk04 = xy >> 32;
+                            dst->x = xy;
+                            dst->y = xy >> 32;
                         }
                         ++i;
                     } while (i < animationIds->count);

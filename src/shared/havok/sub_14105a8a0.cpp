@@ -12,7 +12,7 @@ namespace {
 // Struct_14105a8a0_refObjNow: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14105a8a0_refObjNow {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14105a8a0_refObjNow) == 0x28, "Struct_14105a8a0_refObjNow layout");
 }
@@ -21,8 +21,8 @@ namespace {
 // Struct_14105a8a0_dest_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14105a8a0_dest_2 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x60];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk90[0x30];          // 90  src: SHAPE (embedded object: address only)
+    unsigned char rigidBodyCinfo[0x60];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char inertiaTensor[0x30];          // 90  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     float unkC0;                        // C0
 };
 static_assert(sizeof(Struct_14105a8a0_dest_2) == 0xC4, "Struct_14105a8a0_dest_2 layout");
@@ -65,7 +65,7 @@ extern "C" void sub_14105a8a0(bhkRefObject* self, HavokCachedTransform* dest /* 
     bhkWorldObject_GetCollisionFilterInfo(self, dest);
     hkReferencedObject* refObj = self->referencedObject;  // src: GUESS (medium) (held referencedObject)
     if (refObj) {
-        hkpRigidBody_getCinfo(refObj, ((Struct_14105a8a0_dest_2*)dest)->unk30);
+        hkpRigidBody_getCinfo(refObj, ((Struct_14105a8a0_dest_2*)dest)->rigidBodyCinfo);
         hkReferencedObject* refObjCopy = self->referencedObject;  // src: GUESS (medium) (reloaded referencedObject)
         if (refObjCopy) {
             Struct_14105a8a0_target* target = (Struct_14105a8a0_target*)hkpRigidBody_getStoredDynamicMotion(refObjCopy);  // src: GUESS (low) (child object, fields read by offset)
@@ -76,12 +76,12 @@ extern "C" void sub_14105a8a0(bhkRefObject* self, HavokCachedTransform* dest /* 
                 dest->pos.y = *(float*)&yBits;
                 unsigned zBits = (int)target->unkC6 << 16;
                 dest->pos.z = *(float*)&zBits;
-                (*(void (**)(void*, void*))(*(char**)target + 0x28))(target, ((Struct_14105a8a0_dest_2*)dest)->unk90);
+                (*(void (**)(void*, void*))(*(char**)target + 0x28))(target, ((Struct_14105a8a0_dest_2*)dest)->inertiaTensor);
                 _mm_storeu_ps(&((Struct_14105a8a0_dest_2*)dest)->unkC0, _mm_loadu_ps((float*)&target->unkA0));
             }
         }
         Struct_14105a8a0_refObjNow* refObjNow = (Struct_14105a8a0_refObjNow*)self->referencedObject;  // src: GUESS (medium) (reloaded referencedObject)
-        char* subObj = (char*)&refObjNow->unk20;  // src: GUESS (low) (sub-object at +0x20, null if no ref)
+        char* subObj = (char*)&refObjNow->collidable;  // src: GUESS (low) (sub-object at +0x20, null if no ref)
         if (!refObjNow)
             subObj = 0;
         if (subObj) {

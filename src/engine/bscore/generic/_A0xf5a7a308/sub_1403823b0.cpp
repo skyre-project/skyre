@@ -24,7 +24,7 @@ namespace {
 struct Struct_1403823b0_held {
     long unk00;  // 00
     unsigned char _pad_4[0x4];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403823b0_held) == 0xC, "Struct_1403823b0_held layout");
 }
@@ -34,7 +34,7 @@ namespace {
 struct Struct_1403823b0_holder {
     long unk00;  // 00
     unsigned char _pad_4[0x4];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403823b0_holder) == 0xC, "Struct_1403823b0_holder layout");
 }
@@ -133,7 +133,7 @@ extern "C" long long sub_1403823b0(_A0xf5a7a308__PrintPapyrusObjectsOnAliasToCon
     volatile Struct_1403823b0_holder* holder = (Struct_1403823b0_holder*)*(volatile long**)&self->unk08;  // src: GUESS (medium)
     cb.p = &holder->unk00;
     if (holder) {
-        _InterlockedIncrement((volatile long*)&holder->unk08);
+        _InterlockedIncrement((volatile long*)&holder->refCount);
         holder = (Struct_1403823b0_holder*)*(volatile long**)&self->unk08;
     }
     cb.done = 0;
@@ -142,7 +142,7 @@ extern "C" long long sub_1403823b0(_A0xf5a7a308__PrintPapyrusObjectsOnAliasToCon
         ConsoleLog_PrintLine(g_pConsoleLog, "No papyrus scripts attached");
 
     volatile Struct_1403823b0_held* held = (Struct_1403823b0_held*)cb.p;  // src: GUESS (medium)
-    if (held && _InterlockedExchangeAdd((volatile long*)&held->unk08, -1) == 1)
+    if (held && _InterlockedExchangeAdd((volatile long*)&held->refCount, -1) == 1)
         ((PolymorphicObject*)&held->unk00)->DeletingDtor(1);
 
     BSScript_IForEachScriptObjectFunctor_dtor(&cb);

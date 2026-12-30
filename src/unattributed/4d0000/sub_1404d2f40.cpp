@@ -11,9 +11,9 @@ namespace {
 // Struct_1404d2f40_storage: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404d2f40_storage {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    long long unk10;                    // 10
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    unsigned char mappedItem[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    long long next;                    // 10  src: GUESS (medium)
+    unsigned char nextEntry[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404d2f40_storage) == 0x20, "Struct_1404d2f40_storage layout");
 }
@@ -24,7 +24,7 @@ struct Struct_1404d2f40_self {
     unsigned char _pad_0[0x4];
     int count;  // 04  src: GUESS (low)
     unsigned char _pad_8[0x4];
-    int unk0C;  // 0C
+    int good;  // 0C  src: GUESS (low)
     unsigned char _pad_10[0x10];
     long long storage;  // 20  src: GUESS (low)
 };
@@ -42,11 +42,11 @@ extern "C" void sub_1404d2f40(Struct_1404d2f40_self* self) noexcept {
             do {
                 count = count - 1;
                 // destroy only elements whose payload at +0x10 is live
-                if (storage->unk10 != 0) {
-                    EmptyFunction_d4580(storage, &storage->unk08);
-                    storage->unk10 = zero;
+                if (storage->next != 0) {
+                    EmptyFunction_d4580(storage, &storage->mappedItem);
+                    storage->next = zero;
                 }
-                storage = (Struct_1404d2f40_storage*)(&storage->unk18);
+                storage = (Struct_1404d2f40_storage*)(&storage->nextEntry);
             } while (count != 0);
             storage = (Struct_1404d2f40_storage*)self->storage;
         }
@@ -55,9 +55,9 @@ extern "C" void sub_1404d2f40(Struct_1404d2f40_self* self) noexcept {
         MemoryManager_Instance_cbuffer.Deallocate(storage, 0);
         *(long long*)&self->count = zero;
         self->storage = zero;
-        self->unk0C = zero;
+        self->good = zero;
         return;
     }
     *(long long*)&self->count = zero;
-    self->unk0C = zero;
+    self->good = zero;
 }

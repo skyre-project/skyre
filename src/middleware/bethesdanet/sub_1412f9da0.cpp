@@ -13,7 +13,7 @@ struct Struct_1412f9da0_a1 {
     unsigned char _pad_429[0x17];
     long long unk440;  // 440
     unsigned char _pad_448[0x1430];
-    void* unk1878;  // 1878
+    void* tree;  // 1878  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412f9da0_a1) == 0x1880, "Struct_1412f9da0_a1 layout");
 }
@@ -25,11 +25,11 @@ extern "C" void* DAT_143356370;
 extern "C" void* sub_1412f9da0(Struct_1412f9da0_a1* self /* src: GUESS (medium) */) {
     void* result;
     try {
-        result = std_Tree_clear_ff980(&self->unk1878);
+        result = std_Tree_clear_ff980(&self->tree);
         if (g_bnet_ModDetails_dtor_pItem) {
             result = g_bnet_ModDetails_dtor_ptr;
             if (result)
-                result = ((void* (*)(void*))result)(self->unk1878);
+                result = ((void* (*)(void*))result)(self->tree);
         }
         self->unk440 = 0;
         if (self->unk428)

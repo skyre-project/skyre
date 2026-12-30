@@ -17,8 +17,8 @@ static_assert(sizeof(Struct_1415e2010_entry) == 0x88, "Struct_1415e2010_entry la
 namespace {
 // Struct_1415e2010_entries: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415e2010_entries {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long entries;                    // 00  src: GUESS (medium)
+    long long entriesEnd;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415e2010_entries) == 0x10, "Struct_1415e2010_entries layout");
 }
@@ -40,8 +40,8 @@ extern "C" long long** sub_1415e2010(long long ctx /* src: GUESS (low) */, long 
     long long** ret = *holder;  // src: GUESS (low)
     Struct_1415e2010_entries* entries = (Struct_1415e2010_entries*)**holder;  // src: GUESS (medium)
     if (entries) {
-        long long base = entries->unk00;  // src: GUESS (low)
-        long long byteSpan = entries->unk08 - entries->unk00;  // src: GUESS (medium)
+        long long base = entries->entries;  // src: GUESS (low)
+        long long byteSpan = entries->entriesEnd - entries->entries;  // src: GUESS (medium)
         u64 index = 0;  // src: GUESS (medium)
         long long nextByteSpan;  // src: GUESS (medium)
         ret = (long long**)((unsigned long long)(byteSpan + __mulh(byteSpan, -0x4de9bd37a6f4de9bLL)) >> 0x3F);
@@ -62,9 +62,9 @@ extern "C" long long** sub_1415e2010(long long ctx /* src: GUESS (low) */, long 
                     MarketplaceContentEntry* nameWrapper = (MarketplaceContentEntry*)MarketplaceItems_GetOrCreate(&tmp);  // src: GUESS (low)
                     MarketplaceContent_assign(nameWrapper, entry);
                 }
-                base = entries->unk00;
+                base = entries->entries;
                 ++index;
-                nextByteSpan = entries->unk08 - entries->unk00;
+                nextByteSpan = entries->entriesEnd - entries->entries;
                 byteOffset += 0x170;
                 ret = (long long**)((unsigned long long)(nextByteSpan + __mulh(nextByteSpan, -0x4de9bd37a6f4de9bLL)) >> 0x3F);
             } while (index < (unsigned long long)(nextByteSpan / 0x170));

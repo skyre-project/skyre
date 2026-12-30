@@ -5,7 +5,7 @@
 namespace {
 // Struct_1402dc220_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402dc220_arr {
-    long long unk00;  // 00
+    long long entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_1402dc220_arr) == 0x18, "Struct_1402dc220_arr layout
 namespace {
 // Struct_1402dc220_sizePtr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402dc220_sizePtr {
-    int unk00;  // 00
+    int count;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
 };
 static_assert(sizeof(Struct_1402dc220_sizePtr) == 0x8, "Struct_1402dc220_sizePtr layout");
@@ -33,17 +33,17 @@ extern "C" bool sub_1402dc220(Struct_1402dc220_arr* arr /* src: GUESS (medium) (
             if (foundIdx != -1) goto doit;
             unsigned nextIdx = (int)idx + 1;  // src: GUESS (high) (next scan index)
             foundIdx = idx;
-            if (((int*)arr->unk00)[idx] != *key) foundIdx = -1;
+            if (((int*)arr->entries)[idx] != *key) foundIdx = -1;
             idx = nextIdx;
         } while (idx < count);
         if (foundIdx == -1) return false;
     doit:
         if (count == 1) {
-            if (arr->unk00 != 0) sizePtr->unk00 = 0;  // single element: clear the size
+            if (arr->entries != 0) sizePtr->count = 0;  // single element: clear the size
         } else {
             // shift the tail down over the removed element, then decrement size
-            BSTArrayBase_MoveItems(sizePtr, (void*)arr->unk00, foundIdx, foundIdx + 1, (count - foundIdx) - 1, 4);
-            sizePtr->unk00 = sizePtr->unk00 - 1;
+            BSTArrayBase_MoveItems(sizePtr, (void*)arr->entries, foundIdx, foundIdx + 1, (count - foundIdx) - 1, 4);
+            sizePtr->count = sizePtr->count - 1;
         }
     }
     return foundIdx != -1;

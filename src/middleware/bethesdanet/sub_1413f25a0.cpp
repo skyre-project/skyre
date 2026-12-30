@@ -5,9 +5,9 @@ namespace {
 // Struct_1413f25a0_d: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413f25a0_d {
     unsigned char _pad_0[0x59A8];
-    unsigned char unk59A8[0x5A8];       // 59A8  src: SHAPE (embedded object: address only)
-    unsigned char unk5F50[0x4400];      // 5F50  src: SHAPE (embedded object: address only)
-    unsigned char unkA350[0x920];       // A350  src: SHAPE (embedded object: address only)
+    unsigned char mediaInfo[0x5A8];       // 59A8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char mediaItems[0x4400];      // 5F50  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char otherItems[0x920];       // A350  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned long long unkAC70;         // AC70
 };
 static_assert(sizeof(Struct_1413f25a0_d) == 0xAC78, "Struct_1413f25a0_d layout");
@@ -17,9 +17,9 @@ namespace {
 // Struct_1413f25a0_s: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413f25a0_s {
     unsigned char _pad_0[0x59A8];
-    unsigned char unk59A8[0x5A8];       // 59A8  src: SHAPE (embedded object: address only)
-    unsigned char unk5F50[0x4400];      // 5F50  src: SHAPE (embedded object: address only)
-    unsigned char unkA350[0x920];       // A350  src: SHAPE (embedded object: address only)
+    unsigned char mediaInfo[0x5A8];       // 59A8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char mediaItems[0x4400];      // 5F50  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char otherItems[0x920];       // A350  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned long long unkAC70;         // AC70
 };
 static_assert(sizeof(Struct_1413f25a0_s) == 0xAC78, "Struct_1413f25a0_s layout");
@@ -32,9 +32,9 @@ extern "C" void bnet_FixedVector_FixedVector_Move_fa1e0(void* dst, void* src);  
 extern "C" void* sub_1413f25a0(Struct_1413f25a0_d* d, void* other /* src: GUESS (medium) */) {
     Struct_1413f25a0_s* s = (Struct_1413f25a0_s*)other;
     move_constructor_fa590(d, other);
-    bnet_Mods_MediaInfo_MediaInfo_Move(&d->unk59A8, &s->unk59A8);
-    bnet_FixedVector_0x5A8_FixedVector_Move(&d->unk5F50, &s->unk5F50);
-    bnet_FixedVector_FixedVector_Move_fa1e0(&d->unkA350, &s->unkA350);
+    bnet_Mods_MediaInfo_MediaInfo_Move(&d->mediaInfo, &s->mediaInfo);
+    bnet_FixedVector_0x5A8_FixedVector_Move(&d->mediaItems, &s->mediaItems);
+    bnet_FixedVector_FixedVector_Move_fa1e0(&d->otherItems, &s->otherItems);
     d->unkAC70 = s->unkAC70;
     return d;
 }

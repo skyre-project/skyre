@@ -25,7 +25,7 @@ namespace {
 // Struct_14155c750_base: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14155c750_base {
     unsigned char _pad_0[0xE0];
-    void* unkE0;  // E0
+    void* cullingProcess;  // E0  src: GUESS (medium)
 };
 }
 
@@ -74,10 +74,10 @@ namespace {
 // Struct_14155c750_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14155c750_data {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk48[0xC];           // 48  src: SHAPE (embedded object: address only)
-    unsigned char unk54[0x4];           // 54  src: SHAPE (embedded object: address only)
-    unsigned char unk58[0x8];           // 58  src: SHAPE (embedded object: address only)
+    unsigned char camera[0x8];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char shadowAccumulator[0xC];           // 48  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char renderTarget[0x4];           // 54  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char shadowMapSlot[0x8];           // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14155c750_data) == 0x60, "Struct_14155c750_data layout");
 }
@@ -119,8 +119,8 @@ namespace {
 // Struct_14155cea0_cullState: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14155cea0_cullState {
     unsigned char _pad_0[0xAC];
-    unsigned char unkAC[0x73];          // AC  src: SHAPE (embedded object: address only)
-    unsigned char unk11F;               // 11F
+    unsigned char customCullingData[0x73];          // AC  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char hasCustomCulling;               // 11F  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14155cea0_cullState) == 0x120, "Struct_14155cea0_cullState layout");
 }
@@ -232,10 +232,10 @@ namespace {
 // Struct_14155cea0_ctxSrc: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14155cea0_ctxSrc {
     unsigned char _pad_0[0x40];
-    unsigned long long unk40;           // 40
-    unsigned long long unk48;           // 48
+    unsigned long long camera;           // 40  src: GUESS (medium)
+    unsigned long long shadowAccumulator;           // 48  src: GUESS (low)
     unsigned char _pad_50[0x90];
-    unsigned long long unkE0;  // E0
+    unsigned long long cullingProcess;  // E0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14155cea0_ctxSrc) == 0xE8, "Struct_14155cea0_ctxSrc layout");
 }
@@ -368,29 +368,29 @@ static_assert(sizeof(Struct_14155c990_slot) == 0x60, "Struct_14155c990_slot layo
 void BSShadowLight::ClearShadowMapData(unsigned idx /* src: GUESS (medium) */) {
     SKD_FN(14155c750);
     unsigned long long entryOffset = (unsigned long long)idx * 0xf0;  // src: GUESS (medium) (byte offset of entry idx)
-    if (*(int*)((char*)((Struct_14155c750_data*)this->shadowMapDataList.data)->unk54 + entryOffset) != -1) {
+    if (*(int*)((char*)((Struct_14155c750_data*)this->shadowMapDataList.data)->renderTarget + entryOffset) != -1) {
         // clear this entry's bit in the global free mask
-        g_BSShadowLight_int |= 1u << (*(unsigned*)((char*)((Struct_14155c750_data*)this->shadowMapDataList.data)->unk58 + entryOffset) & 0x1f);
-        *(int*)((char*)((Struct_14155c750_data*)this->shadowMapDataList.data)->unk54 + entryOffset) = -1;
-        long long* refObj = *(long long**)((char*)((Struct_14155c750_data*)this->shadowMapDataList.data)->unk48 + entryOffset);  // src: GUESS (medium) (refcounted object at +0x48)
+        g_BSShadowLight_int |= 1u << (*(unsigned*)((char*)((Struct_14155c750_data*)this->shadowMapDataList.data)->shadowMapSlot + entryOffset) & 0x1f);
+        *(int*)((char*)((Struct_14155c750_data*)this->shadowMapDataList.data)->renderTarget + entryOffset) = -1;
+        long long* refObj = *(long long**)((char*)((Struct_14155c750_data*)this->shadowMapDataList.data)->shadowAccumulator + entryOffset);  // src: GUESS (medium) (refcounted object at +0x48)
         if (refObj != 0) {
-            *(long long*)((char*)((Struct_14155c750_data*)this->shadowMapDataList.data)->unk48 + entryOffset) = 0;
+            *(long long*)((char*)((Struct_14155c750_data*)this->shadowMapDataList.data)->shadowAccumulator + entryOffset) = 0;
             if (_InterlockedExchangeAdd((long*)(refObj + 1), -1) == 1) ((NiRefObject*)refObj)->DeleteThis();
         }
-        refObj = *(long long**)((char*)((Struct_14155c750_data*)this->shadowMapDataList.data)->unk40 + entryOffset);
+        refObj = *(long long**)((char*)((Struct_14155c750_data*)this->shadowMapDataList.data)->camera + entryOffset);
         if (refObj != 0) {
-            *(long long*)((char*)((Struct_14155c750_data*)this->shadowMapDataList.data)->unk40 + entryOffset) = 0;
+            *(long long*)((char*)((Struct_14155c750_data*)this->shadowMapDataList.data)->camera + entryOffset) = 0;
             if (_InterlockedExchangeAdd((long*)(refObj + 1), -1) == 1) ((NiRefObject*)refObj)->DeleteThis();
         }
         char* base = (char*)this->shadowMapDataList.data;  // src: GUESS (medium) (array base, reloaded after release call)
-        refObj = *(long long**)&((Struct_14155c750_base*)((char*)base + entryOffset))->unkE0;
+        refObj = *(long long**)&((Struct_14155c750_base*)((char*)base + entryOffset))->cullingProcess;
         if (refObj != (long long*)this->cullingProcess) {
             if (refObj != 0) {
                 // vtable slot 0x15 (offset 0xA8): deactivate the held object
                 ((BSCullingProcess*)refObj)->vecDelDtor_15(1);  // class: GUESS (confidence: medium) (read, not recorded)
                 base = (char*)this->shadowMapDataList.data;
             }
-            *(long long*)&((Struct_14155c750_base*)((char*)base + entryOffset))->unkE0 = 0;
+            *(long long*)&((Struct_14155c750_base*)((char*)base + entryOffset))->cullingProcess = 0;
         }
     }
 }
@@ -513,22 +513,22 @@ void BSShadowLight::ProcessCullingPasses(void* ctxSrc__p, uint32_t* counter /* s
     EmptyFunction_20980();
 
     PassCtx ctx;  // src: GUESS (medium) (pass context built on stack)
-    ctx.ptr10.assign((RefObj*)ctxSrc->unk40);
-    ctx.ptr00.assign((RefObj*)ctxSrc->unk48);
+    ctx.ptr10.assign((RefObj*)ctxSrc->camera);
+    ctx.ptr00.assign((RefObj*)ctxSrc->shadowAccumulator);
 
     uint32_t i = 0;  // src: GUESS (low) (loop index over passArgs)
     ctx.field50 = (*(uint8_t*)&this->portalStrict != 0) + 3;
     ctx.field60 = 0;
 
-    Struct_14155cea0_renderState* renderState = (Struct_14155cea0_renderState*)ctxSrc->unkE0;  // src: GUESS (low)
+    Struct_14155cea0_renderState* renderState = (Struct_14155cea0_renderState*)ctxSrc->cullingProcess;  // src: GUESS (low)
     ctx.field28 = renderState ? renderState->unk30190 : 0;
     ctx.field5E = renderState ? renderState->unk11E : 0;
     ctx.field5D = this->GetIsDirectionalLight();
 
-    Struct_14155cea0_cullState* cullState = (Struct_14155cea0_cullState*)ctxSrc->unkE0;  // src: GUESS (low)
-    if (cullState->unk11F != 0) {
+    Struct_14155cea0_cullState* cullState = (Struct_14155cea0_cullState*)ctxSrc->cullingProcess;  // src: GUESS (low)
+    if (cullState->hasCustomCulling != 0) {
         ctx.field5F = 1;
-        ctx.field38 = (uint64_t)&cullState->unkAC;
+        ctx.field38 = (uint64_t)&cullState->customCullingData;
     }
     ctx.field58 = extraFlags;
 

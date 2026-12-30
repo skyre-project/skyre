@@ -7,8 +7,8 @@ namespace {
 // Struct_1413872c0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413872c0_p {
     unsigned char _pad_0[0x1];
-    unsigned char unk01[0x57];          // 01  src: SHAPE (embedded object: address only)
-    unsigned char unk58[0x8];           // 58  src: SHAPE (embedded object: address only)
+    unsigned char isClaimed[0x57];          // 01  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char lock[0x8];           // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413872c0_p) == 0x60, "Struct_1413872c0_p layout");
 }
@@ -27,15 +27,15 @@ struct SrwRelease {
 }
 
 extern "C" bool sub_1413872c0(Struct_1413872c0_p* p, char claimFlag /* src: GUESS (medium) */) {
-    SrwRelease g{(char*)&p->unk58};
-    if ((&p->unk58))
-        ((void (*)(void*))bnet_SharedMutex_lock)(&p->unk58);
+    SrwRelease g{(char*)&p->lock};
+    if ((&p->lock))
+        ((void (*)(void*))bnet_SharedMutex_lock)(&p->lock);
     bool r;
     if (claimFlag && ((char*)p)[0]) {
         r = false;
     } else {
-        _InterlockedExchange8((char volatile*)&p->unk01, claimFlag);
-        r = *(char*)&p->unk01 != 0;
+        _InterlockedExchange8((char volatile*)&p->isClaimed, claimFlag);
+        r = *(char*)&p->isClaimed != 0;
     }
     return r;
 }

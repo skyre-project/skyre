@@ -19,8 +19,8 @@ static_assert(sizeof(Struct_140346aa0_head) == 0x10, "Struct_140346aa0_head layo
 namespace {
 // Struct_140346aa0_newNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140346aa0_newNode {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long item;                    // 00  src: GUESS (medium)
+    long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140346aa0_newNode) == 0x10, "Struct_140346aa0_newNode layout");
 }
@@ -31,8 +31,8 @@ struct MemoryManager;
 namespace {
 // Struct_140346aa0_tail: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140346aa0_tail {
-    long long unk00;                    // 00
-    void* unk08;                        // 08
+    long long item;                    // 00  src: GUESS (medium)
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140346aa0_tail) == 0x10, "Struct_140346aa0_tail layout");
 }
@@ -49,22 +49,22 @@ extern "C" void sub_140346aa0(Struct_140346aa0_head* head /* src: GUESS (medium)
         tail = (Struct_140346aa0_tail*)node;
         node = node->next;
     }
-    if (tail->unk00) {
+    if (tail->item) {
         if (callback) {
-            *(long long*)&tail->unk08 = callback(value, arg);
+            *(long long*)&tail->next = callback(value, arg);
         } else {
             // one-time init of the MM allocator guard
             if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             Struct_140346aa0_newNode* newNode = (Struct_140346aa0_newNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
             if (newNode) {
-                newNode->unk00 = *src;
-                newNode->unk08 = 0;
-                tail->unk08 = newNode;
+                newNode->item = *src;
+                newNode->next = 0;
+                tail->next = newNode;
             } else {
-                tail->unk08 = 0;
+                tail->next = 0;
             }
         }
     } else {
-        tail->unk00 = value;
+        tail->item = value;
     }
 }

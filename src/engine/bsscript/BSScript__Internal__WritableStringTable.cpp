@@ -27,9 +27,9 @@ namespace {
 // Struct_1414ab550_map: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414ab550_map {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int capacity;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* sentinel;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
     void* buckets;  // 28  src: GUESS (low)
 };
@@ -48,8 +48,8 @@ static_assert(sizeof(Struct_1414ab550_self) == 0x18, "Struct_1414ab550_self layo
 namespace {
 // Struct_1414ab550_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414ab550_node {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned int index;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* next;  // 10  src: GUESS (medium)
 };
@@ -189,15 +189,15 @@ unsigned BSScript__Internal__WritableStringTable::WriteString(SaveStorageWrapper
     char found = 0;  // src: GUESS (high)
     if (buckets) {
         // bucket count minus one is used as a mask, so the count is assumed to be a power of two
-        unsigned long long bucketIndex = (unsigned long long)(map->unk0C - 1) & (unsigned long long)hash;  // src: GUESS (medium)
+        unsigned long long bucketIndex = (unsigned long long)(map->capacity - 1) & (unsigned long long)hash;  // src: GUESS (medium)
         Struct_1414ab550_node* node = (Struct_1414ab550_node*)(buckets + 0x18ull * bucketIndex);  // src: GUESS (medium)
         if (node->next) {
-            while (node->unk00 != *key) {
+            while (node->key != *key) {
                 node = (Struct_1414ab550_node*)node->next;
-                if ((char*)node == (char*)map->unk18)
+                if ((char*)node == (char*)map->sentinel)
                     goto notfound;
             }
-            value = node->unk08;
+            value = node->index;
             found = 1;
         }
     }

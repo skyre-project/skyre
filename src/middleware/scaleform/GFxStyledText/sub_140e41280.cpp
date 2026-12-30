@@ -7,7 +7,7 @@ namespace {
 // Struct_140e41280_lo: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e41280_lo {
     unsigned char _pad_0[0x38];
-    unsigned long long unk38;  // 38
+    unsigned long long startIndex;  // 38  src: GUESS (medium)
 };
 }
 
@@ -15,7 +15,7 @@ namespace {
 // Struct_140e41280_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e41280_entry {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long length;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x28];
     unsigned long long rangeStart;  // 38  src: GUESS (low)
 };
@@ -25,8 +25,8 @@ static_assert(sizeof(Struct_140e41280_entry) == 0x40, "Struct_140e41280_entry la
 namespace {
 // Struct_140e41280_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e41280_out {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long paragraphs;                    // 00  src: GUESS (medium)
+    long long index;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e41280_out) == 0x10, "Struct_140e41280_out layout");
 }
@@ -42,7 +42,7 @@ extern "C" void* sub_140e41280(GFxStyledText* self, Struct_140e41280_out* out /*
         unsigned long long mid = (count >> 1) + lo;  // src: GUESS (low)
         Struct_140e41280_entry* entry = (Struct_140e41280_entry*)(*(char***)rangeTable)[mid];  // src: GUESS (low)
         unsigned long long rangeStart = entry->rangeStart;  // src: GUESS (low)
-        if ((key >= rangeStart && key < rangeStart + entry->unk08) ||
+        if ((key >= rangeStart && key < rangeStart + entry->length) ||
             (int)rangeStart - (int)key >= 0) {
             count >>= 1;
         } else {
@@ -53,18 +53,18 @@ extern "C" void* sub_140e41280(GFxStyledText* self, Struct_140e41280_out* out /*
     if (lo < (unsigned long long)self->Paragraphs_Size) {
         Struct_140e41280_entry* entry = (Struct_140e41280_entry*)(*(char***)rangeTable)[lo];  // src: GUESS (low)
         unsigned long long rangeStart = entry->rangeStart;  // src: GUESS (low)
-        if ((key >= rangeStart && key < rangeStart + entry->unk08) ||
+        if ((key >= rangeStart && key < rangeStart + entry->length) ||
             (unsigned)rangeStart == (unsigned)key) {
             P result;  // src: GUESS (low)
             result.b = (long long)(int)lo;
             if (outOff)
-                *outOff = key - ((Struct_140e41280_lo*)((*(char***)rangeTable)[(int)lo]))->unk38;
+                *outOff = key - ((Struct_140e41280_lo*)((*(char***)rangeTable)[(int)lo]))->startIndex;
             result.a = (long long)rangeTable;
             *(P*)out = result;
             return out;
         }
     }
-    out->unk00 = 0;
-    out->unk08 = -1;
+    out->paragraphs = 0;
+    out->index = -1;
     return out;
 }

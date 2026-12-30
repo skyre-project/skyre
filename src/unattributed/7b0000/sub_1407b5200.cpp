@@ -16,7 +16,7 @@ namespace {
 // Struct_1407b5200_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407b5200_entry {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int sixaxisID;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407b5200_entry) == 0x2C, "Struct_1407b5200_entry layout");
 }
@@ -61,12 +61,12 @@ extern "C" bool sub_1407b5200(LookHandler* self /* src: GUESS (medium) */, Struc
     if (!canUseWeaponMode && !isMagicAimingEnabled)
         return false;
 
-    if (entry->unk28 > 1u) {
+    if (entry->sixaxisID > 1u) {
         if (canUseWeaponMode) {
             unsigned long long handle = AIProcess_GetEquippedRightHand(g_pPlayer->currentProcess);  // src: GUESS (low)
             int16_t state = BGSEquipType_GetEquipTypeID((TESForm*)handle);  // src: GUESS (low)
             if (state == 7 || state == 12)
-                return entry->unk28 == 3;
+                return entry->sixaxisID == 3;
             isMagicAimingEnabled = bEnableSixaxisMagicAiming_Controls;
         }
 
@@ -75,31 +75,31 @@ extern "C" bool sub_1407b5200(LookHandler* self /* src: GUESS (medium) */, Struc
             int cachedKind = self->activeSixaxisID;  // src: GUESS (low)
             if (cachedKind != -1 && self->sixaxisSampleCount >= self->minSixaxisSampleCount &&
                 LookHandler_CanAimCurrentSpell(self, cachedKind != 2)) {
-                return entry->unk28 == (uint32_t)self->activeSixaxisID;
+                return entry->sixaxisID == (uint32_t)self->activeSixaxisID;
             }
 
             if (Actor_GetIsDualCasting(g_pPlayer)) {
-                result = (entry->unk28 == 3);
+                result = (entry->sixaxisID == 3);
             } else if (CheckHandWeapon(0) && CheckHandWeapon(1)) {
-                result = (entry->unk28 == 3);
+                result = (entry->sixaxisID == 3);
             } else {
                 MagicCaster* leftCaster = Actor_GetMagicCasterAt(g_pPlayer, 0);  // src: GUESS (medium)
                 MagicCaster* rightCaster = Actor_GetMagicCasterAt(g_pPlayer, 1);  // src: GUESS (medium)
                 bool hasRightSpell = false;  // src: GUESS (medium)
                 if (rightCaster && rightCaster->currentSpell) {
                     hasRightSpell = true;
-                    result = (entry->unk28 == 3);
+                    result = (entry->sixaxisID == 3);
                     if (result)
                         return result;
                 }
                 if (leftCaster && leftCaster->currentSpell) {
-                    result = (entry->unk28 == 2);
+                    result = (entry->sixaxisID == 2);
                 } else if (!hasRightSpell) {
                     Actor* player = g_pPlayer;  // src: GUESS (medium)
                     if (player->selectedSpells[1]) {
-                        result = (entry->unk28 == 3);
+                        result = (entry->sixaxisID == 3);
                     } else if (player->selectedSpells[0]) {
-                        result = (entry->unk28 == 2);
+                        result = (entry->sixaxisID == 2);
                     }
                 }
             }

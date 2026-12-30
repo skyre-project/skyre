@@ -10,7 +10,7 @@ namespace {
 // Struct_140237050_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140237050_node {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140237050_node) == 0x10, "Struct_140237050_node layout");
 }
@@ -25,8 +25,8 @@ struct Opaque_140237050_form;
 namespace {
 // Struct_140237050_entryExtras: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140237050_entryExtras {
-    void* unk00;                          // 00
-    Struct_140237050_entryExtras* unk08;  // 08
+    void* extraList;                          // 00  src: GUESS (medium)
+    Struct_140237050_entryExtras* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140237050_entryExtras) == 0x10, "Struct_140237050_entryExtras layout");
 }
@@ -34,7 +34,7 @@ static_assert(sizeof(Struct_140237050_entryExtras) == 0x10, "Struct_140237050_en
 namespace {
 // Struct_140237050_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140237050_cur {
-    void* unk00;                        // 00
+    void* extraList;                        // 00  src: GUESS (medium)
     void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140237050_cur) == 0x10, "Struct_140237050_cur layout");
@@ -51,14 +51,14 @@ extern "C" char DAT_1417e1408[];
 extern "C" void sub_140237050(int*** entryLists /* src: GUESS (low) */, clib::BSTArray<void>* outArray /* src: GUESS (medium) */) {
     if (outArray->data)
         outArray->size = 0;
-    for (Struct_140237050_node* node = (Struct_140237050_node*)*entryLists; node; node = (Struct_140237050_node*)*(int***)&node->unk08) {  // src: GUESS (low) node walks the outer list
+    for (Struct_140237050_node* node = (Struct_140237050_node*)*entryLists; node; node = (Struct_140237050_node*)*(int***)&node->next) {  // src: GUESS (low) node walks the outer list
         InventoryEntryData* entry = (InventoryEntryData*)*(int**)node;  // src: GUESS (low) entry from node head
         if (!entry)
             break;
         Struct_140237050_entryExtras* entryExtras = (Struct_140237050_entryExtras*)entry->extraLists;  // src: GUESS (low) extra-data list of entry
         Struct_140237050_cur* cur = (Struct_140237050_cur*)entryExtras;  // src: GUESS (low) iterator over extras
-        while (cur && cur->unk00) {
-            unsigned char matched = ExtraDataList_HasLeveledItem(cur->unk00);  // src: GUESS (low) predicate result
+        while (cur && cur->extraList) {
+            unsigned char matched = ExtraDataList_HasLeveledItem(cur->extraList);  // src: GUESS (low) predicate result
             cur = (Struct_140237050_cur*)cur->next;
             if (matched) {
                 if (entry->countDelta < 0)
@@ -68,8 +68,8 @@ extern "C" void sub_140237050(int*** entryLists /* src: GUESS (low) */, clib::BS
         }
         if (entryExtras) {
             Struct_140237050_cur* extra = (Struct_140237050_cur*)entryExtras;  // src: GUESS (low) iterator for push pass
-            while (extra->unk00) {
-                if (ExtraDataList_IsWorn(extra->unk00, 1, 0)) {
+            while (extra->extraList) {
+                if (ExtraDataList_IsWorn(extra->extraList, 1, 0)) {
                     Opaque_140237050_form* form = (Opaque_140237050_form*)*(char**)entry;  // src: GUESS (low) form stored in entry
                     void* allocFunctor[6];  // src: GUESS (low) allocator functor for ReserveSlot
                     allocFunctor[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;

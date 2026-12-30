@@ -13,9 +13,9 @@ namespace {
 // Struct_140a31fb0_paramsA: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a31fb0_paramsA {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long firstParamType;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long secondParamType;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a31fb0_paramsA) == 0x20, "Struct_140a31fb0_paramsA layout");
 }
@@ -30,11 +30,11 @@ struct Struct_140a31fb0_funcObj {
     void* unk00;  // 00
     unsigned char _pad_8[0x20];
     unsigned long long keyVal;           // 28  src: GUESS (low)
-    void* unk30;                        // 30
+    void* params;                        // 30  src: GUESS (medium)
     unsigned char _pad_38[0xA];
-    unsigned char unk42;  // 42
+    unsigned char isNative;  // 42  src: GUESS (low)
     unsigned char _pad_43[0xD];
-    void* unk50;  // 50
+    void* callback;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a31fb0_funcObj) == 0x58, "Struct_140a31fb0_funcObj layout");
 }
@@ -73,21 +73,21 @@ extern "C" long long sub_140a31fb0(void** vmArgs /* src: GUESS (high) */) {
     if (allocated) {
         BSScript_NF_util_NativeFunctionBase_ctor(funcObj, "Cast", "Scroll", 0, 2);
         funcObj->unk00 = BSScript_NativeFunction2_ScrollItem_bool_TESObjectREFR_Ptr_TESObjectREFR_Ptr_vftable;
-        funcObj->unk50 = (void*)Papyrus_Scroll_Cast;
+        funcObj->callback = (void*)Papyrus_Scroll_Cast;
         int savedTag = *tagPtr;  // src: GUESS (low) (saved tag to restore)
         *tagPtr = 0x14;
         unsigned long long keyVal = 0;  // src: GUESS (low) (param key value)
         *(unsigned*)&keyVal = 5;
         funcObj->keyVal = keyVal;
-        Struct_140a31fb0_paramsA* paramsA = (Struct_140a31fb0_paramsA*)funcObj->unk30;  // src: GUESS (low) (parameter block)
-        paramsA->unk08 = *(unsigned long long*)BSScript_TypeTraits_TESObjectREFR_QTypeInfo(&keyVal, (BSScript__IVirtualMachine*)*vmArgs);
-        Struct_140a31fb0_paramsA* paramsB = (Struct_140a31fb0_paramsA*)funcObj->unk30;  // src: GUESS (low) (parameter block)
+        Struct_140a31fb0_paramsA* paramsA = (Struct_140a31fb0_paramsA*)funcObj->params;  // src: GUESS (low) (parameter block)
+        paramsA->firstParamType = *(unsigned long long*)BSScript_TypeTraits_TESObjectREFR_QTypeInfo(&keyVal, (BSScript__IVirtualMachine*)*vmArgs);
+        Struct_140a31fb0_paramsA* paramsB = (Struct_140a31fb0_paramsA*)funcObj->params;  // src: GUESS (low) (parameter block)
         unsigned long long keyArr[8];  // src: GUESS (low) (scratch key array)
-        paramsB->unk18 = *(unsigned long long*)BSScript_TypeTraits_TESObjectREFR_QTypeInfo(&keyArr[0], (BSScript__IVirtualMachine*)*vmArgs);
+        paramsB->secondParamType = *(unsigned long long*)BSScript_TypeTraits_TESObjectREFR_QTypeInfo(&keyArr[0], (BSScript__IVirtualMachine*)*vmArgs);
         *tagPtr = savedTag;
         funcObj->unk00 = BSScript_Ptr_TESObjectREFR_vftable;
         funcObj->keyVal = 0;
-        funcObj->unk42 = 1;
+        funcObj->isNative = 1;
     } else {
         funcObj = 0;
     }

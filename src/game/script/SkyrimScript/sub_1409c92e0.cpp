@@ -14,7 +14,7 @@ namespace {
 // Struct_1409c92e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409c92e0_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char waitingScripts[0x10];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int unk18;                 // 18
 };
 static_assert(sizeof(Struct_1409c92e0_self) == 0x1C, "Struct_1409c92e0_self layout");
@@ -24,7 +24,7 @@ namespace {
 // Struct_1409c92e0_writerBuf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409c92e0_writerBuf {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* writeCursor;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409c92e0_writerBuf) == 0x18, "Struct_1409c92e0_writerBuf layout");
 }
@@ -33,7 +33,7 @@ namespace {
 // Struct_1409c92e0_writer: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of BSStorage at the same offsets
 struct Struct_1409c92e0_writer {
-    Struct_1409c92e0_unk00* unk00;  // 00
+    Struct_1409c92e0_unk00* _refCount;  // 00  src: GUESS (low) (field of BSStorage)
     unsigned char _pad_8[0x4];
     char swapBytes;  // 0C
     unsigned char _pad_D[0x3];
@@ -60,10 +60,10 @@ extern "C" unsigned char sub_1409c92e0(Struct_1409c92e0_self* self /* src: GUESS
         if (writeResult)
             goto done;
         Struct_1409c92e0_writerBuf* writerBuf = writer->streamBuffer;  // src: GUESS (low)
-        *(unsigned int*)writerBuf->unk10 = value;
-        *(unsigned long long*)&writerBuf->unk10 += 4;
+        *(unsigned int*)writerBuf->writeCursor = value;
+        *(unsigned long long*)&writerBuf->writeCursor += 4;
     } else {
-        writeResult = (*(int (**)(void*, unsigned int, unsigned int*))(writer->unk00)->unk28)(writer, 4, &value);
+        writeResult = (*(int (**)(void*, unsigned int, unsigned int*))(writer->_refCount)->unk28)(writer, 4, &value);
     }
     succeeded = writeResult == 0;
 done:
@@ -79,6 +79,6 @@ done:
     static_assert(sizeof(slf_v8_t1) <= 0x8, "splitlocal_fix: v9 overruns its retail slot");
     flagBytes[0] = 1;
     flagCtx = writer;
-    SkyrimScript_QuestCallbackMgr_SaveWaitingScripts(&self->unk08, flagBytes);  // src: GUESS (low)
+    SkyrimScript_QuestCallbackMgr_SaveWaitingScripts(&self->waitingScripts, flagBytes);  // src: GUESS (low)
     return flagBytes[0];  // src: GUESS (low)
 }

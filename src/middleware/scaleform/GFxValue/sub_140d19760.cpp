@@ -13,7 +13,7 @@ namespace {
 // Struct_140d19760_unkF0: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d19760_unkF0 {
     unsigned char _pad_0[0x4F8];
-    long long unk4F8;  // 4F8
+    long long stringManager;  // 4F8  src: GUESS (medium)
 };
 }
 
@@ -29,7 +29,7 @@ namespace {
 // Struct_140d19760_unk30: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d19760_unk30 {
     unsigned char _pad_0[0xF0];
-    long long unkF0;  // F0
+    long long globalContext;  // F0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d19760_unk30) == 0xF8, "Struct_140d19760_unk30 layout");
 }
@@ -37,9 +37,9 @@ static_assert(sizeof(Struct_140d19760_unk30) == 0xF8, "Struct_140d19760_unk30 la
 namespace {
 // Struct_140d19760_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d19760_v14 {
-    long long unk00;  // 00
+    long long chars;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d19760_v14) == 0x18, "Struct_140d19760_v14 layout");
@@ -80,11 +80,11 @@ extern "C" char sub_140d19760(GASFnCall* fnCall /* src: GUESS (medium) */) {
         long long escaped;
         GASValue_ToStringImpl((char*)argSlot, (long long*)&srcText, unk30, -1, 0);
         GString_ctor_fc9d0(&escaped);
-        long long unk00 = srcText->unk00;
+        long long unk00 = srcText->chars;
         unsigned int length = GASString_GetLength((long long*)&srcText);
         GString_EscapeSpecialHTML(unk00, length, &escaped);
         GASStringNode* stringNode = (GASStringNode*)GASStringManager_CreateStringNode_0a130(
-            ((Struct_140d19760_unkF0*)(((Struct_140d19760_unk30*)(long long)fnCall->Env)->unkF0))->unk4F8,
+            ((Struct_140d19760_unkF0*)(((Struct_140d19760_unk30*)(long long)fnCall->Env)->globalContext))->stringManager,
             ((GString__DataDesc*)(escaped & ~3ULL))->Data,
             *(unsigned long long*)(escaped & ~3ULL) & 0x7FFFFFFFFFFFFFFFULL);
         ++stringNode->RefCount;
@@ -100,7 +100,7 @@ extern "C" char sub_140d19760(GASFnCall* fnCall /* src: GUESS (medium) */) {
         if (_InterlockedExchangeAdd(&((GString__DataDesc*)(escaped & ~3ULL))->RefCount, -1) == 1)
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(escaped & ~3ULL));
         long long textHold = (long long)srcText;
-        if (--srcText->unk10 == 0)
+        if (--srcText->refCount == 0)
             GASStringNode_ReleaseNode((Obj*)textHold);
     }
     return unk10;

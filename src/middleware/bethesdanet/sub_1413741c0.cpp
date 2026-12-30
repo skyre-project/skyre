@@ -14,10 +14,10 @@ namespace {
 // Struct_1413741c0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413741c0_a3 {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
+    unsigned int httpStatus;                 // 0C  src: GUESS (medium)
+    unsigned int errorCode;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x1E1C];
-    void* unk1E30;  // 1E30
+    void* errorBody;  // 1E30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413741c0_a3) == 0x1E38, "Struct_1413741c0_a3 layout");
 }
@@ -39,7 +39,7 @@ extern "C" void* bnet_DeleteObject_09e30(void* p);  // 141309e30
 extern "C" void* sub_1413741c0(Struct_1413741c0_a1* self /* src: GUESS (medium) */, void* out /* src: GUESS (medium) */, Struct_1413741c0_a3* object /* src: GUESS (low) */) {
     try {
         bnet_Request_KeepResponse_4ae70(self, object);
-        void* errorCode = bnet_CommerceResultFromHttpStatus(object->unk0C, object->unk10, object->unk1E30);
+        void* errorCode = bnet_CommerceResultFromHttpStatus(object->httpStatus, object->errorCode, object->errorBody);
         if (bnet_HttpResponse_HasError((char*)object)) {
             (*(void (**)(void*, void*, void*))(*(char**)self + 0x20))(self, out, errorCode);
         } else {

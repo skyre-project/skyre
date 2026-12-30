@@ -96,8 +96,8 @@ namespace {
 // Struct_1410c9ca0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410c9ca0_this {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x20];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
+    unsigned char lengthSupportPoints[0x20];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char widthSupportPoints[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410c9ca0_this) == 0x38, "Struct_1410c9ca0_this layout");
 }
@@ -106,7 +106,7 @@ namespace {
 // Struct_1410c9ca0_out: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_1410c9ca0_out {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float z;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1410c9ca0_out) == 0x10, "Struct_1410c9ca0_out layout");
@@ -116,11 +116,11 @@ namespace {
 // Struct_1410c9e60_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410c9e60_this {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
+    unsigned char firstSupportPoint[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char secondSupportPoint[0x10];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char thirdSupportPoint[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
-    float unk50;                        // 50
+    float supportHeights;                        // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410c9e60_this) == 0x54, "Struct_1410c9e60_this layout");
 }
@@ -229,7 +229,7 @@ struct Struct_1410c9ca0_shape {
     unsigned char _pad_0[0x18];
     int shapeType;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x3C];
-    void* unk58;  // 58
+    void* childShape;  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410c9ca0_shape) == 0x60, "Struct_1410c9ca0_shape layout");
 }
@@ -315,7 +315,7 @@ void bhkQuadOrientationController::UpdateSupportQueryLocationsImpl(bhkCharRigidB
         }
         Struct_1410c9ca0_shape* shape = (Struct_1410c9ca0_shape*)pivot->collidable.shape;  // src: GUESS (medium)
         if (shape->shapeType == 10)
-            shape = (Struct_1410c9ca0_shape*)shape->unk58;
+            shape = (Struct_1410c9ca0_shape*)shape->childShape;
         int shapeType = shape->shapeType;  // src: GUESS (medium)
         if (pivotObj) {
             lockSub = (Opaque_1410c9ca0_lockSub*)pivotObj->userData;
@@ -333,10 +333,10 @@ void bhkQuadOrientationController::UpdateSupportQueryLocationsImpl(bhkCharRigidB
 
     __declspec(align(16)) float corner[4] = {0.0f, cornerY, halfX, 0.0f};  // src: GUESS (medium)
     float zOffset = owner->stepHeight;  // src: GUESS (medium)
-    Struct_1410c9ca0_out* out = (Struct_1410c9ca0_out*)((Struct_1410c9ca0_this*)this)->unk10;  // src: GUESS (medium)
+    Struct_1410c9ca0_out* out = (Struct_1410c9ca0_out*)((Struct_1410c9ca0_this*)this)->lengthSupportPoints;  // src: GUESS (medium)
     for (int i = 0; i < 2; ++i) {  // src: GUESS (medium)
         hkVector4_setTransformedPos_a71c0((__m128*)out, xform, (const __m128*)corner);
-        out->unk08 = out->unk08 + zOffset;
+        out->z = out->z + zOffset;
         corner[1] = negCornerY;
         ++out;
     }
@@ -344,10 +344,10 @@ void bhkQuadOrientationController::UpdateSupportQueryLocationsImpl(bhkCharRigidB
     corner[1] = 0.0f;
     corner[2] = halfX;
     corner[3] = 0.0f;
-    out = (Struct_1410c9ca0_out*)((Struct_1410c9ca0_this*)this)->unk30;
+    out = (Struct_1410c9ca0_out*)((Struct_1410c9ca0_this*)this)->widthSupportPoints;
     for (int i = 0; i < 2; ++i) {  // src: GUESS (medium)
         hkVector4_setTransformedPos_a71c0((__m128*)out, xform, (const __m128*)corner);
-        out->unk08 = zOffset + out->unk08;
+        out->z = zOffset + out->z;
         corner[0] = cornerY;
         ++out;
     }
@@ -363,15 +363,15 @@ unsigned long long bhkQuadOrientationController::AddToClosestSupportImpl(void* q
     SKD_FN(1410c9e60);
     const __m128* query /* src: GUESS (medium) */ = (const __m128*)query__p;
     __m128 pt = *query;  // src: GUESS (medium)
-    __m128 delta0 = _mm_sub_ps(pt, *(const __m128*)((Struct_1410c9e60_this*)this)->unk10);  // src: GUESS (medium)
-    __m128 delta1 = _mm_sub_ps(pt, *(const __m128*)((Struct_1410c9e60_this*)this)->unk20);  // src: GUESS (medium)
+    __m128 delta0 = _mm_sub_ps(pt, *(const __m128*)((Struct_1410c9e60_this*)this)->firstSupportPoint);  // src: GUESS (medium)
+    __m128 delta1 = _mm_sub_ps(pt, *(const __m128*)((Struct_1410c9e60_this*)this)->secondSupportPoint);  // src: GUESS (medium)
     delta1.m128_f32[2] = 0.0f;
     delta0.m128_f32[2] = 0.0f;
-    __m128 delta2 = _mm_sub_ps(pt, *(const __m128*)((Struct_1410c9e60_this*)this)->unk30);  // src: GUESS (medium)
+    __m128 delta2 = _mm_sub_ps(pt, *(const __m128*)((Struct_1410c9e60_this*)this)->thirdSupportPoint);  // src: GUESS (medium)
     delta2.m128_f32[2] = 0.0f;
     __m128 delta3 = _mm_sub_ps(pt, *(const __m128*)((Struct_1410c9e60_this*)this)->unk40);  // src: GUESS (medium)
     delta3.m128_f32[2] = 0.0f;
-    float* slots = &((Struct_1410c9e60_this*)this)->unk50;  // src: GUESS (medium)
+    float* slots = &((Struct_1410c9e60_this*)this)->supportHeights;  // src: GUESS (medium)
     float z = _mm_cvtss_f32(_mm_shuffle_ps(pt, pt, 0xAA));  // src: GUESS (medium)
 
     u64 pickA = !(hsum3(_mm_mul_ps(delta1, delta1)) > hsum3(_mm_mul_ps(delta0, delta0)));  // src: GUESS (medium)

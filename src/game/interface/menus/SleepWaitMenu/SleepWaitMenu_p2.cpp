@@ -12,7 +12,7 @@ namespace {
 // Struct_1409752a0_fxDelegate: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409752a0_fxDelegate {
     unsigned char _pad_0[0x10];
-    double unk10;  // 10
+    double hours;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409752a0_fxDelegate) == 0x18, "Struct_1409752a0_fxDelegate layout");
 }
@@ -24,8 +24,8 @@ struct Struct_1409752a0_record {
     unsigned char _pad_0[0x30];
     int unk30;  // 30
     unsigned char _pad_34[0x1C];
-    char unk50;                         // 50
-    char unk51;                         // 51
+    char isSleeping;                         // 50  src: GUESS (medium)
+    char isConfirmed;                         // 51  src: GUESS (low)
     unsigned char _pad_52[0x6];
 };
 static_assert(sizeof(Struct_1409752a0_record) == 0x58, "Struct_1409752a0_record layout");
@@ -72,13 +72,13 @@ void SleepWaitMenu::OK() {
     if (!record)
         return;
     UIUtils_PlayMenuSound_920a0(g_pInterfaceStrings->uiMenuOK.data);
-    if (record->unk50) {
+    if (record->isSleeping) {
         ShowFaderMenu(1, 1, fSleepFaderTime_Interface, 1, 0.0f);
-        g_pPlayer->Sleep_140741370((long long)((Struct_1409752a0_fxDelegate*)this->fxDelegate)->unk10);
+        g_pPlayer->Sleep_140741370((long long)((Struct_1409752a0_fxDelegate*)this->fxDelegate)->hours);
     } else {
-        PlayerCharacter_Wait(g_pPlayer, ((Struct_1409752a0_fxDelegate*)this->fxDelegate)->unk10);
+        PlayerCharacter_Wait(g_pPlayer, ((Struct_1409752a0_fxDelegate*)this->fxDelegate)->hours);
     }
-    record->unk51 = 1;
+    record->isConfirmed = 1;
     record->unk30 = 0;
 }
 

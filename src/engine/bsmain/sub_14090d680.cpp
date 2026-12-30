@@ -10,7 +10,7 @@ namespace {
 // Struct_14090d680_elem_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14090d680_elem_2 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char commandText[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14090d680_elem_2) == 0x18, "Struct_14090d680_elem_2 layout");
 }
@@ -317,7 +317,7 @@ extern "C" bool sub_14090d680(const char* Source /* src: FO4_PDB */, char* Str, 
                 const char* keyText = tmp.s0.data ? tmp.s0.data : defStr;  // src: GUESS (medium)
                 BSString_Set_0d710((BSStr*)elem, keyText, 0);
                 const char* commandText = tmp.s1.data ? tmp.s1.data : defStr;  // src: GUESS (medium)
-                BSString_Set_0d710((BSStr*)((Struct_14090d680_elem_2*)elem)->unk10, commandText, 0);
+                BSString_Set_0d710((BSStr*)((Struct_14090d680_elem_2*)elem)->commandText, commandText, 0);
                 elem->unk20 = tmp.f20;
                 elem->unk24 = tmp.f24;
                 elem->unk28 = tmp.f28;

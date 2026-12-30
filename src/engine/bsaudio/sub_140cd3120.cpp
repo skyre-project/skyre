@@ -8,12 +8,12 @@
 namespace {
 // Struct_140cd3120_pendingEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cd3120_pendingEntry {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int messageType;                 // 00  src: GUESS (medium)
+    unsigned int soundID;                 // 04  src: GUESS (medium)
     unsigned char _pad_8[0x1C];
-    unsigned short unk24;  // 24
+    unsigned short subType;  // 24  src: GUESS (low)
     unsigned char _pad_26[0xA];
-    void* unk30;  // 30
+    void* next;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cd3120_pendingEntry) == 0x38, "Struct_140cd3120_pendingEntry layout");
 }
@@ -23,14 +23,14 @@ extern "C" char* DAT_143273940[];
 extern "C" void sub_140cd3120(Struct_140ccdc90* msg /* src: GUESS (high) */) {
     Struct_140cd3120_pendingEntry* pendingEntry = (Struct_140cd3120_pendingEntry*)g_BSAudioManager_data[0];  // src: GUESS (medium)
     while (pendingEntry) {
-        if (pendingEntry->unk04 == msg->unk04 && pendingEntry->unk00 == msg->unk00) {
+        if (pendingEntry->soundID == msg->unk04 && pendingEntry->messageType == msg->unk00) {
             // type 0x12 with sub-type 0x1a is remapped to 0x1a; other matches are cleared
-            if (pendingEntry->unk00 != 0x12 || pendingEntry->unk24 != 0x1A)
-                pendingEntry->unk00 = 0;
+            if (pendingEntry->messageType != 0x12 || pendingEntry->subType != 0x1A)
+                pendingEntry->messageType = 0;
             else
-                pendingEntry->unk00 = 0x1A;
+                pendingEntry->messageType = 0x1A;
         }
-        pendingEntry = (Struct_140cd3120_pendingEntry*)pendingEntry->unk30;
+        pendingEntry = (Struct_140cd3120_pendingEntry*)pendingEntry->next;
     }
     AppendNodeToList_d4e30(g_BSAudioManager_data, msg);
 }

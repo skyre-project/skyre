@@ -49,9 +49,9 @@ namespace {
 // Struct_1407bcda0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407bcda0_obj {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
-    unsigned char unk28[0x48];          // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk70[0x8];           // 70  src: SHAPE (embedded object: address only)
+    void* handleRefObject;                        // 20  src: GUESS (medium)
+    unsigned char refCount[0x48];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char extraList[0x8];           // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_1407bcda0_obj) == 0x78, "Struct_1407bcda0_obj layout");
 }
@@ -194,17 +194,17 @@ int PatrolActorPackageData::ClearReservedPatrolRef() {
             char* subObj = 0;  // src: GUESS (medium)
             BSPointerHandleManagerInterface_GetSmartPointer(handle, &subObj);
             Struct_1407bcda0_obj* obj = (Struct_1407bcda0_obj*)subObj;  // src: GUESS (medium)
-            if (obj && (&obj->unk70) != nullptr) {
-                result = ExtraDataList_SetPatrolRefInUse(&obj->unk70, 0);
+            if (obj && (&obj->extraList) != nullptr) {
+                result = ExtraDataList_SetPatrolRefInUse(&obj->extraList, 0);
             }
             if (obj) {
                 // drop one reference on the sub-object; release when the low bits hit zero
-                volatile long* refCount = (volatile long*)&obj->unk28;  // src: GUESS (medium)
+                volatile long* refCount = (volatile long*)&obj->refCount;  // src: GUESS (medium)
                 unsigned n = (unsigned)_InterlockedExchangeAdd(refCount, -1) - 1;
                 result = n;
                 if ((n & 0x3ff) == 0) {
-                    Struct_1407bcda0_vt* vt = (Struct_1407bcda0_vt*)obj->unk20;  // src: GUESS (medium)
-                    result = ((char (*)(void*))(*(const NiRefObject_vtbl**)&obj->unk20)->DeleteThis)(&obj->unk20);
+                    Struct_1407bcda0_vt* vt = (Struct_1407bcda0_vt*)obj->handleRefObject;  // src: GUESS (medium)
+                    result = ((char (*)(void*))(*(const NiRefObject_vtbl**)&obj->handleRefObject)->DeleteThis)(&obj->handleRefObject);
                 }
             }
         }

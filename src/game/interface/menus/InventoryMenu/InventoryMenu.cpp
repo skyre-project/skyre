@@ -465,7 +465,7 @@ namespace {
 // Struct_140944590_v25: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140944590_v25 {
     unsigned char _pad_0[0xE8];
-    unsigned char unkE8[0x8];  // E8  src: SHAPE (embedded object: address only)
+    unsigned char keywordForm[0x8];  // E8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140944590_v25) == 0xF0, "Struct_140944590_v25 layout");
 }
@@ -487,7 +487,7 @@ namespace {
 // Struct_140944590_v3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140944590_v3 {
     unsigned char _pad_0[0x48];
-    void* unk48;  // 48
+    void* itemList;  // 48  src: GUESS (low) (field of InventoryMenu)
 };
 static_assert(sizeof(Struct_140944590_v3) == 0x50, "Struct_140944590_v3 layout");
 }
@@ -1414,7 +1414,7 @@ void InventoryMenu::ItemCardListCallback(FxDelegateArgs* self) {
     Struct_140944590_v3* menu = (Struct_140944590_v3*)(*(char**)&self->_handler);
     if (!menu)
         return;
-    ItemList* unk48 = (ItemList*)menu->unk48;
+    ItemList* unk48 = (ItemList*)menu->itemList;
     if (!unk48)
         return;
     if (!((InventoryEntryData * (*)(void* a1)) ItemList_GetSelectedEntry)(unk48))
@@ -1422,14 +1422,14 @@ void InventoryMenu::ItemCardListCallback(FxDelegateArgs* self) {
 
     ScrapArray_140944590 arr;
     Opaque_140944590_v36* removeHandle = (Opaque_140944590_v36*)&arr;
-    sub_140946260(menu->unk48, &removeHandle);
+    sub_140946260(menu->itemList, &removeHandle);
 
     Struct_140926900* firstArg = (Struct_140926900*)(*(char**)&self->_args);
     if ((firstArg->unk08 & 0x8F) == 3) {
         double unk10 = firstArg->unk10;
         if (unk10 < (double)(unsigned int)arr.size) {
             InventoryEntryData* soulGem = (InventoryEntryData*)arr.data[(uint32_t)unk10];  // src: GUESS (confidence: low) (read off the code: v7 -> InventoryEntryData)
-            InventoryEntryData* innerPointer = ((InventoryEntryData * (*)(void* a1)) ItemList_GetSelectedEntry)(menu->unk48);
+            InventoryEntryData* innerPointer = ((InventoryEntryData * (*)(void* a1)) ItemList_GetSelectedEntry)(menu->itemList);
             float soulLevel = ((int (*)(InventoryEntryData* a1))InventoryEntryData_GetSoulLevel)(soulGem);
             ((void (*)(int id_, Obj_140944590* obj, ...))BGSEntryPoint_HandleEntryPoint)(0x31, (Obj_140944590*)(*(PlayerCharacter**)&g_pPlayer), (void*)innerPointer->object, &soulLevel);
             if (soulLevel > 0.0f) {
@@ -1477,7 +1477,7 @@ void InventoryMenu::ItemCardListCallback(FxDelegateArgs* self) {
                 }
 
                 Opaque_140944590_v26* reusableKeyword = (Opaque_140944590_v26*)(g_InventoryMenu_ItemCardListCallback_flag ? g_InventoryMenu_ItemCardListCallback_ptr : nullptr);
-                char* sub_obj = (char*)&gemObject->unkE8;
+                char* sub_obj = (char*)&gemObject->keywordForm;
                 bool has_kw = (*(bool (**)(char*, void*))(*(char**)sub_obj + 0x20))(sub_obj, reusableKeyword);
                 InventoryEntryData* inventoryEntryData = (InventoryEntryData*)soulGem->extraLists;
                 if (!has_kw) {
@@ -1492,7 +1492,7 @@ void InventoryMenu::ItemCardListCallback(FxDelegateArgs* self) {
                 Source* threadSafeSingleton = (Source*)SoulGemsUsed_QEventSource();
                 BSTEventSource_Event_SendEvent_468f0(threadSafeSingleton, &removeHandle);
                 UIUtils_PlayMenuSound_920a0("UIEnchantRecharge");
-                ((void (*)(char* a1, char* a2))ItemList_Update_Impl)((char*)menu->unk48, (char*)(*(PlayerCharacter**)&g_pPlayer));
+                ((void (*)(char* a1, char* a2))ItemList_Update_Impl)((char*)menu->itemList, (char*)(*(PlayerCharacter**)&g_pPlayer));
             }
         }
     }

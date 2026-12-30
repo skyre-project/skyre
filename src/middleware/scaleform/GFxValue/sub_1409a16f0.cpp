@@ -21,7 +21,7 @@ namespace {
 // Struct_1409a16f0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409a16f0_obj {
     unsigned char _pad_0[0xDF];
-    unsigned char unkDF;  // DF
+    unsigned char questType;  // DF  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409a16f0_obj) == 0xE0, "Struct_1409a16f0_obj layout");
 }
@@ -30,9 +30,9 @@ namespace {
 // Struct_1409a16f0_form: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409a16f0_form {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
     unsigned char _pad_1B[0xC1];
-    unsigned char unkDC;  // DC
+    unsigned char flags;  // DC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409a16f0_form) == 0xDD, "Struct_1409a16f0_form layout");
 }
@@ -41,7 +41,7 @@ namespace {
 // Struct_1409a16f0_ptr0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409a16f0_ptr0 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long ownerQuest;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409a16f0_ptr0) == 0x10, "Struct_1409a16f0_ptr0 layout");
 }
@@ -234,12 +234,12 @@ extern "C" void sub_1409a16f0(Journal_QuestsTab* tabMenu /* src: GUESS (medium) 
 
         __m128i item = *cur;
         Struct_1409a16f0_ptr0* ptr0 = (Struct_1409a16f0_ptr0*)_mm_cvtsi128_si64(item);
-        Struct_1409a16f0_obj* obj = (Struct_1409a16f0_obj*)ptr0->unk08;
+        Struct_1409a16f0_obj* obj = (Struct_1409a16f0_obj*)ptr0->ownerQuest;
         uint64_t hi64 = _mm_cvtsi128_si64(_mm_srli_si128(item, 8));
         uint32_t hi_hi = hi64 >> 32;
 
         if (((hi_hi - 1) & 0xFFFFFFF9) == 0 && hi_hi != 7) {
-            uint8_t b = obj->unkDF;
+            uint8_t b = obj->questType;
             if (b == 6) {
                 if ((uint32_t)(hi_hi - 2) > 3) {
                     has_type6 = true;
@@ -280,7 +280,7 @@ extern "C" void sub_1409a16f0(Journal_QuestsTab* tabMenu /* src: GUESS (medium) 
     }
 
     Struct_1409a16f0_form* form = (Struct_1409a16f0_form*)TESForm_GetFormByNumericID(g_Journal_QuestsTab_RequestQuestsData_int);
-    if (form && form->unk1A == 0x4D && ((form->unkDC >> 1) & 1) != 0) {
+    if (form && form->formType == 0x4D && ((form->flags >> 1) & 1) != 0) {
         g_Journal_QuestsTab_RequestQuestsData_int = 0xFFFFFFFF;
         g_Journal_QuestsTab_RequestQuestsData_int_2 = 0xFFFFFFFF;
     }

@@ -5,8 +5,8 @@ namespace {
 // Struct_140540780_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140540780_cur {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    unsigned long long unk10;           // 10
+    char* target;                        // 08  src: GUESS (low)
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140540780_cur) == 0x18, "Struct_140540780_cur layout");
 }
@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_140540780_idTable_unk00) == 0x20, "Struct_140540780_
 namespace {
 // Struct_140540780_idTable: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140540780_idTable {
-    Struct_140540780_idTable_unk00* unk00;  // 00
+    Struct_140540780_idTable_unk00* table;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140540780_idTable) == 0x8, "Struct_140540780_idTable layout");
 }
@@ -45,7 +45,7 @@ namespace {
 // Struct_140540780_refList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140540780_refList {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int capacity;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x18];
     unsigned long long firstRec;  // 28  src: GUESS (low)
 };
@@ -60,33 +60,33 @@ extern "C" unsigned long long sub_140540780(Struct_140540780_refList* refList /*
     recEnd = 0;
     if (firstRec) {
         cur = (Struct_140540780_cur*)refList->firstRec;
-        recEnd = firstRec + 0x18ULL * refList->unk0C;
+        recEnd = firstRec + 0x18ULL * refList->capacity;
         char found = 0;  // src: GUESS (low) set when a non-null record is hit
         do {
             if ((unsigned long long)cur >= recEnd)
                 break;
-            if (cur->unk10)
+            if (cur->next)
                 found = 1;
             else
                 ++cur;
         } while (!found);
-        endRec = firstRec + 0x18ULL * refList->unk0C;
+        endRec = firstRec + 0x18ULL * refList->capacity;
     } else {
         endRec = 0;
     }
     while ((unsigned long long)cur != endRec) {
-        Struct_140540780_target* target = (Struct_140540780_target*)cur->unk08;  // src: GUESS (medium) form referenced by record
+        Struct_140540780_target* target = (Struct_140540780_target*)cur->target;  // src: GUESS (medium) form referenced by record
         if (target) {
             short oldId = target->match;  // src: GUESS (medium) id to remap
             if (oldId >= 0) {
                 unsigned int i = 0;  // src: GUESS (high) search index
                 unsigned int match = 0xFFFFFFFF;  // src: GUESS (medium) matched index or -1
-                unsigned int count = idTable->unk00->unk18;  // src: GUESS (medium) table length
+                unsigned int count = idTable->table->unk18;  // src: GUESS (medium) table length
                 if (count) {
                     while (match == 0xFFFFFFFF) {
                         match = i;
                         unsigned int idx = i++;  // src: GUESS (high) table index
-                        if (((short*)(idTable->unk00->unk08))[idx] != oldId)
+                        if (((short*)(idTable->table->unk08))[idx] != oldId)
                             match = 0xFFFFFFFF;
                         if (i >= count) {
                             if (match != 0xFFFFFFFF)
@@ -103,7 +103,7 @@ extern "C" unsigned long long sub_140540780(Struct_140540780_refList* refList /*
         }
         do
             ++cur;
-        while ((unsigned long long)cur < recEnd && !cur->unk10);
+        while ((unsigned long long)cur < recEnd && !cur->next);
     }
     return (unsigned long long)cur;  // src: GUESS (low)
 }

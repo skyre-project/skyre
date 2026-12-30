@@ -8,10 +8,10 @@ namespace {
 // Struct_1414cd640_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414cd640_arr {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* entries;                        // 08  src: GUESS (medium)
     unsigned int capacity;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    unsigned int unk18;  // 18
+    unsigned int size;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1414cd640_arr) == 0x20, "Struct_1414cd640_arr layout");
@@ -28,9 +28,9 @@ extern "C" bool sub_1414cd640(Struct_1414cd640_arr* arr /* src: GUESS (high) */,
     Struct_1414cd640_arr* self = arr;  // src: GUESS (medium)
     bool ok = true;  // src: GUESS (medium)
     if (!newSize) {
-        char* data = (char*)arr->unk08;  // src: GUESS (medium)
+        char* data = (char*)arr->entries;  // src: GUESS (medium)
         if (data) {
-            unsigned count = arr->unk18;  // src: GUESS (medium)
+            unsigned count = arr->size;  // src: GUESS (medium)
             if (count) {
                 u64 remaining = count;  // src: GUESS (medium)
                 do {
@@ -43,11 +43,11 @@ extern "C" bool sub_1414cd640(Struct_1414cd640_arr* arr /* src: GUESS (high) */,
         goto done;
     }
     {
-        unsigned oldSize = arr->unk18;  // src: GUESS (medium)
+        unsigned oldSize = arr->size;  // src: GUESS (medium)
         if (newSize == oldSize) {
             ok = true;
         done:
-            self->unk18 = newSize;
+            self->size = newSize;
             return ok;
         }
         unsigned capacity = arr->capacity;  // src: GUESS (medium)
@@ -62,7 +62,7 @@ extern "C" bool sub_1414cd640(Struct_1414cd640_arr* arr /* src: GUESS (high) */,
             else
                 ok = BSScrapArrayAllocator_Allocate(arr, newSize, 8);
             if (!ok) return ok;
-            oldSize = self->unk18;
+            oldSize = self->size;
             arr = self;
         }
         ConstructFixedStringRange(arr, oldSize, newSize - oldSize);

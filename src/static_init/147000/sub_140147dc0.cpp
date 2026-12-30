@@ -9,10 +9,10 @@ namespace {
 struct Struct_140147dc0_a1 {
     unsigned char _pad_0[0x110];
     void* unk110;                       // 110
-    char* unk118;                       // 118
+    char* hashTable;                       // 118  src: GUESS (medium)
     unsigned int count;                // 120  src: GUESS (low)
     unsigned char _pad_124[0x4];
-    void* unk128;                       // 128
+    void* buckets;                       // 128  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140147dc0_a1) == 0x130, "Struct_140147dc0_a1 layout");
 }
@@ -44,7 +44,7 @@ extern "C" unsigned int sub_140147dc0(Struct_140147dc0_a1* mapTable /* src: GUES
         void** node = nullptr;
         if (n) {
             while (1) {
-                node = (void**)(((void**)mapTable->unk128)[idx]);
+                node = (void**)(((void**)mapTable->buckets)[idx]);
                 if (node) break;
                 idx++;
                 if (idx >= n) goto done;
@@ -54,13 +54,13 @@ extern "C" unsigned int sub_140147dc0(Struct_140147dc0_a1* mapTable /* src: GUES
                 if (node[0]) {
                     node = (void**)node[0];
                 } else {
-                    unsigned j = (*(unsigned(**)(void*, void*))(mapTable->unk118 + 8))((char*)&mapTable->unk118, node[1]) + 1;
+                    unsigned j = (*(unsigned(**)(void*, void*))(mapTable->hashTable + 8))((char*)&mapTable->hashTable, node[1]) + 1;
                     unsigned cnt = mapTable->count;
                     if (j >= cnt) {
                         node = nullptr;
                     } else {
                         while (1) {
-                            node = (void**)(((void**)mapTable->unk128)[j]);
+                            node = (void**)(((void**)mapTable->buckets)[j]);
                             if (node) break;
                             j++;
                             if (j >= cnt) { node = nullptr; break; }

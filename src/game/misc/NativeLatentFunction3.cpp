@@ -21,7 +21,7 @@ struct Struct_140a54760_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x20];
     unsigned long long _retType;           // 28
-    Struct_140a54760_unk30* unk30;      // 30
+    Struct_140a54760_unk30* params;      // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a54760_self) == 0x38, "Struct_140a54760_self layout");
 }
@@ -57,13 +57,13 @@ NativeLatentFunction3* NativeLatentFunction3::LatentNativeFunction3(const char* 
     self->_retType = slot.q;
     slot.q = 0;
     *(volatile unsigned*)&slot = 4;
-    self->unk30->unk08 = slot.q;
+    self->params->unk08 = slot.q;
     slot.q = 0;
     *(volatile unsigned*)&slot = 4;
-    self->unk30->unk18 = slot.q;
+    self->params->unk18 = slot.q;
     slot.q = 0;
     *(volatile unsigned*)&slot = 4;
-    self->unk30->unk28 = slot.q;
+    self->params->unk28 = slot.q;
     *tlsTag = oldTag;
     self->unk00 = vtbl_1419aef80;
     self->_retType = 0;

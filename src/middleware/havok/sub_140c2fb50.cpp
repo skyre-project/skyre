@@ -6,17 +6,17 @@
 namespace {
 // Struct_140c2fb50_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c2fb50_a1 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    void* unk18;                        // 18
-    void* unk20;                        // 20
-    void* unk28;                        // 28
+    void* createFunction;                        // 00  src: GUESS (medium)
+    void* destroyFunction;                        // 08  src: GUESS (low)
+    void* cleanupFunction;                        // 10  src: GUESS (medium)
+    void* findPointFunction;                        // 18  src: GUESS (low)
+    void* commitFunction;                        // 20  src: GUESS (medium)
+    void* createZombieFunction;                        // 28  src: GUESS (medium)
     unsigned char _pad_30[0x20];
-    void* unk50;                        // 50
-    void* unk58;                        // 58
+    void* sepNormalFunction;                        // 50  src: GUESS (medium)
+    void* processFunction;                        // 58  src: GUESS (medium)
     unsigned char _pad_60[0x10];
-    unsigned char unk70;  // 70
+    unsigned char isPredictive;  // 70  src: GUESS (low)
     unsigned char _pad_71[0x7];
 };
 static_assert(sizeof(Struct_140c2fb50_a1) == 0x78, "Struct_140c2fb50_a1 layout");
@@ -32,13 +32,13 @@ extern "C" void hkPredGskAgent3_createZombie();  // 140c2fa90
 extern "C" void hkPredGskAgent3_cleanup_Jump();  // 140c2fac0
 
 extern "C" void sub_140c2fb50(Struct_140c2fb50_a1* funcTable /* src: GUESS (medium) */) {
-    funcTable->unk00 = (void*)&hkPredGskAgent3_create;
-    funcTable->unk58 = (void*)&hkPredGskAgent3_process;
-    funcTable->unk50 = (void*)&hkPredGskAgent3_sepNormal;
-    funcTable->unk10 = (void*)&hkPredGskAgent3_cleanup;
-    funcTable->unk18 = (void*)&hkpGskManifold_findPointByKey;
-    funcTable->unk20 = (void*)&hkPredGskAgent3_commitPotential;
-    funcTable->unk28 = (void*)&hkPredGskAgent3_createZombie;
-    funcTable->unk08 = (void*)&hkPredGskAgent3_cleanup_Jump;
-    funcTable->unk70 = 1;
+    funcTable->createFunction = (void*)&hkPredGskAgent3_create;
+    funcTable->processFunction = (void*)&hkPredGskAgent3_process;
+    funcTable->sepNormalFunction = (void*)&hkPredGskAgent3_sepNormal;
+    funcTable->cleanupFunction = (void*)&hkPredGskAgent3_cleanup;
+    funcTable->findPointFunction = (void*)&hkpGskManifold_findPointByKey;
+    funcTable->commitFunction = (void*)&hkPredGskAgent3_commitPotential;
+    funcTable->createZombieFunction = (void*)&hkPredGskAgent3_createZombie;
+    funcTable->destroyFunction = (void*)&hkPredGskAgent3_cleanup_Jump;
+    funcTable->isPredictive = 1;
 }

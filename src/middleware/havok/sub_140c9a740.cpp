@@ -7,15 +7,15 @@ namespace {
 // Struct_140c9a740_base_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c9a740_base_h {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x8];  // 04
+    unsigned char vertexIds[0x8];  // 04  src: GUESS (low)
 };
 }
 
 namespace {
 // Struct_140c9a740_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c9a740_a1 {
-    unsigned char unk00;                // 00
-    unsigned char unk01;                // 01
+    unsigned char vertexCountA;                // 00  src: GUESS (medium)
+    unsigned char vertexCountB;                // 01  src: GUESS (medium)
     unsigned char count;                // 02  src: GUESS (low)
     unsigned char _pad_3[0x5];
 };
@@ -47,7 +47,7 @@ extern "C" uint64_t sub_140c9a740(Struct_140c9a740_a1* manifold /* src: GUESS (m
 
     uint8_t* base = (uint8_t*)&((unsigned long long*)manifold)[count];
     uint32_t j = 0;
-    int total = manifold->unk00 + manifold->unk01;
+    int total = manifold->vertexCountA + manifold->vertexCountB;
     int outIdx = 0;
     int outOff = 0;
     for (int64_t i = 0; i < total; ++i) {
@@ -55,14 +55,14 @@ extern "C" uint64_t sub_140c9a740(Struct_140c9a740_a1* manifold /* src: GUESS (m
         if (used[i] != 0) {
             int64_t dst = outIdx++;
             outOff += 0x10;
-            ((uint16_t*)((Struct_140c9a740_base_h*)base)->unk04)[dst] = ((uint16_t*)((Struct_140c9a740_base_h*)base)->unk04)[i];
+            ((uint16_t*)((Struct_140c9a740_base_h*)base)->vertexIds)[dst] = ((uint16_t*)((Struct_140c9a740_base_h*)base)->vertexIds)[i];
         }
     }
 
-    uint64_t result = manifold->unk00;
+    uint64_t result = manifold->vertexCountA;
     int newFirst = (uint32_t)remap[result] >> 4;
-    manifold->unk00 = newFirst;
-    manifold->unk01 = outIdx - newFirst;
+    manifold->vertexCountA = newFirst;
+    manifold->vertexCountB = outIdx - newFirst;
 
     if (manifold->count > 0) {
         do {

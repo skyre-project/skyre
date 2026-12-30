@@ -11,7 +11,7 @@ namespace {
 // Struct_140e0b780_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e0b780_node {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e0b780_node) == 0xC, "Struct_140e0b780_node layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_140e0b780_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e0b780_self {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x3A0];         // 48  src: SHAPE (embedded object: address only)
+    unsigned char defaultStream[0x3A0];         // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     char* stream;                       // 3E8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e0b780_self) == 0x3F0, "Struct_140e0b780_self layout");
@@ -30,12 +30,12 @@ namespace {
 // Struct_140e0b780_stream: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e0b780_stream {
     unsigned char _pad_0[0x29];
-    unsigned char unk29;  // 29
+    unsigned char unusedBits;  // 29  src: GUESS (low)
     unsigned char _pad_2A[0x22];
-    unsigned int unk4C;                 // 4C
-    int unk50;                          // 50
+    unsigned int bufferPos;                 // 4C  src: GUESS (medium)
+    int dataSize;                          // 50  src: GUESS (medium)
     unsigned char _pad_54[0xC];
-    void* unk60;  // 60
+    void* buffer;  // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e0b780_stream) == 0x68, "Struct_140e0b780_stream layout");
 }
@@ -57,17 +57,17 @@ extern "C" void sub_140e0b780(Struct_140e0b780_self* self /* src: GUESS (low) */
         // Use the secondary input stream if one is attached, else the inline one.
         Struct_140e0b780_stream* stream = (Struct_140e0b780_stream*)self->stream;  // src: GUESS (medium) input stream
         if (!stream) {
-            stream = (Struct_140e0b780_stream*)&self->unk48;
+            stream = (Struct_140e0b780_stream*)&self->defaultStream;
         }
-        uint32_t pos = stream->unk4C;  // src: GUESS (medium) read cursor
-        int avail = stream->unk50 - (int)pos;  // src: GUESS (medium) bytes left
-        stream->unk29 = 0;
+        uint32_t pos = stream->bufferPos;  // src: GUESS (medium) read cursor
+        int avail = stream->dataSize - (int)pos;  // src: GUESS (medium) bytes left
+        stream->unusedBits = 0;
         if (avail < 1) {
             GFxStream_PopulateBuffer1(stream);  // refill the buffer
-            pos = stream->unk4C;
+            pos = stream->bufferPos;
         }
-        uint8_t byteVal = ((uint8_t*)stream->unk60)[pos];  // src: GUESS (medium) next byte
-        stream->unk4C = pos + 1;
+        uint8_t byteVal = ((uint8_t*)stream->buffer)[pos];  // src: GUESS (medium) next byte
+        stream->bufferPos = pos + 1;
         crt_itoa_s(byteVal, buf, 3, 16);  // format byte as hex
         GString_AppendString_fdd30(&strSwdId, buf, -1);  // append the hex digits
         --count;
@@ -75,7 +75,7 @@ extern "C" void sub_140e0b780(Struct_140e0b780_self* self /* src: GUESS (low) */
 
     // Low two bits of the string handle are tag bits; mask them to get the node.
     Struct_140e0b780_node* node = (Struct_140e0b780_node*)(strSwdId & ~3ULL);  // src: GUESS (medium) refcounted string node
-    if (_InterlockedExchangeAdd((volatile long*)&node->unk08, -1) == 1) {
+    if (_InterlockedExchangeAdd((volatile long*)&node->refCount, -1) == 1) {
         // Last reference dropped: hand the node back to the allocator.
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, node);
     }

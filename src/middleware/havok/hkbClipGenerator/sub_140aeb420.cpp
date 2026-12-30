@@ -36,7 +36,7 @@ namespace {
 // Struct_140aeb420_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140aeb420_v6 {
     unsigned char _pad_0[0x18];
-    Struct_140aeb420_v6_unk18* unk18;  // 18
+    Struct_140aeb420_v6_unk18* animation;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140aeb420_v6) == 0x20, "Struct_140aeb420_v6 layout");
 }
@@ -58,8 +58,8 @@ struct Struct_140aeb420_self {
     void* animationControl;  // 88
     unsigned char _pad_90[0x20];
     unsigned char extractedMotion[0x10];          // B0  src: SHAPE (embedded object: address only)
-    unsigned char unkC0[0x10];          // C0  src: SHAPE (embedded object: address only)
-    unsigned char unkD0[0x20];          // D0  src: SHAPE (embedded object: address only)
+    unsigned char extractedRotation[0x10];          // C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char extractedScale[0x20];          // D0  src: SHAPE (embedded object: address only); name src: GUESS (low)
     float localTime;                        // F0
     unsigned int time;                 // F4
     unsigned int previousUserControlledTimeFraction;                 // F8
@@ -78,10 +78,10 @@ struct Struct_140aeb420_v5 {
     unsigned char _pad_0[0x10];
     float remainingGap;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x24];
-    void* unk38;  // 38
+    void* binding;  // 38  src: GUESS (low)
     unsigned char _pad_40[0x5C];
-    float unk9C;                        // 9C
-    float unkA0;                        // A0
+    float cropStartTime;                        // 9C  src: GUESS (medium)
+    float cropEndTime;                        // A0  src: GUESS (medium)
     unsigned char _pad_A4[0x4];
 };
 static_assert(sizeof(Struct_140aeb420_v5) == 0xA8, "Struct_140aeb420_v5 layout");
@@ -98,17 +98,17 @@ extern "C" void* sub_140aeb420(Struct_140aeb420_self* clip /* src: GUESS (medium
     Struct_140aeb420_self* self = clip;
     Struct_140aeb420_v5* unk88 = (Struct_140aeb420_v5*)self->animationControl;
     float unk58 = self->cropStartAmountLocalTime;
-    unk88->unk9C = unk58;
+    unk88->cropStartTime = unk58;
     if (!(unk58 <= unk88->remainingGap))
         unk88->remainingGap = unk58;
 
     Struct_140aeb420_v5* animationControl = (Struct_140aeb420_v5*)self->animationControl;
-    Struct_140aeb420_v6* unk38 = (Struct_140aeb420_v6*)animationControl->unk38;
+    Struct_140aeb420_v6* unk38 = (Struct_140aeb420_v6*)animationControl->binding;
     if (unk38) {
-        if (unk38->unk18) {
+        if (unk38->animation) {
             float unk5C = self->cropEndAmountLocalTime;
-            animationControl->unkA0 = unk5C;
-            float remainingGap = unk38->unk18->unk14 - unk5C;
+            animationControl->cropEndTime = unk5C;
+            float remainingGap = unk38->animation->unk14 - unk5C;
             if (remainingGap <= animationControl->remainingGap)
                 animationControl->remainingGap = remainingGap;
         }
@@ -128,7 +128,7 @@ extern "C" void* sub_140aeb420(Struct_140aeb420_self* clip /* src: GUESS (medium
             secondControl->startOffset = startOffset;
         }
         Struct_140aeb420_v5* thirdControl = (Struct_140aeb420_v5*)self->animationControl;
-        float unk9C = thirdControl->unk9C;
+        float unk9C = thirdControl->cropStartTime;
         float copy = self->localTime - unk9C;
         float timeRemaining = hkbClipGenerator_getDurationLocalTime(self);
         if (self->playbackSpeed >= 0.0f) {
@@ -144,8 +144,8 @@ extern "C" void* sub_140aeb420(Struct_140aeb420_self* clip /* src: GUESS (medium
 
     self->atEnd = 0;
     (*(__m128*)&self->extractedMotion) = _mm_setzero_ps();
-    (*(__m128*)&self->unkC0) = *(__m128*)kVec4_0_0_0_1_copy2;
-    *(__m128*)&self->unkD0 = *(__m128*)kVec4_1;
+    (*(__m128*)&self->extractedRotation) = *(__m128*)kVec4_0_0_0_1_copy2;
+    *(__m128*)&self->extractedScale = *(__m128*)kVec4_1;
     self->pingPongBackward = 0;
     self->previousUserControlledTimeFraction = *(unsigned int*)&self->userControlledTimeFraction;
     self->time = 0;

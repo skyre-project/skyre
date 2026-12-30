@@ -8,7 +8,7 @@ namespace {
 // Struct_140c25840_header: start of the schema this function writes; src: SHAPE (class not known)
 struct Struct_140c25840_header {
     union {
-        float unk00;  // 00  read as a float and bumped by epsilon before the type byte goes over it
+        float typeAsFloat;  // 00  read as a float and bumped by epsilon before the type byte goes over it  src: GUESS (low)
         struct {
             unsigned char type;         // 00  // src: GUESS (confidence: medium) (schema type, 0x1E)
             unsigned char unk01;        // 01
@@ -25,8 +25,8 @@ static_assert(offsetof(Struct_140c25840_header, tau) == 0x8, "tau offset");
 
 // Struct_140c25840_link: the three jacobian rows of one link, after the header; src: SHAPE
 struct Struct_140c25840_link {
-    __m128 unk00;                       // 00
-    __m128 unk10;                       // 10  weighted by the first body's inverse mass
+    __m128 linearRow;                       // 00  src: GUESS (medium)
+    __m128 angularRow;                       // 10  weighted by the first body's inverse mass  src: GUESS (medium)
     __m128 rowB;                       // 20  weighted by the second body's inverse mass  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c25840_link) == 0x30, "Struct_140c25840_link layout");
@@ -84,7 +84,7 @@ extern "C" void sub_140c25840(int numLinks /* src: GUESS (high) */, float tau /*
 
     header->size = (count * 0x44 + 0x27) & 0xFFFFFFF0u;
     header->tau = tau;
-    header->unk00 = header->unk00 + kEpsilon;
+    header->typeAsFloat = header->typeAsFloat + kEpsilon;
     header->info.type = 0x1E;
     header->info.numLinks = count;
     header->damping = damping;
@@ -106,15 +106,15 @@ extern "C" void sub_140c25840(int numLinks /* src: GUESS (high) */, float tau /*
             const __m128 rowB = link->rowB;
             const __m128 invA = InvMasses(accumulatorBase, bodyOffsets[0]);
             const __m128 weighted = _mm_add_ps(_mm_mul_ps(_mm_mul_ps(rowB, rowB), InvMasses(accumulatorBase, bodyOffsets[1])),
-                                               _mm_mul_ps(_mm_mul_ps(link->unk10, link->unk10), invA));
+                                               _mm_mul_ps(_mm_mul_ps(link->angularRow, link->angularRow), invA));
             const float effMass = SumXyzW(weighted, _mm_add_ps(invA, InvMasses(accumulatorBase, bodyOffsets[1])));
 
             float offDiagonal = 0.0f;
             if (i < numLinks - 1) {
                 const __m128 invB = InvMasses(accumulatorBase, bodyOffsets[1]);
                 const __m128 coupling = _mm_sub_ps(
-                    _mm_mul_ps(_mm_mul_ps(link[1].unk10, rowB), invB),
-                    _mm_mul_ps(_mm_mul_ps(link[1].unk00, link->unk00), _mm_shuffle_ps(invB, invB, 0xFF)));
+                    _mm_mul_ps(_mm_mul_ps(link[1].angularRow, rowB), invB),
+                    _mm_mul_ps(_mm_mul_ps(link[1].linearRow, link->linearRow), _mm_shuffle_ps(invB, invB, 0xFF)));
                 offDiagonal = SumXyz(coupling);
             }
 

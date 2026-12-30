@@ -32,7 +32,7 @@ namespace {
 // Struct_1409b5090_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b5090_holder {
     unsigned char _pad_0[0x18];
-    Struct_1409b5090_holder_unk18* unk18;  // 18
+    Struct_1409b5090_holder_unk18* fragment;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409b5090_holder) == 0x20, "Struct_1409b5090_holder layout");
 }
@@ -40,9 +40,9 @@ static_assert(sizeof(Struct_1409b5090_holder) == 0x20, "Struct_1409b5090_holder 
 namespace {
 // Struct_1409b5090_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409b5090_node {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* entry;                        // 08  src: GUESS (low)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b5090_node) == 0x18, "Struct_1409b5090_node layout");
@@ -89,13 +89,13 @@ extern "C" __int64 sub_1409b5090(Struct_1409b4dd0* self /* src: GUESS (medium) *
         unsigned idx = key & (self->unkB4 - 1);  // src: GUESS (medium)
         Struct_1409b5090_node* node = &((Struct_1409b5090_node*)table)[(unsigned long long)idx];  // src: GUESS (medium)
         for (bool isNull = node->next == nullptr; !isNull; isNull = (char*)node == (char*)self->unkC0) {  // src: GUESS (low)
-            if (node->unk00 == formId) {
-                volatile long* rc = (volatile long*)node->unk08;  // src: GUESS (medium)
+            if (node->key == formId) {
+                volatile long* rc = (volatile long*)node->entry;  // src: GUESS (medium)
                 if (rc) {
                     holder = (Struct_1409b5090_holder*)rc;
                     _InterlockedIncrement(rc);
                     BSTSmartPointerIntrusiveRefCount_Release_b9000(nullptr);
-                    Struct_1409b5090_obj* obj = (Struct_1409b5090_obj*)holder->unk18;  // src: GUESS (medium)
+                    Struct_1409b5090_obj* obj = (Struct_1409b5090_obj*)holder->fragment;  // src: GUESS (medium)
                     if (obj) {
                         found = 1;
                         src = (char**)&obj->unk08;
@@ -113,7 +113,7 @@ L10:
     BSFixedString_assign_b11e0(outA, src);
     char** second;  // src: GUESS (medium)
     if (found)
-        second = (char**)&holder->unk18->unk10;
+        second = (char**)&holder->fragment->unk10;
     else
         second = (char**)GetEmptyUserEvent();
     BSFixedString_assign_b11e0(outB, second);

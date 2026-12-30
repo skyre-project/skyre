@@ -16,10 +16,10 @@ struct Struct_ZonePush_cur {
 namespace {
 // Struct_140b03d40_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b03d40_cur {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timestamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b03d40_cur) == 0x18, "Struct_140b03d40_cur layout");
 }
@@ -28,9 +28,9 @@ namespace {
 // Struct_140b03d40_r: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b03d40_r {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long writeCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long bufferEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b03d40_r) == 0x20, "Struct_140b03d40_r layout");
 }
@@ -67,12 +67,12 @@ extern "C" void* sub_140b03d40(hkbModifierGenerator* self, Opaque_140b03d40_a2* 
         ZonePush(str_Et);
     }
     Struct_140b03d40_r* r = (Struct_140b03d40_r*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b03d40_cur* cur = (Struct_140b03d40_cur*)r->unk08;
-    if ((unsigned long long)cur < r->unk18) {
-        cur->unk00 = str_Et;
+    Struct_140b03d40_cur* cur = (Struct_140b03d40_cur*)r->writeCursor;
+    if ((unsigned long long)cur < r->bufferEnd) {
+        cur->timerName = str_Et;
         unsigned long long t = __rdtsc();
-        cur->unk08 = t;
-        r->unk08 = (unsigned long long)&cur->unk10;
+        cur->timestamp = t;
+        r->writeCursor = (unsigned long long)&cur->nextRecord;
         return (void*)t;
     }
     return r;

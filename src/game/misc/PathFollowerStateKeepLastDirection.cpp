@@ -16,8 +16,8 @@
 namespace {
 // Struct_141246ba0_oldSharedObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141246ba0_oldSharedObj {
-    char* unk00;                        // 00
-    int unk08;                          // 08
+    char* _refCount;                        // 00  src: GUESS (low) (field of IMovementParameters)
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_141246ba0_oldSharedObj) == 0x10, "Struct_141246ba0_oldSharedObj layout");
@@ -27,10 +27,10 @@ namespace {
 // Struct_141246ba0_outState: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141246ba0_outState {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x24];  // +04
+    unsigned char directionEuler[0x24];  // +04  src: GUESS (medium)
     int unk28;  // 28
     unsigned char _pad_2C[0x4];
-    char* unk30;  // 30
+    char* movementParameters;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141246ba0_outState) == 0x38, "Struct_141246ba0_outState layout");
 }
@@ -72,19 +72,19 @@ long long PathFollowerStateKeepLastDirection::Update(Struct_141246ba0* owner /* 
     SKD_FN(141246ba0);
     __m128i stateCopy = _mm_loadu_si128((__m128i*)&this->lastDirectionEuler.x);  // src: GUESS (low)
     *(int*)outState = 0x3F800000;
-    _mm_storeu_si128((__m128i*)&((Struct_141246ba0_outState*)outState)->unk04[0], stateCopy);
+    _mm_storeu_si128((__m128i*)&((Struct_141246ba0_outState*)outState)->directionEuler[0], stateCopy);
     BSPathingRequest* ownerRef = (BSPathingRequest*)owner->unk18;  // src: GUESS (low)
     if (ownerRef) {
         IMovementParameters* sharedObj = ownerRef->defaultParameters;  // src: GUESS (low)
         if (sharedObj)
             _InterlockedIncrement((volatile long*)&sharedObj->_refCount);
         ((Struct_141246ba0_outState*)outState)->unk28 = 0x3F800000;
-        Struct_141246ba0_oldSharedObj* oldSharedObj = (Struct_141246ba0_oldSharedObj*)((Struct_141246ba0_outState*)outState)->unk30;  // src: GUESS (low)
+        Struct_141246ba0_oldSharedObj* oldSharedObj = (Struct_141246ba0_oldSharedObj*)((Struct_141246ba0_outState*)outState)->movementParameters;  // src: GUESS (low)
         if ((char*)sharedObj != (char*)oldSharedObj) {
             if (sharedObj)
                 _InterlockedIncrement((volatile long*)&sharedObj->_refCount);
-            ((Struct_141246ba0_outState*)outState)->unk30 = (char*)sharedObj;
-            if (oldSharedObj && _InterlockedExchangeAdd((volatile long*)&oldSharedObj->unk08, -1) == 1)
+            ((Struct_141246ba0_outState*)outState)->movementParameters = (char*)sharedObj;
+            if (oldSharedObj && _InterlockedExchangeAdd((volatile long*)&oldSharedObj->refCount, -1) == 1)
                 ((PolymorphicObject*)oldSharedObj)->DeletingDtor(1);
         }
         if (sharedObj && _InterlockedExchangeAdd((volatile long*)&sharedObj->_refCount, -1) == 1)

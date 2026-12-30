@@ -5,9 +5,9 @@
 namespace {
 // Struct_140126790_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140126790_p {
-    int unk00;                          // 00
+    int kind;                          // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char name[0x10];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* unk18;                        // 18
     void* firstLink;                        // 20  src: GUESS (low)
     void* secondLink;                        // 28  src: GUESS (low)
@@ -19,8 +19,8 @@ static_assert(sizeof(Struct_140126790_p) == 0x38, "Struct_140126790_p layout");
 namespace {
 // Struct_140126790_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140126790_v7 {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned long long chars;           // 00  src: GUESS (medium)
+    unsigned int lengthAndCapacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140126790_v7) == 0x10, "Struct_140126790_v7 layout");
@@ -30,10 +30,10 @@ extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserv
 
 extern "C" void* sub_140126790(void* dest /* src: GUESS (medium) */, int kind /* src: GUESS (medium) */, const char* text /* src: GUESS (low) */, void* a4, void* firstLink /* src: GUESS (medium) */, void* secondLink /* src: GUESS (medium) */) {
     Struct_140126790_p* p = (Struct_140126790_p*)dest;
-    p->unk00 = kind;
-    Struct_140126790_v7* name = (Struct_140126790_v7*)&p->unk08;
-    name->unk00 = 0;
-    name->unk08 = 0;
+    p->kind = kind;
+    Struct_140126790_v7* name = (Struct_140126790_v7*)&p->name;
+    name->chars = 0;
+    name->lengthAndCapacity = 0;
     BSString_Set_0d710((BSStr*)name, text, 0);
     p->firstLink = firstLink;
     p->secondLink = secondLink;

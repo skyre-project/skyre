@@ -10,12 +10,12 @@
 namespace {
 // Struct_1405e3c70_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405e3c70_e {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float positionX;                        // 00  src: GUESS (medium)
+    float positionY;                        // 04  src: GUESS (medium)
+    float positionZ;                        // 08  src: GUESS (medium)
     unsigned char unk0C[0x8];           // 0C
     unsigned int unk14;                 // 14
-    float unk18;                        // 18
+    float radius;                        // 18  src: GUESS (medium)
     unsigned char unk1C[0x4];           // 1C
 };
 static_assert(sizeof(Struct_1405e3c70_e) == 0x20, "Struct_1405e3c70_e layout");
@@ -109,12 +109,12 @@ unsigned char SummonCreatureEffect::GetBestSummonLocation(Actor* caster, float* 
     fn.arr = &arr;
     unsigned idx = BSTArrayBase_AddUninitialized(&arr.size, &fn, arr.cap, 0x24);
     Struct_1405e3c70_e* e = (Struct_1405e3c70_e*)(arr.data + (unsigned long long)idx * 0x24);  // retail stores without checking for -1
-    e->unk00 = px;
-    e->unk04 = py;
-    e->unk08 = pz;
+    e->positionX = px;
+    e->positionY = py;
+    e->positionZ = pz;
     (*(unsigned long long*)&e->unk0C) = 0;
     e->unk14 = 0;
-    e->unk18 = sum;
+    e->radius = sum;
     *(unsigned long long*)&e->unk1C = 0x447a0000ull;  // 1000.0f, 0; src: GUESS (confidence: low) (read off the code: member Struct_1405e3c70_e)
     sum += fSummonedCreatureSearchRadius;
     BSPathingLocation_ctor_b65c0(loc3);

@@ -7,8 +7,8 @@ namespace {
 // Struct_141308d00_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141308d00_a1 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-    char* unk20;                        // 20
+    unsigned char lock[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char* state;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141308d00_a1) == 0x28, "Struct_141308d00_a1 layout");
 }
@@ -17,11 +17,11 @@ namespace {
 // Struct_141308d00_ptr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141308d00_ptr {
     unsigned char _pad_0[0x808];
-    char* unk808;  // 808
+    char* heapText;  // 808  src: GUESS (medium)
     unsigned char _pad_810[0x8];
-    char* unk818;  // 818
+    char* heapTextEnd;  // 818  src: GUESS (low)
     unsigned char _pad_820[0x8];
-    unsigned char unk828[0x8];  // 828  src: SHAPE (embedded object: address only)
+    unsigned char inlineText[0x8];  // 828  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141308d00_ptr) == 0x830, "Struct_141308d00_ptr layout");
 }
@@ -43,13 +43,13 @@ struct ShGuard {
 }
 
 extern "C" const char* sub_141308d00(Struct_141308d00_a1* self /* src: GUESS (medium) */) {
-    ShGuard g((char*)&self->unk18);
-    Struct_141308d00_ptr* ptr = (Struct_141308d00_ptr*)self->unk20;
+    ShGuard g((char*)&self->lock);
+    Struct_141308d00_ptr* ptr = (Struct_141308d00_ptr*)self->state;
     const char* v;
     if (ptr) {
-        v = ptr->unk808;
-        if ((const char*)ptr->unk818 == v)
-            v = (char*)&ptr->unk828;
+        v = ptr->heapText;
+        if ((const char*)ptr->heapTextEnd == v)
+            v = (char*)&ptr->inlineText;
     } else {
         v = str_Empty_19;
     }

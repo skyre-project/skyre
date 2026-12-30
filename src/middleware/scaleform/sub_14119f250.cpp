@@ -6,31 +6,31 @@ namespace {
 // Struct_14119f250_a0: the fields this code uses; src: SHAPE (7 accesses, class not known)
 struct Struct_14119f250_a0 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08;                // 08
-    unsigned char unk09;                // 09
+    unsigned char colorType;                // 08  src: GUESS (medium)
+    unsigned char bitDepth;                // 09  src: GUESS (medium)
 };
 }
 
 extern "C" void sub_14119f250(uint32_t* row_info, uint8_t* row, const uint8_t* sig_bits) {
-    if (((Struct_14119f250_a0*)row_info)->unk08 != 3) {
+    if (((Struct_14119f250_a0*)row_info)->colorType != 3) {
         uint32_t row_width = row_info[0];
         uint16_t do_shift = 0;
         int shift[4];
         int channels;
 
-        if ((((Struct_14119f250_a0*)row_info)->unk08 & 2) != 0) {
-            int bit_depth = ((Struct_14119f250_a0*)row_info)->unk09;
+        if ((((Struct_14119f250_a0*)row_info)->colorType & 2) != 0) {
+            int bit_depth = ((Struct_14119f250_a0*)row_info)->bitDepth;
             channels = 3;
             shift[0] = bit_depth - sig_bits[0];
             shift[1] = bit_depth - sig_bits[1];
             shift[2] = bit_depth - sig_bits[2];
         } else {
             channels = 1;
-            shift[0] = ((Struct_14119f250_a0*)row_info)->unk09 - sig_bits[3];
+            shift[0] = ((Struct_14119f250_a0*)row_info)->bitDepth - sig_bits[3];
         }
 
-        if ((((Struct_14119f250_a0*)row_info)->unk08 & 4) != 0) {
-            shift[channels++] = ((Struct_14119f250_a0*)row_info)->unk09 - sig_bits[4];
+        if ((((Struct_14119f250_a0*)row_info)->colorType & 4) != 0) {
+            shift[channels++] = ((Struct_14119f250_a0*)row_info)->bitDepth - sig_bits[4];
         }
 
         for (int i = 0; i < channels; ++i) {
@@ -41,7 +41,7 @@ extern "C" void sub_14119f250(uint32_t* row_info, uint8_t* row, const uint8_t* s
         }
 
         if (do_shift) {
-            switch (((Struct_14119f250_a0*)row_info)->unk09) {
+            switch (((Struct_14119f250_a0*)row_info)->bitDepth) {
             case 2: {
                 uint32_t istop = row_info[1];
                 uint8_t* bp = row;

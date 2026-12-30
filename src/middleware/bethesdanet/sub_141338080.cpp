@@ -5,8 +5,8 @@ namespace {
 // Struct_141338080_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141338080_v3 {
     char* unk00;                        // 00
-    unsigned char unk08[0x4];           // 08  src: SHAPE (embedded object: address only)
-    int unk0C;                          // 0C
+    unsigned char refCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int weakCount;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141338080_v3) == 0x10, "Struct_141338080_v3 layout");
 }
@@ -15,7 +15,7 @@ namespace {
 // Struct_141338080_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141338080_a1 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* sharedControl;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141338080_a1) == 0x18, "Struct_141338080_a1 layout");
 }
@@ -23,11 +23,11 @@ static_assert(sizeof(Struct_141338080_a1) == 0x18, "Struct_141338080_a1 layout")
 extern "C" void operator_delete_sized();  // 1415a743c
 
 extern "C" void* sub_141338080(Struct_141338080_a1* self, char flags) {
-    Struct_141338080_v3* unk10 = (Struct_141338080_v3*)self->unk10;
+    Struct_141338080_v3* unk10 = (Struct_141338080_v3*)self->sharedControl;
     if (unk10) {
-        if (_InterlockedExchangeAdd((volatile long*)&unk10->unk08, -1) == 1) {
+        if (_InterlockedExchangeAdd((volatile long*)&unk10->refCount, -1) == 1) {
             (*(void (**)(void*))(unk10->unk00))(unk10);
-            if (_InterlockedExchangeAdd((volatile long*)&unk10->unk0C, -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&unk10->weakCount, -1) == 1)
                 (*(void (**)(void*))(unk10->unk00 + 8))(unk10);
         }
     }

@@ -15,7 +15,7 @@ namespace {
 // Struct_1412be910_P: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412be910_P {
     unsigned char _pad_0[0xA];
-    unsigned char unk0A[0x6];  // 0A  src: SHAPE (embedded object: address only)
+    unsigned char isEnabled[0x6];  // 0A  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412be910_P) == 0x10, "Struct_1412be910_P layout");
 }
@@ -24,7 +24,7 @@ namespace {
 // Struct_1412be910_h: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412be910_h {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* callback;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412be910_h) == 0x40, "Struct_1412be910_h layout");
 }
@@ -32,10 +32,10 @@ static_assert(sizeof(Struct_1412be910_h) == 0x40, "Struct_1412be910_h layout");
 namespace {
 // Struct_1412be910_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412be910_self {
-    Struct_1412be910_P* unk00;          // 00
-    Struct_1412be910_unk08* unk08;      // 08
+    Struct_1412be910_P* platform;          // 00  src: GUESS (medium)
+    Struct_1412be910_unk08* entries;      // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1412be910_self) == 0x20, "Struct_1412be910_self layout");
@@ -66,14 +66,14 @@ extern "C" __int64 sub_1412be910(Struct_1412be910_self* self, unsigned int index
     typedef __int64 v12_ff_t;
     v12_ff_t& copy = *reinterpret_cast<v12_ff_t*>(v11_ff + 0x38);
     char* target;
-    Struct_1412be910_P* P = self->unk00;
-    if (P && *(char*)&P->unk0A) {
-        unsigned int n = self->unk18;
+    Struct_1412be910_P* P = self->platform;
+    if (P && *(char*)&P->isEnabled) {
+        unsigned int n = self->count;
         if (n > 1) {
-            target = self->unk08->unk08;
+            target = self->entries->unk08;
             if (target) {
                 copy = 0;
-                void* c = h->unk38;
+                void* c = h->callback;
                 if (c)
                     copy = (*(__int64 (**)(void*, char*))(*(char**)c))(c, buffer);
                 result = (*(__int64 (**)(void*, unsigned int, char*))(*(char**)target + 0x40))(target, v4, buffer);
@@ -81,10 +81,10 @@ extern "C" __int64 sub_1412be910(Struct_1412be910_self* self, unsigned int index
             }
         }
         if (n) {
-            target = *(char**)(self->unk08);
+            target = *(char**)(self->entries);
             if (target) {
                 copy = 0;
-                void* c = h->unk38;
+                void* c = h->callback;
                 if (c)
                     copy = (*(__int64 (**)(void*, char*))(*(char**)c))(c, buffer);
                 result = (*(__int64 (**)(void*, unsigned int, char*))(*(char**)target + 0x40))(target, v4, buffer);

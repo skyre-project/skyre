@@ -10,7 +10,7 @@
 namespace {
 // Struct_140dee560_o_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dee560_o_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char slices[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x1C];
 };
 static_assert(sizeof(Struct_140dee560_o_el) == 0x24, "Struct_140dee560_o_el layout");
@@ -20,7 +20,7 @@ namespace {
 // Struct_140dee560_src: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dee560_src {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+    unsigned char transform[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dee560_src) == 0x40, "Struct_140dee560_src layout");
 }
@@ -28,9 +28,9 @@ static_assert(sizeof(Struct_140dee560_src) == 0x40, "Struct_140dee560_src layout
 namespace {
 // Struct_140dee560_o: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dee560_o {
-    float unk00;  // 00
+    float inverseScale;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x144];
-    unsigned int unk148;                // 148
+    unsigned int sliceCount;                // 148  src: GUESS (medium)
     int index;                         // 14C  src: GUESS (low)
     unsigned long long unk150;          // 150
 };
@@ -46,7 +46,7 @@ extern "C" void sub_140dee560(Struct_140dee560_o* out, Struct_140dee560* src, fl
     o->index = idx;
     o->unk150 = 0;
     __m128 scale4 = _mm_set1_ps(scale);
-    o->unk00 = 1.0f / scale;
+    o->inverseScale = 1.0f / scale;
     float H = src->unk74;
     float F = src->unk6C;
     float E = src->unk68;
@@ -55,7 +55,7 @@ extern "C" void sub_140dee560(Struct_140dee560_o* out, Struct_140dee560* src, fl
     float A = src->unk54;
     float C = src->unk5C;
     float D = src->unk60;
-    o->unk148 = 0;
+    o->sliceCount = 0;
     float cells[9][4] = {
         {A, B, E, F},
         {E, B, G, F},
@@ -73,7 +73,7 @@ extern "C" void sub_140dee560(Struct_140dee560_o* out, Struct_140dee560* src, fl
     float invH = 1.0f / (bounds[3] - top);
     float m[8];  // retail room 0x20 (rsp+0x50..0x6f); the matrix uses m[0..5]
     GFxMatrix2D_SetIdentity(m);
-    GMatrix2D_SetInverse(m, ((Struct_140dee560_src*)src)->unk38);
+    GMatrix2D_SetInverse(m, ((Struct_140dee560_src*)src)->transform);
     for (int k = 0; k < 9; ++k) {
         float* r = cells[k];
         float x0 = r[0];
@@ -102,7 +102,7 @@ extern "C" void sub_140dee560(Struct_140dee560_o* out, Struct_140dee560* src, fl
         r[1] = y0;
         r[3] = cy1;
         if (!(cx0 >= cx1) && !(y0 >= cy1)) {
-            float* e = (float*)((Struct_140dee560_o_el*)o)[(unsigned long long)o->unk148].unk00;
+            float* e = (float*)((Struct_140dee560_o_el*)o)[(unsigned long long)o->sliceCount].slices;
             e[1] = cx0;
             e[2] = y0;
             e[3] = cx1;
@@ -115,7 +115,7 @@ extern "C" void sub_140dee560(Struct_140dee560_o* out, Struct_140dee560* src, fl
             e[6] = (y0 - top) * invH;
             e[8] = (cy1 - top) * invH;
             *(int*)&e[9] = -1;
-            ++o->unk148;
+            ++o->sliceCount;
         }
     }
 }

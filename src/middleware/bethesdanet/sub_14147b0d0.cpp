@@ -5,14 +5,14 @@ namespace {
 // Struct_14147b0d0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14147b0d0_p {
     unsigned char _pad_0[0x48];
-    long long unk48;  // 48
+    long long hostName;  // 48  src: GUESS (low)
     unsigned char _pad_50[0x8];
-    long long unk58;                    // 58
-    long long unk60;                    // 60
-    unsigned char unk68[0x80];          // 68  src: SHAPE (embedded object: address only)
-    unsigned short unkE8;               // E8
+    long long hostNameEnd;                    // 58  src: GUESS (low)
+    long long hostLength;                    // 60  src: GUESS (medium)
+    unsigned char hostStorage[0x80];          // 68  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned short port;               // E8  src: GUESS (medium)
     unsigned char _pad_EA[0xE];
-    long long unkF8;  // F8
+    long long eventHandle;  // F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14147b0d0_p) == 0x100, "Struct_14147b0d0_p layout");
 }
@@ -25,15 +25,15 @@ extern "C" char DAT_141b1f4e8[];
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_14147b0d0(void* object /* src: GUESS (low) */) {
     Struct_14147b0d0_p* p = (Struct_14147b0d0_p*)object;
-    if (p->unkF8 == 0) {
+    if (p->eventHandle == 0) {
         void* winError = bnet_ErrorFromLastWinSockError();
         return ConnectOperation_Fail(object, winError, str_CreateEvent);
     } else {
-        long long unk48 = p->unk48;
-        unsigned short unkE8 = p->unkE8;
-        if (((p->unk58 - unk48) >> 1) == 0)
-            unk48 = (long long)&p->unk68;
-        long long unk60 = p->unk60;
+        long long unk48 = p->hostName;
+        unsigned short unkE8 = p->port;
+        if (((p->hostNameEnd - unk48) >> 1) == 0)
+            unk48 = (long long)&p->hostStorage;
+        long long unk60 = p->hostLength;
         void* bounds[2];
         bounds[0] = (void*)unk48;
         bounds[1] = (void*)unk60;

@@ -20,10 +20,10 @@ struct Struct_1402dfef0_soundData {
     unsigned char _pad_0[0x1C];
     float fSubtitleSpeechDelay;  // 1C  src: GUESS (low)
     unsigned char _pad_20[0x8];
-    int unk28;                          // 28
+    int soundId;                          // 28  src: GUESS (medium)
     char unk2C;                         // 2C
     unsigned char _pad_2D[0x3];
-    int unk30;  // 30
+    int handleState;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402dfef0_soundData) == 0x34, "Struct_1402dfef0_soundData layout");
 }
@@ -41,8 +41,8 @@ namespace {
 // Struct_1402dfef0_descriptor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402dfef0_descriptor {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk28;                // 28
+    unsigned char outputModel[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char flags;                // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402dfef0_descriptor) == 0x29, "Struct_1402dfef0_descriptor layout");
 }
@@ -111,27 +111,27 @@ extern "C" void sub_1402dfef0(TESObjectREFR* self, int* soundHandle /* src: GUES
                 long long soundId = (long long)node->unk18;  // src: GUESS (medium) sound id for the audio manager
                 BSAudioManager* audioMgr = (BSAudioManager*)BSAudioManager_GetSingleton_ca610();  // src: GUESS (high) BSAudioManager::GetSingleton
                 BSAudioManager_GetSoundHandleByFile(audioMgr, soundHandle, soundDesc, 0x90, 0x80, soundId);
-                if (descriptor != 0 && (descriptor->unk28 & 1) != 0) {
+                if (descriptor != 0 && (descriptor->flags & 1) != 0) {
                     NiAVObject* obj3D = self->Get3D2();  // src: GUESS (medium) 3D node of reference
                     if (obj3D == nullptr)
                         BSSoundHandle_SetPosition_c99c0(soundHandle, self->data.location.x, self->data.location.y, self->data.location.z);
                     else
                         BSSoundHandle_SetObjectToFollow(soundHandle, (long long)obj3D);
                 }
-                BSISoundOutputModel* descPtr = (BSISoundOutputModel*)&descriptor->unk20;  // src: GUESS (low) sound descriptor sub-field [retyped descPtr -> BSISoundOutputModel: GUESS (confidence: low), read off the code]
+                BSISoundOutputModel* descPtr = (BSISoundOutputModel*)&descriptor->outputModel;  // src: GUESS (low) sound descriptor sub-field [retyped descPtr -> BSISoundOutputModel: GUESS (confidence: low), read off the code]
                 if (descriptor == 0) descPtr = 0;
                 BSSoundHandle_SetOutputModel(soundHandle, descPtr);
                 BSSoundHandle_Play(soundHandle);
                 Struct_1402dfef0_soundData* soundData = (Struct_1402dfef0_soundData*)ExtraDataList_GetExtraDataByType((long long*)self + 0xe);  // src: GUESS (low) sound data of entry
                 if (soundData != 0) {
                     *(unsigned*)&soundData->fSubtitleSpeechDelay = 0xbf800000u;
-                    soundData->unk28 = soundHandle[0];
+                    soundData->soundId = soundHandle[0];
                     soundData->unk2C = ((Struct_1402dfef0_soundHandle*)soundHandle)->unk04;
-                    soundData->unk30 = soundHandle[2];
+                    soundData->handleState = soundHandle[2];
                 }
             }
             bool updateFlag;  // src: GUESS (medium) whether to refresh the audio entry
-            if (((long long)speakerActor) == g_pPlayer || (descriptor != 0 && (descriptor->unk28 & 1) == 0))
+            if (((long long)speakerActor) == g_pPlayer || (descriptor != 0 && (descriptor->flags & 1) == 0))
                 updateFlag = true;
             else
                 updateFlag = false;  // src: GUESS (low)

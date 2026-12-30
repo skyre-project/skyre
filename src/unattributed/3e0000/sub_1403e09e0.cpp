@@ -14,13 +14,13 @@ namespace {
 // Struct_1403e09e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403e09e0_self {
     unsigned char _pad_0[0x68];
-    void* unk68;  // 68
+    void* primaryEntries;  // 68  src: GUESS (low)
     unsigned char _pad_70[0x8];
-    unsigned int unk78;  // 78
+    unsigned int primaryCount;  // 78  src: GUESS (low)
     unsigned char _pad_7C[0x4];
-    void* unk80;  // 80
+    void* secondaryEntries;  // 80  src: GUESS (low)
     unsigned char _pad_88[0x8];
-    unsigned int unk90;  // 90
+    unsigned int secondaryCount;  // 90  src: GUESS (low)
     unsigned char _pad_94[0xC];
     unsigned char unkA0;  // A0
     unsigned char _pad_A1[0x2];
@@ -36,12 +36,12 @@ extern "C" void sub_1403e09e0(Struct_1403e09e0_self* self /* src: GUESS (medium)
     *(unsigned short*)((Struct_1403e09e0_self_2*)self)->unkA1 = 0;
     self->unkA0 = 0;
     self->unkA3 = 0;
-    if (self->unk68) {
-        BSTArrayHeapAllocator_Deallocate(&self->unk68);
-        self->unk78 = 0;
+    if (self->primaryEntries) {
+        BSTArrayHeapAllocator_Deallocate(&self->primaryEntries);
+        self->primaryCount = 0;
     }
-    if (self->unk80) {
-        BSTArrayHeapAllocator_Deallocate(&self->unk80);
-        self->unk90 = 0;
+    if (self->secondaryEntries) {
+        BSTArrayHeapAllocator_Deallocate(&self->secondaryEntries);
+        self->secondaryCount = 0;
     }
 }

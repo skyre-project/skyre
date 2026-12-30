@@ -57,7 +57,7 @@ namespace {
 // Struct_1411eb1f0_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411eb1f0_elem {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1411eb1f0_elem) == 0x10, "Struct_1411eb1f0_elem layout");
@@ -81,7 +81,7 @@ struct Struct_1411eb1f0_arr {
     void* ptrs;                        // 08  src: GUESS (low)
     unsigned int capacity;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1411eb1f0_arr) == 0x20, "Struct_1411eb1f0_arr layout");
@@ -290,11 +290,11 @@ char BSPathingStreamRead::sub_1411eb1f0(Struct_1411c6f70* scrapArr__p) {
     if (newCount == 0) {
         void** ptrs = (void**)arr->ptrs;  // src: GUESS (medium) element pointer array
         if (ptrs) {
-            unsigned refs = arr->unk18;  // src: GUESS (medium) number of elements to release
+            unsigned refs = arr->count;  // src: GUESS (medium) number of elements to release
             if (refs) {
                 do {
                     Struct_1411eb1f0_elem* elem = (Struct_1411eb1f0_elem*)*ptrs;  // src: GUESS (medium) refcounted element
-                    if (elem && _InterlockedExchangeAdd((volatile long*)&elem->unk08, -1) == 1)
+                    if (elem && _InterlockedExchangeAdd((volatile long*)&elem->refCount, -1) == 1)
                         ((PolymorphicObject*)elem)->DeletingDtor(1);
                     ++ptrs;
                 } while (--refs);
@@ -302,7 +302,7 @@ char BSPathingStreamRead::sub_1411eb1f0(Struct_1411c6f70* scrapArr__p) {
         }
         goto LABEL_22;
     }
-    oldCount = arr->unk18;
+    oldCount = arr->count;
     if (newCount != oldCount) {
         capacity = arr->capacity;
         if (newCount > capacity) {
@@ -312,7 +312,7 @@ char BSPathingStreamRead::sub_1411eb1f0(Struct_1411c6f70* scrapArr__p) {
                 grown = BSScrapArrayAllocator_Allocate(scrapArr, newCount, 8);
             if (!grown)
                 goto LABEL_23;
-            keepCount = arr->unk18;
+            keepCount = arr->count;
             countEqual = newCount == keepCount;
             delta = newCount - keepCount;
             goto LABEL_20;
@@ -330,7 +330,7 @@ LABEL_20:
     if (!countEqual)
         memset(ARRAY_ELEMENT(void*, arr->ptrs, keepCount), 0, 8 * delta);
 LABEL_22:
-    arr->unk18 = savedCount;
+    arr->count = savedCount;
 LABEL_23:
     if (newCount) {
         do {

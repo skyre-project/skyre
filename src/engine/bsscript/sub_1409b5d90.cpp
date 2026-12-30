@@ -22,8 +22,8 @@ namespace {
 // Struct_1409b5d90_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b5d90_self {
     unsigned char _pad_0[0x70];
-    unsigned char unk70[0x8];           // 70  src: SHAPE (embedded object: address only)
-    unsigned char unk78[0x8];           // 78  src: SHAPE (embedded object: address only)
+    unsigned char table[0x8];           // 70  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char tableBody[0x8];           // 78  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409b5d90_self) == 0x80, "Struct_1409b5d90_self layout");
 }
@@ -31,7 +31,7 @@ static_assert(sizeof(Struct_1409b5d90_self) == 0x80, "Struct_1409b5d90_self layo
 namespace {
 // Struct_1409b5d90_out: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b5d90_out {
-    void* unk00;  // 00
+    void* fragments;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b5d90_out) == 0x8, "Struct_1409b5d90_out layout");
 }
@@ -48,8 +48,8 @@ extern "C" long long sub_1409b5d90(Struct_1409b5d90_self* self /* src: GUESS (hi
     Struct_1409b5d90* oldObj;  // src: GUESS (medium)
 
     key = id;
-    result = BSTHashMap_Lookup_b7a00((char*)&self->unk70, &key, (void**)out);
-    if (!(char)result || !out->unk00) {
+    result = BSTHashMap_Lookup_b7a00((char*)&self->table, &key, (void**)out);
+    if (!(char)result || !out->fragments) {
         // Save the TLS slot value and set it to 0x18 while the object is built.
         tlsSlot = (unsigned int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);
         savedTls = *tlsSlot;
@@ -76,15 +76,15 @@ extern "C" long long sub_1409b5d90(Struct_1409b5d90_self* self /* src: GUESS (hi
         } else {
             obj = 0;
         }
-        oldObj = (Struct_1409b5d90*)out->unk00;
+        oldObj = (Struct_1409b5d90*)out->fragments;
         if (obj != oldObj) {
             if (obj)
                 _InterlockedIncrement((volatile long*)obj);
-            out->unk00 = obj;
+            out->fragments = obj;
             ReleaseRefCountedObject_b90e0(oldObj);
         }
         ReleaseRefCountedObject_b90e0(obj);
-        HashMap_InsertOrReplace(&self->unk78, &key, out, &objRef, 0xFFFFFFFFFFFFFFFEULL);
+        HashMap_InsertOrReplace(&self->tableBody, &key, out, &objRef, 0xFFFFFFFFFFFFFFFEULL);
         result = savedTls;
         *tlsSlot = savedTls;
     }

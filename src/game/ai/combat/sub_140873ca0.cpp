@@ -4,11 +4,11 @@
 namespace {
 // Struct_140873ca0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140873ca0_self {
-    int unk00;  // 00
+    int capacity;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0xF8];
-    int unk108;  // 108
+    int count;  // 108  src: GUESS (medium)
     unsigned char _pad_10C[0x4];
 };
 static_assert(sizeof(Struct_140873ca0_self) == 0x110, "Struct_140873ca0_self layout");
@@ -18,14 +18,14 @@ extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* rec);  // 140ce2
 
 extern "C" void sub_140873ca0(Struct_140873ca0_self* self /* src: GUESS (medium) */) {
     try {
-        char* target = (char*)&self->unk08;  // src: GUESS (low)
-        if (self->unk00 >= 0) target = (char*)self->unk08;
+        char* target = (char*)&self->entries;  // src: GUESS (low)
+        if (self->capacity >= 0) target = (char*)self->entries;
         if (target) {
             // ReleaseOwnedBuffer frees the owned record, then the slot is cleared.
             BSTSmallArrayHeapAllocatorCore_Deallocate(self);
-            self->unk108 = 0;
+            self->count = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&self->unk108);
+        BSTArrayBase_dtor_e0ca0(&self->count);
     } catch (...) {
         throw;
     }

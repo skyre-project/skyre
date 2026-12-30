@@ -7,7 +7,7 @@ namespace {
 // Struct_140f20030_held: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f20030_held {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f20030_held) == 0x10, "Struct_140f20030_held layout");
 }
@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_140f20030_held) == 0x10, "Struct_140f20030_held layo
 namespace {
 // Struct_140f20030_dest: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f20030_dest {
-    void* unk00;  // 00
+    void* registeredItem;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f20030_dest) == 0x8, "Struct_140f20030_dest layout");
 }
@@ -40,7 +40,7 @@ extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, u
 
 }  // namespace
 extern "C" void sub_140f20030(Struct_140f20030_dest* objRef /* src: GUESS (medium) */) {
-    Opaque_140f20030_held* obj = (Opaque_140f20030_held*)objRef->unk00;  // src: GUESS (medium)
+    Opaque_140f20030_held* obj = (Opaque_140f20030_held*)objRef->registeredItem;  // src: GUESS (medium)
     if (!obj) return;
 
     // Scan the global list; if obj is already present, nothing to do.
@@ -66,10 +66,10 @@ extern "C" void sub_140f20030(Struct_140f20030_dest* objRef /* src: GUESS (mediu
     }
     if (insertPos != 0xFFFFFFFF) {
         Struct_140f20030_dest* dest = (Struct_140f20030_dest*)&g_NiCollision_RegisterGlobalObject_BSTArrayHeapAllocator[insertPos];  // src: GUESS (medium)
-        dest->unk00 = objRef->unk00;
-        Opaque_140f20030_held* held = (Opaque_140f20030_held*)objRef->unk00;  // src: GUESS (medium)
+        dest->registeredItem = objRef->registeredItem;
+        Opaque_140f20030_held* held = (Opaque_140f20030_held*)objRef->registeredItem;  // src: GUESS (medium)
         if (held) {
-            _InterlockedIncrement((volatile long*)((Struct_140f20030_held*)held)->unk08);
+            _InterlockedIncrement((volatile long*)((Struct_140f20030_held*)held)->refCount);
         }
     }
 }

@@ -21,7 +21,7 @@ namespace {
 // Struct_14129cc20_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14129cc20_v10 {
     unsigned char _pad_0[0x8];
-    int unk08;                          // 08
+    int platformKind;                          // 08  src: GUESS (medium)
     int unk0C;                          // 0C
 };
 static_assert(sizeof(Struct_14129cc20_v10) == 0x10, "Struct_14129cc20_v10 layout");
@@ -31,7 +31,7 @@ namespace {
 // Struct_14129cc20_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14129cc20_v14 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
     int unk18;                          // 18
 };
@@ -42,9 +42,9 @@ namespace {
 // Struct_14129cc20_v19: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14129cc20_v19 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14129cc20_v19) == 0x18, "Struct_14129cc20_v19 layout");
 }
@@ -119,7 +119,7 @@ extern "C" void* sub_14129cc20(char** catalog /* src: GUESS (low) */, char** res
                     }
                     bool create = true;
                     if (matched) {
-                        create = !object || (object->unk08 == BSPlatform_GetPlatformKind() &&
+                        create = !object || (object->platformKind == BSPlatform_GetPlatformKind() &&
                                              object->unk0C == ((Struct_14129cc20_DAT_1431e0138*)g_pBSPlatform_BSBethesdaPlatform)->unk10);
                     }
                     if (create) {
@@ -129,7 +129,7 @@ extern "C" void* sub_14129cc20(char** catalog /* src: GUESS (low) */, char** res
                         if (entryBlock) {
                             BSFixedString_ctor_b0f90((char**)entryBlock, str2(rec));
                             const char* s3 = str3(rec);
-                            BSFixedString_ctor_b0f90((char**)&entryBlock->unk08, str1(rec));
+                            BSFixedString_ctor_b0f90((char**)&entryBlock->name, str1(rec));
                             BSFixedString_ctor_b0f90((char**)&entryBlock->unk10, s3);
                             entryBlock->unk18 = 0;
                             BSPlatform_CategoryEntry_ParseJson((char*)entryBlock, str2(rec));
@@ -140,7 +140,7 @@ extern "C" void* sub_14129cc20(char** catalog /* src: GUESS (low) */, char** res
                         Functor f;
                         f.vt = vtbl_1417e16e8;
                         f.arr = (char*)array;
-                        unsigned slotIndex = BSTArrayBase_AddUninitialized((unsigned*)&array->unk10, &f, array->unk08, 8u);
+                        unsigned slotIndex = BSTArrayBase_AddUninitialized((unsigned*)&array->count, &f, array->capacity, 8u);
                         f.vt = vtbl_1417e1408;
                         if (slotIndex != 0xFFFFFFFFu)
                             *(char**)(*(char**)array + 8ull * slotIndex) = (char*)entryBlock;

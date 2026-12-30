@@ -9,7 +9,7 @@ namespace {
 // Struct_1411e9ed0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411e9ed0_refObj {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411e9ed0_refObj) == 0xC, "Struct_1411e9ed0_refObj layout");
 }
@@ -42,7 +42,7 @@ extern "C" unsigned char sub_1411e9ed0(Struct_1411e9b70* arr /* src: GUESS (medi
             if (remaining) {
                 do {
                     Struct_1411e9ed0_refObj* refObj = (Struct_1411e9ed0_refObj*)*(void***)entry;  // src: GUESS (medium)
-                    if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->unk08, -1) == 1)
+                    if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) == 1)
                         ((PolymorphicObject*)refObj)->DeletingDtor(1);
                     entry += 0x10;
                     --remaining;

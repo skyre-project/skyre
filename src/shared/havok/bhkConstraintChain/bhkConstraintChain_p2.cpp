@@ -11,7 +11,7 @@ namespace {
 // Struct_1410ed080_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410ed080_obj {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char entities[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410ed080_obj) == 0x30, "Struct_1410ed080_obj layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_1410ed080_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410ed080_found {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* referencedObject;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410ed080_found) == 0x18, "Struct_1410ed080_found layout");
 }
@@ -31,15 +31,15 @@ namespace {
 // Struct_1410ed080_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410ed080_elem {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* wrapper;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410ed080_elem) == 0x20, "Struct_1410ed080_elem layout");
 }
 namespace {
 // Struct_1410ed080_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410ed080_node {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* key;                        // 00  src: GUESS (medium)
+    void* clone;                        // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410ed080_node) == 0x18, "Struct_1410ed080_node layout");
@@ -95,7 +95,7 @@ void bhkConstraintChain::CloneWithPointerMap(bhkConstraint* cloning /* src: GUES
     Opaque_1410ed080_dummy* dummy;  // src: GUESS (low) out-param for the Unk_2F call
     char* res = (char*)self->CreateCinfo((bool*)&dummy);
     Struct_1410ed080_obj* obj = (Struct_1410ed080_obj*)(res ? (res - 8) : nullptr);  // src: GUESS (low) object header before res
-    ArrData* objArr = (ArrData*)&obj->unk28;  // src: GUESS (low) hkArray of references
+    ArrData* objArr = (ArrData*)&obj->entities;  // src: GUESS (low) hkArray of references
 
     LocalArray keys;  // src: GUESS (medium) collected referenced-object keys
     int count = objArr->size;  // src: GUESS (medium) element count of objArr
@@ -108,7 +108,7 @@ void bhkConstraintChain::CloneWithPointerMap(bhkConstraint* cloning /* src: GUES
     for (int i = 0; i < objArr->size; ++i)  // src: GUESS (high) loop index
     {
         Struct_1410ed080_elem* elem = (Struct_1410ed080_elem*)objArr->data[i];  // src: GUESS (medium) array element
-        keys.data[i] = elem ? elem->unk18 : nullptr;
+        keys.data[i] = elem ? elem->wrapper : nullptr;
     }
 
     objArr->size = 0;
@@ -136,8 +136,8 @@ void bhkConstraintChain::CloneWithPointerMap(bhkConstraint* cloning /* src: GUES
             Struct_1410ed080_node* node = (Struct_1410ed080_node*)(table + 0x18ULL * (hash & mask));  // src: GUESS (low) bucket node
             if (node->next != nullptr) {
                 for (;;) {
-                    if (node->unk00 == key) {
-                        found = (Struct_1410ed080_found*)node->unk08;
+                    if (node->key == key) {
+                        found = (Struct_1410ed080_found*)node->clone;
                         break;
                     }
                     node = (Struct_1410ed080_node*)node->next;
@@ -150,7 +150,7 @@ void bhkConstraintChain::CloneWithPointerMap(bhkConstraint* cloning /* src: GUES
             void* k = keys.data[i];  // src: GUESS (low) object to clone
             found = (Struct_1410ed080_found*)(*(char*(__fastcall**)(void*, char*))(*(char**)k + 0xB8))(k, (char*)cloneMap);
         }
-        objArr->data[i] = found->unk10;
+        objArr->data[i] = found->referencedObject;
     }
 
     bhkConstraint_CopyMembers(self, cloning, (NiCloningProcess*)cloneMap);

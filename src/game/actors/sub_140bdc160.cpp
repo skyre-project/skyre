@@ -9,7 +9,7 @@
 namespace {
 // Struct_140bdc160_data_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140bdc160_data_el {
-    unsigned char unk00[0x20];  // 00
+    unsigned char slot[0x20];  // 00  src: GUESS (low)
 };
 }
 
@@ -17,7 +17,7 @@ namespace {
 // Struct_140bdc160_slot_v: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140bdc160_slot_v {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long resourceEntry;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bdc160_slot_v) == 0x18, "Struct_140bdc160_slot_v layout");
 }
@@ -37,8 +37,8 @@ namespace {
 // Struct_140bdc160_manager: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bdc160_manager {
     unsigned char _pad_0[0x1F8];
-    unsigned char unk1F8[0x30];         // 1F8  src: SHAPE (embedded object: address only)
-    int unk228;                         // 228
+    unsigned char releaseQueue[0x30];         // 1F8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int releaseStamp;                         // 228  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bdc160_manager) == 0x22C, "Struct_140bdc160_manager layout");
 }
@@ -72,7 +72,7 @@ extern "C" bool sub_140bdc160(clib::BSTArray<void>* arr /* src: GUESS (medium) *
                         if (state == 0x30000001) {
                             long prevState = _InterlockedCompareExchange((volatile long*)&obj->state, 0x40000000, state);  // src: GUESS (medium)
                             if (prevState == state) {
-                                BSResource_EntryQueue_Push_c8620(&manager->unk1F8, obj, manager->unk228 + 1);
+                                BSResource_EntryQueue_Push_c8620(&manager->releaseQueue, obj, manager->releaseStamp + 1);
                                 break;
                             }
                             state = prevState;
@@ -106,7 +106,7 @@ extern "C" bool sub_140bdc160(clib::BSTArray<void>* arr /* src: GUESS (medium) *
                 do {
                     ((long long*)slot)[0] = 0;
                     slot->unk08 = 0;
-                    ((Struct_140bdc160_slot_v*)slot)->unk10 = 0;
+                    ((Struct_140bdc160_slot_v*)slot)->resourceEntry = 0;
                     slot->unk18 = 0;
                     slot = (Struct_140bdc160_slot*)((long long*)slot + 4);
                     --remaining;
@@ -121,7 +121,7 @@ extern "C" bool sub_140bdc160(clib::BSTArray<void>* arr /* src: GUESS (medium) *
                 do {
                     ((long long*)slot)[0] = 0;
                     slot->unk08 = 0;
-                    ((Struct_140bdc160_slot_v*)slot)->unk10 = 0;
+                    ((Struct_140bdc160_slot_v*)slot)->resourceEntry = 0;
                     slot->unk18 = 0;
                     slot = (Struct_140bdc160_slot*)((long long*)slot + 4);
                     --remaining;

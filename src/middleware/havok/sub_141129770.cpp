@@ -5,19 +5,19 @@ namespace {
 // hkpMoppTreeInternalNode as far as it is reset here  // src: HAVOK_SDK (the class name)
 struct Struct_141129770_node {
     Struct_141129770_node* next;        // 00  in the free list; later the parent
-    unsigned char unk08;                // 08
+    unsigned char isLeaf;                // 08  src: GUESS (medium)
     unsigned char _pad_9[0x33];
-    int unk3C;                          // 3C
+    int isDone;                          // 3C  src: GUESS (low)
     unsigned short unk40;               // 40
     unsigned char _pad_42[0x2];
-    int unk44;  // 44  -1: none
+    int firstPrimitive;  // 44  -1: none  src: GUESS (low)
     unsigned char _pad_48[0x18];
-    int unk60;  // 60  -1: none
+    int secondPrimitive;  // 60  -1: none  src: GUESS (low)
     unsigned char _pad_64[0x4];
-    void* unk68;                        // 68
-    float unk70;                        // 70  // src: GUESS (low) (a cost to beat)
+    void* primitives;                        // 68  src: GUESS (low)
+    float bestCost;                        // 70  // src: GUESS (low) (a cost to beat); name src: GUESS (low)
     unsigned char _pad_74[0x4];
-    float unk78;  // 78  // src: GUESS (low)
+    float bestOffset;  // 78  // src: GUESS (low); name src: GUESS (low)
     unsigned char _pad_7C[0x4];
     Struct_141129770_node* minChild;    // 80  // src: GUESS (medium) (split stores the node of side 0 here)
     Struct_141129770_node* maxChild;    // 88  // src: GUESS (medium)
@@ -38,15 +38,15 @@ extern "C" Struct_141129770_node* sub_141129770(Struct_141129770_splitter* split
     Struct_141129770_node* node = splitter->freeNodes;
     --splitter->numFreeNodes;
     splitter->freeNodes = node->next;
-    node->unk3C = 0;
+    node->isDone = 0;
     node->unk40 = 0;
-    node->unk44 = kNone;
-    node->unk60 = kNone;
-    node->unk08 = 0;
+    node->firstPrimitive = kNone;
+    node->secondPrimitive = kNone;
+    node->isLeaf = 0;
     node->minChild = nullptr;
     node->maxChild = nullptr;
-    node->unk68 = nullptr;
-    node->unk78 = 1.0e6f;
-    node->unk70 = 1.0e10f;
+    node->primitives = nullptr;
+    node->bestOffset = 1.0e6f;
+    node->bestCost = 1.0e10f;
     return node;
 }

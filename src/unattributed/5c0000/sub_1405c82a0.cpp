@@ -12,7 +12,7 @@ struct PlayerCharacter;
 namespace {
 // Struct_1405c82a0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405c82a0_list {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -24,7 +24,7 @@ namespace {
 // Struct_1405c82a0_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405c82a0_table {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int capacity;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x18];
     unsigned long long entryBegin;  // 20  src: GUESS (low)
 };
@@ -34,7 +34,7 @@ static_assert(sizeof(Struct_1405c82a0_table) == 0x28, "Struct_1405c82a0_table la
 namespace {
 // Struct_1405c82a0_best: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405c82a0_best {
-    void* unk00;                        // 00
+    void* quest;                        // 00  src: GUESS (medium)
     void* form;                        // 08  src: GUESS (low)
     float dist;                        // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -70,7 +70,7 @@ extern "C" uintptr_t sub_1405c82a0(Struct_1405c82a0_table* table /* src: GUESS (
     char** endEntry;  // src: GUESS (low) past-the-end cursor
 
     if (entryBegin) {
-        entryEnd = entryBegin + 0x18ULL * table->unk04;
+        entryEnd = entryBegin + 0x18ULL * table->capacity;
         bool found = false;  // src: GUESS (low) stop once a populated entry is seen
         entry = (char**)entryBegin;
         do {
@@ -83,7 +83,7 @@ extern "C" uintptr_t sub_1405c82a0(Struct_1405c82a0_table* table /* src: GUESS (
         } while (!found);
 
         if (entryBegin) {
-            endEntry = (char**)(entryBegin + 0x18ULL * table->unk04);
+            endEntry = (char**)(entryBegin + 0x18ULL * table->capacity);
         } else {
             endEntry = nullptr;
         }
@@ -97,17 +97,17 @@ extern "C" uintptr_t sub_1405c82a0(Struct_1405c82a0_table* table /* src: GUESS (
             if (TESQuest_GetActive((TESQuest*)entry[0])) {
                 char** item = nullptr;  // src: GUESS (low) element cursor
                 if (list->count)
-                    item = (char**)list->unk00;
+                    item = (char**)list->entries;
                 while (true) {
                     unsigned int count = list->count;  // src: GUESS (low) element count
-                    char** end = count ? ((char**)list->unk00 + count) : nullptr;  // src: GUESS (low) past-the-end element cursor
+                    char** end = count ? ((char**)list->entries + count) : nullptr;  // src: GUESS (low) past-the-end element cursor
                     if (item == end)
                         break;
                     TESQuestTarget* form = (TESQuestTarget*)(*item);  // src: GUESS (medium) candidate element
                     if ((&form->teleportPath) != nullptr) {
                         float dist = PathingRoute_GetLength(&form->teleportPath);  // src: GUESS (medium) distance to player
                         if (dist < best->dist) {
-                            best->unk00 = entry[0];
+                            best->quest = entry[0];
                             best->form = form;
                             best->dist = dist;
                         }
@@ -124,7 +124,7 @@ extern "C" uintptr_t sub_1405c82a0(Struct_1405c82a0_table* table /* src: GUESS (
                             float dx = refObj->data.location.x - target->data.location.x;  // src: GUESS (medium) x delta
                             float dist2 = dx * dx + dy * dy + dz * dz;  // src: GUESS (medium) squared distance to player
                             if (dist2 < best->dist) {
-                                best->unk00 = entry[0];
+                                best->quest = entry[0];
                                 best->form = form;
                                 best->dist = dist2;
                             }

@@ -161,7 +161,7 @@ namespace {
 // Struct_1411ee8a0_set: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411ee8a0_set {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* triangles;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
     unsigned int count;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
@@ -593,20 +593,20 @@ char EditorNavMeshBounds::IsOutsideVert(void* set__p) {
     // First pass: reset the three per-entry counters at +0x34.
     for (unsigned i = 0; i < count; count = set->count) {  // src: GUESS (medium) loop index
         size_t idx = i++;  // src: GUESS (medium) entry index
-        *(int*)(*(char**)(*(char**)(idx * 8 + (char*)set->unk18)) + 0x34) = 0;
-        *(int*)(*(char**)(*(char**)(idx * 8 + (char*)set->unk18) + 8) + 0x34) = 0;
-        *(int*)(*(char**)(*(char**)(idx * 8 + (char*)set->unk18) + 0x10) + 0x34) = 0;
+        *(int*)(*(char**)(*(char**)(idx * 8 + (char*)set->triangles)) + 0x34) = 0;
+        *(int*)(*(char**)(*(char**)(idx * 8 + (char*)set->triangles) + 8) + 0x34) = 0;
+        *(int*)(*(char**)(*(char**)(idx * 8 + (char*)set->triangles) + 0x10) + 0x34) = 0;
     }
     // Second pass: increment the same three per-entry counters.
     for (unsigned j = 0; j < count; count = set->count) {  // src: GUESS (medium) loop index
         size_t idx = j++;  // src: GUESS (medium) entry index
-        ++*(int*)(*(char**)(*(char**)(idx * 8 + (char*)set->unk18)) + 0x34);
-        ++*(int*)(*(char**)(*(char**)(idx * 8 + (char*)set->unk18) + 8) + 0x34);
-        ++*(int*)(*(char**)(*(char**)(idx * 8 + (char*)set->unk18) + 0x10) + 0x34);
+        ++*(int*)(*(char**)(*(char**)(idx * 8 + (char*)set->triangles)) + 0x34);
+        ++*(int*)(*(char**)(*(char**)(idx * 8 + (char*)set->triangles) + 8) + 0x34);
+        ++*(int*)(*(char**)(*(char**)(idx * 8 + (char*)set->triangles) + 0x10) + 0x34);
     }
     unsigned entryIdx = 0;  // src: GUESS (medium) outer scan index
     if (count) {
-        char** arr = (char**)set->unk18;  // src: GUESS (medium) entry array
+        char** arr = (char**)set->triangles;  // src: GUESS (medium) entry array
         while (2) {
             char** p = (char**)arr[entryIdx];  // src: GUESS (low) the entry: three sub-object pointers (retail rdx = [r11 + rcx*8])
             int k = 0;  // src: GUESS (medium) probes 3 sub-pointers per entry

@@ -9,7 +9,7 @@ namespace {
 // Struct_140b2b3c0_p: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140b2b3c0_p {
     unsigned char _pad_0[0x50];
-    unsigned long long unk50;  // 50
+    unsigned long long node;  // 50  src: GUESS (medium)
 };
 }
 
@@ -17,7 +17,7 @@ namespace {
 // Struct_140b2b3c0_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b2b3c0_v7 {
     unsigned char _pad_0[0x12D];
-    unsigned char unk12D[0x3];  // 12D  src: SHAPE (embedded object: address only)
+    unsigned char isLinked[0x3];  // 12D  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b2b3c0_v7) == 0x130, "Struct_140b2b3c0_v7 layout");
 }
@@ -85,13 +85,13 @@ extern "C" void sub_140b2b3c0(hkbBehaviorGraph* rootBehavior) {
         do {
             void* classRegistry = (*(void* (**)(void*))(*(char**)hkSingleton_hkBuiltinTypeRegistry_s_instance + 0x28))(hkSingleton_hkBuiltinTypeRegistry_s_instance);
             void* genClass = (*(void* (**)(void*, unsigned long long))(*(char**)classRegistry + 0x20))(
-                classRegistry, ((Struct_140b2b3c0_p*)((char*)arrHdr.p + off))->unk50);
+                classRegistry, ((Struct_140b2b3c0_p*)((char*)arrHdr.p + off))->node);
             if (*hkClass_isSuperClass(hkbBehaviorGraphClass, &superOut, genClass)) {
-                Struct_140b2b3c0_v7* nestedGraph = (Struct_140b2b3c0_v7*)((Struct_140b2b3c0_p*)((char*)arrHdr.p + off))->unk50;
+                Struct_140b2b3c0_v7* nestedGraph = (Struct_140b2b3c0_v7*)((Struct_140b2b3c0_p*)((char*)arrHdr.p + off))->node;
                 if (nestedGraph) {
                     int index = hkMapBase_findKey((Map*)&arr, (unsigned long long)nestedGraph);
                     if (index > arr.c) {
-                        *(char*)&nestedGraph->unk12D = 0;
+                        *(char*)&nestedGraph->isLinked = 0;
                         hkbBehaviorGraph_setEventIdMap((hkbBehaviorGraph*)nestedGraph, 0);
                         hkbBehaviorGraph_setVariableIdMap((hkbBehaviorGraph*)nestedGraph, 0);
                         hkbBehaviorGraph_setAttributeIdMap((hkbBehaviorGraph*)nestedGraph, 0);
@@ -99,7 +99,7 @@ extern "C" void sub_140b2b3c0(hkbBehaviorGraph* rootBehavior) {
                     }
                 }
             } else if (*hkClass_isSuperClass(hkbSequenceClass, &isReference, genClass)) {
-                Struct_140b2b3c0_v9* referenceGenerator = (Struct_140b2b3c0_v9*)*(char**)&((Struct_140b2b3c0_p*)((char*)arrHdr.p + off))->unk50;
+                Struct_140b2b3c0_v9* referenceGenerator = (Struct_140b2b3c0_v9*)*(char**)&((Struct_140b2b3c0_p*)((char*)arrHdr.p + off))->node;
                 void* unkA0 = referenceGenerator->unkA0;
                 if (unkA0)
                     hkReferencedObject_RemoveReference((RefObj*)unkA0);

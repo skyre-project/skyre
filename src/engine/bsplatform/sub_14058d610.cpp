@@ -22,9 +22,9 @@ static_assert(sizeof(Struct_14058d610_record) == 0xD0, "Struct_14058d610_record 
 namespace {
 // Struct_14058d610_query: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14058d610_query {
-    unsigned int unk00;  // 00
+    unsigned int contentId;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* name;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14058d610_query) == 0x10, "Struct_14058d610_query layout");
 }
@@ -33,9 +33,9 @@ namespace {
 // Struct_14058d610_item: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14058d610_item {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int contentId;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* name;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
     void* path;  // 20  src: GUESS (low)
     unsigned char _pad_28[0xD0];
@@ -118,13 +118,13 @@ extern "C" void sub_14058d610(Struct_14058d610_query* query /* src: GUESS (low) 
         if (!item)
             continue;
 
-        const char* rawSecond = (const char*)item->unk10;  // src: GUESS (low)
+        const char* rawSecond = (const char*)item->name;  // src: GUESS (low)
         const char* secondText = rawSecond ? rawSecond : str_Empty_19;  // src: GUESS (low)
-        const char* rawFirst = (const char*)query->unk08;  // src: GUESS (low)
+        const char* rawFirst = (const char*)query->name;  // src: GUESS (low)
         const char* firstText = rawFirst ? rawFirst : str_Empty_19;  // src: GUESS (low)
 
         bool nameMatch = secondText ? (_stricmp(firstText, secondText) == 0) : (rawFirst == nullptr);  // src: GUESS (medium)
-        bool match = nameMatch && (query->unk00 == item->unk08);  // src: GUESS (medium)
+        bool match = nameMatch && (query->contentId == item->contentId);  // src: GUESS (medium)
         if (!match)
             continue;
 

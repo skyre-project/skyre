@@ -105,7 +105,7 @@ namespace {
 // Struct_1404cb130_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404cb130_ref {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404cb130_ref) == 0xC, "Struct_1404cb130_ref layout");
 }
@@ -113,25 +113,25 @@ namespace {
 // Struct_1404cb130_val: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404cb130_val {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404cb130_val) == 0xC, "Struct_1404cb130_val layout");
 }
 namespace {
 // Struct_1404cb130_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404cb130_list {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* entries;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned unk10;  // 10
+    unsigned count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404cb130_list) == 0x18, "Struct_1404cb130_list layout");
 }
 namespace {
 // Struct_1404cb130_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404cb130_node {
-    unsigned long long unk00;           // 00
-    void* unk08;                        // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    void* obstacle;                        // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404cb130_node) == 0x18, "Struct_1404cb130_node layout");
@@ -258,7 +258,7 @@ unsigned long NavMeshObstacleManager::ProcessActivatedObstacles() {
                 if (node->next) {
                     unsigned long long key = *(unsigned long long*)(keys + off);  // src: GUESS (medium)
                     bool found = true;  // src: GUESS (medium)
-                    while (node->unk00 != key) {
+                    while (node->key != key) {
                         node = (Struct_1404cb130_node*)node->next;
                         if ((char*)node == (char*)this->colObjToObstacleMap.sentinel) {
                             found = false;
@@ -266,10 +266,10 @@ unsigned long NavMeshObstacleManager::ProcessActivatedObstacles() {
                         }
                     }
                     if (found) {
-                        Struct_1404cb130_val* val = (Struct_1404cb130_val*)node->unk08;  // src: GUESS (medium)
+                        Struct_1404cb130_val* val = (Struct_1404cb130_val*)node->obstacle;  // src: GUESS (medium)
                         if (val) {
                             ref = (Struct_1404cb130_ref*)val;
-                            _InterlockedIncrement((volatile long*)&val->unk08);
+                            _InterlockedIncrement((volatile long*)&val->refCount);
                             held = (char*)val;
                         }
                         Struct_1404cb130_list* list = (Struct_1404cb130_list*)&this->obstaclesUpdates;  // src: GUESS (medium)
@@ -280,7 +280,7 @@ unsigned long NavMeshObstacleManager::ProcessActivatedObstacles() {
                         if (count) {
                             while (idx == 0xFFFFFFFFu) {
                                 idx = cur;
-                                if (((char**)list->unk00)[cur] != (char*)ref)
+                                if (((char**)list->entries)[cur] != (char*)ref)
                                     idx = 0xFFFFFFFFu;
                                 if (++cur >= count) {
                                     if (idx == 0xFFFFFFFFu)
@@ -295,13 +295,13 @@ unsigned long NavMeshObstacleManager::ProcessActivatedObstacles() {
                             AllocFunctor functor;  // src: GUESS (medium)
                             functor.vtbl = vtbl_1417e16e8;
                             functor.arr = list;
-                            unsigned slot = BSTArrayBase_AddUninitialized(&list->unk10, (IAllocatorFunctor*)&functor,  // src: GUESS (low)
-                                                                          list->unk08, 8);  // src: GUESS (medium)
+                            unsigned slot = BSTArrayBase_AddUninitialized(&list->count, (IAllocatorFunctor*)&functor,  // src: GUESS (low)
+                                                                          list->capacity, 8);  // src: GUESS (medium)
                             if (slot != 0xFFFFFFFFu) {
-                                char** data = (char**)list->unk00;  // src: GUESS (medium)
+                                char** data = (char**)list->entries;  // src: GUESS (medium)
                                 data[slot] = (char*)ref;
                                 if (ref) {
-                                    _InterlockedIncrement((volatile long*)&ref->unk08);
+                                    _InterlockedIncrement((volatile long*)&ref->refCount);
                                     ref = (Struct_1404cb130_ref*)held;
                                 }
                                 data[slot] = (char*)ref;
@@ -310,7 +310,7 @@ unsigned long NavMeshObstacleManager::ProcessActivatedObstacles() {
                     }
                 }
             }
-            if (ref && _InterlockedExchangeAdd((volatile long*)&ref->unk08, -1) == 1)
+            if (ref && _InterlockedExchangeAdd((volatile long*)&ref->refCount, -1) == 1)
                 ((void(__fastcall*)(void*))(*(const NiRefObject_vtbl**)held)->DeleteThis)(held);  // class: GUESS (confidence: medium) (read, not recorded)
             off += 8;
             --rem;

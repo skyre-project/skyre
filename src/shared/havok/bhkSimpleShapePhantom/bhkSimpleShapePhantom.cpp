@@ -44,16 +44,16 @@ namespace {
 // Struct_141087dc0_xform: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141087dc0_xform {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long shape;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x20];
-    unsigned long long unk30;           // 30
-    unsigned long long unk38;           // 38
-    unsigned long long unk40;           // 40
-    unsigned long long unk48;           // 48
-    unsigned long long unk50;           // 50
-    unsigned long long unk58;           // 58
-    unsigned long long unk60;           // 60
-    unsigned long long unk68;           // 68
+    unsigned long long xAxisLow;           // 30  src: GUESS (low)
+    unsigned long long xAxisHigh;           // 38  src: GUESS (low)
+    unsigned long long yAxisLow;           // 40  src: GUESS (low)
+    unsigned long long yAxisHigh;           // 48  src: GUESS (low)
+    unsigned long long zAxisLow;           // 50  src: GUESS (low)
+    unsigned long long zAxisHigh;           // 58  src: GUESS (low)
+    unsigned long long translationLow;           // 60  src: GUESS (low)
+    unsigned long long translationHigh;           // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141087dc0_xform) == 0x70, "Struct_141087dc0_xform layout");
 }
@@ -345,21 +345,21 @@ void bhkSimpleShapePhantom::Init(unsigned int* xform /* src: GUESS (medium) */) 
     tls->allocTag = 0x34;
 
     unsigned long long transform[8];  // src: GUESS (medium)
-    transform[0] = ((Struct_141087dc0_xform*)xform)->unk30;
-    transform[1] = ((Struct_141087dc0_xform*)xform)->unk38;
-    transform[2] = ((Struct_141087dc0_xform*)xform)->unk40;
-    transform[3] = ((Struct_141087dc0_xform*)xform)->unk48;
-    transform[4] = ((Struct_141087dc0_xform*)xform)->unk50;
-    transform[5] = ((Struct_141087dc0_xform*)xform)->unk58;
-    transform[6] = ((Struct_141087dc0_xform*)xform)->unk60;
-    transform[7] = ((Struct_141087dc0_xform*)xform)->unk68;
+    transform[0] = ((Struct_141087dc0_xform*)xform)->xAxisLow;
+    transform[1] = ((Struct_141087dc0_xform*)xform)->xAxisHigh;
+    transform[2] = ((Struct_141087dc0_xform*)xform)->yAxisLow;
+    transform[3] = ((Struct_141087dc0_xform*)xform)->yAxisHigh;
+    transform[4] = ((Struct_141087dc0_xform*)xform)->zAxisLow;
+    transform[5] = ((Struct_141087dc0_xform*)xform)->zAxisHigh;
+    transform[6] = ((Struct_141087dc0_xform*)xform)->translationLow;
+    transform[7] = ((Struct_141087dc0_xform*)xform)->translationHigh;
     hkRotation_renormalize(transform, xform[0x1b], tlsIndex, xform[0x18]);
 
     hkMemoryRouter* threadCtx = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
     hkMemoryAllocator* allocator = threadCtx->heap;  // src: GUESS (medium)
     hkReferencedObject* cmdBlock = (hkReferencedObject*)allocator->blockAlloc(0x1c0);  // src: GUESS (medium)
     cmdBlock->memSizeAndFlags = 0x1c0;
-    hkReferencedObject* cmdRecord = (hkReferencedObject*)hkpSimpleShapePhantom_ctor_62260((long long)cmdBlock, ((Struct_141087dc0_xform*)xform)->unk08, transform, *xform);  // src: GUESS (medium)
+    hkReferencedObject* cmdRecord = (hkReferencedObject*)hkpSimpleShapePhantom_ctor_62260((long long)cmdBlock, ((Struct_141087dc0_xform*)xform)->shape, transform, *xform);  // src: GUESS (medium)
     this->SetReferencedObject(cmdRecord);  // submit
     hkReferencedObject_RemoveReference((long long)cmdRecord);  // release our reference after submit
     this->PostInit((char*)xform);

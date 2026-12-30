@@ -5,9 +5,9 @@
 namespace {
 // Struct_140bae970_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bae970_entry {
-    unsigned char unk00;                // 00
-    unsigned char unk01;                // 01
-    unsigned char unk02;                // 02
+    unsigned char firstByte;                // 00  src: GUESS (low)
+    unsigned char secondByte;                // 01  src: GUESS (low)
+    unsigned char thirdByte;                // 02  src: GUESS (low)
     unsigned char unk03;                // 03
     unsigned char _pad_4[0x4];
 };
@@ -57,12 +57,12 @@ extern "C" __int64 sub_140bae970(void** ctx /* src: GUESS (low) */, Struct_140ba
                 resultIdx = resultIdx + 1;
                 unsigned char tmp = entries[4 * idx];  // src: GUESS (low)
                 Struct_140bae970_entry* entry = (Struct_140bae970_entry*)&entries[4 * idx];  // src: GUESS (low)
-                entry->unk00 = entry->unk03;
-                unsigned char lo = entry->unk02;  // src: GUESS (low)
+                entry->firstByte = entry->unk03;
+                unsigned char lo = entry->thirdByte;  // src: GUESS (low)
                 entry->unk03 = tmp;
-                unsigned char tmp2 = entry->unk01;  // src: GUESS (low)
-                entry->unk01 = lo;
-                entry->unk02 = tmp2;
+                unsigned char tmp2 = entry->secondByte;  // src: GUESS (low)
+                entry->secondByte = lo;
+                entry->thirdByte = tmp2;
             }
             recOffset += recStride;
             --remaining;

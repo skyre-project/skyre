@@ -9,7 +9,7 @@ namespace {
 // Struct_1407c80b0_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407c80b0_self_2 {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int count;  // 04  src: GUESS (medium)
     unsigned int unk08;  // 08
 };
 static_assert(sizeof(Struct_1407c80b0_self_2) == 0xC, "Struct_1407c80b0_self_2 layout");
@@ -21,7 +21,7 @@ struct Struct_1407c80b0_self {
     unsigned char _pad_0[0xC];
     unsigned int good;  // 0C
     unsigned char _pad_10[0x1808];
-    void* unk1818;  // 1818
+    void* entries;  // 1818  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407c80b0_self) == 0x1820, "Struct_1407c80b0_self layout");
 }
@@ -47,20 +47,20 @@ struct Entry {
 // body: MUDCRAB (unmapped/support/StaticHashMap_3253b0.cpp)
 extern "C" void sub_1407c80b0(Struct_1407c80b0_self* self) noexcept {
     Struct_1407c80b0_self_2* counts = (Struct_1407c80b0_self_2*)self;
-    if (self->unk1818) {
-        Entry* entry = (Entry*)self->unk1818;
-        unsigned int left = counts->unk04;
+    if (self->entries) {
+        Entry* entry = (Entry*)self->entries;
+        unsigned int left = counts->count;
         while (left) {
             --left;
             entry->Destroy();
             ++entry;
         }
-        counts->unk04 = 0;
+        counts->count = 0;
         counts->unk08 = 0;
-        self->unk1818 = 0;
+        self->entries = 0;
         self->good = 0;
     } else {
-        counts->unk04 = 0;
+        counts->count = 0;
         counts->unk08 = 0;
         self->good = 0;
     }

@@ -30,7 +30,7 @@ namespace {
 // Struct_141373660_state: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141373660_state {
     unsigned char _pad_0[0x90];
-    long long unk90;  // 90
+    long long status;  // 90  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141373660_state) == 0x98, "Struct_141373660_state layout");
 }
@@ -39,9 +39,9 @@ namespace {
 // Struct_141373660_state2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141373660_state2 {
     unsigned char _pad_0[0x80];
-    void* unk80;                        // 80
-    unsigned char unk88[0x440];         // 88  src: SHAPE (embedded object: address only)
-    char unk4C8;                        // 4C8
+    void* response;                        // 80  src: GUESS (medium)
+    unsigned char deleter[0x440];         // 88  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char hasResponse;                        // 4C8  src: GUESS (medium)
     unsigned char _pad_4C9[0x7];
 };
 static_assert(sizeof(Struct_141373660_state2) == 0x4D0, "Struct_141373660_state2 layout");
@@ -145,15 +145,15 @@ extern "C" void** sub_141373660(void** self /* src: GUESS (medium) */, void** ou
                 (*(void (**)(void**, void**, long long))(*(char**)self + 0x20))(self, out, errCode);
             } else {
                 Struct_141373660_state* state = (Struct_141373660_state*)self[0x4605];
-                state->unk90 = status;
+                state->status = status;
 
                 Struct_141373660_state2* state2 = (Struct_141373660_state2*)self[0x4605];
-                void (*oldDeleter)(void**) = *(void (**)(void**))(&state2->unk88);
-                *(void (**)(void**))(&state2->unk88) = &DeletePurchaseResult;
+                void (*oldDeleter)(void**) = *(void (**)(void**))(&state2->deleter);
+                *(void (**)(void**))(&state2->deleter) = &DeletePurchaseResult;
                 guard.deleter = oldDeleter;
 
-                void** oldPtr = (void**)state2->unk80;
-                state2->unk80 = obj;
+                void** oldPtr = (void**)state2->response;
+                state2->response = obj;
                 guard.ptr = oldPtr;
 
                 if (oldDeleter) {
@@ -161,7 +161,7 @@ extern "C" void** sub_141373660(void** self /* src: GUESS (medium) */, void** ou
                 }
                 guard.ptr = nullptr;
 
-                state2->unk4C8 = 1;
+                state2->hasResponse = 1;
                 void* res = self[0x4605];
                 self[0x4605] = nullptr;
                 out[0] = res;

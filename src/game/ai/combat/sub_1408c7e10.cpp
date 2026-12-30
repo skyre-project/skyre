@@ -13,10 +13,10 @@ namespace {
 // Struct_1408c7e10_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408c7e10_self {
     void* unk00;                        // 00
-    float unk08;                        // 08
+    float timer;                        // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x18];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    unsigned char worldLocation[0x18];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char pathingLocation[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408c7e10_self) == 0x30, "Struct_1408c7e10_self layout");
 }
@@ -48,10 +48,10 @@ extern "C" void sub_1408c7e10(Struct_1408c7e10_self* self /* src: GUESS (medium)
         if (oldObj && _InterlockedExchangeAdd((volatile long*)(oldObj + 2), -1) == 1)
             ((NiRefObject*)oldObj)->DeleteThis();
     }
-    BGSWorldLocation_LoadGame(&self->unk10, stream);
-    AITimer_LoadGame(&self->unk08, stream);
+    BGSWorldLocation_LoadGame(&self->worldLocation, stream);
+    AITimer_LoadGame(&self->timer, stream);
     {
         Tmp tmp((void*)stream);  // src: GUESS (medium) scoped temporary built from stream
-        BSPathingLocation_Read(&self->unk28, (BSPathingStreamRead*)tmp.d);
+        BSPathingLocation_Read(&self->pathingLocation, (BSPathingStreamRead*)tmp.d);
     }
 }

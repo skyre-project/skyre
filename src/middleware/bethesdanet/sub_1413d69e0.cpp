@@ -7,14 +7,14 @@ namespace {
 // Struct_1413d69e0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413d69e0_a1 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int pathId;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    char* unk10;  // 10
+    char* begin;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    char* unk20;  // 20
+    char* capacityEnd;  // 20  src: GUESS (low)
     unsigned char _pad_28[0x8];
-    unsigned char unk30[0x138];         // 30  src: SHAPE (embedded object: address only)
-    void* unk168;                       // 168
+    unsigned char inlineText[0x138];         // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* pathProvider;                       // 168  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1413d69e0_a1) == 0x170, "Struct_1413d69e0_a1 layout");
 }
@@ -44,18 +44,18 @@ inline void init(Str* s) {
 extern "C" Str* sub_1413d69e0(Struct_1413d69e0_a1* self /* src: GUESS (medium) */, Str* object /* src: GUESS (low) */) {
     try {
         if (((char*)self)[0xB0]) {
-            char* unk10 = self->unk10;
+            char* unk10 = self->begin;
             _ReadWriteBarrier();
-            if (self->unk20 == unk10)
-                unk10 = (char*)&self->unk30;
+            if (self->capacityEnd == unk10)
+                unk10 = (char*)&self->inlineText;
             init(object);
             unsigned long long stringLength = bnet_StringLength(unk10);
             FixedStringW_Assign_84e20(object, unk10, stringLength + 1);
             return object;
         }
-        void** unk168 = (void**)self->unk168;
+        void** unk168 = (void**)self->pathProvider;
         if (unk168 && ((char*)self)[0xC]) {
-            long long* pathText = ((long long* (*)(void*, unsigned))((void**)*unk168)[1])(unk168, self->unk08);
+            long long* pathText = ((long long* (*)(void*, unsigned))((void**)*unk168)[1])(unk168, self->pathId);
             init(object);
             long long textStart = pathText[0];
             if (!((pathText[2] - pathText[0]) >> 1))

@@ -65,7 +65,7 @@ namespace {
 // Struct_140310ff0_unk10_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140310ff0_unk10_el {
     unsigned char unk00[0x10];          // 00
-    long long unk10;                    // 10
+    long long next;                    // 10  src: GUESS (medium)
 };
 }
 
@@ -171,7 +171,7 @@ namespace {
 // Struct_140310ff0_fallback: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140310ff0_fallback {
     unsigned char _pad_0[0x28];
-    long long unk28;  // 28
+    long long location;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140310ff0_fallback) == 0x30, "Struct_140310ff0_fallback layout");
 }
@@ -199,9 +199,9 @@ struct Opaque_140310470_res;
 namespace {
 // Struct_140310ff0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140310ff0_node {
-    unsigned int unk00;  // 00
+    unsigned int cellKey;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    long long unk08;                    // 08
+    long long location;                    // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140310ff0_node) == 0x18, "Struct_140310ff0_node layout");
@@ -1002,8 +1002,8 @@ namespace {
 // Struct_140310230_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140310230_entry {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    int unk28;                          // 28
+    unsigned char handleRefBase[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int refCount;                          // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140310230_entry) == 0x2C, "Struct_140310230_entry layout");
 }
@@ -1011,7 +1011,7 @@ namespace {
 // Struct_140310230_slots: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140310230_slots {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140310230_slots) == 0x18, "Struct_140310230_slots layout");
 }
@@ -1020,13 +1020,13 @@ namespace {
 // field names: those of TESWorldSpace at the same offsets
 struct Struct_140310230_self {
     unsigned char _pad_0[0xB4];
-    int unkB4;                          // B4
+    int capacity;                          // B4  src: GUESS (medium)
     long long unkB8;                    // B8
     unsigned char _pad_C0[0x10];
     void* slots;                        // D0  src: GUESS (low)
     void* mobilePersistentRefs;                        // D8
     unsigned char _pad_E0[0x8];
-    unsigned int unkE8;  // E8
+    unsigned int mobileRefCount;  // E8  src: GUESS (medium)
     unsigned char _pad_EC[0x4];
 };
 static_assert(sizeof(Struct_140310230_self) == 0xF0, "Struct_140310230_self layout");
@@ -2053,14 +2053,14 @@ long long TESWorldSpace::GetLocationForWorldCoord(float* pos /* src: GUESS (high
     if (entryTable != 0) {
         unsigned long long bucket = (this->locationMap.capacity - 1u) & hash;  // src: GUESS (medium)
         Struct_140310ff0_node* node = (Struct_140310ff0_node*)&((Struct_140310ff0_unk10_el*)entryTable)[bucket];  // src: GUESS (medium)
-        if (((Struct_140310ff0_unk10_el*)entryTable)[bucket].unk10 != 0) {
+        if (((Struct_140310ff0_unk10_el*)entryTable)[bucket].next != 0) {
             do {
-                if (node->unk00 == cellKey) {
-                    if (node->unk08 != 0) return node->unk08;
+                if (node->cellKey == cellKey) {
+                    if (node->location != 0) return node->location;
                     break;
                 }
                 node = (Struct_140310ff0_node*)node->next;
-            } while (&node->unk00 != (unsigned*)this->locationMap.sentinel);
+            } while (&node->cellKey != (unsigned*)this->locationMap.sentinel);
         }
     }
     // fall back to the location/encounter-zone chain when no hash entry matched
@@ -2073,7 +2073,7 @@ long long TESWorldSpace::GetLocationForWorldCoord(float* pos /* src: GUESS (high
             ((TESForm*)&hash)->AddCompileIndex(ctx);
             fallback = (Struct_140310ff0_fallback*)TESForm_GetFormByNumericID(hash);
         }
-        if (fallback != 0 && (long long)fallback != ((long long)BGSEncounterZone_pNoZone)) result = fallback->unk28;
+        if (fallback != 0 && (long long)fallback != ((long long)BGSEncounterZone_pNoZone)) result = fallback->location;
     }
     return result;
 }
@@ -2808,14 +2808,14 @@ unsigned int TESWorldSpace::ClearPersistentRefData() {
     // First owned array: release each entry's refcount (low 10 bits wrap = last ref).
     char* entries = (char*)self->mobilePersistentRefs;  // src: GUESS (medium)
     if (entries) {
-        unsigned int entry_count = self->unkE8;  // src: GUESS (medium)
+        unsigned int entry_count = self->mobileRefCount;  // src: GUESS (medium)
         if (entry_count) {
             size_t remaining = entry_count;  // src: GUESS (medium)
             do {
                 Struct_140310230_entry* entry = (Struct_140310230_entry*)*(char**)entries;  // src: GUESS (medium)
                 if (entry) {
-                    char* entry_obj = (char*)&entry->unk20;  // src: GUESS (medium)
-                    if (((_InterlockedExchangeAdd((volatile long*)&entry->unk28, -1) - 1) & 0x3FF) == 0)
+                    char* entry_obj = (char*)&entry->handleRefBase;  // src: GUESS (medium)
+                    if (((_InterlockedExchangeAdd((volatile long*)&entry->refCount, -1) - 1) & 0x3FF) == 0)
                         ((NiRefObject*)entry_obj)->DeleteThis();
                 }
                 entries += 8;
@@ -2823,15 +2823,15 @@ unsigned int TESWorldSpace::ClearPersistentRefData() {
             } while (remaining);
         }
         BSTArrayHeapAllocator_Deallocate(&self->mobilePersistentRefs);
-        self->unkE8 = 0;
+        self->mobileRefCount = 0;
     }
 
     // Second owned array: free each owned 0x18-byte object, then the array itself.
     Struct_140310230_slots* slots = (Struct_140310230_slots*)self->slots;  // src: GUESS (medium)
     if (slots) {
-        int slot_count = self->unkB4;  // src: GUESS (medium)
+        int slot_count = self->capacity;  // src: GUESS (medium)
         if (slot_count) {
-            long long* slot = &slots->unk10;  // src: GUESS (medium)
+            long long* slot = &slots->next;  // src: GUESS (medium)
             do {
                 --slot_count;
                 if (*slot) {
@@ -2851,7 +2851,7 @@ unsigned int TESWorldSpace::ClearPersistentRefData() {
         MemoryManager_Instance_cbuffer.Deallocate(slots, false);
         self->slots = 0;
     }
-    self->unkB4 = 0;
+    self->capacity = 0;
     self->unkB8 = 0;
 
     _mm_lfence();

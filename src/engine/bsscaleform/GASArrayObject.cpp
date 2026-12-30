@@ -63,7 +63,7 @@ struct Struct_140d693f0_strCtx {
     unsigned char _pad_0[0x10];
     char* emptyStr;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x508];
-    char* unk520;  // 520
+    char* heap;  // 520  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d693f0_strCtx) == 0x528, "Struct_140d693f0_strCtx layout");
 }
@@ -71,7 +71,7 @@ namespace {
 // Struct_140d693f0_emptyStr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d693f0_emptyStr {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d693f0_emptyStr) == 0x14, "Struct_140d693f0_emptyStr layout");
 }
@@ -79,9 +79,9 @@ namespace {
 // Struct_140d693f0_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d693f0_arr {
     unsigned char _pad_0[0x68];
-    long long unk68;  // 68
+    long long logContext;  // 68  src: GUESS (low)
     unsigned char _pad_70[0x20];
-    int unk90;  // 90
+    int recursionDepth;  // 90  src: GUESS (medium)
     unsigned char _pad_94[0x4];
 };
 static_assert(sizeof(Struct_140d693f0_arr) == 0x98, "Struct_140d693f0_arr layout");
@@ -232,8 +232,8 @@ void GASArrayObject::GAS_ArrayToString() {
     char* pThis = (char*)fnCall->ThisPtr;
     Struct_140d693f0_arr* arr = (Struct_140d693f0_arr*)(pThis ? (pThis - 0x20) : nullptr);
 
-    if (++arr->unk90 >= 255) {
-        GFxLogBase_GFxLog_LogScriptError(arr->unk68 + 0x18, "256 levels of recursion is reached\n");
+    if (++arr->recursionDepth >= 255) {
+        GFxLogBase_GFxLog_LogScriptError(arr->logContext + 0x18, "256 levels of recursion is reached\n");
         Struct_140d0cd70* retVal = (Struct_140d0cd70*)fnCall->Result;  // src: GUESS (confidence: low) (read off the code: retVal -> Struct_140d0cd70)
         Struct_140d693f0_env* env = (Struct_140d693f0_env*)fnCall->Env;
         Struct_140d693f0_strCtx* strCtx = (Struct_140d693f0_strCtx*)env->strContext;
@@ -243,12 +243,12 @@ void GASArrayObject::GAS_ArrayToString() {
         retVal->unk00 = 5;
         Struct_140d693f0_emptyStr* emptyStr = (Struct_140d693f0_emptyStr*)strCtx->emptyStr;
         retVal->unk08 = emptyStr;
-        ++emptyStr->unk10;
+        ++emptyStr->refCount;
     } else {
         Buffer buf;
         Struct_140d693f0_env* env = (Struct_140d693f0_env*)fnCall->Env;
         Struct_140d693f0_strCtx* strCtx = (Struct_140d693f0_strCtx*)env->strContext;
-        GStringBuffer_ctor_fcaa0((GStringBuffer*)&buf, (GMemoryHeap*)strCtx->unk520);
+        GStringBuffer_ctor_fcaa0((GStringBuffer*)&buf, (GMemoryHeap*)strCtx->heap);
         GASArrayObject_JoinToString(arr, fnCall->Env, (GStringBuffer*)&buf, ",");
 
         char* cstr = buf.pData ? buf.pData : const_cast<char*>("");
@@ -273,5 +273,5 @@ void GASArrayObject::GAS_ArrayToString() {
         sub_140cfd1d0((GStringBuffer*)&buf);
     }
 
-    --arr->unk90;
+    --arr->recursionDepth;
 }

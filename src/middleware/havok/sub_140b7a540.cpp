@@ -15,7 +15,7 @@ namespace {
 // Struct_140b7a540_dst: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b7a540_dst {
     unsigned char _pad_0[0x50];
-    unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b7a540_dst) == 0x58, "Struct_140b7a540_dst layout");
 }
@@ -24,8 +24,8 @@ namespace {
 // Struct_140b7a540_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b7a540_c {
     unsigned char _pad_0[0x28];
-    char* unk28;                        // 28
-    char* unk30;                        // 30
+    char* entityA;                        // 28  src: GUESS (medium)
+    char* entityB;                        // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b7a540_c) == 0x38, "Struct_140b7a540_c layout");
 }
@@ -85,7 +85,7 @@ extern "C" Struct_140b5b4a0* sub_140b7a540(hkpPhysicsSystem* self) {
     hkpPhysicsSystem* mem = (hkpPhysicsSystem*)((hkMemoryAllocator*)heap)->blockAlloc(0x68);
     mem->memSizeAndFlags = 0x68;
     Struct_140b5b4a0* dst = (Struct_140b5b4a0*)hkpPhysicsSystem_ctor(mem);
-    hkStringPtr_assign_a7820(((Struct_140b7a540_dst*)dst)->unk50, &self->name);
+    hkStringPtr_assign_a7820(((Struct_140b7a540_dst*)dst)->name, &self->name);
     dst->unk58 = self->userData;
     dst->unk60 = (unsigned char)self->active;
     ReserveExact((char*)&dst->unk10, self->rigidBodies.size);
@@ -107,14 +107,14 @@ extern "C" Struct_140b5b4a0* sub_140b7a540(hkpPhysicsSystem* self) {
     }
     for (int i = 0; i < self->constraints.size; ++i) {
         Struct_140b7a540_c* c = (Struct_140b7a540_c*)((char**)self->constraints.data)[i];
-        long long ia = IndexOf(srcBodies, c->unk28);
+        long long ia = IndexOf(srcBodies, c->entityA);
         char* newA = ((char**)dst->unk10)[ia];
         char tmp;
         void* newB;
         if (*sub_140b63a50((char*)c, &tmp)) {
             newB = 0;
         } else {
-            long long ib = IndexOf(srcBodies, c->unk30);
+            long long ib = IndexOf(srcBodies, c->entityB);
             newB = ((char**)dst->unk10)[ib];
         }
         char** out = (char**)dst->unk20;

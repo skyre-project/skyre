@@ -9,7 +9,7 @@ namespace {
 // Struct_1409ab260_ret: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1409ab260_ret {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float volume;  // 08  src: GUESS (medium)
 };
 }
 
@@ -17,7 +17,7 @@ namespace {
 // Struct_1409ab260_p_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409ab260_p_2 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char soundCategory[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409ab260_p_2) == 0x38, "Struct_1409ab260_p_2 layout");
 }
@@ -26,14 +26,14 @@ namespace {
 // Struct_1409ab260_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409ab260_p {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
     unsigned char _pad_1B[0x19];
-    float unk34;  // 34
+    float globalValue;  // 34  src: GUESS (low)
     unsigned char _pad_38[0x58];
-    bool unk90;                         // 90
-    unsigned char unk91;                // 91
+    bool isGamepadEnabled;                         // 90  src: GUESS (medium)
+    unsigned char hasDeviceChanged;                // 91  src: GUESS (low)
     unsigned char _pad_92[0xDE];
-    float unk170;  // 170
+    float masterVolume;  // 170  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409ab260_p) == 0x174, "Struct_1409ab260_p layout");
 }
@@ -132,8 +132,8 @@ extern "C" void sub_1409ab260(CallbackArgs* cb /* src: GUESS (medium) */) {
     case 3: {
         bool b = (args[1].val == 1.0);
         Struct_1409ab260_p* p = (Struct_1409ab260_p*)g_Main_ctor_ptr;
-        p->unk90 = b;
-        p->unk91 = 1;
+        p->isGamepadEnabled = b;
+        p->hasDeviceChanged = 1;
         if (cb->args[1].val == 1.0)
             SetGlobal_ee6e0(bGamePadRumble_Controls);
         else
@@ -146,7 +146,7 @@ extern "C" void sub_1409ab260(CallbackArgs* cb /* src: GUESS (medium) */) {
     case 5: {
         Struct_1409ab260_p* p = (Struct_1409ab260_p*)BGSDefaultObjectManager_GetDefaultObject(0x148);
         if (p)
-            p->unk34 = cb->args[1].val;
+            p->globalValue = cb->args[1].val;
         break;
     }
     case 6: {
@@ -226,16 +226,16 @@ extern "C" void sub_1409ab260(CallbackArgs* cb /* src: GUESS (medium) */) {
     case 27: {
         float v = args[1].val;
         Struct_1409ab260_p* p = (Struct_1409ab260_p*)BSAudioManager_GetSingleton_ca610();
-        p->unk170 = v;
+        p->masterVolume = v;
         BSAudioManager_RefreshAllSounds((char*)p);
-        ((Struct_1409ab260_ret*)(TESAudio_QMasterAudioVolumeSetting()))->unk08 = v;
+        ((Struct_1409ab260_ret*)(TESAudio_QMasterAudioVolumeSetting()))->volume = v;
         break;
     }
     default: {
         Struct_1409ab260_p* p = (Struct_1409ab260_p*)TESForm_GetFormByNumericID(settingId);
-        if (p && p->unk1A == 0x82) {
+        if (p && p->formType == 0x82) {
             long long tmp;
-            InitPointerHolder((char*)&tmp, (char*)((Struct_1409ab260_p_2*)p)->unk30);
+            InitPointerHolder((char*)&tmp, (char*)((Struct_1409ab260_p_2*)p)->soundCategory);
             typedef void (*Fn)(long long*, float);
             ((Fn)UIMessageQueue_ReleaseMenuSound)(&tmp, cb->args[1].val);
         }

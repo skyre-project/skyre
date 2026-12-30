@@ -7,9 +7,9 @@
 namespace {
 // Struct_140d53b30_movieLevels_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140d53b30_movieLevels_el {
-    int unk00;  // 00
+    int level;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    char* unk08;  // 08
+    char* movie;  // 08  src: GUESS (medium)
 };
 }
 
@@ -26,7 +26,7 @@ namespace {
 // Struct_140d53b30_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d53b30_v14 {
     unsigned char _pad_0[0xF0];
-    Struct_140d53b30_unkF0* unkF0;  // F0
+    Struct_140d53b30_unkF0* globalContext;  // F0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d53b30_v14) == 0xF8, "Struct_140d53b30_v14 layout");
 }
@@ -35,7 +35,7 @@ namespace {
 // Struct_140d53b30_v25: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d53b30_v25 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d53b30_v25) == 0x14, "Struct_140d53b30_v25 layout");
 }
@@ -87,13 +87,13 @@ extern "C" unsigned char sub_140d53b30(GFxMovieRoot* self, void* pathToCharacter
     if (unk48) {
         movieLevels = (char*)self->MovieLevels;
         levelSlot = 0;
-        while (((Struct_140d53b30_movieLevels_el*)movieLevels)[levelSlot].unk00) {
+        while (((Struct_140d53b30_movieLevels_el*)movieLevels)[levelSlot].level) {
             levelIndex = levelIndex + 1;
             levelSlot = levelIndex;
             if ((unsigned long long)levelIndex >= unk48)
                 goto L5;
         }
-        rootCharacter = ((Struct_140d53b30_movieLevels_el*)movieLevels)[levelSlot].unk08;
+        rootCharacter = ((Struct_140d53b30_movieLevels_el*)movieLevels)[levelSlot].movie;
     } else {
     L5:
         rootCharacter = 0;
@@ -101,10 +101,10 @@ extern "C" unsigned char sub_140d53b30(GFxMovieRoot* self, void* pathToCharacter
     environmentOwner = (Struct_140d53b30_v14*)(*(void* (**)(void*, unsigned))(*(char**)rootCharacter + 0xE0))(rootCharacter, levelIndex);
     presult[0] = 0;
     charEnv = environmentOwner;
-    varname = (Struct_140d53b30_v25*)GASStringManager_CreateStringNode_09c80(environmentOwner->unkF0->unk4F8, pathToCharacter);
-    ++varname->unk10;
+    varname = (Struct_140d53b30_v25*)GASStringManager_CreateStringNode_09c80(environmentOwner->globalContext->unk4F8, pathToCharacter);
+    ++varname->refCount;
     variable = GASEnvironment_GetVariable(charEnv, &varname, presult, 0, 0, 0, 0);
-    if ((varname->unk10)-- == 1)
+    if ((varname->refCount)-- == 1)
         GASStringNode_ReleaseNode(varname);
     if (variable && (targetCharacter = (char*)GASValue_ToASCharacter(presult, charEnv)) != 0) {
         twipsPoint[0] = localPoint[0] * 20.0f;

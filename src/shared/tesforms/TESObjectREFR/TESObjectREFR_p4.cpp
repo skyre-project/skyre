@@ -27,7 +27,7 @@
 namespace {
 // Struct_1402e0c70_DAT_142078218_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1402e0c70_DAT_142078218_el {
-    char* unk00;                        // 00
+    char* name;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];         // 08
 };
 }
@@ -45,10 +45,10 @@ namespace {
 // Struct_1402e0c70_parent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402e0c70_parent {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    int unk28;                          // 28
+    unsigned char handleRefBase[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int refCount;                          // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x44];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_1402e0c70_parent) == 0x78, "Struct_1402e0c70_parent layout");
 }
@@ -57,7 +57,7 @@ namespace {
 // Struct_1402e0c70_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402e0c70_this {
     unsigned char _pad_0[0x13];
-    unsigned char unk13;  // 13
+    unsigned char formFlagsHigh;  // 13  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402e0c70_this) == 0x14, "Struct_1402e0c70_this layout");
 }
@@ -246,7 +246,7 @@ void TESObjectREFR::LoadGame(BGSLoadFormBuffer* buf /* src: GUESS (medium) */) {
                 CreateRefHandle(&id, this);
             else
                 id = BSUntypedPointerHandle_16_10_hNull;
-            ExtraDataList_SetAshPileRef((char*)&parent->unk70, &id);
+            ExtraDataList_SetAshPileRef((char*)&parent->extraList, &id);
         }
         BSReadWriteLock_LockForRead(&this->extraList._lock);
         char hasHandle = BaseExtraList_HasExtra((char*)&this->extraList, 0x1c);
@@ -254,13 +254,13 @@ void TESObjectREFR::LoadGame(BGSLoadFormBuffer* buf /* src: GUESS (medium) */) {
         if (hasHandle && !TESContainer_ContainerCanHoldType(this->data.objectReference->formType)) {
             unsigned formId = this->formID;
             unsigned char type = this->data.objectReference->formType;
-            const char* typeName = ((Struct_1402e0c70_DAT_142078218_el*)g_pszNONE)[(unsigned long long)type].unk00;
+            const char* typeName = ((Struct_1402e0c70_DAT_142078218_el*)g_pszNONE)[(unsigned long long)type].name;
             const char* refName = this->GetFormEditorID();
             DebugPrint_Stripped_c9850(5, str_FoundReferenceHandleExtraOnInvalidSRefSX, typeName, refName, formId);
             BaseExtraList_RemoveExtraByType((char*)&this->extraList, 0x1c);
         }
-        if (parent && (_InterlockedDecrement((volatile long*)&parent->unk28) & 0x3ff) == 0)
-            ((NiRefObject*)&parent->unk20)->DeleteThis();
+        if (parent && (_InterlockedDecrement((volatile long*)&parent->refCount) & 0x3ff) == 0)
+            ((NiRefObject*)&parent->handleRefBase)->DeleteThis();
         flags = buf->changeFlags;
     }
 
@@ -288,7 +288,7 @@ void TESObjectREFR::LoadGame(BGSLoadFormBuffer* buf /* src: GUESS (medium) */) {
             ExtraDataList_SetExtraFlags((char*)&this->extraList, 8);
     }
 
-    if (((Struct_1402e0c70_this*)this)->unk13 & 1) {
+    if (((Struct_1402e0c70_this*)this)->formFlagsHigh & 1) {
         LOADED_REF_DATA* cellInfo = this->loadedData;
         if (cellInfo && cellInfo->data3D) {
             float v = ExtraDataList_GetObjectHealth((char*)&this->extraList);

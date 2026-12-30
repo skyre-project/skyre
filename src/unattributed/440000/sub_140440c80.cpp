@@ -7,7 +7,7 @@ namespace {
 // Struct_140440c80_i: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140440c80_i {
     unsigned char _pad_0[0x158];
-    float unk158;  // 158
+    float distance;  // 158  src: GUESS (medium)
 };
 }
 
@@ -15,7 +15,7 @@ namespace {
 // Struct_140440c80_k: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140440c80_k {
     unsigned char _pad_0[0x158];
-    float unk158;  // 158
+    float distance;  // 158  src: GUESS (medium)
 };
 }
 
@@ -23,7 +23,7 @@ namespace {
 // Struct_140440c80_j: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140440c80_j {
     unsigned char _pad_0[0x158];
-    float unk158;  // 158
+    float distance;  // 158  src: GUESS (medium)
 };
 }
 
@@ -33,9 +33,9 @@ struct Opaque_140440c80_ctx;
 namespace {
 // Struct_140440c80_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140440c80_list {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140440c80_list) == 0x18, "Struct_140440c80_list layout");
@@ -45,19 +45,19 @@ extern "C" void sub_140440c80(Struct_140440c80_list* list /* src: GUESS (medium)
         return;
     unsigned i = lo;  // src: GUESS (medium)
     do {
-        long long* arr = (long long*)list->unk00;  // src: GUESS (medium)
+        long long* arr = (long long*)list->entries;  // src: GUESS (medium)
         unsigned j = i;  // src: GUESS (medium)
         unsigned k = hi;  // src: GUESS (medium)
         if (i < hi) {
             for (;;) {
-                arr = (long long*)list->unk00;
-                float pk = ((Struct_140440c80_i*)arr[i])->unk158;  // src: GUESS (medium)
-                while (((Struct_140440c80_k*)arr[k])->unk158 - pk > 0.0f) {
+                arr = (long long*)list->entries;
+                float pk = ((Struct_140440c80_i*)arr[i])->distance;  // src: GUESS (medium)
+                while (((Struct_140440c80_k*)arr[k])->distance - pk > 0.0f) {
                     if (j >= --k)
                         goto L7;
                 }
                 for (;;) {
-                    if (((Struct_140440c80_j*)arr[j])->unk158 - pk > 0.0f) {
+                    if (((Struct_140440c80_j*)arr[j])->distance - pk > 0.0f) {
                         long long t = arr[j];  // src: GUESS (high)
                         arr[j] = arr[k];
                         arr[k] = t;
@@ -75,7 +75,7 @@ extern "C" void sub_140440c80(Struct_140440c80_list* list /* src: GUESS (medium)
     }
         if (k)
             sub_140440c80(list, ctx, i, k - 1);
-        if (k >= list->unk10 - 1)
+        if (k >= list->count - 1)
             break;
         i = k + 1;
     } while (i < hi);

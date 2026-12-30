@@ -15,7 +15,7 @@ namespace {
 // Struct_1414ecf30_payloadNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414ecf30_payloadNode {
     unsigned char _pad_0[0x128];
-    void* unk128;  // 128
+    void* shaderProperty;  // 128  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414ecf30_payloadNode) == 0x130, "Struct_1414ecf30_payloadNode layout");
 }
@@ -24,7 +24,7 @@ namespace {
 // Struct_1414ecf30_childNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414ecf30_childNode {
     unsigned char _pad_0[0x118];
-    long long unk118;  // 118
+    long long children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
     unsigned short childCount;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
@@ -37,9 +37,9 @@ namespace {
 struct Struct_1414ecf30_payload {
     long long unk00;  // 00
     unsigned char _pad_8[0x30];
-    unsigned int unk38;  // 38
+    unsigned int flags;  // 38  src: GUESS (low) (field of BSLightingShaderProperty)
     unsigned char _pad_3C[0xB4];
-    long long unkF0;  // F0
+    long long emissiveColor;  // F0  src: GUESS (low) (field of BSLightingShaderProperty)
 };
 static_assert(sizeof(Struct_1414ecf30_payload) == 0xF8, "Struct_1414ecf30_payload layout");
 }
@@ -55,10 +55,10 @@ extern "C" unsigned long long sub_1414ecf30(long long* o /* src: GUESS (medium) 
     if (o != 0) {
         Struct_1414ecf30_payloadNode* payloadNode = (Struct_1414ecf30_payloadNode*)VCALL(o, 0x38);  // src: GUESS (medium) node returned by slot +0x38
         if (payloadNode != 0) {
-            Struct_1414ecf30_payload* payload = (Struct_1414ecf30_payload*)payloadNode->unk128;  // src: GUESS (medium) payload object at +0x128
-            if (payload != 0 && (payload->unk38 & 0x20000000) != 0 && VCALL(payload, 0x10) == (void*)BSLightingShaderProperty_ms_RTTI) {
+            Struct_1414ecf30_payload* payload = (Struct_1414ecf30_payload*)payloadNode->shaderProperty;  // src: GUESS (medium) payload object at +0x128
+            if (payload != 0 && (payload->flags & 0x20000000) != 0 && VCALL(payload, 0x10) == (void*)BSLightingShaderProperty_ms_RTTI) {
                 V3* value = (V3*)pv->unk00;  // src: GUESS (low) value to copy
-                V3* record = (V3*)payload->unkF0;  // src: GUESS (low) destination record
+                V3* record = (V3*)payload->emissiveColor;  // src: GUESS (low) destination record
                 *record = *value;
             }
         } else {
@@ -67,7 +67,7 @@ extern "C" unsigned long long sub_1414ecf30(long long* o /* src: GUESS (medium) 
             unsigned short childCount = childNode->childCount;  // src: GUESS (medium) child count
             for (unsigned idx = 0; idx < childCount; ++idx) {  // src: GUESS (medium) child index
                 if ((int)r == 1) return r;  // a child reported success; stop early
-                r = sub_1414ecf30(*(long long**)(childNode->unk118 + (unsigned long long)idx * 8), pv);
+                r = sub_1414ecf30(*(long long**)(childNode->children + (unsigned long long)idx * 8), pv);
             }
             return r;
         }

@@ -38,7 +38,7 @@ namespace {
 // Struct_14046ee20_ctx: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_14046ee20_ctx {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* parameterContext;  // 10  src: GUESS (low)
 };
 }
 
@@ -98,7 +98,7 @@ namespace {
 // Struct_14046ee20_propMax: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14046ee20_propMax {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float zoneWidth;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14046ee20_propMax) == 0x18, "Struct_14046ee20_propMax layout");
@@ -359,23 +359,23 @@ char BGSProcedureFollow::InitActorAnimPose(void** arContext /* name src: FO4_PDB
 void BGSProcedureFollow::Process(char** ctx /* src: GUESS (low) */) {
     SKD_FN(14046ee20);
     BGSProcedureFollowExecState* execState = (BGSProcedureFollowExecState*)(ctx[1]);  // src: GUESS (medium)
-    char* propFlags = (char*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 4u, (Struct_14044bcd0*)((Struct_14046ee20_ctx*)(*ctx))->unk10);  // src: GUESS (medium)
+    char* propFlags = (char*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 4u, (Struct_14044bcd0*)((Struct_14046ee20_ctx*)(*ctx))->parameterContext);  // src: GUESS (medium)
     unsigned char flag = 0;  // src: GUESS (low)
     if (propFlags) {
         flag = ((unsigned char)propFlags[8] >> 1) & 1;
     }
 
     float minVal = fFollowSlowdownZoneWidth;  // src: GUESS (medium)
-    Struct_14046ee20_propMax* propMin = (Struct_14046ee20_propMax*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 1u, (Struct_14044bcd0*)((Struct_14046ee20_ctx*)(*ctx))->unk10);  // src: GUESS (medium)
+    Struct_14046ee20_propMax* propMin = (Struct_14046ee20_propMax*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 1u, (Struct_14044bcd0*)((Struct_14046ee20_ctx*)(*ctx))->parameterContext);  // src: GUESS (medium)
     if (propMin) {
-        minVal = propMin->unk10;
+        minVal = propMin->zoneWidth;
     }
     execState->followRadiusMin = minVal;
 
     float maxVal = fFollowMatchSpeedZoneWidth;  // src: GUESS (medium)
-    Struct_14046ee20_propMax* propMax = (Struct_14046ee20_propMax*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 2u, (Struct_14044bcd0*)((Struct_14046ee20_ctx*)(*ctx))->unk10);  // src: GUESS (medium)
+    Struct_14046ee20_propMax* propMax = (Struct_14046ee20_propMax*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 2u, (Struct_14044bcd0*)((Struct_14046ee20_ctx*)(*ctx))->parameterContext);  // src: GUESS (medium)
     if (propMax) {
-        maxVal = propMax->unk10;
+        maxVal = propMax->zoneWidth;
     }
     execState->followRadiusMax = maxVal;
 

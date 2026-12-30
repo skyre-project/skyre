@@ -18,9 +18,9 @@ struct Opaque_140789320_subObj;
 namespace {
 // Struct_140789320_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140789320_entry {
-    Struct_140789320_unk00* unk00;      // 00
-    float unk08;                        // 08
-    char unk0C;                         // 0C
+    Struct_140789320_unk00* actor;      // 00  src: GUESS (medium)
+    float updateDelta;                        // 08  src: GUESS (low)
+    char needsUpdate;                         // 0C  src: GUESS (low)
     unsigned char _pad_D[0x3];
 };
 static_assert(sizeof(Struct_140789320_entry) == 0x10, "Struct_140789320_entry layout");
@@ -34,8 +34,8 @@ extern "C" __int64 Actor_UpdateMovement(void* a, float b);  // 14067bac0
 extern "C" void sub_140789320(unsigned int tableIndex /* src: GUESS (medium) */) {
     Struct_140789320_entry& entry = ((Struct_140789320_entry*)g_ProcessLists_RunActorUpdates_data)[(unsigned long long)tableIndex];  // src: GUESS (medium)
     // the sub-object is released only when the entry, its sub-object and its flag are all set
-    if (entry.unk00 && entry.unk00->unkF8 && entry.unk0C) {
-        AIProcess_SetBumped(entry.unk00->unkF8, (char*)0xFFFFFFFF);
-        Actor_UpdateMovement(entry.unk00, entry.unk08);
+    if (entry.actor && entry.actor->unkF8 && entry.needsUpdate) {
+        AIProcess_SetBumped(entry.actor->unkF8, (char*)0xFFFFFFFF);
+        Actor_UpdateMovement(entry.actor, entry.updateDelta);
     }
 }

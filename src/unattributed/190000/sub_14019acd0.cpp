@@ -9,7 +9,7 @@ namespace {
 // Struct_14019acd0_ptr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14019acd0_ptr {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14019acd0_ptr) == 0x10, "Struct_14019acd0_ptr layout");
@@ -19,8 +19,8 @@ namespace {
 // Struct_14019acd0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14019acd0_entry {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    long long unk10;                    // 10
+    char* mappedItem;                        // 08  src: GUESS (low)
+    long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14019acd0_entry) == 0x18, "Struct_14019acd0_entry layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_14019acd0_table: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14019acd0_table {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char capacityAndFree[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14019acd0_table) == 0x8, "Struct_14019acd0_table layout");
 }
@@ -45,14 +45,14 @@ extern "C" void sub_14019acd0(clib::BSTScatterTableBody* table /* src: GUESS (me
         if (remaining) {
             do {
                 --remaining;
-                if (entry->unk10) {
+                if (entry->next) {
                     int key = *(int*)entry;  // src: GUESS (low) key copied from entry header
-                    EmptyFunction_9cf50(&key, &entry->unk08);
-                    entry->unk10 = 0;
-                    Struct_14019acd0_ptr* ptr = (Struct_14019acd0_ptr*)entry->unk08;  // src: GUESS (medium) refcounted object
+                    EmptyFunction_9cf50(&key, &entry->mappedItem);
+                    entry->next = 0;
+                    Struct_14019acd0_ptr* ptr = (Struct_14019acd0_ptr*)entry->mappedItem;  // src: GUESS (medium) refcounted object
                     if (ptr) {
                         // Drop our reference; the last holder frees the object via its vtable.
-                        if (_InterlockedExchangeAdd((volatile long*)&ptr->unk08, -1) == 1)
+                        if (_InterlockedExchangeAdd((volatile long*)&ptr->refCount, -1) == 1)
                             ((PolymorphicObject*)ptr)->DeletingDtor(1);
                     }
                 }
@@ -63,11 +63,11 @@ extern "C" void sub_14019acd0(clib::BSTScatterTableBody* table /* src: GUESS (me
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(entry, false);  // MemoryManager::Deallocate
-        *(long long*)((Struct_14019acd0_table*)table)->unk04 = 0;
+        *(long long*)((Struct_14019acd0_table*)table)->capacityAndFree = 0;
         table->entries = 0;
         table->good = 0;
     } else {
-        *(long long*)((Struct_14019acd0_table*)table)->unk04 = 0;
+        *(long long*)((Struct_14019acd0_table*)table)->capacityAndFree = 0;
         table->good = 0;
     }
 }

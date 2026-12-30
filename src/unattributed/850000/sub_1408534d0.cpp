@@ -15,10 +15,10 @@ namespace {
 // Struct_1408534d0_bucketTable: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408534d0_bucketTable {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x4];           // 08  src: SHAPE (embedded object: address only)
-    unsigned int unk0C;                 // 0C
+    unsigned char handleMap[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned int capacity;                 // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* endSentinel;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
     Struct_1408534d0_entry* buckets;  // 28  src: GUESS (low)
 };
@@ -28,7 +28,7 @@ static_assert(sizeof(Struct_1408534d0_bucketTable) == 0x30, "Struct_1408534d0_bu
 namespace {
 // Struct_1408534d0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408534d0_entry {
-    unsigned int unk00;  // 00
+    unsigned int refHandle;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     long long mask;                    // 08  src: GUESS (low)
     Struct_1408534d0_entry* next;      // 10  src: GUESS (medium)
@@ -40,7 +40,7 @@ namespace {
 // Struct_1408534d0_self: the locked owner: a lock word at +0x18 and the bucket table pointer at +0x20; src: SHAPE (class not known)
 struct Struct_1408534d0_self {
     unsigned char _pad_0[0x18];
-    volatile unsigned long unk18;  // 18
+    volatile unsigned long lock;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
     Struct_1408534d0_bucketTable* bucketTable;  // 20  src: GUESS (low)
 };
@@ -64,7 +64,7 @@ struct LockRelease {
 }
 
 extern "C" void sub_1408534d0(Struct_1408534d0_self* self /* src: GUESS (low) */, TESObjectREFR* refr /* src: GUESS (medium) */, unsigned* bitIndex /* src: GUESS (low) */) {
-    volatile unsigned long* lock = &self->unk18;  // src: GUESS (medium) lock word at +0x18
+    volatile unsigned long* lock = &self->lock;  // src: GUESS (medium) lock word at +0x18
     BSReadWriteLock_LockForWrite((void*)lock);
     LockRelease rel = {lock};  // src: GUESS (medium) RAII guard that unlocks on return
     unsigned key;  // src: GUESS (medium)
@@ -82,15 +82,15 @@ extern "C" void sub_1408534d0(Struct_1408534d0_self* self /* src: GUESS (low) */
     BSCRC32_CRC_4Bytes(&hash, key);
     Struct_1408534d0_entry* buckets = bucketTable->buckets;  // src: GUESS (medium)
     if (buckets) {
-        u64 bucketIdx = hash & (bucketTable->unk0C - 1);  // src: GUESS (medium)
+        u64 bucketIdx = hash & (bucketTable->capacity - 1);  // src: GUESS (medium)
         Struct_1408534d0_entry* entry = &buckets[bucketIdx];  // src: GUESS (medium)
-        for (bool done = entry->next == nullptr; !done; done = (char*)entry == (char*)bucketTable->unk18) {  // src: GUESS (medium) chain-walk termination flag
-            if (entry->unk00 == key) {
+        for (bool done = entry->next == nullptr; !done; done = (char*)entry == (char*)bucketTable->endSentinel) {  // src: GUESS (medium) chain-walk termination flag
+            if (entry->refHandle == key) {
                 s64 mask = entry->mask;  // src: GUESS (medium) bit mask of hit
                 s64 bit = 1LL << *bitIndex;  // src: GUESS (medium)
                 if ((bit & mask) != 0) {
                     newMask = mask & ~bit;
-                    BSTScatterTable_int_T_insert_or_assign(&bucketTable->unk08, &keyValue, &newMask, &hash);
+                    BSTScatterTable_int_T_insert_or_assign(&bucketTable->handleMap, &keyValue, &newMask, &hash);
                 }
                 break;
             }

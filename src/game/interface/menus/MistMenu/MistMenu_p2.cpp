@@ -35,7 +35,7 @@ namespace {
 // Struct_1409666f0_outXform: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409666f0_outXform {
     unsigned char _pad_0[0x20];
-    int unk20;  // 20
+    int rotationLast;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409666f0_outXform) == 0x24, "Struct_1409666f0_outXform layout");
 }
@@ -44,9 +44,9 @@ namespace {
 // Struct_1409666f0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409666f0_node {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x10];          // 48  src: SHAPE (embedded object: address only)
-    unsigned char unk58[0x10];          // 58  src: SHAPE (embedded object: address only)
-    int unk68;                          // 68
+    unsigned char rotationUpper[0x10];          // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char rotationLower[0x10];          // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int rotationLast;                          // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409666f0_node) == 0x6C, "Struct_1409666f0_node layout");
 }
@@ -300,13 +300,13 @@ void MistMenu::RotateModel(float angleDelta /* src: GUESS (medium) */) {
         rotMatrix[2] = 0;
         _mm_storeu_ps(homogeneousRow, _mm_load_ps((float*)kVec4_0_0_0_1));
         rotMatrix[4] = rotMatrix[0];
-        savedTag = node->unk68;
-        _mm_storeu_ps(nodeRows + 4, _mm_loadu_ps((float*)&node->unk58));
-        _mm_storeu_ps(nodeRows, _mm_loadu_ps((float*)&node->unk48));
+        savedTag = node->rotationLast;
+        _mm_storeu_ps(nodeRows + 4, _mm_loadu_ps((float*)&node->rotationLower));
+        _mm_storeu_ps(nodeRows, _mm_loadu_ps((float*)&node->rotationUpper));
         outXform = (Struct_1409666f0_outXform*)NiMatrix3_times((const float*)rotMatrix, (float*)tmpBuf, nodeRows);
-        _mm_storeu_ps((float*)&node->unk48, _mm_loadu_ps((float*)outXform));
-        _mm_storeu_ps((float*)&node->unk58, _mm_loadu_ps((float*)outXform + 4));
-        node->unk68 = outXform->unk20;
+        _mm_storeu_ps((float*)&node->rotationUpper, _mm_loadu_ps((float*)outXform));
+        _mm_storeu_ps((float*)&node->rotationLower, _mm_loadu_ps((float*)outXform + 4));
+        node->rotationLast = outXform->rotationLast;
         bhkNiCollisionObject_ResetSim(((BSResourceEntry*)this->loadScreenModelHandle.entry)->loadedObject, 1);
         ctrlHandle = (Struct_140965490*)*(char**)&this->loadScreenModelHandle.entry;
         callbackArg = 0;

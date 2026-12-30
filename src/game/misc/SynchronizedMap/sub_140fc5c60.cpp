@@ -11,7 +11,7 @@ namespace {
 // Struct_140fc5c60_xFFFFFFFFFFFFFFFEULL: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140fc5c60_xFFFFFFFFFFFFFFFEULL {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10
+    unsigned char next[0x8];  // 10  src: GUESS (medium)
 };
 }
 
@@ -19,7 +19,7 @@ namespace {
 // Struct_140fc5c60_unk08: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140fc5c60_unk08 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -27,7 +27,7 @@ namespace {
 // Struct_140fc5c60_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fc5c60_node {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long item;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fc5c60_node) == 0x10, "Struct_140fc5c60_node layout");
 }
@@ -59,7 +59,7 @@ extern "C" char sub_140fc5c60(SynchronizedMapEntry* ctx /* src: GUESS (medium) *
         // Retry until the head-link CAS succeeds (tag bit 0 masked off).
         expected = ctx->nextNode & 0xFFFFFFFFFFFFFFFEULL;
         prevHead = _InterlockedCompareExchange64(
-            (volatile long long*)&((Struct_140fc5c60_xFFFFFFFFFFFFFFFEULL*)(ctx->currentNode & 0xFFFFFFFFFFFFFFFEULL))->unk10[0],
+            (volatile long long*)&((Struct_140fc5c60_xFFFFFFFFFFFFFFFEULL*)(ctx->currentNode & 0xFFFFFFFFFFFFFFFEULL))->next[0],
             expected | 1, expected);
         _mm_mfence();
     } while (expected != prevHead);
@@ -68,15 +68,15 @@ extern "C" char sub_140fc5c60(SynchronizedMapEntry* ctx /* src: GUESS (medium) *
     _mm_mfence();
     if (current == swapped) {
         node = (Struct_140fc5c60_node*)(ctx->currentNode & 0xFFFFFFFFFFFFFFFEULL);
-        nodeRef = node->unk08;
+        nodeRef = node->item;
         if (nodeRef) {
             // Drop the node's reference; last owner runs the object's release slot.
-            node->unk08 = 0;
-            if (_InterlockedExchangeAdd((volatile long*)&((Struct_140fc5c60_unk08*)nodeRef)->unk08[0], -1) == 1)
+            node->item = 0;
+            if (_InterlockedExchangeAdd((volatile long*)&((Struct_140fc5c60_unk08*)nodeRef)->refCount[0], -1) == 1)
                 ((PolymorphicObject*)nodeRef)->DeletingDtor(1);
         }
         // Push the node onto the recycle list.
-        node->unk08 = ctx->retiredList;
+        node->item = ctx->retiredList;
         ++ctx->state;
         ctx->retiredList = (unsigned long long)node;
         if (ctx->state == (ctx->next->pruneThreshold)) {

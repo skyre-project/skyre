@@ -13,7 +13,7 @@ namespace {
 // Struct_140da9250_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140da9250_v11 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140da9250_v11) == 0x14, "Struct_140da9250_v11 layout");
 }
@@ -22,7 +22,7 @@ namespace {
 // Struct_140da9250_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140da9250_v6 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140da9250_v6) == 0x14, "Struct_140da9250_v6 layout");
 }
@@ -67,7 +67,7 @@ extern "C" GASFunctionRef* sub_140da9250(GASFunctionRef* constructor, GASGlobalC
         unsigned long long k = GASGlobalContext_GetPrototype((char*)globalContext, 1);
         rectangleProto = (Struct_140da9250_v6*)GASRectangleProto_ctor(prototypeMemory, &stringContext, k, (char*)constructor);
         if (rectangleProto) {
-            unsigned* rc = &rectangleProto->unk10;
+            unsigned* rc = &rectangleProto->refCount;
             *rc = (*rc + 1) & 0x8FFFFFFF;
         }
     }
@@ -82,9 +82,9 @@ extern "C" GASFunctionRef* sub_140da9250(GASFunctionRef* constructor, GASGlobalC
     GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add((long long**)((long long*)globalContext + 0xA0), (long long*)globalContext + 0xA0, keyValues, h);
     Struct_140da9250_v11* heldPrototype = (Struct_140da9250_v11*)savedRectangleProto;
     if (heldPrototype) {
-        unsigned unk10 = heldPrototype->unk10;
+        unsigned unk10 = heldPrototype->refCount;
         if ((unk10 & 0x3FFFFFF) != 0) {
-            heldPrototype->unk10 = unk10 - 1;
+            heldPrototype->refCount = unk10 - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)heldPrototype);
         }
     }
@@ -96,9 +96,9 @@ extern "C" GASFunctionRef* sub_140da9250(GASFunctionRef* constructor, GASGlobalC
         (char*)&globalContext->FlashGeomPackage->objectInterfaceVtable, &stringContext, (long long*)globalContext + 0x11, value, &propertyFlags);
     GASValue_dtor((char*)keyValues);
     if (rectangleProto) {
-        unsigned unk10 = rectangleProto->unk10;
+        unsigned unk10 = rectangleProto->refCount;
         if ((unk10 & 0x3FFFFFF) != 0) {
-            rectangleProto->unk10 = unk10 - 1;
+            rectangleProto->refCount = unk10 - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)rectangleProto);
         }
     }

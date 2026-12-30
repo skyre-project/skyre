@@ -6,11 +6,11 @@
 namespace {
 // Struct_14090d1a0_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14090d1a0_elem {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned long long nameChars;           // 00  src: GUESS (low)
+    unsigned int nameLength;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned long long unk10;           // 10
-    unsigned int unk18;                 // 18
+    unsigned long long commandChars;           // 10  src: GUESS (low)
+    unsigned int commandLength;                 // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
     unsigned long long unk20;  // 20
 };
@@ -31,10 +31,10 @@ extern "C" unsigned sub_14090d1a0(clib::BSTArray<void>* self /* src: GUESS (medi
                                                        self->capacity, 0x30);  // src: GUESS (low) new element index
         if (index != 0xFFFFFFFFu) {
             Struct_14090d1a0_elem* elem = (Struct_14090d1a0_elem*)(*(char**)self + 0x30LL * (unsigned)index);  // src: GUESS (medium) new 0x30-byte element
-            elem->unk00 = 0;
-            elem->unk08 = 0;
-            elem->unk10 = 0;
-            elem->unk18 = 0;
+            elem->nameChars = 0;
+            elem->nameLength = 0;
+            elem->commandChars = 0;
+            elem->commandLength = 0;
             elem->unk20 = 0;
         }
         return index;

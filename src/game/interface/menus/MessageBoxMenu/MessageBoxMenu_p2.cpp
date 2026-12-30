@@ -31,18 +31,18 @@ struct Struct_140963530_msg {
     unsigned char _pad_0[0x10];
     void* bodyText;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
-    Struct_140963530_unk20_el* unk20;  // 20
+    Struct_140963530_unk20_el* buttons;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
     unsigned int count;  // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
     int msgType;                          // 38  src: GUESS (low)
-    int unk3C;                          // 3C
+    int cancelButtonIndex;                          // 3C  src: GUESS (low) (field of MessageBoxData)
     unsigned char _pad_40[0x8];
     unsigned char depthPriority;  // 48  src: GUESS (medium)
     unsigned char _pad_49[0x4];
-    bool unk4D;                         // 4D
-    bool unk4E;                         // 4E
-    bool unk4F;                         // 4F
+    bool useHtml;                         // 4D  src: GUESS (low) (field of MessageBoxData)
+    bool verticalButtons;                         // 4E  src: GUESS (low) (field of MessageBoxData)
+    bool isCancellable;                         // 4F  src: GUESS (low) (field of MessageBoxData)
 };
 }
 namespace {
@@ -221,8 +221,8 @@ struct UIMessageQueue;
 namespace {
 // Struct_1409625f0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409625f0_entry {
-    long long unk00;                    // 00
-    unsigned int unk08;                 // 08
+    long long text;                    // 00  src: GUESS (medium)
+    unsigned int textLength;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1409625f0_entry) == 0x10, "Struct_1409625f0_entry layout");
@@ -231,7 +231,7 @@ namespace {
 // Struct_1409625f0_local_80: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409625f0_local_80 {
     long long unk00;                    // 00
-    unsigned int unk08;                 // 08
+    unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     long long callback;  // 10  src: GUESS (low)
 };
@@ -280,14 +280,14 @@ void MessageBoxMenu::ShowMessage() {
                 if (!bodyText)
                     bodyText = str_Empty_19;
                 argsMsg.Add(TempGFxVal(bodyText));
-                argsMsg.Add(TempGFxVal(msg->unk4D));
+                argsMsg.Add(TempGFxVal(msg->useHtml));
                 FxValue_AssignAndInvokeCall(self->uiMovie, "setMessageText", (Provider*)&argsMsg, 0);
 
-                argsVert.Add(TempGFxVal(msg->unk4E));
+                argsVert.Add(TempGFxVal(msg->verticalButtons));
                 FxValue_AssignAndInvokeCall(self->uiMovie, "setIsVertical", (Provider*)&argsVert, 0);
 
-                argsCancel.Add(TempGFxVal(msg->unk4F));
-                argsCancel.Add(TempGFxVal((double)msg->unk3C));
+                argsCancel.Add(TempGFxVal(msg->isCancellable));
+                argsCancel.Add(TempGFxVal((double)msg->cancelButtonIndex));
                 FxValue_AssignAndInvokeCall(self->uiMovie, "setIsCancellable", (Provider*)&argsCancel, 0);
 
                 bool flag = BSInputManager_QUsingGamepad(g_Main_ctor_ptr);  // src: GUESS (medium) cancellable flag
@@ -295,7 +295,7 @@ void MessageBoxMenu::ShowMessage() {
 
                 unsigned int count = msg->count;  // src: GUESS (medium) button count
                 for (unsigned int i = 0; i < count; ++i) {  // src: GUESS (high) loop index over buttons
-                    const char* btnText = msg->unk20[i].unk00;  // src: GUESS (medium) button label
+                    const char* btnText = msg->buttons[i].unk00;  // src: GUESS (medium) button label
                     if (!btnText)
                         btnText = str_Empty_19;
                     argsBtns.Add(TempGFxVal(btnText));
@@ -365,8 +365,8 @@ unsigned char MessageBoxMenu::Create_1409625f0(s64 callback /* src: GUESS (mediu
                 allocFunctor[0] = vtbl_1417e1408;
                 if (allocIndex != 0xffffffff) {
                     Struct_1409625f0_entry* entry = (Struct_1409625f0_entry*)((unsigned long long)allocIndex * 0x10 + arr.b8);  // src: GUESS (medium)
-                    entry->unk00 = 0;
-                    entry->unk08 = 0;
+                    entry->text = 0;
+                    entry->textLength = 0;
                     BSString_Set_0d710(entry, argPtr, 0);
                 }
                 argPtr = va_arg(ap, long long);
@@ -379,10 +379,10 @@ unsigned char MessageBoxMenu::Create_1409625f0(s64 callback /* src: GUESS (mediu
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             callbackObject = (Struct_1409625f0_local_80*)((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x18, 0, false);
             if (callbackObject != 0) {
-                callbackObject->unk08 = 0;
+                callbackObject->refCount = 0;
                 callbackObject->unk00 = (long long)vtbl_14197c7d8;
                 callbackObject->callback = callback;
-                _InterlockedExchangeAdd((long*)&callbackObject->unk08, 1);
+                _InterlockedExchangeAdd((long*)&callbackObject->refCount, 1);
                 callbackRef = callbackObject;
                 callbackHolder = (long long*)callbackObject;
             }
@@ -406,7 +406,7 @@ unsigned char MessageBoxMenu::Create_1409625f0(s64 callback /* src: GUESS (mediu
         *tlsScopeSlot = innerScopeTag;
 
         if (callbackRef != 0) {
-            int refDrop = _InterlockedExchangeAdd((long*)&callbackRef->unk08, -1);  // src: GUESS (medium)
+            int refDrop = _InterlockedExchangeAdd((long*)&callbackRef->refCount, -1);  // src: GUESS (medium)
             if (refDrop == 1)
                 ((PolymorphicObject*)callbackHolder)->DeletingDtor(1);
         }

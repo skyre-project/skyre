@@ -6,9 +6,9 @@ namespace {
 struct Struct_140223cb0_frame {
     unsigned char _pad_0[0xC];
     unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
-    unsigned int unk10;                 // 10
+    unsigned int result;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x14];
-    int unk28;  // 28
+    int flags;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140223cb0_frame) == 0x2C, "Struct_140223cb0_frame layout");
 }
@@ -22,13 +22,13 @@ extern "C" unsigned int sub_140223cb0(NiNode* target /* src: GUESS (low) */, cha
     int flags = enableFlag != 0;  // src: GUESS (medium) bit flags stored at frame+0x28
     *(long long*)((Struct_140223cb0_frame*)frame)->unk0C = 0x13;
     frame[0x08] = 1;
-    ((Struct_140223cb0_frame*)frame)->unk28 = flags;
+    ((Struct_140223cb0_frame*)frame)->flags = flags;
     if (flagB) {
         flags |= 2;
-        ((Struct_140223cb0_frame*)frame)->unk28 = flags;
+        ((Struct_140223cb0_frame*)frame)->flags = flags;
     }
     if (flagC)
-        ((Struct_140223cb0_frame*)frame)->unk28 = flags | 4;
+        ((Struct_140223cb0_frame*)frame)->flags = flags | 4;
     bhkWorld_DoObjectRec(target, (long long)frame, (VisitFn)sub_140225c60);
-    return ((Struct_140223cb0_frame*)frame)->unk10;
+    return ((Struct_140223cb0_frame*)frame)->result;
 }

@@ -8,7 +8,7 @@ namespace {
 // Struct_14082b070_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14082b070_obj {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14082b070_obj) == 0xC, "Struct_14082b070_obj layout");
 }
@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_14082b070_obj) == 0xC, "Struct_14082b070_obj layout"
 namespace {
 // Struct_14082b070_elemPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14082b070_elemPtr {
-    void* unk00;  // 00
+    void* item;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14082b070_elemPtr) == 0x8, "Struct_14082b070_elemPtr layout");
 }
@@ -67,11 +67,11 @@ extern "C" void sub_14082b070(clib::BSTArray<void>* arr /* src: GUESS (medium) *
     HeapAllocFunctor allocator(((char*)arr));  // src: GUESS (medium)
     if (BSTArrayBase_InsertUninitialized(&arr->size, &allocator, arr->data, arr->capacity, insIdx, 8)) {
         Struct_14082b070_elemPtr* slot = &((Struct_14082b070_elemPtr*)arr->data)[insIdx];  // src: GUESS (medium)
-        slot->unk00 = elemPtr->unk00;
-        Struct_14082b070_obj* obj = (Struct_14082b070_obj*)elemPtr->unk00;  // src: GUESS (medium)
+        slot->item = elemPtr->item;
+        Struct_14082b070_obj* obj = (Struct_14082b070_obj*)elemPtr->item;  // src: GUESS (medium)
         // take a reference on the inserted object (refcount at +8)
         if (obj)
-            _InterlockedIncrement((volatile long*)&obj->unk08);
-        slot->unk00 = obj;
+            _InterlockedIncrement((volatile long*)&obj->refCount);
+        slot->item = obj;
     }
 }

@@ -15,7 +15,7 @@ namespace {
 // Struct_140f21120_colObjB: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f21120_colObjB {
     unsigned char _pad_0[0x60];
-    void* unk60;  // 60
+    void* worldVertices;  // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f21120_colObjB) == 0x68, "Struct_140f21120_colObjB layout");
 }
@@ -24,7 +24,7 @@ namespace {
 // Struct_140f21120_c1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f21120_c1 {
     unsigned char _pad_0[0x30];
-    unsigned int unk30;  // 30
+    unsigned int propagationMode;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f21120_c1) == 0x34, "Struct_140f21120_c1 layout");
 }
@@ -53,7 +53,7 @@ extern "C" unsigned int sub_140f21120(float distance /* src: GUESS (low) */, Str
         Struct_140f21120_colObjB* colObjB = (Struct_140f21120_colObjB*)nodeB->listNode;  // src: GUESS (medium)
         if (!colObjA->worldVertices)
             NiCollisionData_CreateWorldVertices(colObjA);
-        if (!colObjB->unk60)
+        if (!colObjB->worldVertices)
             NiCollisionData_CreateWorldVertices(colObjB);
         NiCollisionData_UpdateWorldVertices(colObjA);
         NiCollisionData_UpdateWorldVertices(colObjB);
@@ -76,7 +76,7 @@ extern "C" unsigned int sub_140f21120(float distance /* src: GUESS (low) */, Str
         if (!colObjA->worldVertices)
             return (unsigned char)NiCollisionUtils_TriToBndVolTestIntersect(distance, (NiCollisionRecord*)nodeA, nodeB, hitFlag);
         Struct_140f21120_colObjB* colObjB = (Struct_140f21120_colObjB*)nodeB->listNode;  // src: GUESS (medium)
-        if (!colObjB->unk60)
+        if (!colObjB->worldVertices)
             return (unsigned char)NiCollisionUtils_TriToBndVolTestIntersect(distance, (NiCollisionRecord*)nodeA, nodeB, hitFlag);
         NiCollisionData_UpdateWorldVertices(colObjA);
         NiCollisionData_UpdateWorldVertices(colObjB);
@@ -100,7 +100,7 @@ extern "C" unsigned int sub_140f21120(float distance /* src: GUESS (low) */, Str
             CollisionPairContext* pairContext = nodeB->listNode;  // src: GUESS (medium)
             unsigned int res = NiCollisionData_TestCollisionProcessing(
                 (NiCollisionData*)shapeNode,
-                (char*)(uintptr_t)(shapeNode->unk30),
+                (char*)(uintptr_t)(shapeNode->propagationMode),
                 (char*)(uintptr_t)(pairContext->propagationMode));
             if (res == 1)
                 return res;
@@ -112,7 +112,7 @@ extern "C" unsigned int sub_140f21120(float distance /* src: GUESS (low) */, Str
         Struct_140f21120_colObjB* colObjB = (Struct_140f21120_colObjB*)nodeB->listNode;  // src: GUESS (medium)
         if (!colObjA->worldVertices)
             NiCollisionData_CreateWorldVertices(colObjA);
-        if (!colObjB->unk60)
+        if (!colObjB->worldVertices)
             NiCollisionData_CreateWorldVertices(colObjB);
         NiCollisionData_UpdateWorldVertices(colObjA);
         NiCollisionData_UpdateWorldVertices(colObjB);
@@ -129,7 +129,7 @@ extern "C" unsigned int sub_140f21120(float distance /* src: GUESS (low) */, Str
         CollisionPairContext* pairContext = nodeB->listNode;  // src: GUESS (medium)
         if (NiCollisionData_TestCollisionProcessing(
                 (NiCollisionData*)shapeNode,
-                (char*)(uintptr_t)(shapeNode->unk30),
+                (char*)(uintptr_t)(shapeNode->propagationMode),
                 (char*)(uintptr_t)(pairContext->propagationMode)) != 1)
             return 0;
         return 1;

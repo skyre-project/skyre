@@ -12,7 +12,7 @@ namespace {
 // Struct_140dcef20_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dcef20_obj {
     unsigned char _pad_0[0x68];
-    unsigned char unk68[0x8];  // 68  src: SHAPE (embedded object: address only)
+    unsigned char textSnapshot[0x8];  // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dcef20_obj) == 0x70, "Struct_140dcef20_obj layout");
 }
@@ -21,7 +21,7 @@ namespace {
 // Struct_140dcef20_sObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dcef20_sObj {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dcef20_sObj) == 0x14, "Struct_140dcef20_sObj layout");
 }
@@ -46,7 +46,7 @@ namespace {
 struct Struct_140dcef20_retVal {
     unsigned char T;  // 00
     unsigned char _pad_1[0x7];
-    int unk08;  // 08
+    int intValue;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140dcef20_retVal) == 0x10, "Struct_140dcef20_retVal layout");
@@ -55,9 +55,9 @@ static_assert(sizeof(Struct_140dcef20_retVal) == 0x10, "Struct_140dcef20_retVal 
 namespace {
 // Struct_140dcef20_v16: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dcef20_v16 {
-    void* unk00;  // 00
+    void* chars;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
-    unsigned int unk18;  // 18
+    unsigned int length;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140dcef20_v16) == 0x20, "Struct_140dcef20_v16 layout");
@@ -102,10 +102,10 @@ extern "C" void sub_140dcef20(GASFnCall* fnCall /* src: GUESS (medium) */) {
     bool b = GASValue_ToBool((char*)caseArgument, (long long)(*(void**)&fnCall->Env));
 
     void* patternString;
-    GString_ctor_fc900(&patternString, patternNode->unk00, patternNode->unk18);
+    GString_ctor_fc900(&patternString, patternNode->chars, patternNode->length);
 
     int res = GFxStaticTextSnapshotData_FindTextA(
-        (__int64)&obj->unk68,
+        (__int64)&obj->textSnapshot,
         minOffset,
         ((GString__DataDesc*)((uintptr_t)patternString & ~3ULL))->Data,
         b);
@@ -115,7 +115,7 @@ extern "C" void sub_140dcef20(GASFnCall* fnCall /* src: GUESS (medium) */) {
         GASValue_DropRefs((unsigned char*)retVal);
     }
     retVal->T = 4;
-    retVal->unk08 = res;
+    retVal->intValue = res;
 
     GString__DataDesc* strNode = (GString__DataDesc*)((uintptr_t)patternString & ~3ULL);
     if (_InterlockedExchangeAdd((volatile long*)(int*)&strNode->RefCount, -1) == 1) {
@@ -124,7 +124,7 @@ extern "C" void sub_140dcef20(GASFnCall* fnCall /* src: GUESS (medium) */) {
     }
 
     Obj* sObj = (Obj*)patternNode;
-    if (--((Struct_140dcef20_sObj*)sObj)->unk10 == 0) {
+    if (--((Struct_140dcef20_sObj*)sObj)->refCount == 0) {
         GASStringNode_ReleaseNode(sObj);
     }
 }

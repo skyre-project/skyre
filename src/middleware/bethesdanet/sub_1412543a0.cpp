@@ -6,7 +6,7 @@ namespace {
 // Struct_1412543a0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412543a0_a1 {
     unsigned char _pad_0[0xD8];
-    void* unkD8;  // D8
+    void* platform;  // D8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412543a0_a1) == 0xE0, "Struct_1412543a0_a1 layout");
 }
@@ -15,7 +15,7 @@ namespace {
 // Struct_1412543a0_a7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412543a0_a7 {
     unsigned char _pad_0[0x38];
-    char* unk38;  // 38
+    char* callback;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412543a0_a7) == 0x40, "Struct_1412543a0_a7 layout");
 }
@@ -25,7 +25,7 @@ extern "C" __int64 sub_1412543a0(Struct_1412543a0_a1* self /* src: GUESS (medium
     __int64 r = -1;
     if (((char*)self)[9]) {
         if (((char*)self)[10]) {
-            void* p = self->unkD8;
+            void* p = self->platform;
             if (p) {
                 // splitlocal_fix: retail stack record rsp+0x48..0x88 {buf (retail v16) +0x0, v17 +0x38} as ONE object (were separate locals)
                 alignas(16) unsigned char slf_buf[0x8 + 0x40];
@@ -36,20 +36,20 @@ extern "C" __int64 sub_1412543a0(Struct_1412543a0_a1* self /* src: GUESS (medium
                 slf_buf_t1& copy = *reinterpret_cast<slf_buf_t1*>(slf_buf + 0x8 + 0x38);
                 static_assert(sizeof(slf_buf_t1) <= 0x8, "splitlocal_fix: v17 overruns its retail slot");
                 copy = 0;
-                char* unk38 = object->unk38;
+                char* unk38 = object->callback;
                 if (unk38) {
                     copy = (*(__int64 (**)(void*, void*))(*(char**)unk38))(unk38, buf);
-                    p = self->unkD8;
+                    p = self->platform;
                 }
                 r = BSPlatform_Mods_StartMultipartUpload(p, contentId, (void*)uploadOffset, (void*)fileName, overridePath, platforms, buf);
             }
         }
     }
-    char* obj = object->unk38;
+    char* obj = object->callback;
     if (obj) {
         bool f = (obj != (char*)object);
         (*(void (**)(void*, bool))(*(char**)obj + 0x20))(obj, f);
-        object->unk38 = 0;
+        object->callback = 0;
     }
     return r;
 }

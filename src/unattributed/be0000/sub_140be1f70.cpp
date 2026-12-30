@@ -7,8 +7,8 @@
 namespace {
 // Struct_140be1f70_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140be1f70_slot {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* generator;                        // 00  src: GUESS (medium)
+    void* behaviorGraph;                        // 08  src: GUESS (medium)
     unsigned short unk10;               // 10
     unsigned char _pad_12[0x6];
 };
@@ -19,10 +19,10 @@ namespace {
 // Struct_140be1f70_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140be1f70_table {
     unsigned char _pad_0[0x8];
-    Struct_140be1f70_slot* unk08;       // 08
-    unsigned int unk10;                 // 10
+    Struct_140be1f70_slot* entries;       // 08  src: GUESS (medium)
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned unk18;  // 18
+    unsigned count;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140be1f70_table) == 0x20, "Struct_140be1f70_table layout");
 }
@@ -40,11 +40,11 @@ extern "C" unsigned sub_140be1f70(Struct_140be1f70_table* table /* src: GUESS (m
     Functor functor;  // src: GUESS (medium)
     functor.vtbl = vtbl_1417efb40;
     functor.owner = table;
-    unsigned slotIndex = BSTArrayBase_AddUninitialized(&table->unk18, &functor, table->unk10, 0x18);  // src: GUESS (medium)
+    unsigned slotIndex = BSTArrayBase_AddUninitialized(&table->count, &functor, table->capacity, 0x18);  // src: GUESS (medium)
     if (slotIndex != 0xFFFFFFFFu) {
-        Struct_140be1f70_slot* slot = &table->unk08[slotIndex];  // src: GUESS (medium)
-        slot->unk00 = first;
-        slot->unk08 = second;
+        Struct_140be1f70_slot* slot = &table->entries[slotIndex];  // src: GUESS (medium)
+        slot->generator = first;
+        slot->behaviorGraph = second;
         slot->unk10 = 0;
     }
     return slotIndex;  // src: GUESS (low)

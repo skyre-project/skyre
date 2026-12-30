@@ -11,10 +11,10 @@ struct MemoryManager;
 namespace {
 // Struct_140999120_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140999120_record {
-    void* unk00;                        // 00
-    int unk08;                          // 08
+    void* fullName;                        // 00  src: GUESS (medium)
+    int sourceId;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];           // 10
+    unsigned char text[0x8];           // 10  src: GUESS (medium)
     int unk18;                          // 18
     int unk1C;                          // 1C
     int unk20;                          // 20
@@ -44,8 +44,8 @@ struct TagScope {
 
 // init record {vptr-slot@0, +8 int, +0x10 sub-object, +0x18 int, +0x1c, +0x20, +0x28 qword, +0x30 byte}
 extern "C" char* sub_140999120(Struct_140999120_record* record /* src: GUESS (medium) */, int* srcId /* src: GUESS (medium) */, TESFullName* owner /* src: GUESS (low) */, int value /* src: GUESS (medium) */) {
-    record->unk08 = *srcId;
-    BGSLocalizedString_ctor(&record->unk10);  // embedded sub-object constructor (TESBoundObject)
+    record->sourceId = *srcId;
+    BGSLocalizedString_ctor(&record->text);  // embedded sub-object constructor (TESBoundObject)
     record->unk18 = value;
     TESFullName* result = 0;  // src: GUESS (medium)
     record->unk1C = 0;
@@ -61,7 +61,7 @@ extern "C" char* sub_140999120(Struct_140999120_record* record /* src: GUESS (me
         TESFullName* obj = (TESFullName*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium)
         if (obj)
             result = obj->Construct(owner);  // FullName-style init on the new object (TESFullName)
-        record->unk00 = result;
+        record->fullName = result;
     }
     return (char*)record;  // src: GUESS (low)
 }

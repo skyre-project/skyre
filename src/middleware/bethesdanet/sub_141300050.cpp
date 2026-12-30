@@ -7,10 +7,10 @@ namespace {
 // Struct_141300050_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141300050_a1 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
-    unsigned char unk20;                // 20
+    unsigned long long end;           // 08  src: GUESS (medium)
+    unsigned long long capacityEnd;           // 10  src: GUESS (medium)
+    unsigned long long length;           // 18  src: GUESS (medium)
+    unsigned char inlineText;                // 20  src: GUESS (medium)
     unsigned char _pad_21[0x7];
 };
 static_assert(sizeof(Struct_141300050_a1) == 0x28, "Struct_141300050_a1 layout");
@@ -22,11 +22,11 @@ extern "C" char DAT_141ae7008[];
 extern "C" __int64 sub_141300050(Struct_141300050_a1* self, unsigned int number /* src: GUESS (medium) */, void* unusedArg /* src: GUESS (low) */, void* formatArgs /* src: GUESS (medium) */) {
     try {
         *(uint64_t*)self = 0;
-        self->unk08 = 0;
-        self->unk10 = 0;
-        self->unk18 = 0;
-        self->unk20 = 0;
-        self->unk08 = *(uint64_t*)self;
+        self->end = 0;
+        self->capacityEnd = 0;
+        self->length = 0;
+        self->inlineText = 0;
+        self->end = *(uint64_t*)self;
         bnet_impl_detail_FixedString_format(self, DAT_141ae7008, number, formatArgs);
     } catch (...) {
         throw;

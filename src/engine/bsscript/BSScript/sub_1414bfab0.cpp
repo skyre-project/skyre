@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_1414bfab0_unk00) == 0x20, "Struct_1414bfab0_unk00 la
 namespace {
 // Struct_1414bfab0_outFlag: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414bfab0_outFlag {
-    unsigned char unk00;  // 00
+    unsigned char isDataValid;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x7];
 };
 static_assert(sizeof(Struct_1414bfab0_outFlag) == 0x8, "Struct_1414bfab0_outFlag layout");
@@ -32,17 +32,17 @@ namespace {
 struct Struct_1414bfab0_vm {
     Struct_1414bfab0_unk00* unk00;  // 00
     unsigned char _pad_8[0x10];
-    unsigned char unk18[0x9428];        // 18
-    unsigned unk9440;                   // 9440
+    unsigned char handlePolicy[0x9428];        // 18  src: GUESS (medium)
+    unsigned arraysLock;                   // 9440  src: GUESS (medium)
     unsigned char _pad_9444[0x3C];
-    unsigned char unk9480[0x4];         // 9480
-    unsigned int unk9484;               // 9484
+    unsigned char arrayTable[0x4];         // 9480  src: GUESS (medium)
+    unsigned int arrayTableCapacity;               // 9484  src: GUESS (medium)
     unsigned char _pad_9488[0x8];
     void* sentinel;  // 9490  src: GUESS (low)
     unsigned char _pad_9498[0x8];
     void* table;  // 94A0  src: GUESS (low)
     unsigned char _pad_94A8[0x48];
-    unsigned char unk94F0[0x1];  // 94F0 only its address is used: extent unknown
+    unsigned char stringTable[0x1];  // 94F0 only its address is used: extent unknown  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414bfab0_vm) == 0x94F8, "Struct_1414bfab0_vm layout");
 }
@@ -178,7 +178,7 @@ extern "C" bool sub_1414bfab0(Struct_1414bfab0_vm* vm /* src: GUESS (medium) */,
     if (*aruiArrayCount > 0) {
         while (ok) {
             bool readOk;
-            char* handlePolicy = (char*)&vm->unk18;
+            char* handlePolicy = (char*)&vm->handlePolicy;
             if ((*(bool (**)(void*, void*, uint64_t*))(*(char**)handlePolicy + 0x70))(handlePolicy, aStorage, &handle) &&
                 aStorage->Read(1, &rawType) == 0) {
                 readOk = true;
@@ -190,7 +190,7 @@ extern "C" bool sub_1414bfab0(Struct_1414bfab0_vm* vm /* src: GUESS (medium) */,
             if (rawType <= 5 || (unsigned char)(rawType - 0xB) <= 4) {
                 typeVal = rawType;
                 if (typeVal == 1) {
-                    if (!readOk || !BSScript_Internal_ReadableStringTable_ReadString((char*)&vm->unk94F0, aStorage, &str.data)) {
+                    if (!readOk || !BSScript_Internal_ReadableStringTable_ReadString((char*)&vm->stringTable, aStorage, &str.data)) {
                         ok = false;
                         ((BSScript__Internal__VirtualMachine*)vm)->PostErrorToLogger_3((const char*)("Unable to load array table entry from save game"), 2);
                         goto next_iter;
@@ -202,7 +202,7 @@ extern "C" bool sub_1414bfab0(Struct_1414bfab0_vm* vm /* src: GUESS (medium) */,
                 crt_sprintf_s_18990(buf1, 0x400, "Loaded invalid type %d for array 0x%X", (unsigned int)rawType, handle);
                 ((BSScript__Internal__VirtualMachine*)vm)->PostErrorToLogger_3((const char*)buf1, 2);
                 typeVal = 0;
-                arbDataValid->unk00 = 0;
+                arbDataValid->isDataValid = 0;
             }
 
             if (BSFixedString_QEmptyString_guard > boot_tls2a08) {
@@ -250,13 +250,13 @@ extern "C" bool sub_1414bfab0(Struct_1414bfab0_vm* vm /* src: GUESS (medium) */,
             }
 
             if ((unsigned char)typeVal != 0 && BSScript_Internal_VirtualMachine_CreateArrayImpl((char*)vm, &typeDesc, arrLen, &arr1.p) && arr1.p != nullptr) {
-                SpinLockGuard guard((unsigned*)&vm->unk9440);
+                SpinLockGuard guard((unsigned*)&vm->arraysLock);
                 unsigned int hash;
                 BSCRC32_CRC_8Bytes(&hash, handle);
 
                 ScatterEntry* table = (ScatterEntry*)vm->table;
                 if (table) {
-                    unsigned int mask = vm->unk9484 - 1;
+                    unsigned int mask = vm->arrayTableCapacity - 1;
                     ScatterEntry* entry = &table[hash & mask];
                     if (entry->next != nullptr) {
                         ScatterEntry* sentinel = (ScatterEntry*)vm->sentinel;
@@ -282,19 +282,19 @@ extern "C" bool sub_1414bfab0(Struct_1414bfab0_vm* vm /* src: GUESS (medium) */,
                                 "Duplicate array handle 0x%X loaded from object handle table - second object ignored",
                                 handle);
                             ((BSScript__Internal__VirtualMachine*)vm)->PostErrorToLogger_3((const char*)buf2, 2);
-                            arbDataValid->unk00 = 0;
+                            arbDataValid->isDataValid = 0;
                             goto unlock_done;
                         }
                     }
                 }
             insert_entry:
-                HashMap_FindOrInsert_c5dd0((char*)&vm->unk9480, &handle, &arr1.p);
+                HashMap_FindOrInsert_c5dd0((char*)&vm->arrayTable, &handle, &arr1.p);
             unlock_done:;
             } else {
                 char buf3[1024];
                 crt_sprintf_s_18990(buf3, 0x400, "Unable to re-create array 0x%08X", handle);
                 ((BSScript__Internal__VirtualMachine*)vm)->PostErrorToLogger_3((const char*)buf3, 2);
-                arbDataValid->unk00 = 0;
+                arbDataValid->isDataValid = 0;
             }
 
         next_iter:

@@ -7,7 +7,7 @@ namespace {
 // Struct_140df9920_unk18: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140df9920_unk18 {
     unsigned char _pad_0[0x1C];
-    unsigned int unk1C;  // 1C
+    unsigned int fontFlags;  // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140df9920_unk18) == 0x20, "Struct_140df9920_unk18 layout");
 }
@@ -15,8 +15,8 @@ static_assert(sizeof(Struct_140df9920_unk18) == 0x20, "Struct_140df9920_unk18 la
 namespace {
 // Struct_140df9920_v13: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140df9920_v13 {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long entryCount;           // 00  src: GUESS (medium)
+    unsigned long long sizeMask;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140df9920_v13) == 0x10, "Struct_140df9920_v13 layout");
 }
@@ -34,11 +34,11 @@ namespace {
 // Struct_140df9920_v3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140df9920_v3 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int styleFlags;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned long long unk18;  // 18
+    unsigned long long name;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x10];
-    Struct_140df9920_v3_unk30* unk30;  // 30
+    Struct_140df9920_v3_unk30* font;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140df9920_v3) == 0x38, "Struct_140df9920_v3 layout");
 }
@@ -47,29 +47,29 @@ extern "C" void BSTScatterTable_Resize_fc6f0(void* tbl, void* a2, unsigned long 
 
 extern "C" unsigned long long sub_140df9920(void** self, void* pmemAddr /* src: GUESS (medium) */, void** key /* src: GUESS (medium) */) {
     Struct_140df9920_v3* fontHandle = (Struct_140df9920_v3*)*key;
-    unsigned long long* ownNameData = (unsigned long long*)(fontHandle->unk18 & ~3ull);
+    unsigned long long* ownNameData = (unsigned long long*)(fontHandle->name & ~3ull);
     const char* fontName;
     if ((*ownNameData & 0x7FFFFFFFFFFFFFFFull) == 0) {
-        char* obj = fontHandle->unk30->unk18;
+        char* obj = fontHandle->font->unk18;
         typedef const char* (*Fn)(void*);
         fontName = (*(Fn**)obj)[0x78 / 8](obj);
     } else {
         fontName = (const char*)ownNameData + 0xC;
     }
     unsigned long long len = -1;
-    unsigned unk10 = fontHandle->unk10;
-    unsigned fontFlags = ((Struct_140df9920_unk18*)fontHandle->unk30->unk18)->unk1C;
+    unsigned unk10 = fontHandle->styleFlags;
+    unsigned fontFlags = ((Struct_140df9920_unk18*)fontHandle->font->unk18)->fontFlags;
     do { ++len; } while (fontName[len]);
     unsigned long long nameHash = GString_BernsteinHashFunctionCIS(fontName, len, 0x1505);
     Struct_140df9920_v13* tableData = (Struct_140df9920_v13*)(*self);
     unsigned long long keyHash = ((unsigned long long)unk10 | (unsigned long long)fontFlags) & 3 ^ nameHash;
     unsigned long long cap;
     if (tableData) {
-        unsigned long long unk08 = tableData->unk08;
+        unsigned long long unk08 = tableData->sizeMask;
         // retail +0xa9: lea rdx,[r8*4+4]; lea rcx,[rax+rax*4]; cmp rcx,rdx; jbe +0xcd (skip the resize) -- grow only
         // when 5*count > 4*(mask+1). The test was inverted here: EVERY insert doubled the table (8 entries * 2^n,
         // 0x18 bytes each: 384 MB at the 21st font handle), which exhausted the Scaleform system allocator.
-        if (5 * tableData->unk00 > 4 * unk08 + 4) {
+        if (5 * tableData->entryCount > 4 * unk08 + 4) {
             cap = 2 * unk08 + 2;
         } else {
             goto skip;

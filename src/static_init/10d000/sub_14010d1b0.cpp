@@ -7,15 +7,15 @@ namespace {
 // Struct_14010d1b0_a1: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 4 accesses, class not known)
 struct Struct_14010d1b0_a1 {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
-    long long unk18;                    // 18
+    long long length;                    // 10  src: GUESS (medium)
+    long long capacity;                    // 18  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_14010d1b0_buf: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14010d1b0_buf {
-    long long unk00;                    // 00
+    long long allocationBase;                    // 00  src: GUESS (medium)
 };
 }
 extern "C" void* memcpy(void*, const void*, unsigned long long);
@@ -27,11 +27,11 @@ extern "C" void* MemoryManager_AllocAligned_0ec50(unsigned long long n);  // 140
 extern "C" __declspec(noreturn) void ThrowStringLengthError(void);                // _Xlength_error
 
 extern "C" long long* sub_14010d1b0(long long* self, const void* src, size_t n) {
-    unsigned long long cap = (unsigned long long)((Struct_14010d1b0_a1*)self)->unk18;
+    unsigned long long cap = (unsigned long long)((Struct_14010d1b0_a1*)self)->capacity;
     if (n <= cap) {
         long long* dst = self;
         if (0x10 <= cap) dst = (long long*)self[0];
-        ((Struct_14010d1b0_a1*)self)->unk10 = n;
+        ((Struct_14010d1b0_a1*)self)->length = n;
         memmove(dst, src, n);
         ((char*)dst)[n] = 0;
     } else {
@@ -44,8 +44,8 @@ extern "C" long long* sub_14010d1b0(long long* self, const void* src, size_t n) 
             if (want < grown) newcap = grown;
         }
         char* p = (char*)MemoryManager_AllocAligned_0ec50(newcap + 1);
-        ((Struct_14010d1b0_a1*)self)->unk10 = n;
-        ((Struct_14010d1b0_a1*)self)->unk18 = newcap;
+        ((Struct_14010d1b0_a1*)self)->length = n;
+        ((Struct_14010d1b0_a1*)self)->capacity = newcap;
         memcpy(p, src, n);
         p[n] = 0;
         if (0x10 <= cap) {
@@ -53,7 +53,7 @@ extern "C" long long* sub_14010d1b0(long long* self, const void* src, size_t n) 
             unsigned long long sz = cap + 1;
             long long base = buf;
             if (0x1000 <= sz) {
-                base = ((Struct_14010d1b0_buf*)buf)[-1].unk00;
+                base = ((Struct_14010d1b0_buf*)buf)[-1].allocationBase;
                 sz = cap + 0x28;
                 if ((unsigned long long)(buf - base - 8) > 0x1f)
                     _invalid_parameter_noinfo_noreturn();

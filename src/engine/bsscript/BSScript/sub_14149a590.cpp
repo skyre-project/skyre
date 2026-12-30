@@ -7,9 +7,9 @@ namespace {
 // Struct_14149a590_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14149a590_cur {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int count;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14149a590_cur) == 0x18, "Struct_14149a590_cur layout");
 }
@@ -21,9 +21,9 @@ namespace {
 // Struct_14149a590_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14149a590_self {
     unsigned char _pad_0[0x60];
-    unsigned long unk60;  // 60
+    unsigned long lock;  // 60  src: GUESS (medium)
     unsigned char _pad_64[0x10];
-    unsigned int unk74;  // 74
+    unsigned int capacity;  // 74  src: GUESS (medium)
     unsigned char _pad_78[0x18];
     void* entries;  // 90  src: GUESS (low)
 };
@@ -34,7 +34,7 @@ extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199
 
 extern "C" unsigned int sub_14149a590(Struct_14149a590_self* self /* src: GUESS (medium) */) {
     Opaque_14149a590_lockGuard* lockGuard = 0;  // src: GUESS (medium)
-    BSAutoLock_BSSpinLock_ctor(&lockGuard, &self->unk60);
+    BSAutoLock_BSSpinLock_ctor(&lockGuard, &self->lock);
     char* entries = (char*)self->entries;  // src: GUESS (medium)
     unsigned int total = 0;  // src: GUESS (medium)
     Struct_14149a590_cur* cur = 0;  // src: GUESS (medium)
@@ -43,25 +43,25 @@ extern "C" unsigned int sub_14149a590(Struct_14149a590_self* self /* src: GUESS 
     if (entries) {
         char found = 0;  // src: GUESS (medium)
         cur = (Struct_14149a590_cur*)entries;
-        end = entries + 0x18 * self->unk74;
+        end = entries + 0x18 * self->capacity;
         // Skip forward to the first entry whose +0x10 field is non-null.
         do {
             if ((char*)cur >= end)
                 break;
-            if (cur->unk10)
+            if (cur->next)
                 found = 1;
             else
                 ++cur;
         } while (!found);
-        stop = entries + 0x18 * self->unk74;
+        stop = entries + 0x18 * self->capacity;
     } else {
         stop = 0;
     }
     while ((char*)cur != stop) {
-        total += cur->unk08;
+        total += cur->count;
         do
             ++cur;
-        while ((char*)cur < end && !cur->unk10);
+        while ((char*)cur < end && !cur->next);
     }
     // Release the recursive guard only if this thread owns it.
     unsigned int* guardData = (unsigned int*)lockGuard;  // src: GUESS (medium)

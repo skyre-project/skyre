@@ -247,7 +247,7 @@ namespace {
 // Struct_1409c0d30_src: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409c0d30_src {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* scriptObject;                        // 08  src: GUESS (medium)
     void* unk10;                        // 10
     void* unk18;                        // 18
 };
@@ -754,10 +754,10 @@ volatile long* BSScript::CopyTaggedValue(Struct_1409bfad0* dst /* src: GUESS (me
     dst->unk00 = *srcKey;
     int kind = *(int*)src;  // src: GUESS (medium)
     dst->unk08 = kind;
-    volatile long* refOut = *(volatile long**)&src->unk08;  // src: GUESS (low)
+    volatile long* refOut = *(volatile long**)&src->scriptObject;  // src: GUESS (low)
     *(volatile long**)&dst->unk10 = refOut;
     if (kind == 1) {
-        BSScript__Object* obj = (BSScript__Object*)(*(char**)&src->unk08);  // src: GUESS (medium)
+        BSScript__Object* obj = (BSScript__Object*)(*(char**)&src->scriptObject);  // src: GUESS (medium)
         if (obj)
             obj->IncRef();  // BSScript::Object::IncRef
         dst->unk18 = src->unk10;

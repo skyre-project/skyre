@@ -8,10 +8,10 @@ namespace {
 // Struct_141608720_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141608720_self {
     unsigned char _pad_0[0xB9];
-    char unkB9;                         // B9
-    char unkBA;                         // BA
+    char requestedState;                         // B9  src: GUESS (low)
+    char currentState;                         // BA  src: GUESS (low)
     unsigned char _pad_BB[0x1D];
-    void* unkD8;  // D8
+    void* cachedLayout;  // D8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141608720_self) == 0xE0, "Struct_141608720_self layout");
 }
@@ -19,12 +19,12 @@ extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 
 extern "C" void sub_141608720(Struct_141608720_self* self /* src: GUESS (high) */, char newFlag /* src: GUESS (medium) */) {
     // Only refresh the held pointer when the flag actually changes.
-    if (self->unkBA != newFlag) {
-        Opaque_141608720_heldPtr* heldPtr = (Opaque_141608720_heldPtr*)self->unkD8;  // src: GUESS (medium)
+    if (self->currentState != newFlag) {
+        Opaque_141608720_heldPtr* heldPtr = (Opaque_141608720_heldPtr*)self->cachedLayout;  // src: GUESS (medium)
         if (heldPtr)
             GRefCountNTSImpl_Release(heldPtr);
-        self->unkD8 = 0;
-        self->unkBA = newFlag;
-        self->unkB9 = newFlag;
+        self->cachedLayout = 0;
+        self->currentState = newFlag;
+        self->requestedState = newFlag;
     }
 }

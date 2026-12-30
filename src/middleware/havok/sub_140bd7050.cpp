@@ -4,7 +4,7 @@
 namespace {
 // Struct_140bd7050_s_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140bd7050_s_el {
-    unsigned char unk00[0x10];  // 00
+    unsigned char entry[0x10];  // 00  src: GUESS (low)
 };
 }
 
@@ -12,7 +12,7 @@ namespace {
 // Struct_140bd7050_s: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bd7050_s {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int capacity;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bd7050_s) == 0x14, "Struct_140bd7050_s layout");
 }
@@ -21,9 +21,9 @@ namespace {
 // Struct_140bd7050_o: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bd7050_o {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140bd7050_o) == 0x20, "Struct_140bd7050_o layout");
@@ -45,29 +45,29 @@ struct V16x {
 extern "C" long long* sub_140bd7050(Struct_140bd7050_s* s, Struct_140bd7050_o* o) {
     ((long long*)s)[0] = 0;
     ((long long*)s)[1] = 0;
-    s->unk10 = 0;
+    s->capacity = 0;
     BSTArrayBase_ctor((long long*)s + 3);
     try {
         Fn23 f1;
         f1.vt = vtbl_1417efb40;
         f1.arr = s;
         try {
-            BSTArrayBase_InitialReserve((long long*)s + 3, &f1, o->unk18, 0x10);
+            BSTArrayBase_InitialReserve((long long*)s + 3, &f1, o->count, 0x10);
         } catch (...) {
             dtor_14010fca0(&f1);
             throw;
         }
         f1.vt = vtbl_1417e1408;
-        if (o->unk18 != 0) {
-            unsigned* p = (unsigned int*)o->unk08;
-            unsigned* e = p + (unsigned long long)o->unk18 * 4;
+        if (o->count != 0) {
+            unsigned* p = (unsigned int*)o->entries;
+            unsigned* e = p + (unsigned long long)o->count * 4;
             for (; p != e; p = p + 4) {
                 Fn23 f2;
                 f2.vt = vtbl_1417efb40;
                 f2.arr = s;
                 unsigned idx;
                 try {
-                    idx = BSTArrayBase_AddUninitialized((long long*)s + 3, &f2, s->unk10, 0x10);
+                    idx = BSTArrayBase_AddUninitialized((long long*)s + 3, &f2, s->capacity, 0x10);
                 } catch (...) {
                     dtor_14010fca0(&f2);
                     throw;

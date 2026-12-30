@@ -32,7 +32,7 @@ namespace {
 struct Struct_140236a60_entry {
     int entryVal;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    Struct_140236a60_entry_unk08* unk08;  // 08
+    Struct_140236a60_entry_unk08* boundObject;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140236a60_entry) == 0x10, "Struct_140236a60_entry layout");
 }
@@ -40,9 +40,9 @@ static_assert(sizeof(Struct_140236a60_entry) == 0x10, "Struct_140236a60_entry la
 namespace {
 // Struct_140236a60_listItem: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140236a60_listItem {
-    void* unk00;  // 00
+    void* boundObject;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int countDelta;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140236a60_listItem) == 0x18, "Struct_140236a60_listItem layout");
@@ -109,8 +109,8 @@ extern "C" void* sub_140236a60(Struct_140236a60_self* self /* src: GUESS (medium
         goto L24;
     do {
         entry = (Struct_140236a60_entry*)entries[index];
-        if (entry && entry->unk08->unk1A == 0x1f)
-            found = (TESBoundObject*)entry->unk08;
+        if (entry && entry->boundObject->unk1A == 0x1f)
+            found = (TESBoundObject*)entry->boundObject;
         if (!found)
             goto L22;
         node = (Struct_140236a60_node*)*(char***)self;
@@ -143,8 +143,8 @@ L24:
             do {
                 listItem = (Struct_140236a60_listItem*)listNode->listItem;
                 if (listItem) {
-                    found = (TESBoundObject*)listItem->unk00;
-                    if (found->formType == 0x1f && found && listItem->unk10) {
+                    found = (TESBoundObject*)listItem->boundObject;
+                    if (found->formType == 0x1f && found && listItem->countDelta) {
                         ownerRef = (TESObjectREFR*)self->ownerRef;
                         ownerContainer = ownerRef ? (InventoryChanges*)ownerRef->GetContainer() : 0;
                         if (!TESContainer_HasItem(ownerContainer, found))  // src: GUESS (low)

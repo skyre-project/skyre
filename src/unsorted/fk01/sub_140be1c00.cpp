@@ -10,8 +10,8 @@ namespace {
 // Struct_140be1c00_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140be1c00_arr {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned int unk10;                 // 10
+    unsigned long long entries;           // 08  src: GUESS (medium)
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140be1c00_arr) == 0x18, "Struct_140be1c00_arr layout");
@@ -21,11 +21,11 @@ namespace {
 // Struct_140be1c00_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140be1c00_dst {
     unsigned char _pad_0[0x8];
-    float unk08;                        // 08
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
-    bool unk18;                         // 18
+    float playbackSpeed;                        // 08  src: GUESS (medium)
+    float rangeMin;                        // 0C  src: GUESS (medium)
+    float rangeMax;                        // 10  src: GUESS (medium)
+    float localTime;                        // 14  src: GUESS (medium)
+    bool isFlagged;                         // 18  src: GUESS (low)
     unsigned char _pad_19[0x7];
 };
 static_assert(sizeof(Struct_140be1c00_dst) == 0x20, "Struct_140be1c00_dst layout");
@@ -90,16 +90,16 @@ extern "C" bool sub_140be1c00(_A0x3d37f7d5__ClipAddingFunctor* self, u64 unusedK
     unsigned idx;
     {
         ScrapAllocFunctor func((void*)arr);
-        idx = BSTArrayBase_AddUninitialized((unsigned*)((uintptr_t)arr + 0x18), &func, arr->unk10, 0x20);
+        idx = BSTArrayBase_AddUninitialized((unsigned*)((uintptr_t)arr + 0x18), &func, arr->capacity, 0x20);
     }
 
-    Struct_140be1c00_dst* dst = &((Struct_140be1c00_dst*)arr->unk08)[(uintptr_t)idx];
+    Struct_140be1c00_dst* dst = &((Struct_140be1c00_dst*)arr->entries)[(uintptr_t)idx];
     BSFixedString_ctor_b1040(dst, &item.str.data);
-    dst->unk08 = item.f0;
-    dst->unk0C = item.f1;
-    dst->unk10 = item.f2;
-    dst->unk14 = item.f3;
-    dst->unk18 = item.flag;
+    dst->playbackSpeed = item.f0;
+    dst->rangeMin = item.f1;
+    dst->rangeMax = item.f2;
+    dst->localTime = item.f3;
+    dst->isFlagged = item.flag;
 
     return true;
 }

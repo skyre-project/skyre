@@ -19,7 +19,7 @@ namespace {
 // Struct_140cf5a40_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cf5a40_r {
     unsigned char _pad_0[0x98];
-    unsigned char unk98[0x8];  // 98  src: SHAPE (embedded object: address only)
+    unsigned char objectInterface[0x8];  // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cf5a40_r) == 0xA0, "Struct_140cf5a40_r layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_140cf5a40_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cf5a40_unk00 {
     unsigned char _pad_0[0x58];
-    void* unk58;  // 58
+    void* rootCharacter;  // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140cf5a40_unk00) == 0x60, "Struct_140cf5a40_unk00 layout");
 }
@@ -46,7 +46,7 @@ namespace {
 // Struct_140cf5a40_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cf5a40_owner {
     unsigned char _pad_0[0xF0];
-    Struct_140cf5a40_unkF0* unkF0;  // F0
+    Struct_140cf5a40_unkF0* globalContext;  // F0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140cf5a40_owner) == 0xF8, "Struct_140cf5a40_owner layout");
 }
@@ -55,7 +55,7 @@ namespace {
 // Struct_140cf5a40_rc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cf5a40_rc {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cf5a40_rc) == 0x14, "Struct_140cf5a40_rc layout");
 }
@@ -93,19 +93,19 @@ static __forceinline void ClearVar(char* var) {
 extern "C" bool sub_140cf5a40(Struct_140cf5a40* ctx, VObj* obj, void* x, char* var, bool flag) {
     if (flag) {
         Struct_140cf5a40_r* r = (Struct_140cf5a40_r*)GFxCharacterHandle_ResolveCharacter(obj, ctx->unk00);
-        if (r == 0 || (obj = (VObj*)&r->unk98) == 0) {
+        if (r == 0 || (obj = (VObj*)&r->objectInterface) == 0) {
             ClearVar(var);
             return false;
         }
     }
     Out out;
     out.kind = 0;
-    VObj* q58 = (VObj*)((Struct_140cf5a40_unk00*)ctx->unk00)->unk58;
+    VObj* q58 = (VObj*)((Struct_140cf5a40_unk00*)ctx->unk00)->rootCharacter;
     Struct_140cf5a40_owner* owner = (Struct_140cf5a40_owner*)((char* (*)(VObj*))q58->vt[0xe0 / 8])(q58);
-    Struct_140cf5a40_rc* rc = (Struct_140cf5a40_rc*)GASStringManager_CreateStringNode_09c80(owner->unkF0->unk4F8, x);
-    ++rc->unk10;
+    Struct_140cf5a40_rc* rc = (Struct_140cf5a40_rc*)GASStringManager_CreateStringNode_09c80(owner->globalContext->unk4F8, x);
+    ++rc->refCount;
     bool ok = ((bool (*)(VObj*, void*, void*, void*))obj->vt[0x20 / 8])(obj, owner, &rc, &out);
-    if (--rc->unk10 == 0)
+    if (--rc->refCount == 0)
         GASStringNode_ReleaseNode(rc);
     bool ret;
     if (!ok) {

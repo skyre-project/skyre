@@ -18,19 +18,19 @@ static_assert(sizeof(Struct_14091fa20_lhs_unk00) == 0x58, "Struct_14091fa20_lhs_
 namespace {
 // Struct_14091fa20_lhs: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14091fa20_lhs {
-    Struct_14091fa20_lhs_unk00* unk00;  // 00
+    Struct_14091fa20_lhs_unk00* listItem;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14091fa20_lhs) == 0x8, "Struct_14091fa20_lhs layout");
 }
 
 // body: MUDCRAB (unmapped/support/FreeFunction_91fa20.cpp)
 extern "C" int sub_14091fa20(Struct_14091fa20_lhs* lhs /* src: GUESS (medium) */, Struct_14091fa20_lhs* rhs /* src: GUESS (medium) */) {
-    TESForm* rhsForm = (TESForm*)rhs->unk00->unk40;  // src: GUESS (medium)
-    TESForm* lhsForm = (TESForm*)lhs->unk00->unk40;  // src: GUESS (medium)
+    TESForm* rhsForm = (TESForm*)rhs->listItem->unk40;  // src: GUESS (medium)
+    TESForm* lhsForm = (TESForm*)lhs->listItem->unk40;  // src: GUESS (medium)
     // compare the names, lhs against rhs; the intrinsic strcmp gives -1, 0 or 1
     const int cmp = std::strcmp((const char*)lhsForm->GetFullName(), (const char*)rhsForm->GetFullName());  // src: GUESS (low)
     if (cmp != 0)
         return cmp;
     // equal names: the word at +0x50 of each object decides
-    return (int)lhs->unk00->unk50 - (int)rhs->unk00->unk50;
+    return (int)lhs->listItem->unk50 - (int)rhs->listItem->unk50;
 }

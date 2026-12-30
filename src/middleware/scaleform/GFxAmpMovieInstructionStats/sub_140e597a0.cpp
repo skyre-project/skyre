@@ -5,8 +5,8 @@ namespace {
 // Struct_140e597a0_subArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e597a0_subArray {
     unsigned char _pad_0[0x20];
-    char* unk20;                        // 20
-    unsigned long long unk28;           // 28
+    char* records;                        // 20  src: GUESS (medium)
+    unsigned long long recordCount;           // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e597a0_subArray) == 0x30, "Struct_140e597a0_subArray layout");
 }
@@ -15,24 +15,24 @@ namespace {
 // Struct_140e597a0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e597a0_self {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    unsigned long long unk18;           // 18
+    void* subArrays;                        // 10  src: GUESS (medium)
+    unsigned long long subArrayCount;           // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e597a0_self) == 0x20, "Struct_140e597a0_self layout");
 }
 extern "C" void* sub_140e597a0(Struct_140e597a0_self* self /* src: GUESS (medium) */, unsigned int divisor /* src: GUESS (low) */) {
     // Outer loop walks the sub-array pointer table at self+0x10, count at self+0x18.
-    for (unsigned long long subArrayIndex = 0; subArrayIndex < self->unk18; ++subArrayIndex) {  // src: GUESS (medium)
+    for (unsigned long long subArrayIndex = 0; subArrayIndex < self->subArrayCount; ++subArrayIndex) {  // src: GUESS (medium)
         unsigned long long recordCount = 0;  // src: GUESS (medium)
-        Struct_140e597a0_subArray* subArray = (Struct_140e597a0_subArray*)((char**)self->unk10)[subArrayIndex];  // src: GUESS (medium)
-        if (subArray->unk28) {
+        Struct_140e597a0_subArray* subArray = (Struct_140e597a0_subArray*)((char**)self->subArrays)[subArrayIndex];  // src: GUESS (medium)
+        if (subArray->recordCount) {
             unsigned long long byteOffset = 0;  // src: GUESS (medium)
             do {
                 // Records are 16 bytes; the qword at +8 of each record is divided.
                 byteOffset += 0x10;
                 ++recordCount;
-                *(unsigned long long*)(subArray->unk20 + byteOffset - 8) /= (unsigned long long)divisor;
-            } while (recordCount < subArray->unk28);
+                *(unsigned long long*)(subArray->records + byteOffset - 8) /= (unsigned long long)divisor;
+            } while (recordCount < subArray->recordCount);
         }
     }
     return self;  // src: GUESS (low)

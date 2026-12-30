@@ -18,18 +18,18 @@ struct Struct_140ebb070_elem;
 namespace {
 // Struct_140ebb070_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ebb070_arr {
-    Struct_140ebb070_elem* unk00;       // 00
-    unsigned int unk08;                 // 08
+    Struct_140ebb070_elem* entries;       // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ebb070_arr) == 0x18, "Struct_140ebb070_arr layout");
 }
 namespace {
 // Struct_140ebb070_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ebb070_elem {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* jobFunction;                        // 00  src: GUESS (medium)
+    void* jobArgument;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ebb070_elem) == 0x10, "Struct_140ebb070_elem layout");
 }
@@ -75,11 +75,11 @@ void BSJobs__JobList::AddJob(void* first__p, TESObjectCELL* second /* src: GUESS
     Functor functor;  // src: GUESS (medium)
     functor.vt = vtbl_1417e16e8;
     functor.arr = arr;
-    unsigned idx = BSTArrayBase_AddUninitialized(&arr->unk10, &functor, arr->unk08, 0x10);  // src: GUESS (medium)
+    unsigned idx = BSTArrayBase_AddUninitialized(&arr->count, &functor, arr->capacity, 0x10);  // src: GUESS (medium)
     // Element slot idx within the array's storage; each element is 16 bytes.
-    Struct_140ebb070_elem* elem = &arr->unk00[(unsigned long long)idx];  // src: GUESS (medium)
-    elem->unk00 = first;
-    elem->unk08 = second;
+    Struct_140ebb070_elem* elem = &arr->entries[(unsigned long long)idx];  // src: GUESS (medium)
+    elem->jobFunction = first;
+    elem->jobArgument = second;
 }
 
 // sub_140ebb3d0  name: BSJobs::JobList::WaitForAll  // src: FO4_PDB (?WaitForAll@JobList@BSJobs@@SAXXZ, best candidate within its source file (tools: small pool), confidence: medium: score 8.8, 3.7 above the next one)

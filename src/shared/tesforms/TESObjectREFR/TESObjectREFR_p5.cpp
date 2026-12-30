@@ -795,9 +795,9 @@ namespace {
 // Struct_1402e4b20_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402e4b20_target {
     unsigned char _pad_0[0x40];
-    unsigned char unk40;  // 40
+    unsigned char cellFlags;  // 40  src: GUESS (low) (field of TESObjectCELL)
     unsigned char _pad_41[0xE7];
-    void* unk128;  // 128
+    void* worldSpace;  // 128  src: GUESS (low) (field of TESObjectCELL)
 };
 static_assert(sizeof(Struct_1402e4b20_target) == 0x130, "Struct_1402e4b20_target layout");
 }
@@ -1971,15 +1971,15 @@ long long TESObjectREFR::SetRefPersists(char attachFlag /* src: GUESS (medium) (
             ret = TESObjectCELL_GetPersistentCell(target);  // src: GUESS (low)
             if ((char)ret) {
                 // flag bit 0x40 set means the 0x128 link is not used
-                Opaque_1402e4b20_linked* linked = (Opaque_1402e4b20_linked*)((target->unk40 & 1) ? 0 : target->unk128);  // src: GUESS (low) (pointer at +0x128 of target)
+                Opaque_1402e4b20_linked* linked = (Opaque_1402e4b20_linked*)((target->cellFlags & 1) ? 0 : target->worldSpace);  // src: GUESS (low) (pointer at +0x128 of target)
                 TESWorldSpace_RemovePersistentRef(linked, this);
                 return ((long long (*)(void*, int))(*(const TESObjectREFR_vtbl**)this)->SetAltered)(this, 1);
             }
-        } else if (!(target->unk40 & 1)) {
+        } else if (!(target->cellFlags & 1)) {
             ret = TESObjectCELL_GetPersistentCell(target);  // src: GUESS (low)
             if (!(char)ret) {
-                if (target->unk40 & 1) return TESWorldSpace_AddPersistentRef(0, this);
-                return TESWorldSpace_AddPersistentRef(target->unk128, this);
+                if (target->cellFlags & 1) return TESWorldSpace_AddPersistentRef(0, this);
+                return TESWorldSpace_AddPersistentRef(target->worldSpace, this);
             }
         }
     }

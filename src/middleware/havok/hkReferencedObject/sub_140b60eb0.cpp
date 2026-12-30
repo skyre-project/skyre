@@ -24,7 +24,7 @@ namespace {
 // Struct_140b60eb0_ptr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b60eb0_ptr {
     unsigned char _pad_0[0x20];
-    signed char unk20;  // 20
+    signed char ownerOffset;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b60eb0_ptr) == 0x21, "Struct_140b60eb0_ptr layout");
 }
@@ -168,7 +168,7 @@ extern "C" void sub_140b60eb0(hkpRigidBody* entity, unsigned int newMotionType, 
             int count = arr16.size;
             for (int i = 0; i < count; ++i) {
                 Struct_140b60eb0_ptr* ptr = (Struct_140b60eb0_ptr*)arr16.data[i].b;
-                hkpRigidBody* other = (hkpRigidBody*)((char*)ptr + ptr->unk20);
+                hkpRigidBody* other = (hkpRigidBody*)((char*)ptr + ptr->ownerOffset);
                 if (entity->motion.type != 5 &&
                     other->motion.type != 5 &&
                     (char*)entity->simulationIsland != (char*)other->simulationIsland) {

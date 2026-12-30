@@ -14,8 +14,8 @@ static_assert(sizeof(Struct_1409bf1b0_pair) == 0x18, "Struct_1409bf1b0_pair layo
 namespace {
 // Struct_1409bf1b0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409bf1b0_self {
-    long long unk00;                    // 00
-    void* unk08;                        // 08
+    long long context;                    // 00  src: GUESS (medium)
+    void* handler;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409bf1b0_self) == 0x10, "Struct_1409bf1b0_self layout");
 }
@@ -27,9 +27,9 @@ __int64 SkyrimScript__ObjectBindPolicy__ResolveQueuedObjectFunctor::sub_1409bf1b
     Struct_1409bf1b0_self* self /* src: GUESS (low) */ = (Struct_1409bf1b0_self*)this;
     Struct_1409bf1b0_pair* pair /* src: GUESS (medium) */ = (Struct_1409bf1b0_pair*)pair__p;
     if (pair->unk00 && (pair->unk08 || pair->unk10)) {
-        char* obj = (char*)self->unk08;  // src: GUESS (medium) sub-object at +8
+        char* obj = (char*)self->handler;  // src: GUESS (medium) sub-object at +8
         (*(void (**)(void*, long long, long long*, long long*))(*(char**)obj + 0x48))(
-            obj, self->unk00, (long long*)pair, &pair->unk08);
+            obj, self->context, (long long*)pair, &pair->unk08);
     }
     return 1;
 }

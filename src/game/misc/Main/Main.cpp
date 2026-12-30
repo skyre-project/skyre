@@ -271,7 +271,7 @@ namespace {
 // Struct_14065c910_apRoom: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14065c910_apRoom {
     unsigned char _pad_0[0x140];
-    char* unk140;  // 140
+    char* portal;  // 140  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14065c910_apRoom) == 0x148, "Struct_14065c910_apRoom layout");
 }
@@ -2303,10 +2303,10 @@ char Main::IsRoomVisible(char* apRoom /* name src: FO4_PDB */) {
     targetKind = (char*)((NiObject*)apRoom)->GetRTTI();
     if (targetKind != BSPortalSharedNode_ms_RTTI) return hitResult;
     // second pass: check the two linked room entries
-    Struct_14065c910_roomData* roomData = (Struct_14065c910_roomData*)((Struct_14065c910_apRoom*)apRoom)->unk140;  // src: GUESS (low)
+    Struct_14065c910_roomData* roomData = (Struct_14065c910_roomData*)((Struct_14065c910_apRoom*)apRoom)->portal;  // src: GUESS (low)
     Struct_14065c910* roomHit1 = (Struct_14065c910*)visibilityMgr->GetVisibilityFromMap((NiNode*)roomData->unk118);  // src: GUESS (low)
     if (roomHit1) return 1;
-    roomData = (Struct_14065c910_roomData*)((Struct_14065c910_apRoom*)apRoom)->unk140;
+    roomData = (Struct_14065c910_roomData*)((Struct_14065c910_apRoom*)apRoom)->portal;
     long long roomHit2 = visibilityMgr->GetVisibilityFromMap((NiNode*)roomData->unk120);  // src: GUESS (low)
     if (roomHit2) return 1;
     return roomHit2;

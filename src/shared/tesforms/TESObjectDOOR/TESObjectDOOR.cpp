@@ -65,8 +65,8 @@ namespace {
 // Struct_140285080_otherNodeData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140285080_otherNodeData {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0xC];           // 48  src: SHAPE (embedded object: address only)
-    unsigned char unk54[0x4];           // 54  src: SHAPE (embedded object: address only)
+    unsigned char angle[0xC];           // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char location[0x4];           // 54  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140285080_otherNodeData) == 0x58, "Struct_140285080_otherNodeData layout");
 }
@@ -75,8 +75,8 @@ namespace {
 // Struct_140285080_selfNodeData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140285080_selfNodeData {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0xC];           // 48  src: SHAPE (embedded object: address only)
-    unsigned char unk54[0x4];           // 54  src: SHAPE (embedded object: address only)
+    unsigned char angle[0xC];           // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char location[0x4];           // 54  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140285080_selfNodeData) == 0x58, "Struct_140285080_selfNodeData layout");
 }
@@ -85,7 +85,7 @@ namespace {
 // Struct_140285080_otherObjRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140285080_otherObjRef {
     unsigned char _pad_0[0xB0];
-    unsigned char unkB0;  // B0
+    unsigned char doorFlags;  // B0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140285080_otherObjRef) == 0xB1, "Struct_140285080_otherObjRef layout");
 }
@@ -93,9 +93,9 @@ static_assert(sizeof(Struct_140285080_otherObjRef) == 0xB1, "Struct_140285080_ot
 namespace {
 // Struct_140285820_tnamHandles: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140285820_tnamHandles {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140285820_tnamHandles) == 0x18, "Struct_140285820_tnamHandles layout");
@@ -1170,14 +1170,14 @@ void TESObjectDOOR::LinkRandomTeleportDoors(TESObjectREFR* otherRef /* src: GUES
     char* rot_ptr1;  // src: GUESS (medium)
 
     if (otherNodeData) {
-        DoorTeleportData_SetTeleportPosition(selfTarget, (char*)&otherNodeData->unk54);
-        rot_ptr1 = (char*)&otherNodeData->unk48;
+        DoorTeleportData_SetTeleportPosition(selfTarget, (char*)&otherNodeData->location);
+        rot_ptr1 = (char*)&otherNodeData->angle;
     } else {
         otherRef->GetDeltaForAngle(&vec1, pi);
         float x = vec1.x;  // src: GUESS (low)
         float y = vec1.y;  // src: GUESS (low)
         float z = vec1.z;  // src: GUESS (low)
-        if ((otherObjRef->unkB0 & 2) != 0) {
+        if ((otherObjRef->doorFlags & 2) != 0) {
             x *= maxScale;
             y *= maxScale;
             z *= maxScale;
@@ -1208,14 +1208,14 @@ void TESObjectDOOR::LinkRandomTeleportDoors(TESObjectREFR* otherRef /* src: GUES
     char* rot_ptr2;  // src: GUESS (medium)
 
     if (selfNodeData) {
-        DoorTeleportData_SetTeleportPosition(otherTarget, (char*)&selfNodeData->unk54);
-        rot_ptr2 = (char*)&selfNodeData->unk48;
+        DoorTeleportData_SetTeleportPosition(otherTarget, (char*)&selfNodeData->location);
+        rot_ptr2 = (char*)&selfNodeData->angle;
     } else {
         self->GetDeltaForAngle(&vec1, pi);
         float x = vec1.x;  // src: GUESS (low)
         float y = vec1.y;  // src: GUESS (low)
         float z = vec1.z;  // src: GUESS (low)
-        if ((selfObjRef->unkB0 & 2) != 0) {
+        if ((selfObjRef->doorFlags & 2) != 0) {
             x *= maxScale;
             y *= maxScale;
             z *= maxScale;
@@ -1260,17 +1260,17 @@ TESObjectDOOR* TESObjectDOOR::DeletingDtor(unsigned int flags /* src: GUESS (med
     unsigned savedTag = *tlsSlot;  // src: GUESS (low)
     *tlsSlot = 0x65;
     Struct_140285820_tnamHandles* tnamHandles = (Struct_140285820_tnamHandles*)&this->randomTeleports;  // src: GUESS (medium) (TNAM handle array per header comment)
-    if (tnamHandles->unk00) {
+    if (tnamHandles->entries) {
         BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)tnamHandles);
-        tnamHandles->unk10 = 0;
+        tnamHandles->count = 0;
     }
     *tlsSlot = savedTag;
 
-    if (tnamHandles->unk00) {
+    if (tnamHandles->entries) {
         BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)tnamHandles);
-        tnamHandles->unk10 = 0;
+        tnamHandles->count = 0;
     } else {
-        BSTArrayBase_dtor_e0ca0(&tnamHandles->unk10);
+        BSTArrayBase_dtor_e0ca0(&tnamHandles->count);
     }
     BSTArrayHeapAllocator_dtor(tnamHandles);
 

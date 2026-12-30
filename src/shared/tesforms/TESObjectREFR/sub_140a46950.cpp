@@ -15,11 +15,11 @@ namespace {
 // Struct_140a46950_request: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a46950_request {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned int flags;                 // 0C  src: GUESS (low)
-    unsigned int unk10;                 // 10
+    unsigned int refHandle;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    void* unk18;  // 18
+    void* virtualMachine;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a46950_request) == 0x20, "Struct_140a46950_request layout");
 }
@@ -76,11 +76,11 @@ extern "C" char sub_140a46950(BSScript__Internal__VirtualMachine* self /* src: G
         if (request) {
             unsigned tmpOut;  // src: GUESS (low)
             unsigned* srcInfo = ref->GetHandle(&tmpOut);  // src: GUESS (low)
-            request->unk08 = 0;
+            request->refCount = 0;
             request->flags = flags;
             request->unk00 = SkyrimScript_MoveToOwnEditorLocFunctor_vftable;
-            request->unk10 = *srcInfo;
-            request->unk18 = self;
+            request->refHandle = *srcInfo;
+            request->virtualMachine = self;
             if (self)
                 _InterlockedIncrement((volatile long*)&self->_refCount);
         } else {
@@ -88,7 +88,7 @@ extern "C" char sub_140a46950(BSScript__Internal__VirtualMachine* self /* src: G
         }
         guard.p = (char*)request;
         if (request)
-            _InterlockedIncrement((volatile long*)&request->unk08);
+            _InterlockedIncrement((volatile long*)&request->refCount);
     }
     {
         bool queued = GameVM_pInstance->QueuePostRenderCall((void**)&guard.p);  // src: GUESS (medium)

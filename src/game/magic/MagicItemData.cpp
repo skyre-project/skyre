@@ -11,10 +11,10 @@ namespace {
 // Struct_140955a50_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140955a50_this {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
-    unsigned int unk28;                 // 28
+    void* objectInterface;                        // 20  src: GUESS (medium)
+    unsigned int valueType;                 // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
-    void* unk30;  // 30
+    void* managedObject;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140955a50_this) == 0x38, "Struct_140955a50_this layout");
 }
@@ -200,9 +200,9 @@ MagicItemData* MagicItemData::Construct(void** movieSlot /* src: GUESS (medium) 
 void MagicItemData::Destruct() {
     SKD_FN(140955a50);
     // flag 0x40 marks the member at +0x20 as owned, so it is released first
-    if ((((Struct_140955a50_this*)this)->unk28 & 0x40) != 0) {
-        GFxValue_ObjectInterface_ObjectRelease(((Struct_140955a50_this*)this)->unk20, (char*)&((Struct_140955a50_this*)this)->unk20, (int*)((Struct_140955a50_this*)this)->unk30);
-        ((Struct_140955a50_this*)this)->unk20 = 0;
+    if ((((Struct_140955a50_this*)this)->valueType & 0x40) != 0) {
+        GFxValue_ObjectInterface_ObjectRelease(((Struct_140955a50_this*)this)->objectInterface, (char*)&((Struct_140955a50_this*)this)->objectInterface, (int*)((Struct_140955a50_this*)this)->managedObject);
+        ((Struct_140955a50_this*)this)->objectInterface = 0;
     }
     *(void**)this = MagicItemData_vftable;
     FreeBlockAndNull((void**)&this->effectDesc);

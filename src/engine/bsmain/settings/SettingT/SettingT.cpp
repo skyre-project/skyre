@@ -31,12 +31,12 @@ namespace {
 // Struct_140329ad0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140329ad0_this {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
-    unsigned int unk20;                 // 20
+    void* floatSetting;                        // 18  src: GUESS (medium)
+    unsigned int floatValue;                 // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
-    char* unk28;                        // 28
-    unsigned char unk30[0xF];           // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk3F[0x1];           // 3F  src: SHAPE (embedded object: address only)
+    char* floatName;                        // 28  src: GUESS (medium)
+    unsigned char nameBuffer[0xF];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char floatNameBuffer[0x1];           // 3F  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140329ad0_this) == 0x40, "Struct_140329ad0_this layout");
 }
@@ -45,10 +45,10 @@ namespace {
 // Struct_1410a1b10_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410a1b10_this {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;  // 20
+    unsigned int isInitialized;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
-    char* unk28;                        // 28
-    void* unk30;                        // 30
+    char* jobQueue;                        // 28  src: GUESS (medium)
+    void* refObject;                        // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410a1b10_this) == 0x38, "Struct_1410a1b10_this layout");
 }
@@ -134,8 +134,8 @@ void* SettingT::DeletingDtor_INIPrefSettingCollection(unsigned int flags /* src:
 // Builds two INIPref setting-collection entries (sprintf_s-formatted names, vtable 0x1417efb70) and calls their vtable slot 8 under a TLS tag.
 SettingT* SettingT::Construct_140329ad0() {
     SKD_FN(140329ad0);
-    crt_sprintf_s_18990((char*)((Struct_140329ad0_this*)this)->unk30, 0xF, str_SIS, g_pszuID, g_SettingT_ctor_count, g_pszAudioMenu);  // src: GUESS (low)
-    this->name = (char*)((Struct_140329ad0_this*)this)->unk30;
+    crt_sprintf_s_18990((char*)((Struct_140329ad0_this*)this)->nameBuffer, 0xF, str_SIS, g_pszuID, g_SettingT_ctor_count, g_pszAudioMenu);  // src: GUESS (low)
+    this->name = (char*)((Struct_140329ad0_this*)this)->nameBuffer;
     *(int*)&this->data = 0;
     *(void**)this = SettingT_INIPrefSettingCollection_vftable;
     {
@@ -144,15 +144,15 @@ SettingT* SettingT::Construct_140329ad0() {
         INISettingCollection* iniCollection = SettingT_INIPrefSettingCollection_InitCollection();  // src: GUESS (medium)
         iniCollection->InsertSetting(this);
     }
-    crt_sprintf_s_18990((char*)((Struct_140329ad0_this*)this)->unk3F, 0x10, str_SIS, g_pszfVal, g_SettingT_ctor_count, g_pszAudioMenu);  // src: GUESS (low)
-    ((Struct_140329ad0_this*)this)->unk28 = (char*)((Struct_140329ad0_this*)this)->unk3F;
-    ((Struct_140329ad0_this*)this)->unk20 = 0x3F800000u;
-    ((Struct_140329ad0_this*)this)->unk18 = SettingT_INIPrefSettingCollection_vftable;
+    crt_sprintf_s_18990((char*)((Struct_140329ad0_this*)this)->floatNameBuffer, 0x10, str_SIS, g_pszfVal, g_SettingT_ctor_count, g_pszAudioMenu);  // src: GUESS (low)
+    ((Struct_140329ad0_this*)this)->floatName = (char*)((Struct_140329ad0_this*)this)->floatNameBuffer;
+    ((Struct_140329ad0_this*)this)->floatValue = 0x3F800000u;
+    ((Struct_140329ad0_this*)this)->floatSetting = SettingT_INIPrefSettingCollection_vftable;
     {
         char* tls = ((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
         TagScope g((unsigned*)(tls + 0x768));  // src: GUESS (low)
         INISettingCollection* iniCollection = SettingT_INIPrefSettingCollection_InitCollection();  // src: GUESS (medium)
-        iniCollection->InsertSetting(&((Struct_140329ad0_this*)this)->unk18);
+        iniCollection->InsertSetting(&((Struct_140329ad0_this*)this)->floatSetting);
     }
     g_SettingT_ctor_count++;
     return this;  // src: GUESS (low)
@@ -200,8 +200,8 @@ void SettingT::Shutdown() {
     unsigned prevTag = *tlsSlot;  // src: GUESS (medium)
     *tlsSlot = 0x2F;
 
-    if (((Struct_1410a1b10_this*)this)->unk20 != 0) {
-        char* buf = ((Struct_1410a1b10_this*)this)->unk28;  // src: GUESS (medium)
+    if (((Struct_1410a1b10_this*)this)->isInitialized != 0) {
+        char* buf = ((Struct_1410a1b10_this*)this)->jobQueue;  // src: GUESS (medium)
         if (buf) {
             hkJobQueue_dtor(buf);
             // per-thread allocator table lookup; slot 11 holds the allocator
@@ -209,15 +209,15 @@ void SettingT::Shutdown() {
             hkMemoryAllocator* allocator = tlsData->heap;  // src: GUESS (medium)
             allocator->blockFree(buf, 0x420);
         }
-        ((Struct_1410a1b10_this*)this)->unk28 = nullptr;
+        ((Struct_1410a1b10_this*)this)->jobQueue = nullptr;
 
-        RefObj* refObj = (RefObj*)((Struct_1410a1b10_this*)this)->unk30;  // src: GUESS (medium)
+        RefObj* refObj = (RefObj*)((Struct_1410a1b10_this*)this)->refObject;  // src: GUESS (medium)
         if (refObj)
             hkReferencedObject_RemoveReference(refObj);
-        ((Struct_1410a1b10_this*)this)->unk30 = nullptr;
+        ((Struct_1410a1b10_this*)this)->refObject = nullptr;
     }
 
-    ((Struct_1410a1b10_this*)this)->unk20 = 0;
+    ((Struct_1410a1b10_this*)this)->isInitialized = 0;
     *tlsSlot = prevTag;
 
     base->SettingBase::~SettingBase();

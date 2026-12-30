@@ -11,7 +11,7 @@ namespace {
 // Struct_141209ec0_value: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141209ec0_value {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141209ec0_value) == 0xC, "Struct_141209ec0_value layout");
 }
@@ -20,8 +20,8 @@ namespace {
 // Struct_141209ec0_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141209ec0_node {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    unsigned long long unk10;           // 10
+    char* entryValue;                        // 08  src: GUESS (medium)
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141209ec0_node) == 0x18, "Struct_141209ec0_node layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_141209ec0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141209ec0_self {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char capacity[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141209ec0_self) == 0x8, "Struct_141209ec0_self layout");
 }
@@ -47,13 +47,13 @@ extern "C" void sub_141209ec0(clib::BSTScatterTableBody* self /* src: GUESS (hig
         if (remaining) {
             do {
                 --remaining;
-                if (node->unk10) {
-                    EmptyFunction_0a5b0((char*)node, (char*)&node->unk08);
-                    node->unk10 = 0;
-                    Struct_141209ec0_value* value = (Struct_141209ec0_value*)node->unk08;  // src: GUESS (medium) (ref-counted value of this node)
+                if (node->next) {
+                    EmptyFunction_0a5b0((char*)node, (char*)&node->entryValue);
+                    node->next = 0;
+                    Struct_141209ec0_value* value = (Struct_141209ec0_value*)node->entryValue;  // src: GUESS (medium) (ref-counted value of this node)
                     if (value) {
                         // Last reference releases the object via its scalar-deleting destructor.
-                        if (_InterlockedExchangeAdd((volatile long*)&value->unk08, -1) == 1)
+                        if (_InterlockedExchangeAdd((volatile long*)&value->refCount, -1) == 1)
                             ((PolymorphicObject*)value)->DeletingDtor(1);
                     }
                 }
@@ -62,11 +62,11 @@ extern "C" void sub_141209ec0(clib::BSTScatterTableBody* self /* src: GUESS (hig
             node = (Struct_141209ec0_node*)self->entries;
         }
         ScrapHeap_Deallocate((ScrapHeap*)self->allocPad, node);
-        *(u64*)((Struct_141209ec0_self*)self)->unk04 = 0;
+        *(u64*)((Struct_141209ec0_self*)self)->capacity = 0;
         self->entries = 0;
         self->good = 0;
     } else {
-        *(u64*)((Struct_141209ec0_self*)self)->unk04 = 0;
+        *(u64*)((Struct_141209ec0_self*)self)->capacity = 0;
         self->good = 0;
     }
 }

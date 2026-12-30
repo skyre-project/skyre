@@ -7,8 +7,8 @@ namespace {
 struct Struct_1414416a0_self {
     unsigned char _pad_0[0x8];
     void* buffer;                        // 08  src: GUESS (low)
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long last;           // 10  src: GUESS (low)
+    unsigned long long end;           // 18  src: GUESS (low)
     unsigned char _pad_20[0x18];
     unsigned char unk38[0x258];         // 38  src: SHAPE (embedded object: address only)
     unsigned char unk290;               // 290
@@ -34,8 +34,8 @@ extern "C" long long sub_1414416a0(Struct_1414416a0_self* self) {
                         g_bnet_ModDetails_dtor_ptr(buffer);
                 }
                 self->buffer = 0;
-                self->unk10 = 0;
-                self->unk18 = 0;
+                self->last = 0;
+                self->end = 0;
                 return 0;
             }
             return result;

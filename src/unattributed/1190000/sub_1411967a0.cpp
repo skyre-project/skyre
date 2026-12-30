@@ -18,7 +18,7 @@ namespace {
 // Struct_1411967a0_newEntries: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411967a0_newEntries {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411967a0_newEntries) == 0x18, "Struct_1411967a0_newEntries layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_1411967a0_candidate: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411967a0_candidate {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411967a0_candidate) == 0x18, "Struct_1411967a0_candidate layout");
 }
@@ -64,7 +64,7 @@ extern "C" void sub_1411967a0(clib::BSTScatterTableBody* table /* src: GUESS (me
     table->free = newCapacity;
     table->good = newCapacity;
     if (newEntries && newCapacity) {
-        Q* cursor = (Q*)&newEntries->unk10;  // src: GUESS (medium)
+        Q* cursor = (Q*)&newEntries->next;  // src: GUESS (medium)
         do {
             *cursor = 0;
             cursor += 3;
@@ -90,7 +90,7 @@ extern "C" void sub_1411967a0(clib::BSTScatterTableBody* table /* src: GUESS (me
                                 freeIdx = mask & (freeIdx - 1);
                                 table->good = freeIdx;
                                 Q candidate = entries + 0x18LL * freeIdx;  // src: GUESS (low)
-                                if (*(Q*)((Struct_1411967a0_candidate*)candidate)->unk10) candidate = freeSlot;
+                                if (*(Q*)((Struct_1411967a0_candidate*)candidate)->next) candidate = freeSlot;
                                 freeSlot = candidate;
                             } while (!freeSlot);
                             table->free = freeCount - 1;
@@ -100,8 +100,8 @@ extern "C" void sub_1411967a0(clib::BSTScatterTableBody* table /* src: GUESS (me
                         if (bucket == prev) {
                             if (freeSlot) {
                                 *(Pair16*)freeSlot = *(Pair16*)oldEntry;
-                                *(Q*)((Struct_1411967a0_candidate*)freeSlot)->unk10 = oldEntry[2];
-                                *(Q*)((Struct_1411967a0_candidate*)freeSlot)->unk10 = bucket[2];
+                                *(Q*)((Struct_1411967a0_candidate*)freeSlot)->next = oldEntry[2];
+                                *(Q*)((Struct_1411967a0_candidate*)freeSlot)->next = bucket[2];
                                 bucket[2] = freeSlot;
                             } else {
                                 *_errno() = 0x16;
@@ -114,7 +114,7 @@ extern "C" void sub_1411967a0(clib::BSTScatterTableBody* table /* src: GUESS (me
                             for (walk = (Q*)prev[2]; walk != bucket; walk = (Q*)walk[2]) prev = walk;
                             if (freeSlot) {
                                 *(Pair16*)freeSlot = *(Pair16*)bucket;
-                                *(Q*)((Struct_1411967a0_candidate*)freeSlot)->unk10 = bucket[2];
+                                *(Q*)((Struct_1411967a0_candidate*)freeSlot)->next = bucket[2];
                             } else {
                                 *_errno() = 0x16;
                                 _invalid_parameter_noinfo();

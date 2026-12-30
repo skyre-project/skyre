@@ -13,7 +13,7 @@ namespace {
 // Struct_141059e80_p10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141059e80_p10 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141059e80_p10) == 0x28, "Struct_141059e80_p10 layout");
 }
@@ -24,12 +24,12 @@ struct Struct_141059e80_a1 {
     unsigned char _pad_0[0x10];
     char* shapeInfo;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
-    unsigned char unk20;  // 20
+    unsigned char flags;  // 20  src: GUESS (medium)
     unsigned char _pad_21[0x7];
     void* list;                        // 28  src: GUESS (low)
-    unsigned int unk30;                 // 30
+    unsigned int constraintCapacity;                 // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
-    unsigned int unk38;  // 38
+    unsigned int constraintCount;  // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_141059e80_a1) == 0x40, "Struct_141059e80_a1 layout");
@@ -39,7 +39,7 @@ namespace {
 // Struct_141059e80_elem: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141059e80_elem {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141059e80_elem) == 0x10, "Struct_141059e80_elem layout");
 }
@@ -152,7 +152,7 @@ struct HeapFunctor : IAllocatorFunctor {
 extern "C" void sub_141059e80(Struct_141059e80_a1* worldObject /* src: GUESS (medium) */, bool isActive /* src: GUESS (medium) */) {
     TagScope tag(0x33);
 
-    if (((worldObject->unk20 >> 2) & 1) != 0)
+    if (((worldObject->flags >> 2) & 1) != 0)
         return;
 
     ahkpWorld* havokWorld = (ahkpWorld*)bhkWorldObject_GetWorld1(worldObject);
@@ -165,10 +165,10 @@ extern "C" void sub_141059e80(Struct_141059e80_a1* worldObject /* src: GUESS (me
         IAllocatorFunctor f;
         f.vftable = vtbl_1417efb40;
         f.allocator = &arr;
-        BSTArrayBase_SetAllocSize(&arr.size, (void***)&f, arr.cap, worldObject->unk38, 8);
+        BSTArrayBase_SetAllocSize(&arr.size, (void***)&f, arr.cap, worldObject->constraintCount, 8);
     }
 
-    for (unsigned i = 0; i < worldObject->unk38; ++i) {
+    for (unsigned i = 0; i < worldObject->constraintCount; ++i) {
         void** list = (void**)worldObject->list;
         void* item = list[i];
         if (!item)
@@ -190,7 +190,7 @@ extern "C" void sub_141059e80(Struct_141059e80_a1* worldObject /* src: GUESS (me
 
         float fval = kFloat_1_copy10;
         Struct_141059e80_p10* shapeInfo = (Struct_141059e80_p10*)worldObject->shapeInfo;
-        Struct_141059e80_p30* shapeRecord = (Struct_141059e80_p30*)(shapeInfo ? (char*)&shapeInfo->unk20 : nullptr);
+        Struct_141059e80_p30* shapeRecord = (Struct_141059e80_p30*)(shapeInfo ? (char*)&shapeInfo->collidable : nullptr);
         if (shapeInfo && shapeRecord) {
             unsigned flags = shapeRecord->flags;
             unsigned lo = flags & 0x7F;
@@ -217,19 +217,19 @@ extern "C" void sub_141059e80(Struct_141059e80_a1* worldObject /* src: GUESS (me
         }
     }
 
-    *(unsigned short*)&worldObject->unk20 |= 4u;
+    *(unsigned short*)&worldObject->flags |= 4u;
 
     for (unsigned j = 0; j < arr.size; ++j) {
         Opaque_141059e80_elem* elem = (Opaque_141059e80_elem*)arr.data[j];
         unsigned idx;
         {
             HeapFunctor hf(((char*)&worldObject->list));
-            idx = BSTArrayBase_AddUninitialized(&worldObject->unk38, &hf, worldObject->unk30, 8);
+            idx = BSTArrayBase_AddUninitialized(&worldObject->constraintCount, &hf, worldObject->constraintCapacity, 8);
         }
         if (idx != 0xFFFFFFFF) {
             ((void**)worldObject->list)[idx] = elem;
             if (elem) {
-                _InterlockedIncrement((volatile long*)((Struct_141059e80_elem*)elem)->unk08);
+                _InterlockedIncrement((volatile long*)((Struct_141059e80_elem*)elem)->refCount);
             }
         }
     }

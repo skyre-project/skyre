@@ -77,10 +77,10 @@ namespace {
 // Struct_140f99390_pkObject: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f99390_pkObject {
     unsigned char _pad_0[0x168];
-    char* unk168;  // 168
+    char* modifierList;  // 168  src: GUESS (medium)
     unsigned char _pad_170[0x21];
-    unsigned char unk191[0x1];          // 191  src: SHAPE (embedded object: address only)
-    unsigned char unk192[0x6];          // 192  src: SHAPE (embedded object: address only)
+    unsigned char dynamicBounds[0x1];          // 191  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiParticleSystem)
+    unsigned char isWorldspace[0x6];          // 192  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiParticleSystem)
 };
 static_assert(sizeof(Struct_140f99390_pkObject) == 0x198, "Struct_140f99390_pkObject layout");
 }
@@ -88,7 +88,7 @@ namespace {
 // Struct_140f99390_selfItem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f99390_selfItem {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* name;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f99390_selfItem) == 0x18, "Struct_140f99390_selfItem layout");
 }
@@ -100,7 +100,7 @@ namespace {
 // Struct_140f99390_otherItem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f99390_otherItem {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* name;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f99390_otherItem) == 0x18, "Struct_140f99390_otherItem layout");
 }
@@ -286,7 +286,7 @@ namespace {
 // Struct_140f99d30_pkObject: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f99d30_pkObject {
     unsigned char _pad_0[0x122];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f99d30_pkObject) == 0x124, "Struct_140f99d30_pkObject layout");
 }
@@ -313,9 +313,9 @@ namespace {
 struct Struct_140f99d30_ctrl {
     Struct_140f99d30_unk00* unk00;  // 00
     unsigned char _pad_8[0x14];
-    float unk1C;  // 1C
+    float beginKeyTime;  // 1C  src: GUESS (medium)
     unsigned char _pad_20[0x20];
-    void* unk40;  // 40
+    void* next;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f99d30_ctrl) == 0x48, "Struct_140f99d30_ctrl layout");
 }
@@ -516,9 +516,9 @@ char NiParticleSystem::IsEqual(NiObject* pkObject /* name src: FO4_PDB */) {
     if (!((char (*)())NiParticles_IsEqual)())
         return 0;
     // byte flags at +0x192 / +0x191 (isWorldspace / dynamicBounds) must match
-    if (*((char*)&this->isWorldspace) != *((char*)((Struct_140f99390_pkObject*)pkObject)->unk192))
+    if (*((char*)&this->isWorldspace) != *((char*)((Struct_140f99390_pkObject*)pkObject)->isWorldspace))
         return 0;
-    if (*((char*)&this->dynamicBounds) != *((char*)((Struct_140f99390_pkObject*)pkObject)->unk191))
+    if (*((char*)&this->dynamicBounds) != *((char*)((Struct_140f99390_pkObject*)pkObject)->dynamicBounds))
         return 0;
     PSysModifierListNode* entry = (PSysModifierListNode*)this->modifierList.head;  // src: GUESS (low)
     if (!entry)
@@ -526,7 +526,7 @@ char NiParticleSystem::IsEqual(NiObject* pkObject /* name src: FO4_PDB */) {
     for (;;) {
         // each list node stores its item at +0x10
         Struct_140f99390_selfItem* selfItem = (Struct_140f99390_selfItem*)entry->modifier;  // src: GUESS (medium)
-        Struct_140f99390_otherNode* otherNode = (Struct_140f99390_otherNode*)((Struct_140f99390_pkObject*)pkObject)->unk168;  // src: GUESS (low)
+        Struct_140f99390_otherNode* otherNode = (Struct_140f99390_otherNode*)((Struct_140f99390_pkObject*)pkObject)->modifierList;  // src: GUESS (low)
         entry = entry->next;
         Struct_140f99390_otherItem* otherItem = 0;  // src: GUESS (medium)
         if (otherNode) {
@@ -535,7 +535,7 @@ char NiParticleSystem::IsEqual(NiObject* pkObject /* name src: FO4_PDB */) {
                 otherItem = otherNode->otherItem;
                 otherNode = otherNode->next;
                 if (otherItem) {
-                    if (otherItem->unk10 == selfItem->unk10)
+                    if (otherItem->name == selfItem->name)
                         break;
                 }
                 if (!otherNode) {
@@ -854,7 +854,7 @@ void NiParticleSystem::FindMinBeginKeyTimeRecursive(BSGeometry* pkObject /* name
                     goto LABEL_5;
             }
             // Geometry matched: fold the minimum over its controllers.
-            for (Struct_140f99d30_ctrl* ctrl = (Struct_140f99d30_ctrl*)self->controllers; ctrl; ctrl = (Struct_140f99d30_ctrl*)ctrl->unk40) {  // src: GUESS (medium)
+            for (Struct_140f99d30_ctrl* ctrl = (Struct_140f99d30_ctrl*)self->controllers; ctrl; ctrl = (Struct_140f99d30_ctrl*)ctrl->next) {  // src: GUESS (medium)
                 Struct_140f99d30_ctrlRtti* ctrlRtti = (Struct_140f99d30_ctrlRtti*)(*(void* (**)(void*))(ctrl->unk00)->unk10)(ctrl);  // src: GUESS (medium)
                 if (ctrlRtti) {
                     while ((char*)ctrlRtti != NiPSysModifierCtlr_ms_RTTI) {
@@ -862,7 +862,7 @@ void NiParticleSystem::FindMinBeginKeyTimeRecursive(BSGeometry* pkObject /* name
                         if (!ctrlRtti)
                             goto LABEL_18;
                     }
-                    float value = ctrl->unk1C;  // src: GUESS (medium)
+                    float value = ctrl->beginKeyTime;  // src: GUESS (medium)
                     if (value < *fMinTime)
                         *fMinTime = value;
                 }
@@ -872,7 +872,7 @@ void NiParticleSystem::FindMinBeginKeyTimeRecursive(BSGeometry* pkObject /* name
         LABEL_5:
             // Not a match: recurse into children of a node.
             if (((unsigned char (*)(void*))(*(const BSGeometry_vtbl**)(self))->AsNode)(pkObject)) {
-                for (unsigned int i = 0; i < ((Struct_140f99d30_pkObject*)pkObject)->unk122; i = i + 1) {  // src: GUESS (medium)
+                for (unsigned int i = 0; i < ((Struct_140f99d30_pkObject*)pkObject)->childCount; i = i + 1) {  // src: GUESS (medium)
                     Opaque_140f99d30_child* child = (Opaque_140f99d30_child*)*(void**)(*(char**)&pkObject->modelBound.center.z + 8 * i);  // src: GUESS (medium)
                     if (child)
                         NiParticleSystem_FindMinBeginKeyTimeRecursive((BSGeometry*)child, fMinTime);

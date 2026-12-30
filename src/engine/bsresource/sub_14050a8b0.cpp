@@ -10,13 +10,13 @@ struct Struct_14050a8b0_DAT_1431f4f10 {
     unsigned char _pad_0[0xC];
     unsigned char unk0C[0x8];           // 0C
     unsigned int unk14;                 // 14
-    void* unk18;                        // 18
+    void* sentinel;                        // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
     unsigned long long unk28;           // 28
     unsigned int unk30;                 // 30
     unsigned char _pad_34[0xC];
-    void* unk40;                        // 40
-    unsigned long long unk48;           // 48
+    void* buckets;                        // 40  src: GUESS (medium)
+    unsigned long long capacity;           // 48  src: GUESS (medium)
     unsigned long long unk50;           // 50
     unsigned long long unk58;           // 58
 };
@@ -82,12 +82,12 @@ extern "C" long long sub_14050a8b0() {
         guardB = g_BSResource_InitGlobalTables_data_2;
         *(unsigned long long*)&((Struct_14050a8b0_DAT_1431f4f10*)g_BSResource_InitGlobalTables_data_2)->unk0C[0] = 0;
         ((Struct_14050a8b0_DAT_1431f4f10*)g_BSResource_InitGlobalTables_data_2)->unk14 = 0;
-        ((Struct_14050a8b0_DAT_1431f4f10*)g_BSResource_InitGlobalTables_data_2)->unk18 = g_BSResource_InitGlobalTables_data;
+        ((Struct_14050a8b0_DAT_1431f4f10*)g_BSResource_InitGlobalTables_data_2)->sentinel = g_BSResource_InitGlobalTables_data;
         ((Struct_14050a8b0_DAT_1431f4f10*)g_BSResource_InitGlobalTables_data_2)->unk28 = 0;
         ((Struct_14050a8b0_DAT_1431f4f10*)g_BSResource_InitGlobalTables_data_2)->unk30 = 0;
         Opaque_14050a8b0_buf* buf = (Opaque_14050a8b0_buf*)BSResource_DAP_Allocate(0x200);  // src: GUESS (medium) (0x200-byte allocation stored at +0x40)
-        ((Struct_14050a8b0_DAT_1431f4f10*)g_BSResource_InitGlobalTables_data_2)->unk40 = buf;
-        ((Struct_14050a8b0_DAT_1431f4f10*)g_BSResource_InitGlobalTables_data_2)->unk48 = 0x40;
+        ((Struct_14050a8b0_DAT_1431f4f10*)g_BSResource_InitGlobalTables_data_2)->buckets = buf;
+        ((Struct_14050a8b0_DAT_1431f4f10*)g_BSResource_InitGlobalTables_data_2)->capacity = 0x40;
         ((Struct_14050a8b0_DAT_1431f4f10*)g_BSResource_InitGlobalTables_data_2)->unk50 = 0;
         ((Struct_14050a8b0_DAT_1431f4f10*)g_BSResource_InitGlobalTables_data_2)->unk58 = 0;
         crt_memset(buf, 0, 0x200);

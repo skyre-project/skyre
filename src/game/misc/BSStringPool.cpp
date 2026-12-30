@@ -83,19 +83,19 @@ struct Opaque_140eb27d0_src;
 namespace {
 // Struct_140eb27d0_bucketHead: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140eb27d0_bucketHead {
-    Struct_140eb27d0_node* unk00;  // 00
+    Struct_140eb27d0_node* head;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140eb27d0_bucketHead) == 0x8, "Struct_140eb27d0_bucketHead layout");
 }
 namespace {
 // Struct_140eb27d0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140eb27d0_node {
-    Struct_140eb27d0_node* unk00;       // 00
-    unsigned int unk08;                 // 08
+    Struct_140eb27d0_node* next;       // 00  src: GUESS (medium)
+    unsigned int header;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    int unk10;  // 10
+    int length;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char chars[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140eb27d0_node) == 0x20, "Struct_140eb27d0_node layout");
 }
@@ -106,25 +106,25 @@ struct Struct_140eb2cd0_entry;
 namespace {
 // Struct_140eb2cd0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140eb2cd0_entry {
-    Struct_140eb2cd0_entry* unk00;      // 00
+    Struct_140eb2cd0_entry* next;      // 00  src: GUESS (medium)
     unsigned int refCount;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0xC];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char chars[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140eb2cd0_entry) == 0x20, "Struct_140eb2cd0_entry layout");
 }
 namespace {
 // Struct_140eb2cd0_outEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140eb2cd0_outEntry {
-    Struct_140eb2cd0_entry* unk00;  // 00
+    Struct_140eb2cd0_entry* entry;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140eb2cd0_outEntry) == 0x8, "Struct_140eb2cd0_outEntry layout");
 }
 namespace {
 // Struct_140eb2cd0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140eb2cd0_owner {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int ownerThread;                 // 00  src: GUESS (medium)
+    unsigned int lockCount;                 // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140eb2cd0_owner) == 0x8, "Struct_140eb2cd0_owner layout");
 }
@@ -165,7 +165,7 @@ namespace {
 // Struct_1415c0ed0_newNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415c0ed0_newNode {
     unsigned char _pad_0[0x20];
-    unsigned long long unk20;  // 20
+    unsigned long long key;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415c0ed0_newNode) == 0x28, "Struct_1415c0ed0_newNode layout");
 }
@@ -173,14 +173,14 @@ namespace {
 // Struct_1415c0ed0_DAT_14369ad38: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415c0ed0_DAT_14369ad38 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* root;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415c0ed0_DAT_14369ad38) == 0x10, "Struct_1415c0ed0_DAT_14369ad38 layout");
 }
 namespace {
 // Struct_1415c0ed0_pair: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415c0ed0_pair {
-    void* unk00;  // 00
+    void* sourceString;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415c0ed0_pair) == 0x8, "Struct_1415c0ed0_pair layout");
 }
@@ -192,7 +192,7 @@ namespace {
 // Struct_1415c0ed0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415c0ed0_entry {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long text;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415c0ed0_entry) == 0x10, "Struct_1415c0ed0_entry layout");
 }
@@ -270,13 +270,13 @@ void BSStringPool::CreateEntry(void* out__p, void* src__p, unsigned bucket /* sr
     const Opaque_140eb27d0_src* src /* src: GUESS (medium) (chars to copy) */ = (const Opaque_140eb27d0_src*)src__p;
     char* bucketTable = (char*)BucketTable::GetSingleton();  // src: GUESS (medium) (BucketTable::GetSingleton)
     Struct_140eb27d0_node* node = (Struct_140eb27d0_node*)MMAlloc21((unsigned)(len + 0x18));  // src: GUESS (medium) (interned string node)
-    node->unk10 = value;
-    crt_memcpy_s_0c240(&node->unk18, (unsigned long long)(unsigned)len, src, (unsigned long long)(unsigned)len);
+    node->length = value;
+    crt_memcpy_s_0c240(&node->chars, (unsigned long long)(unsigned)len, src, (unsigned long long)(unsigned)len);
     Struct_140eb27d0_bucketHead* bucketHead = &((Struct_140eb27d0_bucketHead*)bucketTable)[(unsigned long long)bucket];  // src: GUESS (high) (bucket list head slot)
-    node->unk08 = ((bucket * 2 | (unsigned)flag) << 15) | 1;
-    node->unk00 = bucketHead->unk00;
-    bucketHead->unk00 = node;
-    out->unk00 = node;
+    node->header = ((bucket * 2 | (unsigned)flag) << 15) | 1;
+    node->next = bucketHead->head;
+    bucketHead->head = node;
+    out->head = node;
 }
 
 // sub_140eb2cd0  name: BSStringPool::FindOrInsertEntry  // src: GUESS (confidence: medium) (locks a hash bucket, searches by case-insensitive wide name, bumps refcount on hit or inserts on mis)
@@ -292,9 +292,9 @@ unsigned long BSStringPool::FindOrInsertEntry(void* outEntry__p, const wchar_t* 
     // lock the hash bucket before walking its chain
     BSAutoLock_BSSpinLock_ctor(guard.v, table + 8 * (hash & 0x1F) + 0x80000);
     Struct_140eb2cd0_entry* node;  // src: GUESS (medium)
-    for (node = (Struct_140eb2cd0_entry*)*((void***)BucketTable::GetSingleton() + hash); node; node = node->unk00) {
+    for (node = (Struct_140eb2cd0_entry*)*((void***)BucketTable::GetSingleton() + hash); node; node = node->next) {
         if ((node->refCount & 0x8000) != 0 &&
-            _wcsicmp((const wchar_t*)&node->unk18, name) == 0)
+            _wcsicmp((const wchar_t*)&node->chars, name) == 0)
             break;
     }
     Struct_140eb2cd0_entry* entry = node;  // src: GUESS (medium)
@@ -312,19 +312,19 @@ unsigned long BSStringPool::FindOrInsertEntry(void* outEntry__p, const wchar_t* 
         BSStringPool_CreateEntry_b27d0(&entry, name, bucket, flags, 2 * flags + 2, 1);
     }
     DWORD ret = (DWORD)(unsigned long long)entry;  // src: GUESS (medium)
-    outEntry->unk00 = entry;
+    outEntry->entry = entry;
     Struct_140eb2cd0_owner* owner = (Struct_140eb2cd0_owner*)guard.v[0];  // src: GUESS (medium)
     // release the bucket guard if this thread still owns it
     if (owner) {
         _mm_lfence();
         ret = GetCurrentThreadId();
-        if ((DWORD)owner->unk00 == ret) {
-            if ((DWORD)owner->unk04 == 1) {
-                owner->unk00 = 0;
+        if ((DWORD)owner->ownerThread == ret) {
+            if ((DWORD)owner->lockCount == 1) {
+                owner->ownerThread = 0;
                 _mm_mfence();
-                return _InterlockedCompareExchange((volatile long*)&owner->unk04, 0, 1);
+                return _InterlockedCompareExchange((volatile long*)&owner->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&owner->unk04);
+                _InterlockedDecrement((volatile long*)&owner->lockCount);
             }
         }
     }
@@ -392,10 +392,10 @@ long long* BSStringPool::Intern(void* ctx__p, void* pair__p) {
     char* str;  // src: GUESS (high) string payload from entry[1]
     unsigned long long len;  // src: GUESS (high) strlen of str
     // hash the key once, then walk the tree; byte 0x19 of a node is its nil/header flag
-    keyHash = (unsigned long long)StringIntern_GetOrAdd(ctx, (const char*)*(long long*)pair->unk00);
-    entry = (Struct_1415c0ed0_entry*)pair->unk00;
+    keyHash = (unsigned long long)StringIntern_GetOrAdd(ctx, (const char*)*(long long*)pair->sourceString);
+    entry = (Struct_1415c0ed0_entry*)pair->sourceString;
     node = (long long*)g_pNode_3;
-    cur = (Struct_1415c0ed0*)*(long long**)&((Struct_1415c0ed0_DAT_14369ad38*)g_pNode_3)->unk08;
+    cur = (Struct_1415c0ed0*)*(long long**)&((Struct_1415c0ed0_DAT_14369ad38*)g_pNode_3)->root;
     if (cur->unk19)
         goto LABEL_8;
     do {
@@ -411,11 +411,11 @@ long long* BSStringPool::Intern(void* ctx__p, void* pair__p) {
     LABEL_8:
         outNode = (long long*)&keyHash;
         newNode = (Struct_1415c0ed0_newNode*)StringInternMap_CreateNode(cur, g_pNode_3, &outNode);
-        MapU64_InsertHint(allocCtx, &outNode, node, &newNode->unk20, newNode);
+        MapU64_InsertHint(allocCtx, &outNode, node, &newNode->key, newNode);
         node = outNode;
     }
     // measure the source string length (strlen loop) and copy it into the node payload at +0x28
-    str = (char*)entry->unk08;
+    str = (char*)entry->text;
     len = 0xFFFFFFFFFFFFFFFFULL;
     do
         ++len;

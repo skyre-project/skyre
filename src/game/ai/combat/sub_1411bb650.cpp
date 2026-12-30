@@ -54,7 +54,7 @@ namespace {
 // Struct_1411bb650_weights: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411bb650_weights {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* weights;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411bb650_weights) == 0x10, "Struct_1411bb650_weights layout");
 }
@@ -63,7 +63,7 @@ namespace {
 // Struct_1411bb650_items: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411bb650_items {
     unsigned char _pad_0[0x8];
-    Struct_1411bb650_unk08_el* unk08;  // 08
+    Struct_1411bb650_unk08_el* locations;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -174,16 +174,16 @@ extern "C" bool sub_1411bb650(Pathing* self /* src: GUESS (low) */, Struct_1411b
             if (weights) {
                 intptr_t off = 0;  // src: GUESS (medium)
                 do {
-                    float lineWeight = *(float*)((char*)weights->unk08 + off);  // src: GUESS (medium)
+                    float lineWeight = *(float*)((char*)weights->weights + off);  // src: GUESS (medium)
                     float lineScale = srcRef->ptr->unk74;  // src: GUESS (medium)
-                    ((BSPathing*)self)->ComputeLineOfSightMapForLocation((Struct_1411bb8d0*)(items->unk08)[(intptr_t)i].unk00, (Struct_141203070**)&vol.p, true, lineScale, lineWeight);
+                    ((BSPathing*)self)->ComputeLineOfSightMapForLocation((Struct_1411bb8d0*)(items->locations)[(intptr_t)i].unk00, (Struct_141203070**)&vol.p, true, lineScale, lineWeight);
                     ++i;
                     off += 4;
                 } while (i < count);
             } else {
                 for (i = 0; i < count; ++i) {
                     float lineScale = srcRef->ptr->unk74;  // src: GUESS (medium)
-                    ((BSPathing*)self)->ComputeLineOfSightMapForLocation((Struct_1411bb8d0*)(items->unk08)[(intptr_t)i].unk00, (Struct_141203070**)&vol.p, true, lineScale, -1.0f);
+                    ((BSPathing*)self)->ComputeLineOfSightMapForLocation((Struct_1411bb8d0*)(items->locations)[(intptr_t)i].unk00, (Struct_141203070**)&vol.p, true, lineScale, -1.0f);
                 }
             }
         }

@@ -9,8 +9,8 @@ namespace {
 // Struct_1403cb8b0_workArr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403cb8b0_workArr {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    void* entries;                        // 08  src: GUESS (medium)
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
     unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -39,7 +39,7 @@ extern "C" int sub_1403cb8b0(long long* ctx /* src: GUESS (high) */, BGSHeadPart
         do {
             if (foundIdx != -1) break;
             foundIdx = scanIdx;
-            if (((char**)workArr->unk08)[(unsigned long long)scanIdx] != (char*)node) foundIdx = -1;
+            if (((char**)workArr->entries)[(unsigned long long)scanIdx] != (char*)node) foundIdx = -1;
             scanIdx = scanIdx + 1;
         } while (scanIdx < count);
     }
@@ -50,9 +50,9 @@ extern "C" int sub_1403cb8b0(long long* ctx /* src: GUESS (high) */, BGSHeadPart
         allocFunctor.arr = workArr;
         unsigned newIdx;  // src: GUESS (medium) slot returned by the allocator
         try {
-            newIdx = BSTArrayBase_AddUninitialized(&workArr->count, &allocFunctor, workArr->unk10, 8);
+            newIdx = BSTArrayBase_AddUninitialized(&workArr->count, &allocFunctor, workArr->capacity, 8);
         } catch (...) { throw; }
-        if (newIdx != 0xffffffffu) ((char**)workArr->unk08)[(unsigned long long)newIdx] = (char*)node;
+        if (newIdx != 0xffffffffu) ((char**)workArr->entries)[(unsigned long long)newIdx] = (char*)node;
     }
     *(unsigned*)((Struct_1403cb8b0*)ctx)->unk08 = *(unsigned*)((Struct_1403cb8b0*)ctx)->unk08 | (1u << (node->type & 0x1f));  // mark node visited
     long long childCtx[2];  // src: GUESS (medium) context copy passed to children

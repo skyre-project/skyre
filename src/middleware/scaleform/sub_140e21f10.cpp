@@ -15,9 +15,9 @@ namespace {
 // Struct_140e21f10_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e21f10_a1 {
     unsigned char _pad_0[0x38];
-    unsigned char unk38;  // 38
+    unsigned char flags;  // 38  src: GUESS (medium)
     unsigned char _pad_39[0x1F];
-    unsigned long long unk58;           // 58
+    unsigned long long paths;           // 58  src: GUESS (medium)
     unsigned int count;                 // 60  src: GUESS (low)
     unsigned char _pad_64[0x4];
     unsigned long long unk68;  // 68
@@ -45,15 +45,15 @@ extern "C" unsigned int sub_140e21f10(Struct_140e21f10_a1* self, Struct_140e21f1
     Ctx c;
     GCompoundShape_ctor((char*)out);
     GCompoundShape_SetCurveTolerance((char*)out, tolerance);
-    out->unk68 = (self->unk38 >> 3) & 1;
+    out->unk68 = (self->flags >> 3) & 1;
     c.a1 = (char*)self;
-    c.q28 = self->unk58;
-    c.v30 = _mm_loadu_si128((const __m128i*)&self->unk58);
+    c.q28 = self->paths;
+    c.v30 = _mm_loadu_si128((const __m128i*)&self->paths);
     c.q40 = self->unk68;
     unsigned int count = self->count;
     c.v4c = count;
     c.v48 = 0;
-    if ((self->unk38 & 2) == 0)
+    if ((self->flags & 2) == 0)
         c.v50 = 1.0f;
     else
         c.v50 = 0.05f;

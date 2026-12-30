@@ -19,10 +19,10 @@ static_assert(sizeof(Struct_141417250_a1) == 0x88, "Struct_141417250_a1 layout")
 namespace {
 // Struct_141417250_p: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_141417250_p {
-    unsigned long long unk00;           // 00
-    unsigned char unk08;                // 08
+    unsigned long long first;           // 00  src: GUESS (low)
+    unsigned char last;                // 08  src: GUESS (low)
     unsigned char _pad_9[0x7];
-    unsigned long long unk10;  // 10
+    unsigned long long end;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x98];
 };
 static_assert(sizeof(Struct_141417250_p) == 0xB0, "Struct_141417250_p layout");
@@ -117,8 +117,8 @@ extern "C" void sub_141417250(char** models /* src: GUESS (low) */, size_t size 
                 *(uint64_t*)(p - 0x18) = 0;
                 *(uint64_t*)(p - 0x10) = 0;
                 *(uint64_t*)(p - 0x08) = 0;
-                ((Struct_141417250_p*)p)->unk00 = 0;
-                ((Struct_141417250_p*)p)->unk08 = 0;
+                ((Struct_141417250_p*)p)->first = 0;
+                ((Struct_141417250_p*)p)->last = 0;
                 _ReadWriteBarrier();
                 *(uint64_t*)(p - 0x10) = *(uint64_t*)(p - 0x18);
                 p += 0xB0;
@@ -130,14 +130,14 @@ extern "C" void sub_141417250(char** models /* src: GUESS (low) */, size_t size 
         if (size < curSize) {
             Struct_141417250_p* p = (Struct_141417250_p*)((char*)((Struct_141417250_a1*)models)->unk68 + size * 0xB0);
             do {
-                void* ptr1 = (void*)p->unk00;
+                void* ptr1 = (void*)p->first;
                 if (ptr1) {
                     if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr) {
                         g_bnet_ModDetails_dtor_ptr(ptr1);
                     }
-                    p->unk00 = 0;
-                    *(uint64_t*)&p->unk08 = 0;
-                    p->unk10 = 0;
+                    p->first = 0;
+                    *(uint64_t*)&p->last = 0;
+                    p->end = 0;
                 }
                 void* ptr2 = *(void**)((char*)p - 0x48);
                 if (ptr2) {

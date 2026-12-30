@@ -705,7 +705,7 @@ struct Struct_140a1b080_addFn {
     unsigned char _pad_8[0x20];
     unsigned long long unk28;           // 28
     unsigned char _pad_30[0x20];
-    void* unk50;                        // 50
+    void* callback;                        // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a1b080_addFn) == 0x58, "Struct_140a1b080_addFn layout");
 }
@@ -1001,9 +1001,9 @@ namespace {
 struct Struct_140a39f10_getValueFn {
     void* unk00;                        // 00
     unsigned char _pad_8[0x20];
-    unsigned long long unk28;           // 28
+    unsigned long long returnType;           // 28  src: GUESS (medium)
     unsigned char _pad_30[0x20];
-    void* unk50;                        // 50
+    void* callback;                        // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a39f10_getValueFn) == 0x58, "Struct_140a39f10_getValueFn layout");
 }
@@ -1020,10 +1020,10 @@ namespace {
 struct Struct_140a39f10_setValueFn {
     void* unk00;                        // 00
     unsigned char _pad_8[0x20];
-    unsigned long long unk28;           // 28
-    Struct_140a39f10_setValueFn_unk30* unk30; // 30
+    unsigned long long returnType;           // 28  src: GUESS (low)
+    Struct_140a39f10_setValueFn_unk30* paramInfo; // 30  src: GUESS (medium)
     unsigned char _pad_38[0x18];
-    void* unk50;                        // 50
+    void* callback;                        // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a39f10_setValueFn) == 0x58, "Struct_140a39f10_setValueFn layout");
 }
@@ -1047,9 +1047,9 @@ namespace {
 // Struct_140a3b180_unk30: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a3b180_unk30 {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
+    long long formParamType;                    // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;           // 18
+    unsigned long long intParamType;           // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a3b180_unk30) == 0x20, "Struct_140a3b180_unk30 layout");
 }
@@ -1058,9 +1058,9 @@ namespace {
 struct Struct_140a3b180_formObj {
     unsigned char _pad_0[0x28];
     long long unk28;                    // 28
-    char* unk30;                        // 30
+    char* paramInfo;                        // 30  src: GUESS (medium)
     unsigned char _pad_38[0x18];
-    void* unk50;                        // 50
+    void* callback;                        // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a3b180_formObj) == 0x58, "Struct_140a3b180_formObj layout");
 }
@@ -2185,7 +2185,7 @@ long long SkyrimScript::BindBGSMusicTypeToScript(void** objSlot /* src: GUESS (l
         // NativeFunctionBase init for the Add function object
         ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(addFn, str_Add, str_MusicType, 0, 0);
         addFn->unk00 = BSScript_NativeFunction0_BGSMusicType_void_vftable;
-        addFn->unk50 = (void*)sub_140a1b020;
+        addFn->callback = (void*)sub_140a1b020;
         unsigned savedTag = *tagSlot;  // src: GUESS (low)
         addFn->unk28 = 0;
         *tagSlot = savedTag;
@@ -2204,7 +2204,7 @@ long long SkyrimScript::BindBGSMusicTypeToScript(void** objSlot /* src: GUESS (l
         // NativeFunctionBase init for the Remove function object
         ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(removeFn, str_Remove, str_MusicType, 0, 0);
         removeFn->unk00 = BSScript_NativeFunction0_BGSMusicType_void_vftable;
-        removeFn->unk50 = (void*)sub_140a1b040;
+        removeFn->callback = (void*)sub_140a1b040;
         unsigned savedTag2 = *tagSlot;  // src: GUESS (low)
         removeFn->unk28 = 0;
         *tagSlot = savedTag2;
@@ -2605,9 +2605,9 @@ long long SkyrimScript::BindTESGlobalToScript(void** vmArgs /* src: GUESS (low) 
     if (getValueFn) {
         ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(getValueFn, str_GetValue, str_GlobalVariable, 0, 0);
         getValueFn->unk00 = BSScript_NativeFunction0_TESGlobal_float_vftable;
-        getValueFn->unk50 = (void*)sub_140a3a270;
+        getValueFn->callback = (void*)sub_140a3a270;
         int savedTag = *tlsFlags;  // src: GUESS (medium)
-        getValueFn->unk28 = 4;
+        getValueFn->returnType = 4;
         *tlsFlags = savedTag;
     } else {
         getValueFn = 0;
@@ -2624,11 +2624,11 @@ long long SkyrimScript::BindTESGlobalToScript(void** vmArgs /* src: GUESS (low) 
     if (setValueFn) {
         ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(setValueFn, str_SetValue, str_GlobalVariable, 0, 1);
         setValueFn->unk00 = BSScript_NativeFunction1_TESGlobal_void_float_vftable;
-        setValueFn->unk50 = (void*)Papyrus_GlobalVariable_SetValue;
+        setValueFn->callback = (void*)Papyrus_GlobalVariable_SetValue;
         int savedTag2 = *tlsFlags;  // src: GUESS (low)
         *tlsFlags = 0x14;
-        setValueFn->unk28 = 0;
-        setValueFn->unk30->unk08 = 4;
+        setValueFn->returnType = 0;
+        setValueFn->paramInfo->unk08 = 4;
         *tlsFlags = savedTag2;
     } else {
         setValueFn = 0;
@@ -2655,7 +2655,7 @@ long long SkyrimScript::BindTESLevCharacterToScript(void** owner /* src: GUESS (
     if (formObj) {
         ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(formObj, str_AddForm, str_LeveledActor, 0, 2);
         *(void**)formObj = vtbl_1419a5f78;
-        formObj->unk50 = (void*)Papyrus_LeveledActor_AddForm;
+        formObj->callback = (void*)Papyrus_LeveledActor_AddForm;
         unsigned prevTag = *allocTag;  // src: GUESS (medium)
         *allocTag = 0x14;
         formObj->unk28 = 0;
@@ -2668,8 +2668,8 @@ long long SkyrimScript::BindTESLevCharacterToScript(void** owner /* src: GUESS (
             BSScript_ObjectTypeInfo_dtor((BSScript__ObjectTypeInfo*)outCopy);
             operator_delete_sized((void*)outCopy, 0x38);
         }
-        ((Struct_140a3b180_unk30*)formObj->unk30)->unk08 = result;
-        { unsigned long long packed = 0; *(unsigned*)&packed = 3; ((Struct_140a3b180_unk30*)formObj->unk30)->unk18 = packed; }  // src: GUESS (low)
+        ((Struct_140a3b180_unk30*)formObj->paramInfo)->formParamType = result;
+        { unsigned long long packed = 0; *(unsigned*)&packed = 3; ((Struct_140a3b180_unk30*)formObj->paramInfo)->intParamType = packed; }  // src: GUESS (low)
         *allocTag = prevTag;
     } else {
         formObj = 0;
@@ -2685,7 +2685,7 @@ long long SkyrimScript::BindTESLevCharacterToScript(void** owner /* src: GUESS (
     if (formObj) {
         ((void* (*)(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np))BSScript_NF_util_NativeFunctionBase_ctor)(formObj, str_Revert, str_LeveledActor, 0, 0);
         *(void**)formObj = vtbl_1419a6038;
-        formObj->unk50 = (void*)sub_140a3b560;
+        formObj->callback = (void*)sub_140a3b560;
         unsigned prevTag = *allocTag;  // src: GUESS (medium)
         formObj->unk28 = 0;
         *allocTag = prevTag;

@@ -11,8 +11,8 @@ namespace {
 // Struct_14112b0e0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14112b0e0_a1 {
     unsigned char _pad_0[0x10];
-    int unk10;                          // 10
-    int unk14;                          // 14
+    int capacity;                          // 10  src: GUESS (medium)
+    int size;                          // 14  src: GUESS (medium)
     void* text;                        // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14112b0e0_a1) == 0x20, "Struct_14112b0e0_a1 layout");
@@ -29,7 +29,7 @@ extern "C" void hkMemoryAllocator_SizedHeaderFree(void* a, void* b);  // 140aa3a
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" hkpMoppCode* sub_14112b0e0(Struct_14112b0e0_a1* codeBuf /* src: GUESS (medium) */) {
-    int count = codeBuf->unk14;
+    int count = codeBuf->size;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tls->heap;
     hkpMoppCode* p = (hkpMoppCode*)obj->blockAlloc(0x40u);
@@ -51,7 +51,7 @@ extern "C" hkpMoppCode* sub_14112b0e0(Struct_14112b0e0_a1* codeBuf /* src: GUESS
         hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&p->data, reqCap, 1);
     }
     p->data.size = count;
-    int d = codeBuf->unk10 - codeBuf->unk14;
+    int d = codeBuf->capacity - codeBuf->size;
     hkString_memCpy((char*)p->data.data,
                     (char*)codeBuf->text + (long long)d,
                     (char*)(unsigned long long)(unsigned)count);
@@ -59,7 +59,7 @@ extern "C" hkpMoppCode* sub_14112b0e0(Struct_14112b0e0_a1* codeBuf /* src: GUESS
     hkMemoryRouter* tls2 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator_SizedHeaderFree((void*)tls2->heap, text);
     codeBuf->text = 0;
-    codeBuf->unk14 = 0;
-    codeBuf->unk10 = count;
+    codeBuf->size = 0;
+    codeBuf->capacity = count;
     return p;
 }

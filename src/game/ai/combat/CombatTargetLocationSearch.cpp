@@ -26,8 +26,8 @@
 namespace {
 // Struct_140858f30_data_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140858f30_data_el {
-    float unk00;                        // 00
-    unsigned int unk04;                 // 04
+    float distanceSquared;                        // 00  src: GUESS (medium)
+    unsigned int locationIndex;                 // 04  src: GUESS (medium)
 };
 }
 
@@ -44,9 +44,9 @@ namespace {
 // Struct_140859e80_base: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140859e80_base {
     unsigned char _pad_0[0x14];
-    float unk14;                        // 14
-    float unk18;                        // 18
-    float unk1C;                        // 1C
+    float locationX;                        // 14  src: GUESS (medium)
+    float locationY;                        // 18  src: GUESS (medium)
+    float locationZ;                        // 1C  src: GUESS (medium)
 };
 }
 namespace {
@@ -92,7 +92,7 @@ struct Struct_14085a0f0_rec {
     unsigned char unk08[0x4];           // 08  src: SHAPE (embedded object: address only)
     unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
     unsigned char unk10[0x4];           // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk14[0x4];           // 14  src: SHAPE (embedded object: address only)
+    unsigned char location[0x4];           // 14  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14085a0f0_rec) == 0x18, "Struct_14085a0f0_rec layout");
 }
@@ -105,7 +105,7 @@ struct Struct_14085a3c0_rec {
     unsigned char unk08[0x4];           // 08  src: SHAPE (embedded object: address only)
     unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
     unsigned char unk10[0x4];           // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk14[0x4];           // 14  src: SHAPE (embedded object: address only)
+    unsigned char location[0x4];           // 14  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14085a3c0_rec) == 0x18, "Struct_14085a3c0_rec layout");
 }
@@ -114,8 +114,8 @@ namespace {
 // Struct_14085a3c0_newRec: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14085a3c0_newRec {
     unsigned char _pad_0[0x14];
-    unsigned char unk14[0x8];           // 14  src: SHAPE (embedded object: address only)
-    unsigned int unk1C;                 // 1C
+    unsigned char location[0x8];           // 14  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int locationZ;                 // 1C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14085a3c0_newRec) == 0x20, "Struct_14085a3c0_newRec layout");
 }
@@ -183,7 +183,7 @@ namespace {
 // Struct_140858f30_posBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140858f30_posBase {
     unsigned char _pad_0[0x18];
-    float unk18;  // 18
+    float location;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140858f30_posBase) == 0x1C, "Struct_140858f30_posBase layout");
 }
@@ -199,18 +199,18 @@ namespace {
 // Struct_140858f30_unk168: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140858f30_unk168 {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float location;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140858f30_unk168) == 0x14, "Struct_140858f30_unk168 layout");
 }
 namespace {
 // Struct_140858f30_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140858f30_elem {
-    unsigned int unk00;  // 00
+    unsigned int triangleKey;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x10];
-    float unk14;                        // 14
-    float unk18;                        // 18
-    float unk1C;                        // 1C
+    float locationX;                        // 14  src: GUESS (medium)
+    float locationY;                        // 18  src: GUESS (medium)
+    float locationZ;                        // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140858f30_elem) == 0x20, "Struct_140858f30_elem layout");
 }
@@ -560,7 +560,7 @@ namespace {
 // Struct_140859e80_DAT_143254a78: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140859e80_DAT_143254a78 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* targetMap;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140859e80_DAT_143254a78) == 0x40, "Struct_140859e80_DAT_143254a78 layout");
 }
@@ -568,9 +568,9 @@ namespace {
 // Struct_140859e80_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140859e80_p {
     unsigned char _pad_0[0x28];
-    float unk28;                        // 28
-    float unk2C;                        // 2C
-    float unk30;                        // 30
+    float offsetX;                        // 28  src: GUESS (medium)
+    float offsetY;                        // 2C  src: GUESS (medium)
+    float offsetZ;                        // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140859e80_p) == 0x34, "Struct_140859e80_p layout");
 }
@@ -654,8 +654,8 @@ static_assert(sizeof(Struct_140859fe0_self) == 0x78, "Struct_140859fe0_self layo
 namespace {
 // Struct_140859fe0_guardRecord: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140859fe0_guardRecord {
-    int unk00;                          // 00
-    int unk04;                          // 04
+    int ownerThread;                          // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140859fe0_guardRecord) == 0x8, "Struct_140859fe0_guardRecord layout");
 }
@@ -725,7 +725,7 @@ void CombatTargetLocationSearch::Save(BGSSaveGameBuffer* stream /* src: GUESS (m
         BGSSaveGameBuffer_SaveDataEndian(stream, &rec->unk08, 4, 4, 0);
         BGSSaveGameBuffer_SaveDataEndian(stream, &rec->unk0C, 4, 4, 0);
         BGSSaveGameBuffer_SaveDataEndian(stream, &rec->unk10, 4, 4, 0);
-        BGSSaveGameBuffer_SaveDataEndian(stream, &rec->unk14, 0xc, 4, 0);
+        BGSSaveGameBuffer_SaveDataEndian(stream, &rec->location, 0xc, 4, 0);
     }
 
     WriteHandleRef((char*)stream, this->actorHandle);
@@ -785,8 +785,8 @@ void CombatTargetLocationSearch::LoadGame_14085a3c0(BGSLoadGameBuffer* stream /*
             if (fill) {
                 Struct_14085a3c0_newRec* newRec = (Struct_14085a3c0_newRec*)((char*)(*(void**)&this->goalLocationArray) + (unsigned long long)oldCount * 0x20);  // src: GUESS (medium)
                 for (unsigned k = recCount - oldCount; k != 0; --k, ++newRec) {  // src: GUESS (high)
-                    *(unsigned long long*)newRec->unk14 = 0;
-                    newRec->unk1C = 0;
+                    *(unsigned long long*)newRec->location = 0;
+                    newRec->locationZ = 0;
                 }
             }
         }
@@ -800,7 +800,7 @@ void CombatTargetLocationSearch::LoadGame_14085a3c0(BGSLoadGameBuffer* stream /*
         BGSLoadGameBuffer_LoadDataEndian(stream, &rec->unk08, 4, 4);
         BGSLoadGameBuffer_LoadDataEndian(stream, &rec->unk0C, 4, 4);
         BGSLoadGameBuffer_LoadDataEndian(stream, &rec->unk10, 4, 4);
-        BGSLoadGameBuffer_LoadDataEndian(stream, &rec->unk14, 0xc, 4);
+        BGSLoadGameBuffer_LoadDataEndian(stream, &rec->location, 0xc, 4);
     }
 
     this->actorHandle = ReadActorHandle((char*)stream);
@@ -915,9 +915,9 @@ bool CombatTargetLocationSearch::FindGoal(unsigned short* handle /* src: GUESS (
             Struct_140858f30_posBase* posBase = ((Struct_140858f30_unk120*)actor->lastSearchedNode)->unk48;  // src: GUESS (medium)
             float* pos;  // src: GUESS (medium)
             if (posBase) {
-                pos = &posBase->unk18;
+                pos = &posBase->location;
             } else {
-                pos = &((Struct_140858f30_unk168*)actor->request)->unk10;
+                pos = &((Struct_140858f30_unk168*)actor->request)->location;
             }
             float px = pos[0];  // src: GUESS (medium)
             float py = pos[1];  // src: GUESS (medium)
@@ -935,10 +935,10 @@ bool CombatTargetLocationSearch::FindGoal(unsigned short* handle /* src: GUESS (
             if (total > 0) {
                 do {
                     Struct_140858f30_elem* elem = &((Struct_140858f30_elem*)this->goalLocationArray.data)[(uint64_t)i];  // src: GUESS (medium)
-                    if (elem->unk00 == key) {
-                        float dx = elem->unk14 - px;  // src: GUESS (medium)
-                        float dy = elem->unk18 - py;  // src: GUESS (medium)
-                        float dz = elem->unk1C - pz;  // src: GUESS (medium)
+                    if (elem->triangleKey == key) {
+                        float dx = elem->locationX - px;  // src: GUESS (medium)
+                        float dy = elem->locationY - py;  // src: GUESS (medium)
+                        float dz = elem->locationZ - pz;  // src: GUESS (medium)
                         float distSq = (dx * dx + dy * dy) + dz * dz;  // src: GUESS (medium)
 
                         unsigned int insIdx = 0xFFFFFFFF;  // src: GUESS (medium)
@@ -952,7 +952,7 @@ bool CombatTargetLocationSearch::FindGoal(unsigned short* handle /* src: GUESS (
                             } else {
                                 while (insIdx == 0xFFFFFFFF) {
                                     int mid = low + ((highIdx - low) >> 1);  // src: GUESS (high)
-                                    float midVal = ((Struct_140858f30_data_el*)data)[(uint64_t)(unsigned int)mid].unk00;  // src: GUESS (medium)
+                                    float midVal = ((Struct_140858f30_data_el*)data)[(uint64_t)(unsigned int)mid].distanceSquared;  // src: GUESS (medium)
                                     if (distSq > midVal) {
                                         low = mid + 1;
                                     } else if (midVal <= distSq) {
@@ -989,7 +989,7 @@ bool CombatTargetLocationSearch::FindGoal(unsigned short* handle /* src: GUESS (
 
             unsigned int j = 0;  // src: GUESS (high)
             if (arr.base.count > 0) {
-                while (!CombatTargetLocationSearch_ReserveGoalLocation(this, ((Struct_140858f30_data_el*)data)[(uint64_t)j].unk04)) {
+                while (!CombatTargetLocationSearch_ReserveGoalLocation(this, ((Struct_140858f30_data_el*)data)[(uint64_t)j].locationIndex)) {
                     ++j;
                     if (j >= arr.base.count)
                         break;
@@ -1411,7 +1411,7 @@ bool CombatTargetLocationSearch::ReserveGoalLocation(unsigned int nodeIndex /* s
         unsigned int nodeOffset = this->actorHandle;  // src: GUESS (medium)
         uintptr_t byteOffset = (uintptr_t)nodeIndex << 5;  // src: GUESS (medium) stride 32 bytes per node
         RefObj* node = (RefObj*)CombatTargetMap_ReserveTarget(  // src: GUESS (low)
-            ((Struct_140859e80_DAT_143254a78*)pCombatManager)->unk38,
+            ((Struct_140859e80_DAT_143254a78*)pCombatManager)->targetMap,
             this->targetID,
             &nodeOffset,
             nodeArray + byteOffset + 4);
@@ -1419,12 +1419,12 @@ bool CombatTargetLocationSearch::ReserveGoalLocation(unsigned int nodeIndex /* s
         if (sp.p) {
             this->goalLocationIndex = nodeIndex;
             char* base = (char*)this->goalLocationArray.data;  // src: GUESS (medium) same array as nodeArray, reloaded
-            float z = ((Struct_140859e80_base*)((char*)base + byteOffset))->unk1C - this->targetLocation.z;  // src: GUESS (low)
-            float y = ((Struct_140859e80_base*)((char*)base + byteOffset))->unk18 - this->targetLocation.y;  // src: GUESS (low)
-            float x = ((Struct_140859e80_base*)((char*)base + byteOffset))->unk14 - this->targetLocation.x;  // src: GUESS (low)
-            ((Struct_140859e80_p*)sp.p)->unk28 = x;
-            ((Struct_140859e80_p*)sp.p)->unk2C = y;
-            ((Struct_140859e80_p*)sp.p)->unk30 = z;
+            float z = ((Struct_140859e80_base*)((char*)base + byteOffset))->locationZ - this->targetLocation.z;  // src: GUESS (low)
+            float y = ((Struct_140859e80_base*)((char*)base + byteOffset))->locationY - this->targetLocation.y;  // src: GUESS (low)
+            float x = ((Struct_140859e80_base*)((char*)base + byteOffset))->locationX - this->targetLocation.x;  // src: GUESS (low)
+            ((Struct_140859e80_p*)sp.p)->offsetX = x;
+            ((Struct_140859e80_p*)sp.p)->offsetY = y;
+            ((Struct_140859e80_p*)sp.p)->offsetZ = z;
             this->state = 3;
 
             LockGuard_140859e80 lg((volatile unsigned long*)&this->resultLock);  // src: GUESS (medium) RAII guard over this+0x70 lock
@@ -1477,14 +1477,14 @@ unsigned long CombatTargetLocationSearch::ClearSearchResult() {
     if (record) {
         _mm_lfence();
         lockResult = GetCurrentThreadId();
-        if (*(volatile long*)&record->unk00 == (long)lockResult) {
-            if (*(volatile long*)&record->unk04 == 1) {
+        if (*(volatile long*)&record->ownerThread == (long)lockResult) {
+            if (*(volatile long*)&record->lockCount == 1) {
                 // last recursion level: clear owner, then release the lock word
-                record->unk00 = 0;
+                record->ownerThread = 0;
                 _mm_mfence();
-                return _InterlockedCompareExchange((volatile long*)&record->unk04, 0, 1);
+                return _InterlockedCompareExchange((volatile long*)&record->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&record->unk04);
+                _InterlockedDecrement((volatile long*)&record->lockCount);
             }
         }
     }

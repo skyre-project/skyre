@@ -14,10 +14,10 @@ struct Struct_140dbca00_param_1 {
     unsigned char _pad_0[0x9];
     char FirstArgNum;  // 09
     unsigned char _pad_A[0x1D6];
-    void* unk1E0;  // 1E0
+    void* heap;  // 1E0  src: GUESS (medium)
     unsigned char _pad_1E8[0x200];
     long long alignedEnd;                   // 3E8  src: GUESS (low)
-    unsigned long long unk3F0;          // 3F0
+    unsigned long long bytesLeft;          // 3F0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dbca00_param_1) == 0x3F8, "Struct_140dbca00_param_1 layout");
 }
@@ -35,8 +35,8 @@ extern "C" void sub_140dbca00(Struct_140dbca00_param_1* self, unsigned long long
     bool more;
     do {
         long long unk3E8;
-        if (self->unk3F0 < 0x28) {
-            long long* unk1E0 = (long long*)self->unk1E0;
+        if (self->bytesLeft < 0x28) {
+            long long* unk1E0 = (long long*)self->heap;
             if (unk1E0 == 0)
                 unk1E0 = (long long*)GMemory_pGlobalHeap;
             unk3E8 = ((long long (*)(void*, unsigned long long, unsigned long long))((void**)*unk1E0)[9])(unk1E0, 0x28, 8);
@@ -44,11 +44,11 @@ extern "C" void sub_140dbca00(Struct_140dbca00_param_1* self, unsigned long long
             unk3E8 = self->alignedEnd;
             long long alignedEnd = ((unk3E8 + 0x27) & ~7LL) + 8;
             self->alignedEnd = alignedEnd;
-            unsigned long long usedBytes = (unsigned long long)(alignedEnd - (long long)&self->unk1E0) - 8;
+            unsigned long long usedBytes = (unsigned long long)(alignedEnd - (long long)&self->heap) - 8;
             if (usedBytes < 0x200)
-                self->unk3F0 = 0x200 - usedBytes;
+                self->bytesLeft = 0x200 - usedBytes;
             else
-                self->unk3F0 = 0;
+                self->bytesLeft = 0;
         }
 
         unsigned long long strFormatter = 0;

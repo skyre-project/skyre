@@ -6,7 +6,7 @@ namespace {
 // Struct_140c41140_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c41140_a1 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int count;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c41140_a1) == 0xC, "Struct_140c41140_a1 layout");
 }
@@ -43,7 +43,7 @@ static_assert(sizeof(Struct_140c41140_v7) == 0x168, "Struct_140c41140_v7 layout"
 extern "C" void sub_140c41140(Struct_140c41140_a1* pairs /* src: GUESS (medium) */, long long* indexBuf /* src: GUESS (medium) */) {
     int ebx = 0;
     int esi = 0;
-    if (pairs->unk08 > 0) {
+    if (pairs->count > 0) {
         long long r14 = 0;
         do {
             Struct_140c41140_p* p = (Struct_140c41140_p*)*(char**)((char*)*(char**)pairs + r14);
@@ -68,6 +68,6 @@ extern "C" void sub_140c41140(Struct_140c41140_a1* pairs /* src: GUESS (medium) 
             }
             esi++;
             r14 += 8;
-        } while (esi < pairs->unk08);
+        } while (esi < pairs->count);
     }
 }

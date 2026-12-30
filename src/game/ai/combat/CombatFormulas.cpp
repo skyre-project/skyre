@@ -159,7 +159,7 @@ namespace {
 // Struct_14041faf0_DAT_1420a73c8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14041faf0_DAT_1420a73c8 {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float floatSetting;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14041faf0_DAT_1420a73c8) == 0xC, "Struct_14041faf0_DAT_1420a73c8 layout");
 }
@@ -531,16 +531,16 @@ float CombatFormulas::GetKnockbackSpeed(void* a1__p, int damage /* src: GUESS (l
 // static
 float CombatFormulas::CalcArrowPower(float drawTime /* src: GUESS (medium) */, float speed /* src: GUESS (medium) */) {
     SKD_FN(14041faf0);
-    float start = ((Struct_14041faf0_DAT_1420a73c8*)Setting_fArrowBowMinTime)->unk08;  // src: GUESS (medium)
+    float start = ((Struct_14041faf0_DAT_1420a73c8*)Setting_fArrowBowMinTime)->floatSetting;  // src: GUESS (medium)
     float t = drawTime - start;  // src: GUESS (medium)
     if (!(t > 0.0f))
-        return ((Struct_14041faf0_DAT_1420a73c8*)Setting_fArrowMinPower)->unk08;  // below start: minimum power
+        return ((Struct_14041faf0_DAT_1420a73c8*)Setting_fArrowMinPower)->floatSetting;  // below start: minimum power
     if (!(speed > 0.0f))
         speed = 1.0f;
-    float full = (((Struct_14041faf0_DAT_1420a73c8*)Setting_fBowDrawTime)->unk08 - start) / speed;  // src: GUESS (medium)
+    float full = (((Struct_14041faf0_DAT_1420a73c8*)Setting_fBowDrawTime)->floatSetting - start) / speed;  // src: GUESS (medium)
     if (t >= full)
         return 1.0f;
-    return t / full * (1.0f - ((Struct_14041faf0_DAT_1420a73c8*)Setting_fArrowMinPower)->unk08) + ((Struct_14041faf0_DAT_1420a73c8*)Setting_fArrowMinPower)->unk08;
+    return t / full * (1.0f - ((Struct_14041faf0_DAT_1420a73c8*)Setting_fArrowMinPower)->floatSetting) + ((Struct_14041faf0_DAT_1420a73c8*)Setting_fArrowMinPower)->floatSetting;
 }
 
 // sub_14041fb60  name: CombatFormulas::GetArrowPowerSpeedMult  // src: FO4_PDB (CombatFormulas::GetArrowPowerSpeedMult, exact hash of the masked bytes, unique on both sides)

@@ -319,7 +319,7 @@ namespace {
 // Struct_1404786a0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404786a0_unk00 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* parameterContext;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404786a0_unk00) == 0x18, "Struct_1404786a0_unk00 layout");
 }
@@ -327,7 +327,7 @@ namespace {
 // Struct_1404786a0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404786a0_p {
     unsigned char _pad_0[0x100];
-    unsigned int unk100;  // 100
+    unsigned int actorHandle;  // 100  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404786a0_p) == 0x104, "Struct_1404786a0_p layout");
 }
@@ -654,8 +654,8 @@ void BGSProcedureOrbit::ProcessLow(Struct_140477f70* ctx /* src: GUESS (low) */)
 
     TagScope tag(0x4E);
     char* paramBase = (char*)&((BGSProcedureBase*)this)->parameters;  // src: GUESS (low) base of a parameter table
-    Struct_1404786a0_param1* param2 = (Struct_1404786a0_param1*)((char* (*)(char* self, unsigned type, void* arg3))BGSProcedureBase_ParameterArray_GetParam)(paramBase, 2, ((Struct_1404786a0_unk00*)ctx->unk00)->unk10);  // src: GUESS (medium) lookup type 2
-    Struct_1404786a0_param1* param1 = (Struct_1404786a0_param1*)((char* (*)(char* self, unsigned type, void* arg3))BGSProcedureBase_ParameterArray_GetParam)(paramBase, 1, ((Struct_1404786a0_unk00*)ctx->unk00)->unk10);  // src: GUESS (medium) lookup type 1
+    Struct_1404786a0_param1* param2 = (Struct_1404786a0_param1*)((char* (*)(char* self, unsigned type, void* arg3))BGSProcedureBase_ParameterArray_GetParam)(paramBase, 2, ((Struct_1404786a0_unk00*)ctx->unk00)->parameterContext);  // src: GUESS (medium) lookup type 2
+    Struct_1404786a0_param1* param1 = (Struct_1404786a0_param1*)((char* (*)(char* self, unsigned type, void* arg3))BGSProcedureBase_ParameterArray_GetParam)(paramBase, 1, ((Struct_1404786a0_unk00*)ctx->unk00)->parameterContext);  // src: GUESS (medium) lookup type 1
 
     float param2Value = param2 ? param2->unk10 : kFloat_3500;  // src: GUESS (medium)
     float param1Value = param1 ? param1->unk10 : kFloat_3000;  // src: GUESS (medium)
@@ -672,13 +672,13 @@ void BGSProcedureOrbit::ProcessLow(Struct_140477f70* ctx /* src: GUESS (low) */)
         pos.z = curPos->z;
 
         float randVal = BSRandom_Float(minVal, maxVal);  // src: GUESS (medium) random value in range
-        Struct_1404786a0_param1* param3 = (Struct_1404786a0_param1*)((char* (*)(char* self, unsigned type, void* arg3))BGSProcedureBase_ParameterArray_GetParam)(paramBase, 3, ((Struct_1404786a0_unk00*)ctx->unk00)->unk10);  // src: GUESS (medium) lookup type 3
+        Struct_1404786a0_param1* param3 = (Struct_1404786a0_param1*)((char* (*)(char* self, unsigned type, void* arg3))BGSProcedureBase_ParameterArray_GetParam)(paramBase, 3, ((Struct_1404786a0_unk00*)ctx->unk00)->parameterContext);  // src: GUESS (medium) lookup type 3
         float param3Value = param3 ? param3->unk10 : kFloat_1000;  // src: GUESS (medium)
         pos.z += param3Value;
 
         RefPtr effect((RefObj*)new AllocObj());  // src: GUESS (medium) newly allocated effect object
         unsigned outTag;  // src: GUESS (low)
-        ((Struct_1404786a0_p*)effect.p)->unk100 = *actor->GetHandle(&outTag);
+        ((Struct_1404786a0_p*)effect.p)->actorHandle = *actor->GetHandle(&outTag);
 
         {
             RefPtr effectRef(effect.p);  // src: GUESS (low)

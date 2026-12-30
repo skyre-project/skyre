@@ -33,7 +33,7 @@ namespace {
 // Struct_141000e60_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141000e60_elem {
     unsigned char _pad_0[0x28];
-    Struct_141000e60_elem_unk28* unk28;  // 28
+    Struct_141000e60_elem_unk28* vectors;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141000e60_elem) == 0x30, "Struct_141000e60_elem layout");
 }
@@ -213,13 +213,13 @@ void BSDecalPlacementVectorExtraData::SaveBinary(NiStream* stream /* src: GUESS 
         kind = 4;
         *(int*)&streamA->_absoluteCurrentPos += written1;
         NiBinaryStream* streamB = stream->oStr;  // src: GUESS (low)
-        unsigned byteCount1 = 0xC * (unsigned)*(unsigned short*)elem->unk28;  // src: GUESS (low)
-        int written2 = (((int (*)(void*, void*, unsigned int, int*, int))streamB->_writeFn))(streamB, &elem->unk28->unk04, byteCount1, &kind, 1);  // src: GUESS (medium)
+        unsigned byteCount1 = 0xC * (unsigned)*(unsigned short*)elem->vectors;  // src: GUESS (low)
+        int written2 = (((int (*)(void*, void*, unsigned int, int*, int))streamB->_writeFn))(streamB, &elem->vectors->unk04, byteCount1, &kind, 1);  // src: GUESS (medium)
         kind = 4;
         *(int*)&streamB->_absoluteCurrentPos += written2;
         NiBinaryStream* streamC = stream->oStr;  // src: GUESS (low)
-        unsigned byteCount2 = 0xC * (unsigned)*(unsigned short*)elem->unk28;  // src: GUESS (low)
-        written = (((int (*)(void*, void*, unsigned int, int*, int))streamC->_writeFn))(streamC, &elem->unk28->unk64, byteCount2, &kind, 1);
+        unsigned byteCount2 = 0xC * (unsigned)*(unsigned short*)elem->vectors;  // src: GUESS (low)
+        written = (((int (*)(void*, void*, unsigned int, int*, int))streamC->_writeFn))(streamC, &elem->vectors->unk64, byteCount2, &kind, 1);
         *(int*)&streamC->_absoluteCurrentPos += written;
     }
     return;  // src: GUESS (low)

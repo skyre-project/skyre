@@ -16,9 +16,9 @@ static_assert(sizeof(Struct_140b7e1e0_a1) == 0x10, "Struct_140b7e1e0_a1 layout")
 namespace {
 // Struct_140b7e1e0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b7e1e0_a2 {
-    void* unk00;                        // 00
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    void* entries;                        // 00  src: GUESS (medium)
+    int count;                          // 08  src: GUESS (medium)
+    int capacityAndFlags;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b7e1e0_a2) == 0x10, "Struct_140b7e1e0_a2 layout");
 }
@@ -34,10 +34,10 @@ extern "C" __int64 sub_140b7e1e0(hkpDynamicsCpIdMgr* self, Struct_140b7e1e0_a2* 
     for (i = 0; i < self->values.size; ++i) {
         result = (long long)self->values.data;
         if (*((char*)(self->values.data) + i) != (char)0xFF) {
-            if (ids->unk08 == (ids->unk0C & 0x3FFFFFFF))
+            if (ids->count == (ids->capacityAndFlags & 0x3FFFFFFF))
                 hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)ids, 2);
-            result = (long long)ids->unk00;
-            ((unsigned short*)ids->unk00)[(ids->unk08)++] = i;
+            result = (long long)ids->entries;
+            ((unsigned short*)ids->entries)[(ids->count)++] = i;
         }
     }
     return result;

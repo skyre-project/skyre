@@ -34,10 +34,10 @@ namespace {
 // Struct_140c408b0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c408b0_self {
     unsigned char _pad_0[0x8];
-    Struct_140c408b0_unk08_el* unk08;   // 08
-    unsigned int unk10;                 // 10
+    Struct_140c408b0_unk08_el* entries;   // 08  src: GUESS (medium)
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned unk18;  // 18
+    unsigned count;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c408b0_self) == 0x20, "Struct_140c408b0_self layout");
 }
@@ -62,11 +62,11 @@ extern "C" unsigned sub_140c408b0(Struct_140c408b0_self* owner /* src: GUESS (me
     Fn f;  // src: GUESS (medium) allocator functor, vtable swapped before and after the call
     f.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     f.a = owner;
-    unsigned slotIndex /* src: GUESS (medium) */ = BSTArrayBase_AddUninitialized(&self->unk18, &f,
-                                                                                 self->unk10, 0x10);
+    unsigned slotIndex /* src: GUESS (medium) */ = BSTArrayBase_AddUninitialized(&self->count, &f,
+                                                                                 self->capacity, 0x10);
     f.vt = BSTArrayBase_IAllocatorFunctor_vftable;
     if (slotIndex != 0xFFFFFFFFu) {
-        Struct_140c408b0_slot* slot /* src: GUESS (medium) */ = (Struct_140c408b0_slot*)(self->unk08)[(size_t)slotIndex].unk00;
+        Struct_140c408b0_slot* slot /* src: GUESS (medium) */ = (Struct_140c408b0_slot*)(self->entries)[(size_t)slotIndex].unk00;
         BSFixedString_ctor_b1040(slot, elem);
         slot->unk08 = *((char*)elem->unk08);
     }

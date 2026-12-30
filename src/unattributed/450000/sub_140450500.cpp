@@ -7,7 +7,7 @@ namespace {
 struct Struct_140450500_self {
     void* unk00;                        // 00
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* name;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140450500_self) == 0x18, "Struct_140450500_self layout");
 }
@@ -20,10 +20,10 @@ extern "C" char DAT_1418c5588[];
 // BGSNamedPackageData<IPackageDataAIWorldLocationHandle> ctor: vptrs, clear low tag bits, base init
 extern "C" void** sub_140450500(Struct_140450500_self* self /* src: GUESS (high) */) {
     // low two bits of the handle slot at self[2] are tag flags; clear them
-    *(unsigned long long*)&self->unk10 &= 0xFFFFFFFFFFFFFFFCull;
+    *(unsigned long long*)&self->name &= 0xFFFFFFFFFFFFFFFCull;
     self->unk00 = BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable;
     self->unk08 = BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable_IPackageData;
-    BSFixedString_Release(&self->unk10);
+    BSFixedString_Release(&self->name);
     self->unk08 = IPackageData_vftable;
     self->unk00 = IAIWorldLocationHandle_vftable;
     return (void**)IAIWorldLocationHandle_vftable;

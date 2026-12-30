@@ -143,7 +143,7 @@ namespace {
 // Struct_141208400_request: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141208400_request {
     unsigned char _pad_0[0x8];
-    Struct_141208400_v7* unk08;  // 08
+    Struct_141208400_v7* searchInfo;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141208400_request) == 0x10, "Struct_141208400_request layout");
 }
@@ -152,9 +152,9 @@ namespace {
 // Struct_141208400_outPoints: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141208400_outPoints {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* locations;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_141208400_outPoints) == 0x20, "Struct_141208400_outPoints layout");
@@ -198,9 +198,9 @@ static_assert(sizeof(Struct_141204d70_arr2Data) == 0x8, "Struct_141204d70_arr2Da
 namespace {
 // Struct_141208400_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141208400_elem {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float x;                        // 00  src: GUESS (medium)
+    float y;                        // 04  src: GUESS (medium)
+    float z;                        // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_141208400_elem) == 0x10, "Struct_141208400_elem layout");
@@ -209,8 +209,8 @@ static_assert(sizeof(Struct_141208400_elem) == 0x10, "Struct_141208400_elem layo
 namespace {
 // Struct_141204d70_arr1Data: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141204d70_arr1Data {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* startInfo;                        // 00  src: GUESS (medium)
+    void* nextInfo;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141204d70_arr1Data) == 0x10, "Struct_141204d70_arr1Data layout");
 }
@@ -218,11 +218,11 @@ static_assert(sizeof(Struct_141204d70_arr1Data) == 0x10, "Struct_141204d70_arr1D
 namespace {
 // Struct_141204d70_pathList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141204d70_pathList {
-    unsigned int unk00;  // 00
+    unsigned int capacity;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* slotBase;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x68];
-    unsigned int unk78;  // 78
+    unsigned int count;  // 78  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141204d70_pathList) == 0x80, "Struct_141204d70_pathList layout");
 }
@@ -1197,8 +1197,8 @@ bool BSPathBuilder::BuildNavMeshInfoPath(long long a2 /* src: GUESS (low) */, lo
             void* door = arr2Data->door;
             unsigned char (**vt)(void*, void*) = *(unsigned char (***)(void*, void*))door;
             if (((unsigned char (*)(void*, void*))((const BSPathingDoor_vtbl*)vt)->GetThisSideDoorLoc)(door, &loc1) && ((unsigned char (*)(void*, void*))((const BSPathingDoor_vtbl*)vt)->GetOtherSideDoorLoc)(door, &loc2)) {  // class: GUESS (confidence: medium) (read, not recorded)
-                sub_14120a2a0((char*)this->solution, arr1Data->unk00, &loc1, arr2Data);
-                BSPathingSolution_AddVirtualPathingNode(this->solution, loc2.buf, arr1Data->unk08);
+                sub_14120a2a0((char*)this->solution, arr1Data->startInfo, &loc1, arr2Data);
+                BSPathingSolution_AddVirtualPathingNode(this->solution, loc2.buf, arr1Data->nextInfo);
             } else {
                 Opaque_141204d70_errSink* errSink = (Opaque_141204d70_errSink*)this->GetNullPathTracker();  // src: GUESS (medium) log sink
                 IPathBuilderTracker_Error((NullPathBuilderTracker*)errSink, "Found an invalid Teleport Door location");
@@ -1239,11 +1239,11 @@ bool BSPathBuilder::BuildNavMeshInfoPath(long long a2 /* src: GUESS (low) */, lo
                     IAllocatorFunctor_141204d70 func;
                     func.vtbl = vtbl_1418defb8;
                     func.alloc = pathList;
-                    unsigned int slotIdx = BSTArrayBase_AddUninitialized(&pathList->unk78, &func, pathList->unk00 & 0x7FFFFFFFu, 0x38u);  // src: GUESS (low)
+                    unsigned int slotIdx = BSTArrayBase_AddUninitialized(&pathList->count, &func, pathList->capacity & 0x7FFFFFFFu, 0x38u);  // src: GUESS (low)
                     func.vtbl = vtbl_1417e1408;
                     if (slotIdx != 0xFFFFFFFFu) {
                         char* slotBase;  // src: GUESS (medium) element storage
-                        if ((int)pathList->unk00 < 0)
+                        if ((int)pathList->capacity < 0)
                             slotBase = (char*)&pathList->slotBase;
                         else
                             slotBase = (char*)pathList->slotBase;
@@ -1956,7 +1956,7 @@ char BSPathBuilder::GetStartLocation(void* apPrevNode /* name src: FO4_PDB */, v
 // sub_141208400: validates triangle proximity, lerps toward triangle centroid, and resets/appends entry
 bool BSPathBuilder::CheckClosestEdgeToGoal(unsigned int pointIndex /* src: GUESS (medium) */, char* request /* src: GUESS (medium) */, char* outPoints /* src: GUESS (medium) */) {
     SKD_FN(141208400);
-    Struct_141208400_v7* searchInfo = ((Struct_141208400_request*)request)->unk08;
+    Struct_141208400_v7* searchInfo = ((Struct_141208400_request*)request)->searchInfo;
     Struct_141208400* navQuery = (Struct_141208400*)searchInfo->navQuery;
     unsigned short triIndex = searchInfo->triIndex;
     unsigned int edgeIndex = searchInfo->edgeIndex;
@@ -1977,9 +1977,9 @@ bool BSPathBuilder::CheckClosestEdgeToGoal(unsigned int pointIndex /* src: GUESS
 
     Struct_141208400_elem* elem = (Struct_141208400_elem*)&((Struct_1408e0290_a1_el*)elemBase)[(size_t)pointIndex];
     V3_1411df7f0 start;  // src: GUESS (low)
-    start.x = elem->unk00;
-    start.y = elem->unk04;
-    start.z = elem->unk08;
+    start.x = elem->x;
+    start.y = elem->y;
+    start.z = elem->z;
 
     V3_1411df7f0 closest = NiPoint3_INFINITY_POINT3;  // src: GUESS (low)
 
@@ -2016,9 +2016,9 @@ bool BSPathBuilder::CheckClosestEdgeToGoal(unsigned int pointIndex /* src: GUESS
     closest.y += stepY;
     closest.z += stepZ;
 
-    char* arr = ((Struct_141208400_outPoints*)outPoints)->unk08;
+    char* arr = ((Struct_141208400_outPoints*)outPoints)->locations;
     if (arr) {
-        unsigned int count = ((Struct_141208400_outPoints*)outPoints)->unk18;
+        unsigned int count = ((Struct_141208400_outPoints*)outPoints)->count;
         if (count) {
             size_t rem = count;
             do {
@@ -2027,7 +2027,7 @@ bool BSPathBuilder::CheckClosestEdgeToGoal(unsigned int pointIndex /* src: GUESS
                 --rem;
             } while (rem);
         }
-        ((Struct_141208400_outPoints*)outPoints)->unk18 = 0;
+        ((Struct_141208400_outPoints*)outPoints)->count = 0;
     }
 
     {

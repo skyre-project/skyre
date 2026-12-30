@@ -12,7 +12,7 @@ namespace {
 // Struct_1406bb650_dstList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406bb650_dstList {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_1406bb650_dstList) == 0x20, "Struct_1406bb650_dstLis
 namespace {
 // Struct_1406bb650_srcList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406bb650_srcList {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -61,7 +61,7 @@ extern "C" int sub_1406bb650(_A0xafcbe69d__AliasAddPackagesToListFunc* self /* s
     if (!srcCount) return 1;
     while (foundIndex == 0xFFFFFFFF) {
         foundIndex = i;
-        if (((void**)srcList->unk00)[i] != self->unk10)
+        if (((void**)srcList->entries)[i] != self->unk10)
             foundIndex = 0xFFFFFFFF;
         i = (unsigned)(i + 1);
         if ((unsigned)i >= srcCount) {
@@ -74,7 +74,7 @@ extern "C" int sub_1406bb650(_A0xafcbe69d__AliasAddPackagesToListFunc* self /* s
     Struct_1406bb650_srcList* srcView = (Struct_1406bb650_srcList*)sub_1406c0a60(source);  // src: GUESS (medium)
     unsigned srcCount2 = srcView->count;  // src: GUESS (medium)
     if (srcCount2) {
-        void** it = (void**)srcView->unk00;  // src: GUESS (medium)
+        void** it = (void**)srcView->entries;  // src: GUESS (medium)
         void** end = it + srcCount2;  // src: GUESS (medium)
         if (it != end) {
             do {
@@ -86,7 +86,7 @@ extern "C" int sub_1406bb650(_A0xafcbe69d__AliasAddPackagesToListFunc* self /* s
                     if (dstCount) {
                         while (dstIndex == 0xFFFFFFFF) {
                             dstIndex = j;
-                            if (((void**)dstList->unk08)[j] != entry)
+                            if (((void**)dstList->entries)[j] != entry)
                                 dstIndex = 0xFFFFFFFF;
                             j = (unsigned)(j + 1);
                             if ((unsigned)j >= dstCount) {
@@ -99,7 +99,7 @@ extern "C" int sub_1406bb650(_A0xafcbe69d__AliasAddPackagesToListFunc* self /* s
                 append: {
                     unsigned newIndex = AppendScrap((char*)dstList, entry);  // src: GUESS (medium)
                     if (newIndex != 0xFFFFFFFF)
-                        ((void**)dstList->unk08)[newIndex] = entry;
+                        ((void**)dstList->entries)[newIndex] = entry;
                 }
                 }
             next:

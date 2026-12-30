@@ -56,9 +56,9 @@ namespace {
 // Struct_1414c1e80_mgr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of BSScript::Internal::VirtualMachine at the same offsets
 struct Struct_1414c1e80_mgr {
-    Struct_1414c1e80_unk00* unk00;  // 00
+    Struct_1414c1e80_unk00* _refCount;  // 00  src: GUESS (low) (field of BSScript__Internal__VirtualMachine)
     unsigned char _pad_8[0x10];
-    unsigned char unk18[0x92E0];            // 18
+    unsigned char saveInterface[0x92E0];            // 18  src: GUESS (low)
     Struct_1414c1e80_mgr_unk92F8* stacksToResume;  // 92F8
     Struct_1414c1e80_mgr_unk9300* stacksToResumeOverflow;  // 9300
     Struct_1414c1e80_mgr_unk9308* stacksToSuspend;  // 9308
@@ -90,7 +90,7 @@ extern "C" unsigned char sub_1414c1e80(Struct_1414c1e80_mgr* mgr /* src: GUESS (
     int err;  // src: GUESS (medium) (nonzero means write failed)
 
     ctxRefs[0] = akStorage;
-    ctxRefs[1] = &mgr->unk18;
+    ctxRefs[1] = &mgr->saveInterface;
     value = mgr->stacksToSuspend->unk810 + mgr->stacksToSuspendOverflow->unk10;
     if ((char)akStorage->swapBytes != 0)
         value = _byteswap_ulong(value);

@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_140bd50a0_item_unk00) == 0xC, "Struct_140bd50a0_item
 namespace {
 // Struct_140bd50a0_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bd50a0_item {
-    Struct_140bd50a0_item_unk00* unk00;  // 00
+    Struct_140bd50a0_item_unk00* item;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bd50a0_item) == 0x8, "Struct_140bd50a0_item layout");
 }
@@ -45,7 +45,7 @@ extern "C" unsigned sub_140bd50a0(clib::BSTArray<void>* self, Struct_140bd50a0_i
         do {
             if (itemIndex != 0xFFFFFFFF) break;
             itemIndex = pos;
-            if (elements[pos] != item->unk00) itemIndex = 0xFFFFFFFF;
+            if (elements[pos] != item->item) itemIndex = 0xFFFFFFFF;
             pos++;
         } while (pos < count);
     }
@@ -57,9 +57,9 @@ extern "C" unsigned sub_140bd50a0(clib::BSTArray<void>* self, Struct_140bd50a0_i
         }
         if (itemIndex != 0xFFFFFFFF) {
             void** elements = (void**)self->data;  // src: GUESS (medium) (array base after growth)
-            elements[itemIndex] = item->unk00;
-            if (item->unk00)
-                _InterlockedIncrement((volatile long*)&item->unk00->unk08);  // AddRef on new entry
+            elements[itemIndex] = item->item;
+            if (item->item)
+                _InterlockedIncrement((volatile long*)&item->item->unk08);  // AddRef on new entry
         }
     }
     return itemIndex;  // src: GUESS (low)

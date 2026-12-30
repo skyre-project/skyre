@@ -5,8 +5,8 @@ namespace {
 // Struct_140603660_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140603660_self {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x10];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char count[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140603660_self) == 0x38, "Struct_140603660_self layout");
 }
@@ -14,9 +14,9 @@ static_assert(sizeof(Struct_140603660_self) == 0x38, "Struct_140603660_self layo
 namespace {
 // Struct_140603660_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140603660_slot {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140603660_slot) == 0x18, "Struct_140603660_slot layout");
@@ -33,13 +33,13 @@ struct EhGuard {
 
 extern "C" void sub_140603660(Struct_140603660_self* self /* src: GUESS (medium) */) {
     EhGuard g;
-    Struct_140603660_slot* slot = (Struct_140603660_slot*)&self->unk20;  // src: GUESS (medium) (pointer to the holder at +0x20)
-    if (slot->unk00) {
+    Struct_140603660_slot* slot = (Struct_140603660_slot*)&self->entries;  // src: GUESS (medium) (pointer to the holder at +0x20)
+    if (slot->entries) {
         BSTArrayHeapAllocator_Deallocate(slot);
-        slot->unk10 = 0;
-        BSTArrayBase_dtor_e0ca0(&slot->unk10);
+        slot->count = 0;
+        BSTArrayBase_dtor_e0ca0(&slot->count);
     } else {
-        BSTArrayBase_dtor_e0ca0(&self->unk30);
+        BSTArrayBase_dtor_e0ca0(&self->count);
     }
     BSTArrayHeapAllocator_dtor(slot);
 }

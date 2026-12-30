@@ -17,9 +17,9 @@ namespace {
 // Struct_140d39fd0_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d39fd0_obj {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0xC];
-    Struct_140d39fd0_unk20* unk20;  // 20
+    Struct_140d39fd0_unk20* objectInterface;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d39fd0_obj) == 0x28, "Struct_140d39fd0_obj layout");
 }
@@ -31,13 +31,13 @@ extern "C" char sub_140d39fd0(GFxASCharacter* character /* src: GUESS (medium) *
     Struct_140d39fd0_obj* obj = (Struct_140d39fd0_obj*)(*(char* (**)(char*))(*(char**)rdi + 0x200))(rdi);
     char r = 0;
     if (obj) {
-        obj->unk10 = (obj->unk10 + 1) & 0x8FFFFFFFu;
+        obj->refCount = (obj->refCount + 1) & 0x8FFFFFFFu;
         char* p = rdi ? rsi : (char*)0;
-        (*(void (**)(char*, void*, void*, unsigned int, char*))(obj->unk20)->unk40)((char*)&obj->unk20, stringContext, visitor, visitFlags, p);
-        unsigned int v = obj->unk10;
+        (*(void (**)(char*, void*, void*, unsigned int, char*))(obj->objectInterface)->unk40)((char*)&obj->objectInterface, stringContext, visitor, visitFlags, p);
+        unsigned int v = obj->refCount;
         r = v;
         if (v & 0x3FFFFFFu) {
-            obj->unk10 = v - 1;
+            obj->refCount = v - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)obj);
         }
     }

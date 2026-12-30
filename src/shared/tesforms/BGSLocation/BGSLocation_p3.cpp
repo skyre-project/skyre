@@ -28,7 +28,7 @@
 namespace {
 // Struct_140299ca0_aOutArray_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140299ca0_aOutArray_el {
-    unsigned char unk00[0xC];  // 00
+    unsigned char refData[0xC];  // 00  src: GUESS (low)
 };
 }
 
@@ -44,7 +44,7 @@ namespace {
 // Struct_140299ca0_dst: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140299ca0_dst {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int cellKey;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140299ca0_dst) == 0xC, "Struct_140299ca0_dst layout");
 }
@@ -53,7 +53,7 @@ namespace {
 // Struct_140299ca0_loc: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140299ca0_loc {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140299ca0_loc) == 0x14, "Struct_140299ca0_loc layout");
 }
@@ -74,7 +74,7 @@ struct Struct_140299ca0_node;
 namespace {
 // Struct_140299ca0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140299ca0_node {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     Struct_140299ca0_node* next;  // 08  src: GUESS (medium)
 };
@@ -87,9 +87,9 @@ namespace {
 // Struct_140299ca0_map: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140299ca0_map {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int bucketCount;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* sentinel;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
     void* table;  // 28  src: GUESS (low)
 };
@@ -263,15 +263,15 @@ bool BGSLocation::LoadPersistentRefChunk(clib::BSTArray<void>* aOutArray /* name
                                 BSCRC32_CRC_4Bytes(&h, rec[0]);
                                 char* tbl = (char*)map->table;  // src: GUESS (low)
                                 if (tbl) {
-                                    Struct_140299ca0_node* node = &((Struct_140299ca0_node*)tbl)[(h & (map->unk0C - 1))];  // src: GUESS (low)
+                                    Struct_140299ca0_node* node = &((Struct_140299ca0_node*)tbl)[(h & (map->bucketCount - 1))];  // src: GUESS (low)
                                     if (node->next) {
                                         for (;;) {
-                                            if (node->unk00 == rec[0]) {
+                                            if (node->key == rec[0]) {
                                                 present = true;
                                                 break;
                                             }
                                             node = node->next;
-                                            if ((char*)node == (char*)map->unk18)
+                                            if ((char*)node == (char*)map->sentinel)
                                                 break;
                                         }
                                     }
@@ -300,7 +300,7 @@ bool BGSLocation::LoadPersistentRefChunk(clib::BSTArray<void>* aOutArray /* name
     Struct_140299ca0_loc* loc = (Struct_140299ca0_loc*)this->overrideData;  // src: GUESS (medium)
     if (loc) {
         unsigned cap = aOutArray->capacity;  // src: GUESS (medium)
-        unsigned need = aOutArray->size + loc->unk10;  // src: GUESS (medium)
+        unsigned need = aOutArray->size + loc->count;  // src: GUESS (medium)
         if (need > cap) {
             AllocFunctor f;  // src: GUESS (low)
             f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
@@ -308,7 +308,7 @@ bool BGSLocation::LoadPersistentRefChunk(clib::BSTArray<void>* aOutArray /* name
             BSTArrayBase_SetAllocSize(&aOutArray->size, &f, cap, need, 12);
             loc = (Struct_140299ca0_loc*)this->overrideData;
         }
-        if (loc->unk10) {
+        if (loc->count) {
             unsigned i = 0;  // src: GUESS (medium)
             do {
                 char* src = *(char**)loc;  // src: GUESS (medium)
@@ -320,11 +320,11 @@ bool BGSLocation::LoadPersistentRefChunk(clib::BSTArray<void>* aOutArray /* name
                 if (idx != 0xFFFFFFFFu) {
                     char* dst = (char*)&((Struct_140299ca0_aOutArray_el*)(*(char**)aOutArray))[idx];  // src: GUESS (medium)
                     *(unsigned long long*)dst = *(unsigned long long*)&((unsigned(*)[3])src)[i];
-                    *(unsigned*)&((Struct_140299ca0_dst*)dst)->unk08 = ((unsigned(*)[3])src)[i][2];
+                    *(unsigned*)&((Struct_140299ca0_dst*)dst)->cellKey = ((unsigned(*)[3])src)[i][2];
                 }
                 ++i;
                 loc = (Struct_140299ca0_loc*)this->overrideData;
-            } while (i < loc->unk10);
+            } while (i < loc->count);
         }
     }
     return aOutArray->size != 0;

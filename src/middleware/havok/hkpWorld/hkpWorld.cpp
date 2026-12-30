@@ -46,9 +46,9 @@ static_assert(sizeof(Struct_140b56780_ent) == 0x18, "Struct_140b56780_ent layout
 namespace {
 // Struct_140b56040_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b56040_arr {
-    void* unk00;                        // 00
-    int unk08;                          // 08
-    unsigned int unk0C;                 // 0C
+    void* entries;                        // 00  src: GUESS (medium)
+    int count;                          // 08  src: GUESS (medium)
+    unsigned int capacityAndFlags;                 // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b56040_arr) == 0x10, "Struct_140b56040_arr layout");
 }
@@ -285,11 +285,11 @@ char* hkpWorld::AddPhantom(hkpWorldObject* ent) {
     ent->world = this;
     ent->AddReference();
     Struct_140b56040_arr* arr = (Struct_140b56040_arr*)&this->phantoms;
-    if (arr->unk08 == (int)(arr->unk0C & 0x3FFFFFFFu)) {
+    if (arr->count == (int)(arr->capacityAndFlags & 0x3FFFFFFFu)) {
         hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, arr, 8);
     }
-    ((char**)arr->unk00)[arr->unk08] = (char*)ent;
-    arr->unk08 = arr->unk08 + 1;
+    ((char**)arr->entries)[arr->count] = (char*)ent;
+    arr->count = arr->count + 1;
     hkpWorldOperationUtil_addPhantomBP(this, ent);
     hkpWorldCallbackUtil_firePhantomAdded(this, ent);
     hkpPhantom_firePhantomAdded(ent);

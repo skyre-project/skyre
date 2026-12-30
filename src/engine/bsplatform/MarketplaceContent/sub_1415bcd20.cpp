@@ -16,7 +16,7 @@ namespace {
 // Struct_1415bcd20_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415bcd20_self {
     unsigned char _pad_0[0x140];
-    unsigned char unk140[0x8];  // 140  src: SHAPE (embedded object: address only)
+    unsigned char names[0x8];  // 140  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415bcd20_self) == 0x148, "Struct_1415bcd20_self layout");
 }
@@ -25,7 +25,7 @@ namespace {
 // Struct_1415bcd20_entry: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_1415bcd20_entry {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* name;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
 };
 static_assert(sizeof(Struct_1415bcd20_entry) == 0x28, "Struct_1415bcd20_entry layout");
@@ -35,9 +35,9 @@ namespace {
 // Struct_1415bcd20_pool: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415bcd20_pool {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415bcd20_pool) == 0x18, "Struct_1415bcd20_pool layout");
 }
@@ -45,7 +45,7 @@ static_assert(sizeof(Struct_1415bcd20_pool) == 0x18, "Struct_1415bcd20_pool layo
 namespace {
 // Struct_1415bcd20_entries: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415bcd20_entries {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int entryCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -56,8 +56,8 @@ static_assert(sizeof(Struct_1415bcd20_entries) == 0x18, "Struct_1415bcd20_entrie
 namespace {
 // Struct_1415bcd20_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415bcd20_slot {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* chars;                        // 00  src: GUESS (medium)
+    unsigned int lengthAndCapacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1415bcd20_slot) == 0x10, "Struct_1415bcd20_slot layout");
@@ -76,15 +76,15 @@ extern "C" void ClearRecordPool(void* v, bool release);  // 14010db70
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, unsigned int cap, unsigned int arg);  // 140ce0a20
 
 extern "C" void sub_1415bcd20(Struct_1415bcd20_self* self /* src: GUESS (high) */, Struct_1415bcd20_entries* entries /* src: GUESS (medium) */) {
-    Struct_1415bcd20_pool* pool = (Struct_1415bcd20_pool*)&self->unk140;  // src: GUESS (medium)
+    Struct_1415bcd20_pool* pool = (Struct_1415bcd20_pool*)&self->names;  // src: GUESS (medium)
     ClearRecordPool(pool, true);
     unsigned entryCount = entries->entryCount;  // src: GUESS (medium)
     if (entryCount) {
-        Struct_1415bcd20_entry* entry = (Struct_1415bcd20_entry*)entries->unk00;  // src: GUESS (medium)
+        Struct_1415bcd20_entry* entry = (Struct_1415bcd20_entry*)entries->entries;  // src: GUESS (medium)
         char* entryEnd = (char*)((Struct_1415bcd20_entry_el*)entry)[entryCount].unk00;  // src: GUESS (medium)
         for (; (char*)entry != entryEnd; ++entry) {
             const char* srcName = str_Empty_19;  // src: GUESS (medium)
-            char* nm = entry->unk18;  // src: GUESS (medium)
+            char* nm = entry->name;  // src: GUESS (medium)
             if (nm) srcName = nm;
             struct {
                 void* a;
@@ -96,12 +96,12 @@ extern "C" void sub_1415bcd20(Struct_1415bcd20_self* self /* src: GUESS (high) *
             void* allocArgs[2];  // src: GUESS (medium)
             allocArgs[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
             allocArgs[1] = pool;
-            unsigned slotIndex = BSTArrayBase_AddUninitialized(&pool->unk10, allocArgs,  // src: GUESS (low)
-                                                               pool->unk08, 0x10);
+            unsigned slotIndex = BSTArrayBase_AddUninitialized(&pool->count, allocArgs,  // src: GUESS (low)
+                                                               pool->capacity, 0x10);
             allocArgs[0] = BSTArrayBase_IAllocatorFunctor_vftable;
             Struct_1415bcd20_slot* slot = (Struct_1415bcd20_slot*)(*(char**)pool + ((size_t)slotIndex << 4));  // src: GUESS (medium)
-            slot->unk00 = nullptr;
-            slot->unk08 = 0;
+            slot->chars = nullptr;
+            slot->lengthAndCapacity = 0;
             const char* dstName = str_Empty_19;  // src: GUESS (medium)
             void* heapName = nameData;  // src: GUESS (medium)
             if (heapName) dstName = (char*)heapName;

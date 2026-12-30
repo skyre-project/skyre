@@ -22,7 +22,7 @@ namespace {
 struct Struct_14050ebe0_entry {
     unsigned char _pad_0[0x20];
     long long stream;                    // 20  src: GUESS (low)
-    void* unk28;                        // 28
+    void* treeBlock;                        // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14050ebe0_entry) == 0x30, "Struct_14050ebe0_entry layout");
 }
@@ -30,10 +30,10 @@ static_assert(sizeof(Struct_14050ebe0_entry) == 0x30, "Struct_14050ebe0_entry la
 namespace {
 // Struct_14050ebe0_shapeData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14050ebe0_shapeData {
-    long long unk00;  // 00
+    long long terrainManager;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x40];
     unsigned short shortVal;               // 48  src: GUESS (low)
-    unsigned short unk4A;               // 4A
+    unsigned short cellY;               // 4A  src: GUESS (medium)
     unsigned char _pad_4C[0x4];
 };
 static_assert(sizeof(Struct_14050ebe0_shapeData) == 0x50, "Struct_14050ebe0_shapeData layout");
@@ -228,16 +228,16 @@ extern "C" unsigned int sub_14050ebe0(Struct_14050ebe0* loader /* src: GUESS (lo
             int extraFlags /* src: GUESS (low) */ = info->refCount;
             s64 formData /* src: GUESS (low) */ = (long long)info->unk00;
             NewObj* obj /* src: GUESS (medium) */ = new NewObj(formData, extraFlags);
-            entry->unk28 = obj;
+            entry->treeBlock = obj;
             BGSDistantTreeBlock_Read(obj, (NiBinaryStream*)streamBuf.buf);
-            BSResourceEntryRecord* entryObj /* src: GUESS (medium) */ = (BSResourceEntryRecord*)*(long long*)&entry->unk28;
+            BSResourceEntryRecord* entryObj /* src: GUESS (medium) */ = (BSResourceEntryRecord*)*(long long*)&entry->treeBlock;
             {
                 TagScope tag2(tlsPtr, 0x57);
                 entryObj->flags = 1;
                 Struct_14050ebe0_shapeData* shapeData /* src: GUESS (low) */ = (Struct_14050ebe0_shapeData*)entryObj->refCount;
-                mode = (int16_t)shapeData->unk4A;
+                mode = (int16_t)shapeData->cellY;
                 int shortVal /* src: GUESS (low) */ = (int16_t)shapeData->shortVal;
-                BGSTerrainManager_SetNeedsImmediateUpdate((BGSTerrainManager*)shapeData->unk00, &shortVal, &mode);
+                BGSTerrainManager_SetNeedsImmediateUpdate((BGSTerrainManager*)shapeData->terrainManager, &shortVal, &mode);
             }
         }
         result = 0;

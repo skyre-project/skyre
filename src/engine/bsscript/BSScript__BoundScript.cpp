@@ -22,7 +22,7 @@ namespace {
 // Struct_141498000_entries_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141498000_entries_el {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18
+    unsigned char propertyName[0x8];  // 18  src: GUESS (medium)
 };
 }
 
@@ -61,7 +61,7 @@ namespace {
 // Struct_141498000_cur_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141498000_cur_2 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* propertyValue;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141498000_cur_2) == 0x10, "Struct_141498000_cur_2 layout");
 }
@@ -69,7 +69,7 @@ namespace {
 // Struct_141498000_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141498000_cur {
     unsigned char _pad_0[0x20];
-    long long unk20;  // 20
+    long long next;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141498000_cur) == 0x28, "Struct_141498000_cur layout");
 }
@@ -182,8 +182,8 @@ namespace {
 // Struct_1414987c0_lastSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414987c0_lastSlot {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char propertyName[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char propertyValue[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414987c0_lastSlot) == 0x28, "Struct_1414987c0_lastSlot layout");
 }
@@ -191,8 +191,8 @@ namespace {
 // Struct_1414987c0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414987c0_slot {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char propertyName[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char propertyValue[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414987c0_slot) == 0x28, "Struct_1414987c0_slot layout");
 }
@@ -201,7 +201,7 @@ namespace {
 struct Struct_1414987c0_self_2 {
     unsigned char _pad_0[0x18];
     unsigned char properties[0x8];           // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char propertyValues[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414987c0_self_2) == 0x28, "Struct_1414987c0_self_2 layout");
 }
@@ -244,7 +244,7 @@ namespace {
 // Struct_141498a40_dstEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141498a40_dstEntry {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char propertyValue[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141498a40_dstEntry) == 0x10, "Struct_141498a40_dstEntry layout");
 }
@@ -252,14 +252,14 @@ namespace {
 // Struct_141498a40_srcEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141498a40_srcEntry {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char propertyValue[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141498a40_srcEntry) == 0x10, "Struct_141498a40_srcEntry layout");
 }
 namespace {
 // Struct_141498a40_container_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141498a40_container_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char propertyEntry[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x18];
 };
 static_assert(sizeof(Struct_141498a40_container_el) == 0x20, "Struct_141498a40_container_el layout");
@@ -272,7 +272,7 @@ namespace {
 // Struct_141498a40_defaultEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141498a40_defaultEntry {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];           // 18
+    unsigned char propertyName[0x8];           // 18  src: GUESS (medium)
     int unk20;                          // 20
     unsigned char _pad_24[0x4];
     long long unk28;                    // 28
@@ -358,24 +358,24 @@ int* BSScript__BoundScript::Create_141498000(volatile int** entries /* src: GUES
         srcEnd = (char*)&((Struct_1408dda00_srcEntries_el*)srcEntries)[srcArray->capacity];
         cur = (Struct_141498000_cur*)srcEntries;
         // skip entries whose refcount slot is empty
-        while ((char*)cur < srcEnd && !cur->unk20)
+        while ((char*)cur < srcEnd && !cur->next)
             ++cur;
     }
 
     while ((char*)cur != srcEnd) {
-        char** dst = (char**)&ARRAY_ELEMENT(Struct_141498000_entries_el, (*entries), (unsigned)outIndex)->unk18[0];  // src: GUESS (medium)
+        char** dst = (char**)&ARRAY_ELEMENT(Struct_141498000_entries_el, (*entries), (unsigned)outIndex)->propertyName[0];  // src: GUESS (medium)
         outIndex++;
         char** dstNext = dst + 1;  // src: GUESS (medium)
         if (cur) {
             BSFixedString_assign_b11e0(dst, cur);
-            if ((char**)&((Struct_141498000_cur_2*)cur)->unk08 != dstNext) {
+            if ((char**)&((Struct_141498000_cur_2*)cur)->propertyValue != dstNext) {
                 BSScript_BoundScript_SimpleValue_DestructValue(dstNext);
-                BSScript_BoundScript_SimpleValue_ctor(dstNext, (VariantBufferDescriptor*)&((Struct_141498000_cur_2*)cur)->unk08);
+                BSScript_BoundScript_SimpleValue_ctor(dstNext, (VariantBufferDescriptor*)&((Struct_141498000_cur_2*)cur)->propertyValue);
             }
         }
         do
             ++cur;
-        while ((char*)cur < srcEnd && !cur->unk20);
+        while ((char*)cur < srcEnd && !cur->next);
     }
 
     return (int*)tlsTag;
@@ -546,16 +546,16 @@ unsigned int BSScript__BoundScript::RemoveProperty(unsigned int index /* src: GU
             unsigned int lastIdx = slotCount - 1;  // src: GUESS (medium)
             Struct_1414987c0_lastSlot* lastSlot = (Struct_1414987c0_lastSlot*)((char*)self + ((unsigned long long)lastIdx << 5));  // src: GUESS (medium)
             Struct_1414987c0_slot* slot = (Struct_1414987c0_slot*)((char*)self + ((unsigned long long)index << 5));  // src: GUESS (medium)
-            BSFixedString_assign_b11e0(&slot->unk18, &lastSlot->unk18);
-            VariantBufferDescriptor* lastNext = (VariantBufferDescriptor*)&lastSlot->unk20;  // src: GUESS (medium) [retyped lastNext -> VariantBufferDescriptor: GUESS (confidence: medium), read off the code]
-            char* slotNext = (char*)&slot->unk20;  // src: GUESS (medium)
+            BSFixedString_assign_b11e0(&slot->propertyName, &lastSlot->propertyName);
+            VariantBufferDescriptor* lastNext = (VariantBufferDescriptor*)&lastSlot->propertyValue;  // src: GUESS (medium) [retyped lastNext -> VariantBufferDescriptor: GUESS (confidence: medium), read off the code]
+            char* slotNext = (char*)&slot->propertyValue;  // src: GUESS (medium)
             if ((char*)lastNext != slotNext) {
                 ((void (*)(void*))BSScript_BoundScript_SimpleValue_DestructValue)(slotNext);
                 BSScript_BoundScript_SimpleValue_ctor(slotNext, lastNext);
             }
             unsigned int lastIdx2 = (self->propertyCount >> 3) - 1;  // src: GUESS (medium)
             unsigned long long lastOffset = (unsigned long long)lastIdx2 << 5;  // src: GUESS (medium)
-            ((void (*)(void*))BSScript_BoundScript_SimpleValue_DestructValue)((char*)((Struct_1414987c0_self_2*)self)->unk20 + lastOffset);
+            ((void (*)(void*))BSScript_BoundScript_SimpleValue_DestructValue)((char*)((Struct_1414987c0_self_2*)self)->propertyValues + lastOffset);
             BSFixedString_Release((char*)((Struct_1414987c0_self_2*)self)->properties + lastOffset);
             packedCount = self->propertyCount;
         }
@@ -670,7 +670,7 @@ void* BSScript__BoundScript::BoundScript(void* const* initSrc /* src: GUESS (low
                 Struct_141498a40_dstEntry* dstEntry = (Struct_141498a40_dstEntry*)((char*)&container->properties + entryOffset);  // src: GUESS (medium) destination entry
                 Struct_141498a40_srcEntry* srcEntry = (Struct_141498a40_srcEntry*)((char*)srcEntries + entryOffset);  // src: GUESS (medium) source entry
                 BSFixedString_ctor_b1040(dstEntry, srcEntry);
-                BSScript_BoundScript_SimpleValue_ctor(&dstEntry->unk08, (VariantBufferDescriptor*)&srcEntry->unk08);
+                BSScript_BoundScript_SimpleValue_ctor(&dstEntry->propertyValue, (VariantBufferDescriptor*)&srcEntry->propertyValue);
                 ++entryIndex;
             } while (entryIndex < ((unsigned int)container->propertyCount >> 3));
         }
@@ -678,9 +678,9 @@ void* BSScript__BoundScript::BoundScript(void* const* initSrc /* src: GUESS (low
         unsigned int defaultIndex = 0;  // src: GUESS (high) loop index for default fill
         if ((packedHeader & 0xFFFFFFF8) != 0) {
             do {
-                Struct_141498a40_defaultEntry* defaultEntry = (Struct_141498a40_defaultEntry*)((Struct_141498a40_container_el*)container)[defaultIndex].unk00;  // src: GUESS (medium) entry being defaulted
+                Struct_141498a40_defaultEntry* defaultEntry = (Struct_141498a40_defaultEntry*)((Struct_141498a40_container_el*)container)[defaultIndex].propertyEntry;  // src: GUESS (medium) entry being defaulted
                 Opaque_141498a40_defaultPtr* defaultPtr = (Opaque_141498a40_defaultPtr*)InputEvent_QUserEvent_7eed0();  // src: GUESS (low) default object for entry
-                BSFixedString_ctor_b1040(&defaultEntry->unk18, defaultPtr);
+                BSFixedString_ctor_b1040(&defaultEntry->propertyName, defaultPtr);
                 defaultEntry->unk20 = 0x10000;
                 defaultEntry->unk30 = 0;
                 defaultEntry->unk28 = 0;

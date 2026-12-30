@@ -33,8 +33,8 @@ struct Opaque_14136f7b0_acceptMime;
 namespace {
 // Struct_14136f7b0_a6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14136f7b0_a6 {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long result;           // 00  src: GUESS (low)
+    unsigned long long resultDeleter;           // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14136f7b0_a6) == 0x10, "Struct_14136f7b0_a6 layout");
 }
@@ -130,10 +130,10 @@ extern "C" void* sub_14136f7b0(Struct_14136f7b0_self* self, SP session /* src: G
         bnet_Request_ctor_d39a0(self, 10, pathPtr, 2, 0, 0);
         *(void**)self = vtbl_141af34b8;
         JsonWriter_ctor_ffec0(((Struct_14136f7b0_self_2*)self)->unk21FB8);
-        self->unk23028 = payload->unk00;
-        self->unk23030 = payload->unk08;
-        payload->unk00 = 0;
-        payload->unk08 = 0;
+        self->unk23028 = payload->result;
+        self->unk23030 = payload->resultDeleter;
+        payload->result = 0;
+        payload->resultDeleter = 0;
         self->unk23038 = 0;
         bnet_Request_AddAgentHeader_51490(self);
 

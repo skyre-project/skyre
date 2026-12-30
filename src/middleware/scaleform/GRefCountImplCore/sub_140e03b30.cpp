@@ -4,9 +4,9 @@
 namespace {
 // Struct_140e03b30_d: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e03b30_d {
-    unsigned int unk00;  // 00
+    unsigned int handleType;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* resource;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e03b30_d) == 0x10, "Struct_140e03b30_d layout");
 }
@@ -14,9 +14,9 @@ static_assert(sizeof(Struct_140e03b30_d) == 0x10, "Struct_140e03b30_d layout");
 namespace {
 // Struct_140e03b30_s: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e03b30_s {
-    unsigned int unk00;  // 00
+    unsigned int handleType;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* resource;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e03b30_s) == 0x10, "Struct_140e03b30_s layout");
 }
@@ -26,17 +26,17 @@ extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
 extern "C" void* sub_140e03b30(Struct_140e03b30_d* destHandle /* src: GUESS (medium) */, Struct_140e03b30_s* srcHandle /* src: GUESS (medium) */) {
     Struct_140e03b30_d* d = destHandle;
     Struct_140e03b30_s* s = srcHandle;
-    if (s->unk00 == 0) {
-        void* v = s->unk08;
+    if (s->handleType == 0) {
+        void* v = s->resource;
         if (v)
             GFxResource_AddRef_077d0((void**)v);
     }
-    if (d->unk00 == 0) {
-        void* v = d->unk08;
+    if (d->handleType == 0) {
+        void* v = d->resource;
         if (v)
             GFxResource_Release_07fb0((void**)v);
     }
-    d->unk00 = s->unk00;
-    d->unk08 = s->unk08;
+    d->handleType = s->handleType;
+    d->resource = s->resource;
     return destHandle;
 }

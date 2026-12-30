@@ -11,10 +11,10 @@ namespace {
 // Struct_140e37b00_slots: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_140e37b00_slots {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long nextIndex;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned long long unk20;           // 20
-    unsigned long long unk28;           // 28
+    unsigned long long name;           // 20  src: GUESS (medium)
+    unsigned long long hashValue;           // 28  src: GUESS (medium)
 };
 }
 
@@ -22,7 +22,7 @@ namespace {
 // Struct_140e37b00_ptrBase: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e37b00_ptrBase {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -67,12 +67,12 @@ extern "C" long long sub_140e37b00(Struct_140e34760* entryTable /* src: GUESS (m
         // move each live entry into the new array; release its old ref and mark the slot empty
         do {
             char* slots = (char*)entryTable->unk00;  // src: GUESS (medium)
-            if (((Struct_140e37b00_slots*)((char*)slots + byteOff))->unk10 != 0xFFFFFFFFFFFFFFFEULL) {
-                BSScatterTable_Insert_341e0(&newArr, allocCtx, slots + byteOff + 0x18, ((Struct_140e37b00_slots*)((char*)slots + byteOff))->unk28);
-                unsigned long long ptrBase = ((Struct_140e37b00_slots*)((char*)slots + byteOff))->unk20 & ~3ULL;  // src: GUESS (medium)
-                if (_InterlockedExchangeAdd((volatile long*)&((Struct_140e37b00_ptrBase*)ptrBase)->unk08[0], -1) == 1)
+            if (((Struct_140e37b00_slots*)((char*)slots + byteOff))->nextIndex != 0xFFFFFFFFFFFFFFFEULL) {
+                BSScatterTable_Insert_341e0(&newArr, allocCtx, slots + byteOff + 0x18, ((Struct_140e37b00_slots*)((char*)slots + byteOff))->hashValue);
+                unsigned long long ptrBase = ((Struct_140e37b00_slots*)((char*)slots + byteOff))->name & ~3ULL;  // src: GUESS (medium)
+                if (_InterlockedExchangeAdd((volatile long*)&((Struct_140e37b00_ptrBase*)ptrBase)->refCount[0], -1) == 1)
                     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)ptrBase);
-                ((Struct_140e37b00_slots*)((char*)slots + byteOff))->unk10 = 0xFFFFFFFFFFFFFFFEULL;
+                ((Struct_140e37b00_slots*)((char*)slots + byteOff))->nextIndex = 0xFFFFFFFFFFFFFFFEULL;
             }
             byteOff += 0x28;
             --remaining;

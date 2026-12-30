@@ -20,11 +20,11 @@ namespace {
 // Struct_140823250_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140823250_self {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];           // 10
-    long long unk18;                    // 18
-    float unk20;                        // 20
-    float unk24;                        // 24
-    unsigned int unk28;                 // 28
+    unsigned char items[0x8];           // 10  src: GUESS (medium)
+    long long slotMask;                    // 18  src: GUESS (low) (field of CombatEquipment)
+    float equipmentMaxRange;                        // 20  src: GUESS (low) (field of CombatEquipment)
+    float equipmentOptimalRange;                        // 24  src: GUESS (low) (field of CombatEquipment)
+    unsigned int equipmentMinimumRange;                 // 28  src: GUESS (low) (field of CombatEquipment)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_140823250_self) == 0x30, "Struct_140823250_self layout");
@@ -120,13 +120,13 @@ void* CombatEquipment::Construct_140823250() {
     SKD_FN(140823250);
     Struct_140823250_self* self = (Struct_140823250_self*)this;
     BSTArrayHeapAllocator_ctor(self);
-    BSTArrayBase_ctor(&self->unk10);
+    BSTArrayBase_ctor(&self->items);
     BSTArrayAllocatorFunctorImage allocFunctor = {vtbl_1417e16e8, (char*)self};  // src: GUESS (medium) BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>
-    BSTArrayBase_InitialReserve(&self->unk10, &allocFunctor, 4, 8);
-    self->unk18 = 0;
-    self->unk20 = fCombatMaximumRange;
-    self->unk24 = fCombatMaximumRange;
-    self->unk28 = 0;
+    BSTArrayBase_InitialReserve(&self->items, &allocFunctor, 4, 8);
+    self->slotMask = 0;
+    self->equipmentMaxRange = fCombatMaximumRange;
+    self->equipmentOptimalRange = fCombatMaximumRange;
+    self->equipmentMinimumRange = 0;
     return self;
 }
 

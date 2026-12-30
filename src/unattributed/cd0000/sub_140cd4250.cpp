@@ -11,7 +11,7 @@ namespace {
 struct Struct_140cd4250_node {
     unsigned char _pad_0[0x8];
     void* ref;                        // 08  src: GUESS (low)
-    char* unk10;                        // 10
+    char* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cd4250_node) == 0x18, "Struct_140cd4250_node layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_140cd4250_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cd4250_cur {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cd4250_cur) == 0x18, "Struct_140cd4250_cur layout");
 }
@@ -37,10 +37,10 @@ static_assert(sizeof(Struct_140cd4250_cur) == 0x18, "Struct_140cd4250_cur layout
 namespace {
 // Struct_140cd4250_next: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cd4250_next {
-    int unk00;  // 00
+    int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* ref;                        // 08  src: GUESS (low)
-    char* unk10;                        // 10
+    char* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cd4250_next) == 0x18, "Struct_140cd4250_next layout");
 }
@@ -53,7 +53,7 @@ extern "C" unsigned int** sub_140cd4250(clib::BSTScatterTableBody* self, unsigne
     char stop;  // src: GUESS (medium) (scan-loop exit flag)
     if (!node)
         goto L27;
-    next = (Struct_140cd4250_next*)*(unsigned int**)&node->unk10;
+    next = (Struct_140cd4250_next*)*(unsigned int**)&node->next;
     if (next) {
         if ((unsigned int*)next == (unsigned int*)self->sentinel) {
             unsigned hash;  // src: GUESS (medium) (bucket hash of node key)
@@ -61,13 +61,13 @@ extern "C" unsigned int** sub_140cd4250(clib::BSTScatterTableBody* self, unsigne
             Struct_140cd4250_bucketHead* bucketHead = &((Struct_140cd4250_bucketHead*)self->entries)[(hash & (unsigned)(self->capacity - 1))];  // src: GUESS (medium) (first node in bucket)
             if ((unsigned int*)bucketHead != (unsigned int*)node) {
                 Struct_140cd4250_cur* cur;  // src: GUESS (medium) (walks bucket chain)
-                for (cur = (Struct_140cd4250_cur*)bucketHead->sentinel; (unsigned int*)cur != (unsigned int*)node; cur = (Struct_140cd4250_cur*)cur->unk10)
+                for (cur = (Struct_140cd4250_cur*)bucketHead->sentinel; (unsigned int*)cur != (unsigned int*)node; cur = (Struct_140cd4250_cur*)cur->next)
                     bucketHead = (Struct_140cd4250_bucketHead*)cur;
                 bucketHead->sentinel = (char*)self->sentinel;
             }
             next = (Struct_140cd4250_next*)node;
         } else {
-            *(unsigned int*)node = next->unk00;
+            *(unsigned int*)node = next->key;
             volatile signed __int32* oldRef = *(volatile signed __int32**)&node->ref;  // src: GUESS (medium) (refcounted owner before copy)
             volatile signed __int32* newRef = (volatile int*)next->ref;  // src: GUESS (medium) (refcounted owner of next)
             if (oldRef != newRef) {
@@ -77,13 +77,13 @@ extern "C" unsigned int** sub_140cd4250(clib::BSTScatterTableBody* self, unsigne
                 if (oldRef && _InterlockedExchangeAdd((volatile long*)(oldRef + 2), 0xFFFFFFFF) == 1)
                     ((void(__fastcall*)(volatile signed __int32*))(*(const NiRefObject_vtbl**)oldRef)->DeleteThis)(oldRef);  // class: GUESS (confidence: high) (read, not recorded)
             }
-            node->unk10 = next->unk10;
+            node->next = next->next;
             if ((unsigned int*)next >= (unsigned int*)node)
                 goto L17;
         }
         ++node;
     L17:
-        next->unk10 = 0;
+        next->next = 0;
         {
             volatile signed __int32* ref = (volatile int*)next->ref;  // src: GUESS (medium) (release the erased node's owner)
             if (ref && _InterlockedExchangeAdd((volatile long*)(ref + 2), 0xFFFFFFFF) == 1)
@@ -95,7 +95,7 @@ extern "C" unsigned int** sub_140cd4250(clib::BSTScatterTableBody* self, unsigne
     do {
         if ((unsigned int*)node >= (unsigned int*)in[1])
             break;
-        if (node->unk10)
+        if (node->next)
             stop = 1;
         else
             ++node;

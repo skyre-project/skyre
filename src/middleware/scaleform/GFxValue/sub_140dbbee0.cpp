@@ -11,11 +11,11 @@ namespace {
 // Struct_140dbbee0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dbbee0_v4 {
     unsigned char _pad_0[0x60];
-    long long unk60;                    // 60
-    int unk68;                          // 68
-    int unk6C;                          // 6C
-    int unk70;                          // 70
-    int unk74;                          // 74
+    long long timestamp;                    // 60  src: GUESS (medium)
+    int timeOfDay;                          // 68  src: GUESS (medium)
+    int year;                          // 6C  src: GUESS (medium)
+    int dayOfYear;                          // 70  src: GUESS (medium)
+    int timeZoneOffset;                          // 74  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dbbee0_v4) == 0x78, "Struct_140dbbee0_v4 layout");
 }
@@ -63,8 +63,8 @@ extern "C" void sub_140dbbee0(void** fnFrame /* src: GUESS (medium) */) {
     Struct_140dbbee0_v4* dateObject = (Struct_140dbbee0_v4*)fnFrame[2];
     int day = 0;
     int month = 0;
-    const int* pYear = dateObject ? (const int*)&dateObject->unk6C : (const int*)0x8C;
-    const int* pDayOfYear = dateObject ? (const int*)&dateObject->unk70 : (const int*)0x90;
+    const int* pYear = dateObject ? (const int*)&dateObject->year : (const int*)0x8C;
+    const int* pDayOfYear = dateObject ? (const int*)&dateObject->dayOfYear : (const int*)0x90;
 
     int year = *pYear;
     int dayOfYear = *pDayOfYear;
@@ -88,7 +88,7 @@ extern "C" void sub_140dbbee0(void** fnFrame /* src: GUESS (medium) */) {
             break;
     }
 
-    const int64_t* pTime = dateObject ? (const int64_t*)&dateObject->unk60 : (const int64_t*)0x80;
+    const int64_t* pTime = dateObject ? (const int64_t*)&dateObject->timestamp : (const int64_t*)0x80;
     int64_t t = *pTime;
     int64_t wday;
     if (t < 0) {
@@ -103,12 +103,12 @@ extern "C" void sub_140dbbee0(void** fnFrame /* src: GUESS (medium) */) {
     init.size = 0x80;
     unsigned long long wdayStr = DAT_1420cde60[wday % 7];
 
-    const int* pTZA = dateObject ? (const int*)&dateObject->unk74 : (const int*)0x94;
+    const int* pTZA = dateObject ? (const int*)&dateObject->timeZoneOffset : (const int*)0x94;
     int tza = *pTZA;
     int tzHours = tza / 3600000;
     int tzMins = (tza - 3600000 * tzHours) / 60000;
 
-    const int* pTimeOfDay = dateObject ? (const int*)&dateObject->unk68 : (const int*)0x88;
+    const int* pTimeOfDay = dateObject ? (const int*)&dateObject->timeOfDay : (const int*)0x88;
     int tod = *pTimeOfDay;
     int secs = (tod % 60000) / 1000;
     int hours = tod / 3600000;

@@ -20,7 +20,7 @@ struct Struct_140527480_x_el {
 namespace {
 // Struct_140527480_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140527480_self {
-    char* unk00;                        // 00
+    char* owner;                        // 00  src: GUESS (low)
     unsigned char _pad_8[0x118];        // 08
 };
 }
@@ -52,9 +52,9 @@ static_assert(sizeof(Struct_1405273b0_collidable) == 0x20, "Struct_1405273b0_col
 namespace {
 // Struct_140527480_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140527480_entry {
-    int unk00;  // 00
+    int capacityBits;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char shapeArray[0x10];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int count;                 // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
@@ -65,7 +65,7 @@ namespace {
 // Struct_140527480_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140527480_owner {
     unsigned char _pad_0[0x430];
-    void* unk430;  // 430
+    void* world;  // 430  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140527480_owner) == 0x438, "Struct_140527480_owner layout");
 }
@@ -73,7 +73,7 @@ static_assert(sizeof(Struct_140527480_owner) == 0x438, "Struct_140527480_owner l
 namespace {
 // Struct_140527480_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140527480_r {
-    unsigned char unk00;  // 00
+    unsigned char isAccepted;  // 00  src: GUESS (low)
     unsigned char _pad_1[0x7];
 };
 static_assert(sizeof(Struct_140527480_r) == 0x8, "Struct_140527480_r layout");
@@ -223,8 +223,8 @@ void BGSWaterCollisionManager__bshkAutoWater::RefreshCollisionItems(float f /* s
         unsigned cnt = entry->count;  // src: GUESS (medium)
         if (!cnt)
             continue;
-        char* p = (char*)&entry->unk08;  // src: GUESS (medium)
-        if (entry->unk00 >= 0)
+        char* p = (char*)&entry->shapeArray;  // src: GUESS (medium)
+        if (entry->capacityBits >= 0)
             p = *(char**)p;
         char* end = (char*)&((Struct_140527480_x_el*)p)[(unsigned long long)cnt];  // src: GUESS (medium)
         for (; p != end; p += 0x10) {
@@ -239,9 +239,9 @@ void BGSWaterCollisionManager__bshkAutoWater::RefreshCollisionItems(float f /* s
     }
     unsigned cnt = hdr[0];  // src: GUESS (medium)
     if (cnt) {
-        Struct_140527480_owner* owner = (Struct_140527480_owner*)((Struct_140527480_self*)self)[-1].unk00;  // src: GUESS (medium)
+        Struct_140527480_owner* owner = (Struct_140527480_owner*)((Struct_140527480_self*)self)[-1].owner;  // src: GUESS (medium)
         if (owner) {
-            char* lk = (char*)owner->unk430;  // src: GUESS (medium)
+            char* lk = (char*)owner->world;  // src: GUESS (medium)
             if (lk)
                 bhkWorld_LockForWrite(lk);
         }
@@ -249,11 +249,11 @@ void BGSWaterCollisionManager__bshkAutoWater::RefreshCollisionItems(float f /* s
         for (unsigned long long off = 0; cnt; off += 8, --cnt) {
             Opaque_140527480_item* item = (Opaque_140527480_item*)*(void**)(arr.data + off);  // src: GUESS (medium)
             Struct_140527480_r* r = (Struct_140527480_r*)((unsigned char* (*)(char*, void**, void*))(*(const BGSWaterCollisionManager__bshkAutoWater_vtbl**)prim)->isOverlappingCollidableAdded)(prim, (void**)&arrRef, item);  // src: GUESS (medium); class: GUESS (confidence: medium) (read, not recorded)
-            if (r->unk00 == 0)
+            if (r->isAccepted == 0)
                 ((void (*)(char*, void*))(*(const BGSWaterCollisionManager__bshkAutoWater_vtbl**)prim)->removeOverlappingCollidable)(prim, item);  // class: GUESS (confidence: medium) (read, not recorded)
         }
         if (owner) {
-            char* lk = (char*)owner->unk430;  // src: GUESS (medium)
+            char* lk = (char*)owner->world;  // src: GUESS (medium)
             if (lk)
                 bhkWorld_UnlockForWrite(lk);
         }

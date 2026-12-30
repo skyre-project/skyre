@@ -17,7 +17,7 @@ namespace {
 // Struct_1410671b0_body: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410671b0_body {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* world;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410671b0_body) == 0x18, "Struct_1410671b0_body layout");
 }
@@ -52,7 +52,7 @@ namespace {
 // Struct_1410671b0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410671b0_a2 {
     unsigned char _pad_0[0x30];
-    Struct_1410671b0_a2_unk30* unk30;  // 30
+    Struct_1410671b0_a2_unk30* body;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410671b0_a2) == 0x38, "Struct_1410671b0_a2 layout");
 }
@@ -93,12 +93,12 @@ struct ReadLockGuard {
 }
 
 extern "C" void sub_1410671b0(bhkCharacterController* controller /* src: GUESS (medium) */, Struct_1410671b0_a2* contact /* src: GUESS (medium) */, __m128* velocity /* src: GUESS (medium) */) {
-    float mass = bhkRigidBody_GetInverseMass((char*)&contact->unk30->unk150);
+    float mass = bhkRigidBody_GetInverseMass((char*)&contact->body->unk150);
     int prop;
     {
-        Struct_1410671b0_body* body = (Struct_1410671b0_body*)contact->unk30;
-        ReadLockGuard guard(body->unk10);
-        prop = contact->unk30->unk4C;
+        Struct_1410671b0_body* body = (Struct_1410671b0_body*)contact->body;
+        ReadLockGuard guard(body->world);
+        prop = contact->body->unk4C;
     }
 
     __m128 v = *velocity;
@@ -151,7 +151,7 @@ extern "C" void sub_1410671b0(bhkCharacterController* controller /* src: GUESS (
     float scaledLen = len * scale;
     if (scaledLen > controller->bumpedForce) {
         controller->bumpedForce = scaledLen;
-        char* newRef = (char*)contact->unk30;
+        char* newRef = (char*)contact->body;
         if (newRef)
             hkReferencedObject_AddReference(newRef);
         RefObj* oldRef = (RefObj*)controller->bumpedBody;

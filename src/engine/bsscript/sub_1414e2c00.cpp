@@ -9,7 +9,7 @@ namespace {
 // Struct_1414e2c00_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414e2c00_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char table[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414e2c00_self) == 0x10, "Struct_1414e2c00_self layout");
 }
@@ -18,11 +18,11 @@ namespace {
 // Struct_1414e2c00_fields: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414e2c00_fields {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x8];           // 04
-    int unk0C;                          // 0C
-    void* unk10;                        // 10
-    void* unk18;                        // 18
-    long long unk20;                    // 20
+    unsigned char capacity[0x8];           // 04  src: GUESS (medium)
+    int lastFreeIndex;                          // 0C  src: GUESS (medium)
+    void* sentinel;                        // 10  src: GUESS (medium)
+    void* heap;                        // 18  src: GUESS (medium)
+    long long entries;                    // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414e2c00_fields) == 0x28, "Struct_1414e2c00_fields layout");
 }
@@ -33,13 +33,13 @@ extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self
 
 // Offsets below are relative to the cache object, not to ScrapHeap, so the header is not used here.
 extern "C" char* sub_1414e2c00(Struct_1414e2c00_self* self /* src: GUESS (high) */) {
-    Struct_1414e2c00_fields* fields = (Struct_1414e2c00_fields*)&self->unk08;  // src: GUESS (low) (base of the cache's sub-block at +0x8)
-    (*(long long*)&fields->unk04) = 0;
-    fields->unk0C = 0;
-    fields->unk10 = g_BSScript_LinkerProcessor_ConvertState_data;
+    Struct_1414e2c00_fields* fields = (Struct_1414e2c00_fields*)&self->table;  // src: GUESS (low) (base of the cache's sub-block at +0x8)
+    (*(long long*)&fields->capacity) = 0;
+    fields->lastFreeIndex = 0;
+    fields->sentinel = g_BSScript_LinkerProcessor_ConvertState_data;
     // One-time init guard for the allocator manager.
     if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    fields->unk18 = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);
-    fields->unk20 = 0;
+    fields->heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);
+    fields->entries = 0;
     return (char*)self;  // src: GUESS (low)
 }

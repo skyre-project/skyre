@@ -6,7 +6,7 @@
 namespace {
 // Struct_141197780_ptrA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141197780_ptrA {
-    void* unk00;  // 00
+    void* pngStruct;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141197780_ptrA) == 0x8, "Struct_141197780_ptrA layout");
 }
@@ -24,22 +24,22 @@ extern "C" void sub_141197780(Struct_141197780_ptrA* ptrA /* src: GUESS (low) */
     Struct_141197870* objA = 0;  // src: GUESS (low)
     PngInfo* objB = 0;  // src: GUESS (low)
     PngInfo* objC = 0;  // src: GUESS (low)
-    if (ptrA) objA = (Struct_141197870*)ptrA->unk00;
-    if (ptrB) objB = (PngInfo*)ptrB->unk00;
-    if (ptrC) objC = (PngInfo*)ptrC->unk00;
+    if (ptrA) objA = (Struct_141197870*)ptrA->pngStruct;
+    if (ptrB) objB = (PngInfo*)ptrB->pngStruct;
+    if (ptrC) objC = (PngInfo*)ptrC->pngStruct;
     Opaque_141197780_bufferA* bufferA = (Opaque_141197780_bufferA*)objA->unk430;  // src: GUESS (low)
     Opaque_141197780_bufferB* bufferB = (Opaque_141197780_bufferB*)objA->unk420;  // src: GUESS (low)
     png_read_destroy(objA, objB, objC);
     if (objB) {
         png_free_data(objA, objB, 0x4000, -1);
         png_destroy_struct_2(objB, bufferA, bufferB);
-        ptrB->unk00 = 0;
+        ptrB->pngStruct = 0;
     }
     if (objC) {
         png_free_data(objA, objC, 0x4000, -1);
         png_destroy_struct_2(objC, bufferA, bufferB);
-        ptrC->unk00 = 0;
+        ptrC->pngStruct = 0;
     }
     png_destroy_struct_2(objA, bufferA, bufferB);
-    ptrA->unk00 = 0;
+    ptrA->pngStruct = 0;
 }

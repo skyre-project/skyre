@@ -19,9 +19,9 @@ static_assert(sizeof(Struct_140fce480_freed) == 0x18, "Struct_140fce480_freed la
 namespace {
 // Struct_140fce480_listHead: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fce480_listHead {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    void* head;                        // 00  src: GUESS (medium)
+    void* tail;                        // 08  src: GUESS (medium)
+    unsigned int count;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140fce480_listHead) == 0x18, "Struct_140fce480_listHead layout");
@@ -33,7 +33,7 @@ typedef __int64 (*FreeFn)(void*, unsigned);
 }
 
 extern "C" __int64 sub_140fce480(Struct_140fce480_listHead* listHead /* src: GUESS (medium) intrusive list head */) {
-    Struct_140fce480_freed* node = (Struct_140fce480_freed*)listHead->unk00;  // src: GUESS (medium) walks the list from the head
+    Struct_140fce480_freed* node = (Struct_140fce480_freed*)listHead->head;  // src: GUESS (medium) walks the list from the head
     s64 freeResult;  // src: GUESS (low) last value returned by the free call
     if (node) {
         do {
@@ -43,8 +43,8 @@ extern "C" __int64 sub_140fce480(Struct_140fce480_listHead* listHead /* src: GUE
             freeResult = ((FreeFn)operator_delete_sized)(freed, 0x18);
         } while (node);
     }
-    listHead->unk10 = 0;
-    listHead->unk00 = 0;
-    listHead->unk08 = 0;
+    listHead->count = 0;
+    listHead->head = 0;
+    listHead->tail = 0;
     return freeResult;  // src: GUESS (low)
 }

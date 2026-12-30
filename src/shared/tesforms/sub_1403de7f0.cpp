@@ -5,7 +5,7 @@ namespace {
 // Struct_1403de7f0_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403de7f0_holder {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403de7f0_holder) == 0x14, "Struct_1403de7f0_holder layout");
 }
@@ -14,9 +14,9 @@ namespace {
 // Struct_1403de7f0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403de7f0_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403de7f0_self) == 0x20, "Struct_1403de7f0_self layout");
 }
@@ -25,15 +25,15 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 
 extern "C" void sub_1403de7f0(Struct_1403de7f0_self* self /* src: GUESS (high) */) {
-    Struct_1403de7f0_holder* holder = (Struct_1403de7f0_holder*)&self->unk08;  // src: GUESS (medium) address of the optional holder at +0x8
+    Struct_1403de7f0_holder* holder = (Struct_1403de7f0_holder*)&self->entries;  // src: GUESS (medium) address of the optional holder at +0x8
     try {
         char* target;  // src: GUESS (medium) pointer handed to the first cleanup callback
-        if (self->unk08) {
+        if (self->entries) {
             BSTArrayHeapAllocator_Deallocate(holder);
-            target = (char*)&holder->unk10;
-            holder->unk10 = 0;
+            target = (char*)&holder->count;
+            holder->count = 0;
         } else {
-            target = (char*)&self->unk18;
+            target = (char*)&self->count;
         }
         BSTArrayBase_dtor_e0ca0(target);
         BSTArrayHeapAllocator_dtor(holder);

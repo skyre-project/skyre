@@ -6,7 +6,7 @@ namespace {
 // Struct_1405f2390_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405f2390_self {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f2390_self) == 0x10, "Struct_1405f2390_self layout");
 }
@@ -20,13 +20,13 @@ struct DelG19 {
 }
 extern "C" long long* sub_1405f2390(Struct_1405f2390_self* self, unsigned flags) {
     // walk the child list at +8, detaching each child and destroying it recursively
-    long long child = self->unk08;  // src: GUESS (medium)
+    long long child = self->next;  // src: GUESS (medium)
     while (child != 0) {
         long long* link = (long long*)(child + 8);  // src: GUESS (low)
         child = *link;
         *link = 0;
-        if (self->unk08 != 0) sub_1405f2390((Struct_1405f2390_self*)self->unk08, 1);
-        self->unk08 = child;
+        if (self->next != 0) sub_1405f2390((Struct_1405f2390_self*)self->next, 1);
+        self->next = child;
     }
     self->unk00 = 0;
     // bit 0 set: free the object itself via the sized deleter

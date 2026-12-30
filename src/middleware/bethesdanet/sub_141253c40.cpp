@@ -8,7 +8,7 @@ namespace {
 // Struct_141253c40_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141253c40_a1 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* platform;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141253c40_a1) == 0x40, "Struct_141253c40_a1 layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_141253c40_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141253c40_a3 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* callback;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141253c40_a3) == 0x40, "Struct_141253c40_a3 layout");
 }
@@ -35,23 +35,23 @@ extern "C" __int64 BSPlatform_Legal_ListLegalDocuments(void* obj, unsigned char 
 extern "C" __int64 sub_141253c40(Struct_141253c40_a1* self /* src: GUESS (medium) */, unsigned char includeFlag /* src: GUESS (medium) */, Struct_141253c40_a3* object /* src: GUESS (low) */) {
     __int64 result = -1;
     if (((char*)self)[9]) {
-        void* obj = self->unk38;
+        void* obj = self->platform;
         if (obj) {
             Scratch56 s;
             volatile __int64& copy = *reinterpret_cast<volatile __int64*>(s.d + 0x38);
             copy = 0;
-            void* src = object->unk38;
+            void* src = object->callback;
             if (src) {
                 copy = (*(__int64 (**)(void*, void*))(*(char**)src + 0))(src, &s);
-                obj = self->unk38;
+                obj = self->platform;
             }
             result = BSPlatform_Legal_ListLegalDocuments(obj, includeFlag, &s);
         }
     }
-    void* unk38 = object->unk38;
+    void* unk38 = object->callback;
     if (unk38) {
         (*(void (**)(void*, bool))(*(char**)unk38 + 0x20))(unk38, unk38 != (void*)object);
-        object->unk38 = 0;
+        object->callback = 0;
     }
     return result;
 }

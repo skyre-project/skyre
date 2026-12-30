@@ -9,7 +9,7 @@ namespace {
 // Struct_141250490_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141250490_owner {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char secondaryKeys[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141250490_owner) == 0x20, "Struct_141250490_owner layout");
 }
@@ -34,7 +34,7 @@ extern "C" __int64 sub_141250490(Struct_1404d1710* entry /* src: GUESS (low) */,
     try {
         index = FindFirstMatchingEntryIndex(owner, entry);
         if (index == 0xFFFFFFFFu) {
-            FindOrAppendKeyIndex(((Struct_141250490_owner*)owner)->unk18, entry);
+            FindOrAppendKeyIndex(((Struct_141250490_owner*)owner)->secondaryKeys, entry);
         } else if ((long long)entry->unk00 != (long long)entry->unk18 || entry->unk08 != entry->unk20 || entry->unk10 != entry->unk28) {
             unsigned found = 0xFFFFFFFFu;  // src: GUESS (medium) slot of index in list, or -1
             unsigned count = list->unk18;  // src: GUESS (medium) list element count

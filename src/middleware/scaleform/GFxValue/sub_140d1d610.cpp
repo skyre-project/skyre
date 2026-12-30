@@ -8,7 +8,7 @@ namespace {
 // Struct_140d1d610_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d1d610_self {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x28];          // 20  src: SHAPE (embedded object: address only)
+    unsigned char members[0x28];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk48[0x20];          // 48  src: SHAPE (embedded object: address only)
     unsigned char unk68[0x8];           // 68  src: SHAPE (embedded object: address only)
 };
@@ -19,7 +19,7 @@ namespace {
 // Struct_140d1d610_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d1d610_p {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d1d610_p) == 0x18, "Struct_140d1d610_p layout");
@@ -38,13 +38,13 @@ extern "C" GVClass_141a28cd0* sub_140d1d610(GVClass_141a28cd0* self, char flags)
     GASValue_dtor((char*)((Struct_140d1d610_self*)self)->unk48);
     Struct_140d1d610_p* p = (Struct_140d1d610_p*)self->unk28;
     if (p) {
-        int v = p->unk10;
+        int v = p->refCount;
         if (v & 0x3ffffff) {
-            p->unk10 = v - 1;
+            p->refCount = v - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)p);
         }
     }
-    GHashSetBase_dtor_1ca50((char*)((Struct_140d1d610_self*)self)->unk20);
+    GHashSetBase_dtor_1ca50((char*)((Struct_140d1d610_self*)self)->members);
     *(void**)self = GRefCountBaseGC_323_vftable;
     if (flags & 1) {
         if (!(flags & 4)) {

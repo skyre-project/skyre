@@ -19,7 +19,7 @@ namespace {
 // Struct_140d15e20_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d15e20_unkF0 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* emptyString;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d15e20_unkF0) == 0x18, "Struct_140d15e20_unkF0 layout");
 }
@@ -27,8 +27,8 @@ static_assert(sizeof(Struct_140d15e20_unkF0) == 0x18, "Struct_140d15e20_unkF0 la
 namespace {
 // Struct_140d15e20_a6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d15e20_a6 {
-    void* unk00;                        // 00
-    unsigned long long unk08;           // 08
+    void* entries;                        // 00  src: GUESS (medium)
+    unsigned long long count;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d15e20_a6) == 0x10, "Struct_140d15e20_a6 layout");
 }
@@ -69,7 +69,7 @@ extern "C" GASAsFunctionObject* sub_140d15e20(GASAsFunctionObject* self, GASEnvi
     self->WithStack_Policy_Capacity = 0;
     self->StartPc = start;
     self->Length = length;
-    unk10 = (Struct_140d15e20*)((Struct_140d15e20_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->unk10;
+    unk10 = (Struct_140d15e20*)((Struct_140d15e20_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->emptyString;
     ++unk10->unk10;
     self->Args = 0;
     self->unkA8 = 0;
@@ -84,7 +84,7 @@ extern "C" GASAsFunctionObject* sub_140d15e20(GASAsFunctionObject* self, GASEnvi
     self->ExecType = execType;
     self->LocalRegisterCount = 0;
     if (pwithStack) {
-        unk08 = pwithStack->unk08;
+        unk08 = pwithStack->count;
         unk90 = (unsigned long long)self->WithStack_Policy_Capacity;
         if (unk08 >= (unsigned long long)self->WithStack_Size) {
             if (unk08 < unk90)
@@ -104,7 +104,7 @@ extern "C" GASAsFunctionObject* sub_140d15e20(GASAsFunctionObject* self, GASEnvi
                 off += 0x10;
                 ++index;
                 _mm_storeu_ps((float*)((char*)self->WithStack + off - 0x10),
-                              _mm_loadu_ps((float*)((char*)pwithStack->unk00 + off - 0x10)));
+                              _mm_loadu_ps((float*)((char*)pwithStack->entries + off - 0x10)));
             } while (index < (unsigned long long)self->WithStack_Size);
         }
     }

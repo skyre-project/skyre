@@ -11,7 +11,7 @@ namespace {
 // Struct_140509420_holder: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140509420_holder {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char stream[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140509420_holder) == 0x28, "Struct_140509420_holder layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_140509420_slot: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140509420_slot {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140509420_slot) == 0x14, "Struct_140509420_slot layout");
 }
@@ -30,7 +30,7 @@ namespace {
 struct Struct_140509420_held {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140509420_held) == 0x18, "Struct_140509420_held layout");
@@ -56,26 +56,26 @@ extern "C" unsigned int sub_140509420(Struct_140507d00* self /* src: GUESS (medi
         // fast path: no slot acquire/release
         result = BSResource_ResolveEntryRef(self, holder, (const void*)defaultKey, self->unk160, (long long*)&handle);
     } else {
-        void (***slot)(void*, long long) = *(void (****)(void*, long long))holder->unk20;
+        void (***slot)(void*, long long) = *(void (****)(void*, long long))holder->stream;
         void (***slotRef)(void*, long long) = slot;
         if (slot) {
-            long seen = ((Struct_140509420_slot*)slot)->unk10;  // src: GUESS (medium) refcount word, +0x1000 per ref
+            long seen = ((Struct_140509420_slot*)slot)->refCount;  // src: GUESS (medium) refcount word, +0x1000 per ref
             long prev;  // src: GUESS (low)
             do {
                 prev = seen;
-                seen = _InterlockedCompareExchange((volatile long*)&((Struct_140509420_slot*)slot)->unk10, seen + 0x1000, seen);
+                seen = _InterlockedCompareExchange((volatile long*)&((Struct_140509420_slot*)slot)->refCount, seen + 0x1000, seen);
             } while (seen != prev);
             slot = slotRef;
         }
-        BSTSmartPointer_CompareExchange_51e20(holder->unk20, &slotRef, (long long*)&handle);
+        BSTSmartPointer_CompareExchange_51e20(holder->stream, &slotRef, (long long*)&handle);
         slot = slotRef;
         if (slot) {
-            long cur = ((Struct_140509420_slot*)slot)->unk10;  // src: GUESS (low)
+            long cur = ((Struct_140509420_slot*)slot)->refCount;  // src: GUESS (low)
             long before, after;
             do {
                 before = cur;
                 after = cur - 0x1000;
-                cur = _InterlockedCompareExchange((volatile long*)&((Struct_140509420_slot*)slot)->unk10, cur - 0x1000, cur);
+                cur = _InterlockedCompareExchange((volatile long*)&((Struct_140509420_slot*)slot)->refCount, cur - 0x1000, cur);
             } while (cur != before);
             // last reference released: drop the object
             if ((after & 0xFFFFF000) == 0)
@@ -93,12 +93,12 @@ extern "C" unsigned int sub_140509420(Struct_140507d00* self /* src: GUESS (medi
     }
     held = (Struct_140509420_held*)handle;
     if (held) {
-        long cur = held->unk10;  // src: GUESS (low)
+        long cur = held->refCount;  // src: GUESS (low)
         long before, after;
         do {
             before = cur;
             after = cur - 0x1000;
-            cur = _InterlockedCompareExchange((volatile long*)&held->unk10, cur - 0x1000, cur);
+            cur = _InterlockedCompareExchange((volatile long*)&held->refCount, cur - 0x1000, cur);
         } while (cur != before);
         // last reference released: drop the object
         if ((after & 0xFFFFF000) == 0)

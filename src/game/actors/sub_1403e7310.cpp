@@ -6,9 +6,9 @@ namespace {
 // Struct_1403e7310_array: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403e7310_array {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char size[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403e7310_array) == 0x18, "Struct_1403e7310_array layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_1403e7310_slotObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403e7310_slotObj {
     unsigned char _pad_0[0x90];
-    char* unk90;  // 90
+    char* entryArray;  // 90  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403e7310_slotObj) == 0x98, "Struct_1403e7310_slotObj layout");
 }
@@ -72,7 +72,7 @@ extern "C" void sub_1403e7310(char* self /* src: GUESS (medium) */, int slotInde
             slotObj = 0;
         slotBase->slotObj = slotObj;
     }
-    Struct_1403e7310_array* array = (Struct_1403e7310_array*)slotObj->unk90;  // src: GUESS (medium)
+    Struct_1403e7310_array* array = (Struct_1403e7310_array*)slotObj->entryArray;  // src: GUESS (medium)
     if (!array) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -80,17 +80,17 @@ extern "C" void sub_1403e7310(char* self /* src: GUESS (medium) */, int slotInde
         array = (Struct_1403e7310_array*)arrayRaw;
         if (arrayRaw) {
             BSTArrayHeapAllocator_ctor(arrayRaw);
-            BSTArrayBase_ctor(&array->unk10);
+            BSTArrayBase_ctor(&array->size);
         } else {
             array = 0;
         }
-        slotObj->unk90 = (char*)array;
+        slotObj->entryArray = (char*)array;
     }
     Functor functor;  // src: GUESS (medium)
     functor.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.target = array;
-    unsigned index = BSTArrayBase_AddUninitialized(&array->unk10, &functor,  // src: GUESS (low)
-                                                   array->unk08, 8);  // src: GUESS (medium)
+    unsigned index = BSTArrayBase_AddUninitialized(&array->size, &functor,  // src: GUESS (low)
+                                                   array->capacity, 8);  // src: GUESS (medium)
     if (index != 0xFFFFFFFFu)  // 0xFFFFFFFF = append failed
         *(void**)(*(char**)array + 8ULL * index) = entry;
 }

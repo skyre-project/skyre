@@ -23,7 +23,7 @@ namespace {
 // Struct_1408ab900_pathRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408ab900_pathRef {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float maxDistance;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408ab900_pathRef) == 0x14, "Struct_1408ab900_pathRef layout");
 }
@@ -38,9 +38,9 @@ namespace {
 // Struct_1408ab900_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408ab900_item {
     unsigned char _pad_0[0x54];
-    float unk54;                        // 54
-    float unk58;                        // 58
-    float unk5C;                        // 5C
+    float posX;                        // 54  src: GUESS (medium)
+    float posY;                        // 58  src: GUESS (medium)
+    float posZ;                        // 5C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408ab900_item) == 0x60, "Struct_1408ab900_item layout");
 }
@@ -48,7 +48,7 @@ namespace {
 // Struct_1408ab900_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408ab900_mgr {
     unsigned char _pad_0[0x158];
-    Struct_1408ab900_unk158* unk158;  // 158
+    Struct_1408ab900_unk158* controller;  // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408ab900_mgr) == 0x160, "Struct_1408ab900_mgr layout");
 }
@@ -66,7 +66,7 @@ struct Struct_1408ab900_threadState {
     unsigned char _pad_0[0x28];
     unsigned int targetHandle;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x9C];
-    unsigned int unkC8;  // C8
+    unsigned int useActorPointers;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x4];
     void* targetRef;  // D0  src: GUESS (low)
 };
@@ -217,11 +217,11 @@ void CombatBehaviorLandNearby::Enter() {
     volatile long** pathRef /* src: GUESS (medium) */ = (volatile long**)this;
     Struct_1408ab900_tls* tls = (Struct_1408ab900_tls*)((char**)__readgsqword(0x58))[_tls_index];
     Struct_1408ab900_mgr* mgr = tls->mgr;
-    Struct_1408ab900_threadState* threadState = (mgr->unk158)->unk20;  // src: GUESS (medium) thread state block
+    Struct_1408ab900_threadState* threadState = (mgr->controller)->unk20;  // src: GUESS (medium) thread state block
 
     char* targetRef = nullptr;  // src: GUESS (medium) current target object
     unsigned int targetHandle = 0;  // src: GUESS (medium) handle to the target
-    if (threadState->unkC8 != 0) {
+    if (threadState->useActorPointers != 0) {
         targetRef = (char*)threadState->targetRef;
         targetHandle = 0;
     } else {
@@ -246,7 +246,7 @@ void CombatBehaviorLandNearby::Enter() {
             int navFlag = ((Actor*)targetRef)->IsMountedBy(sharedRef) ? 3 : 0;  // src: GUESS (low) nav filter flag
             unsigned int posBuf[6];
             unsigned int* pos = ((TESObjectREFR*)sharedRef)->GetWorldLocation(posBuf);  // src: GUESS (low) position buffer
-            float maxDist = ((Struct_1408ab900_pathRef*)pathRef)->unk10;  // src: GUESS (medium) search radius
+            float maxDist = ((Struct_1408ab900_pathRef*)pathRef)->maxDistance;  // src: GUESS (medium) search radius
             volatile long* newRes = (volatile long*)CombatPathUtilities_CreateLandingPath(targetRef, (float*)pos, 0.0f, maxDist, navFlag, 3);  // src: GUESS (medium) new location result
             volatile long* oldRes = *pathRef;  // src: GUESS (medium) previous location result
             if (oldRes != newRes) {
@@ -274,7 +274,7 @@ void CombatBehaviorLandNearby::Enter() {
                 pwe.z = loc.data.z;
                 pwe.extra = (char*)ext;
                 int navFlag = ((Actor*)targetRef)->IsMountedBy(sharedRef) ? 3 : 0;  // src: GUESS (low) nav filter flag
-                float maxDist = ((Struct_1408ab900_pathRef*)pathRef)->unk10;  // src: GUESS (medium) search radius
+                float maxDist = ((Struct_1408ab900_pathRef*)pathRef)->maxDistance;  // src: GUESS (medium) search radius
                 volatile long* newRes = (volatile long*)CombatPathUtilities_CreateLandingPath(targetRef, &pwe.x, 0.0f, maxDist, navFlag, 3);  // src: GUESS (medium) new location result
                 BSTSmartPointer_CombatPath_Set(pathRef, newRes);
             }
@@ -304,9 +304,9 @@ void CombatBehaviorLandNearby::Enter() {
                     Struct_1408ab900_item* item = (Struct_1408ab900_item*)arr.data()[idx];  // src: GUESS (medium) nearby obstacle object
                     float itemRadius = Actor_GetBoundRadius(arr.data()[idx]);  // src: GUESS (medium) obstacle radius
                     ObstacleData obs;
-                    obs.x = item->unk54;
-                    obs.y = item->unk58;
-                    obs.z = item->unk5C;
+                    obs.x = item->posX;
+                    obs.y = item->posY;
+                    obs.z = item->posZ;
                     obs.zero0 = 0;
                     obs.zero1 = 0;
                     obs.radius = itemRadius + baseRadius;

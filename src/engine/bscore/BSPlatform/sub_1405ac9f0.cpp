@@ -9,8 +9,8 @@
 namespace {
 // Struct_1405ac9f0_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405ac9f0_slot {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* chars;                        // 00  src: GUESS (medium)
+    unsigned int lengthAndCapacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1405ac9f0_slot) == 0x10, "Struct_1405ac9f0_slot layout");
@@ -70,8 +70,8 @@ extern "C" char* sub_1405ac9f0(clib::BSTArray<void>* array /* src: GUESS (medium
                 f.vt = (void**)BSTArrayBase_IAllocatorFunctor_vftable;
                 if (index != 0xFFFFFFFF) {
                     Struct_1405ac9f0_slot* slot = &((Struct_1405ac9f0_slot*)array->data)[(size_t)index];  // src: GUESS (medium)
-                    slot->unk00 = 0;
-                    slot->unk08 = 0;
+                    slot->chars = 0;
+                    slot->lengthAndCapacity = 0;
                     const char* str = str_Empty_19;  // src: GUESS (low)
                     if (*entry)
                         str = *entry;

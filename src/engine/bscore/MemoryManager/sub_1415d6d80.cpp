@@ -6,7 +6,7 @@
 namespace {
 // Struct_1415d6d80_indices: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415d6d80_indices {
-    unsigned char unk00;  // 00
+    unsigned char paletteIndex;  // 00  src: GUESS (low)
     unsigned char _pad_1[0x7];
 };
 static_assert(sizeof(Struct_1415d6d80_indices) == 0x8, "Struct_1415d6d80_indices layout");
@@ -27,9 +27,9 @@ static_assert(sizeof(Struct_1415d6d80_image_unk00) == 0x8, "Struct_1415d6d80_ima
 namespace {
 // Struct_1415d6d80_image: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415d6d80_image {
-    Struct_1415d6d80_image_unk00* unk00;  // 00
+    Struct_1415d6d80_image_unk00* header;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
-    void* unk18;  // 18
+    void* pixels;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415d6d80_image) == 0x20, "Struct_1415d6d80_image layout");
 }
@@ -43,8 +43,8 @@ extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 extern "C" long long sub_1415d6d80(Struct_1415d6d80_image* image /* src: GUESS (medium) */, unsigned char* palette /* src: GUESS (medium) */, Opaque_1415d6d80_unused* unused /* src: GUESS (low) */, int bytesPerPixel /* src: GUESS (medium) */) {
-    unsigned char* indices = (unsigned char*)image->unk18;  // src: GUESS (medium) index buffer currently held in image[3]
-    unsigned pixelCount = *(unsigned*)image->unk00 * image->unk00->unk04;  // src: GUESS (medium) width * height
+    unsigned char* indices = (unsigned char*)image->pixels;  // src: GUESS (medium) index buffer currently held in image[3]
+    unsigned pixelCount = *(unsigned*)image->header * image->header->unk04;  // src: GUESS (medium) width * height
     // Lazy one-time init of the memory manager (state 2 means ready).
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -81,12 +81,12 @@ extern "C" long long sub_1415d6d80(Struct_1415d6d80_image* image /* src: GUESS (
                 } while (remaining);
             }
         }
-        Struct_1415d6d80_indices* oldBuffer = (Struct_1415d6d80_indices*)image->unk18;  // src: GUESS (medium) buffer being replaced
+        Struct_1415d6d80_indices* oldBuffer = (Struct_1415d6d80_indices*)image->pixels;  // src: GUESS (medium) buffer being replaced
         // Free the old index buffer only after the new image is fully written, then swap it in.
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(oldBuffer, 0);
-        image->unk18 = newBuffer;
+        image->pixels = newBuffer;
         return 1;
     }
     return (long long)result;

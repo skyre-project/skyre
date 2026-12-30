@@ -11,7 +11,7 @@ namespace {
 // Struct_140d271d0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d271d0_a1 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char logBase[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d271d0_a1) == 0x28, "Struct_140d271d0_a1 layout");
 }
@@ -19,9 +19,9 @@ static_assert(sizeof(Struct_140d271d0_a1) == 0x28, "Struct_140d271d0_a1 layout")
 namespace {
 // Struct_140d271d0_vec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d271d0_vec {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* entries;                        // 00  src: GUESS (medium)
+    void* count;                        // 08  src: GUESS (medium)
+    void* capacity;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d271d0_vec) == 0x18, "Struct_140d271d0_vec layout");
 }
@@ -51,8 +51,8 @@ extern "C" void sub_140d271d0(Struct_140d271d0_a1* loadProcess /* src: GUESS (me
     int highByte = (unsigned char)unk60[unk4C + 1];
     int lowByte = (unsigned char)unk60[unk4C];
     stream->unk4C = unk4C + 2;
-    GFxLogBase_LogParse_2b8b0(&loadProcess->unk20, "  tag %d: DoInitActionLoader\n", *tagInfo);
-    GFxLogBase_LogParseAction(&loadProcess->unk20, "  -- init actions for sprite %d\n", lowByte | (highByte << 8));
+    GFxLogBase_LogParse_2b8b0(&loadProcess->logBase, "  tag %d: DoInitActionLoader\n", *tagInfo);
+    GFxLogBase_LogParseAction(&loadProcess->logBase, "  -- init actions for sprite %d\n", lowByte | (highByte << 8));
     GFxDataAllocator* dataAllocator = (GFxDataAllocator*)((char*)((unsigned long long*)loadProcess)[7] + 0x10);
     unsigned long long bytesLeft = dataAllocator->BytesLeft;
     void** current;
@@ -67,8 +67,8 @@ extern "C" void sub_140d271d0(Struct_140d271d0_a1* loadProcess /* src: GUESS (me
     *current = vtbl_141a292a8;
     sub_140d2d340((char*)current, (char*)loadProcess);
     Struct_140d271d0_vec* vec = (Struct_140d271d0_vec*)((unsigned long long*)loadProcess + 0x7A);
-    unsigned long long unk08 = (unsigned long long)vec->unk08;
-    unsigned long long unk10 = (unsigned long long)vec->unk10;
+    unsigned long long unk08 = (unsigned long long)vec->count;
+    unsigned long long unk10 = (unsigned long long)vec->capacity;
     unsigned long long newSize = unk08 + 1;
     unsigned long long newCap;
     if (newSize >= unk08) {
@@ -81,7 +81,7 @@ extern "C" void sub_140d271d0(Struct_140d271d0_a1* loadProcess /* src: GUESS (me
     do_resize:
         GArrayDataBase_unsigned_char_Reserve_2d810((void**)vec, vec, newCap);
     }
-    void** data = (void**)vec->unk00;
-    vec->unk08 = (void*)newSize;
+    void** data = (void**)vec->entries;
+    vec->count = (void*)newSize;
     data[newSize - 1] = current;
 }

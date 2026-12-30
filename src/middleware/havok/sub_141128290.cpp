@@ -41,10 +41,10 @@ static_assert(offsetof(Struct_141128290_simpleMesh, material) == 0x44, "material
 // Struct_141128290_triangleShape: the hkpTriangleShape this function builds in the caller's buffer; src: SHAPE (fields as written)
 struct alignas(16) Struct_141128290_triangleShape {
     void* vtable;                       // 00  // src: GUESS (confidence: high) (hkpTriangleShape vftable)
-    unsigned int unk08;                 // 08  // src: GUESS (confidence: medium) (set to 0x1FFFF)
+    unsigned int memSizeAndFlags;                 // 08  // src: GUESS (confidence: medium) (set to 0x1FFFF); name src: GUESS (medium)
     unsigned int _pad_0C;
-    unsigned long long unk10;           // 10  // src: GUESS (confidence: low) (zeroed)
-    unsigned int unk18;                 // 18  // src: GUESS (confidence: low) (set to 3)
+    unsigned long long userData;           // 10  // src: GUESS (confidence: low) (zeroed); name src: GUESS (low)
+    unsigned int shapeType;                 // 18  // src: GUESS (confidence: low) (set to 3); name src: GUESS (low)
     unsigned int _pad_1C;
     float weldTolerance;  // 20  // src: GUESS (confidence: medium)
     unsigned char _pad_24[0x4];
@@ -55,14 +55,14 @@ struct alignas(16) Struct_141128290_triangleShape {
     float v0[4];                        // 30  // src: GUESS (confidence: high) (first vertex)
     float v1[4];                        // 40  // src: GUESS (confidence: high) (second vertex)
     float v2[4];                        // 50  // src: GUESS (confidence: high) (third vertex)
-    float unk60[4];                     // 60  // src: GUESS (confidence: low) (zeroed)
+    float extrusion[4];                     // 60  // src: GUESS (confidence: low) (zeroed); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141128290_triangleShape) == 0x70, "Struct_141128290_triangleShape layout");
 static_assert(offsetof(Struct_141128290_triangleShape, weldTolerance) == 0x20, "weldTolerance offset");
 static_assert(offsetof(Struct_141128290_triangleShape, material) == 0x28, "material offset");
 static_assert(offsetof(Struct_141128290_triangleShape, v0) == 0x30, "v0 offset");
 static_assert(offsetof(Struct_141128290_triangleShape, v2) == 0x50, "v2 offset");
-static_assert(offsetof(Struct_141128290_triangleShape, unk60) == 0x60, "unk60 offset");
+static_assert(offsetof(Struct_141128290_triangleShape, extrusion) == 0x60, "unk60 offset");
 }
 
 // vtbl_1419ea130: the hkpTriangleShape vftable; src: GUESS (confidence: high) (the vtable the code stores; Hex-Rays names it hkpTriangleShape::`vftable')
@@ -78,10 +78,10 @@ extern "C" Struct_141128290_triangleShape* sub_141128290(
         const unsigned char meshMaterial = self->material;
         const unsigned short triangleMaterial = self->triangles[index].material;
         out->weldTolerance = weldTolerance;
-        _mm_store_ps(out->unk60, _mm_setzero_ps());
-        out->unk08 = 0x1FFFF;
-        out->unk10 = 0;
-        out->unk18 = 3;
+        _mm_store_ps(out->extrusion, _mm_setzero_ps());
+        out->memSizeAndFlags = 0x1FFFF;
+        out->userData = 0;
+        out->shapeType = 3;
         out->vtable = &vtbl_1419ea130;
         out->material = triangleMaterial;
         out->material2 = meshMaterial;

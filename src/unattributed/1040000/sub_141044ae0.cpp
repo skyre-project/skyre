@@ -7,9 +7,9 @@
 namespace {
 // Struct_141044ae0_colorA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141044ae0_colorA {
-    unsigned char unk00;                // 00
-    unsigned char unk01;                // 01
-    unsigned char unk02;                // 02
+    unsigned char red;                // 00  src: GUESS (medium)
+    unsigned char green;                // 01  src: GUESS (medium)
+    unsigned char blue;                // 02  src: GUESS (medium)
     unsigned char _pad_3[0x5];
 };
 static_assert(sizeof(Struct_141044ae0_colorA) == 0x8, "Struct_141044ae0_colorA layout");
@@ -43,7 +43,7 @@ extern "C" void sub_141044ae0(
         return;
     }
 
-    out[0] = ((64u - weights[t]) * (const uint8_t)colorA->unk00 + weights[t] * (const uint8_t)colorB->unk00 + 32u) >> 6;
-    out[1] = ((64u - weights[t]) * (const uint8_t)colorA->unk01 + weights[t] * (const uint8_t)colorB->unk01 + 32u) >> 6;
-    out[2] = ((64u - weights[t]) * (const uint8_t)colorA->unk02 + weights[t] * (const uint8_t)colorB->unk02 + 32u) >> 6;
+    out[0] = ((64u - weights[t]) * (const uint8_t)colorA->red + weights[t] * (const uint8_t)colorB->red + 32u) >> 6;
+    out[1] = ((64u - weights[t]) * (const uint8_t)colorA->green + weights[t] * (const uint8_t)colorB->green + 32u) >> 6;
+    out[2] = ((64u - weights[t]) * (const uint8_t)colorA->blue + weights[t] * (const uint8_t)colorB->blue + 32u) >> 6;
 }

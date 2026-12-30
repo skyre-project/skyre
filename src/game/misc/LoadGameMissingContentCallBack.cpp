@@ -28,8 +28,8 @@ namespace {
 // Struct_14062cd70_v7: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14062cd70_v7 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x4];           // 08  src: SHAPE (embedded object: address only)
-    int unk0C;                          // 0C
+    unsigned char refCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int requestFlags;                          // 0C  src: GUESS (low) (field of bgs__saveload__LoadRequest)
 };
 static_assert(sizeof(Struct_14062cd70_v7) == 0x10, "Struct_14062cd70_v7 layout");
 }
@@ -38,7 +38,7 @@ namespace {
 // Struct_14062cd70_DAT_143223e60: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14062cd70_DAT_143223e60 {
     unsigned char _pad_0[0x3B8];
-    unsigned char unk3B8[0x8];  // 3B8  src: SHAPE (embedded object: address only)
+    unsigned char mainThreadRequestQueue[0x8];  // 3B8  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BGSSaveLoadManager)
 };
 static_assert(sizeof(Struct_14062cd70_DAT_143223e60) == 0x3C0, "Struct_14062cd70_DAT_143223e60 layout");
 }
@@ -47,7 +47,7 @@ namespace {
 // Struct_14062cd70_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14062cd70_entry {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* messageText;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14062cd70_entry) == 0x20, "Struct_14062cd70_entry layout");
 }
@@ -98,16 +98,16 @@ void LoadGameMissingContentCallBack::Run(char mode /* src: GUESS (medium) */) {
             alloc = (bgs__saveload__LoadRequest*)bgs_saveload_LoadRequest_ctor(alloc, &this->unk10, this->unk18, true, false);
         loadRequest = alloc;
         if (loadRequest) {
-            _InterlockedIncrement((volatile long*)((Struct_14062cd70_v7*)loadRequest)->unk08);
+            _InterlockedIncrement((volatile long*)((Struct_14062cd70_v7*)loadRequest)->refCount);
         }
-        if (((Struct_14062cd70_v7*)loadRequest)->unk0C >= 0) {
+        if (((Struct_14062cd70_v7*)loadRequest)->requestFlags >= 0) {
             BGSSaveLoadManager_Thread_RequestTask(&pSaveLoadManager->saveLoadThread, &loadRequest);
         } else {
-            char* handler = (char*)((Struct_14062cd70_DAT_143223e60*)pSaveLoadManager)->unk3B8;  // src: GUESS (low)
+            char* handler = (char*)((Struct_14062cd70_DAT_143223e60*)pSaveLoadManager)->mainThreadRequestQueue;  // src: GUESS (low)
             (*(void (**)(void*, void**))(*(char**)handler + 8))(handler, &loadRequest);
         }
         if (loadRequest) {
-            if (_InterlockedExchangeAdd((volatile long*)((Struct_14062cd70_v7*)loadRequest)->unk08, -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)((Struct_14062cd70_v7*)loadRequest)->refCount, -1) == 1)
                 ((PolymorphicObject*)loadRequest)->DeletingDtor(1);
         }
     } else if (UI_GetMenuOpen_69530(UI_pInstance, &g_pInterfaceStrings->journalMenu)) {
@@ -118,7 +118,7 @@ void LoadGameMissingContentCallBack::Run(char mode /* src: GUESS (medium) */) {
         *(unsigned*)&g_noCreationsDownloadedCallback_Run_float_2 = 0x7F7FFFFFu;
         IUIMessageData* entry = (IUIMessageData*)BSTCreateFactoryManager_BSFixedString_IUIMessageData_16_Create((unsigned long long*)&g_pInterfaceStrings->bsUIMessageData);  // src: GUESS (medium)
         ((char*)entry)[0x20] = 1;
-        BSFixedString_assign_b11e0(&((Struct_14062cd70_entry*)entry)->unk18, (char**)&g_pInterfaceStrings->cancelLoading);
+        BSFixedString_assign_b11e0(&((Struct_14062cd70_entry*)entry)->messageText, (char**)&g_pInterfaceStrings->cancelLoading);
         return g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->mainMenu, 0, entry);
     }
 }

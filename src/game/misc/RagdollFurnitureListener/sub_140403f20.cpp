@@ -16,7 +16,7 @@ namespace {
 // Struct_140403f20_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140403f20_entry {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char entityListener[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140403f20_entry) == 0x10, "Struct_140403f20_entry layout");
 }
@@ -25,7 +25,7 @@ namespace {
 // Struct_140403f20_worldObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140403f20_worldObj {
     unsigned char _pad_0[0x290];
-    unsigned char unk290[0x8];  // 290  src: SHAPE (embedded object: address only)
+    unsigned char contactListeners[0x8];  // 290  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of hkpEntity)
 };
 static_assert(sizeof(Struct_140403f20_worldObj) == 0x298, "Struct_140403f20_worldObj layout");
 }
@@ -51,8 +51,8 @@ static_assert(sizeof(Struct_140403f20_sceneNode) == 0x18, "Struct_140403f20_scen
 namespace {
 // Struct_140403f20_request: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140403f20_request {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* listener;                        // 00  src: GUESS (medium)
+    unsigned int isRemove;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140403f20_request) == 0x10, "Struct_140403f20_request layout");
@@ -153,17 +153,17 @@ extern "C" int64_t sub_140403f20(Struct_140403f20_request* request /* src: GUESS
                         char* worldOwner = (char*)worldObj->world;  // src: GUESS (medium)
                         SceneLockGuard guard(worldOwner);
 
-                        Struct_140403f20_entry* entry = (Struct_140403f20_entry*)request->unk00;  // src: GUESS (low)
-                        void* entryKey = entry ? (char*)&entry->unk08 : nullptr;  // src: GUESS (low)
+                        Struct_140403f20_entry* entry = (Struct_140403f20_entry*)request->listener;  // src: GUESS (low)
+                        void* entryKey = entry ? (char*)&entry->entityListener : nullptr;  // src: GUESS (low)
 
-                        if (request->unk08 == 0) {
+                        if (request->isRemove == 0) {
                             Array16* list1 = (Array16*)hkpEntity_getEntityListeners((char*)worldObj);  // src: GUESS (low)
                             if (FindInArray(list1, entryKey) == -1) {
-                                char* entry2 = (char*)request->unk00;  // src: GUESS (low)
+                                char* entry2 = (char*)request->listener;  // src: GUESS (low)
                                 hkpEntityListener* entryKey2 = entry2 ? (hkpEntityListener*)(entry2 + 8) : nullptr;  // src: GUESS (low) [retyped entryKey2 -> hkpEntityListener: GUESS (confidence: medium), read off the code]
                                 hkpEntity_addEntityListener((char*)worldObj, entryKey2);
                             }
-                            void* rawKey = request->unk00;  // src: GUESS (low)
+                            void* rawKey = request->listener;  // src: GUESS (low)
                             Array16* list2 = (Array16*)&((hkpEntity*)worldObj)->contactListeners;  // src: GUESS (low)
                             if (FindInArray(list2, rawKey) == -1) {
                                 hkpEntity_AddContactListener((char*)worldObj, rawKey);
@@ -171,12 +171,12 @@ extern "C" int64_t sub_140403f20(Struct_140403f20_request* request /* src: GUESS
                         } else {
                             Array16* list1 = (Array16*)hkpEntity_getEntityListeners((char*)worldObj);  // src: GUESS (low)
                             if (FindInArray(list1, entryKey) != -1) {
-                                char* entry2 = (char*)request->unk00;  // src: GUESS (low)
+                                char* entry2 = (char*)request->listener;  // src: GUESS (low)
                                 hkpEntityListener* entryKey2 = entry2 ? (hkpEntityListener*)(entry2 + 8) : nullptr;  // src: GUESS (low)
                                 hkpEntity_removeEntityListener((char*)worldObj, entryKey2);
                             }
-                            void* rawKey = request->unk00;  // src: GUESS (low)
-                            Array16* list2 = (Array16*)((Struct_140403f20_worldObj*)worldObj)->unk290;  // src: GUESS (low)
+                            void* rawKey = request->listener;  // src: GUESS (low)
+                            Array16* list2 = (Array16*)((Struct_140403f20_worldObj*)worldObj)->contactListeners;  // src: GUESS (low)
                             if (FindInArray(list2, rawKey) != -1) {
                                 hkpEntity_RemoveContactListener((char*)worldObj, rawKey);
                             }

@@ -6,7 +6,7 @@ namespace {
 // Struct_1403e0810_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403e0810_node {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403e0810_node) == 0x10, "Struct_1403e0810_node layout");
 }
@@ -15,7 +15,7 @@ namespace {
 // Struct_1403e0810_next: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403e0810_next {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403e0810_next) == 0x10, "Struct_1403e0810_next layout");
 }
@@ -50,7 +50,7 @@ extern "C" unsigned int** sub_1403e0810(clib::BSTScatterTable* table /* src: GUE
     node = (Struct_1403e0810_node*)*range;
     if (!node)
         goto LABEL_18;
-    next = (Struct_1403e0810_next*)*(unsigned int**)&node->unk08;
+    next = (Struct_1403e0810_next*)*(unsigned int**)&node->next;
     if (next) {
         if ((unsigned int*)next == (unsigned int*)table->sentinel) {
             BSCRC32_CRC_4Bytes(&hash, *(unsigned int*)node);
@@ -70,7 +70,7 @@ extern "C" unsigned int** sub_1403e0810(clib::BSTScatterTable* table /* src: GUE
         } else {
             ((unsigned int*)node)[0] = ((unsigned int*)next)[0];
             ((unsigned int*)node)[1] = ((unsigned int*)next)[1];
-            *(unsigned long long*)&node->unk08 = next->unk08;
+            *(unsigned long long*)&node->next = next->next;
             if ((unsigned int*)next >= (unsigned int*)node)
                 goto LABEL_11;
             ++node;
@@ -80,7 +80,7 @@ extern "C" unsigned int** sub_1403e0810(clib::BSTScatterTable* table /* src: GUE
     goto LABEL_12;
 
 LABEL_11:
-    *(void**)&next->unk08 = 0;
+    *(void**)&next->next = 0;
     ++table->free;
 
 LABEL_12:
@@ -88,7 +88,7 @@ LABEL_12:
     do {
         if ((unsigned int*)node >= range[1])
             break;
-        if (node->unk08)
+        if (node->next)
             found = 1;
         else
             ++node;

@@ -17,8 +17,8 @@ static_assert(sizeof(Struct_140419550_child) == 0x10, "Struct_140419550_child la
 namespace {
 // Struct_140419550_head: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140419550_head {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long count;           // 00  src: GUESS (medium)
+    unsigned long long head;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140419550_head) == 0x10, "Struct_140419550_head layout");
 }
@@ -38,21 +38,21 @@ extern "C" void sub_140419550(Opaque_140419550_self* self /* src: GUESS (medium)
     ChainGuard g = {(char*)self};
     Struct_140419550_head* head = (Struct_140419550_head*)g.p;  // src: GUESS (medium) object whose +8 holds the chain head
     void* linkSlot = 0;  // src: GUESS (medium) address of the next-link field of the last node
-    Struct_140419550_child* node = (Struct_140419550_child*)head->unk08;  // src: GUESS (high)
+    Struct_140419550_child* node = (Struct_140419550_child*)head->head;  // src: GUESS (high)
     if (node) {
         do {
             linkSlot = &node->next;
             node = (Struct_140419550_child*)node->next;
             *(unsigned long long*)linkSlot = 0;
-            Struct_140419550_child* child = (Struct_140419550_child*)head->unk08;  // src: GUESS (medium)
+            Struct_140419550_child* child = (Struct_140419550_child*)head->head;  // src: GUESS (medium)
             if (child) {
                 CallNoexcept(sub_140419550, (Opaque_140419550_self*)child);
                 CallNoexcept(operator_delete_sized, (void*)(child), 0x10);
             }
-            head->unk08 = (unsigned long long)node;
+            head->head = (unsigned long long)node;
         } while (node);
-        head->unk00 = 0;
+        head->count = 0;
     } else {
-        head->unk00 = 0;
+        head->count = 0;
     }
 }

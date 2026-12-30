@@ -10,7 +10,7 @@ namespace {
 // Struct_140bab130_bodyA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bab130_bodyA {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bab130_bodyA) == 0x28, "Struct_140bab130_bodyA layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_140bab130_bodyB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bab130_bodyB {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bab130_bodyB) == 0x28, "Struct_140bab130_bodyB layout");
 }
@@ -27,9 +27,9 @@ static_assert(sizeof(Struct_140bab130_bodyB) == 0x28, "Struct_140bab130_bodyB la
 namespace {
 // Struct_140bab130_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bab130_a1 {
-    unsigned char unk00;  // 00
+    unsigned char isRemovingEntries;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x7];
-    void* unk08;  // 08
+    void* bodyResolver;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bab130_a1) == 0x10, "Struct_140bab130_a1 layout");
 }
@@ -68,7 +68,7 @@ extern "C" void sub_140bab130(Struct_140bab130_a1* options /* src: GUESS (medium
         Struct_140bab130_bodyA* bodyA;
         Struct_140bab130_bodyB* bodyB;
         if (item->unk30) {
-            char* (*resolve)(void*) = (char* (*)(void*))options->unk08;
+            char* (*resolve)(void*) = (char* (*)(void*))options->bodyResolver;
             bodyA = (Struct_140bab130_bodyA*)resolve(item->unk20);
             bodyB = (Struct_140bab130_bodyB*)resolve(item->unk28);
         } else {
@@ -79,13 +79,13 @@ extern "C" void sub_140bab130(Struct_140bab130_a1* options /* src: GUESS (medium
         if (bodyA && bodyB) {
             unsigned char (**vtable)(void*, char*) = *(unsigned char (***)(void*, char*))sel;
             if (vtable[1](sel, (char*)bodyA) || vtable[1](sel, (char*)bodyB)) {
-                void* pair = hkAgentNnMachine_FindAgent(&bodyA->unk20, &bodyB->unk20);
+                void* pair = hkAgentNnMachine_FindAgent(&bodyA->collidable, &bodyB->collidable);
                 if (pair) {
                     if (item->unk160 != 0x103) {
                         sub_140bae970(world->collisionInput, item);
                     }
                     unsigned char ok = hkpSaveContactPointsUtil_deserializeCollisionEntry((unsigned char*)options, (unsigned char*)item, (char*)bodyA, (char*)bodyB, (long long)world->collisionInput, pair);
-                    if (options->unk00 && ok) {
+                    if (options->isRemovingEntries && ok) {
                         RefObj** arr = (RefObj**)physSys->contacts.data;
                         hkReferencedObject_RemoveReference(arr[i]);
                         int newCount = --physSys->contacts.size;

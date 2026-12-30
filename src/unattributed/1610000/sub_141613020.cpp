@@ -10,9 +10,9 @@ namespace {
 struct Struct_141613020_base {
     unsigned char _pad_0[0x58];
     void* entries;                        // 58  src: GUESS (low)
-    long long unk60;                    // 60
+    long long entriesEnd;                    // 60  src: GUESS (medium)
     unsigned char _pad_68[0x8];
-    int unk70;                          // 70
+    int focusIndex;                          // 70  src: GUESS (medium)
     int focusBase;                          // 74  src: GUESS (low)
     int focusStep;                          // 78  src: GUESS (low)
     unsigned char _pad_7C[0x4];
@@ -27,10 +27,10 @@ extern "C" float DAT_141b5c090;
 extern "C" void sub_141613020(Struct_141613020_base* self /* src: GUESS (medium) */, int focusBase /* src: GUESS (low) */, int focusStep /* src: GUESS (low) */) {
     Struct_141613020_base* base = self;  // src: GUESS (medium) menu object
     int newFocus = focusBase + 4 * focusStep;  // src: GUESS (low) combined focus index
-    int curFocus = base->unk70;  // src: GUESS (medium) current focus index
+    int curFocus = base->focusIndex;  // src: GUESS (medium) current focus index
     if ((float)newFocus != (float)curFocus) {
         char* entries = (char*)base->entries;  // src: GUESS (medium) entry vector begin
-        long long count = (base->unk60 - (long long)entries) >> 3;  // src: GUESS (medium) entry count
+        long long count = (base->entriesEnd - (long long)entries) >> 3;  // src: GUESS (medium) entry count
         float countF = count;  // src: GUESS (low) count as float
         if (count < 0)
             countF = countF + kFloat_1p844674e19;  // corrects the float conversion for large unsigned counts
@@ -41,12 +41,12 @@ extern "C" void sub_141613020(Struct_141613020_base* self /* src: GUESS (medium)
             }
             base->focusStep = focusStep;
             base->focusBase = focusBase;
-            base->unk70 = newFocus;
+            base->focusIndex = newFocus;
             SendMarketplaceEvent_c1cc0(3u, str_UIMenuFocus_copy2, 0, 0);
-            if (base->unk70 >= 0) {
+            if (base->focusIndex >= 0) {
                 char* entriesNow = (char*)base->entries;  // src: GUESS (medium) entry vector begin
-                unsigned long long index = base->unk70;  // src: GUESS (medium) new focus index
-                if (index < (unsigned long long)((base->unk60 - (long long)entriesNow) >> 3)) {
+                unsigned long long index = base->focusIndex;  // src: GUESS (medium) new focus index
+                if (index < (unsigned long long)((base->entriesEnd - (long long)entriesNow) >> 3)) {
                     void* newEntry = *(void**)(entriesNow + index * 8);  // src: GUESS (medium) newly focused entry
                     (*(void (**)(void*, unsigned char))(*(char**)newEntry + 0x78))(newEntry, 1);  // focus new
                 }

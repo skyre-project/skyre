@@ -13,7 +13,7 @@ struct Struct_140e69340_a1 {
     unsigned char unk88[0x20];          // 88  src: SHAPE (embedded object: address only)
     unsigned char unkA8[0x60];          // A8  src: SHAPE (embedded object: address only)
     unsigned char unk108[0x28];         // 108  src: SHAPE (embedded object: address only)
-    unsigned char unk130[0x398];        // 130  src: SHAPE (embedded object: address only)
+    unsigned char tessellator[0x398];        // 130  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk4C8[0x28];         // 4C8  src: SHAPE (embedded object: address only)
     unsigned char unk4F0[0x20];         // 4F0  src: SHAPE (embedded object: address only)
     unsigned char unk510[0x30];         // 510  src: SHAPE (embedded object: address only)
@@ -41,7 +41,7 @@ extern "C" char* sub_140e69340(Struct_140e69340_a1* self /* src: GUESS (medium) 
     GArrayPagedBase_ClearAndRelease_69420((char*)&self->unk510);
     GArrayPagedBase_ClearAndRelease_694b0((char*)&self->unk4F0);
     GArrayPagedBase_ClearAndRelease_26fc0((char*)&self->unk4C8);
-    GTessellator_dtor((char*)&self->unk130);
+    GTessellator_dtor((char*)&self->tessellator);
     GArrayPagedBase_ClearAndRelease_26fc0((char*)&self->unk108);
     GArrayPagedBase_ClearAndRelease_25250((char*)&self->unkA8);
     GArrayPagedBase_ClearAndRelease_251c0((char*)&self->unk88);

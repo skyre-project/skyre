@@ -19,8 +19,8 @@ namespace {
 // Struct_140406d80_eventTarget: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140406d80_eventTarget {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // +20
-    unsigned char unk28[0x8];  // 28
+    unsigned char handleRefObject[0x8];  // +20  src: GUESS (medium)
+    unsigned char refCount[0x8];  // 28  src: GUESS (medium)
 };
 }
 
@@ -28,8 +28,8 @@ namespace {
 // Struct_140406d80_unk00: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140406d80_unk00 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // +20
-    unsigned char unk28[0x8];  // 28
+    unsigned char handleRefObject[0x8];  // +20  src: GUESS (medium)
+    unsigned char refCount[0x8];  // 28  src: GUESS (medium)
 };
 }
 extern "C" void* sub_140407030(void*);
@@ -42,7 +42,7 @@ namespace {
 // Struct_140406d80_causeRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140406d80_causeRef {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140406d80_causeRef) == 0x2C, "Struct_140406d80_causeRef layout");
 }
@@ -58,8 +58,8 @@ namespace {
 // Struct_140406d80_outRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140406d80_outRef {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    int unk28;                          // 28
+    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int refCount;                          // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140406d80_outRef) == 0x2C, "Struct_140406d80_outRef layout");
 }
@@ -81,9 +81,9 @@ extern "C" char DAT_14209e480[];
 namespace {
 // Struct_140406fb0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140406fb0_self {
-    void* unk00;                        // 00
+    void* events;                        // 00  src: GUESS (medium)
     int unk08;                          // 08
-    int unk0C;                          // 0C
+    int capacity;                          // 0C  src: GUESS (medium)
     void* unk10;                        // 10
     void* unk18;                        // 18
     void* unk20;                        // 20
@@ -158,27 +158,27 @@ char TriggerEntry::HandleCollidableInTrigger(hkpCollidable* refA /* src: GUESS (
     char*& eventTarget = ev.b;  // src: GUESS (low)
     eventCause = (char*)causeRef;
     if (causeRef)
-        _InterlockedIncrement((volatile long*)&causeRef->unk28);
+        _InterlockedIncrement((volatile long*)&causeRef->refCount);
     eventCause = (char*)causeRef;
     eventTarget = (char*)outRef;
     if (outRef) {
-        _InterlockedIncrement((volatile long*)&outRef->unk28);
+        _InterlockedIncrement((volatile long*)&outRef->refCount);
     }
     eventTarget = (char*)outRef;
     BSTEventSource_Event_SendEvent_09480(&holder->unkFD0, &ev);
     if (eventTarget) {
-        char* handleObj = (char*)&((Struct_140406d80_eventTarget*)eventTarget)->unk20[0];  // src: GUESS (low) object released when refcount hits zero
-        if ((_InterlockedDecrement((volatile long*)&((Struct_140406d80_eventTarget*)eventTarget)->unk28[0]) & 0x3ff) == 0)
+        char* handleObj = (char*)&((Struct_140406d80_eventTarget*)eventTarget)->handleRefObject[0];  // src: GUESS (low) object released when refcount hits zero
+        if ((_InterlockedDecrement((volatile long*)&((Struct_140406d80_eventTarget*)eventTarget)->refCount[0]) & 0x3ff) == 0)
             ((BSHandleRefObject*)handleObj)->DeleteThis();
     }
     if (eventCause) {
-        char* handleObj = (char*)&((Struct_140406d80_unk00*)eventCause)->unk20[0];  // src: GUESS (low) object released when refcount hits zero
-        if ((_InterlockedDecrement((volatile long*)&((Struct_140406d80_unk00*)eventCause)->unk28[0]) & 0x3ff) == 0)
+        char* handleObj = (char*)&((Struct_140406d80_unk00*)eventCause)->handleRefObject[0];  // src: GUESS (low) object released when refcount hits zero
+        if ((_InterlockedDecrement((volatile long*)&((Struct_140406d80_unk00*)eventCause)->refCount[0]) & 0x3ff) == 0)
             ((BSHandleRefObject*)handleObj)->DeleteThis();
     }
     if (outRef) {
-        char* handleObj = (char*)&outRef->unk20;  // src: GUESS (low) object released when refcount hits zero
-        if ((_InterlockedDecrement((volatile long*)&outRef->unk28) & 0x3ff) == 0)
+        char* handleObj = (char*)&outRef->handleRefObject;  // src: GUESS (low) object released when refcount hits zero
+        if ((_InterlockedDecrement((volatile long*)&outRef->refCount) & 0x3ff) == 0)
             ((BSHandleRefObject*)handleObj)->DeleteThis();
     }
     return 1;
@@ -194,11 +194,11 @@ void* TriggerEntry::ClearCurrentRefs() {
         self->unk18 = 0;
         self->unk20 = 0;
         self->unk10 = BSList_TriggerEntry_TriggerEvent_Ptr_vftable;
-        self->unk0C = 0x14;
+        self->capacity = 0x14;
         self->unk08 = 0;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        self->unk00 = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xA0, 0, false);
+        self->events = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xA0, 0, false);
     } catch (...) {
         throw;
     }

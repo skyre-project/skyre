@@ -18,7 +18,7 @@ namespace {
 // Struct_140af4600_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140af4600_unk00 {
     unsigned char _pad_0[0x58];
-    char* unk58;  // 58
+    char* behaviorGraph;  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140af4600_unk00) == 0x60, "Struct_140af4600_unk00 layout");
 }
@@ -60,7 +60,7 @@ extern "C" void* DAT_1420bce08;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140af4600(hkbStateMachine* self /* src: GUESS (medium) */, unsigned int stateId /* name src: FO4_PDB */, Struct_140c40020* context /* name src: FO4_PDB */, bool ignoreTransitions /* name src: FO4_PDB */, bool forceTransition /* name src: FO4_PDB */, unsigned char clearStateHistory /* name src: FO4_PDB */) {
-    Struct_140af4600* stateData = (Struct_140af4600*)((Struct_140af4600_unk00*)context->unk00)->unk58;
+    Struct_140af4600* stateData = (Struct_140af4600*)((Struct_140af4600_unk00*)context->unk00)->behaviorGraph;
     if (self->isActive && !ignoreTransitions) {
         if (self->canTransition((char*)stateData)) {
             void* eventData = ((Struct_140c40020_unk08*)context->unk08)->unkB8;

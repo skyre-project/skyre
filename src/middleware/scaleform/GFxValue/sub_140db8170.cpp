@@ -21,12 +21,12 @@ namespace {
 // Struct_140db8170_v10: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140db8170_v10 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0xC];
-    Struct_140db8170_unk20* unk20;  // 20
+    Struct_140db8170_unk20* objectInterface;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x48];
-    void* unk70;                        // 70
-    unsigned int unk78;                 // 78
+    void* elements;                        // 70  src: GUESS (medium)
+    unsigned int elementCount;                 // 78  src: GUESS (medium)
     unsigned char _pad_7C[0x4];
 };
 static_assert(sizeof(Struct_140db8170_v10) == 0x80, "Struct_140db8170_v10 layout");
@@ -57,14 +57,14 @@ extern "C" void sub_140db8170(GASFnCall* self /* src: GUESS (medium) */) {
             if (ok) {
                 Struct_140db8170_v10* listenerValue = (Struct_140db8170_v10*)GASValue_ToObject(buffer, (long long*)environment);
                 if (listenerValue) {
-                    if ((*(unsigned (**)(char*))(listenerValue->unk20)->unk10)((char*)&listenerValue->unk20) == 7) {
+                    if ((*(unsigned (**)(char*))(listenerValue->objectInterface)->unk10)((char*)&listenerValue->objectInterface) == 7) {
                         int index = 0;
-                        listenerValue->unk10 = (listenerValue->unk10 + 1) & 0x8fffffff;
-                        unsigned unk78 = listenerValue->unk78;
+                        listenerValue->refCount = (listenerValue->refCount + 1) & 0x8fffffff;
+                        unsigned unk78 = listenerValue->elementCount;
                         bool found = false;
                         if (unk78) {
                             do {
-                                char* existingListener = (char*)((long long*)listenerValue->unk70)[index];
+                                char* existingListener = (char*)((long long*)listenerValue->elements)[index];
                                 if (existingListener && GASValue_ToObjectInterface(existingListener, (long long)environment) == listenerRef) {
                                     found = true;
                                     break;
@@ -79,9 +79,9 @@ extern "C" void sub_140db8170(GASFnCall* self /* src: GUESS (medium) */) {
                             GASArrayObject_PushBack_6cd40((char*)listenerValue, storage);
                             GASValue_dtor(storage);
                         }
-                        int unk10 = listenerValue->unk10;
+                        int unk10 = listenerValue->refCount;
                         if ((unk10 & 0x3ffffff) != 0) {
-                            listenerValue->unk10 = unk10 - 1;
+                            listenerValue->refCount = unk10 - 1;
                             GRefCountBaseGC_323_ReleaseInternal((char*)listenerValue);
                         }
                     }

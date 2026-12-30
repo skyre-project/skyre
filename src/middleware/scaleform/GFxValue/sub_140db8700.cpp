@@ -7,7 +7,7 @@
 namespace {
 // Struct_140db8700_h: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140db8700_h {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db8700_h) == 0x8, "Struct_140db8700_h layout");
 }
@@ -27,7 +27,7 @@ struct Struct_140db8700_self {
     unsigned char _pad_0[0x70];
     unsigned char unk70[0x18];           // 70  src: SHAPE (embedded object: address only)
     unsigned char unk88[0x18];           // 88  src: SHAPE (embedded object: address only)
-    Struct_140db8700_self_unkA0* unkA0;  // A0
+    Struct_140db8700_self_unkA0* listeners;  // A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140db8700_self) == 0xA8, "Struct_140db8700_self layout");
 }
@@ -40,13 +40,13 @@ extern "C" void sub_140db8700(Struct_140db8700_self* self, GRefCountCollector_32
     GASObject_ForEachChild_GC_GRefCountBaseGC_323_ReleaseFunctor((long long)self, pool);
     GASFunctionRefBase_ForEachChild_GC_159d0((char**)&self->unk70, (char*)pool);
     GASFunctionRefBase_ForEachChild_GC_159d0((char**)&self->unk88, (char*)pool);
-    Struct_140db8700_h* h = (Struct_140db8700_h*)self->unkA0;
+    Struct_140db8700_h* h = (Struct_140db8700_h*)self->listeners;
     if (h) {
-        unsigned long long n = self->unkA0->unk08;
+        unsigned long long n = self->listeners->unk08;
         if (n) {
             for (unsigned long long i = 0; i < n; ++i) {
-                h = (Struct_140db8700_h*)self->unkA0;
-                Struct_140d87100* e = (Struct_140d87100*)((char**)h->unk00)[i];
+                h = (Struct_140db8700_h*)self->listeners;
+                Struct_140d87100* e = (Struct_140d87100*)((char**)h->entries)[i];
                 if (e) {
                     unsigned* rc = &e->unk10;
                     --*rc;

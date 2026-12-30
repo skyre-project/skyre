@@ -9,8 +9,8 @@ namespace {
 // Struct_1411796a0_cursor: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_1411796a0_cursor {
     unsigned char _pad_0[0x18];
-    char* unk18;                        // 18
-    unsigned short unk20;               // 20
+    char* text;                        // 18  src: GUESS (medium)
+    unsigned short textLength;               // 20  src: GUESS (medium)
     unsigned char _pad_22[0x26];
 };
 static_assert(sizeof(Struct_1411796a0_cursor) == 0x48, "Struct_1411796a0_cursor layout");
@@ -18,16 +18,16 @@ static_assert(sizeof(Struct_1411796a0_cursor) == 0x48, "Struct_1411796a0_cursor 
 namespace {
 // Struct_1411796a0_entryPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411796a0_entryPtr {
-    void* unk00;  // 00
+    void* textData;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411796a0_entryPtr) == 0x8, "Struct_1411796a0_entryPtr layout");
 }
 namespace {
 // Struct_1411796a0_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411796a0_record {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    int unk08;                          // 08
+    float screenX;                        // 00  src: GUESS (medium)
+    float screenY;                        // 04  src: GUESS (medium)
+    int key;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0xC];
     void* text;                        // 18  src: GUESS (low)
     unsigned short textLength;               // 20  src: GUESS (low)
@@ -48,8 +48,8 @@ bool DebugText::GetDebugText(char* outBuffer /* src: GUESS (medium) */, float x 
     // entries live at +0x20 (array), count at +0x30
     while (index < this->unk30) {
         Struct_1411796a0_entryPtr* entryPtr = (Struct_1411796a0_entryPtr*)*(char***)((char*)this->printData + 8 * index);  // src: GUESS (medium)
-        Struct_1411796a0_record* record = (Struct_1411796a0_record*)entryPtr->unk00;  // src: GUESS (medium)
-        if (x == record->unk00 && y == record->unk04 && record->unk08 == key) {
+        Struct_1411796a0_record* record = (Struct_1411796a0_record*)entryPtr->textData;  // src: GUESS (medium)
+        if (x == record->screenX && y == record->screenY && record->key == key) {
             unsigned long long textLen = record->textLength;  // src: GUESS (medium)
             if ((unsigned short)textLen == 0xFFFF) {
                 textLen = 0xFFFFFFFFFFFFFFFFULL;
@@ -74,17 +74,17 @@ bool DebugText::GetDebugText(char* outBuffer /* src: GUESS (medium) */, float x 
         if ((char*)cursor >= g_DebugText_flag)
             break;
         if (x == *(float*)cursor && y == *((float*)cursor + 1) && *((int*)cursor + 2) == key) {
-            unsigned long long textLen2 = cursor->unk20;  // src: GUESS (medium)
+            unsigned long long textLen2 = cursor->textLength;  // src: GUESS (medium)
             if ((unsigned short)textLen2 == 0xFFFF) {
                 textLen2 = 0xFFFFFFFFFFFFFFFFULL;
                 do
                     ++textLen2;
-                while (((char*)cursor->unk18)[textLen2]);
+                while (((char*)cursor->text)[textLen2]);
             }
             if ((unsigned)textLen2) {
                 char* text2 = str_Empty_19;  // src: GUESS (medium)
-                if (cursor->unk18)
-                    text2 = cursor->unk18;
+                if (cursor->text)
+                    text2 = cursor->text;
                 strcpy_s(outBuffer, 0x7FE, text2);
             }
             found = true;

@@ -15,13 +15,13 @@ namespace {
 // field names: those of BSTEventSource at the same offsets
 struct Struct_14149b770_self {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int sinkCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x10];          // 18
-    unsigned int unk28;                 // 28
+    unsigned char pendingRegisters[0x10];          // 18  src: GUESS (medium)
+    unsigned int pendingRegisterCount;                 // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
-    unsigned char unk30[0x18];          // 30
-    unsigned char unk48[0x8];           // 48
+    unsigned char pendingUnregisters[0x18];          // 30  src: GUESS (medium)
+    unsigned char lock[0x8];           // 48  src: GUESS (medium)
     char notifying;                         // 50
     unsigned char _pad_51[0x7];
 };
@@ -85,14 +85,14 @@ static __forceinline unsigned FindIdx(Arr* a, Sink* v, unsigned n) {
 
 extern "C" void sub_14149b770(Struct_14149b770_self* self, Opaque_14149b770_evt* evt /* src: GUESS (high) */) {
     Arr* sinks = (Arr*)self;  // src: GUESS (medium)
-    Arr* pend = (Arr*)&self->unk18;  // src: GUESS (medium)
-    Arr* rem = (Arr*)&self->unk30;  // src: GUESS (medium)
+    Arr* pend = (Arr*)&self->pendingRegisters;  // src: GUESS (medium)
+    Arr* rem = (Arr*)&self->pendingUnregisters;  // src: GUESS (medium)
     SpinG g;  // src: GUESS (medium)
-    BSAutoLock_BSSpinLock_ctor(&g, &self->unk48);
+    BSAutoLock_BSSpinLock_ctor(&g, &self->lock);
     char was = self->notifying;  // src: GUESS (high)
     self->notifying = 1;
-    if (!was && self->unk28) {
-        unsigned n = self->unk28;  // src: GUESS (medium)
+    if (!was && self->pendingRegisterCount) {
+        unsigned n = self->pendingRegisterCount;  // src: GUESS (medium)
         if (n) {
             Sink** p = pend->data;  // src: GUESS (medium)
             Sink** end = p + n;  // src: GUESS (medium)
@@ -105,7 +105,7 @@ extern "C" void sub_14149b770(Struct_14149b770_self* self, Opaque_14149b770_evt*
                         unsigned ni;  // src: GUESS (medium)
                         {
                             Fn fn(((char*)self));  // src: GUESS (medium)
-                            ni = BSTArrayBase_AddUninitialized(&self->unk10, &fn, sinks->cap, 8);
+                            ni = BSTArrayBase_AddUninitialized(&self->sinkCount, &fn, sinks->cap, 8);
                         }
                         if (ni != 0xFFFFFFFF) sinks->data[ni] = *p;
                     }
@@ -113,7 +113,7 @@ extern "C" void sub_14149b770(Struct_14149b770_self* self, Opaque_14149b770_evt*
                 } while (p != end);
             }
         }
-        if (pend->data) self->unk28 = 0;
+        if (pend->data) self->pendingRegisterCount = 0;
     }
     unsigned sz = sinks->size;  // src: GUESS (medium)
     if (sz) {
@@ -147,8 +147,8 @@ extern "C" void sub_14149b770(Struct_14149b770_self* self, Opaque_14149b770_evt*
                         unsigned cnt = 1;  // src: GUESS (medium)
                         unsigned left = s - idx - 1;  // src: GUESS (medium)
                         if (left < cnt) cnt = left;
-                        BSTArrayBase_MoveItems(&self->unk10, sinks->data, idx, s - cnt, cnt, 8);
-                        --self->unk10;
+                        BSTArrayBase_MoveItems(&self->sinkCount, sinks->data, idx, s - cnt, cnt, 8);
+                        --self->sinkCount;
                     }
                 }
             }

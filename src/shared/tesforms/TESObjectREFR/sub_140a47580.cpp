@@ -37,7 +37,7 @@ static_assert(sizeof(Struct_140a47580_root) == 0x20, "Struct_140a47580_root layo
 namespace {
 // Struct_140a47580_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a47580_node {
-    void* unk00;                        // 00
+    void* key;                        // 00  src: GUESS (medium)
     void* seq;                        // 08  src: GUESS (low)
     void* next;                        // 10  src: GUESS (medium)
 };
@@ -49,15 +49,15 @@ namespace {
 struct Struct_140a47580_activeMgr {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned short unk10;  // 10
+    unsigned short flags;  // 10  src: GUESS (low) (field of NiControllerManager)
     unsigned char _pad_12[0x3E];
-    void* unk50;  // 50
+    void* sequences;  // 50  src: GUESS (medium)
     unsigned char _pad_58[0x2];
-    unsigned short unk5A;  // 5A
+    unsigned short sequenceCount;  // 5A  src: GUESS (medium)
     unsigned char _pad_5C[0x20];
-    unsigned int unk7C;  // 7C
+    unsigned int tableCapacity;  // 7C  src: GUESS (medium)
     unsigned char _pad_80[0x8];
-    void* unk88;  // 88
+    void* sentinel;  // 88  src: GUESS (medium)
     unsigned char _pad_90[0x8];
     void* table;  // 98  src: GUESS (low)
 };
@@ -128,12 +128,12 @@ extern "C" char sub_140a47580(BSScript__Internal__VirtualMachine* owner /* src: 
     {
         char* table = (char*)activeMgr->table;  // src: GUESS (medium)
         if (table) {
-            unsigned idx = hash & (activeMgr->unk7C - 1);  // src: GUESS (medium)
+            unsigned idx = hash & (activeMgr->tableCapacity - 1);  // src: GUESS (medium)
             Struct_140a47580_node* node = (Struct_140a47580_node*)(table + (unsigned long long)idx * 24);  // src: GUESS (medium)
             if (node->next) {
-                while (node->unk00 != animName[0]) {
+                while (node->key != animName[0]) {
                     node = (Struct_140a47580_node*)node->next;
-                    if ((void**)node == (void**)activeMgr->unk88) goto L17;
+                    if ((void**)node == (void**)activeMgr->sentinel) goto L17;
                 }
                 seq = (NiControllerSequence*)node->seq;
             }
@@ -148,15 +148,15 @@ L17:
     }
     // Clear the animation-update flag on the owner before rebinding the sequence.
     self->AddChange(0x10000000u);
-    for (i = 0; i < activeMgr->unk5A; ++i) {
-        void** arr = (void**)activeMgr->unk50;  // src: GUESS (medium)
+    for (i = 0; i < activeMgr->sequenceCount; ++i) {
+        void** arr = (void**)activeMgr->sequences;  // src: GUESS (medium)
         void** item = (void**)arr[i];  // src: GUESS (medium)
         if (_stricmp((const char*)item[2], animGroupInfo)) {
             ((void (*)(void*, float, void*))(*(TESForm_vtbl**)item)->SaveObjectBound)(item, 0.0f, 0);
         }
     }
     seq->Activate(0, forceFlag, kFloat_1_copy10, blendTime, 0, 0);
-    activeMgr->unk10 |= 8;
+    activeMgr->flags |= 8;
     self->SetAltered(1);
     return 1;
 

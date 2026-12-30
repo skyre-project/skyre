@@ -15,10 +15,10 @@ namespace {
 // Struct_140badb60_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140badb60_a3 {
     unsigned char _pad_0[0x60];
-    unsigned char unk60[0x10];          // 60  src: SHAPE (embedded object: address only)
-    unsigned char unk70[0x10];          // 70  src: SHAPE (embedded object: address only)
-    unsigned char unk80[0x10];          // 80  src: SHAPE (embedded object: address only)
-    unsigned char unk90[0x10];          // 90  src: SHAPE (embedded object: address only)
+    unsigned char firstInertiaColumn[0x10];          // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char secondInertiaColumn[0x10];          // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char thirdInertiaColumn[0x10];          // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char centerOfMass[0x10];          // 90  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     float unkA0;                        // A0
 };
 static_assert(sizeof(Struct_140badb60_a3) == 0xA4, "Struct_140badb60_a3 layout");
@@ -51,10 +51,10 @@ extern "C" long long sub_140badb60(long long shape, float mass, Struct_140badb60
     __m128 centerOfMass = b.v0;
     bodyInfo->unkA0 = f;
     __m128 firstAxis = b.v1;
-    (*(__m128*)&bodyInfo->unk90) = centerOfMass;
+    (*(__m128*)&bodyInfo->centerOfMass) = centerOfMass;
     __m128 secondAxis = b.v2;
-    (*(__m128*)&bodyInfo->unk60) = firstAxis;
-    (*(__m128*)&bodyInfo->unk80) = b.v3;
-    (*(__m128*)&bodyInfo->unk70) = secondAxis;
+    (*(__m128*)&bodyInfo->firstInertiaColumn) = firstAxis;
+    (*(__m128*)&bodyInfo->thirdInertiaColumn) = b.v3;
+    (*(__m128*)&bodyInfo->secondInertiaColumn) = secondAxis;
     return result;
 }

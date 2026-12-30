@@ -30,7 +30,7 @@ namespace {
 // Struct_140205ff0_arr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140205ff0_arr {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int fileCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140205ff0_arr) == 0xC, "Struct_140205ff0_arr layout");
 }
@@ -59,7 +59,7 @@ static_assert(sizeof(Struct_140205ff0_cur) == 0x8, "Struct_140205ff0_cur layout"
 namespace {
 // Struct_140205ff0_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140205ff0_holder {
-    Struct_140205ff0_cur* unk00;  // 00
+    Struct_140205ff0_cur* reference;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140205ff0_holder) == 0x8, "Struct_140205ff0_holder layout");
 }
@@ -96,9 +96,9 @@ inline void releaseSub(TESObjectREFR* obj) {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140205ff0(u32* key /* src: GUESS (medium) */, Struct_140205ff0_holder* holder /* src: GUESS (medium) */) {
-    Struct_140205ff0_cur* old = holder->unk00;
+    Struct_140205ff0_cur* old = holder->reference;
     if (old) {
-        holder->unk00 = 0;
+        holder->reference = 0;
         releaseSub((TESObjectREFR*)old);
     }
     pLastLoadedCell = 0;
@@ -107,7 +107,7 @@ extern "C" char sub_140205ff0(u32* key /* src: GUESS (medium) */, Struct_140205f
     TESForm* form = TESForm_GetFormByNumericID(key[1]);
     if (form) {
         Struct_140205ff0_arr* arr = (Struct_140205ff0_arr*)*(char**)&form->sourceFiles.array;
-        int n = arr ? arr->unk08 : 0;
+        int n = arr ? arr->fileCount : 0;
         for (int i = n - 1; i >= 0; --i) {
             if (file)
                 break;
@@ -134,20 +134,20 @@ extern "C" char sub_140205ff0(u32* key /* src: GUESS (medium) */, Struct_140205f
         if (TESDataHandler_ConstructObject(g_pTESDataHandler, file, 0, 0, 1)) {
             TESForm* reloadedForm = TESForm_GetFormByNumericID(key[0]);
             TESObjectREFR* nv = (TESObjectREFR*)(reloadedForm ? (char*)reloadedForm->AsReference2() : 0);
-            char* cur = (char*)holder->unk00;
+            char* cur = (char*)holder->reference;
             if (cur != (char*)nv) {
                 if (nv)
                     _InterlockedIncrement((volatile long*)&*(int*)&nv->_refCount);
-                *(void**)&holder->unk00 = nv;
+                *(void**)&holder->reference = nv;
                 if (cur)
                     releaseSub((TESObjectREFR*)cur);
             }
         }
     }
-    Struct_140205ff0_cur* held = holder->unk00;
+    Struct_140205ff0_cur* held = holder->reference;
     if (held) {
         ((TESForm*)held)->InitItemImpl();
-        TESForm* rf = (TESForm*)holder->unk00;
+        TESForm* rf = (TESForm*)holder->reference;
         Actor* form2 = 0;
         if (rf->formType == 0x3e)
             form2 = (Actor*)rf;

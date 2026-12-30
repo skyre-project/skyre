@@ -11,8 +11,8 @@
 namespace {
 // Struct_1407f8400_lockObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407f8400_lockObj {
-    unsigned int unk00;                 // 00
-    int unk04;                          // 04
+    unsigned int owningThread;                 // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407f8400_lockObj) == 0x8, "Struct_1407f8400_lockObj layout");
 }
@@ -75,13 +75,13 @@ extern "C" unsigned int sub_1407f8400(Projectile__Manager* refData /* src: GUESS
         }
     }
     Struct_1407f8400_lockObj* lockObj = lockGuard;  // src: GUESS (medium)
-    if (lockObj && (_mm_lfence(), status = GetCurrentThreadId(), lockObj->unk00 == status)) {
-        if (*(volatile long*)&lockObj->unk04 == 1) {
-            lockObj->unk00 = 0;
+    if (lockObj && (_mm_lfence(), status = GetCurrentThreadId(), lockObj->owningThread == status)) {
+        if (*(volatile long*)&lockObj->lockCount == 1) {
+            lockObj->owningThread = 0;
             _mm_mfence();
-            _InterlockedCompareExchange((volatile long*)&lockObj->unk04, 0, 1);
+            _InterlockedCompareExchange((volatile long*)&lockObj->lockCount, 0, 1);
         } else {
-            _InterlockedDecrement((volatile long*)&lockObj->unk04);
+            _InterlockedDecrement((volatile long*)&lockObj->lockCount);
         }
         return scope.old;
     }

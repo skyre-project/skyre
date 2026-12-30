@@ -20,7 +20,7 @@ struct Struct_140bb56a0_unk00 {
 namespace {
 // Struct_140bb5770_cursor2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bb5770_cursor2 {
-    char* unk00;                        // 00
+    char* timerName;                        // 00  src: GUESS (medium)
     unsigned int tlsValue;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
@@ -31,7 +31,7 @@ static_assert(sizeof(Struct_140bb5770_cursor2) == 0x18, "Struct_140bb5770_cursor
 namespace {
 // Struct_140bb5770_writeCursor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bb5770_writeCursor {
-    char* unk00;                        // 00
+    char* timerName;                        // 00  src: GUESS (medium)
     unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
@@ -43,7 +43,7 @@ namespace {
 // Struct_140bb5830_bindable: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bb5830_bindable {
     unsigned char _pad_0[0x42];
-    unsigned char unk42;  // 42
+    unsigned char cloneState;  // 42  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bb5830_bindable) == 0x43, "Struct_140bb5830_bindable layout");
 }
@@ -83,7 +83,7 @@ namespace {
 // Struct_140bb5830_ctxObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bb5830_ctxObj {
     unsigned char _pad_0[0x58];
-    Struct_140bb5830_record* unk58;  // 58
+    Struct_140bb5830_record* behaviorGraph;  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bb5830_ctxObj) == 0x60, "Struct_140bb5830_ctxObj layout");
 }
@@ -92,9 +92,9 @@ namespace {
 // Struct_140bb5830_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bb5830_entry {
     unsigned char _pad_0[0x68];
-    int unk68;  // 68
+    int linkedIndex;  // 68  src: GUESS (low)
     unsigned char _pad_6C[0x1D];
-    unsigned char unk89;  // 89
+    unsigned char isLinked;  // 89  src: GUESS (low)
     unsigned char _pad_8A[0x6];
 };
 static_assert(sizeof(Struct_140bb5830_entry) == 0x90, "Struct_140bb5830_entry layout");
@@ -104,8 +104,8 @@ namespace {
 // Struct_140bb5830_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bb5830_record {
     unsigned char _pad_0[0x98];
-    void* unk98;                        // 98
-    void* unkA0;                        // A0
+    void* entries;                        // 98  src: GUESS (medium)
+    void* nodeIndexMap;                        // A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bb5830_record) == 0xA8, "Struct_140bb5830_record layout");
 }
@@ -126,7 +126,7 @@ struct Struct_140bb5770_profBuf {
     unsigned char _pad_0[0x8];
     unsigned long long writeCursor;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long bufferEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bb5770_profBuf) == 0x20, "Struct_140bb5770_profBuf layout");
 }
@@ -240,8 +240,8 @@ void* BSiStateTaggingGenerator::generate(long long unusedArg /* src: GUESS (low)
     SKD_FN(140bb5770);
     Struct_140bb5770_profBuf* profBuf = (Struct_140bb5770_profBuf*)TlsGetValue(hkMonitorStream_m_instance);  // src: GUESS (medium) per-thread profiler buffer
     Struct_140bb5770_writeCursor* writeCursor = (Struct_140bb5770_writeCursor*)profBuf->writeCursor;  // src: GUESS (medium) next free entry
-    if ((unsigned long long)writeCursor < profBuf->unk18) {
-        writeCursor->unk00 = "TtBSiStateTaggingGenerator::generate";
+    if ((unsigned long long)writeCursor < profBuf->bufferEnd) {
+        writeCursor->timerName = "TtBSiStateTaggingGenerator::generate";
         unsigned long long tsc = __rdtsc();  // src: GUESS (high) timestamp for scope entry
         writeCursor->tsc = tsc;
         profBuf->writeCursor = (unsigned long long)&writeCursor->unk10;
@@ -252,8 +252,8 @@ void* BSiStateTaggingGenerator::generate(long long unusedArg /* src: GUESS (low)
     void* tlsValue = TlsGetValue(hkMonitorStream_m_instance);  // src: GUESS (medium) per-thread profiler buffer, re-read
     Struct_140bb5770_profBuf* profBuf2 = (Struct_140bb5770_profBuf*)tlsValue;  // src: GUESS (medium) same buffer as profBuf
     Struct_140bb5770_cursor2* cursor2 = (Struct_140bb5770_cursor2*)profBuf2->writeCursor;  // src: GUESS (medium) next free entry
-    if ((unsigned long long)cursor2 < profBuf2->unk18) {
-        cursor2->unk00 = str_Et;
+    if ((unsigned long long)cursor2 < profBuf2->bufferEnd) {
+        cursor2->timerName = str_Et;
         tlsValue = (void*)__rdtsc();
         cursor2->tlsValue = (unsigned int)(unsigned long long)tlsValue;
         profBuf2->writeCursor = (unsigned long long)&cursor2->unk10;
@@ -270,14 +270,14 @@ void* BSiStateTaggingGenerator::updateSync(char** ctx /* src: GUESS (low) */, ch
     if (!bindable)
         return hkbGenerator_UpdateSync((char*)this, (char*)ctx, out);  // src: GUESS (low)
     Struct_140bb5830_ctxObj* ctxObj = (Struct_140bb5830_ctxObj*)*ctx;  // src: GUESS (low)
-    Struct_140bb5830_record* record = ctxObj->unk58;  // src: GUESS (medium)
-    if (bindable->unk42 == 2)
+    Struct_140bb5830_record* record = ctxObj->behaviorGraph;  // src: GUESS (medium)
+    if (bindable->cloneState == 2)
         bindable = (Struct_140bb5830_bindable*)hkbBehaviorGraph_getNodeClone_ce660((char*)record, (char*)bindable);
-    int index = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault((char*)record->unkA0, (char*)bindable, 0);  // src: GUESS (medium)
-    char* table = *(char**)record->unk98;  // src: GUESS (medium)
+    int index = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault((char*)record->nodeIndexMap, (char*)bindable, 0);  // src: GUESS (medium)
+    char* table = *(char**)record->entries;  // src: GUESS (medium)
     Struct_140bb5830_entry* entry = (Struct_140bb5830_entry*)(table + 0x90 * (long long)index);  // src: GUESS (medium)
-    if (entry->unk89)
-        entry = (Struct_140bb5830_entry*)(table + 0x90 * (long long)entry->unk68);
+    if (entry->isLinked)
+        entry = (Struct_140bb5830_entry*)(table + 0x90 * (long long)entry->linkedIndex);
     hkString_memCpy(out, (char*)entry, (char*)0x50);  // src: GUESS (low)
     out[0x4e] = 0;
     return out;  // src: GUESS (low)

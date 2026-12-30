@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_140234340_chain_unk00) == 0x1B, "Struct_140234340_ch
 namespace {
 // Struct_140234340_chain: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140234340_chain {
-    Struct_140234340_chain_unk00* unk00;  // 00
+    Struct_140234340_chain_unk00* item;  // 00  src: GUESS (low)
     void* next;                          // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140234340_chain) == 0x10, "Struct_140234340_chain layout");
@@ -28,13 +28,13 @@ extern "C" char sub_140234340(InventoryChanges* list /* src: GUESS (medium) */) 
         return 0;
     }
     do {
-        Struct_140234340_chain* entry = (Struct_140234340_chain*)outer->unk00;  // src: GUESS (medium) inner node of outer element
+        Struct_140234340_chain* entry = (Struct_140234340_chain*)outer->item;  // src: GUESS (medium) inner node of outer element
         if (entry == nullptr) {
             break;
         }
-        if (entry->unk00->unk1A == 0x1a) {
-            for (Struct_140234340_chain* chain = (Struct_140234340_chain*)entry->next; chain != nullptr && chain->unk00 != nullptr; chain = (Struct_140234340_chain*)chain->next) {  // src: GUESS (low) walks the element chain
-                ExtraDataList_IsWorn(chain->unk00, true, 0);
+        if (entry->item->unk1A == 0x1a) {
+            for (Struct_140234340_chain* chain = (Struct_140234340_chain*)entry->next; chain != nullptr && chain->item != nullptr; chain = (Struct_140234340_chain*)chain->next) {  // src: GUESS (low) walks the element chain
+                ExtraDataList_IsWorn(chain->item, true, 0);
             }
         }
         outer = (Struct_140234340_chain*)outer->next;

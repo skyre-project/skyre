@@ -4,14 +4,14 @@
 namespace {
 // Struct_140522960_unk00_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140522960_unk00_el {
-    unsigned char unk00[0x10];  // 00
+    unsigned char bounds[0x10];  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140522960_boxArray: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140522960_boxArray {
-    void* unk00;  // 00
+    void* boxes;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -24,12 +24,12 @@ extern "C" long long sub_140522960(Struct_140522960_boxArray* boxArray /* src: G
     int count = boxArray->count;  // src: GUESS (medium) element count at +0x10
     float* cur;  // src: GUESS (medium) current box, scanned backward
     if (count)
-        cur = (float*)&((Struct_140522960_unk00_el*)boxArray->unk00)[(unsigned)(count - 1)];
+        cur = (float*)&((Struct_140522960_unk00_el*)boxArray->boxes)[(unsigned)(count - 1)];
     else
         cur = 0;
     long long ret;  // src: GUESS (medium) sentinel end-of-array pointer
     while (1) {
-        ret = count ? (long long)((char*)boxArray->unk00 - 0x10) : 0;
+        ret = count ? (long long)((char*)boxArray->boxes - 0x10) : 0;
         if (cur == (float*)ret)
             break;
         float* target = *mergedBox;  // src: GUESS (medium) box being grown
@@ -42,7 +42,7 @@ extern "C" long long sub_140522960(Struct_140522960_boxArray* boxArray /* src: G
             target[1] = cur[1] < target[1] ? cur[1] : target[1];
             target[2] = cur[2] > target[2] ? cur[2] : target[2];
             target[3] = cur[3] > target[3] ? cur[3] : target[3];
-            char* data = (char*)boxArray->unk00;  // src: GUESS (medium) element storage
+            char* data = (char*)boxArray->boxes;  // src: GUESS (medium) element storage
             int oldCount = boxArray->count;  // src: GUESS (medium) count before erase
             long long idx = ((char*)cur - data) >> 4;  // src: GUESS (medium) index of cur
             if (oldCount == 1) {
@@ -56,9 +56,9 @@ extern "C" long long sub_140522960(Struct_140522960_boxArray* boxArray /* src: G
                 count = --boxArray->count;
             }
             if (count) {
-                char* next = (char*)&((Struct_140522960_unk00_el*)boxArray->unk00)[(unsigned)idx];  // src: GUESS (medium) element after erased one
+                char* next = (char*)&((Struct_140522960_unk00_el*)boxArray->boxes)[(unsigned)idx];  // src: GUESS (medium) element after erased one
                 cur = (float*)(next - 0x10);
-                if (next == (char*)boxArray->unk00 - 0x10)
+                if (next == (char*)boxArray->boxes - 0x10)
                     cur = (float*)next;
             } else {
                 count = 0;

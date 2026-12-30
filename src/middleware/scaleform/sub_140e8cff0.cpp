@@ -9,7 +9,7 @@ struct Struct_140e8cff0_a1 {
     long long unk00;                    // 00
     long long count;                    // 08  src: GUESS (low)
     long long unk10;                    // 10
-    long long unk18;                    // 18
+    long long pages;                    // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e8cff0_a1) == 0x20, "Struct_140e8cff0_a1 layout");
 }
@@ -20,19 +20,19 @@ extern "C" long long sub_140e8cff0(Struct_140e8cff0_a1* self) {
     Struct_140e8cff0_a1* pageList = self;
     long long cnt = pageList->count;
     if (cnt) {
-        void** pagePtr = (void**)pageList->unk18 + (cnt - 1);
+        void** pagePtr = (void**)pageList->pages + (cnt - 1);
         do {
             --pageList->count;
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, *pagePtr);
             pagePtr--;
         } while (pageList->count);
-        void* d = (void*)pageList->unk18;
+        void* d = (void*)pageList->pages;
         pageList->count = -1;
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, d);
     }
     pageList->unk10 = 0;
     pageList->count = 0;
     pageList->unk00 = 0;
-    pageList->unk18 = 0;
+    pageList->pages = 0;
     return 0;
 }

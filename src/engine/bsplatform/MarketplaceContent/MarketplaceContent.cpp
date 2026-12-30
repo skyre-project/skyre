@@ -76,9 +76,9 @@ namespace {
 // Struct_14058d370_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14058d370_entry {
     unsigned char _pad_0[0xE0];
-    Struct_14058d370_unkE0_el* unkE0;  // E0
+    Struct_14058d370_unkE0_el* contentEntries;  // E0  src: GUESS (medium)
     unsigned char _pad_E8[0x8];
-    unsigned int unkF0;  // F0
+    unsigned int entryCount;  // F0  src: GUESS (medium)
     unsigned char _pad_F4[0x4];
 };
 static_assert(sizeof(Struct_14058d370_entry) == 0xF8, "Struct_14058d370_entry layout");
@@ -88,7 +88,7 @@ namespace {
 // Struct_14058d370_entry2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14058d370_entry2 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int contentId;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* have;  // 10  src: GUESS (low)
 };
@@ -98,7 +98,7 @@ static_assert(sizeof(Struct_14058d370_entry2) == 0x18, "Struct_14058d370_entry2 
 namespace {
 // Struct_14058d370_sub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14058d370_sub {
-    int unk00;  // 00
+    int contentId;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* have;  // 08  src: GUESS (low)
 };
@@ -606,10 +606,10 @@ namespace {
 // Struct_1415bdb80_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415bdb80_self {
     unsigned char _pad_0[0x140];
-    unsigned char unk140[0x10];         // 140  src: SHAPE (embedded object: address only)
-    unsigned char unk150[0x8];          // 150  src: SHAPE (embedded object: address only)
-    unsigned char unk158[0x10];         // 158  src: SHAPE (embedded object: address only)
-    unsigned char unk168[0x8];          // 168  src: SHAPE (embedded object: address only)
+    unsigned char primaryPool[0x10];         // 140  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char primaryEntries[0x8];          // 150  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char secondaryPool[0x10];         // 158  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char secondaryEntries[0x8];          // 168  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415bdb80_self) == 0x170, "Struct_1415bdb80_self layout");
 }
@@ -1164,8 +1164,8 @@ void MarketplaceContent::UpdateBundles() {
         }
         MarketplaceContent* arg;  // src: GUESS (low) dispatch argument
         bool hit = false;  // src: GUESS (medium) sub-list match found
-        for (unsigned j = 0; j < entry->unkF0; ++j) {  // src: GUESS (medium) sub-list index
-            Struct_14058d370_sub* sub = (Struct_14058d370_sub*)(entry->unkE0)[j].unk00;  // src: GUESS (medium) sub-list element
+        for (unsigned j = 0; j < entry->entryCount; ++j) {  // src: GUESS (medium) sub-list index
+            Struct_14058d370_sub* sub = (Struct_14058d370_sub*)(entry->contentEntries)[j].unk00;  // src: GUESS (medium) sub-list element
             const char* want = Str_14058d370(entryKey.str);  // src: GUESS (medium) wanted name
             const char* have = (const char*)sub->have;  // src: GUESS (medium) element name
             have = Str_14058d370(have);
@@ -1174,7 +1174,7 @@ void MarketplaceContent::UpdateBundles() {
             } else if (sub->have) {
                 continue;
             }
-            if (sub->unk00 == entryKey.id) {
+            if (sub->contentId == entryKey.id) {
                 BSPlatform_ContentId_dtor((char*)&entryKey);
                 if (MarketplaceContent_AddUniqueEntry(this, *(char**)((char*)g_BSPlatform_DispatchToMatchingEntries_BSTArrayHeapAllocator + byteOff) + 8))
                     MarketplaceContent_NotifyChanged(this);
@@ -1194,7 +1194,7 @@ void MarketplaceContent::UpdateBundles() {
             } else if (have) {
                 goto next;
             }
-            if (entry2->unk08 != nameKey.id) goto next;
+            if (entry2->contentId != nameKey.id) goto next;
             arg = this;
         }
         sub_14058ddc0(*(char**)((char*)g_BSPlatform_DispatchToMatchingEntries_BSTArrayHeapAllocator + byteOff), arg);
@@ -1287,12 +1287,12 @@ void MarketplaceContent::Destruct_1415bdb80() noexcept {
     SKD_FN(1415bdb80);
     Struct_1415bdb80* self = (Struct_1415bdb80*)this;
     MarketplaceContent_InitFields(self);
-    ClearRecordPool(((Struct_1415bdb80_self*)self)->unk158, true);
-    BSTArrayBase_dtor_e0ca0(((Struct_1415bdb80_self*)self)->unk168);
-    BSTArrayHeapAllocator_dtor(((Struct_1415bdb80_self*)self)->unk158);
-    ClearRecordPool(((Struct_1415bdb80_self*)self)->unk140, true);
-    BSTArrayBase_dtor_e0ca0(((Struct_1415bdb80_self*)self)->unk150);
-    BSTArrayHeapAllocator_dtor(((Struct_1415bdb80_self*)self)->unk140);
+    ClearRecordPool(((Struct_1415bdb80_self*)self)->secondaryPool, true);
+    BSTArrayBase_dtor_e0ca0(((Struct_1415bdb80_self*)self)->secondaryEntries);
+    BSTArrayHeapAllocator_dtor(((Struct_1415bdb80_self*)self)->secondaryPool);
+    ClearRecordPool(((Struct_1415bdb80_self*)self)->primaryPool, true);
+    BSTArrayBase_dtor_e0ca0(((Struct_1415bdb80_self*)self)->primaryEntries);
+    BSTArrayHeapAllocator_dtor(((Struct_1415bdb80_self*)self)->primaryPool);
     vector_Tidy_0cf70(&self->unk128);
     Opaque_1415bdb80_vecBegin* vecBegin = (Opaque_1415bdb80_vecBegin*)self->unk110;  // src: GUESS (medium)
     if (vecBegin) {

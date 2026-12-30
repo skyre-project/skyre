@@ -36,8 +36,8 @@ namespace {
 // Struct_140bb0910_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bb0910_this {
     unsigned char _pad_0[0xC0];
-    unsigned char unkC0[0x10];          // C0  src: SHAPE (embedded object: address only)
-    unsigned char unkD0[0x8];           // D0  src: SHAPE (embedded object: address only)
+    unsigned char endMarkRotation[0x10];          // C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char endMarkScale[0x8];           // D0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bb0910_this) == 0xD8, "Struct_140bb0910_this layout");
 }
@@ -46,8 +46,8 @@ namespace {
 // Struct_140bb0910_newObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bb0910_newObj {
     void* unk00;                        // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long refCountFlags;           // 08  src: GUESS (medium)
+    unsigned long long characterALock;           // 10  src: GUESS (low) (field of BGSSynchronizedAnimationInstance)
 };
 static_assert(sizeof(Struct_140bb0910_newObj) == 0x18, "Struct_140bb0910_newObj layout");
 }
@@ -109,7 +109,7 @@ namespace {
 // Struct_140bb0910_animData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bb0910_animData {
     unsigned char _pad_0[0x88];
-    Struct_140bb0910_ctrlData* unk88;  // 88
+    Struct_140bb0910_ctrlData* animationControl;  // 88  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bb0910_animData) == 0x90, "Struct_140bb0910_animData layout");
 }
@@ -336,7 +336,7 @@ void BSSynchronizedClipGenerator::Activate(void** ctxRef /* src: GUESS (low) */)
     char* skeleton;  // src: GUESS (low)
     Opaque_140bb0910_owner* owner;  // src: GUESS (low)
     char* rigidBody;  // src: GUESS (low)
-    if ((*ctxRef) && (animData = (Struct_140bb0910_animData*)*(char**)((char*)*ctxRef + 0x58)) != nullptr && (ctrlData = animData->unk88) != nullptr)
+    if ((*ctxRef) && (animData = (Struct_140bb0910_animData*)*(char**)((char*)*ctxRef + 0x58)) != nullptr && (ctrlData = animData->animationControl) != nullptr)
         binding = (Opaque_140bb0910_binding*)ctrlData->binding;
     else
         binding = nullptr;
@@ -362,10 +362,10 @@ void BSSynchronizedClipGenerator::Activate(void** ctxRef /* src: GUESS (low) */)
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue((hkMemoryRouter_s_memoryRouter));
         hkMemoryAllocator* allocator = tls->heap;  // src: GUESS (low)
         Struct_140bb0910_newObj* newObj = (Struct_140bb0910_newObj*)allocator->blockAlloc(0x18);  // src: GUESS (medium)
-        newObj->unk08 = 0;
-        newObj->unk10 = 0;
+        newObj->refCountFlags = 0;
+        newObj->characterALock = 0;
         newObj->unk00 = vtbl_141a02da0;
-        *(uint32_t*)&newObj->unk08 = 0x1FFFF;
+        *(uint32_t*)&newObj->refCountFlags = 0x1FFFF;
         hkReferencedObject_AddReference((char*)newObj);
         RefObj* oldRef = (RefObj*)this->syncScene;  // src: GUESS (medium)
         if (oldRef)
@@ -384,8 +384,8 @@ void BSSynchronizedClipGenerator::Activate(void** ctxRef /* src: GUESS (low) */)
     *(__m128*)&this->startMarkWorldRotation = srcPose[1];
     *(__m128*)&this->startMarkWorldScale = srcPose[2];
     *(__m128*)&this->endMarkWorld = *(__m128*)&this->startMarkWorldTranslation;
-    *(__m128*)((Struct_140bb0910_this*)this)->unkC0 = *(__m128*)&this->startMarkWorldRotation;
-    *(__m128*)((Struct_140bb0910_this*)this)->unkD0 = *(__m128*)&this->startMarkWorldScale;
+    *(__m128*)((Struct_140bb0910_this*)this)->endMarkRotation = *(__m128*)&this->startMarkWorldRotation;
+    *(__m128*)((Struct_140bb0910_this*)this)->endMarkScale = *(__m128*)&this->startMarkWorldScale;
 
     if (this->getToMarkTime == 0.0f)
         this->currentLerp = 1.0f;

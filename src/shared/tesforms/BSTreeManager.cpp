@@ -548,11 +548,11 @@ namespace {
 // Struct_14043eca0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14043eca0_self {
     unsigned char _pad_0[0x10];
-    unsigned long unk10;  // 10
+    unsigned long treeNodeLock;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x8];           // 18
-    unsigned char unk20[0x30];          // 20
-    void* unk50;                        // 50
+    unsigned char objectLock[0x8];           // 18  src: GUESS (medium)
+    unsigned char treeNodes[0x30];          // 20  src: GUESS (medium)
+    void* refObjects;                        // 50  src: GUESS (medium)
     unsigned char _pad_58[0x8];
     unsigned int count;  // 60  src: GUESS (low)
     unsigned char _pad_64[0x4];
@@ -1132,8 +1132,8 @@ void BSTreeManager::RemoveTree(NiAVObject* obj) {
     SKD_FN(14043eca0);
     Struct_14043eca0_self* self = (Struct_14043eca0_self*)this;
     if (obj && obj->GetRTTI() == (void*)BSTreeNode_ms_RTTI) {
-        LockGuard1 guard((volatile unsigned long*)&self->unk10);
-        PtrArray* arr = (PtrArray*)&self->unk20;
+        LockGuard1 guard((volatile unsigned long*)&self->treeNodeLock);
+        PtrArray* arr = (PtrArray*)&self->treeNodes;
         uint32_t idx = 0;
         if (arr->size > 0) {
             void** base = arr->data;
@@ -1156,12 +1156,12 @@ void BSTreeManager::RemoveTree(NiAVObject* obj) {
             }
         }
     } else {
-        LockGuard2 guard((SpinLock_14043eca0*)&self->unk18);
+        LockGuard2 guard((SpinLock_14043eca0*)&self->objectLock);
         if (obj) {
             uint32_t idx = 0;
             uint32_t count = self->count;
             if (count > 0) {
-                void** base = (void**)self->unk50;
+                void** base = (void**)self->refObjects;
                 NiRefObject* cur;  // src: GUESS (confidence: low) (read off the code: cur -> NiRefObject)
                 while (true) {
                     cur = (NiRefObject*)base[idx];
@@ -1185,7 +1185,7 @@ void BSTreeManager::RemoveTree(NiAVObject* obj) {
                         cur->DeleteThis();
                     }
                     int moveCount = self->count - idx - 1;
-                    BSTArrayBase_MoveItems(&self->count, self->unk50, idx, idx + 1, moveCount, 8);
+                    BSTArrayBase_MoveItems(&self->count, self->refObjects, idx, idx + 1, moveCount, 8);
                     --self->count;
                 }
             }

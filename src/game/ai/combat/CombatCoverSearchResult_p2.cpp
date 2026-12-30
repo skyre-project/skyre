@@ -10,15 +10,15 @@ namespace {
 // Struct_140814710_coverSearch: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140814710_coverSearch {
     unsigned char _pad_0[0x80];
-    unsigned char unk80[0x8];  // 80  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140814710_coverSearch) == 0x88, "Struct_140814710_coverSearch layout");
 }
 namespace {
 // Struct_140814710_lockObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140814710_lockObj {
-    int unk00;                          // 00
-    int unk04;                          // 04
+    int ownerThread;                          // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140814710_lockObj) == 0x8, "Struct_140814710_lockObj layout");
 }
@@ -38,7 +38,7 @@ char CombatCoverSearchResult::GetResult(volatile long** refSlot /* src: GUESS (m
     if (this->coverLocation) {
         Struct_140814710_lockObj* lockGuard;  // src: GUESS (medium)
         // BSAutoLock<BSSpinLock> guard over the spin lock at unk10 + 0x80.
-        BSAutoLock_BSSpinLock_ctor(&lockGuard, ((Struct_140814710_coverSearch*)this->coverSearch)->unk80);
+        BSAutoLock_BSSpinLock_ctor(&lockGuard, ((Struct_140814710_coverSearch*)this->coverSearch)->lock);
         NiRefObject* curRef = (NiRefObject*)*refSlot;  // src: GUESS (medium)
         volatile long* newRef = (volatile long*)this->coverLocation;  // src: GUESS (medium)
         if ((volatile long*)curRef != newRef) {
@@ -58,14 +58,14 @@ char CombatCoverSearchResult::GetResult(volatile long** refSlot /* src: GUESS (m
         if (lockObj) {
             // Spin lock release: owner must be the current thread; recursion count at +4.
             _mm_lfence();
-            if (*(volatile long*)&lockObj->unk00 == (long)GetCurrentThreadId()) {
-                if (*(volatile long*)&lockObj->unk04 == 1) {
-                    lockObj->unk00 = 0;
+            if (*(volatile long*)&lockObj->ownerThread == (long)GetCurrentThreadId()) {
+                if (*(volatile long*)&lockObj->lockCount == 1) {
+                    lockObj->ownerThread = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)&lockObj->unk04, 0, 1);
+                    _InterlockedCompareExchange((volatile long*)&lockObj->lockCount, 0, 1);
                     return 1;
                 }
-                _InterlockedDecrement((volatile long*)&lockObj->unk04);
+                _InterlockedDecrement((volatile long*)&lockObj->lockCount);
             }
         }
     }

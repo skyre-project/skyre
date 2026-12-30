@@ -9,7 +9,7 @@ namespace {
 // Struct_14042fb00_ptr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14042fb00_ptr {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14042fb00_ptr) == 0x10, "Struct_14042fb00_ptr layout");
 }
@@ -18,9 +18,9 @@ namespace {
 // Struct_14042fb00_queue: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14042fb00_queue {
     unsigned char _pad_0[0x120];
-    unsigned char unk120[0x2048];       // 120  src: SHAPE (embedded object: address only)
-    unsigned char unk2168[0x1000];      // 2168  src: SHAPE (embedded object: address only)
-    unsigned char unk3168[0x8];         // 3168  src: SHAPE (embedded object: address only)
+    unsigned char laneCursor[0x2048];       // 120  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char recycleRing[0x1000];      // 2168  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char freeCount[0x8];         // 3168  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14042fb00_queue) == 0x3170, "Struct_14042fb00_queue layout");
 }
@@ -31,7 +31,7 @@ struct Opaque_14042fb00_nxt;
 namespace {
 // Struct_14042fb00_typeByte: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14042fb00_typeByte {
-    unsigned char unk00;  // 00
+    unsigned char requestType;  // 00  src: GUESS (low)
     unsigned char _pad_1[0x7];
 };
 static_assert(sizeof(Struct_14042fb00_typeByte) == 0x8, "Struct_14042fb00_typeByte layout");
@@ -120,7 +120,7 @@ extern "C" unsigned int sub_14042fb00(
                 FixedStrGuard str(name);
                 unsigned int spin2 = 0;
                 unsigned int spin1 = 0;
-                volatile long* pCount = reinterpret_cast<volatile long*>((char*)&queue->unk3168);
+                volatile long* pCount = reinterpret_cast<volatile long*>((char*)&queue->freeCount);
                 long cur = *pCount;
                 long prev;
                 long next;
@@ -141,7 +141,7 @@ extern "C" unsigned int sub_14042fb00(
                 }
 
                 if (prev != 0) {
-                    volatile long long* pSlot = reinterpret_cast<volatile long long*>((char*)&queue->unk2168) + (unsigned int)next;
+                    volatile long long* pSlot = reinterpret_cast<volatile long long*>((char*)&queue->recycleRing) + (unsigned int)next;
                     long long slotVal = *pSlot;
                     long long oldSlot;
                     for (;;) {
@@ -160,15 +160,15 @@ extern "C" unsigned int sub_14042fb00(
                     _mm_mfence();
                     Struct_14042fb00_ptr* ptr = (Struct_14042fb00_ptr*)oldSlot;
                     *reinterpret_cast<unsigned char**>(entry + 0x10) = (unsigned char*)ptr;
-                    *(unsigned char*)ptr = typeByte->unk00;
-                    BSFixedString_ctor_b1040(&ptr->unk08, &str.data);
+                    *(unsigned char*)ptr = typeByte->requestType;
+                    BSFixedString_ctor_b1040(&ptr->name, &str.data);
                 }
             }
 
             if (acquired)
                 break;
 
-            volatile long* pIdx = reinterpret_cast<volatile long*>((char*)&queue->unk120);
+            volatile long* pIdx = reinterpret_cast<volatile long*>((char*)&queue->laneCursor);
             _m_prefetchw(pIdx);
             long idx;
             do {
@@ -199,7 +199,7 @@ extern "C" unsigned int sub_14042fb00(
             }
         }
 
-        unsigned int target_idx = (*(unsigned int*)&queue->unk120 + bucketSalt) & 7;
+        unsigned int target_idx = (*(unsigned int*)&queue->laneCursor + bucketSalt) & 7;
         Bucket* tb = reinterpret_cast<Bucket*>((char*)queue + 0x18ULL * target_idx + 0x60);
         if (entry) {
             LockBucket(tb);

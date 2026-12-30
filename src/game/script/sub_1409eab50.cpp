@@ -7,7 +7,7 @@ namespace {
 // Struct_1409eab50_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409eab50_cur {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409eab50_cur) == 0x10, "Struct_1409eab50_cur layout");
 }
@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_1409eab50_cur) == 0x10, "Struct_1409eab50_cur layout
 namespace {
 // Struct_1409eab50_filter: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409eab50_filter {
-    void* unk00;                        // 00
+    void* stream;                        // 00  src: GUESS (medium)
     unsigned char matches;                // 08  src: GUESS (low)
     unsigned char _pad_9[0x7];
 };
@@ -26,7 +26,7 @@ namespace {
 // Struct_1409eab50_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409eab50_table {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int capacity;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x18];
     void* entries;  // 28  src: GUESS (low)
 };
@@ -44,23 +44,23 @@ extern "C" unsigned int sub_1409eab50(Struct_1409eab50_table* table /* src: GUES
     unsigned char found = 0;  // src: GUESS (medium) set once an occupied slot is located
     if (entries) {
         cur = (Struct_1409eab50_cur*)entries;
-        limit = (uintptr_t)entries + ((uintptr_t)table->unk0C << 4);  // 16-byte entries, count at +0xC
+        limit = (uintptr_t)entries + ((uintptr_t)table->capacity << 4);  // 16-byte entries, count at +0xC
         do {
             if ((uintptr_t)cur >= limit) break;
-            if (cur->unk08)
+            if (cur->next)
                 found = 1;  // occupied when the value pointer at +8 is non-null
             else
                 ++cur;
         } while (!found);
-        end = entries + ((size_t)table->unk0C << 4);
+        end = entries + ((size_t)table->capacity << 4);
     }
     while ((char*)cur != end) {
         if (running != 1) break;
-        bool matches = filter->matches && GameScript_WriteFormIDToSave((BSStorage*)filter->unk00, *(unsigned int*)cur);  // filter test on the current key (src: GUESS (low))
+        bool matches = filter->matches && GameScript_WriteFormIDToSave((BSStorage*)filter->stream, *(unsigned int*)cur);  // filter test on the current key (src: GUESS (low))
         filter->matches = matches;
         running = matches;
         do ++cur;
-        while ((uintptr_t)cur < limit && !cur->unk08);  // skip empty slots
+        while ((uintptr_t)cur < limit && !cur->next);  // skip empty slots
     }
     return running;  // src: GUESS (low)
 }

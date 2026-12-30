@@ -38,7 +38,7 @@ namespace {
 // Struct_141614680_unkA8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141614680_unkA8 {
     unsigned char _pad_0[0x58];
-    unsigned char unk58[0x8];  // 58  src: SHAPE (embedded object: address only)
+    unsigned char text[0x8];  // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141614680_unkA8) == 0x60, "Struct_141614680_unkA8 layout");
 }
@@ -684,7 +684,7 @@ void SearchResultsPage::Update() {
     const char* prefix = (const char*)StringInternMap_GetOrInsert("Search results for: ");
     ScopedString query(prefix);
 
-    const RawString* srcStr = (const RawString*)((Struct_141614680_unkA8*)this->unkA8)->unk58;
+    const RawString* srcStr = (const RawString*)((Struct_141614680_unkA8*)this->unkA8)->text;
     const char* srcPtr = srcStr->c_str();
     size_t srcLen = -1;
     do {

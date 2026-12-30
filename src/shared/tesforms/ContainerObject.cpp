@@ -42,10 +42,10 @@ struct MemoryManager;
 namespace {
 // Struct_1401dff00_srcRec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401dff00_srcRec {
-    unsigned int unk00;  // 00
+    unsigned int count;  // 00  src: GUESS (low) (field of ContainerObject)
     unsigned char _pad_4[0x4];
-    unsigned long long unk08;           // 08
-    void* unk10;                        // 10
+    unsigned long long object;           // 08  src: GUESS (low) (field of ContainerObject)
+    void* itemExtra;                        // 10  src: GUESS (low) (field of ContainerObject)
 };
 static_assert(sizeof(Struct_1401dff00_srcRec) == 0x18, "Struct_1401dff00_srcRec layout");
 }
@@ -130,11 +130,11 @@ char ContainerObject::Copy(void* apCopy__p) {
     TagScope g(tagSlot, 0x65);
     char result = (char)(uintptr_t)(char*)tlsArray[tlsIndex];  // src: GUESS (low)
     if (apCopy) {
-        dst->unk08 = apCopy->unk08;
-        unsigned word = apCopy->unk00;  // src: GUESS (low)
+        dst->unk08 = apCopy->object;
+        unsigned word = apCopy->count;  // src: GUESS (low)
         dst->unk00 = word;
         result = word;
-        Struct_140155ef0* child = (Struct_140155ef0*)apCopy->unk10;  // src: GUESS (medium)
+        Struct_140155ef0* child = (Struct_140155ef0*)apCopy->itemExtra;  // src: GUESS (medium)
         if (child) {
             result = ContainerItemExtra_IsDefault(child);
             if (!result) {
@@ -144,7 +144,7 @@ char ContainerObject::Copy(void* apCopy__p) {
                 if (subObj)
                     subObj = ContainerItemExtra_ctor(subObj);
                 dst->unk10 = subObj;
-                ContainerItemExtra_Copy(subObj, apCopy->unk10);
+                ContainerItemExtra_Copy(subObj, apCopy->itemExtra);
             }
         }
     }

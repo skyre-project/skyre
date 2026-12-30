@@ -25,7 +25,7 @@ namespace {
 struct Struct_14161bb80_entry {
     Struct_14161bb80_unk00* unk00;  // 00
     unsigned char _pad_8[0x50];
-    long long unk58;  // 58
+    long long marketplaceItem;  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14161bb80_entry) == 0x60, "Struct_14161bb80_entry layout");
 }
@@ -35,7 +35,7 @@ namespace {
 struct Struct_14161bb80_self {
     unsigned char _pad_0[0xA0];
     long long entries;                    // A0  src: GUESS (low)
-    long long unkA8;                    // A8
+    long long entriesEnd;                    // A8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14161bb80_self) == 0xB0, "Struct_14161bb80_self layout");
 }
@@ -52,11 +52,11 @@ struct TmpStr {
 }
 
 extern "C" unsigned long long sub_14161bb80(Struct_14161bb80_self* self /* src: GUESS (high) */, Struct_14161bb80_newOwner* newOwner /* src: GUESS (medium) */) {
-    long long count = (self->unkA8 - self->entries) >> 3;  // src: GUESS (medium)
+    long long count = (self->entriesEnd - self->entries) >> 3;  // src: GUESS (medium)
     long long entries = self->entries;  // src: GUESS (medium)
-    for (unsigned long long index = 0; index < (unsigned long long)count; count = (self->unkA8 - entries) >> 3) {  // src: GUESS (medium)
+    for (unsigned long long index = 0; index < (unsigned long long)count; count = (self->entriesEnd - entries) >> 3) {  // src: GUESS (medium)
         Struct_14161bb80_entry* entry = (Struct_14161bb80_entry*)*(long long**)(entries + 8 * index);  // src: GUESS (medium)
-        if (entry->unk58) {
+        if (entry->marketplaceItem) {
             char* name = (char*)newOwner->name;  // src: GUESS (medium)
             const char* nameStr = str_Empty_19;  // src: GUESS (medium)
             TmpStr tmp;  // src: GUESS (medium)
@@ -65,9 +65,9 @@ extern "C" unsigned long long sub_14161bb80(Struct_14161bb80_self* self /* src: 
             if (name)
                 nameStr = name;
             BSString_Set_0d710(&tmp, nameStr, 0);
-            if (MarketplaceItem_HasID((void*)entry->unk58, &tmp)) {
+            if (MarketplaceItem_HasID((void*)entry->marketplaceItem, &tmp)) {
                 long long vtblPtr = (long long)entry->unk00;  // src: GUESS (low)
-                entry->unk58 = (long long)newOwner;
+                entry->marketplaceItem = (long long)newOwner;
                 (*(void (**)(void*))(entry->unk00)->unk70)(entry);
                 (void)vtblPtr;
             }

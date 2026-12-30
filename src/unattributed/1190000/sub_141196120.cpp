@@ -9,7 +9,7 @@ namespace {
 // Struct_141196120_history: the fields this code uses; src: SHAPE (class not known)
 struct Struct_141196120_history {
     unsigned char _pad_0[0x7C];
-    unsigned char unk7C[1];  // 7C
+    unsigned char window[1];  // 7C  src: GUESS (medium)
 };
 }
 
@@ -17,7 +17,7 @@ namespace {
 // Struct_141196120_self_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141196120_self_b {
     unsigned char _pad_0[0x7C];
-    unsigned char unk7C[0x8];  // 7C
+    unsigned char window[0x8];  // 7C  src: GUESS (medium)
 };
 }
 
@@ -25,7 +25,7 @@ namespace {
 // Struct_141196120_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141196120_self {
     unsigned char _pad_0[0x87C];
-    unsigned char unk87C[0x4];  // 87C  src: SHAPE (embedded object: address only)
+    unsigned char inputBuffer[0x4];  // 87C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141196120_self) == 0x880, "Struct_141196120_self layout");
 }
@@ -88,7 +88,7 @@ extern "C" long long sub_141196120(Struct_141196120* self /* src: GUESS (medium)
                     if (avail - winPos <= n)
                         copyLen = avail - winPos;
                     s64 copied = copyLen;  // src: GUESS (low)
-                    memcpy(Src, (char*)((Struct_141196120_history*)self)->unk7C + self->unk78 + winPos - avail, copyLen);
+                    memcpy(Src, (char*)((Struct_141196120_history*)self)->window + self->unk78 + winPos - avail, copyLen);
                     n -= copyLen;
                     avail -= copyLen;
                     copyLen = clampedLen;
@@ -97,7 +97,7 @@ extern "C" long long sub_141196120(Struct_141196120* self /* src: GUESS (medium)
                 if (n <= 0) {
                     dst = dstCur;
                 } else {
-                    memcpy(dstCur, (char*)((Struct_141196120_history*)self)->unk7C + winPos - avail, n);
+                    memcpy(dstCur, (char*)((Struct_141196120_history*)self)->window + winPos - avail, n);
                     pos = self->unk70;
                     dst = &dstCur[n];
                 }
@@ -115,10 +115,10 @@ extern "C" long long sub_141196120(Struct_141196120* self /* src: GUESS (medium)
                     self->unk20 = chunkLen;
                     for (;;) {
                         if (!self->unk10) {
-                            int readLen = ((int (*)(char*, char*, int))(*(const GFile_vtbl**)((char*)self->unk00))->Read)((char*)self->unk00, (char*)((Struct_141196120_self*)self)->unk87C, 0x1000);  // src: GUESS (medium); class: GUESS (confidence: medium) (read, not recorded)
+                            int readLen = ((int (*)(char*, char*, int))(*(const GFile_vtbl**)((char*)self->unk00))->Read)((char*)self->unk00, (char*)((Struct_141196120_self*)self)->inputBuffer, 0x1000);  // src: GUESS (medium); class: GUESS (confidence: medium) (read, not recorded)
                             if (!readLen)
                                 goto LABEL_37;
-                            self->unk08 = ((Struct_141196120_self*)self)->unk87C;
+                            self->unk08 = ((Struct_141196120_self*)self)->inputBuffer;
                             self->unk10 = readLen;
                         }
                         int zret = inflate_95710(&self->unk08, 2);  // src: GUESS (medium)
@@ -142,7 +142,7 @@ extern "C" long long sub_141196120(Struct_141196120* self /* src: GUESS (medium)
                             if (0x800 - (int)winPos64 < inflated)
                                 toWindow = 0x800 - (int)winPos64;
                             if (toWindow > 0) {
-                                memcpy((char*)&((Struct_141196120_self_b*)((char*)self + winPos64))->unk7C[0], dst, toWindow);
+                                memcpy((char*)&((Struct_141196120_self_b*)((char*)self + winPos64))->window[0], dst, toWindow);
                                 dst += toWindow;
                                 self->unk74 += toWindow;
                             }

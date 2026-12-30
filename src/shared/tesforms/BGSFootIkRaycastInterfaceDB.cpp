@@ -134,25 +134,25 @@ namespace {
 // Struct_14054a170_subobj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14054a170_subobj {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 }
 namespace {
 // Struct_14054a170_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14054a170_this {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x28];          // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
+    unsigned char raycastMap[0x28];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char cachedRaycasts[0x8];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BGSFootIkRaycastInterfaceDB)
 };
 }
 namespace {
 // Struct_14054a170_arrInfo: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14054a170_arrInfo {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
-    void* unk10;                        // 10
+    unsigned int capacity;                 // 04  src: GUESS (medium)
+    unsigned int freeCount;                 // 08  src: GUESS (medium)
+    unsigned int lastFree;                 // 0C  src: GUESS (low)
+    void* sentinel;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
     void* buffer;  // 20  src: GUESS (low)
 };
@@ -323,7 +323,7 @@ BSIFootIkRaycastInterfaceDB* BGSFootIkRaycastInterfaceDB::Construct() {
     *(void**)self = BGSFootIkRaycastInterfaceDB_vftable;
 
     // Sub-table header at +0x18: count/capacity fields and element buffer pointer.
-    Struct_14054a170_arrInfo* arrInfo = (Struct_14054a170_arrInfo*)((Struct_14054a170_this*)self)->unk18;  // src: GUESS (medium)
+    Struct_14054a170_arrInfo* arrInfo = (Struct_14054a170_arrInfo*)((Struct_14054a170_this*)self)->raycastMap;  // src: GUESS (medium)
     unsigned int capacity = 1;  // src: GUESS (medium)
     int shiftsLeft = 0x1F;  // src: GUESS (low)
     do {
@@ -332,10 +332,10 @@ BSIFootIkRaycastInterfaceDB* BGSFootIkRaycastInterfaceDB::Construct() {
         capacity += capacity;
     } while (capacity < 0x32);
 
-    arrInfo->unk04 = capacity;
-    arrInfo->unk08 = capacity;
-    arrInfo->unk0C = capacity;
-    arrInfo->unk10 = g_BGSFootIkRaycastInterfaceDB_data;
+    arrInfo->capacity = capacity;
+    arrInfo->freeCount = capacity;
+    arrInfo->lastFree = capacity;
+    arrInfo->sentinel = g_BGSFootIkRaycastInterfaceDB_data;
 
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -345,7 +345,7 @@ BSIFootIkRaycastInterfaceDB* BGSFootIkRaycastInterfaceDB::Construct() {
     arrInfo->buffer = buf;
     if (buf) {
         // Zero the 0x18-byte entries' 8-byte field at +0x10 for each element.
-        uint32_t count = arrInfo->unk04;  // src: GUESS (medium)
+        uint32_t count = arrInfo->capacity;  // src: GUESS (medium)
         if (count) {
             char* entry = buf + 0x10;  // src: GUESS (low)
             do {
@@ -356,9 +356,9 @@ BSIFootIkRaycastInterfaceDB* BGSFootIkRaycastInterfaceDB::Construct() {
         }
     }
 
-    Struct_14054a170_subobj* subobj = (Struct_14054a170_subobj*)((Struct_14054a170_this*)self)->unk40;  // src: GUESS (low)
+    Struct_14054a170_subobj* subobj = (Struct_14054a170_subobj*)((Struct_14054a170_this*)self)->cachedRaycasts;  // src: GUESS (low)
     BSTArrayHeapAllocator_ctor(subobj);
-    BSTArrayBase_ctor(&subobj->unk10);
+    BSTArrayBase_ctor(&subobj->count);
     ((unsigned int (*)(void* arr, unsigned int want))BSTArray_CachedRaycastData_BSTArrayHeapAllocator_SetSize)(subobj, 0x32);
     return self;  // src: GUESS (low)
 }

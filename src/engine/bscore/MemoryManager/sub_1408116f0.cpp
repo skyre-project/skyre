@@ -18,10 +18,10 @@ namespace {
 // Struct_1408116f0_span: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408116f0_span {
     unsigned char _pad_0[0x1];
-    unsigned char unk01;                // 01
-    unsigned char unk02;                // 02
+    unsigned char isStartOpen;                // 01  src: GUESS (low)
+    unsigned char isEndOpen;                // 02  src: GUESS (low)
     unsigned char _pad_3[0x51];
-    float unk54;                        // 54
+    float length;                        // 54  src: GUESS (medium)
     void* items;                        // 58  src: GUESS (low)
     unsigned char _pad_60[0x8];
     unsigned int count;  // 68  src: GUESS (low)
@@ -66,13 +66,13 @@ struct ScrapFloatArray {
 
 extern "C" bool sub_1408116f0(Struct_1408116f0_span* span /* src: GUESS (low) */, Struct_1408116f0_shape* shape /* src: GUESS (low) */, ScrapFloatArray* out /* src: GUESS (medium) */) {
     float radius = shape->radius;
-    float spanLen = span->unk54;
+    float spanLen = span->length;
     float req = (radius + radius) * fCombatCoverReservationWidthMult;
     float maxLen = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(req), _mm_set_ss(spanLen)));  // src: GUESS (medium)
     float margin = maxLen * kFloat_0p5_copy3;  // src: GUESS (medium)
 
     if (sub_140813bd0(shape, span)) {
-        if (span->unk01) {
+        if (span->isStartOpen) {
             unsigned count = span->count;
             SpanItem* items = (SpanItem*)span->items;
             if (!count || (items[0].unk0 == 0 && (items[0].end - items[0].start) >= maxLen)) {
@@ -86,11 +86,11 @@ extern "C" bool sub_1408116f0(Struct_1408116f0_span* span /* src: GUESS (low) */
                 }
             }
         }
-        if (span->unk02) {
+        if (span->isEndOpen) {
             unsigned count = span->count;
             SpanItem* items;
             if (!count || ((items = (SpanItem*)span->items + (count - 1)), items->unk0 == 0 && (items->end - items->start) >= maxLen)) {
-                float placement = span->unk54 - margin;  // src: GUESS (medium)
+                float placement = span->length - margin;  // src: GUESS (medium)
                 unsigned idx;
                 {
                     IAllocatorFunctor fn(out);
@@ -100,10 +100,10 @@ extern "C" bool sub_1408116f0(Struct_1408116f0_span* span /* src: GUESS (low) */
             }
         }
     } else {
-        float spanPos = span->unk54;  // src: GUESS (medium)
+        float spanPos = span->length;  // src: GUESS (medium)
         float placement = spanPos * kFloat_0p5_copy3;  // src: GUESS (medium)
         if (spanPos >= (maxLen + maxLen) && spanPos < (maxLen * kFloat_3_copy2)) {
-            if (span->unk01) {
+            if (span->isStartOpen) {
                 placement = spanPos - margin;
             } else {
                 placement = margin;

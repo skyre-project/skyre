@@ -12,7 +12,7 @@ namespace {
 // Struct_1408cd840_ownedRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408cd840_ownedRef {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1408cd840_ownedRef) == 0x10, "Struct_1408cd840_ownedRef layout");
@@ -22,7 +22,7 @@ namespace {
 // Struct_1408cd840_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408cd840_ref {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408cd840_ref) == 0xC, "Struct_1408cd840_ref layout");
 }
@@ -31,7 +31,7 @@ namespace {
 // Struct_1408cd840_refSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408cd840_refSlot {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1408cd840_refSlot) == 0x10, "Struct_1408cd840_refSlot layout");
@@ -54,10 +54,10 @@ extern "C" unsigned long long* sub_1408cd840(Struct_1408cd840_ref* ref /* src: G
     if (builder) {
         ownedRef = (Struct_1408cd840_ownedRef*)ref;
         if (ref)
-            _InterlockedIncrement((volatile long*)&ref->unk08);
+            _InterlockedIncrement((volatile long*)&ref->refCount);
         refSlot = (Struct_1408cd840_refSlot*)ref;
         if (ref)
-            _InterlockedIncrement((volatile long*)&ref->unk08);
+            _InterlockedIncrement((volatile long*)&ref->refCount);
         cleanupFlags = 3;
         builder->Construct((void**)&refSlot, (volatile long**)parent);  // src: GUESS (low)
         *(unsigned long long*)builder = (unsigned long long)CombatPathBuilderT_CombatPathBuilderOpen_CombatPathingGoalPolicySearch_CombatPathingS_vftable;
@@ -68,14 +68,14 @@ extern "C" unsigned long long* sub_1408cd840(Struct_1408cd840_ref* ref /* src: G
     if (cleanupFlags & 2) {
         cleanupFlags &= ~2u;
         if (refSlot) {
-            if (_InterlockedExchangeAdd((volatile long*)&refSlot->unk08, -1) == 1) {
+            if (_InterlockedExchangeAdd((volatile long*)&refSlot->refCount, -1) == 1) {
                 void** vtbl = (void**)refSlot->unk00;  // src: GUESS (medium)
                 ((void (*)(void*, int))vtbl[0])(refSlot, 1);
             }
         }
     }
     // release the ownedRef reference
-    if ((cleanupFlags & 1) && ownedRef && _InterlockedExchangeAdd((volatile long*)&ownedRef->unk08, -1) == 1) {
+    if ((cleanupFlags & 1) && ownedRef && _InterlockedExchangeAdd((volatile long*)&ownedRef->refCount, -1) == 1) {
         void** vtbl = (void**)ownedRef->unk00;  // src: GUESS (medium)
         ((void (*)(void*, int))vtbl[0])(ownedRef, 1);
     }

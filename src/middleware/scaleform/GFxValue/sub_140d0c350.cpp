@@ -8,9 +8,9 @@ namespace {
 // Struct_140d0c350_ctx: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d0c350_ctx {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* emptyString;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x190];
-    void* unk1A8;  // 1A8
+    void* undefinedString;  // 1A8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d0c350_ctx) == 0x1B0, "Struct_140d0c350_ctx layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_140d0c350_joined: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d0c350_joined {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d0c350_joined) == 0x14, "Struct_140d0c350_joined layout");
 }
@@ -77,9 +77,9 @@ extern "C" void sub_140d0c350(Value* self /* src: GUESS (medium) */, GASEnvironm
         if (!l.type || l.type == 0xA) {
             Struct_140d0c350_ctx* ctx = (Struct_140d0c350_ctx*)(void*)(*(int64_t*)&env->StringContext_pContext);
             if ((unsigned char)(kind - 1) > 5)
-                node = *(int**)&ctx->unk1A8;
+                node = *(int**)&ctx->undefinedString;
             else
-                node = *(int**)&ctx->unk10;
+                node = *(int**)&ctx->emptyString;
             ++node[4];
         } else {
             GASValue_ToStringImpl(&l, (void**)&node, env, -1, 0);
@@ -95,9 +95,9 @@ extern "C" void sub_140d0c350(Value* self /* src: GUESS (medium) */, GASEnvironm
         if (!r.type || r.type == 0xA) {
             Struct_140d0c350_ctx* ctx = (Struct_140d0c350_ctx*)(void*)(*(int64_t*)&env->StringContext_pContext);
             if (kind && kind <= 6)
-                rnode = *(int**)&ctx->unk10;
+                rnode = *(int**)&ctx->emptyString;
             else
-                rnode = *(int**)&ctx->unk1A8;
+                rnode = *(int**)&ctx->undefinedString;
             ++rnode[4];
         } else {
             GASValue_ToStringImpl(&r, (void**)&rnode, env, -1, 0);
@@ -111,7 +111,7 @@ extern "C" void sub_140d0c350(Value* self /* src: GUESS (medium) */, GASEnvironm
         GASValue_DropRefs(&l);
         l.type = 5;
         l.bits = (long long)joined;
-        ++joined->unk10;
+        ++joined->refCount;
         int* jp = (int*)joined;
         if (jp[4]-- == 1) GASStringNode_ReleaseNode(jp);
         if (rnode[4]-- == 1) GASStringNode_ReleaseNode(rnode);

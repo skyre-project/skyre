@@ -26,7 +26,7 @@ struct Struct_p_p_22 {
 namespace {
 // Struct_140291560_entry1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140291560_entry1 {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* list;                        // 08  src: GUESS (low)
     void* next;                        // 10  src: GUESS (medium)
@@ -37,7 +37,7 @@ static_assert(sizeof(Struct_140291560_entry1) == 0x18, "Struct_140291560_entry1 
 namespace {
 // Struct_140291560_entry2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140291560_entry2 {
-    unsigned int unk00;                 // 00
+    unsigned int formId;                 // 00  src: GUESS (medium)
     unsigned int coord;                 // 04  src: GUESS (medium)
     void* next;                        // 08  src: GUESS (medium)
 };
@@ -48,19 +48,19 @@ namespace {
 // Struct_140291560_queue: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140291560_queue {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int cellMapCapacity;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* cellMapSentinel;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    void* unk28;  // 28
+    void* cellMapEntries;  // 28  src: GUESS (medium)
     unsigned char _pad_30[0xC];
-    unsigned int unk3C;  // 3C
+    unsigned int formMapCapacity;  // 3C  src: GUESS (medium)
     unsigned char _pad_40[0x8];
-    void* unk48;  // 48
+    void* formMapSentinel;  // 48  src: GUESS (medium)
     unsigned char _pad_50[0x8];
-    void* unk58;  // 58
+    void* formMapEntries;  // 58  src: GUESS (medium)
     unsigned char _pad_60[0x40];
-    unsigned char unkA0[0x1];  // A0 only its address is used: extent unknown
+    unsigned char promoteTasks[0x1];  // A0 only its address is used: extent unknown  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140291560_queue) == 0xA8, "Struct_140291560_queue layout");
 }
@@ -161,17 +161,17 @@ extern "C" void sub_140291560(Struct_140291560_queue* queue /* src: GUESS (low) 
     unsigned int hash1;
     BSCRC32_CRC_4Bytes(&hash1, packedCoord);
 
-    char* table1 = (char*)queue->unk28;
+    char* table1 = (char*)queue->cellMapEntries;
     if (!table1)
         return;
 
-    Struct_140291560_entry1* entry1 = &((Struct_140291560_entry1*)table1)[(hash1 & (queue->unk0C - 1))];
+    Struct_140291560_entry1* entry1 = &((Struct_140291560_entry1*)table1)[(hash1 & (queue->cellMapCapacity - 1))];
     if (entry1->next == nullptr)
         return;
 
-    while (entry1->unk00 != packedCoord) {
+    while (entry1->key != packedCoord) {
         entry1 = (Struct_140291560_entry1*)entry1->next;
-        if ((char*)entry1 == (char*)queue->unk18)
+        if ((char*)entry1 == (char*)queue->cellMapSentinel)
             return;
     }
 
@@ -214,13 +214,13 @@ extern "C" void sub_140291560(Struct_140291560_queue* queue /* src: GUESS (low) 
                     item.formID = id;
                     unsigned int hash2;
                     BSCRC32_CRC_4Bytes(&hash2, id);
-                    char* table2 = (char*)queue->unk58;
+                    char* table2 = (char*)queue->formMapEntries;
                     if (table2) {
-                        Struct_140291560_entry2* entry2 = &((Struct_140291560_entry2*)table2)[(hash2 & (queue->unk3C - 1))];
+                        Struct_140291560_entry2* entry2 = &((Struct_140291560_entry2*)table2)[(hash2 & (queue->formMapCapacity - 1))];
                         if (entry2->next != nullptr) {
-                            while (entry2->unk00 != id) {
+                            while (entry2->formId != id) {
                                 entry2 = (Struct_140291560_entry2*)entry2->next;
-                                if ((char*)entry2 == (char*)queue->unk48)
+                                if ((char*)entry2 == (char*)queue->formMapSentinel)
                                     goto not_found;
                             }
                             item.coord = entry2->coord;
@@ -241,7 +241,7 @@ extern "C" void sub_140291560(Struct_140291560_queue* queue /* src: GUESS (low) 
 
     {
         NiPtr ptr((char*)obj);
-        BSTScatterTable_Insert_93780(&queue->unkA0, &savedCoord, &ptr, &memSlot);
+        BSTScatterTable_Insert_93780(&queue->promoteTasks, &savedCoord, &ptr, &memSlot);
     }
     QueuedPromoteReferencesTask_QueueMe(obj);
 }

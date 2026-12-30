@@ -6,11 +6,11 @@ namespace {
 // Struct_140e282e0_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e282e0_dst {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long fillStyles;           // 08  src: GUESS (medium)
+    unsigned long long lineStyles;           // 10  src: GUESS (medium)
     unsigned char _pad_18[0x3C];
     unsigned int count;                 // 54  src: GUESS (low)
-    unsigned int unk58;                 // 58
+    unsigned int lineStyleCount;                 // 58  src: GUESS (medium)
     unsigned char _pad_5C[0x4];
 };
 static_assert(sizeof(Struct_140e282e0_dst) == 0x60, "Struct_140e282e0_dst layout");
@@ -37,13 +37,13 @@ void GFxShapeWithStyles::GetFillAndLineStyles_140e282e0(void* dst__p) {
     unsigned count = src->unk90;  // src: GUESS (medium)
     dst->count = count;
     unsigned flag = src->unkA8;  // src: GUESS (low)
-    dst->unk58 = flag;
+    dst->lineStyleCount = flag;
     // Copy the first 8-byte pointer only when count is non-zero.
-    dst->unk08 = count ? (unsigned long long)src->unk88 : 0;
+    dst->fillStyles = count ? (unsigned long long)src->unk88 : 0;
     if (flag)
-        dst->unk10 = (unsigned long long)src->unkA0;
+        dst->lineStyles = (unsigned long long)src->unkA0;
     else
-        dst->unk10 = 0;
+        dst->lineStyles = 0;
 }
 
 // sub_140e28350  name: GFxShapeWithStyles::GetFillStyles  // src: SCALEFORM_SDK (slot 9 of GFxShapeWithStyles's vtable 141a3e7f0 in the GFx 3.3.94 library)

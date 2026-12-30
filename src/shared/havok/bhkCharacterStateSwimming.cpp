@@ -13,7 +13,7 @@ namespace {
 // Struct_1410c88b0_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410c88b0_a2 {
     unsigned char _pad_0[0xC8];
-    float unkC8;  // C8
+    float centerOffsetZ;  // C8  src: GUESS (low)
     unsigned char _pad_CC[0xF4];
     float unk1C0;  // 1C0
 };
@@ -23,7 +23,7 @@ namespace {
 // Struct_1410c88b0_v3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410c88b0_v3 {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float z;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410c88b0_v3) == 0xC, "Struct_1410c88b0_v3 layout");
 }
@@ -88,7 +88,7 @@ void bhkCharacterStateSwimming::Update(bhkCharacterController* controller /* src
     controller->GetPositionImpl(&position, 0);
 
     float swimFloatHeight = controller->swimFloatHeight;
-    float surfaceOffset = _mm_cvtss_f32(_mm_shuffle_ps(position, position, 0xAA)) - ((Struct_1410c88b0_a2*)controller)->unkC8;
+    float surfaceOffset = _mm_cvtss_f32(_mm_shuffle_ps(position, position, 0xAA)) - ((Struct_1410c88b0_a2*)controller)->centerOffsetZ;
     if (swimFloatHeight >= 0.5f)
         surfaceOffset = surfaceOffset + (controller->actorHeight * 0.5f) * swimFloatHeight;
 
@@ -120,11 +120,11 @@ void bhkCharacterStateSwimming::Update(bhkCharacterController* controller /* src
                 bhkCharacterController_SwitchState(controller);
                 goto done;
             }
-            if (((Struct_1410c88b0_v3*)outVelocity)->unk08 > 0.0f)
+            if (((Struct_1410c88b0_v3*)outVelocity)->z > 0.0f)
                 *(uint32_t*)&controller->outVelocity.unk08 = 0;
             gravityVec = _mm_set_ss(controller->gravity);
         } else {
-            if ((int32_t)flags < 0 && ((Struct_1410c88b0_v3*)outVelocity)->unk08 < 0.0f) {
+            if ((int32_t)flags < 0 && ((Struct_1410c88b0_v3*)outVelocity)->z < 0.0f) {
                 *(uint32_t*)&controller->outVelocity.unk08 = 0;
                 goto done;
             }

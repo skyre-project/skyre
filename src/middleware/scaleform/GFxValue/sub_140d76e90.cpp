@@ -13,7 +13,7 @@ namespace {
 // Struct_140d76e90_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d76e90_v11 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d76e90_v11) == 0x18, "Struct_140d76e90_v11 layout");
@@ -23,7 +23,7 @@ namespace {
 // Struct_140d76e90_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d76e90_v14 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d76e90_v14) == 0x18, "Struct_140d76e90_v14 layout");
@@ -70,9 +70,9 @@ extern "C" Struct_140d41ae0* sub_140d76e90(Struct_140d41ae0* self, char flags) {
     if (!(refFlags & 2)) {
         Struct_140d76e90_v11* unk00 = (Struct_140d76e90_v11*)self->unk00;
         if (unk00) {
-            int unk10 = unk00->unk10;
+            int unk10 = unk00->refCount;
             if (unk10 & 0x3ffffff) {
-                unk00->unk10 = unk10 - 1;
+                unk00->refCount = unk10 - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)unk00);
             }
         }
@@ -82,9 +82,9 @@ extern "C" Struct_140d41ae0* sub_140d76e90(Struct_140d41ae0* self, char flags) {
     if (!(refFlags & 1)) {
         Struct_140d76e90_v14* unk08 = (Struct_140d76e90_v14*)self->unk08;
         if (unk08) {
-            int unk10 = unk08->unk10;
+            int unk10 = unk08->refCount;
             if (unk10 & 0x3ffffff) {
-                unk08->unk10 = unk10 - 1;
+                unk08->refCount = unk10 - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)unk08);
             }
         }

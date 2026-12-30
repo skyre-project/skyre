@@ -90,16 +90,16 @@ namespace {
 // Struct_1404871b0_newNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404871b0_newNode {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x40];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x40];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     float targetHeight;                        // 48  src: GUESS (low)
     unsigned char _pad_4C[0x8];
     unsigned int unk54;  // 54
     unsigned char _pad_58[0x2B];
-    unsigned char unk83;  // 83
+    unsigned char flags;  // 83  src: GUESS (medium)
     unsigned char _pad_84[0x7C];
-    unsigned int unk100;  // 100
+    unsigned int actorHandle;  // 100  src: GUESS (medium)
     unsigned char _pad_104[0x24];
-    unsigned int unk128;  // 128
+    unsigned int targetHandle;  // 128  src: GUESS (medium)
     unsigned char _pad_12C[0xC];
     unsigned int unk138;  // 138
     unsigned char _pad_13C[0x4];
@@ -684,17 +684,17 @@ void BGSProcedureSitSleepExecState::ProcessLow(char*** ctx /* src: GUESS (low) *
                             target = (TESObjectREFR*)targetHandle.p;
                         }
                         unsigned outTmp1;  // src: GUESS (low)
-                        newNode->unk100 = *actor->GetHandle(&outTmp1);  // src: GUESS (low)
+                        newNode->actorHandle = *actor->GetHandle(&outTmp1);  // src: GUESS (low)
                         float targetHeight = target->data.angle.z;  // src: GUESS (low)
-                        newNode->unk83 = (newNode->unk83 & 0xF7) | 4;
+                        newNode->flags = (newNode->flags & 0xF7) | 4;
                         newNode->targetHeight = targetHeight;
                         newNode->unk54 = 0;
                         newNode->unk138 = 0;
                         unsigned outTmp2;  // src: GUESS (low)
-                        newNode->unk128 = *target->GetHandle(&outTmp2);  // src: GUESS (low)
+                        newNode->targetHandle = *target->GetHandle(&outTmp2);  // src: GUESS (low)
 
                         PathingRequest* oldNode = this->pathRequest;  // src: GUESS (low)
-                        _InterlockedIncrement((volatile long*)&newNode->unk08);
+                        _InterlockedIncrement((volatile long*)&newNode->refCount);
                         *(char**)&this->pathRequest = (char*)newNode;
                         if (oldNode) {
                             if (_InterlockedExchangeAdd((volatile long*)&oldNode->_refCount, -1) == 1) {

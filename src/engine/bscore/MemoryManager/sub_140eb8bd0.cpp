@@ -12,18 +12,18 @@ namespace {
 // Struct_140eb8bd0_s: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140eb8bd0_s {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int _absoluteCurrentPos;  // 08  src: GUESS (low) (field of Archive)
     unsigned char _pad_C[0x190];
-    unsigned char unk19C;  // 19C
+    unsigned char archiveFlags;  // 19C  src: GUESS (low)
     unsigned char _pad_19D[0x3];
-    unsigned int unk1A0;  // 1A0
+    unsigned int directories;  // 1A0  src: GUESS (low) (field of Archive)
     unsigned char _pad_1A4[0x14];
-    char* unk1B8;  // 1B8
+    char* directoryEntries;  // 1B8  src: GUESS (low) (field of Archive)
     unsigned char _pad_1C0[0x48];
     unsigned char unk208;  // 208
     unsigned char _pad_209[0x7];
     void* directoryStringArray;         // 210  // src: FO4_PDB (confidence: high) (Archive::pDirectoryStringArray)
-    char* unk218;                       // 218
+    char* directoryStringOffsets;                       // 218  src: GUESS (low) (field of Archive)
 };
 static_assert(sizeof(Struct_140eb8bd0_s) == 0x220, "Struct_140eb8bd0_s layout");
 }
@@ -73,22 +73,22 @@ extern "C" char* sub_140eb8bd0(char* s /* src: GUESS (medium) (stream-backed tab
                                size_t index /* src: GUESS (medium) (record index) */) {
     // Memory-resident table: index straight into it.
     if (((Struct_140eb8bd0_s*)s)->unk208 & 0x10)
-        return (char*)(*(unsigned long long*)(((Struct_140eb8bd0_s*)s)->unk218 + index * 8) + (unsigned long long)((Struct_140eb8bd0_s*)s)->directoryStringArray);
+        return (char*)(*(unsigned long long*)(((Struct_140eb8bd0_s*)s)->directoryStringOffsets + index * 8) + (unsigned long long)((Struct_140eb8bd0_s*)s)->directoryStringArray);
 
-    if (!(((Struct_140eb8bd0_s*)s)->unk19C & 1))
+    if (!(((Struct_140eb8bd0_s*)s)->archiveFlags & 1))
         return 0;
 
     unsigned char entryLen;  // src: GUESS (medium) (length byte read from stream)
     int one;  // src: GUESS (low) (read count argument, always 1)
 
-    SEEK(s, 0x18 * *(unsigned*)&((Struct_140eb8bd0_s*)s)->unk1A0 + 0x24, kInt32_0);
+    SEEK(s, 0x18 * *(unsigned*)&((Struct_140eb8bd0_s*)s)->directories + 0x24, kInt32_0);
     unsigned i = 0;  // src: GUESS (low) (entry walk counter)
     if (index) {
         unsigned long long k = 0;  // src: GUESS (low) (entry walk counter copy)
         do {
             one = 1;
-            ((Struct_140eb8bd0_s*)s)->unk08 += READ(s, &entryLen, 1, &one, 1);
-            SEEK(s, (unsigned)entryLen + 0x10 * *(unsigned*)(((Struct_140eb8bd0_s*)s)->unk1B8 + 0x18 * k + 8), kInt32_1);
+            ((Struct_140eb8bd0_s*)s)->_absoluteCurrentPos += READ(s, &entryLen, 1, &one, 1);
+            SEEK(s, (unsigned)entryLen + 0x10 * *(unsigned*)(((Struct_140eb8bd0_s*)s)->directoryEntries + 0x18 * k + 8), kInt32_1);
             ++i;
             k = i;
         } while (k < index);
@@ -96,7 +96,7 @@ extern "C" char* sub_140eb8bd0(char* s /* src: GUESS (medium) (stream-backed tab
 
     // Read the target's length, then refill the cached buffer at that size.
     one = 1;
-    ((Struct_140eb8bd0_s*)s)->unk08 += READ(s, &entryLen, 1, &one, 1);
+    ((Struct_140eb8bd0_s*)s)->_absoluteCurrentPos += READ(s, &entryLen, 1, &one, 1);
 
     void* oldBuf = ((Struct_140eb8bd0_s*)s)->directoryStringArray;  // src: GUESS (medium) (previously cached payload)
     if (oldBuf) {
@@ -107,6 +107,6 @@ extern "C" char* sub_140eb8bd0(char* s /* src: GUESS (medium) (stream-backed tab
     void* newBuf = allocBuf(allocSize);  // src: GUESS (medium) (new cache buffer)
     ((Struct_140eb8bd0_s*)s)->directoryStringArray = newBuf;
     one = 1;
-    ((Struct_140eb8bd0_s*)s)->unk08 += READ(s, newBuf, entryLen, &one, 1);
+    ((Struct_140eb8bd0_s*)s)->_absoluteCurrentPos += READ(s, newBuf, entryLen, &one, 1);
     return (char*)((Struct_140eb8bd0_s*)s)->directoryStringArray;
 }

@@ -10,7 +10,7 @@ namespace {
 // Struct_140e82060_self: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e82060_self {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long nextIndex;  // 10  src: GUESS (medium)
 };
 }
 
@@ -18,7 +18,7 @@ namespace {
 // Struct_140e82060_object: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e82060_object {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long nextIndex;  // 10  src: GUESS (medium)
 };
 }
 
@@ -26,17 +26,17 @@ namespace {
 // Struct_140e82060_oldTable: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140e82060_oldTable {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long nextIndex;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x10];
-    unsigned int unk28;  // 28
+    unsigned int hashValue;  // 28  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140e82060_v15: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e82060_v15 {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long entryCount;           // 00  src: GUESS (medium)
+    unsigned long long sizeMask;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e82060_v15) == 0x10, "Struct_140e82060_v15 layout");
 }
@@ -53,7 +53,7 @@ extern "C" unsigned long long* sub_140e82060(unsigned long long* self, long long
             unsigned long long off = 0;
             long long cnt = result[1] + 1;
             do {
-                if (((Struct_140e82060_self*)((char*)(*self) + off))->unk10 != 0xFFFFFFFFFFFFFFFEULL)
+                if (((Struct_140e82060_self*)((char*)(*self) + off))->nextIndex != 0xFFFFFFFFFFFFFFFEULL)
                     *(unsigned long long*)((char*)*self + off + 0x10) = 0xFFFFFFFFFFFFFFFEULL;
                 off += 0x20;
                 --cnt;
@@ -79,12 +79,12 @@ extern "C" unsigned long long* sub_140e82060(unsigned long long* self, long long
         statId = 0x105;
         object = (Struct_140e82060_v15*)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, newTable * 0x20 + 0x10, &statId);
         offset = 0;
-        object->unk00 = 0;
-        object->unk08 = newTable - 1;
+        object->entryCount = 0;
+        object->sizeMask = newTable - 1;
         if (newTable) {
             unsigned long long off = 0;
             do {
-                ((Struct_140e82060_object*)((char*)object + off))->unk10 = 0xFFFFFFFFFFFFFFFEULL;
+                ((Struct_140e82060_object*)((char*)object + off))->nextIndex = 0xFFFFFFFFFFFFFFFEULL;
                 off += 0x20;
                 --newTable;
             } while (newTable);
@@ -93,10 +93,10 @@ extern "C" unsigned long long* sub_140e82060(unsigned long long* self, long long
             long long remainingSlots = ((unsigned long long*)*self)[1] + 1;
             do {
                 long long oldTable = *self;
-                if (((Struct_140e82060_oldTable*)((char*)oldTable + offset))->unk10 != 0xFFFFFFFFFFFFFFFEULL) {
+                if (((Struct_140e82060_oldTable*)((char*)oldTable + offset))->nextIndex != 0xFFFFFFFFFFFFFFFEULL) {
                     GFxFontCompactor_ContourKeyHashType_add((long long*)&object, pheapAddr, (void*)(oldTable + offset + 0x20),
-                                                            ((Struct_140e82060_oldTable*)((char*)oldTable + offset))->unk28);
-                    ((Struct_140e82060_oldTable*)((char*)oldTable + offset))->unk10 = 0xFFFFFFFFFFFFFFFEULL;
+                                                            ((Struct_140e82060_oldTable*)((char*)oldTable + offset))->hashValue);
+                    ((Struct_140e82060_oldTable*)((char*)oldTable + offset))->nextIndex = 0xFFFFFFFFFFFFFFFEULL;
                 }
                 offset += 0x20;
                 --remainingSlots;

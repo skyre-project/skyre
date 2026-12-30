@@ -12,12 +12,12 @@ namespace {
 // Struct_140a34c40_functor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a34c40_functor {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     int param;                          // 0C  src: GUESS (low)
-    int unk10;                          // 10
-    unsigned char unk14;                // 14
+    int factionID;                          // 10  src: GUESS (medium)
+    unsigned char flags;                // 14  src: GUESS (medium)
     unsigned char _pad_15[0x3];
-    void* unk18;  // 18
+    void* virtualMachine;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a34c40_functor) == 0x20, "Struct_140a34c40_functor layout");
 }
@@ -51,21 +51,21 @@ extern "C" unsigned int sub_140a34c40(BSScript__Internal__VirtualMachine* self /
     Struct_140a34c40_functor* functor = (Struct_140a34c40_functor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20ull, 0u, false);  // src: GUESS (medium)
     if (functor) {
         int sourceField = source->formID;  // src: GUESS (low)
-        functor->unk08 = 0;
+        functor->refCount = 0;
         functor->param = param;
         functor->unk00 = SkyrimScript_SendPlayerToJailFunctor_vftable;
-        functor->unk10 = sourceField;
-        functor->unk14 = 0;
-        functor->unk18 = self;
+        functor->factionID = sourceField;
+        functor->flags = 0;
+        functor->virtualMachine = self;
         if (self)
             _InterlockedIncrement((volatile long*)&self->_refCount);
         if (flagA)
-            functor->unk14 |= 1u;
+            functor->flags |= 1u;
         if (flagB)
-            functor->unk14 |= 2u;
+            functor->flags |= 2u;
     }
     if (functor)
-        _InterlockedIncrement((volatile long*)&functor->unk08);
+        _InterlockedIncrement((volatile long*)&functor->refCount);
     RefGuard guard(((void*)functor));  // src: GUESS (medium)
     bool dispatched = GameVM_pInstance->QueuePostRenderCall(&guard.p);  // src: GUESS (medium)
     return (unsigned int)(bool)(dispatched);

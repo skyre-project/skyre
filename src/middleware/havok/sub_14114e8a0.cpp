@@ -8,8 +8,8 @@ namespace {
 // Struct_14114e8a0_t0_h: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14114e8a0_t0_h {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x18];          // 10
-    unsigned char unk28[0x8];           // 28
+    unsigned char vertices[0x18];          // 10  src: GUESS (medium)
+    unsigned char links[0x8];           // 28  src: GUESS (medium)
 };
 }
 
@@ -17,7 +17,7 @@ namespace {
 // Struct_14114e8a0_curTri_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14114e8a0_curTri_h {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10
+    unsigned char vertices[0x8];  // 10  src: GUESS (medium)
 };
 }
 
@@ -38,9 +38,9 @@ struct Array {
 extern "C" bool* sub_14114e8a0(void* a1, bool* resultOut /* src: GUESS (medium) */, const Array* arr /* src: GUESS (medium) */, const Edge* pair /* src: GUESS (low) */) {
     uintptr_t t0 = pair->tri;
     int64_t e0 = pair->idx;
-    uintptr_t opp = ((const uintptr_t*)((Struct_14114e8a0_t0_h*)t0)->unk28)[e0] & ~uintptr_t(3);
+    uintptr_t opp = ((const uintptr_t*)((Struct_14114e8a0_t0_h*)t0)->links)[e0] & ~uintptr_t(3);
     int next0 = (9 >> (static_cast<uint8_t>(e0) * 2)) & 3;
-    const __m128* pivotVert = *ARRAY_ELEMENT(const __m128*, ((Struct_14114e8a0_t0_h*)t0)->unk10, next0);
+    const __m128* pivotVert = *ARRAY_ELEMENT(const __m128*, ((Struct_14114e8a0_t0_h*)t0)->vertices, next0);
 
     int64_t count = arr->size;
     if (count > 0) {
@@ -54,12 +54,12 @@ extern "C" bool* sub_14114e8a0(void* a1, bool* resultOut /* src: GUESS (medium) 
 
             if (curTri != t0 && curTri != opp) {
                 int64_t curIdx = localEdge.idx;
-                const __m128* cornerRef = ((const __m128**)((Struct_14114e8a0_curTri_h*)curTri)->unk10)[curIdx];
+                const __m128* cornerRef = ((const __m128**)((Struct_14114e8a0_curTri_h*)curTri)->vertices)[curIdx];
                 int sh = static_cast<uint8_t>(curIdx) * 2;
                 int idx1 = (9 >> sh) & 3;
-                const __m128* vertA = *ARRAY_ELEMENT(const __m128*, ((Struct_14114e8a0_curTri_h*)curTri)->unk10, idx1);
+                const __m128* vertA = *ARRAY_ELEMENT(const __m128*, ((Struct_14114e8a0_curTri_h*)curTri)->vertices, idx1);
                 int idx2 = (0x12 >> sh) & 3;
-                const __m128* vertB = *ARRAY_ELEMENT(const __m128*, ((Struct_14114e8a0_curTri_h*)curTri)->unk10, idx2);
+                const __m128* vertB = *ARRAY_ELEMENT(const __m128*, ((Struct_14114e8a0_curTri_h*)curTri)->vertices, idx2);
 
                 __m128 zPivot = vertA[2];
                 __m128 zDiffA = _mm_sub_ps(zPivot, pivotVert[2]);

@@ -13,7 +13,7 @@ namespace {
 // Struct_1412ea910_asyncReq: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412ea910_asyncReq {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char callback[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412ea910_asyncReq) == 0x50, "Struct_1412ea910_asyncReq layout");
 }
@@ -22,9 +22,9 @@ namespace {
 // Struct_1412ea910_chunk: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1412ea910_chunk {
     unsigned long long buffer;           // 00  src: GUESS (medium)
-    unsigned long long unk08;           // 08
+    unsigned long long payloadSize;           // 08  src: GUESS (medium)
     unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long chunkSize;           // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412ea910_chunk) == 0x20, "Struct_1412ea910_chunk layout");
 }
@@ -148,18 +148,18 @@ __int64 BSPlatform__BSMarketplaceImage::MediaImageDownload(uint64_t payload /* s
         if (chunk) {
             uint64_t cap = sub_1412b71a0();  // src: GUESS (low) capacity value
             chunk->buffer = payload;
-            chunk->unk08 = payloadSize;
+            chunk->payloadSize = payloadSize;
             chunk->unk10 = 0;
-            chunk->unk18 = cap;
+            chunk->chunkSize = cap;
         } else {
             chunk = nullptr;
         }
 
-        if (chunk->buffer && chunk->unk08 > 0) {
+        if (chunk->buffer && chunk->payloadSize > 0) {
             req.buf = chunk->buffer;
-            uint64_t sz = chunk->unk18;  // src: GUESS (low) buffer size
-            if (chunk->unk08 > sz) {
-                sz = chunk->unk08;
+            uint64_t sz = chunk->chunkSize;  // src: GUESS (low) buffer size
+            if (chunk->payloadSize > sz) {
+                sz = chunk->payloadSize;
             }
             req.bufSize = sz;
 
@@ -203,7 +203,7 @@ __int64 BSPlatform__BSMarketplaceImage::MediaImageDownload(uint64_t payload /* s
                 if (asyncReq) {
                     BSAsyncRequestBase_ctor((void**)asyncReq, &dlResult);
                     *(void**)asyncReq = vtbl_141ad47d8;
-                    StdFunc* dstFn = (StdFunc*)&asyncReq->unk48;  // src: GUESS (medium) callback slot inside request
+                    StdFunc* dstFn = (StdFunc*)&asyncReq->callback;  // src: GUESS (medium) callback slot inside request
                     dstFn->impl = nullptr;
                     void* srcImpl = doneCallback->impl;  // src: GUESS (medium) callback implementation
                     if (srcImpl) {

@@ -21,7 +21,7 @@ namespace {
 // Struct_1408919f0_entries: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408919f0_entries {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408919f0_entries) == 0x30, "Struct_1408919f0_entries layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_1408919f0_it: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408919f0_it {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* next;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408919f0_it) == 0x30, "Struct_1408919f0_it layout");
 }
@@ -39,10 +39,10 @@ namespace {
 // Struct_1408919f0_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408919f0_table {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
-    void* unk10;                        // 10
+    unsigned int capacity;                 // 04  src: GUESS (medium)
+    unsigned int freeCount;                 // 08  src: GUESS (medium)
+    unsigned int lastFreeIndex;                 // 0C  src: GUESS (medium)
+    void* sentinel;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
     void* entries;  // 20  src: GUESS (low)
 };
@@ -73,10 +73,10 @@ extern "C" char* sub_1408919f0(char* dst /* src: GUESS (high) */, clib::BSTScatt
     } else {
         cap = 0;
     }
-    table->unk04 = cap;
-    table->unk08 = cap;
-    table->unk0C = cap;
-    table->unk10 = g_CombatBehaviorFindAttackLocation_Enter_data;  // empty-slot sentinel, not a real entry
+    table->capacity = cap;
+    table->freeCount = cap;
+    table->lastFreeIndex = cap;
+    table->sentinel = g_CombatBehaviorFindAttackLocation_Enter_data;  // empty-slot sentinel, not a real entry
     Struct_1408919f0_entries* entries;  // src: GUESS (medium) (new entry array, null when empty)
     if (used) {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -87,9 +87,9 @@ extern "C" char* sub_1408919f0(char* dst /* src: GUESS (high) */, clib::BSTScatt
     }
     table->entries = entries;
     if (used && entries) {
-        unsigned n = table->unk04;  // src: GUESS (low) (remaining slot count to clear)
+        unsigned n = table->capacity;  // src: GUESS (low) (remaining slot count to clear)
         if (n) {
-            char* p = (char*)&entries->unk28;  // src: GUESS (low) (cursor over next fields)
+            char* p = (char*)&entries->next;  // src: GUESS (low) (cursor over next fields)
             do {
                 *(void**)p = 0;
                 p += 0x30;
@@ -102,14 +102,14 @@ extern "C" char* sub_1408919f0(char* dst /* src: GUESS (high) */, clib::BSTScatt
     if (srcEntries) {
         char* last = srcEntries + 0x30ull * src->capacity;  // src: GUESS (medium) (end bound for the scan)
         it = (Struct_1408919f0_it*)srcEntries;
-        while ((char*)it < last && !it->unk28)  // skip empty source slots (next == 0)
+        while ((char*)it < last && !it->next)  // skip empty source slots (next == 0)
             ++it;
         end = srcEntries + 0x30ull * src->capacity;
         while ((char*)it != end) {
             BSTScatterTable_Insert_91550(table, it, ((Struct_1408919f0_it_2*)it)->unk08, &tableRef);
             do {
                 ++it;
-            } while ((char*)it < last && !it->unk28);
+            } while ((char*)it < last && !it->next);
         }
     }
     return dst;

@@ -18,7 +18,7 @@ namespace {
 // Struct_140cff7e0_strData_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140cff7e0_strData_b {
     unsigned char _pad_0[0xC];
-    signed char unk0C;  // 0C
+    signed char terminator;  // 0C  src: GUESS (medium)
 };
 }
 
@@ -26,8 +26,8 @@ namespace {
 // Struct_140cff7e0_oldBuf: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140cff7e0_oldBuf {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x4];           // 08
-    unsigned char unk0C[0x8];           // 0C
+    unsigned char refCount[0x4];           // 08  src: GUESS (medium)
+    unsigned char chars[0x8];           // 0C  src: GUESS (medium)
 };
 }
 
@@ -35,7 +35,7 @@ namespace {
 // Struct_140cff7e0_strData_c: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140cff7e0_strData_c {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x8];  // 0C
+    unsigned char chars[0x8];  // 0C  src: GUESS (medium)
 };
 }
 
@@ -43,8 +43,8 @@ namespace {
 // Struct_140cff7e0_strData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cff7e0_strData {
     unsigned long long length;           // 00  src: GUESS (low)
-    unsigned int unk08;                 // 08
-    unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
+    unsigned int refCount;                 // 08  src: GUESS (medium)
+    unsigned char chars[0x4];           // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cff7e0_strData) == 0x10, "Struct_140cff7e0_strData layout");
 }
@@ -102,16 +102,16 @@ extern "C" unsigned long long* sub_140cff7e0(u64* reader /* src: GUESS (low) */,
             unsigned long long newLen = oldLen + curLen;  // src: GUESS (medium) combined length
             if (newLen) {
                 strData = (Struct_140cff7e0_strData*)((void* (*)(void*, unsigned long long, unsigned long long))(*(const GMemoryHeap_vtbl**)allocator)->Alloc_A)(allocator, newLen + 0x10, 0);
-                ((Struct_140cff7e0_strData_b*)((char*)strData + newLen))->unk0C = 0;
-                strData->unk08 = 1;
+                ((Struct_140cff7e0_strData_b*)((char*)strData + newLen))->terminator = 0;
+                strData->refCount = 1;
                 strData->length = newLen;
             } else {
                 _InterlockedExchangeAdd(&g_GString_data, 1);
             }
-            crt_memcpy(&strData->unk0C, (const void*)&((Struct_140cff7e0_oldBuf*)oldBuf)->unk0C[0], oldLen);
-            crt_memcpy((void*)&((Struct_140cff7e0_strData_c*)((char*)strData + oldLen))->unk0C[0], fragBuf, curLen);
+            crt_memcpy(&strData->chars, (const void*)&((Struct_140cff7e0_oldBuf*)oldBuf)->chars[0], oldLen);
+            crt_memcpy((void*)&((Struct_140cff7e0_strData_c*)((char*)strData + oldLen))->chars[0], fragBuf, curLen);
             *outStr = (unsigned long long)strData | (*(unsigned int*)outStr & 3);
-            if (_InterlockedExchangeAdd((volatile long*)&((Struct_140cff7e0_oldBuf*)oldBuf)->unk08[0], -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&((Struct_140cff7e0_oldBuf*)oldBuf)->refCount[0], -1) == 1)
                 GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)oldBuf);
             strData = (Struct_140cff7e0_strData*)Scaleform_String_NullData;
         }

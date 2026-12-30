@@ -9,7 +9,7 @@ namespace {
 // Struct_140dd1710_DAT_141a38350: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140dd1710_DAT_141a38350 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int intValue;  // 08  src: GUESS (medium)
 };
 }
 
@@ -17,7 +17,7 @@ namespace {
 // Struct_140dd1710_v12: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dd1710_v12 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int intValue;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dd1710_v12) == 0xC, "Struct_140dd1710_v12 layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_140dd1710_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dd1710_v15 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dd1710_v15) == 0x14, "Struct_140dd1710_v15 layout");
 }
@@ -35,7 +35,7 @@ namespace {
 // Struct_140dd1710_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dd1710_v8 {
     unsigned char _pad_0[0x4F8];
-    void* unk4F8;  // 4F8
+    void* stringManager;  // 4F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dd1710_v8) == 0x500, "Struct_140dd1710_v8 layout");
 }
@@ -68,18 +68,18 @@ extern "C" void** sub_140dd1710(GVClass_141a387c0* self, long long* stringContex
             v12_ff_t& frameBuffer = *reinterpret_cast<v12_ff_t*>(v12_ff + 0x0);
             unsigned char propertyFlags = 7;
             Struct_140dd1710_v15* constStringNode;
-            ((Struct_140dd1710_v12*)frameBuffer)->unk08 = ((Struct_140dd1710_DAT_141a38350*)((char*)GASImeCtorFunction_GASNumberConstTable + offset))->unk08;
+            ((Struct_140dd1710_v12*)frameBuffer)->intValue = ((Struct_140dd1710_DAT_141a38350*)((char*)GASImeCtorFunction_GASNumberConstTable + offset))->intValue;
             Struct_140dd1710_v8* globalContext = (Struct_140dd1710_v8*)*(char**)stringContext;
             frameBuffer[0] = 4;
             do {
                 ++position;
             } while (nameText[position]);
-            constStringNode = (Struct_140dd1710_v15*)GASStringManager_CreateConstStringNode((char*)globalContext->unk4F8, nameText, position, 0);
-            ++constStringNode->unk10;
+            constStringNode = (Struct_140dd1710_v15*)GASStringManager_CreateConstStringNode((char*)globalContext->stringManager, nameText, position, 0);
+            ++constStringNode->refCount;
             void** obj = &self->objectInterfaceVtable;
             (*(void (**)(void*, long long*, long long*, char*, unsigned char*))((char*)*obj + 0x50))(
                 obj, stringContext, (long long*)&constStringNode, frameBuffer, &propertyFlags);
-            if ((constStringNode->unk10)-- == 1)
+            if ((constStringNode->refCount)-- == 1)
                 GASStringNode_ReleaseNode((struct Obj*)constStringNode);
             GASValue_dtor(frameBuffer);
             offset += 16;

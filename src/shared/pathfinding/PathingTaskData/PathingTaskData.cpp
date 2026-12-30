@@ -47,9 +47,9 @@ namespace {
 // Struct_1411f44d0_h_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411f44d0_h_2 {
     unsigned char _pad_0[0x30];
-    unsigned int unk30;  // 30
+    unsigned int lock;  // 30  src: GUESS (medium)
     unsigned char _pad_34[0x8];
-    signed char unk3C;  // 3C
+    signed char isMultithreaded;  // 3C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411f44d0_h_2) == 0x40, "Struct_1411f44d0_h_2 layout");
 }
@@ -58,7 +58,7 @@ namespace {
 // Struct_1411f44d0_h: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411f44d0_h {
     unsigned char _pad_0[0x38];
-    unsigned int unk38;  // 38
+    unsigned int activeTaskCount;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f44d0_h) == 0x3C, "Struct_1411f44d0_h layout");
 }
@@ -69,8 +69,8 @@ struct Struct_1411f44d0_holder {
     unsigned char _pad_0[0x28];
     unsigned int running;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
-    unsigned int unk38;                 // 38
+    unsigned char lock[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int activeTaskCount;                 // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f44d0_holder) == 0x3C, "Struct_1411f44d0_holder layout");
 }
@@ -763,15 +763,15 @@ unsigned PathingTaskData::Process_1411f44d0() {
     core1_tlsAllocTag = 0x4E;
     BSPathManager_GetSingleton();
     Struct_1411f44d0_holder* holder /* src: GUESS (medium) */ = (Struct_1411f44d0_holder*)*BSPathManager_GetSingleton();
-    BSRecursiveLock_Lock((unsigned*)&holder->unk30, 0);
+    BSRecursiveLock_Lock((unsigned*)&holder->lock, 0);
     unsigned running /* src: GUESS (medium) */ = holder->running;
     if (!running)
-        ++holder->unk38;
-    UnlockRecursive((char*)&holder->unk30);
+        ++holder->activeTaskCount;
+    UnlockRecursive((char*)&holder->lock);
 
     if (running) {
         char* h /* src: GUESS (low) */ = *BSPathManager_GetSingleton();
-        if (((Struct_1411f44d0_h_2*)h)->unk3C) {
+        if (((Struct_1411f44d0_h_2*)h)->isMultithreaded) {
             SendToWorker((char*)this, 1);
             ReleaseJob((char*)this);
         } else {
@@ -801,9 +801,9 @@ unsigned PathingTaskData::Process_1411f44d0() {
             ReleaseJob((char*)this);
         }
         Struct_1411f44d0_h* h /* src: GUESS (low) */ = (Struct_1411f44d0_h*)*BSPathManager_GetSingleton();
-        BSRecursiveLock_Lock(&((Struct_1411f44d0_h_2*)h)->unk30, 0);
-        --h->unk38;
-        UnlockRecursive((char*)&((Struct_1411f44d0_h_2*)h)->unk30);
+        BSRecursiveLock_Lock(&((Struct_1411f44d0_h_2*)h)->lock, 0);
+        --h->activeTaskCount;
+        UnlockRecursive((char*)&((Struct_1411f44d0_h_2*)h)->lock);
     }
     BSPathManager_GetSingleton();
     core1_tlsAllocTag = savedTag;

@@ -29,7 +29,7 @@ struct Struct_140fbd4e0_table_h {
 namespace {
 // Struct_140fbd4e0_xA8: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140fbd4e0_xA8 {
-    long long unk00;                    // 00
+    long long points;                    // 00  src: GUESS (medium)
     unsigned char _pad_8[0x20];         // 08
 };
 }
@@ -38,10 +38,10 @@ namespace {
 // Struct_140fbd4e0_xA8_b: the fields this code uses; src: SHAPE (6 accesses, class not known)
 struct Struct_140fbd4e0_xA8_b {
     unsigned char _pad_0[0x8];
-    int unk08;                          // 08
+    int pointCount;                          // 08  src: GUESS (medium)
     int unk0C;                          // 0C
-    int unk10;                          // 10
-    int unk14;                          // 14
+    int capacity;                          // 10  src: GUESS (medium)
+    int firstPointIndex;                          // 14  src: GUESS (medium)
     int unk18;                          // 18
     int unk1C;                          // 1C
 };
@@ -59,10 +59,10 @@ namespace {
 // Struct_140fbdaa0_stripData: the fields this code uses; src: SHAPE (7 accesses, class not known)
 struct Struct_140fbdaa0_stripData {
     unsigned char _pad_0[0x8];
-    int unk08;                          // 08
+    int pointCount;                          // 08  src: GUESS (medium)
     int unk0C;                          // 0C
-    unsigned int unk10;                 // 10
-    int unk14;                          // 14
+    unsigned int capacity;                 // 10  src: GUESS (medium)
+    int firstPointIndex;                          // 14  src: GUESS (medium)
     int unk18;                          // 18
     unsigned int unk1C;                 // 1C
     int unk20;                          // 20
@@ -273,15 +273,15 @@ void BSStripPSysData::LoadBinary(NiStream* stream /* src: GUESS (medium) */) {
         offset = 0;
         do {
             offset += 0x28;
-            *(long long*)&((Struct_140fbd4e0_xA8*)((char*)(*(char**)&this->stripData) + offset))[-1].unk00 =
+            *(long long*)&((Struct_140fbd4e0_xA8*)((char*)(*(char**)&this->stripData) + offset))[-1].points =
                 crt_NiMalloc(0xB8LL * *(unsigned short*)&this->maxPointCount);
             slot = (unsigned short)i++;
             slot8 = 5 * (long long)slot;
-            *(int*)&((Struct_140fbd4e0_xA8_b*)(&((unsigned long long*)(*(char**)&this->stripData))[slot8]))->unk08 = 0;
+            *(int*)&((Struct_140fbd4e0_xA8_b*)(&((unsigned long long*)(*(char**)&this->stripData))[slot8]))->pointCount = 0;
             *(int*)&((Struct_140fbd4e0_xA8_b*)(&((unsigned long long*)(*(char**)&this->stripData))[slot8]))->unk0C = 0;
-            *(int*)&((Struct_140fbd4e0_xA8_b*)(&((unsigned long long*)(*(char**)&this->stripData))[slot8]))->unk10 = *(unsigned short*)&this->maxPointCount;
+            *(int*)&((Struct_140fbd4e0_xA8_b*)(&((unsigned long long*)(*(char**)&this->stripData))[slot8]))->capacity = *(unsigned short*)&this->maxPointCount;
             *(int*)&((Struct_140fbd4e0_xA8_b*)(&((unsigned long long*)(*(char**)&this->stripData))[slot8]))->unk1C = 0xFF7FFFFF;
-            *(int*)&((Struct_140fbd4e0_xA8_b*)(&((unsigned long long*)(*(char**)&this->stripData))[slot8]))->unk14 = -1;
+            *(int*)&((Struct_140fbd4e0_xA8_b*)(&((unsigned long long*)(*(char**)&this->stripData))[slot8]))->firstPointIndex = -1;
             *(int*)&((Struct_140fbd4e0_xA8_b*)(&((unsigned long long*)(*(char**)&this->stripData))[slot8]))->unk18 = 0;
             table = *(long long*)&this->stripData;
             *(int*)&((Struct_140fbd4e0_table_el*)((Struct_140fbd4e0_table_h*)table)->unk20)[slot8].unk00 = 0;
@@ -481,11 +481,11 @@ BSStripPSysData* BSStripPSysData::CreateObject() {
 void BSStripPSysData::InitializePoint(unsigned short strip /* src: GUESS (medium) */) {
     SKD_FN(140fbdaa0);
     u64 o = (u64)strip * 0x28;  // src: GUESS (medium) record byte offset [retyped o -> u64: GUESS (confidence: low), read off the code]
-    ((Struct_140fbdaa0_stripData*)((char*)this->stripData + o))->unk08 = 0;
+    ((Struct_140fbdaa0_stripData*)((char*)this->stripData + o))->pointCount = 0;
     ((Struct_140fbdaa0_stripData*)((char*)this->stripData + o))->unk0C = 0;
-    ((Struct_140fbdaa0_stripData*)((char*)this->stripData + o))->unk10 = (unsigned short)this->maxPointCount;
+    ((Struct_140fbdaa0_stripData*)((char*)this->stripData + o))->capacity = (unsigned short)this->maxPointCount;
     ((Struct_140fbdaa0_stripData*)((char*)this->stripData + o))->unk1C = 0xff7fffffu;
-    ((Struct_140fbdaa0_stripData*)((char*)this->stripData + o))->unk14 = -1;
+    ((Struct_140fbdaa0_stripData*)((char*)this->stripData + o))->firstPointIndex = -1;
     ((Struct_140fbdaa0_stripData*)((char*)this->stripData + o))->unk18 = 0;
     ((Struct_140fbdaa0_stripData*)((char*)this->stripData + o))->unk20 = 0;
 }

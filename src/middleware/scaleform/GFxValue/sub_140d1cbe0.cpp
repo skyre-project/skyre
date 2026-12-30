@@ -9,10 +9,10 @@ namespace {
 // Struct_140d1cbe0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d1cbe0_self {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x4F0];         // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk500[0x8];          // 500  src: SHAPE (embedded object: address only)
+    unsigned char builtinStrings[0x4F0];         // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char prototypes[0x8];          // 500  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unk508[0x8];          // 508  src: SHAPE (embedded object: address only)
-    unsigned char unk510[0x50];         // 510  src: SHAPE (embedded object: address only)
+    unsigned char registeredClasses[0x50];         // 510  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unk560[0x8];          // 560  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140d1cbe0_self) == 0x568, "Struct_140d1cbe0_self layout");
@@ -41,6 +41,6 @@ extern "C" void sub_140d1cbe0(GVClass_141a28d10* self) {
     GHashSetBase_dtor_1c910(&self->unk510);
     GHashSetBase_dtor_1c9c0(&self->unk508);
     GHashSetBase_dtor_1cae0(&self->unk500);
-    GASStringBuiltinManager_dtor(((Struct_140d1cbe0_self*)self)->unk10);
+    GASStringBuiltinManager_dtor(((Struct_140d1cbe0_self*)self)->builtinStrings);
     return GRefCountImplCore_dtor_f3100((void**)self);
 }

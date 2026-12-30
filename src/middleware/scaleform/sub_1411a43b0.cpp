@@ -16,9 +16,9 @@ static_assert(sizeof(Struct_1411a43b0_a6) == 0x10, "Struct_1411a43b0_a6 layout")
 namespace {
 // Struct_1411a43b0_v12: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411a43b0_v12 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 00  src: GUESS (medium)
+    void* prev;                        // 08  src: GUESS (medium)
+    void* cacheEntry;                        // 10  src: GUESS (medium)
     void* texKey;                        // 18  src: GUESS (low)
     int texFlags;                          // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
@@ -30,7 +30,7 @@ namespace {
 // Struct_1411a43b0_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411a43b0_v9 {
     void* texture;                        // 00  src: GUESS (low)
-    void* unk08;                        // 08
+    void* listNode;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411a43b0_v9) == 0x10, "Struct_1411a43b0_v9 layout");
 }
@@ -50,7 +50,7 @@ extern "C" void* sub_1411a43b0(Struct_1411a43b0_v12* object /* src: GUESS (low) 
         if (oldTexture)
             (*(void (**)(void*, void**))(*(char**)oldTexture + 0xE8))(oldTexture, (void**)unk00);
         unk00->texture = 0;
-        unk00->unk08 = 0;
+        unk00->listNode = 0;
     }
     *(void**)cacheSlot->texture = cachedTexture;
     unk00 = (Struct_1411a43b0_v9*)cacheSlot->texture;
@@ -59,14 +59,14 @@ extern "C" void* sub_1411a43b0(Struct_1411a43b0_v12* object /* src: GUESS (low) 
         return 0;
     unk08 = (Struct_1411a43b0_v12*)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 0x28, 0);
     if (unk08) {
-        unk08->unk08 = object->unk08;
-        unk08->unk00 = object;
-        *(void**)object->unk08 = unk08;
-        object->unk08 = unk08;
+        unk08->prev = object->prev;
+        unk08->next = object;
+        *(void**)object->prev = unk08;
+        object->prev = unk08;
         unk08->texKey = texKey;
         unk08->texFlags = texFlags;
-        unk08->unk10 = unk00;
+        unk08->cacheEntry = unk00;
     }
-    unk00->unk08 = unk08;
+    unk00->listNode = unk08;
     return unk00;
 }

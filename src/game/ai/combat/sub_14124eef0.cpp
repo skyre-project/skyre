@@ -67,7 +67,7 @@ struct Struct_14124eef0_e {
     unsigned char _pad_12[0x2];
     unsigned short linkVal;  // 14  src: GUESS (low)
     unsigned char _pad_16[0x2];
-    unsigned int unk18;  // 18
+    unsigned int edgeType;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x14];
     long long unk30;                    // 30
     unsigned short unk38;               // 38
@@ -162,7 +162,7 @@ extern "C" void sub_14124eef0(Struct_14124b080* self /* src: GUESS (medium) */, 
 
     for (unsigned i = 0; i < self->unk38; ++i) {
         Struct_14124eef0_e* e = (Struct_14124eef0_e*)((char**)self->unk28)[i];
-        if (e->unk18 != 4)
+        if (e->edgeType != 4)
             continue;
         unsigned short linkId = e->linkId;  // src: GUESS (medium) edge link vertex id
         if (linkId == 0xffff)

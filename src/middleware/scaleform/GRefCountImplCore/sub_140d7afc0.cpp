@@ -15,7 +15,7 @@ namespace {
 struct Struct_140d7afc0_a1 {
     unsigned char _pad_0[0x30];
     unsigned char unk30[0x18];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk48[0x50];          // 48  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x50];          // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk98[0x8];           // 98  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140d7afc0_a1) == 0xA0, "Struct_140d7afc0_a1 layout");
@@ -25,11 +25,11 @@ namespace {
 // Struct_140d7afc0_v12: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d7afc0_v12 {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    long long unk10;  // 10
+    long long mutex;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x20];
-    long long unk38;                    // 38
+    long long waitCondition;                    // 38  src: GUESS (medium)
     unsigned char unk40;                // 40
     unsigned char _pad_41[0x7];
 };
@@ -66,9 +66,9 @@ extern "C" GFxMovieDefImpl__BindTaskData* sub_140d7afc0(GFxMovieDefImpl__BindTas
     self->ResourceImports_Size = 0;
     self->ResourceImports_Policy_Capacity = 0;
     self->pBindUpdate = 0;
-    EnterCriticalSection((LPCRITICAL_SECTION)((Struct_140d7afc0_a1*)self)->unk48);
+    EnterCriticalSection((LPCRITICAL_SECTION)((Struct_140d7afc0_a1*)self)->lock);
     self->ResourceBinding_pOwnerDefRes = pdefImpl;
-    LeaveCriticalSection((LPCRITICAL_SECTION)((Struct_140d7afc0_a1*)self)->unk48);
+    LeaveCriticalSection((LPCRITICAL_SECTION)((Struct_140d7afc0_a1*)self)->lock);
     self->LoadFlags = loadFlags;
     self->BindingCanceled = 0;
     self->BindingFrame = 0;
@@ -78,10 +78,10 @@ extern "C" GFxMovieDefImpl__BindTaskData* sub_140d7afc0(GFxMovieDefImpl__BindTas
     Struct_140d7afc0_v12* frameUpdate = (Struct_140d7afc0_v12*)((void* (*)(void*, unsigned long long, void*))GMemory_pGlobalHeap->vtbl->Alloc_A)(obj, 0x48, 0);
     if (frameUpdate) {
         frameUpdate->unk00 = GRefCountImplCore_vftable;
-        frameUpdate->unk08 = 1;
+        frameUpdate->refCount = 1;
         frameUpdate->unk00 = DAT_141a2dd80;
-        GMutex_ctor(&frameUpdate->unk10, 1, 0);
-        GWaitCondition_ctor(&frameUpdate->unk38);
+        GMutex_ctor(&frameUpdate->mutex, 1, 0);
+        GWaitCondition_ctor(&frameUpdate->waitCondition);
         frameUpdate->unk40 = 0;
     } else {
         frameUpdate = 0;

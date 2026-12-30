@@ -30,7 +30,7 @@ struct Struct_1408e3530_edgeBMesh {
     unsigned char _pad_0[0x10];
     void* verts;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x10];
-    void* unk28;  // 28
+    void* triangles;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408e3530_edgeBMesh) == 0x30, "Struct_1408e3530_edgeBMesh layout");
 }
@@ -54,7 +54,7 @@ struct Struct_1408e3530_ctx {
     void* userData;                        // 08  src: GUESS (low)
     Struct_1408e3530_ctx_unk10* unk10;  // 10
     void* startTri;                        // 18  src: GUESS (low)
-    unsigned int unk20;                 // 20
+    unsigned int edgeIndex;                 // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_1408e3530_ctx) == 0x28, "Struct_1408e3530_ctx layout");
@@ -65,7 +65,7 @@ namespace {
 struct Struct_1408e3530_ctxObj {
     Struct_1408e3530_unk00* unk00;  // 00
     unsigned char _pad_8[0x44];
-    unsigned int unk4C;  // 4C
+    unsigned int capacity;  // 4C  src: GUESS (medium)
     unsigned char _pad_50[0x8];
     void* sentinel;  // 58  src: GUESS (low)
     unsigned char _pad_60[0x8];
@@ -146,7 +146,7 @@ extern "C" char sub_1408e3530(Struct_1408e3530_ctx* ctx /* src: GUESS (medium) *
         z = startTri->z;
     } else {
         float oneThird = kFloat_0p333333;  // src: GUESS (medium)
-        uint16_t* triPtr = (uint16_t*)&((Struct_1408e3530_unk28_el*)edgeBMesh->unk28)[(size_t)edgeBTri];  // src: GUESS (medium)
+        uint16_t* triPtr = (uint16_t*)&((Struct_1408e3530_unk28_el*)edgeBMesh->triangles)[(size_t)edgeBTri];  // src: GUESS (medium)
         float* verts = (float*)edgeBMesh->verts;  // src: GUESS (medium)
         size_t firstVertex = 3 * (size_t)triPtr[0];  // src: GUESS (medium)
         size_t secondVertex = 3 * (size_t)triPtr[1];  // src: GUESS (medium)
@@ -188,7 +188,7 @@ extern "C" char sub_1408e3530(Struct_1408e3530_ctx* ctx /* src: GUESS (medium) *
         BSCRC32_CRC_8Bytes(&hash, key);
         Bucket* buckets = (Bucket*)ctxObj->buckets;  // src: GUESS (medium)
         if (buckets) {
-            Bucket* bucket = &buckets[hash & (ctxObj->unk4C - 1)];  // src: GUESS (medium)
+            Bucket* bucket = &buckets[hash & (ctxObj->capacity - 1)];  // src: GUESS (medium)
             if (bucket->next != (Bucket*)found) {
                 Bucket* sentinel = (Bucket*)ctxObj->sentinel;  // src: GUESS (medium)
                 while (bucket->key != key) {
@@ -203,6 +203,6 @@ extern "C" char sub_1408e3530(Struct_1408e3530_ctx* ctx /* src: GUESS (medium) *
 
 done:
     ctx->userData = found;
-    ctx->unk20 = (*(uint32_t*)&edgeB->x);  // retail +0x278 mov eax,[r15+0x10]
+    ctx->edgeIndex = (*(uint32_t*)&edgeB->x);  // retail +0x278 mov eax,[r15+0x10]
     return 1;
 }

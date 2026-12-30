@@ -9,8 +9,8 @@ struct Struct_1403955c0_child;
 namespace {
 // Struct_1403955c0_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403955c0_child {
-    void* unk00;                        // 00
-    Struct_1403955c0_child* unk08;      // 08
+    void* item;                        // 00  src: GUESS (low)
+    Struct_1403955c0_child* next;      // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403955c0_child) == 0x10, "Struct_1403955c0_child layout");
 }
@@ -18,8 +18,8 @@ static_assert(sizeof(Struct_1403955c0_child) == 0x10, "Struct_1403955c0_child la
 namespace {
 // Struct_1403955c0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403955c0_list {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* item;                        // 00  src: GUESS (low)
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403955c0_list) == 0x10, "Struct_1403955c0_list layout");
 }
@@ -30,25 +30,25 @@ extern "C" void sub_1403955c0(Struct_1403955c0_list* list /* src: GUESS (medium)
 
 extern "C" void sub_1403955c0(Struct_1403955c0_list* list /* src: GUESS (medium) */, void* (*callback)(void*, long long)/* src: GUESS (medium) */, s64 userData /* src: GUESS (low) */) throw(...) {
     void* lastResult = nullptr;  // src: GUESS (low)
-    Struct_1403955c0_list* node = (Struct_1403955c0_list*)list->unk08;  // src: GUESS (medium)
+    Struct_1403955c0_list* node = (Struct_1403955c0_list*)list->next;  // src: GUESS (medium)
     if (node) {
         do {
-            void** nextSlot = &node->unk08;  // src: GUESS (high)
+            void** nextSlot = &node->next;  // src: GUESS (high)
             node = (Struct_1403955c0_list*)*nextSlot;
             *nextSlot = 0;
             if (callback) {
-                callback(list->unk08, userData);
+                callback(list->next, userData);
             } else {
-                Struct_1403955c0_child* child = (Struct_1403955c0_child*)list->unk08;  // src: GUESS (medium)
+                Struct_1403955c0_child* child = (Struct_1403955c0_child*)list->next;  // src: GUESS (medium)
                 if (child) {
                     CallNoexcept(sub_1403955c0, (Struct_1403955c0_list*)child, nullptr, 0);
                     operator_delete_sized(child, 16);
                 }
             }
-            list->unk08 = node;
+            list->next = node;
         } while (node);
-        list->unk00 = 0;
+        list->item = 0;
     } else {
-        list->unk00 = 0;
+        list->item = 0;
     }
 }

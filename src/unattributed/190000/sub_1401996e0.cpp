@@ -15,7 +15,7 @@ namespace {
 // Struct_1401996e0_cursor: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401996e0_cursor {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401996e0_cursor) == 0x18, "Struct_1401996e0_cursor layout");
 }
@@ -24,7 +24,7 @@ namespace {
 // Struct_1401996e0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401996e0_entry {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long queued;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401996e0_entry) == 0x10, "Struct_1401996e0_entry layout");
 }
@@ -33,7 +33,7 @@ namespace {
 // Struct_1401996e0_refToRelease: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401996e0_refToRelease {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401996e0_refToRelease) == 0x2C, "Struct_1401996e0_refToRelease layout");
 }
@@ -42,8 +42,8 @@ namespace {
 // Struct_1401996e0_request: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401996e0_request {
     unsigned char _pad_0[0x1C];
-    char unk1C;                         // 1C
-    unsigned char unk1D;                // 1D
+    char actorsOnly;                         // 1C  src: GUESS (low)
+    unsigned char foundMatch;                // 1D  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401996e0_request) == 0x1E, "Struct_1401996e0_request layout");
 }
@@ -70,7 +70,7 @@ extern "C" char sub_1401996e0(clib::BSTScatterTableBody* queue /* src: GUESS (me
         do {
             if (entriesEnd <= cursor) break;
             char foundEntry = 1;
-            if (((Struct_1401996e0_cursor*)cursor)->unk10 == 0) {
+            if (((Struct_1401996e0_cursor*)cursor)->next == 0) {
                 cursor = cursor + 6;
                 foundEntry = previousFound;
             }
@@ -87,21 +87,21 @@ extern "C" char sub_1401996e0(clib::BSTScatterTableBody* queue /* src: GUESS (me
         char pendingNoCollision = 1;  // src: GUESS (low)
         unsigned handle[2];  // src: GUESS (low)
         handle[0] = *entry;
-        if ((int)((*(unsigned*)(((Struct_1401996e0_entry*)entry)->unk08 + 0x10) >> 0x10) & 0xff) <= (int)((long long*)request)[3] &&
+        if ((int)((*(unsigned*)(((Struct_1401996e0_entry*)entry)->queued + 0x10) >> 0x10) & 0xff) <= (int)((long long*)request)[3] &&
             (int)((long long*)request)[1] != (int)handle[0]) {
             TESObjectREFR* resolvedRef = 0;  // src: GUESS (medium) [retyped resolvedRef -> TESObjectREFR: GUESS (confidence: low), read off the code]
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handle, &resolvedRef);
             Struct_1401996e0_refToRelease* refToRelease = (Struct_1401996e0_refToRelease*)resolvedRef;  // src: GUESS (medium)
             if (resolvedRef != 0 && (char)resolvedRef->IsDead(0) == 0) {
                 bool nameCompare = true;  // src: GUESS (low)
-                if (request->unk1C != 0) {
+                if (request->actorsOnly != 0) {
                     if ((char)resolvedRef->formType != '>')
                         nameCompare = false;
                 }
                 if (nameCompare) {
                     if ((long long)resolvedRef->data.objectReference == *(long long*)request) {
                         pendingNoCollision = 0;
-                        request->unk1D = 1;
+                        request->foundMatch = 1;
                     } else {
                         long long* boundTarget = (long long*)GetModelForBoundObject(resolvedRef->data.objectReference, resolvedRef);  // src: GUESS (low)
                         if (boundTarget != 0 &&
@@ -112,14 +112,14 @@ extern "C" char sub_1401996e0(clib::BSTScatterTableBody* queue /* src: GUESS (me
                             Opaque_1401996e0_s1* boundName = (Opaque_1401996e0_s1*)(*(long long (**)(long long*))(*boundTarget + 0x20))(boundTarget);  // src: GUESS (low)
                             if (_stricmp((char*)boundName, (char*)requestName) == 0) {
                                 pendingNoCollision = 0;
-                                request->unk1D = 1;
+                                request->foundMatch = 1;
                             }
                         }
                     }
                 }
             }
             if (refToRelease != 0) {
-                long prevRefCount = _InterlockedExchangeAdd((long*)&refToRelease->unk28, -1);  // src: GUESS (medium)
+                long prevRefCount = _InterlockedExchangeAdd((long*)&refToRelease->refCount, -1);  // src: GUESS (medium)
                 if (((prevRefCount - 1) & 0x3ff) == 0) {
                     long long releaseBase = (long long)refToRelease + 0x20;  // src: GUESS (low)
                     ((NiRefObject*)releaseBase)->DeleteThis();

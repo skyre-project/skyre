@@ -8,9 +8,9 @@ namespace {
 // Struct_14117e160_self_3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14117e160_self_3 {
     unsigned char _pad_0[0x80];
-    unsigned char unk80[0x8];           // 80  src: SHAPE (embedded object: address only)
+    unsigned char childHeaps[0x8];           // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk88[0x10];          // 88  src: SHAPE (embedded object: address only)
-    unsigned char unk98[0x8];           // 98  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];           // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14117e160_self_3) == 0xA0, "Struct_14117e160_self_3 layout");
 }
@@ -40,13 +40,13 @@ extern "C" void GHeapAllocEngine_ReleaseCachedMem(void* p);  // 1411943e0
 extern "C" void sub_14117e160(GMemoryHeapPT* self) {
     Struct_14117e160_v2* unk90;
     char* listEnd;
-    EnterCriticalSection((LPCRITICAL_SECTION)((Struct_14117e160_self_3*)self)->unk98);
+    EnterCriticalSection((LPCRITICAL_SECTION)((Struct_14117e160_self_3*)self)->lock);
     unk90 = (Struct_14117e160_v2*)self->unk90;
-    listEnd = ((char*)((Struct_14117e160_self_3*)self)->unk88) ? ((char*)((Struct_14117e160_self_3*)self)->unk80) : nullptr;
+    listEnd = ((char*)((Struct_14117e160_self_3*)self)->unk88) ? ((char*)((Struct_14117e160_self_3*)self)->childHeaps) : nullptr;
     while ((char*)unk90 != listEnd) {
         (*(void (**)(void*))(*(char**)unk90 + 0xF8))(unk90);
         unk90 = (Struct_14117e160_v2*)unk90->next;
     }
     GHeapAllocEngine_ReleaseCachedMem(self->pEngine);
-    LeaveCriticalSection((LPCRITICAL_SECTION)((Struct_14117e160_self_3*)self)->unk98);
+    LeaveCriticalSection((LPCRITICAL_SECTION)((Struct_14117e160_self_3*)self)->lock);
 }

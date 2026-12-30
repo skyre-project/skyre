@@ -11,7 +11,7 @@ namespace {
 // Struct_1405553c0_heldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405553c0_heldRef {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1405553c0_heldRef) == 0x10, "Struct_1405553c0_heldRef layout");
@@ -25,12 +25,12 @@ namespace {
 struct Struct_1405553c0_owner {
     void* unk00;  // 00
     unsigned char _pad_8[0x38];
-    int unk40;  // 40
+    int capacity;  // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
-    void* unk48;                        // 48
-    unsigned int unk50;                 // 50
+    void* graphs;                        // 48  src: GUESS (medium)
+    unsigned int graphCount;                 // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4C];
-    unsigned char unkA0[0x10];          // A0
+    unsigned char updateLock[0x10];          // A0  src: GUESS (medium)
     unsigned int index;                 // B0  src: GUESS (low)
     unsigned char _pad_B4[0x4];
 };
@@ -95,17 +95,17 @@ extern "C" unsigned char sub_1405553c0(void* provider /* src: GUESS (low) (vcall
     if ((*(unsigned char (**)(void*, void**))(*(char**)provider + 0x10))(provider, &target)) {
         Struct_1405553c0_owner* owner = (Struct_1405553c0_owner*)target;  // src: GUESS (low) (object whose lock and entry array are used)
         TagScope tag;  // src: GUESS (medium) (RAII TLS tag scope around callee)
-        LockGuard g((char*)&owner->unkA0);  // src: GUESS (medium) (RAII lock guard on owner lock)
+        LockGuard g((char*)&owner->updateLock);  // src: GUESS (medium) (RAII lock guard on owner lock)
         unsigned index = owner->index;  // src: GUESS (medium) (entry index, compared against count)
-        if (index < owner->unk50) {
-            char* entries = (owner->unk40 >= 0) ? (char*)owner->unk48 : (char*)&owner->unk48;  // src: GUESS (medium) (inline or heap entry array)
+        if (index < owner->graphCount) {
+            char* entries = (owner->capacity >= 0) ? (char*)owner->graphs : (char*)&owner->graphs;  // src: GUESS (medium) (inline or heap entry array)
             BShkbAnimationGraph* entry = (BShkbAnimationGraph*)*(void**)(entries + 8 * index);  // src: GUESS (medium) (selected entry)
             if (entry)
                 result = BShkbAnimationGraph_GetGraphVariableBool(entry, inA, inB);
         }
     }
     Struct_1405553c0_heldRef* heldRef = (Struct_1405553c0_heldRef*)target;  // src: GUESS (medium) (copy of target for release)
-    if (heldRef && _InterlockedExchangeAdd((volatile long*)&heldRef->unk08, -1) == 1)
+    if (heldRef && _InterlockedExchangeAdd((volatile long*)&heldRef->refCount, -1) == 1)
         ((PolymorphicObject*)heldRef)->DeletingDtor(1);
     return result;
 }

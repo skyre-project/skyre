@@ -11,7 +11,7 @@ struct Struct_14125caf0_a1 {
     unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
     unsigned char unk18[0x10];          // 18  src: SHAPE (embedded object: address only)
     unsigned char unk28[0x10];          // 28  src: SHAPE (embedded object: address only)
-    void* unk38;                        // 38
+    void* buffer;                        // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14125caf0_a1) == 0x40, "Struct_14125caf0_a1 layout");
 }
@@ -27,8 +27,8 @@ extern "C" void sub_14125caf0(Struct_14125caf0_a1* self /* src: GUESS (high) */)
     BSString_Set_0d710((BSStr*)&self->unk08, str_Empty_19, 0);
     BSString_Set_0d710((BSStr*)&self->unk18, str_Empty_19, 0);
     BSString_Set_0d710((BSStr*)&self->unk28, str_Empty_19, 0);
-    void* v = self->unk38;
-    self->unk38 = 0;
+    void* v = self->buffer;
+    self->buffer = 0;
     if (v) {
         if (MemoryManager_Instance_uiinitFence != 2)
             ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);

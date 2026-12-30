@@ -11,8 +11,8 @@ namespace {
 // Struct_1411c9460_storage: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411c9460_storage {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    long long unk10;                    // 10
+    unsigned char entryValue[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    long long next;                    // 10  src: GUESS (medium)
     unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1411c9460_storage) == 0x20, "Struct_1411c9460_storage layout");
@@ -42,9 +42,9 @@ extern "C" void sub_1411c9460(Struct_1411c9460_self* self) noexcept {
             do {
                 count = count - 1;
                 // element with a live payload: destroy it and null the slot
-                if (storage->unk10 != 0) {
-                    EmptyFunction_e3b10(storage, &storage->unk08);
-                    storage->unk10 = zero;
+                if (storage->next != 0) {
+                    EmptyFunction_e3b10(storage, &storage->entryValue);
+                    storage->next = zero;
                 }
                 storage = (Struct_1411c9460_storage*)(&storage->unk18);
             } while (count != 0);

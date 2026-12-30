@@ -8,14 +8,14 @@ namespace {
 // Struct_1409f5550_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409f5550_self {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x18];          // 18
-    void* unk30;                        // 30
+    unsigned char pendingRegisters[0x18];          // 18  src: GUESS (medium)
+    void* pendingUnregisters;                        // 30  src: GUESS (medium)
     unsigned char _pad_38[0x8];
     unsigned int count;  // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
-    unsigned unk48;  // 48
+    unsigned lock;  // 48  src: GUESS (medium)
     unsigned char _pad_4C[0x4];
-    char unk50;  // 50
+    char isNotifying;  // 50  src: GUESS (medium)
     unsigned char _pad_51[0x7];
 };
 static_assert(sizeof(Struct_1409f5550_self) == 0x58, "Struct_1409f5550_self layout");
@@ -75,10 +75,10 @@ extern "C" void sub_1409f5550(Struct_1409f5550_self* self /* src: GUESS (high) *
     // the insert callee takes the address of this key
     s64 entryKey = entry;  // src: GUESS (medium)
     // queue lock at +0x48
-    LockRel lockGuard((unsigned*)&self->unk48);  // src: GUESS (medium)
-    if (self->unk50) {
+    LockRel lockGuard((unsigned*)&self->lock);  // src: GUESS (medium)
+    if (self->isNotifying) {
         // active list at +0x18
-        Arr* activeArr = (Arr*)&self->unk18;  // src: GUESS (medium)
+        Arr* activeArr = (Arr*)&self->pendingRegisters;  // src: GUESS (medium)
         if (FindIdx(activeArr, entry) == 0xFFFFFFFFu)
             BSTArray_PushBack8_08bf0(activeArr, &entryKey);
     } else {
@@ -94,14 +94,14 @@ extern "C" void sub_1409f5550(Struct_1409f5550_self* self /* src: GUESS (high) *
         unsigned i = 0;  // src: GUESS (high)
         if (count) {
             while (idx == 0xFFFFFFFFu) {
-                if (((long long*)self->unk30)[i] == entry) idx = i;
+                if (((long long*)self->pendingUnregisters)[i] == entry) idx = i;
                 if (++i >= count) break;
             }
             if (idx != 0xFFFFFFFFu) {
                 // number of elements to shift down over the erased slot
                 int cnt = 1;  // src: GUESS (medium)
                 if (count - idx == 1) cnt = count - idx - 1;
-                BSTArrayBase_MoveItems(&self->count, self->unk30, idx, count - cnt, cnt, 8);
+                BSTArrayBase_MoveItems(&self->count, self->pendingUnregisters, idx, count - cnt, cnt, 8);
                 --self->count;
             }
         }

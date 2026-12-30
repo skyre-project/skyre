@@ -9,7 +9,7 @@
 namespace {
 // Struct_140d6a930_DAT_141a2c480_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140d6a930_DAT_141a2c480_el {
-    char* unk00;                        // 00
+    char* name;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];          // 08
 };
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_140d6a930_v12: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d6a930_v12 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int flagValue;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d6a930_v12) == 0xC, "Struct_140d6a930_v12 layout");
 }
@@ -36,7 +36,7 @@ namespace {
 // Struct_140d6a930_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d6a930_v15 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d6a930_v15) == 0x14, "Struct_140d6a930_v15 layout");
 }
@@ -45,7 +45,7 @@ namespace {
 // Struct_140d6a930_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d6a930_e {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int flagValue;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140d6a930_e) == 0x10, "Struct_140d6a930_e layout");
@@ -55,7 +55,7 @@ namespace {
 // Struct_140d6a930_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d6a930_v8 {
     unsigned char _pad_0[0x4F8];
-    void* unk4F8;  // 4F8
+    void* stringManager;  // 4F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d6a930_v8) == 0x500, "Struct_140d6a930_v8 layout");
 }
@@ -85,7 +85,7 @@ extern "C" unsigned long long* sub_140d6a930(GASArrayCtorFunction* self, long lo
             typedef unsigned char v12_ff_t[16];
             v12_ff_t& propertyBuffer = *reinterpret_cast<v12_ff_t*>(v12_ff + 0x0);
             Struct_140d6a930_e* e = (Struct_140d6a930_e*)&((Struct_140d6a930_DAT_141a2c480_el*)GASArray_SortFlagTable)[i];
-            ((Struct_140d6a930_v12*)propertyBuffer)->unk08 = e->unk08;
+            ((Struct_140d6a930_v12*)propertyBuffer)->flagValue = e->flagValue;
             Struct_140d6a930_v8* globalContext = (Struct_140d6a930_v8*)*(char**)stringContext;
             char propertyFlags = 3;
             propertyBuffer[0] = 4;
@@ -93,15 +93,15 @@ extern "C" unsigned long long* sub_140d6a930(GASArrayCtorFunction* self, long lo
             do {
                 ++n;
             } while (flagName[n]);
-            Struct_140d6a930_v15* constStringNode = (Struct_140d6a930_v15*)GASStringManager_CreateConstStringNode((char*)globalContext->unk4F8, flagName, n, 0);
-            ++constStringNode->unk10;
+            Struct_140d6a930_v15* constStringNode = (Struct_140d6a930_v15*)GASStringManager_CreateConstStringNode((char*)globalContext->stringManager, flagName, n, 0);
+            ++constStringNode->refCount;
             (*(unsigned char (**)(char*, long long*, long long*, char*, unsigned char*))((Struct_140d6a930_unk20*)self->unk20)->unk50)(
                 (char*)&self->unk20, stringContext, (long long*)&constStringNode, (char*)propertyBuffer, (unsigned char*)&propertyFlags);
-            if (--constStringNode->unk10 == 0)
+            if (--constStringNode->refCount == 0)
                 GASStringNode_ReleaseNode((Obj*)constStringNode);
             GASValue_dtor((char*)propertyBuffer);
             ++i;
-            flagName = ((Struct_140d6a930_DAT_141a2c480_el*)GASArray_SortFlagTable)[i].unk00;
+            flagName = ((Struct_140d6a930_DAT_141a2c480_el*)GASArray_SortFlagTable)[i].name;
         } while (flagName);
     }
     return (unsigned long long*)self;

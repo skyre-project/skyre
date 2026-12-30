@@ -10,7 +10,7 @@
 namespace {
 // Struct_140beead0_data_el_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140beead0_data_el_b {
-    unsigned char unk00[0x10];  // 00
+    unsigned char boneName[0x10];  // 00  src: GUESS (medium)
 };
 }
 
@@ -62,8 +62,8 @@ struct Struct_140beead0_chain {
     short startB;                        // 04  src: GUESS (low)
     short endB;                        // 06  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    unsigned char unk10[0x30];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
+    unsigned char startTransform[0x30];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char endTransform[0x8];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140beead0_chain) == 0x48, "Struct_140beead0_chain layout");
 }
@@ -74,7 +74,7 @@ struct Struct_140beead0_entry {
     short boneA;                        // 00  src: GUESS (low)
     short boneB;                        // 02  src: GUESS (low)
     unsigned char _pad_4[0xC];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char transform[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140beead0_entry) == 0x18, "Struct_140beead0_entry layout");
 }
@@ -153,7 +153,7 @@ extern "C" void sub_140beead0(hkaSkeletonMapperData* m_mapping /* name src: FO4_
     int numSimple = m_mapping->simpleMappings.size;
     for (int i = 0; i < numSimple; ++i) {
         Struct_140beead0_entry* entry = (Struct_140beead0_entry*)((Struct_140beead0_data_el*)m_mapping->simpleMappings.data)[(int64_t)i].unk00;
-        if (!hkaSkeletonMapper_IsTransformOk((unsigned int)m_mapping->mappingType, (char*)&entry->unk10)) {
+        if (!hkaSkeletonMapper_IsTransformOk((unsigned int)m_mapping->mappingType, (char*)&entry->transform)) {
             hkErrStream_ctor(err.stream, err.buf, 0x200);
             hkOstream_write_char_const((char*)err.stream, "Improper mapping transform found");
             void* errObj = hkSingleton_hkError_s_instance;
@@ -192,7 +192,7 @@ extern "C" void sub_140beead0(hkaSkeletonMapperData* m_mapping /* name src: FO4_
     int numChains = m_mapping->chainMappings.size;
     for (int i = 0; i < numChains; ++i) {
         Struct_140beead0_chain* chain = (Struct_140beead0_chain*)((Struct_140beead0_data_el_2*)m_mapping->chainMappings.data)[(int64_t)i].unk00;
-        if (!hkaSkeletonMapper_IsTransformOk((unsigned int)m_mapping->mappingType, (char*)&chain->unk10)) {
+        if (!hkaSkeletonMapper_IsTransformOk((unsigned int)m_mapping->mappingType, (char*)&chain->startTransform)) {
             hkErrStream_ctor(err.stream, err.buf, 0x200);
             hkOstream_write_char_const((char*)err.stream, "Improper mapping transform found");
             void* errObj = hkSingleton_hkError_s_instance;
@@ -200,7 +200,7 @@ extern "C" void sub_140beead0(hkaSkeletonMapperData* m_mapping /* name src: FO4_
             hkOstream_dtor_aeed0(err.stream);
         }
 
-        if (!hkaSkeletonMapper_IsTransformOk((unsigned int)m_mapping->mappingType, (char*)&chain->unk40)) {
+        if (!hkaSkeletonMapper_IsTransformOk((unsigned int)m_mapping->mappingType, (char*)&chain->endTransform)) {
             hkErrStream_ctor(err.stream, err.buf, 0x200);
             hkOstream_write_char_const((char*)err.stream, "Improper mapping transform found");
             void* errObj = hkSingleton_hkError_s_instance;

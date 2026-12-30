@@ -9,7 +9,7 @@ namespace {
 // Struct_1414ac460_obj_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414ac460_obj_2 {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x4];  // 0C  src: SHAPE (embedded object: address only)
+    unsigned char capacity[0x4];  // 0C  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414ac460_obj_2) == 0x10, "Struct_1414ac460_obj_2 layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_1414ac460_rawBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414ac460_rawBlock {
     unsigned long long heap;           // 00  src: GUESS (low)
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char typeTable[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414ac460_rawBlock) == 0x10, "Struct_1414ac460_rawBlock layout");
 }
@@ -28,10 +28,10 @@ namespace {
 // Struct_1414ac460_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414ac460_obj {
     unsigned char _pad_0[0x14];
-    int unk14;                          // 14
-    void* unk18;                        // 18
-    void* unk20;                        // 20
-    unsigned long long unk28;           // 28
+    int lastFreeIndex;                          // 14  src: GUESS (low)
+    void* sentinel;                        // 18  src: GUESS (medium)
+    void* heap;                        // 20  src: GUESS (medium)
+    unsigned long long entries;           // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414ac460_obj) == 0x30, "Struct_1414ac460_obj layout");
 }
@@ -55,16 +55,16 @@ extern "C" void** sub_1414ac460(BSScript__Internal__ReadableTypeTable* slot /* s
     if (rawBlock) {
         // allocation header stores the owning heap; object starts after it
         rawBlock->heap = (u64)heap;
-        obj = (Struct_1414ac460_obj*)&rawBlock->unk08;
+        obj = (Struct_1414ac460_obj*)&rawBlock->typeTable;
     }
     if (obj) {
-        *(u64*)((Struct_1414ac460_obj_2*)obj)->unk0C = 0;
-        obj->unk14 = 0;
-        obj->unk18 = g_BSScript_Internal_ReadableTypeTable_data;
+        *(u64*)((Struct_1414ac460_obj_2*)obj)->capacity = 0;
+        obj->lastFreeIndex = 0;
+        obj->sentinel = g_BSScript_Internal_ReadableTypeTable_data;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        obj->unk20 = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
-        obj->unk28 = 0;
+        obj->heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
+        obj->entries = 0;
     } else {
         obj = nullptr;
     }

@@ -114,16 +114,16 @@ namespace {
 // Struct_14030a5d0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14030a5d0_unk00 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int chance;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* chanceGlobal;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14030a5d0_unk00) == 0x18, "Struct_14030a5d0_unk00 layout");
 }
 namespace {
 // Struct_14030a5d0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14030a5d0_list {
-    long long unk00;                    // 00
+    long long entry;                    // 00  src: GUESS (medium)
     long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14030a5d0_list) == 0x10, "Struct_14030a5d0_list layout");
@@ -201,7 +201,7 @@ namespace {
 // Struct_14030a500_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14030a500_item {
     unsigned char _pad_0[0x66F];
-    unsigned char unk66F;  // 66F
+    unsigned char weatherFlags;  // 66F  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14030a500_item) == 0x670, "Struct_14030a500_item layout");
 }
@@ -216,7 +216,7 @@ static_assert(sizeof(Struct_14030a500_owner) == 0x38, "Struct_14030a500_owner la
 namespace {
 // Struct_14030a500_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14030a500_node {
-    void* unk00;                        // 00
+    void* entry;                        // 00  src: GUESS (medium)
     void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14030a500_node) == 0x10, "Struct_14030a500_node layout");
@@ -224,10 +224,10 @@ static_assert(sizeof(Struct_14030a500_node) == 0x10, "Struct_14030a500_node layo
 namespace {
 // Struct_14030a500_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14030a500_entry {
-    long long unk00;                    // 00
+    long long weather;                    // 00  src: GUESS (medium)
     unsigned int priority;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    long long unk10;  // 10
+    long long chanceGlobal;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14030a500_entry) == 0x18, "Struct_14030a500_entry layout");
 }
@@ -466,22 +466,22 @@ void TESWeatherList::LoadWeatherListChunk(void* list__p, TESFile* file /* src: G
 
         WeatherEntry_14030a5d0* entry = new WeatherEntry_14030a5d0();  // src: GUESS (medium)
         if (entry) {
-            if (list->unk00) {
-                ListNode* node = new ListNode((WeatherEntry_14030a5d0*)list->unk00);  // src: GUESS (medium)
+            if (list->entry) {
+                ListNode* node = new ListNode((WeatherEntry_14030a5d0*)list->entry);  // src: GUESS (medium)
                 node->next = (ListNode*)list->next;
                 list->next = (__int64)node;
             }
-            list->unk00 = (__int64)entry;
+            list->entry = (__int64)entry;
         }
 
         TESForm* wForm = TESForm_GetFormByNumericID(cur->weatherId);  // src: GUESS (medium)
-        *(void**)(list->unk00) = RTDynamicCast_a97da(wForm, 0, desc_1420db9f8, desc_1420e4a30, 0);
-        ((Struct_14030a5d0_unk00*)list->unk00)->unk08 = cur->chance;
+        *(void**)(list->entry) = RTDynamicCast_a97da(wForm, 0, desc_1420db9f8, desc_1420e4a30, 0);
+        ((Struct_14030a5d0_unk00*)list->entry)->chance = cur->chance;
 
         TESForm_AddCompileIndex((TESForm*)&cur->globalId, file);
 
         TESForm* gForm = TESForm_GetFormByNumericID(cur->globalId);  // src: GUESS (medium)
-        ((Struct_14030a5d0_unk00*)list->unk00)->unk10 = RTDynamicCast_a97da(gForm, 0, desc_1420db9f8, desc_1420dcb20, 0);
+        ((Struct_14030a5d0_unk00*)list->entry)->chanceGlobal = RTDynamicCast_a97da(gForm, 0, desc_1420db9f8, desc_1420dcb20, 0);
     }
 
     sub_14030a900(list, (void*)sub_14030abd0);
@@ -497,18 +497,18 @@ long long TESWeatherList::GetWeatherOfType(char bitIndex /* src: GUESS (high) */
     Struct_14030a500_node* node = nodes;  // src: GUESS (medium) list cursor
     unsigned int bestPriority = 0xFFFFFFFFu;  // src: GUESS (medium) lowest priority seen so far
     while (node) {
-        Struct_14030a500_entry* entry = (Struct_14030a500_entry*)node->unk00;  // src: GUESS (medium) list node {item,next}
+        Struct_14030a500_entry* entry = (Struct_14030a500_entry*)node->entry;  // src: GUESS (medium) list node {item,next}
         if (!entry)
             break;
-        Struct_14030a500_owner* owner = (Struct_14030a500_owner*)entry->unk10;  // src: GUESS (low) optional object holding float priority at +0x34
-        Struct_14030a500_item* item = (Struct_14030a500_item*)entry->unk00;  // src: GUESS (medium) candidate item
+        Struct_14030a500_owner* owner = (Struct_14030a500_owner*)entry->chanceGlobal;  // src: GUESS (low) optional object holding float priority at +0x34
+        Struct_14030a500_item* item = (Struct_14030a500_item*)entry->weather;  // src: GUESS (medium) candidate item
         unsigned int priority;  // src: GUESS (medium) priority value
         if (owner)
             priority = (unsigned int)(long long)owner->priority;
         else
             priority = entry->priority;
-        if (item && ((unsigned char)(1u << bitIndex) & item->unk66F) != 0 && priority < bestPriority) {
-            result = entry->unk00;
+        if (item && ((unsigned char)(1u << bitIndex) & item->weatherFlags) != 0 && priority < bestPriority) {
+            result = entry->weather;
             bestPriority = priority;
         }
         node = (Struct_14030a500_node*)node->next;

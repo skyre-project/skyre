@@ -26,7 +26,7 @@ namespace {
 // Struct_1407eb550_first: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407eb550_first {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char arraySize[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407eb550_first) == 0x18, "Struct_1407eb550_first layout");
 }
@@ -188,10 +188,10 @@ GrenadeProjectile* GrenadeProjectile::Construct_1407eb550() {
         pooled->unk00 = 0x101;
         Struct_1407eb550_first* first = (Struct_1407eb550_first*)&pooled->unk08;  // src: GUESS (low)
         BSTArrayHeapAllocator_ctor((char*)first);
-        BSTArrayBase_ctor((char*)&first->unk10);
+        BSTArrayBase_ctor((char*)&first->arraySize);
         first = (Struct_1407eb550_first*)&pooled->unk20;
         BSTArrayHeapAllocator_ctor((char*)first);
-        BSTArrayBase_ctor((char*)&first->unk10);
+        BSTArrayBase_ctor((char*)&first->arraySize);
         result = (char*)pooled;
     } else {
         result = 0;

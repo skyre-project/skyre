@@ -8,7 +8,7 @@ namespace {
 // Struct_1404de970_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404de970_obj {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1404de970_obj) == 0x10, "Struct_1404de970_obj layout");
@@ -18,8 +18,8 @@ namespace {
 // Struct_1404de970_entries: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404de970_entries {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    void* unk10;                        // 10
+    char* heldRef;                        // 08  src: GUESS (medium)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404de970_entries) == 0x18, "Struct_1404de970_entries layout");
 }
@@ -30,7 +30,7 @@ struct Struct_1404de970_self {
     unsigned char _pad_0[0x4];
     int count;  // 04  src: GUESS (low)
     unsigned char _pad_8[0x4];
-    int unk0C;  // 0C
+    int good;  // 0C  src: GUESS (low)
     unsigned char _pad_10[0x10];
     void* entries;  // 20  src: GUESS (low)
 };
@@ -48,13 +48,13 @@ extern "C" void sub_1404de970(Struct_1404de970_self* self /* src: GUESS (medium)
         if (count) {
             do {
                 --count;
-                if (entries->unk10) {
+                if (entries->next) {
                     // Slot at +0x10 is live: release the refcounted object at +8.
-                    ((void (*)(char*, char*))&EmptyFunction_df900)((char*)entries, (char*)&entries->unk08);
-                    entries->unk10 = 0;
-                    Struct_1404de970_obj* obj = (Struct_1404de970_obj*)entries->unk08;  // src: GUESS (medium) refcounted object
+                    ((void (*)(char*, char*))&EmptyFunction_df900)((char*)entries, (char*)&entries->heldRef);
+                    entries->next = 0;
+                    Struct_1404de970_obj* obj = (Struct_1404de970_obj*)entries->heldRef;  // src: GUESS (medium) refcounted object
                     if (obj) {
-                        if (_InterlockedExchangeAdd((volatile long*)&obj->unk08, -1) == 1)
+                        if (_InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) == 1)
                             ((PolymorphicObject*)obj)->DeletingDtor(1);
                     }
                 }
@@ -67,9 +67,9 @@ extern "C" void sub_1404de970(Struct_1404de970_self* self /* src: GUESS (medium)
         MemoryManager_Instance_cbuffer.Deallocate(entries, false);
         *(long long*)&self->count = 0;
         self->entries = 0;
-        self->unk0C = 0;
+        self->good = 0;
     } else {
         *(long long*)&self->count = 0;
-        self->unk0C = 0;
+        self->good = 0;
     }
 }

@@ -21,7 +21,7 @@ namespace {
 // Struct_1402a3940_result: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1402a3940_result {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long next;  // 08  src: GUESS (medium)
 };
 }
 struct TES;
@@ -30,7 +30,7 @@ namespace {
 // Struct_1402a3940_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402a3940_node {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402a3940_node) == 0x10, "Struct_1402a3940_node layout");
 }
@@ -38,8 +38,8 @@ static_assert(sizeof(Struct_1402a3940_node) == 0x10, "Struct_1402a3940_node layo
 namespace {
 // Struct_1402a3940_listSlot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402a3940_listSlot {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long item;                    // 00  src: GUESS (medium)
+    long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402a3940_listSlot) == 0x10, "Struct_1402a3940_listSlot layout");
 }
@@ -195,7 +195,7 @@ namespace {
 // Struct_1402a4270_DAT_1431a57d0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402a4270_DAT_1431a57d0 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char _refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of ImageSpaceModifierInstanceForm)
 };
 static_assert(sizeof(Struct_1402a4270_DAT_1431a57d0) == 0x10, "Struct_1402a4270_DAT_1431a57d0 layout");
 }
@@ -210,7 +210,7 @@ static_assert(sizeof(Struct_1402a4270_a2) == 0x10, "Struct_1402a4270_a2 layout")
 namespace {
 // Struct_1402a4270_listHead: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402a4270_listHead {
-    void* unk00;  // 00
+    void* item;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402a4270_listHead) == 0x8, "Struct_1402a4270_listHead layout");
 }
@@ -225,7 +225,7 @@ static_assert(sizeof(Struct_1402a4270_firstNode) == 0x10, "Struct_1402a4270_firs
 namespace {
 // Struct_1402a4270_cursor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402a4270_cursor {
-    void* unk00;                        // 00
+    void* item;                        // 00  src: GUESS (medium)
     void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402a4270_cursor) == 0x10, "Struct_1402a4270_cursor layout");
@@ -277,23 +277,23 @@ long long* ImageSpaceModifierInstanceForm::Trigger(float strength /* src: GUESS 
         if (result != 0) {
             Struct_1402a3940_listSlot* listSlot = (Struct_1402a3940_listSlot*)&g_tes->activeImageSpaceModifiers.item;  // src: GUESS (medium)
             for (Struct_1402a3940_node* node = (Struct_1402a3940_node*)*(long long**)&g_tes->activeImageSpaceModifiers.next; node != 0;  // src: GUESS (medium)
-                 node = (Struct_1402a3940_node*)node->unk08)
+                 node = (Struct_1402a3940_node*)node->next)
                 listSlot = (Struct_1402a3940_listSlot*)node;
-            if (listSlot->unk00 == 0) {
+            if (listSlot->item == 0) {
                 _InterlockedExchangeAdd((long*)&result->_refCount, 1);
-                listSlot->unk00 = (long long)result;
+                listSlot->item = (long long)result;
             } else {
                 if (MemoryManager_Instance_uiinitFence != 2)
                     MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                 long long* newNode = (long long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
                 if (newNode == 0) {
-                    listSlot->unk08 = 0;
+                    listSlot->next = 0;
                 } else {
                     *newNode = (long long)result;
                     _InterlockedExchangeAdd((long*)&result->_refCount, 1);
                     *newNode = (long long)result;
-                    ((Struct_1402a3940_result*)newNode)->unk08 = 0;
-                    listSlot->unk08 = (long long)newNode;
+                    ((Struct_1402a3940_result*)newNode)->next = 0;
+                    listSlot->next = (long long)newNode;
                 }
             }
         }
@@ -623,14 +623,14 @@ long long ImageSpaceModifierInstanceForm::UpdateCrossFade(long long a1, void* a2
             return returnValue;  // src: GUESS (low)
         }
         if (ImageSpaceModifierInstanceForm_pPreviousCrossFadeInstance)
-            _InterlockedIncrement((volatile long*)((Struct_1402a4270_DAT_1431a57d0*)ImageSpaceModifierInstanceForm_pPreviousCrossFadeInstance)->unk08);
+            _InterlockedIncrement((volatile long*)((Struct_1402a4270_DAT_1431a57d0*)ImageSpaceModifierInstanceForm_pPreviousCrossFadeInstance)->_refCount);
         listHead = (Struct_1402a4270_listHead*)&g_tes->activeImageSpaceModifiers;
         if (heldRef) {
             firstNode = (Struct_1402a4270_firstNode*)*(void***)&g_tes->activeImageSpaceModifiers.next;
-            if (firstNode || listHead->unk00) {
+            if (firstNode || listHead->item) {
                 cursor = (Struct_1402a4270_cursor*)&g_tes->activeImageSpaceModifiers;
                 previous = (Struct_1402a4270_a2*)&g_tes->activeImageSpaceModifiers;
-                while (cursor->unk00 != (void*)heldRef) {
+                while (cursor->item != (void*)heldRef) {
                     previous = (Struct_1402a4270_a2*)cursor;
                     cursor = (Struct_1402a4270_cursor*)cursor->next;
                     if (!cursor)
@@ -638,9 +638,9 @@ long long ImageSpaceModifierInstanceForm::UpdateCrossFade(long long a1, void* a2
                 }
                 if ((void**)cursor == (void**)listHead) {
                     if (!firstNode) {
-                        volatile long* held = (volatile long*)listHead->unk00;  // src: GUESS (medium) head ref to release
+                        volatile long* held = (volatile long*)listHead->item;  // src: GUESS (medium) head ref to release
                         if (held) {
-                            listHead->unk00 = nullptr;
+                            listHead->item = nullptr;
                             if (_InterlockedExchangeAdd(held + 2, 0xFFFFFFFF) == 1)
                                 ((void (*)(volatile long*, long long))(*(const NiRefObject_vtbl**)held)->DeleteThis)(held, (long long)previous);  // class: GUESS (confidence: high) (read, not recorded)
                         }

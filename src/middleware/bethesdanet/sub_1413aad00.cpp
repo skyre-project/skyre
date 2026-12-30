@@ -7,8 +7,8 @@ namespace {
 // Struct_1413aad00_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413aad00_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x70];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk78[0xC30];         // 78  src: SHAPE (embedded object: address only)
+    unsigned char callback[0x70];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char params[0xC30];         // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unkCA8;               // CA8
 };
 static_assert(sizeof(Struct_1413aad00_a1) == 0xCA9, "Struct_1413aad00_a1 layout");
@@ -18,8 +18,8 @@ namespace {
 // Struct_1413aad00_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413aad00_v4 {
     void* unk00;                        // 00
-    unsigned char unk08[0x70];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk78[0xC30];         // 78  src: SHAPE (embedded object: address only)
+    unsigned char callback[0x70];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char params[0xC30];         // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unkCA8;               // CA8
     unsigned char _pad_CA9[0x7];
 };
@@ -62,11 +62,11 @@ extern "C" void** sub_1413aad00(Struct_1413aad00_a1* source /* src: GUESS (mediu
     Struct_1413aad00_v4* copiedFunc = (Struct_1413aad00_v4*)g_bnet_ModDetails_dtor_pItem(0xCB0);
     copiedFunc->unk00 = off_141B03460;
 
-    EmbeddedFunc* dst = (EmbeddedFunc*)&copiedFunc->unk08;
+    EmbeddedFunc* dst = (EmbeddedFunc*)&copiedFunc->callback;
     dst->ptr = nullptr;
     dst->del = nullptr;
 
-    EmbeddedFunc* src = (EmbeddedFunc*)&source->unk08;
+    EmbeddedFunc* src = (EmbeddedFunc*)&source->callback;
     if (dst != src) {
         void* p = src->ptr;
         if (p && p == src->storage) {
@@ -90,7 +90,7 @@ extern "C" void** sub_1413aad00(Struct_1413aad00_a1* source /* src: GUESS (mediu
         }
     }
 
-    bnet_CallbackParams_CallbackParams_CopyUpgrade((char*)&copiedFunc->unk78, (char*)&source->unk78);
+    bnet_CallbackParams_CallbackParams_CopyUpgrade((char*)&copiedFunc->params, (char*)&source->params);
     copiedFunc->unkCA8 = source->unkCA8;
     copiedFunc->unk00 = off_141B03478;
     out[0] = copiedFunc;

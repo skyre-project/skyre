@@ -8,7 +8,7 @@ namespace {
 // Struct_140c8f0b0_a2: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c8f0b0_a2 {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int shapeType;  // 18  src: GUESS (medium)
 };
 }
 
@@ -16,7 +16,7 @@ namespace {
 // Struct_140c8f0b0_disp: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c8f0b0_disp {
     unsigned char _pad_0[0xAC0];
-    unsigned char unkAC0[0x8];  // AC0
+    unsigned char agentFunctions[0x8];  // AC0  src: GUESS (medium)
 };
 }
 
@@ -24,8 +24,8 @@ namespace {
 // Struct_140c8f0b0_shapeList: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c8f0b0_shapeList {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
+    unsigned char sphereCount[0x10];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char spheres[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c8f0b0_shapeList) == 0x38, "Struct_140c8f0b0_shapeList layout");
 }
@@ -35,7 +35,7 @@ namespace {
 struct Struct_140c8f0b0_a1 {
     void* shapeList;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* motion;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c8f0b0_a1) == 0x18, "Struct_140c8f0b0_a1 layout");
 }
@@ -81,7 +81,7 @@ struct TempCdBody {
 }  // namespace
 
 extern "C" void sub_140c8f0b0(Struct_140c8f0b0_a1* owner /* src: GUESS (medium) */, void** pairIn /* src: GUESS (medium) */, char** dispRef /* src: GUESS (medium) */, void* collectorOut /* src: GUESS (medium) */) {
-    const MotionBlock* srcMotion = static_cast<const MotionBlock*>(owner->unk10);
+    const MotionBlock* srcMotion = static_cast<const MotionBlock*>(owner->motion);
     Struct_140c8f0b0_shapeList* shapeList = (Struct_140c8f0b0_shapeList*)owner->shapeList;
 
     MotionBlock localMotion;
@@ -115,16 +115,16 @@ extern "C" void sub_140c8f0b0(Struct_140c8f0b0_a1* owner /* src: GUESS (medium) 
     cdBody.motion = &localMotion;
 
     int32_t i = 0;
-    if (*(int32_t*)&shapeList->unk20 > 0) {
-        const __m128* sphPtr = reinterpret_cast<const __m128*>((char*)&shapeList->unk30);
-        intptr_t otherType = *(int32_t*)&((Struct_140c8f0b0_a2*)pairIn[0])->unk18;
+    if (*(int32_t*)&shapeList->sphereCount > 0) {
+        const __m128* sphPtr = reinterpret_cast<const __m128*>((char*)&shapeList->spheres);
+        intptr_t otherType = *(int32_t*)&((Struct_140c8f0b0_a2*)pairIn[0])->shapeType;
         do {
             char* disp = *dispRef;
             __m128 sph = *sphPtr;
             __m128 x = _mm_mul_ps(_mm_shuffle_ps(sph, sph, 0x00), localMotion.col0);
             __m128 y = _mm_mul_ps(_mm_shuffle_ps(sph, sph, 0x55), localMotion.col1);
             __m128 z = _mm_mul_ps(_mm_shuffle_ps(sph, sph, 0xAA), localMotion.col2);
-            const MotionBlock* curMotion = static_cast<const MotionBlock*>(owner->unk10);
+            const MotionBlock* curMotion = static_cast<const MotionBlock*>(owner->motion);
             localMotion.pos = _mm_add_ps(_mm_add_ps(_mm_add_ps(y, x), z), curMotion->pos);
 
             float rad = reinterpret_cast<const float*>(sphPtr)[3];
@@ -135,11 +135,11 @@ extern "C" void sub_140c8f0b0(Struct_140c8f0b0_a1* owner /* src: GUESS (medium) 
 
             uint8_t idx = *reinterpret_cast<uint8_t*>(disp + (selfType << 5) + otherType + 0x2B0);
             using Fn = void (*)(TempCdBody*, void**, char**, void*);
-            Fn fn = *(Fn*)&((Struct_140c8f0b0_disp*)((char*)disp + static_cast<size_t>(idx) * 0x28))->unkAC0[0];
+            Fn fn = *(Fn*)&((Struct_140c8f0b0_disp*)((char*)disp + static_cast<size_t>(idx) * 0x28))->agentFunctions[0];
             fn(&cdBody, pairIn, dispRef, collectorOut);
 
             ++i;
             ++sphPtr;
-        } while (i < *(int32_t*)&shapeList->unk20);
+        } while (i < *(int32_t*)&shapeList->sphereCount);
     }
 }

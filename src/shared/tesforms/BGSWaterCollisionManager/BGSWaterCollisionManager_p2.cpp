@@ -63,11 +63,11 @@ struct Struct_140526fb0_obj {
     unsigned char _pad_0[0x10];
     char* world;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x34];
-    unsigned int unk4C;  // 4C
+    unsigned int filterBits;  // 4C  src: GUESS (medium)
     unsigned char _pad_50[0x150];
-    unsigned char unk1A0[0x90];         // 1A0  src: SHAPE (embedded object: address only)
-    unsigned char unk230[0x10];         // 230  src: SHAPE (embedded object: address only)
-    unsigned char unk240[0x8];          // 240  src: SHAPE (embedded object: address only)
+    unsigned char position[0x90];         // 1A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char scaleVector[0x10];         // 230  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char rotation[0x8];          // 240  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140526fb0_obj) == 0x248, "Struct_140526fb0_obj layout");
 }
@@ -75,11 +75,11 @@ namespace {
 // Struct_140526fb0_handleData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140526fb0_handleData {
     unsigned char _pad_0[0x20];
-    signed char unk20;  // 20
+    signed char bodyOffset;  // 20  src: GUESS (medium)
     unsigned char _pad_21[0x7];
-    char unk28;  // 28
+    char bodyType;  // 28  src: GUESS (low)
     unsigned char _pad_29[0x3];
-    unsigned int unk2C;  // 2C
+    unsigned int filterBits;  // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140526fb0_handleData) == 0x30, "Struct_140526fb0_handleData layout");
 }
@@ -200,13 +200,13 @@ void BGSWaterCollisionManager::ApplyCurrent(float deltaTime /* src: GUESS (low) 
     SKD_FN(140526fb0);
     Struct_140526fb0_handleData* handleData /* src: GUESS (low) */ = (Struct_140526fb0_handleData*)handleData__p;
     char* world = nullptr;
-    unsigned int type = handleData->unk2C & 0x7F;  // src: GUESS (low)
+    unsigned int type = handleData->filterBits & 0x7F;  // src: GUESS (low)
     bool isType1E = (type == 0x1E);
     Struct_140526fb0_obj* obj;  // src: GUESS (medium)
-    if (type == 0x1E || handleData->unk28 != 1)
+    if (type == 0x1E || handleData->bodyType != 1)
         obj = nullptr;
     else
-        obj = (Struct_140526fb0_obj*)((char*)handleData + handleData->unk20);
+        obj = (Struct_140526fb0_obj*)((char*)handleData + handleData->bodyOffset);
 
     __m128 pos;
     __m128 rot;
@@ -220,13 +220,13 @@ void BGSWaterCollisionManager::ApplyCurrent(float deltaTime /* src: GUESS (low) 
     if (obj) {
         world = obj->world;
         if (world) {
-            pos = *(__m128*)obj->unk1A0;
-            scaleVec = *(__m128*)obj->unk230;
-            rot = *(__m128*)obj->unk240;
+            pos = *(__m128*)obj->position;
+            scaleVec = *(__m128*)obj->scaleVector;
+            rot = *(__m128*)obj->rotation;
             int objType;  // src: GUESS (medium)
             {
                 ReadLockGuard lock(world);
-                objType = obj->unk4C & 0x7F;
+                objType = obj->filterBits & 0x7F;
                 isType1E = (objType == 0x1E);
             }
             __m128 s;

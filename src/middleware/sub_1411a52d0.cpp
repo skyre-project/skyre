@@ -8,7 +8,7 @@ namespace {
 // Struct_1411a52d0_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411a52d0_v7 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* leftChild;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411a52d0_v7) == 0x10, "Struct_1411a52d0_v7 layout");
 }
@@ -46,7 +46,7 @@ extern "C" void sub_1411a52d0(long long** self, Struct_1411a4f30* node) {
             *self = (long long*)unk10;
         } else {
             parentOffset = 8;
-            if ((long long*)unk00->unk08 != (long long*)node)
+            if ((long long*)unk00->leftChild != (long long*)node)
                 parentOffset = 0x10;
             *(long long*)(parentOffset + (long long)unk00) = (long long)unk10;
         }

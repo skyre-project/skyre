@@ -17,14 +17,14 @@ namespace {
 // Struct_140a44bb0_item: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a44bb0_item {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned int count;                 // 0C  src: GUESS (low)
-    unsigned int unk10;                 // 10
+    unsigned int containerHandle;                 // 10  src: GUESS (medium)
     int formId;                          // 14  src: GUESS (low)
-    int unk18;                          // 18
-    char unk1C;                         // 1C
+    int itemCount;                          // 18  src: GUESS (low)
+    char isSilent;                         // 1C  src: GUESS (low)
     unsigned char _pad_1D[0x3];
-    void* unk20;  // 20
+    void* virtualMachine;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a44bb0_item) == 0x28, "Struct_140a44bb0_item layout");
 }
@@ -76,14 +76,14 @@ extern "C" char sub_140a44bb0(volatile int* owner /* src: GUESS (low) */, unsign
             int formId = form->formID;  // src: GUESS (medium) form ID copied into item
             int tmpKey;  // src: GUESS (low)
             unsigned* keyPtr = srcName->GetHandle((unsigned*)&tmpKey);  // src: GUESS (low)
-            item->unk08 = 0;
+            item->refCount = 0;
             item->count = count;
             item->unk00 = SkyrimScript_AddItemFunctor_vftable;
-            item->unk10 = *keyPtr;
+            item->containerHandle = *keyPtr;
             item->formId = formId;
-            item->unk18 = extra;
-            item->unk1C = flag;
-            *(volatile int**)&item->unk20 = owner;
+            item->itemCount = extra;
+            item->isSilent = flag;
+            *(volatile int**)&item->virtualMachine = owner;
             if (owner)
                 _InterlockedIncrement((volatile long*)&((BSScript__Internal__VirtualMachine*)owner)->_refCount);
         } else {
@@ -92,7 +92,7 @@ extern "C" char sub_140a44bb0(volatile int* owner /* src: GUESS (low) */, unsign
         Slot s;
         s.p = item;
         if (item)
-            _InterlockedIncrement((volatile long*)&item->unk08);
+            _InterlockedIncrement((volatile long*)&item->refCount);
         bool ok = GameVM_pInstance->QueuePostRenderCall(&s.p);  // src: GUESS (medium) dispatcher enqueue result
         return ok;  // src: GUESS (low)
     }

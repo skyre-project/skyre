@@ -16,7 +16,7 @@ namespace {
 // Struct_14071fec0_x1b8: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14071fec0_x1b8 {
     unsigned char _pad_0[0x80];
-    long long unk80;  // 80
+    long long animationRequest;  // 80  src: GUESS (medium)
 };
 }
 
@@ -24,7 +24,7 @@ namespace {
 // Struct_14071fec0_pathPackage: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14071fec0_pathPackage {
     long long unk00;                    // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14071fec0_pathPackage) == 0x10, "Struct_14071fec0_pathPackage layout");
@@ -34,9 +34,9 @@ namespace {
 // Struct_14071fec0_pathState: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14071fec0_pathState {
     unsigned char _pad_0[0x80];
-    long long unk80;  // 80
-    unsigned char unk88[0x10];  // +88
-    int unk98;  // 98
+    long long animationRequest;  // 80  src: GUESS (medium)
+    unsigned char objectArray[0x10];  // +88  src: GUESS (medium)
+    int objectCount;  // 98  src: GUESS (low)
     unsigned char _pad_9C[0x4];
 };
 static_assert(sizeof(Struct_14071fec0_pathState) == 0xA0, "Struct_14071fec0_pathState layout");
@@ -99,18 +99,18 @@ void AIProcess::ClearFurniture(Actor* refr /* src: GUESS (low) */) {
     BSRecursiveLock_Lock(recursiveLock, 0);
 
     Struct_14071fec0_pathState* pathState = (Struct_14071fec0_pathState*)*(long long*)&this->middleHigh->subGraphHandles.data;  // src: GUESS (low)
-    if (pathState->unk98 == 0) {
-        if (pathState->unk80 != 0)
-            AnimationFileManagerSingleton_CancelRequest((void*)g_pAnimationFileManagerSingleton, (void*)pathState->unk80);
+    if (pathState->objectCount == 0) {
+        if (pathState->animationRequest != 0)
+            AnimationFileManagerSingleton_CancelRequest((void*)g_pAnimationFileManagerSingleton, (void*)pathState->animationRequest);
     } else {
-        ReturnObjectArrayToPool((unsigned long long)&pathState->unk88[0], 1);
+        ReturnObjectArrayToPool((unsigned long long)&pathState->objectArray[0], 1);
     }
-    ((Struct_14071fec0_x1b8*)(*(long long*)&this->middleHigh->subGraphHandles.data))->unk80 = 0;
+    ((Struct_14071fec0_x1b8*)(*(long long*)&this->middleHigh->subGraphHandles.data))->animationRequest = 0;
 
     Struct_14071fec0_pathPackage* pathPackage = (Struct_14071fec0_pathPackage*)*(long long**)&this->middleHigh->instantInteractionCallback;  // src: GUESS (medium)
     if (pathPackage != 0) {
         *(long long**)&this->middleHigh->instantInteractionCallback = 0;
-        int refCountAfter = _InterlockedExchangeAdd((long*)&pathPackage->unk08, -1);  // src: GUESS (high)
+        int refCountAfter = _InterlockedExchangeAdd((long*)&pathPackage->refCount, -1);  // src: GUESS (high)
         if (refCountAfter == 1)
             ((PolymorphicObject*)&pathPackage->unk00)->DeletingDtor(1);
     }

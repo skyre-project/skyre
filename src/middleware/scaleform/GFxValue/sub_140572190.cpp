@@ -17,12 +17,12 @@ namespace {
 // Struct_140572190_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140572190_a1 {
     unsigned char _pad_0[0xB0];
-    char* unkB0;  // B0
+    char* eulaPages;  // B0  src: GUESS (medium)
     unsigned char _pad_B8[0x8];
-    int unkC0;  // C0
+    int eulaPageCount;  // C0  src: GUESS (medium)
     unsigned char _pad_C4[0x35];
     unsigned char unkF9[0x2];           // F9  src: SHAPE (embedded object: address only)
-    unsigned char unkFB[0x5];           // FB  src: SHAPE (embedded object: address only)
+    unsigned char isLoginPending[0x5];           // FB  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140572190_a1) == 0x100, "Struct_140572190_a1 layout");
 }
@@ -31,9 +31,9 @@ namespace {
 // Struct_140572190_it: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140572190_it {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* title;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x28];
-    char* unk38;  // 38
+    char* text;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140572190_it) == 0x40, "Struct_140572190_it layout");
 }
@@ -77,15 +77,15 @@ struct Val {
 }
 
 extern "C" void sub_140572190(Struct_14056ffd0* menu /* src: GUESS (medium) */, bool isRequested /* src: GUESS (medium) */) {
-    if (((Struct_140572190_a1*)menu)->unkC0 || isRequested) {
+    if (((Struct_140572190_a1*)menu)->eulaPageCount || isRequested) {
         Val pages;
         Val tmp;
         GFxValue_ObjectInterface_GetMember(menu->unk68, menu->unk78, "EULAPagesA", &pages,
                                            (menu->unk70 & 0x8F) == 8);
         GFxValue_ObjectInterface_RemoveElements(pages.iface, pages.data.ptr, 0, -1);
-        unsigned count = ((Struct_140572190_a1*)menu)->unkC0;
+        unsigned count = ((Struct_140572190_a1*)menu)->eulaPageCount;
         if (count) {
-            Struct_140572190_it* it = (Struct_140572190_it*)((Struct_140572190_a1*)menu)->unkB0;
+            Struct_140572190_it* it = (Struct_140572190_it*)((Struct_140572190_a1*)menu)->eulaPages;
             char* end = (char*)&((Struct_140572190_it_el*)it)[(unsigned long long)count];
             for (; (char*)it != end; ++it) {
                 Val obj;
@@ -93,10 +93,10 @@ extern "C" void sub_140572190(Struct_14056ffd0* menu /* src: GUESS (medium) */, 
                 typedef void (*CreateFn)(void*, void*, int, int, int);
                 void* mv = menu->unk48;
                 (*(CreateFn*)(*(char**)mv + 0x68))(mv, &obj, 0, 0, 0);
-                const char* s = it->unk38;
+                const char* s = it->text;
                 GFxMovieView_CreateString(menu->unk48, &str, s ? s : str_Empty_19);
                 GFxValue_ObjectInterface_SetMember(obj.iface, obj.data.ptr, "text", &str, (obj.type & 0x8F) == 8);
-                s = it->unk08;
+                s = it->title;
                 GFxMovieView_CreateString(menu->unk48, &str, s ? s : str_Empty_19);
                 GFxValue_ObjectInterface_SetMember(obj.iface, obj.data.ptr, "title", &str, (obj.type & 0x8F) == 8);
                 Val id((double)*(int*)it);
@@ -104,7 +104,7 @@ extern "C" void sub_140572190(Struct_14056ffd0* menu /* src: GUESS (medium) */, 
                 GFxValue_ObjectInterface_PushBack(pages.iface, pages.data.ptr, &obj);
             }
         }
-        if (*((char*)((Struct_140572190_a1*)menu)->unkFB))
+        if (*((char*)((Struct_140572190_a1*)menu)->isLoginPending))
             ContentMenu_ShowLoginPage(menu, true);
         else
             ModManagerMenu_ShowEULA(menu);

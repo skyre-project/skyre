@@ -7,11 +7,11 @@ namespace {
 struct Struct_140573bd0_a1 {
     void* unk00;  // 00
     unsigned char _pad_8[0xF0];
-    unsigned char unkF8;  // F8
+    unsigned char isLoggedIn;  // F8  src: GUESS (medium)
     unsigned char _pad_F9[0x2];
-    unsigned char unkFB;  // FB
+    unsigned char isLoginPending;  // FB  src: GUESS (low)
     unsigned char _pad_FC[0x60];
-    unsigned int unk15C;  // 15C
+    unsigned int flags;  // 15C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140573bd0_a1) == 0x160, "Struct_140573bd0_a1 layout");
 }
@@ -25,19 +25,19 @@ extern "C" void* DAT_1420bb348;
 
 extern "C" long long sub_140573bd0(Struct_140573bd0_a1* object /* src: GUESS (low) */, unsigned code /* src: GUESS (medium) */) {
     if (code == 0) {
-        object->unkF8 = 1;
+        object->isLoggedIn = 1;
         return ContentMenu_OnLoginSuccess(object);
     }
     if (code == 0x59) {
-        *(unsigned short*)&object->unkFB = 0;
+        *(unsigned short*)&object->isLoginPending = 0;
         return ContentMenu_ShowEULA(object, 0);
     }
     if (code == 0x5d) {
-        object->unkFB = 1;
-        object->unkF8 = 0;
+        object->isLoginPending = 1;
+        object->isLoggedIn = 0;
         char* result = (char*)BSWin32SystemUtility_func();
         if (result[0x11e]) {
-            object->unk15C |= 4u;
+            object->flags |= 4u;
             return (long long)result;
         }
         return ContentMenu_SetDefaultEmail(object, sDeveloperEmail_Bethesda_net);

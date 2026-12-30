@@ -7,31 +7,31 @@ namespace {
 // Struct_140d4fc80_movieLevels_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d4fc80_movieLevels_h {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10
+    unsigned char entries[0x8];  // 10  src: GUESS (low)
 };
 }
 
 namespace {
 // Struct_140d4fc80_movieLevels_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140d4fc80_movieLevels_el {
-    unsigned char unk00[0x8];           // 00
-    char* unk08;                        // 08
+    unsigned char level[0x8];           // 00  src: GUESS (medium)
+    char* movie;                        // 08  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140d4fc80_movieLevels_el_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d4fc80_movieLevels_el_b {
-    unsigned char unk00[0x10];  // 00
+    unsigned char entries[0x10];  // 00  src: GUESS (low)
 };
 }
 
 namespace {
 // Struct_140d4fc80_arr_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140d4fc80_arr_el {
-    unsigned int unk00;  // 00
+    unsigned int level;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    char* unk08;  // 08
+    char* movie;  // 08  src: GUESS (medium)
 };
 }
 
@@ -39,7 +39,7 @@ namespace {
 // Struct_140d4fc80_v16: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d4fc80_v16 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d4fc80_v16) == 0xC, "Struct_140d4fc80_v16 layout");
 }
@@ -88,13 +88,13 @@ extern "C" char sub_140d4fc80(GFxMovieRoot* self, unsigned int level /* src: GUE
                 GArrayDataBase_GFxMovieRoot_LevelInfo_Resize((char*)&self->MovieLevels, 0);
             } else {
                 char* movieLevels = (char*)self->MovieLevels;
-                char* lastLevel = ((Struct_140d4fc80_movieLevels_el*)movieLevels)[lastIndex].unk08;
+                char* lastLevel = ((Struct_140d4fc80_movieLevels_el*)movieLevels)[lastIndex].movie;
                 if (lastLevel) {
                     GRefCountNTSImpl_Release(lastLevel);
                     unk48 = self->MovieLevels_Size;
                     movieLevels = (char*)self->MovieLevels;
                 }
-                crt_memmove((char*)&((Struct_140d4fc80_movieLevels_el*)movieLevels)[lastIndex], (char*)&((Struct_140d4fc80_movieLevels_el_b*)((Struct_140d4fc80_movieLevels_h*)movieLevels)->unk10)[lastIndex], 0x10 * (unk48 - lastIndex) - 0x10);
+                crt_memmove((char*)&((Struct_140d4fc80_movieLevels_el*)movieLevels)[lastIndex], (char*)&((Struct_140d4fc80_movieLevels_el_b*)((Struct_140d4fc80_movieLevels_h*)movieLevels)->entries)[lastIndex], 0x10 * (unk48 - lastIndex) - 0x10);
                 --self->MovieLevels_Size;
             }
         }
@@ -107,15 +107,15 @@ extern "C" char sub_140d4fc80(GFxMovieRoot* self, unsigned int level /* src: GUE
     if (n == 0)
         return 0;
     char* arr = (char*)self->MovieLevels;
-    while (((Struct_140d4fc80_arr_el*)arr)[(unsigned long long)index].unk00 != level) {
+    while (((Struct_140d4fc80_arr_el*)arr)[(unsigned long long)index].level != level) {
         index++;
         if ((unsigned long long)index >= n)
             return 0;
     }
-    Struct_140d4fc80_v16* targetLevel = (Struct_140d4fc80_v16*)((Struct_140d4fc80_arr_el*)arr)[(unsigned long long)index].unk08;
+    Struct_140d4fc80_v16* targetLevel = (Struct_140d4fc80_v16*)((Struct_140d4fc80_arr_el*)arr)[(unsigned long long)index].movie;
     if (targetLevel) {
-        ++targetLevel->unk08;
-        targetLevel = (Struct_140d4fc80_v16*)((Struct_140d4fc80_arr_el*)arr)[(unsigned long long)index].unk08;
+        ++targetLevel->refCount;
+        targetLevel = (Struct_140d4fc80_v16*)((Struct_140d4fc80_arr_el*)arr)[(unsigned long long)index].movie;
     }
     (*(void (**)(void*))(*(char**)targetLevel + 0x110))(targetLevel);
     GFxMovieRoot_DoActions((char*)self);

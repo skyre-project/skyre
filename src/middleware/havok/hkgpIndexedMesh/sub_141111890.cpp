@@ -37,8 +37,8 @@ namespace {
 // Struct_141111890_q: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141111890_q {
     unsigned char _pad_0[0x8];
-    int unk08;                          // 08
-    unsigned int unk0C;                 // 0C
+    int count;                          // 08  src: GUESS (medium)
+    unsigned int capacityAndFlags;                 // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141111890_q) == 0x10, "Struct_141111890_q layout");
 }
@@ -55,9 +55,9 @@ static_assert(sizeof(Struct_141111890_a1_unk50) == 0x10, "Struct_141111890_a1_un
 namespace {
 // Struct_141111890_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141111890_p {
-    unsigned long long unk00;           // 00
-    int unk08;                          // 08
-    unsigned int unk0C;                 // 0C
+    unsigned long long entries;           // 00  src: GUESS (low)
+    int elementCount;                          // 08  src: GUESS (low)
+    unsigned int hashMod;                 // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141111890_p) == 0x10, "Struct_141111890_p layout");
 }
@@ -81,9 +81,9 @@ extern "C" char* sub_141111890(hkgpIndexedMesh* self /* src: GUESS (high) */) {
     self->unk38 = 0;
     (*(void**)self) = hkgpIndexedMesh_vftable;
     Struct_141111890_p* p = (Struct_141111890_p*)&self->unk40;
-    p->unk00 = 0;
-    p->unk08 = 0;
-    p->unk0C = 0xFFFFFFFFu;
+    p->entries = 0;
+    p->elementCount = 0;
+    p->hashMod = 0xFFFFFFFFu;
     self->unk50 = 0;
     self->unk58 = 0;
     self->unk5C = 0x80000000u;
@@ -142,8 +142,8 @@ extern "C" char* sub_141111890(hkgpIndexedMesh* self /* src: GUESS (high) */) {
         do {
             if (q) {
                 *(uint64_t*)q = 0;
-                q->unk08 = 0;
-                q->unk0C = 0x80000000u;
+                q->count = 0;
+                q->capacityAndFlags = 0x80000000u;
             }
             ++q;
             --rem;

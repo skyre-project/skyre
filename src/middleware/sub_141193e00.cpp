@@ -10,7 +10,7 @@ namespace {
 // Struct_141193e00_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141193e00_unk00 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141193e00_unk00) == 0x10, "Struct_141193e00_unk00 layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_141193e00_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141193e00_a1 {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+    unsigned char freeBins[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141193e00_a1) == 0x40, "Struct_141193e00_a1 layout");
 }
@@ -56,10 +56,10 @@ extern "C" void* sub_141193e00(GHeapAllocEngine* self) {
             (*(void (**)(void*, uint64_t, uint64_t, uint64_t))(*(char**)sysAlloc + 0x28))(
                 sysAlloc, unk660->unk38, unk30, curSh);
         }
-        ((Struct_141193e00_unk00*)unk660->unk00)->unk08 = (uint64_t)unk660->unk08;
+        ((Struct_141193e00_unk00*)unk660->unk00)->next = (uint64_t)unk660->unk08;
         *(uint64_t*)unk660->unk08 = unk660->unk00;
         GHeapBookkeeper_Free(self->pBookkeeper, unk660, unk660->unk10);
         unk660 = (Struct_141193e00*)self->unk660;
     }
-    return GHeapFreeBin_Reset(((Struct_141193e00_a1*)self)->unk38);
+    return GHeapFreeBin_Reset(((Struct_141193e00_a1*)self)->freeBins);
 }

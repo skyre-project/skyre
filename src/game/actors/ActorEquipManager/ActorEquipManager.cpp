@@ -166,14 +166,14 @@ static_assert(sizeof(Struct_1406dcfc0_unk00) == 0x688, "Struct_1406dcfc0_unk00 l
 namespace {
 // Struct_1406dcfc0_tlsSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406dcfc0_tlsSlot {
-    Struct_1406dcfc0_unk00* unk00;  // 00
+    Struct_1406dcfc0_unk00* threadData;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406dcfc0_tlsSlot) == 0x8, "Struct_1406dcfc0_tlsSlot layout");
 }
 namespace {
 // Struct_1406dcfc0_recordArray: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406dcfc0_recordArray {
-    Struct_1406dcfc0_unk00_el* unk00;  // 00
+    Struct_1406dcfc0_unk00_el* records;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -527,16 +527,16 @@ void ActorEquipManager::UnequipSummonedWeapon(Actor* actorHandle /* src: GUESS (
     if (actorHandle) {
         long long* cursor = 0;  // src: GUESS (medium)
         if (recordArray->count)
-            cursor = (long long*)recordArray->unk00;
+            cursor = (long long*)recordArray->records;
         Struct_1406dcfc0_tlsSlot* tlsSlot = (Struct_1406dcfc0_tlsSlot*)((char*)__readgsqword(0x58) + 8 * (unsigned long long)g_tls_index);  // src: GUESS (medium)
         for (;;) {
             unsigned long long count = recordArray->count;  // src: GUESS (medium)
-            long long* end = count ? (long long*)(recordArray->unk00)[count].unk00 : 0;  // src: GUESS (medium)
+            long long* end = count ? (long long*)(recordArray->records)[count].unk00 : 0;  // src: GUESS (medium)
             if (cursor == end)
                 return;
             BGSEquipType* resolved = (BGSEquipType*)BGSEquipType_GetFormAsEquipType(*cursor);  // src: GUESS (low)
             BGSEquipSlot* keyValue = (BGSEquipSlot*)(resolved ? (long long)resolved->GetEquipSlot() : 0);  // src: GUESS (low)
-            BGSEquipSlot* cachedObj = (BGSEquipSlot*)(tlsSlot->unk00)->unk680;  // src: GUESS (low)
+            BGSEquipSlot* cachedObj = (BGSEquipSlot*)(tlsSlot->threadData)->unk680;  // src: GUESS (low)
             if (cachedObj && cachedObj->CheckForSlotConflict(keyValue)) {
                 cursor += 3;  // one 0x18-byte record = 3 qwords
                 continue;

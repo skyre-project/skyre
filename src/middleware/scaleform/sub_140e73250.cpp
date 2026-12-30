@@ -9,7 +9,7 @@ namespace {
 // Struct_140e73250_a1: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e73250_a1 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long sizeMask;  // 08  src: GUESS (medium)
 };
 }
 
@@ -17,9 +17,9 @@ namespace {
 // Struct_140e73250_base: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140e73250_base {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long nextIndex;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned long long unk20;  // 20
+    unsigned long long key;  // 20  src: GUESS (medium)
 };
 }
 
@@ -57,14 +57,14 @@ extern "C" void* sub_140e73250(void** table /* src: GUESS (medium) */, void* hea
         } while (capacity);
     }
     if (*table) {
-        unsigned long long cnt = ((Struct_140e73250_a1*)(*table))->unk08 + 1;
+        unsigned long long cnt = ((Struct_140e73250_a1*)(*table))->sizeMask + 1;
         unsigned long long off = 0;
         do {
             char* base = (char*)*table;
-            if (((Struct_140e73250_base*)((char*)base + off))->unk10 != 0xFFFFFFFFFFFFFFFEULL) {
-                unsigned long long key = ((Struct_140e73250_base*)((char*)base + off))->unk20;
+            if (((Struct_140e73250_base*)((char*)base + off))->nextIndex != 0xFFFFFFFFFFFFFFFEULL) {
+                unsigned long long key = ((Struct_140e73250_base*)((char*)base + off))->key;
                 GHashSetBase_add_24_cached(&newTable, heapAddr, base + off + 0x20, key ^ (key >> 6));
-                ((Struct_140e73250_base*)((char*)base + off))->unk10 = 0xFFFFFFFFFFFFFFFEULL;
+                ((Struct_140e73250_base*)((char*)base + off))->nextIndex = 0xFFFFFFFFFFFFFFFEULL;
             }
             off += 0x18;
             --cnt;

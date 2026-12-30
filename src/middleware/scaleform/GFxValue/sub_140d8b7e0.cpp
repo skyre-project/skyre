@@ -18,7 +18,7 @@ namespace {
 // Struct_140d8b7e0_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d8b7e0_r {
     unsigned char _pad_0[0x25E0];
-    unsigned int unk25E0;  // 25E0
+    unsigned int flags;  // 25E0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d8b7e0_r) == 0x25E4, "Struct_140d8b7e0_r layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_140d8b7e0_rdi: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d8b7e0_rdi {
     unsigned char _pad_0[0x118];
-    Struct_140d8b7e0_unk118* unk118;  // 118
+    Struct_140d8b7e0_unk118* docView;  // 118  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d8b7e0_rdi) == 0x120, "Struct_140d8b7e0_rdi layout");
 }
@@ -52,7 +52,7 @@ extern "C" void sub_140d8b7e0(GASFnCall* fnCall /* src: GUESS (medium) */) {
     if (thisValue && (*(unsigned int (**)(char*))(*(char**)thisValue + 0x10))(thisValue) == 4) {
         char* thisObject = (char*)(void*)fnCall->ThisPtr;
         Struct_140d8b7e0_rdi* rdi = (Struct_140d8b7e0_rdi*)(thisObject ? thisObject - 0x98 : 0);
-        GFxTextEditorKit* rsi = (GFxTextEditorKit*)(rdi->unk118)->unk180;
+        GFxTextEditorKit* rsi = (GFxTextEditorKit*)(rdi->docView)->unk180;
         if (rsi) {
             Struct_140e51400* rax = *(Struct_140e51400**)&rsi->pDocView;
             unsigned long long rbp = rax->unk40;
@@ -80,7 +80,7 @@ extern "C" void sub_140d8b7e0(GASFnCall* fnCall /* src: GUESS (medium) */) {
             GFxTextEditorKit_PasteFromClipboard(rsi, r15, ebp, r14 != 0);
             Struct_140d8b7e0_r* r = (Struct_140d8b7e0_r*)(*(char* (**)(char*))(*(char**)rdi + 0xa8))((char*)rdi);
             if (r)
-                r->unk25E0 |= 0x400u;
+                r->flags |= 0x400u;
         }
     }
 }

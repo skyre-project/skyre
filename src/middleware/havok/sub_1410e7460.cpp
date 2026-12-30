@@ -11,7 +11,7 @@ namespace {
 // Struct_1410e7460_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410e7460_a3 {
     unsigned char _pad_0[0xB8];
-    unsigned char unkB8[0x8];  // B8  src: SHAPE (embedded object: address only)
+    unsigned char convexPieces[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410e7460_a3) == 0xC0, "Struct_1410e7460_a3 layout");
 }
@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_1410e7460_a3) == 0xC0, "Struct_1410e7460_a3 layout")
 namespace {
 // Struct_1410e7460_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410e7460_data_el {
-    unsigned short unk00;  // 00
+    unsigned short vertexCount;  // 00  src: GUESS (medium)
     unsigned char _pad_2[0x2];
 };
 static_assert(sizeof(Struct_1410e7460_data_el) == 0x4, "Struct_1410e7460_data_el layout");
@@ -28,7 +28,7 @@ static_assert(sizeof(Struct_1410e7460_data_el) == 0x4, "Struct_1410e7460_data_el
 namespace {
 // Struct_1410e7460_data_el_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410e7460_data_el_2 {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char convexPiece[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x48];
 };
 static_assert(sizeof(Struct_1410e7460_data_el_2) == 0x50, "Struct_1410e7460_data_el_2 layout");
@@ -38,7 +38,7 @@ namespace {
 // Struct_1410e7460_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410e7460_a1 {
     unsigned char _pad_0[0x58];
-    int unk58;  // 58
+    int totalVertexCount;  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410e7460_a1) == 0x5C, "Struct_1410e7460_a1 layout");
 }
@@ -151,7 +151,7 @@ extern "C" bool sub_1410e7460(Struct_1410e7460_a1* quantCfg /* src: GUESS (mediu
         hkgpConvexHull_fetchPositions((char*)hullObj, 1, (char*)&arr29);
 
         if (arr29.size <= 0x20) {
-            quantCfg->unk58 += arr29.size;
+            quantCfg->totalVertexCount += arr29.size;
 
             Obj50 obj;
             obj.vec = bounds[0];
@@ -197,14 +197,14 @@ extern "C" bool sub_1410e7460(Struct_1410e7460_a1* quantCfg /* src: GUESS (mediu
             uint16_t sum = 0;
             for (int i = 0; i < arr23.size; ++i) {
                 *((uint16_t*)obj.a2.data + i) = sum;
-                sum += ((Struct_1410e7460_data_el*)arr23.data)[i].unk00;
+                sum += ((Struct_1410e7460_data_el*)arr23.data)[i].vertexCount;
             }
 
-            ArrData* dstArr = (ArrData*)&pieceList->unkB8;
+            ArrData* dstArr = (ArrData*)&pieceList->convexPieces;
             if (dstArr->size == (dstArr->capAndFlags & 0x3FFFFFFF)) {
                 hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, dstArr, 0x50);
             }
-            char* elem = (char*)((Struct_1410e7460_data_el_2*)dstArr->data)[(intptr_t)dstArr->size].unk00;
+            char* elem = (char*)((Struct_1410e7460_data_el_2*)dstArr->data)[(intptr_t)dstArr->size].convexPiece;
             if (elem) {
                 hkpCompressedMeshShape_ConvexPiece_ctor(elem, (char*)&obj);
             }

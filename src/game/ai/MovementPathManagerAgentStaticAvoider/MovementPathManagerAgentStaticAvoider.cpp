@@ -52,7 +52,7 @@ namespace {
 // Struct_14121cd50_ownerSlot: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14121cd50_ownerSlot {
     unsigned char _pad_0[0x98];
-    void* unk98;  // 98
+    void* restrictions;  // 98  src: GUESS (medium)
 };
 }
 
@@ -82,7 +82,7 @@ namespace {
 // Struct_14121cd50_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14121cd50_owner {
     unsigned char _pad_0[0x98];
-    void* unk98;  // 98
+    void* restrictions;  // 98  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14121cd50_owner) == 0xA0, "Struct_14121cd50_owner layout");
 }
@@ -91,7 +91,7 @@ namespace {
 // Struct_14121cd50_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14121cd50_self {
     unsigned char _pad_0[0x58];
-    int unk58;  // 58
+    int capacityFlags;  // 58  src: GUESS (medium)
     unsigned char _pad_5C[0x4];
     void* checkPtr;  // 60  src: GUESS (low)
     unsigned char _pad_68[0x20];
@@ -577,7 +577,7 @@ void MovementPathManagerAgentStaticAvoider::AddRestrictionsForRepath(void** owne
     if (!count)
         return;
 
-    HeapObj* obj = *(HeapObj**)&((Struct_14121cd50_ownerSlot*)(*ownerSlot))->unk98;  // src: GUESS (medium)
+    HeapObj* obj = *(HeapObj**)&((Struct_14121cd50_ownerSlot*)(*ownerSlot))->restrictions;  // src: GUESS (medium)
     unsigned int* arrSizePtr;  // src: GUESS (medium)
     if (!obj) {
         obj = new HeapObj();
@@ -588,10 +588,10 @@ void MovementPathManagerAgentStaticAvoider::AddRestrictionsForRepath(void** owne
         }
         _InterlockedIncrement(&obj->refCount);
         Struct_14121cd50_owner* owner = (Struct_14121cd50_owner*)*ownerSlot;  // src: GUESS (medium)
-        HeapObj* old = (HeapObj*)owner->unk98;  // src: GUESS (medium)
+        HeapObj* old = (HeapObj*)owner->restrictions;  // src: GUESS (medium)
         if (old != obj) {
             _InterlockedIncrement(&obj->refCount);
-            owner->unk98 = obj;
+            owner->restrictions = obj;
             if (old) {
                 if (_InterlockedExchangeAdd(&old->refCount, -1) == 1) {
                     BSTArray_dtor_6cf60((long long*)old);
@@ -616,7 +616,7 @@ void MovementPathManagerAgentStaticAvoider::AddRestrictionsForRepath(void** owne
 
     for (unsigned int i = 0; i < self->count; ++i) {  // src: GUESS (medium)
         char* srcBase = (char*)&self->checkPtr;  // src: GUESS (medium)
-        if (self->unk58 >= 0)
+        if (self->capacityFlags >= 0)
             srcBase = (char*)self->checkPtr;
 
         unsigned int idx;  // src: GUESS (medium)
@@ -640,7 +640,7 @@ void MovementPathManagerAgentStaticAvoider::AddRestrictionsForRepath(void** owne
     }
 
     char* checkPtr = (char*)&self->checkPtr;  // src: GUESS (medium)
-    if (self->unk58 >= 0)
+    if (self->capacityFlags >= 0)
         checkPtr = (char*)self->checkPtr;
     if (checkPtr)
         self->count = 0;

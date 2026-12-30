@@ -372,7 +372,7 @@ __forceinline bool bit_not_set(unsigned char v, int shift) {
 namespace {
 // Struct_1407bed40_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407bed40_ctx {
-    unsigned int unk00;  // 00
+    unsigned int ownerHandle;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* queue;  // 08  src: GUESS (low)
 };
@@ -382,7 +382,7 @@ namespace {
 // Struct_1407bed40_ownerData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407bed40_ownerData {
     unsigned char _pad_0[0x2A];
-    unsigned char unk2A;  // 2A
+    unsigned char activityFlags;  // 2A  src: GUESS (medium)
     unsigned char _pad_2B[0x5];
 };
 static_assert(sizeof(Struct_1407bed40_ownerData) == 0x30, "Struct_1407bed40_ownerData layout");
@@ -496,7 +496,7 @@ namespace {
 // Struct_1407bfcf0_handles: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407bfcf0_handles {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407bfcf0_handles) == 0x14, "Struct_1407bfcf0_handles layout");
 }
@@ -504,10 +504,10 @@ namespace {
 // Struct_1407bfcf0_self: a record only this function uses, as far as it is known; src: SHAPE (used as SandBoxActorPackageData by the code it comes from or goes to, field names from there)
 struct Struct_1407bfcf0_self {
     unsigned char _pad_0[0x14];
-    unsigned char unk14[0x14];          // 14  src: SHAPE (embedded object: address only)
+    unsigned char locationHandle[0x14];          // 14  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of SandBoxActorPackageData)
     unsigned char foundPlaces[0x1D];          // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk45;                // 45
-    unsigned short unk46;               // 46
+    unsigned char hasFood;                // 45  src: GUESS (medium)
+    unsigned short hasFurniture;               // 46  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407bfcf0_self) == 0x48, "Struct_1407bfcf0_self layout");
 }
@@ -1171,7 +1171,7 @@ char SandBoxActorPackageData::EvaluateReferenceforUse(TESObjectREFR* visitor /* 
     SKD_FN(1407bed40);
     Struct_1407bed40_ctx* ctx /* src: GUESS (low) */ = (Struct_1407bed40_ctx*)ctx__p;
     char* queue = (char*)ctx->queue;  // src: GUESS (medium) output list at ctx+8, entries written at +0x28
-    unsigned handle = ctx->unk00;  // src: GUESS (medium) form handle read from ctx
+    unsigned handle = ctx->ownerHandle;  // src: GUESS (medium) form handle read from ctx
     RefGuard_1407bed40 ownerHolder;
     BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&handle, &ownerHolder.p);
     TESObjectREFR* owner = (TESObjectREFR*)(ownerHolder.p);  // src: GUESS (low) actor-like object that owns the container
@@ -1196,7 +1196,7 @@ char SandBoxActorPackageData::EvaluateReferenceforUse(TESObjectREFR* visitor /* 
                             switch (formType) {
                             case 0x1E:
                             case 0x2E:
-                                if (((ownerData->unk2A) & 1) == 0) {
+                                if (((ownerData->activityFlags) & 1) == 0) {
                                     if (ref->IsAnOwner((long long*)owner, 1, 0)) {
                                         ItemEntry itemEntry;
                                         itemEntry.h = itemHandle;
@@ -1219,7 +1219,7 @@ char SandBoxActorPackageData::EvaluateReferenceforUse(TESObjectREFR* visitor /* 
                                     BSFurnitureMarkerNode* furnMarker = BSFurnitureMarkerNode_FindBSFurnitureMarkerNode((char*)node3D);  // src: GUESS (medium) furniture marker on the 3D node
                                     if (furnMarker && furnMarker->markersSize != 0) {
                                         TESFurniture* baseForm = (TESFurniture*)(*(char**)&ref->data.objectReference);  // src: GUESS (low) base form of the reference
-                                        if (test_bit8(ownerData->unk2A, 1) &&
+                                        if (test_bit8(ownerData->activityFlags, 1) &&
                                             TESFurniture_CanSleepOn(baseForm) &&
                                             ref->IsAnOwner((long long*)owner, 1, 0)) {
                                             ItemEntry sleepEntry;
@@ -1234,7 +1234,7 @@ char SandBoxActorPackageData::EvaluateReferenceforUse(TESObjectREFR* visitor /* 
                                             }
                                             BSTArray_PushBack_c00f0(queue + 0x28, &sleepEntry.h);
                                             queue[0x47] = 1;
-                                        } else if (test_bit8(ownerData->unk2A, 4) &&
+                                        } else if (test_bit8(ownerData->activityFlags, 4) &&
                                                    TESFurniture_CanSitOn(baseForm) &&
                                                    ref->IsAnOwner((long long*)owner, 1, 0)) {
                                             ItemEntry sitEntry;
@@ -1249,7 +1249,7 @@ char SandBoxActorPackageData::EvaluateReferenceforUse(TESObjectREFR* visitor /* 
                                             }
                                             BSTArray_PushBack_c00f0(queue + 0x28, &sitEntry.h);
                                             queue[0x46] = 1;
-                                        } else if (test_bit8(ownerData->unk2A, 4) &&
+                                        } else if (test_bit8(ownerData->activityFlags, 4) &&
                                                    !TESFurniture_CanSitOn(baseForm) &&
                                                    !TESFurniture_CanSleepOn(baseForm) &&
                                                    ref->IsAnOwner((long long*)owner, 1, 0)) {
@@ -1271,7 +1271,7 @@ char SandBoxActorPackageData::EvaluateReferenceforUse(TESObjectREFR* visitor /* 
                                 break;
                             }
                             case 0x2F:
-                                if (test_bit8(ownerData->unk2A, 3) &&
+                                if (test_bit8(ownerData->activityFlags, 3) &&
                                     ref->IsAnOwner((long long*)owner, 1, 0) &&
                                     BGSIdleCollection_HasIdleForActor((char*)ref->data.objectReference + 0x58, owner, ref)) {
                                     ItemEntry idleEntry;
@@ -1436,10 +1436,10 @@ void SandBoxActorPackageData::ScanWorld(TESObjectREFR* ref /* src: GUESS (medium
     Struct_1407bfcf0_handles* handles = (Struct_1407bfcf0_handles*)&self->foundPlaces;  // src: GUESS (medium)
     if (*(void**)handles) {
         BSTArrayHeapAllocator_Deallocate((void**)handles);
-        handles->unk10 = 0;
+        handles->count = 0;
     }
-    self->unk46 = 0;
-    self->unk45 = 0;
+    self->hasFurniture = 0;
+    self->hasFood = 0;
 
     float radius = fSandBoxSearchRadius;
     TESObjectCELL* cell = ref->parentCell;
@@ -1460,7 +1460,7 @@ void SandBoxActorPackageData::ScanWorld(TESObjectREFR* ref /* src: GUESS (medium
 
     RefGuard_1407bfcf0 mainRef;
     mainRef.p = nullptr;
-    ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer)((unsigned int*)&self->unk14, &mainRef.p);
+    ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer)((unsigned int*)&self->locationHandle, &mainRef.p);
     TESObjectREFR* activeRef = (TESObjectREFR*)mainRef.p;  // src: GUESS (medium)
     if (activeRef) {
         pos = activeRef->data.location;
@@ -1501,14 +1501,14 @@ void SandBoxActorPackageData::ScanWorld(TESObjectREFR* ref /* src: GUESS (medium
             unsigned int idx1;
             {
                 AllocFunctor firstAppender(((void**)handles));
-                idx1 = BSTArrayBase_AddUninitialized(&handles->unk10, (IAllocatorFunctor*)&firstAppender, *((unsigned int*)handles + 2), 0x10);
+                idx1 = BSTArrayBase_AddUninitialized(&handles->count, (IAllocatorFunctor*)&firstAppender, *((unsigned int*)handles + 2), 0x10);
             }
             Entry16* data1 = (Entry16*)*(void**)handles;
             data1[idx1].a = entry1.a;
             data1[idx1].b = entry1.b;
             data1[idx1].c = entry1.c;
             data1[idx1].d = entry1.d;
-            self->unk45 = 1;
+            self->hasFood = 1;
         }
     }
 
@@ -1529,7 +1529,7 @@ void SandBoxActorPackageData::ScanWorld(TESObjectREFR* ref /* src: GUESS (medium
         unsigned int idx2;
         {
             AllocFunctor secondAppender(((void**)handles));
-            idx2 = BSTArrayBase_AddUninitialized(&handles->unk10, (IAllocatorFunctor*)&secondAppender, *((unsigned int*)handles + 2), 0x10);
+            idx2 = BSTArrayBase_AddUninitialized(&handles->count, (IAllocatorFunctor*)&secondAppender, *((unsigned int*)handles + 2), 0x10);
         }
         Entry16* data2 = (Entry16*)*(void**)handles;
         data2[idx2].a = entry2.a;

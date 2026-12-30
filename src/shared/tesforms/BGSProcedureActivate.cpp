@@ -50,7 +50,7 @@ namespace {
 // Struct_14045f000_link: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14045f000_link {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* actorLocation;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14045f000_link) == 0x20, "Struct_14045f000_link layout");
 }
@@ -129,10 +129,10 @@ __int64 BGSProcedureActivate::InitExecState(void* arContext /* name src: FO4_PDB
 void BGSProcedureActivate::InitActorLocation(Struct_14045f000* arContext /* name src: FO4_PDB */, BGSVisitProceduresInitActorLocation* arVisitor /* name src: FO4_PDB */) {
     SKD_FN(14045f000);
     Struct_14045f000_link* link = (Struct_14045f000_link*)arContext->execState;  // src: GUESS (low)
-    if (!link->unk18 || !((BGSAIWorldLocationRefRadius*)link->unk18)->IsValid())
+    if (!link->actorLocation || !((BGSAIWorldLocationRefRadius*)link->actorLocation)->IsValid())
         ((void (*)(void*, void*))(*(const BGSProcedureActivate_vtbl**)this)->InitExecState)(this, arContext);
-    if (link->unk18 && ((BGSAIWorldLocationRefRadius*)link->unk18)->IsValid())
-        BGSVisitProceduresInitActorLocation_SetInitialLocation(arVisitor, link->unk18);
+    if (link->actorLocation && ((BGSAIWorldLocationRefRadius*)link->actorLocation)->IsValid())
+        BGSVisitProceduresInitActorLocation_SetInitialLocation(arVisitor, link->actorLocation);
 }
 
 // sub_14045f080  name: BGSProcedureActivate::Process  // src: LE_MAP (?Process@BGSProcedureActivate@@UBEXAAVBGSProcessContext@@@Z, matched by vtable slot 0xc of BGSProcedureActivate)

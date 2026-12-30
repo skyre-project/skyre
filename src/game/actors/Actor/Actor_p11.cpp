@@ -101,9 +101,9 @@ namespace {
 // Struct_140692100_entryOff: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140692100_entryOff {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* item;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x18];
-    char* unk30;  // 30
+    char* partClone;  // 30  src: GUESS (low)
 };
 }
 
@@ -111,7 +111,7 @@ namespace {
 // Struct_140693c70_this: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140693c70_this {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* baseObject;  // 40  src: GUESS (medium)
 };
 }
 
@@ -153,7 +153,7 @@ namespace {
 // Struct_140692100_entry: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140692100_entry {
     unsigned char _pad_0[0x1A];
-    signed char unk1A;  // 1A
+    signed char formType;  // 1A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140692100_entry) == 0x1B, "Struct_140692100_entry layout");
 }
@@ -198,7 +198,7 @@ static_assert(sizeof(Struct_140692100_entryData) == 0xF8, "Struct_140692100_entr
 namespace {
 // Struct_140692100_listRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140692100_listRef {
-    void* unk00;  // 00
+    void* bipedAnim;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140692100_listRef) == 0x8, "Struct_140692100_listRef layout");
 }
@@ -236,13 +236,13 @@ struct Opaque_140693c70_b;
 namespace {
 // Struct_140693c70_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140693c70_e {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
+    unsigned int posX;                 // 00  src: GUESS (low)
+    unsigned int posY;                 // 04  src: GUESS (low)
+    unsigned int posZ;                 // 08  src: GUESS (low)
     unsigned char unk0C[0x8];           // 0C
     unsigned int unk14;                 // 14
-    float unk18;                        // 18
-    float unk1C;                        // 1C
+    float radius;                        // 18  src: GUESS (medium)
+    float actorRadius;                        // 1C  src: GUESS (medium)
     unsigned int unk20;                 // 20
     unsigned char _pad_24[0x4];
 };
@@ -1334,14 +1334,14 @@ void Actor::RefreshControllerHandle(unsigned char flag /* src: GUESS (low) */) {
 void Actor::HideShieldHelper(void* listRef__p, char enable /* src: GUESS (medium) */) {
     SKD_FN(140692100);
     Struct_140692100_listRef* listRef /* src: GUESS (medium) */ = (Struct_140692100_listRef*)listRef__p;
-    char* list = (char*)listRef->unk00;  // src: GUESS (medium) (array base read from *listRef)
+    char* list = (char*)listRef->bipedAnim;  // src: GUESS (medium) (array base read from *listRef)
     if (list && this->race) {
         int raceIdx = this->race->data.shieldObject;  // src: GUESS (medium) (race entry index)
         if (raceIdx != -1) {
             long long entryOff = (long long)raceIdx * 0x78;  // src: GUESS (medium) (0x78-byte entry stride)
-            Struct_140692100_entry* entry = (Struct_140692100_entry*)((Struct_140692100_entryOff*)(list + entryOff))->unk10;  // src: GUESS (low)
-            if (entry && entry->unk1A == 0x1a) {
-                Struct_140692100_entryData* entryData = (Struct_140692100_entryData*)(((Struct_140692100_entryOff*)(list + entryOff))->unk30);  // src: GUESS (low)
+            Struct_140692100_entry* entry = (Struct_140692100_entry*)((Struct_140692100_entryOff*)(list + entryOff))->item;  // src: GUESS (low)
+            if (entry && entry->formType == 0x1a) {
+                Struct_140692100_entryData* entryData = (Struct_140692100_entryData*)(((Struct_140692100_entryOff*)(list + entryOff))->partClone);  // src: GUESS (low)
                 if (entryData) {
                     unsigned flagBits;  // src: GUESS (medium) (bit 0 of +0xf4 flag word)
                     if (enable)
@@ -1354,7 +1354,7 @@ void Actor::HideShieldHelper(void* listRef__p, char enable /* src: GUESS (medium
         }
     }
     _ReadWriteBarrier();
-    int* refCount = (int*)listRef->unk00;  // src: GUESS (medium) (intrusive refcount at offset 0)
+    int* refCount = (int*)listRef->bipedAnim;  // src: GUESS (medium) (intrusive refcount at offset 0)
     if (refCount) {
         // Last reference released: destroy the object and free its block.
         if (_InterlockedExchangeAdd((volatile long*)refCount, -1) == 1) {
@@ -1612,7 +1612,7 @@ bool Actor::MoveToSafePoint(bool force /* src: GUESS (high) */) {
     if (proc && proc->packLoc &&
         ((bool (*)(void*, void*, void*, float, bool))(*(const TESPackage_vtbl**)(proc))->IsActorAtLocation)(proc, this, 0, -1.0f, false)) {
         if (proc->packData.packType == 6 && proc->GetLocationReference(this) &&
-            ((Struct_140693c70_this*)(proc->GetLocationReference(this)))->unk40 == pXMarkerHeading)
+            ((Struct_140693c70_this*)(proc->GetLocationReference(this)))->baseObject == pXMarkerHeading)
             return false;
         if (PackageLocation_GetLocType(proc->packLoc) == 3 && (int)proc->TESPackage::GetLocationRadius(this) == 0) return false;
     }
@@ -1758,13 +1758,13 @@ bool Actor::MoveToSafePoint(bool force /* src: GUESS (high) */) {
         unsigned idx = BSTArrayBase_AddUninitialized((ArrBase*)&arr, &fn, arr.cap, 0x24);  // src: GUESS (medium)
         if (idx != 0xffffffff) {
             Struct_140693c70_e* e = (Struct_140693c70_e*)&((Struct_140693c70_data_el*)arr.data)[(unsigned long long)idx];  // src: GUESS (medium)
-            e->unk00 = *(unsigned int*)&pl->data.location.x;
-            e->unk04 = *(unsigned int*)&pl->data.location.y;
-            e->unk08 = *(unsigned int*)&pl->data.location.z;
+            e->posX = *(unsigned int*)&pl->data.location.x;
+            e->posY = *(unsigned int*)&pl->data.location.y;
+            e->posZ = *(unsigned int*)&pl->data.location.z;
             (*(unsigned long long*)&e->unk0C) = 0;
             e->unk14 = 0;
-            e->unk18 = pr + myR;
-            e->unk1C = pr;
+            e->radius = pr + myR;
+            e->actorRadius = pr;
             e->unk20 = 0;
         }
     }

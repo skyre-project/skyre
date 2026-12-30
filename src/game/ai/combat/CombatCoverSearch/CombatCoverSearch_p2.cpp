@@ -24,8 +24,8 @@ static_assert(sizeof(Struct_1408141f0_refHolder) == 0x20, "Struct_1408141f0_refH
 namespace {
 // Struct_1408142c0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408142c0_owner {
-    unsigned int unk00;                 // 00
-    int unk04;                          // 04
+    unsigned int ownerThread;                 // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408142c0_owner) == 0x8, "Struct_1408142c0_owner layout");
 }
@@ -36,8 +36,8 @@ extern "C" void sub_140816a00(void*, char*);
 namespace {
 // Struct_1408141f0_recLock: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408141f0_recLock {
-    int unk00;                          // 00
-    int unk04;                          // 04
+    int ownerThread;                          // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408141f0_recLock) == 0x8, "Struct_1408141f0_recLock layout");
 }
@@ -139,13 +139,13 @@ int CombatCoverSearch::SetCoverLocation(long long* srcRef /* src: GUESS (medium)
         // Recursive lock release: owner thread drops one level, clears owner on last level.
         _mm_lfence();
         result = GetCurrentThreadId();
-        if ((long)recLock->unk00 == (long)result) {
-            if ((long)recLock->unk04 == 1) {
-                recLock->unk00 = 0;
+        if ((long)recLock->ownerThread == (long)result) {
+            if ((long)recLock->lockCount == 1) {
+                recLock->ownerThread = 0;
                 _mm_mfence();
-                result = _InterlockedCompareExchange((volatile long*)&recLock->unk04, 0, 1);
+                result = _InterlockedCompareExchange((volatile long*)&recLock->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&recLock->unk04);
+                _InterlockedDecrement((volatile long*)&recLock->lockCount);
             }
         }
     }
@@ -164,13 +164,13 @@ unsigned long CombatCoverSearch::ReleaseSearchLock() {
     if (owner) {
         _mm_lfence();
         status = GetCurrentThreadId();
-        if ((DWORD)owner->unk00 == status) {
-            if ((long)owner->unk04 == 1) {
-                owner->unk00 = 0;
+        if ((DWORD)owner->ownerThread == status) {
+            if ((long)owner->lockCount == 1) {
+                owner->ownerThread = 0;
                 _mm_mfence();
-                return _InterlockedCompareExchange((volatile long*)&owner->unk04, 0, 1);
+                return _InterlockedCompareExchange((volatile long*)&owner->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&owner->unk04);
+                _InterlockedDecrement((volatile long*)&owner->lockCount);
             }
         }
     }

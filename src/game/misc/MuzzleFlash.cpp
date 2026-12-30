@@ -19,7 +19,7 @@ namespace {
 // Struct_1407f5c70_unk20: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407f5c70_unk20 {
     unsigned char _pad_0[0x134];
-    float unk134;  // 134
+    float fade;  // 134  src: GUESS (low) (field of NiPointLight)
 };
 static_assert(sizeof(Struct_1407f5c70_unk20) == 0x138, "Struct_1407f5c70_unk20 layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_1407f5c70_DAT_1431a5720: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407f5c70_DAT_1431a5720 {
     unsigned char _pad_0[0x20];
-    int unk20;  // 20
+    int mode;  // 20  src: GUESS (low) (field of VATS)
 };
 static_assert(sizeof(Struct_1407f5c70_DAT_1431a5720) == 0x24, "Struct_1407f5c70_DAT_1431a5720 layout");
 }
@@ -35,7 +35,7 @@ namespace {
 // Struct_1407f5c70_unk28: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407f5c70_unk28 {
     unsigned char _pad_0[0xC0];
-    unsigned int unkC0;  // C0
+    unsigned int flashDuration;  // C0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407f5c70_unk28) == 0xC4, "Struct_1407f5c70_unk28 layout");
 }
@@ -139,14 +139,14 @@ void MuzzleFlash::Update(float dt /* src: GUESS (high) */, TESObjectREFR* obj /*
                     lightIntensity = kFloat_1_copy10;
                 else
                     lightIntensity = 0.0f;
-                ((Struct_1407f5c70_unk20*)self->pointLight)->unk134 = lightIntensity;
+                ((Struct_1407f5c70_unk20*)self->pointLight)->fade = lightIntensity;
             }
             goto AFTER;
         LABEL_17:
-            ((Struct_1407f5c70_unk20*)self->pointLight)->unk134 = 0.0f;
+            ((Struct_1407f5c70_unk20*)self->pointLight)->fade = 0.0f;
         }
     AFTER:
-        if (((Struct_1407f5c70_DAT_1431a5720*)VATS_pInstance)->unk20 == 4 && g_BSTimer_SetGlobalTimeMultiplier_float > 0.0f)
+        if (((Struct_1407f5c70_DAT_1431a5720*)VATS_pInstance)->mode == 4 && g_BSTimer_SetGlobalTimeMultiplier_float > 0.0f)
             step = dt / g_BSTimer_SetGlobalTimeMultiplier_float;
         bool stateWasOff = (self->flags == 0);  // src: GUESS (low)
         self->timeRemaining = self->timeRemaining - step;
@@ -154,7 +154,7 @@ void MuzzleFlash::Update(float dt /* src: GUESS (high) */, TESObjectREFR* obj /*
             float t = self->duration - step;  // src: GUESS (low)
             self->duration = t;
             if (t <= 0.0f) {
-                *(unsigned int*)&self->duration = ((Struct_1407f5c70_unk28*)self->unk28)->unkC0;
+                *(unsigned int*)&self->duration = ((Struct_1407f5c70_unk28*)self->unk28)->flashDuration;
                 *(unsigned int*)&self->timeRemaining = 0x3DCCCCCDu;
                 self->flags = 0;
                 self->unk02 = 1;

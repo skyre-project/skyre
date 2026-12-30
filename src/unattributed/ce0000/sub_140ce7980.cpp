@@ -7,10 +7,10 @@
 namespace {
 // Struct_140ce7980_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ce7980_self {
-    int unk00;  // 00
+    int entryId;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    long long unk08;                    // 08
-    int unk10;                          // 10
+    long long text;                    // 08  src: GUESS (medium)
+    int textLength;                          // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140ce7980_self) == 0x18, "Struct_140ce7980_self layout");
@@ -24,12 +24,12 @@ extern "C" char DAT_141b58508[];
 
 extern "C" void* sub_140ce7980(Struct_140ce7980_self* self /* src: GUESS (medium) */, int value /* src: GUESS (low) */, const char* source /* src: GUESS (medium) */) {
     try {
-        self->unk08 = 0;
-        self->unk10 = 0;
-        self->unk00 = -1;
-        FormatString_27190(&self->unk08, str_D_2, 0);  // "%d", one vararg (retail sets r8 only)
-        BSString_Set_0d710(&self->unk08, source, 0);
-        self->unk00 = value;
+        self->text = 0;
+        self->textLength = 0;
+        self->entryId = -1;
+        FormatString_27190(&self->text, str_D_2, 0);  // "%d", one vararg (retail sets r8 only)
+        BSString_Set_0d710(&self->text, source, 0);
+        self->entryId = value;
         return self;
     } catch (...) {
         throw;

@@ -475,7 +475,7 @@ namespace {
 // Struct_1409d8910_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409d8910_this {
     unsigned char _pad_0[0x8918];
-    unsigned char unk8918[0x8];  // 8918  src: SHAPE (embedded object: address only)
+    unsigned char loggerMap[0x8];  // 8918  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409d8910_this) == 0x8920, "Struct_1409d8910_this layout");
 }
@@ -520,7 +520,7 @@ namespace {
 // Struct_1409dbac0_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409dbac0_owner {
     unsigned char _pad_0[0x1C8];
-    void* unk1C8;  // 1C8
+    void* virtualMachine;  // 1C8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409dbac0_owner) == 0x1D0, "Struct_1409dbac0_owner layout");
 }
@@ -602,7 +602,7 @@ namespace {
 // Struct_1409de370_form: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409de370_form {
     unsigned char _pad_0[0xDD];
-    unsigned char unkDD[0x3];  // DD  src: SHAPE (embedded object: address only)
+    unsigned char flags[0x3];  // DD  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409de370_form) == 0xE0, "Struct_1409de370_form layout");
 }
@@ -770,7 +770,7 @@ namespace {
 struct Struct_1409dbac0_base {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x208];         // 08  src: SHAPE (embedded object: address only)
-    void* unk210;                       // 210
+    void* impl;                       // 210  src: GUESS (low) (field of SkyrimVM)
 };
 static_assert(sizeof(Struct_1409dbac0_base) == 0x218, "Struct_1409dbac0_base layout");
 }
@@ -908,8 +908,8 @@ namespace {
 struct Struct_1409db8a0_owner {
     unsigned char _pad_0[0x90];
     unsigned char unk90[0x90];          // 90  src: SHAPE (embedded object: address only)
-    unsigned int unk120;                // 120
-    unsigned int unk124;                // 124
+    unsigned int owningThread;                // 120  src: GUESS (medium)
+    unsigned int lockCount;                // 124  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409db8a0_owner) == 0x128, "Struct_1409db8a0_owner layout");
 }
@@ -918,9 +918,9 @@ namespace {
 // Struct_1409e3d70_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409e3d70_cur {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    int unk10;                          // 10
-    int unk14;                          // 14
+    void* keyOwner;                        // 08  src: GUESS (medium)
+    int keyA;                          // 10  src: GUESS (medium)
+    int keyB;                          // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409e3d70_cur) == 0x18, "Struct_1409e3d70_cur layout");
 }
@@ -961,7 +961,7 @@ namespace {
 // Struct_1409de370_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409de370_owner {
     unsigned char _pad_0[0x128];
-    void* unk128;  // 128
+    void* virtualMachine;  // 128  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409de370_owner) == 0x130, "Struct_1409de370_owner layout");
 }
@@ -969,8 +969,8 @@ static_assert(sizeof(Struct_1409de370_owner) == 0x130, "Struct_1409de370_owner l
 namespace {
 // Struct_1409d8910_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409d8910_node {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* key;                        // 00  src: GUESS (medium)
+    void* logger;                        // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409d8910_node) == 0x18, "Struct_1409d8910_node layout");
@@ -1106,7 +1106,7 @@ static_assert(sizeof(Struct_1409e0ca0_watchdog) == 0x87A8, "Struct_1409e0ca0_wat
 namespace {
 // Struct_1409e3d70_created: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409e3d70_created {
-    int unk00;  // 00
+    int refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* keyOwner;                        // 08  src: GUESS (low)
     int keyA;                          // 10  src: GUESS (low)
@@ -3517,13 +3517,13 @@ bool SkyrimVM::GetOrCreateScriptLogger(const char** key /* src: GUESS (medium) *
         if (buckets) {
             Struct_1409d8910_node* node = &buckets[hash & (unsigned)((int)this->userLogMap.capacity - 1)];  // src: GUESS (medium)
             if (node->next) {
-                while ((const char*)node->unk00 != *key) {
+                while ((const char*)node->key != *key) {
                     node = (Struct_1409d8910_node*)node->next;
                     if ((char*)node == (char*)(*(clib::BSTScatterTable*)&this->postRenderQueueToWriteTo).entries) break;
                 }
-                if ((const char*)node->unk00 == *key && node->unk08 == nullptr)
+                if ((const char*)node->key == *key && node->logger == nullptr)
                     found = true;
-                else if ((const char*)node->unk00 == *key)
+                else if ((const char*)node->key == *key)
                     found = false;
             }
         }
@@ -3557,7 +3557,7 @@ bool SkyrimVM::GetOrCreateScriptLogger(const char** key /* src: GUESS (medium) *
             createdPtr = nullptr;
         }
         SkyrimScript__Logger* insertedOut = createdPtr;  // src: GUESS (low)
-        BSTScatterTable_InsertOrAssign_eba60((char*)((Struct_1409d8910_this*)this)->unk8918, key, &insertedOut, &createdOut, 0xFFFFFFFFFFFFFFFEULL, &this->userLogMapLock);
+        BSTScatterTable_InsertOrAssign_eba60((char*)((Struct_1409d8910_this*)this)->loggerMap, key, &insertedOut, &createdOut, 0xFFFFFFFFFFFFFFFEULL, &this->userLogMapLock);
         *tlsSlot = savedTls;
     }
 release:
@@ -3769,7 +3769,7 @@ __int64 SkyrimVM::ProcessEvent(TESCellFullyLoadedEvent* ownerRef /* src: GUESS (
         Struct_1409db8a0_owner* owner = (Struct_1409db8a0_owner*)*((__int64*)ownerRef);  // src: GUESS (medium)
         if (owner) {
             __int64 adjusted = (__int64)self - 0x38;  // src: GUESS (low)
-            DWORD* ownerThreadId = (DWORD*)&owner->unk120;  // src: GUESS (medium)
+            DWORD* ownerThreadId = (DWORD*)&owner->owningThread;  // src: GUESS (medium)
             BSRecursiveLock_Lock((unsigned*)ownerThreadId, 0);
             Opaque_1409db8a0_adjustedPtr* adjustedPtr = (Opaque_1409db8a0_adjustedPtr*)&adjusted;  // src: GUESS (low)
             SkyrimVM_SendOnCellLoadEvents(&owner->unk90, &adjustedPtr);
@@ -3777,13 +3777,13 @@ __int64 SkyrimVM::ProcessEvent(TESCellFullyLoadedEvent* ownerRef /* src: GUESS (
                 // fence before reading the owner thread id written by the lock holder
                 _mm_lfence();
                 if (*ownerThreadId == GetCurrentThreadId()) {
-                    if ((DWORD)owner->unk124 == 1) {
+                    if ((DWORD)owner->lockCount == 1) {
                         *ownerThreadId = 0;
                         _mm_mfence();
-                        _InterlockedCompareExchange((volatile long*)&owner->unk124, 0, 1);
+                        _InterlockedCompareExchange((volatile long*)&owner->lockCount, 0, 1);
                         return 0;
                     }
-                    _InterlockedDecrement((volatile long*)&owner->unk124);
+                    _InterlockedDecrement((volatile long*)&owner->lockCount);
                 }
             }
         }
@@ -3870,7 +3870,7 @@ long long SkyrimVM::ProcessEvent(TESContainerChangedEvent* changeRecord /* src: 
     }
     TESForm* sourceForm = TESForm_GetFormByNumericID(changeRecord->baseObj);  // src: GUESS (low)
 
-    ContainerChangedEventArguments changed(((char*)addedItemRef), (char*)removedItemRef, ((Struct_1409dbac0_owner*)owner)->unk1C8);
+    ContainerChangedEventArguments changed(((char*)addedItemRef), (char*)removedItemRef, ((Struct_1409dbac0_owner*)owner)->virtualMachine);
     if (SkyrimVM_ProcessEvent_dbac0_guard > boot_tls2a08) {
         crt_Init_thread_header(&SkyrimVM_ProcessEvent_dbac0_guard);
         if (SkyrimVM_ProcessEvent_dbac0_guard == -1) {
@@ -3880,12 +3880,12 @@ long long SkyrimVM::ProcessEvent(TESContainerChangedEvent* changeRecord /* src: 
         }
     }
     if (haveHandle) {
-        BSScript__IVirtualMachine* vm = (BSScript__IVirtualMachine*)((Struct_1409dbac0_owner*)owner)->unk1C8;
+        BSScript__IVirtualMachine* vm = (BSScript__IVirtualMachine*)((Struct_1409dbac0_owner*)owner)->virtualMachine;
         vm->SendEvent(oldHandle, &g_strOnContainerChanged, &changed);
     }
     if (newHandle != (unsigned long long)bindPolicy->EmptyHandle()) {
         if (!haveHandle) {
-            BSScript__IVirtualMachine* vm = (BSScript__IVirtualMachine*)((Struct_1409dbac0_owner*)owner)->unk1C8;
+            BSScript__IVirtualMachine* vm = (BSScript__IVirtualMachine*)((Struct_1409dbac0_owner*)owner)->virtualMachine;
             vm->SendEvent(newHandle, &g_strOnContainerChanged, &changed);
         }
         SkyrimVM_RelayEvent((SkyrimVM*)(owner - 0x48), (void*)newHandle, &g_strOnContainerChanged, &changed, 0);
@@ -3907,9 +3907,9 @@ long long SkyrimVM::ProcessEvent(TESContainerChangedEvent* changeRecord /* src: 
             }
         }
         unsigned long long eventHandle = bindPolicy->GetHandleForObject(removedItemRef->formType, removedItemRef);
-        ContainerEventArguments args((void*)sourceForm, (unsigned int)changeRecord->itemCount, newContainerRef, (char*)addedItemRef, ((Struct_1409dbac0_owner*)owner)->unk1C8);
+        ContainerEventArguments args((void*)sourceForm, (unsigned int)changeRecord->itemCount, newContainerRef, (char*)addedItemRef, ((Struct_1409dbac0_owner*)owner)->virtualMachine);
         if (((unsigned char (*)(void*, unsigned long long))(*(const SkyrimVM__ISendEventFilter_vtbl**)&filter)->ObjectPasses)(&filter, eventHandle)) {
-            BSScript__IVirtualMachine* vm = (BSScript__IVirtualMachine*)base->unk210;
+            BSScript__IVirtualMachine* vm = (BSScript__IVirtualMachine*)base->impl;
             vm->SendEvent(eventHandle, &g_strOnItemRemoved, &args);
         }
         SkyrimVM_RelayEvent((SkyrimVM*)(owner - 0x48), (void*)eventHandle, &g_strOnItemRemoved, &args, &filter);
@@ -3924,9 +3924,9 @@ long long SkyrimVM::ProcessEvent(TESContainerChangedEvent* changeRecord /* src: 
             }
         }
         unsigned long long eventHandle = bindPolicy->GetHandleForObject(addedItemRef->formType, addedItemRef);
-        ContainerEventArguments args((void*)sourceForm, (unsigned int)changeRecord->itemCount, newContainerRef, (char*)removedItemRef, ((Struct_1409dbac0_owner*)owner)->unk1C8);
+        ContainerEventArguments args((void*)sourceForm, (unsigned int)changeRecord->itemCount, newContainerRef, (char*)removedItemRef, ((Struct_1409dbac0_owner*)owner)->virtualMachine);
         if (((unsigned char (*)(void*, unsigned long long))(*(const SkyrimVM__ISendEventFilter_vtbl**)&filter)->ObjectPasses)(&filter, eventHandle)) {
-            BSScript__IVirtualMachine* vm = (BSScript__IVirtualMachine*)base->unk210;
+            BSScript__IVirtualMachine* vm = (BSScript__IVirtualMachine*)base->impl;
             vm->SendEvent(eventHandle, &g_strOnItemAdded, &args);
         }
         SkyrimVM_RelayEvent((SkyrimVM*)(owner - 0x48), (void*)eventHandle, &g_strOnItemAdded, &args, &filter);
@@ -4413,12 +4413,12 @@ __int64 SkyrimVM::ProcessEvent(TESQuestInitEvent* formIdPtr /* src: GUESS (mediu
     Struct_1409de370_owner* owner /* src: GUESS (low) */ = (Struct_1409de370_owner*)this;
     TESForm* form = TESForm_GetFormByNumericID(*((unsigned int*)formIdPtr));  // src: GUESS (low)
     if (form && form->formType == 0x4d) {
-        BSScript__IObjectHandlePolicy* container = (BSScript__IObjectHandlePolicy*)((BSScript__IVirtualMachine*)owner->unk128)->GetObjectHandlePolicy1();  // src: GUESS (low)
+        BSScript__IObjectHandlePolicy* container = (BSScript__IObjectHandlePolicy*)((BSScript__IVirtualMachine*)owner->virtualMachine)->GetObjectHandlePolicy1();  // src: GUESS (low)
         char* entry = (char*)container->GetHandleForObject(form->formType, form);  // src: GUESS (low)
         char* entryCopy = entry;  // src: GUESS (low)
-        if ((*((unsigned char*)((Struct_1409de370_form*)form)->unkDD) & 1) == 0) {
-            ((BSScript__IVirtualMachine*)owner->unk128)->ResetAllBoundObjects((uint64_t)entry);
-            char* target = (char*)owner->unk128;  // src: GUESS (low)
+        if ((*((unsigned char*)((Struct_1409de370_form*)form)->flags) & 1) == 0) {
+            ((BSScript__IVirtualMachine*)owner->virtualMachine)->ResetAllBoundObjects((uint64_t)entry);
+            char* target = (char*)owner->virtualMachine;  // src: GUESS (low)
             Hold g(target);  // src: GUESS (low)
             unsigned int count = ((TESQuest*)form)->aliases.size;  // src: GUESS (low)
             if (count) {
@@ -4436,7 +4436,7 @@ __int64 SkyrimVM::ProcessEvent(TESQuestInitEvent* formIdPtr /* src: GUESS (mediu
         }
         StoryEventPayload* extra = (StoryEventPayload*)*(char**)&((TESQuest*)form)->startEventData;  // src: GUESS (low)
         if (extra)
-            SkyrimScript_TranslateAndDispatchStoryEvent(entryCopy, extra, owner->unk128);  // src: GUESS (low)
+            SkyrimScript_TranslateAndDispatchStoryEvent(entryCopy, extra, owner->virtualMachine);  // src: GUESS (low)
     }
     return 0;
 }
@@ -5031,7 +5031,7 @@ long long SkyrimVM::FindOrInsertEntry(void* keyOwner /* src: GUESS (medium) */, 
             if (prev && _InterlockedExchangeAdd((volatile long*)prev, -1) == 1)
                 ((void (*)(char*))&operator_delete_sized)((char*)prev);
         }
-        if (cur->unk08 == keyOwner && cur->unk10 == keyA && cur->unk14 == keyB) {
+        if (cur->keyOwner == keyOwner && cur->keyA == keyA && cur->keyB == keyB) {
             matched = true;
             if (!cur)
                 goto LABEL_21;
@@ -5053,7 +5053,7 @@ LABEL_21:
     created = (Struct_1409e3d70_created*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
     newRef = (char*)created;
     if (created) {
-        created->unk00 = 0;
+        created->refCount = 0;
         created->keyOwner = keyOwner;
         created->keyA = keyA;
         created->keyB = keyB;

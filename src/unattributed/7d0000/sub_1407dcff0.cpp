@@ -9,7 +9,7 @@ namespace {
 struct Struct_1407dcff0_entryBase {
     char* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x48];
-    unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
+    unsigned char firstEntry[0x8];  // 50  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407dcff0_entryBase) == 0x58, "Struct_1407dcff0_entryBase layout");
 }
@@ -17,10 +17,10 @@ static_assert(sizeof(Struct_1407dcff0_entryBase) == 0x58, "Struct_1407dcff0_entr
 namespace {
 // Struct_1407dcff0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407dcff0_entry {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long firstReference;                    // 00  src: GUESS (low)
+    long long secondReference;                    // 08  src: GUESS (low)
     unsigned char _pad_10[0x58];
-    unsigned char unk68[0x1];  // 68 only its address is used: extent unknown
+    unsigned char nextEntry[0x1];  // 68 only its address is used: extent unknown  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407dcff0_entry) == 0x70, "Struct_1407dcff0_entry layout");
 }
@@ -35,14 +35,14 @@ extern "C" void sub_1407dcff0(int* self, bool freeMem /* src: GUESS (medium) */)
         Struct_1407dcff0_entryBase* entryBase = (Struct_1407dcff0_entryBase*)(self + 2);  // src: GUESS (medium)
         if (capacity >= 0) entryBase = (Struct_1407dcff0_entryBase*)entryBase->next;
         if (self[0x20a] != 0) {
-            Struct_1407dcff0_entry* entry = (Struct_1407dcff0_entry*)&entryBase->unk50;  // src: GUESS (medium) (first handle pair)
+            Struct_1407dcff0_entry* entry = (Struct_1407dcff0_entry*)&entryBase->firstEntry;  // src: GUESS (medium) (first handle pair)
             do {
                 // release both owned handles, then null them
-                if (entry->unk08 != 0) hkReferencedObject_RemoveReference((void*)entry->unk08);
-                entry->unk08 = 0;
-                if (entry->unk00 != 0) hkReferencedObject_RemoveReference((void*)entry->unk00);
-                entry->unk00 = 0;
-                entry = (Struct_1407dcff0_entry*)&entry->unk68;
+                if (entry->secondReference != 0) hkReferencedObject_RemoveReference((void*)entry->secondReference);
+                entry->secondReference = 0;
+                if (entry->firstReference != 0) hkReferencedObject_RemoveReference((void*)entry->firstReference);
+                entry->firstReference = 0;
+                entry = (Struct_1407dcff0_entry*)&entry->nextEntry;
                 --remaining;
             } while (remaining != 0);
         }

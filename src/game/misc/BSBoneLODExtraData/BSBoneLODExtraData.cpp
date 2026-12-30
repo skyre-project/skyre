@@ -108,7 +108,7 @@ namespace {
 struct Struct_140fff970_entry {
     unsigned int keyVal;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char boneName[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fff970_entry) == 0x10, "Struct_140fff970_entry layout");
 }
@@ -117,8 +117,8 @@ namespace {
 namespace {
 // Struct_140fff970_entries: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fff970_entries {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* entries;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -377,7 +377,7 @@ void BSBoneLODExtraData::AddBoneLODData(unsigned int key /* src: GUESS (medium) 
         unsigned int probe = keyVal;  // src: GUESS (medium)
         while (index == 0xFFFFFFFF) {
             unsigned int mid = lo + ((hi - lo) >> 1);  // src: GUESS (medium)
-            unsigned int* midKey = (unsigned int*)(entries->unk00 + 0x10 * (size_t)mid);  // src: GUESS (medium)
+            unsigned int* midKey = (unsigned int*)(entries->entries + 0x10 * (size_t)mid);  // src: GUESS (medium)
             if (probe > *midKey) {
                 lo = (int)mid + 1;
             } else if (probe >= *midKey) {
@@ -404,11 +404,11 @@ insert: {
     SearchFunctor f;  // src: GUESS (medium) (functor for the helper call)
     f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     f.self = (char*)entries;
-    if (BSTArrayBase_InsertUninitialized(&entries->count, &f, entries->unk00,
-                                         entries->unk08, index, 16)) {
-        Struct_140fff970_entry* entry = (Struct_140fff970_entry*)(entries->unk00 + 0x10 * (size_t)index);  // src: GUESS (medium)
+    if (BSTArrayBase_InsertUninitialized(&entries->count, &f, entries->entries,
+                                         entries->capacity, index, 16)) {
+        Struct_140fff970_entry* entry = (Struct_140fff970_entry*)(entries->entries + 0x10 * (size_t)index);  // src: GUESS (medium)
         entry->keyVal = keyVal;
-        BSFixedString_ctor_b1040(&entry->unk08, &g.h);
+        BSFixedString_ctor_b1040(&entry->boneName, &g.h);
     }
 }
 }

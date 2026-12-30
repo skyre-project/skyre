@@ -6,7 +6,7 @@ namespace {
 // Struct_1412f29c0_s_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1412f29c0_s_2 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char text[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412f29c0_s_2) == 0x20, "Struct_1412f29c0_s_2 layout");
 }
@@ -15,10 +15,10 @@ namespace {
 // Struct_1412f29c0_s: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1412f29c0_s {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* name;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x18];
-    unsigned long long unk28;           // 28
-    unsigned long long unk30;           // 30
+    unsigned long long length;           // 28  src: GUESS (medium)
+    unsigned long long capacity;           // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412f29c0_s) == 0x38, "Struct_1412f29c0_s layout");
 }
@@ -36,14 +36,14 @@ extern "C" unsigned long long* sub_1412f29c0(unsigned long long* source /* src: 
         do {
             *(unsigned long long*)d = *(unsigned long long*)s;
             const char* p = str_Empty_19;
-            if (s->unk08)
-                p = s->unk08;
+            if (s->name)
+                p = s->name;
             BSString_Set_0d710((BSStr*)(d + 8), p, 0);
-            char* sp = (char*)((Struct_1412f29c0_s_2*)s)->unk18;
+            char* sp = (char*)((Struct_1412f29c0_s_2*)s)->text;
             if (d + 0x18 != sp) {
-                if (s->unk30 >= 0x10)
+                if (s->capacity >= 0x10)
                     sp = *(char**)sp;
-                std_string_assign_0d1b0((long long*)(d + 0x18), sp, s->unk28);
+                std_string_assign_0d1b0((long long*)(d + 0x18), sp, s->length);
             }
             ++s;
             d += 0x38;

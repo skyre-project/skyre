@@ -12,9 +12,9 @@ namespace {
 // Struct_140e503e0_table: the fields this code uses; src: SHAPE (7 accesses, class not known)
 struct Struct_140e503e0_table {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
-    void* unk20;                        // 20
+    unsigned long long probe;           // 10  src: GUESS (medium)
+    unsigned long long key;           // 18  src: GUESS (low)
+    void* fontHandle;                        // 20  src: GUESS (medium)
 };
 }
 extern "C" void GFxFontHandle_Release(void* self);  // 140d4fb80
@@ -51,12 +51,12 @@ extern "C" unsigned long long* sub_140e503e0(GFxHashTableRef* tableRef /* src: G
             unsigned long long remaining = (((unsigned long long*)tableRef->buckets))[1] + 1;  // src: GUESS (medium) old bucket count
             do {
                 unsigned long long* table = (unsigned long long*)tableRef->buckets;  // src: GUESS (medium) current old table
-                if (((Struct_140e503e0_table*)((char*)table + offset))->unk10 != 0xFFFFFFFFFFFFFFFEULL) {
-                    BSTHashMap_InsertOrReplace(&newTable, heap, (char*)table + offset + 0x18, ((Struct_140e503e0_table*)((char*)table + offset))->unk18);
-                    Struct_140d4fb80* entryValue = *(Struct_140d4fb80**)&((Struct_140e503e0_table*)((char*)table + offset))->unk20;  // src: GUESS (low) owned pointer [retyped entryValue -> Struct_140d4fb80: GUESS (confidence: low), read off the code]
+                if (((Struct_140e503e0_table*)((char*)table + offset))->probe != 0xFFFFFFFFFFFFFFFEULL) {
+                    BSTHashMap_InsertOrReplace(&newTable, heap, (char*)table + offset + 0x18, ((Struct_140e503e0_table*)((char*)table + offset))->key);
+                    Struct_140d4fb80* entryValue = *(Struct_140d4fb80**)&((Struct_140e503e0_table*)((char*)table + offset))->fontHandle;  // src: GUESS (low) owned pointer [retyped entryValue -> Struct_140d4fb80: GUESS (confidence: low), read off the code]
                     if (entryValue)
                         GFxFontHandle_Release(entryValue);
-                    ((Struct_140e503e0_table*)((char*)table + offset))->unk10 = 0xFFFFFFFFFFFFFFFEULL;
+                    ((Struct_140e503e0_table*)((char*)table + offset))->probe = 0xFFFFFFFFFFFFFFFEULL;
                 }
                 offset += 0x18;
                 --remaining;
@@ -72,11 +72,11 @@ extern "C" unsigned long long* sub_140e503e0(GFxHashTableRef* tableRef /* src: G
             unsigned long long remaining = ((Struct_140e503e0*)result)->unk08 + 1;  // src: GUESS (medium) bucket count
             do {
                 unsigned long long* table = (unsigned long long*)tableRef->buckets;  // src: GUESS (medium) current table
-                if (((Struct_140e503e0_table*)((char*)table + offset))->unk10 != 0xFFFFFFFFFFFFFFFEULL) {
-                    Struct_140d4fb80* entryValue = *(Struct_140d4fb80**)&((Struct_140e503e0_table*)((char*)table + offset))->unk20;  // src: GUESS (low) owned pointer
+                if (((Struct_140e503e0_table*)((char*)table + offset))->probe != 0xFFFFFFFFFFFFFFFEULL) {
+                    Struct_140d4fb80* entryValue = *(Struct_140d4fb80**)&((Struct_140e503e0_table*)((char*)table + offset))->fontHandle;  // src: GUESS (low) owned pointer
                     if (entryValue)
                         GFxFontHandle_Release(entryValue);
-                    ((Struct_140e503e0_table*)((char*)table + offset))->unk10 = 0xFFFFFFFFFFFFFFFEULL;
+                    ((Struct_140e503e0_table*)((char*)table + offset))->probe = 0xFFFFFFFFFFFFFFFEULL;
                 }
                 offset += 0x18;
                 --remaining;

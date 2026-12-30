@@ -8,9 +8,9 @@ namespace {
 // Struct_1410508e0_self_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1410508e0_self_b {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int threadId;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
-    void* unk30;  // 30
+    void* thread;  // 30  src: GUESS (medium)
 };
 }
 
@@ -18,7 +18,7 @@ namespace {
 // Struct_1410508e0_blk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410508e0_blk {
     unsigned char _pad_0[0x768];
-    int unk768;  // 768
+    int memoryTag;  // 768  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410508e0_blk) == 0x76C, "Struct_1410508e0_blk layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_1410508e0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410508e0_self {
     unsigned char _pad_0[0x128];
-    int unk128;  // 128
+    int threadCount;  // 128  src: GUESS (medium)
     unsigned char _pad_12C[0x4];
 };
 static_assert(sizeof(Struct_1410508e0_self) == 0x130, "Struct_1410508e0_self layout");
@@ -54,21 +54,21 @@ struct TagScope {
 extern "C" void sub_1410508e0(Struct_1410508e0_self* memMgr /* src: GUESS (low) */) {
     Struct_1410508e0_self* self = memMgr;
     EnterCriticalSection((LPCRITICAL_SECTION)self);
-    if (self->unk128 < 0x10) {
+    if (self->threadCount < 0x10) {
         char** tls = (char**)__readgsqword(0x58);
         Struct_1410508e0_blk* blk = (Struct_1410508e0_blk*)tls[g_tls_index];
-        TagScope tag((int*)&blk->unk768, 0x2F);
-        long long r14 = 2LL * self->unk128;
+        TagScope tag((int*)&blk->memoryTag, 0x2F);
+        long long r14 = 2LL * self->threadCount;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_OneTimeInit(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         void* p = MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, 0x258, 0, false);
         if (p) {
             p = HavokThread_ctor(p, HavokThreadNameSC, 0x5000, true, 3);
         }
-        ((Struct_1410508e0_self_b*)(&((unsigned long long*)self)[r14]))->unk30 = p;
+        ((Struct_1410508e0_self_b*)(&((unsigned long long*)self)[r14]))->thread = p;
         hkThreadMemory_InitThreadState(p);
-        *(DWORD*)&((Struct_1410508e0_self_b*)(&((unsigned long long*)self)[r14]))->unk28 = GetCurrentThreadId();
-        ++self->unk128;
+        *(DWORD*)&((Struct_1410508e0_self_b*)(&((unsigned long long*)self)[r14]))->threadId = GetCurrentThreadId();
+        ++self->threadCount;
     }
     LeaveCriticalSection((LPCRITICAL_SECTION)self);
 }

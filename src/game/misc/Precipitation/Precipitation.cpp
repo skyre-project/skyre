@@ -16,7 +16,7 @@
 namespace {
 // Struct_14040f530_DAT_143436270_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14040f530_DAT_143436270_el {
-    unsigned char unk00[0x18];  // 00
+    unsigned char renderableRoot[0x18];  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14040f530_DAT_143436270_el) == 0x18, "Struct_14040f530_DAT_143436270_el layout");
 }
@@ -25,7 +25,7 @@ namespace {
 // Struct_14040f530_accumulator: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14040f530_accumulator {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* camera;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14040f530_accumulator) == 0x18, "Struct_14040f530_accumulator layout");
 }
@@ -34,7 +34,7 @@ namespace {
 // Struct_14040f530_slot58: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14040f530_slot58 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14040f530_slot58) == 0x10, "Struct_14040f530_slot58 layout");
 }
@@ -78,7 +78,7 @@ namespace {
 // Struct_14040f530_slot50: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14040f530_slot50 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14040f530_slot50) == 0xC, "Struct_14040f530_slot50 layout");
 }
@@ -188,21 +188,21 @@ void Precipitation::SetupMask() {
     if (ref) incref_obj((NiRefObject*)ref);
     this->UpdateProjection((Opaque_14040f890_camHolder__p*)&ref);  // Precipitation::UpdateProjection
     BSCullingProcess_Reset(self->occlusionData.cullingProcess);  // BSCullingProcess::Reset
-    ((Struct_14040f530_accumulator*)self->occlusionData.accumulator)->unk10 = self->occlusionData.camera;
+    ((Struct_14040f530_accumulator*)self->occlusionData.accumulator)->camera = self->occlusionData.camera;
 
     void* cullingProcess[14];  // src: GUESS (medium) 0x70 culling-process object (retail rsp+0x30..0xa0); initialised below
     BSCullingProcess_CullingContext_ctor(cullingProcess);  // BSCullingProcess::CullingContext::CullingContext
     Opaque_14040f530_slot58* slot58 = (Opaque_14040f530_slot58*)self->occlusionData.accumulator;  // src: GUESS (low)
     if (cullingProcess[0] != slot58) {
         void* old = cullingProcess[0];  // src: GUESS (low)
-        if (slot58) _InterlockedIncrement((volatile long*)((Struct_14040f530_slot58*)slot58)->unk08);
+        if (slot58) _InterlockedIncrement((volatile long*)((Struct_14040f530_slot58*)slot58)->refCount);
         cullingProcess[0] = slot58;
         decref_obj(old);
     }
     Struct_14040f530_slot50* slot50 = (Struct_14040f530_slot50*)self->occlusionData.camera;  // src: GUESS (low)
     if (cullingProcess[2] != slot50) {
         void* old = cullingProcess[2];  // src: GUESS (low)
-        if (slot50) _InterlockedIncrement((volatile long*)&slot50->unk08);
+        if (slot50) _InterlockedIncrement((volatile long*)&slot50->refCount);
         cullingProcess[2] = slot50;
         decref_obj(old);
     }
@@ -230,7 +230,7 @@ __int64 Precipitation::RenderMask(void* transformBlock /* src: GUESS (medium) wr
     BSGraphics_State_SetCameraData(g_BSGraphics_ShadowSampleSet, *(void**)((__int64)this + 0x50), 0);
     NiCamera* camera = Main_spWorldRoot->camera;  // src: GUESS (medium) camera held by the global
     if (camera)
-        _InterlockedIncrement((volatile long*)((Struct_14040f530_slot58*)camera)->unk08);  // take a reference while the camera is in use
+        _InterlockedIncrement((volatile long*)((Struct_14040f530_slot58*)camera)->refCount);  // take a reference while the camera is in use
     RefGuard g = {(char*)camera};
     NiAVObject* origin = (NiAVObject*)*(char**)((__int64)this + 0x50);  // src: GUESS (low) reference object at this+0x50
     float diffZ = camera->world.translate.z - origin->world.translate.z;  // src: GUESS (low) camera-minus-origin delta

@@ -6,16 +6,16 @@ namespace {
 // Struct_140ab83b0_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ab83b0_obj {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int memSizeAndFlags;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* unk10;                        // 10
-    unsigned int unk18;                 // 18
+    unsigned int readerMemFlags;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    void* unk20;                        // 20
+    void* readerSocket;                        // 20  src: GUESS (medium)
     void* unk28;                        // 28
-    unsigned int unk30;                 // 30
+    unsigned int writerMemFlags;                 // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
-    void* unk38;  // 38
+    void* writerSocket;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ab83b0_obj) == 0x40, "Struct_140ab83b0_obj layout");
 }
@@ -31,14 +31,14 @@ void* hkSocket::Construct_140ab83b0() {
     SKD_FN(140ab83b0);
     Struct_140ab83b0_obj* self /* src: GUESS (high) */ = (Struct_140ab83b0_obj*)this;
     Struct_140ab83b0_obj* obj = self;  // src: GUESS (medium) byte view of the object for field offsets
-    obj->unk08 = 0x1ffff;
+    obj->memSizeAndFlags = 0x1ffff;
     obj->unk00 = hkSocket_vftable;
-    obj->unk18 = 0x1ffff;
+    obj->readerMemFlags = 0x1ffff;
     obj->unk10 = hkSocket_ReaderAdapter_vftable;
     obj->unk28 = hkSocket_WriterAdapter_vftable;
-    obj->unk30 = 0x1ffff;
-    obj->unk20 = self;
-    obj->unk38 = self;
+    obj->writerMemFlags = 0x1ffff;
+    obj->readerSocket = self;
+    obj->writerSocket = self;
     // run the one-time init hook only once per process
     if (!hkSocket_s_platformNetInitialized && hkSocket_s_platformNetInit) {
         hkSocket_s_platformNetInit();

@@ -10,8 +10,8 @@ struct Struct_141463410_a1 {
     unsigned char _pad_8[0x10];
     void* unk18;  // 18
     unsigned char _pad_20[0x40];
-    void* unk60;                        // 60
-    unsigned char unk68[0x8];           // 68  src: SHAPE (embedded object: address only)
+    void* userData;                        // 60  src: GUESS (low)
+    unsigned char deleter[0x8];           // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141463410_a1) == 0x70, "Struct_141463410_a1 layout");
 }
@@ -26,10 +26,10 @@ extern "C" char* sub_141463410(Struct_141463410_a1* self, char flags) {
     *(void**)self = DAT_141b1cd40;
     self->unk18 = DAT_141b1cd78;
     bnet_Subscription_Detach((char*)&self->unk18);
-    void (*function)(void*) = *(void (**)(void*))(&self->unk68);
+    void (*function)(void*) = *(void (**)(void*))(&self->deleter);
     if (function)
-        function(self->unk60);
-    self->unk60 = nullptr;
+        function(self->userData);
+    self->userData = nullptr;
     self->unk18 = bnet_impl_Observable_AsyncOperation_vftable;
     bnet_Subscription_Detach((char*)&self->unk18);
     *(void**)self = bnet_Job_vftable;

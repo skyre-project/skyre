@@ -6,12 +6,12 @@ namespace {
 // Struct_140ec6360_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ec6360_self {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];           // 28
+    unsigned char entries[0x8];           // 28  src: GUESS (medium)
     long long unk30;                    // 30
     unsigned char _pad_38[0x8];
-    int unk40;  // 40
+    int count;  // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
-    void* unk48;  // 48
+    void* ownedNode;  // 48  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ec6360_self) == 0x50, "Struct_140ec6360_self layout");
 }
@@ -32,12 +32,12 @@ struct Node {
 }
 extern "C" void sub_140ec6360(Struct_140ec6360_self* self) {
     if (self->unk30 != 0) {
-        BSScrapArrayAllocator_Deallocate(&self->unk28);
-        self->unk40 = 0;
+        BSScrapArrayAllocator_Deallocate(&self->entries);
+        self->count = 0;
     }
-    Node* owned = (Node*)self->unk48;  // src: GUESS (medium)
+    Node* owned = (Node*)self->ownedNode;  // src: GUESS (medium)
     if (owned) {
-        self->unk48 = 0;
+        self->ownedNode = 0;
         delete owned;  // src: GUESS (low)
     }
 }

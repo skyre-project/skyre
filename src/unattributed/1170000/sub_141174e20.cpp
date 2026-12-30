@@ -8,7 +8,7 @@ namespace {
 // Struct_141174e20_entries_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141174e20_entries_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char entryValue[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141174e20_entries_2) == 0x10, "Struct_141174e20_entries_2 layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_141174e20_entries: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141174e20_entries {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141174e20_entries) == 0x18, "Struct_141174e20_entries layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_141174e20_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141174e20_self {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char capacity[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141174e20_self) == 0x8, "Struct_141174e20_self layout");
 }
@@ -43,20 +43,20 @@ extern "C" long long sub_141174e20(clib::BSTScatterTableBody* self /* src: GUESS
                 do {
                     --count;
                     // release each entry's payload only if its flag is set
-                    if (entries->unk10) {
-                        ((void (*)(char*, char*))EmptyFunction_77100)((char*)entries, (char*)((Struct_141174e20_entries_2*)entries)->unk08);
-                        entries->unk10 = 0;
+                    if (entries->next) {
+                        ((void (*)(char*, char*))EmptyFunction_77100)((char*)entries, (char*)((Struct_141174e20_entries_2*)entries)->entryValue);
+                        entries->next = 0;
                     }
                     ++entries;
                 } while (count);
                 entries = (Struct_141174e20_entries*)self->entries;
             }
             MemoryManager_DeallocateWithTLSMode(entries);
-            *(long long*)((Struct_141174e20_self*)self)->unk04 = 0;
+            *(long long*)((Struct_141174e20_self*)self)->capacity = 0;
             self->entries = 0;
             self->good = 0;
         } else {
-            *(long long*)((Struct_141174e20_self*)self)->unk04 = 0;
+            *(long long*)((Struct_141174e20_self*)self)->capacity = 0;
             self->good = 0;
         }
     } catch (...) {

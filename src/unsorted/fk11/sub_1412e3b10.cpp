@@ -46,7 +46,7 @@ namespace {
 // Struct_1412e3b10_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412e3b10_ctx {
     unsigned char _pad_0[0x1A70];
-    void* unk1A70;  // 1A70
+    void* network;  // 1A70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412e3b10_ctx) == 0x1A78, "Struct_1412e3b10_ctx layout");
 }
@@ -161,7 +161,7 @@ extern "C" void* sub_1412e3b10(Opaque_1412e3b10_a1* operation /* src: GUESS (low
             tp.pad1 = nullptr;
 
             Struct_1412e3b10_ctx* ctx = (Struct_1412e3b10_ctx*)bnet_GetGlobalContext();
-            bnet_Network_StartRequest(ctx->unk1A70, operation, &tp);
+            bnet_Network_StartRequest(ctx->network, operation, &tp);
         }
     }
     return operation;

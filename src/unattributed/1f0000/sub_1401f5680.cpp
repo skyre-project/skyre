@@ -10,8 +10,8 @@ namespace {
 // Struct_1401f5680_elem: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401f5680_elem {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // +08
-    long long unk10;                    // 10
+    unsigned char mappedItem[0x8];  // +08  src: GUESS (low)
+    long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401f5680_elem) == 0x18, "Struct_1401f5680_elem layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_1401f5680_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401f5680_self {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];           // 04  src: SHAPE (embedded object: address only)
+    unsigned char capacityAndFree[0x4];           // 04  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401f5680_self) == 0x8, "Struct_1401f5680_self layout");
 }
@@ -36,9 +36,9 @@ extern "C" void sub_1401f5680(clib::BSTScatterTableBody* self) {
     if (count != 0) {
       do {
         count--;
-        if (((Struct_1401f5680_elem*)elem)->unk10 != 0) {  // element has a live owned pointer
-          EH(EmptyFunction_f58e0(elem, (char*)&((Struct_1401f5680_elem*)elem)->unk08[0]));
-          ((Struct_1401f5680_elem*)elem)->unk10 = 0;
+        if (((Struct_1401f5680_elem*)elem)->next != 0) {  // element has a live owned pointer
+          EH(EmptyFunction_f58e0(elem, (char*)&((Struct_1401f5680_elem*)elem)->mappedItem[0]));
+          ((Struct_1401f5680_elem*)elem)->next = 0;
           EH(BSFixedString_Release(elem));
         }
         elem += 0x18;
@@ -47,11 +47,11 @@ extern "C" void sub_1401f5680(clib::BSTScatterTableBody* self) {
     }
     if (MemoryManager_Instance_uiinitFence != 2) EH(MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence));  // one-time init guard
     EH(MemoryManager_Instance_cbuffer.Deallocate(elem, 0));  // MemoryManager::Deallocate
-    *(long long*)((Struct_1401f5680_self*)self)->unk04 = 0;
+    *(long long*)((Struct_1401f5680_self*)self)->capacityAndFree = 0;
     self->entries = 0;
     self->good = 0;
   } else {
-    *(long long*)((Struct_1401f5680_self*)self)->unk04 = 0;
+    *(long long*)((Struct_1401f5680_self*)self)->capacityAndFree = 0;
     self->good = 0;
   }
 }

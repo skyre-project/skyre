@@ -16,10 +16,10 @@ static_assert(sizeof(Struct_1401f3eb0_removedVal) == 0x38, "Struct_1401f3eb0_rem
 namespace {
 // Struct_1401f3eb0_map: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401f3eb0_map {
-    unsigned int unk00;  // 00
+    unsigned int entryCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x10];
-    unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
+    unsigned int capacity;                 // 14  src: GUESS (medium)
+    unsigned int freeCount;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
     void* sentinel;  // 20  src: GUESS (low)
     unsigned char _pad_28[0x8];
@@ -55,7 +55,7 @@ struct TempFixedStr {
 }  // namespace
 
 extern "C" void* sub_1401f3eb0(Struct_1401f3eb0_map* map /* src: GUESS (medium) */, u64* key /* src: GUESS (medium) */) {
-    if (!map->unk00)  // empty map: nothing to remove
+    if (!map->entryCount)  // empty map: nothing to remove
         return nullptr;
 
     unsigned hash;  // src: GUESS (medium)
@@ -65,7 +65,7 @@ extern "C" void* sub_1401f3eb0(Struct_1401f3eb0_map* map /* src: GUESS (medium) 
     if (!buckets)
         return nullptr;
 
-    Entry* cur = &buckets[hash & (map->unk14 - 1)];  // src: GUESS (medium)
+    Entry* cur = &buckets[hash & (map->capacity - 1)];  // src: GUESS (medium)
     if (!cur->next)
         return nullptr;
 
@@ -100,7 +100,7 @@ extern "C" void* sub_1401f3eb0(Struct_1401f3eb0_map* map /* src: GUESS (medium) 
         next->next = nullptr;
     }
 
-    ++map->unk18;
+    ++map->freeCount;
     if (removedVal) {
         // sub_14017eed0 = GetGlobalBSFixedString; each temp copies the global string into the field
         {
@@ -111,7 +111,7 @@ extern "C" void* sub_1401f3eb0(Struct_1401f3eb0_map* map /* src: GUESS (medium) 
             TempFixedStr tmp(InputEvent_QUserEvent_7eed0());  // src: GUESS (low)
             BSFixedString_assign_b11e0(&removedVal->unk30, &tmp.data);  // src: GUESS (low)
         }
-        --map->unk00;
+        --map->entryCount;
     }
     return removedVal;  // src: GUESS (low)
 }

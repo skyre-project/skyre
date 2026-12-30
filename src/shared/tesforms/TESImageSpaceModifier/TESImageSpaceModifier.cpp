@@ -171,8 +171,8 @@ extern "C" char DAT_1431cc630[];
 namespace {
 // Struct_1402a78a0_alloc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402a78a0_alloc {
-    unsigned long long unk00;           // 00
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned long long keyCount;           // 00  src: GUESS (medium)
+    unsigned char keys[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402a78a0_alloc) == 0x10, "Struct_1402a78a0_alloc layout");
 }
@@ -189,7 +189,7 @@ namespace {
 struct Struct_1402a78a0_ownerHolder {
     unsigned char _pad_0[0x28];
     void* ref;                        // 28  src: GUESS (low)
-    unsigned int unk30;                 // 30
+    unsigned int lastKeyIndex;                 // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_1402a78a0_ownerHolder) == 0x38, "Struct_1402a78a0_ownerHolder layout");
@@ -200,9 +200,9 @@ struct Struct_1402a78a0_owner {
     unsigned char _pad_0[0x10];
     int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    void* unk18;                        // 18
+    void* keys;                        // 18  src: GUESS (low) (field of NiColorData)
     unsigned int capacity;                 // 20  src: GUESS (low)
-    unsigned char unk24;                // 24
+    unsigned char keySize;                // 24  src: GUESS (low) (field of NiColorData)
     unsigned char _pad_25[0x3];
 };
 static_assert(sizeof(Struct_1402a78a0_owner) == 0x28, "Struct_1402a78a0_owner layout");
@@ -541,8 +541,8 @@ char TESImageSpaceModifier::RemoveKeyAtStep(void* ownerHolder__p) {
     if (owner) {
         count = owner->count;
         capacity = owner->capacity;
-        flag = owner->unk24;
-        data = (char*)owner->unk18;
+        flag = owner->keySize;
+        data = (char*)owner->keys;
     } else {
         count = 0;
         capacity = 0;
@@ -562,8 +562,8 @@ char TESImageSpaceModifier::RemoveKeyAtStep(void* ownerHolder__p) {
     char* elems;  // src: GUESS (medium)
     Struct_1402a78a0_alloc* alloc = (Struct_1402a78a0_alloc*)MemoryManager_Allocate_0ba30(allocSize);  // src: GUESS (medium)
     if (alloc) {
-        alloc->unk00 = n;
-        elems = (char*)&alloc->unk08;
+        alloc->keyCount = n;
+        elems = (char*)&alloc->keys;
         EHVectorConstructorIterator(elems, 0x14, n, NiLinColorKey_ctor, EmptyFunction_a8ba0);
     } else {
         elems = 0;
@@ -604,7 +604,7 @@ char TESImageSpaceModifier::RemoveKeyAtStep(void* ownerHolder__p) {
         }
     }
     ((NiColorData*)ownerHolder->ref)->ReplaceAnim(elems, lastIdx, capacity);
-    ownerHolder->unk30 = 0;
+    ownerHolder->lastKeyIndex = 0;
     return 1;
 }
 

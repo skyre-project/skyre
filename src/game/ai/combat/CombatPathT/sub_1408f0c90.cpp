@@ -9,7 +9,7 @@ namespace {
 // Struct_1408f0c90_fetched: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408f0c90_fetched {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408f0c90_fetched) == 0xC, "Struct_1408f0c90_fetched layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_1408f0c90_newRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408f0c90_newRef {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408f0c90_newRef) == 0xC, "Struct_1408f0c90_newRef layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_1408f0c90_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408f0c90_oldRef {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408f0c90_oldRef) == 0xC, "Struct_1408f0c90_oldRef layout");
 }
@@ -57,18 +57,18 @@ extern "C" void sub_1408f0c90(Struct_1408f0c90_slot* slot /* src: GUESS (medium)
     (*(void (**)(void*, char**))(*(char**)g.d + 0x68))(g.d, (char**)&fetched);
     Struct_1408f0c90_newRef* newRef = (Struct_1408f0c90_newRef*)fetched;  // src: GUESS (medium) refcount at +8
     if (fetched)
-        _InterlockedIncrement((volatile long*)&fetched->unk08);
+        _InterlockedIncrement((volatile long*)&fetched->refCount);
     Struct_1408f0c90_oldRef* oldRef = (Struct_1408f0c90_oldRef*)slot->ref;  // src: GUESS (medium)
     if ((char*)newRef != (char*)oldRef) {
         if (newRef)
-            _InterlockedIncrement((volatile long*)&newRef->unk08);
+            _InterlockedIncrement((volatile long*)&newRef->refCount);
         slot->ref = newRef;
         // release previous value; delete via vtbl slot 0 when count hits zero
-        if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->unk08, -1) == 1)
+        if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->refCount, -1) == 1)
             ((PolymorphicObject*)oldRef)->DeletingDtor(1);
     }
-    if (newRef && _InterlockedExchangeAdd((volatile long*)&newRef->unk08, -1) == 1)
+    if (newRef && _InterlockedExchangeAdd((volatile long*)&newRef->refCount, -1) == 1)
         ((PolymorphicObject*)newRef)->DeletingDtor(1);
-    if (fetched && _InterlockedExchangeAdd((volatile long*)&fetched->unk08, -1) == 1)
+    if (fetched && _InterlockedExchangeAdd((volatile long*)&fetched->refCount, -1) == 1)
         ((PolymorphicObject*)fetched)->DeletingDtor(1);
 }

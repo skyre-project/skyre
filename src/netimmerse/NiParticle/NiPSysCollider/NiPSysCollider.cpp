@@ -29,9 +29,9 @@ namespace {
 // Struct_140fc1fe0_cloneEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fc1fe0_cloneEntry {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;  // 18
+    unsigned long long spawnModifier;  // 18  src: GUESS (low) (field of NiPSysCollider)
     unsigned char _pad_20[0x10];
-    unsigned long long unk30;  // 30
+    unsigned long long manager;  // 30  src: GUESS (low) (field of NiPSysCollider)
 };
 static_assert(sizeof(Struct_140fc1fe0_cloneEntry) == 0x38, "Struct_140fc1fe0_cloneEntry layout");
 }
@@ -39,7 +39,7 @@ static_assert(sizeof(Struct_140fc1fe0_cloneEntry) == 0x38, "Struct_140fc1fe0_clo
 namespace {
 // Struct_140fc1fe0_colliderNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fc1fe0_colliderNode {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     unsigned long long remapped;           // 08  src: GUESS (low)
     unsigned long long next;           // 10  src: GUESS (medium)
 };
@@ -49,7 +49,7 @@ static_assert(sizeof(Struct_140fc1fe0_colliderNode) == 0x18, "Struct_140fc1fe0_c
 namespace {
 // Struct_140fc1fe0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fc1fe0_node {
-    void* unk00;                        // 00
+    void* key;                        // 00  src: GUESS (medium)
     void* cloneEntry;                        // 08  src: GUESS (low)
     void* next;                        // 10  src: GUESS (medium)
 };
@@ -263,7 +263,7 @@ uint64_t NiPSysCollider::ProcessClone(char* cloneMap__p /* src: GUESS (medium) *
         remapped = 3ULL * (hash & (unsigned)(cloneMap->capacity - 1));
         Struct_140fc1fe0_node* node = (Struct_140fc1fe0_node*)&((Struct_1402887e0_unk10_el*)buckets)[remapped];  // src: GUESS (low)
         if (node->next) {
-            while ((uint64_t*)node->unk00 != (uint64_t*)this) {
+            while ((uint64_t*)node->key != (uint64_t*)this) {
                 node = (Struct_140fc1fe0_node*)node->next;
                 if ((uint64_t**)node == (uint64_t**)cloneMap->sentinel)
                     goto LABEL_7;
@@ -278,7 +278,7 @@ LABEL_7:
         uint64_t spawnBuckets = (uint64_t)cloneMap->entries;  // src: GUESS (medium)
         Struct_140fc1fe0_colliderNode* spawnNode;  // src: GUESS (low)
         if (spawnBuckets && (spawnNode = &((Struct_140fc1fe0_colliderNode*)spawnBuckets)[(hash & (unsigned)(cloneMap->capacity - 1))], spawnNode->next)) {
-            while (spawnNode->unk00 != spawnModifier) {
+            while (spawnNode->key != spawnModifier) {
                 spawnNode = (Struct_140fc1fe0_colliderNode*)spawnNode->next;
                 if ((uint64_t*)spawnNode == (uint64_t*)cloneMap->sentinel)
                     goto LABEL_12;
@@ -288,7 +288,7 @@ LABEL_7:
         LABEL_12:
             remapped = (uint64_t)this->spawnModifier;
         }
-        cloneEntry->unk18 = remapped;
+        cloneEntry->spawnModifier = remapped;
     }
     uint64_t colliderManager = (uint64_t)this->manager;  // src: GUESS (medium) (NiPSysColliderManager at +0x30)
     if (colliderManager) {
@@ -296,7 +296,7 @@ LABEL_7:
         uint64_t colliderBuckets = (uint64_t)cloneMap->entries;  // src: GUESS (medium)
         Struct_140fc1fe0_colliderNode* colliderNode;  // src: GUESS (low)
         if (colliderBuckets && (colliderNode = &((Struct_140fc1fe0_colliderNode*)colliderBuckets)[(hash & (unsigned)(cloneMap->capacity - 1))], colliderNode->next)) {
-            while (colliderNode->unk00 != colliderManager) {
+            while (colliderNode->key != colliderManager) {
                 colliderNode = (Struct_140fc1fe0_colliderNode*)colliderNode->next;
                 if ((uint64_t*)colliderNode == (uint64_t*)cloneMap->sentinel)
                     goto LABEL_19;
@@ -306,7 +306,7 @@ LABEL_7:
         LABEL_19:
             remapped = (uint64_t)this->manager;
         }
-        cloneEntry->unk30 = remapped;
+        cloneEntry->manager = remapped;
     }
     NiPSysPlanarCollider* planarCollider = this->next;  // src: GUESS (medium) (NiPSysPlanarCollider at +0x38)
     if (planarCollider)

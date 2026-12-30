@@ -19,7 +19,7 @@ namespace {
 // Struct_1411f3dd0_value: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411f3dd0_value {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f3dd0_value) == 0x2C, "Struct_1411f3dd0_value layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_1411f3dd0_entryValue: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411f3dd0_entryValue {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* payload;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f3dd0_entryValue) == 0x48, "Struct_1411f3dd0_entryValue layout");
 }
@@ -36,8 +36,8 @@ static_assert(sizeof(Struct_1411f3dd0_entryValue) == 0x48, "Struct_1411f3dd0_ent
 namespace {
 // Struct_1411f3dd0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411f3dd0_entry {
-    unsigned long long unk00;           // 00
-    void* unk08;                        // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    void* mappedValue;                        // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f3dd0_entry) == 0x18, "Struct_1411f3dd0_entry layout");
@@ -81,17 +81,17 @@ extern "C" void sub_1411f3dd0(Struct_1411f2e50* owner /* src: GUESS (low) */, u6
             Struct_1411f3dd0_entry* entry = &((Struct_1411f3dd0_entry*)bucket)[(hash & (unsigned)((int)self->unk10A4 - 1))];  // src: GUESS (medium) (chain head)
             bool atEnd = entry->next == nullptr;  // src: GUESS (medium) (chain terminator check)
             while (!atEnd) {
-                if (entry->unk00 == key) {
-                    Struct_1411f3dd0_value* value = (Struct_1411f3dd0_value*)entry->unk08;  // src: GUESS (medium) (ref-counted value)
+                if (entry->key == key) {
+                    Struct_1411f3dd0_value* value = (Struct_1411f3dd0_value*)entry->mappedValue;  // src: GUESS (medium) (ref-counted value)
                     if (value) {
                         entryValue = (Struct_1411f3dd0_entryValue*)value;
-                        _InterlockedIncrement((volatile long*)&value->unk28);
+                        _InterlockedIncrement((volatile long*)&value->refCount);
                         rg.p = (char*)value;
                     }
-                    char* oldValue = (char*)entryValue->unk40;  // src: GUESS (medium) (previous slot value)
+                    char* oldValue = (char*)entryValue->payload;  // src: GUESS (medium) (previous slot value)
                     if (oldValue)
                         ((PolymorphicObject*)oldValue)->DeletingDtor(1);
-                    entryValue->unk40 = newValue;
+                    entryValue->payload = newValue;
                     break;
                 }
                 entry = (Struct_1411f3dd0_entry*)entry->next;

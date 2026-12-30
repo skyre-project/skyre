@@ -8,7 +8,7 @@ namespace {
 // Struct_1414964b0_dstPtr20: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414964b0_dstPtr20 {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1414964b0_dstPtr20) == 0x10, "Struct_1414964b0_dstPtr20 layout");
@@ -18,7 +18,7 @@ namespace {
 // Struct_1414964b0_dstPtr28: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414964b0_dstPtr28 {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1414964b0_dstPtr28) == 0x10, "Struct_1414964b0_dstPtr28 layout");
@@ -28,7 +28,7 @@ namespace {
 // Struct_1414964b0_srcPtr20: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414964b0_srcPtr20 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414964b0_srcPtr20) == 0xC, "Struct_1414964b0_srcPtr20 layout");
 }
@@ -37,7 +37,7 @@ namespace {
 // Struct_1414964b0_srcPtr28: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414964b0_srcPtr28 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414964b0_srcPtr28) == 0xC, "Struct_1414964b0_srcPtr28 layout");
 }
@@ -65,9 +65,9 @@ extern "C" char* sub_1414964b0(char* dst /* src: GUESS (medium) */, Struct_14038
     Struct_1414964b0_dstPtr20* dstPtr20 = (Struct_1414964b0_dstPtr20*)*(char**)&self_->getFunction;  // src: GUESS (medium)
     if ((char*)srcPtr20 != (char*)dstPtr20) {
         if (srcPtr20)
-            _InterlockedIncrement((volatile long*)&srcPtr20->unk08);
+            _InterlockedIncrement((volatile long*)&srcPtr20->refCount);
         self_->getFunction = srcPtr20;
-        if (dstPtr20 && _InterlockedExchangeAdd((volatile long*)&dstPtr20->unk08, 0xFFFFFFFF) == 1)
+        if (dstPtr20 && _InterlockedExchangeAdd((volatile long*)&dstPtr20->refCount, 0xFFFFFFFF) == 1)
             ((PolymorphicObject*)dstPtr20)->DeletingDtor(1);
     }
     // refcounted pointer at 0x28: same retain/release pattern
@@ -75,9 +75,9 @@ extern "C" char* sub_1414964b0(char* dst /* src: GUESS (medium) */, Struct_14038
     Struct_1414964b0_dstPtr28* dstPtr28 = (Struct_1414964b0_dstPtr28*)*(char**)&self_->setFunction;  // src: GUESS (medium)
     if ((char*)srcPtr28 != (char*)dstPtr28) {
         if (srcPtr28)
-            _InterlockedIncrement((volatile long*)&srcPtr28->unk08);
+            _InterlockedIncrement((volatile long*)&srcPtr28->refCount);
         self_->setFunction = srcPtr28;
-        if (dstPtr28 && _InterlockedExchangeAdd((volatile long*)&dstPtr28->unk08, 0xFFFFFFFF) == 1)
+        if (dstPtr28 && _InterlockedExchangeAdd((volatile long*)&dstPtr28->refCount, 0xFFFFFFFF) == 1)
             ((PolymorphicObject*)dstPtr28)->DeletingDtor(1);
     }
     self_->unk30 = src->unk30;

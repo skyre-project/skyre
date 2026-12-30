@@ -7,16 +7,16 @@ namespace {
 // Struct_140b18fa0_context: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140b18fa0_context {
     unsigned char _pad_0[0x58];
-    char* unk58;  // 58
+    char* behaviorGraph;  // 58  src: GUESS (medium)
     unsigned char _pad_60[0x20];
-    void* unk80;  // 80
+    void* eventQueue;  // 80  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140b18fa0_tmp_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b18fa0_tmp_el {
-    unsigned char unk00[0x8];  // 00
+    unsigned char eventEntry[0x8];  // 00  src: GUESS (low)
 };
 }
 
@@ -24,7 +24,7 @@ namespace {
 // Struct_140b18fa0_dst: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b18fa0_dst {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* senderNode;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b18fa0_dst) == 0x18, "Struct_140b18fa0_dst layout");
 }
@@ -33,9 +33,9 @@ namespace {
 // Struct_140b18fa0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b18fa0_v8 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* idArray;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char idMap[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b18fa0_v8) == 0x28, "Struct_140b18fa0_v8 layout");
 }
@@ -69,8 +69,8 @@ extern "C" void sub_140b18fa0(hkbTimerModifier* self, void** context /* name src
     }
     RingBuf* ringBuf = (RingBuf*)context[3];
     if (!ringBuf)
-        ringBuf = *(RingBuf**)&((Struct_140b18fa0_context*)context[0])->unk80;
-    char* unk10 = hkbBehaviorGraph_getNodeClone_ce660(((Struct_140b18fa0_context*)context[0])->unk58, (char*)self);
+        ringBuf = *(RingBuf**)&((Struct_140b18fa0_context*)context[0])->eventQueue;
+    char* unk10 = hkbBehaviorGraph_getNodeClone_ce660(((Struct_140b18fa0_context*)context[0])->behaviorGraph, (char*)self);
     Struct_140b18fa0_v8* source = (Struct_140b18fa0_v8*)ringBuf->src;
     int id = self->alarmEvent.id;
     Rec tmp;
@@ -78,9 +78,9 @@ extern "C" void sub_140b18fa0(hkbTimerModifier* self, void** context /* name src
     if (source) {
         if (ringBuf->flag) {
             if (id >= 0)
-                id = ((int*)source->unk10)[id];
+                id = ((int*)source->idArray)[id];
         } else if (id >= 0) {
-            id = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&source->unk20, (long long)id + 1, -1LL);
+            id = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&source->idMap, (long long)id + 1, -1LL);
         }
     }
     tmp.idx = id;
@@ -92,7 +92,7 @@ extern "C" void sub_140b18fa0(hkbTimerModifier* self, void** context /* name src
         ringBuf->head = 0;
     Rec* dst = (Rec*)&((Struct_140b18fa0_tmp_el*)ringBuf->data)[(3LL * ringBuf->head)];
     *dst = tmp;
-    ((Struct_140b18fa0_dst*)dst)->unk10 = unk10;
+    ((Struct_140b18fa0_dst*)dst)->senderNode = unk10;
     ++ringBuf->head;
     ++ringBuf->count;
     self->secondsElapsed = secondsElapsed;

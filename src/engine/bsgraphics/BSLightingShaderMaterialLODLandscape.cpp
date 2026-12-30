@@ -13,9 +13,9 @@ namespace {
 // Struct_141527ae0_base: the fields this code uses; src: SHAPE (6 accesses, class not known)
 struct Struct_141527ae0_base {
     unsigned char _pad_0[0xA0];
-    unsigned char unkA0[0x8];           // A0
-    unsigned char unkA8[0x8];           // A8
-    unsigned char unkB0[0x8];           // B0
+    unsigned char parentDiffuseTexture[0x8];           // A0  src: GUESS (medium)
+    unsigned char parentNormalTexture[0x8];           // A8  src: GUESS (medium)
+    unsigned char landscapeNoiseTexture[0x8];           // B0  src: GUESS (medium)
 };
 }
 
@@ -23,11 +23,11 @@ namespace {
 // Struct_141527ca0_apSource: the fields this code uses; src: SHAPE (6 accesses, class not known)
 struct Struct_141527ca0_apSource {
     unsigned char _pad_0[0xA0];
-    void* unkA0;                        // A0
-    void* unkA8;                        // A8
-    void* unkB0;                        // B0
-    unsigned int unkB8;                 // B8
-    unsigned int unkBC;                 // BC
+    void* parentDiffuseTexture;                        // A0  src: GUESS (medium)
+    void* parentNormalTexture;                        // A8  src: GUESS (medium)
+    void* landscapeNoiseTexture;                        // B0  src: GUESS (medium)
+    unsigned int terrainTexOffsetY;                 // B8  src: GUESS (medium)
+    unsigned int terrainTexFade;                 // BC  src: GUESS (medium)
     unsigned int unkC0;                 // C0
 };
 }
@@ -103,12 +103,12 @@ void BSLightingShaderMaterialLODLandscape::Destruct() {
     BSLightingShaderMaterialBase* base = self;  // src: GUESS (medium)
     // vtable is replaced with the LODLandscape vtable before the members are released
     *(void**)base = BSLightingShaderMaterialLODLandscape_vftable;
-    relref_null((char*)&((Struct_141527ae0_base*)base)->unkA0[0]);
-    relref_null((char*)&((Struct_141527ae0_base*)base)->unkA8[0]);
-    relref_null((char*)&((Struct_141527ae0_base*)base)->unkB0[0]);
-    relref((char*)&((Struct_141527ae0_base*)base)->unkB0[0]);
-    relref((char*)&((Struct_141527ae0_base*)base)->unkA8[0]);
-    relref((char*)&((Struct_141527ae0_base*)base)->unkA0[0]);
+    relref_null((char*)&((Struct_141527ae0_base*)base)->parentDiffuseTexture[0]);
+    relref_null((char*)&((Struct_141527ae0_base*)base)->parentNormalTexture[0]);
+    relref_null((char*)&((Struct_141527ae0_base*)base)->landscapeNoiseTexture[0]);
+    relref((char*)&((Struct_141527ae0_base*)base)->landscapeNoiseTexture[0]);
+    relref((char*)&((Struct_141527ae0_base*)base)->parentNormalTexture[0]);
+    relref((char*)&((Struct_141527ae0_base*)base)->parentDiffuseTexture[0]);
     base->Destruct();
 }
 
@@ -218,7 +218,7 @@ long long BSLightingShaderMaterialLODLandscape::CopyMembers_141527ca0(BSShaderMa
     BSLightingShaderMaterialBase_CopyMembers(this, apSource);
 
     NiRefObject* prevA = (NiRefObject*)*(volatile long**)&this->parentDiffuseTexture;  // src: GUESS (medium)
-    volatile long* srcA = *(volatile long**)&((Struct_141527ca0_apSource*)apSource)->unkA0;  // src: GUESS (medium)
+    volatile long* srcA = *(volatile long**)&((Struct_141527ca0_apSource*)apSource)->parentDiffuseTexture;  // src: GUESS (medium)
     if ((volatile long*)prevA != srcA) {
         if (srcA)
             _InterlockedIncrement(srcA + 2);
@@ -228,7 +228,7 @@ long long BSLightingShaderMaterialLODLandscape::CopyMembers_141527ca0(BSShaderMa
     }
 
     NiRefObject* prevB = (NiRefObject*)*(volatile long**)&this->parentNormalTexture;  // src: GUESS (medium)
-    volatile long* srcB = *(volatile long**)&((Struct_141527ca0_apSource*)apSource)->unkA8;  // src: GUESS (medium)
+    volatile long* srcB = *(volatile long**)&((Struct_141527ca0_apSource*)apSource)->parentNormalTexture;  // src: GUESS (medium)
     if ((volatile long*)prevB != srcB) {
         if (srcB)
             _InterlockedIncrement(srcB + 2);
@@ -238,7 +238,7 @@ long long BSLightingShaderMaterialLODLandscape::CopyMembers_141527ca0(BSShaderMa
     }
 
     NiRefObject* prevC = (NiRefObject*)*(volatile long**)&this->landscapeNoiseTexture;  // src: GUESS (medium)
-    volatile long* srcC = *(volatile long**)&((Struct_141527ca0_apSource*)apSource)->unkB0;  // src: GUESS (medium)
+    volatile long* srcC = *(volatile long**)&((Struct_141527ca0_apSource*)apSource)->landscapeNoiseTexture;  // src: GUESS (medium)
     if ((volatile long*)prevC != srcC) {
         if (srcC)
             _InterlockedIncrement(srcC + 2);
@@ -247,8 +247,8 @@ long long BSLightingShaderMaterialLODLandscape::CopyMembers_141527ca0(BSShaderMa
             prevC->DeleteThis();
     }
 
-    *(unsigned int*)&this->terrainTexOffsetY = ((Struct_141527ca0_apSource*)apSource)->unkB8;
-    *(unsigned int*)&this->terrainTexFade = ((Struct_141527ca0_apSource*)apSource)->unkBC;
+    *(unsigned int*)&this->terrainTexOffsetY = ((Struct_141527ca0_apSource*)apSource)->terrainTexOffsetY;
+    *(unsigned int*)&this->terrainTexFade = ((Struct_141527ca0_apSource*)apSource)->terrainTexFade;
     s64 copiedDword = ((Struct_141527ca0_apSource*)apSource)->unkC0;  // src: GUESS (medium) [retyped copiedDword -> s64: GUESS (confidence: low), read off the code]
     this->unkC0 = copiedDword;
     return copiedDword;  // src: GUESS (low)

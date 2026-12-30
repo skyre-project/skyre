@@ -67,13 +67,13 @@ namespace {
 // Struct_1404c4e10_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404c4e10_a1 {
     unsigned char _pad_0[0x6C];
-    unsigned int unk6C;  // 6C
+    unsigned int bucketCount;  // 6C  src: GUESS (medium)
     unsigned char _pad_70[0x8];
-    void* unk78;  // 78
+    void* sentinel;  // 78  src: GUESS (medium)
     unsigned char _pad_80[0x8];
-    void* unk88;  // 88
+    void* buckets;  // 88  src: GUESS (medium)
     unsigned char _pad_90[0x30];
-    unsigned char unkC0[0x1];  // C0 only its address is used: extent unknown
+    unsigned char lock[0x1];  // C0 only its address is used: extent unknown  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404c4e10_a1) == 0xC8, "Struct_1404c4e10_a1 layout");
 }
@@ -82,13 +82,13 @@ namespace {
 // Struct_1404c4ed0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404c4ed0_self {
     unsigned char _pad_0[0x6C];
-    unsigned int unk6C;  // 6C
+    unsigned int bucketCount;  // 6C  src: GUESS (medium)
     unsigned char _pad_70[0x8];
-    void* unk78;  // 78
+    void* sentinel;  // 78  src: GUESS (medium)
     unsigned char _pad_80[0x8];
     void* bucket;  // 88  src: GUESS (low)
     unsigned char _pad_90[0x30];
-    unsigned char unkC0[0x8];  // C0  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404c4ed0_self) == 0xC8, "Struct_1404c4ed0_self layout");
 }
@@ -96,9 +96,9 @@ static_assert(sizeof(Struct_1404c4ed0_self) == 0xC8, "Struct_1404c4ed0_self layo
 namespace {
 // Struct_1404c4e10_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404c4e10_v8 {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned long long unk08;           // 08
+    unsigned long long info;           // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404c4e10_v8) == 0x18, "Struct_1404c4e10_v8 layout");
@@ -107,9 +107,9 @@ static_assert(sizeof(Struct_1404c4e10_v8) == 0x18, "Struct_1404c4e10_v8 layout")
 namespace {
 // Struct_1404c4ed0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404c4ed0_node {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    long long unk08;                    // 08
+    long long info;                    // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404c4ed0_node) == 0x18, "Struct_1404c4ed0_node layout");
@@ -445,7 +445,7 @@ namespace {
 struct Struct_1404c6980_cursor {
     unsigned char _pad_0[0x8];
     char* group;                        // 08  src: GUESS (low)
-    char* unk10;                        // 10
+    char* next;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404c6980_cursor) == 0x18, "Struct_1404c6980_cursor layout");
 }
@@ -460,7 +460,7 @@ static_assert(sizeof(Struct_1404c6980_member) == 0x38, "Struct_1404c6980_member 
 namespace {
 // Struct_1404c6980_group: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404c6980_group {
-    void* unk00;  // 00
+    void* members;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int memberCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -471,7 +471,7 @@ namespace {
 // Struct_1404c6980_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404c6980_self {
     unsigned char _pad_0[0xBC];
-    unsigned int unkBC;  // BC
+    unsigned int recordCapacity;  // BC  src: GUESS (medium)
     unsigned char _pad_C0[0x18];
     void* records;  // D8  src: GUESS (low)
 };
@@ -800,7 +800,7 @@ void NavMeshInfoMap::InitItemImpl() {
 long long NavMeshInfoMap::GetNavMeshInfoFixID_1404c4e10(unsigned formId /* src: GUESS (medium) */) {
     SKD_FN(1404c4e10);
     Struct_1404c4e10_a1* infoMap = (Struct_1404c4e10_a1*)this;
-    char* unkC0 = (char*)&infoMap->unkC0;
+    char* unkC0 = (char*)&infoMap->lock;
     LockRelease g(unkC0);
     BSReadWriteLock_LockForRead((unsigned*)unkC0);
     unsigned compiledId = formId;  // src: GUESS (confidence: medium)
@@ -809,18 +809,18 @@ long long NavMeshInfoMap::GetNavMeshInfoFixID_1404c4e10(unsigned formId /* src: 
     unsigned long long unk08 = 0;
     unsigned hash;
     BSCRC32_CRC_4Bytes(&hash, compiledId);
-    char* unk88 = (char*)infoMap->unk88;
+    char* unk88 = (char*)infoMap->buckets;
     Struct_1404c4e10_v8* unk10;
     if (unk88) {
-        unsigned long long idx = (unsigned long long)(infoMap->unk6C - 1) & (unsigned long long)hash;
+        unsigned long long idx = (unsigned long long)(infoMap->bucketCount - 1) & (unsigned long long)hash;
         unk10 = (Struct_1404c4e10_v8*)(unk88 + 0x18 * idx);
         if (unk10->next) {
-            while (unk10->unk00 != compiledId) {
+            while (unk10->key != compiledId) {
                 unk10 = (Struct_1404c4e10_v8*)unk10->next;
-                if ((char*)unk10 == (char*)infoMap->unk78)
+                if ((char*)unk10 == (char*)infoMap->sentinel)
                     goto LABEL_7;
             }
-            unk08 = unk10->unk08;
+            unk08 = unk10->info;
         }
     }
 LABEL_7:
@@ -832,17 +832,17 @@ LABEL_7:
 long long NavMeshInfoMap::GetNavmeshInfo_1404c4ed0(unsigned int key /* src: GUESS (high) */) {
     SKD_FN(1404c4ed0);
     Struct_1404c4ed0_self* self /* src: GUESS (high) */ = (Struct_1404c4ed0_self*)this;
-    LockGuard guard((char*)&self->unkC0);  // src: GUESS (medium) RAII read lock on this+0xC0
+    LockGuard guard((char*)&self->lock);  // src: GUESS (medium) RAII read lock on this+0xC0
     BSReadWriteLock_LockForRead((unsigned*)guard.p);
     long long result = 0;  // src: GUESS (high) returned value
     unsigned bucketHash;  // src: GUESS (low) hash of key from sub_140ce2570
     BSCRC32_CRC_4Bytes(&bucketHash, key);
     char* bucket = (char*)self->bucket;  // src: GUESS (medium) node array base
     if (bucket) {
-        Struct_1404c4ed0_node* node = &((Struct_1404c4ed0_node*)bucket)[(bucketHash & (self->unk6C - 1))];  // src: GUESS (medium) bucket slot
-        for (bool atEnd = node->next == 0; !atEnd; atEnd = (char*)node == (char*)self->unk78) {  // src: GUESS (low) chain end check
-            if (node->unk00 == key) {
-                result = node->unk08;
+        Struct_1404c4ed0_node* node = &((Struct_1404c4ed0_node*)bucket)[(bucketHash & (self->bucketCount - 1))];  // src: GUESS (medium) bucket slot
+        for (bool atEnd = node->next == 0; !atEnd; atEnd = (char*)node == (char*)self->sentinel) {  // src: GUESS (low) chain end check
+            if (node->key == key) {
+                result = node->info;
                 break;
             }
             node = (Struct_1404c4ed0_node*)node->next;
@@ -1128,10 +1128,10 @@ unsigned char NavMeshInfoMap::CheckAllNavmeshBoundingBoxes() {
     if (records) {
         char foundLive = 0;  // src: GUESS (low) (set once a live entry is found)
         cursor = (Struct_1404c6980_cursor*)records;
-        recordsEnd = records + (size_t)(self->unkBC) * 0x18;
+        recordsEnd = records + (size_t)(self->recordCapacity) * 0x18;
         do {
             if ((char*)cursor >= recordsEnd) break;
-            if (cursor->unk10)
+            if (cursor->next)
                 foundLive = 1;
             else
                 ++cursor;
@@ -1139,13 +1139,13 @@ unsigned char NavMeshInfoMap::CheckAllNavmeshBoundingBoxes() {
     }
     for (;;) {
         char* end = 0;  // src: GUESS (medium) (end of record array)
-        if (records) end = records + (size_t)(self->unkBC) * 0x18;
+        if (records) end = records + (size_t)(self->recordCapacity) * 0x18;
         if ((char*)cursor == end) break;
         Struct_1404c6980_group* group = 0;  // src: GUESS (medium) (group pointer from record +8)
         if (cursor) group = (Struct_1404c6980_group*)cursor->group;
         do {
             ++cursor;
-        } while ((char*)cursor < recordsEnd && !cursor->unk10);
+        } while ((char*)cursor < recordsEnd && !cursor->next);
         unsigned int memberCount = group->memberCount;  // src: GUESS (medium) (group member count)
         if (memberCount > 1) {
             unsigned int liveCount = 0;  // src: GUESS (medium) (members with non-null +0x30)
@@ -1154,7 +1154,7 @@ unsigned char NavMeshInfoMap::CheckAllNavmeshBoundingBoxes() {
                 unsigned int prevLive = liveCount;  // src: GUESS (low) (live count before this member)
                 if (index >= memberCount) break;
                 ++liveCount;
-                Struct_1404c6980_member* member = (Struct_1404c6980_member*)((char**)group->unk00)[(size_t)index];  // src: GUESS (medium) (group member pointer)
+                Struct_1404c6980_member* member = (Struct_1404c6980_member*)((char**)group->members)[(size_t)index];  // src: GUESS (medium) (group member pointer)
                 index = index + 1;
                 if (!member->unk30) liveCount = prevLive;
             }

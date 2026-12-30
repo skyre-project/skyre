@@ -30,7 +30,7 @@ namespace {
 // Struct_1408c67c0_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408c67c0_ctx {
     unsigned char _pad_0[0x158];
-    Struct_1408c67c0_unk158* unk158;  // 158
+    Struct_1408c67c0_unk158* combatController;  // 158  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408c67c0_ctx) == 0x160, "Struct_1408c67c0_ctx layout");
 }
@@ -48,7 +48,7 @@ namespace {
 // Struct_1408c67c0_timerState: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408c67c0_timerState {
     float lastTime;                        // 00  src: GUESS (low)
-    float unk04;                        // 04
+    float interval;                        // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408c67c0_timerState) == 0x8, "Struct_1408c67c0_timerState layout");
 }
@@ -57,11 +57,11 @@ namespace {
 // Struct_1408c67c0_mgr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408c67c0_mgr {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int targetHandle;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x9C];
-    unsigned int unkC8;  // C8
+    unsigned int hasCachedPointer;  // C8  src: GUESS (low)
     unsigned char _pad_CC[0x4];
-    void* unkD0;  // D0
+    void* cachedTarget;  // D0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408c67c0_mgr) == 0xD8, "Struct_1408c67c0_mgr layout");
 }
@@ -97,18 +97,18 @@ struct HandlePair {
 extern "C" unsigned int sub_1408c67c0(Struct_1408c67c0_timerState* timerState /* src: GUESS (medium) */) {
     bool res = true;  // src: GUESS (medium) result of dispatch, true = no work done
     float lastTime = timerState->lastTime;  // src: GUESS (medium) last-run timestamp
-    if ((AITimer_fTimer - lastTime) > timerState->unk04) {
+    if ((AITimer_fTimer - lastTime) > timerState->interval) {
         Struct_1408c67c0_tlsBase* tlsBase = (Struct_1408c67c0_tlsBase*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium) thread-local block base
         Struct_1408c67c0_ctx* ctx = tlsBase->context;  // src: GUESS (medium) per-thread context from TLS slot
-        Struct_1408c67c0_mgr* mgr = (ctx->unk158)->unk20;  // src: GUESS (low) manager object
+        Struct_1408c67c0_mgr* mgr = (ctx->combatController)->unk20;  // src: GUESS (low) manager object
 
         char* target;  // src: GUESS (low) target object pointer
         unsigned int handle;  // src: GUESS (low) handle to target when no direct pointer
-        if (mgr->unkC8 != 0) {
-            target = (char*)mgr->unkD0;
+        if (mgr->hasCachedPointer != 0) {
+            target = (char*)mgr->cachedTarget;
             handle = 0;
         } else {
-            handle = mgr->unk28;
+            handle = mgr->targetHandle;
             target = nullptr;
         }
 
@@ -131,10 +131,10 @@ extern "C" unsigned int sub_1408c67c0(Struct_1408c67c0_timerState* timerState /*
         }
         (void)resolved;
 
-        Opaque_1408c67c0_disp* disp = (Opaque_1408c67c0_disp*)*(char**)ctx->unk158->unk20;  // src: GUESS (low) dispatcher
+        Opaque_1408c67c0_disp* disp = (Opaque_1408c67c0_disp*)*(char**)ctx->combatController->unk20;  // src: GUESS (low) dispatcher
         res = (CombatGroup_FindSearchLocation(disp, (Actor*)target, *(int*)((float*)timerState + 2), lastTime) == nullptr);
         timerState->lastTime = AITimer_fTimer;
-        timerState->unk04 = 0.25f;
+        timerState->interval = 0.25f;
     }
     return res;
 }

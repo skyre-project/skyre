@@ -33,9 +33,9 @@ namespace {
 // Struct_140c86710_box: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c86710_box {
     unsigned char _pad_0[0x20];
-    float unk20;  // 20
+    float radius;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0xC];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char halfExtents[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c86710_box) == 0x38, "Struct_140c86710_box layout");
 }
@@ -44,7 +44,7 @@ namespace {
 // Struct_140c86710_sphere: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c86710_sphere {
     unsigned char _pad_0[0x20];
-    float unk20;  // 20
+    float radius;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c86710_sphere) == 0x24, "Struct_140c86710_sphere layout");
 }
@@ -111,7 +111,7 @@ extern "C" void sub_140c86710(hkpSphereBoxAgent* agent, CdBody* a, CdBody* b, hk
     Struct_140c86710_box* box = (Struct_140c86710_box*)b->shape;
     Struct_140c86710_sphere* sphere = (Struct_140c86710_sphere*)a->shape;
     __m128 absPos = _mm_and_ps(local, kMask_AllA_copy2);
-    __m128 halfExt = *(__m128*)&box->unk30;
+    __m128 halfExt = *(__m128*)&box->halfExtents;
     __m128 delta = _mm_sub_ps(_mm_min_ps(absPos, halfExt), absPos);
     float dist;
 
@@ -125,7 +125,7 @@ extern "C" void sub_140c86710(hkpSphereBoxAgent* agent, CdBody* a, CdBody* b, hk
                                _mm_sub_ss(_mm_load_ss(&kFloat_3_copy2), _mm_mul_ss(_mm_mul_ss(lenSq, r), r)));
         __m128 inv = _mm_andnot_ps(isZero, nr);
         inv = _mm_shuffle_ps(inv, inv, 0);
-        float radii = box->unk20 + sphere->unk20;
+        float radii = box->radius + sphere->radius;
         dist = _mm_cvtss_f32(_mm_mul_ss(lenSq, inv)) - radii;
         if (dist > input->tolerance) {
             unsigned short id = agent->unk18;
@@ -172,11 +172,11 @@ extern "C" void sub_140c86710(hkpSphereBoxAgent* agent, CdBody* a, CdBody* b, hk
         cp->normal = nrm;
         if (0.0f > local.m128_f32[idx])
             cp->normal = _mm_xor_ps(nrm, kMask_AllS);
-        dist = d - box->unk20 - sphere->unk20;
+        dist = d - box->radius - sphere->radius;
     }
 
     {
-        __m128 s = _mm_sub_ss(_mm_xor_ps(_mm_set_ss(dist), kMask_AllS_copy3), _mm_load_ss(&sphere->unk20));
+        __m128 s = _mm_sub_ss(_mm_xor_ps(_mm_set_ss(dist), kMask_AllS_copy3), _mm_load_ss(&sphere->radius));
         s = _mm_shuffle_ps(s, s, 0);
         cp->position = _mm_add_ps(_mm_mul_ps(s, cp->normal), ta[3]);
         cp->normal.m128_f32[3] = dist;

@@ -9,30 +9,30 @@ namespace {
 // Struct_140d94980_unk00_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d94980_unk00_h {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18
+    unsigned char entries[0x8];  // 18  src: GUESS (low)
 };
 }
 
 namespace {
 // Struct_140d94980_unk00_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d94980_unk00_el {
-    unsigned char unk00[0x18];  // 00
+    unsigned char entries[0x18];  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140d94980_unk00_el_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140d94980_unk00_el_b {
-    unsigned char unk00[0x18];  // 00
+    unsigned char entries[0x18];  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140d94980_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d94980_a3 {
-    unsigned long long unk00;           // 00
+    unsigned long long rangeStart;           // 00  src: GUESS (medium)
     unsigned long long rangeLength;           // 08  src: GUESS (low)
-    unsigned long long unk10;           // 10
+    unsigned long long rangeData;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d94980_a3) == 0x18, "Struct_140d94980_a3 layout");
 }
@@ -40,9 +40,9 @@ static_assert(sizeof(Struct_140d94980_a3) == 0x18, "Struct_140d94980_a3 layout")
 namespace {
 // Struct_140d94980_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d94980_v7 {
-    unsigned long long unk00;           // 00
+    unsigned long long rangeStart;           // 00  src: GUESS (medium)
     unsigned long long rangeLength;           // 08  src: GUESS (low)
-    unsigned long long unk10;           // 10
+    unsigned long long rangeData;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d94980_v7) == 0x18, "Struct_140d94980_v7 layout");
 }
@@ -54,15 +54,15 @@ extern "C" unsigned long long sub_140d94980(Struct_140d990a0* self /* src: GUESS
     GArrayData_GRangeData_GAllocatorLH_GArrayDefaultPolicy_Resize(self, (unsigned long long)self->unk08 + 1);
     s64 unk08 = (unsigned long long)self->unk08;
     if (insertIndex < unk08 - 1) {
-        crt_memmove((char*)&((Struct_140d94980_unk00_el*)((Struct_140d94980_unk00_h*)self->unk00)->unk18)[insertIndex],
+        crt_memmove((char*)&((Struct_140d94980_unk00_el*)((Struct_140d94980_unk00_h*)self->unk00)->entries)[insertIndex],
                     (char*)&((Struct_140d94980_unk00_el_b*)self->unk00)[insertIndex],
                     0x18 * (unk08 - insertIndex) - 0x18);
     }
     Struct_140d94980_v7* entry = (Struct_140d94980_v7*)&((Struct_140d94980_unk00_el_b*)self->unk00)[insertIndex];
     s64 rangeLength = object->rangeLength;
-    entry->unk00 = object->unk00;
+    entry->rangeStart = object->rangeStart;
     entry->rangeLength = rangeLength;
-    s64 result = object->unk10;
-    entry->unk10 = result;
+    s64 result = object->rangeData;
+    entry->rangeData = result;
     return result;
 }

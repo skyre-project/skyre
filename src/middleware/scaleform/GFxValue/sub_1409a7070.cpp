@@ -9,7 +9,7 @@ namespace {
 // Struct_1409a7070_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409a7070_a1 {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* args;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409a7070_a1) == 0x30, "Struct_1409a7070_a1 layout");
 }
@@ -18,9 +18,9 @@ namespace {
 // Struct_1409a7070_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409a7070_item {
     unsigned char _pad_0[0x20];
-    long long unk20;  // 20
+    long long fullName;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char description[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409a7070_item) == 0x38, "Struct_1409a7070_item layout");
 }
@@ -126,11 +126,11 @@ struct BSStringHolder {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1409a7070(Struct_1409a7070_a1* entry /* src: GUESS (medium) */) {
     bool isNotFlag = !Upsell_IsAvailable(g_ReleaseHeldObjectAndClearGlobal_pMainMenu);
-    GFxValue* args = (GFxValue*)entry->unk28;
+    GFxValue* args = (GFxValue*)entry->args;
 
     GFxValue indexArg(args[0]);
-    GFxValue titleField((GFxValue*)entry->unk28 + 1 ? ((GFxValue*)entry->unk28)[1] : args[1]);
-    GFxValue descField(((GFxValue*)entry->unk28)[2]);
+    GFxValue titleField((GFxValue*)entry->args + 1 ? ((GFxValue*)entry->args)[1] : args[1]);
+    GFxValue descField(((GFxValue*)entry->args)[2]);
 
     void* mgr = BGSDefaultObjectManager_GetDefaultObject((int)isNotFlag + 0x171);
     if (mgr) {
@@ -138,12 +138,12 @@ extern "C" void sub_1409a7070(Struct_1409a7070_a1* entry /* src: GUESS (medium) 
             Struct_1409a7070_item* item = (Struct_1409a7070_item*)BGSListForm_GetItemAtIndex_20210((char*)mgr, indexArg.val.num);
             if (item) {
                 GFxValue val;
-                const char* title = (*(const char* (**)(long long))(item->unk20 + 0x28))((long long)&item->unk20);
+                const char* title = (*(const char* (**)(long long))(item->fullName + 0x28))((long long)&item->fullName);
                 val.SetString(title);
                 titleField.Invoke("SetText", &val, 1);
 
                 BSStringHolder desc;
-                TESDescription_GetDescription((char*)&item->unk30, &desc.s, nullptr, 0x43534544);
+                TESDescription_GetDescription((char*)&item->description, &desc.s, nullptr, 0x43534544);
 
                 unsigned int i = 0;
                 uint16_t rawLen = desc.s.len;

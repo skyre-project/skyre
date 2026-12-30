@@ -20,8 +20,8 @@ namespace {
 // Struct_140b43160_output: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b43160_output {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x20];          // 20  src: SHAPE (embedded object: address only)
-    int unk40;                          // 40
+    unsigned char shapeKeys[0x20];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int shapeKeyIndex;                          // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b43160_output) == 0x44, "Struct_140b43160_output layout");
 }
@@ -29,10 +29,10 @@ static_assert(sizeof(Struct_140b43160_output) == 0x44, "Struct_140b43160_output 
 namespace {
 // Struct_140b43160_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b43160_p {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timestamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b43160_p) == 0x18, "Struct_140b43160_p layout");
 }
@@ -69,9 +69,9 @@ extern "C" unsigned char* sub_140b43160(__m128* self, unsigned char* ret, __m128
     unsigned long long* t = (unsigned long long*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b43160_p* p = (Struct_140b43160_p*)t[1];
     if ((unsigned long long)p < t[3]) {
-        *(const char**)&p->unk00 = "TtrcCylinder";
-        p->unk08 = (unsigned int)__rdtsc();
-        t[1] = (unsigned long long)&p->unk10;
+        *(const char**)&p->timerName = "TtrcCylinder";
+        p->timestamp = (unsigned int)__rdtsc();
+        t[1] = (unsigned long long)&p->nextRecord;
     }
 
     const __m128 ones = *(const __m128*)kVec4_1_copy2;
@@ -179,7 +179,7 @@ extern "C" unsigned char* sub_140b43160(__m128* self, unsigned char* ret, __m128
             output[0] = _mm_mul_ps(_mm_set1_ps(sign), n);
         }
     hitDone:
-        ((int*)((Struct_140b43160_output*)output)->unk20)[((Struct_140b43160_output*)output)->unk40] = -1;
+        ((int*)((Struct_140b43160_output*)output)->shapeKeys)[((Struct_140b43160_output*)output)->shapeKeyIndex] = -1;
         TimerEnd();
         *ret = 1;
         return ret;

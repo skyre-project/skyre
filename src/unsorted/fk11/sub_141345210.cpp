@@ -8,7 +8,7 @@ namespace {
 // Struct_141345210_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141345210_a3 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* fillValue;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141345210_a3) == 0x10, "Struct_141345210_a3 layout");
 }
@@ -16,9 +16,9 @@ static_assert(sizeof(Struct_141345210_a3) == 0x10, "Struct_141345210_a3 layout")
 namespace {
 // Struct_141345210_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141345210_a1 {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long begin;                    // 00  src: GUESS (medium)
+    long long end;                    // 08  src: GUESS (medium)
+    long long capacityEnd;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141345210_a1) == 0x18, "Struct_141345210_a1 layout");
 }
@@ -29,10 +29,10 @@ extern "C" void* (*DAT_143356368)(size_t);
 extern "C" void (*DAT_143356370)(void*, size_t);
 
 extern "C" void sub_141345210(Struct_141345210_a1* buffer /* src: GUESS (medium) */, unsigned long long newSize /* src: GUESS (medium) */, Struct_141345210_a3* fill /* src: GUESS (medium) */) {
-    long long* first = (long long*)buffer->unk00;
-    long long* last = (long long*)buffer->unk08;
+    long long* first = (long long*)buffer->begin;
+    long long* last = (long long*)buffer->end;
     unsigned long long old_size = last - first;
-    unsigned long long old_cap = ((long long*)buffer->unk10) - first;
+    unsigned long long old_cap = ((long long*)buffer->capacityEnd) - first;
 
     if (newSize > old_cap) {
         if (newSize > 0x1FFFFFFFFFFFFFFFULL) {
@@ -52,7 +52,7 @@ extern "C" void sub_141345210(Struct_141345210_a1* buffer /* src: GUESS (medium)
         long long* new_vec = (long long*)g_bnet_ModDetails_dtor_pItem(new_cap * 8);
         try {
             long long* dst = new_vec + old_size;
-            long long* val_ptr = (long long*)fill->unk08;
+            long long* val_ptr = (long long*)fill->fillValue;
             for (unsigned long long count = newSize - old_size; count != 0; --count) {
                 *dst++ = *val_ptr;
             }
@@ -61,8 +61,8 @@ extern "C" void sub_141345210(Struct_141345210_a1* buffer /* src: GUESS (medium)
             throw;
         }
 
-        long long* src_first = (long long*)buffer->unk00;
-        long long* src_last = (long long*)buffer->unk08;
+        long long* src_first = (long long*)buffer->begin;
+        long long* src_last = (long long*)buffer->end;
         long long* out = new_vec;
         u64 idx = 0;
         unsigned long long copy_count = ((unsigned long long)((char*)src_last - (char*)src_first) + 7) >> 3;
@@ -83,12 +83,12 @@ extern "C" void sub_141345210(Struct_141345210_a1* buffer /* src: GUESS (medium)
     }
 
     if (newSize > old_size) {
-        long long* val_ptr = (long long*)fill->unk08;
+        long long* val_ptr = (long long*)fill->fillValue;
         for (unsigned long long count = newSize - old_size; count != 0; --count) {
             *last++ = *val_ptr;
         }
-        buffer->unk08 = (long long)last;
+        buffer->end = (long long)last;
     } else if (newSize != old_size) {
-        buffer->unk08 = (long long)(first + newSize);
+        buffer->end = (long long)(first + newSize);
     }
 }

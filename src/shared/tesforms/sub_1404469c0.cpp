@@ -10,7 +10,7 @@ namespace {
 // Struct_1404469c0_table: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404469c0_table {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char tableBody[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404469c0_table) == 0x10, "Struct_1404469c0_table layout");
 }
@@ -21,8 +21,8 @@ struct Struct_1404469c0_recordBase {
     unsigned char _pad_0[0x4];
     unsigned int count;  // 04  src: GUESS (low)
     unsigned char _pad_8[0x10];
-    void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* scrapHeap;                        // 18  src: GUESS (medium)
+    void* entries;                        // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404469c0_recordBase) == 0x28, "Struct_1404469c0_recordBase layout");
 }
@@ -30,9 +30,9 @@ static_assert(sizeof(Struct_1404469c0_recordBase) == 0x28, "Struct_1404469c0_rec
 namespace {
 // Struct_1404469c0_records: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404469c0_records {
-    unsigned long long unk00;  // 00
+    unsigned long long key;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404469c0_records) == 0x18, "Struct_1404469c0_records layout");
 }
@@ -48,7 +48,7 @@ extern "C" unsigned long long* ScrapHeap_Allocate(ScrapHeap* heap, unsigned long
 
 // Init a sized record table at table+8: pow2>=16 capacity, heap alloc of 24*n, zero first qword per record.
 extern "C" char* sub_1404469c0(clib::BSTScatterTable* table /* src: GUESS (medium) */) {
-    Struct_1404469c0_recordBase* recordBase = (Struct_1404469c0_recordBase*)((Struct_1404469c0_table*)table)->unk08;  // src: GUESS (medium)
+    Struct_1404469c0_recordBase* recordBase = (Struct_1404469c0_recordBase*)((Struct_1404469c0_table*)table)->tableBody;  // src: GUESS (medium)
     unsigned int capacity = 1;  // src: GUESS (medium)
     int shiftsLeft = 0x1f;  // src: GUESS (low)
     do {
@@ -62,14 +62,14 @@ extern "C" char* sub_1404469c0(clib::BSTScatterTable* table /* src: GUESS (mediu
     table->sentinel = g_BSTScatterTable_Init_data;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    recordBase->unk18 = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);
-    Struct_1404469c0_records* records = (Struct_1404469c0_records*)ScrapHeap_Allocate((ScrapHeap*)recordBase->unk18, 0x18ULL * recordBase->count, 8);  // src: GUESS (medium)
-    recordBase->unk20 = &records->unk00;
+    recordBase->scrapHeap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);
+    Struct_1404469c0_records* records = (Struct_1404469c0_records*)ScrapHeap_Allocate((ScrapHeap*)recordBase->scrapHeap, 0x18ULL * recordBase->count, 8);  // src: GUESS (medium)
+    recordBase->entries = &records->key;
     if (records) {
         int count = recordBase->count;  // src: GUESS (medium)
         if (count) {
             // zero the first qword of each 24-byte record
-            char* cursor = (char*)&records->unk10;  // src: GUESS (medium)
+            char* cursor = (char*)&records->next;  // src: GUESS (medium)
             do {
                 *(u64*)cursor = 0;
                 cursor += 0x18;

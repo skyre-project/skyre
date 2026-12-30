@@ -26,10 +26,10 @@ namespace {
 // Struct_1402067f0_tableBase: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402067f0_tableBase {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
-    void* unk10;                        // 10
+    unsigned int capacity;                 // 04  src: GUESS (medium)
+    unsigned int freeCount;                 // 08  src: GUESS (medium)
+    unsigned int lastFree;                 // 0C  src: GUESS (low)
+    void* sentinel;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
     void* table;  // 20  src: GUESS (low)
 };
@@ -215,15 +215,15 @@ Struct_140206b80* BGSGrassManager::Construct() {
         if (!bitsLeft--) break;
         capacity *= 2;
     } while (capacity < 0x40);
-    tableBase->unk04 = capacity;
-    tableBase->unk08 = capacity;
-    tableBase->unk0C = capacity;
-    tableBase->unk10 = g_BSTScatterTableKernel_QTerminatorAddr_deadbeef;
+    tableBase->capacity = capacity;
+    tableBase->freeCount = capacity;
+    tableBase->lastFree = capacity;
+    tableBase->sentinel = g_BSTScatterTableKernel_QTerminatorAddr_deadbeef;
     if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     long long* table = (long long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18ull * capacity, 0, 0);  // src: GUESS (medium)
     tableBase->table = table;
     if (table) {
-        int count = tableBase->unk04;  // src: GUESS (medium)
+        int count = tableBase->capacity;  // src: GUESS (medium)
         if (count) {
             long long* cursor = table + 2;  // src: GUESS (medium)
             do {

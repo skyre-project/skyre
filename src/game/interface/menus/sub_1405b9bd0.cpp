@@ -52,9 +52,9 @@ __forceinline unsigned FindIdx(PtrArr* arr /* src: GUESS (medium) */, void* valu
 }
 // Struct_1405b9bd0_self: a record only this function uses (three pointer arrays, then the lock at +0x48 and a mode flag at +0x50); fields as it accesses them (unk<offset>), size is the known prefix; src: SHAPE (the class is BSTEventSource, field names from there)
 struct Struct_1405b9bd0_self {
-    PtrArr unk00;                       // 00  arrA
-    PtrArr unk18;                       // 18  arrB
-    PtrArr unk30;                       // 30  arrC
+    PtrArr entries;                       // 00  arrA  src: GUESS (medium)
+    PtrArr pendingAdds;                       // 18  arrB  src: GUESS (medium)
+    PtrArr pendingRemoves;                       // 30  arrC  src: GUESS (medium)
     unsigned char lock[0x8];           // 48  src: SHAPE (embedded object: address only; the lock)
     char notifying;                         // 50  flag
 };
@@ -71,18 +71,18 @@ extern "C" void sub_1405b9bd0(Struct_1405b9bd0_self* self /* src: GUESS (medium)
     LockRelease guard;  // src: GUESS (high) — RAII lock holder
     BSAutoLock_BSSpinLock_ctor(&guard.p, self->lock);
     if (self->notifying) {
-        PtrArr* arrC = &self->unk30;  // src: GUESS (medium)
+        PtrArr* arrC = &self->pendingRemoves;  // src: GUESS (medium)
         if (arrC->size == 0 || FindIdx(arrC, item) == 0xFFFFFFFF)
             BSTArray_Push_b9430(arrC, &itemCopy);
     } else {
-        PtrArr* arrA = &self->unk00;  // src: GUESS (medium)
+        PtrArr* arrA = &self->entries;  // src: GUESS (medium)
         if (arrA->size) {
             unsigned idx = FindIdx(arrA, item);  // src: GUESS (medium) — index of item in arrA
             if (idx != 0xFFFFFFFF)
                 BSTArrayBase_RemoveRange_b99e0(self, idx, 1);
         }
     }
-    PtrArr* arrB = &self->unk18;  // src: GUESS (medium)
+    PtrArr* arrB = &self->pendingAdds;  // src: GUESS (medium)
     unsigned n = arrB->size;  // src: GUESS (medium) — element count of arrB
     if (n) {
         unsigned idx = FindIdx(arrB, item);  // src: GUESS (medium) — index of item in arrB
@@ -90,8 +90,8 @@ extern "C" void sub_1405b9bd0(Struct_1405b9bd0_self* self /* src: GUESS (medium)
             unsigned count = 1;  // src: GUESS (low) — elements to shift
             if (n - idx == 1)
                 count = 0;
-            BSTArrayBase_MoveItems(&self->unk18.size, arrB->data, idx, n - count, count, 8);
-            --*(int*)&self->unk18.size;
+            BSTArrayBase_MoveItems(&self->pendingAdds.size, arrB->data, idx, n - count, count, 8);
+            --*(int*)&self->pendingAdds.size;
         }
     }
 }

@@ -8,7 +8,7 @@ namespace {
 struct Struct_141292df0_self {
     char* unk00;                        // 00
     unsigned char fileName[0x10];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk18[0x28];          // 18  src: SHAPE (embedded object: address only)
+    unsigned char contentId[0x28];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk40[0x18];          // 40  src: SHAPE (embedded object: address only)
     unsigned char unk58[0x18];          // 58  src: SHAPE (embedded object: address only)
     unsigned char unk70[0x8];           // 70  src: SHAPE (embedded object: address only)
@@ -29,7 +29,7 @@ extern "C" void sub_141292df0(Struct_141292df0_self* self) {
         FreeBlockAndNull((void**)&self->unk70);
         FreeBlockAndNull((void**)&self->unk58);
         FreeBlockAndNull_Member08((char*)&self->unk40);
-        BSPlatform_ContentId_dtor((char*)&self->unk18);
+        BSPlatform_ContentId_dtor((char*)&self->contentId);
     } catch (...) {
         throw;
     }

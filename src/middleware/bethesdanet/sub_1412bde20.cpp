@@ -8,8 +8,8 @@ namespace {
 // Struct_1412bde20_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412bde20_v6 {
     char* unk00;                        // 00
-    unsigned char unk08[0x4];           // 08  src: SHAPE (embedded object: address only)
-    int unk0C;                          // 0C
+    unsigned char refCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int weakCount;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412bde20_v6) == 0x10, "Struct_1412bde20_v6 layout");
 }
@@ -58,9 +58,9 @@ extern "C" unsigned long long sub_1412bde20(char* object /* src: GUESS (low) */,
         unk58 = o.obj->unk58;
         Struct_1412bde20_v6* controlBlock = o.rc;
         if (controlBlock) {
-            if (_InterlockedExchangeAdd((volatile long*)&controlBlock->unk08, -1) == 1) {
+            if (_InterlockedExchangeAdd((volatile long*)&controlBlock->refCount, -1) == 1) {
                 (*(void (**)(void*))(controlBlock->unk00))(controlBlock);
-                if (_InterlockedExchangeAdd((volatile long*)&controlBlock->unk0C, -1) == 1)
+                if (_InterlockedExchangeAdd((volatile long*)&controlBlock->weakCount, -1) == 1)
                     (*(void (**)(void*))(controlBlock->unk00 + 8))(controlBlock);
             }
         }

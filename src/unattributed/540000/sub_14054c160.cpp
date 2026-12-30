@@ -11,9 +11,9 @@ namespace {
 // Struct_14054c160_elems: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14054c160_elems {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    long long unk10;                    // 10
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    unsigned char mappedItem[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    long long next;                    // 10  src: GUESS (medium)
+    unsigned char nextEntry[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14054c160_elems) == 0x20, "Struct_14054c160_elems layout");
 }
@@ -24,7 +24,7 @@ struct Struct_14054c160_self {
     unsigned char _pad_0[0x4];
     int count;  // 04  src: GUESS (low)
     unsigned char _pad_8[0x4];
-    int unk0C;  // 0C
+    int good;  // 0C  src: GUESS (low)
     unsigned char _pad_10[0x10];
     long long elems;  // 20  src: GUESS (low)
 };
@@ -41,11 +41,11 @@ extern "C" void sub_14054c160(Struct_14054c160_self* self) noexcept {
         if (count != 0) {
             do {
                 count = count - 1;
-                if (elems->unk10 != 0) {  // live payload check
-                    EmptyFunction_4c460(elems, &elems->unk08);
-                    elems->unk10 = zero;
+                if (elems->next != 0) {  // live payload check
+                    EmptyFunction_4c460(elems, &elems->mappedItem);
+                    elems->next = zero;
                 }
-                elems = (Struct_14054c160_elems*)(&elems->unk18);
+                elems = (Struct_14054c160_elems*)(&elems->nextEntry);
             } while (count != 0);
             elems = (Struct_14054c160_elems*)self->elems;
         }
@@ -54,9 +54,9 @@ extern "C" void sub_14054c160(Struct_14054c160_self* self) noexcept {
         MemoryManager_Instance_cbuffer.Deallocate(elems, 0);  // free the storage
         *(long long*)&self->count = zero;
         self->elems = zero;
-        self->unk0C = zero;
+        self->good = zero;
         return;
     }
     *(long long*)&self->count = zero;
-    self->unk0C = zero;
+    self->good = zero;
 }

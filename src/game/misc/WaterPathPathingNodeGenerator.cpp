@@ -24,7 +24,7 @@ struct Struct_141241f80_this {
 namespace {
 // Struct_141241da0_unk08_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141241da0_unk08_el {
-    unsigned char unk00[0x48];  // 00
+    unsigned char pathingNode[0x48];  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141241da0_unk08_el) == 0x48, "Struct_141241da0_unk08_el layout");
 }
@@ -66,7 +66,7 @@ struct Struct_141241da0_owner {
     unsigned char _pad_0[0x8];
     void* outNodes;  // 08  // src: FO4_PDB (confidence: medium) (IPathingNodeGenerator::rOutNodes)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int nodeCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_141241da0_owner) == 0x20, "Struct_141241da0_owner layout");
@@ -75,10 +75,10 @@ static_assert(sizeof(Struct_141241da0_owner) == 0x20, "Struct_141241da0_owner la
 namespace {
 // Struct_141241e70_rangeData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141241e70_rangeData {
-    float unk00;                        // 00
+    float minArcLength;                        // 00  src: GUESS (low)
     float unk04;                        // 04
-    float unk08;                        // 08
-    float unk0C;                        // 0C
+    float maxArcLength;                        // 08  src: GUESS (medium)
+    float tolerance;                        // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141241e70_rangeData) == 0x10, "Struct_141241e70_rangeData layout");
 }
@@ -182,11 +182,11 @@ unsigned char WaterPathPathingNodeGenerator::AddPathingNode(Struct_1412418c0* ar
     u.p[0] = ((Struct_141241da0_this*)this)->unk20;
     u.p[1] = ((Struct_141241da0_this*)this)->unk2C;
     unsigned char found = WaterNodeAndTangentModifyFunctor_call(u.p,  // src: GUESS (medium) boolean lookup result
-                                                                (char*)ARRAY_ELEMENT(Struct_1411b6f20, (((Struct_141241da0_owner*)this->outNodes)->outNodes), (unsigned)(((Struct_141241da0_owner*)this->outNodes)->unk18 - 1)));  // src: GUESS (confidence: low) (read off the code: member Struct_141241da0_owner)
+                                                                (char*)ARRAY_ELEMENT(Struct_1411b6f20, (((Struct_141241da0_owner*)this->outNodes)->outNodes), (unsigned)(((Struct_141241da0_owner*)this->outNodes)->nodeCount - 1)));  // src: GUESS (confidence: low) (read off the code: member Struct_141241da0_owner)
     if (!found) {
         Struct_141241da0_owner* owner = (Struct_141241da0_owner*)this->outNodes;  // src: GUESS (medium) inner object at self+8
-        BSPathingNode_dtor((char*)ARRAY_ELEMENT(Struct_141241da0_unk08_el, owner->outNodes, (unsigned)(owner->unk18 - 1)));
-        unsigned* count = &owner->unk18;  // src: GUESS (medium) element count
+        BSPathingNode_dtor((char*)ARRAY_ELEMENT(Struct_141241da0_unk08_el, owner->outNodes, (unsigned)(owner->nodeCount - 1)));
+        unsigned* count = &owner->nodeCount;  // src: GUESS (medium) element count
         *count = *count - 1;
     }
     return found;  // src: GUESS (low)
@@ -217,8 +217,8 @@ unsigned int WaterPathPathingNodeGenerator::GenerateNodesForArc(char* candidate 
     args[0] = this->outNodes;
     args[1] = rangeRefs;
     float rangeValue = AngleSinCosArc_GetAngleLength(candidate);  // src: GUESS (medium) value compared against range bounds
-    if ((rangeValue > rangeData->unk00 && rangeData->unk04 < ((Struct_141241e70_other*)other)->unk10) || rangeValue > rangeData->unk08)
-        return (unsigned int)(bool)(sub_141243470(args, other, candidate, outRecord, outSink, rangeData->unk0C));
+    if ((rangeValue > rangeData->minArcLength && rangeData->unk04 < ((Struct_141241e70_other*)other)->unk10) || rangeValue > rangeData->maxArcLength)
+        return (unsigned int)(bool)(sub_141243470(args, other, candidate, outRecord, outSink, rangeData->tolerance));
     edgeTail = 0;
     edgeFlag = 0;
     bool hit = FindArcMidPoint(other, candidate, outRecord, outFloats, edgeRange);  // src: GUESS (medium) true when a hit was found

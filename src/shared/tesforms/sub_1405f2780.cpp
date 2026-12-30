@@ -8,13 +8,13 @@ namespace {
 // Struct_1405f2780_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405f2780_list {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f2780_list) == 0x10, "Struct_1405f2780_list layout");
 }
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" void sub_1405f2780(Struct_1405f2780_list* list /* src: GUESS (high) */, void (*callback)(long long, long long) /* src: GUESS (medium) */, s64 context /* src: GUESS (medium) */) {
-    long long node = list->unk08;  // src: GUESS (medium) current node, starts at head slot
+    long long node = list->next;  // src: GUESS (medium) current node, starts at head slot
     if (node == 0) {
         list->unk00 = 0;
     } else {
@@ -24,7 +24,7 @@ extern "C" void sub_1405f2780(Struct_1405f2780_list* list /* src: GUESS (high) *
             *nextSlot = 0;
             if (callback == 0) {
                 // no callback: recursively free the node's child list, then release the node itself
-                DialogueQueueNode* child = (DialogueQueueNode*)list->unk08;  // src: GUESS (medium) child list head
+                DialogueQueueNode* child = (DialogueQueueNode*)list->next;  // src: GUESS (medium) child list head
                 if (child != 0) {
                     try {
                         sub_1405f2780((Struct_1405f2780_list*)child, 0, 0);
@@ -35,10 +35,10 @@ extern "C" void sub_1405f2780(Struct_1405f2780_list* list /* src: GUESS (high) *
                 }
             } else {
                 try {
-                    callback(list->unk08, context);
+                    callback(list->next, context);
                 } catch (...) { throw; }
             }
-            list->unk08 = node;
+            list->next = node;
         } while (node != 0);
         list->unk00 = 0;
     }

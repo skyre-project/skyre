@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_140d94ce0_base) == 0x78, "Struct_140d94ce0_base layo
 // Struct_140d94ce0_ext: the extension reached through +0x180 of the holder; only the byte at +0x88 is used; src: SHAPE (class not known)
 struct Struct_140d94ce0_ext {
     unsigned char _pad_0[0x88];
-    unsigned char unk88;  // 88
+    unsigned char flags;  // 88  src: GUESS (medium)
     unsigned char _pad_89[0x7];
 };
 static_assert(sizeof(Struct_140d94ce0_ext) == 0x90, "Struct_140d94ce0_ext layout");
@@ -30,8 +30,8 @@ static_assert(sizeof(Struct_140d94ce0_holder) == 0x188, "Struct_140d94ce0_holder
 // Struct_140d94ce0_object: the object this function tests; fields as it accesses them (unk<offset>), size is the known prefix; src: SHAPE (class not known)
 struct Struct_140d94ce0_object {
     unsigned char _pad_0[0x110];
-    Struct_140d94ce0_base* unk110;      // 110
-    Struct_140d94ce0_holder* unk118;    // 118
+    Struct_140d94ce0_base* textDef;      // 110  src: GUESS (medium)
+    Struct_140d94ce0_holder* docView;    // 118  src: GUESS (medium)
     unsigned char _pad_120[0x40];
     unsigned short flags;  // 160  flag word; bit 0x800 and bit 0x4 are tested  src: GUESS (low)
     unsigned char _pad_162[0x6];
@@ -45,11 +45,11 @@ extern "C" bool sub_140d94ce0(Struct_140d94ce0_object* self /* src: GUESS (high)
         return false;
 
     unsigned int bits;
-    Struct_140d94ce0_ext* ext = self->unk118->unk180;
+    Struct_140d94ce0_ext* ext = self->docView->unk180;
     if (ext)
-        bits = ext->unk88;
+        bits = ext->flags;
     else
-        bits = self->unk110->unk70 >> 3;
+        bits = self->textDef->unk70 >> 3;
 
     return (bits & 1) == 0 && (flags & 0x4) == 0;
 }

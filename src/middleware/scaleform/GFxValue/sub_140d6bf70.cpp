@@ -11,7 +11,7 @@ namespace {
 // Struct_140d6bf70_uintptr_t: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d6bf70_uintptr_t {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -19,10 +19,10 @@ namespace {
 // Struct_140d6bf70_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d6bf70_a1 {
     unsigned char _pad_0[0x70];
-    void* unk70;                        // 70
-    unsigned long long unk78;           // 78
+    void* entries;                        // 70  src: GUESS (medium)
+    unsigned long long count;           // 78  src: GUESS (medium)
     unsigned char _pad_80[0x8];
-    void* unk88;  // 88
+    void* joinedString;  // 88  src: GUESS (low)
     unsigned char _pad_90[0x40];
     void* unkD0;  // D0
 };
@@ -39,18 +39,18 @@ extern "C" void sub_140d6bf70(Struct_140d6bf70_a1* self) {
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, *unkD0);
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self->unkD0);
     }
-    size_t n = self->unk78;
+    size_t n = self->count;
     for (size_t i = 0; i < n; ++i) {
-        void* unk70 = self->unk70;
+        void* unk70 = self->entries;
         void* element = ((void**)unk70)[i];
         if (element) {
             GASValue_DropRefs_IfNeeded(element);
-            unk70 = self->unk70;
+            unk70 = self->entries;
         }
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, ((void**)unk70)[i]);
     }
-    GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self->unk70);
-    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d6bf70_uintptr_t*)(((uintptr_t)self->unk88) & ~(uintptr_t)3))->unk08[0], -1) == 1)
-        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(((uintptr_t)self->unk88) & ~(uintptr_t)3));
+    GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self->entries);
+    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d6bf70_uintptr_t*)(((uintptr_t)self->joinedString) & ~(uintptr_t)3))->refCount[0], -1) == 1)
+        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(((uintptr_t)self->joinedString) & ~(uintptr_t)3));
     GASObject_Finalize_GC((char*)self);
 }

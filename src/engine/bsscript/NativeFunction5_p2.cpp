@@ -10,7 +10,7 @@ namespace {
 // Struct_140a2e1f0_frame: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a2e1f0_frame {
     unsigned char _pad_0[0x38];
-    unsigned int unk38;  // 38
+    unsigned int argumentCount;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a2e1f0_frame) == 0x3C, "Struct_140a2e1f0_frame layout");
 }
@@ -69,19 +69,19 @@ bool NativeFunction5::InvokeStringBool4(void* target /* src: GUESS (low) */, voi
     (void)target;
     unsigned int base = BSScript_Stack_GetPageForFrame(*frame, frame);  // src: GUESS (medium)
     void* text;  // src: GUESS (medium)
-    if (((Struct_140a2e1f0_frame*)frame)->unk38 > 0) {
+    if (((Struct_140a2e1f0_frame*)frame)->argumentCount > 0) {
         Variant* argVal = (Variant*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)*frame, frame, nullptr, base);  // src: GUESS (medium)
         text = BSScript_Variable_AsStringReference(argVal);
     } else {
         text = InputEvent_QUserEvent_7eed0();
     }
 
-    unsigned int count = ((Struct_140a2e1f0_frame*)frame)->unk38;  // src: GUESS (medium)
+    unsigned int count = ((Struct_140a2e1f0_frame*)frame)->argumentCount;  // src: GUESS (medium)
     bool isFirst;  // src: GUESS (low)
     if (count > 1) {
         Variant* argVal = (Variant*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)*frame, frame, (void*)1, base);  // src: GUESS (medium)
         isFirst = UnpackBool(argVal);
-        count = ((Struct_140a2e1f0_frame*)frame)->unk38;
+        count = ((Struct_140a2e1f0_frame*)frame)->argumentCount;
     } else {
         isFirst = false;
     }
@@ -90,7 +90,7 @@ bool NativeFunction5::InvokeStringBool4(void* target /* src: GUESS (low) */, voi
     if (count > 2) {
         Variant* argVal = (Variant*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)*frame, frame, (void*)2, base);  // src: GUESS (medium)
         isSecond = UnpackBool(argVal);
-        count = ((Struct_140a2e1f0_frame*)frame)->unk38;
+        count = ((Struct_140a2e1f0_frame*)frame)->argumentCount;
     } else {
         isSecond = false;
     }
@@ -99,7 +99,7 @@ bool NativeFunction5::InvokeStringBool4(void* target /* src: GUESS (low) */, voi
     if (count > 3) {
         Variant* argVal = (Variant*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)*frame, frame, (void*)3, base);  // src: GUESS (medium)
         isThird = UnpackBool(argVal);
-        count = ((Struct_140a2e1f0_frame*)frame)->unk38;
+        count = ((Struct_140a2e1f0_frame*)frame)->argumentCount;
     } else {
         isThird = false;
     }

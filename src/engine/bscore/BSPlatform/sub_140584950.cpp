@@ -9,10 +9,10 @@ namespace {
 struct Struct_140584950_dst {
     int unk00;                          // 00
     int unk04;                          // 04
-    void* unk08;                        // 08
+    void* name;                        // 08  src: GUESS (medium)
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
-    void* unk18;                        // 18
+    void* altName;                        // 18  src: GUESS (low)
     unsigned int unk20;                 // 20
     unsigned char _pad_24[0x4];
 };
@@ -62,18 +62,18 @@ extern "C" char* sub_140584950(clib::BSTArray<void>* table /* src: GUESS (medium
                     Struct_140584950_dst* dst = (Struct_140584950_dst*)((char*)*(char**)table + (size_t)index * 0x28);  // src: GUESS (medium)
                     dst->unk00 = *(int*)((char*)srcEntry - 8);
                     dst->unk04 = *(int*)((char*)srcEntry - 4);
-                    dst->unk08 = 0;
+                    dst->name = 0;
                     dst->unk10 = 0;
                     const char* name = str_Empty_19;  // src: GUESS (low)
                     if (*srcEntry)
                         name = *srcEntry;
-                    BSString_Set_0d710((BSStr*)&dst->unk08, name, 0);
-                    dst->unk18 = 0;
+                    BSString_Set_0d710((BSStr*)&dst->name, name, 0);
+                    dst->altName = 0;
                     dst->unk20 = 0;
                     const char* altName = str_Empty_19;  // src: GUESS (low)
                     if (srcEntry[2])
                         altName = srcEntry[2];
-                    BSString_Set_0d710((BSStr*)&dst->unk18, altName, 0);
+                    BSString_Set_0d710((BSStr*)&dst->altName, altName, 0);
                 }
                 srcEntry += 5;
             } while (srcEntry - 1 != srcEnd);

@@ -9,7 +9,7 @@ struct Struct_141073990_dstBytes {
     unsigned char _pad_0[0x10];
     unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
     unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned short unk38;               // 38
 };
 static_assert(sizeof(Struct_141073990_dstBytes) == 0x3A, "Struct_141073990_dstBytes layout");
@@ -21,7 +21,7 @@ struct Struct_141073990_srcBytes {
     unsigned char _pad_0[0x10];
     unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
     unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned short unk38;               // 38
 };
 static_assert(sizeof(Struct_141073990_srcBytes) == 0x3A, "Struct_141073990_srcBytes layout");
@@ -44,7 +44,7 @@ extern "C" void* sub_141073990(Struct_141073990_dst* dst /* src: GUESS (high) */
     _mm_storeu_si128((__m128i*)dstBytes, _mm_loadu_si128((const __m128i*)srcBytes));
     _mm_storeu_si128((__m128i*)&dstBytes->unk10, _mm_loadu_si128((const __m128i*)&srcBytes->unk10));
     _mm_storeu_si128((__m128i*)&dstBytes->unk20, _mm_loadu_si128((const __m128i*)&srcBytes->unk20));
-    BSFixedString_ctor_b1040(&dstBytes->unk30, (void*)&srcBytes->unk30);
+    BSFixedString_ctor_b1040(&dstBytes->name, (void*)&srcBytes->name);
     dstBytes->unk38 = srcBytes->unk38;
     return dst;
 }

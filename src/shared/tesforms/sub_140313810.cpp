@@ -11,7 +11,7 @@ namespace {
 // Struct_140313810_target: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140313810_target {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* nearestRef;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140313810_target) == 0x18, "Struct_140313810_target layout");
 }
@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_140313810_target) == 0x18, "Struct_140313810_target 
 namespace {
 // Struct_140313810_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140313810_arr {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -31,11 +31,11 @@ namespace {
 // Struct_140313810_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140313810_item {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
     unsigned char _pad_14[0x40];
-    float unk54;                        // 54
-    float unk58;                        // 58
-    float unk5C;                        // 5C
+    float locationX;                        // 54  src: GUESS (medium)
+    float locationY;                        // 58  src: GUESS (medium)
+    float locationZ;                        // 5C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140313810_item) == 0x60, "Struct_140313810_item layout");
 }
@@ -98,17 +98,17 @@ extern "C" unsigned int sub_140313810(clib::BSTScatterTableBody* scatterTable /*
                 size_t offset = 0;  // src: GUESS (medium)
                 u64 rem = count;  // src: GUESS (medium)
                 do {
-                    Struct_140313810_item* item = (Struct_140313810_item*)*(char**)((char*)arr->unk00 + offset);  // src: GUESS (medium)
+                    Struct_140313810_item* item = (Struct_140313810_item*)*(char**)((char*)arr->entries + offset);  // src: GUESS (medium)
                     RefGuard guard(((char*)item));  // src: GUESS (medium)
-                    if (item && (item->unk10 & 0x820) == 0 && TESObjectREFR_IsFurniture_ffa60((TESObjectREFR*)item)) {
+                    if (item && (item->formFlags & 0x820) == 0 && TESObjectREFR_IsFurniture_ffa60((TESObjectREFR*)item)) {
                         float* target = *query;  // src: GUESS (medium)
-                        float dz = item->unk5C - target[2];  // src: GUESS (medium)
-                        float dy = item->unk58 - target[1];  // src: GUESS (medium)
-                        float dx = item->unk54 - target[0];  // src: GUESS (medium)
+                        float dz = item->locationZ - target[2];  // src: GUESS (medium)
+                        float dy = item->locationY - target[1];  // src: GUESS (medium)
+                        float dx = item->locationX - target[0];  // src: GUESS (medium)
                         float distSq = dx * dx + dy * dy + dz * dz;  // src: GUESS (medium)
                         if (distSq < target[3]) {
                             target[3] = distSq;
-                            ((Struct_140313810_target*)target)->unk10 = (char*)item;
+                            ((Struct_140313810_target*)target)->nearestRef = (char*)item;
                         }
                     }
                     offset += 8;

@@ -9,7 +9,7 @@ namespace {
 // Struct_1403f1080_ret: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403f1080_ret {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* next;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403f1080_ret) == 0x48, "Struct_1403f1080_ret layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_1403f1080_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403f1080_cur {
     unsigned char _pad_0[0x40];
-    Struct_1403f1080_cur* unk40;  // 40
+    Struct_1403f1080_cur* next;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403f1080_cur) == 0x48, "Struct_1403f1080_cur layout");
 }
@@ -32,7 +32,7 @@ namespace {
 // Struct_1403f1080_srcChain: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403f1080_srcChain {
     unsigned char _pad_0[0x40];
-    Struct_1403f1080_srcChain* unk40;  // 40
+    Struct_1403f1080_srcChain* next;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403f1080_srcChain) == 0x48, "Struct_1403f1080_srcChain layout");
 }
@@ -72,15 +72,15 @@ extern "C" void* sub_1403f1080(Struct_1403f3300** head /* src: GUESS (medium) */
             } else {
                 ret = (Struct_1403f1080_ret*)*head;
                 if (ret) {
-                    for (Struct_1403f1080_cur* cur = (Struct_1403f1080_cur*)ret->unk40; cur; cur = cur->unk40)  // src: GUESS (medium) walk to chain tail
+                    for (Struct_1403f1080_cur* cur = (Struct_1403f1080_cur*)ret->next; cur; cur = cur->next)  // src: GUESS (medium) walk to chain tail
                         ret = (Struct_1403f1080_ret*)cur;
-                    ret->unk40 = newNode;
+                    ret->next = newNode;
                 } else {
                     *(void**)head = newNode;
                 }
             }
             prevNode = newNode;
-            srcChain = srcChain->unk40;
+            srcChain = srcChain->next;
             *tlsFlag = savedFlag;
         } while (srcChain);
     }

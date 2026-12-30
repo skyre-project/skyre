@@ -12,10 +12,10 @@ namespace {
 // Struct_140d80770_v6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d80770_v6 {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* dataDef;                        // 10  src: GUESS (medium)
+    void* bindStates;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d80770_v6) == 0x20, "Struct_140d80770_v6 layout");
 }
@@ -38,13 +38,13 @@ extern "C" long long sub_140d80770(GFxMovieDefImpl* self, long long keyOut /* sr
     if (object) {
         *(void* volatile*)&object->unk00 = (void*)GRefCountImplCore_vftable;
         object->unk00 = DAT_141a2e2e0;
-        object->unk08 = 1;
+        object->refCount = 1;
         if (rbp)
             GFxResource_AddRef_077d0(rbp);
-        object->unk10 = rbp;
+        object->dataDef = rbp;
         if (rsi)
             RefCountImpl_AddRef(rsi);
-        object->unk18 = rsi;
+        object->bindStates = rsi;
     } else {
         object = 0;
     }

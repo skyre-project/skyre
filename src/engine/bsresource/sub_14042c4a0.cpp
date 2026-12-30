@@ -5,7 +5,7 @@ namespace {
 // Struct_14042c4a0_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14042c4a0_elem {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14042c4a0_elem) == 0x14, "Struct_14042c4a0_elem layout");
 }
@@ -15,7 +15,7 @@ namespace {
 struct Struct_14042c4a0_arr {
     long long elemBase;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14042c4a0_arr) == 0x18, "Struct_14042c4a0_arr layout");
@@ -27,15 +27,15 @@ extern "C" void BSFixedString_Release(void*);  // 140eb1100: BSFixedString::Rele
 extern "C" void sub_14042c4a0(Struct_14042c4a0_arr* arr /* src: GUESS (medium) */, unsigned char destroy /* src: GUESS (medium) */) {
     long long elemBase = arr->elemBase;  // src: GUESS (medium) -- element storage pointer, advanced per element
     if (elemBase != 0) {
-        if (arr->unk10 != 0) {
+        if (arr->count != 0) {
             Struct_14042c4a0_elem* elem = (Struct_14042c4a0_elem*)(elemBase + 0x10);  // src: GUESS (medium) -- element at +0x10 within the 0x38 slot
-            unsigned long long remaining = arr->unk10;  // src: GUESS (medium) -- element count
+            unsigned long long remaining = arr->count;  // src: GUESS (medium) -- element count
             do {
                 if (*(long long*)elem != 0) {
                     BSTArrayHeapAllocator_Deallocate(elem);
-                    elem->unk10 = 0;
+                    elem->count = 0;
                 }
-                BSTArrayBase_dtor_e0ca0(&elem->unk10);
+                BSTArrayBase_dtor_e0ca0(&elem->count);
                 BSTArrayHeapAllocator_dtor(elem);
                 BSFixedString_Release((void*)elemBase);
                 elemBase = elemBase + 0x38;
@@ -44,6 +44,6 @@ extern "C" void sub_14042c4a0(Struct_14042c4a0_arr* arr /* src: GUESS (medium) *
             } while (remaining != 0);
         }
         if (destroy) BSTArrayHeapAllocator_Deallocate(arr);
-        arr->unk10 = 0;  // count reset after teardown
+        arr->count = 0;  // count reset after teardown
     }
 }

@@ -8,7 +8,7 @@
 namespace {
 // Struct_1405144f0_outSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405144f0_outSlot {
-    void* unk00;  // 00
+    void* stream;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405144f0_outSlot) == 0x8, "Struct_1405144f0_outSlot layout");
 }
@@ -63,11 +63,11 @@ extern "C" long long sub_1405144f0(Struct_1405137e0* ctx /* src: GUESS (low) */,
     while (!BSTSmartPointer_CompareExchange_51e20(&owner->unk20, &curBuf, &expected) || !cur) {
         if (expected) {
             Struct_1405144f0_outSlot* outSlotLocal = outSlot;  // src: GUESS (low)
-            char* oldOut = (char*)outSlot->unk00;  // src: GUESS (medium)
-            if (expected == (long long)outSlot->unk00)
+            char* oldOut = (char*)outSlot->stream;  // src: GUESS (medium)
+            if (expected == (long long)outSlot->stream)
                 goto L50;
             rcInc((char*)expected);
-            *(long long*)&outSlotLocal->unk00 = expected;
+            *(long long*)&outSlotLocal->stream = expected;
             if (oldOut)
                 rcDec(oldOut, oldOut);
             cur = curBuf;
@@ -118,11 +118,11 @@ extern "C" long long sub_1405144f0(Struct_1405137e0* ctx /* src: GUESS (low) */,
 
     {
         Struct_1405144f0_outSlot* outSlotAlt = outSlot;  // src: GUESS (low)
-        long long oldVal = (long long)outSlot->unk00;  // src: GUESS (medium)
-        if ((long long)cur != (long long)outSlot->unk00) {
+        long long oldVal = (long long)outSlot->stream;  // src: GUESS (medium)
+        if ((long long)cur != (long long)outSlot->stream) {
             rcInc(cur);
             cur = curBuf;
-            outSlotAlt->unk00 = curBuf;
+            outSlotAlt->stream = curBuf;
             if (oldVal)
                 rcDec((char*)oldVal, (char*)oldVal);
             cur = curBuf;

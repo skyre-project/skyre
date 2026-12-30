@@ -9,11 +9,11 @@ struct Opaque_14082bee0_data;
 namespace {
 // Struct_14082bee0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14082bee0_self {
-    int unk00;  // 00
+    int capacity;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x7F8];
-    unsigned char unk808[0x8];  // 808  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 808  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14082bee0_self) == 0x810, "Struct_14082bee0_self layout");
 }
@@ -33,9 +33,9 @@ extern "C" bool sub_14082bee0(Struct_14082bee0_self* self /* src: GUESS (medium)
     allocator.v[1] = self;
     try {
         // Flag sign bit selects inline storage (+8) versus a heap pointer stored at +8.
-        Opaque_14082bee0_data* data = (Opaque_14082bee0_data*)((self->unk00 >= 0) ? (char*)self->unk08 : (char*)&self->unk08);  // src: GUESS (medium)
-        return BSTArrayBase_InsertUninitialized(&self->unk808, &allocator, data,
-                                                (unsigned int)self->unk00 & 0x7FFFFFFFu, index, 0x10);
+        Opaque_14082bee0_data* data = (Opaque_14082bee0_data*)((self->capacity >= 0) ? (char*)self->entries : (char*)&self->entries);  // src: GUESS (medium)
+        return BSTArrayBase_InsertUninitialized(&self->count, &allocator, data,
+                                                (unsigned int)self->capacity & 0x7FFFFFFFu, index, 0x10);
     } catch (...) {
         throw;
     }

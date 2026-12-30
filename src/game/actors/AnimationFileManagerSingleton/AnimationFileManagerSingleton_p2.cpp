@@ -24,7 +24,7 @@ namespace {
 // Struct_140be8cc0_objRef: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140be8cc0_objRef {
     unsigned char _pad_0[0x58];
-    char* unk58;  // 58
+    char* setup;  // 58  src: GUESS (low)
 };
 }
 
@@ -67,7 +67,7 @@ static_assert(sizeof(Struct_140be9260_globals) == 0x200, "Struct_140be9260_globa
 namespace {
 // Struct_140be8cc0_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140be8cc0_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char handle[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x10];
 };
 static_assert(sizeof(Struct_140be8cc0_data_el) == 0x18, "Struct_140be8cc0_data_el layout");
@@ -137,7 +137,7 @@ namespace {
 // Struct_140be8cc0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140be8cc0_node {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* animationGraph;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140be8cc0_node) == 0x38, "Struct_140be8cc0_node layout");
 }
@@ -145,9 +145,9 @@ static_assert(sizeof(Struct_140be8cc0_node) == 0x38, "Struct_140be8cc0_node layo
 namespace {
 // Struct_140be8cc0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140be8cc0_slot {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
+    unsigned int fileHash;                 // 00  src: GUESS (low)
+    unsigned int extHash;                 // 04  src: GUESS (low)
+    unsigned int dirHash;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140be8cc0_slot) == 0x10, "Struct_140be8cc0_slot layout");
@@ -523,9 +523,9 @@ namespace {
 // Struct_140be93f0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140be93f0_self {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;                 // 28
-    unsigned int unk2C;                 // 2C
-    unsigned int unk30;                 // 30
+    unsigned int keyLow;                 // 28  src: GUESS (medium)
+    unsigned int keyHigh;                 // 2C  src: GUESS (medium)
+    unsigned int keyTag;                 // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140be93f0_self) == 0x34, "Struct_140be93f0_self layout");
 }
@@ -589,10 +589,10 @@ void AnimationFileManagerSingleton::ReleaseAnimationFile(char* obj /* src: GUESS
 bool AnimationFileManagerSingleton::ResolveAndLoadEntry(Struct_140be8cc0** objRef /* src: GUESS (low) */, short resourceHandle /* src: GUESS (medium) */, BSSynchronizedClipGenerator* entryName /* src: GUESS (low) */, unsigned int* key /* src: GUESS (medium) */, int* status /* src: GUESS (high) */) {
     SKD_FN(140be8cc0);
     bool result = false;  // src: GUESS (high)
-    Struct_140be8cc0_node* node = (Struct_140be8cc0_node*)((Struct_140be8cc0_objRef*)(*objRef))->unk58;  // src: GUESS (low)
+    Struct_140be8cc0_node* node = (Struct_140be8cc0_node*)((Struct_140be8cc0_objRef*)(*objRef))->setup;  // src: GUESS (low)
     if (!node)
         return result;
-    BShkbAnimationGraph* entry = (BShkbAnimationGraph*)node->unk30;  // src: GUESS (medium)
+    BShkbAnimationGraph* entry = (BShkbAnimationGraph*)node->animationGraph;  // src: GUESS (medium)
     if (!entry)
         return result;
 
@@ -616,8 +616,8 @@ bool AnimationFileManagerSingleton::ResolveAndLoadEntry(Struct_140be8cc0** objRe
             Struct_140be8cc0_slot* slot = (Struct_140be8cc0_slot*)(&((unsigned long long*)this->loadedAnimations.data)[3ULL * index + 1]);  // src: GUESS (medium)
             keyTail = key[2];
             bool matches;  // src: GUESS (high)
-            if (keyTail == slot->unk08 &&
-                ((keyHigh << 32) | (unsigned int)keyBits) == (((unsigned long long)slot->unk04 << 32) | slot->unk00)) {
+            if (keyTail == slot->dirHash &&
+                ((keyHigh << 32) | (unsigned int)keyBits) == (((unsigned long long)slot->extHash << 32) | slot->fileHash)) {
                 matches = true;
             } else {
                 matches = false;
@@ -633,7 +633,7 @@ bool AnimationFileManagerSingleton::ResolveAndLoadEntry(Struct_140be8cc0** objRe
         (matchIndex != 0xFFFFFFFF || sub_140beb520(BSResource_EntryDB_BShkbHkxDB_pInstance, key, &guard.ptr))) {  // Actor::LookupAndRefCachedEntry
         result = true;
         if (matchIndex != 0xFFFFFFFF)
-            hkbHandlePointer_assign((Dst*)&guard.ptr, (char**)((Struct_140be8cc0_data_el*)this->loadedAnimations.data)[matchIndex].unk00);
+            hkbHandlePointer_assign((Dst*)&guard.ptr, (char**)((Struct_140be8cc0_data_el*)this->loadedAnimations.data)[matchIndex].handle);
         char loadOk = entry->SetAnimationForSlot(resourceHandle, entryName, &guard.ptr);  // BShkbAnimationGraph::SetAnimationForSlot
         *status = loadOk ? 0xC : 4;
     } else if ((((unsigned long long)key[1] << 32) | key[0]) == 0 && key[2] == 0) {
@@ -1068,11 +1068,11 @@ int AnimationFileManagerSingleton::UpdateKeyedRecord(Struct_140bc5230* key /* sr
     unsigned keyTag = key->unk08;  // src: GUESS (medium)
     if (this->currentAnimation.unk00 == nullptr) {
         // first call: store the key into the record, then run the setup helper
-        ((Struct_140be93f0_self*)this)->unk30 = keyTag;
+        ((Struct_140be93f0_self*)this)->keyTag = keyTag;
         unsigned keyLo = *(unsigned*)key;  // src: GUESS (medium)
         unsigned keyHi = key->unk04;  // src: GUESS (medium)
-        ((Struct_140be93f0_self*)this)->unk28 = keyLo;
-        ((Struct_140be93f0_self*)this)->unk2C = keyHi;
+        ((Struct_140be93f0_self*)this)->keyLow = keyLo;
+        ((Struct_140be93f0_self*)this)->keyHigh = keyHi;
         this->currentAnimation.counter = count;
         int status = ((int (*)(void* id, void* out, unsigned char flag, unsigned int arg4, const void* arg5))BShkbHkxDB_Request_c5230)(key, &this->currentAnimation, 0, 0, g_AnimationFileManager_UpdateKeyedRecord_data);  // src: GUESS (medium)
         if (!status)
@@ -1082,7 +1082,7 @@ int AnimationFileManagerSingleton::UpdateKeyedRecord(Struct_140bc5230* key /* sr
         return 2;
     }
     // key already stored: a match bumps the counter
-    if (((Struct_140be93f0_self*)this)->unk30 == keyTag && *(long long*)&((Struct_140be93f0_self*)this)->unk28 == *(long long*)key) {
+    if (((Struct_140be93f0_self*)this)->keyTag == keyTag && *(long long*)&((Struct_140be93f0_self*)this)->keyLow == *(long long*)key) {
         ++*(short*)&this->currentAnimation.counter;
         return 2;
     }

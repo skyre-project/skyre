@@ -8,7 +8,7 @@ namespace {
 // Struct_140e50e80_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e50e80_p {
     unsigned char _pad_0[0x6];
-    unsigned char unk06;  // 06
+    unsigned char flags;  // 06  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e50e80_p) == 0x7, "Struct_140e50e80_p layout");
 }
@@ -16,14 +16,14 @@ static_assert(sizeof(Struct_140e50e80_p) == 0x7, "Struct_140e50e80_p layout");
 namespace {
 // Struct_140e50e80_line: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e50e80_line {
-    unsigned int unk00;  // 00
+    unsigned int flags;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     unsigned int startPos;                 // 08  src: GUESS (low)
-    int unk0C;                          // 0C
+    int lineLeft;                          // 0C  src: GUESS (medium)
     int lineTop;                          // 10  src: GUESS (low)
     unsigned char _pad_14[0x2];
-    unsigned short unk16;               // 16
-    int unk18;                          // 18
+    unsigned short shortHeight;               // 16  src: GUESS (medium)
+    int height;                          // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140e50e80_line) == 0x20, "Struct_140e50e80_line layout");
@@ -33,7 +33,7 @@ namespace {
 // Struct_140e50e80_lineBuf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e50e80_lineBuf {
     unsigned char _pad_0[0x48];
-    unsigned long long unk48;  // 48
+    unsigned long long lines;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e50e80_lineBuf) == 0x50, "Struct_140e50e80_lineBuf layout");
 }
@@ -68,13 +68,13 @@ extern "C" bool sub_140e50e80(BSTask* textCtx /* src: GUESS (medium) */, uint64_
         return false;
 
     Struct_140e50e80_lineBuf* lineBuf = (Struct_140e50e80_lineBuf*)*(uintptr_t*)&textCtx->unk10;  // src: GUESS (medium)
-    Struct_140e50e80_line* line = (Struct_140e50e80_line*)((uintptr_t*)lineBuf->unk48)[lineIdx];  // src: GUESS (medium)
+    Struct_140e50e80_line* line = (Struct_140e50e80_line*)((uintptr_t*)lineBuf->lines)[lineIdx];  // src: GUESS (medium)
 
     if (outFlags)
-        *outFlags = (line->unk00 >> 28) & 3u;
+        *outFlags = (line->flags >> 28) & 3u;
 
     uint32_t startPos = line->startPos;  // src: GUESS (medium)
-    if ((line->unk00 >> 31) != 0) {
+    if ((line->flags >> 31) != 0) {
         startPos &= 0xFFFFFFu;
         if (startPos == 0xFFFFFFu)
             startPos = 0xFFFFFFFFu;
@@ -155,22 +155,22 @@ extern "C" bool sub_140e50e80(BSTask* textCtx /* src: GUESS (medium) */, uint64_
     float curAdv = 0.0f;  // src: GUESS (medium)
     if (p && (uintptr_t)p < end) {
         int32_t adv = p[1];  // src: GUESS (low)
-        if ((((Struct_140e50e80_p*)p)->unk06 >> 6) & 1u)
+        if ((((Struct_140e50e80_p*)p)->flags >> 6) & 1u)
             adv = -adv;
         curAdv = adv;
     }
 
-    float glyphLeft = (float)line->unk0C + (float)accumAdv;  // src: GUESS (medium)
+    float glyphLeft = (float)line->lineLeft + (float)accumAdv;  // src: GUESS (medium)
     outRect[0] = glyphLeft;
     float lineTop = line->lineTop;  // src: GUESS (medium)
     outRect[2] = glyphLeft + curAdv;
     outRect[1] = lineTop;
 
     int32_t h;  // src: GUESS (medium)
-    if ((line->unk00 >> 31) != 0)
-        h = line->unk16;
+    if ((line->flags >> 31) != 0)
+        h = line->shortHeight;
     else
-        h = line->unk18;
+        h = line->height;
     outRect[3] = (float)h + lineTop;
 
     if (outLineIdx)

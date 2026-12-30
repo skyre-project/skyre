@@ -10,8 +10,8 @@ namespace {
 // Struct_141371210_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141371210_v11 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x4];           // 08  src: SHAPE (embedded object: address only)
-    int unk0C;                          // 0C
+    unsigned char refCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int weakCount;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141371210_v11) == 0x10, "Struct_141371210_v11 layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_141371210_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141371210_c {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141371210_c) == 0xC, "Struct_141371210_c layout");
 }
@@ -29,8 +29,8 @@ namespace {
 // Struct_141371210_rbx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141371210_rbx {
     unsigned char _pad_0[0x2A8];
-    unsigned char unk2A8[0x8];          // 2A8  src: SHAPE (embedded object: address only)
-    long long unk2B0;                   // 2B0
+    unsigned char errorText[0x8];          // 2A8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    long long errorLength;                   // 2B0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141371210_rbx) == 0x2B8, "Struct_141371210_rbx layout");
 }
@@ -85,7 +85,7 @@ extern "C" void* sub_141371210(Struct_14134dc00* result, SP* object /* src: GUES
     SP tmp = {0, 0};
     Struct_141371210_c* c = (Struct_141371210_c*)object->c;
     if (c)
-        _InterlockedIncrement((volatile long*)&c->unk08);
+        _InterlockedIncrement((volatile long*)&c->refCount);
     c = (Struct_141371210_c*)object->c;
     tmp.p = object->p;
     tmp.c = c;
@@ -94,11 +94,11 @@ extern "C" void* sub_141371210(Struct_14134dc00* result, SP* object /* src: GUES
     if (bnet_IsNullOrEmpty((char*)*groupName)) {
         *(long long*)&result->unk23038 = 0x1000000000001LL;
         Struct_141371210_rbx* rbx = (Struct_141371210_rbx*)result->unk23028;
-        if (rbx->unk2B0 == 0) {
-            *(void**)&rbx->unk2B0 = 0;
+        if (rbx->errorLength == 0) {
+            *(void**)&rbx->errorLength = 0;
             ((char*)rbx)[0x2b8] = 0;
             unsigned long long n = bnet_StringLength(str_InvalidProductGroup);
-            FixedString_Append_8baf0((char*)&rbx->unk2A8, str_InvalidProductGroup, n);
+            FixedString_Append_8baf0((char*)&rbx->errorText, str_InvalidProductGroup, n);
         }
     } else {
         JsonWriter_BeginObject((char*)&result->unk21FB8);
@@ -109,9 +109,9 @@ extern "C" void* sub_141371210(Struct_14134dc00* result, SP* object /* src: GUES
     }
     Struct_141371210_v11* controlBlock = (Struct_141371210_v11*)object->c;
     if (controlBlock) {
-        if (_InterlockedExchangeAdd((volatile long*)&controlBlock->unk08, -1) == 1) {
+        if (_InterlockedExchangeAdd((volatile long*)&controlBlock->refCount, -1) == 1) {
             (**(void (***)(void*))controlBlock)(controlBlock);
-            if (_InterlockedExchangeAdd((volatile long*)&controlBlock->unk0C, -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&controlBlock->weakCount, -1) == 1)
                 (*(void (**)(void*))(*(char**)controlBlock + 8))(controlBlock);
         }
     }

@@ -217,8 +217,8 @@ namespace {
 // Struct_140301960_anim: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140301960_anim {
     unsigned char _pad_0[0xE4];
-    unsigned char unkE4[0xC];           // E4  src: SHAPE (embedded object: address only)
-    unsigned int unkF0;                 // F0
+    unsigned char worldBound[0xC];           // E4  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiAVObject)
+    unsigned int boundRadius;                 // F0  src: GUESS (low)
     unsigned char _pad_F4[0x4];
 };
 static_assert(sizeof(Struct_140301960_anim) == 0xF8, "Struct_140301960_anim layout");
@@ -228,7 +228,7 @@ namespace {
 struct Struct_140301960_target {
     Struct_140301960_unk00* unk00;  // 00
     unsigned char _pad_8[0x10];
-    void* unk18;  // 18
+    void* shape;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140301960_target) == 0x20, "Struct_140301960_target layout");
 }
@@ -236,9 +236,9 @@ namespace {
 // Struct_140301a50_placement: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140301a50_placement {
     unsigned char _pad_0[0x10];
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
+    float halfExtentX;                        // 10  src: GUESS (medium)
+    float halfExtentY;                        // 14  src: GUESS (medium)
+    float halfExtentZ;                        // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140301a50_placement) == 0x20, "Struct_140301a50_placement layout");
@@ -342,16 +342,16 @@ namespace {
 // Struct_140302d50_outRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140302d50_outRef {
     unsigned char _pad_0[0x20];
-    Struct_140302d50_unk20* unk20;      // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    Struct_140302d50_unk20* handleRefBase;      // 20  src: GUESS (medium)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140302d50_outRef) == 0x30, "Struct_140302d50_outRef layout");
 }
 namespace {
 // Struct_140302d50_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140302d50_node {
-    Struct_140302d50_entry* unk00;      // 00
-    Struct_140302d50_node* unk08;       // 08
+    Struct_140302d50_entry* entry;      // 00  src: GUESS (medium)
+    Struct_140302d50_node* next;       // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140302d50_node) == 0x10, "Struct_140302d50_node layout");
 }
@@ -482,8 +482,8 @@ struct Vec3Pad {
 namespace {
 // Struct_1405532c0_lockOwner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405532c0_lockOwner {
-    unsigned int unk00;                 // 00
-    int unk04;                          // 04
+    unsigned int ownerThread;                 // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405532c0_lockOwner) == 0x8, "Struct_1405532c0_lockOwner layout");
 }
@@ -543,10 +543,10 @@ namespace {
 // Struct_1406ef680_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406ef680_a2 {
     void* actor;                        // 00  src: GUESS (low)
-    unsigned int unk08;                 // 08
+    unsigned int objectType;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x20];          // 10
-    void* unk30;                        // 30
+    unsigned char matches[0x20];          // 10  src: GUESS (medium)
+    void* targetObject;                        // 30  src: GUESS (medium)
     void* unk38;                        // 38
 };
 static_assert(sizeof(Struct_1406ef680_a2) == 0x40, "Struct_1406ef680_a2 layout");
@@ -586,13 +586,13 @@ struct ScrapFunctor {
 namespace {
 // Struct_140734960_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140734960_a2 {
-    long long unk00;                    // 00
-    unsigned char unk08[0x8];           // 08
-    void* unk10;                        // 10
+    long long actor;                    // 00  src: GUESS (medium)
+    unsigned char candidates[0x8];           // 08  src: GUESS (medium)
+    void* candidateEntries;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
     unsigned int entryCount;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
-    char unk28;  // 28
+    char wantsSit;  // 28  src: GUESS (medium)
     unsigned char _pad_29[0x7];
 };
 static_assert(sizeof(Struct_140734960_a2) == 0x30, "Struct_140734960_a2 layout");
@@ -1154,9 +1154,9 @@ char TESObjectREFR::QWithinMultibound(void* target__p, char notify /* src: GUESS
         if (!notify)
             return 1;
         Struct_140301960_anim* anim = (Struct_140301960_anim*)this->Get3D2();  // src: GUESS (low)
-        if (anim->unkF0) {
-            void* owner = target->unk18;  // src: GUESS (low)
-            if ((*(int (**)(void*, void*))((char*)*(void**)owner + 0x140))(owner, &anim->unkE4) == 2)
+        if (anim->boundRadius) {
+            void* owner = target->shape;  // src: GUESS (low)
+            if ((*(int (**)(void*, void*))((char*)*(void**)owner + 0x140))(owner, &anim->worldBound) == 2)
                 return 1;
         }
         (void*)this->Get3D2();
@@ -1181,16 +1181,16 @@ float* TESObjectREFR::GetMultiBoundHalfExtent() {
         if (placement) {
             float y = primitive->halfExtent.y;  // src: GUESS (high)
             float z = primitive->halfExtent.z;  // src: GUESS (high)
-            if (primitive->halfExtent.x != placement->unk10 || y != placement->unk14 ||
-                z != placement->unk18) {
-                placement->unk10 = primitive->halfExtent.x;
-                placement->unk14 = y;
-                placement->unk18 = z;
+            if (primitive->halfExtent.x != placement->halfExtentX || y != placement->halfExtentY ||
+                z != placement->halfExtentZ) {
+                placement->halfExtentX = primitive->halfExtent.x;
+                placement->halfExtentY = y;
+                placement->halfExtentZ = z;
             }
         }
         return &primitive->halfExtent.x;
     }
-    float* fallbackPos = &placement->unk10;  // src: GUESS (high)
+    float* fallbackPos = &placement->halfExtentX;  // src: GUESS (high)
     if (placement == 0) fallbackPos = (float*)MultiBoundMarkerData_DefHalfExtents;
     return fallbackPos;  // src: GUESS (low)
 }
@@ -1451,11 +1451,11 @@ long long TESObjectREFR::UpdateChildActivates() {
     if (!cursor) goto L15;
     do {
         Struct_140302d50_node* node = cursor;  // src: GUESS (high)
-        char** nextLink = &*(char**)&node->unk08;  // src: GUESS (medium)
-        if (!node->unk08 && !node->unk00) break;
-        Struct_140302d50_entry* entry = node->unk00;  // src: GUESS (medium)
+        char** nextLink = &*(char**)&node->next;  // src: GUESS (medium)
+        if (!node->next && !node->entry) break;
+        Struct_140302d50_entry* entry = node->entry;  // src: GUESS (medium)
         float entryTime = entry->entryTime;  // src: GUESS (medium)
-        cursor = node->unk08;
+        cursor = node->next;
         if (entryTime > listTime) {
             if (entryTime > limit) {
                 hasFutureEntry = true;
@@ -1464,8 +1464,8 @@ long long TESObjectREFR::UpdateChildActivates() {
                 BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)entry, (char**)&outRef);
                 Struct_140302d50_outRef* ref = outRef;  // src: GUESS (medium)
                 if (outRef) TESObjectREFR_ActivateRef((char*)outRef, (char*)this, 0, 0, 1, 0);
-                if (ref && ((_InterlockedExchangeAdd((volatile long*)&ref->unk28, -1) - 1) & 0x3FF) == 0)
-                    ((NiRefObject*)&ref->unk20)->DeleteThis();
+                if (ref && ((_InterlockedExchangeAdd((volatile long*)&ref->refCount, -1) - 1) & 0x3FF) == 0)
+                    ((NiRefObject*)&ref->handleRefBase)->DeleteThis();
                 cursor = (Struct_140302d50_node*)*nextLink;
             }
         }
@@ -1622,13 +1622,13 @@ unsigned char TESObjectREFR::CheckChildrenLoaded() {
             Struct_1405532c0_lockOwner* lockOwner = lockGuard;  // src: GUESS (medium)
             if (lockOwner) {
                 _mm_lfence();
-                if (lockOwner->unk00 == GetCurrentThreadId()) {
-                    if (lockOwner->unk04 == 1) {
-                        lockOwner->unk00 = 0;
+                if (lockOwner->ownerThread == GetCurrentThreadId()) {
+                    if (lockOwner->lockCount == 1) {
+                        lockOwner->ownerThread = 0;
                         _mm_mfence();
-                        _InterlockedCompareExchange((volatile long*)&lockOwner->unk04, 0, 1);
+                        _InterlockedCompareExchange((volatile long*)&lockOwner->lockCount, 0, 1);
                     } else {
-                        _InterlockedDecrement((volatile long*)&lockOwner->unk04);
+                        _InterlockedDecrement((volatile long*)&lockOwner->lockCount);
                     }
                 }
             }
@@ -1733,7 +1733,7 @@ char TESObjectREFR::EvaluateAliasFillCriteria(void* a2__p) {
         return 1;
 
     TESBoundObject* baseObject = self_->data.objectReference;
-    unsigned packageType = criteria->unk08;
+    unsigned packageType = criteria->objectType;
     int index = 0;
     TESObjectREFR* characterRef = 0;
     unsigned char baseType = baseObject->formType;
@@ -1744,18 +1744,18 @@ char TESObjectREFR::EvaluateAliasFillCriteria(void* a2__p) {
     if (packageType && TESPackage::FormMatchesPackageObjectType(baseObject, packageType)) {
         cond = true;
     } else {
-        targetObject = (char*)criteria->unk30;
+        targetObject = (char*)criteria->targetObject;
         if (targetObject && targetObject == (char*)self_->data.objectReference) cond = true;
     }
     if (cond) {
         isMatch = (((unsigned char (*)(char*, int))(*(const TESObjectREFR_vtbl**)(self_))->IsDead)((char*)this, 0) == 0);
     } else {
-        if (criteria->unk08) goto label20;
+        if (criteria->objectType) goto label20;
         isMatch = (targetObject == 0);
     }
     if (isMatch) {
         TESObjectREFR_SetTargeted(self_, true);
-        BSScrapArray_Append((char*)&criteria->unk10, (long long*)&candidate);
+        BSScrapArray_Append((char*)&criteria->matches, (long long*)&candidate);
     }
 label20:
     if ((characterRef && (char*)this != g_pPlayer) || baseType == 0x1c) {
@@ -1765,11 +1765,11 @@ label20:
                 InventoryEntryData* entry = (InventoryEntryData*)self_->GetInventoryItemAt(index, false);
                 if (entry) {
                     if (!entry->HasMatchingExtraList()) {
-                        unsigned wantedType = criteria->unk08;
-                        char* wantedObject = (char*)criteria->unk30;
-                        if ((wantedType && TESPackage_FormMatchesPackageObjectType((long long*)*(char**)entry, wantedType)) || wantedObject == *(char**)entry || (!criteria->unk08 && !criteria->unk38 && !wantedObject)) {
+                        unsigned wantedType = criteria->objectType;
+                        char* wantedObject = (char*)criteria->targetObject;
+                        if ((wantedType && TESPackage_FormMatchesPackageObjectType((long long*)*(char**)entry, wantedType)) || wantedObject == *(char**)entry || (!criteria->objectType && !criteria->unk38 && !wantedObject)) {
                             TESObjectREFR_SetTargeted(self_, true);
-                            BSScrapArray_Append((char*)&criteria->unk10, (long long*)&candidate);
+                            BSScrapArray_Append((char*)&criteria->matches, (long long*)&candidate);
                         }
                     }
                     InventoryEntryData_dtor((char*)entry);
@@ -1824,7 +1824,7 @@ char TESObjectREFR::TryRegisterInteractionCandidate(void* a2__p) {
     if ((formFlags & 0x20) != 0 || (formFlags & 0x4000) != 0 || (formFlags & 0x800) != 0)
         return 0;
     {
-        Actor* obj = (Actor*)(criteria->unk00);  // src: GUESS (medium) (object held in criteria slot 0)
+        Actor* obj = (Actor*)(criteria->actor);  // src: GUESS (medium) (object held in criteria slot 0)
         if (obj->IsChild() && !((unsigned char (*)(Actor* a, TESObjectREFR* b))Actor_CanChildUseObject)(obj, self))
             return 0;
     }
@@ -1834,7 +1834,7 @@ char TESObjectREFR::TryRegisterInteractionCandidate(void* a2__p) {
     if (!entryCount)
         goto L14;
     while (foundIndex == 0xFFFFFFFF) {
-        if (((long long*)criteria->unk10)[index] == (long long)this)
+        if (((long long*)criteria->candidateEntries)[index] == (long long)this)
             foundIndex = index;
         index = (unsigned int)(index + 1);
         if ((unsigned int)index >= entryCount) {
@@ -1849,22 +1849,22 @@ L14:
         return 0;
     if (!TESObjectREFR_HasFreeMarker(self, false))
         return 0;
-    if (!self->IsAnOwner((long long*)criteria->unk00, 1, 0))
+    if (!self->IsAnOwner((long long*)criteria->actor, 1, 0))
         return 0;
-    long long baseRef = (long long)((TESObjectREFR*)criteria->unk00)->GetSpace();  // src: GUESS (medium) (result of GetBaseRef on criteria's object)
+    long long baseRef = (long long)((TESObjectREFR*)criteria->actor)->GetSpace();  // src: GUESS (medium) (result of GetBaseRef on criteria's object)
     if ((long long)self->GetSpace() != baseRef)
         return 0;
     TESFurniture* objectRef = (TESFurniture*)(*(long long*)&self->data.objectReference);  // src: GUESS (medium) (reference field of self)
-    if (criteria->unk28) {
+    if (criteria->wantsSit) {
         if (TESFurniture_CanSitOn(objectRef))
             goto L22;
-        if (criteria->unk28)
+        if (criteria->wantsSit)
             return 0;
     }
     if (!TESFurniture_CanSleepOn(objectRef))
         return 0;
 L22:
-    ((void (*)(void* self, long long* out))BSScrapArray_Append)(&criteria->unk08, (long long*)&refHandle);
+    ((void (*)(void* self, long long* out))BSScrapArray_Append)(&criteria->candidates, (long long*)&refHandle);
     return 0;
 }
 

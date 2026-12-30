@@ -32,7 +32,7 @@ namespace {
 // Struct_1409b4f30_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b4f30_entry {
     unsigned char _pad_0[0x10];
-    Struct_1409b4f30_entry_unk10* unk10;  // 10
+    Struct_1409b4f30_entry_unk10* fragment;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409b4f30_entry) == 0x18, "Struct_1409b4f30_entry layout");
 }
@@ -40,9 +40,9 @@ static_assert(sizeof(Struct_1409b4f30_entry) == 0x18, "Struct_1409b4f30_entry la
 namespace {
 // Struct_1409b4f30_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b4f30_node {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    Struct_1409b4f30_entry* unk08;      // 08
+    Struct_1409b4f30_entry* entry;      // 08  src: GUESS (low)
     Struct_1409b4f30_node* next;       // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b4f30_node) == 0x18, "Struct_1409b4f30_node layout");
@@ -98,13 +98,13 @@ extern "C" long long sub_1409b4f30(Struct_1409b4dd0* self /* src: GUESS (medium)
     if (bucketArray) {
         node = &((Struct_1409b4f30_node*)bucketArray)[(unsigned long long)((self->unkB4 - 1) & hash)];
         for (atChainEnd = (node->next == nullptr); !atChainEnd; atChainEnd = ((char*)node == (char*)self->unkC0)) {
-            if (node->unk00 == key) {
-                refCount = (volatile long*)node->unk08;
+            if (node->key == key) {
+                refCount = (volatile long*)node->entry;
                 if (refCount) {
-                    entry = node->unk08;
+                    entry = node->entry;
                     _InterlockedIncrement(refCount);
                     BSTSmartPointerIntrusiveRefCount_Release_b9000(0);
-                    value = (Struct_1409b4f30_value*)entry->unk10;
+                    value = (Struct_1409b4f30_value*)entry->fragment;
                     lockPtr = lockGuard.p;
                     if (value) {
                         found = 1;
@@ -122,7 +122,7 @@ extern "C" long long sub_1409b4f30(Struct_1409b4dd0* self /* src: GUESS (medium)
 LABEL_10:
     BSFixedString_assign_b11e0(foundOut, foundSrc);
     if (found)
-        fallbackSrc = (char**)&entry->unk10->unk10;
+        fallbackSrc = (char**)&entry->fragment->unk10;
     else
         fallbackSrc = (char**)GetEmptyUserEvent();
     BSFixedString_assign_b11e0(fallbackOut, fallbackSrc);

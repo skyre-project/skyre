@@ -115,7 +115,7 @@ namespace {
 // Struct_140795c60_oldValue: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140795c60_oldValue {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140795c60_oldValue) == 0x10, "Struct_140795c60_oldValue layout");
 }
@@ -292,8 +292,8 @@ static_assert(sizeof(Struct_1407964d0_owner) == 0x200, "Struct_1407964d0_owner l
 namespace {
 // Struct_140798d30_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140798d30_v9 {
-    int unk00;                          // 00
-    int unk04;                          // 04
+    int owningThread;                          // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140798d30_v9) == 0x8, "Struct_140798d30_v9 layout");
 }
@@ -312,8 +312,8 @@ static_assert(sizeof(Struct_140798e20_v4) == 0x18, "Struct_140798e20_v4 layout")
 namespace {
 // Struct_140795c60_lockRecord: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140795c60_lockRecord {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int owningThread;                 // 00  src: GUESS (medium)
+    unsigned int lockCount;                 // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140795c60_lockRecord) == 0x8, "Struct_140795c60_lockRecord layout");
 }
@@ -354,10 +354,10 @@ namespace {
 // Struct_140798d30_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140798d30_v8 {
     unsigned char _pad_0[0x30];
-    unsigned int unk30;                 // 30
-    unsigned int unk34;                 // 34
-    unsigned int unk38;                 // 38
-    int unk3C;                          // 3C
+    unsigned int x;                 // 30  src: GUESS (medium)
+    unsigned int y;                 // 34  src: GUESS (medium)
+    unsigned int z;                 // 38  src: GUESS (medium)
+    int sequenceIndex;                          // 3C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140798d30_v8) == 0x40, "Struct_140798d30_v8 layout");
 }
@@ -1095,8 +1095,8 @@ __forceinline void WriteU8_50(StreamWrapper& s, unsigned char val) {
 namespace {
 // Struct_140797c60_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140797c60_owner {
-    int unk00;                          // 00
-    int unk04;                          // 04
+    int owningThread;                          // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140797c60_owner) == 0x8, "Struct_140797c60_owner layout");
 }
@@ -1451,7 +1451,7 @@ unsigned long MovementControllerNPC::GetInterface_3(void* src /* src: GUESS (low
         if (newValue)
             _InterlockedIncrement((volatile long*)&newValue->_refCount);
         *(void**)&self->unk080 = newValue;
-        if (oldValue && _InterlockedExchangeAdd((volatile long*)((Struct_140795c60_oldValue*)oldValue)->unk08, -1) == 1)
+        if (oldValue && _InterlockedExchangeAdd((volatile long*)((Struct_140795c60_oldValue*)oldValue)->refCount, -1) == 1)
             ((PolymorphicObject*)oldValue)->DeletingDtor(1);
     }
     MovementControllerNPC_PlayIdleInternal((char*)self - 0x130);
@@ -1461,13 +1461,13 @@ unsigned long MovementControllerNPC::GetInterface_3(void* src /* src: GUESS (low
         _mm_lfence();
         result = GetCurrentThreadId();
         // recursive lock: owner thread id at +0, recursion count at +4
-        if ((unsigned long)lockRecord->unk00 == result) {
-            if ((unsigned long)lockRecord->unk04 == 1) {
-                lockRecord->unk00 = 0;
+        if ((unsigned long)lockRecord->owningThread == result) {
+            if ((unsigned long)lockRecord->lockCount == 1) {
+                lockRecord->owningThread = 0;
                 _mm_mfence();
-                return _InterlockedCompareExchange((volatile long*)&lockRecord->unk04, 0, 1);
+                return _InterlockedCompareExchange((volatile long*)&lockRecord->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&lockRecord->unk04);
+                _InterlockedDecrement((volatile long*)&lockRecord->lockCount);
             }
         }
     }
@@ -2204,23 +2204,23 @@ unsigned MovementControllerNPC::PostWarpToMessage(void* location /* src: GUESS (
     if (result != 0xFFFFFFFF) {
         Struct_140798d30_v8* dst = &((Struct_140798d30_v8*)outer->unk170)[(unsigned long long)result];
         BSPathingLocation_ctor_b6600(dst, location);
-        dst->unk30 = vector[0];
-        dst->unk34 = vector[1];
+        dst->x = vector[0];
+        dst->y = vector[1];
         result = vector[2];
-        dst->unk38 = result;
-        dst->unk3C = unk3C;
+        dst->z = result;
+        dst->sequenceIndex = unk3C;
     }
     Struct_140798d30_v9* owningLock = g.p;
     if (owningLock) {
         _mm_lfence();
         result = GetCurrentThreadId();
-        if (*(volatile int*)&owningLock->unk00 == (int)result) {
-            if (*(volatile int*)&owningLock->unk04 == 1) {
-                owningLock->unk00 = 0;
+        if (*(volatile int*)&owningLock->owningThread == (int)result) {
+            if (*(volatile int*)&owningLock->lockCount == 1) {
+                owningLock->owningThread = 0;
                 _mm_mfence();
-                return _InterlockedCompareExchange((volatile long*)&owningLock->unk04, 0, 1);
+                return _InterlockedCompareExchange((volatile long*)&owningLock->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&owningLock->unk04);
+                _InterlockedDecrement((volatile long*)&owningLock->lockCount);
             }
         }
     }
@@ -2297,13 +2297,13 @@ unsigned int MovementControllerNPC::MessageDelivered(MovementMessageMovementType
         if (lock) {
             _mm_lfence();
             result = GetCurrentThreadId();
-            if ((long)lock->unk00 == (long)result) {
-                if ((long)lock->unk04 == 1) {
-                    lock->unk00 = 0;
+            if ((long)lock->owningThread == (long)result) {
+                if ((long)lock->lockCount == 1) {
+                    lock->owningThread = 0;
                     _mm_mfence();
-                    return _InterlockedCompareExchange((volatile long*)&lock->unk04, 0, 1);
+                    return _InterlockedCompareExchange((volatile long*)&lock->lockCount, 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)&lock->unk04);
+                    _InterlockedDecrement((volatile long*)&lock->lockCount);
                 }
             }
         }
@@ -2609,15 +2609,15 @@ unsigned char MovementControllerNPC::ClearPendingMessagesOfType(unsigned int arg
     Struct_140797c60_owner* owner = (Struct_140797c60_owner*)cap.p;  // src: GUESS (medium)
     if (owner) {
         _mm_lfence();
-        if (*(volatile long*)&owner->unk00 == (long)GetCurrentThreadId()) {
+        if (*(volatile long*)&owner->owningThread == (long)GetCurrentThreadId()) {
             // Owner thread holds the lock; drop one recursion level or release it.
-            if (*(volatile long*)&owner->unk04 == 1) {
-                owner->unk00 = 0;
+            if (*(volatile long*)&owner->lockCount == 1) {
+                owner->owningThread = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&owner->unk04, 0, 1);
+                _InterlockedCompareExchange((volatile long*)&owner->lockCount, 0, 1);
                 return result;
             }
-            _InterlockedDecrement((volatile long*)&owner->unk04);
+            _InterlockedDecrement((volatile long*)&owner->lockCount);
         }
     }
     return result;

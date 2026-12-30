@@ -8,7 +8,7 @@ struct Struct_141409e50_a1 {
     unsigned char _pad_0[0x8];
     unsigned int unk08;  // 08
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char isTrue[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141409e50_a1) == 0x18, "Struct_141409e50_a1 layout");
 }
@@ -19,7 +19,7 @@ struct Struct_141409e50_a2 {
     char* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char isTrue[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141409e50_a2) == 0x18, "Struct_141409e50_a2 layout");
 }
@@ -31,6 +31,6 @@ extern "C" void* sub_141409e50(Struct_141409e50_a1* source /* src: GUESS (high) 
     dest->unk00 = bnet_CustomData_Value_vftable;
     dest->unk08 = source->unk08;
     dest->unk00 = bnet_CustomData_BoolValue_vftable;
-    *(char*)&dest->unk10 = *(char*)&source->unk10;
+    *(char*)&dest->isTrue = *(char*)&source->isTrue;
     return dest;
 }

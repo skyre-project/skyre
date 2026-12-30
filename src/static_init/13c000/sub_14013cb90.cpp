@@ -16,7 +16,7 @@ struct Struct_14013cb90_d {
     unsigned char _pad_79[0xF];
     unsigned long long unk88;           // 88
     unsigned long long unk90;           // 90
-    unsigned char unk98[0x40];          // 98  src: SHAPE (embedded object: address only)
+    unsigned char textParams[0x40];          // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned long long debugText;           // D8
 };
 static_assert(sizeof(Struct_14013cb90_d) == 0xE0, "Struct_14013cb90_d layout");
@@ -57,7 +57,7 @@ extern "C" char* sub_14013cb90(void* al, char* first, char* last, char* dest) {
     d->unk88 = 0;
     d->unk90 = 0xf;
     d->unk78 = 0;
-    GFxDrawTextManager_TextParams_ctor((char*)&d->unk98);
+    GFxDrawTextManager_TextParams_ctor((char*)&d->textParams);
     d->debugText = 0;
     UI_Text_assign(d, first);
     g.last += 0xe8;

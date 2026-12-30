@@ -8,7 +8,7 @@ struct Struct_141473060_self {
     unsigned char unk30[0x30];          // 30  src: SHAPE (embedded object: address only)
     long long unk60;                    // 60
     unsigned char unk68[0x1D0];         // 68  src: SHAPE (embedded object: address only)
-    int unk238;                         // 238
+    int typeIndex;                         // 238  src: GUESS (medium)
     unsigned char _pad_23C[0x4];
 };
 static_assert(sizeof(Struct_141473060_self) == 0x240, "Struct_141473060_self layout");
@@ -21,7 +21,7 @@ struct Struct_141473060_src {
     unsigned char unk30[0x30];          // 30  src: SHAPE (embedded object: address only)
     long long unk60;                    // 60
     unsigned char unk68[0x1D0];         // 68  src: SHAPE (embedded object: address only)
-    int unk238;                         // 238
+    int typeIndex;                         // 238  src: GUESS (medium)
     unsigned char _pad_23C[0x4];
 };
 static_assert(sizeof(Struct_141473060_src) == 0x240, "Struct_141473060_src layout");
@@ -43,8 +43,8 @@ extern "C" void* sub_141473060(void* dest /* src: GUESS (medium) */, void* other
     Struct_141473060_self* self = (Struct_141473060_self*)dest;
     Struct_141473060_src* src = (Struct_141473060_src*)other;
     bnet_Catalog_Fulfillment_dtor(dest);
-    int v = src->unk238;
-    self->unk238 = v;
+    int v = src->typeIndex;
+    self->typeIndex = v;
     if (v != 0x7fffffff) {
         if (v) {
             if (v == 1) {

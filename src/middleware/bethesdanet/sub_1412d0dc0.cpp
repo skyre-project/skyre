@@ -7,8 +7,8 @@ namespace {
 // Struct_1412d0dc0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412d0dc0_a1 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x70];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk78[0xC60];         // 78  src: SHAPE (embedded object: address only)
+    unsigned char callback[0x70];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char params[0xC60];         // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unkCD8;               // CD8
 };
 static_assert(sizeof(Struct_1412d0dc0_a1) == 0xCD9, "Struct_1412d0dc0_a1 layout");
@@ -18,8 +18,8 @@ namespace {
 // Struct_1412d0dc0_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412d0dc0_v2 {
     void* unk00;                        // 00
-    unsigned char unk08[0x70];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk78[0xC60];         // 78  src: SHAPE (embedded object: address only)
+    unsigned char callback[0x70];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char params[0xC60];         // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unkCD8;               // CD8
     unsigned char _pad_CD9[0x7];
 };
@@ -47,10 +47,10 @@ struct TempHolder {
 extern "C" void* sub_1412d0dc0(Struct_1412d0dc0_a1* source /* src: GUESS (medium) */) {
     Struct_1412d0dc0_v2* dest = (Struct_1412d0dc0_v2*)g_bnet_ModDetails_dtor_pItem(0xCE0);
     dest->unk00 = vtbl_141ae1758;
-    __int64* rsi = (__int64*)&dest->unk08;
+    __int64* rsi = (__int64*)&dest->callback;
     rsi[0] = 0;
     rsi[1] = 0;
-    __int64* rbx = (__int64*)&source->unk08;
+    __int64* rbx = (__int64*)&source->callback;
     if (rsi != rbx) {
         __int64 rcx = *rbx;
         if (rcx && rcx == (__int64)(rbx + 2)) {
@@ -75,7 +75,7 @@ extern "C" void* sub_1412d0dc0(Struct_1412d0dc0_a1* source /* src: GUESS (medium
             bnet_std_Functional_assign_d1d10(rsi, rbx);
         }
     }
-    bnet_CallbackParams_CallbackParams_MoveText((char*)&dest->unk78, (char*)&source->unk78);
+    bnet_CallbackParams_CallbackParams_MoveText((char*)&dest->params, (char*)&source->params);
     dest->unkCD8 = source->unkCD8;
     dest->unk00 = vtbl_141ae1778;
     return dest;

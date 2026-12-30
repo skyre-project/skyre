@@ -14,11 +14,11 @@ namespace {
 // Struct_1408512d0_self: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 5 accesses, class not known)
 struct Struct_1408512d0_self {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
-    void* unk28;                        // 28
-    void* unk30;                        // 30
-    void* unk38;                        // 38
-    void* unk40;                        // 40
+    void* localActorTargetingMap;                        // 20  src: GUESS (low) (field of CombatManager)
+    void* threatMap;                        // 28  src: GUESS (low) (field of CombatManager)
+    void* coverMap;                        // 30  src: GUESS (medium)
+    void* targetMap;                        // 38  src: GUESS (medium)
+    void* debugInfo;                        // 40  src: GUESS (low)
 };
 }
 struct MemoryManager;
@@ -83,7 +83,7 @@ extern "C" void* sub_1408512d0(void** self /* src: GUESS (medium) */) {
         else
             subObj = 0;
     }
-    ((Struct_1408512d0_self*)self)->unk30 = subObj;
+    ((Struct_1408512d0_self*)self)->coverMap = subObj;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -94,7 +94,7 @@ extern "C" void* sub_1408512d0(void** self /* src: GUESS (medium) */) {
         else
             subObj = 0;
     }
-    ((Struct_1408512d0_self*)self)->unk28 = subObj;
+    ((Struct_1408512d0_self*)self)->threatMap = subObj;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -105,12 +105,12 @@ extern "C" void* sub_1408512d0(void** self /* src: GUESS (medium) */) {
         else
             subObj = 0;
     }
-    ((Struct_1408512d0_self*)self)->unk38 = subObj;
+    ((Struct_1408512d0_self*)self)->targetMap = subObj;
 
     if (bDebugCombat_Combat) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        ((Struct_1408512d0_self*)self)->unk40 = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 1, 0, false);
+        ((Struct_1408512d0_self*)self)->debugInfo = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 1, 0, false);
     }
 
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -124,7 +124,7 @@ extern "C" void* sub_1408512d0(void** self /* src: GUESS (medium) */) {
     } else {
         outObj = 0;
     }
-    ((Struct_1408512d0_self*)self)->unk20 = outObj;
+    ((Struct_1408512d0_self*)self)->localActorTargetingMap = outObj;
 
     // Lazily initialise the two cached globals on first use.
     if (!CombatMagicEffectDataManager_pInstance) {

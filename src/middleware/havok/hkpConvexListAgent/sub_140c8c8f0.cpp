@@ -12,12 +12,12 @@ namespace {
 struct Struct_140c8c8f0_a1 {
     void* unk00;  // 00
     unsigned char _pad_8[0x10];
-    unsigned char unk18[0xC];           // 18  src: SHAPE (embedded object: address only)
+    unsigned char gskCache[0xC];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int unk24;                 // 24
     unsigned char _pad_28[0x14];
     unsigned int unk3C;  // 3C
     unsigned char _pad_40[0x50];
-    long long unk90;                    // 90
+    long long dispatcher;                    // 90  src: GUESS (low)
     unsigned short unk98;               // 98
     unsigned char _pad_9A[0x6];
 };
@@ -29,7 +29,7 @@ namespace {
 struct Struct_140c8c8f0_a2 {
     long long shapeA;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    long long unk10;  // 10
+    long long transform;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c8c8f0_a2) == 0x18, "Struct_140c8c8f0_a2 layout");
 }
@@ -39,7 +39,7 @@ namespace {
 struct Struct_140c8c8f0_a3 {
     long long shapeB;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    long long unk10;  // 10
+    long long transform;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c8c8f0_a3) == 0x18, "Struct_140c8c8f0_a3 layout");
 }
@@ -53,13 +53,13 @@ struct Opaque_140c8c8f0_a5;  // src: SHAPE (opaque placeholder: the pointer is o
 extern "C" void* sub_140c8c8f0(Struct_140c8c8f0_a1* self, Struct_140c8c8f0_a2* bodyA, Struct_140c8c8f0_a3* bodyB, long long* input, Opaque_140c8c8f0_a5* mgr) {
     hkpGskfAgent_ctor(self, bodyA, bodyB, mgr);
     self->unk00 = hkpConvexListAgent_vftable;
-    self->unk90 = *input;
+    self->dispatcher = *input;
     self->unk98 = 1;
     long long shapeA = bodyA->shapeA;
     long long shapeB = bodyB->shapeB;
     char btoa[64];
-    hkTransform_setMulInverseMul_a4460((__m128*)btoa, (const __m128*)bodyA->unk10, (const __m128*)bodyB->unk10);
-    hkpGskCache_init(&self->unk18, shapeA, shapeB, btoa);
+    hkTransform_setMulInverseMul_a4460((__m128*)btoa, (const __m128*)bodyA->transform, (const __m128*)bodyB->transform);
+    hkpGskCache_init(&self->gskCache, shapeA, shapeB, btoa);
     self->unk3C = 0xBF800000u;
     self->unk24 = 0xBF800000u;
     return self;

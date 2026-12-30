@@ -14,7 +14,7 @@ struct Struct_1413750a0_p {
     unsigned char _pad_128[0x20];
     void* unk148;  // 148
     unsigned char _pad_150[0xD8];
-    unsigned char unk228[0x8];  // 228  src: SHAPE (embedded object: address only)
+    unsigned char buffer[0x8];  // 228  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1413750a0_p) == 0x230, "Struct_1413750a0_p layout");
 }
@@ -32,7 +32,7 @@ extern "C" void* sub_1413750a0(Struct_1413750a0_p* p, unsigned char flags /* src
     p->unk18 = bnet_StreamRequest_vftable_for_IJobCollection;
     p->unk120 = bnet_StreamRequest_vftable_for_Observable;
     p->unk148 = bnet_StreamRequest_vftable_for_ChunkWriter;
-    bnet_Buffer_Close_434a0(&p->unk228);
+    bnet_Buffer_Close_434a0(&p->buffer);
     BaseFileDownloader_dtor(p);
     if (flags & 1)
         ((void (*)(void*, unsigned int))operator_delete_sized)(p, 0x11f0);

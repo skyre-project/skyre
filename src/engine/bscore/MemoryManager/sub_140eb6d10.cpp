@@ -8,7 +8,7 @@ namespace {
 // Struct_140eb6d10_archive_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140eb6d10_archive_2 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char readFunc[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140eb6d10_archive_2) == 0x18, "Struct_140eb6d10_archive_2 layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_140eb6d10_archive: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140eb6d10_archive {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int streamOffset;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140eb6d10_archive) == 0xC, "Struct_140eb6d10_archive layout");
 }
@@ -26,9 +26,9 @@ namespace {
 // Struct_140eb6d10_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140eb6d10_list {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140eb6d10_list) == 0x18, "Struct_140eb6d10_list layout");
 }
@@ -88,7 +88,7 @@ extern "C" void sub_140eb6d10(const Struct_14060a920* archiveName /* src: GUESS 
     if (hasFirst) {
         while ((*(unsigned int (**)(void*, char*, long long, long long))(*(char**)archive + 0x68))(archive, entryPath, 0x104, 0xD)) {
             count = 1;
-            archive->unk08 += (*(int (**)(void*, char*, long long, int*, int))((Struct_140eb6d10_archive_2*)archive)->unk10)(archive, &flagByte, 1, &count, 1);
+            archive->streamOffset += (*(int (**)(void*, char*, long long, int*, int))((Struct_140eb6d10_archive_2*)archive)->readFunc)(archive, &flagByte, 1, &count, 1);
             Struct_140eb6d10_list* list;  // src: GUESS (medium)
             unsigned int index;  // src: GUESS (medium)
             NameEntry* entry;  // src: GUESS (medium)
@@ -103,7 +103,7 @@ extern "C" void sub_140eb6d10(const Struct_14060a920* archiveName /* src: GUESS 
                 list = (Struct_140eb6d10_list*)ArchiveManager_pInvalidateDirectoryHashes;
                 functor[0] = vtbl_1417e16e8;
                 functor[1] = list;
-                index = BSTArrayBase_AddUninitialized(&list->unk10, functor, list->unk08, 8);
+                index = BSTArrayBase_AddUninitialized(&list->count, functor, list->capacity, 8);
                 functor[0] = vtbl_1417e1408;
             } else {
                 if (!ArchiveManager_pInvalidateFileNameHashes) {
@@ -114,7 +114,7 @@ extern "C" void sub_140eb6d10(const Struct_14060a920* archiveName /* src: GUESS 
                 list = (Struct_140eb6d10_list*)ArchiveManager_pInvalidateFileNameHashes;
                 functor[0] = vtbl_1417e16e8;
                 functor[1] = list;
-                index = BSTArrayBase_AddUninitialized(&list->unk10, functor, list->unk08, 8);
+                index = BSTArrayBase_AddUninitialized(&list->count, functor, list->capacity, 8);
                 functor[0] = vtbl_1417e1408;
             }
             *(void**)(*(char**)list + 8ull * index) = entry;

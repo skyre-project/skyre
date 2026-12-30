@@ -75,7 +75,7 @@ namespace {
 struct Struct_1415df0c0_hudState {
     unsigned char _pad_0[0xD0];
     float targetLevel;                        // D0  src: GUESS (low)
-    float unkD4;                        // D4
+    float startLevel;                        // D4  src: GUESS (medium)
     unsigned int unkD8;                 // D8
     unsigned int unkDC;                 // DC
     float fadeAmount;                        // E0  src: GUESS (low)
@@ -382,7 +382,7 @@ void OfflineLoadOrder::ProcessInput(Struct_1415df0c0* inputState /* src: GUESS (
                 targetLevel = curValue;
 
             hudState->targetLevel = targetLevel;
-            hudState->unkD4 = curValue;
+            hudState->startLevel = curValue;
             hudState->fadeAmount = fadeAmount;
             hudState->unkD8 = 0x3F800000;
             hudState->unkDC = 5;

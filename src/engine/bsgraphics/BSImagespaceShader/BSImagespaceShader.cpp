@@ -174,7 +174,7 @@ namespace {
 // Struct_141564e30_DAT_1433d40a0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141564e30_DAT_1433d40a0 {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int scissorRight;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141564e30_DAT_1433d40a0) == 0x18, "Struct_141564e30_DAT_1433d40a0 layout");
 }
@@ -210,8 +210,8 @@ static_assert(sizeof(Struct_141564a80_psCbSlot) == 0x10, "Struct_141564a80_psCbS
 namespace {
 // Struct_141564e30_guard: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141564e30_guard {
-    unsigned int unk00;                 // 00
-    int unk04;                          // 04
+    unsigned int ownerThread;                 // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141564e30_guard) == 0x8, "Struct_141564e30_guard layout");
 }
@@ -554,7 +554,7 @@ struct Struct_141540f70_obj {
     int unk4C;                          // 4C
     int unk50;                          // 50
     int unk54;                          // 54
-    long long unk58;                    // 58
+    long long pixelShaders;                    // 58  src: GUESS (low) (field of BSImagespaceShader)
 };
 static_assert(sizeof(Struct_141540f70_obj) == 0x60, "Struct_141540f70_obj layout");
 }
@@ -1474,19 +1474,19 @@ long long BSImagespaceShader::Render(BSTriShape* shape, ImageSpaceShaderParam* p
     Struct_141564e30_guard* guard = guardHandle;  // src: GUESS (low)
     if (guard) {
         _mm_lfence();
-        if (guard->unk00 == GetCurrentThreadId()) {
-            if (guard->unk04 == 1) {
-                guard->unk00 = 0;
+        if (guard->ownerThread == GetCurrentThreadId()) {
+            if (guard->lockCount == 1) {
+                guard->ownerThread = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&guard->unk04, 0, 1);
+                _InterlockedCompareExchange((volatile long*)&guard->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&guard->unk04);
+                _InterlockedDecrement((volatile long*)&guard->lockCount);
             }
         }
     }
     effectBase->PostRender();
     if ((*(int*)&ImageSpaceManager_pInstance->rect) != -1 &&
-        ((Struct_141564e30_DAT_1433d40a0*)ImageSpaceManager_pInstance)->unk14 != -1 &&
+        ((Struct_141564e30_DAT_1433d40a0*)ImageSpaceManager_pInstance)->scissorRight != -1 &&
         g_BSGraphics_Renderer_Init_07b70_int_3) {
         g_BSGraphics_Renderer_Init_07b70_int_3 = 0;
         (*(int*)&g_BSGraphics_RenderLocalMap_pStateCache) |= 0x1000;
@@ -1672,7 +1672,7 @@ long long BSImagespaceShader::SetShaderParams(int value40 /* src: GUESS (low) */
     obj->unk4C = value4C;
     obj->unk50 = value50;
     obj->unk54 = value54;
-    obj->unk58 = 0;
+    obj->pixelShaders = 0;
     obj->unk40 = value40;
     obj->unk44 = value44;
     obj->unk48 = value48;

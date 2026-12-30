@@ -4,7 +4,7 @@
 namespace {
 // Struct_140bc6440_entry: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140bc6440_entry {
-    void* unk00;  // 00
+    void* item;  // 00  src: GUESS (low)
 };
 }
 
@@ -12,7 +12,7 @@ namespace {
 // Struct_140bc6440_entries: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bc6440_entries {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bc6440_entries) == 0x18, "Struct_140bc6440_entries layout");
 }
@@ -24,9 +24,9 @@ namespace {
 // Struct_140bc6440_base: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bc6440_base {
     unsigned char _pad_0[0xC];
-    int unk0C;                          // 0C
-    int unk10;                          // 10
-    int unk14;                          // 14
+    int capacity;                          // 0C  src: GUESS (medium)
+    int freeCount;                          // 10  src: GUESS (medium)
+    int freeCursor;                          // 14  src: GUESS (medium)
     unsigned char _pad_18[0x10];
     void* entries;  // 28  src: GUESS (low)
 };
@@ -50,13 +50,13 @@ extern "C" void sub_140bc6440(Struct_140bc6440_base* self /* src: GUESS (medium)
     Struct_140bc6440_entries* entries = (Struct_140bc6440_entries*)base->entries;  // src: GUESS (medium)
     int count;  // src: GUESS (medium)
     if (entries) {
-        count = base->unk0C;
+        count = base->capacity;
         if (count) {
-            char* entry = (char*)&entries->unk10;  // src: GUESS (medium)
+            char* entry = (char*)&entries->next;  // src: GUESS (medium)
             do {
                 --count;
                 if (*(long long*)entry) {
-                    Opaque_140bc6440_ptr* ptr = (Opaque_140bc6440_ptr*)((Struct_140bc6440_entry*)entry)[-1].unk00;  // src: GUESS (low)
+                    Opaque_140bc6440_ptr* ptr = (Opaque_140bc6440_ptr*)((Struct_140bc6440_entry*)entry)[-1].item;  // src: GUESS (low)
                     if (ptr) {
                         sub_140bc64f0(ptr);
                         operator_delete_sized(ptr, 0x38);
@@ -65,12 +65,12 @@ extern "C" void sub_140bc6440(Struct_140bc6440_base* self /* src: GUESS (medium)
                 }
                 entry += 0x18;
             } while (count);
-            count = base->unk0C;
+            count = base->capacity;
         }
     } else {
-        base->unk0C = 0;
+        base->capacity = 0;
         count = 0;
     }
-    base->unk10 = count;
-    base->unk14 = count;
+    base->freeCount = count;
+    base->freeCursor = count;
 }

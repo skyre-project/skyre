@@ -106,7 +106,7 @@ namespace {
 // Struct_140193380_DAT_143230530: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140193380_DAT_143230530 {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int mainThreadId;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140193380_DAT_143230530) == 0x2C, "Struct_140193380_DAT_143230530 layout");
 }
@@ -115,7 +115,7 @@ namespace {
 // Struct_140193380_DAT_14219e5e8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140193380_DAT_14219e5e8 {
     unsigned char _pad_0[0xA8];
-    long long unkA8;  // A8
+    long long taskQueue;  // A8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140193380_DAT_14219e5e8) == 0xB0, "Struct_140193380_DAT_14219e5e8 layout");
 }
@@ -175,8 +175,8 @@ namespace {
 // Struct_140193380_newTask: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140193380_newTask {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
+    unsigned int refCount;                 // 08  src: GUESS (low) (field of AttachDistant3DTask)
+    unsigned int taskState;                 // 0C  src: GUESS (low) (field of AttachDistant3DTask)
     unsigned char _pad_10[0x2];
     unsigned char unk12;  // 12
     unsigned char _pad_13[0x1];
@@ -245,10 +245,10 @@ namespace {
 // Struct_140193380_releaseRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140193380_releaseRef {
     unsigned char _pad_0[0x54];
-    unsigned int unk54;                 // 54
-    unsigned int unk58;                 // 58
-    unsigned int unk5C;                 // 5C
-    void* unk60;                        // 60
+    unsigned int x;                 // 54  src: GUESS (medium)
+    unsigned int y;                 // 58  src: GUESS (medium)
+    unsigned int z;                 // 5C  src: GUESS (medium)
+    void* parentCell;                        // 60  src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_140193380_releaseRef) == 0x68, "Struct_140193380_releaseRef layout");
 }
@@ -468,9 +468,9 @@ void QueuedReference::AttachDistant3D(BSFadeNode* target /* src: GUESS (high) */
 
     if (resolvedRef != 0) {
         // copy position
-        *(unsigned*)((long long)target + 0x6c) = resolvedRef->unk54;
-        *(unsigned*)((long long)target + 0x70) = resolvedRef->unk58;
-        *(unsigned*)((long long)target + 0x74) = resolvedRef->unk5C;
+        *(unsigned*)((long long)target + 0x6c) = resolvedRef->x;
+        *(unsigned*)((long long)target + 0x70) = resolvedRef->y;
+        *(unsigned*)((long long)target + 0x74) = resolvedRef->z;
 
         // copy 3x3 orientation
         char orientBuffer[0x30];
@@ -493,10 +493,10 @@ void QueuedReference::AttachDistant3D(BSFadeNode* target /* src: GUESS (high) */
         float scale = TESObjectREFR_GetScale((long long)resolvedRef);  // src: GUESS (medium)
         *(float*)((long long)target + 0x78) = fabsf(scale);
 
-        if (((Struct_140193380_DAT_143230530*)appMain)->unk28 == GetCurrentThreadId()) {
+        if (((Struct_140193380_DAT_143230530*)appMain)->mainThreadId == GetCurrentThreadId()) {
             // main thread: attach inline
             TESObjectREFR_Set3DSimple((long long)resolvedRef, target);
-            TES_AttachModel(g_tes, (long long)resolvedRef, resolvedRef->unk60, 0, 0, 0);
+            TES_AttachModel(g_tes, (long long)resolvedRef, resolvedRef->parentCell, 0, 0, 0);
             TESObjectREFR_SetHasTemp3D((long long)resolvedRef, 1);
         } else {
             // off-thread: build AttachDistant3DTask and enqueue it
@@ -504,8 +504,8 @@ void QueuedReference::AttachDistant3D(BSFadeNode* target /* src: GUESS (high) */
             Struct_140193380_newTask* newTask = (Struct_140193380_newTask*)MMAlloc(0x28);  // src: GUESS (medium)
             if (newTask != 0) {
                 ((long long*)newTask)[0] = (long long)vtbl_1417eeea8;
-                newTask->unk08 = 0;
-                newTask->unk0C = 0;
+                newTask->refCount = 0;
+                newTask->taskState = 0;
                 ((long long*)newTask)[2] = 0;
                 _InterlockedExchangeAdd((long*)&g_QueuedReference_AttachDistant3D_data, 1);
                 newTask->unk12 = 0;
@@ -534,7 +534,7 @@ void QueuedReference::AttachDistant3D(BSFadeNode* target /* src: GUESS (high) */
             AttachDistant3DTask* pendingTask = this->attachDistant3DTask;  // src: GUESS (medium)
             if (pendingTask != 0)
                 _InterlockedExchangeAdd((long*)&pendingTask->refCount, 1);
-            long long taskGraph = ((Struct_140193380_DAT_14219e5e8*)ModelLoader_pInstance)->unkA8;  // src: GUESS (medium)
+            long long taskGraph = ((Struct_140193380_DAT_14219e5e8*)ModelLoader_pInstance)->taskQueue;  // src: GUESS (medium)
             AttachDistant3DTask* taskArg = pendingTask;  // src: GUESS (low)
             unsigned* lockState = 0;  // src: GUESS (low) -- lock record for the queue
             BSAutoLock_BSSpinLock_ctor(&lockState, taskGraph + 0x34);

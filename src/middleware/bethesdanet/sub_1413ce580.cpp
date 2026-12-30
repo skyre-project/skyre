@@ -5,11 +5,11 @@
 namespace {
 // Struct_1413ce580_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413ce580_self {
-    char* unk00;                        // 00
-    char* unk08;                        // 08
+    char* heapBegin;                        // 00  src: GUESS (medium)
+    char* heapEnd;                        // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;           // 18
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned long long inlineCount;           // 18  src: GUESS (medium)
+    unsigned char inlineItems[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413ce580_self) == 0x28, "Struct_1413ce580_self layout");
 }
@@ -21,26 +21,26 @@ extern "C" void* DAT_143356370;
 extern "C" void* sub_1413ce580(long long* a1) {
     Struct_1413ce580_self* self = (Struct_1413ce580_self*)a1;
     if (!a1) return 0;
-    char* b = self->unk00;
-    char* e = self->unk08;
+    char* b = self->heapBegin;
+    char* e = self->heapEnd;
     if (b == e) {
         unsigned long long i = 0;
-        if (self->unk18) {
-            char* p = (char*)&self->unk20;
+        if (self->inlineCount) {
+            char* p = (char*)&self->inlineItems;
             do {
                 bnet_Entitlements_CombinedItem_dtor(p);
                 i++;
                 p += 0x760;
-            } while (i < self->unk18);
+            } while (i < self->inlineCount);
         }
     } else {
         do {
             if (b) bnet_Entitlements_CombinedItem_dtor(b);
             b += 0x760;
         } while (b != e);
-        self->unk08 = self->unk00;
+        self->heapEnd = self->heapBegin;
     }
-    self->unk18 = 0;
+    self->inlineCount = 0;
     void* r = std_vector_dtor_cf8e0(self);
     if (g_bnet_ModDetails_dtor_pItem) {
         r = g_bnet_ModDetails_dtor_ptr;

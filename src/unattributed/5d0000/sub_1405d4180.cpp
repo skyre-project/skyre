@@ -6,8 +6,8 @@ namespace {
 // Struct_1405d4180_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405d4180_child {
     unsigned char _pad_0[0x20];
-    char* unk20;                        // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    char* handleRefObject;                        // 20  src: GUESS (medium)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405d4180_child) == 0x30, "Struct_1405d4180_child layout");
 }
@@ -26,16 +26,16 @@ extern "C" void sub_1405d4180(Struct_1405d4180_pair* pair /* src: GUESS (medium)
     try {
         Struct_1405d4180_child* child = (Struct_1405d4180_child*)pair->unk08;  // src: GUESS (medium)
         if (child) {
-            unsigned newCount = _InterlockedExchangeAdd((volatile long*)&child->unk28, -1) - 1;  // src: GUESS (medium)
+            unsigned newCount = _InterlockedExchangeAdd((volatile long*)&child->refCount, -1) - 1;  // src: GUESS (medium)
             // Destroy only when the low 10 bits of the new count reach zero.
             if ((newCount & 0x3ff) == 0)
-                ((NiRefObject*)&child->unk20)->DeleteThis();
+                ((NiRefObject*)&child->handleRefObject)->DeleteThis();
         }
         child = (Struct_1405d4180_child*)pair->unk00;
         if (child) {
-            unsigned newCount = _InterlockedExchangeAdd((volatile long*)&child->unk28, -1) - 1;  // src: GUESS (medium)
+            unsigned newCount = _InterlockedExchangeAdd((volatile long*)&child->refCount, -1) - 1;  // src: GUESS (medium)
             if ((newCount & 0x3ff) == 0)
-                ((NiRefObject*)&child->unk20)->DeleteThis();
+                ((NiRefObject*)&child->handleRefObject)->DeleteThis();
         }
     } catch (...) {
         throw;

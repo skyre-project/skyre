@@ -7,17 +7,17 @@
 namespace {
 // Struct_140bfca40_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bfca40_a2 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* skeleton;                        // 00  src: GUESS (medium)
+    unsigned int skeletonSize;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* parentIndices;                        // 10  src: GUESS (medium)
-    unsigned int unk18;                 // 18
+    unsigned int parentIndicesSize;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
     void* boneInvariants;                        // 20  src: GUESS (medium)
-    unsigned int unk28;                 // 28
+    unsigned int invariantsSize;                 // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
     void* bonePairMap;                        // 30  src: GUESS (medium)
-    unsigned int unk38;                 // 38
+    unsigned int pairMapSize;                 // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_140bfca40_a2) == 0x40, "Struct_140bfca40_a2 layout");
@@ -25,16 +25,16 @@ static_assert(sizeof(Struct_140bfca40_a2) == 0x40, "Struct_140bfca40_a2 layout")
 extern "C" unsigned int hkaMirroredSkeleton_GetNumBones(char* a);  // 140bfd1b0
 
 extern "C" unsigned int sub_140bfca40(hkaMirroredSkeleton* self, Struct_140bfca40_a2* chunksOut) {
-    chunksOut->unk00 = self;
-    chunksOut->unk08 = 0x50;
+    chunksOut->skeleton = self;
+    chunksOut->skeletonSize = 0x50;
     unsigned int numDofs = hkaMirroredSkeleton_GetNumBones((char*)self);
     chunksOut->parentIndices = self->parentIndices;
-    chunksOut->unk18 = numDofs + numDofs;
+    chunksOut->parentIndicesSize = numDofs + numDofs;
     unsigned int numTracks = hkaMirroredSkeleton_GetNumBones((char*)self);
     chunksOut->boneInvariants = self->boneInvariants;
-    chunksOut->unk28 = (numTracks + 1) << 4;
+    chunksOut->invariantsSize = (numTracks + 1) << 4;
     unsigned int r = hkaMirroredSkeleton_GetNumBones((char*)self) * 2;
     chunksOut->bonePairMap = self->bonePairMap;
-    chunksOut->unk38 = r;
+    chunksOut->pairMapSize = r;
     return r;
 }

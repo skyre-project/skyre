@@ -210,7 +210,7 @@ namespace {
 // Struct_1402ddd00_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402ddd00_r {
     unsigned char _pad_0[0x40];
-    Struct_1402ddd00_p* unk40;  // 40
+    Struct_1402ddd00_p* collisionObject;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402ddd00_r) == 0x48, "Struct_1402ddd00_r layout");
 }
@@ -1197,7 +1197,7 @@ void TESObjectREFR::ClearData() {
             ExtraDataList_RemoveExtra((char*)&this->extraList, specialExtra6d, false);
         if ((*threadFlags >> 2) & 1) {
             Struct_1402ddd00_r* r = (Struct_1402ddd00_r*)(char*)this->Get3D2();  // src: GUESS (low)
-            Struct_1402ddd00_p* p = r->unk40;  // src: GUESS (low) (base form of r)
+            Struct_1402ddd00_p* p = r->collisionObject;  // src: GUESS (low) (base form of r)
             if (p && ((char* (*)(char*))(*(const NiObject_vtbl**)((char*)p))->AsBhkAttachmentCollisionObject)((char*)p))  // class: GUESS (confidence: medium) (read, not recorded)
                 TESObjectREFR_TrySet3D(this, 0, true);
         }

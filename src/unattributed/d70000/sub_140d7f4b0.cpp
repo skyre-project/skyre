@@ -6,8 +6,8 @@
 namespace {
 // Struct_140d7f4b0_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d7f4b0_out {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long table;           // 00  src: GUESS (medium)
+    unsigned long long index;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d7f4b0_out) == 0x10, "Struct_140d7f4b0_out layout");
 }
@@ -15,9 +15,9 @@ static_assert(sizeof(Struct_140d7f4b0_out) == 0x10, "Struct_140d7f4b0_out layout
 namespace {
 // Struct_140d7f4b0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d7f4b0_entry {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long nextIndex;           // 00  src: GUESS (medium)
+    unsigned long long hashIndex;           // 08  src: GUESS (medium)
+    unsigned long long key;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d7f4b0_entry) == 0x18, "Struct_140d7f4b0_entry layout");
 }
@@ -40,17 +40,17 @@ extern "C" unsigned long long* sub_140d7f4b0(u64* table /* src: GUESS (medium) *
                                   *(unsigned long long*)(*table + 8);
         result_index = hash;
         entry = (Struct_140d7f4b0_entry*)((char*)(*result_table) + 0x20 * hash + 0x10);
-        if (entry->unk00 == 0xFFFFFFFFFFFFFFFEULL || entry->unk08 != hash) {
+        if (entry->nextIndex == 0xFFFFFFFFFFFFFFFEULL || entry->hashIndex != hash) {
         LABEL_9:
             result_index = -1;
         } else {
             // walk the collision chain until the key string matches
-            while (entry->unk08 != hash ||
+            while (entry->hashIndex != hash ||
                    ((int (*)(const char*, const char*))&GString_CompareNoCase)(
-                       (const char*)((entry->unk10 & ~3ULL) + 0xC),
+                       (const char*)((entry->key & ~3ULL) + 0xC),
                        (const char*)((*key & ~3ULL) + 0xC))) {
-                result_index = entry->unk00;
-                if (entry->unk00 == 0xFFFFFFFFFFFFFFFFULL)
+                result_index = entry->nextIndex;
+                if (entry->nextIndex == 0xFFFFFFFFFFFFFFFFULL)
                     goto LABEL_9;
                 entry = (Struct_140d7f4b0_entry*)((char*)(*result_table) + 0x20 * result_index + 0x10);
             }
@@ -63,7 +63,7 @@ extern "C" unsigned long long* sub_140d7f4b0(u64* table /* src: GUESS (medium) *
         out_index = 0;
         result_table = nullptr;
     }
-    out->unk00 = (unsigned long long)result_table;
-    out->unk08 = out_index;
+    out->table = (unsigned long long)result_table;
+    out->index = out_index;
     return (unsigned long long*)out;  // src: GUESS (low)
 }

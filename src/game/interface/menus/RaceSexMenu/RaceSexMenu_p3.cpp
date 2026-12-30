@@ -140,7 +140,7 @@ namespace {
 // Struct_14096ca90_unk00_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14096ca90_unk00_el {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
+    char* sliders;                        // 08  src: GUESS (medium)
     unsigned char _pad_10[0x18];        // 10
 };
 }
@@ -193,7 +193,7 @@ namespace {
 // Struct_14096ca90_entryData_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14096ca90_entryData_el {
     unsigned char _pad_0[0x130];
-    float unk130;                       // 130
+    float sliderValue;                       // 130  src: GUESS (medium)
     unsigned char _pad_134[0x4];        // 134
 };
 static_assert(sizeof(Struct_14096ca90_entryData_el) == 0x138, "Struct_14096ca90_entryData_el layout");
@@ -213,7 +213,7 @@ namespace {
 // Struct_14096c020_newRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14096c020_newRef {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14096c020_newRef) == 0x10, "Struct_14096c020_newRef layout");
 }
@@ -306,9 +306,9 @@ namespace {
 // Struct_14096c020_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14096c020_entry {
     unsigned char _pad_0[0x6C];
-    int unk6C;  // 6C
+    int headPartType;  // 6C  src: GUESS (medium)
     unsigned char _pad_70[0xA8];
-    unsigned char unk118[0x8];  // 118  src: SHAPE (embedded object: address only)
+    unsigned char headPartName[0x8];  // 118  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14096c020_entry) == 0x120, "Struct_14096c020_entry layout");
 }
@@ -484,9 +484,9 @@ namespace {
 struct Struct_14096c020_material {
     Struct_14096c020_unk00* unk00;  // 00
     unsigned char _pad_8[0x40];
-    void* unk48;  // 48
+    void* diffuseTexture;  // 48  src: GUESS (low)
     unsigned char _pad_50[0x50];
-    Struct_14096c020_newRef* unkA0;  // A0
+    Struct_14096c020_newRef* tintTexture;  // A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14096c020_material) == 0xA8, "Struct_14096c020_material layout");
 }
@@ -1031,7 +1031,7 @@ void RaceSexMenu::OnFaceDetailsChanged(BGSTextureSet* name /* src: GUESS (medium
     if (scrapCount[0]) {
         for (;;) {
             entry = (Struct_14096c020_entry*)((void**)scrapHeap[1])[i];
-            if (entry->unk6C == 1) {
+            if (entry->headPartType == 1) {
                 matched = 1;
                 break;
             }
@@ -1041,7 +1041,7 @@ void RaceSexMenu::OnFaceDetailsChanged(BGSTextureSet* name /* src: GUESS (medium
     }
     if (!matched) return;
     BSFaceGenNiNode* owner = g_pPlayer->GetFaceNodeSkinned();  // src: GUESS (low)
-    NiNode* node = BSUtilities_GetObjectByName((Obj*)owner, &entry->unk118, true);  // src: GUESS (medium)
+    NiNode* node = BSUtilities_GetObjectByName((Obj*)owner, &entry->headPartName, true);  // src: GUESS (medium)
     if (!node) return;
     BSTriShape* triShape = node->AsTriShape();  // src: GUESS (medium)
     if (!triShape) return;
@@ -1051,21 +1051,21 @@ void RaceSexMenu::OnFaceDetailsChanged(BGSTextureSet* name /* src: GUESS (medium
     if ((void*)shaderProp->GetRTTI() != (void*)BSLightingShaderProperty_ms_RTTI) return;
     Struct_14096c020_material* material = (Struct_14096c020_material*)*(char**)&shaderProp->material;  // src: GUESS (medium)
     if (!material) return;
-    NiRefObject* oldRef = (NiRefObject*)material->unk48;  // src: GUESS (medium)
+    NiRefObject* oldRef = (NiRefObject*)material->diffuseTexture;  // src: GUESS (medium)
     if (oldRef) {
-        material->unk48 = 0;
+        material->diffuseTexture = 0;
         if (_InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)
             oldRef->DeleteThis();
     }
-    Struct_14096c020_newRef* newRef = material->unkA0;  // src: GUESS (medium)
-    volatile long* newRefCount = (volatile long*)&newRef->unk08;  // src: GUESS (medium)
+    Struct_14096c020_newRef* newRef = material->tintTexture;  // src: GUESS (medium)
+    volatile long* newRefCount = (volatile long*)&newRef->refCount;  // src: GUESS (medium)
     if (newRef) _InterlockedIncrement(newRefCount);
     unsigned long long nameKey = name ? BGSTextureSet_GetAsShaderTextureSet(name) : 0;  // src: GUESS (low)
     ((void (*)(void*, void*, unsigned long long, bool))(*(const BSLightingShaderMaterialBase_vtbl**)material)->OnLoadTextureSet)(material, 0, nameKey, true);
-    NiRefObject* prevRef = (NiRefObject*)material->unkA0;  // src: GUESS (medium)
+    NiRefObject* prevRef = (NiRefObject*)material->tintTexture;  // src: GUESS (medium)
     if (((char*)prevRef) != (char*)newRef) {
         if (newRef) _InterlockedIncrement(newRefCount);
-        material->unkA0 = newRef;
+        material->tintTexture = newRef;
         if (prevRef && _InterlockedExchangeAdd((volatile long*)&prevRef->_refCount, -1) == 1)
             prevRef->DeleteThis();
     }
@@ -1214,7 +1214,7 @@ namespace {
 // Struct_14096ca90_raceData_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
 struct Struct_14096ca90_raceData_a {
     unsigned char _pad_0[0x4A8];
-    void* unk4A8[1];  // 4A8
+    void* faceRelatedData[1];  // 4A8  src: GUESS (low) (field of TESRace)
 };
 }
 
@@ -1228,7 +1228,7 @@ static_assert(sizeof(Struct_14096ca90_this_a_e140) == 0x18, "Struct_14096ca90_th
 // Struct_14096ca90_this_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
 struct Struct_14096ca90_this_a {
     unsigned char _pad_0[0x140];
-    Struct_14096ca90_this_a_e140 unk140[1];  // 140
+    Struct_14096ca90_this_a_e140 racesBySex[1];  // 140  src: GUESS (low) (field of RaceSexMenu)
 };
 }
 
@@ -1240,7 +1240,7 @@ void* RaceSexMenu::InitOptionSliderEntry(unsigned int slot /* src: GUESS (medium
     long long slot64 = slot;  // src: GUESS (low)
     char* raceData = (char*)g_pPlayer->race;  // src: GUESS (medium)
     long long slotIdx = (int)reinterpret_cast<int (*)(char*)>(&Actor_GetSex)((char*)(g_pPlayer));  // src: GUESS (low)
-    Struct_14096ca90_raceSlot* raceSlot = (Struct_14096ca90_raceSlot*)*(char**)&((Struct_14096ca90_raceData_a*)raceData)->unk4A8[slotIdx];  // src: GUESS (medium)
+    Struct_14096ca90_raceSlot* raceSlot = (Struct_14096ca90_raceSlot*)*(char**)&((Struct_14096ca90_raceData_a*)raceData)->faceRelatedData[slotIdx];  // src: GUESS (medium)
     if (raceSlot) {
         Struct_14096d6d0_colors* entryList = raceSlot->entryList;  // src: GUESS (medium)
         if (entryList) {
@@ -1260,8 +1260,8 @@ void* RaceSexMenu::InitOptionSliderEntry(unsigned int slot /* src: GUESS (medium
             }
         }
     }
-    char* entryData = ((Struct_14096ca90_unk00_el*)(*(char**)&((Struct_14096ca90_this_a*)this)->unk140[(long long)this->sex].unk00))[(long long)*(unsigned int*)&this->raceIndex].unk08;  // src: GUESS (low)
-    ((Struct_14096ca90_entryData_el*)entryData)[index64].unk130 = slot64;
+    char* entryData = ((Struct_14096ca90_unk00_el*)(*(char**)&((Struct_14096ca90_this_a*)this)->racesBySex[(long long)this->sex].unk00))[(long long)*(unsigned int*)&this->raceIndex].sliders;  // src: GUESS (low)
+    ((Struct_14096ca90_entryData_el*)entryData)[index64].sliderValue = slot64;
     return entryData;  // src: GUESS (low)
 }
 
@@ -1387,7 +1387,7 @@ void RaceSexMenu::SetSliderValue_14096cf10(float value /* src: GUESS (medium) */
     char* subTable = *(char**)&((Struct_14096cf10_this_a*)this)->unk140[subCount].unk00;  // src: GUESS (low)
     unsigned int entryIndex = *(unsigned int*)&this->raceIndex;  // src: GUESS (low)
     char* entry = ((Struct_14096cf10_subTable_el*)subTable)[entryIndex].unk08;  // src: GUESS (low)
-    ((Struct_14096ca90_entryData_el*)entry)[slot].unk130 = value;
+    ((Struct_14096ca90_entryData_el*)entry)[slot].sliderValue = value;
     ::RaceSexMenu_OnFaceDetailsChanged((char*)this, raceResult);
 }
 

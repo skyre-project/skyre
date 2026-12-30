@@ -24,7 +24,7 @@ namespace {
 struct Struct_1408e4c70_held {
     long unk00;  // 00
     unsigned char _pad_4[0x4];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408e4c70_held) == 0xC, "Struct_1408e4c70_held layout");
 }
@@ -102,14 +102,14 @@ __int64 AutoRegisterPathBuilderFactory::BuildPath_1408e4c70(__int64* aspRequest 
         held = (Struct_1408e4c70_held*)aspRequest[0];
         savedRef = (__int64)held;
         if (held)
-            _InterlockedIncrement((volatile long*)&held->unk08);
+            _InterlockedIncrement((volatile long*)&held->refCount);
         holdRef = (__int64)held;
         if (held)
-            _InterlockedIncrement((volatile long*)&held->unk08);
+            _InterlockedIncrement((volatile long*)&held->refCount);
         result = CombatPathingRequestBuilder_BuildPath(((Struct_1408e4b50_this*)this)->unk08, &holdRef, aspRetSolution);
-        if (held && _InterlockedExchangeAdd((volatile long*)&held->unk08, -1) == 1)
+        if (held && _InterlockedExchangeAdd((volatile long*)&held->refCount, -1) == 1)
             ((PolymorphicObject*)held)->DeletingDtor(1);
-        if (held && _InterlockedExchangeAdd((volatile long*)&held->unk08, -1) - 1 == 0)
+        if (held && _InterlockedExchangeAdd((volatile long*)&held->refCount, -1) - 1 == 0)
             ((PolymorphicObject*)held)->DeletingDtor(1);
     } else {
         result = 0;

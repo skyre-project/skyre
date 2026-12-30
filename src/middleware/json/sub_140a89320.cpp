@@ -7,8 +7,8 @@ namespace {
 // Struct_140a89320_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a89320_a1 {
     unsigned char _pad_0[0x70];
-    unsigned long long unk70;           // 70
-    unsigned long long unk78;           // 78
+    unsigned long long begin;           // 70  src: GUESS (medium)
+    unsigned long long end;           // 78  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a89320_a1) == 0x80, "Struct_140a89320_a1 layout");
 }
@@ -17,8 +17,8 @@ namespace {
 // Struct_140a89320_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a89320_a2 {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
+    unsigned long long startOffset;           // 18  src: GUESS (medium)
+    unsigned long long limitOffset;           // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a89320_a2) == 0x28, "Struct_140a89320_a2 layout");
 }
@@ -26,10 +26,10 @@ static_assert(sizeof(Struct_140a89320_a2) == 0x28, "Struct_140a89320_a2 layout")
 namespace {
 // Struct_140a89320_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a89320_a3 {
-    void* unk00;  // 00
+    void* chars;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* length;                        // 10  src: GUESS (medium)
+    void* capacity;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a89320_a3) == 0x20, "Struct_140a89320_a3 layout");
 }
@@ -64,12 +64,12 @@ struct TmpStr {
 }
 
 extern "C" char sub_140a89320(Struct_140a89320_a1* self /* src: GUESS (medium) */, Struct_140a89320_a2* value /* src: GUESS (low) */, Struct_140a89320_a3* message /* src: GUESS (medium) */) {
-    unsigned long long unk78 = self->unk78;
-    unsigned long long unk70 = self->unk70;
-    unsigned long long unk18 = value->unk18;
+    unsigned long long unk78 = self->end;
+    unsigned long long unk70 = self->begin;
+    unsigned long long unk18 = value->startOffset;
     if (unk18 > unk78 - unk70)
         return 0;
-    unsigned long long unk20 = value->unk20;
+    unsigned long long unk20 = value->limitOffset;
     if (unk20 > unk78 - unk70)
         return 0;
     Rng rng;
@@ -84,9 +84,9 @@ extern "C" char sub_140a89320(Struct_140a89320_a1* self /* src: GUESS (medium) *
         s.cap = 0xF;
         if ((void*)s.sso != (void*)message) {
             void* src = message;
-            if ((unsigned long long)message->unk18 >= 0x10)
-                src = message->unk00;
-            std_string_assign_0d1b0((long long*)s.sso, src, (unsigned long long)message->unk10);
+            if ((unsigned long long)message->capacity >= 0x10)
+                src = message->chars;
+            std_string_assign_0d1b0((long long*)s.sso, src, (unsigned long long)message->length);
         }
         s.tail = 0;
         std_deque_Json_OurReader_ErrorInfo_push_back((void*)((long long)self + 0x28), &errorRange);

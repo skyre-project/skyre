@@ -11,7 +11,7 @@ namespace {
 // Struct_140c8d2a0_a5: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c8d2a0_a5 {
     unsigned char _pad_0[0x3020];
-    unsigned char unk3020[0x8];  // 3020  src: SHAPE (embedded object: address only)
+    unsigned char separatingNormal[0x8];  // 3020  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c8d2a0_a5) == 0x3028, "Struct_140c8d2a0_a5 layout");
 }
@@ -20,9 +20,9 @@ namespace {
 // Struct_140c8d2a0_b: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c8d2a0_b {
     unsigned char _pad_0[0x3040];
-    unsigned short unk3040;             // 3040
-    unsigned short unk3042;             // 3042
-    unsigned short unk3044;             // 3044
+    unsigned short firstVertexId;             // 3040  src: GUESS (low)
+    unsigned short secondVertexId;             // 3042  src: GUESS (low)
+    unsigned short thirdVertexId;             // 3044  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c8d2a0_b) == 0x3046, "Struct_140c8d2a0_b layout");
 }
@@ -49,8 +49,8 @@ extern "C" char sub_140c8d2a0(Opaque_140c8d2a0_a1* a1, hkpCdBody* bodyB /* src: 
         } while ((unsigned long long)(p - 1) < *(unsigned long long*)output);
     }
     if (v6 != output[0x303].m128_f32[0]) {
-        __m128 m = _mm_load_ps((float*)((Struct_140c8d2a0_a5*)output)->unk3020);
-        _mm_store_ps((float*)((Struct_140c8d2a0_a5*)output)->unk3020, _mm_xor_ps(m, *(__m128*)kMask_SSS0));
+        __m128 m = _mm_load_ps((float*)((Struct_140c8d2a0_a5*)output)->separatingNormal);
+        _mm_store_ps((float*)((Struct_140c8d2a0_a5*)output)->separatingNormal, _mm_xor_ps(m, *(__m128*)kMask_SSS0));
         Struct_140c8d2a0_b* b = (Struct_140c8d2a0_b*)output;
         unsigned char dl = ((unsigned char*)b)[0x3048];
         unsigned char cl = ((unsigned char*)b)[0x304a];
@@ -62,19 +62,19 @@ extern "C" char sub_140c8d2a0(Opaque_140c8d2a0_a1* a1, hkpCdBody* bodyB /* src: 
         unsigned char eaxv = ((unsigned char*)b)[0x3049];
         ((unsigned char*)b)[0x3049] = dl;
         ((unsigned char*)b)[0x3048] = eaxv;
-        unsigned short r8 = b->unk3040;
+        unsigned short r8 = b->firstVertexId;
         int idx = (int)dl + ((int)eaxv - 1);
-        unsigned short* w = &b->unk3040;
+        unsigned short* w = &b->firstVertexId;
         unsigned short t = w[idx];
         w[0] = t;
         w[idx] = r8;
         unsigned char rv = ((unsigned char*)b)[0x3048] & ((unsigned char*)b)[0x3049];
         r = rv;
         if (rv == 2) {
-            unsigned short w1 = b->unk3042;
-            unsigned short w2 = b->unk3044;
-            b->unk3042 = w2;
-            b->unk3044 = w1;
+            unsigned short w1 = b->secondVertexId;
+            unsigned short w2 = b->thirdVertexId;
+            b->secondVertexId = w2;
+            b->thirdVertexId = w1;
             r = (char)(unsigned char)w2;
         }
     }

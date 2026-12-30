@@ -6,18 +6,18 @@
 namespace {
 // Struct_1415edf90_vec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415edf90_vec {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long first;                    // 00  src: GUESS (medium)
+    long long last;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415edf90_vec) == 0x10, "Struct_1415edf90_vec layout");
 }
 extern "C" void* crt_memmove(void*, const void*, unsigned long long);  // 1415a97f2
 extern "C" unsigned __int64 sub_1415edf90(Struct_1415edf90_vec* vec /* src: GUESS (medium) */) {
-    __int64 begin = vec->unk00;  // src: GUESS (medium)
+    __int64 begin = vec->first;  // src: GUESS (medium)
     unsigned __int64 value;  // src: GUESS (medium)
     size_t count = 0;  // src: GUESS (medium)
     for (value = 0; value < 0xB; ++value) {
-        __int64 end = vec->unk08;  // src: GUESS (medium)
+        __int64 end = vec->last;  // src: GUESS (medium)
         int matches = 0;  // src: GUESS (medium)
         int firstMatch = 0;  // src: GUESS (medium)
         unsigned __int64 idx = 0;  // src: GUESS (medium)
@@ -31,11 +31,11 @@ extern "C" unsigned __int64 sub_1415edf90(Struct_1415edf90_vec* vec /* src: GUES
                     // Erase every match after the first one, in place.
                     if (++matches > 1) {
                         crt_memmove((void*)(base + 4LL * firstMatch), (const void*)(base + 4LL * firstMatch + 4), end - (base + 4LL * firstMatch + 4));
-                        vec->unk08 -= 4;
-                        begin = vec->unk00;
+                        vec->last -= 4;
+                        begin = vec->first;
                         --idx;
-                        endNow = vec->unk08;
-                        baseNow = vec->unk00;
+                        endNow = vec->last;
+                        baseNow = vec->first;
                     }
                     firstMatch = idx;
                 }

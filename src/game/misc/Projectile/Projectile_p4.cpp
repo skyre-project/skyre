@@ -35,9 +35,9 @@ namespace {
 // Struct_1407ff810_buf: the fields this code uses; src: SHAPE (5 accesses, class not known)
 struct Struct_1407ff810_buf {
     unsigned char _pad_0[0x24];
-    unsigned char unk24[0x4];           // 24
-    float unk28;                        // 28
-    float unk2C;                        // 2C
+    unsigned char x[0x4];           // 24  src: GUESS (medium)
+    float y;                        // 28  src: GUESS (medium)
+    float z;                        // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407ff810_buf) == 0x30, "Struct_1407ff810_buf layout");
 }
@@ -222,10 +222,10 @@ void Projectile::UpdatePitchForGravity(float dt /* src: GUESS (medium) */) {
     if (n) {
         char buf[0x30];  // src: GUESS (low)
         float pos[3];  // src: GUESS (medium)
-        *(long long*)&((Struct_1407ff810_buf*)buf)->unk24[0] = 0;
-        ((Struct_1407ff810_buf*)buf)->unk2C = 0.0f;
+        *(long long*)&((Struct_1407ff810_buf*)buf)->x[0] = 0;
+        ((Struct_1407ff810_buf*)buf)->z = 0.0f;
         bhkRefObject_ExportTransformToWorld(n, buf);
-        float base[3] = {*(float*)&((Struct_1407ff810_buf*)buf)->unk24[0], ((Struct_1407ff810_buf*)buf)->unk28, ((Struct_1407ff810_buf*)buf)->unk2C};  // src: GUESS (low)
+        float base[3] = {*(float*)&((Struct_1407ff810_buf*)buf)->x[0], ((Struct_1407ff810_buf*)buf)->y, ((Struct_1407ff810_buf*)buf)->z};  // src: GUESS (low)
         pos[0] = vx + base[0];
         pos[1] = base[1] + vy;
         pos[2] = base[2] + vz;

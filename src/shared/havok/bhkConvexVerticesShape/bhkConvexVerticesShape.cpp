@@ -41,8 +41,8 @@ namespace {
 // Struct_1410ae9a0_shapeData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410ae9a0_shapeData {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    unsigned char vertices[0x10];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char planeEquations[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410ae9a0_shapeData) == 0x20, "Struct_1410ae9a0_shapeData layout");
 }
@@ -467,13 +467,13 @@ void bhkConvexVerticesShape::SaveBinary(NiStream* stream /* src: GUESS (low) */)
     HkArray16 arr1;  // src: GUESS (medium) swapped-out hkArray copy
     HkArray16 arr2;  // src: GUESS (medium) swapped-out hkArray copy
 
-    SwapArray(arr1, (HkArray16*)&shapeData->unk08);
-    SwapArray(arr2, (HkArray16*)&shapeData->unk18);
+    SwapArray(arr1, (HkArray16*)&shapeData->vertices);
+    SwapArray(arr2, (HkArray16*)&shapeData->planeEquations);
 
     if (stream->saveLittleEndian != 1) {
         int sizeArg = ((int (*)(void*))(*(const bhkConvexVerticesShape_vtbl**)this)->QCinfoSize)(this);  // src: GUESS (low)
-        ByteSwapDWordArray((long long)shapeData, sizeArg, (__m128i*)&shapeData->unk08);
-        ByteSwapDWordArray((long long)shapeData, sizeArg, (__m128i*)&shapeData->unk18);
+        ByteSwapDWordArray((long long)shapeData, sizeArg, (__m128i*)&shapeData->vertices);
+        ByteSwapDWordArray((long long)shapeData, sizeArg, (__m128i*)&shapeData->planeEquations);
     }
 
     this->SaveBinary_141083c90(stream);
@@ -484,8 +484,8 @@ void bhkConvexVerticesShape::SaveBinary(NiStream* stream /* src: GUESS (low) */)
 
     if (!flag && stream->saveLittleEndian != 1) {
         int sizeArg2 = ((int (*)(void*))(*(const bhkConvexVerticesShape_vtbl**)this)->QCinfoSize)(this);  // src: GUESS (low)
-        ByteSwapDWordArray((long long)shapeData, sizeArg2, (__m128i*)&shapeData->unk08);
-        ByteSwapDWordArray((long long)shapeData, sizeArg2, (__m128i*)&shapeData->unk18);
+        ByteSwapDWordArray((long long)shapeData, sizeArg2, (__m128i*)&shapeData->vertices);
+        ByteSwapDWordArray((long long)shapeData, sizeArg2, (__m128i*)&shapeData->planeEquations);
     }
 }
 

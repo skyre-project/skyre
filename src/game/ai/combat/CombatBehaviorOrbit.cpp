@@ -109,7 +109,7 @@ namespace {
 // Struct_1408aa760_manager: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408aa760_manager {
     unsigned char _pad_0[0x158];
-    Struct_1408aa760_unk158* unk158;  // 158
+    Struct_1408aa760_unk158* controller;  // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408aa760_manager) == 0x160, "Struct_1408aa760_manager layout");
 }
@@ -117,7 +117,7 @@ namespace {
 // Struct_1408aa760_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408aa760_owner {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int state;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408aa760_owner) == 0x18, "Struct_1408aa760_owner layout");
 }
@@ -133,11 +133,11 @@ namespace {
 // Struct_1408aa760_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408aa760_ctx {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int actorHandle;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x9C];
-    unsigned int unkC8;  // C8
+    unsigned int useActorPointers;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x4];
-    void* unkD0;  // D0
+    void* actorPointer;  // D0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408aa760_ctx) == 0xD8, "Struct_1408aa760_ctx layout");
 }
@@ -277,7 +277,7 @@ int CombatBehaviorOrbit::Update() {
     CombatPath_Update(*(char**)entry);
     Struct_1408aa760_owner* owner = (Struct_1408aa760_owner*)*(char**)entry;  // src: GUESS (low)
     char result = (char)(uintptr_t)owner;  // src: GUESS (medium)
-    if ((unsigned)(owner->unk14 - 1) > 2) {
+    if ((unsigned)(owner->state - 1) > 2) {
         CombatBehaviorThread_Ascend(*(char**)(tls_block() + 0x6a0));
         return result;
     } else {
@@ -285,16 +285,16 @@ int CombatBehaviorOrbit::Update() {
         if (AITimer_fTimer - entry[2] > entry[3]) {
             Struct_1408aa760_tls* tls = (Struct_1408aa760_tls*)tls_block();  // src: GUESS (medium)
             Struct_1408aa760_manager* manager = tls->manager;  // src: GUESS (medium)
-            Struct_1408aa760_ctx* ctx = (manager->unk158)->unk20;  // src: GUESS (low)
+            Struct_1408aa760_ctx* ctx = (manager->controller)->unk20;  // src: GUESS (low)
             RelGuard g;  // src: GUESS (low) (scope guard releasing ref at exit)
             g.p = 0;
             Actor* target;  // src: GUESS (low)
             unsigned id;  // src: GUESS (low)
-            if (ctx->unkC8) {
-                target = (Actor*)ctx->unkD0;
+            if (ctx->useActorPointers) {
+                target = (Actor*)ctx->actorPointer;
                 id = 0;
             } else {
-                id = ctx->unk28;
+                id = ctx->actorHandle;
                 target = 0;
             }
             unsigned handle_id = id;  // src: GUESS (low)

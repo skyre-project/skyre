@@ -16,8 +16,8 @@ static_assert(sizeof(Struct_140a825a0_a1) == 0x78, "Struct_140a825a0_a1 layout")
 namespace {
 // Struct_140a825a0_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a825a0_o {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* payload;                        // 00  src: GUESS (low)
+    unsigned int typeFlags;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140a825a0_o) == 0x10, "Struct_140a825a0_o layout");
@@ -27,8 +27,8 @@ namespace {
 // Struct_140a825a0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a825a0_a2 {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long start;                    // 08  src: GUESS (medium)
+    long long end;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a825a0_a2) == 0x18, "Struct_140a825a0_a2 layout");
 }
@@ -58,18 +58,18 @@ extern "C" unsigned char sub_140a825a0(Struct_140a825a0_a1* self /* src: GUESS (
         r = 0;
     } else {
         Struct_140a825a0_o* o = (Struct_140a825a0_o*)Deque_Back((char*)self);
-        char ch = *(char*)&o->unk08;
-        *(char*)&o->unk08 = g.f;
+        char ch = *(char*)&o->typeFlags;
+        *(char*)&o->typeFlags = g.f;
         int negative = g.f ^ (unsigned char)(ch ^ g.f);
-        char* unk00 = o->unk00;
-        o->unk00 = g.p;
+        char* unk00 = o->payload;
+        o->payload = g.p;
         g.p = unk00;
-        unsigned int d = o->unk08;
-        o->unk08 = d ^ ((((unsigned short)negative) ^ ((unsigned short)d)) & 0x100);
+        unsigned int d = o->typeFlags;
+        o->typeFlags = d ^ ((((unsigned short)negative) ^ ((unsigned short)d)) & 0x100);
         g.f = negative ^ ((((unsigned short)negative) ^ ((unsigned short)d)) & 0x100);
-        long long startOffset = object->unk08 - self->begin;
+        long long startOffset = object->start - self->begin;
         *(long long*)(Deque_Back((char*)self) + 0x18) = startOffset;
-        long long endOffset = object->unk10 - self->begin;
+        long long endOffset = object->end - self->begin;
         *(long long*)(Deque_Back((char*)self) + 0x20) = endOffset;
         r = 1;
     }

@@ -13,9 +13,9 @@ namespace {
 // Struct_1410b58d0_stream: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410b58d0_stream {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int position;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* readFunction;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410b58d0_stream) == 0x18, "Struct_1410b58d0_stream layout");
 }
@@ -27,15 +27,15 @@ extern "C" int sub_1410b58d0(Struct_1410b58d0_self* self /* src: GUESS (high) */
     char firstField;  // src: GUESS (low) (first read target)
     char secondField;  // src: GUESS (low) (second read target)
     typedef int (*Fn)(void*, void*, int, int*, int);
-    int readResult1 = ((Fn)(stream->unk10))(stream, &firstField, 4, &size, 1);  // src: GUESS (medium) (read result)
+    int readResult1 = ((Fn)(stream->readFunction))(stream, &firstField, 4, &size, 1);  // src: GUESS (medium) (read result)
     size = 4;
-    stream->unk08 += readResult1;
+    stream->position += readResult1;
     stream = (Struct_1410b58d0_stream*)self->stream;
-    int readResult2 = ((Fn)(stream->unk10))(stream, &secondField, 4, &size, 1);  // src: GUESS (medium) (read result)
+    int readResult2 = ((Fn)(stream->readFunction))(stream, &secondField, 4, &size, 1);  // src: GUESS (medium) (read result)
     size = 4;
-    stream->unk08 += readResult2;
+    stream->position += readResult2;
     stream = (Struct_1410b58d0_stream*)self->stream;
-    int readResult3 = ((Fn)(stream->unk10))(stream, buffer, 4, &size, 1);  // src: GUESS (medium) (read result)
-    stream->unk08 += readResult3;
+    int readResult3 = ((Fn)(stream->readFunction))(stream, buffer, 4, &size, 1);  // src: GUESS (medium) (read result)
+    stream->position += readResult3;
     return readResult3;  // src: GUESS (low)
 }

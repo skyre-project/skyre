@@ -31,7 +31,7 @@ namespace {
 // Struct_1414d45c0_topFrame: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1414d45c0_topFrame {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* function;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414d45c0_topFrame) == 0x18, "Struct_1414d45c0_topFrame layout");
 }
@@ -40,7 +40,7 @@ namespace {
 // Struct_1414d45c0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414d45c0_p {
     unsigned char _pad_0[0x14];
-    unsigned char unk14[0x4];  // 14  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x4];  // 14  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414d45c0_p) == 0x18, "Struct_1414d45c0_p layout");
 }
@@ -1616,7 +1616,7 @@ bool BSScript__Internal__CodeTasklet::AssignVariable(int* op /* src: GUESS (medi
             if (*op == 6) {
                 unsigned idx = 0;  // src: GUESS (low)
                 BSScript_ByteCode_Argument_GetLocalVarIndex((const unsigned*)op, &idx);
-                RcPtr fn((RcObj*)((Struct_1414d45c0_topFrame*)this->topFrame)->unk10);  // src: GUESS (low)
+                RcPtr fn((RcObj*)((Struct_1414d45c0_topFrame*)this->topFrame)->function);  // src: GUESS (low)
                 ((BSScript__IFunction*)fn.p)->GetVarNameForStackIndex(idx, (void*)&name);  // class: RECORDED (receiver seen in the original game)
             } else if (*op == 7) {
                 int idx = 0;  // src: GUESS (low)
@@ -1654,7 +1654,7 @@ bool BSScript__Internal__CodeTasklet::AssignVariable(int* op /* src: GUESS (medi
         }
     }
     if (ok) {
-        if (arr.p) BSRecursiveLock_Lock((char*)((Struct_1414d45c0_p*)arr.p)->unk14, 0);
+        if (arr.p) BSRecursiveLock_Lock((char*)((Struct_1414d45c0_p*)arr.p)->lock, 0);
         if (toNone || BSScript_Variant_IsNoneOrNullObject(src))
             BSScript_Variable_SetToNone(dst);
         else

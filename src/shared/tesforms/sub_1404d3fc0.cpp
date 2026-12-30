@@ -16,8 +16,8 @@ namespace {
 // Struct_1404d3fc0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404d3fc0_unk00 {
     unsigned char _pad_0[0x20];
-    float unk20;                        // 20
-    float unk24;                        // 24
+    float positionX;                        // 20  src: GUESS (medium)
+    float positionY;                        // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404d3fc0_unk00) == 0x28, "Struct_1404d3fc0_unk00 layout");
 }
@@ -27,9 +27,9 @@ struct TES;
 namespace {
 // Struct_1404d3fc0_n: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404d3fc0_n {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* cell;                        // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404d3fc0_n) == 0x18, "Struct_1404d3fc0_n layout");
@@ -80,8 +80,8 @@ extern "C" long long sub_1404d3fc0(Struct_1404cdfb0* posRef /* src: GUESS (high)
             ((char**)scrapArray->data)[at] = (char*)obj;
         return at;
     }
-    int cx = floorI(((Struct_1404d3fc0_unk00*)posRef->unk00)->unk20) >> 12;  // src: GUESS (medium) (grid cell x)
-    int cy = floorI(((Struct_1404d3fc0_unk00*)posRef->unk00)->unk24) >> 12;  // src: GUESS (medium) (grid cell y)
+    int cx = floorI(((Struct_1404d3fc0_unk00*)posRef->unk00)->positionX) >> 12;  // src: GUESS (medium) (grid cell x)
+    int cy = floorI(((Struct_1404d3fc0_unk00*)posRef->unk00)->positionY) >> 12;  // src: GUESS (medium) (grid cell y)
     int x = cx - 1;  // src: GUESS (medium) (loop x)
     int xEnd = cx + 1;  // src: GUESS (medium)
     int yStart = cy - 1;  // src: GUESS (medium)
@@ -100,8 +100,8 @@ extern "C" long long sub_1404d3fc0(Struct_1404cdfb0* posRef /* src: GUESS (high)
                     Struct_1404d3fc0_n* n = &((Struct_1404d3fc0_n*)buckets)[((unsigned long long)(cells->cellMap.capacity - 1) & h)];  // src: GUESS (low) (bucket node)
                     bool end = n->next == nullptr;  // src: GUESS (low)
                     while (!end) {
-                        if (n->unk00 == key) {
-                            found = (TESObjectCELL*)n->unk08;
+                        if (n->key == key) {
+                            found = (TESObjectCELL*)n->cell;
                             break;
                         }
                         n = (Struct_1404d3fc0_n*)n->next;

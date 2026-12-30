@@ -8,9 +8,9 @@
 namespace {
 // Struct_140c46c50_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c46c50_self {
-    void* unk00;                        // 00
+    void* elements;                        // 00  src: GUESS (medium)
     int size;                          // 08  src: GUESS (low)
-    int unk0C;                          // 0C
+    int capacityAndFlags;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c46c50_self) == 0x10, "Struct_140c46c50_self layout");
 }
@@ -23,13 +23,13 @@ extern "C" void sub_140c46c50(Struct_140c46c50_self* vec /* src: GUESS (medium) 
     int oldQuads = (self->size + 3) >> 2;
     if (oldQuads == newQuads)
         goto L4;
-    if (self->unk0C < 0) {
+    if (self->capacityAndFlags < 0) {
         if (oldQuads) {
-            void* unk00 = self->unk00;
+            void* unk00 = self->elements;
             hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             hkMemoryAllocator* mgr = tls->heap;
             mgr->blockFree(unk00, (unsigned int)(0x10 * oldQuads));
-            self->unk0C = 0;
+            self->capacityAndFlags = 0;
         }
         if (!newQuads)
             goto L9;
@@ -41,8 +41,8 @@ extern "C" void sub_140c46c50(Struct_140c46c50_self* vec /* src: GUESS (medium) 
     {
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* mgr = tls->heap;
-        self->unk00 = mgr->blockAlloc((unsigned int)(0x10 * newQuads));
-        self->unk0C = 0x80000000;
+        self->elements = mgr->blockAlloc((unsigned int)(0x10 * newQuads));
+        self->capacityAndFlags = 0x80000000;
     }
 L9:
     self->size = size;

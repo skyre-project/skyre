@@ -5,7 +5,7 @@ namespace {
 // Struct_140d08f30_v: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d08f30_v {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d08f30_v) == 0x18, "Struct_140d08f30_v layout");
@@ -14,9 +14,9 @@ static_assert(sizeof(Struct_140d08f30_v) == 0x18, "Struct_140d08f30_v layout");
 namespace {
 // Struct_140d08f30_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d08f30_p {
-    void* unk00;  // 00
+    void* chars;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
-    unsigned int unk18;  // 18
+    unsigned int length;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140d08f30_p) == 0x20, "Struct_140d08f30_p layout");
@@ -25,9 +25,9 @@ static_assert(sizeof(Struct_140d08f30_p) == 0x20, "Struct_140d08f30_p layout");
 namespace {
 // Struct_140d08f30_q: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d08f30_q {
-    void* unk00;  // 00
+    void* chars;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
-    unsigned int unk18;  // 18
+    unsigned int length;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140d08f30_q) == 0x20, "Struct_140d08f30_q layout");
@@ -39,11 +39,11 @@ extern "C" void** sub_140d08f30(void** leftHolder /* src: GUESS (high) */, void*
     Struct_140d08f30_q* q = (Struct_140d08f30_q*)*other;
     Struct_140d08f30_v* v = (Struct_140d08f30_v*)GASStringManager_CreateStringNode_09ef0(
         *(void**)((unsigned long long)p & ~(unsigned long long)0x7FF),
-        p->unk00,
-        p->unk18,
-        q->unk00,
-        q->unk18);
+        p->chars,
+        p->length,
+        q->chars,
+        q->length);
     *out = v;
-    ++v->unk10;
+    ++v->refCount;
     return out;
 }

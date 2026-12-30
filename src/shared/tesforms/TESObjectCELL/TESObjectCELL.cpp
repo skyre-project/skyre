@@ -505,7 +505,7 @@ namespace {
 // Struct_1401b5740_root: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401b5740_root {
     unsigned char _pad_0[0xF4];
-    unsigned char unkF4[0x4];  // F4  src: SHAPE (embedded object: address only)
+    unsigned char nodeFlags[0x4];  // F4  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401b5740_root) == 0xF8, "Struct_1401b5740_root layout");
 }
@@ -514,7 +514,7 @@ namespace {
 struct Struct_1401b5740_entry {
     void* unk00;  // 00
     unsigned char _pad_8[0x38];
-    void* unk40;  // 40
+    void* baseObject;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401b5740_entry) == 0x48, "Struct_1401b5740_entry layout");
 }
@@ -1187,13 +1187,13 @@ void TESObjectCELL::SetBoundMarkersHidden(char setFlag /* src: GUESS (medium) */
         if (entry != 0) {
             // vtbl slot 0x380/8: get 3D root of the object
             Struct_1401b5740_root* root = (Struct_1401b5740_root*)((char* (*)(char*))((void**)entry->unk00)[0x380 / 8])((char*)entry);  // src: GUESS (low) (3D root node)
-            if (root != 0 && entry->unk40 == (void*)typeFilter) {
+            if (root != 0 && entry->baseObject == (void*)typeFilter) {
                 // re-query the root after the type check, as the original does
                 root = (Struct_1401b5740_root*)((char* (*)(char*))((void**)entry->unk00)[0x380 / 8])((char*)entry);
                 if (setFlag == 0)
-                    *(uint*)&root->unkF4 &= 0xfffffffe;  // clear bit 0
+                    *(uint*)&root->nodeFlags &= 0xfffffffe;  // clear bit 0
                 else
-                    *(uint*)&root->unkF4 |= 1;  // set bit 0
+                    *(uint*)&root->nodeFlags |= 1;  // set bit 0
             }
         }
         do {

@@ -24,12 +24,12 @@ namespace {
 // Struct_140248b60_shared2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140248b60_shared2 {
     unsigned char _pad_0[0x6C];
-    float unk6C;                        // 6C
-    float unk70;                        // 70
-    float unk74;                        // 74
+    float translateX;                        // 6C  src: GUESS (medium)
+    float translateY;                        // 70  src: GUESS (medium)
+    float translateZ;                        // 74  src: GUESS (medium)
     unsigned char _pad_78[0x78];
-    unsigned int unkF0;                 // F0
-    unsigned int unkF4;                 // F4
+    unsigned int fadeAmount;                 // F0  src: GUESS (low)
+    unsigned int flags;                 // F4  src: GUESS (low) (field of NiNode)
 };
 static_assert(sizeof(Struct_140248b60_shared2) == 0xF8, "Struct_140248b60_shared2 layout");
 }
@@ -65,8 +65,8 @@ namespace {
 // Struct_140992f30_self_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140992f30_self_2 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x30];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x30260];       // 40  src: SHAPE (embedded object: address only)
+    unsigned char count[0x30];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char renderer[0x30260];       // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk302A0[0x100];      // 302A0  src: SHAPE (embedded object: address only)
     unsigned char unk303A0[0x8];        // 303A0  src: SHAPE (embedded object: address only)
 };
@@ -76,7 +76,7 @@ namespace {
 // Struct_140992f30_prevHandler: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140992f30_prevHandler {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140992f30_prevHandler) == 0x10, "Struct_140992f30_prevHandler layout");
@@ -137,8 +137,8 @@ void LocalMapRenderer::SetupFogOfWar() {
             oldNode->DeleteThis();
     }
     shared = (Struct_140248b60_shared2*)self->fogOfWarOverlay;
-    shared->unkF4 |= 0x800u;
-    shared->unkF0 = 0x3F800000u;
+    shared->flags |= 0x800u;
+    shared->fadeAmount = 0x3F800000u;
     root = g_tes;
     special = root->interiorCell;
     arg.p = self->fogOfWarOverlay;
@@ -190,12 +190,12 @@ void LocalMapRenderer::SetupFogOfWar() {
     }
 LABEL_28:
     shared2 = (Struct_140248b60_shared2*)self->fogOfWarOverlay;
-    savedX = shared2->unk6C;
-    t1 = shared2->unk70;
+    savedX = shared2->translateX;
+    t1 = shared2->translateY;
     t2 = (self->unk302A0 - self->unk302AC) * 0.5f;
-    shared2->unk6C = savedX;
-    shared2->unk70 = t1;
-    shared2->unk74 = t2;
+    shared2->translateX = savedX;
+    shared2->translateY = t1;
+    shared2->translateZ = t2;
     nullArg = 0;
     NiAVObject_Update((NiAVObject*)self->fogOfWarOverlay, (NiUpdateData*)&nullArg);
 }
@@ -207,14 +207,14 @@ char* LocalMapRenderer::SetTextureDimensions() {
     LocalMapRenderer* self /* src: GUESS (medium) */ = this;
     LocalMapMenu__InputHandler* handleSlot = (LocalMapMenu__InputHandler*)self;  // src: GUESS (low) - temp slot, reused as the handle out-pointer
     BSTArrayHeapAllocator_ctor((char*)self);  // src: GUESS (low)
-    BSTArrayBase_ctor((char*)((Struct_140992f30_self_2*)self)->unk10);  // src: GUESS (low)
+    BSTArrayBase_ctor((char*)((Struct_140992f30_self_2*)self)->count);  // src: GUESS (low)
     self->unk18 = 0;
     self->unk20 = 0;
     self->unk30 = NiPoint2_ZERO;
     self->unk34 = g_PlayerControls_Ctor_float;
     self->unk38 = NiPoint2_ZERO;
     self->unk3C = g_PlayerControls_Ctor_float;
-    sub_1402482b0((char*)((Struct_140992f30_self_2*)self)->unk40);  // src: GUESS (low)
+    sub_1402482b0((char*)((Struct_140992f30_self_2*)self)->renderer);  // src: GUESS (low)
     sub_14116f410((char*)((Struct_140992f30_self_2*)self)->unk303A0);  // src: GUESS (low)
     self->unk303B8 = 0;
     self->unk303C0 = 0;
@@ -243,7 +243,7 @@ char* LocalMapRenderer::SetTextureDimensions() {
             _InterlockedIncrement((volatile long*)&handler->_refCount);
         self->unk303F0 = (char*)handler;
         // Release the previous handler; destroy it when its refcount drops to zero.
-        if (prevHandler && _InterlockedExchangeAdd((volatile long*)&prevHandler->unk08, -1) == 1)
+        if (prevHandler && _InterlockedExchangeAdd((volatile long*)&prevHandler->refCount, -1) == 1)
             ((PolymorphicObject*)prevHandler)->DeletingDtor(1);
     }
     MenuControls_RegisterHandler(g_pMenuControls, self->unk303F0);  // src: GUESS (low)
@@ -254,6 +254,6 @@ char* LocalMapRenderer::SetTextureDimensions() {
     TES* globals = g_tes;  // src: GUESS (low) - global menu data root
     LoadedAreaBound* mapData = globals->loadedAreaBound;  // src: GUESS (low)
     LocalMapCamera_SetExtents((char*)((Struct_140992f30_self_2*)self)->unk302A0, (char*)&mapData->loadedBoundsMax, (char*)&mapData->boundsMin);  // src: GUESS (low)
-    LocalMapRenderer_SetupFogOfWar((char*)((Struct_140992f30_self_2*)self)->unk40);  // src: GUESS (low)
+    LocalMapRenderer_SetupFogOfWar((char*)((Struct_140992f30_self_2*)self)->renderer);  // src: GUESS (low)
     return (char*)self;  // src: GUESS (low)
 }

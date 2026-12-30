@@ -12,7 +12,7 @@ namespace {
 // Struct_14120aac0_src_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14120aac0_src_b {
     unsigned char _pad_0[0x28];
-    char* unk28;  // 28
+    char* triangles;  // 28  src: GUESS (medium)
 };
 }
 
@@ -20,11 +20,11 @@ namespace {
 // Struct_14120aac0_src: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14120aac0_src {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short triangleIndex;  // 08  src: GUESS (medium)
     unsigned char _pad_A[0xE];
-    float unk18;                        // 18
-    float unk1C;                        // 1C
-    float unk20;                        // 20
+    float x;                        // 18  src: GUESS (medium)
+    float y;                        // 1C  src: GUESS (medium)
+    float z;                        // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14120aac0_src) == 0x24, "Struct_14120aac0_src layout");
 }
@@ -36,7 +36,7 @@ namespace {
 // Struct_14120aac0_srcSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14120aac0_srcSlot {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int flags;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14120aac0_srcSlot) == 0x10, "Struct_14120aac0_srcSlot layout");
 }
@@ -72,18 +72,18 @@ unsigned int PathSmootherRayCastUsePreferredTris::CheckSegmentAgainstNavMesh(cha
     flagBytes[0] = this->isLargeActor;
     flagBytes[1] = this->canSwim;
     flagBytes[2] = this->canWalk;
-    probe.x = ((Struct_14120aac0_src*)src)->unk18;
-    probe.y = ((Struct_14120aac0_src*)src)->unk1C;
-    probe.z = ((Struct_14120aac0_src*)src)->unk20;
+    probe.x = ((Struct_14120aac0_src*)src)->x;
+    probe.y = ((Struct_14120aac0_src*)src)->y;
+    probe.z = ((Struct_14120aac0_src*)src)->z;
     probeArgs.a3 = ctx;
     probe.scale = this->paramsPreferredCostMultiplier;
     probeArgs.a2 = src;
     probe.flags = flagBytes;
     probe.outBuf = &outSlot;
     probe.offset = 0.0f;
-    Struct_14120aac0_srcSlot* srcSlot = &((Struct_14120aac0_srcSlot*)(((Struct_14120aac0_src_b*)(*(char**)src))->unk28))[((Struct_14120aac0_src*)src)->unk08];  // src: GUESS (low)
+    Struct_14120aac0_srcSlot* srcSlot = &((Struct_14120aac0_srcSlot*)(((Struct_14120aac0_src_b*)(*(char**)src))->triangles))[((Struct_14120aac0_src*)src)->triangleIndex];  // src: GUESS (low)
     if (srcSlot)
-        probe.slotFlag = (srcSlot->unk0C & 0x40) != 0;
+        probe.slotFlag = (srcSlot->flags & 0x40) != 0;
     else
         probe.slotFlag = false;
     unsigned char hit = CombatNavmeshSearch_WalkStraightPathWithCost(&probeArgs, &outSlot, &probe, (char*)dst);  // src: GUESS (medium)

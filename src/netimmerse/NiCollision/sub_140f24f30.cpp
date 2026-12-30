@@ -13,7 +13,7 @@ namespace {
 // Struct_140f24f30_rootB: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f24f30_rootB {
     unsigned char _pad_0[0x24];
-    unsigned char unk24[0x4];  // 24  src: SHAPE (embedded object: address only)
+    unsigned char worldVelocity[0x4];  // 24  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f24f30_rootB) == 0x28, "Struct_140f24f30_rootB layout");
 }
@@ -24,10 +24,10 @@ struct Struct_140f24f30_objA {
     unsigned char _pad_0[0x40];
     char* rootA;  // 40  src: GUESS (low)
     unsigned char _pad_48[0x34];
-    unsigned char unk7C[0x10];          // 7C  src: SHAPE (embedded object: address only)
+    unsigned char worldRotation[0x10];          // 7C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk8C[0x10];          // 8C  src: SHAPE (embedded object: address only)
     int tagA;                          // 9C  src: GUESS (low)
-    unsigned char unkA0[0x8];           // A0  src: SHAPE (embedded object: address only)
+    unsigned char worldTranslate[0x8];           // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f24f30_objA) == 0xA8, "Struct_140f24f30_objA layout");
 }
@@ -38,10 +38,10 @@ struct Struct_140f24f30_objB {
     unsigned char _pad_0[0x40];
     char* rootB;  // 40  src: GUESS (low)
     unsigned char _pad_48[0x34];
-    unsigned char unk7C[0x10];          // 7C  src: SHAPE (embedded object: address only)
+    unsigned char worldRotation[0x10];          // 7C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk8C[0x10];          // 8C  src: SHAPE (embedded object: address only)
     int tagA;                          // 9C  src: GUESS (low)
-    unsigned char unkA0[0x8];           // A0  src: SHAPE (embedded object: address only)
+    unsigned char worldTranslate[0x8];           // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f24f30_objB) == 0xA8, "Struct_140f24f30_objB layout");
 }
@@ -49,7 +49,7 @@ static_assert(sizeof(Struct_140f24f30_objB) == 0xA8, "Struct_140f24f30_objB layo
 namespace {
 // Struct_140f24f30_hitFlag: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f24f30_hitFlag {
-    unsigned char unk00;  // 00
+    unsigned char isHit;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x7];
 };
 static_assert(sizeof(Struct_140f24f30_hitFlag) == 0x8, "Struct_140f24f30_hitFlag layout");
@@ -89,18 +89,18 @@ extern "C" __int64 sub_140f24f30(
         __m128 firstVector = _mm_loadu_ps((const float*)&objA->unk8C);  // src: GUESS (low)
         tagA = objA->tagA;
         owner = rootB;
-        __m128 secondVector = _mm_loadu_ps((const float*)&objA->unk7C);  // src: GUESS (low)
+        __m128 secondVector = _mm_loadu_ps((const float*)&objA->worldRotation);  // src: GUESS (low)
         rootB = rootA;
         td.v22 = firstVector;
-        extra = _mm_loadu_ps((const float*)&objA->unkA0);
+        extra = _mm_loadu_ps((const float*)&objA->worldTranslate);
         td.v21 = secondVector;
     } else {
-        __m128 firstVector = _mm_loadu_ps((const float*)&objB->unk7C);  // src: GUESS (low)
+        __m128 firstVector = _mm_loadu_ps((const float*)&objB->worldRotation);  // src: GUESS (low)
         tagA = objB->tagA;
         owner = rootA;
         __m128 secondVector = _mm_loadu_ps((const float*)&objB->unk8C);  // src: GUESS (low)
         td.v21 = firstVector;
-        extra = _mm_loadu_ps((const float*)&objB->unkA0);
+        extra = _mm_loadu_ps((const float*)&objB->worldTranslate);
         td.v22 = secondVector;
     }
     _mm_storeu_ps((float*)td.v24, extra);
@@ -128,11 +128,11 @@ extern "C" __int64 sub_140f24f30(
             NiBoundingVolume_FindTriIntersect(
                 distance,
                 (const NiBoundingVolume*)handler,
-                (const NiPoint3*)((Struct_140f24f30_rootB*)rootB)->unk24,
+                (const NiPoint3*)((Struct_140f24f30_rootB*)rootB)->worldVelocity,
                 (const NiPoint3*)elem[0],
                 (const NiPoint3*)elem[1],
                 (const NiPoint3*)elem[2],
-                (const NiPoint3*)((Struct_140f24f30_rootB*)owner)->unk24,
+                (const NiPoint3*)((Struct_140f24f30_rootB*)owner)->worldVelocity,
                 &contact->collisionTime,
                 (NiPoint3*)(&contact->contactPoint),
                 flags,
@@ -142,7 +142,7 @@ extern "C" __int64 sub_140f24f30(
                 contact->triangleA = (__int64)&elem[0];
             else
                 contact->triangleB = (__int64)&elem[0];
-            hitFlag->unk00 = 1;
+            hitFlag->isHit = 1;
             int result = NiCollisionData_FindCollisionProcessing(  // src: GUESS (medium)
                 (NiCollisionData*)owner, contact, owner->propagationMode, rootB->propagationMode);
             if (result == 1)

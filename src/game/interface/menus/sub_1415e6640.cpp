@@ -27,7 +27,7 @@ namespace {
 // Struct_1415e6640_button: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415e6640_button {
     unsigned char _pad_0[0x5C];
-    float unk5C;  // 5C
+    float height;  // 5C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415e6640_button) == 0x60, "Struct_1415e6640_button layout");
 }
@@ -36,10 +36,10 @@ namespace {
 // Struct_1415e6640_im: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415e6640_im {
     unsigned char _pad_0[0xC];
-    float unk0C;                        // 0C
-    unsigned int unk10;                 // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
+    float left;                        // 0C  src: GUESS (medium)
+    unsigned int top;                 // 10  src: GUESS (medium)
+    float right;                        // 14  src: GUESS (medium)
+    float bottom;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415e6640_im) == 0x1C, "Struct_1415e6640_im layout");
 }
@@ -101,7 +101,7 @@ extern "C" void sub_1415e6640(UI_bottomBar* self, const char* label, int imageId
     } else {
         button = 0;
     }
-    ((Struct_1415e6640_button*)button)->unk5C = 75.0f;
+    ((Struct_1415e6640_button*)button)->height = 75.0f;
     UI_Text3* text;  // src: GUESS (high) (text label built by sub_1415e8bd0)
     block = mmAlloc(0xf8);
     if (block) {
@@ -170,7 +170,7 @@ extern "C" void sub_1415e6640(UI_bottomBar* self, const char* label, int imageId
     if (*(void***)button == vtbl_141b59cc8) {
         if (button->unk68) labelWidth = vc<float, 0x58>(button->unk68);
         Struct_1415e6640_im* im = (Struct_1415e6640_im*)button->image3;
-        if (im) labelWidth += im->unk14 - im->unk0C;
+        if (im) labelWidth += im->right - im->left;
     } else {
         labelWidth = vc<float, 0x58>(button);
     }
@@ -187,10 +187,10 @@ extern "C" void sub_1415e6640(UI_bottomBar* self, const char* label, int imageId
     imageRect.h = 70.0f;
     Struct_1415e6640_im* im = (Struct_1415e6640_im*)button->image3;
     if (*(void***)im == vtbl_141b59880) {
-        im->unk0C = imageRect.x;
-        im->unk10 = 0;
-        im->unk14 = 70.0f;
-        im->unk18 = 70.0f;
+        im->left = imageRect.x;
+        im->top = 0;
+        im->right = 70.0f;
+        im->bottom = 70.0f;
     } else {
         (*(void (**)(void*, Rect*))(*(char**)im + 0x40))(im, &imageRect);
     }

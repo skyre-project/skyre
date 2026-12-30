@@ -24,7 +24,7 @@ namespace {
 // Struct_1409e88d0_tag: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409e88d0_tag {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* name;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409e88d0_tag) == 0x10, "Struct_1409e88d0_tag layout");
 }
@@ -32,9 +32,9 @@ static_assert(sizeof(Struct_1409e88d0_tag) == 0x10, "Struct_1409e88d0_tag layout
 namespace {
 // Struct_1409e88d0_innerRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409e88d0_innerRef {
-    long unk00;  // 00
+    long _refCount;  // 00  src: GUESS (low) (field of BSScript__ObjectTypeInfo)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSScript__ObjectTypeInfo)
 };
 static_assert(sizeof(Struct_1409e88d0_innerRef) == 0x10, "Struct_1409e88d0_innerRef layout");
 }
@@ -86,8 +86,8 @@ extern "C" unsigned long long* sub_1409e88d0(unsigned long long* out /* src: GUE
     ScriptBoundObjectRef* resolved = 0;  // src: GUESS (medium)
     BSScript__IObjectHandlePolicy* typeMgr = (BSScript__IObjectHandlePolicy*)ctx->GetObjectHandlePolicy1();  // src: GUESS (low)
     char* propKey = (char*)typeMgr->GetHandleForObject(0x3e, key);  // src: GUESS (low)
-    if (!ctx->FindBoundObject((uint64_t)propKey, (const char*)(((Struct_1409e88d0_tag*)tag)->unk08), &resolved) &&
-        ctx->CreateObject2((void*)&((Struct_1409e88d0_tag*)tag)->unk08, &resolved)) {
+    if (!ctx->FindBoundObject((uint64_t)propKey, (const char*)(((Struct_1409e88d0_tag*)tag)->name), &resolved) &&
+        ctx->CreateObject2((void*)&((Struct_1409e88d0_tag*)tag)->name, &resolved)) {
         if (resolved) {
             BSScript__IObjectHandlePolicy* innerCtx = (BSScript__IObjectHandlePolicy*)ctx->GetObjectHandlePolicy1();  // src: GUESS (low)
             unsigned index = 0;  // src: GUESS (low)
@@ -97,7 +97,7 @@ extern "C" unsigned long long* sub_1409e88d0(unsigned long long* out /* src: GUE
                 innerRef = (Struct_1409e88d0_innerRef*)innerObj;
                 _InterlockedIncrement(innerObj);
             }
-            if (ctx->GetTypeIDForScriptObject((char*)&innerRef->unk08, &index)) {
+            if (ctx->GetTypeIDForScriptObject((char*)&innerRef->name, &index)) {
                 char* entry = (char*)innerCtx->GetHandleForObject(0x3e, key);  // src: GUESS (low)
                 if (innerCtx->HandleIsType(index, (uint64_t)entry) ||
                     entry == (char*)innerCtx->EmptyHandle()) {
@@ -105,7 +105,7 @@ extern "C" unsigned long long* sub_1409e88d0(unsigned long long* out /* src: GUE
                     slot->BindObject(&resolved, entry);
                 }
             }
-            if (innerRef && _InterlockedExchangeAdd(&innerRef->unk00, -1) == 1) {
+            if (innerRef && _InterlockedExchangeAdd(&innerRef->_refCount, -1) == 1) {
                 BSScript_ObjectTypeInfo_dtor((BSScript__ObjectTypeInfo*)innerObj);
                 operator_delete_sized((void*)innerObj, 0x38);
             }

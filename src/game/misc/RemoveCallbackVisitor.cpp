@@ -10,9 +10,9 @@ struct Opaque_14117b510_lastEntry;
 namespace {
 // Struct_14117b510_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14117b510_entry {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long nextIndex;           // 00  src: GUESS (medium)
+    unsigned long long homeIndex;           // 08  src: GUESS (medium)
+    unsigned long long key;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14117b510_entry) == 0x18, "Struct_14117b510_entry layout");
 }
@@ -48,15 +48,15 @@ void RemoveCallbackVisitor::Process(GString* nameHandle /* src: GUESS (low) (han
         unsigned long long* buckets = (unsigned long long*)(*table);  // src: GUESS (medium) (bucket array)
         unsigned long long index = hashVal & buckets[1];  // src: GUESS (medium) (bucket index from mask)
         Struct_14117b510_entry* entry = (Struct_14117b510_entry*)(buckets + index + 4 * index + 2);  // src: GUESS (medium) (current chain node)
-        if (buckets[index + 4 * index + 2] != 0xFFFFFFFFFFFFFFFEull && entry->unk08 == index) {
+        if (buckets[index + 4 * index + 2] != 0xFFFFFFFFFFFFFFFEull && entry->homeIndex == index) {
             unsigned long long matchIndex = index;  // src: GUESS (medium) (index of chain head)
             for (;;) {
-                if (entry->unk08 == matchIndex) {
-                    unsigned char* entryStr = (unsigned char*)((entry->unk10 & ~3ull) + 0xc);  // src: GUESS (medium) (stored key string)
+                if (entry->homeIndex == matchIndex) {
+                    unsigned char* entryStr = (unsigned char*)((entry->key & ~3ull) + 0xc);  // src: GUESS (medium) (stored key string)
                     int keyChar;  // src: GUESS (medium) (char of stored key)
                     int diff;  // src: GUESS (medium) (char difference)
                     do {
-                        keyChar = entryStr[(*((unsigned long long*)nameHandle) & ~3ull) - (entry->unk10 & ~3ull)];
+                        keyChar = entryStr[(*((unsigned long long*)nameHandle) & ~3ull) - (entry->key & ~3ull)];
                         diff = *entryStr - keyChar;
                         if (diff)
                             break;
@@ -66,12 +66,12 @@ void RemoveCallbackVisitor::Process(GString* nameHandle /* src: GUESS (low) (han
                         break;
                 }
                 prevIndex = index;
-                index = entry->unk00;
-                if (entry->unk00 == 0xFFFFFFFFFFFFFFFFull)
+                index = entry->nextIndex;
+                if (entry->nextIndex == 0xFFFFFFFFFFFFFFFFull)
                     return;
                 entry = (Struct_14117b510_entry*)(buckets + index + 4 * index + 2);
             }
-            unsigned long long nextIndex = entry->unk00;  // src: GUESS (medium) (next link in chain)
+            unsigned long long nextIndex = entry->nextIndex;  // src: GUESS (medium) (next link in chain)
             if (matchIndex == index) {
                 if (nextIndex != 0xFFFFFFFFFFFFFFFFull) {
                     Opaque_14117b510_lastEntry* lastEntry = (Opaque_14117b510_lastEntry*)(buckets + 5 * nextIndex + 2);  // src: GUESS (medium) (successor node)

@@ -9,7 +9,7 @@ struct Struct_140e251c0_a1 {
     unsigned long long unk00;           // 00
     unsigned long long count;           // 08  src: GUESS (low)
     unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long pages;           // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e251c0_a1) == 0x20, "Struct_140e251c0_a1 layout");
 }
@@ -17,14 +17,14 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" unsigned long long sub_140e251c0(Struct_140e251c0_a1* points /* src: GUESS (medium) */) {
     unsigned long long cnt = points->count;
     if (cnt) {
-        void** p = (void**)points->unk18 + (cnt - 1);
+        void** p = (void**)points->pages + (cnt - 1);
         do {
             --points->count;
             GMemoryHeap* obj = GMemory_pGlobalHeap;
             obj->vtbl->Free(obj, *p);
             p--;
         } while (points->count);
-        void* arr = (void*)points->unk18;
+        void* arr = (void*)points->pages;
         points->count = 0xFFFFFFFFFFFFFFFFull;
         GMemoryHeap* obj2 = GMemory_pGlobalHeap;
         obj2->vtbl->Free(obj2, arr);
@@ -32,6 +32,6 @@ extern "C" unsigned long long sub_140e251c0(Struct_140e251c0_a1* points /* src: 
     points->unk10 = 0;
     points->count = 0;
     points->unk00 = 0;
-    points->unk18 = 0;
+    points->pages = 0;
     return 0;
 }

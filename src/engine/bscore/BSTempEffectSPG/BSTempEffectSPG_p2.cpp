@@ -48,9 +48,9 @@ struct Struct_1404b5300_owner {
     unsigned char _pad_0[0x30];
     void* parent;  // 30
     unsigned char _pad_38[0x34];
-    int unk6C;                          // 6C
-    int unk70;                          // 70
-    int unk74;                          // 74
+    int posX;                          // 6C  src: GUESS (low)
+    int posY;                          // 70  src: GUESS (low)
+    int posZ;                          // 74  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404b5300_owner) == 0x78, "Struct_1404b5300_owner layout");
 }
@@ -134,9 +134,9 @@ void BSTempEffectSPG::KeepVisible() {
         owner = (Struct_1404b5300_owner*)ownerRef->spg3D;
     }
     Struct_140372ec0* config /* src: GUESS (medium) (global config block read for float slots) */ = (Struct_140372ec0*)*(char**)(*(char**)Main_spWorldRoot + 0x128);
-    owner->unk6C = config->unk6C;
-    owner->unk70 = config->unk70;
-    owner->unk74 = config->unk74;
+    owner->posX = config->unk6C;
+    owner->posY = config->unk70;
+    owner->posZ = config->unk74;
     struct {
         float f;
         int i;

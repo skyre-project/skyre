@@ -10,7 +10,7 @@ namespace {
 // Struct_1415bd630_it: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415bd630_it {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;  // 18
+    unsigned long long capacity;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415bd630_it) == 0x20, "Struct_1415bd630_it layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_1415bd630_end: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415bd630_end {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char lengthAndCapacity[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415bd630_end) == 0x18, "Struct_1415bd630_end layout");
 }
@@ -27,9 +27,9 @@ static_assert(sizeof(Struct_1415bd630_end) == 0x18, "Struct_1415bd630_end layout
 namespace {
 // Struct_1415bd630_vec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415bd630_vec {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long begin;                    // 00  src: GUESS (medium)
+    long long end;                    // 08  src: GUESS (medium)
+    long long capacityEnd;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415bd630_vec) == 0x18, "Struct_1415bd630_vec layout");
 }
@@ -67,9 +67,9 @@ extern "C" char sub_1415bd630(MarketplaceContentEntry* self, const char* name /*
     if (!nameLen)
         return 0;
     Struct_1415bd630_vec* vec = (Struct_1415bd630_vec*)&self->unk128;  // src: GUESS (medium)
-    for (Struct_1415bd630_it* it = (Struct_1415bd630_it*)vec->unk00; (char*)it != (char*)self->unk130; ++it) {  // src: GUESS (medium)
+    for (Struct_1415bd630_it* it = (Struct_1415bd630_it*)vec->begin; (char*)it != (char*)self->unk130; ++it) {  // src: GUESS (medium)
         const char* cur = (char*)it;  // src: GUESS (medium)
-        if (it->unk18 >= 0x10u)
+        if (it->capacity >= 0x10u)
             cur = *(const char**)it;
         if (!sub_100000000000001be(cur, name))
             return 0;
@@ -83,17 +83,17 @@ extern "C" char sub_1415bd630(MarketplaceContentEntry* self, const char* name /*
     try {
         std_string_assign_0d1b0(&tmp, name, nameLenAlt);
     } catch (...) { throw; }
-    Struct_1415bd630_end* end = (Struct_1415bd630_end*)vec->unk08;  // src: GUESS (medium)
+    Struct_1415bd630_end* end = (Struct_1415bd630_end*)vec->end;  // src: GUESS (medium)
     u64 tmpCap;  // src: GUESS (medium)
-    if ((char*)vec->unk10 == (char*)end) {
+    if ((char*)vec->capacityEnd == (char*)end) {
         std_vector_std_string_Emplace_reallocate_0e5e0(vec, end, &tmp);
         tmpCap = tmp.res;
     } else {
         *(__m128i*)end = *(__m128i*)tmp.buf;
-        *(__m128i*)end->unk10 = *(__m128i*)&tmp.size;
+        *(__m128i*)end->lengthAndCapacity = *(__m128i*)&tmp.size;
         tmpCap = 0xF;
         tmp.buf[0] = 0;
-        vec->unk08 += 0x20;
+        vec->end += 0x20;
     }
     if (tmpCap >= 0x10) {
         void* heapPtr = tmp.p;  // src: GUESS (medium)

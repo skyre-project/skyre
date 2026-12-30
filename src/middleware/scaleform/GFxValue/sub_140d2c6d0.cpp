@@ -11,9 +11,9 @@ namespace {
 // Struct_140d2c6d0_stringContext: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140d2c6d0_stringContext {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* emptyString;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x4E0];
-    long long unk4F8;  // 4F8
+    long long stringManager;  // 4F8  src: GUESS (medium)
 };
 }
 
@@ -21,7 +21,7 @@ namespace {
 // Struct_140d2c6d0_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d2c6d0_v11 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d2c6d0_v11) == 0x14, "Struct_140d2c6d0_v11 layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_140d2c6d0_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d2c6d0_v15 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d2c6d0_v15) == 0x14, "Struct_140d2c6d0_v15 layout");
 }
@@ -39,7 +39,7 @@ namespace {
 // Struct_140d2c6d0_v18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d2c6d0_v18 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d2c6d0_v18) == 0x14, "Struct_140d2c6d0_v18 layout");
 }
@@ -85,8 +85,8 @@ extern "C" char sub_140d2c6d0(void** stringContext, void** varPath, void** path,
     count = (int)(intptr_t)separator - (int)(intptr_t)str;
     if (count < 0)
         goto label9;
-    stringNode = (Struct_140d2c6d0_v11*)GASStringManager_CreateStringNode_09c80(((Struct_140d2c6d0_stringContext*)(*stringContext))->unk4F8, *(char**)*varPath + 1 + count);
-    stringNode->unk10 += 2;
+    stringNode = (Struct_140d2c6d0_v11*)GASStringManager_CreateStringNode_09c80(((Struct_140d2c6d0_stringContext*)(*stringContext))->stringManager, *(char**)*varPath + 1 + count);
+    stringNode->refCount += 2;
     oldVarNode = *var;
     if (dec_rc(oldVarNode))
         GASStringNode_ReleaseNode((Obj*)oldVarNode);
@@ -96,8 +96,8 @@ extern "C" char sub_140d2c6d0(void** stringContext, void** varPath, void** path,
     goto label12;
 
 label9:
-    emptyNode = (Struct_140d2c6d0_v15*)((Struct_140d2c6d0_stringContext*)(*stringContext))->unk10;
-    ++emptyNode->unk10;
+    emptyNode = (Struct_140d2c6d0_v15*)((Struct_140d2c6d0_stringContext*)(*stringContext))->emptyString;
+    ++emptyNode->refCount;
     reloadedVarNode = *var;
     if (dec_rc(reloadedVarNode))
         GASStringNode_ReleaseNode((Obj*)reloadedVarNode);
@@ -114,8 +114,8 @@ label12:
             GASStringNode_ReleaseNode((Obj*)oldPathNode);
         *path = fullPathNode;
     } else {
-        pathPrefix = (Struct_140d2c6d0_v18*)GASStringManager_CreateStringNode_0a130(((Struct_140d2c6d0_stringContext*)(*stringContext))->unk4F8, (char*)(Struct_140d09ef0*)fullPathNode->pData, (unsigned long long)(long long)count);
-        pathPrefix->unk10 += 2;
+        pathPrefix = (Struct_140d2c6d0_v18*)GASStringManager_CreateStringNode_0a130(((Struct_140d2c6d0_stringContext*)(*stringContext))->stringManager, (char*)(Struct_140d09ef0*)fullPathNode->pData, (unsigned long long)(long long)count);
+        pathPrefix->refCount += 2;
         reloadedPathNode = *path;
         if (dec_rc(reloadedPathNode))
             GASStringNode_ReleaseNode((Obj*)reloadedPathNode);

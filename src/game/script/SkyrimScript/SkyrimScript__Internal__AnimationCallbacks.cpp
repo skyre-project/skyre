@@ -96,7 +96,7 @@ namespace {
 // Struct_1409ae8b0_newObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409ae8b0_newObj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409ae8b0_newObj) == 0x10, "Struct_1409ae8b0_newObj layout");
 }
@@ -104,11 +104,11 @@ namespace {
 // Struct_1409ae8b0_cache: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409ae8b0_cache {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
+    void* handlePolicy;                        // 10  src: GUESS (low)
     unsigned int unk18;                 // 18
     unsigned char _pad_1C[0x4];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    unsigned char callbackLists[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char callbackListBody[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409ae8b0_cache) == 0x30, "Struct_1409ae8b0_cache layout");
 }
@@ -460,7 +460,7 @@ long long SkyrimScript__Internal__AnimationCallbacks::AddEvent(void* key__p, voi
     refSlot[1] = (void*)(uintptr_t)-2;
     newObj = 0;
     refSlot[0] = 0;
-    bool ok = ((bool (*)(void* self, void* key, void* out))BSTHashMap_FindAndAssignRef)(&cache->unk20, key, &refSlot[0]);  // src: GUESS (medium) lookup success flag
+    bool ok = ((bool (*)(void* self, void* key, void* out))BSTHashMap_FindAndAssignRef)(&cache->callbackLists, key, &refSlot[0]);  // src: GUESS (medium) lookup success flag
     found = (SkyrimScript__Internal__CallbackList*)refSlot[0];
     if (!ok || !found) {
         // TLS slot guard: restored on scope exit
@@ -470,11 +470,11 @@ long long SkyrimScript__Internal__AnimationCallbacks::AddEvent(void* key__p, voi
         SkyrimScript__Internal__CallbackList* mem = (SkyrimScript__Internal__CallbackList*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x70, 0, false);  // src: GUESS (medium) allocation
         created = mem;
         if (mem)
-            newObj = ((void* (*)(void* p, void* a, int b, void* c))SkyrimScript_Internal_CallbackList_ctor)(mem, cache->unk10, cache->unk18, key);
+            newObj = ((void* (*)(void* p, void* a, int b, void* c))SkyrimScript_Internal_CallbackList_ctor)(mem, cache->handlePolicy, cache->unk18, key);
         if (newObj != found) {
             SkyrimScript__Internal__CallbackList* prevRef = found;  // src: GUESS (medium) previously cached object
             if (newObj)
-                _InterlockedIncrement((volatile long*)((Struct_1409ae8b0_newObj*)newObj)->unk08);
+                _InterlockedIncrement((volatile long*)((Struct_1409ae8b0_newObj*)newObj)->refCount);
             found = (SkyrimScript__Internal__CallbackList*)newObj;
             refSlot[0] = newObj;
             if (prevRef) {
@@ -484,7 +484,7 @@ long long SkyrimScript__Internal__AnimationCallbacks::AddEvent(void* key__p, voi
                 found = (SkyrimScript__Internal__CallbackList*)refSlot[0];
             }
         }
-        ((char (*)(void* self, void* key, void* holder, void* out))BSTHashMap_BSFixedString_BSTSmartPointer_CallbackList_Insert)(&cache->unk28, key, &refSlot[0], &created);
+        ((char (*)(void* self, void* key, void* holder, void* out))BSTHashMap_BSFixedString_BSTSmartPointer_CallbackList_Insert)(&cache->callbackListBody, key, &refSlot[0], &created);
     }
     long long result = SkyrimScript_Internal_CallbackList_AddEvent(found, arg);  // src: GUESS (medium) result of the follow-up call
     if (found) {

@@ -16,7 +16,7 @@ namespace {
 // Struct_14029c9a0_entries: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14029c9a0_entries {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14029c9a0_entries) == 0x18, "Struct_14029c9a0_entries layout");
 }
@@ -25,9 +25,9 @@ namespace {
 // Struct_14029c9a0_container: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14029c9a0_container {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int capacity;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x4];
-    int unk0C;  // 0C
+    int lastFree;  // 0C  src: GUESS (low)
     unsigned char _pad_10[0x10];
     void* entries;  // 20  src: GUESS (low)
 };
@@ -40,14 +40,14 @@ extern "C" int DAT_14369ac98;
 extern "C" void sub_14029c9a0(Struct_14029c9a0_container* container /* src: GUESS (medium) */) {
     Struct_14029c9a0_entries* entries = (Struct_14029c9a0_entries*)container->entries;  // src: GUESS (medium)
     if (entries) {
-        int remaining = container->unk04;  // src: GUESS (medium)
+        int remaining = container->capacity;  // src: GUESS (medium)
         if (remaining) {
             do {
                 --remaining;
-                if (entries->unk10) {
+                if (entries->next) {
                     // releases the per-entry object at +0x10 before the entry is dropped
                     BSTScatterTableKernel_NoOpFunctor_9d030(entries, ((Struct_14029c9a0_entries_2*)entries)->unk04);
-                    entries->unk10 = 0;
+                    entries->next = 0;
                 }
                 ++entries;
             } while (remaining);
@@ -58,11 +58,11 @@ extern "C" void sub_14029c9a0(Struct_14029c9a0_container* container /* src: GUES
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         // MemoryManager::Deallocate on the entry array
         MemoryManager_Instance_cbuffer.Deallocate(entries, false);
-        *(long long*)&container->unk04 = 0;
+        *(long long*)&container->capacity = 0;
         container->entries = 0;
-        container->unk0C = 0;
+        container->lastFree = 0;
     } else {
-        *(long long*)&container->unk04 = 0;
-        container->unk0C = 0;
+        *(long long*)&container->capacity = 0;
+        container->lastFree = 0;
     }
 }

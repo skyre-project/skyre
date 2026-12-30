@@ -5,13 +5,13 @@ namespace {
 // Struct_141347a70_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141347a70_a1 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x28];          // 10  src: SHAPE (embedded object: address only)
-    char* unk38;                        // 38
-    char* unk40;                        // 40
+    unsigned char lock[0x28];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char* begin;                        // 38  src: GUESS (medium)
+    char* end;                        // 40  src: GUESS (medium)
     unsigned char _pad_48[0x8];
-    unsigned char unk50[0x28];          // 50  src: SHAPE (embedded object: address only)
-    char* unk78;                        // 78
-    char* unk80;                        // 80
+    unsigned char otherLock[0x28];          // 50  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    char* otherBegin;                        // 78  src: GUESS (low)
+    char* otherEnd;                        // 80  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141347a70_a1) == 0x88, "Struct_141347a70_a1 layout");
 }
@@ -24,15 +24,15 @@ extern "C" bool sub_141347a70(Struct_141347a70_a1* self /* src: GUESS (medium) *
     CSFn_141347a70 enter = (CSFn_141347a70)bnet_CriticalSection_Lock;
     CSFn_141347a70 leave = (CSFn_141347a70)bnet_CriticalSection_Unlock;
     bool result = false;
-    enter(&self->unk10);
-    char* unk38 = self->unk38;
-    char* unk40 = self->unk40;
-    leave(&self->unk10);
+    enter(&self->lock);
+    char* unk38 = self->begin;
+    char* unk40 = self->end;
+    leave(&self->lock);
     if (unk38 == unk40) {
-        enter(&self->unk50);
-        char* unk78 = self->unk78;
-        char* unk80 = self->unk80;
-        leave(&self->unk50);
+        enter(&self->otherLock);
+        char* unk78 = self->otherBegin;
+        char* unk80 = self->otherEnd;
+        leave(&self->otherLock);
         if (unk78 == unk80)
             return true;
     }

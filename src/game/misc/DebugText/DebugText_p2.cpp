@@ -333,17 +333,17 @@ static_assert(sizeof(Struct_141178fa0_entry_unk00) == 0x20, "Struct_141178fa0_en
 namespace {
 // Struct_141178fa0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141178fa0_entry {
-    Struct_141178fa0_entry_unk00* unk00;  // 00
+    Struct_141178fa0_entry_unk00* textData;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x4];
-    unsigned int unk0C;  // 0C
+    unsigned int textId;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141178fa0_entry) == 0x10, "Struct_141178fa0_entry layout");
 }
 namespace {
 // Struct_141178fa0_lockRec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141178fa0_lockRec {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int ownerThread;                 // 00  src: GUESS (medium)
+    unsigned int lockCount;                 // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141178fa0_lockRec) == 0x8, "Struct_141178fa0_lockRec layout");
 }
@@ -368,12 +368,12 @@ namespace {
 // Struct_141179a10_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141179a10_self {
     unsigned char _pad_0[0x2C];
-    float unk2C;                        // 2C
-    float unk30;                        // 30
-    float unk34;                        // 34
-    float unk38;                        // 38
+    float red;                        // 2C  src: GUESS (medium)
+    float green;                        // 30  src: GUESS (medium)
+    float blue;                        // 34  src: GUESS (medium)
+    float alpha;                        // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
-    void* unk40;  // 40
+    void* textField;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141179a10_self) == 0x48, "Struct_141179a10_self layout");
 }
@@ -400,8 +400,8 @@ namespace {
 // Struct_141179b20_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141179b20_owner {
     unsigned char _pad_0[0x20];
-    char* unk20;                        // 20
-    unsigned short unk28;               // 28
+    char* extra;                        // 20  src: GUESS (low) (field of NiNode)
+    unsigned short extraDataSize;               // 28  src: GUESS (low) (field of NiNode)
     unsigned char _pad_2A[0x6];
 };
 static_assert(sizeof(Struct_141179b20_owner) == 0x30, "Struct_141179b20_owner layout");
@@ -410,7 +410,7 @@ namespace {
 // Struct_141179b20_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141179b20_self {
     unsigned char _pad_0[0x30];
-    char* unk30;  // 30
+    char* parent;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141179b20_self) == 0x38, "Struct_141179b20_self layout");
 }
@@ -422,9 +422,9 @@ namespace {
 // Struct_141179b20_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141179b20_entry {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* name;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x10];
-    int unk30;  // 30
+    int key;  // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_141179b20_entry) == 0x38, "Struct_141179b20_entry layout");
@@ -576,8 +576,8 @@ namespace {
 // Struct_141179dc0_container: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141179dc0_container {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
-    unsigned short unk28;               // 28
+    void* entries;                        // 20  src: GUESS (medium)
+    unsigned short entryCount;               // 28  src: GUESS (medium)
     unsigned char _pad_2A[0x6];
 };
 static_assert(sizeof(Struct_141179dc0_container) == 0x30, "Struct_141179dc0_container layout");
@@ -595,8 +595,8 @@ namespace {
 struct Struct_141179dc0_entry {
     Struct_141179dc0_unk00* unk00;  // 00
     unsigned char _pad_8[0x28];
-    int unk30;                          // 30
-    unsigned int unk34;                 // 34
+    int key;                          // 30  src: GUESS (medium)
+    unsigned int textId;                 // 34  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141179dc0_entry) == 0x38, "Struct_141179dc0_entry layout");
 }
@@ -926,8 +926,8 @@ unsigned DebugText::Print_141178fa0(const char* src /* src: GUESS (high) text to
     unsigned i = 0;  // src: GUESS (medium) search loop index
     while (i < self->unk30) {
         Struct_141178fa0_entry* entry = (Struct_141178fa0_entry*)((char**)(*(void**)&self->printData))[(size_t)i];  // src: GUESS (medium) array element
-        if (entry->unk0C == id) {
-            ((bool (*)(void* self, const char* src, unsigned int reserve))BSString_Set_0d710)(&entry->unk00->unk18, src, 0);
+        if (entry->textId == id) {
+            ((bool (*)(void* self, const char* src, unsigned int reserve))BSString_Set_0d710)(&entry->textData->unk18, src, 0);
             *(unsigned*)(((char**)(*(void**)&self->printData))[(size_t)i] + 8) = 0;
             found = true;
         }
@@ -954,13 +954,13 @@ unsigned DebugText::Print_141178fa0(const char* src /* src: GUESS (high) text to
     Struct_141178fa0_lockRec* lockRec = lockGuard;  // src: GUESS (medium) lock record
     if (lockRec) {
         _mm_lfence();
-        if (lockRec->unk00 == GetCurrentThreadId()) {
-            if (lockRec->unk04 == 1) {
-                lockRec->unk00 = 0;
+        if (lockRec->ownerThread == GetCurrentThreadId()) {
+            if (lockRec->lockCount == 1) {
+                lockRec->ownerThread = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&lockRec->unk04, 0, 1);
+                _InterlockedCompareExchange((volatile long*)&lockRec->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&lockRec->unk04);
+                _InterlockedDecrement((volatile long*)&lockRec->lockCount);
             }
         }
     }
@@ -975,7 +975,7 @@ uint64_t DebugText::SetColor(void* self__p, void* color__p) {
     Struct_141179a10_self* self = (Struct_141179a10_self*)self__p;
     const FloatColor* color = (const FloatColor*)color__p;
     if (color) {
-        (*(FloatColor*)&self->unk2C) = *color;
+        (*(FloatColor*)&self->red) = *color;
     } else {
         const float inv255 = 1.0f / 255.0f;
         FloatColor tmp;
@@ -983,17 +983,17 @@ uint64_t DebugText::SetColor(void* self__p, void* color__p) {
         tmp.g = (float)(int)(unsigned short)(g_DebugText_SetColor_short & 0xFF) * inv255;
         tmp.b = (float)(int)g_DebugText_SetColor_flag * inv255;
         tmp.a = (float)(int64_t)rDebugTextColor_Menu * inv255;
-        (*(FloatColor*)&self->unk2C) = tmp;
+        (*(FloatColor*)&self->red) = tmp;
     }
 
     ByteColor packed;
-    packed.r = (unsigned char)(int)(self->unk2C * 255.0f);
-    packed.g = (unsigned char)(int)(self->unk30 * 255.0f);
-    packed.b = (unsigned char)(int)(self->unk34 * 255.0f);
-    packed.a = (unsigned char)(int)(self->unk38 * 255.0f);
+    packed.r = (unsigned char)(int)(self->red * 255.0f);
+    packed.g = (unsigned char)(int)(self->green * 255.0f);
+    packed.b = (unsigned char)(int)(self->blue * 255.0f);
+    packed.a = (unsigned char)(int)(self->alpha * 255.0f);
 
     ByteColor arg = packed;
-    void* target = self->unk40;
+    void* target = self->textField;
     return (*(uint64_t(__fastcall**)(void*, ByteColor*, uint64_t, int64_t))(*(uint64_t*)target + 0x48))(
         target, &arg, 0, -1);
 }
@@ -1010,33 +1010,33 @@ void DebugText::ClearFloatingText(void* self__p, int key /* src: GUESS (low) */)
     Struct_141179b20_owner* owner = (Struct_141179b20_owner*)(rootMatches ? (char*)self : nullptr);  // src: GUESS (medium)
     if (!owner) {
         // Fall back to the parent node when self does not match the chain.
-        char* parent = self->unk30;  // src: GUESS (medium)
+        char* parent = self->parent;  // src: GUESS (medium)
         if (!parent) return;
         bool parentMatches = Chain(VCall0(parent), NiNode_ms_RTTI);  // src: GUESS (medium)
         owner = (Struct_141179b20_owner*)(parentMatches ? parent : nullptr);
         if (!owner) return;
     }
     unsigned short idx = 0;  // src: GUESS (medium)
-    if (idx >= owner->unk28) return;
+    if (idx >= owner->extraDataSize) return;
     do {
         unsigned short cur = idx;  // src: GUESS (medium)
         idx++;
-        Struct_141179b20_entry* entry = (Struct_141179b20_entry*)((char**)owner->unk20)[cur];  // src: GUESS (medium)
+        Struct_141179b20_entry* entry = (Struct_141179b20_entry*)((char**)owner->extra)[cur];  // src: GUESS (medium)
         if (entry) {
             Opaque_141179b20_entryRoot* entryRoot = (Opaque_141179b20_entryRoot*)VCall0((char*)entry);  // src: GUESS (medium)
             if (Chain((char*)entryRoot, g_DebugText_ClearFloatingText_data)) {
                 if (key >= 0) {
-                    if (key == entry->unk30) {
+                    if (key == entry->key) {
                         // Matching entry found: dispatch once and stop.
-                        (*(void (**)(void*, void*))(*(char**)owner + 0x1C0))(owner, entry->unk18);
+                        (*(void (**)(void*, void*))(*(char**)owner + 0x1C0))(owner, entry->name);
                         return;
                     }
                 } else {
-                    (*(void (**)(void*, void*))(*(char**)owner + 0x1C0))(owner, entry->unk18);
+                    (*(void (**)(void*, void*))(*(char**)owner + 0x1C0))(owner, entry->name);
                 }
             }
         }
-    } while (idx < owner->unk28);
+    } while (idx < owner->extraDataSize);
 }
 
 // sub_1411798b0  name: DebugText::Render  // src: GUESS (confidence: medium) (Takes a singleton lock, calls GFxDrawTextManager::BeginDisplay, iterates the element list at +0x20 i)
@@ -1121,10 +1121,10 @@ void* DebugText::GetFloatingText(void* container__p, void* unused /* src: GUESS 
     if (!container) return 0;
     Struct_141179dc0_entry* entry = 0;  // src: GUESS (medium) current slot object
     unsigned short index = 0;  // src: GUESS (medium) loop counter over slots
-    while (index < container->unk28) {
+    while (index < container->entryCount) {
         unsigned int slotIndex = index;  // src: GUESS (medium) saved index for slot load
         index++;
-        entry = (Struct_141179dc0_entry*)((void**)container->unk20)[slotIndex];
+        entry = (Struct_141179dc0_entry*)((void**)container->entries)[slotIndex];
         if (entry) {
             Struct_141179dc0_vfResult* vfResult = (Struct_141179dc0_vfResult*)(*(void* (**)(void*))(entry->unk00)->unk10)(entry);  // src: GUESS (low) vtbl+0x10 key lookup
             if (vfResult) {
@@ -1133,8 +1133,8 @@ void* DebugText::GetFloatingText(void* container__p, void* unused /* src: GUESS 
                     vfResult = vfResult->next;
                     if (!vfResult) goto next;
                 }
-                *outValue = entry->unk34;
-                if (key == entry->unk30) break;
+                *outValue = entry->textId;
+                if (key == entry->key) break;
             }
         }
     next:

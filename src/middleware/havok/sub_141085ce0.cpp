@@ -10,13 +10,13 @@ namespace {
 struct Struct_141085ce0_v1 {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;                        // 10
-    unsigned short unk18;               // 18
+    void* triangleCount;                        // 10  src: GUESS (low)
+    unsigned short vertexCount;               // 18  src: GUESS (low)
     unsigned char _pad_1A[0x6];
-    void* unk20;                        // 20
-    void* unk28;                        // 28
-    void* unk30;                        // 30
-    void* unk38;                        // 38
+    void* triangles;                        // 20  src: GUESS (low)
+    void* vertices;                        // 28  src: GUESS (low)
+    void* compressedVertices;                        // 30  src: GUESS (low)
+    void* subShapes;                        // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141085ce0_v1) == 0x40, "Struct_141085ce0_v1 layout");
 }
@@ -39,12 +39,12 @@ extern "C" hkPackedNiTriStripsData* sub_141085ce0() {
         if (result) {
             NiObject_ctor((void**)newObj);
             newObj->unk00 = hkPackedNiTriStripsData_vftable;
-            newObj->unk10 = 0;
-            newObj->unk18 = 0;
-            newObj->unk20 = 0;
-            newObj->unk28 = 0;
-            newObj->unk30 = 0;
-            newObj->unk38 = 0;
+            newObj->triangleCount = 0;
+            newObj->vertexCount = 0;
+            newObj->triangles = 0;
+            newObj->vertices = 0;
+            newObj->compressedVertices = 0;
+            newObj->subShapes = 0;
             return (hkPackedNiTriStripsData*)newObj;
         }
         return (hkPackedNiTriStripsData*)result;

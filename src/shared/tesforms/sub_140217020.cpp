@@ -7,7 +7,7 @@ struct Struct_140217020_hasher {
     unsigned char _pad_0[0x8];
     unsigned int innerBucketCount;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    char* unk10;  // 10
+    char* buckets;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140217020_hasher) == 0x18, "Struct_140217020_hasher layout");
 }
@@ -16,8 +16,8 @@ namespace {
 // Struct_140217020_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140217020_node {
     char* next;                        // 00  src: GUESS (medium)
-    void* unk08;                        // 08
-    char* unk10;                        // 10
+    void* key;                        // 08  src: GUESS (medium)
+    char* payload;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140217020_node) == 0x18, "Struct_140217020_node layout");
 }
@@ -26,10 +26,10 @@ namespace {
 // Struct_140217020_hashTable: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140217020_hashTable {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char hasher[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int bucketCount;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    void* unk18;  // 18
+    void* buckets;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140217020_hashTable) == 0x20, "Struct_140217020_hashTable layout");
 }
@@ -38,7 +38,7 @@ namespace {
 // Struct_140217020_payload: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140217020_payload {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int itemCount;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140217020_payload) == 0x10, "Struct_140217020_payload layout");
@@ -56,21 +56,21 @@ extern "C" unsigned int sub_140217020(Struct_140217020_hashTable* hashTable /* s
     if (bucketCount) {
         // find the first non-empty outer bucket
         for (;;) {
-            node = (Struct_140217020_node*)((char**)hashTable->unk18)[(size_t)bucketIndex];
+            node = (Struct_140217020_node*)((char**)hashTable->buckets)[(size_t)bucketIndex];
             if (node)
                 break;
             bucketIndex = bucketIndex + 1;
             if (bucketIndex >= bucketCount)
                 return payloadSum;  // src: GUESS (low)
         }
-        hasher = (Struct_140217020_hasher*)&hashTable->unk08;
+        hasher = (Struct_140217020_hasher*)&hashTable->hasher;
         do {
-            payload = (Struct_140217020_payload*)node->unk10;
+            payload = (Struct_140217020_payload*)node->payload;
             if (node->next) {
                 node = (Struct_140217020_node*)node->next;
             } else {
                 // chain ended: rehash via the virtual hasher to find the next non-empty bucket
-                hash = (*(unsigned int (**)(char*, void*))(*(char**)hasher + 8))((char*)hasher, node->unk08);
+                hash = (*(unsigned int (**)(char*, void*))(*(char**)hasher + 8))((char*)hasher, node->key);
                 innerBucketCount = hasher->innerBucketCount;
                 nextBucket = hash + 1;
                 if (nextBucket >= innerBucketCount) {
@@ -78,7 +78,7 @@ extern "C" unsigned int sub_140217020(Struct_140217020_hashTable* hashTable /* s
                     node = 0;
                 } else {
                     for (;;) {
-                        node = (Struct_140217020_node*)*(char**)(hasher->unk10 + (size_t)nextBucket * 8);
+                        node = (Struct_140217020_node*)*(char**)(hasher->buckets + (size_t)nextBucket * 8);
                         if (node)
                             break;
                         nextBucket = nextBucket + 1;
@@ -88,7 +88,7 @@ extern "C" unsigned int sub_140217020(Struct_140217020_hashTable* hashTable /* s
                 }
             }
             if (payload)
-                payloadSum += payload->unk08;
+                payloadSum += payload->itemCount;
         } while (node);
     }
     return payloadSum;  // src: GUESS (low)

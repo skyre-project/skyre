@@ -15,7 +15,7 @@ namespace {
 // Struct_140dec410_t: the fields this code uses; src: SHAPE (6 accesses, class not known)
 struct Struct_140dec410_t {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long probe;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x10];
     void* unk28;  // 28
 };
@@ -82,13 +82,13 @@ extern "C" void* sub_140dec410(Struct_140de8280* table /* src: GUESS (medium) */
             unsigned long long cnt = oldTab->unk08 + 1;  // src: GUESS (medium)
             do {
                 char* t = (char*)table->unk00;  // src: GUESS (low)
-                if (((Struct_140dec410_t*)((char*)t + off))->unk10 != -2) {
+                if (((Struct_140dec410_t*)((char*)t + off))->probe != -2) {
                     Opaque_140dec410_kp* kp = (Opaque_140dec410_kp*)(off + t + 0x20);  // src: GUESS (medium)
                     GHashSet_Insert(&tab, heap, kp, Sdbm8((unsigned char*)kp));
                     void* val = ((Struct_140dec410_t*)((char*)t + off))->unk28;  // src: GUESS (medium)
                     if (val)
                         RefCountImpl_Release(val);
-                    ((Struct_140dec410_t*)((char*)t + off))->unk10 = -2;
+                    ((Struct_140dec410_t*)((char*)t + off))->probe = -2;
                 }
                 off += 0x20;
                 --cnt;
@@ -104,11 +104,11 @@ extern "C" void* sub_140dec410(Struct_140de8280* table /* src: GUESS (medium) */
         unsigned long long cnt = currentTable->unk08 + 1;  // src: GUESS (medium)
         do {
             char* t = (char*)table->unk00;  // src: GUESS (low)
-            if (((Struct_140dec410_t*)((char*)t + off))->unk10 != -2) {
+            if (((Struct_140dec410_t*)((char*)t + off))->probe != -2) {
                 void* val = ((Struct_140dec410_t*)((char*)t + off))->unk28;  // src: GUESS (medium)
                 if (val)
                     RefCountImpl_Release(val);
-                ((Struct_140dec410_t*)((char*)t + off))->unk10 = -2;
+                ((Struct_140dec410_t*)((char*)t + off))->probe = -2;
             }
             off += 0x20;
             --cnt;

@@ -6,7 +6,7 @@
 namespace {
 // Struct_140202e50_iter: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140202e50_iter {
-    void* unk00;  // 00
+    void* position;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140202e50_iter) == 0x8, "Struct_140202e50_iter layout");
 }
@@ -16,7 +16,7 @@ namespace {
 struct Struct_140202e50_self {
     void* elemData;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140202e50_self) == 0x18, "Struct_140202e50_self layout");
@@ -26,8 +26,8 @@ extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int s
 
 extern "C" void** sub_140202e50(Struct_140202e50_self* self, Struct_140202e50_iter* outIter /* src: GUESS (medium) */, Struct_140202e50_iter* iter /* src: GUESS (medium) */) {
     char* elemData = (char*)self->elemData;  // src: GUESS (medium)
-    long long elemIndex = ((char*)iter->unk00 - elemData) >> 3;  // src: GUESS (medium) (element index from iterator)
-    int tailCount = self->unk10 - (int)elemIndex - 1;  // src: GUESS (medium) (elements after the erased one)
+    long long elemIndex = ((char*)iter->position - elemData) >> 3;  // src: GUESS (medium) (element index from iterator)
+    int tailCount = self->count - (int)elemIndex - 1;  // src: GUESS (medium) (elements after the erased one)
     int moveCount = 1;  // src: GUESS (medium)
     if ((unsigned)tailCount < 1u) moveCount = tailCount;  // clamp to available tail
     long long byteOffset = elemIndex * 8;  // src: GUESS (medium)
@@ -35,11 +35,11 @@ extern "C" void** sub_140202e50(Struct_140202e50_self* self, Struct_140202e50_it
     // release the element's reference; destroy it when the count hits zero
     if (releasedElem && _InterlockedExchangeAdd((volatile long*)&releasedElem->_refCount, -1) == 1)
         releasedElem->DeleteThis();
-    BSTArrayBase_MoveItems(&self->unk10, self->elemData, elemIndex, self->unk10 - moveCount, moveCount, 8);
-    bool wasLast = (self->unk10)-- == 1;  // src: GUESS (medium)
+    BSTArrayBase_MoveItems(&self->count, self->elemData, elemIndex, self->count - moveCount, moveCount, 8);
+    bool wasLast = (self->count)-- == 1;  // src: GUESS (medium)
     if (wasLast)
-        outIter->unk00 = 0;
+        outIter->position = 0;
     else
-        outIter->unk00 = (char*)self->elemData + byteOffset;
+        outIter->position = (char*)self->elemData + byteOffset;
     return (void**)outIter;  // src: GUESS (low)
 }

@@ -12,10 +12,10 @@ struct Struct_140e4dd80_record {
     long long unk10;                    // 10
     long long unk18;                    // 18
     long long unk20;                    // 20
-    int unk28;                          // 28
-    unsigned char unk2C[0x8];           // 2C  src: SHAPE (embedded object: address only)
+    int highlighterId;                          // 28  src: GUESS (medium)
+    unsigned char colors[0x8];           // 2C  src: SHAPE (embedded object: address only); name src: GUESS (low)
     int unk34;                          // 34
-    unsigned char unk38;                // 38
+    unsigned char flags;                // 38  src: GUESS (low)
     unsigned char _pad_39[0x7];
 };
 static_assert(sizeof(Struct_140e4dd80_record) == 0x40, "Struct_140e4dd80_record layout");
@@ -35,9 +35,9 @@ extern "C" BSScaleformMovieLoadRecord* sub_140e4dd80(GFxTextDocView* self /* src
         ((Struct_140e4dd80_record*)record)->unk18 = rc;
         ((Struct_140e4dd80_record*)record)->unk20 = rc;
         ((Struct_140e4dd80_record*)record)->unk34 = rc;
-        ((Struct_140e4dd80_record*)record)->unk28 = 0x7fffffff;
-        *(long long*)((Struct_140e4dd80_record*)record)->unk2C = 0xFFFFFFFFFF000000ULL;
-        ((Struct_140e4dd80_record*)record)->unk38 = 0x18;
+        ((Struct_140e4dd80_record*)record)->highlighterId = 0x7fffffff;
+        *(long long*)((Struct_140e4dd80_record*)record)->colors = 0xFFFFFFFFFF000000ULL;
+        ((Struct_140e4dd80_record*)record)->flags = 0x18;
         ((Struct_140e4dd80_record*)record)->unk00 = rc;
         ((Struct_140e4dd80_record*)record)->unk08 = rc;
         return (BSScaleformMovieLoadRecord*)GFxTextHighlighter_CreateHighlighter(owner, record);

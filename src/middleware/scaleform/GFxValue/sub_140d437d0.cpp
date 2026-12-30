@@ -17,7 +17,7 @@ namespace {
 // Struct_140d437d0_data: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d437d0_data {
     unsigned char _pad_0[0x308];
-    unsigned int unk308;  // 308
+    unsigned int level;  // 308  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d437d0_data) == 0x30C, "Struct_140d437d0_data layout");
 }
@@ -26,9 +26,9 @@ namespace {
 // Struct_140d437d0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d437d0_node {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    int unk18;  // 18
+    int length;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140d437d0_node) == 0x20, "Struct_140d437d0_node layout");
@@ -83,23 +83,23 @@ inline void SetHandle(char* e, int* handle) {
 
 extern "C" void sub_140d437d0(GFxMovieRoot* root, char* target, const char* url, int method) {
     Struct_140d437d0_node* node = (Struct_140d437d0_node*)GASStringManager_CreateStringNode_09c80((char*)((GASGlobalContext*)((void*)root->pGlobalContext))->StringManager, target);
-    ++node->unk10;
+    ++node->refCount;
     GFxSprite* level0 = (GFxSprite*)((void*)root->pLevel0Movie);
     GFxASCharacter* ch;
-    if (level0 && node->unk18 != 0) {
+    if (level0 && node->length != 0) {
         void* env = ((void* (*)(GFxSprite*))level0->vtbl->vf1C)(level0);
         ch = (GFxASCharacter*)GASEnvironment_FindTarget(env, (long long*)&node, 0);
     } else {
         ch = nullptr;
     }
-    if (--node->unk10 == 0) GASStringNode_ReleaseNode(node);
+    if (--node->refCount == 0) GASStringNode_ReleaseNode(node);
 
     Struct_140d3db60* entry;
     unsigned level;
     bool levelEntry = false;
     if (ch) {
         Struct_140d437d0_data* data = (Struct_140d437d0_data*)GASObjectInterface_ToSprite_14810(&ch->unk98);
-        if (data && (level = data->unk308) != 0xffffffffu) {
+        if (data && (level = data->level) != 0xffffffffu) {
             levelEntry = true;
         } else {
             char* heap = (char*)(void*)root->pHeap;

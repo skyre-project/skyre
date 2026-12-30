@@ -5,23 +5,23 @@
 namespace {
 // Struct_141569b30_array: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141569b30_array {
-    long long unk00;  // 00
+    long long entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    long long unk10;  // 10
+    long long count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141569b30_array) == 0x18, "Struct_141569b30_array layout");
 }
 extern "C" void BSTArrayBase_MoveItems(void*, void*, int, int, int, int);  // 140ce0980
 extern "C" void sub_141569b30(Struct_141569b30_array* array /* src: GUESS (medium) */, int start /* src: GUESS (medium) */, int count /* src: GUESS (medium) */) {
-    long long* sizeField = &array->unk10;  // src: GUESS (medium) -- size lives at +0x10
-    if (count == (int)array->unk10) {
+    long long* sizeField = &array->count;  // src: GUESS (medium) -- size lives at +0x10
+    if (count == (int)array->count) {
         // whole array removed: only clear the size when a data buffer exists
-        if (array->unk00 != 0) {
+        if (array->entries != 0) {
             *(int*)sizeField = 0;
             return;
         }
     } else {
-        BSTArrayBase_MoveItems(sizeField, (void*)array->unk00, start, start + count, ((int)array->unk10 - start) - count, 8);
+        BSTArrayBase_MoveItems(sizeField, (void*)array->entries, start, start + count, ((int)array->count - start) - count, 8);
         *(int*)sizeField = (int)*sizeField - count;
     }
 }

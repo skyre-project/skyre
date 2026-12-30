@@ -8,8 +8,8 @@ struct Struct_140580b10_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x18];
     void* buffer;                        // 20  src: GUESS (low)
-    void* unk28;                        // 28
-    void* unk30;                        // 30
+    void* bufferLast;                        // 28  src: GUESS (medium)
+    void* bufferEnd;                        // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140580b10_self) == 0x38, "Struct_140580b10_self layout");
 }
@@ -24,15 +24,15 @@ extern "C" void** sub_140580b10(Struct_140580b10_self* self /* src: GUESS (high)
     buffer = self->buffer;
     if (buffer) {
         // Large blocks (>= 0x1000) store their allocation base 8 bytes before the user pointer.
-        if ((((unsigned long long)self->unk30 - (unsigned long long)buffer) & ~(unsigned long long)3) >= 0x1000) {
+        if ((((unsigned long long)self->bufferEnd - (unsigned long long)buffer) & ~(unsigned long long)3) >= 0x1000) {
             if ((unsigned long long)((unsigned long long)buffer - *(unsigned long long*)((char*)buffer - 8) - 8) > 0x1F)
                 _invalid_parameter_noinfo_noreturn();
             buffer = *(void**)((char*)buffer - 8);
         }
         ((void (*)(void*))operator_delete_sized)(buffer);
         self->buffer = 0;
-        self->unk28 = 0;
-        self->unk30 = 0;
+        self->bufferLast = 0;
+        self->bufferEnd = 0;
     }
     // Final vptr store rebases the object to the MenuEventHandler base vtable.
     self->unk00 = MenuEventHandler_vftable;

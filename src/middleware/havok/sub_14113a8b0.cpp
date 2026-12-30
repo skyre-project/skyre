@@ -8,10 +8,10 @@ namespace {
 // Struct_14113a8b0_skipNode: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_14113a8b0_skipNode {
     unsigned char _pad_0[0x20];
-    unsigned short unk20;  // 20
+    unsigned short leftIndex;  // 20  src: GUESS (medium)
     unsigned char _pad_22[0x6];
-    unsigned short unk28;               // 28
-    unsigned short unk2A;               // 2A
+    unsigned short rightIndex;               // 28  src: GUESS (medium)
+    unsigned short nextIndex;               // 2A  src: GUESS (medium)
 };
 }
 
@@ -19,7 +19,7 @@ namespace {
 // Struct_14113a8b0_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14113a8b0_a1_2 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char rootNode[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14113a8b0_a1_2) == 0x18, "Struct_14113a8b0_a1_2 layout");
 }
@@ -28,8 +28,8 @@ namespace {
 // Struct_14113a8b0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14113a8b0_a1 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char rootNode[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char nodeManager[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14113a8b0_a1) == 0x28, "Struct_14113a8b0_a1 layout");
 }
@@ -44,7 +44,7 @@ extern "C" void sub_14113a8b0(Struct_14113a8b0_a1* tree /* src: GUESS (medium) *
     if (!tree)
         return;
 
-    __m128* node = *reinterpret_cast<__m128**>((char*)((Struct_14113a8b0_a1_2*)tree)->unk10);
+    __m128* node = *reinterpret_cast<__m128**>((char*)((Struct_14113a8b0_a1_2*)tree)->rootNode);
     if (!node)
         return;
 
@@ -62,7 +62,7 @@ extern "C" void sub_14113a8b0(Struct_14113a8b0_a1* tree /* src: GUESS (medium) *
     __m128 invDelta = _mm_or_ps(_mm_andnot_ps(zeroMask, nr), _mm_and_ps(zeroMask, kVec4_HugeInverseOfZero));
 
     do {
-        uint16_t skipIdx = *(uint16_t*)&((Struct_14113a8b0_skipNode*)node)->unk2A;
+        uint16_t skipIdx = *(uint16_t*)&((Struct_14113a8b0_skipNode*)node)->nextIndex;
         __m128 boxMin = node[0];
         __m128 boxMax = node[1];
 
@@ -70,7 +70,7 @@ extern "C" void sub_14113a8b0(Struct_14113a8b0_a1* tree /* src: GUESS (medium) *
         if (skipIdx == 0x7FFF)
             skipNode = nullptr;
         else
-            skipNode = reinterpret_cast<__m128*>(hkAabbTreeNodeManager_getNode_Size48((char*)&tree->unk20, reinterpret_cast<char*>(static_cast<uintptr_t>(skipIdx))));
+            skipNode = reinterpret_cast<__m128*>(hkAabbTreeNodeManager_getNode_Size48((char*)&tree->nodeManager, reinterpret_cast<char*>(static_cast<uintptr_t>(skipIdx))));
 
         __m128 t0 = _mm_mul_ps(_mm_sub_ps(boxMin, rayStart), invDelta);
         __m128 t1 = _mm_mul_ps(_mm_sub_ps(boxMax, rayStart), invDelta);
@@ -84,9 +84,9 @@ extern "C" void sub_14113a8b0(Struct_14113a8b0_a1* tree /* src: GUESS (medium) *
         __m128 tExit = _mm_min_ps(_mm_min_ps(tMax, maxT), maxYZ);
 
         if ((_mm_movemask_ps(_mm_cmplt_ps(tEnter, tExit)) & 1) != 0) {
-            if ((*(uint16_t*)&((Struct_14113a8b0_skipNode*)node)->unk28 & 0x8000) == 0) {
-                uint16_t childIdx = *(uint16_t*)&((Struct_14113a8b0_skipNode*)node)->unk20;
-                node = reinterpret_cast<__m128*>(hkAabbTreeNodeManager_getNode_Size48((char*)&tree->unk20, reinterpret_cast<char*>(static_cast<uintptr_t>(childIdx))));
+            if ((*(uint16_t*)&((Struct_14113a8b0_skipNode*)node)->rightIndex & 0x8000) == 0) {
+                uint16_t childIdx = *(uint16_t*)&((Struct_14113a8b0_skipNode*)node)->leftIndex;
+                node = reinterpret_cast<__m128*>(hkAabbTreeNodeManager_getNode_Size48((char*)&tree->nodeManager, reinterpret_cast<char*>(static_cast<uintptr_t>(childIdx))));
                 continue;
             }
             float newMaxT = (*reinterpret_cast<float (**)(void*, void*)>(*reinterpret_cast<char**>(hitCallback) + 0x8))(hitCallback, node);

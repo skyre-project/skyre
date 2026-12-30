@@ -21,7 +21,7 @@ namespace {
 // Struct_1403e1970_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403e1970_owner {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char logEntries[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403e1970_owner) == 0x10, "Struct_1403e1970_owner layout");
 }
@@ -36,8 +36,8 @@ static_assert(sizeof(Struct_1403e1970_node_unk00) == 0x17, "Struct_1403e1970_nod
 namespace {
 // Struct_1403e1970_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403e1970_node {
-    Struct_1403e1970_node_unk00* unk00;  // 00
-    void* unk08;                         // 08
+    Struct_1403e1970_node_unk00* logEntry;  // 00  src: GUESS (medium)
+    void* next;                         // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403e1970_node) == 0x10, "Struct_1403e1970_node layout");
 }
@@ -87,11 +87,11 @@ bool TESQuestStage::HasJournalEntry() {
     SKD_FN(1403e1970);
     Struct_1403e1970_owner* owner /* src: GUESS (medium) */ = (Struct_1403e1970_owner*)this;
     bool anyFlagged = false;  // src: GUESS (medium)
-    for (Struct_1403e1970_node* node = (Struct_1403e1970_node*)&owner->unk08; node; node = (Struct_1403e1970_node*)node->unk08) {  // src: GUESS (medium) list walk from owner+8
+    for (Struct_1403e1970_node* node = (Struct_1403e1970_node*)&owner->logEntries; node; node = (Struct_1403e1970_node*)node->next) {  // src: GUESS (medium) list walk from owner+8
         if (anyFlagged)
             break;
-        if (node->unk00)
-            anyFlagged = node->unk00->unk16 != 0;
+        if (node->logEntry)
+            anyFlagged = node->logEntry->unk16 != 0;
     }
     return anyFlagged;  // src: GUESS (low)
 }

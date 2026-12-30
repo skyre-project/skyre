@@ -21,11 +21,11 @@ namespace {
 struct Struct_1401891c0_block {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x10];
-    unsigned char unk14[0x8];           // 14
+    unsigned char capacity[0x8];           // 14  src: GUESS (low)
     unsigned int unk1C;                 // 1C
-    void* unk20;                        // 20
+    void* sentinel;                        // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
-    unsigned long long unk30;  // 30
+    unsigned long long entries;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401891c0_block) == 0x38, "Struct_1401891c0_block layout");
 }
@@ -52,10 +52,10 @@ ExtraAnimationSequencer* ExtraAnimationSequencer::Construct() {
     Struct_1401891c0_block* block = (Struct_1401891c0_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);  // src: GUESS (medium) 0x38-byte allocation
     if (block) {
         block->unk00 = 0;
-        (*(unsigned long long*)&block->unk14) = 0;
+        (*(unsigned long long*)&block->capacity) = 0;
         block->unk1C = 0;
-        block->unk20 = BSTScatterTableKernel_QTerminatorAddr_deadbeef;
-        block->unk30 = 0;
+        block->sentinel = BSTScatterTableKernel_QTerminatorAddr_deadbeef;
+        block->entries = 0;
     } else {
         block = 0;
     }

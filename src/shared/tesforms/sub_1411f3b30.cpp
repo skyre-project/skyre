@@ -9,8 +9,8 @@
 namespace {
 // Struct_1411f3b30_lock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411f3b30_lock {
-    unsigned int unk00;                 // 00
-    int unk04;                          // 04
+    unsigned int ownerThread;                 // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f3b30_lock) == 0x8, "Struct_1411f3b30_lock layout");
 }
@@ -71,13 +71,13 @@ extern "C" bool sub_1411f3b30(Struct_1411f2e50* objHandle /* src: GUESS (medium)
     // Release the lock; only the owning thread clears it.
     if (lock) {
         _mm_lfence();
-        if ((DWORD)lock->unk00 == GetCurrentThreadId()) {
-            if (lock->unk04 == 1) {
-                lock->unk00 = 0;
+        if ((DWORD)lock->ownerThread == GetCurrentThreadId()) {
+            if (lock->lockCount == 1) {
+                lock->ownerThread = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&lock->unk04, 0, 1);
+                _InterlockedCompareExchange((volatile long*)&lock->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&lock->unk04);
+                _InterlockedDecrement((volatile long*)&lock->lockCount);
             }
         }
     }

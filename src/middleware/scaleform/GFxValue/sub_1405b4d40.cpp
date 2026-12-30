@@ -16,7 +16,7 @@ namespace {
 // Struct_1405b4d40_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405b4d40_base {
     unsigned char _pad_0[0x50];
-    unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
+    unsigned char contentId[0x8];  // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405b4d40_base) == 0x58, "Struct_1405b4d40_base layout");
 }
@@ -24,11 +24,11 @@ static_assert(sizeof(Struct_1405b4d40_base) == 0x58, "Struct_1405b4d40_base layo
 namespace {
 // Struct_1405b4d40_elem: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405b4d40_elem {
-    int unk00;                          // 00
+    int contentId;                          // 00  src: GUESS (medium)
     int unk04;                          // 04
-    void* unk08;                        // 08
+    void* name;                        // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* requestName;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
     unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
 };
@@ -151,22 +151,22 @@ extern "C" void sub_1405b4d40() {
                 StdStr str1;
             } u;
 
-            u.item.a = elem->unk00;
+            u.item.a = elem->contentId;
             u.item.b = elem->unk04;
             u.item.s1.data = nullptr;
             u.item.s1.len = 0;
-            const char* c1 = (const char*)elem->unk08;
+            const char* c1 = (const char*)elem->name;
             if (!c1) c1 = str_Empty_19;
             BSString_Set_0d710(&u.item.s1, c1, 0);
 
             u.item.s2.data = nullptr;
             u.item.s2.len = 0;
-            const char* c2 = (const char*)elem->unk18;
+            const char* c2 = (const char*)elem->requestName;
             if (!c2) c2 = str_Empty_19;
             BSString_Set_0d710(&u.item.s2, c2, 0);
 
             if (BSPlatform_ContentId_IsSet_AndRelease(&u.item.a)) {
-                const char* c3 = (const char*)elem->unk18;
+                const char* c3 = (const char*)elem->requestName;
                 if (!c3) c3 = str_Empty_19;
                 long long idx = BNETRequester_StartRequest_f4ee0(g_pRequester, 0xa, (void*)c3, false);
                 if (idx != -1) {
@@ -265,7 +265,7 @@ extern "C" void sub_1405b4d40() {
     Struct_1405b4d40_base* base = (Struct_1405b4d40_base*)arr.data;
     if (base) {
         if (count) {
-            char* cur = (char*)&base->unk50;
+            char* cur = (char*)&base->contentId;
             u64 rem = count;
             do {
                 BSFixedString_Release(cur + 0x28);

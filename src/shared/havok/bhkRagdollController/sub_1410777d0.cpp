@@ -15,7 +15,7 @@ namespace {
 // Struct_1410777d0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410777d0_entry {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* constraintData;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410777d0_entry) == 0x20, "Struct_1410777d0_entry layout");
 }
@@ -33,11 +33,11 @@ namespace {
 // Struct_1410777d0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410777d0_self {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* constraints;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
-    void* unk30;  // 30
+    void* bodyIndices;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x8];
-    Struct_1410777d0_self_unk40* unk40;  // 40
+    Struct_1410777d0_self_unk40* skeleton;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410777d0_self) == 0x48, "Struct_1410777d0_self layout");
 }
@@ -49,15 +49,15 @@ extern "C" char DAT_14325a850[];
 
 extern "C" char sub_1410777d0(Struct_1410777d0_self* self /* src: GUESS (medium) */) {
     char result = 0;  // src: GUESS (high) returned flag, always 0
-    long long count = self->unk40->unk30;  // src: GUESS (medium) list length
+    long long count = self->skeleton->unk30;  // src: GUESS (medium) list length
     for (long long index = 0; index < count; ++index) {  // src: GUESS (medium) loop index
-        long long objIndex = ((int*)self->unk30)[index];  // src: GUESS (medium) 1-based slot index
+        long long objIndex = ((int*)self->bodyIndices)[index];  // src: GUESS (medium) 1-based slot index
         if ((int)objIndex - 1 < 0)
             continue;
-        Struct_1410777d0_entry* entry = (Struct_1410777d0_entry*)*(char**)((char*)self->unk20 + objIndex * 8 - 8);  // src: GUESS (low) list entry
+        Struct_1410777d0_entry* entry = (Struct_1410777d0_entry*)*(char**)((char*)self->constraints + objIndex * 8 - 8);  // src: GUESS (low) list entry
         if (!entry)
             continue;
-        Struct_1410777d0_obj* obj = (Struct_1410777d0_obj*)entry->unk18;  // src: GUESS (low) body object held by entry
+        Struct_1410777d0_obj* obj = (Struct_1410777d0_obj*)entry->constraintData;  // src: GUESS (low) body object held by entry
         int kind = (*(int (**)(void*))(*(char**)obj + 0x58))(obj);  // src: GUESS (medium) object kind from vtbl+0x58
         if (kind == 0xd) {
             obj = (Struct_1410777d0_obj*)hkpMalleableConstraintData_getWrappedConstraintData(obj);

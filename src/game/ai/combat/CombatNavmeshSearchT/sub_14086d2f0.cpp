@@ -18,13 +18,13 @@ static_assert(sizeof(Struct_14086d2f0_self_unk10) == 0x30, "Struct_14086d2f0_sel
 namespace {
 // Struct_14086d2f0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14086d2f0_self {
-    int unk00;                          // 00
-    int unk04;                          // 04
-    int unk08;                          // 08
+    int posX;                          // 00  src: GUESS (low)
+    int posY;                          // 04  src: GUESS (low)
+    int posZ;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    Struct_14086d2f0_self_unk10* unk10;  // 10
+    Struct_14086d2f0_self_unk10* navMesh;  // 10  src: GUESS (low) (field of BSPathingLocation)
     unsigned char _pad_18[0x10];
-    unsigned short unk28;  // 28
+    unsigned short triangle;  // 28  src: GUESS (low) (field of BSPathingLocation)
     unsigned char _pad_2A[0x6];
 };
 static_assert(sizeof(Struct_14086d2f0_self) == 0x30, "Struct_14086d2f0_self layout");
@@ -85,13 +85,13 @@ extern "C" char sub_14086d2f0(Struct_14086d2f0_self* self /* src: GUESS (medium)
     char hit;  // src: GUESS (medium) return value of sub_14086c310
     if (reinterpret_cast<unsigned char (*)(char*)>(BSPathingLocation_ResolveNavMeshInfo_b70b0)((char*)self) && BSPathingLocation_HasNavMeshData(self)) {
         Scratch s;
-        unsigned short w = self->unk28;
-        meshKey = self->unk10->unk28;
+        unsigned short w = self->triangle;
+        meshKey = self->navMesh->unk28;
         polyW = w;
         edgeInit = 0xFFFFFFFFu;
-        hdr0 = self->unk00;
-        hdr1 = self->unk04;
-        hdr2 = self->unk08;
+        hdr0 = self->posX;
+        hdr1 = self->posY;
+        hdr2 = self->posZ;
         ptRef = 0;
         ptzRef = 0;
         args[0] = &meshKey;

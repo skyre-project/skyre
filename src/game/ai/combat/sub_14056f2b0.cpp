@@ -11,9 +11,9 @@ struct Struct_14056f2b0_obj {
     float unk0C;                        // 0C
     float unk10;                        // 10
     float unk14;                        // 14
-    float unk18;                        // 18
-    float unk1C;                        // 1C
-    float unk20;                        // 20
+    float centerX;                        // 18  src: GUESS (medium)
+    float centerY;                        // 1C  src: GUESS (medium)
+    float centerZ;                        // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_14056f2b0_obj) == 0x28, "Struct_14056f2b0_obj layout");
@@ -40,9 +40,9 @@ static_assert(sizeof(Rec) == 0x24, "Rec layout");
 
 // body: MUDCRAB (unmapped/support/Mover56f2b0.cpp)
 extern "C" void sub_14056f2b0(Struct_14056f2b0_obj* objPtr /* src: GUESS (low) */, float* target /* src: GUESS (medium) */) {
-    float dx = objPtr->unk18 - target[0xA];  // src: GUESS (medium)
-    float dy = objPtr->unk1C - target[0xB];  // src: GUESS (medium)
-    float dz = objPtr->unk20 - target[0xC];  // src: GUESS (medium)
+    float dx = objPtr->centerX - target[0xA];  // src: GUESS (medium)
+    float dy = objPtr->centerY - target[0xB];  // src: GUESS (medium)
+    float dz = objPtr->centerZ - target[0xC];  // src: GUESS (medium)
     Rec rec;  // src: GUESS (medium)
     rec.id = g_InitCollisionPairDispatchTable_index_2;
     rec.v04 = objPtr->unk08;

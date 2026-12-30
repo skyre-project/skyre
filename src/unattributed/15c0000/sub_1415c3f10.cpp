@@ -19,8 +19,8 @@ namespace {
 // Struct_1415c3f10_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415c3f10_self {
     unsigned char _pad_0[0x58];
-    void* unk58;                        // 58
-    Struct_1415c3f10_other* unk60;      // 60
+    void* image;                        // 58  src: GUESS (medium)
+    Struct_1415c3f10_other* secondImage;      // 60  src: GUESS (low)
     float scale;                        // 68  src: GUESS (low)
     unsigned char _pad_6C[0x4];
 };
@@ -44,7 +44,7 @@ extern "C" char DAT_141b59880[];
 extern "C" void** sub_1415c3f10(Struct_1415c3f10_self* self /* src: GUESS (medium) */);
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void** sub_1415c3f10(Struct_1415c3f10_self* self /* src: GUESS (medium) */) {
-    float* rec = (float*)self->unk58;  // src: GUESS (medium) first record (UI_image3 quad)
+    float* rec = (float*)self->image;  // src: GUESS (medium) first record (UI_image3 quad)
     float scale = self->scale;  // src: GUESS (medium) scale factor
     float rectLeft = rec[3] - (scale * 88.900002f);  // src: GUESS (low) quad component 0
     float rectRight = (scale * 88.900002f) + rec[5];  // src: GUESS (low) quad component 2
@@ -67,7 +67,7 @@ extern "C" void** sub_1415c3f10(Struct_1415c3f10_self* self /* src: GUESS (mediu
     } else {
         (*(void (**)(void*, float*))(*(char**)rec + 0x40))(rec, quad);
     }
-    Struct_1415c3f10_other* other = self->unk60;  // src: GUESS (medium) second record
+    Struct_1415c3f10_other* other = self->secondImage;  // src: GUESS (medium) second record
     quad[0] = rectLeft;
     quad[1] = rectTop;
     quad[2] = rectRight;

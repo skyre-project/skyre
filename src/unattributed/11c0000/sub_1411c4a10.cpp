@@ -15,15 +15,15 @@ struct Struct_ReleaseRef_a0_14 {
 namespace {
 // Struct_1411c4a10_record: the fields this code uses; src: SHAPE (5 accesses, class not known)
 struct Struct_1411c4a10_record {
-    char* unk00;  // 00
+    char* firstRef;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x20];
-    char* unk28;  // 28
+    char* secondRef;  // 28  src: GUESS (low)
     unsigned char _pad_30[0x8];
-    void* unk38;  // 38
+    void* innerEntries;  // 38  src: GUESS (low)
     unsigned char _pad_40[0x8];
-    unsigned int unk48;  // 48
+    unsigned int innerCount;  // 48  src: GUESS (low)
     unsigned char _pad_4C[0xC];
-    void* unk58;                        // 58
+    void* outerEntries;                        // 58  src: GUESS (low)
     unsigned char _pad_60[0x8];         // 60
 };
 }
@@ -32,7 +32,7 @@ namespace {
 // Struct_1411c4a10_records: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411c4a10_records {
     unsigned char _pad_0[0x88];
-    unsigned char unk88[0x8];  // 88  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 88  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411c4a10_records) == 0x90, "Struct_1411c4a10_records layout");
 }
@@ -43,7 +43,7 @@ struct Struct_1411c4a10_self {
     unsigned char _pad_0[0x8];
     char* records;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411c4a10_self) == 0x20, "Struct_1411c4a10_self layout");
 }
@@ -65,24 +65,24 @@ __forceinline void ReleaseRef(char* obj) {
 
 extern "C" void sub_1411c4a10(Struct_1411c4a10_self* self /* src: GUESS (medium) */) {
     Struct_1411c4a10_records* records = (Struct_1411c4a10_records*)self->records;  // src: GUESS (medium)
-    unsigned* count = (unsigned*)&self->unk18;  // src: GUESS (medium)
+    unsigned* count = (unsigned*)&self->count;  // src: GUESS (medium)
     if (records) {
         if (*count) {
-            char* record = (char*)&records->unk88;  // src: GUESS (medium)
+            char* record = (char*)&records->count;  // src: GUESS (medium)
             size_t remaining = *count;  // src: GUESS (medium)
             do {
-                if (((Struct_1411c4a10_record*)record)[-1].unk58) {
+                if (((Struct_1411c4a10_record*)record)[-1].outerEntries) {
                     BSScrapArrayAllocator_Deallocate(record - 0x18);
                     *(unsigned*)record = 0;
                 }
                 Ca0(record);
-                if (((Struct_1411c4a10_record*)record)[-1].unk38) {
+                if (((Struct_1411c4a10_record*)record)[-1].innerEntries) {
                     BSScrapArrayAllocator_Deallocate(record - 0x38);
-                    *(unsigned*)&((Struct_1411c4a10_record*)record)[-1].unk48 = 0;
+                    *(unsigned*)&((Struct_1411c4a10_record*)record)[-1].innerCount = 0;
                 }
                 Ca0(record - 0x20);
-                ReleaseRef(((Struct_1411c4a10_record*)record)[-1].unk28);
-                ReleaseRef(((Struct_1411c4a10_record*)record)[-1].unk00);
+                ReleaseRef(((Struct_1411c4a10_record*)record)[-1].secondRef);
+                ReleaseRef(((Struct_1411c4a10_record*)record)[-1].firstRef);
                 record += 0x90;
                 --remaining;
             } while (remaining);
@@ -90,5 +90,5 @@ extern "C" void sub_1411c4a10(Struct_1411c4a10_self* self /* src: GUESS (medium)
         BSScrapArrayAllocator_Deallocate(self);
         *count = 0;
     }
-    Ca0(&self->unk18);
+    Ca0(&self->count);
 }

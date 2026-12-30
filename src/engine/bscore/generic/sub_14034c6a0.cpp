@@ -18,7 +18,7 @@ namespace {
 // Struct_14034c6a0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14034c6a0_list {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* head;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14034c6a0_list) == 0x10, "Struct_14034c6a0_list layout");
 }
@@ -28,7 +28,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" void* sub_14034c6a0(Struct_14034c6a0_list* list /* src: GUESS (medium) */, void* fn /* src: GUESS (high) */, long long arg /* src: GUESS (medium) */) {
     try {
         void* ret = 0;  // src: GUESS (low)
-        Struct_14034c6a0_child* node = (Struct_14034c6a0_child*)list->unk08;  // src: GUESS (medium)
+        Struct_14034c6a0_child* node = (Struct_14034c6a0_child*)list->head;  // src: GUESS (medium)
         if (node) {
             do {
                 ret = &node->next;
@@ -36,16 +36,16 @@ extern "C" void* sub_14034c6a0(Struct_14034c6a0_list* list /* src: GUESS (medium
                 *(void**)ret = 0;
                 if (fn) {
                     // callback receives the unlinked head and the caller's argument
-                    ret = ((void* (*)(void*, long long))fn)(list->unk08, arg);
+                    ret = ((void* (*)(void*, long long))fn)(list->head, arg);
                 } else {
-                    Struct_14034c6a0_child* child = (Struct_14034c6a0_child*)list->unk08;  // src: GUESS (medium)
+                    Struct_14034c6a0_child* child = (Struct_14034c6a0_child*)list->head;  // src: GUESS (medium)
                     if (child) {
                         // no callback: drain the child's own list, then release the child block
                         sub_14034c6a0((Struct_14034c6a0_list*)child, 0, 0);
                         ret = ((void* (*)(void*, unsigned))operator_delete_sized)(child, 0x10);
                     }
                 }
-                list->unk08 = node;
+                list->head = node;
             } while (node);
             list->unk00 = 0;
         } else {

@@ -11,7 +11,7 @@ struct MemoryManager;
 namespace {
 // Struct_140947110_srcRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140947110_srcRef {
-    void* unk00;  // 00
+    void* movieView;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140947110_srcRef) == 0x8, "Struct_140947110_srcRef layout");
 }
@@ -70,15 +70,15 @@ extern "C" void* sub_140947110(Struct_140947110_outRec* outRec /* src: GUESS (me
     outRec->shoutRecoveryText = 0;
     outRec->unk30 = 0;
     outRec->view = 0;
-    if (srcRef->unk00)
-        RefCountImpl_AddRef(srcRef->unk00);
+    if (srcRef->movieView)
+        RefCountImpl_AddRef(srcRef->movieView);
     {
         GFxMovieView* old = (GFxMovieView*)outRec->view;  // src: GUESS (low) previously bound source
         if (old)
             old->vtbl->Release(old);
     }
-    outRec->view = srcRef->unk00;
-    ((GFxMovieView*)srcRef->unk00)->vtbl->CreateObject((GFxMovieView*)srcRef->unk00, outRec, nullptr, nullptr, 0);
+    outRec->view = srcRef->movieView;
+    ((GFxMovieView*)srcRef->movieView)->vtbl->CreateObject((GFxMovieView*)srcRef->movieView, outRec, nullptr, nullptr, 0);
     copyLen = 0;
     oldBuf = (char*)outRec->infoText;
     bufSize = outRec->bufSize;

@@ -7,7 +7,7 @@ namespace {
 // Struct_1404e20a0_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404e20a0_base {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404e20a0_base) == 0x18, "Struct_1404e20a0_base layout");
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_1404e20a0_prevSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404e20a0_prevSlot {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404e20a0_prevSlot) == 0x18, "Struct_1404e20a0_prevSlot layout");
 }
@@ -25,7 +25,7 @@ namespace {
 // Struct_1404e20a0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404e20a0_self {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char inlineStorage[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404e20a0_self) == 0x20, "Struct_1404e20a0_self layout");
 }
@@ -33,7 +33,7 @@ static_assert(sizeof(Struct_1404e20a0_self) == 0x20, "Struct_1404e20a0_self layo
 namespace {
 // Struct_1404e20a0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404e20a0_slot {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];
     unsigned long long freeSlot;  // 10  src: GUESS (low)
 };
@@ -62,13 +62,13 @@ extern "C" long long sub_1404e20a0(Struct_1404e1da0* table /* src: GUESS (medium
     if (!oldCount)
         value = 0x40;
     self_->unk04 = value;
-    Struct_1404e20a0_base* base = (Struct_1404e20a0_base*)&self->unk18;  // src: GUESS (medium)
+    Struct_1404e20a0_base* base = (Struct_1404e20a0_base*)&self->inlineStorage;  // src: GUESS (medium)
     self_->unk08 = value;
     *(char**)&self_->unk618 = (char*)base;
     self_->unk0C = value;
     if (base && (unsigned)value) {
         unsigned cnt = value;
-        char* p = (char*)&base->unk10;
+        char* p = (char*)&base->next;
         do {
             *(unsigned long long*)p = 0;
             p += 0x18;
@@ -101,7 +101,7 @@ extern "C" long long sub_1404e20a0(Struct_1404e1da0* table /* src: GUESS (medium
                             self_->unk08 = freeCount - 1;
                         }
                         unsigned keyHash2;  // src: GUESS (low)
-                        BSCRC32_CRC_4Bytes(&keyHash2, slot->unk00);
+                        BSCRC32_CRC_4Bytes(&keyHash2, slot->key);
                         Struct_1404e20a0_prevSlot* prevSlot = (Struct_1404e20a0_prevSlot*)(newEntries + 0x18ULL * (keyHash2 & (unsigned)(self_->unk04 - 1)));  // src: GUESS (low)
                         if ((char*)slot == (char*)prevSlot) {
                             if (freeSlot) {
@@ -118,8 +118,8 @@ extern "C" long long sub_1404e20a0(Struct_1404e1da0* table /* src: GUESS (medium
                                 slot->freeSlot = 0;
                             }
                         } else {
-                            char* chainNode = (char*)prevSlot->unk10;  // src: GUESS (low)
-                            while ((unsigned*)chainNode != &slot->unk00) {
+                            char* chainNode = (char*)prevSlot->next;  // src: GUESS (low)
+                            while ((unsigned*)chainNode != &slot->key) {
                                 prevSlot = (Struct_1404e20a0_prevSlot*)chainNode;
                                 chainNode = (char*)*((unsigned long long*)(chainNode + 0x10));
                             }
@@ -130,7 +130,7 @@ extern "C" long long sub_1404e20a0(Struct_1404e1da0* table /* src: GUESS (medium
                                 *_errno() = 0x16;
                                 _invalid_parameter_noinfo();
                             }
-                            prevSlot->unk10 = (unsigned long long)freeSlot;
+                            prevSlot->next = (unsigned long long)freeSlot;
                             _mm_storeu_si128((__m128i*)slot, _mm_loadu_si128((__m128i*)oldEntry));
                             slot->freeSlot = *((unsigned long long*)oldEntry + 2);
                             value = self_->unk10;

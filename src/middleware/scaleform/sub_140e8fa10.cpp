@@ -22,7 +22,7 @@ struct Struct_140e8fa10_a1 {
     unsigned char _pad_0[0x238];
     unsigned long long BaseLines;  // 238
     unsigned char _pad_240[0x10];
-    void* unk250;                       // 250
+    void* baseLinePages;                       // 250  src: GUESS (medium)
     unsigned long long PendingEnds;          // 258
     unsigned char _pad_260[0x10];
     unsigned char unk270[0x8];  // 270  src: SHAPE (embedded object: address only)
@@ -43,9 +43,9 @@ namespace {
 // Struct_140e8fa10_v29: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e8fa10_v29 {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
-    int unk14;                          // 14
+    unsigned int lastVertex;                 // 0C  src: GUESS (low)
+    unsigned int firstChain;                 // 10  src: GUESS (medium)
+    int chainCount;                          // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e8fa10_v29) == 0x18, "Struct_140e8fa10_v29 layout");
 }
@@ -67,9 +67,9 @@ extern "C" long long sub_140e8fa10(Struct_140e8fa10_a1* self, GTessellator__Scan
     Struct_140e8fa10_v29* unk18 = (Struct_140e8fa10_v29*)n0->unk18;
     unsigned int style = n0->unk14;
     n0->unk18 = 0;
-    unsigned int unk10 = unk18->unk10;
-    unsigned int unk0C = unk18->unk0C;
-    int unk14 = unk18->unk14;
+    unsigned int unk10 = unk18->firstChain;
+    unsigned int unk0C = unk18->lastVertex;
+    int unk14 = unk18->chainCount;
     unsigned int nextLink = *(unsigned int*)KeyAt((char*)self, unk10);
     Link((char*)self, (char*)(void*)chain->monotone, nextLink);
     Link((char*)self, (char*)(void*)chain->monotone, targetVertex);
@@ -99,9 +99,9 @@ extern "C" long long sub_140e8fa10(Struct_140e8fa10_a1* self, GTessellator__Scan
         }
     }
     unsigned long long n = self->BaseLines;
-    char* result = ((char**)self->unk250)[(n - 1) >> 4] + 0x1c * ((n - 1) & 0xF);
+    char* result = ((char**)self->baseLinePages)[(n - 1) >> 4] + 0x1c * ((n - 1) & 0xF);
     if ((char*)unk18 == result) {
-        unsigned long long k = unk18->unk10;
+        unsigned long long k = unk18->firstChain;
         if (k < self->PendingEnds) self->PendingEnds = k;
         unsigned long long r = self->BaseLines;
         if (r) {

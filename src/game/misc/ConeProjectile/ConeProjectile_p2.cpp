@@ -19,8 +19,8 @@ namespace {
 // Struct_1407e2c80_shooterRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407e2c80_shooterRef {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    int unk28;                          // 28
+    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int refCount;                          // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407e2c80_shooterRef) == 0x2C, "Struct_1407e2c80_shooterRef layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_1407e2c80_hitObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407e2c80_hitObj {
     unsigned char _pad_0[0x20];
-    signed char unk20;  // 20
+    signed char ownerOffset;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407e2c80_hitObj) == 0x21, "Struct_1407e2c80_hitObj layout");
 }
@@ -230,7 +230,7 @@ bool ConeProjectile::DoPick(char* excludeNode /* src: GUESS (medium) */, char* c
             Struct_1407e2c80_hitObj* hitObj = (Struct_1407e2c80_hitObj*)*(char**)(c.data + offset + 0x50);  // src: GUESS (low)
             Opaque_1407e2c80_hitBase* hitBase;  // src: GUESS (low)
             if (hitObj)
-                hitBase = (Opaque_1407e2c80_hitBase*)((char*)hitObj + hitObj->unk20);
+                hitBase = (Opaque_1407e2c80_hitBase*)((char*)hitObj + hitObj->ownerOffset);
             else
                 hitBase = 0;
             Struct_1403fcdc0* handleOut = (Struct_1403fcdc0*)hkpWorldObject_GetProperty_47d80(handleBuf, (char*)hitBase, 2);  // src: GUESS (low)
@@ -252,8 +252,8 @@ bool ConeProjectile::DoPick(char* excludeNode /* src: GUESS (medium) */, char* c
         } while (index < c.size);
     }
     if (shooterRef) {
-        char* shooterPtrHolder = (char*)&shooterRef->unk20;  // src: GUESS (low)
-        if ((_InterlockedDecrement((volatile long*)&shooterRef->unk28) & 0x3FF) == 0)
+        char* shooterPtrHolder = (char*)&shooterRef->handleRefObject;  // src: GUESS (low)
+        if ((_InterlockedDecrement((volatile long*)&shooterRef->refCount) & 0x3FF) == 0)
             ((NiRefObject*)shooterPtrHolder)->DeleteThis();
     }
     c.vt = hkpAllRayHitTempCollector_vftable;

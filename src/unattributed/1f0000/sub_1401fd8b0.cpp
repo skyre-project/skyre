@@ -7,7 +7,7 @@ namespace {
 // Struct_1401fd8b0_entries_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401fd8b0_entries_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char mappedItem[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401fd8b0_entries_2) == 0x10, "Struct_1401fd8b0_entries_2 layout");
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_1401fd8b0_entries: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401fd8b0_entries {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401fd8b0_entries) == 0x18, "Struct_1401fd8b0_entries layout");
 }
@@ -27,7 +27,7 @@ struct Struct_1401fd8b0_self {
     unsigned char _pad_0[0x4];
     int count;  // 04  src: GUESS (low)
     unsigned char _pad_8[0x4];
-    int unk0C;  // 0C
+    int good;  // 0C  src: GUESS (low)
     unsigned char _pad_10[0x10];
     void* entries;  // 20  src: GUESS (low)
 };
@@ -48,9 +48,9 @@ extern "C" long long sub_1401fd8b0(Struct_1401fd8b0_self* self /* src: GUESS (me
             do {
                 --count;
                 // Entries with a non-null owner at +0x10 are released before the array is freed.
-                if (entries->unk10) {
-                    ((void (*)(char*, char*))EmptyFunction_fdc40)((char*)entries, (char*)((Struct_1401fd8b0_entries_2*)entries)->unk08);
-                    entries->unk10 = 0;
+                if (entries->next) {
+                    ((void (*)(char*, char*))EmptyFunction_fdc40)((char*)entries, (char*)((Struct_1401fd8b0_entries_2*)entries)->mappedItem);
+                    entries->next = 0;
                 }
                 ++entries;
             } while (count);
@@ -62,10 +62,10 @@ extern "C" long long sub_1401fd8b0(Struct_1401fd8b0_self* self /* src: GUESS (me
         result = ((long long (*)(char*, void*, bool))MemoryManager_Deallocate_de6a0)((char*)&MemoryManager_Instance_cbuffer, entries, false);
         *(long long*)&self->count = 0;
         self->entries = 0;
-        self->unk0C = 0;
+        self->good = 0;
     } else {
         *(long long*)&self->count = 0;
-        self->unk0C = 0;
+        self->good = 0;
     }
     return result;
 }

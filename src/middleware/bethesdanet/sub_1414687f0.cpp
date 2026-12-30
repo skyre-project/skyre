@@ -7,7 +7,7 @@ namespace {
 // Struct_1414687f0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414687f0_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* state;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414687f0_a1) == 0x10, "Struct_1414687f0_a1 layout");
 }
@@ -16,10 +16,10 @@ namespace {
 // Struct_1414687f0_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414687f0_target {
     unsigned char _pad_0[0x78];
-    long long unk78;  // 78
+    long long operationId;  // 78  src: GUESS (medium)
     unsigned char _pad_80[0x8];
-    long long unk88;                    // 88
-    unsigned char unk90[0x8];           // 90  src: SHAPE (embedded object: address only)
+    long long resultCode;                    // 88  src: GUESS (medium)
+    unsigned char errorMessage[0x8];           // 90  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414687f0_target) == 0x98, "Struct_1414687f0_target layout");
 }
@@ -27,11 +27,11 @@ static_assert(sizeof(Struct_1414687f0_target) == 0x98, "Struct_1414687f0_target 
 namespace {
 // Struct_1414687f0_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414687f0_v5 {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long first;                    // 00  src: GUESS (medium)
+    long long last;                    // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    long long unk18;                    // 18
-    char unk20;                         // 20
+    long long count;                    // 18  src: GUESS (medium)
+    char inlineText;                         // 20  src: GUESS (medium)
     unsigned char _pad_21[0x7];
 };
 static_assert(sizeof(Struct_1414687f0_v5) == 0x28, "Struct_1414687f0_v5 layout");
@@ -79,17 +79,17 @@ extern "C" void sub_1414687f0(Struct_1414687f0_a1* self /* src: GUESS (medium) *
     FixedString_FixedString_Move_60320(msg.buf, message + 3);
     msg.f238 = message[0x47];
 
-    void** unk08 = (void**)self->unk08;
+    void** unk08 = (void**)self->state;
     sub_14146c010(unk08);
 
     Struct_1414687f0_target* target = (Struct_1414687f0_target*)unk08[4];
-    target->unk78 = msg.f0;
-    target->unk88 = msg.f10;
+    target->operationId = msg.f0;
+    target->resultCode = msg.f10;
 
-    Struct_1414687f0_v5* unk90 = (Struct_1414687f0_v5*)&target->unk90;
-    unk90->unk18 = 0;
-    unk90->unk20 = 0;
-    unk90->unk08 = unk90->unk00;
+    Struct_1414687f0_v5* unk90 = (Struct_1414687f0_v5*)&target->errorMessage;
+    unk90->count = 0;
+    unk90->inlineText = 0;
+    unk90->last = unk90->first;
 
     char* sbo = msg.sbo;
     if (msg.buf[2] != msg.buf[0]) {

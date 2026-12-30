@@ -5,9 +5,9 @@ namespace {
 // Struct_140137100_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140137100_a1 {
     unsigned char _pad_0[0x80];
-    long long unk80;                    // 80
+    long long entries;                    // 80  src: GUESS (medium)
     unsigned char _pad_88[0x8];
-    int unk90;                          // 90
+    int count;                          // 90  src: GUESS (medium)
     unsigned char _pad_94[0x4];
 };
 static_assert(sizeof(Struct_140137100_a1) == 0x98, "Struct_140137100_a1 layout");
@@ -19,12 +19,12 @@ extern "C" void UI_element_dtor(long long* self);  // 1415e7980
 
 extern "C" long long sub_140137100(Struct_140137100_a1* self /* src: GUESS (medium) */) {
   try {
-    if (self->unk80) {
-      BSTArrayHeapAllocator_Deallocate((void**)&self->unk80);
-      self->unk90 = 0;
+    if (self->entries) {
+      BSTArrayHeapAllocator_Deallocate((void**)&self->entries);
+      self->count = 0;
     }
-    BSTArrayBase_dtor_e0ca0((void*)&self->unk90);
-    BSTArrayHeapAllocator_dtor((void*)&self->unk80);
+    BSTArrayBase_dtor_e0ca0((void*)&self->count);
+    BSTArrayHeapAllocator_dtor((void*)&self->entries);
     return ((long long (*)(long long*))UI_element_dtor)((long long*)self);
   } catch (...) {
     throw;

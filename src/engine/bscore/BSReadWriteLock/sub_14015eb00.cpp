@@ -16,11 +16,11 @@ namespace {
 // Struct_14015eb00_other_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14015eb00_other_2 {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_30[0x40];
-    unsigned char unk70[0x8];  // 70
+    unsigned char extraList[0x8];  // 70  src: GUESS (low) (field of TESObjectREFR)
     unsigned char _pad_78[0x10];
-    unsigned char unk88[0x8];  // 88
+    unsigned char extraLock[0x8];  // 88  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14015eb00_other_2) == 0x90, "Struct_14015eb00_other_2 layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_14015eb00_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14015eb00_obj {
     unsigned char _pad_0[0x70];
-    unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
+    unsigned char extraList[0x8];  // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14015eb00_obj) == 0x78, "Struct_14015eb00_obj layout");
 }
@@ -38,7 +38,7 @@ namespace {
 // Struct_14015eb00_n: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14015eb00_n {
     unsigned char _pad_0[0x14];
-    unsigned char unk14[0x4];  // 14  src: SHAPE (embedded object: address only)
+    unsigned char refHandle[0x4];  // 14  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14015eb00_n) == 0x18, "Struct_14015eb00_n layout");
 }
@@ -47,7 +47,7 @@ namespace {
 // Struct_14015eb00_arr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14015eb00_arr {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char childHandles[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14015eb00_arr) == 0x18, "Struct_14015eb00_arr layout");
 }
@@ -56,7 +56,7 @@ namespace {
 // Struct_14015eb00_other: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14015eb00_other {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* handleRefObject;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14015eb00_other) == 0x28, "Struct_14015eb00_other layout");
 }
@@ -129,7 +129,7 @@ extern "C" void sub_14015eb00(ExtraList* list, TESObjectREFR* ref) {
         unsigned type = ((unsigned int (*)(ExtraNode*))(*(const BSExtraData_vtbl**)n)->GetType)(n);
         if (type == 0x36) {
             long long link = 0;
-            BSPointerHandleManagerInterface_GetSmartPointer(((Struct_14015eb00_n*)n)->unk14, &link);
+            BSPointerHandleManagerInterface_GetSmartPointer(((Struct_14015eb00_n*)n)->refHandle, &link);
             if (link != 0) {
                 TESObjectREFR* rf = (TESObjectREFR*)RTDynamicCast_a97da(ref, 0, TESForm_TypeDescriptor, TESObjectREFR_TypeDescriptor, 0);
                 int id;
@@ -140,21 +140,21 @@ extern "C" void sub_14015eb00(ExtraList* list, TESObjectREFR* ref) {
                 {
                     TagScope tag(0x61);
                     char* other = (char*)link;
-                    WLock lk((char*)&((Struct_14015eb00_other_2*)other)->unk88[0]);
+                    WLock lk((char*)&((Struct_14015eb00_other_2*)other)->extraLock[0]);
                     Struct_14015eb00_arr* arr;
-                    if (id != 0 && (arr = (Struct_14015eb00_arr*)BaseExtraList_GetExtraByType((char*)&((Struct_14015eb00_other_2*)other)->unk70[0], 0x37)) != 0) {
-                        BSSimpleList_BSPointerHandle_TESObjectREFR_Remove(arr->unk10, &id, 0, 0);
+                    if (id != 0 && (arr = (Struct_14015eb00_arr*)BaseExtraList_GetExtraByType((char*)&((Struct_14015eb00_other_2*)other)->extraList[0], 0x37)) != 0) {
+                        BSSimpleList_BSPointerHandle_TESObjectREFR_Remove(arr->childHandles, &id, 0, 0);
                         if (FLD<long long>(arr, 0x18) == 0 && FLD<int>(arr, 0x10) == 0)
-                            ExtraDataList_RemoveExtra((char*)&((Struct_14015eb00_other_2*)other)->unk70[0], arr, 1);
+                            ExtraDataList_RemoveExtra((char*)&((Struct_14015eb00_other_2*)other)->extraList[0], arr, 1);
                     }
                 }
             }
             n = n->next;
             if (link != 0) {
                 Struct_14015eb00_other* other = (Struct_14015eb00_other*)link;
-                int old = _InterlockedExchangeAdd((volatile long*)((Struct_14015eb00_other_2*)other)->unk28, -1);
+                int old = _InterlockedExchangeAdd((volatile long*)((Struct_14015eb00_other_2*)other)->refCount, -1);
                 if (((old - 1u) & 0x3ff) == 0)
-                    ((NiRefObject*)&other->unk20)->DeleteThis();
+                    ((NiRefObject*)&other->handleRefObject)->DeleteThis();
             }
         } else if (type == 0x50) {
             char* arr = (char*)BaseExtraList_GetExtraByType(list, 0x50);
@@ -168,7 +168,7 @@ extern "C" void sub_14015eb00(ExtraList* list, TESObjectREFR* ref) {
                     if (obj != 0) {
                         char tmp[4];
                         Opaque_14015eb00_where* where = (Opaque_14015eb00_where*)ref->GetHandle((unsigned*)tmp);
-                        BaseExtraList_RemoveLinkedRefChild(&obj->unk70, where);
+                        BaseExtraList_RemoveLinkedRefChild(&obj->extraList, where);
                     }
                 }
             }

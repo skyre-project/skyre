@@ -63,7 +63,7 @@ namespace {
 // Struct_140ebde40_best_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ebde40_best_2 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int priority;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ebde40_best_2) == 0x14, "Struct_140ebde40_best_2 layout");
 }
@@ -71,9 +71,9 @@ namespace {
 // Struct_140ebde40_grp: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ebde40_grp {
     unsigned char _pad_0[0x60];
-    void* unk60;  // 60
+    void* owner;  // 60  src: GUESS (medium)
     unsigned char _pad_68[0x38];
-    int unkA0;  // A0
+    int priority;  // A0  src: GUESS (medium)
     unsigned char _pad_A4[0x4];
 };
 static_assert(sizeof(Struct_140ebde40_grp) == 0xA8, "Struct_140ebde40_grp layout");
@@ -81,7 +81,7 @@ static_assert(sizeof(Struct_140ebde40_grp) == 0xA8, "Struct_140ebde40_grp layout
 namespace {
 // Struct_140ebde40_best: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ebde40_best {
-    Struct_140ebde40_unk00* unk00;  // 00
+    Struct_140ebde40_unk00* group;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     int pri;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -761,11 +761,11 @@ char* BSJobs__JobThread::FindHighestPrioritySlot(void* grp__p) {
         i++;
         Struct_140ebde40_best* s = (Struct_140ebde40_best*)&((Struct_BSJobs__JobThread_ringBuffer_el*)base)[idx];  // src: GUESS (high) current 32-byte slot
         if (!s) break;
-        if (s->unk00) {
-            if (s->unk00->unk60 == grp->unk60) {
+        if (s->group) {
+            if (s->group->unk60 == grp->owner) {
                 int pri = s->pri;  // src: GUESS (high) slot priority
-                if (pri <= grp->unkA0)
-                    best = best ? (pri > best->unk10 ? (Struct_140ebde40_best_2*)s : best) : (Struct_140ebde40_best_2*)s;
+                if (pri <= grp->priority)
+                    best = best ? (pri > best->priority ? (Struct_140ebde40_best_2*)s : best) : (Struct_140ebde40_best_2*)s;
             }
         }
     } while (i < 0x100);

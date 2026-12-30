@@ -5,10 +5,10 @@ namespace {
 // Struct_1413924d0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1413924d0_p {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned char unk10[0x70];          // 10  src: SHAPE (embedded object: address only)
-    void* unk80;                        // 80
-    unsigned char unk88[0x8];           // 88  src: SHAPE (embedded object: address only)
+    void* resource;                        // 08  src: GUESS (medium)
+    unsigned char deleter[0x70];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* otherResource;                        // 80  src: GUESS (medium)
+    unsigned char otherDeleter[0x8];           // 88  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413924d0_p) == 0x90, "Struct_1413924d0_p layout");
 }
@@ -16,14 +16,14 @@ extern "C" void operator_delete_sized();  // 1415a743c
 
 extern "C" void* sub_1413924d0(Struct_1413924d0_p* p, char flags /* src: GUESS (medium) */) {
     try {
-        void (*f1)(void*) = *(void (**)(void*))p->unk88;
+        void (*f1)(void*) = *(void (**)(void*))p->otherDeleter;
         if (f1)
-            f1(p->unk80);
-        p->unk80 = 0;
-        void (*f2)(void*) = *(void (**)(void*))p->unk10;
+            f1(p->otherResource);
+        p->otherResource = 0;
+        void (*f2)(void*) = *(void (**)(void*))p->deleter;
         if (f2)
-            f2(p->unk08);
-        p->unk08 = 0;
+            f2(p->resource);
+        p->resource = 0;
         if ((flags & 1) != 0)
             ((void (*)(void*, unsigned))(void*)operator_delete_sized)(p, 0x4d0);
         return p;

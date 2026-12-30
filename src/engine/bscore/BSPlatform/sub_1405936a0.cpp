@@ -10,7 +10,7 @@ namespace {
 // Struct_1405936a0_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405936a0_obj {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int resultCode;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x8];
     int unk24;  // 24
     unsigned char _pad_28[0x10];
@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_1405936a0_obj) == 0x3C, "Struct_1405936a0_obj layout
 namespace {
 // Struct_1405936a0_objRef: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405936a0_objRef {
-    void* unk00;                        // 00
+    void* result;                        // 00  src: GUESS (low)
     void* refCountBlock;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405936a0_objRef) == 0x10, "Struct_1405936a0_objRef layout");
@@ -32,8 +32,8 @@ extern "C" void BSPlatform_NotifyUserContentEvent(unsigned int, void*, unsigned 
 
 extern "C" unsigned char sub_1405936a0(Opaque_1405936a0_ctx* ctx /* src: GUESS (low) */, Struct_1405936a0_objRef* objRef /* src: GUESS (medium) */) {
     unsigned char isListedType;  // src: GUESS (medium) (result of the type-tag switch)
-    Struct_1405936a0_obj* obj = (Struct_1405936a0_obj*)objRef->unk00;  // src: GUESS (medium) (object pointed to by the first slot)
-    switch (obj->unk18) {
+    Struct_1405936a0_obj* obj = (Struct_1405936a0_obj*)objRef->result;  // src: GUESS (medium) (object pointed to by the first slot)
+    switch (obj->resultCode) {
     case 0:
     case 0x24:
     case 0x2B:
@@ -54,7 +54,7 @@ extern "C" unsigned char sub_1405936a0(Opaque_1405936a0_ctx* ctx /* src: GUESS (
         break;
     }
     // Tag 0 objects get an extra notification call before the release.
-    if (!obj->unk18)
+    if (!obj->resultCode)
         BSPlatform_NotifyUserContentEvent(0x26u, &obj->unk38, obj->unk24, 0);
     NiRefObject* refCountBlock = (NiRefObject*)objRef->refCountBlock;  // src: GUESS (medium) (second slot holds a refcounted handle)
     if (refCountBlock) {

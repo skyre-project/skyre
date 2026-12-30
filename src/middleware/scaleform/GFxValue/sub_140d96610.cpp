@@ -17,9 +17,9 @@ static_assert(sizeof(Struct_140d96610_a1) == 0x1A8, "Struct_140d96610_a1 layout"
 namespace {
 // Struct_140d96610_strObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d96610_strObj {
-    void* unk00;  // 00
+    void* chars;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
-    unsigned int unk18;  // 18
+    unsigned int length;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140d96610_strObj) == 0x20, "Struct_140d96610_strObj layout");
@@ -68,8 +68,8 @@ extern "C" char sub_140d96610(GFxEditTextCharacter* textField /* src: GUESS (med
     Struct_140d96610_strObj* strObj = (Struct_140d96610_strObj*)*patternRef;
     uint32_t rangeStart = 0;
     uint32_t lastChar = 0;
-    const char* cur = (char*)strObj->unk00;
-    const char* end = cur + strObj->unk18;
+    const char* cur = (char*)strObj->chars;
+    const char* end = cur + strObj->length;
     bool negate = false;
 
     while (cur < end) {

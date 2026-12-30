@@ -35,7 +35,7 @@ struct Struct_Append_a0_el {
 namespace {
 // Struct_14054cad0_entry: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14054cad0_entry {
-    float unk00;                        // 00
+    float time;                        // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];          // 04
 };
 }
@@ -55,7 +55,7 @@ namespace {
 // Struct_14054cad0_entries: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14054cad0_entries {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char text[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14054cad0_entries) == 0x10, "Struct_14054cad0_entries layout");
 }
@@ -64,7 +64,7 @@ namespace {
 // Struct_14054cad0_record: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14054cad0_record {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* payload;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14054cad0_record) == 0x18, "Struct_14054cad0_record layout");
 }
@@ -142,8 +142,8 @@ extern "C" void sub_14054cad0(BGSGamebryoSequenceGeneratorHolderSingleton* self 
     BShkbHkxDB__ProjectDBData* eventTable = animGraph->projectDBData;  // src: GUESS (medium) event-name scatter table
     if (!count)
         return;
-    char** namePtr = (char**)&entries->unk08;  // src: GUESS (medium) name field of current entry
-    char* entry = (char*)&entries->unk08;  // src: GUESS (medium) current entry cursor
+    char** namePtr = (char**)&entries->text;  // src: GUESS (medium) name field of current entry
+    char* entry = (char*)&entries->text;  // src: GUESS (medium) current entry cursor
     u64 remaining = count;  // src: GUESS (medium) entries left to process
     unsigned eventId = 0;  // src: GUESS (medium) value returned by Lookup
     unsigned hash;  // src: GUESS (low) scatter hash output
@@ -152,10 +152,10 @@ extern "C" void sub_14054cad0(BGSGamebryoSequenceGeneratorHolderSingleton* self 
         BSFixedString_ctor_b1040((void**)&eventKey, (void* const*)entry);
         char record[0x18];  // src: GUESS (medium) hkb event record being built
         if (Lookup((char*)eventTable, (unsigned long long)eventKey, &hash, &eventId)) {
-            Opaque_14054cad0_evRecord* evRecord = (Opaque_14054cad0_evRecord*)sub_140baf1d0(record, ((Struct_14054cad0_entry*)entry)[-1].unk00, eventId);  // src: GUESS (low)
+            Opaque_14054cad0_evRecord* evRecord = (Opaque_14054cad0_evRecord*)sub_140baf1d0(record, ((Struct_14054cad0_entry*)entry)[-1].time, eventId);  // src: GUESS (low)
             Append(outEvents, (char*)evRecord);
-            if (((Struct_14054cad0_record*)record)->unk10)
-                hkReferencedObject_RemoveReference(((Struct_14054cad0_record*)record)->unk10);
+            if (((Struct_14054cad0_record*)record)->payload)
+                hkReferencedObject_RemoveReference(((Struct_14054cad0_record*)record)->payload);
         } else {
             char* dotPos = crt_strchr_a97e0(*namePtr, '.');  // src: GUESS (medium) first '.' in name
             if (dotPos) {
@@ -166,10 +166,10 @@ extern "C" void sub_14054cad0(BGSGamebryoSequenceGeneratorHolderSingleton* self 
                 BSFixedString_ctor_b0f90(&prefixKey, prefix);
                 unsigned prefixHash;  // src: GUESS (low) scatter hash output
                 if (Lookup((char*)eventTable, (unsigned long long)prefixKey, &prefixHash, &eventId)) {
-                    Opaque_14054cad0_payloadEvent* payloadEvent = (Opaque_14054cad0_payloadEvent*)hkbClipTrigger_hkbClipTrigger_WithPayload(record, ((Struct_14054cad0_entry*)entry)[-1].unk00, eventId, dotPos + 1);  // src: GUESS (low)
+                    Opaque_14054cad0_payloadEvent* payloadEvent = (Opaque_14054cad0_payloadEvent*)hkbClipTrigger_hkbClipTrigger_WithPayload(record, ((Struct_14054cad0_entry*)entry)[-1].time, eventId, dotPos + 1);  // src: GUESS (low)
                     Append(outEvents, (char*)payloadEvent);
-                    if (((Struct_14054cad0_record*)record)->unk10)
-                        hkReferencedObject_RemoveReference(((Struct_14054cad0_record*)record)->unk10);
+                    if (((Struct_14054cad0_record*)record)->payload)
+                        hkReferencedObject_RemoveReference(((Struct_14054cad0_record*)record)->payload);
                 }
                 BSFixedString_Release(&prefixKey);
             }

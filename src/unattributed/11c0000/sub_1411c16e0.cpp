@@ -6,7 +6,7 @@ namespace {
 // Struct_1411c16e0_records_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_1411c16e0_records_el {
     unsigned char _pad_0[0x30];
-    float unk30;                        // 30
+    float sortKey;                        // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];         // 34
 };
 }
@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_1411c16e0_unk00) == 0x10, "Struct_1411c16e0_unk00 la
 namespace {
 // Struct_1411c16e0_recordHolder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411c16e0_recordHolder {
-    Struct_1411c16e0_unk00* unk00;  // 00
+    Struct_1411c16e0_unk00* records;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411c16e0_recordHolder) == 0x8, "Struct_1411c16e0_recordHolder layout");
 }
@@ -34,7 +34,7 @@ struct Struct_1411c16e0_sortCtx {
     unsigned char _pad_0[0x8];
     void* indices;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int indexCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1411c16e0_sortCtx) == 0x20, "Struct_1411c16e0_sortCtx layout");
@@ -52,10 +52,10 @@ extern "C" void sub_1411c16e0(Struct_1411c16e0_sortCtx* sortCtx /* src: GUESS (l
         if (rangeStart < hi) {
             for (;;) {
                 indices = (unsigned int*)sortCtx->indices;
-                char* records = recordHolder->unk00->unk08;  // src: GUESS (medium)
-                float pivotKey = ((Struct_1411c16e0_records_el*)records)[*pivotSlot].unk30;  // src: GUESS (medium)
+                char* records = recordHolder->records->unk08;  // src: GUESS (medium)
+                float pivotKey = ((Struct_1411c16e0_records_el*)records)[*pivotSlot].sortKey;  // src: GUESS (medium)
                 bool scanDone = false;  // src: GUESS (low)
-                while (((Struct_1411c16e0_records_el*)records)[indices[right]].unk30 > pivotKey) {
+                while (((Struct_1411c16e0_records_el*)records)[indices[right]].sortKey > pivotKey) {
                     if (left >= --right) {
                         scanDone = true;
                         break;
@@ -65,7 +65,7 @@ extern "C" void sub_1411c16e0(Struct_1411c16e0_sortCtx* sortCtx /* src: GUESS (l
                 unsigned leftVal;  // src: GUESS (low)
                 for (;;) {
                     leftVal = indices[left];
-                    if (((Struct_1411c16e0_records_el*)records)[leftVal].unk30 > pivotKey) break;
+                    if (((Struct_1411c16e0_records_el*)records)[leftVal].sortKey > pivotKey) break;
                     if (++left >= right) {
                         scanDone = true;
                         break;
@@ -81,7 +81,7 @@ extern "C" void sub_1411c16e0(Struct_1411c16e0_sortCtx* sortCtx /* src: GUESS (l
         indices[right] = swapTmp;
         if (right)
             sub_1411c16e0(sortCtx, recordHolder, rangeStart, right - 1);
-        if (right >= sortCtx->unk18 - 1)
+        if (right >= sortCtx->indexCount - 1)
             break;
         rangeStart = right + 1;
     } while (rangeStart < hi);

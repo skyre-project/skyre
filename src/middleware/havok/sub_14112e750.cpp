@@ -6,22 +6,22 @@ namespace {
 // Struct_14112e750_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14112e750_a2 {
     unsigned char _pad_0[0x8];
-    char unk08;  // 08
+    char isLeaf;  // 08  src: GUESS (medium)
     unsigned char _pad_9[0x77];
-    void* unk80;                        // 80
-    void* unk88;                        // 88
+    void* minChild;                        // 80  src: GUESS (medium)
+    void* maxChild;                        // 88  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14112e750_a2) == 0x90, "Struct_14112e750_a2 layout");
 }
 extern "C" void sub_14112e750(hkpMoppDefaultAssembler* self /* src: GUESS (medium) */, Struct_14112e750_a2* object /* src: GUESS (low) */) {
-    if (!object->unk08) {
+    if (!object->isLeaf) {
         if (self->unk94) {
             char* obj = (char*)self->unk18;
-            (*(void (**)(void*, void*))(*(char**)obj + 0x18))(obj, object->unk80);
+            (*(void (**)(void*, void*))(*(char**)obj + 0x18))(obj, object->minChild);
             obj = (char*)self->unk18;
-            (*(void (**)(void*, void*))(*(char**)obj + 0x18))(obj, object->unk88);
-            object->unk80 = 0;
-            object->unk88 = 0;
+            (*(void (**)(void*, void*))(*(char**)obj + 0x18))(obj, object->maxChild);
+            object->minChild = 0;
+            object->maxChild = 0;
             return;
         }
     }

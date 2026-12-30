@@ -30,9 +30,9 @@ namespace {
 // Struct_14040cdc0_slot: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_14040cdc0_slot {
     unsigned char _pad_0[0xF4];
-    unsigned int unkF4;  // F4
+    unsigned int shapeFlags;  // F4  src: GUESS (low)
     unsigned char _pad_F8[0x30];
-    char* unk128;  // 128
+    char* shaderProperty;  // 128  src: GUESS (medium)
 };
 }
 
@@ -49,7 +49,7 @@ namespace {
 // Struct_14040cdc0_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14040cdc0_node {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* texturePath;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14040cdc0_node) == 0x10, "Struct_14040cdc0_node layout");
 }
@@ -58,7 +58,7 @@ namespace {
 // Struct_14040cdc0_blk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14040cdc0_blk {
     unsigned char _pad_0[0xB0];
-    unsigned char unkB0[0x8];           // B0  src: SHAPE (embedded object: address only)
+    unsigned char textureName[0x8];           // B0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int unkB8;                 // B8
 };
 static_assert(sizeof(Struct_14040cdc0_blk) == 0xBC, "Struct_14040cdc0_blk layout");
@@ -248,10 +248,10 @@ void Clouds::SetBaseTexturesFromWeather(TESWeather* weather /* src: GUESS (mediu
     char** slot = (char**)this->clouds;  // src: GUESS (medium)
     Struct_14040cdc0_node* node = (Struct_14040cdc0_node*)weather->cloudTextures;  // src: GUESS (medium)
     do {
-        Struct_14040cdc0_blk* blk = (Struct_14040cdc0_blk*)((Struct_14040cdc0_slot*)(*slot))->unk128;  // src: GUESS (medium)
+        Struct_14040cdc0_blk* blk = (Struct_14040cdc0_blk*)((Struct_14040cdc0_slot*)(*slot))->shaderProperty;  // src: GUESS (medium)
         if (weather->cloudLayerDisabledBits & bit) {
             assignTex((Struct_14040cc30_assignTex_dstBlock*)blk, g_pNiSourceTexture_11);
-            ((Struct_14040cdc0_slot*)(*slot))->unkF4 |= 1u;
+            ((Struct_14040cdc0_slot*)(*slot))->shapeFlags |= 1u;
         } else {
             Str s;  // src: GUESS (medium)
             s.data = nullptr;
@@ -259,17 +259,17 @@ void Clouds::SetBaseTexturesFromWeather(TESWeather* weather /* src: GUESS (mediu
             s.cap = 0;
             char* data = nullptr;  // src: GUESS (medium)
             if (node) {
-                if (BSFixedString_length((char* const*)&node->unk08)) {
+                if (BSFixedString_length((char* const*)&node->texturePath)) {
                     const char* nm = ((TESTexture*)node)->GetDefaultPath();  // src: GUESS (medium)
                     BSString_Set_0d710(&s, nm, 0);
-                    BSString_Append_497e0(&s, node->unk08);
+                    BSString_Append_497e0(&s, node->texturePath);
                     data = s.data;
                     NiRefObject* tex = nullptr;  // src: GUESS (medium)
                     BSShaderManager_GetTexture(data ? data : str_Empty_19, 1, (void**)&tex, 0);
                     if (tex) {
                         assignTex((Struct_14040cc30_assignTex_dstBlock*)blk, (char*)tex);
                         char* tmp;  // src: GUESS (low)
-                        BSFixedString_assign_b11e0((char**)&blk->unkB0, BSFixedString_ctor_b0f90(&tmp, s.data ? s.data : str_Empty_19));
+                        BSFixedString_assign_b11e0((char**)&blk->textureName, BSFixedString_ctor_b0f90(&tmp, s.data ? s.data : str_Empty_19));
                         BSFixedString_Release((clib::BSFixedString*)&tmp);
                         blk->unkB8 = 0;
                     }
@@ -280,7 +280,7 @@ void Clouds::SetBaseTexturesFromWeather(TESWeather* weather /* src: GUESS (mediu
                     data = s.data;
                 }
             }
-            ((Struct_14040cdc0_slot*)(*slot))->unkF4 &= ~1u;
+            ((Struct_14040cdc0_slot*)(*slot))->shapeFlags &= ~1u;
             if (data) {
                 if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                 MemoryManager_Instance_cbuffer.Deallocate(data, false);
@@ -322,11 +322,11 @@ void Clouds::CollectTexturePaths(Sky* sky /* src: GUESS (high) */, Struct_14040d
                 Struct_14040cdc0_node* slot = (Struct_14040cdc0_node*)&state->cloudTextures;  // src: GUESS (medium) 0x10-stride slot table entry
                 do {
                     if ((layerBit & state->cloudLayerDisabledBits) == 0 && slot &&
-                        (unsigned)((long long (*)(char* const* self))BSFixedString_length)((char* const*)&slot->unk08)) {
+                        (unsigned)((long long (*)(char* const* self))BSFixedString_length)((char* const*)&slot->texturePath)) {
                         void* name = (void*)((TESTexture*)slot)->GetDefaultPath();  // src: GUESS (low) slot name
                         StrTmp tmpStr;  // src: GUESS (medium) temporary string
                         BSFixedString_ctor_b0f90((char**)&tmpStr, (const char*)name);
-                        BSFixedString_write((u64*)&tmpStr, slot->unk08);
+                        BSFixedString_write((u64*)&tmpStr, slot->texturePath);
                         Struct_14040e8b0* head = (Struct_14040e8b0*)*(char**)&outList->unk18;  // src: GUESS (low) list head
                         void** tail = (void**)&outList->unk28;  // src: GUESS (low) list tail slot
                         Struct_14040d030_node* node;  // src: GUESS (low) list node

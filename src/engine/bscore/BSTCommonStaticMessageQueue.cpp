@@ -81,9 +81,9 @@ namespace {
 // Struct_1411f7d70_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411f7d70_this {
     unsigned char _pad_0[0x810];
-    unsigned int unk810;  // 810
+    unsigned int count;  // 810  src: GUESS (medium)
     unsigned char _pad_814[0x4];
-    unsigned int unk818;  // 818
+    unsigned int readIndex;  // 818  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f7d70_this) == 0x81C, "Struct_1411f7d70_this layout");
 }
@@ -105,7 +105,7 @@ namespace {
 // Struct_1411f7d70_ringSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411f7d70_ringSlot {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* queuedRef;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f7d70_ringSlot) == 0x18, "Struct_1411f7d70_ringSlot layout");
 }
@@ -215,13 +215,13 @@ BSTCommonStaticMessageQueue* BSTCommonStaticMessageQueue::DeletingDtor_NiPointer
 // sub_1411f7d70  name: BSTCommonStaticMessageQueue<NiPointer<NiAVObject>,256>::PopInternal  // src: COMMONLIB (by vtable slot, confidence: high: slot 0x6 of BSTCommonMessageQueue<NiPointer<NiAVObject> >; the name our header has for it from CommonLib; LE: DoTryPop)
 unsigned int BSTCommonStaticMessageQueue::PopInternal_NiPointer(void** outRef /* src: GUESS (medium) */) {
     SKD_FN(1411f7d70);
-    unsigned count = ((Struct_1411f7d70_this*)this)->unk810;  // src: GUESS (medium) ring entry count
+    unsigned count = ((Struct_1411f7d70_this*)this)->count;  // src: GUESS (medium) ring entry count
     bool wasNonZero = count != 0;  // src: GUESS (medium) return value
     if (!count)
         return 0;
-    Struct_1411f7d70_ringSlot* ringSlot = (Struct_1411f7d70_ringSlot*)&((Struct_1411f7d70_this_el*)this)[((Struct_1411f7d70_this*)this)->unk818];  // src: GUESS (medium) current ring slot
+    Struct_1411f7d70_ringSlot* ringSlot = (Struct_1411f7d70_ringSlot*)&((Struct_1411f7d70_this_el*)this)[((Struct_1411f7d70_this*)this)->readIndex];  // src: GUESS (medium) current ring slot
     NiRefObject* oldPtr = (NiRefObject*)*outRef;  // src: GUESS (medium) refcounted pointer currently held by caller
-    NiRefObject* slotPtr = (NiRefObject*)ringSlot->unk10;  // src: GUESS (medium) pointer stored in ring slot
+    NiRefObject* slotPtr = (NiRefObject*)ringSlot->queuedRef;  // src: GUESS (medium) pointer stored in ring slot
     if (oldPtr != slotPtr) {
         if (slotPtr)
             _InterlockedIncrement((volatile long*)&slotPtr->_refCount);
@@ -229,13 +229,13 @@ unsigned int BSTCommonStaticMessageQueue::PopInternal_NiPointer(void** outRef /*
         if (oldPtr && _InterlockedDecrement((volatile long*)&oldPtr->_refCount) == 0)
             oldPtr->DeleteThis();
     }
-    NiRefObject* currentPtr = (NiRefObject*)ringSlot->unk10;  // src: GUESS (low) re-read of slot entry
+    NiRefObject* currentPtr = (NiRefObject*)ringSlot->queuedRef;  // src: GUESS (low) re-read of slot entry
     if (currentPtr) {
         if (_InterlockedExchangeAdd((volatile long*)&currentPtr->_refCount, -1) == 1)
             currentPtr->DeleteThis();
     }
-    ((Struct_1411f7d70_this*)this)->unk818 = (unsigned char)(((Struct_1411f7d70_this*)this)->unk818 + 1);
-    --((Struct_1411f7d70_this*)this)->unk810;
+    ((Struct_1411f7d70_this*)this)->readIndex = (unsigned char)(((Struct_1411f7d70_this*)this)->readIndex + 1);
+    --((Struct_1411f7d70_this*)this)->count;
     return (unsigned int)(bool)(wasNonZero);
 }
 
@@ -255,16 +255,16 @@ BSTCommonStaticMessageQueue* BSTCommonStaticMessageQueue::Destruct_1414c8830(cha
 unsigned int BSTCommonStaticMessageQueue::PopInternal_1414c9ce0(char* out /* src: GUESS (low) destination for popped entry */) {
     SKD_FN(1414c9ce0);
     // count and head live past the 0x10-byte header layout, so they are read by offset
-    unsigned count = *(volatile unsigned*)&((Struct_1411f7d70_this*)this)->unk810;  // src: GUESS (medium) element count at 0x810
+    unsigned count = *(volatile unsigned*)&((Struct_1411f7d70_this*)this)->count;  // src: GUESS (medium) element count at 0x810
     bool wasNonEmpty = count != 0;  // src: GUESS (medium) result flag
     if (!count)
         return 0;
-    Opaque_1414c9ce0_slot* slot = (Opaque_1414c9ce0_slot*)((Struct_1414c9ce0_this_el*)this)[((unsigned long long)((Struct_1411f7d70_this*)this)->unk818 + 1)].unk00;  // src: GUESS (medium) 16-byte slot after head
+    Opaque_1414c9ce0_slot* slot = (Opaque_1414c9ce0_slot*)((Struct_1414c9ce0_this_el*)this)[((unsigned long long)((Struct_1411f7d70_this*)this)->readIndex + 1)].unk00;  // src: GUESS (medium) 16-byte slot after head
     BSScript_Stack_CopyAssign(out, (char*)slot);
     BSScript_Internal_SuspendedStack_dtor((char*)slot);
-    unsigned newHead = (((Struct_1411f7d70_this*)this)->unk818 + 1) & 0x7f;  // src: GUESS (high) head wraps mod 0x80
-    --((Struct_1411f7d70_this*)this)->unk810;
-    ((Struct_1411f7d70_this*)this)->unk818 = newHead;
+    unsigned newHead = (((Struct_1411f7d70_this*)this)->readIndex + 1) & 0x7f;  // src: GUESS (high) head wraps mod 0x80
+    --((Struct_1411f7d70_this*)this)->count;
+    ((Struct_1411f7d70_this*)this)->readIndex = newHead;
     return (unsigned int)(bool)(wasNonEmpty);
 }
 

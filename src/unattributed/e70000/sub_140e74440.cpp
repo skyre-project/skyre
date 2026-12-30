@@ -14,10 +14,10 @@ struct TaggedRef {
 namespace {
 // Struct_140e74440_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e74440_self {
-    void* unk00;  // 00
+    void* nextIndex;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* secondString;                        // 10  src: GUESS (low)
+    void* firstString;                        // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e74440_self) == 0x20, "Struct_140e74440_self layout");
 }
@@ -26,9 +26,9 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 // Pointers at +0x10 and +0x18 carry tag bits in the low 2 bits; mask them before use.
 extern "C" void sub_140e74440(Struct_140e74440_self* self /* src: GUESS (medium) */) {
-    if (_InterlockedExchangeAdd((volatile long*)&((TaggedRef*)((uintptr_t)self->unk18 & ~(uintptr_t)3))->refCount, -1) == 1)
-        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)((uintptr_t)self->unk18 & ~(uintptr_t)3));
-    if (_InterlockedExchangeAdd((volatile long*)&((TaggedRef*)((uintptr_t)self->unk10 & ~(uintptr_t)3))->refCount, -1) == 1)
-        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)((uintptr_t)self->unk10 & ~(uintptr_t)3));
-    self->unk00 = (void*)(intptr_t)-2;
+    if (_InterlockedExchangeAdd((volatile long*)&((TaggedRef*)((uintptr_t)self->firstString & ~(uintptr_t)3))->refCount, -1) == 1)
+        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)((uintptr_t)self->firstString & ~(uintptr_t)3));
+    if (_InterlockedExchangeAdd((volatile long*)&((TaggedRef*)((uintptr_t)self->secondString & ~(uintptr_t)3))->refCount, -1) == 1)
+        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)((uintptr_t)self->secondString & ~(uintptr_t)3));
+    self->nextIndex = (void*)(intptr_t)-2;
 }

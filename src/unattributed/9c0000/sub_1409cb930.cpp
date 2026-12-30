@@ -8,14 +8,14 @@ namespace {
 // Struct_1409cb930_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409cb930_self {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x18];          // 18
-    void* unk30;                        // 30
+    unsigned char pendingRegisters[0x18];          // 18  src: GUESS (medium)
+    void* pendingUnregisters;                        // 30  src: GUESS (medium)
     unsigned char _pad_38[0x8];
     unsigned int listSize;  // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
-    unsigned long unk48;  // 48
+    unsigned long lock;  // 48  src: GUESS (medium)
     unsigned char _pad_4C[0x4];
-    char unk50;  // 50
+    char isNotifying;  // 50  src: GUESS (medium)
     unsigned char _pad_51[0x7];
 };
 static_assert(sizeof(Struct_1409cb930_self) == 0x58, "Struct_1409cb930_self layout");
@@ -78,9 +78,9 @@ extern "C" void sub_1409cb930(Struct_1409cb930_self* self /* src: GUESS (medium)
         return;
     s64 keyVal = key;  // by-value copy whose address is passed to the append helper
     LockGuard g;
-    BSAutoLock_BSSpinLock_ctor(&g.p, &self->unk48);
-    if (self->unk50) {
-        Arr* arr = (Arr*)&self->unk18;  // src: GUESS (medium)
+    BSAutoLock_BSSpinLock_ctor(&g.p, &self->lock);
+    if (self->isNotifying) {
+        Arr* arr = (Arr*)&self->pendingRegisters;  // src: GUESS (medium)
         if (FindIdx(arr, key) == 0xFFFFFFFFu)
             BSTArray_PushBack_dee60(arr, &keyVal);
     } else {
@@ -94,13 +94,13 @@ extern "C" void sub_1409cb930(Struct_1409cb930_self* self /* src: GUESS (medium)
         unsigned scanIdx = 0;  // src: GUESS (high)
         if (listSize) {
             while (foundIdx == 0xFFFFFFFFu) {
-                if (((long long*)self->unk30)[scanIdx] == key) foundIdx = scanIdx;
+                if (((long long*)self->pendingUnregisters)[scanIdx] == key) foundIdx = scanIdx;
                 if (++scanIdx >= listSize) break;
             }
             if (foundIdx != 0xFFFFFFFFu) {
                 int moveCount = 1;  // src: GUESS (medium)
                 if (listSize - foundIdx == 1) moveCount = listSize - foundIdx - 1;
-                BSTArrayBase_MoveItems(&self->listSize, (char*)self->unk30, foundIdx, listSize - moveCount, moveCount, 8);
+                BSTArrayBase_MoveItems(&self->listSize, (char*)self->pendingUnregisters, foundIdx, listSize - moveCount, moveCount, 8);
                 --self->listSize;
             }
         }

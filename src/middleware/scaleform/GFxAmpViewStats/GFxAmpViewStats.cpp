@@ -89,7 +89,7 @@ namespace {
 // Struct_140de9a10_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140de9a10_cur {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long sizeMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140de9a10_cur) == 0x10, "Struct_140de9a10_cur layout");
 }
@@ -98,7 +98,7 @@ namespace {
 struct Struct_140de9a10_head {
     unsigned char _pad_0[0x8];
     unsigned long long count;           // 08  src: GUESS (low)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140de9a10_head) == 0x18, "Struct_140de9a10_head layout");
 }
@@ -109,12 +109,12 @@ namespace {
 struct Struct_140de9a10_node_ptr {
     unsigned char _pad_0[0x10];
     void* unk10;                        // 10
-    unsigned int unk18;                 // 18
+    unsigned int beginTime;                 // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
-    unsigned int unk20;  // 20
+    unsigned int endTime;  // 20  src: GUESS (low)
     unsigned char _pad_24[0xC];
-    void* unk30;                        // 30
-    unsigned long long unk38;           // 38
+    void* children;                        // 30  src: GUESS (medium)
+    unsigned long long childCount;           // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140de9a10_node_ptr) == 0x40, "Struct_140de9a10_node_ptr layout");
 }
@@ -225,10 +225,10 @@ void GFxAmpViewStats::CollectTimingStats(long long param /* src: GUESS (low) */)
         for (;;) {
             node_ptr = (Struct_140de9a10_node_ptr*)((char**)this->FunctionRoots)[idx];
             GFxAmpViewStats_UpdateStats(this, node_ptr->unk10,
-                          node_ptr->unk20 - node_ptr->unk18,
+                          node_ptr->endTime - node_ptr->beginTime,
                           ctx[0]);
-            for (j = 0; j < node_ptr->unk38; ++j)
-                FuncTreeItem_Visit_FuncStatsVisitor(((void**)node_ptr->unk30)[j], ctx);
+            for (j = 0; j < node_ptr->childCount; ++j)
+                FuncTreeItem_Visit_FuncStatsVisitor(((void**)node_ptr->children)[j], ctx);
             if (++idx >= this->FunctionRoots_Size)
                 break;
         }
@@ -237,7 +237,7 @@ void GFxAmpViewStats::CollectTimingStats(long long param /* src: GUESS (low) */)
     slot = 0;
     if (head) {
         count = head->count;
-        entry = (unsigned long long*)&head->unk10;
+        entry = (unsigned long long*)&head->entries;
         do {
             if (*entry != 0xFFFFFFFFFFFFFFFEull)
                 break;
@@ -248,7 +248,7 @@ void GFxAmpViewStats::CollectTimingStats(long long param /* src: GUESS (low) */)
     }
     while (tail) {
         cur = (Struct_140de9a10_cur*)*tail;
-        if (!cur || (long long)slot > cur->unk08)
+        if (!cur || (long long)slot > cur->sizeMask)
             break;
         GFxAmpViewStats_UpdateStats(this, *(void**)((long long)cur + 0x30 * slot + 0x28),
                       *(unsigned int*)((long long)cur + 0x30 * slot + 0x38), param);

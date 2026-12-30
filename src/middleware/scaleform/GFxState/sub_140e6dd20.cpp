@@ -11,7 +11,7 @@ namespace {
 // Struct_140e6dd20_fontEntries: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e6dd20_fontEntries {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long nextIndex;  // 10  src: GUESS (medium)
 };
 }
 
@@ -19,7 +19,7 @@ namespace {
 // Struct_140e6dd20_batchEntries: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e6dd20_batchEntries {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long nextIndex;  // 10  src: GUESS (medium)
 };
 }
 
@@ -27,7 +27,7 @@ namespace {
 // Struct_140e6dd20_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e6dd20_v12 {
     unsigned char _pad_0[0xFE0];
-    void* unkFE0;  // FE0
+    void* next;  // FE0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e6dd20_v12) == 0xFE8, "Struct_140e6dd20_v12 layout");
 }
@@ -36,7 +36,7 @@ namespace {
 // Struct_140e6dd20_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e6dd20_v2 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long sizeMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e6dd20_v2) == 0x10, "Struct_140e6dd20_v2 layout");
 }
@@ -45,7 +45,7 @@ namespace {
 // Struct_140e6dd20_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e6dd20_v6 {
     unsigned char _pad_0[0x13D8];
-    void* unk13D8;  // 13D8
+    void* next;  // 13D8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e6dd20_v6) == 0x13E0, "Struct_140e6dd20_v6 layout");
 }
@@ -54,7 +54,7 @@ namespace {
 // Struct_140e6dd20_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e6dd20_v8 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long sizeMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e6dd20_v8) == 0x10, "Struct_140e6dd20_v8 layout");
 }
@@ -81,10 +81,10 @@ extern "C" void* sub_140e6dd20(GFxFontCacheManagerImpl* self) {
     Struct_140e6dd20_v2* unkD60 = (Struct_140e6dd20_v2*)self->VectorGlyphCache;
     if (unkD60) {
         long long offset = 0;
-        unsigned long long remaining = unkD60->unk08 + 1;
+        unsigned long long remaining = unkD60->sizeMask + 1;
         do {
             char* fontEntries = (char*)self->VectorGlyphCache;
-            if (((Struct_140e6dd20_fontEntries*)((char*)fontEntries + offset))->unk10 != 0xFFFFFFFFFFFFFFFEull)
+            if (((Struct_140e6dd20_fontEntries*)((char*)fontEntries + offset))->nextIndex != 0xFFFFFFFFFFFFFFFEull)
                 *(unsigned long long*)(fontEntries + offset + 0x10) = 0xFFFFFFFFFFFFFFFEull;
             offset += 0x28;
             --remaining;
@@ -97,7 +97,7 @@ extern "C" void* sub_140e6dd20(GFxFontCacheManagerImpl* self) {
     if (unkD28) {
         void* unk13D8;
         do {
-            unk13D8 = unkD28->unk13D8;
+            unk13D8 = unkD28->next;
             void* obj = GMemory_pGlobalHeap;
             ((GMemoryHeap*)obj)->vtbl->Free((GMemoryHeap*)obj, unkD28);
             unkD28 = (Struct_140e6dd20_v6*)unk13D8;
@@ -106,10 +106,10 @@ extern "C" void* sub_140e6dd20(GFxFontCacheManagerImpl* self) {
     Struct_140e6dd20_v8* unkD20 = (Struct_140e6dd20_v8*)self->KnownFonts;
     if (unkD20) {
         long long batchOffset = 0;
-        unsigned long long remaining = unkD20->unk08 + 1;
+        unsigned long long remaining = unkD20->sizeMask + 1;
         do {
             char* batchEntries = (char*)self->KnownFonts;
-            if (((Struct_140e6dd20_batchEntries*)((char*)batchEntries + batchOffset))->unk10 != 0xFFFFFFFFFFFFFFFEull)
+            if (((Struct_140e6dd20_batchEntries*)((char*)batchEntries + batchOffset))->nextIndex != 0xFFFFFFFFFFFFFFFEull)
                 *(unsigned long long*)(batchEntries + batchOffset + 0x10) = 0xFFFFFFFFFFFFFFFEull;
             batchOffset += 0x18;
             --remaining;
@@ -123,7 +123,7 @@ extern "C" void* sub_140e6dd20(GFxFontCacheManagerImpl* self) {
     if (unk58) {
         void* unkFE0;
         do {
-            unkFE0 = unk58->unkFE0;
+            unkFE0 = unk58->next;
             void* obj = GMemory_pGlobalHeap;
             ((GMemoryHeap*)obj)->vtbl->Free((GMemoryHeap*)obj, unk58);
             unk58 = (Struct_140e6dd20_v12*)unkFE0;

@@ -38,7 +38,7 @@ static_assert(sizeof(Struct_14153ac00_g1434362e8_unk128) == 0x184, "Struct_14153
 // Struct_14153ac00_g1434362e8: a record only this function uses (the object DAT_1434362e8 points to); fields as it accesses them (unk<offset>), size is the known prefix; src: SHAPE (class not known)
 struct Struct_14153ac00_g1434362e8 {
     unsigned char _pad_0[0x128];
-    Struct_14153ac00_g1434362e8_unk128* unk128;  // 128
+    Struct_14153ac00_g1434362e8_unk128* camera;  // 128  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14153ac00_g1434362e8) == 0x130, "Struct_14153ac00_g1434362e8 layout");
 // Struct_14153ac00_g143436220: a record only this function uses (the object DAT_143436220 points to); fields as it accesses them (unk<offset>), size is the known prefix; src: SHAPE (class not known)
@@ -81,7 +81,7 @@ struct TagScope {
 extern "C" long long sub_14153ac00(unsigned stateId /* src: GUESS (low) forwarded as the state id to sub_1414edbf0 */) {
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium) TLS block for the current thread
     TagScope tagScope((char*)tlsBlock);  // src: GUESS (high) RAII tag scope
-    g_pNiCamera = g_pSceneGraph_2->unk128;
+    g_pNiCamera = g_pSceneGraph_2->camera;
     __m128 savedPos = _mm_loadu_ps(g_pNiCamera->unk174);  // src: GUESS (medium) saved 4-float block, stored back at the end
     // retail: mov rcx,[rax+0x28]; mov rdx,[rcx+0x18] -- two loads. There was a third one, so the two floats below went into
     // an unrelated heap object every frame (caught by BOOT_GUARDHEAP: an 8-byte block written at +0x150, 2026-11-07)
@@ -106,6 +106,6 @@ extern "C" long long sub_14153ac00(unsigned stateId /* src: GUESS (low) forwarde
     sub_1414edfd0(ImageSpaceManager_pInstance, 1, 1);
     ImageSpaceManager_RenderEffectPasses(ImageSpaceManager_pInstance, 1, stateId, 1);
     Struct_14153ac00_g1434362e8* returnValue = g_pSceneGraph_2;  // src: GUESS (high) returned to the caller
-    _mm_storeu_ps(g_pSceneGraph_2->unk128->unk174, savedPos);
+    _mm_storeu_ps(g_pSceneGraph_2->camera->unk174, savedPos);
     return (long long)returnValue;  // src: GUESS (low)
 }

@@ -8,13 +8,13 @@
 namespace {
 // Struct_1413f4b50_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413f4b50_elem {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
-    unsigned char unk20;                // 20
+    unsigned long long begin;           // 00  src: GUESS (low)
+    unsigned long long end;           // 08  src: GUESS (low)
+    unsigned long long capacityEnd;           // 10  src: GUESS (low)
+    unsigned long long length;           // 18  src: GUESS (low)
+    unsigned char inlineText;                // 20  src: GUESS (low)
     unsigned char _pad_21[0x7F];
-    unsigned char unkA0[0x8];  // A0  src: SHAPE (embedded object: address only)
+    unsigned char nextSlot[0x8];  // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413f4b50_elem) == 0xA8, "Struct_1413f4b50_elem layout");
 }
@@ -49,17 +49,17 @@ extern "C" char* sub_1413f4b50(char** extra /* src: GUESS (medium) */, char* pla
     char* new_vec = (char*)g_bnet_ModDetails_dtor_pItem(cap_bytes);
     size_t off_bytes = (size_t)idx * 0xA0;
     Struct_1413f4b50_elem* elem = (Struct_1413f4b50_elem*)(new_vec + off_bytes);
-    char* after_elem = (char*)&elem->unkA0;
+    char* after_elem = (char*)&elem->nextSlot;
     char* destroy_start = (char*)elem;
 
     try {
-        elem->unk00 = 0;
-        elem->unk08 = 0;
-        elem->unk10 = 0;
-        elem->unk18 = 0;
-        elem->unk20 = 0;
+        elem->begin = 0;
+        elem->end = 0;
+        elem->capacityEnd = 0;
+        elem->length = 0;
+        elem->inlineText = 0;
         _ReadWriteBarrier();
-        elem->unk08 = elem->unk00;
+        elem->end = elem->begin;
 
         char* old_end = extra[1];
         char* old_begin = extra[0];

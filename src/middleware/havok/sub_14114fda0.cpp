@@ -8,7 +8,7 @@ namespace {
 // Struct_14114fda0_unk00_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14114fda0_unk00_h {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28
+    unsigned char links[0x8];  // 28  src: GUESS (medium)
 };
 }
 
@@ -16,14 +16,14 @@ namespace {
 // Struct_14114fda0_state_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14114fda0_state_el {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x20];  // 08
+    unsigned char edges[0x20];  // 08  src: GUESS (low)
 };
 }
 
 namespace {
 // Struct_14114fda0_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14114fda0_a3 {
-    void* unk00;                        // 00
+    void* triangle;                        // 00  src: GUESS (medium)
     int index;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
@@ -49,17 +49,17 @@ extern "C" unsigned long long sub_14114fda0(void* unusedArg /* src: GUESS (low) 
     do {
         found = ((char* (*)(char*, char*))sub_141153d10)(triangulator, (char*)edge);
         if (found) {
-            hkArray_assign((char*)&ARRAY_ELEMENT(Struct_14114fda0_state_el, state, index)->unk08[0], found);
+            hkArray_assign((char*)&ARRAY_ELEMENT(Struct_14114fda0_state_el, state, index)->edges[0], found);
             *cursor = 1;
             ((void (*)(char*, char*))hkgpTriangulatorBase_EdgeData_Remove_AtOffset_0x460)(triangulator, (char*)edge);
         }
         idx = edge->index;
-        result = ((unsigned long long*)((Struct_14114fda0_unk00_h*)edge->unk00)->unk28)[idx];
+        result = ((unsigned long long*)((Struct_14114fda0_unk00_h*)edge->triangle)->links)[idx];
         if ((result & 0xFFFFFFFFFFFFFFFCull) == 0)
             break;
         ++index;
         result &= 0xFFFFFFFFFFFFFFFCull;
-        ((unsigned*)edgeWords)[2] = (unsigned)(((unsigned long long*)((Struct_14114fda0_unk00_h*)edge->unk00)->unk28)[idx]) & 3u;
+        ((unsigned*)edgeWords)[2] = (unsigned)(((unsigned long long*)((Struct_14114fda0_unk00_h*)edge->triangle)->links)[idx]) & 3u;
         cursor += 0x28;
         edgeWords[0] = result;
         _mm_storeu_si128((__m128i*)edge, *(__m128i*)edgeWords);

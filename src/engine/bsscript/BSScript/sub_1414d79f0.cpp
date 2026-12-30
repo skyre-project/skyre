@@ -31,9 +31,9 @@ struct Struct_1414d79f0_block;
 namespace {
 // Struct_1414d79f0_locals: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414d79f0_locals {
-    Struct_1414d79f0_unk00_el* unk00;  // 00
+    Struct_1414d79f0_unk00_el* localNames;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x2];
-    unsigned short unk0A;  // 0A
+    unsigned short localCount;  // 0A  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1414d79f0_locals) == 0x10, "Struct_1414d79f0_locals layout");
@@ -43,9 +43,9 @@ namespace {
 // Struct_1414d79f0_members: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414d79f0_members {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* memberNames;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int memberCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1414d79f0_members) == 0x20, "Struct_1414d79f0_members layout");
@@ -56,9 +56,9 @@ namespace {
 struct Struct_1414d79f0_block {
     unsigned char _pad_0[0x8];
     void* next;                        // 08  src: GUESS (medium)
-    unsigned int unk10;                 // 10
+    unsigned int operandCount;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    Struct_1414d79f0_unk18_el* unk18;  // 18
+    Struct_1414d79f0_unk18_el* operands;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414d79f0_block) == 0x20, "Struct_1414d79f0_block layout");
 }
@@ -109,9 +109,9 @@ extern "C" void sub_1414d79f0(BSScript__UnlinkedTypes__InstructionStream* func /
     Struct_1414d79f0_block* block = (Struct_1414d79f0_block*)func->head;  // src: GUESS (medium) first instruction block, linked via +0x8
     while (block) {
         unsigned int opIndex = 0;  // src: GUESS (high) loop counter over block ops
-        if (block->unk10 > 0) {
+        if (block->operandCount > 0) {
             do {
-                unsigned* operand = (unsigned*)(block->unk18)[opIndex].unk00;  // src: GUESS (medium) current operand record
+                unsigned* operand = (unsigned*)(block->operands)[opIndex].unk00;  // src: GUESS (medium) current operand record
                 unsigned int opKind = *operand;  // src: GUESS (medium) operand type tag
                 if (opKind == 7) {
                     // member variable operand
@@ -127,8 +127,8 @@ extern "C" void sub_1414d79f0(BSScript__UnlinkedTypes__InstructionStream* func /
                             TempOperand tmp(&g_strState_2);  // src: GUESS (low) reserved name
                             UnlinkedTypes_Value_assign(operand, (unsigned*)&tmp);
                             found = true;
-                        } else if (varIndex >= 2 && varIndex - 2 < members->unk18) {
-                            FixedStr name((void* const*)(&((unsigned long long*)members->unk08)[varIndex - 2]));  // src: GUESS (medium) member name string
+                        } else if (varIndex >= 2 && varIndex - 2 < members->memberCount) {
+                            FixedStr name((void* const*)(&((unsigned long long*)members->memberNames)[varIndex - 2]));  // src: GUESS (medium) member name string
                             if (name.data != *(void**)GetEmptyUserEvent()) {
                                 TempOperand tmp((char**)&name.data);
                                 UnlinkedTypes_Value_assign(operand, (unsigned*)&tmp);
@@ -147,8 +147,8 @@ extern "C" void sub_1414d79f0(BSScript__UnlinkedTypes__InstructionStream* func /
                     // local variable operand
                     unsigned int varIndex = 0;  // src: GUESS (medium) local index read from operand
                     BSScript_ByteCode_Argument_GetLocalVarIndex(operand, &varIndex);
-                    if (varIndex < locals->unk0A) {
-                        TempOperand tmp((char**)(locals->unk00)[varIndex].unk00);
+                    if (varIndex < locals->localCount) {
+                        TempOperand tmp((char**)(locals->localNames)[varIndex].unk00);
                         UnlinkedTypes_Value_assign(operand, (unsigned*)&tmp);
                     } else {
                         char msgBuf1[1024];  // src: GUESS (medium) formatted error text
@@ -159,7 +159,7 @@ extern "C" void sub_1414d79f0(BSScript__UnlinkedTypes__InstructionStream* func /
                     }
                 }
                 ++opIndex;
-            } while (opIndex < block->unk10);
+            } while (opIndex < block->operandCount);
         }
         block = (Struct_1414d79f0_block*)block->next;
     }

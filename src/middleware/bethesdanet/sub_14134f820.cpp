@@ -10,7 +10,7 @@ namespace {
 // Struct_14134f820_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14134f820_c {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14134f820_c) == 0xC, "Struct_14134f820_c layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_14134f820_d: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14134f820_d {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14134f820_d) == 0xC, "Struct_14134f820_d layout");
 }
@@ -82,7 +82,7 @@ extern "C" void* sub_14134f820(Struct_14134dc00* self, void** session /* src: GU
     SP sessionCopy = {0, 0};
     Struct_14134f820_c* c = (Struct_14134f820_c*)session[1];
     if (c) {
-        _InterlockedIncrement((volatile long*)&c->unk08);
+        _InterlockedIncrement((volatile long*)&c->refCount);
         c = (Struct_14134f820_c*)session[1];
     }
     sessionCopy.obj = session[0];
@@ -94,7 +94,7 @@ extern "C" void* sub_14134f820(Struct_14134dc00* self, void** session /* src: GU
     SP userSession = {0, 0};
     Struct_14134f820_d* d = (Struct_14134f820_d*)session[1];
     if (d) {
-        _InterlockedIncrement((volatile long*)&d->unk08);
+        _InterlockedIncrement((volatile long*)&d->refCount);
         d = (Struct_14134f820_d*)session[1];
     }
     userSession.obj = session[0];

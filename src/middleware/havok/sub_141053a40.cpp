@@ -26,7 +26,7 @@ namespace {
 // Struct_141053a40_page: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141053a40_page {
     unsigned char _pad_0[0x400];
-    unsigned char unk400[0x8];  // 400  src: SHAPE (embedded object: address only)
+    unsigned char nextPage[0x8];  // 400  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141053a40_page) == 0x408, "Struct_141053a40_page layout");
 }
@@ -35,7 +35,7 @@ namespace {
 // Struct_141053a40_pos: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141053a40_pos {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char nextItem[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141053a40_pos) == 0x28, "Struct_141053a40_pos layout");
 }
@@ -44,7 +44,7 @@ namespace {
 // Struct_141053a40_t: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141053a40_t {
     unsigned char _pad_0[0x400];
-    char* unk400;  // 400
+    char* nextPage;  // 400  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141053a40_t) == 0x408, "Struct_141053a40_t layout");
 }
@@ -52,7 +52,7 @@ static_assert(sizeof(Struct_141053a40_t) == 0x408, "Struct_141053a40_t layout");
 namespace {
 // Struct_141053a40_it: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141053a40_it {
-    char* unk00;  // 00
+    char* node;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x10];
     char* mine;  // 18  src: GUESS (low)
 };
@@ -185,8 +185,8 @@ extern "C" void sub_141053a40(NiExtraData* self, bool flag) {
             if (page) it = (Struct_141053a40_it*)front;
         } else {
             Struct_141053a40_t* t = (Struct_141053a40_t*)q.tail;
-            if (t && (char*)it >= (char*)&t->unk400) {
-                char* n = t->unk400;
+            if (t && (char*)it >= (char*)&t->nextPage) {
+                char* n = t->nextPage;
                 if (n) it = (Struct_141053a40_it*)n;
             }
         }
@@ -194,16 +194,16 @@ extern "C" void sub_141053a40(NiExtraData* self, bool flag) {
         for (;;) {
             char* end = q.back;
             Struct_141053a40_t* t = (Struct_141053a40_t*)q.tail;
-            if (t && end >= (char*)&t->unk400) {
-                char* n = t->unk400;
+            if (t && end >= (char*)&t->nextPage) {
+                char* n = t->nextPage;
                 if (n) end = n;
             }
             if ((char*)pos == end) break;
-            char* obj = it->unk00;
+            char* obj = it->node;
             (*(void (**)(char*, int))(*(char**)obj + 0x128))(obj, 0);
-            if (it->unk00 == (char*)self) mine = it->mine;
-            it = (Struct_141053a40_it*)&pos->unk20;
-            Struct_141054cc0* nextp = (Struct_141054cc0*)&page->unk400;
+            if (it->node == (char*)self) mine = it->mine;
+            it = (Struct_141053a40_it*)&pos->nextItem;
+            Struct_141054cc0* nextp = (Struct_141054cc0*)&page->nextPage;
             pos = (Struct_141053a40_pos*)it;
             if ((char*)it >= (char*)nextp) {
                 page = (Struct_141053a40_page*)nextp->unk00;

@@ -48,8 +48,8 @@ namespace {
 // Struct_14161d870_unk58: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14161d870_unk58 {
     unsigned char _pad_0[0x70];
-    char* unk70;                        // 70
-    char* unk78;                        // 78
+    char* bottomBar;                        // 70  src: GUESS (medium)
+    char* sizers;                        // 78  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14161d870_unk58) == 0x80, "Struct_14161d870_unk58 layout");
 }
@@ -78,8 +78,8 @@ struct Opaque_14161d870_unusedPtrB;
 namespace {
 // Struct_14161c710_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14161c710_list {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long first;           // 00  src: GUESS (medium)
+    unsigned long long last;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14161c710_list) == 0x10, "Struct_14161c710_list layout");
 }
@@ -297,8 +297,8 @@ void FilterSideBar::ProcessPendingInput(Struct_14161c710* pendingFlags /* src: G
     if (wantsCancel) {
         SendMarketplaceEvent_c1cc0(3u, "UIMenuCancel", 0, 0);
         Struct_14161c710_list* list = (Struct_14161c710_list*)this->unk60;  // src: GUESS (medium)
-        uint64_t itemCount = (int64_t)((uintptr_t)list->unk08 - (uintptr_t)list->unk00) >> 2;  // src: GUESS (medium)
-        int lastIndex = (itemCount <= 1) ? 0 : *(int*)((uintptr_t)list->unk00 + 4 * itemCount - 8);  // src: GUESS (low)
+        uint64_t itemCount = (int64_t)((uintptr_t)list->last - (uintptr_t)list->first) >> 2;  // src: GUESS (medium)
+        int lastIndex = (itemCount <= 1) ? 0 : *(int*)((uintptr_t)list->first + 4 * itemCount - 8);  // src: GUESS (low)
         UIPageManager_NavigateToPage_ee420((const void**)list, lastIndex, 0, 1);
     }
 
@@ -320,8 +320,8 @@ void FilterSideBar::ProcessPendingInput(Struct_14161c710* pendingFlags /* src: G
     if (wantsCancelAlt) {
         SendMarketplaceEvent_c1cc0(3u, "UIMenuCancel", 0, 0);
         Struct_14161c710_list* listAlt = (Struct_14161c710_list*)this->unk60;  // src: GUESS (medium)
-        uint64_t itemCountAlt = (int64_t)((uintptr_t)listAlt->unk08 - (uintptr_t)listAlt->unk00) >> 2;  // src: GUESS (medium)
-        int lastIndexAlt = (itemCountAlt <= 1) ? 0 : *(int*)((uintptr_t)listAlt->unk00 + 4 * itemCountAlt - 8);  // src: GUESS (low)
+        uint64_t itemCountAlt = (int64_t)((uintptr_t)listAlt->last - (uintptr_t)listAlt->first) >> 2;  // src: GUESS (medium)
+        int lastIndexAlt = (itemCountAlt <= 1) ? 0 : *(int*)((uintptr_t)listAlt->first + 4 * itemCountAlt - 8);  // src: GUESS (low)
         UIPageManager_NavigateToPage_ee420((const void**)listAlt, lastIndexAlt, 0, 1);
     }
 
@@ -670,7 +670,7 @@ long long FilterSideBar::InitSideBar() {
     } f;  // src: GUESS (medium) callback record passed to sub_1415e5de0
 
     Sizing_mpSizer_DeleteAllChildren((char*)this->unk58);
-    subList = (Struct_1415fc130*)*(long long***)&((Struct_14161d870_unk58*)this->unk58)->unk78;
+    subList = (Struct_1415fc130*)*(long long***)&((Struct_14161d870_unk58*)this->unk58)->sizers;
     firstObj = subList->unk00;
     firstVtbl = (Struct_141611f30*)*(long long*)subList->unk00;
     firstVfn98 = (void (*)(void*, long long))firstVtbl->unk98;
@@ -679,14 +679,14 @@ long long FilterSideBar::InitSideBar() {
     else
         firstVfn98(firstObj, 1);
 
-    secondObj = *(long long*)(((Struct_14161d870_unk58*)this->unk58)->unk78 + 8);
+    secondObj = *(long long*)(((Struct_14161d870_unk58*)this->unk58)->sizers + 8);
     secondVfn98 = *(void (**)(long long, long long))(*(long long*)secondObj + 0x98);
     if (*(char**)secondObj == Sizing_mpBoxSizer_vftable)
         (*(void (**)(long long, float, float, int, int, int))(*(long long*)secondObj + 0x70))(secondObj, 0.0f, 0.0f, 1, 0, 0);  // retail xmm1 = xmm2 = 0.0 (was v-pointers in rdx/r8; 2026-11-12)
     else
         secondVfn98(secondObj, 1);
 
-    thirdObj = *(long long*)(((Struct_14161d870_unk58*)this->unk58)->unk78 + 0x10);
+    thirdObj = *(long long*)(((Struct_14161d870_unk58*)this->unk58)->sizers + 0x10);
     thirdVfn98 = *(void (**)(long long, long long))(*(long long*)thirdObj + 0x98);
     if (*(char**)thirdObj == Sizing_mpBoxSizer_vftable)
         (*(void (**)(long long, float, float, int, int, int))(*(long long*)thirdObj + 0x70))(thirdObj, 0.0f, 0.0f, 1, 0, 0);  // retail xmm1 = xmm2 = 0.0 (was v-pointers in rdx/r8; 2026-11-12)
@@ -714,7 +714,7 @@ long long FilterSideBar::InitSideBar() {
     UIMenu_AddButtonRow((char*)this->unk58, backText, backId, &f, nullptr, nullptr, 0);
 
     {
-        char* ob = ((Struct_14161d870_unk58*)this->unk58)->unk70;  // src: GUESS (medium) bottom-bar object
+        char* ob = ((Struct_14161d870_unk58*)this->unk58)->bottomBar;  // src: GUESS (medium) bottom-bar object
         return (*(long long (**)(char*))(*(char**)ob + 0xB0))(ob);
     }
 }

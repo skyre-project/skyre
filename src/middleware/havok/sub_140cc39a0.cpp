@@ -10,8 +10,8 @@ namespace {
 // Struct_140cc39a0_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cc39a0_a2 {
     unsigned char _pad_0[0x30];
-    unsigned long long unk30;           // 30
-    unsigned long long unk38;           // 38
+    unsigned long long bodyA;           // 30  src: GUESS (low)
+    unsigned long long bodyB;           // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140cc39a0_a2) == 0x40, "Struct_140cc39a0_a2 layout");
 }
@@ -20,9 +20,9 @@ namespace {
 // Struct_140cc39a0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cc39a0_a1 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int earlyOutDistance;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x14];
-    void* unk20;  // 20
+    void* collector;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cc39a0_a1) == 0x28, "Struct_140cc39a0_a1 layout");
 }
@@ -31,7 +31,7 @@ namespace {
 // Struct_140cc39a0_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cc39a0_result {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int earlyOutDistance;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140cc39a0_result) == 0xC, "Struct_140cc39a0_result layout");
 }
@@ -49,8 +49,8 @@ struct __declspec(align(16)) OutRec {
 extern "C" unsigned __int64 sub_140cc39a0(__m128* flipOuter /* src: GUESS (medium) */, __m128* flipInput /* src: GUESS (medium) */) {
     __m128 x = _mm_xor_ps(*(const __m128*)kMask_SSS0, flipInput[1]);
     __m128 m = _mm_mul_ps(_mm_shuffle_ps(flipInput[1], flipInput[1], 0xFF), flipOuter[1]);
-    unsigned long long t = ((Struct_140cc39a0_a2*)flipInput)->unk38;
-    unsigned long long u = ((Struct_140cc39a0_a2*)flipInput)->unk30;
+    unsigned long long t = ((Struct_140cc39a0_a2*)flipInput)->bodyB;
+    unsigned long long u = ((Struct_140cc39a0_a2*)flipInput)->bodyA;
     OutRec o;
     o.v[1] = x;
     __m128 s = _mm_add_ps(m, flipInput[0]);
@@ -58,9 +58,9 @@ extern "C" unsigned __int64 sub_140cc39a0(__m128* flipOuter /* src: GUESS (mediu
     o.v[2] = x;
     o.v[0] = s;
     o.b = u;
-    hkpCdPointCollector* obj = (hkpCdPointCollector*)((Struct_140cc39a0_a1*)flipOuter)->unk20;
+    hkpCdPointCollector* obj = (hkpCdPointCollector*)((Struct_140cc39a0_a1*)flipOuter)->collector;
     obj->addCdPoint(&o);
-    Struct_140cc39a0_result* result = (Struct_140cc39a0_result*)*(unsigned long long*)&((Struct_140cc39a0_a1*)flipOuter)->unk20;
-    ((Struct_140cc39a0_a1*)flipOuter)->unk08 = result->unk08;
+    Struct_140cc39a0_result* result = (Struct_140cc39a0_result*)*(unsigned long long*)&((Struct_140cc39a0_a1*)flipOuter)->collector;
+    ((Struct_140cc39a0_a1*)flipOuter)->earlyOutDistance = result->earlyOutDistance;
     return (unsigned long long)result;
 }

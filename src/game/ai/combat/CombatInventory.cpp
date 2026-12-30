@@ -48,7 +48,7 @@ namespace {
 // Struct_1408279c0_holder: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1408279c0_holder {
     unsigned char _pad_0[0x1F8];
-    char* unk1F8;  // 1F8
+    char* race;  // 1F8  src: GUESS (low) (field of Actor)
 };
 }
 
@@ -114,7 +114,7 @@ namespace {
 // Struct_1408279c0_x1F8: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1408279c0_x1F8 {
     unsigned char _pad_0[0x138];
-    unsigned int unk138;  // 138
+    unsigned int bipedSlot;  // 138  src: GUESS (low)
 };
 }
 
@@ -504,7 +504,7 @@ namespace {
 // Struct_140824a00_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140824a00_unk00 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* item;  // 10  src: GUESS (low) (field of CombatInventoryItem)
 };
 static_assert(sizeof(Struct_140824a00_unk00) == 0x18, "Struct_140824a00_unk00 layout");
 }
@@ -519,7 +519,7 @@ static_assert(sizeof(Struct_140824a00_refObj) == 0x38, "Struct_140824a00_refObj 
 namespace {
 // Struct_140824a00_refSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140824a00_refSlot {
-    void* unk00;  // 00
+    void* inventoryItem;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140824a00_refSlot) == 0x8, "Struct_140824a00_refSlot layout");
 }
@@ -529,7 +529,7 @@ struct Struct_140824a00_owner {
     unsigned char _pad_0[0x28];
     unsigned int keyIndex;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x9C];
-    int unkC8;  // C8
+    int cacheCount;  // C8  src: GUESS (low) (field of CombatController)
     unsigned char _pad_CC[0x4];
     void* keyPtr;  // D0  src: GUESS (low)
 };
@@ -671,7 +671,7 @@ struct Struct_140825900_inner {
     unsigned char _pad_0[0x28];
     unsigned int handleVal;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x9C];
-    unsigned int unkC8;  // C8
+    unsigned int cacheCount;  // C8  src: GUESS (low) (field of CombatController)
     unsigned char _pad_CC[0x4];
     Struct_140825900_basePtr* basePtr;  // D0  src: GUESS (low)
 };
@@ -684,13 +684,13 @@ struct Struct_140825900_inner;
 namespace {
 // Struct_140825900_self: a record only this function uses, as far as it is known; src: SHAPE (used as CombatInventory by the code it comes from or goes to, field names from there)
 struct Struct_140825900_self {
-    Struct_140825900_inner* unk00;      // 00
+    Struct_140825900_inner* controller;      // 00  src: GUESS (medium)
     unsigned char inventoryArray[0xA8];          // 08  src: SHAPE (embedded object: address only)
     unsigned char primaryItemArray[0x18];          // B0  src: SHAPE (embedded object: address only)
     unsigned char secondaryItemArray[0x18];          // C8  src: SHAPE (embedded object: address only)
     char* equipSlotArray;                        // E0
     unsigned char _pad_E8[0x8];
-    unsigned char unkF0[0x28];             // F0  src: SHAPE (embedded object: address only)
+    unsigned char formMap[0x28];             // F0  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char desiredEquipment[0x30];  // 118  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (CombatInventory::DesiredEquipment)
     unsigned char currentEquipment[0x30];  // 148  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (CombatInventory::CurrentEquipment)
     unsigned char equippedItemArray[0x18];            // 178  src: SHAPE (embedded object: address only)
@@ -957,7 +957,7 @@ namespace {
 // Struct_1408269a0_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408269a0_ref {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char itemSlot[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of CombatInventoryItem)
 };
 static_assert(sizeof(Struct_1408269a0_ref) == 0x28, "Struct_1408269a0_ref layout");
 }
@@ -966,8 +966,8 @@ struct Opaque_1408269a0_childRef;
 namespace {
 // Struct_1408269a0_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408269a0_bucket {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* items;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -997,11 +997,11 @@ namespace {
 // Struct_140827300_base: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140827300_base {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
     unsigned char _pad_1B[0x75];
-    void* unk90;  // 90
+    void* enchantment;  // 90  src: GUESS (low)
     unsigned char _pad_98[0x105];
-    unsigned char unk19D;  // 19D
+    unsigned char weaponType;  // 19D  src: GUESS (low)
     unsigned char _pad_19E[0x2];
 };
 static_assert(sizeof(Struct_140827300_base) == 0x1A0, "Struct_140827300_base layout");
@@ -1009,7 +1009,7 @@ static_assert(sizeof(Struct_140827300_base) == 0x1A0, "Struct_140827300_base lay
 namespace {
 // Struct_140827300_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140827300_node {
-    long long unk00;                    // 00
+    long long extraList;                    // 00  src: GUESS (medium)
     long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140827300_node) == 0x10, "Struct_140827300_node layout");
@@ -1072,8 +1072,8 @@ namespace {
 // Struct_1408279c0_tempRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408279c0_tempRef {
     unsigned char _pad_0[0x20];
-    Struct_1408279c0_unk20* unk20;      // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    Struct_1408279c0_unk20* refObject;      // 20  src: GUESS (low)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408279c0_tempRef) == 0x30, "Struct_1408279c0_tempRef layout");
 }
@@ -1414,7 +1414,7 @@ namespace {
 // Struct_1408299d0_resolvedObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408299d0_resolvedObj {
     unsigned char _pad_0[0xF8];
-    char* unkF8;  // F8
+    char* currentProcess;  // F8  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_1408299d0_resolvedObj) == 0x100, "Struct_1408299d0_resolvedObj layout");
 }
@@ -1422,9 +1422,9 @@ namespace {
 // Struct_1408299d0_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408299d0_owner {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int attackerHandle;  // 28  src: GUESS (low) (field of CombatController)
     unsigned char _pad_2C[0x9C];
-    unsigned int unkC8;  // C8
+    unsigned int cacheCount;  // C8  src: GUESS (low) (field of CombatController)
     unsigned char _pad_CC[0x4];
     Struct_1408299d0_resolvedObj* resolvedObj;  // D0  src: GUESS (low)
 };
@@ -1433,11 +1433,11 @@ static_assert(sizeof(Struct_1408299d0_owner) == 0xD8, "Struct_1408299d0_owner la
 namespace {
 // Struct_1408299d0_s: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408299d0_s {
-    Struct_1408299d0_owner* unk00;  // 00
+    Struct_1408299d0_owner* controller;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x170];
-    Struct_1408299d0_unk178_el* unk178;  // 178
+    Struct_1408299d0_unk178_el* equippedItems;  // 178  src: GUESS (medium)
     unsigned char _pad_180[0x8];
-    unsigned int unk188;  // 188
+    unsigned int equippedCount;  // 188  src: GUESS (medium)
     unsigned char _pad_18C[0x4];
 };
 static_assert(sizeof(Struct_1408299d0_s) == 0x190, "Struct_1408299d0_s layout");
@@ -1808,7 +1808,7 @@ float CombatInventory::CalculateMaximumDPS() {
     Struct_140824a00_owner* owner = (Struct_140824a00_owner*)query->unk00;  // src: GUESS (medium)
     unsigned keyIdx;  // src: GUESS (medium)
     TESObjectREFR* keyPtr;  // src: GUESS (medium) [retyped keyPtr -> TESObjectREFR: GUESS (confidence: medium), read off the code]
-    if (owner->unkC8) {
+    if (owner->cacheCount) {
         keyPtr = (TESObjectREFR*)owner->keyPtr;
         keyIdx = 0;
     } else {
@@ -1841,12 +1841,12 @@ float CombatInventory::CalculateMaximumDPS() {
         outPtr = (char*)keyPtr;
     }
     RefHold hold = {handlePtr};  // src: GUESS (low)
-    Struct_140824a00_refObj* refObj = (Struct_140824a00_refObj*)refSlot->unk00;  // src: GUESS (medium)
+    Struct_140824a00_refObj* refObj = (Struct_140824a00_refObj*)refSlot->inventoryItem;  // src: GUESS (medium)
     TESAmmo* typeArg = 0;  // src: GUESS (low)
     // Type argument is only taken when the object's virtual query reports kind 2.
     if (((unsigned int (*)(char*))(*(const CombatInventoryItem_vtbl**)refObj)->GetType)((char*)refObj) == 2)
         typeArg = (TESAmmo*)refObj->type;
-    float result = CombatUtilities_CalculateItemDPS(keyPtr, ((Struct_140824a00_unk00*)refSlot->unk00)->unk10, typeArg);
+    float result = CombatUtilities_CalculateItemDPS(keyPtr, ((Struct_140824a00_unk00*)refSlot->inventoryItem)->item, typeArg);
     return result;
 }
 
@@ -2121,10 +2121,10 @@ void CombatInventory::SaveGame(BGSSaveGameBuffer* saveBuffer /* src: GUESS (medi
 // sub_140825900: deserializes object fields, ref-counted arrays, and hash table entries from stream
 void CombatInventory::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: FO4_PDB */) {
     SKD_FN(140825900);
-    Struct_140825900_inner* inner = ((Struct_140825900_self*)this)->unk00;  // src: GUESS (low) -- pointer stored at offset 0
+    Struct_140825900_inner* inner = ((Struct_140825900_self*)this)->controller;  // src: GUESS (low) -- pointer stored at offset 0
     Struct_140825900_basePtr* basePtr;  // src: GUESS (low) -- resolved owner pointer
     unsigned int handleVal;  // src: GUESS (low) -- handle used to resolve basePtr
-    if (inner->unkC8 != 0) {
+    if (inner->cacheCount != 0) {
         basePtr = inner->basePtr;
         handleVal = 0;
     } else {
@@ -2286,7 +2286,7 @@ void CombatInventory::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name src: 
         TESForm* resolved = TESForm_GetFormByNumericID(key);
         int val = 0;
         apLoadGameBuffer->LoadDataEndian(&val, 4);
-        BSTScatterTable_Insert_2a650((char*)&((Struct_140825900_self*)this)->unkF0, (unsigned long long*)&resolved, &val);
+        BSTScatterTable_Insert_2a650((char*)&((Struct_140825900_self*)this)->formMap, (unsigned long long*)&resolved, &val);
     }
 }
 
@@ -2752,7 +2752,7 @@ bool CombatInventory::AddItem(volatile int* obj /* src: GUESS (medium) */, BGSEq
     entry.idx = ((unsigned int (*)(void* self, BGSEquipSlot* node))CombatInventory_GetSlot)(self, node);
     if (!entry.idx)
         return result;
-    *(Pair*)((Struct_1408269a0_ref*)ref)->unk20 = entry;
+    *(Pair*)((Struct_1408269a0_ref*)ref)->itemSlot = entry;
     long long key = ((int (*)(volatile int*))(*(const CombatInventoryItem_vtbl**)ref)->GetCategory)(ref);  // src: GUESS (medium) bucket key
     Struct_1408269a0_bucket* bucket = (Struct_1408269a0_bucket*)(self + key * 0x18 + 8);  // src: GUESS (medium) sorted table for key
     unsigned pos = 0xFFFFFFFFu;  // src: GUESS (medium) insert position, 0xFFFFFFFF = not found
@@ -2765,7 +2765,7 @@ bool CombatInventory::AddItem(volatile int* obj /* src: GUESS (medium) */, BGSEq
         } else {
             while (pos == 0xFFFFFFFFu) {
                 int mid = lo + ((hi - lo) >> 1);  // src: GUESS (medium) midpoint
-                int cmp = CompareCombatInventoryItems(&ref, &((void**)bucket->unk00)[(long long)mid]);  // src: GUESS (medium) comparison result
+                int cmp = CompareCombatInventoryItems(&ref, &((void**)bucket->items)[(long long)mid]);  // src: GUESS (medium) comparison result
                 if (cmp <= 0) {
                     if (cmp >= 0)
                         pos = lo + ((hi - lo) >> 1);
@@ -2790,8 +2790,8 @@ bool CombatInventory::AddItem(volatile int* obj /* src: GUESS (medium) */, BGSEq
     void* allocArgs[2];  // src: GUESS (medium) args for growth call
     allocArgs[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     allocArgs[1] = bucket;
-    if (BSTArrayBase_InsertUninitialized(&bucket->count, allocArgs, bucket->unk00, bucket->unk08, pos, 8)) {
-        volatile int** slot = (volatile int**)(&((void**)bucket->unk00)[(long long)pos]);  // src: GUESS (medium) destination slot
+    if (BSTArrayBase_InsertUninitialized(&bucket->count, allocArgs, bucket->items, bucket->capacity, pos, 8)) {
+        volatile int** slot = (volatile int**)(&((void**)bucket->items)[(long long)pos]);  // src: GUESS (medium) destination slot
         *slot = ref;
         volatile int* cur = ref;  // src: GUESS (medium) slot value being stored
         if (cur)
@@ -2821,17 +2821,17 @@ __int64 CombatInventory::StoreItemData(Struct_1408272b0* ctx /* src: GUESS (low)
     Struct_140827300_base* base = (Struct_140827300_base*)ctx->object;  // src: GUESS (medium)
     if (ctx->unk08) {
         // Only applies to one form type/subtype; the threshold comes from the item's gold value.
-        if (base->unk1A == 0x29 && base->unk19D == 8) {
-            float threshold = ((float (*)(MagicItem* self, Actor* p))MagicItem_CalculateTotalGoldValue)((MagicItem*)base->unk90, 0);  // src: GUESS (medium)
+        if (base->formType == 0x29 && base->weaponType == 8) {
+            float threshold = ((float (*)(MagicItem* self, Actor* p))MagicItem_CalculateTotalGoldValue)((MagicItem*)base->enchantment, 0);  // src: GUESS (medium)
             Struct_140827300_node* node = (Struct_140827300_node*)ctx->unk08;  // src: GUESS (medium)
             while (node) {
-                if (!node->unk00)
+                if (!node->extraList)
                     break;
                 // ExtraDataList::GetCharge per known-name table
-                float charge = ExtraDataList_GetCurrentCharge((void*)node->unk00);  // src: GUESS (medium)
+                float charge = ExtraDataList_GetCurrentCharge((void*)node->extraList);  // src: GUESS (medium)
                 if (charge >= 0.0f && charge < threshold) {
                     // BaseExtraList::GetCount per known-name table; only the low 16 bits are used
-                    int count = (short)ExtraDataList_GetCount_648f0((void*)node->unk00);  // src: GUESS (low)
+                    int count = (short)ExtraDataList_GetCount_648f0((void*)node->extraList);  // src: GUESS (low)
                     adjusted -= count;
                 }
                 node = (Struct_140827300_node*)node->next;
@@ -2993,7 +2993,7 @@ __int64 CombatInventory::AddArmor(TESObjectARMO* target /* src: GUESS (medium) *
         refObj = holder[0];
     }
     holder[1] = refObj;
-    if (((bool (*)(char*, unsigned))&BGSBipedObjectForm_FillsBipedSlot_AtOffset_0x1b0)((char*)target, ((Struct_1408279c0_x1F8*)(((Struct_1408279c0_holder*)holder[1])->unk1F8))->unk138)) {
+    if (((bool (*)(char*, unsigned))&BGSBipedObjectForm_FillsBipedSlot_AtOffset_0x1b0)((char*)target, ((Struct_1408279c0_x1F8*)(((Struct_1408279c0_holder*)holder[1])->race))->bipedSlot)) {
         targetCtx = (BGSEquipSlot*)((char* (*)(char*)) & BGSEquipType_GetEquipSlotForForm)((char*)target);
         if (CombatInventory_CheckSlot(self, targetCtx)) {
             float shieldValue = CombatInventoryItemShield_CalculateScore_2ddd0((CombatController*)self->combatController, target);  // src: GUESS (low) (first arg to sub_14082dc20)
@@ -3007,8 +3007,8 @@ __int64 CombatInventory::AddArmor(TESObjectARMO* target /* src: GUESS (medium) *
         }
     }
     // release refcounted temp: drop ref, free when it hits zero
-    if (tempRef && (_InterlockedDecrement((volatile long*)&tempRef->unk28) & 0x3FF) == 0)
-        ((NiRefObject*)&tempRef->unk20)->DeleteThis();
+    if (tempRef && (_InterlockedDecrement((volatile long*)&tempRef->refCount) & 0x3FF) == 0)
+        ((NiRefObject*)&tempRef->refObject)->DeleteThis();
     return result;
 }
 
@@ -3670,14 +3670,14 @@ void CombatInventory::VerifyEquippedItems() {
     SKD_FN(1408299d0);
     Struct_1408299d0_s* self = (Struct_1408299d0_s*)this;
     Struct_1408299d0_s* s = self;  // src: GUESS (medium) (self viewed as raw bytes for offset access)
-    Struct_1408299d0_owner* owner = s->unk00;  // src: GUESS (medium) (first field of self is the owner)
+    Struct_1408299d0_owner* owner = s->controller;  // src: GUESS (medium) (first field of self is the owner)
     Struct_1408299d0_resolvedObj* resolvedObj;  // src: GUESS (medium) (object resolved from owner)
     unsigned handle;  // src: GUESS (medium) (owner handle, zero when unresolved)
-    if (owner->unkC8 != 0) {
+    if (owner->cacheCount != 0) {
         resolvedObj = owner->resolvedObj;
         handle = 0;
     } else {
-        handle = owner->unk28;
+        handle = owner->attackerHandle;
         resolvedObj = nullptr;
     }
 
@@ -3699,16 +3699,16 @@ void CombatInventory::VerifyEquippedItems() {
     typedef void* (*CheckFn)(void*);
     CheckFn checkFn = (CheckFn)&BGSEquipType_GetEquipSlotForForm;  // src: GUESS (low) (type-punned callback used as predicate)
 
-    for (unsigned idx = 0; idx < s->unk188; ++idx) {  // src: GUESS (medium) (loop over +0x178 array)
-        EntrySlot* slot = (EntrySlot*)(s->unk178)[idx].unk00;  // src: GUESS (medium)
+    for (unsigned idx = 0; idx < s->equippedCount; ++idx) {  // src: GUESS (medium) (loop over +0x178 array)
+        EntrySlot* slot = (EntrySlot*)(s->equippedItems)[idx].unk00;  // src: GUESS (medium)
         if (checkFn(slot->node->val10)) {
             void* v = slot->node->val10;  // src: GUESS (low)
             void* expected = (v != pUnarmed) ? v : nullptr;  // src: GUESS (low)
-            TESBoundObject* actual = AIProcess_GetEquippedItem((AIProcess*)resolvedObj->unkF8, (BGSEquipSlot*)slot->node->key20);  // src: GUESS (low)
+            TESBoundObject* actual = AIProcess_GetEquippedItem((AIProcess*)resolvedObj->currentProcess, (BGSEquipSlot*)slot->node->key20);  // src: GUESS (low)
             if (actual != expected) {
                 EntryNode* node = slot->node;  // src: GUESS (medium)
-                (*(void (**)(void*, void*))(*(char**)node + 0x90))(node, s->unk00);
-                BSTArray_NiPointer_EraseRange(&s->unk178, idx, 1);
+                (*(void (**)(void*, void*))(*(char**)node + 0x90))(node, s->controller);
+                BSTArray_NiPointer_EraseRange(&s->equippedItems, idx, 1);
                 --idx;
             }
         }

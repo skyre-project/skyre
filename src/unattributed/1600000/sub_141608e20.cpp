@@ -5,7 +5,7 @@ namespace {
 // Struct_141608e20_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141608e20_item {
     unsigned char _pad_0[0x38];
-    char* unk38;  // 38
+    char* target;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141608e20_item) == 0x40, "Struct_141608e20_item layout");
 }
@@ -14,7 +14,7 @@ namespace {
 // Struct_141608e20_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141608e20_slot {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* target;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141608e20_slot) == 0x40, "Struct_141608e20_slot layout");
 }
@@ -23,9 +23,9 @@ namespace {
 // Struct_141608e20_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141608e20_self {
     unsigned char _pad_0[0x78];
-    unsigned char unk78[0x8];           // 78
-    void* unk80;                        // 80
-    void* unk88;                        // 88
+    unsigned char functions[0x8];           // 78  src: GUESS (medium)
+    void* end;                        // 80  src: GUESS (medium)
+    void* capacityEnd;                        // 88  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141608e20_self) == 0x90, "Struct_141608e20_self layout");
 }
@@ -47,16 +47,16 @@ struct ReleaseGuard {
 
 extern "C" void sub_141608e20(Struct_141608e20_self* self /* src: GUESS (high) */, Struct_141608e20_item* item /* src: GUESS (medium) */) {
     ReleaseGuard g = {(char*)item};  // src: GUESS (low) (RAII guard releasing item+0x38 on exit)
-    Struct_141608e20_slot* slot = (Struct_141608e20_slot*)self->unk80;  // src: GUESS (medium) (current end of slot array)
-    if ((char*)self->unk88 == (char*)slot) {
+    Struct_141608e20_slot* slot = (Struct_141608e20_slot*)self->end;  // src: GUESS (medium) (current end of slot array)
+    if ((char*)self->capacityEnd == (char*)slot) {
         // Array is full: grow it instead of appending in place.
-        std_vector_function_Emplace_reallocate(&self->unk78, slot, item);
+        std_vector_function_Emplace_reallocate(&self->functions, slot, item);
     } else {
-        slot->unk38 = 0;
-        char* child = item->unk38;  // src: GUESS (medium) (object handed to the new slot)
+        slot->target = 0;
+        char* child = item->target;  // src: GUESS (medium) (object handed to the new slot)
         if (child) {
-            slot->unk38 = (*(void* (**)(void*, char*))(*(char**)child))(child, (char*)slot);
+            slot->target = (*(void* (**)(void*, char*))(*(char**)child))(child, (char*)slot);
         }
-        *(char**)&self->unk80 += 0x40;
+        *(char**)&self->end += 0x40;
     }
 }

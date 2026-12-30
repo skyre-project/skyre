@@ -18,9 +18,9 @@ namespace {
 // Struct_140870a80_runtime: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140870a80_runtime {
     unsigned char _pad_0[0x138];
-    void* unk138;  // 138
+    void* currentNode;  // 138  src: GUESS (medium)
     unsigned char _pad_140[0x18];
-    long long unk158;  // 158
+    long long controller;  // 158  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140870a80_runtime) == 0x160, "Struct_140870a80_runtime layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_140870a80_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140870a80_self {
     void* slots;                        // 00  src: GUESS (low)
-    unsigned int unk08;                 // 08
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -58,7 +58,7 @@ extern "C" void* sub_140870a80(Struct_140870a80_self* self /* src: GUESS (medium
     loadBuffer->LoadDataEndian(&self->unk18, 4);
     Struct_140870a80_runtime* runtime = (Struct_140870a80_runtime*)*(char**)(((char**)__readgsqword(0x58))[g_tls_index] + 0x6a0);  // src: GUESS (low)
     unsigned count = loadBuffer->ReadVarCount();  // src: GUESS (medium)
-    if (!count || (oldCount = self->count, count == oldCount) || (capacity = self->unk08, count <= capacity) || (capacity ? (resized = BSTArrayHeapAllocator_Reallocate(self, count, oldCount, 0, 0, 8)) : (resized = BSTArrayHeapAllocator_Allocate(self, count, capacity + 8)), resized)) {
+    if (!count || (oldCount = self->count, count == oldCount) || (capacity = self->capacity, count <= capacity) || (capacity ? (resized = BSTArrayHeapAllocator_Reallocate(self, count, oldCount, 0, 0, 8)) : (resized = BSTArrayHeapAllocator_Allocate(self, count, capacity + 8)), resized)) {
         self->count = count;
     }
     if (count) {
@@ -71,9 +71,9 @@ extern "C" void* sub_140870a80(Struct_140870a80_self* self /* src: GUESS (medium
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             void* obj = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x198, 0, false);  // src: GUESS (medium)
             if (obj)
-                obj = CombatBehaviorThread_ctor(obj, (CombatBehaviorNode*)runtime->unk158, runtime);
+                obj = CombatBehaviorThread_ctor(obj, (CombatBehaviorNode*)runtime->controller, runtime);
             *(void**)(slots + offset) = obj;
-            CombatBehaviorThread_SetCurrentNode(obj, runtime->unk138);
+            CombatBehaviorThread_SetCurrentNode(obj, runtime->currentNode);
             CombatBehaviorThread::Load(loadBuffer, (CombatBehaviorThread*)*(char**)(slots + offset));
             offset += 8;
             --remaining;

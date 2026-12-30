@@ -14,7 +14,7 @@ namespace {
 // Struct_140c65980_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c65980_v7 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* classPointer;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c65980_v7) == 0x18, "Struct_140c65980_v7 layout");
 }
@@ -23,9 +23,9 @@ namespace {
 // Struct_140c65980_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c65980_obj {
     void* unk00;                        // 00
-    long long unk08;                    // 08
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    void* unk20;                        // 20
+    long long refCount;                    // 08  src: GUESS (low)
+    unsigned char variant[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* classRegistry;                        // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c65980_obj) == 0x28, "Struct_140c65980_obj layout");
 }
@@ -52,7 +52,7 @@ extern "C" hkDataObjectImpl* sub_140c65980(hkVariant* object /* src: GUESS (low)
         void* className = (void*)hkClass_getName((char*)(void*)object->class_);
         Struct_140c65980_v7* foundClass = (Struct_140c65980_v7*)(*(void* (**)(void*, void*))(registryVtable + 0x48))(a2, className);
         if (foundClass) {
-            *(void**)&object->class_ = foundClass->unk10;
+            *(void**)&object->class_ = foundClass->classPointer;
         } else {
             void* errorStream[4];
             char buffer[512];
@@ -72,9 +72,9 @@ extern "C" hkDataObjectImpl* sub_140c65980(hkVariant* object /* src: GUESS (low)
     hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* mm = Value->heap;
     Struct_140c65980_obj* obj = (Struct_140c65980_obj*)mm->blockAlloc(0x28);
-    obj->unk08 = 0xffff;
+    obj->refCount = 0xffff;
     obj->unk00 = hkDataObjectNative_vftable;
-    sub_140ab05b0((char*)&obj->unk10, (char*)object);
-    obj->unk20 = a2;
+    sub_140ab05b0((char*)&obj->variant, (char*)object);
+    obj->classRegistry = a2;
     return (hkDataObjectImpl*)obj;
 }

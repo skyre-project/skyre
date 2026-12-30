@@ -8,14 +8,14 @@ namespace {
 // Struct_140d63150_movieRoot_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d63150_movieRoot_h {
     unsigned char _pad_0[0x2694];
-    unsigned char unk2694[0x8];  // 2694
+    unsigned char focusGroups[0x8];  // 2694  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140d63150_movieRoot_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d63150_movieRoot_el {
-    signed char unk00;                  // 00
+    signed char isFocusRectShown;                  // 00  src: GUESS (low)
     unsigned char _pad_1[0x4F];         // 01
 };
 }
@@ -24,7 +24,7 @@ namespace {
 // Struct_140d63150_v5: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d63150_v5 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d63150_v5) == 0xC, "Struct_140d63150_v5 layout");
 }
@@ -33,7 +33,7 @@ namespace {
 // Struct_140d63150_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d63150_v10 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140d63150_v10) == 0x10, "Struct_140d63150_v10 layout");
@@ -42,7 +42,7 @@ static_assert(sizeof(Struct_140d63150_v10) == 0x10, "Struct_140d63150_v10 layout
 namespace {
 // Struct_140d63150_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d63150_v9 {
-    int unk00;  // 00
+    int refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* focusedCharacter;  // 08  src: GUESS (low)
 };
@@ -60,16 +60,16 @@ extern "C" bool sub_140d63150(char* movieRoot /* src: GUESS (medium) */, GFxButt
         Struct_140d63150_v10* focusedCharacter = (Struct_140d63150_v10*)weakProxy->focusedCharacter;
         if (focusedCharacter) {
             unk08 = weakProxy->focusedCharacter;
-            ((Struct_140d63150_v5*)unk08)->unk08 = ++focusedCharacter->unk08 + 1;
+            ((Struct_140d63150_v5*)unk08)->refCount = ++focusedCharacter->refCount + 1;
             GRefCountNTSImpl_Release(unk08);
             GRefCountNTSImpl_Release(unk08);
         } else {
-            if ((weakProxy->unk00)-- == 1) {
+            if ((weakProxy->refCount)-- == 1) {
                 void* obj = GMemory_pGlobalHeap;
                 (*(void (**)(void*, void*))(*(char**)obj + 0x60))(obj, weakProxy);
             }
             ((void**)movieRoot)[groupOffset] = 0;
         }
     }
-    return unk08 == buttonCharacter && *(char*)&((Struct_140d63150_movieRoot_el*)((Struct_140d63150_movieRoot_h*)movieRoot)->unk2694)[(unsigned long long)(unsigned char)movieRoot[controllerIndex + 0x2b4c]].unk00;
+    return unk08 == buttonCharacter && *(char*)&((Struct_140d63150_movieRoot_el*)((Struct_140d63150_movieRoot_h*)movieRoot)->focusGroups)[(unsigned long long)(unsigned char)movieRoot[controllerIndex + 0x2b4c]].isFocusRectShown;
 }

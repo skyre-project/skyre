@@ -17,7 +17,7 @@ namespace {
 struct Struct_141295360_req {
     void* unk00;  // 00
     unsigned char _pad_8[0x40];
-    unsigned char unk48[0x40];          // 48
+    unsigned char callback[0x40];          // 48  src: GUESS (medium)
     void* dlContext;                        // 88  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141295360_req) == 0x90, "Struct_141295360_req layout");
@@ -28,8 +28,8 @@ namespace {
 struct Struct_141295360_dlCtx {
     void* stInit;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x10];
-    void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* buffer;                        // 18  src: GUESS (medium)
+    void* bufferSize;                        // 20  src: GUESS (medium)
     unsigned char _pad_28[0x10];
     void* userField;  // 38  src: GUESS (low)
 };
@@ -400,8 +400,8 @@ uint64_t BSPlatform__BSBNETFile__marketplaceDownload::DownloadFile(const char* b
         destPath->len = 0;
         BSString_Set_0d710((BSStr*)destPath, pathCstr, 0);
 
-        dlCtx->unk18 = nullptr;
-        dlCtx->unk20 = (void*)chunkSz;
+        dlCtx->buffer = nullptr;
+        dlCtx->bufferSize = (void*)chunkSz;
         BSStr_141295360* dlUrl = (BSStr_141295360*)((void**)dlCtx + 5);
         dlUrl->data = nullptr;
         dlUrl->len = 0;
@@ -416,16 +416,16 @@ uint64_t BSPlatform__BSBNETFile__marketplaceDownload::DownloadFile(const char* b
         dlCtx->stInit = stInit;
 
         if (stInit && BSSystemFileStorage_IsGood((char*)stInit)) {
-            uint64_t allocSz = (uint64_t)dlCtx->unk20;
+            uint64_t allocSz = (uint64_t)dlCtx->bufferSize;
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-            dlCtx->unk18 = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSz, 0, false);
+            dlCtx->buffer = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSz, 0, false);
         }
     } else {
         dlCtx = nullptr;
     }
 
-    if (dlCtx->stInit && BSSystemFileStorage_IsGood((char*)dlCtx->stInit) && dlCtx->unk18) {
+    if (dlCtx->stInit && BSSystemFileStorage_IsGood((char*)dlCtx->stInit) && dlCtx->buffer) {
         TempVec tv = {0, 0, 0};
         (*(void (**)(char*, TempVec*))(*(char**)self + 0x30))(self, &tv);
 
@@ -448,7 +448,7 @@ uint64_t BSPlatform__BSBNETFile__marketplaceDownload::DownloadFile(const char* b
             if (req) {
                 ((BSPlatform__BSAsyncRequestBase*)req)->BSAsyncRequestBase((void**)&dr);
                 req->unk00 = vtbl_141ad16e8;
-                FuncBuf* dstFn = (FuncBuf*)&req->unk48;
+                FuncBuf* dstFn = (FuncBuf*)&req->callback;
                 dstFn->impl = nullptr;
                 void* srcImpl = callback->impl;
                 if (srcImpl) {

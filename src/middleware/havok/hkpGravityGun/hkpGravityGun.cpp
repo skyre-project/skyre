@@ -34,9 +34,9 @@ namespace {
 // Struct_140ba79e0_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ba79e0_target {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x130];         // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk150[0x70];         // 150  src: SHAPE (embedded object: address only)
-    unsigned char unk1C0[0x8];          // 1C0  src: SHAPE (embedded object: address only)
+    unsigned char collidable[0x130];         // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char motion[0x70];         // 150  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char position[0x8];          // 1C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ba79e0_target) == 0x1C8, "Struct_140ba79e0_target layout");
 }
@@ -45,8 +45,8 @@ namespace {
 // Struct_140ba79e0_group: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ba79e0_group {
     unsigned char _pad_0[0x60];
-    char* unk60;                        // 60
-    int unk68;                          // 68
+    char* entities;                        // 60  src: GUESS (medium)
+    int entityCount;                          // 68  src: GUESS (medium)
     unsigned char _pad_6C[0x4];
 };
 static_assert(sizeof(Struct_140ba79e0_group) == 0x70, "Struct_140ba79e0_group layout");
@@ -139,12 +139,12 @@ void* hkpGravityGun::pickBody(void* a2__p, void* skipBody /* src: GUESS (medium)
             do {
                 int32_t j = 0;
                 Struct_140ba79e0_group* group = (Struct_140ba79e0_group*)*(char**)((char*)curList->data + offsetI);
-                if (group->unk68 > 0) {
+                if (group->entityCount > 0) {
                     int64_t offsetJ = 0;
                     do {
-                        Struct_140ba79e0_target* target = (Struct_140ba79e0_target*)*(char**)(group->unk60 + offsetJ);
+                        Struct_140ba79e0_target* target = (Struct_140ba79e0_target*)*(char**)(group->entities + offsetJ);
                         __m128 localPos;
-                        hkVector4_setTransformedInversePos(&localPos, viewXf, (const __m128*)&target->unk1C0);
+                        hkVector4_setTransformedInversePos(&localPos, viewXf, (const __m128*)&target->position);
 
                         float px = _mm_cvtss_f32(localPos);
                         if (px >= minX && px <= this->maxDistOfObjectPicked && (void*)target != skipBody) {
@@ -154,7 +154,7 @@ void* hkpGravityGun::pickBody(void* a2__p, void* skipBody /* src: GUESS (medium)
                             float absY = _mm_cvtss_f32(_mm_and_ps(pyVec, absMask));
                             float score = (absZ + absY) / (px + xBias);
 
-                            if (bhkRigidBody_GetInverseMass(&target->unk150) > this->maxMassOfObjectPicked) {
+                            if (bhkRigidBody_GetInverseMass(&target->motion) > this->maxMassOfObjectPicked) {
                                 score += minX;
                             }
 
@@ -178,7 +178,7 @@ void* hkpGravityGun::pickBody(void* a2__p, void* skipBody /* src: GUESS (medium)
 
                                 collector.vftable = vtbl_141867638;
                                 rayInput.from = viewXf[3];
-                                rayInput.to = *(__m128*)&target->unk1C0;
+                                rayInput.to = *(__m128*)&target->position;
                                 collector.rootCollidable = nullptr;
                                 collector.hitFraction = 1.0f;
                                 *(uint64_t*)&collector.extraInfo = 0xFFFFFFFFFFFFFFFFULL;
@@ -189,7 +189,7 @@ void* hkpGravityGun::pickBody(void* a2__p, void* skipBody /* src: GUESS (medium)
                                 rayInput.filterInfo = 0;
 
                                 hkpWorld_castRay(world, &rayInput, &collector);
-                                if (!collector.rootCollidable || collector.rootCollidable == (void*)&target->unk20) {
+                                if (!collector.rootCollidable || collector.rootCollidable == (void*)&target->collidable) {
                                     bestScore = score;
                                     bestTarget = target;
                                 }
@@ -198,7 +198,7 @@ void* hkpGravityGun::pickBody(void* a2__p, void* skipBody /* src: GUESS (medium)
                     next_target:
                         ++j;
                         offsetJ += 8;
-                    } while (j < group->unk68);
+                    } while (j < group->entityCount);
                 }
                 ++i;
                 offsetI += 8;

@@ -26,7 +26,7 @@ namespace {
 // Struct_140dd8690_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dd8690_o {
     unsigned char _pad_0[0xF0];
-    Struct_140dd8690_unkF0* unkF0;  // F0
+    Struct_140dd8690_unkF0* globalContext;  // F0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dd8690_o) == 0xF8, "Struct_140dd8690_o layout");
 }
@@ -35,7 +35,7 @@ namespace {
 // Struct_140dd8690_o2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dd8690_o2 {
     unsigned char _pad_0[0xF8];
-    unsigned char unkF8;  // F8
+    unsigned char swfVersion;  // F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dd8690_o2) == 0xF9, "Struct_140dd8690_o2 layout");
 }
@@ -44,7 +44,7 @@ namespace {
 // Struct_140dd8690_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dd8690_v11 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dd8690_v11) == 0x14, "Struct_140dd8690_v11 layout");
 }
@@ -53,7 +53,7 @@ namespace {
 // Struct_140dd8690_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dd8690_v9 {
     unsigned char _pad_0[0xF0];
-    Struct_140dd8690_unkF0_2* unkF0;  // F0
+    Struct_140dd8690_unkF0_2* globalContext;  // F0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dd8690_v9) == 0xF8, "Struct_140dd8690_v9 layout");
 }
@@ -71,7 +71,7 @@ extern "C" char sub_140dd8690(GFxButtonCharacter* self, int member, unsigned cha
     if (member != 0x24) {
         if (member == 0x45) {
             Struct_140dd8690_o* o = (Struct_140dd8690_o*)((char* (*)(char*))((const GFxButtonCharacter_vtbl*)self->__vftable)->GetASEnvironment)((char*)self);
-            if (o->unkF0->unk558 == 1) {
+            if (o->globalContext->unk558 == 1) {
                 unsigned char isEnabled = (*(unsigned int*)&self->unkE8 >> 11) & 1;
                 GASValue_DropRefs(out);
                 *out = 2;
@@ -82,11 +82,11 @@ extern "C" char sub_140dd8690(GFxButtonCharacter* self, int member, unsigned cha
         return 0;
     }
     Struct_140dd8690_o2* o2 = (Struct_140dd8690_o2*)((char* (*)(char*))((const GFxButtonCharacter_vtbl*)self->__vftable)->GetASEnvironment)((char*)self);
-    if (o2->unkF8 < 8)
+    if (o2->swfVersion < 8)
         return 0;
     if (self->unk118) {
         Struct_140dd8690_v9* environment = (Struct_140dd8690_v9*)((char* (*)(char*))((const GFxButtonCharacter_vtbl*)self->__vftable)->GetASEnvironment)((char*)self);
-        char* obj = environment->unkF0->unk520;
+        char* obj = environment->globalContext->unk520;
         char* rectBuffer = (*(char* (**)(char*, int, int))(*(char**)obj + 0x50))(obj, 0x68, 0);
         Struct_140dd8690_v11* rectangleObject;
         if (rectBuffer)
@@ -106,10 +106,10 @@ extern "C" char sub_140dd8690(GFxButtonCharacter* self, int member, unsigned cha
         GASValue_SetAsObject((char*)out, (char*)rectangleObject);
         if (!rectangleObject)
             return 1;
-        int unk10 = rectangleObject->unk10;
+        int unk10 = rectangleObject->refCount;
         if ((unk10 & 0x3FFFFFF) == 0)
             return 1;
-        rectangleObject->unk10 = unk10 - 1;
+        rectangleObject->refCount = unk10 - 1;
         GRefCountBaseGC_323_ReleaseInternal((char*)rectangleObject);
         return 1;
     }

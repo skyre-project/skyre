@@ -13,11 +13,11 @@ namespace {
 // Struct_14104f260_entity: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14104f260_entity {
     unsigned char _pad_0[0x2C];
-    unsigned short unk2C;  // 2C
+    unsigned short islandIndex;  // 2C  src: GUESS (medium)
     unsigned char _pad_2E[0x4];
-    unsigned char unk32;  // 32
+    unsigned char flags;  // 32  src: GUESS (medium)
     unsigned char _pad_33[0x2D];
-    void* unk60;  // 60
+    void* entities;  // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14104f260_entity) == 0x68, "Struct_14104f260_entity layout");
 }
@@ -35,7 +35,7 @@ namespace {
 // Struct_14104f260_penetrationUtils: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14104f260_penetrationUtils {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* items;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     unsigned int ragdollCount;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -47,7 +47,7 @@ namespace {
 // Struct_14104f260_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14104f260_record {
     unsigned char _pad_0[0x2C];
-    unsigned short unk2C;  // 2C
+    unsigned short islandIndex;  // 2C  src: GUESS (medium)
     unsigned char _pad_2E[0x2];
 };
 static_assert(sizeof(Struct_14104f260_record) == 0x30, "Struct_14104f260_record layout");
@@ -83,7 +83,7 @@ extern "C" void sub_14104f260(bhkWorld* world /* src: GUESS (medium) */, Struct_
     hkpWorld* havokWorld = world->GetWorld1();  // src: GUESS (medium) hkpWorld from GetWorld1
     if (havokWorld) {
         for (unsigned controllerIdx = 0; controllerIdx < ragdollControllers->ragdollCount; ++controllerIdx)
-            bhkCharacterController_SetWorld(((long long**)ragdollControllers->unk08)[(unsigned long long)controllerIdx], 0);
+            bhkCharacterController_SetWorld(((long long**)ragdollControllers->items)[(unsigned long long)controllerIdx], 0);
         ahkpWorld* owner = world->GetWorld2();  // src: GUESS (medium) owner from GetWorld2
         if (owner) {
             char* ownerLock = (char*)owner->userData;  // src: GUESS (medium) lock held across the body
@@ -92,8 +92,8 @@ extern "C" void sub_14104f260(bhkWorld* world /* src: GUESS (medium) */, Struct_
         }
         for (int entIdx = 0; entIdx < havokWorld->inactiveSimulationIslands.size; ++entIdx) {
             Struct_14104f260_entity* entity = (Struct_14104f260_entity*)*(char**)((char*)havokWorld->inactiveSimulationIslands.data + 8 * (long long)entIdx);  // src: GUESS (medium) entity list
-            if (entity->unk2C != 0xffff && (entity->unk32 & 0xc) == 0)
-                hkpEntity_Activate(*(char**)entity->unk60);
+            if (entity->islandIndex != 0xffff && (entity->flags & 0xc) == 0)
+                hkpEntity_Activate(*(char**)entity->entities);
         }
         float elapsed = 0.0f;  // src: GUESS (medium) accumulated sim time
         bool prevFlag = *(char*)&havokWorld->wantDeactivation != 0;  // src: GUESS (low) saved world flag
@@ -106,7 +106,7 @@ extern "C" void sub_14104f260(bhkWorld* world /* src: GUESS (medium) */, Struct_
                 break;
             ((void (*)(char*, int))(*(const bhkWorld_vtbl**)(world))->Update)((char*)world, 1);
             for (unsigned utilIdx = 0; utilIdx < penetrationUtils->ragdollCount; ++utilIdx)
-                bhkRagdollPenetrationUtil_Update(((char**)penetrationUtils->unk08)[(unsigned long long)utilIdx]);
+                bhkRagdollPenetrationUtil_Update(((char**)penetrationUtils->items)[(unsigned long long)utilIdx]);
             elapsed = elapsed + *(float*)g_UpdateSimulationTimeStep_float;
             stalled = havokWorld->activeSimulationIslands.size == 0;
         }
@@ -120,7 +120,7 @@ extern "C" void sub_14104f260(bhkWorld* world /* src: GUESS (medium) */, Struct_
         hkpWorldOperationUtil_cleanupDirtyIslands((char*)havokWorld);
         for (int recIdx = 0; recIdx < havokWorld->activeSimulationIslands.size; ++recIdx) {
             Struct_14104f260_record* record = (Struct_14104f260_record*)*(char**)((char*)havokWorld->activeSimulationIslands.data + 8 * (long long)recIdx);  // src: GUESS (medium) entity record
-            if (record->unk2C != 0xffff)
+            if (record->islandIndex != 0xffff)
                 hkpWorldOperationUtil_markIslandInactive((char*)havokWorld, (char*)record);
         }
         hkpWorldOperationUtil_cleanupDirtyIslands((char*)havokWorld);
@@ -129,7 +129,7 @@ extern "C" void sub_14104f260(bhkWorld* world /* src: GUESS (medium) */, Struct_
         if (ragdollCount) {
             unsigned ragIdx = 0;  // src: GUESS (medium) controller index
             do {
-                bhkCharacterController_SetWorld(((long long**)ragdollControllers->unk08)[(unsigned long long)ragIdx], world);
+                bhkCharacterController_SetWorld(((long long**)ragdollControllers->items)[(unsigned long long)ragIdx], world);
                 ++ragIdx;
             } while (ragIdx < ragdollControllers->ragdollCount);
         }

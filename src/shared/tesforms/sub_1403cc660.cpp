@@ -5,28 +5,28 @@ namespace {
 // Struct_1403cc660_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403cc660_self {
     unsigned char _pad_0[0x18];
-    long long unk18;                    // 18
-    long long unk20;                    // 20
+    long long searchKey;                    // 18  src: GUESS (medium)
+    long long keys;                    // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
-    unsigned int unk30;  // 30
+    unsigned int count;  // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
-    long long unk38;  // 38
+    long long amounts;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403cc660_self) == 0x40, "Struct_1403cc660_self layout");
 }
 extern "C" float sub_1403cc660(Struct_1403cc660_self* self /* src: GUESS (medium) */) {
     unsigned matchIndex = 0xffffffffu;  // src: GUESS (medium)
     unsigned scanIndex = 0;  // src: GUESS (medium)
-    if (self->unk30 != 0) {
+    if (self->count != 0) {
         do {
             if (matchIndex != 0xffffffffu) break;
             unsigned entryIndex = scanIndex;  // src: GUESS (medium)
             scanIndex++;
             matchIndex = entryIndex;
             // Compare the stored key against the target value; reset the match on mismatch.
-            if (((long long*)self->unk20)[entryIndex] != self->unk18) matchIndex = 0xffffffffu;
-        } while (scanIndex < self->unk30);
-        if (matchIndex != 0xffffffffu) return ((float*)self->unk38)[matchIndex];
+            if (((long long*)self->keys)[entryIndex] != self->searchKey) matchIndex = 0xffffffffu;
+        } while (scanIndex < self->count);
+        if (matchIndex != 0xffffffffu) return ((float*)self->amounts)[matchIndex];
     }
     return 0.0f;
 }

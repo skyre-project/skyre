@@ -14,10 +14,10 @@ namespace {
 // Struct_140d09580_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d09580_a1 {
     unsigned char _pad_0[0x18];
-    char* unk18;                        // 18
+    char* heap;                        // 18  src: GUESS (medium)
     unsigned char _pad_20[0x10];
-    unsigned long long unk30;           // 30
-    unsigned long long unk38;           // 38
+    unsigned long long freeList;           // 30  src: GUESS (medium)
+    unsigned long long pageList;           // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d09580_a1) == 0x40, "Struct_140d09580_a1 layout");
 }
@@ -26,22 +26,22 @@ namespace {
 // Struct_140d09580_pool: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d09580_pool {
     unsigned char _pad_0[0x7E0];
-    unsigned long long unk7E0;          // 7E0
-    char* unk7E8;                       // 7E8
+    unsigned long long nextPage;          // 7E0  src: GUESS (medium)
+    char* rawBlock;                       // 7E8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d09580_pool) == 0x7F0, "Struct_140d09580_pool layout");
 }
 extern "C" long long sub_140d09580(char* allocator /* src: GUESS (medium) */) {
-    char* heap = ((Struct_140d09580_a1*)allocator)->unk18;
+    char* heap = ((Struct_140d09580_a1*)allocator)->heap;
     char* raw = (*(char* (**)(char*, unsigned, int))(*(char**)heap + 0x50))(heap, 0x7F8u, 0);
     char* pool = (char*)(((unsigned long long)raw + 7) & ~7ULL);
     unsigned i = 0;
     if (pool) {
-        ((Struct_140d09580_pool*)pool)->unk7E8 = raw;
-        ((Struct_140d09580_pool*)pool)->unk7E0 = ((Struct_140d09580_a1*)allocator)->unk38;
-        *(char**)&((Struct_140d09580_a1*)allocator)->unk38 = pool;
+        ((Struct_140d09580_pool*)pool)->rawBlock = raw;
+        ((Struct_140d09580_pool*)pool)->nextPage = ((Struct_140d09580_a1*)allocator)->pageList;
+        *(char**)&((Struct_140d09580_a1*)allocator)->pageList = pool;
         do {
-#define PUSH(k) { char* n = (char*)&((Struct_140d09580_pool_el*)pool)[(i + (k))]; *(unsigned long long*)n = ((Struct_140d09580_a1*)allocator)->unk30; *(char**)&((Struct_140d09580_a1*)allocator)->unk30 = n; }
+#define PUSH(k) { char* n = (char*)&((Struct_140d09580_pool_el*)pool)[(i + (k))]; *(unsigned long long*)n = ((Struct_140d09580_a1*)allocator)->freeList; *(char**)&((Struct_140d09580_a1*)allocator)->freeList = n; }
         PUSH(0);
         PUSH(1);
         PUSH(2);

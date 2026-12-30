@@ -209,8 +209,8 @@ namespace {
 // Struct_1416007d0_tex1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1416007d0_tex1 {
     unsigned char _pad_0[0x8];
-    float unk08;                        // 08
-    float unk0C;                        // 0C
+    float width;                        // 08  src: GUESS (medium)
+    float height;                        // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1416007d0_tex1) == 0x10, "Struct_1416007d0_tex1 layout");
 }
@@ -619,8 +619,8 @@ tex1_done:
     float firstWidth = defSz;
     float firstHeight = defSz;
     if (tex1) {
-        firstHeight = tex1->unk0C;
-        firstWidth = tex1->unk08;
+        firstHeight = tex1->height;
+        firstWidth = tex1->width;
     }
     struct {
         long long xy;
@@ -662,8 +662,8 @@ tex2_done:
     float secondWidth = defSz;
     float secondHeight = defSz;
     if (tex2) {
-        secondHeight = tex2->unk0C;
-        secondWidth = tex2->unk08;
+        secondHeight = tex2->height;
+        secondWidth = tex2->width;
     }
     struct {
         long long xy;

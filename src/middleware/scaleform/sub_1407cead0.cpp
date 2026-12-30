@@ -14,7 +14,7 @@ namespace {
 // Struct_1407cead0_a1: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1407cead0_a1 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* graphHolder;  // 38  src: GUESS (medium)
 };
 }
 
@@ -74,7 +74,7 @@ extern "C" char sub_1407cead0(GetUpStartHandler* self, Actor* actor) {
     int getUpType;
     (void)((void*)self);
     FixedStrings* r = (FixedStrings*)FixedStrings_GetSingleton();
-    (*(void (**)(void*, void*, int*))((char*)((((Struct_1407cead0_a1*)actor)->unk38)) + 0x88))(&(((Struct_1407cead0_a1*)actor)->unk38), &r->iGetUpType, &getUpType);
+    (*(void (**)(void*, void*, int*))((char*)((((Struct_1407cead0_a1*)actor)->graphHolder)) + 0x88))(&(((Struct_1407cead0_a1*)actor)->graphHolder), &r->iGetUpType, &getUpType);
     TESObjectCELL* parentCell = actor->parentCell;
     long long worldHandle;
     if (parentCell)

@@ -49,9 +49,9 @@ namespace {
 // Struct_140ffd9f0_result: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ffd9f0_result {
     unsigned char _pad_0[0x118];
-    long long unk118;  // 118
+    long long children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x4];
     void* unk128;  // 128
 };
@@ -73,8 +73,8 @@ struct Opaque_140ffc5e0_cloning;
 namespace {
 // Struct_140ffd9f0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ffd9f0_entry {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* key;                        // 00  src: GUESS (medium)
+    void* clone;                        // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ffd9f0_entry) == 0x18, "Struct_140ffd9f0_entry layout");
@@ -917,16 +917,16 @@ __int64 BSProceduralLightningController::ProcessClone(NiCloningProcess* arClonin
         result = 3LL * (key & (unsigned)(arCloning->cloneMap.capacity - 1));
         Struct_140ffd9f0_entry* entry = ARRAY_ELEMENT(Struct_140ffd9f0_entry, bucketTable, (key & (unsigned)(arCloning->cloneMap.capacity - 1)));  // src: GUESS (medium) bucket entry
         for (bool atEnd = entry->next == 0; !atEnd; atEnd = ((char*)entry == (char*)arCloning->cloneMap.sentinel)) {  // src: GUESS (low) chain end flag
-            if ((char*)entry->unk00 == (char*)this) {
-                BSProceduralLightningController* node = (BSProceduralLightningController*)entry->unk08;  // src: GUESS (medium) matched node
+            if ((char*)entry->key == (char*)this) {
+                BSProceduralLightningController* node = (BSProceduralLightningController*)entry->clone;  // src: GUESS (medium) matched node
                 if (node) {
                     if (node->target) {
                         NiObjectNET* targetNode = this->target;  // src: GUESS (medium) controller target
                         if (targetNode) {
                             result = (__int64)targetNode->AsNode();
                             if (result) {
-                                if (((Struct_140ffd9f0_result*)result)->unk122) {
-                                    result = ((Struct_140ffd9f0_result*)result)->unk118;
+                                if (((Struct_140ffd9f0_result*)result)->childCount) {
+                                    result = ((Struct_140ffd9f0_result*)result)->children;
                                     if (*(void**)result) {
                                         result = (long long)((NiObject*)(*(void**)result))->AsGeometry();
                                         if (result) {

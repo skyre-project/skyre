@@ -7,7 +7,7 @@ namespace {
 // Struct_140c85ad0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c85ad0_a3 {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float tolerance;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c85ad0_a3) == 0x14, "Struct_140c85ad0_a3 layout");
 }
@@ -16,9 +16,9 @@ namespace {
 // Struct_140c85ad0_shapeA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c85ad0_shapeA {
     unsigned char _pad_0[0x20];
-    float unk20;  // 20
+    float radius;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0xC];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char vertices[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c85ad0_shapeA) == 0x38, "Struct_140c85ad0_shapeA layout");
 }
@@ -27,9 +27,9 @@ namespace {
 // Struct_140c85ad0_shapeB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c85ad0_shapeB {
     unsigned char _pad_0[0x20];
-    float unk20;  // 20
+    float radius;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0xC];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char vertices[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c85ad0_shapeB) == 0x38, "Struct_140c85ad0_shapeB layout");
 }
@@ -80,7 +80,7 @@ extern "C" void sub_140c85ad0(Struct_140c85ad0_a1* bodyA /* src: GUESS (low) */,
     __m128 c2 = xfA[2];
     __m128 c3 = xfA[3];
 
-    __m128* srcA = (__m128*)&shapeA->unk30;
+    __m128* srcA = (__m128*)&shapeA->vertices;
     for (int64_t i = 1; i >= 0; --i) {
         __m128 v = srcA[i];
         vertsA[i] = _mm_add_ps(
@@ -96,7 +96,7 @@ extern "C" void sub_140c85ad0(Struct_140c85ad0_a1* bodyA /* src: GUESS (low) */,
     __m128 b2 = xfB[2];
     __m128 b3 = xfB[3];
 
-    __m128* srcB = (__m128*)&shapeB->unk30;
+    __m128* srcB = (__m128*)&shapeB->vertices;
     for (int64_t i = 2; i >= 0; --i) {
         __m128 v = srcB[i];
         vertsB[i] = _mm_add_ps(
@@ -108,11 +108,11 @@ extern "C" void sub_140c85ad0(Struct_140c85ad0_a1* bodyA /* src: GUESS (low) */,
 
     hkCollideCapsuleUtilCapsVsTri(
         vertsA,
-        shapeA->unk20,
+        shapeA->radius,
         vertsB,
-        shapeB->unk20,
+        shapeB->radius,
         plane,
-        input->unk10,
+        input->tolerance,
         edgeMode,
         output,
         nullptr);

@@ -10,9 +10,9 @@ struct Struct_141425fe0_a1 {
     void* unk28;                        // 28
     void* unk30;                        // 30
     unsigned char _pad_38[0x17A0];
-    unsigned char unk17D8[0x28];        // 17D8  src: SHAPE (embedded object: address only)
-    void* unk1800;                      // 1800
-    unsigned char unk1808[0x8];         // 1808  src: SHAPE (embedded object: address only)
+    unsigned char childList[0x28];        // 17D8  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    void* jsonValue;                      // 1800  src: GUESS (medium)
+    unsigned char valueDeleter[0x8];         // 1808  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141425fe0_a1) == 0x1810, "Struct_141425fe0_a1 layout");
 }
@@ -24,11 +24,11 @@ extern "C" void bnet_BlockAllocator_dtor(void* p);  // 1413e3640
 // Tears down an object: calls optional callback, clears 0x1800 field, releases subobject at 0x17d8, releases 0x20 handle, final free-hook on self.
 extern "C" void sub_141425fe0(Struct_141425fe0_a1* self /* src: GUESS (medium) */) {
     if (self) {
-        void (*function)(void*) = *(void (**)(void*))(&self->unk1808);
+        void (*function)(void*) = *(void (**)(void*))(&self->valueDeleter);
         if (function)
-            function(self->unk1800);
-        self->unk1800 = nullptr;
-        bnet_JsonNode_ClearChildren(&self->unk17D8);
+            function(self->jsonValue);
+        self->jsonValue = nullptr;
+        bnet_JsonNode_ClearChildren(&self->childList);
         void* document = self->document;
         if (document) {
             if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)

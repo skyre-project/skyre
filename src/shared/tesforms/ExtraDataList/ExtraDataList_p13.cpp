@@ -67,7 +67,7 @@ namespace {
 // Struct_140164b30_extra: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140164b30_extra {
     unsigned char _pad_0[0x10];
-    int unk10;                          // 10
+    int soundID;                          // 10  src: GUESS (medium)
     char unk14;                         // 14
     unsigned char _pad_15[0x3];
     int unk18;  // 18
@@ -165,7 +165,7 @@ void ExtraDataList::GetWeaponIdleSound(void* out__p) {
     Struct_140164b30_out* out /* src: GUESS (medium) */ = (Struct_140164b30_out*)out__p;
     Struct_140164b30_extra* extra = (Struct_140164b30_extra*)self->GetExtraByType(0x7f);  // src: GUESS (medium)
     if (extra != 0) {
-        ((int*)out)[0] = extra->unk10;
+        ((int*)out)[0] = extra->soundID;
         out->unk04 = extra->unk14;
         ((int*)out)[2] = extra->unk18;
         return;

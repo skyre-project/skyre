@@ -6,9 +6,9 @@
 namespace {
 // Struct_1408581a0_elem: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408581a0_elem {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float locationX;                        // 00  src: GUESS (low)
+    float locationY;                        // 04  src: GUESS (low)
+    float locationZ;                        // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned long long unk10;           // 10
     unsigned int unk18;                 // 18
@@ -60,9 +60,9 @@ extern "C" bool sub_1408581a0(Array32* arr /* src: GUESS (high) */, unsigned int
                     size_t remaining = added;  // src: GUESS (medium) loop counter
                     do {
                         // initialise each new 32-byte element to default values
-                        elem->unk00 = NiPoint3_ZERO;
-                        elem->unk04 = g_HighProcessData_ctor_float;
-                        elem->unk08 = g_HighProcessData_ctor_float_2;
+                        elem->locationX = NiPoint3_ZERO;
+                        elem->locationY = g_HighProcessData_ctor_float;
+                        elem->locationZ = g_HighProcessData_ctor_float_2;
                         elem->unk18 = 0;
                         elem->unk10 = 0;
                         ++elem;

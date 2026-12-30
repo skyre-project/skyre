@@ -4,7 +4,7 @@
 namespace {
 // Struct_14017faa0_elemPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14017faa0_elemPtr {
-    void* unk00;  // 00
+    void* element;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14017faa0_elemPtr) == 0x8, "Struct_14017faa0_elemPtr layout");
 }
@@ -14,7 +14,7 @@ namespace {
 struct Struct_14017faa0_self {
     int heapFlag;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -25,11 +25,11 @@ extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int s
 
 extern "C" void** sub_14017faa0(Struct_14017faa0_self* self /* src: GUESS (medium) */, Struct_14017faa0_elemPtr* outElem /* src: GUESS (medium) */, Struct_14017faa0_elemPtr* elemPtr /* src: GUESS (medium) */) {
     int heapFlag = self->heapFlag;  // src: GUESS (low)
-    char* inlineBuf = (char*)&self->unk08;  // src: GUESS (medium)
+    char* inlineBuf = (char*)&self->entries;  // src: GUESS (medium)
     char* data = inlineBuf;  // src: GUESS (medium)
     if (heapFlag >= 0)
-        data = (char*)self->unk08;
-    int index = ((char*)elemPtr->unk00 - data) >> 4;  // src: GUESS (medium)
+        data = (char*)self->entries;
+    int index = ((char*)elemPtr->element - data) >> 4;  // src: GUESS (medium)
     int count = self->count;  // src: GUESS (medium)
     int tail = count - index - 1;  // src: GUESS (low)
     int numToMove = 1;  // src: GUESS (low)
@@ -38,15 +38,15 @@ extern "C" void** sub_14017faa0(Struct_14017faa0_self* self /* src: GUESS (mediu
     int srcIdx = count - numToMove;  // src: GUESS (medium)
     char* dataBase = inlineBuf;  // src: GUESS (medium)
     if (heapFlag >= 0)
-        dataBase = (char*)self->unk08;
+        dataBase = (char*)self->entries;
     BSTArrayBase_MoveItems(&self->count, dataBase, index, srcIdx, numToMove, 0x10);
     if (--(self->count) == 0) {
-        outElem->unk00 = 0;
+        outElem->element = 0;
     } else {
         char* elemAddr = inlineBuf;  // src: GUESS (low)
         if (self->heapFlag >= 0)
-            elemAddr = (char*)self->unk08;
-        outElem->unk00 = elemAddr + ((size_t)(unsigned)index << 4);
+            elemAddr = (char*)self->entries;
+        outElem->element = elemAddr + ((size_t)(unsigned)index << 4);
     }
     return (void**)outElem;  // src: GUESS (low)
 }

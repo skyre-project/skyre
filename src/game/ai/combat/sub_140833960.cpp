@@ -5,13 +5,13 @@ namespace {
 // Struct_140833960_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140833960_self {
     unsigned char _pad_0[0x28];
-    int unk28;                          // 28
-    int unk2C;                          // 2C
+    int attackerHandle;                          // 28  src: GUESS (medium)
+    int targetHandle;                          // 2C  src: GUESS (medium)
     unsigned char _pad_30[0x98];
-    int unkC8;  // C8
+    int cacheCount;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x4];
-    long long unkD0;                    // D0
-    long long unkD8;                    // D8
+    long long cachedAttacker;                    // D0  src: GUESS (medium)
+    long long cachedTarget;                    // D8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140833960_self) == 0xE0, "Struct_140833960_self layout");
 }
@@ -23,21 +23,21 @@ struct Ret140833960 {
 extern "C" Ret140833960 sub_140833960(Struct_140833960_self* self /* src: GUESS (medium) */, void* obj /* src: GUESS (medium) */) {
     // Virtual slot 0x2B8 decides which of the two field pairs is returned.
     int flag = (*(int (**)(void*))(*(char**)obj + 0x2B8))(obj);  // src: GUESS (medium)
-    int mode = self->unkC8;  // src: GUESS (medium)
+    int mode = self->cacheCount;  // src: GUESS (medium)
     Ret140833960 r;  // src: GUESS (medium)
     if (flag) {
         if (mode) {
-            r.p = self->unkD8;
+            r.p = self->cachedTarget;
             r.v = 0;
         } else {
-            r.v = self->unk2C;
+            r.v = self->targetHandle;
             r.p = 0;
         }
     } else if (!mode) {
-        r.v = self->unk28;
+        r.v = self->attackerHandle;
         r.p = 0;
     } else {
-        r.p = self->unkD0;
+        r.p = self->cachedAttacker;
         r.v = 0;
     }
     return r;

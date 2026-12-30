@@ -8,9 +8,9 @@
 namespace {
 // Struct_140600cb0_member8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140600cb0_member8 {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int size;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140600cb0_member8) == 0x18, "Struct_140600cb0_member8 layout");
@@ -20,10 +20,10 @@ namespace {
 // Struct_140600cb0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140600cb0_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
-    unsigned int unk18;                 // 18
+    unsigned char items[0x10];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int itemCount;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char pendingItems[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140600cb0_self) == 0x28, "Struct_140600cb0_self layout");
 }
@@ -51,13 +51,13 @@ extern "C" void sub_140600cb0(Struct_140600cb0_self* self /* src: GUESS (medium)
         if (_InterlockedExchangeAdd((volatile long*)&cachedRef->_refCount, -1) == 1)
             cachedRef->DeleteThis();
     }
-    sub_140603420(&self->unk20);
-    Struct_140600cb0_member8* member8 = (Struct_140600cb0_member8*)&self->unk08;  // src: GUESS (low) subobject at +0x8
-    if (member8->unk00) {
-        BSTArray_DestroyItems(member8, 0, member8->unk10);
+    sub_140603420(&self->pendingItems);
+    Struct_140600cb0_member8* member8 = (Struct_140600cb0_member8*)&self->items;  // src: GUESS (low) subobject at +0x8
+    if (member8->entries) {
+        BSTArray_DestroyItems(member8, 0, member8->size);
         BSTArrayHeapAllocator_Deallocate(member8);
-        self->unk18 = 0;
+        self->itemCount = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&self->unk18);
+    BSTArrayBase_dtor_e0ca0(&self->itemCount);
     BSTArrayHeapAllocator_dtor(member8);
 }

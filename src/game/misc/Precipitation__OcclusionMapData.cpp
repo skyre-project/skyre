@@ -16,9 +16,9 @@ namespace {
 // Struct_14040ffe0_unk48: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14040ffe0_unk48 {
     unsigned char _pad_0[0x12C];
-    unsigned char unk12C[0x1];          // 12C  src: SHAPE (embedded object: address only)
-    unsigned char unk12D[0x23];         // 12D  src: SHAPE (embedded object: address only)
-    int unk150;                         // 150
+    unsigned char drawDecals[0x1];          // 12C  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSShaderAccumulator)
+    unsigned char drawBlendedDecals[0x23];         // 12D  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSShaderAccumulator)
+    int renderMode;                         // 150  src: GUESS (low) (field of BSShaderAccumulator)
 };
 static_assert(sizeof(Struct_14040ffe0_unk48) == 0x154, "Struct_14040ffe0_unk48 layout");
 }
@@ -26,8 +26,8 @@ namespace {
 // Struct_14040ffe0_unk50: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14040ffe0_unk50 {
     unsigned char _pad_0[0x11C];
-    unsigned char unk11C[0x3];          // 11C  src: SHAPE (embedded object: address only)
-    unsigned char unk11F[0x1];          // 11F  src: SHAPE (embedded object: address only)
+    unsigned char cameraRelatedUpdates[0x3];          // 11C  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSGeometryListCullingProcess)
+    unsigned char doCustomCullPlanes[0x1];          // 11F  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSGeometryListCullingProcess)
 };
 static_assert(sizeof(Struct_14040ffe0_unk50) == 0x120, "Struct_14040ffe0_unk50 layout");
 }
@@ -73,9 +73,9 @@ void** Precipitation__OcclusionMapData::OcclusionMapData() {
         if (oldAccumulator && _InterlockedExchangeAdd((volatile long*)&oldAccumulator->_refCount, -1) == 1)
             oldAccumulator->DeleteThis();
     }
-    ((Struct_14040ffe0_unk48*)holder->accumulator)->unk150 = 0x1C;
-    *((char*)((Struct_14040ffe0_unk48*)holder->accumulator)->unk12C) = 0;
-    *((char*)((Struct_14040ffe0_unk48*)holder->accumulator)->unk12D) = 0;
+    ((Struct_14040ffe0_unk48*)holder->accumulator)->renderMode = 0x1C;
+    *((char*)((Struct_14040ffe0_unk48*)holder->accumulator)->drawDecals) = 0;
+    *((char*)((Struct_14040ffe0_unk48*)holder->accumulator)->drawBlendedDecals) = 0;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // +0x50 slot: culling object, 0x30200 bytes, plain pointer (not refcounted)
@@ -92,7 +92,7 @@ void** Precipitation__OcclusionMapData::OcclusionMapData() {
     }
     holder->cullingProcess = cullingProcess;
     cullingProcess->recurseToGeometry = 0;
-    *((char*)((Struct_14040ffe0_unk50*)holder->cullingProcess)->unk11F) = 0;
-    *((char*)((Struct_14040ffe0_unk50*)holder->cullingProcess)->unk11C) = 0;
+    *((char*)((Struct_14040ffe0_unk50*)holder->cullingProcess)->doCustomCullPlanes) = 0;
+    *((char*)((Struct_14040ffe0_unk50*)holder->cullingProcess)->cameraRelatedUpdates) = 0;
     return (void**)holder;  // src: GUESS (low)
 }

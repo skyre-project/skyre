@@ -7,7 +7,7 @@ namespace {
 // Struct_1408eeff0_subobj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408eeff0_subobj {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408eeff0_subobj) == 0x18, "Struct_1408eeff0_subobj layout");
 }
@@ -17,9 +17,9 @@ namespace {
 struct Struct_1408eeff0_self {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    float unk08;                        // 08
-    float unk0C;                        // 0C
-    float unk10;                        // 10
+    float locationX;                        // 08  src: GUESS (low)
+    float locationY;                        // 0C  src: GUESS (low)
+    float locationZ;                        // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
     unsigned long long unk18;           // 18
     float unk20;                        // 20
@@ -40,15 +40,15 @@ extern "C" float DAT_1419675c0;
 extern "C" char* sub_1408eeff0(Struct_1408eeff0_self* self /* src: GUESS (high) */) {
     try {
         self->unk00 = 0;
-        self->unk08 = NiPoint3_ZERO;
-        self->unk0C = g_HighProcessData_ctor_float;
-        self->unk10 = g_HighProcessData_ctor_float_2;
+        self->locationX = NiPoint3_ZERO;
+        self->locationY = g_HighProcessData_ctor_float;
+        self->locationZ = g_HighProcessData_ctor_float_2;
         self->unk18 = 0;
         self->unk20 = kFloat_Neg1_copy2;
         *(uint64_t*)&self->unk24 = 0;
         Struct_1408eeff0_subobj* subobj = (Struct_1408eeff0_subobj*)&self->unk30;  // src: GUESS (medium) (embedded sub-object at +0x30)
         BSTArrayHeapAllocator_ctor(subobj);
-        BSTArrayBase_ctor(&subobj->unk10);
+        BSTArrayBase_ctor(&subobj->count);
         return (char*)self;  // src: GUESS (low)
     } catch (...) {
         throw;

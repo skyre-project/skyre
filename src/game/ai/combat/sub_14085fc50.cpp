@@ -14,7 +14,7 @@ namespace {
 // Struct_14085fc50_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14085fc50_cur {
     unsigned char _pad_0[0x20];
-    int unk20;  // 20
+    int keyHandle;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14085fc50_cur) == 0x24, "Struct_14085fc50_cur layout");
 }
@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_14085fc50_cur) == 0x24, "Struct_14085fc50_cur layout
 namespace {
 // Struct_14085fc50_array: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14085fc50_array {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -35,21 +35,21 @@ extern "C" int sub_14085fc50(Struct_14085fc50_array* array /* src: GUESS (medium
     int initialCount = array->count;  // src: GUESS (high)
     Struct_14085fc50_cur* cur = 0;  // src: GUESS (medium)
     if (initialCount)
-        cur = (Struct_14085fc50_cur*)array->unk00;
+        cur = (Struct_14085fc50_cur*)array->entries;
     int count = array->count;  // src: GUESS (medium)
     for (;;) {
         char* end;  // src: GUESS (medium)
         if (count) {
-            end = (char*)((Struct_14085fc50_unk00_el*)array->unk00)[count].unk00;
+            end = (char*)((Struct_14085fc50_unk00_el*)array->entries)[count].unk00;
         } else {
             count = array->count;
             end = 0;
         }
         if ((char*)cur == end)
             break;
-        if (cur->unk20 == *key) {
-            char* data = (char*)array->unk00;  // src: GUESS (medium)
-            long long index = ((char*)cur - (char*)array->unk00) / 0x24;  // src: GUESS (medium)
+        if (cur->keyHandle == *key) {
+            char* data = (char*)array->entries;  // src: GUESS (medium)
+            long long index = ((char*)cur - (char*)array->entries) / 0x24;  // src: GUESS (medium)
             if (count == 1) {
                 if (data) {
                     array->count = 0;
@@ -62,7 +62,7 @@ extern "C" int sub_14085fc50(Struct_14085fc50_array* array /* src: GUESS (medium
                 count = --array->count;
             }
             if (count) {
-                cur = (Struct_14085fc50_cur*)((Struct_14085fc50_unk00_el*)array->unk00)[(unsigned int)index].unk00;
+                cur = (Struct_14085fc50_cur*)((Struct_14085fc50_unk00_el*)array->entries)[(unsigned int)index].unk00;
             } else {
                 count = 0;
                 cur = 0;

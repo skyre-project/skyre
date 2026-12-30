@@ -27,8 +27,8 @@
 namespace {
 // Struct_14053c0c0_ret_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14053c0c0_ret_el {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int waitFirst;                 // 00  src: GUESS (medium)
+    unsigned int waitSecond;                 // 04  src: GUESS (medium)
 };
 }
 
@@ -533,10 +533,10 @@ __forceinline void ClearArray(char* base) {
 namespace {
 // Struct_14053c0c0_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14053c0c0_bucket {
-    long long unk00;                    // 00
-    unsigned int unk08;                 // 08
+    long long entries;                    // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char entryCount[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14053c0c0_bucket) == 0x18, "Struct_14053c0c0_bucket layout");
 }
@@ -545,7 +545,7 @@ struct Opaque_14053c0c0_newBucket;
 namespace {
 // Struct_14053c0c0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14053c0c0_node {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* bucket;                        // 08  src: GUESS (low)
     void* next;                        // 10  src: GUESS (medium)
@@ -1404,7 +1404,7 @@ long long BGSStoryTeller::AddWaitingStageForQuest(unsigned stageKey /* src: GUES
     if (entries) {
         Struct_14053c0c0_node* node = &((Struct_14053c0c0_node*)entries)[((unsigned long long)hash & (unsigned)(this->questStageWaitMap.capacity - 1))];  // src: GUESS (medium)
         while (node->next != nullptr) {
-            if (node->unk00 == stageKey) {
+            if (node->key == stageKey) {
                 bucket = (Struct_14053c0c0_bucket*)node->bucket;
                 bucketRef = (long long)bucket;
                 if (!bucket)
@@ -1427,10 +1427,10 @@ LABEL_9:
         bucketRef = (long long)newBucket;
         if (newBucket) {
             ((char* (*)(void* a))BSTArrayHeapAllocator_ctor)(newBucket);
-            ((char* (*)(void* a))BSTArrayBase_ctor)(&bucket->unk10);
+            ((char* (*)(void* a))BSTArrayBase_ctor)(&bucket->entryCount);
             allocFunctor = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
             allocOwner = (long long)bucket;
-            ((char (*)(void* /*unused*/, void* obj, unsigned int n, unsigned int a))BSTArrayBase_InitialReserve)(&bucket->unk10, &allocFunctor, 1, 8);
+            ((char (*)(void* /*unused*/, void* obj, unsigned int n, unsigned int a))BSTArrayBase_InitialReserve)(&bucket->entryCount, &allocFunctor, 1, 8);
         } else {
             bucket = 0;
         }
@@ -1438,13 +1438,13 @@ LABEL_9:
     }
     allocFunctor = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     allocOwner = (long long)bucket;
-    slot = ((unsigned int (*)(void* size, void* alloc, unsigned int cap, unsigned int arg))BSTArrayBase_AddUninitialized)(&bucket->unk10, &allocFunctor, bucket->unk08, 8);
+    slot = ((unsigned int (*)(void* size, void* alloc, unsigned int cap, unsigned int arg))BSTArrayBase_AddUninitialized)(&bucket->entryCount, &allocFunctor, bucket->capacity, 8);
     ret = slot;
     if (slot != 0xFFFFFFFF) {
         u64 slotIndex = slot;  // src: GUESS (low)
-        ret = bucket->unk00;
-        *(unsigned*)&((Struct_14053c0c0_ret_el*)ret)[slotIndex].unk00 = waitFirst;
-        *(unsigned*)&((Struct_14053c0c0_ret_el*)ret)[slotIndex].unk04 = waitSecond;
+        ret = bucket->entries;
+        *(unsigned*)&((Struct_14053c0c0_ret_el*)ret)[slotIndex].waitFirst = waitFirst;
+        *(unsigned*)&((Struct_14053c0c0_ret_el*)ret)[slotIndex].waitSecond = waitSecond;
     }
     if (!wasFound)
         return ((long long (*)(char* a, int* b, long long* c, unsigned* d))BSScatterTable_Insert_3cbd0)((char*)SCATTER_BODY(&this->questStageWaitMap), &key, &bucketRef, &hash);

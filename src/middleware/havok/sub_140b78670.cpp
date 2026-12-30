@@ -9,9 +9,9 @@
 namespace {
 // Struct_140b78670_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b78670_a2 {
-    void* unk00;                        // 00
+    void* entries;                        // 00  src: GUESS (medium)
     int size;                          // 08  src: GUESS (low)
-    int unk0C;                          // 0C
+    int capacityAndFlags;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b78670_a2) == 0x10, "Struct_140b78670_a2 layout");
 }
@@ -20,18 +20,18 @@ extern "C" void* DAT_1420bce08;
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long* sub_140b78670(hkpConstraintChainInstanceAction* self, Struct_140b78670_a2* entitiesOut) {
     hkpConstraintChainInstance* constraintInstance = self->constraintInstance;
-    if ((entitiesOut->unk0C & 0x3FFFFFFF) < constraintInstance->chainedEntities.size) {
-        if (entitiesOut->unk0C >= 0) {
+    if ((entitiesOut->capacityAndFlags & 0x3FFFFFFF) < constraintInstance->chainedEntities.size) {
+        if (entitiesOut->capacityAndFlags >= 0) {
             (*(void (**)(void*, void*, unsigned int))((char*)hkContainerHeapAllocator_s_alloc + 0x20))(
                 &hkContainerHeapAllocator_s_alloc,
-                entitiesOut->unk00,
-                8 * (entitiesOut->unk0C & 0x3FFFFFFF));
+                entitiesOut->entries,
+                8 * (entitiesOut->capacityAndFlags & 0x3FFFFFFF));
         }
         int newBytes = 8 * constraintInstance->chainedEntities.size;
-        entitiesOut->unk00 = ((hkMemoryAllocator*)(&hkContainerHeapAllocator_s_alloc))->bufAlloc(&newBytes);
-        entitiesOut->unk0C = newBytes / 8;
+        entitiesOut->entries = ((hkMemoryAllocator*)(&hkContainerHeapAllocator_s_alloc))->bufAlloc(&newBytes);
+        entitiesOut->capacityAndFlags = newBytes / 8;
     }
-    unsigned long long* result = (unsigned long long*)entitiesOut->unk00;
+    unsigned long long* result = (unsigned long long*)entitiesOut->entries;
     int size = constraintInstance->chainedEntities.size;
     entitiesOut->size = size;
     if (size > 0) {

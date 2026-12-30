@@ -8,7 +8,7 @@ namespace {
 // Struct_14119a850_info_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14119a850_info_ptr {
     unsigned char _pad_0[0x50];
-    unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
+    unsigned char significantBits[0x8];  // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14119a850_info_ptr) == 0x58, "Struct_14119a850_info_ptr layout");
 }
@@ -17,10 +17,10 @@ namespace {
 // Struct_14119a850_png_ptr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14119a850_png_ptr {
     unsigned char _pad_0[0x14C];
-    unsigned int unk14C;                // 14C
-    unsigned int unk150;                // 150
+    unsigned int mode;                // 14C  src: GUESS (medium)
+    unsigned int flags;                // 150  src: GUESS (medium)
     unsigned char _pad_154[0x2BC];
-    unsigned int unk410;  // 410
+    unsigned int mngFeatures;  // 410  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14119a850_png_ptr) == 0x414, "Struct_14119a850_png_ptr layout");
 }
@@ -51,14 +51,14 @@ extern "C" void sub_14119a850(Struct_14119a850_png_ptr* png_ptr, Struct_141199f7
     if (!png_ptr || !info_ptr)
         return;
 
-    if ((png_ptr->unk14C & 0x400) != 0)
+    if ((png_ptr->mode & 0x400) != 0)
         return;
 
     png_write_sig((char*)png_ptr);
 
-    if ((png_ptr->unk14C & 0x1000) != 0 && png_ptr->unk410 != 0) {
+    if ((png_ptr->mode & 0x1000) != 0 && png_ptr->mngFeatures != 0) {
         png_warning_a16f0((char*)png_ptr, "MNG features are not allowed in a PNG datastream");
-        png_ptr->unk410 = 0;
+        png_ptr->mngFeatures = 0;
     }
 
     png_write_IHDR(
@@ -89,7 +89,7 @@ extern "C" void sub_14119a850(Struct_14119a850_png_ptr* png_ptr, Struct_141199f7
     }
 
     if ((*(uint8_t*)&info_ptr->unk08 & 2) != 0) {
-        png_write_sBIT((char*)png_ptr, ((Struct_14119a850_info_ptr*)info_ptr)->unk50, info_ptr->unk1D);
+        png_write_sBIT((char*)png_ptr, ((Struct_14119a850_info_ptr*)info_ptr)->significantBits, info_ptr->unk1D);
     }
 
     if ((*(uint8_t*)&info_ptr->unk08 & 4) != 0) {
@@ -113,11 +113,11 @@ extern "C" void sub_14119a850(Struct_14119a850_png_ptr* png_ptr, Struct_141199f7
                 up->location &&
                 !(up->location & 2) &&
                 !(up->location & 4) &&
-                ((up->name[3] & 0x20) || keep == 3 || (png_ptr->unk150 & 0x10000) != 0)) {
+                ((up->name[3] & 0x20) || keep == 3 || (png_ptr->flags & 0x10000) != 0)) {
                 png_write_chunk_end_ad240((char*)png_ptr, (long long)up->name, (long long)up->data, up->size);
             }
         }
     }
 
-    png_ptr->unk14C |= 0x400u;
+    png_ptr->mode |= 0x400u;
 }

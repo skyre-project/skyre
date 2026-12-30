@@ -8,8 +8,8 @@
 namespace {
 // Struct_1409ba4a0_cursor: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1409ba4a0_cursor {
-    unsigned long long unk00;           // 00
-    unsigned char unk08;                // 08
+    unsigned long long handle;           // 00  src: GUESS (medium)
+    unsigned char isPersist;                // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];          // 09
 };
 }
@@ -23,10 +23,10 @@ namespace {
 // Struct_1409ba4a0_liveTable: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409ba4a0_liveTable {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x4];           // 08
-    unsigned int unk0C;                 // 0C
+    unsigned char tableBody[0x4];           // 08  src: GUESS (low)
+    unsigned int capacity;                 // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* sentinel;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
     void* table;  // 28  src: GUESS (low)
 };
@@ -35,8 +35,8 @@ static_assert(sizeof(Struct_1409ba4a0_liveTable) == 0x30, "Struct_1409ba4a0_live
 namespace {
 // Struct_1409ba4a0_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409ba4a0_e {
-    unsigned long long unk00;           // 00
-    unsigned char unk08;                // 08
+    unsigned long long handle;           // 00  src: GUESS (medium)
+    unsigned char isPersist;                // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
     void* next;  // 10  src: GUESS (medium)
 };
@@ -143,31 +143,31 @@ unsigned SkyrimScript__HandlePolicy::DrainPendingTable() {
                     do {
                         --remaining;
                         if (*(unsigned long long*)cursor != 0) {
-                            uint8_t val = *(uint8_t*)&((Struct_1409ba4a0_cursor*)cursor)[-1].unk08;
-                            unsigned long long key = ((Struct_1409ba4a0_cursor*)cursor)[-1].unk00;
+                            uint8_t val = *(uint8_t*)&((Struct_1409ba4a0_cursor*)cursor)[-1].isPersist;
+                            unsigned long long key = ((Struct_1409ba4a0_cursor*)cursor)[-1].handle;
                             unsigned hash;
                             BSCRC32_CRC_8Bytes(&hash, key);
                             char* tbl = (char*)liveTable->table;
                             bool found = false;
                             if (tbl) {
-                                unsigned long long idx = (unsigned long long)(liveTable->unk0C - 1) & (unsigned long long)hash;
+                                unsigned long long idx = (unsigned long long)(liveTable->capacity - 1) & (unsigned long long)hash;
                                 Struct_1409ba4a0_e* e = &((Struct_1409ba4a0_e*)tbl)[idx];
                                 if (e->next != nullptr) {
                                     for (;;) {
-                                        if (e->unk00 == key) {
-                                            if (e->unk08 != val)
+                                        if (e->handle == key) {
+                                            if (e->isPersist != val)
                                                 BSTHashMap_Erase_bbb20(liveTable, &key);
                                             found = true;
                                             break;
                                         }
                                         e = (Struct_1409ba4a0_e*)e->next;
-                                        if ((char*)e == (char*)liveTable->unk18)
+                                        if ((char*)e == (char*)liveTable->sentinel)
                                             break;
                                     }
                                 }
                             }
                             if (!found)
-                                ScatterTable_Insert_bb160(&liveTable->unk08, &key, &val);
+                                ScatterTable_Insert_bb160(&liveTable->tableBody, &key, &val);
                             *(unsigned long long*)cursor = 0;
                         }
                         cursor += 0x18;

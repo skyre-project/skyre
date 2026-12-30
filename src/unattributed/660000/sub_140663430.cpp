@@ -9,8 +9,8 @@
 namespace {
 // Struct_140663430_threadOwner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140663430_threadOwner {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int ownerThread;                 // 00  src: GUESS (medium)
+    unsigned int lockCount;                 // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140663430_threadOwner) == 0x8, "Struct_140663430_threadOwner layout");
 }
@@ -85,13 +85,13 @@ L27:
     threadOwner = guardLock;
     if (threadOwner) {
         _mm_lfence();
-        if (threadOwner->unk00 == GetCurrentThreadId()) {
-            if (threadOwner->unk04 == 1) {
-                threadOwner->unk00 = 0;
+        if (threadOwner->ownerThread == GetCurrentThreadId()) {
+            if (threadOwner->lockCount == 1) {
+                threadOwner->ownerThread = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&threadOwner->unk04, 0, 1);
+                _InterlockedCompareExchange((volatile long*)&threadOwner->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&threadOwner->unk04);
+                _InterlockedDecrement((volatile long*)&threadOwner->lockCount);
             }
         }
     }

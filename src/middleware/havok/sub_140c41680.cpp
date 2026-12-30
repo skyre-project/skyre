@@ -9,10 +9,10 @@
 namespace {
 // Struct_140c41680_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c41680_v5 {
-    char* unk00;                        // 00
+    char* timerName;                        // 00  src: GUESS (medium)
     unsigned int timeStamp;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c41680_v5) == 0x18, "Struct_140c41680_v5 layout");
 }
@@ -20,10 +20,10 @@ static_assert(sizeof(Struct_140c41680_v5) == 0x18, "Struct_140c41680_v5 layout")
 namespace {
 // Struct_140c41680_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c41680_v9 {
-    char* unk00;                        // 00
+    char* timerName;                        // 00  src: GUESS (medium)
     unsigned int endTimeStamp;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c41680_v9) == 0x18, "Struct_140c41680_v9 layout");
 }
@@ -32,9 +32,9 @@ namespace {
 // Struct_140c41680_v: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c41680_v {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long writeCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long bufferEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c41680_v) == 0x20, "Struct_140c41680_v layout");
 }
@@ -45,7 +45,7 @@ struct Struct_140c41680_v8 {
     unsigned char _pad_0[0x8];
     unsigned long long monitorEntry;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long bufferEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c41680_v8) == 0x20, "Struct_140c41680_v8 layout");
 }
@@ -59,21 +59,21 @@ extern "C" unsigned int hkJobQueue_finishJobAndGetNextJob(void* lpCriticalSectio
 extern "C" unsigned int sub_140c41680(hkJobQueue* jobQueue /* src: FO4_PDB */ /* name src: FO4_PDB */, long long nextJobOut /* name src: FO4_PDB */) {
     hkbCpuBehaviorJob_processGenerateBehaviorGraphJobHelper(jobQueue, nextJobOut);
     Struct_140c41680_v* v = (Struct_140c41680_v*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c41680_v5* unk08 = (Struct_140c41680_v5*)v->unk08;
-    if ((unsigned long long)unk08 < v->unk18) {
-        unk08->unk00 = "TtfinishJobAndGetNextJob";
+    Struct_140c41680_v5* unk08 = (Struct_140c41680_v5*)v->writeCursor;
+    if ((unsigned long long)unk08 < v->bufferEnd) {
+        unk08->timerName = "TtfinishJobAndGetNextJob";
         unsigned long long timeStamp = __rdtsc();
         unk08->timeStamp = timeStamp;
-        v->unk08 = (unsigned long long)&unk08->unk10;
+        v->writeCursor = (unsigned long long)&unk08->nextRecord;
     }
     unsigned int result = hkJobQueue_finishJobAndGetNextJob(jobQueue, nextJobOut, nextJobOut, 0);
     Struct_140c41680_v8* monitorStream = (Struct_140c41680_v8*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c41680_v9* monitorEntry = (Struct_140c41680_v9*)monitorStream->monitorEntry;
-    if ((unsigned long long)monitorEntry < monitorStream->unk18) {
-        monitorEntry->unk00 = str_Et;
+    if ((unsigned long long)monitorEntry < monitorStream->bufferEnd) {
+        monitorEntry->timerName = str_Et;
         unsigned long long endTimeStamp = __rdtsc();
         monitorEntry->endTimeStamp = endTimeStamp;
-        monitorStream->monitorEntry = (unsigned long long)&monitorEntry->unk10;
+        monitorStream->monitorEntry = (unsigned long long)&monitorEntry->nextRecord;
     }
     return result;
 }

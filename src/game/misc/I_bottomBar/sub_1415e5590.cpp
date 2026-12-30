@@ -10,8 +10,8 @@ namespace {
 // Struct_1415e5590_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415e5590_entry {
     unsigned char _pad_0[0x58];
-    long long unk58;                    // 58
-    long long unk60;                    // 60
+    long long childBegin;                    // 58  src: GUESS (medium)
+    long long childEnd;                    // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415e5590_entry) == 0x68, "Struct_1415e5590_entry layout");
 }
@@ -30,7 +30,7 @@ struct Struct_1415e5590_self {
     unsigned char _pad_0[0x78];
     void* childArr;  // 78  src: GUESS (low)
     unsigned char _pad_80[0x8];
-    unsigned int unk88;  // 88
+    unsigned int sizerCount;  // 88  src: GUESS (medium)
     unsigned char _pad_8C[0x4];
 };
 static_assert(sizeof(Struct_1415e5590_self) == 0x90, "Struct_1415e5590_self layout");
@@ -40,12 +40,12 @@ extern "C" char DAT_141b58020[];
 
 extern "C" void sub_1415e5590(Struct_1415e5590_self* self /* src: GUESS (medium) */, const char* name /* src: GUESS (medium) */, const char* text /* src: GUESS (medium) */) {
     unsigned int arrIdx = 0;  // src: GUESS (medium)
-    if (self->unk88 == 0) return;
+    if (self->sizerCount == 0) return;
     for (;;) {
         char* childArr = (char*)self->childArr;  // src: GUESS (medium)
         size_t byteOff = (size_t)arrIdx * 8;  // src: GUESS (medium)
         Struct_1415e5590_entry* entry = (Struct_1415e5590_entry*)*(char**)(childArr + byteOff);  // src: GUESS (medium)
-        unsigned int childCount = ((int64_t)entry->unk60 - (int64_t)entry->unk58) >> 3;  // src: GUESS (medium)
+        unsigned int childCount = ((int64_t)entry->childEnd - (int64_t)entry->childBegin) >> 3;  // src: GUESS (medium)
         if (childCount) {
             unsigned int childIdx = 0;  // src: GUESS (medium)
             for (;;) {
@@ -73,12 +73,12 @@ extern "C" void sub_1415e5590(Struct_1415e5590_self* self /* src: GUESS (medium)
                 }
                 childArr = (char*)self->childArr;
                 entry = (Struct_1415e5590_entry*)*(char**)(childArr + byteOff);
-                childCount = ((int64_t)entry->unk60 - (int64_t)entry->unk58) >> 3;
+                childCount = ((int64_t)entry->childEnd - (int64_t)entry->childBegin) >> 3;
                 ++childIdx;
                 if (childIdx >= childCount) break;
             }
         }
         arrIdx = arrIdx + 1;
-        if (arrIdx >= self->unk88) return;
+        if (arrIdx >= self->sizerCount) return;
     }
 }

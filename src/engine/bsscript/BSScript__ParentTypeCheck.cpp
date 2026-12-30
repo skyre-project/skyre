@@ -21,16 +21,16 @@ namespace {
 // Struct_1414e3750_entryB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414e3750_entryB {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* parentTypeInfo;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414e3750_entryB) == 0x18, "Struct_1414e3750_entryB layout");
 }
 namespace {
 // Struct_1414e3750_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414e3750_ctx {
-    Struct_1414e3750_unk00* unk00;      // 00
+    Struct_1414e3750_unk00* linker;      // 00  src: GUESS (medium)
     Struct_1414e3750_entryB* entryB;     // 08  src: GUESS (low)
-    char unk10;                         // 10
+    char hasError;                         // 10  src: GUESS (medium)
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_1414e3750_ctx) == 0x18, "Struct_1414e3750_ctx layout");
@@ -63,13 +63,13 @@ long long BSScript__ParentTypeCheck::sub_1414e3750(char* func /* src: GUESS (med
     RefRel guard;  // src: GUESS (medium)
     guard.p = 0;
     Struct_1414e3750_entryB* entryB = ctx->entryB;  // src: GUESS (low)
-    volatile long* refCounted = (volatile long*)entryB->unk10;  // src: GUESS (low)
+    volatile long* refCounted = (volatile long*)entryB->parentTypeInfo;  // src: GUESS (low)
     if (refCounted) {
         refHeld = (Struct_141492010*)refCounted;
         _InterlockedIncrement(refCounted);
         guard.p = (char*)refHeld;
     }
-    if (!BSScript_LinkerProcessor_InheritedFunctionMatch((BSScript__LinkerProcessor*)ctx->unk00, func, refHeld, 0)) {
+    if (!BSScript_LinkerProcessor_InheritedFunctionMatch((BSScript__LinkerProcessor*)ctx->linker, func, refHeld, 0)) {
         ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
         int* errState = (int*)&tlsBlock->allocTag;  // src: GUESS (medium)
         int prevState = *errState;  // src: GUESS (medium)
@@ -78,8 +78,8 @@ long long BSScript__ParentTypeCheck::sub_1414e3750(char* func /* src: GUESS (med
         const char* childName = *(const char**)(((char*)ctx->entryB) + 8);  // src: GUESS (medium)
         const char** funcNamePtr = (const char**)(*(const char* (**)(char*))(*(char**)func + 8))(func);  // src: GUESS (medium)
         crt_sprintf_s_18990(errorMsg, 0x400, "Error: Overridden function \"%s\" in object \"%s\" does not have the same signature as in parent object \"%s\".", *funcNamePtr, childName, parentName);
-        BSScript_ErrorLogger_PostError_99d90((BSScript__ErrorLogger*)ctx->unk00->unk10, errorMsg, 2);
-        ctx->unk10 = 1;
+        BSScript_ErrorLogger_PostError_99d90((BSScript__ErrorLogger*)ctx->linker->unk10, errorMsg, 2);
+        ctx->hasError = 1;
         *errState = prevState;
     }
     return 1;

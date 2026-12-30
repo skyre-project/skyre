@@ -9,7 +9,7 @@ namespace {
 // Struct_14115bd20_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14115bd20_v7 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char shapeKeys[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14115bd20_v7) == 0x28, "Struct_14115bd20_v7 layout");
 }
@@ -18,16 +18,16 @@ namespace {
 // Struct_14115bd20_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14115bd20_a2 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10;  // 10
+    unsigned char endPoint;  // 10  src: GUESS (medium)
     unsigned char _pad_11[0xF];
-    char unk20;  // 20
+    char enableShapeFilter;  // 20  src: GUESS (low)
     unsigned char _pad_21[0x3];
-    unsigned int unk24;  // 24
+    unsigned int filterInfo;  // 24  src: GUESS (medium)
     unsigned char _pad_28[0x8];
-    void* unk30;                        // 30
+    void* collidable;                        // 30  src: GUESS (medium)
     unsigned int capacity;                 // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
-    char unk40;  // 40
+    char useCollector;  // 40  src: GUESS (medium)
     unsigned char _pad_41[0x7];
 };
 static_assert(sizeof(Struct_14115bd20_a2) == 0x48, "Struct_14115bd20_a2 layout");
@@ -72,12 +72,12 @@ extern "C" void sub_14115bd20(void* object /* src: GUESS (low) */, Struct_14115b
         return;
 
     RayCastCollectorStack collector;
-    void* unk30 = start->unk30;
+    void* unk30 = start->collidable;
     collector.vftable_base = vtbl_141a98828;
     collector.vftable_0 = vtbl_141a98840;
     collector.vftable_1 = vtbl_141a98868;
     collector.vftable_2 = vtbl_141a98880;
-    uint32_t unk24 = start->unk24;
+    uint32_t unk24 = start->filterInfo;
     collector.earlyOutHitFrac = kFloat_1_copy10;
     collector.hit = 0;
     collector.collidable0 = unk30;
@@ -88,14 +88,14 @@ extern "C" void sub_14115bd20(void* object /* src: GUESS (low) */, Struct_14115b
     collector.input0 = start;
 
     Struct_14115bd20_v7* copy = 0;
-    if (start->unk20)
+    if (start->enableShapeFilter)
         copy = (Struct_14115bd20_v7*)outputBuf;
     if (copy)
-        collector.shapeKeyPtr = &copy->unk20;
+        collector.shapeKeyPtr = &copy->shapeKeys;
     else
         collector.shapeKeyPtr = 0;
 
-    if (start->unk40) {
+    if (start->useCollector) {
         if (rayHitCollector) {
             rayHitCollector->capacity = start->capacity;
             *(uint32_t*)&rayHitCollector->earlyOutHitFraction = 0x3F800000;
@@ -114,5 +114,5 @@ extern "C" void sub_14115bd20(void* object /* src: GUESS (low) */, Struct_14115b
         collector.fixedCollector = 0;
     }
 
-    hkKdTree_castRayIterative(&object, object, start, &start->unk10, &collector.vftable_0);
+    hkKdTree_castRayIterative(&object, object, start, &start->endPoint, &collector.vftable_0);
 }

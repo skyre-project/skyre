@@ -7,8 +7,8 @@ struct Struct_140a7f7a0_a1 {
     unsigned char _pad_0[0x8];
     long long mapBuffer;                    // 08  src: GUESS (low)
     long long mapSize;                    // 10  src: GUESS (low)
-    long long unk18;                    // 18
-    long long unk20;                    // 20
+    long long firstOffset;                    // 18  src: GUESS (medium)
+    long long count;                    // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a7f7a0_a1) == 0x28, "Struct_140a7f7a0_a1 layout");
 }
@@ -19,12 +19,12 @@ extern "C" __declspec(noreturn) void _invalid_parameter_noinfo_noreturn();
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_140a7f7a0(Struct_140a7f7a0_a1* self /* src: GUESS (medium) */) {
     __int64 result = 0;
-    while (self->unk20) {
-        __int64 i = self->unk20;
-        __int64 node = ((__int64*)self->mapBuffer)[(self->mapSize - 1) & (self->unk18 - 1 + i)];
+    while (self->count) {
+        __int64 i = self->count;
+        __int64 node = ((__int64*)self->mapBuffer)[(self->mapSize - 1) & (self->firstOffset - 1 + i)];
         Json_OurReader_ErrorInfo_dtor((void*)node);
-        if (self->unk20-- == 1)
-            self->unk18 = 0;
+        if (self->count-- == 1)
+            self->firstOffset = 0;
     }
     __int64 mapSize = self->mapSize;
     while (mapSize) {

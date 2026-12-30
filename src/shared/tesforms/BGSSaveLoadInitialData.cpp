@@ -375,15 +375,15 @@ namespace {
 // Struct_1406218e0_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406218e0_ref {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406218e0_ref) == 0x14, "Struct_1406218e0_ref layout");
 }
 namespace {
 // Struct_1406218e0_placement: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406218e0_placement {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int locationFormId;                 // 00  src: GUESS (medium)
+    unsigned int boundObjectFormId;                 // 04  src: GUESS (medium)
     unsigned char _pad_8[0x24];
     unsigned char refFlags;  // 2C  src: GUESS (low)
     unsigned char _pad_2D[0x3];
@@ -914,11 +914,11 @@ TESObjectREFR* BGSSaveLoadInitialData::CreateReference(unsigned formId /* src: G
         Struct_1406218e0_ref* ref = (Struct_1406218e0_ref*)existingRef;  // src: GUESS (medium)
         if (!existingRef)
             ref = (Struct_1406218e0_ref*)((char* (*)(unsigned formId))TESForm_GetFormByNumericID)(formId);
-        TESForm* boundForm = (TESForm*)((char* (*)(unsigned formId))TESForm_GetFormByNumericID)(placement->unk04);  // src: GUESS (medium)
+        TESForm* boundForm = (TESForm*)((char* (*)(unsigned formId))TESForm_GetFormByNumericID)(placement->boundObjectFormId);  // src: GUESS (medium)
         TESObjectREFR* newRef = 0;  // src: GUESS (low) [retyped newRef -> TESObjectREFR: GUESS (confidence: medium), read off the code]
         BGSProjectile* boundObject = (BGSProjectile*)RTDynamicCast_a97da(boundForm, 0, TESForm_TypeDescriptor, TESBoundObject_TypeDescriptor, 0);  // src: GUESS (high)
         if (!boundObject) {
-            ((void (*)(const char* fmt, ...))SaveGameWarning)("Bound object %08X no longer exists.  Reference %08X will not be created.", placement->unk04, formId);
+            ((void (*)(const char* fmt, ...))SaveGameWarning)("Bound object %08X no longer exists.  Reference %08X will not be created.", placement->boundObjectFormId, formId);
             return nullptr;
         }
         if (ref) {
@@ -978,7 +978,7 @@ TESObjectREFR* BGSSaveLoadInitialData::CreateReference(unsigned formId /* src: G
                 ownedRef = (Explosion*)newRef;
             } else {
                 ((void (*)(const char* fmt, ...))SaveGameWarning)("Invalid created reference type %i for form %08X with bound object %08X in location %08X", refFlags, formId,
-                                                                  placement->unk04, placement->unk00);
+                                                                  placement->boundObjectFormId, placement->locationFormId);
             }
             if (ownedRef && (_InterlockedDecrement((volatile long*)&ownedRef->_refCount) & 0x3FF) == 0)
                 static_cast<BSHandleRefObject&>(*ownedRef).DeleteThis();
@@ -989,7 +989,7 @@ TESObjectREFR* BGSSaveLoadInitialData::CreateReference(unsigned formId /* src: G
             ((void (*)(char* ref, unsigned long long flag))TESObjectREFR_SetRefPersists)((char*)ref, 1);
             TESForm_SetInGameFormFlags((unsigned short*)ref, 0x40, (refFlags & 8) != 0);
         }
-        ref->unk10 |= 0x200000u;
+        ref->formFlags |= 0x200000u;
         return (TESObjectREFR*)ref;
     } catch (...) { throw; }
 }

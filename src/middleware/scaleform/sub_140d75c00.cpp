@@ -10,8 +10,8 @@ struct Struct_140d75c00_v6 {
     unsigned char _pad_0[0x10];
     char* notifyHandle;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x10];
-    unsigned char unk28[0x28];          // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x8];           // 50  src: SHAPE (embedded object: address only)
+    unsigned char mutex[0x28];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char waitCondition[0x8];           // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d75c00_v6) == 0x58, "Struct_140d75c00_v6 layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_140d75c00_v8: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GWaitable::HandlerArray, field names from there)
 struct Struct_140d75c00_v8 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* handlers;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x10];
     unsigned char HandlersLock[0x8];  // 20  src: SHAPE (embedded object: address only)
 };
@@ -31,10 +31,10 @@ namespace {
 // Struct_140d75c00_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d75c00_a1 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int count;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* syncBlock;                        // 10  src: GUESS (low)
-    void* unk18;                        // 18
+    void* waitables;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d75c00_a1) == 0x20, "Struct_140d75c00_a1 layout");
 }
@@ -50,20 +50,20 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" long long sub_140d75c00(Struct_140d75c00_a1* handleBlock /* src: GUESS (medium) */) {
     unsigned i = 0;
     long long result = 0;
-    if (handleBlock->unk08) {
+    if (handleBlock->count) {
         do {
-            char* obj = ((char**)handleBlock->unk18)[(unsigned long long)i];
+            char* obj = ((char**)handleBlock->waitables)[(unsigned long long)i];
             result = (*(long long (**)(void*))(*(char**)obj + 8))(obj);
             if (!(char)result) return result;
             ++i;
-        } while (i < handleBlock->unk08);
+        } while (i < handleBlock->count);
     }
     Struct_140d75c00_v6* syncBlock = (Struct_140d75c00_v6*)handleBlock->syncBlock;
-    char* syncLock = (char*)&syncBlock->unk28;
+    char* syncLock = (char*)&syncBlock->mutex;
     GMutex_Lock(syncLock);
     ((char*)syncBlock)[0x20] = 1;
     ((char*)syncBlock)[0x21] = 1;
-    GWaitCondition_Notify((void**)&syncBlock->unk50);
+    GWaitCondition_Notify((void**)&syncBlock->waitCondition);
     Struct_140d75c00_v8* notifyHandle = (Struct_140d75c00_v8*)syncBlock->notifyHandle;
     if (notifyHandle) {
         _InterlockedExchangeAdd((volatile long*)notifyHandle, 1);
@@ -77,7 +77,7 @@ extern "C" long long sub_140d75c00(Struct_140d75c00_a1* handleBlock /* src: GUES
         if ((int)x == 1) {
             ((void (*)(char*))GLock_dtor)((char*)&notifyHandle->HandlersLock);
             GMemoryHeap* g = GMemory_pGlobalHeap;
-            g->vtbl->Free(g, notifyHandle->unk08);
+            g->vtbl->Free(g, notifyHandle->handlers);
             g = GMemory_pGlobalHeap;
             return ((long long (*)(GMemoryHeap*, void*))g->vtbl->Free)(g, notifyHandle);
         }

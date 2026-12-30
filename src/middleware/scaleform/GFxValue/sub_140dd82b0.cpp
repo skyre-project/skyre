@@ -12,7 +12,7 @@ namespace {
 // Struct_140dd82b0_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dd82b0_unkF0 {
     unsigned char _pad_0[0x280];
-    void* unk280;  // 280
+    void* parentName;  // 280  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dd82b0_unkF0) == 0x288, "Struct_140dd82b0_unkF0 layout");
 }
@@ -21,7 +21,7 @@ namespace {
 // Struct_140dd82b0_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dd82b0_v10 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* objectInterface;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dd82b0_v10) == 0x28, "Struct_140dd82b0_v10 layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_140dd82b0_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dd82b0_v12 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* objectInterface;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dd82b0_v12) == 0x28, "Struct_140dd82b0_v12 layout");
 }
@@ -55,16 +55,16 @@ extern "C" char sub_140dd82b0(GVClass_141a393f0* self /* src: GUESS (medium) */,
     }
     Struct_140dd82b0_v10* unkB0 = (Struct_140dd82b0_v10*)self->unkB0;
     if (unkB0)
-        return (*(char (**)(void*, void*, void*, void*))(unkB0->unk20 + 0x20))(
-            &unkB0->unk20, environment, newname, value);
-    if (environment && (void*)newname->pNode == ((Struct_140dd82b0_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->unk280) {
+        return (*(char (**)(void*, void*, void*, void*))(unkB0->objectInterface + 0x20))(
+            &unkB0->objectInterface, environment, newname, value);
+    if (environment && (void*)newname->pNode == ((Struct_140dd82b0_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->parentName) {
         GASValue_SetAsObject((char*)value, (char*)self->unk10);
         return 1;
     }
     Struct_140dd82b0_v12* unk10 = (Struct_140dd82b0_v12*)self->unk10;
     if (unk10 &&
-        (*(char (**)(void*, void*, void*, void*))(unk10->unk20 + 0x20))(
-            &unk10->unk20, environment, newname, value))
+        (*(char (**)(void*, void*, void*, void*))(unk10->objectInterface + 0x20))(
+            &unk10->objectInterface, environment, newname, value))
         return 1;
     if (!environment)
         return 0;

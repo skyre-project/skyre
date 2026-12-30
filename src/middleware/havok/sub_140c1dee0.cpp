@@ -12,21 +12,21 @@
 namespace {
 // Struct_140c1dee0_unk10_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c1dee0_unk10_el {
-    unsigned char unk00[0x90];  // 00
+    unsigned char jacobianBlock[0x90];  // 00  src: GUESS (low)
 };
 }
 
 namespace {
 // Struct_140c1dee0_unk10_el_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c1dee0_unk10_el_b {
-    unsigned char unk00[0x120];  // 00
+    unsigned char blockPair[0x120];  // 00  src: GUESS (low)
 };
 }
 
 namespace {
 // Struct_140c1dee0_sc_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c1dee0_sc_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char bodyOffsets[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_140c1dee0_sc_el) == 0x10, "Struct_140c1dee0_sc_el layout");
@@ -36,7 +36,7 @@ namespace {
 // Struct_140c1dee0_info: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c1dee0_info {
     unsigned char _pad_0[0x40];
-    float unk40;  // 40
+    float invDeltaTime;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c1dee0_info) == 0x44, "Struct_140c1dee0_info layout");
 }
@@ -45,11 +45,11 @@ namespace {
 // Struct_140c1dee0_sc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c1dee0_sc {
     unsigned char _pad_0[0x2];
-    unsigned short unk02;  // 02
+    unsigned short blockCount;  // 02  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     float tau;                        // 08  src: GUESS (low)
-    float unk0C;                        // 0C
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    float damping;                        // 0C  src: GUESS (medium)
+    unsigned char jacobians[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c1dee0_sc) == 0x18, "Struct_140c1dee0_sc layout");
 }
@@ -74,11 +74,11 @@ inline float sum3(__m128 s) {
 extern "C" void sub_140c1dee0(__m128* info, void* st, __int64 accums, __m128* schema, float* results) {
     (void)st;
     Struct_140c1dee0_sc* sc = (Struct_140c1dee0_sc*)schema;
-    int n = sc->unk02;
-    __m128* Abase = (__m128*)&sc->unk10;
-    __m128* Bbase = (__m128*)&((Struct_140c1dee0_unk10_el*)(&sc->unk10))[(__int64)n];
-    __m128* temp = (__m128*)&((Struct_140c1dee0_unk10_el_b*)(&sc->unk10))[(__int64)n];
-    unsigned* off = (unsigned*)((char*)((Struct_140c1dee0_sc_el*)sc)[((__int64)n * 0x12 + (n + 2))].unk00);
+    int n = sc->blockCount;
+    __m128* Abase = (__m128*)&sc->jacobians;
+    __m128* Bbase = (__m128*)&((Struct_140c1dee0_unk10_el*)(&sc->jacobians))[(__int64)n];
+    __m128* temp = (__m128*)&((Struct_140c1dee0_unk10_el_b*)(&sc->jacobians))[(__int64)n];
+    unsigned* off = (unsigned*)((char*)((Struct_140c1dee0_sc_el*)sc)[((__int64)n * 0x12 + (n + 2))].bodyOffsets);
 
     __m128 carry = _mm_setzero_ps();
     temp[0] = carry;
@@ -92,10 +92,10 @@ extern "C" void sub_140c1dee0(__m128* info, void* st, __int64 accums, __m128* sc
         rhs[3] = 0.0f;
         do {
             float tau = sc->tau;
-            float invDt = ((Struct_140c1dee0_info*)info)->unk40;
+            float invDt = ((Struct_140c1dee0_info*)info)->invDeltaTime;
             __m128* bA = (__m128*)(accums + off[i]);
             __m128* bB = (__m128*)(accums + off[i + 1]);
-            __m128 damp = _mm_set1_ps(sc->unk0C);
+            __m128 damp = _mm_set1_ps(sc->damping);
 
             __m128 dAngB = _mm_sub_ps(bB[2], bB[5]);
             __m128 dAngA = _mm_sub_ps(bA[2], bA[5]);

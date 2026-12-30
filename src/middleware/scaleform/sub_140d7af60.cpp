@@ -16,7 +16,7 @@ namespace {
 struct Struct_140d7af60_dst {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long name;           // 10  src: GUESS (low)
     unsigned int flags;                 // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
     void* tailPtr;  // 20  src: GUESS (low)
@@ -30,7 +30,7 @@ extern "C" void* sub_140d7af60(Struct_140d7af60_dst* dst /* src: GUESS (high) */
     unsigned long long* recordTail = (unsigned long long*)src + 2;  // src: GUESS (medium) (record tail at +0x10)
     dst->unk00 = src->unk00;
     dst->unk08 = src->unk08;
-    GStringLH_CopyConstructHelper(&dst->unk10, recordTail);  // init sub-object at +0x10
+    GStringLH_CopyConstructHelper(&dst->name, recordTail);  // init sub-object at +0x10
     unsigned int flags = *((unsigned int*)recordTail + 2);  // src: GUESS (low) (32-bit field at +0x18)
     dst->flags = flags;
     void* tailPtr = (void*)recordTail[2];  // src: GUESS (low) (pointer at +0x20)

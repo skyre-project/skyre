@@ -14,7 +14,7 @@
 namespace {
 // Struct_1402d6180_oldBlock: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1402d6180_oldBlock {
-    unsigned long long unk00;  // 00
+    unsigned long long elementCount;  // 00  src: GUESS (medium)
 };
 }
 
@@ -44,7 +44,7 @@ namespace {
 // Struct_1402d6180_curElem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402d6180_curElem {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402d6180_curElem) == 0x10, "Struct_1402d6180_curElem layout");
 }
@@ -53,7 +53,7 @@ namespace {
 // Struct_1402d6180_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402d6180_elem {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402d6180_elem) == 0x10, "Struct_1402d6180_elem layout");
 }
@@ -62,7 +62,7 @@ namespace {
 // Struct_1402d6180_srcElem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402d6180_srcElem {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402d6180_srcElem) == 0xC, "Struct_1402d6180_srcElem layout");
 }
@@ -71,7 +71,7 @@ namespace {
 // Struct_1402d6180_tailElem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402d6180_tailElem {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402d6180_tailElem) == 0x10, "Struct_1402d6180_tailElem layout");
 }
@@ -300,7 +300,7 @@ void NiTObjectArray::Resize(unsigned int newCount) {
             Struct_1402d6180_elem* elem = (Struct_1402d6180_elem*)elemSlot->tailElem;  // src: GUESS (high)
             if (elem) {
                 elemSlot->tailElem = 0;
-                if (_InterlockedExchangeAdd((long*)&elem->unk08, -1) == 1)
+                if (_InterlockedExchangeAdd((long*)&elem->refCount, -1) == 1)
                     ((NiRefObject*)elem)->DeleteThis();
                 *(short*)&this->_size -= 1;
             }
@@ -341,10 +341,10 @@ void NiTObjectArray::Resize(unsigned int newCount) {
                 Struct_1402d6180_curElem* curElem = (Struct_1402d6180_curElem*)*(char**)(curData + byteOff);  // src: GUESS (medium)
                 Struct_1402d6180_srcElem* srcElem = (Struct_1402d6180_srcElem*)*(char**)(oldBlock + byteOff);  // src: GUESS (medium)
                 if ((char*)curElem != (char*)srcElem) {
-                    if (srcElem) _InterlockedIncrement((long*)&srcElem->unk08);
+                    if (srcElem) _InterlockedIncrement((long*)&srcElem->refCount);
                     *(char**)(curData + byteOff) = (char*)srcElem;
                     if (curElem) {
-                        if (_InterlockedExchangeAdd((long*)&curElem->unk08, -1) == 1)
+                        if (_InterlockedExchangeAdd((long*)&curElem->refCount, -1) == 1)
                             ((NiRefObject*)curElem)->DeleteThis();
                     }
                 }
@@ -360,7 +360,7 @@ void NiTObjectArray::Resize(unsigned int newCount) {
                 Struct_1402d6180_tailElem* tailElem = (Struct_1402d6180_tailElem*)tailSlot->tailElem;  // src: GUESS (medium)
                 if (tailElem) {
                     tailSlot->tailElem = 0;
-                    if (_InterlockedExchangeAdd((long*)&tailElem->unk08, -1) == 1)
+                    if (_InterlockedExchangeAdd((long*)&tailElem->refCount, -1) == 1)
                         ((NiRefObject*)tailElem)->DeleteThis();
                 }
                 tailIdx++;
@@ -370,7 +370,7 @@ void NiTObjectArray::Resize(unsigned int newCount) {
 
     // Destroy the old block, if any.
     if (oldBlock) {
-        unsigned long long oldCount = ((Struct_1402d6180_oldBlock*)oldBlock)[-1].unk00;  // src: GUESS (medium)
+        unsigned long long oldCount = ((Struct_1402d6180_oldBlock*)oldBlock)[-1].elementCount;  // src: GUESS (medium)
         CRT_EHVectorDestructorIterator(oldBlock, 8, oldCount, (void (*)(void*))&NiSmartPointerRelease);
         operator_delete_array_sized(oldBlock - 8, 8 + oldCount * 8);
     }

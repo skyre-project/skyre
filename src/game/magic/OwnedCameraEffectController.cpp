@@ -25,7 +25,7 @@ namespace {
 // Struct_1405dc530_retValue: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405dc530_retValue {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405dc530_retValue) == 0x10, "Struct_1405dc530_retValue layout");
 }
@@ -35,7 +35,7 @@ namespace {
 struct Struct_1405dc530_oldRef {
     long unk00;  // 00
     unsigned char _pad_4[0x4];
-    int unk08;  // 08
+    int _refCount;  // 08  src: GUESS (low) (field of NiRefObject)
 };
 static_assert(sizeof(Struct_1405dc530_oldRef) == 0xC, "Struct_1405dc530_oldRef layout");
 }
@@ -135,10 +135,10 @@ long long OwnedCameraEffectController::Load(BGSLoadGameBuffer* apLoadGameBuffer 
     volatile Struct_1405dc530_oldRef* oldRef = (Struct_1405dc530_oldRef*)this->attachRootOverride;  // src: GUESS (medium) -- previous refcounted pointer
     if (&oldRef->unk00 != (volatile long*)retValue) {
         if (retValue)
-            _InterlockedIncrement((volatile long*)((Struct_1405dc530_retValue*)retValue)->unk08);
+            _InterlockedIncrement((volatile long*)((Struct_1405dc530_retValue*)retValue)->refCount);
         *(long long*)&this->attachRootOverride = retValue;
         if (oldRef) {
-            retValue = (unsigned)_InterlockedExchangeAdd((volatile long*)&oldRef->unk08, -1);
+            retValue = (unsigned)_InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1);
             if ((int)retValue == 1)
                 return ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)&oldRef->unk00)->DeleteThis)(&oldRef->unk00);
         }

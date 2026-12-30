@@ -31,7 +31,7 @@ namespace {
 // Struct_14087db70_unk6A0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14087db70_unk6A0 {
     unsigned char _pad_0[0x158];
-    char* unk158;  // 158
+    char* controller;  // 158  src: GUESS (low) (field of CombatBehaviorThread)
 };
 static_assert(sizeof(Struct_14087db70_unk6A0) == 0x160, "Struct_14087db70_unk6A0 layout");
 }
@@ -53,9 +53,9 @@ struct Struct_14087db70_ctx {
     unsigned char _pad_10[0x18];
     unsigned int handleKind;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x9C];
-    unsigned int unkC8;  // C8
+    unsigned int cacheCount;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x4];
-    void* unkD0;  // D0
+    void* cachedAttacker;  // D0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14087db70_ctx) == 0xD8, "Struct_14087db70_ctx layout");
 }
@@ -95,14 +95,14 @@ struct FHandle {
 extern "C" unsigned int sub_14087db70() {
     bool result = false;  // src: GUESS (medium)
     ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
-    Struct_14087db70_ctx* ctx = (Struct_14087db70_ctx*)((Struct_14087db70_unk158*)(((Struct_14087db70_unk6A0*)tls->unk6A0)->unk158))->unk20;  // src: GUESS (low)
+    Struct_14087db70_ctx* ctx = (Struct_14087db70_ctx*)((Struct_14087db70_unk158*)(((Struct_14087db70_unk6A0*)tls->unk6A0)->controller))->unk20;  // src: GUESS (low)
     if (ctx->unk08->unk68 == AITimer_fTimer) {
         HandleRef targetRef;  // src: GUESS (medium)
         char* resolved = 0;  // src: GUESS (medium)
         Actor* target;  // src: GUESS (medium) [retyped target -> Actor: GUESS (confidence: medium), read off the code]
         unsigned handleKind;  // src: GUESS (medium)
-        if (ctx->unkC8) {
-            target = (Actor*)ctx->unkD0;
+        if (ctx->cacheCount) {
+            target = (Actor*)ctx->cachedAttacker;
             handleKind = 0;
         } else {
             handleKind = ctx->handleKind;

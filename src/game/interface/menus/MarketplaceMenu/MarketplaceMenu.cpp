@@ -66,13 +66,13 @@ struct PageSlots : ui::ElementSlots {
 // Struct_1415ef170_menu: the Creations menu; src: SHAPE (unk<offset>, no class identity)
 struct Struct_1415ef170_menu {
     unsigned char _pad_0[0x68];
-    UI_element* unk68;                  // 68  the bar at the top
-    UI_element* unk70;                  // 70  the page
+    UI_element* topBar;                  // 68  the bar at the top  src: GUESS (medium)
+    UI_element* page;                  // 70  the page  src: GUESS (medium)
     unsigned char _pad_78[0x8];
     void* unk80;  // 80  takes no input while this is set
     unsigned char _pad_88[0x8];
-    msvc::Vector<UI_element*> unk90;    // 90  the open dialogs
-    float unkA8[2];                     // A8  the mouse pointer
+    msvc::Vector<UI_element*> dialogs;    // 90  the open dialogs  src: GUESS (medium)
+    float mousePointer[2];                     // A8  the mouse pointer  src: GUESS (medium)
     Struct_1415ef170_hit hit;         // B0  what is under it  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415ef170_menu) == 0xD0, "Struct_1415ef170_menu layout");
@@ -101,7 +101,7 @@ namespace {
 __forceinline PageSlots* Page(UI_element* page) { return (PageSlots*)page; }
 
 __forceinline UI_element* TopDialog(const Struct_1415ef170_menu* menu) {
-    return menu->unk90.last - menu->unk90.first ? menu->unk90.last[-1] : nullptr;
+    return menu->dialogs.last - menu->dialogs.first ? menu->dialogs.last[-1] : nullptr;
 }
 
 __forceinline void FollowPointer(Struct_1415ef170_menu* menu, UI_element* dialog) {
@@ -116,16 +116,16 @@ __forceinline void FollowPointer(Struct_1415ef170_menu* menu, UI_element* dialog
     hit.kind = 0;
     hit.unk18 = 0;
     const float scale = 1.0f / pixels;
-    menu->unkA8[0] = (g_MenuControls_UpdateInputFlagsFromAction_float.unk00[0] - (float)g_MenuManager_UpdateViewportLayout_index) * scale;
-    menu->unkA8[1] = scale * g_MenuControls_UpdateInputFlagsFromAction_float.unk00[1];
+    menu->mousePointer[0] = (g_MenuControls_UpdateInputFlagsFromAction_float.unk00[0] - (float)g_MenuManager_UpdateViewportLayout_index) * scale;
+    menu->mousePointer[1] = scale * g_MenuControls_UpdateInputFlagsFromAction_float.unk00[1];
 
     if (dialog) {
-        ui::Slots(dialog)->HitTest(menu->unkA8, &hit);
-    } else if (!ui::Slots(menu->unk68)->HitTest(menu->unkA8, &hit)) {
-        const bool found = Page(menu->unk70)->HitTest(menu->unkA8, &hit);
+        ui::Slots(dialog)->HitTest(menu->mousePointer, &hit);
+    } else if (!ui::Slots(menu->topBar)->HitTest(menu->mousePointer, &hit)) {
+        const bool found = Page(menu->page)->HitTest(menu->mousePointer, &hit);
         Struct_1415ef170_hit copy = hit;
         if (found && !TopDialog(menu))
-            Page(menu->unk70)->OnPointer(&copy);
+            Page(menu->page)->OnPointer(&copy);
     }
     menu->hit = hit;
 }
@@ -139,7 +139,7 @@ __forceinline void Click(Struct_1415ef170_menu* menu) {
     else if (hit.kind == kKind_BarButton)
         UI_button2_Activate((UIButtonControl*)hit.element);
     else if (!TopDialog(menu))
-        Page(menu->unk70)->OnClick(&hit);
+        Page(menu->page)->OnClick(&hit);
 }
 
 }
@@ -252,7 +252,7 @@ void MarketplaceMenu::HandleInput() {
     g_MarketplaceMenu_HandleInput_flag = false;
     if (clicked)
         Click(menu);
-    Page(dialog ? dialog : menu->unk70)->ProcessInput(&g_MenuControls_UpdateInputFlagsFromAction_float);
+    Page(dialog ? dialog : menu->page)->ProcessInput(&g_MenuControls_UpdateInputFlagsFromAction_float);
 
     g_MenuControls_UpdateInputFlagsFromAction_float.unk10 = 0;
     for (bool& key : g_MenuControls_UpdateInputFlagsFromAction_float.unk18)

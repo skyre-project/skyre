@@ -17,10 +17,10 @@ namespace {
 // Struct_1409e5710_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409e5710_self {
     unsigned char _pad_0[0x8950];
-    unsigned char unk8950[0x10];        // 8950  src: SHAPE (embedded object: address only)
-    unsigned char unk8960[0x4];         // 8960  src: SHAPE (embedded object: address only)
-    unsigned int unk8964;               // 8964
-    unsigned int unk8968;               // 8968
+    unsigned char lock[0x10];        // 8950  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char filterMap[0x4];         // 8960  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int capacity;               // 8964  src: GUESS (medium)
+    unsigned int freeCount;               // 8968  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409e5710_self) == 0x896C, "Struct_1409e5710_self layout");
 }
@@ -32,7 +32,7 @@ namespace {
 // Struct_1409e5710_buf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409e5710_buf {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* writeCursor;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409e5710_buf) == 0x18, "Struct_1409e5710_buf layout");
 }
@@ -41,7 +41,7 @@ namespace {
 // Struct_1409e5710_stream: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 // field names: those of BSStorage at the same offsets
 struct Struct_1409e5710_stream {
-    Struct_1409e5710_unk00* unk00;  // 00
+    Struct_1409e5710_unk00* _refCount;  // 00  src: GUESS (low) (field of BSStorage)
     unsigned char _pad_8[0x4];
     char swapBytes;  // 0C
     unsigned char _pad_D[0x3];
@@ -87,11 +87,11 @@ struct LockRelease {
 }
 
 extern "C" unsigned char sub_1409e5710(Struct_1409e5710_self* self /* src: GUESS (medium) */, Opaque_1409e5710_cbCtx* cbCtx /* src: GUESS (low) */, Struct_1409e5710_stream* stream /* src: GUESS (medium) */) {
-    char* lock = (char*)&self->unk8950;  // src: GUESS (high) lock guarding the counter block
+    char* lock = (char*)&self->lock;  // src: GUESS (high) lock guarding the counter block
     LockRelease g{lock};
     BSRecursiveLock_Lock(lock, 0);
-    char* callbackList = (char*)&self->unk8960;  // src: GUESS (low) callback list passed to sub_1409eae70
-    unsigned value = self->unk8964 - self->unk8968;  // src: GUESS (medium) counter delta
+    char* callbackList = (char*)&self->filterMap;  // src: GUESS (low) callback list passed to sub_1409eae70
+    unsigned value = self->capacity - self->freeCount;  // src: GUESS (medium) counter delta
     if (stream->swapBytes) {
         value = _byteswap_ulong(value);
     }
@@ -100,12 +100,12 @@ extern "C" unsigned char sub_1409e5710(Struct_1409e5710_self* self /* src: GUESS
         result = BSStorage_PrepareStreamBuffer(stream, 4);
         if (result == 0) {
             Struct_1409e5710_buf* buf = stream->streamBuffer;  // src: GUESS (medium) output buffer
-            unsigned* dst = (unsigned int*)buf->unk10;  // src: GUESS (medium) write cursor
+            unsigned* dst = (unsigned int*)buf->writeCursor;  // src: GUESS (medium) write cursor
             *dst = value;
-            *(char**)&buf->unk10 += 4;
+            *(char**)&buf->writeCursor += 4;
         }
     } else {
-        result = (*(int (**)(void*, unsigned, unsigned*))(stream->unk00)->unk28)(stream, 4, &value);
+        result = (*(int (**)(void*, unsigned, unsigned*))(stream->_refCount)->unk28)(stream, 4, &value);
     }
     unsigned char ret = (result == 0);  // src: GUESS (medium) success flag
     if (result == 0) {

@@ -7,7 +7,7 @@ namespace {
 // Struct_140e0b610_unk18: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e0b610_unk18 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* loadStates;  // 10  src: GUESS (low)
 };
 }
 
@@ -15,7 +15,7 @@ namespace {
 // Struct_140e0b610_x10: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e0b610_x10 {
     unsigned char _pad_0[0x48];
-    void* unk48;  // 48
+    void* fontCompactor;  // 48  src: GUESS (low)
 };
 }
 
@@ -23,9 +23,9 @@ namespace {
 // Struct_140e0b610_task: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e0b610_task {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* sharedStates;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x18];
-    char* unk38;  // 38
+    char* loadData;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e0b610_task) == 0x40, "Struct_140e0b610_task layout");
 }
@@ -34,7 +34,7 @@ namespace {
 // Struct_140e0b610_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e0b610_owner {
     unsigned char _pad_0[0x38];
-    char* unk38;  // 38
+    char* heap;  // 38  src: GUESS (medium)
     unsigned char _pad_40[0x38];
     int unk78;  // 78
     unsigned char _pad_7C[0x4];
@@ -68,7 +68,7 @@ extern "C" void sub_140e0b610(char* p /* name src: FO4_PDB */, int* tagInfo /* n
     char* const task = p;  // src: GUESS (medium)
     unsigned int key = GFxLoadProcess_ReadU16(p);  // src: GUESS (medium)
     GFxLogBase_LogParse_2b8b0(p + 0x20, str_FontId, key);
-    Struct_140e0b610_owner* owner = (Struct_140e0b610_owner*)(((Struct_140e0b610_task*)task)->unk38);  // src: GUESS (medium)
+    Struct_140e0b610_owner* owner = (Struct_140e0b610_owner*)(((Struct_140e0b610_task*)task)->loadData);  // src: GUESS (medium)
     char* record = 0;  // src: GUESS (medium)
     bool hasFlag = false;  // src: GUESS (medium)
     char* flagRec = 0;  // src: GUESS (medium)
@@ -79,19 +79,19 @@ extern "C" void sub_140e0b610(char* p /* name src: FO4_PDB */, int* tagInfo /* n
     int kind = *tagInfo;  // src: GUESS (low)
     // Tag kinds pick the record type; each has its own allocation size (0x98 / 0xA8 / 0x70).
     if (kind == 0x3ed) {
-        char* factory = owner->unk38;  // src: GUESS (medium)
+        char* factory = owner->heap;  // src: GUESS (medium)
         void* alloc = (*(void* (**)(void*, unsigned int, void*))(*(char**)factory + 0x50))(factory, 0x98u, nullptr);  // src: GUESS (medium)
         if (alloc)
             record = GFxFontDataCompactedGfx_ctor(alloc);
         GFxFontDataCompactedGfx_Read(record, p, tagInfo, UnusedR9());
-    } else if ((kind == 0x30 || kind == 0x4B) && !hasFlag && ((Struct_140e0b610_x10*)(((Struct_140e0b610_unk18*)(((Struct_140e0b610_task*)task)->unk18))->unk10))->unk48) {
-        char* factory = owner->unk38;  // src: GUESS (medium)
+    } else if ((kind == 0x30 || kind == 0x4B) && !hasFlag && ((Struct_140e0b610_x10*)(((Struct_140e0b610_unk18*)(((Struct_140e0b610_task*)task)->sharedStates))->loadStates))->fontCompactor) {
+        char* factory = owner->heap;  // src: GUESS (medium)
         void* alloc = (*(void* (**)(void*, unsigned int, void*))(*(char**)factory + 0x50))(factory, 0xA8u, nullptr);  // src: GUESS (medium)
         if (alloc)
             record = sub_140e17e40(alloc);
         GFxFontDataCompactedSwf_Read(record, p, tagInfo);
     } else {
-        char* factory = owner->unk38;  // src: GUESS (medium)
+        char* factory = owner->heap;  // src: GUESS (medium)
         void* alloc = (*(void* (**)(void*, unsigned int, void*))(*(char**)factory + 0x50))(factory, 0x70u, nullptr);  // src: GUESS (medium)
         if (alloc)
             record = sub_140e17d70(alloc);

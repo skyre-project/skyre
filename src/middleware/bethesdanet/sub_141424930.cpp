@@ -38,8 +38,8 @@ namespace {
 // Struct_141424930_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141424930_v12 {
     unsigned char _pad_0[0x80];
-    unsigned char unk80[0x448];         // 80  src: SHAPE (embedded object: address only)
-    char unk4C8;                        // 4C8
+    unsigned char legalDocs[0x448];         // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char hasResult;                        // 4C8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141424930_v12) == 0x4C9, "Struct_141424930_v12 layout");
 }
@@ -129,8 +129,8 @@ extern "C" void** sub_141424930(Struct_141424930_a1* self /* src: GUESS (medium)
         Struct_141424930_obj* obj = (Struct_141424930_obj*)self->unk23028;
         obj->resultCode = resultCode;
         Struct_141424930_v12* unk23028 = (Struct_141424930_v12*)self->unk23028;
-        bnet_OwnedPointer_assign_246a0((long long*)&unk23028->unk80, &uniquePair.ptr);
-        unk23028->unk4C8 = 1;
+        bnet_OwnedPointer_assign_246a0((long long*)&unk23028->legalDocs, &uniquePair.ptr);
+        unk23028->hasResult = 1;
         void* operation = self->unk23028;
         self->unk23028 = nullptr;
         out[0] = operation;

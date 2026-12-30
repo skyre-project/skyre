@@ -20,9 +20,9 @@ namespace {
 // Struct_14024a7a0_rec: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14024a7a0_rec {
     unsigned char _pad_0[0x10];
-    int unk10;                          // 10
-    int unk14;                          // 14
-    char unk18;                         // 18
+    int statValue;                          // 10  src: GUESS (medium)
+    int statId;                          // 14  src: GUESS (low)
+    char isAppended;                         // 18  src: GUESS (low)
     unsigned char _pad_19[0x3];
 };
 static_assert(sizeof(Struct_14024a7a0_rec) == 0x1C, "Struct_14024a7a0_rec layout");
@@ -68,7 +68,7 @@ extern "C" bool sub_14024a7a0(int id /* src: GUESS (medium) */, clib::BSFixedStr
             if (*(void**)rec == (void*)key->data) {
                 found = 0;
                 if (overwrite) {
-                    rec->unk10 = value;
+                    rec->statValue = value;
                     count = g_MiscStatManager_KillSDM_BSTArrayBase;
                 }
             }
@@ -100,9 +100,9 @@ extern "C" bool sub_14024a7a0(int id /* src: GUESS (medium) */, clib::BSFixedStr
             Struct_14024a7a0_rec* rec = (Struct_14024a7a0_rec*)&((Struct_MiscStatsA_el*)MiscStatsA)[(unsigned long long)idx];  // src: GUESS (medium)
             BSFixedString_ctor_b1040(rec, &r.key);
             BSFixedString_ctor_b1040(&((Struct_14024a7a0_rec_2*)rec)->unk08, &r.key2);
-            rec->unk10 = r.val;
-            rec->unk14 = r.id;
-            rec->unk18 = r.flag;
+            rec->statValue = r.val;
+            rec->statId = r.id;
+            rec->isAppended = r.flag;
         }
     } else {
         char* base = MiscStatsA;  // src: GUESS (medium)
@@ -115,9 +115,9 @@ extern "C" bool sub_14024a7a0(int id /* src: GUESS (medium) */, clib::BSFixedStr
             Struct_14024a7a0_rec* rec = (Struct_14024a7a0_rec*)&((Struct_MiscStatsA_el*)MiscStatsA)[(unsigned long long)(unsigned)diff];  // src: GUESS (medium)
             BSFixedString_ctor_b1040(rec, &r.key);
             BSFixedString_ctor_b1040(&((Struct_14024a7a0_rec_2*)rec)->unk08, &r.key2);
-            rec->unk10 = r.val;
-            rec->unk14 = r.id;
-            rec->unk18 = r.flag;
+            rec->statValue = r.val;
+            rec->statId = r.id;
+            rec->isAppended = r.flag;
         }
     }
     BSFixedString_Release(&r.key2);

@@ -9,7 +9,7 @@ namespace {
 // Struct_140bc83a0_poolBase: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140bc83a0_poolBase {
     unsigned char _pad_0[0x6000];
-    unsigned char unk6000[0x8];  // 6000
+    unsigned char freeList[0x8];  // 6000  src: GUESS (low)
 };
 }
 struct BSResourceCacheEntry;
@@ -18,11 +18,11 @@ namespace {
 // Struct_140bc83a0_cache: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bc83a0_cache {
     unsigned char _pad_0[0x128];
-    unsigned char unk128[0x30];  // +128
-    int unk158;  // 158
+    unsigned char releaseQueue[0x30];  // +128  src: GUESS (medium)
+    int releaseStamp;  // 158  src: GUESS (low)
     unsigned char _pad_15C[0xC];
-    unsigned char unk168[0x8000];  // +168
-    unsigned char unk8168[0x8];  // 8168
+    unsigned char entryPool[0x8000];  // +168  src: GUESS (medium)
+    unsigned char freeIndex[0x8];  // 8168  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bc83a0_cache) == 0x8170, "Struct_140bc83a0_cache layout");
 }
@@ -69,7 +69,7 @@ extern "C" void sub_140bc83a0(long long cache /* src: GUESS (medium) */, BSResou
                 if (state == snapshot) {
                     if (!refCount)
                     LABEL_8:
-                        BSResource_EntryQueue_Push_c8620((void*)&((Struct_140bc83a0_cache*)cache)->unk128[0], entry, ((Struct_140bc83a0_cache*)cache)->unk158 + 1);
+                        BSResource_EntryQueue_Push_c8620((void*)&((Struct_140bc83a0_cache*)cache)->releaseQueue[0], entry, ((Struct_140bc83a0_cache*)cache)->releaseStamp + 1);
                     return;
                 }
             }
@@ -83,8 +83,8 @@ extern "C" void sub_140bc83a0(long long cache /* src: GUESS (medium) */, BSResou
                 entry->unk10 = 0;
                 if (slot && slot >= poolBase && slot < (unsigned long long)(cache + 0x6168)) {
                     BSFixedString_Release((void*)&((Struct_140546ee0*)slot)->unk10);
-                    slotAddr = poolBase + 8LL * (unsigned int)_InterlockedExchangeAdd((volatile long*)&((Struct_140bc83a0_cache*)cache)->unk8168[0], 1);
-                    while (_InterlockedCompareExchange64((volatile long long*)&((Struct_140bc83a0_poolBase*)slotAddr)->unk6000[0], slot, 0)) {
+                    slotAddr = poolBase + 8LL * (unsigned int)_InterlockedExchangeAdd((volatile long*)&((Struct_140bc83a0_cache*)cache)->freeIndex[0], 1);
+                    while (_InterlockedCompareExchange64((volatile long long*)&((Struct_140bc83a0_poolBase*)slotAddr)->freeList[0], slot, 0)) {
                         if (spins >= 0x2710) {
                             sleepMs = 1;
                         } else {
@@ -114,7 +114,7 @@ extern "C" void sub_140bc83a0(long long cache /* src: GUESS (medium) */, BSResou
     node = (Struct_140546ee0*)entry->unk10;
     entry->unk10 = 0;
     result = sub_140bc8220((void*)cache, entry, (void*)node->unk10, node, flagBits);
-    BSResource_LockFreePool_Release((void*)&((Struct_140bc83a0_cache*)cache)->unk168[0], (unsigned long long)node);
+    BSResource_LockFreePool_Release((void*)&((Struct_140bc83a0_cache*)cache)->entryPool[0], (unsigned long long)node);
     if (result) {
         stateCopy = entry->refCount;
         do {

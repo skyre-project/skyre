@@ -90,9 +90,9 @@ namespace {
 // Struct_1401868f0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401868f0_self {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* entries;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    int unk20;  // 20
+    int entryCount;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_1401868f0_self) == 0x28, "Struct_1401868f0_self layout");
@@ -100,9 +100,9 @@ static_assert(sizeof(Struct_1401868f0_self) == 0x28, "Struct_1401868f0_self layo
 namespace {
 // Struct_1401868f0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401868f0_entry {
-    unsigned int unk00;  // 00
+    unsigned int formId;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    char unk08;  // 08
+    char isKept;  // 08  src: GUESS (low)
     unsigned char _pad_9[0x3];
 };
 static_assert(sizeof(Struct_1401868f0_entry) == 0xC, "Struct_1401868f0_entry layout");
@@ -204,24 +204,24 @@ void ExtraGuardedRefData::NotifyGuardsAboutActivation(TESObjectREFR* ctxA /* src
     Struct_1401868f0_self* self = (Struct_1401868f0_self*)this;
     u64 idx = 0;  // src: GUESS (medium) entry index
     unsigned next;  // src: GUESS (medium) next index
-    if (self->unk20 != 0) {
+    if (self->entryCount != 0) {
         do {
-            Struct_1401868f0_entry* entry = (Struct_1401868f0_entry*)(self->unk10 + idx * 0xc);  // src: GUESS (high) 12-byte entry
+            Struct_1401868f0_entry* entry = (Struct_1401868f0_entry*)(self->entries + idx * 0xc);  // src: GUESS (high) 12-byte entry
             TESForm* form;  // src: GUESS (medium) resolved form
             // entry is kept if its tag is recent (small delta) or its flag byte is set
-            if (((unsigned)(*(int*)(self->unk10 + 4 + idx * 0xc) - appTimer) < 500 || entry->unk08 != 0) &&
-                (form = TESForm_GetFormByNumericID(entry->unk00)) != 0) {
+            if (((unsigned)(*(int*)(self->entries + 4 + idx * 0xc) - appTimer) < 500 || entry->isKept != 0) &&
+                (form = TESForm_GetFormByNumericID(entry->formId)) != 0) {
                 // slot 0x2C of the vtable is AsReference2
                 TESObjectREFR* ref = form->AsReference2();  // src: GUESS (medium) referenced object
                 if (ref != 0) {
                     Actor* target = 0;  // src: GUESS (medium) object if its type byte is '>'
                     if (ref->formType == '>') target = (Actor*)ref;
                     if (target != 0 && target->currentProcess != nullptr)
-                        AIProcess_NotifyGuardAboutActivation(target->currentProcess, target, ctxB, ctxA, entry->unk08);
+                        AIProcess_NotifyGuardAboutActivation(target->currentProcess, target, ctxB, ctxA, entry->isKept);
                 }
             }
             next = (unsigned)idx + 1;
             idx = next;
-        } while (next < self->unk20);
+        } while (next < self->entryCount);
     }
 }

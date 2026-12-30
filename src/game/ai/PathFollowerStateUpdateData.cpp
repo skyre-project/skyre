@@ -8,7 +8,7 @@ namespace {
 // Struct_1412455b0_record_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1412455b0_record_2 {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x4];  // 0C  src: SHAPE (embedded object: address only)
+    unsigned char eulerAngles[0x4];  // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412455b0_record_2) == 0x10, "Struct_1412455b0_record_2 layout");
 }
@@ -34,9 +34,9 @@ struct Opaque_1412455b0_extra38;
 namespace {
 // Struct_1412455b0_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1412455b0_record {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* position;                        // 00  src: GUESS (medium)
+    void* positionTail;                        // 08  src: GUESS (low)
+    void* angles;                        // 10  src: GUESS (low)
     void* request;                      // 18  // src: FO4_PDB (confidence: medium) (PathFollowerStateUpdateData::spRequest)
     void* path;                         // 20  // src: FO4_PDB (confidence: medium) (PathFollowerStateUpdateData::spPath)
     void* movementState;                // 28  // src: FO4_PDB (confidence: medium) (PathFollowerStateUpdateData::rMovementState)
@@ -55,9 +55,9 @@ void* PathFollowerStateUpdateData::Construct_1412455b0(void* refObj__p, volatile
     Struct_1412455b0_refObj* refObj /* src: GUESS (medium) */ = (Struct_1412455b0_refObj*)refObj__p;
     Opaque_1412455b0_extra30* extra30 /* src: GUESS (low) */ = (Opaque_1412455b0_extra30*)extra30__p;
     Opaque_1412455b0_extra38* extra38 /* src: GUESS (low) */ = (Opaque_1412455b0_extra38*)extra38__p;
-    record->unk00 = 0;
-    record->unk08 = 0;
-    record->unk10 = 0;
+    record->position = 0;
+    record->positionTail = 0;
+    record->angles = 0;
     record->request = refObj->ptr;
     if (refObj->ptr)
         _InterlockedIncrement((volatile long*)&refObj->ptr->unk08);
@@ -71,6 +71,6 @@ void* PathFollowerStateUpdateData::Construct_1412455b0(void* refObj__p, volatile
     record->valueB = valueB;
     ((IMovementState*)owner)->DoGetLocation((clib::NiPoint3*)record);
     ActorState* target = (ActorState*)record->movementState;  // src: GUESS (medium) stored owner, re-read before vcall [retyped target -> ActorState: GUESS (confidence: medium), read off the code]
-    target->DoGetEulerAngles((clib::NiPoint3*)((Struct_1412455b0_record_2*)record)->unk0C);
+    target->DoGetEulerAngles((clib::NiPoint3*)((Struct_1412455b0_record_2*)record)->eulerAngles);
     return record;  // src: GUESS (low)
 }

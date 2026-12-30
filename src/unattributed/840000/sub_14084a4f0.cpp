@@ -4,8 +4,8 @@
 namespace {
 // Struct_14084a4f0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14084a4f0_node {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned int valueOffset;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* next;  // 10  src: GUESS (medium)
 };
@@ -16,12 +16,12 @@ namespace {
 // Struct_14084a4f0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14084a4f0_self {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int capacity;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* endSentinel;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
     void* buckets;                        // 28  src: GUESS (low)
-    void* unk30;                        // 30
+    void* valueBase;                        // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14084a4f0_self) == 0x38, "Struct_14084a4f0_self layout");
 }
@@ -39,16 +39,16 @@ extern "C" unsigned long long* sub_14084a4f0(Struct_14084a4f0_self* self, unsign
     buckets = (char*)self->buckets;
     if (!buckets)
         goto miss;
-    bucketIndex = hash & (unsigned)(self->unk0C - 1);
+    bucketIndex = hash & (unsigned)(self->capacity - 1);
     node = (Struct_14084a4f0_node*)(buckets + 0x18 * bucketIndex);
     if (node->next == nullptr)
         goto miss;
-    while (node->unk00 != key) {
+    while (node->key != key) {
         node = (Struct_14084a4f0_node*)node->next;
-        if ((char*)node == (char*)self->unk18)
+        if ((char*)node == (char*)self->endSentinel)
             goto miss;
     }
-    valuePtr = (double*)((char*)self->unk30 + node->unk08);
+    valuePtr = (double*)((char*)self->valueBase + node->valueOffset);
     goto load;
 miss:
     zeroValue = 0;

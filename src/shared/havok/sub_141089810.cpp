@@ -15,10 +15,10 @@ static_assert(sizeof(Struct_141089810_refData) == 0x38, "Struct_141089810_refDat
 namespace {
 // Struct_141089810_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141089810_src {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
+    unsigned int x;                 // 00  src: GUESS (medium)
+    unsigned int y;                 // 04  src: GUESS (medium)
+    unsigned int z;                 // 08  src: GUESS (medium)
+    unsigned int w;                 // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141089810_src) == 0x10, "Struct_141089810_src layout");
 }
@@ -35,9 +35,9 @@ extern "C" void* sub_141089810(bhkRefObject* self, unsigned int* out /* src: GUE
         src = (Struct_141089810_src*)&refData->unk30;
     else
         src = (Struct_141089810_src*)kVec4_Zero_copy2;
-    out[4] = src->unk00;
-    out[5] = src->unk04;
-    out[6] = src->unk08;
-    out[7] = src->unk0C;
+    out[4] = src->x;
+    out[5] = src->y;
+    out[6] = src->z;
+    out[7] = src->w;
     return src;  // src: GUESS (low)
 }

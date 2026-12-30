@@ -56,8 +56,8 @@ namespace {
 // Struct_1403ef8f0_item: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403ef8f0_item {
     unsigned char _pad_0[0x3C];
-    unsigned short unk3C;               // 3C
-    unsigned short unk3E;               // 3E
+    unsigned short infoFlags;               // 3C  src: GUESS (medium)
+    unsigned short resetTime;               // 3E  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403ef8f0_item) == 0x40, "Struct_1403ef8f0_item layout");
 }
@@ -72,9 +72,9 @@ namespace {
 // Struct_1403ef8f0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403ef8f0_entry {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
-    void* unk28;                        // 28
-    void* unk30;                        // 30
+    void* topicInfo;                        // 20  src: GUESS (medium)
+    void* topic;                        // 28  src: GUESS (medium)
+    void* quest;                        // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403ef8f0_entry) == 0x38, "Struct_1403ef8f0_entry layout");
 }
@@ -592,12 +592,12 @@ bool TESTopic::GetValidTopicInfos(clib::BSTArray<void>* outArr /* src: GUESS (me
                     Struct_1403ef8f0_item* item = (Struct_1403ef8f0_item*)((char**)this->topicInfos)[i];
                     *(char*)&flag = 0;
                     if (item) {
-                        float val = (float)item->unk3E * kFloat_1p525902em5;
+                        float val = (float)item->resetTime * kFloat_1p525902em5;
                         if (val <= 0.0f || !(uint8_t)((unsigned long long (*)(char* a1, char* a2))sub_14075c610)(((char*)g_pPlayer), (char*)item)) {
                             if (((TESTopicInfo*)item)->EvaluateConditions((char*)&flag, viewerActor, speakerActor)) {
                                 *outFlag = false;
                                 if (allowAll || (gateData && ((int*)g_BGSTopicSubtypeUnion_GetTopicInfo_pTopicSubtype)[10 * gateData->unk32] == 0)) {
-                                    if ((*(uint8_t*)&item->unk3C & 0x20) != 0)
+                                    if ((*(uint8_t*)&item->infoFlags & 0x20) != 0)
                                         res = true;
                                     // skip entries already collected for this quest/topic pair
                                     ListNode* curr = seen;
@@ -607,15 +607,15 @@ bool TESTopic::GetValidTopicInfos(clib::BSTArray<void>* outArr /* src: GUESS (me
                                             if (!next && !curr->item)
                                                 break;
                                             Struct_1403ef8f0_entry* entry = (Struct_1403ef8f0_entry*)curr->item;
-                                            if ((char*)entry->unk20 == (char*)item)
+                                            if ((char*)entry->topicInfo == (char*)item)
                                                 goto next_iter;
-                                            if ((char*)entry->unk30 == ((char*)ownerQuest) && (char*)entry->unk28 == (char*)this)
+                                            if ((char*)entry->quest == ((char*)ownerQuest) && (char*)entry->topic == (char*)this)
                                                 goto next_iter;
                                             curr = next;
                                         } while (curr);
                                     }
                                 }
-                                if ((this->data.topicFlags & 1) != 0 && ((item->unk3C >> 15) & 1) != 0) {
+                                if ((this->data.topicFlags & 1) != 0 && ((item->infoFlags >> 15) & 1) != 0) {
                                     unsigned idx;
                                     {
                                         ScrapAllocFunctor fn(&scrap.arr);
@@ -635,7 +635,7 @@ bool TESTopic::GetValidTopicInfos(clib::BSTArray<void>* outArr /* src: GUESS (me
                                         if (idx != 0xFFFFFFFF) {
                                             ((char**)outArr->data)[idx] = (char*)item;
                                         }
-                                    } else if ((*(uint8_t*)&item->unk3C & 0x22) != 0) {
+                                    } else if ((*(uint8_t*)&item->infoFlags & 0x22) != 0) {
                                         unsigned idx;
                                         {
                                             HeapAllocFunctor fn(((char*)outArr));
@@ -645,7 +645,7 @@ bool TESTopic::GetValidTopicInfos(clib::BSTArray<void>* outArr /* src: GUESS (me
                                             ((char**)outArr->data)[idx] = (char*)item;
                                         }
                                     }
-                                    uint16_t fl = item->unk3C;
+                                    uint16_t fl = item->infoFlags;
                                     if (((uint8_t)fl & 2) == 0 || ((uint8_t)fl & 0x20) != 0) {
                                         res = true;
                                     }
@@ -676,7 +676,7 @@ bool TESTopic::GetValidTopicInfos(clib::BSTArray<void>* outArr /* src: GUESS (me
             do {
                 Struct_1403ef8f0_item* item = (Struct_1403ef8f0_item*)scrap.arr.data[j];
                 if (item) {
-                    item->unk3C &= 0x7FFF;
+                    item->infoFlags &= 0x7FFF;
                     unsigned idx;
                     {
                         HeapAllocFunctor fn(((char*)outArr));

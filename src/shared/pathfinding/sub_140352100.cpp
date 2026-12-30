@@ -27,7 +27,7 @@ namespace {
 // Struct_140352100_timeScaleSetting: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140352100_timeScaleSetting {
     unsigned char _pad_0[0x34];
-    float unk34;  // 34
+    float timeScale;  // 34  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140352100_timeScaleSetting) == 0x38, "Struct_140352100_timeScaleSetting layout");
 }
@@ -45,7 +45,7 @@ namespace {
 // Struct_140352100_prevDoor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140352100_prevDoor {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int formID;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140352100_prevDoor) == 0x18, "Struct_140352100_prevDoor layout");
 }
@@ -54,10 +54,10 @@ namespace {
 // Struct_140352100_linkedDoor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140352100_linkedDoor {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0xC];
-    unsigned char unk20[0x20];          // 20  src: SHAPE (embedded object: address only)
-    void* unk40;                        // 40
+    unsigned char handleRefObject[0x20];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* baseObject;                        // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140352100_linkedDoor) == 0x48, "Struct_140352100_linkedDoor layout");
 }
@@ -380,7 +380,7 @@ extern "C" char sub_140352100(Script* apParameters /* name src: FO4_PDB */, char
                     Struct_140352100_ws* curDoor = (Struct_140352100_ws*)*(char**)(d + offset * 8);
                     Struct_140352100_prevDoor* prevDoor = (Struct_140352100_prevDoor*)*(char**)(d + (uint64_t)(idx - 1) * 24);
                     unsigned curId = curDoor->formId;
-                    unsigned prevId = prevDoor->unk14;
+                    unsigned prevId = prevDoor->formID;
                     ConsoleLog* log2 = (ConsoleLog*)g_pConsoleLog;
                     const char* curName = (*(const char* (**)(char*))(*(uint64_t*)curDoor + 0x190))((char*)curDoor);
                     const char* prevName = (*(const char* (**)(char*))(*(uint64_t*)prevDoor + 0x190))((char*)prevDoor);
@@ -441,12 +441,12 @@ extern "C" char sub_140352100(Script* apParameters /* name src: FO4_PDB */, char
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&hVal, (char**)&linkedDoor);
 
             if (((doorObj->formFlags >> 11) & 1) != 0 ||
-                (linkedDoor && ((linkedDoor->unk10 >> 11) & 1) != 0)) {
+                (linkedDoor && ((linkedDoor->formFlags >> 11) & 1) != 0)) {
                 AppendStr(statusStr, "-Disabled", 9);
             }
 
             if (TESObjectDOOR_TestFlagsBit3((char*)doorObj->data.objectReference) ||
-                TESObjectDOOR_TestFlagsBit3((char*)linkedDoor->unk40)) {  // retail: no null check of the linked door here
+                TESObjectDOOR_TestFlagsBit3((char*)linkedDoor->baseObject)) {  // retail: no null check of the linked door here
                 AppendStr(statusStr, "-MinUse", 7);
             }
 
@@ -458,7 +458,7 @@ extern "C" char sub_140352100(Script* apParameters /* name src: FO4_PDB */, char
             ConsoleLog_PrintLine(log3, "Activate Door %s (%08x) (%s)", dName, dId, sPtr);
 
             if (linkedDoor) {
-                NiRefObject* refObj = (NiRefObject*)&linkedDoor->unk20;
+                NiRefObject* refObj = (NiRefObject*)&linkedDoor->handleRefObject;
                 if (((_InterlockedExchangeAdd((volatile long*)&refObj->_refCount, -1) - 1) & 0x3FF) == 0) {
                     refObj->DeleteThis();
                 }
@@ -560,7 +560,7 @@ extern "C" char sub_140352100(Script* apParameters /* name src: FO4_PDB */, char
     float totalDist = PathingRoute_GetLength(&pathGuard.p);
     Struct_140352100_timeScaleSetting* timeScaleSetting = (Struct_140352100_timeScaleSetting*)TESForm_GetFormByNumericID(0x3Au);
     float speed = Actor_GetCurrentSpeed(g_pPlayer);
-    float estTime = ((totalDist / speed) * timeScaleSetting->unk34) * kFloat_0p0002777778;
+    float estTime = ((totalDist / speed) * timeScaleSetting->timeScale) * kFloat_0p0002777778;
 
     ConsoleLog_PrintLine(g_pConsoleLog, "--Total distance: %.0f units.", (double)totalDist);
     ConsoleLog_PrintLine(g_pConsoleLog, "--Estimated Travel Time: %.2f game hours.", (double)estTime);

@@ -13,20 +13,20 @@
 namespace {
 // Struct_140defa40_base_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140defa40_base_el {
-    unsigned char unk00[0x9C];  // 00
+    unsigned char filters[0x9C];  // 00  src: GUESS (low)
 };
 }
 
 namespace {
 // Struct_140defa40_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140defa40_entry {
-    unsigned char unk00;  // 00
+    unsigned char filterType;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x1];
-    short unk02;                        // 02
+    short angle;                        // 02  src: GUESS (low)
     short dist;                        // 04  src: GUESS (low)
     unsigned char _pad_6[0x6];
     float blurX;                        // 0C  src: GUESS (low)
-    float unk10;                        // 10
+    float blurY;                        // 10  src: GUESS (medium)
     unsigned int passes;                 // 14  src: GUESS (low)
     unsigned char _pad_18[0xB];
     unsigned char flags;  // 23  src: GUESS (low)
@@ -70,9 +70,9 @@ extern "C" bool sub_140defa40(GFxDisplayContext* displayContext /* src: GUESS (l
     for (uint64_t i = 0; i < count; i = ++idx) {
         Struct_140defa40_entry* entry = (Struct_140defa40_entry*)&((Struct_140defa40_base_el*)base)[i];
         float blurX = entry->blurX;
-        uint8_t type = (entry->unk00) & 0x0F;
+        uint8_t type = (entry->filterType) & 0x0F;
 
-        bool isBlur = (blurX > 1.0f || entry->unk10 > 1.0f) && (type == 1);
+        bool isBlur = (blurX > 1.0f || entry->blurY > 1.0f) && (type == 1);
         uint8_t flags = entry->flags;
         bool isShadow = (flags != 0) && (type == 0);
         bool isGlow = (flags != 0) && (type == 2);
@@ -82,15 +82,15 @@ extern "C" bool sub_140defa40(GFxDisplayContext* displayContext /* src: GUESS (l
             hasEffect = true;
             float passes = entry->passes;
             padX += ceilf(passes * blurX) * 20.0f;
-            padY += ceilf(passes * entry->unk10) * 20.0f;
+            padY += ceilf(passes * entry->blurY) * 20.0f;
         } else if (isShadow || isGlow || isBevel) {
             hasEffect = true;
             float mult = (isBevel ? 2.0f : 1.0f) * 20.0f;
             float passes = entry->passes;
             padX += ceilf(passes * blurX) * mult;
-            padY += ceilf(passes * entry->unk10) * mult;
+            padY += ceilf(passes * entry->blurY) * mult;
             if (isShadow) {
-                float angle = ((float)((int16_t)entry->unk02) * 3.1415927f) / 1800.0f;
+                float angle = ((float)((int16_t)entry->angle) * 3.1415927f) / 1800.0f;
                 float dist = (float)((int16_t)entry->dist);
                 padX += ceilf((float)fabs(cosf(angle) * dist * 0.05f) * mult);
                 padY += ceilf((float)fabs(sinf(angle) * dist * 0.05f) * mult);

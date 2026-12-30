@@ -9,7 +9,7 @@ namespace {
 // Struct_1403cb3a0_elems_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403cb3a0_elems_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char mappedItem[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403cb3a0_elems_2) == 0x10, "Struct_1403cb3a0_elems_2 layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_1403cb3a0_elems: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403cb3a0_elems {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403cb3a0_elems) == 0x18, "Struct_1403cb3a0_elems layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_1403cb3a0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403cb3a0_self {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char capacityAndFree[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403cb3a0_self) == 0x8, "Struct_1403cb3a0_self layout");
 }
@@ -44,9 +44,9 @@ extern "C" void sub_1403cb3a0(clib::BSTScatterTableBody* self /* src: GUESS (med
             do {
                 --count;
                 // each element (stride 0x18) owns a resource at +0x10; release it if present
-                if (elems->unk10) {
-                    ((void (*)(void*, void*))EmptyFunction_ccb70)(elems, ((Struct_1403cb3a0_elems_2*)elems)->unk08);
-                    elems->unk10 = 0;
+                if (elems->next) {
+                    ((void (*)(void*, void*))EmptyFunction_ccb70)(elems, ((Struct_1403cb3a0_elems_2*)elems)->mappedItem);
+                    elems->next = 0;
                 }
                 ++elems;
             } while (count);
@@ -56,11 +56,11 @@ extern "C" void sub_1403cb3a0(clib::BSTScatterTableBody* self /* src: GUESS (med
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(elems, false);
-        *(int64_t*)((Struct_1403cb3a0_self*)self)->unk04 = 0;
+        *(int64_t*)((Struct_1403cb3a0_self*)self)->capacityAndFree = 0;
         self->entries = 0;
         self->good = 0;
     } else {
-        *(int64_t*)((Struct_1403cb3a0_self*)self)->unk04 = 0;
+        *(int64_t*)((Struct_1403cb3a0_self*)self)->capacityAndFree = 0;
         self->good = 0;
     }
 }

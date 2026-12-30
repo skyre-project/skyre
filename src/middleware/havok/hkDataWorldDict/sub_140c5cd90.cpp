@@ -8,7 +8,7 @@ namespace {
 // Struct_140c5cd90_result_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c5cd90_result_el {
     unsigned char _pad_0[0x20];
-    long long unk20;  // 20
+    long long memberValue;  // 20  src: GUESS (low)
 };
 }
 
@@ -16,7 +16,7 @@ namespace {
 // Struct_140c5cd90_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c5cd90_v7 {
     unsigned char _pad_0[0x78];
-    unsigned char unk78[0x8];  // 78  src: SHAPE (embedded object: address only)
+    unsigned char internedStrings[0x8];  // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c5cd90_v7) == 0x80, "Struct_140c5cd90_v7 layout");
 }
@@ -34,8 +34,8 @@ namespace {
 // Struct_140c5cd90_v4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c5cd90_v4 {
     unsigned char _pad_0[0x40];
-    Struct_140c5cd90_unk40_el* unk40;   // 40
-    int unk48;                          // 48
+    Struct_140c5cd90_unk40_el* members;   // 40  src: GUESS (medium)
+    int memberCount;                          // 48  src: GUESS (medium)
     unsigned char _pad_4C[0x4];
 };
 static_assert(sizeof(Struct_140c5cd90_v4) == 0x50, "Struct_140c5cd90_v4 layout");
@@ -51,16 +51,16 @@ extern "C" __int64 sub_140c5cd90(hkDataWorldDict* self, hkDataClass* klass /* na
     __int64 internedName = 0;
     if (name) {
         Struct_140c5cd90_v7* tracker = (Struct_140c5cd90_v7*)self->tracker;
-        internedName = (__int64)hkCachedHashMap_getWithDefault(&tracker->unk78, name, 0);
+        internedName = (__int64)hkCachedHashMap_getWithDefault(&tracker->internedStrings, name, 0);
         if (!internedName) {
             internedName = (__int64)hkString_strDup_a5e80(name);
-            hkCachedHashMap_insert_b5b10((Tab140ab5b10*)&tracker->unk78, (const char*)internedName, (void*)internedName);
+            hkCachedHashMap_insert_b5b10((Tab140ab5b10*)&tracker->internedStrings, (const char*)internedName, (void*)internedName);
         }
     }
-    int remaining = impl->unk48 - 1;
-    while (remaining >= 0 && impl->unk40[remaining].unk00 != internedName)
+    int remaining = impl->memberCount - 1;
+    while (remaining >= 0 && impl->members[remaining].unk00 != internedName)
         --remaining;
-    char* result = (char*)impl->unk40;
-    *(__int64*)&((Struct_140c5cd90_result_el*)result)[remaining].unk20 = valuePtr;
+    char* result = (char*)impl->members;
+    *(__int64*)&((Struct_140c5cd90_result_el*)result)[remaining].memberValue = valuePtr;
     return (__int64)result;
 }

@@ -7,7 +7,7 @@ namespace {
 // Struct_140ba3470_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ba3470_v3 {
     unsigned char _pad_0[0x170];
-    unsigned char unk170[0x8];  // 170  src: SHAPE (embedded object: address only)
+    unsigned char transform[0x8];  // 170  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ba3470_v3) == 0x178, "Struct_140ba3470_v3 layout");
 }
@@ -26,12 +26,12 @@ namespace {
 // field names: those of hkpSpringAction at the same offsets
 struct Struct_140ba3470_a1 {
     unsigned char _pad_0[0x30];
-    Struct_140ba3470_a1_unk30* unk30;   // 30
+    Struct_140ba3470_a1_unk30* body;   // 30  src: GUESS (medium)
     void* otherBody;                        // 38  src: GUESS (low)
     unsigned char _pad_40[0x10];
-    unsigned char unk50;  // 50
+    unsigned char localPivotA;  // 50  src: GUESS (medium)
     unsigned char _pad_51[0xF];
-    unsigned char unk60;  // 60
+    unsigned char localPivotB;  // 60  src: GUESS (medium)
     unsigned char _pad_61[0xF];
     float restLength;  // 70
     unsigned char _pad_74[0x4];
@@ -44,8 +44,8 @@ extern "C" void hkVector4_setTransformedInversePos(__m128* out, const __m128* M,
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140ba3470(Struct_140ba3470_a1* self /* src: GUESS (medium) */, const __m128* pointA /* src: GUESS (medium) */, const __m128* pointB /* src: GUESS (medium) */) {
     Struct_140ba3470_v3* otherBody = (Struct_140ba3470_v3*)self->otherBody;
-    hkVector4_setTransformedInversePos((__m128*)&self->unk50, (const __m128*)&self->unk30->unk170, pointA);
-    hkVector4_setTransformedInversePos((__m128*)&self->unk60, (const __m128*)&otherBody->unk170, pointB);
+    hkVector4_setTransformedInversePos((__m128*)&self->localPivotA, (const __m128*)&self->body->unk170, pointA);
+    hkVector4_setTransformedInversePos((__m128*)&self->localPivotB, (const __m128*)&otherBody->transform, pointB);
 
     __m128 diff = _mm_sub_ps(*pointA, *pointB);
     __m128 sq = _mm_mul_ps(diff, diff);

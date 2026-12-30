@@ -67,7 +67,7 @@ struct Struct_140d99c20_o_2 {
     unsigned char _pad_0[0x10];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x8];  // 20
+    unsigned char objectInterface[0x8];  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d99c20_o_2) == 0x28, "Struct_140d99c20_o_2 layout");
 }
@@ -76,7 +76,7 @@ namespace {
 // Struct_140d99c20_old: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d99c20_old {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d99c20_old) == 0x10, "Struct_140d99c20_old layout");
 }
@@ -85,7 +85,7 @@ namespace {
 // Struct_140d99c20_o: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d99c20_o {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* styleString;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d99c20_o) == 0x10, "Struct_140d99c20_o layout");
 }
@@ -334,7 +334,7 @@ extern "C" char sub_140d99c20(GFxEditTextCharacter* a1, GASEnvironment* a2, GASS
     }
     case 0x2D: {
         char* o = GASValue_ToObject(val, (char*)a2);
-        if (o && ((int (*)(char*))vfn((char*)&((Struct_140d99c20_o_2*)o)->unk20[0], 0x10))((char*)&((Struct_140d99c20_o_2*)o)->unk20[0]) == 0x1F) {
+        if (o && ((int (*)(char*))vfn((char*)&((Struct_140d99c20_o_2*)o)->objectInterface[0], 0x10))((char*)&((Struct_140d99c20_o_2*)o)->objectInterface[0]) == 0x1F) {
             char** holder = F<char**>(a1, 0xD8);
             if (!holder) {
                 char* n = (char*)heapAlloc(0x40);
@@ -358,7 +358,7 @@ extern "C" char sub_140d99c20(GFxEditTextCharacter* a1, GASEnvironment* a2, GASS
                 if ((char*)old != n) {
                     if (old && F<u8>(a1, 0xE0)) {
                         F<u8>(a1, 0xE0) = 0;
-                        GArrayDataBase_dtor_8df00((char*)&old->unk08);
+                        GArrayDataBase_dtor_8df00((char*)&old->entries);
                         gcRelease(F<char*>(old, 0));
                         heapFree(old);
                     }
@@ -665,7 +665,7 @@ extern "C" char sub_140d99c20(GFxEditTextCharacter* a1, GASEnvironment* a2, GASS
                     }
                     // malformed: reparse the previously stored style string
                     o = (Struct_140d99c20_o*)F<char*>(a1, 0x100);
-                    str = *(char**)o->unk08;
+                    str = *(char**)o->styleString;
                     goto restart;
                 }
             }

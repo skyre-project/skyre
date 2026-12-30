@@ -23,7 +23,7 @@ namespace {
 // Struct_140d12ea0_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d12ea0_unkF0 {
     unsigned char _pad_0[0x288];
-    unsigned char unk288[0x8];  // 288  src: SHAPE (embedded object: address only)
+    unsigned char constructorName[0x8];  // 288  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d12ea0_unkF0) == 0x290, "Struct_140d12ea0_unkF0 layout");
 }
@@ -32,7 +32,7 @@ namespace {
 // Struct_140d12ea0_s: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d12ea0_s {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d12ea0_s) == 0x14, "Struct_140d12ea0_s layout");
 }
@@ -41,7 +41,7 @@ namespace {
 // Struct_140d12ea0_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d12ea0_v7 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0xC];
     Struct_140d12ea0_unk20* unk20;  // 20
 };
@@ -113,10 +113,10 @@ extern "C" void sub_140d12ea0(GASFnCall* fnCall) {
             GASValue_ToStringImpl(argument, (long long*)&s, fnCall->Env, 0xffffffffu, 0);
             boxed.type = 5;
             boxed.u.p = (long long)s;
-            ++s->unk10;
+            ++s->refCount;
             GASValue_assign(&converted, &boxed);
             GASValue_dtor(&boxed);
-            if (--s->unk10 == 0)
+            if (--s->refCount == 0)
                 GASStringNode_ReleaseNode(s);
         } else if ((unsigned char)(thisInterface - 6) <= 1u) {
             GASValue_assign(&converted, argument);
@@ -137,7 +137,7 @@ extern "C" void sub_140d12ea0(GASFnCall* fnCall) {
         if (objectMemory) {
             object = (Struct_140d12ea0_v7*)(objectMemory - 0x20);
             if (object)
-                object->unk10 = (object->unk10 + 1) & 0x8fffffffu;
+                object->refCount = (object->refCount + 1) & 0x8fffffffu;
         } else {
             void* heap = *(void**)&fnCall->Env->StringContext_pContext->pHeap;
             void* v9 = (*(AllocFn*)(*(char**)heap + 0x50))(heap, 0x68, 0);
@@ -151,7 +151,7 @@ extern "C" void sub_140d12ea0(GASFnCall* fnCall) {
         value.type = 3;
         void* tmp = GASValue_ctor_0baa0(&boxed, &sPair);
         (void)tmp;
-        (*(MemberFn*)(object->unk20)->unk50)(&object->unk20, &environment->StringContext_pContext, ((Struct_140d12ea0_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->unk288, &boxed, &value);
+        (*(MemberFn*)(object->unk20)->unk50)(&object->unk20, &environment->StringContext_pContext, ((Struct_140d12ea0_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->constructorName, &boxed, &value);
         GASValue_dtor(&boxed);
         GASValue_SetAsObject(fnCall->Result, object);
         unsigned char flags = sPair.flags;

@@ -16,7 +16,7 @@ namespace {
 // Struct_140441af0_prev: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_140441af0_prev {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long next;  // 08  src: GUESS (medium)
 };
 }
 namespace {
@@ -25,7 +25,7 @@ struct BGSSaveLoadGame;
 namespace {
 // Struct_140441af0_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140441af0_cur {
-    unsigned long long unk00;           // 00
+    unsigned long long cause;           // 00  src: GUESS (medium)
     unsigned long long next;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140441af0_cur) == 0x10, "Struct_140441af0_cur layout");
@@ -97,7 +97,7 @@ long ActorCause::Destruct_140441af0() noexcept {
         if (g_RegisterTrackedRecord_pNode || g_pRecord) {
             Struct_140441af0_cur* cur = (Struct_140441af0_cur*)&g_pRecord;  // src: GUESS (medium)
             unsigned long long* prev = &g_pRecord;  // src: GUESS (medium)
-            while ((char*)cur->unk00 != (char*)node) {
+            while ((char*)cur->cause != (char*)node) {
                 prev = (unsigned long long*)cur;
                 cur = (Struct_140441af0_cur*)cur->next;
                 if (!cur) goto L27;
@@ -114,7 +114,7 @@ long ActorCause::Destruct_140441af0() noexcept {
                 BSSimpleList_Clear_42c60(tailNode);
                 freed = tailNode;
             } else {
-                ((Struct_140441af0_prev*)prev)->unk08 = cur->next;
+                ((Struct_140441af0_prev*)prev)->next = cur->next;
                 cur->next = 0;
                 BSSimpleList_Clear_42c60(cur);
                 freed = cur;

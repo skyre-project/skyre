@@ -10,7 +10,7 @@ namespace {
 // Struct_1407e99a0_childList: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407e99a0_childList {
     void* unk00;                        // 00
-    Struct_1407e99a0_childList* unk08;  // 08
+    Struct_1407e99a0_childList* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407e99a0_childList) == 0x10, "Struct_1407e99a0_childList layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_1407e99a0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407e99a0_node {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407e99a0_node) == 0x10, "Struct_1407e99a0_node layout");
 }
@@ -30,19 +30,19 @@ extern "C" void sub_1407e99a0(Struct_1407e99a0_node* node /* src: GUESS (medium)
 
 extern "C" void sub_1407e99a0(Struct_1407e99a0_node* node /* src: GUESS (medium) */) throw(...) {
     Opaque_1407e99a0_lastLink* lastLink = 0;  // src: GUESS (medium)
-    Struct_1407e99a0_node* child = (Struct_1407e99a0_node*)node->unk08;  // src: GUESS (medium)
+    Struct_1407e99a0_node* child = (Struct_1407e99a0_node*)node->next;  // src: GUESS (medium)
     if (child) {
         do {
-            lastLink = (Opaque_1407e99a0_lastLink*)(&child->unk08);
-            child = (Struct_1407e99a0_node*)child->unk08;
+            lastLink = (Opaque_1407e99a0_lastLink*)(&child->next);
+            child = (Struct_1407e99a0_node*)child->next;
             *(void**)lastLink = 0;
-            Struct_1407e99a0_childList* childList = (Struct_1407e99a0_childList*)node->unk08;  // src: GUESS (medium)
+            Struct_1407e99a0_childList* childList = (Struct_1407e99a0_childList*)node->next;  // src: GUESS (medium)
             if (childList) {
                 CallNoexcept(sub_1407e99a0, (Struct_1407e99a0_node*)childList);
                 // sized free of the child node (0x10 bytes)
                 CallNoexcept(operator_delete_sized, (void*)(childList), 0x10);
             }
-            node->unk08 = child;
+            node->next = child;
         } while (child);
         node->unk00 = 0;
     } else {

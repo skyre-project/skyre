@@ -15,10 +15,10 @@ namespace {
 // Struct_141372000_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141372000_a2 {
     void* bucket;                        // 00  src: GUESS (low)
-    void* unk08;                        // 08
+    void* key;                        // 08  src: GUESS (medium)
     unsigned char _pad_10[0x10];
-    int unk20;                          // 20
-    int unk24;                          // 24
+    int width;                          // 20  src: GUESS (medium)
+    int height;                          // 24  src: GUESS (medium)
     long long fitCode;                    // 28  src: GUESS (low)
     long long fmtCode;                    // 30  src: GUESS (low)
     int qual;                          // 38  src: GUESS (low)
@@ -162,7 +162,7 @@ extern "C" void* sub_141372000(Opaque_141372000_a1* result /* src: GUESS (medium
         FixedString_Append_71f50(&pathText.p0, (long long)imageRef->bucket);
         uint64_t slen = bnet_StringLength("/");
         FixedString_2047_Append((unsigned long long*)&pathText.p0, "/", slen);
-        FixedString_Append_71f50(&pathText.p0, (long long)imageRef->unk08);
+        FixedString_Append_71f50(&pathText.p0, (long long)imageRef->key);
         bnet_FixedString_ctor_71ea0(result, &pathText.p0);
         FreeIfHeap(pathText.p0);
     } else {
@@ -180,16 +180,16 @@ extern "C" void* sub_141372000(Opaque_141372000_a1* result /* src: GUESS (medium
         const char* bucket = (const char*)imageRef->bucket;
         AppendQuotedStr(jsonBuilder, scratch, "bucket", bucket);
 
-        const char* key = (const char*)imageRef->unk08;
+        const char* key = (const char*)imageRef->key;
         AppendQuotedStr(jsonBuilder, scratch, "key", key);
 
         JsonWriter_BeginObject_Named((char*)&jsonBuilder, "edits");
-        if (imageRef->unk20 || imageRef->unk24 || imageRef->fitCode) {
+        if (imageRef->width || imageRef->height || imageRef->fitCode) {
             JsonWriter_BeginObject_Named((char*)&jsonBuilder, "resize");
-            int w = imageRef->unk20;
+            int w = imageRef->width;
             if (w)
                 AppendKeyInt(jsonBuilder, scratch, "width", w);
-            int h = imageRef->unk24;
+            int h = imageRef->height;
             if (h)
                 AppendKeyInt(jsonBuilder, scratch, "height", h);
             long long fitCode = imageRef->fitCode;

@@ -49,8 +49,8 @@ namespace {
 // Struct_1407f7360_outPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407f7360_outPtr {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    int unk20;                          // 20
+    unsigned char rotationMiddle[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    int rotationLast;                          // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407f7360_outPtr) == 0x24, "Struct_1407f7360_outPtr layout");
 }
@@ -58,9 +58,9 @@ namespace {
 // Struct_1407f7360_transform: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407f7360_transform {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x10];          // 48  src: SHAPE (embedded object: address only)
-    unsigned char unk58[0x10];          // 58  src: SHAPE (embedded object: address only)
-    int unk68;                          // 68
+    unsigned char local[0x10];          // 48  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiAVObject)
+    unsigned char rotationMiddle[0x10];          // 58  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    int rotationLast;                          // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407f7360_transform) == 0x6C, "Struct_1407f7360_transform layout");
 }
@@ -156,9 +156,9 @@ bool Projectile__WobbleControl::Update() {
                 args.v16 = sinVal;
                 char outBuf[64];  // src: GUESS (low)
                 Struct_1407f7360_outPtr* outPtr = (Struct_1407f7360_outPtr*)NiMatrix3_times(self, outBuf, &args);  // src: GUESS (low)
-                _mm_storeu_ps((float*)&transform->unk48, _mm_loadu_ps((const float*)outPtr));
-                _mm_storeu_ps((float*)&transform->unk58, _mm_loadu_ps((const float*)&outPtr->unk10));
-                transform->unk68 = outPtr->unk20;
+                _mm_storeu_ps((float*)&transform->local, _mm_loadu_ps((const float*)outPtr));
+                _mm_storeu_ps((float*)&transform->rotationMiddle, _mm_loadu_ps((const float*)&outPtr->rotationMiddle));
+                transform->rotationLast = outPtr->rotationLast;
             } else {
                 result = false;
             }

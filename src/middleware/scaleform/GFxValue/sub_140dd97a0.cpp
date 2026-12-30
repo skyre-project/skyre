@@ -7,7 +7,7 @@ namespace {
 // Struct_140dd97a0_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dd97a0_v7 {
     unsigned char _pad_0[0x96];
-    unsigned char unk96;  // 96
+    unsigned char flags;  // 96  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dd97a0_v7) == 0x97, "Struct_140dd97a0_v7 layout");
 }
@@ -38,7 +38,7 @@ extern "C" char sub_140dd97a0(GFxButtonCharacter* buttonCharacter /* src: GUESS 
             do {
                 Struct_140dd97a0_v7* childNode = (Struct_140dd97a0_v7*)((char**)buttonCharacter->unk120)[childIndex];
                 if (childNode) {
-                    GFxSprite* spriteChild = (GFxSprite*)((childNode->unk96 & 0x80) ? (char*)childNode : 0);
+                    GFxSprite* spriteChild = (GFxSprite*)((childNode->flags & 0x80) ? (char*)childNode : 0);
                     if (spriteChild) {
                         bool dl = ((*(unsigned int*)&buttonCharacter->unkE8 >> 3) & 1) != 0 || r14;
                         unsigned int e = spriteChild->unkE8;

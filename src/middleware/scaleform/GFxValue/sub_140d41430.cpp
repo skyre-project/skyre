@@ -8,7 +8,7 @@ namespace {
 // Struct_140d41430_p_3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d41430_p_3 {
     unsigned char _pad_0[0x8];
-    signed char unk08;  // 08
+    signed char flags;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d41430_p_3) == 0x9, "Struct_140d41430_p_3 layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_140d41430_p_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d41430_p_2 {
     unsigned char _pad_0[0x9];
-    unsigned char unk09[0x7];  // 09  src: SHAPE (embedded object: address only)
+    unsigned char filters[0x7];  // 09  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d41430_p_2) == 0x10, "Struct_140d41430_p_2 layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_140d41430_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d41430_v7 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* filter;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d41430_v7) == 0x18, "Struct_140d41430_v7 layout");
 }
@@ -45,8 +45,8 @@ static_assert(sizeof(Struct_140d41430_p) == 0x10, "Struct_140d41430_p layout");
 namespace {
 // Struct_140d41430_v4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d41430_v4 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* entries;                        // 00  src: GUESS (medium)
+    void* count;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d41430_v4) == 0x10, "Struct_140d41430_v4 layout");
 }
@@ -59,16 +59,16 @@ extern "C" char vtbl_141a28d18[];
 extern "C" void* sub_140d41430(Struct_140d41430_p* self, char flags) {
     Struct_140d41430_p_2* p = (Struct_140d41430_p_2*)self;
     (*(void**)p) = vtbl_141a2abc0;
-    if ((((Struct_140d41430_p_3*)p)->unk08) < 0) {
-        Struct_140d41430_v4* object = (Struct_140d41430_v4*)*(void***)p->unk09;
+    if ((((Struct_140d41430_p_3*)p)->flags) < 0) {
+        Struct_140d41430_v4* object = (Struct_140d41430_v4*)*(void***)p->filters;
         if (object) {
             size_t index = 0;
-            size_t unk08 = (size_t)object->unk08;
+            size_t unk08 = (size_t)object->count;
             if (unk08) {
                 do {
-                    Struct_140d41430_v7* filterEntry = (Struct_140d41430_v7*)((void**)object->unk00)[index];
+                    Struct_140d41430_v7* filterEntry = (Struct_140d41430_v7*)((void**)object->entries)[index];
                     if (filterEntry) {
-                        void* unk10 = filterEntry->unk10;
+                        void* unk10 = filterEntry->filter;
                         if (unk10)
                             RefCountImpl_Release(unk10);
                         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, filterEntry);
@@ -76,7 +76,7 @@ extern "C" void* sub_140d41430(Struct_140d41430_p* self, char flags) {
                     ++index;
                 } while (index < unk08);
             }
-            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, object->unk00);
+            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, object->entries);
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, object);
         }
     }

@@ -11,7 +11,7 @@ namespace {
 // Struct_14073de90_inlineNodes: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14073de90_inlineNodes {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14073de90_inlineNodes) == 0x18, "Struct_14073de90_inlineNodes layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_14073de90_oldNodes: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14073de90_oldNodes {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14073de90_oldNodes) == 0x18, "Struct_14073de90_oldNodes layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_14073de90_candidate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14073de90_candidate {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14073de90_candidate) == 0x18, "Struct_14073de90_candidate layout");
 }
@@ -56,7 +56,7 @@ namespace {
 // Struct_14073de90_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14073de90_prev {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14073de90_prev) == 0x18, "Struct_14073de90_prev layout");
 }
@@ -64,7 +64,7 @@ static_assert(sizeof(Struct_14073de90_prev) == 0x18, "Struct_14073de90_prev layo
 namespace {
 // Struct_14073de90_home: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14073de90_home {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];
     void* freeSlot;  // 10  src: GUESS (low)
 };
@@ -84,7 +84,7 @@ extern "C" void sub_14073de90(Struct_14073db30* self /* src: GUESS (medium) */) 
     *(char**)&self->unkD8 = (char*)inlineNodes;
     self->unk0C = newCap;  // src: GUESS (low) (free cursor)
     if (inlineNodes && newCap) {
-        char* clearPtr = (char*)&inlineNodes->unk10;  // src: GUESS (medium) (next-link field)
+        char* clearPtr = (char*)&inlineNodes->next;  // src: GUESS (medium) (next-link field)
         do {
             *(unsigned long long*)clearPtr = 0;
             clearPtr += 0x18;
@@ -93,7 +93,7 @@ extern "C" void sub_14073de90(Struct_14073db30* self /* src: GUESS (medium) */) 
     if (oldNodes && oldCount) {
         do {
             --oldCount;
-            if (oldNodes->unk10) {
+            if (oldNodes->next) {
                 unsigned hash;  // src: GUESS (medium) (hash of old key)
                 BSCRC32_CRC_4Bytes(&hash, *(unsigned*)oldNodes);
                 char* newNodes = (char*)self->unkD8;  // src: GUESS (medium) (new node array)
@@ -109,13 +109,13 @@ extern "C" void sub_14073de90(Struct_14073db30* self /* src: GUESS (medium) */) 
                                 freeCursor = (freeCursor - 1) & mask;
                                 self->unk0C = freeCursor;
                                 Struct_14073de90_candidate* candidate = (Struct_14073de90_candidate*)(newNodes + 0x18ull * freeCursor);  // src: GUESS (low)
-                                if (candidate->unk10) candidate = (Struct_14073de90_candidate*)freeSlot;
+                                if (candidate->next) candidate = (Struct_14073de90_candidate*)freeSlot;
                                 freeSlot = (Struct_14073de90_freeSlot*)candidate;
                             } while (!freeSlot);
                             self->unk08 = freeCount - 1;
                         }
                         unsigned homeHash;  // src: GUESS (medium) (hash of occupant key)
-                        BSCRC32_CRC_4Bytes(&homeHash, home->unk00);
+                        BSCRC32_CRC_4Bytes(&homeHash, home->key);
                         char* mainPos = newNodes + 0x18ull * ((self->unk04 - 1) & homeHash);  // src: GUESS (medium) (occupant's main slot)
                         if ((char*)home == mainPos) {
                             // occupant is in its main slot: chain the new node behind it
@@ -130,7 +130,7 @@ extern "C" void sub_14073de90(Struct_14073db30* self /* src: GUESS (medium) */) 
                         } else {
                             // occupant is misplaced: move it out and take its slot
                             Struct_14073de90_prev* prev = (Struct_14073de90_prev*)mainPos;  // src: GUESS (medium) (chain predecessor)
-                            Struct_14073de90_next* next = (Struct_14073de90_next*)prev->unk10;  // src: GUESS (medium) (chain successor)
+                            Struct_14073de90_next* next = (Struct_14073de90_next*)prev->next;  // src: GUESS (medium) (chain successor)
                             while ((char*)next != (char*)home) {
                                 prev = (Struct_14073de90_prev*)next;
                                 next = (Struct_14073de90_next*)next->next;
@@ -141,7 +141,7 @@ extern "C" void sub_14073de90(Struct_14073db30* self /* src: GUESS (medium) */) 
                                 *_errno() = 0x16;
                                 _invalid_parameter_noinfo();
                             }
-                            prev->unk10 = (char*)freeSlot;
+                            prev->next = (char*)freeSlot;
                             memcpy(home, oldNodes, 0x18);
                             *(unsigned long long*)&home->freeSlot = self->unk10;
                         }

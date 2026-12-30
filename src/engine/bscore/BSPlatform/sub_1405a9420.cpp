@@ -10,7 +10,7 @@ namespace {
 // Struct_1405a9420_string: BSString-shaped text buffer (data pointer, length/capacity dword); src: SHAPE (unk<offset>)
 struct Struct_1405a9420_string {
     const char* data;                   // 00  // src: GUESS (confidence: high) (null = empty, else passed as text)
-    unsigned int unk08;                 // 08  // length/capacity, zeroed as one dword
+    unsigned int lengthAndCapacity;                 // 08  // length/capacity, zeroed as one dword  src: GUESS (medium)
     unsigned int _pad_0C;
 };
 static_assert(sizeof(Struct_1405a9420_string) == 0x10, "Struct_1405a9420_string layout");
@@ -111,7 +111,7 @@ extern "C" bool sub_1405a9420(Struct_1405a9420_sharedEvent* event /* src: GUESS 
 
     Struct_1405a9420_string text;
     text.data = nullptr;
-    text.unk08 = 0;
+    text.lengthAndCapacity = 0;
     BSString_Clear(&text);
 
     // copy of the content record, passed by value: the callee destroys it
@@ -119,10 +119,10 @@ extern "C" bool sub_1405a9420(Struct_1405a9420_sharedEvent* event /* src: GUESS 
     copy.unk00 = content.unk00;
     copy.unk04 = content.unk04;
     copy.first.data = nullptr;
-    copy.first.unk08 = 0;
+    copy.first.lengthAndCapacity = 0;
     BSString_Set_0d710(&copy.first, OrEmpty(content.first.data), 0);
     copy.second.data = nullptr;
-    copy.second.unk08 = 0;
+    copy.second.lengthAndCapacity = 0;
     BSString_Set_0d710(&copy.second, OrEmpty(content.second.data), 0);
     GetContentIdPath(&copy, &text);
 

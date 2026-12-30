@@ -7,7 +7,7 @@ namespace {
 // Struct_14108da10_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14108da10_a2 {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int collisionFilterInfo;  // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14108da10_a2) == 0x30, "Struct_14108da10_a2 layout");
 }
@@ -17,13 +17,13 @@ namespace {
 struct Struct_14108da10_a1 {
     unsigned char _pad_0[0xD0];
     void* listeners;                        // D0  src: GUESS (low)
-    int unkD8;                          // D8
+    int listenerCount;                          // D8  src: GUESS (medium)
     unsigned char _pad_DC[0x34];
-    unsigned char unk110;  // 110
+    unsigned char entities;  // 110  src: GUESS (medium)
     unsigned char _pad_111[0x1F];
-    unsigned char unk130;  // 130
+    unsigned char entryFlags;  // 130  src: GUESS (low)
     unsigned char _pad_131[0xAF];
-    char unk1E0;  // 1E0
+    char isFiltering;  // 1E0  src: GUESS (low)
     unsigned char _pad_1E1[0x7];
 };
 static_assert(sizeof(Struct_14108da10_a1) == 0x1E8, "Struct_14108da10_a1 layout");
@@ -50,7 +50,7 @@ extern "C" void** DAT_1420bce08;
 extern "C" bool (*DAT_143337a00)(void*, void*, int);
 
 extern "C" void sub_14108da10(Struct_14108da10_a1* eventOwner /* src: GUESS (low) */, Struct_14108da10_a2* a2) {
-    ArrData* arr1 = (ArrData*)&eventOwner->unk110;
+    ArrData* arr1 = (ArrData*)&eventOwner->entities;
     int idx = 0;
     int64_t count = arr1->size;
     if (count <= 0) {
@@ -69,10 +69,10 @@ extern "C" void sub_14108da10(Struct_14108da10_a1* eventOwner /* src: GUESS (low
         }
     }
     bool found = ((uint32_t)idx >> 31) ^ 1;
-    if (eventOwner->unk1E0 != 0 && ((a2->unk2C & 0x7F) == 0x1E))
+    if (eventOwner->isFiltering != 0 && ((a2->collisionFilterInfo & 0x7F) == 0x1E))
         return;
 
-    int64_t lIdx = eventOwner->unkD8 - 1;
+    int64_t lIdx = eventOwner->listenerCount - 1;
     EventInfo ev;
     ev.entity = a2;
     ev.owner = eventOwner;
@@ -94,7 +94,7 @@ extern "C" void sub_14108da10(Struct_14108da10_a1* eventOwner /* src: GUESS (low
             if (arr1->size == (arr1->capAndFlags & 0x3FFFFFFF)) {
                 hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, arr1, 8);
             }
-            ArrData* arr2 = (ArrData*)&eventOwner->unk130;
+            ArrData* arr2 = (ArrData*)&eventOwner->entryFlags;
             ((char**)arr1->data)[arr1->size] = (char*)a2;
             arr1->size++;
             if (arr2->size == (arr2->capAndFlags & 0x3FFFFFFF)) {

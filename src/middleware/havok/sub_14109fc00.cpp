@@ -9,11 +9,11 @@ namespace {
 // Struct_14109fc00_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14109fc00_v4 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x30];          // 30  src: SHAPE (embedded object: address only)
-    float unk60;                        // 60
+    unsigned char firstTransform[0x30];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    float firstPivot;                        // 60  src: GUESS (low)
     unsigned char _pad_64[0xC];
-    unsigned char unk70[0x30];          // 70  src: SHAPE (embedded object: address only)
-    float unkA0;                        // A0
+    unsigned char secondTransform[0x30];          // 70  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    float secondPivot;                        // A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14109fc00_v4) == 0xA4, "Struct_14109fc00_v4 layout");
 }
@@ -29,20 +29,20 @@ extern "C" unsigned int* sub_14109fc00(hkHingeConstraintCinfo* self /* src: GUES
     hkConstraintCinfo_LoadBinary(self, stream);
     Struct_14109fc00_v4* unk08 = (Struct_14109fc00_v4*)self->unk08;
     NiBinaryStream* text = stream->iStr;
-    text->_absoluteCurrentPos += ((AccumFn)(text->_readFn))(text, &unk08->unk30, 0x40, 0, 0);
+    text->_absoluteCurrentPos += ((AccumFn)(text->_readFn))(text, &unk08->firstTransform, 0x40, 0, 0);
     NiBinaryStream* reloadedText = stream->iStr;
-    unsigned int r = ((AccumFn)(reloadedText->_readFn))(reloadedText, &unk08->unk70, 0x40, 0, 0);
+    unsigned int r = ((AccumFn)(reloadedText->_readFn))(reloadedText, &unk08->secondTransform, 0x40, 0, 0);
     unsigned int* result = (unsigned int*)(unsigned long long)r;
     reloadedText->_absoluteCurrentPos += r;
     if (stream->sourceIsLittleEndian != 1) {
-        SwapTransformBytes(&unk08->unk30);
-        result = SwapTransformBytes(&unk08->unk70);
+        SwapTransformBytes(&unk08->firstTransform);
+        result = SwapTransformBytes(&unk08->secondTransform);
     }
     if (stream->header.version < 0x2F) {
         if (unk08) {
             __m128 c = *(__m128*)kVec4_0p1;
-            _mm_storeu_ps(&unk08->unk60, _mm_mul_ps(_mm_loadu_ps(&unk08->unk60), c));
-            _mm_storeu_ps(&unk08->unkA0, _mm_mul_ps(c, _mm_loadu_ps(&unk08->unkA0)));
+            _mm_storeu_ps(&unk08->firstPivot, _mm_mul_ps(_mm_loadu_ps(&unk08->firstPivot), c));
+            _mm_storeu_ps(&unk08->secondPivot, _mm_mul_ps(c, _mm_loadu_ps(&unk08->secondPivot)));
         }
     }
     return result;

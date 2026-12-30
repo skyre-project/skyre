@@ -16,7 +16,7 @@ namespace {
 // Struct_140f23b90_savedQ1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f23b90_savedQ1 {
     unsigned char _pad_0[0x40];
-    long long unk40;  // 40
+    long long collisionData;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f23b90_savedQ1) == 0x48, "Struct_140f23b90_savedQ1 layout");
 }
@@ -37,7 +37,7 @@ namespace {
 // Struct_140f23b90_ctxObj0Data: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f23b90_ctxObj0Data {
     unsigned char _pad_0[0x50];
-    unsigned long long unk50;  // 50
+    unsigned long long collideCallback;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f23b90_ctxObj0Data) == 0x58, "Struct_140f23b90_ctxObj0Data layout");
 }
@@ -154,9 +154,9 @@ __int64 NiCollisionData::FindCollisionProcessing(NiCollisionContactRecord* kIntr
         if (nodeA) {
             nodeAData = (Struct_140f23b90_ctxObj0Data*)nodeA->nodeAData;
             if (nodeAData) {
-                probeA = (Fn140f23b90)nodeAData->unk50;
+                probeA = (Fn140f23b90)nodeAData->collideCallback;
                 if (probeA || (kIntr->rootA && (ctxObj0Data = (Struct_140f23b90_ctxObj0Data*)*(__int64*)((long long)kIntr->rootA + 0x40)) != 0 &&
-                               (probeA = (Fn140f23b90)ctxObj0Data->unk50) != 0)) {
+                               (probeA = (Fn140f23b90)ctxObj0Data->collideCallback) != 0)) {
                     probeResultA = probeA((__int64*)kIntr);
                 }
             }
@@ -195,9 +195,9 @@ __int64 NiCollisionData::FindCollisionProcessing(NiCollisionContactRecord* kIntr
         if (savedQ3) {
             nodeBData = (Struct_140f23b90_ctxObj0Data*)savedQ3->nodeBData;
             if (nodeBData) {
-                probeB = (Fn140f23b90)nodeBData->unk50;
-                if (probeB || (savedQ1 && (ctxObj1Data = (Struct_140f23b90_ctxObj0Data*)savedQ1->unk40) != 0 &&
-                               (probeB = (Fn140f23b90)ctxObj1Data->unk50) != 0)) {
+                probeB = (Fn140f23b90)nodeBData->collideCallback;
+                if (probeB || (savedQ1 && (ctxObj1Data = (Struct_140f23b90_ctxObj0Data*)savedQ1->collisionData) != 0 &&
+                               (probeB = (Fn140f23b90)ctxObj1Data->collideCallback) != 0)) {
                     probeBRet = probeB((__int64*)kIntr);
                     savedQ10 = savedQ10Copy;
                     probeResultB = probeBRet;

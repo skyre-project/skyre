@@ -390,7 +390,7 @@ static_assert(sizeof(Struct_140e426f0_result) == 0x40, "Struct_140e426f0_result 
 namespace {
 // Struct_140e426f0_indexPair: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e426f0_indexPair {
-    Struct_140e426f0_unk00* unk00;      // 00
+    Struct_140e426f0_unk00* paragraphs;      // 00  src: GUESS (medium)
     long long index;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e426f0_indexPair) == 0x10, "Struct_140e426f0_indexPair layout");
@@ -398,10 +398,10 @@ static_assert(sizeof(Struct_140e426f0_indexPair) == 0x10, "Struct_140e426f0_inde
 namespace {
 // Struct_140e426f0_prevEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e426f0_prevEntry {
-    long long unk00;                    // 00
+    long long text;                    // 00  src: GUESS (medium)
     long long length;                    // 08  src: GUESS (low)
     unsigned char _pad_10[0x28];
-    long long unk38;  // 38
+    long long startIndex;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e426f0_prevEntry) == 0x40, "Struct_140e426f0_prevEntry layout");
 }
@@ -781,21 +781,21 @@ long long GFxStyledText::InsertStyledTextEntry(void* indexPair__p, Struct_140e42
     SKD_FN(140e426f0);
     Struct_140e426f0_indexPair* indexPair /* src: GUESS (medium) */ = (Struct_140e426f0_indexPair*)indexPair__p;
     // indexPair[0] is the backing array header, indexPair[1] the requested index
-    if (!indexPair->unk00)
+    if (!indexPair->paragraphs)
         return AppendNode_3c060(this, (char*)name);
     long long index = indexPair->index;  // src: GUESS (high)
-    if (index < 0 || index >= indexPair->unk00->unk08)
+    if (index < 0 || index >= indexPair->paragraphs->unk08)
         return AppendNode_3c060(this, (char*)name);
     unsigned long long endOffset = 0;  // src: GUESS (low)
     if (index) {
         Struct_140e426f0_prevEntry* prevEntry = (Struct_140e426f0_prevEntry*)*(long long**)((long long)((this->Paragraphs)) + 8 * index - 8);  // src: GUESS (medium)
         unsigned long long prevLen = prevEntry->length;  // src: GUESS (low)
-        long long prevBase = prevEntry->unk38;  // src: GUESS (low)
+        long long prevBase = prevEntry->startIndex;  // src: GUESS (low)
         if (prevLen) {
             unsigned long long lastPos = prevLen - 1;  // src: GUESS (low)
             unsigned short* tail;  // src: GUESS (low)
-            if (prevEntry->unk00 && lastPos < prevLen)
-                tail = (unsigned short*)(prevEntry->unk00 + 2 * lastPos);
+            if (prevEntry->text && lastPos < prevLen)
+                tail = (unsigned short*)(prevEntry->text + 2 * lastPos);
             else
                 tail = nullptr;
             if (!*tail)

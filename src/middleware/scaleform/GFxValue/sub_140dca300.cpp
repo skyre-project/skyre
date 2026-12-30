@@ -32,7 +32,7 @@ namespace {
 // Struct_140dca300_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dca300_node {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dca300_node) == 0x14, "Struct_140dca300_node layout");
 }
@@ -41,7 +41,7 @@ namespace {
 // Struct_140dca300_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dca300_v9 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140dca300_v9) == 0x18, "Struct_140dca300_v9 layout");
@@ -122,13 +122,13 @@ extern "C" void sub_140dca300(GASTextFormatObject* self, GASStringContext* strin
         Struct_140dca300_v9* stringNode = (Struct_140dca300_v9*)GASStringManager_CreateStringNode_09c80(((char*)stringContext->pContext->StringManager), alignName);
         *(unsigned char*)&flagsDw = 0;
         Val stagedValue;
-        ++stringNode->unk10;
+        ++stringNode->refCount;
         *(char**)&stagedValue.d = (char*)stringNode;
         stagedValue.type = 5;
-        ++stringNode->unk10;
+        ++stringNode->refCount;
         setMember((char*)self, (long long*)stringContext, "align", 5, &stagedValue, &flagsDw);
         GASValue_dtor(&stagedValue);
-        if (--stringNode->unk10 == 0)
+        if (--stringNode->refCount == 0)
             GASStringNode_ReleaseNode(stringNode);
     }
     {
@@ -185,10 +185,10 @@ extern "C" void sub_140dca300(GASTextFormatObject* self, GASStringContext* strin
         GFxTaggedValueSlot* value = GASValue_ctor_0bb00(&arrayValue, (char*)arrayObject);
         *(unsigned char*)&flagsDw = 0;
         Struct_140dca300_node* node = (Struct_140dca300_node*)GASStringManager_CreateConstStringNode(((char*)stringContext->pContext->StringManager), "tabStops", 8, 0);
-        ++node->unk10;
+        ++node->refCount;
         ((void (*)(char*, long long*, void*, void*, void*))((void**)self->unk20)[0xa])((char*)&self->unk20, (long long*)stringContext, &node, value,
                                                                                        &flagsDw);
-        if (--node->unk10 == 0)
+        if (--node->refCount == 0)
             GASStringNode_ReleaseNode(node);
         GASValue_dtor(&arrayValue);
         if (arrayObject) {

@@ -10,7 +10,7 @@ namespace {
 // Struct_140c84390_a2: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c84390_a2 {
     unsigned char _pad_0[0x20];
-    float unk20;  // 20
+    float radius;  // 20  src: GUESS (medium)
 };
 }
 
@@ -18,7 +18,7 @@ namespace {
 // Struct_140c84390_v13: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c84390_v13 {
     unsigned char _pad_0[0x20];
-    float unk20;  // 20
+    float radius;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c84390_v13) == 0x24, "Struct_140c84390_v13 layout");
 }
@@ -26,10 +26,10 @@ static_assert(sizeof(Struct_140c84390_v13) == 0x24, "Struct_140c84390_v13 layout
 namespace {
 // Struct_140c84390_v31: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c84390_v31 {
-    char* unk00;                        // 00
+    char* timerName;                        // 00  src: GUESS (medium)
     unsigned int stamp;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c84390_v31) == 0x18, "Struct_140c84390_v31 layout");
 }
@@ -37,10 +37,10 @@ static_assert(sizeof(Struct_140c84390_v31) == 0x18, "Struct_140c84390_v31 layout
 namespace {
 // Struct_140c84390_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c84390_v9 {
-    char* unk00;                        // 00
+    char* timerName;                        // 00  src: GUESS (medium)
     unsigned int stamp;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c84390_v9) == 0x18, "Struct_140c84390_v9 layout");
 }
@@ -51,7 +51,7 @@ struct Struct_140c84390_Value {
     unsigned char _pad_0[0x8];
     unsigned long long startRec;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long bufferEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c84390_Value) == 0x20, "Struct_140c84390_Value layout");
 }
@@ -62,7 +62,7 @@ struct Struct_140c84390_result {
     unsigned char _pad_0[0x8];
     unsigned long long endRec;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long bufferEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c84390_result) == 0x20, "Struct_140c84390_result layout");
 }
@@ -86,11 +86,11 @@ __forceinline __m128 xform(__m128 x, __m128 m0, __m128 m1, __m128 m2, __m128 m3)
 extern "C" void* sub_140c84390(hkpCapsuleCapsuleAgent* a1, __m128** bodyA /* src: GUESS (medium) */, __m128** bodyB /* src: GUESS (medium) */, hkpCollisionInput* input /* src: GUESS (medium) */, void** collector /* src: GUESS (medium) */) {
     Struct_140c84390_Value* Value = (Struct_140c84390_Value*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c84390_v9* startRec = (Struct_140c84390_v9*)Value->startRec;
-    if ((unsigned long long)startRec < Value->unk18) {
-        startRec->unk00 = str_TtCapsCaps;
+    if ((unsigned long long)startRec < Value->bufferEnd) {
+        startRec->timerName = str_TtCapsCaps;
         unsigned long long stamp = __rdtsc();
         startRec->stamp = stamp;
-        Value->startRec = (unsigned long long)&startRec->unk10;
+        Value->startRec = (unsigned long long)&startRec->nextRecord;
     }
 
     // splitlocal_fix: retail stack record rsp+0x70..0xa0 {contactA +0x0, contactB +0x10} as ONE object (were separate locals)
@@ -142,7 +142,7 @@ extern "C" void* sub_140c84390(hkpCapsuleCapsuleAgent* a1, __m128** bodyA /* src
         --cnt2;
     } while (cnt2 >= 0);
 
-    if (!hkCollideCapsuleUtilClostestPointCapsVsCaps(&contactA, ((Struct_140c84390_a2*)(*bodyA))->unk20, &v34, ((Struct_140c84390_v13*)v13)->unk20, input->tolerance, &pointOutA)) {
+    if (!hkCollideCapsuleUtilClostestPointCapsVsCaps(&contactA, ((Struct_140c84390_a2*)(*bodyA))->radius, &v34, ((Struct_140c84390_v13*)v13)->radius, input->tolerance, &pointOutA)) {
         contactA = pointOutA;
         contactB[0] = pointOutB;
         *reinterpret_cast<__m128***>(slf_v36 + 0x30) = bodyA;  // v38: part of the record the callback reads
@@ -153,11 +153,11 @@ extern "C" void* sub_140c84390(hkpCapsuleCapsuleAgent* a1, __m128** bodyA /* src
 
     Struct_140c84390_result* result = (Struct_140c84390_result*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c84390_v31* endRec = (Struct_140c84390_v31*)result->endRec;
-    if ((unsigned long long)endRec < result->unk18) {
-        endRec->unk00 = str_Et;
+    if ((unsigned long long)endRec < result->bufferEnd) {
+        endRec->timerName = str_Et;
         unsigned long long stamp = __rdtsc();
         endRec->stamp = stamp;
-        result->endRec = (unsigned long long)&endRec->unk10;
+        result->endRec = (unsigned long long)&endRec->nextRecord;
     }
     return result;
 }

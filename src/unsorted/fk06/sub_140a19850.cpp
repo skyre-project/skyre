@@ -16,7 +16,7 @@ namespace {
 // Struct_140a19850_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a19850_item {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char conditions[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a19850_item) == 0x10, "Struct_140a19850_item layout");
 }
@@ -35,7 +35,7 @@ namespace {
 // Struct_140a19850_cb: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a19850_cb {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned int stackId;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -240,7 +240,7 @@ extern "C" char sub_140a19850(VObj* scriptObject /* src: GUESS (low) */, unsigne
                 if (!item) {
                     break;
                 }
-                if ((uint8_t)TESCondition_IsTrue_a6e20(&item->unk08, g_pPlayer, nullptr)) {
+                if ((uint8_t)TESCondition_IsTrue_a6e20(&item->conditions, g_pPlayer, nullptr)) {
                     char* btnText = SkipIDTagPrefix((char**)item);
                     BSStr tempStr;
                     tempStr.data = nullptr;
@@ -307,7 +307,7 @@ extern "C" char sub_140a19850(VObj* scriptObject /* src: GUESS (low) */, unsigne
         }
         Struct_140a19850_cb* cb = (Struct_140a19850_cb*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
         if (cb) {
-            cb->unk08 = 0;
+            cb->refCount = 0;
             cb->unk00 = vtbl_14199b750;
             cb->stackId = stackId;
             cb->scriptObject = scriptObject;
@@ -320,13 +320,13 @@ extern "C" char sub_140a19850(VObj* scriptObject /* src: GUESS (low) */, unsigne
 
         Struct_140a19850_cb* cbPtr = cb;
         if (cbPtr) {
-            _InterlockedIncrement((volatile long*)&cbPtr->unk08);
+            _InterlockedIncrement((volatile long*)&cbPtr->refCount);
         }
 
         MessageBoxMenu_Create_62940((const char**)&msgStr, (char**)&cbPtr, false, 0x19u, 4, (char*)&btnArr);
 
         if (cbPtr) {
-            if (_InterlockedExchangeAdd((volatile long*)&cbPtr->unk08, -1) == 1) {
+            if (_InterlockedExchangeAdd((volatile long*)&cbPtr->refCount, -1) == 1) {
                 ((PolymorphicObject*)cbPtr)->DeletingDtor(1);
             }
         }

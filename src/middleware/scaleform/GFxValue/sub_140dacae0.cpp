@@ -16,7 +16,7 @@ namespace {
 // Struct_140dacae0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dacae0_v4 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140dacae0_v4) == 0x18, "Struct_140dacae0_v4 layout");
@@ -35,9 +35,9 @@ namespace {
 // Struct_140dacae0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dacae0_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* result;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x20];
-    Struct_140dacae0_a1_unk30* unk30;  // 30
+    Struct_140dacae0_a1_unk30* environment;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dacae0_a1) == 0x38, "Struct_140dacae0_a1 layout");
 }
@@ -48,18 +48,18 @@ extern "C" void GASValue_SetAsObject(char* var, char* obj);  // 140d0d6d0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140dacae0(Struct_140dacae0_a1* object /* src: GUESS (low) */) {
-    char* unk520 = object->unk30->unkF0->unk520;
+    char* unk520 = object->environment->unkF0->unk520;
     void* bitmapMemory = (*(void* (**)(void*, int))(*(char**)unk520 + 0x50))(unk520, 0x78);
     Struct_140dacae0_v4* bitmapData;
     if (bitmapMemory)
-        bitmapData = (Struct_140dacae0_v4*)GASRectangleObject_GetProperties_ac1e0((char*)bitmapMemory, (char*)object->unk30);
+        bitmapData = (Struct_140dacae0_v4*)GASRectangleObject_GetProperties_ac1e0((char*)bitmapMemory, (char*)object->environment);
     else
         bitmapData = 0;
-    GASValue_SetAsObject((char*)object->unk08, (char*)bitmapData);
+    GASValue_SetAsObject((char*)object->result, (char*)bitmapData);
     if (bitmapData) {
-        int unk10 = bitmapData->unk10;
+        int unk10 = bitmapData->refCount;
         if (unk10 & 0x3FFFFFF) {
-            bitmapData->unk10 = unk10 - 1;
+            bitmapData->refCount = unk10 - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)bitmapData);
         }
     }

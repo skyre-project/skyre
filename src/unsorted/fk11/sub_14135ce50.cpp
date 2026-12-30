@@ -8,8 +8,8 @@ namespace {
 // Struct_14135ce50_dst_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14135ce50_dst_2 {
     unsigned char _pad_0[0xA0];
-    unsigned char unkA0[0x210];         // A0  src: SHAPE (embedded object: address only)
-    unsigned char unk2B0[0x8];          // 2B0  src: SHAPE (embedded object: address only)
+    unsigned char message[0x210];         // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char extraMessage[0x8];          // 2B0  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14135ce50_dst_2) == 0x2B8, "Struct_14135ce50_dst_2 layout");
 }
@@ -18,8 +18,8 @@ namespace {
 // Struct_14135ce50_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14135ce50_dst {
     unsigned char _pad_0[0x98];
-    int unk98;                          // 98
-    int unk9C;                          // 9C
+    int status;                          // 98  src: GUESS (medium)
+    int errorCode;                          // 9C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14135ce50_dst) == 0xA0, "Struct_14135ce50_dst layout");
 }
@@ -29,8 +29,8 @@ static_assert(sizeof(Struct_14135ce50_dst) == 0xA0, "Struct_14135ce50_dst layout
 namespace {
 // Struct_14135ce50_s: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14135ce50_s {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long text;                    // 00  src: GUESS (medium)
+    long long length;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14135ce50_s) == 0x10, "Struct_14135ce50_s layout");
 }
@@ -80,8 +80,8 @@ extern "C" __int64 sub_14135ce50(void** client /* src: GUESS (medium) */, HttpRe
     buf.len = 0;
     buf.data[0] = 0;
 
-    const char* p = (const char*)s->unk00;
-    const char* end = p + s->unk08;
+    const char* p = (const char*)s->text;
+    const char* end = p + s->length;
     bool esc = false;
 
     while (p != end) {
@@ -136,17 +136,17 @@ extern "C" __int64 sub_14135ce50(void** client /* src: GUESS (medium) */, HttpRe
     rec.s2.data[0] = 0;
 
     Struct_14135ce50_dst* dst = (Struct_14135ce50_dst*)client[0x4605];
-    dst->unk98 = rec.f0;
-    dst->unk9C = rec.f4;
+    dst->status = rec.f0;
+    dst->errorCode = rec.f4;
 
-    FixedStr512* dstS1 = (FixedStr512*)((Struct_14135ce50_dst_2*)dst)->unkA0;
+    FixedStr512* dstS1 = (FixedStr512*)((Struct_14135ce50_dst_2*)dst)->message;
     dstS1->len = 0;
     dstS1->data[0] = 0;
     FixedString_Append_8baf0(dstS1, rec.s1.data, rec.s1.len);
     rec.s1.len = 0;
     rec.s1.data[0] = 0;
 
-    FixedStr512* dstS2 = (FixedStr512*)((Struct_14135ce50_dst_2*)dst)->unk2B0;
+    FixedStr512* dstS2 = (FixedStr512*)((Struct_14135ce50_dst_2*)dst)->extraMessage;
     dstS2->len = 0;
     dstS2->data[0] = 0;
     FixedString_Append_8baf0(dstS2, rec.s2.data, rec.s2.len);

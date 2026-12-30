@@ -51,7 +51,7 @@ namespace {
 // Struct_1410af9d0_block: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410af9d0_block {
     int unk00;                          // 00
-    float unk04;                        // 04
+    float radius;                        // 04  src: GUESS (low)
     unsigned char _pad_8[0x8];
     unsigned long long unk10;           // 10
     unsigned long long unk18;           // 18
@@ -239,7 +239,7 @@ __int64 bhkCylinderShape::GetOrCreateShapeInfo(bool* wasCreated /* src: GUESS (m
         Struct_1410af9d0_block* block = (Struct_1410af9d0_block*)heap->Allocate(0x40, 0x10);  // src: GUESS (medium)
         if (block) {
             block->unk00 = 0;
-            block->unk04 = g_bhkConvexVerticesShape_Create_af070_float;
+            block->radius = g_bhkConvexVerticesShape_Create_af070_float;
             block->unk10 = 0;
             block->unk18 = 0;
             *(unsigned long long*)((Struct_1410af9d0_block_2*)block)->unk2C = 0;

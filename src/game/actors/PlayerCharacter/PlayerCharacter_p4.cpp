@@ -327,12 +327,12 @@ namespace {
 // Struct_1406ae5c0_refObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406ae5c0_refObj {
     unsigned char _pad_0[0x40];
-    int unk40;  // 40
+    int capacity;  // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
-    void* unk48;                        // 48
-    unsigned int unk50;                 // 50
+    void* graphs;                        // 48  src: GUESS (medium)
+    unsigned int size;                 // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4C];
-    unsigned long unkA0;  // A0
+    unsigned long lock;  // A0  src: GUESS (medium)
     unsigned char _pad_A4[0xC];
     unsigned int slotIndex;  // B0  src: GUESS (low)
     unsigned char _pad_B4[0x4];
@@ -629,7 +629,7 @@ static_assert(sizeof(Struct_14074a750_node) == 0x20, "Struct_14074a750_node layo
 namespace {
 // Struct_14074a750_inserted: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14074a750_inserted {
-    long long unk00;                    // 00
+    long long objective;                    // 00  src: GUESS (medium)
     long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14074a750_inserted) == 0x10, "Struct_14074a750_inserted layout");
@@ -696,20 +696,20 @@ namespace {
 // Struct_1407598e0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407598e0_a1 {
     unsigned char _pad_0[0x428];
-    unsigned char unk428[0x4];          // 428
-    unsigned int unk42C;                // 42C
+    unsigned char stolenValueMap[0x4];          // 428  src: GUESS (medium)
+    unsigned int capacity;                // 42C  src: GUESS (medium)
     unsigned char _pad_430[0x8];
-    void* unk438;  // 438
+    void* sentinel;  // 438  src: GUESS (medium)
     unsigned char _pad_440[0x8];
-    void* unk448;  // 448
+    void* entries;  // 448  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407598e0_a1) == 0x450, "Struct_1407598e0_a1 layout");
 }
 namespace {
 // Struct_1407598e0_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407598e0_v7 {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned long long amounts;           // 08  src: GUESS (low)
     unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407598e0_v7) == 0x18, "Struct_1407598e0_v7 layout");
@@ -1830,10 +1830,10 @@ bool PlayerCharacter::ComputeCurrentMovementType(unsigned* outValue /* src: GUES
             {
                 // Table lookup runs under the recursive lock with tag 0x3a set.
                 TagScope_1406ae5c0 tag(0x3A);  // src: GUESS (medium)
-                LockGuard lock((volatile unsigned long*)&refObj->unkA0);  // src: GUESS (medium)
+                LockGuard lock((volatile unsigned long*)&refObj->lock);  // src: GUESS (medium)
                 unsigned slotIndex = refObj->slotIndex;  // src: GUESS (medium)
-                if (slotIndex < refObj->unk50) {
-                    char* slotBase = (refObj->unk40 >= 0) ? (char*)refObj->unk48 : (char*)&refObj->unk48;  // src: GUESS (medium)
+                if (slotIndex < refObj->size) {
+                    char* slotBase = (refObj->capacity >= 0) ? (char*)refObj->graphs : (char*)&refObj->graphs;  // src: GUESS (medium)
                     AnimationSystemUtils_GetMotionStateFunctor_call((char*)&ctx, &((void**)slotBase)[(size_t)slotIndex]);
                 }
             }
@@ -2085,7 +2085,7 @@ char PlayerCharacter::AddQuestStageItem(BGSQuestObjective* item /* src: GUESS (m
         if (head) {
             // Scan existing entries; a match is accepted unless its owner flag bit 3 is set.
             do {
-                Struct_14074a750_node* node = (Struct_14074a750_node*)cur->unk00;  // src: GUESS (medium)
+                Struct_14074a750_node* node = (Struct_14074a750_node*)cur->objective;  // src: GUESS (medium)
                 if (!node)
                     break;
                 cur = (Struct_14074a750_inserted*)cur->next;
@@ -2096,7 +2096,7 @@ char PlayerCharacter::AddQuestStageItem(BGSQuestObjective* item /* src: GUESS (m
                 }
             } while (cur);
         }
-        if (head->unk00) {
+        if (head->objective) {
             // Non-empty list: allocate a new link node and splice it in after head.
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -2104,7 +2104,7 @@ char PlayerCharacter::AddQuestStageItem(BGSQuestObjective* item /* src: GUESS (m
             cur = newNode;
             inserted = newNode;
             if (newNode) {
-                newNode->unk00 = head->unk00;
+                newNode->objective = head->objective;
                 newNode->next = 0;
             } else {
                 cur = 0;
@@ -2112,7 +2112,7 @@ char PlayerCharacter::AddQuestStageItem(BGSQuestObjective* item /* src: GUESS (m
             cur->next = head->next;
             head->next = (long long)cur;
         }
-        head->unk00 = (long long)item;
+        head->objective = (long long)item;
         if ((unsigned char)Script_GetProcessScripts()) {
             if ((((Struct_14074a750_item*)item)->data) & 1) {
                 TESQuest* owner = item->ownerQuest;  // src: GUESS (medium)
@@ -2212,22 +2212,22 @@ void PlayerCharacter::SetStolenItemValueCrime(unsigned long long lookupKey /* sr
     *(unsigned*)&storedValue = 0;
     unsigned hash;
     BSCRC32_CRC_8Bytes(&hash, lookupKey);
-    Opaque_1407598e0_tbl* tbl = (Opaque_1407598e0_tbl*)((Struct_1407598e0_a1*)this)->unk448;
+    Opaque_1407598e0_tbl* tbl = (Opaque_1407598e0_tbl*)((Struct_1407598e0_a1*)this)->entries;
     if (tbl) {
-        unsigned long long idx = (unsigned long long)(((Struct_1407598e0_a1*)this)->unk42C - 1) & (unsigned long long)hash;
+        unsigned long long idx = (unsigned long long)(((Struct_1407598e0_a1*)this)->capacity - 1) & (unsigned long long)hash;
         Struct_1407598e0_v7* entry = (Struct_1407598e0_v7*)((unsigned long long*)tbl + 3 * idx);
         if (entry->next) {
-            while (entry->unk00 != lookupKey) {
+            while (entry->key != lookupKey) {
                 entry = (Struct_1407598e0_v7*)entry->next;
-                if ((unsigned long long*)entry == (unsigned long long*)((Struct_1407598e0_a1*)this)->unk438)
+                if ((unsigned long long*)entry == (unsigned long long*)((Struct_1407598e0_a1*)this)->sentinel)
                     goto LABEL_8;
             }
-            storedValue = entry->unk08;
+            storedValue = entry->amounts;
         }
     }
 LABEL_8:
     *((int*)&storedValue + 1) = amount;
-    BSTScatterTable_Insert_66860(&((Struct_1407598e0_a1*)this)->unk428, &keyCopy, &storedValue, &hash);
+    BSTScatterTable_Insert_66860(&((Struct_1407598e0_a1*)this)->stolenValueMap, &keyCopy, &storedValue, &hash);
 }
 
 // sub_14075dd90  name: PlayerCharacter::GetMountAwareDataPtr  // src: GUESS (confidence: low) (returns a shared global when a mount check passes, else the self+0x54 field)

@@ -8,9 +8,9 @@
 namespace {
 // Struct_140ab5f10_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ab5f10_self {
-    long long unk00;                    // 00
-    unsigned int unk08;                 // 08
-    int unk0C;                          // 0C
+    long long entries;                    // 00  src: GUESS (medium)
+    unsigned int elementCount;                 // 08  src: GUESS (medium)
+    int hashMod;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ab5f10_self) == 0x10, "Struct_140ab5f10_self layout");
 }
@@ -18,14 +18,14 @@ extern "C" void* DAT_1420bce08;
 extern "C" void hkString_memSet(void*, int, unsigned);  // 140aa5f90
 extern "C" void hkCachedHashMap_insert_b5b10(void*, long long, long long);  // 140ab5b10
 extern "C" void sub_140ab5f10(Struct_140ab5f10_self* self, int cap) {
-    int oldN = self->unk0C + 1;
-    long long* old = (long long*)self->unk00;
+    int oldN = self->hashMod + 1;
+    long long* old = (long long*)self->entries;
     unsigned bytes = (unsigned)cap * 0x18;
     void* nd = ((void* (*)(void*, unsigned))((void**)hkContainerHeapAllocator_s_alloc)[1])(&hkContainerHeapAllocator_s_alloc, bytes);
-    self->unk00 = (long long)nd;
+    self->entries = (long long)nd;
     hkString_memSet(nd, 0xff, bytes);
-    self->unk08 = 0;
-    self->unk0C = cap - 1;
+    self->elementCount = 0;
+    self->hashMod = cap - 1;
     long long cnt = oldN;
     long long* p = old + 1;
     if (0 < oldN) {

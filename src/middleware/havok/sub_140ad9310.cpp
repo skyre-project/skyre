@@ -9,10 +9,10 @@
 namespace {
 // Struct_140ad9310_s: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ad9310_s {
-    void* unk00;                        // 00
+    void* entries;                        // 00  src: GUESS (medium)
     int unk08;                          // 08
     int count;                          // 0C  src: GUESS (low)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char criticalSection[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ad9310_s) == 0x18, "Struct_140ad9310_s layout");
 }
@@ -60,12 +60,12 @@ extern "C" void** sub_140ad9310(hkbWorld* self) {
 
     Struct_140ad9310_s* s = (Struct_140ad9310_s*)self->unk150;
     if (s) {
-        DeleteCriticalSection((LPCRITICAL_SECTION)&s->unk10);
+        DeleteCriticalSection((LPCRITICAL_SECTION)&s->criticalSection);
         int cnt = s->count;
         s->unk08 = 0;
         if (cnt >= 0)
-            FreeMem(s->unk00, (unsigned int)((unsigned int)cnt & 0x3fffffff) << 5);
-        s->unk00 = 0;
+            FreeMem(s->entries, (unsigned int)((unsigned int)cnt & 0x3fffffff) << 5);
+        s->entries = 0;
         s->count = 0x80000000;
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* mm = tls->heap;

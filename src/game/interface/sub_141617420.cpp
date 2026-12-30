@@ -11,9 +11,9 @@ namespace {
 // Struct_141617420_archive: LoadOrderArchive with the members this function uses; src: SHAPE (unk<offset>; its header has no unkE0)
 struct Struct_141617420_archive {
     unsigned char _pad_0[0x68];
-    MarketplaceVector unk68;  // 68  the creations of the loaded order
+    MarketplaceVector creations;  // 68  the creations of the loaded order  src: GUESS (medium)
     unsigned char _pad_80[0x60];
-    int unkE0;  // E0  how many of them the game still has to get; -1: none
+    int missingCount;  // E0  how many of them the game still has to get; -1: none  src: GUESS (medium)
     unsigned char _pad_E4[0x4];
 };
 static_assert(sizeof(Struct_141617420_archive) == 0xE8, "Struct_141617420_archive layout");
@@ -132,7 +132,7 @@ __forceinline void CollectMod(Struct_141617420_archive* archive, const Struct_14
     BSStringRaw id;
     id.Construct(mod.unk00.data);
     if (Struct_141617420_item* item = FindItem(id)) {
-        Append(&archive->unk68, item);
+        Append(&archive->creations, item);
         if (item->unkDE) {
             item->unkE1 = true;
             sub_141618230(archive, &id);
@@ -167,14 +167,14 @@ extern "C" void sub_141617420(Struct_141617420_archive* archive /* src: GUESS (h
     Texts missing = {};  // src: GUESS (medium)
     Texts copies = {};  // src: GUESS (medium)
     if (const NamedObjectRecord* order = own->groups.first[0]) {  // src: GUESS (medium)
-        sub_140123780(&archive->unk68);
+        sub_140123780(&archive->creations);
         CopyEntryArrayToBSTArray(order, &mods);
         for (unsigned int i = 0; i < mods.size; ++i)  // src: GUESS (high)
             CollectMod(archive, mods.items[i], &missing, &copies);
     }
 
     if (missing.first != missing.last) {
-        archive->unkE0 = missing.last - missing.first;
+        archive->missingCount = missing.last - missing.first;
         if (g_MemoryManager_Shutdown_bb9b0_ptr_7)
             g_MemoryManager_Shutdown_bb9b0_ptr_7(kCommand_GetMissing, &missing);
         const size_t copyCount = copies.last - copies.first;  // src: GUESS (high)
@@ -182,9 +182,9 @@ extern "C" void sub_141617420(Struct_141617420_archive* archive /* src: GUESS (h
             game::Free((void*)copies.first[i]);
     } else {
         LoadOrderArchive_ApplyOrder(archive);
-        if (archive->unk68.first != archive->unk68.last)
-            SubmitLoadOrder(&archive->unk68);
-        archive->unkE0 = -1;
+        if (archive->creations.first != archive->creations.last)
+            SubmitLoadOrder(&archive->creations);
+        archive->missingCount = -1;
     }
     copies.Tidy();
     missing.Tidy();

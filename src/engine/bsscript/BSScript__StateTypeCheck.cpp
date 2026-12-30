@@ -26,16 +26,16 @@ static_assert(sizeof(Struct_1414e3d00_unk00) == 0x18, "Struct_1414e3d00_unk00 la
 namespace {
 // Struct_1414e3d00_emptyStateObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414e3d00_emptyStateObj {
-    void* unk00;  // 00
+    void* chars;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414e3d00_emptyStateObj) == 0x8, "Struct_1414e3d00_emptyStateObj layout");
 }
 namespace {
 // Struct_1414e3d00_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414e3d00_ctx {
-    Struct_1414e3d00_unk00* unk00;      // 00
-    Struct_1414e3d00_unk08* unk08;      // 08
-    char unk10;                         // 10
+    Struct_1414e3d00_unk00* linker;      // 00  src: GUESS (medium)
+    Struct_1414e3d00_unk08* objectType;      // 08  src: GUESS (medium)
+    char hasError;                         // 10  src: GUESS (medium)
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_1414e3d00_ctx) == 0x18, "Struct_1414e3d00_ctx layout");
@@ -58,23 +58,23 @@ struct TagScope {
 long long BSScript__StateTypeCheck::sub_1414e3d00(long long state /* src: GUESS (low) */) {
     SKD_FN(1414e3d00);
     Struct_1414e3d00_ctx* ctx /* src: GUESS (low) */ = (Struct_1414e3d00_ctx*)this;
-    if (BSScript_LinkerProcessor_InheritedFunctionMatch((BSScript__LinkerProcessor*)ctx->unk00, (void*)state, ctx->unk08, true))
+    if (BSScript_LinkerProcessor_InheritedFunctionMatch((BSScript__LinkerProcessor*)ctx->linker, (void*)state, ctx->objectType, true))
         return 1;
     {
         // TLS slot holds the per-thread tag used while reporting
         ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);
         int* tagSlot = (int*)&tls[g_tls_index]->allocTag;  // src: GUESS (medium)
         TagScope tagGuard(tagSlot, 0x14);  // src: GUESS (low)
-        const char* objectName = ctx->unk08->unk08;  // src: GUESS (medium)
+        const char* objectName = ctx->objectType->unk08;  // src: GUESS (medium)
         Struct_1414e3d00_emptyStateObj* stateObj = (Struct_1414e3d00_emptyStateObj*)(*(void* (**)(void*))(*(char**)state + 0x18))((void*)state);  // src: GUESS (low)
-        const char* stateName = (const char*)stateObj->unk00;  // src: GUESS (medium)
+        const char* stateName = (const char*)stateObj->chars;  // src: GUESS (medium)
         Struct_1414e3d00_emptyStateObj* emptyStateObj = (Struct_1414e3d00_emptyStateObj*)(*(void* (**)(void*))(*(char**)state + 0x8))((void*)state);  // src: GUESS (low)
-        const char* emptyStateName = (const char*)emptyStateObj->unk00;  // src: GUESS (low)
+        const char* emptyStateName = (const char*)emptyStateObj->chars;  // src: GUESS (low)
         char errorMsg[1024];  // src: GUESS (medium)
         crt_sprintf_s_18990(errorMsg, 0x400, "Error: State function \"%s\" in state \"%s\" in object \"%s\" is either missing or mismatched from the empty state.",
                             emptyStateName, stateName, objectName);
-        BSScript_ErrorLogger_PostError_99d90((BSScript__ErrorLogger*)ctx->unk00->unk10, errorMsg, 2);
-        ctx->unk10 = 1;
+        BSScript_ErrorLogger_PostError_99d90((BSScript__ErrorLogger*)ctx->linker->unk10, errorMsg, 2);
+        ctx->hasError = 1;
     }
     return 1;
 }

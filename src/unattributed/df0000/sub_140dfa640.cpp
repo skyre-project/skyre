@@ -22,7 +22,7 @@ namespace {
 // Struct_140dfa640_holder: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140dfa640_holder {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long sizeMask;  // 08  src: GUESS (medium)
 };
 }
 
@@ -37,7 +37,7 @@ namespace {
 // Struct_140dfa640_node: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140dfa640_node {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -45,7 +45,7 @@ namespace {
 // Struct_140dfa640_tb_3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dfa640_tb_3 {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long firstSlotIndex;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dfa640_tb_3) == 0x18, "Struct_140dfa640_tb_3 layout");
 }
@@ -54,7 +54,7 @@ namespace {
 // Struct_140dfa640_ent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dfa640_ent {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dfa640_ent) == 0x28, "Struct_140dfa640_ent layout");
 }
@@ -63,8 +63,8 @@ namespace {
 // Struct_140dfa640_lookup: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dfa640_lookup {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    void* importMap;                        // 08  src: GUESS (medium)
+    unsigned char importSource[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dfa640_lookup) == 0x18, "Struct_140dfa640_lookup layout");
 }
@@ -83,7 +83,7 @@ namespace {
 struct Struct_140dfa640_tbl {
     unsigned char _pad_0[0x8];
     unsigned long long mask;           // 08  src: GUESS (low)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char slots[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dfa640_tbl) == 0x18, "Struct_140dfa640_tbl layout");
 }
@@ -94,8 +94,8 @@ struct Opaque_140dfa640_log;
 namespace {
 // Struct_140dfa640_tb: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dfa640_tb {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long entryCount;           // 00  src: GUESS (medium)
+    unsigned long long sizeMask;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dfa640_tb) == 0x10, "Struct_140dfa640_tb layout");
 }
@@ -182,7 +182,7 @@ extern "C" void sub_140dfa640(Opaque_140dfa640_log* log /* src: GUESS (high) */,
             fmtBegin(fo, buf, "Imports       : \"{0}\" {1} found in \"{2}\".");
             GMsgFormat_FormatD1_char_const(fo, &resIdArg);
             GMsgFormat_FormatD1_char_const(fo, &kindLabel);
-            GMsgFormat_FormatD1_GString(fo, lookup->unk10);
+            GMsgFormat_FormatD1_GString(fo, lookup->importSource);
             GMsgFormat_FinishFormatD(fo);
         } else {
             const char* fallbackLabel = GFxFontManager_GetStyleName(resKind);
@@ -198,9 +198,9 @@ extern "C" void sub_140dfa640(Opaque_140dfa640_log* log /* src: GUESS (high) */,
                 GMsgFormat_FinishFormatD(fo);
                 GMsgFormat_dtor(fo);
                 AddSearchInfo_fa560((char*)log, buf);
-                void** mapSlot = &lookup->unk08;  // src: GUESS (medium) (font map slot of the lookup record)
+                void** mapSlot = &lookup->importMap;  // src: GUESS (medium) (font map slot of the lookup record)
                 Struct_140dfa640_tb* table = (Struct_140dfa640_tb*)*mapSlot;
-                if (table && table->unk00 > 0) {
+                if (table && table->entryCount > 0) {
                     unsigned long long list[2];
                     GString_ctor_fc9d0(list);
                     // begin iterator: first non-empty slot of the map
@@ -210,7 +210,7 @@ extern "C" void sub_140dfa640(Opaque_140dfa640_log* log /* src: GUESS (high) */,
                     if (tbl) {
                         unsigned long long mask = tbl->mask;
                         unsigned long long k = 0;
-                        unsigned long long* p = (unsigned long long*)&tbl->unk10;
+                        unsigned long long* p = (unsigned long long*)&tbl->slots;
                         do {
                             if (*p != 0xfffffffffffffffeull)
                                 break;
@@ -223,7 +223,7 @@ extern "C" void sub_140dfa640(Opaque_140dfa640_log* log /* src: GUESS (high) */,
                         holder = 0;
                         idx = 0;
                     }
-                    while (holder && (*holder) && idx <= ((Struct_140dfa640_holder*)(*holder))->unk08) {
+                    while (holder && (*holder) && idx <= ((Struct_140dfa640_holder*)(*holder))->sizeMask) {
                         // begin iterator again, to know whether this is the first element
                         long long bidx;
                         void** bholder;
@@ -231,7 +231,7 @@ extern "C" void sub_140dfa640(Opaque_140dfa640_log* log /* src: GUESS (high) */,
                         if (tb) {
                             unsigned long long mask = tb->mask;
                             unsigned long long k = 0;
-                            unsigned long long* p = &((Struct_140dfa640_tb_3*)tb)->unk10;
+                            unsigned long long* p = &((Struct_140dfa640_tb_3*)tb)->firstSlotIndex;
                             do {
                                 if (*p != 0xfffffffffffffffeull)
                                     break;
@@ -249,13 +249,13 @@ extern "C" void sub_140dfa640(Opaque_140dfa640_log* log /* src: GUESS (high) */,
                         Struct_140dfa640_ent* ent = (Struct_140dfa640_ent*)&((Struct_140dfa640_holder_el*)(*holder))[idx];
                         unsigned long long closeQuote[2], s2[2], s3[2];
                         Struct_140cfe3d0* openQuote = (Struct_140cfe3d0*)GString_ctor_fc860(s3, "\"");
-                        Struct_140cfe3d0* nameText = (Struct_140cfe3d0*)Scaleform_String_add(openQuote, s2, &ent->unk20);
+                        Struct_140cfe3d0* nameText = (Struct_140cfe3d0*)Scaleform_String_add(openQuote, s2, &ent->name);
                         void* quotedName = Scaleform_String_plus(nameText, closeQuote, "\"");
                         GString_add(list, quotedName);
                         relNode(closeQuote[0]);
                         relNode(s2[0]);
                         relNode(s3[0]);
-                        unsigned long long lastIndex = ((Struct_140dfa640_holder*)(*holder))->unk08;  // src: GUESS (low) (entry count of the map)
+                        unsigned long long lastIndex = ((Struct_140dfa640_holder*)(*holder))->sizeMask;  // src: GUESS (low) (entry count of the map)
                         if (idx <= (long long)lastIndex) {
                             ++idx;
                             if ((unsigned long long)idx <= lastIndex) {
@@ -275,7 +275,7 @@ extern "C" void sub_140dfa640(Opaque_140dfa640_log* log /* src: GUESS (high) */,
                     GMsgFormat_dtor(fo);
                     AddSearchInfo_fa560((char*)log, buf);
                     unsigned long long node = list[0] & ~3ull;
-                    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140dfa640_node*)node)->unk08[0], -1) - 1 == 0) {
+                    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140dfa640_node*)node)->refCount[0], -1) - 1 == 0) {
                         char** heap = (char**)GMemory_pGlobalHeap;
                         ((GMemoryHeap*)heap)->vtbl->Free((GMemoryHeap*)heap, (void*)node);
                     }

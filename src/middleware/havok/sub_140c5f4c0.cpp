@@ -8,7 +8,7 @@ namespace {
 // Struct_140c5f4c0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c5f4c0_arr {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int count;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c5f4c0_arr) == 0xC, "Struct_140c5f4c0_arr layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_140c5f4c0_a1_unk10: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_140c5f4c0_a1::unk10; class not known)
 struct Struct_140c5f4c0_a1_unk10 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* allocator;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c5f4c0_a1_unk10) == 0x20, "Struct_140c5f4c0_a1_unk10 layout");
 }
@@ -26,11 +26,11 @@ namespace {
 // Struct_140c5f4c0_v11: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c5f4c0_v11 {
     void* fieldKey;                        // 00  src: GUESS (low)
-    void* unk08;                        // 08
+    void* classRef;                        // 08  src: GUESS (low)
     void* unk10;                        // 10
     int fieldType;                          // 18  src: GUESS (low)
-    int unk1C;                          // 1C
-    void* unk20;                        // 20
+    int tupleCount;                          // 1C  src: GUESS (low)
+    void* defaultValue;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c5f4c0_v11) == 0x28, "Struct_140c5f4c0_v11 layout");
 }
@@ -46,20 +46,20 @@ extern "C" void sub_140c5f4c0(hkDataClassDict* self /* src: GUESS (medium) */, v
     hkReferencedObject_RemoveReference(g_InternedStringRefCounted);
     Struct_140c5f4c0_arr* arr = (Struct_140c5f4c0_arr*)&self->memberInfo;
     void* unk08 = *fieldRef;
-    if (arr->unk08 == (self->memberInfoCapacityAndFlags & 0x3fffffff))
-        hkArrayUtil_reserveMore(((Struct_140c5f4c0_a1_unk10*)self->world)->unk18, arr, 0x28);
-    Struct_140c5f4c0_v11* entry = &((Struct_140c5f4c0_v11*)(*(char**)arr))[arr->unk08];
+    if (arr->count == (self->memberInfoCapacityAndFlags & 0x3fffffff))
+        hkArrayUtil_reserveMore(((Struct_140c5f4c0_a1_unk10*)self->world)->allocator, arr, 0x28);
+    Struct_140c5f4c0_v11* entry = &((Struct_140c5f4c0_v11*)(*(char**)arr))[arr->count];
     if (entry) {
         entry->fieldKey = fieldKey;
         if (unk08)
             hkReferencedObject_AddReference(unk08);
-        entry->unk08 = unk08;
-        entry->unk1C = a5;
-        entry->unk20 = a6;
+        entry->classRef = unk08;
+        entry->tupleCount = a5;
+        entry->defaultValue = a6;
         entry->unk10 = 0;
         entry->fieldType = fieldType;
     }
-    ++arr->unk08;
+    ++arr->count;
     if (unk08)
         hkReferencedObject_RemoveReference(unk08);
 }

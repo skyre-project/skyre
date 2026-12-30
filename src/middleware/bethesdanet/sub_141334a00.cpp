@@ -8,7 +8,7 @@ namespace {
 // Struct_141334a00_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141334a00_a3 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* callback;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141334a00_a3) == 0x40, "Struct_141334a00_a3 layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_141334a00_rdi: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141334a00_rdi {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* callback;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141334a00_rdi) == 0x40, "Struct_141334a00_rdi layout");
 }
@@ -31,20 +31,20 @@ extern "C" void** sub_141334a00(BSAsyncRequest* self, void* base /* src: GUESS (
     BSAsyncRequestBase_ctor((void**)self, base);
     *(void**)self = BSPlatform_BSAsyncRequest_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_BSPlatform_BSUserConten;
     rdi = (Struct_141334a00_rdi*)&self->unk48;
-    rdi->unk38 = 0;
-    rcx = source->unk38;
+    rdi->callback = 0;
+    rcx = source->callback;
     if (rcx) {
         if (rcx != (void*)source) {
-            rdi->unk38 = rcx;
-            source->unk38 = 0;
+            rdi->callback = rcx;
+            source->callback = 0;
             return (void**)self;
         }
         r = (*(void* (**)(void*, void*))(*(char**)rcx + 8))(rcx, rdi);
-        rdi->unk38 = r;
-        rcx = source->unk38;
+        rdi->callback = r;
+        rcx = source->callback;
         if (rcx) {
             (*(void (**)(void*, unsigned char))(*(char**)rcx + 0x20))(rcx, rcx != (void*)source);
-            source->unk38 = 0;
+            source->callback = 0;
         }
     }
     return (void**)self;

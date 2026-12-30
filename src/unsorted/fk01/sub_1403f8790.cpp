@@ -32,7 +32,7 @@ namespace {
 // Struct_1403f8790_hk3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403f8790_hk3 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403f8790_hk3) == 0x28, "Struct_1403f8790_hk3 layout");
 }
@@ -59,7 +59,7 @@ namespace {
 // Struct_1403f8790_newRb: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403f8790_newRb {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char constraints[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of bhkRigidBody)
 };
 static_assert(sizeof(Struct_1403f8790_newRb) == 0x30, "Struct_1403f8790_newRb layout");
 }
@@ -68,7 +68,7 @@ namespace {
 // Struct_1403f8790_world: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403f8790_world {
     unsigned char _pad_0[0x430];
-    void* unk430;  // 430
+    void* havokWorld;  // 430  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403f8790_world) == 0x438, "Struct_1403f8790_world layout");
 }
@@ -86,7 +86,7 @@ namespace {
 // Struct_1403f8790_hkBody: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403f8790_hkBody {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* world;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403f8790_hkBody) == 0x18, "Struct_1403f8790_hkBody layout");
 }
@@ -250,9 +250,9 @@ extern "C" void sub_1403f8790(bhkCartTether* cartLink /* src: GUESS (medium) */,
 
         bhkRigidBody_AddLinkedObject((char*)horseBody, (char*)action);
         Struct_1403f8790_hkBody* hkBody = (Struct_1403f8790_hkBody*)horseBody->field10;
-        if (hkBody && hkBody->unk10) {
+        if (hkBody && hkBody->world) {
             Struct_1403f8790_world* world = (Struct_1403f8790_world*)((bhkRigidBody*)horseBody)->GetWorld1();
-            bhkWorld* worldPtr = (bhkWorld*)(world ? world->unk430 : nullptr);
+            bhkWorld* worldPtr = (bhkWorld*)(world ? world->havokWorld : nullptr);
             if (worldPtr)
                 bhkRigidBody_AddActConToWorld((bhkRigidBody*)horseBody, worldPtr);
         }
@@ -403,7 +403,7 @@ extern "C" void sub_1403f8790(bhkCartTether* cartLink /* src: GUESS (medium) */,
 
             Node1402fa190* cartBody = bhkCollisionObject_func(a3Co);
             Struct_1403f8790_hk3* cartHavok = (Struct_1403f8790_hk3*)cartBody->field10;
-            Struct_1403f8790_hk3Coll* hk3Coll = (Struct_1403f8790_hk3Coll*)(cartHavok ? (char*)&cartHavok->unk20 : nullptr);
+            Struct_1403f8790_hk3Coll* hk3Coll = (Struct_1403f8790_hk3Coll*)(cartHavok ? (char*)&cartHavok->collidable : nullptr);
             uint32_t filterInfo = 0;
             if (cartHavok && hk3Coll)
                 filterInfo = hk3Coll->filterInfo;
@@ -418,7 +418,7 @@ extern "C" void sub_1403f8790(bhkCartTether* cartLink /* src: GUESS (medium) */,
                 ((void**)newRb)[0] = vtbl_141827120;
                 ++g_TESObjectREFR_BuildAcousticSpaceRigidBody_count;
                 ((void**)newRb)[0] = vtbl_141828198;
-                Struct_1403f8790_ext* ext = (Struct_1403f8790_ext*)&newRb->unk28;
+                Struct_1403f8790_ext* ext = (Struct_1403f8790_ext*)&newRb->constraints;
                 BSTArrayHeapAllocator_ctor((char*)ext);
                 BSTArrayBase_ctor((char*)&ext->unk10);
                 ((bhkRigidBody*)newRb)->bhkRigidBody::Init((char*)&cinfo);

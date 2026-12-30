@@ -10,8 +10,8 @@ struct Struct_14147a150_self {
     unsigned char _pad_8[0x10];
     void* unk18;  // 18
     unsigned char _pad_20[0x28];
-    void* unk48;                        // 48
-    unsigned char unk50[0x8];           // 50  src: SHAPE (embedded object: address only)
+    void* userData;                        // 48  src: GUESS (low)
+    unsigned char deleter[0x8];           // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14147a150_self) == 0x58, "Struct_14147a150_self layout");
 }
@@ -27,10 +27,10 @@ extern "C" char* sub_14147a150(Struct_14147a150_self* self, char shouldFree /* s
     *(void**)self = bnet_Socket_SendOperation_vftable;
     self->unk18 = bnet_Socket_SendOperation_vftable_for_Observable;
     bnet_Subscription_Detach((char*)&self->unk18);
-    void (*fn)(void*) = *(void (**)(void*))(&self->unk50);
+    void (*fn)(void*) = *(void (**)(void*))(&self->deleter);
     if (fn)
-        fn(self->unk48);
-    self->unk48 = nullptr;
+        fn(self->userData);
+    self->userData = nullptr;
     self->unk18 = bnet_impl_Observable_AsyncOperation_vftable;
     bnet_Subscription_Detach((char*)&self->unk18);
     *(void**)self = bnet_Job_vftable;

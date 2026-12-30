@@ -24,7 +24,7 @@ namespace {
 // Struct_1405be4e0_mgef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405be4e0_mgef {
     unsigned char _pad_0[0x68];
-    unsigned int unk68;  // 68
+    unsigned int effectFlags;  // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405be4e0_mgef) == 0x6C, "Struct_1405be4e0_mgef layout");
 }
@@ -64,7 +64,7 @@ namespace {
 // Struct_1405be4e0_eff2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405be4e0_eff2 {
     unsigned char _pad_0[0x10];
-    Struct_1405be4e0_mgef2* unk10;  // 10
+    Struct_1405be4e0_mgef2* baseEffect;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405be4e0_eff2) == 0x18, "Struct_1405be4e0_eff2 layout");
 }
@@ -72,7 +72,7 @@ namespace {
 // Struct_1405be4e0_eff3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405be4e0_eff3 {
     unsigned char _pad_0[0x10];
-    Struct_1405be4e0_mgef3* unk10;  // 10
+    Struct_1405be4e0_mgef3* baseEffect;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405be4e0_eff3) == 0x18, "Struct_1405be4e0_eff3 layout");
 }
@@ -80,7 +80,7 @@ namespace {
 // Struct_1405be4e0_mgef3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405be4e0_mgef3 {
     unsigned char _pad_0[0x68];
-    unsigned int unk68;  // 68
+    unsigned int effectFlags;  // 68  src: GUESS (medium)
     unsigned char _pad_6C[0x4];
 };
 static_assert(sizeof(Struct_1405be4e0_mgef3) == 0x70, "Struct_1405be4e0_mgef3 layout");
@@ -185,10 +185,10 @@ const char* ActiveEffectReplaceTagsFunc::sub_1405be4e0(const char* tag, void* fm
             ActiveEffect* ae = (ActiveEffect*)ctx->activeEffect;  // src: GUESS (medium) [retyped member ActiveEffect: GUESS (confidence: medium), read off the code]
             Struct_1405be4e0_eff* eff = (Struct_1405be4e0_eff*)ae->effect;  // src: GUESS (medium)
             Struct_1405be4e0_mgef* mgef = eff->mgef;  // src: GUESS (medium)
-            if (((mgef->unk68 >> 10) & 1) == 0) {
+            if (((mgef->effectFlags >> 10) & 1) == 0) {
                 float mag = ae->GetMagnitude();
                 Struct_1405be4e0_eff2* eff2 = (Struct_1405be4e0_eff2*)(ctx->activeEffect)->unk48;
-                Struct_1405be4e0_mgef2* mgef2 = eff2->unk10;
+                Struct_1405be4e0_mgef2* mgef2 = eff2->baseEffect;
                 int64_t avIdx = mgef2->avIndex;
                 if ((int32_t)avIdx != -1) {
                     uint32_t mgefFlags = mgef2->mgefFlags;
@@ -205,8 +205,8 @@ const char* ActiveEffectReplaceTagsFunc::sub_1405be4e0(const char* tag, void* fm
                 }
                 if ((int32_t)avIdx == 0x18 && EffectItem_IsHostile((char*)eff2)) {
                     Struct_1405be4e0_eff3* eff3 = (Struct_1405be4e0_eff3*)(ctx->activeEffect)->unk48;
-                    Struct_1405be4e0_mgef3* mgef3 = eff3->unk10;
-                    if (((mgef3->unk68 >> 1) & 1) == 0) {
+                    Struct_1405be4e0_mgef3* mgef3 = eff3->baseEffect;
+                    if (((mgef3->effectFlags >> 1) & 1) == 0) {
                         mag = Actor_DifficultyLevelAdjustHealthModifier(g_pPlayer, mag, 0.0f);
                     }
                 }
@@ -216,7 +216,7 @@ const char* ActiveEffectReplaceTagsFunc::sub_1405be4e0(const char* tag, void* fm
             ActiveEffect* ae = (ActiveEffect*)ctx->activeEffect;
             Struct_1405be4e0_eff* eff = (Struct_1405be4e0_eff*)ae->effect;
             Struct_1405be4e0_mgef* mgef = eff->mgef;
-            if (((mgef->unk68 >> 9) & 1) == 0) {
+            if (((mgef->effectFlags >> 9) & 1) == 0) {
                 float dur = ae->duration;  // src: GUESS (medium)
                 int32_t iDur = dur;
                 int32_t roundUp = (dur - (float)iDur) >= 0.5f;  // rounds to nearest
@@ -226,7 +226,7 @@ const char* ActiveEffectReplaceTagsFunc::sub_1405be4e0(const char* tag, void* fm
         } else if (!_stricmp(tag, "AREA")) {
             Struct_1405be4e0_eff* eff = (Struct_1405be4e0_eff*)(ctx->activeEffect)->unk48;
             Struct_1405be4e0_mgef* mgef = eff->mgef;
-            if (((mgef->unk68 >> 11) & 1) == 0) {
+            if (((mgef->effectFlags >> 11) & 1) == 0) {
                 uint32_t area = EffectItem_GetArea((char*)eff);
                 FormatString_27190(ctx, "%s%d%s", ctx->prefix, area, ctx->suffix);
             }

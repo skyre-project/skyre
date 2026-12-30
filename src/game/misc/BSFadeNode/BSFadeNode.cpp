@@ -40,7 +40,7 @@ static_assert(sizeof(Struct_140224ae0_AlphaProp_d) == 0x34, "Struct_140224ae0_Al
 namespace {
 // Struct_140ef6820_partitions_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ef6820_partitions_el {
-    char unk00;  // 00
+    char isVisible;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x3];
 };
 static_assert(sizeof(Struct_140ef6820_partitions_el) == 0x4, "Struct_140ef6820_partitions_el layout");
@@ -86,7 +86,7 @@ namespace {
 // Struct_140ef6820_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ef6820_p {
     unsigned char _pad_0[0x8];
-    Struct_140ef6820_p* unk08;  // 08
+    Struct_140ef6820_p* parent;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ef6820_p) == 0x10, "Struct_140ef6820_p layout");
 }
@@ -95,9 +95,9 @@ namespace {
 // Struct_140ef6820_kids: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ef6820_kids {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_140ef6820_kids) == 0x128, "Struct_140ef6820_kids layout");
@@ -108,7 +108,7 @@ namespace {
 struct Struct_140ef6820_o {
     void* unk00;  // 00
     unsigned char _pad_8[0x10];
-    void* unk18;  // 18
+    void* skinPartition;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ef6820_o) == 0x20, "Struct_140ef6820_o layout");
 }
@@ -525,19 +525,19 @@ void BSFadeNode::EnableAllParts(const char* name /* src: GUESS (medium) */) {
     if (kids) {
         unsigned i = 0;  // src: GUESS (high) loop index
         // kids+0x118: child pointer array, kids+0x122: child count (ushort)
-        if (kids->unk122 != 0) {
+        if (kids->childCount != 0) {
             do {
-                ::BSDismemberSkinInstance_EnableAllParts((BSFadeNode*)(((void***)kids->unk118)[(unsigned long long)i]), name);
+                ::BSDismemberSkinInstance_EnableAllParts((BSFadeNode*)(((void***)kids->children)[(unsigned long long)i]), name);
                 i++;
-            } while (i < kids->unk122);
+            } while (i < kids->childCount);
             return;
         }
     } else {
         if (this->AsGeometry()) {
             Struct_140ef6820_o* o = (Struct_140ef6820_o*)*(void**)&this->currentFade;  // src: GUESS (medium) attached object
-            if (o && o->unk18) {
+            if (o && o->skinPartition) {
                 bool found = false;  // src: GUESS (high)
-                for (Struct_140ef6820_p* p = (Struct_140ef6820_p*)(void**)((NiObject*)o)->GetRTTI(); p; p = p->unk08) {  // src: GUESS (low) list iterator; class: GUESS (confidence: medium) (read, not recorded)
+                for (Struct_140ef6820_p* p = (Struct_140ef6820_p*)(void**)((NiObject*)o)->GetRTTI(); p; p = p->parent) {  // src: GUESS (low) list iterator; class: GUESS (confidence: medium) (read, not recorded)
                     if ((char*)p == BSDismemberSkinInstance_ms_RTTI) {
                         found = true;
                         break;
@@ -551,7 +551,7 @@ void BSFadeNode::EnableAllParts(const char* name /* src: GUESS (medium) */) {
                     if (cnt) {
                         unsigned j = 0;  // src: GUESS (high) loop index
                         do {
-                            ((Struct_140ef6820_partitions_el*)t->partitions)[(unsigned long long)j].unk00 = 1;
+                            ((Struct_140ef6820_partitions_el*)t->partitions)[(unsigned long long)j].isVisible = 1;
                             j++;
                             t->visiblePartitions = true;
                         } while (j < (unsigned)t->numPartitions);

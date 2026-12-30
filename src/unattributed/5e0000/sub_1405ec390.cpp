@@ -8,7 +8,7 @@ struct Opaque_1403f0b00_cbArg;
 namespace {
 // Struct_1405ec390_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405ec390_list {
-    void* unk00;                        // 00
+    void* dialogueItem;                        // 00  src: GUESS (medium)
     void* next;                        // 08  src: GUESS (medium)
     void* unk10;                        // 10
 };
@@ -23,7 +23,7 @@ extern "C" void sub_1405ec390(Struct_1405ec390_list* list /* src: GUESS (medium)
     if (list) {
         while (!sub_1403f0ab0(list)) {
             // list->head: first node is freed before the link is reset
-            DialogueItem* node = (DialogueItem*)(list->unk00);  // src: GUESS (medium)
+            DialogueItem* node = (DialogueItem*)(list->dialogueItem);  // src: GUESS (medium)
             if (node) {
                 DialogueItem_dtor(node);
                 operator_delete_sized(node, 0x48);
@@ -32,12 +32,12 @@ extern "C" void sub_1405ec390(Struct_1405ec390_list* list /* src: GUESS (medium)
             LinkedNodeListEntry* next = (LinkedNodeListEntry*)list->next;  // src: GUESS (medium)
             if (next) {
                 list->next = next->next;
-                list->unk00 = next->unk00;
+                list->dialogueItem = next->unk00;
                 next->next = 0;
                 sub_1403f0b00(next, 0, 0);
                 operator_delete_sized(next, 0x10);
             } else {
-                list->unk00 = 0;
+                list->dialogueItem = 0;
             }
         }
         list->unk10 = 0;

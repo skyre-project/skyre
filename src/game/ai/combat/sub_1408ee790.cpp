@@ -12,7 +12,7 @@ struct Struct_1408ee790_DAT_1431edf88 {
     unsigned char _pad_0[0x4];
     unsigned char unk04[0x8];           // 04  src: SHAPE (embedded object: address only)
     unsigned int unk0C;                 // 0C
-    void* unk10;                        // 10
+    void* sentinel;                        // 10  src: GUESS (low)
     unsigned char _pad_18[0x600];
     unsigned long long unk618;  // 618
 };
@@ -25,7 +25,7 @@ struct Struct_1408ee790_DAT_1431ee5e8 {
     unsigned char _pad_0[0x4];
     unsigned char unk04[0x8];           // 04  src: SHAPE (embedded object: address only)
     unsigned int unk0C;                 // 0C
-    void* unk10;                        // 10
+    void* sentinel;                        // 10  src: GUESS (low)
     unsigned char _pad_18[0x300];
     unsigned long long unk318;  // 318
 };
@@ -75,7 +75,7 @@ extern "C" u64* sub_1408ee790(u64* slots /* src: GUESS (high) */) {
                 crt_memset(AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_data_2, 0, 0x620);
                 *(u64*)((Struct_1408ee790_DAT_1431edf88*)AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_data_2)->unk04 = 0;
                 ((Struct_1408ee790_DAT_1431edf88*)AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_data_2)->unk0C = 0;
-                ((Struct_1408ee790_DAT_1431edf88*)AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_data_2)->unk10 = AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_data;
+                ((Struct_1408ee790_DAT_1431edf88*)AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_data_2)->sentinel = AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_data;
                 ((Struct_1408ee790_DAT_1431edf88*)AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_data_2)->unk618 = 0;
                 crt_atexit(dtor_14178dd40);
                 crt_Init_thread_footer(&AutoRegisterCombatPathingRequestGeneric_ctor_ee790_guard);
@@ -93,7 +93,7 @@ extern "C" u64* sub_1408ee790(u64* slots /* src: GUESS (high) */) {
                 crt_memset(BSPathing_BuildPath_static_data_2, 0, 0x320);
                 *(u64*)((Struct_1408ee790_DAT_1431ee5e8*)BSPathing_BuildPath_static_data_2)->unk04 = 0;
                 ((Struct_1408ee790_DAT_1431ee5e8*)BSPathing_BuildPath_static_data_2)->unk0C = 0;
-                ((Struct_1408ee790_DAT_1431ee5e8*)BSPathing_BuildPath_static_data_2)->unk10 = BSPathing_BuildPath_static_data;
+                ((Struct_1408ee790_DAT_1431ee5e8*)BSPathing_BuildPath_static_data_2)->sentinel = BSPathing_BuildPath_static_data;
                 ((Struct_1408ee790_DAT_1431ee5e8*)BSPathing_BuildPath_static_data_2)->unk318 = 0;
                 crt_atexit(dtor_14178ddd0);
                 crt_Init_thread_footer(&BSPathing_BuildPath_guard);

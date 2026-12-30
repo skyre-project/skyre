@@ -13,7 +13,7 @@
 namespace {
 // Struct_140d995e0_filters_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d995e0_filters_el {
-    unsigned char unk00[0x9C];  // 00
+    unsigned char filters[0x9C];  // 00  src: GUESS (medium)
 };
 }
 
@@ -21,10 +21,10 @@ namespace {
 // Struct_140d995e0_loc: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d995e0_loc {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
+    unsigned int color;                 // 14  src: GUESS (medium)
     unsigned char _pad_18[0x2];
     unsigned char unk1A[0x4];           // 1A  src: SHAPE (embedded object: address only)
     unsigned char unk1E[0x6];           // 1E  src: SHAPE (embedded object: address only)
@@ -41,10 +41,10 @@ extern "C" void GRefCountImplCore_dtor_f3100(void** a);  // 140cf3100
 extern "C" long long sub_140d995e0(GFxEditTextCharacter* self, unsigned long long* filters /* src: GUESS (medium) */) {
     char loc[0x2c];
     unsigned int index = 0;
-    ((Struct_140d995e0_loc*)loc)->unk08 = 1;
+    ((Struct_140d995e0_loc*)loc)->refCount = 1;
     *(void**)loc = vtbl_141a2f218;
     ((Struct_140d995e0_loc*)loc)->unk10 = 0x80100000u;
-    ((Struct_140d995e0_loc*)loc)->unk14 = 0xff104040u;
+    ((Struct_140d995e0_loc*)loc)->color = 0xff104040u;
     *(int*)((Struct_140d995e0_loc*)loc)->unk1A = 0x5001c2;
     *(int*)((Struct_140d995e0_loc*)loc)->unk1E = 0x390039;
     *(long long*)((Struct_140d995e0_loc*)loc)->unk24 = 0;

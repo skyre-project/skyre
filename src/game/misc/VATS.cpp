@@ -64,7 +64,7 @@ namespace {
 // Struct_140805d50_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140805d50_self {
     unsigned char _pad_0[0xB8];
-    unsigned char unkB8[0x8];  // B8  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of VATS)
 };
 static_assert(sizeof(Struct_140805d50_self) == 0xC0, "Struct_140805d50_self layout");
 }
@@ -72,7 +72,7 @@ namespace {
 // Struct_140805d50_newState_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140805d50_newState_2 {
     unsigned char _pad_0[0x24];
-    unsigned int unk24;  // 24
+    unsigned int flags;  // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140805d50_newState_2) == 0x28, "Struct_140805d50_newState_2 layout");
 }
@@ -80,7 +80,7 @@ namespace {
 // Struct_140805d50_v25: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140805d50_v25 {
     unsigned char _pad_0[0x48];
-    long long unk48;  // 48
+    long long light;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140805d50_v25) == 0x50, "Struct_140805d50_v25 layout");
 }
@@ -88,7 +88,7 @@ namespace {
 // Struct_140805d50_v26: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140805d50_v26 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140805d50_v26) == 0x10, "Struct_140805d50_v26 layout");
 }
@@ -220,7 +220,7 @@ namespace {
 // Struct_1408068b0_newPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408068b0_newPtr {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408068b0_newPtr) == 0x2C, "Struct_1408068b0_newPtr layout");
 }
@@ -228,7 +228,7 @@ namespace {
 // Struct_1408068b0_oldPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408068b0_oldPtr {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char handleRefObject[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408068b0_oldPtr) == 0x28, "Struct_1408068b0_oldPtr layout");
 }
@@ -236,7 +236,7 @@ namespace {
 // Struct_1408068b0_first: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408068b0_first {
     unsigned char _pad_0[0x5];
-    unsigned char unk05;  // 05
+    unsigned char isStrangerShot;  // 05  src: GUESS (low)
     unsigned char _pad_6[0x2];
 };
 static_assert(sizeof(Struct_1408068b0_first) == 0x8, "Struct_1408068b0_first layout");
@@ -245,9 +245,9 @@ namespace {
 // Struct_1408068b0_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408068b0_item {
     unsigned char _pad_0[0x5];
-    unsigned char unk05;  // 05
+    unsigned char isStrangerShot;  // 05  src: GUESS (low)
     unsigned char _pad_6[0x6];
-    unsigned int unk0C;  // 0C
+    unsigned int targetHandle;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408068b0_item) == 0x10, "Struct_1408068b0_item layout");
 }
@@ -284,9 +284,9 @@ namespace {
 // Struct_140808490_target: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140808490_target {
     unsigned char _pad_0[0x54];
-    float unk54;                        // 54
-    float unk58;                        // 58
-    float unk5C;                        // 5C
+    float x;                        // 54  src: GUESS (medium)
+    float y;                        // 58  src: GUESS (medium)
+    float z;                        // 5C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140808490_target) == 0x60, "Struct_140808490_target layout");
 }
@@ -294,7 +294,7 @@ namespace {
 // Struct_140808490_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140808490_node {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int targetHandle;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140808490_node) == 0x10, "Struct_140808490_node layout");
 }
@@ -474,7 +474,7 @@ void VATS::Destruct_140805bb0() {
 void VATS::SetMode(int mode /* src: GUESS (high) */) {
     SKD_FN(140805d50);
     Struct_140805d50* self /* src: GUESS (high) */ = (Struct_140805d50*)this;
-    LockGuard lock((char*)((Struct_140805d50_self*)self)->unkB8);
+    LockGuard lock((char*)((Struct_140805d50_self*)self)->lock);
     if (mode != self->mode) {
         PlayerCharacter* sharedData = g_pPlayer;  // src: GUESS (medium) new cached shared-data pointer
         long long prevShared = self->unkA8;  // src: GUESS (medium) previously cached pointer
@@ -560,7 +560,7 @@ void VATS::SetMode(int mode /* src: GUESS (high) */) {
             Struct_140805d50_newState_2* newState = (Struct_140805d50_newState_2*)ImageSpaceModifierInstanceRB_Trigger_a5020(0.0f, fVATSCamTransRBRampup, fVATSCamTransRBStart, fVATSCamTransRBRampDown, fVATSCamTransRBDownStart, halfVec, 0.0f);  // src: GUESS (low) new sub-state
             self->unk68 = (long long)newState;
             if (newState)
-                newState->unk24 |= 1u;
+                newState->flags |= 1u;
             PlayerCamera_StartVATSMode(PlayerCamera_pInstance);
             SendHUDMessage_PushHUDMode("VATSPlayback");
             PlayerControls_SetupHeldStatesForForceRelease(PlayerControls_pInstance);
@@ -574,12 +574,12 @@ void VATS::SetMode(int mode /* src: GUESS (high) */) {
     } else {
         Struct_140805d50_v25* lightNode = (Struct_140805d50_v25*)self->unk70;  // src: GUESS (confidence: low)
         if (lightNode) {
-            g_pMainShadowSceneNode->RemoveLight((NiPointLight*)lightNode->unk48);
+            g_pMainShadowSceneNode->RemoveLight((NiPointLight*)lightNode->light);
             g_pMainShadowSceneNode->DetachChild2((NiAVObject*)(*(long long*)((long long)self->unk70 + 0x48)));
             Struct_140805d50_v26* lightRecord = (Struct_140805d50_v26*)self->unk70;
             if (lightRecord) {
                 self->unk70 = 0;
-                if (_InterlockedExchangeAdd((volatile long*)lightRecord->unk08, -1) == 1)
+                if (_InterlockedExchangeAdd((volatile long*)lightRecord->refCount, -1) == 1)
                     ((NiRefObject*)lightRecord)->DeleteThis();
             }
         }
@@ -683,13 +683,13 @@ void VATS::FreeHeadAction() {
 
         Struct_1408068b0_item* item = (Struct_1408068b0_item*)((char**)self->unk08)[idx];  // src: GUESS (medium)
         keepGoing = (idx == 0);
-        if (idx != 0 && item->unk0C != 0) {
+        if (idx != 0 && item->targetHandle != 0) {
             RefGuard ref;  // src: GUESS (medium)
-            BSPointerHandleManagerInterface_GetSmartPointer(&item->unk0C, &ref.p);
+            BSPointerHandleManagerInterface_GetSmartPointer(&item->targetHandle, &ref.p);
             TESObjectREFR* obj = (TESObjectREFR*)(ref.p);  // src: GUESS (medium)
             if (obj) {
                 if (!obj->IsDead(0)) {
-                    if (!item->unk05 || obj->GetHealth() <= (float)iVATSStrangerMaxHP) {
+                    if (!item->isStrangerShot || obj->GetHealth() <= (float)iVATSStrangerMaxHP) {
                         keepGoing = false;
                     } else {
                         keepGoing = true;
@@ -728,16 +728,16 @@ void VATS::FreeHeadAction() {
 
     if (count != 0) {
         Struct_1408068b0_first* first = (Struct_1408068b0_first*)*(char**)self->unk08;  // src: GUESS (medium)
-        if (first->unk05 != 0) {
+        if (first->isStrangerShot != 0) {
             Struct_1408068b0_oldPtr* oldPtr = (Struct_1408068b0_oldPtr*)self->unkA8;  // src: GUESS (medium)
             Struct_1408068b0_newPtr* newPtr = (Struct_1408068b0_newPtr*)self->unkB0;  // src: GUESS (medium)
             if ((char*)oldPtr != (char*)newPtr) {
                 if (newPtr) {
-                    _InterlockedIncrement((volatile long*)&newPtr->unk28);
+                    _InterlockedIncrement((volatile long*)&newPtr->refCount);
                 }
                 self->unkA8 = newPtr;
                 if (oldPtr) {
-                    NiRefObject* rcObj = (NiRefObject*)&oldPtr->unk20;  // src: GUESS (medium)
+                    NiRefObject* rcObj = (NiRefObject*)&oldPtr->handleRefObject;  // src: GUESS (medium)
                     if (((_InterlockedExchangeAdd((volatile long*)&rcObj->_refCount, -1) - 1) & 0x3FF) == 0) {
                         rcObj->DeleteThis();
                     }
@@ -771,15 +771,15 @@ float* VATS::GetTargetPercentagePos(float* outPos /* src: GUESS (high) */, float
 
     if (this->commandList.size != 0) {
         Struct_140808490_node* node = (Struct_140808490_node*)*(char**)this->commandList.data;  // src: GUESS (low)
-        if ((node && node->unk0C != 0) || this->target != nullptr) {
-            if (node && node->unk0C != 0) {
+        if ((node && node->targetHandle != 0) || this->target != nullptr) {
+            if (node && node->targetHandle != 0) {
                 RefGuard_140808490 guard;  // src: GUESS (medium)
-                BSPointerHandleManagerInterface_GetSmartPointer(&node->unk0C, &guard.p);
+                BSPointerHandleManagerInterface_GetSmartPointer(&node->targetHandle, &guard.p);
                 Struct_140808490_target* target = (Struct_140808490_target*)guard.p;  // src: GUESS (medium)
                 if (target) {
-                    tx = target->unk54;
-                    ty = target->unk58;
-                    tz = target->unk5C;
+                    tx = target->x;
+                    ty = target->y;
+                    tz = target->z;
                     Actor* actor = (Actor*)AsActor((char*)target);  // src: GUESS (medium)
                     if (actor) {
                         tz = (Actor_GetHeight(actor) * 0.5f) + tz;
@@ -788,9 +788,9 @@ float* VATS::GetTargetPercentagePos(float* outPos /* src: GUESS (high) */, float
             } else {
                 Struct_140808490_target* target = (Struct_140808490_target*)*(char**)&this->target;  // src: GUESS (medium)
                 if (target) {
-                    tx = target->unk54;
-                    ty = target->unk58;
-                    tz = target->unk5C;
+                    tx = target->x;
+                    ty = target->y;
+                    tz = target->z;
                     if (AsActor((char*)target)) {
                         tz = (Actor_GetHeight((Actor*)AsActor((char*)target)) * 0.5f) + tz;
                     }

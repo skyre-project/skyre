@@ -31,9 +31,9 @@ namespace {
 // Struct_1401d2dc0_idx: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1401d2dc0_idx {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long debris;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    long long unk20;  // 20
+    long long textureSwap;  // 20  src: GUESS (medium)
 };
 }
 
@@ -41,7 +41,7 @@ namespace {
 // Struct_1401d2dc0_a1: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_1401d2dc0_a1 {
     unsigned char _pad_0[0xE8];
-    void* unkE8;  // E8
+    void* actorValueOwner;  // E8  src: GUESS (medium)
 };
 }
 
@@ -88,7 +88,7 @@ namespace {
 // Struct_1401d2dc0_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401d2dc0_rec {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* explosion;                        // 08  src: GUESS (medium)
     void* cast;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401d2dc0_rec) == 0x18, "Struct_1401d2dc0_rec layout");
@@ -208,7 +208,7 @@ namespace {
 // Struct_1401d5ac0_oldObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401d5ac0_oldObj {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1401d5ac0_oldObj) == 0x10, "Struct_1401d5ac0_oldObj layout");
@@ -217,8 +217,8 @@ namespace {
 // Struct_1401d5ac0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401d5ac0_slot {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
-    void* unk18;                        // 18
+    unsigned char useCount[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    void* preloadedModels;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401d5ac0_slot) == 0x20, "Struct_1401d5ac0_slot layout");
 }
@@ -435,16 +435,16 @@ void BGSDestructibleObjectForm::ResolveDestructionStages(ScrollItem* form /* src
     if ((char)recs->numStages != 0) {
         do {
             Struct_1401d2dc0_rec* rec = (Struct_1401d2dc0_rec*)((char**)recs->stagesArray)[idx];  // src: GUESS (medium) current record
-            long long explosionId = (long long)rec->unk08;  // src: GUESS (medium) explosion form id
+            long long explosionId = (long long)rec->explosion;  // src: GUESS (medium) explosion form id
             if (explosionId != 0) {
                 int formId = explosionId;  // src: GUESS (medium) form id
                 unsigned long long fileIndex = TESForm_GetFile(form, 0xffffffffu);  // src: GUESS (low) compile index
                 TESForm_AddCompileIndex(&formId, fileIndex);
                 void* resolved = TESForm_GetFormByNumericID(formId);  // src: GUESS (low) looked-up form
                 void* cast = __RTDynamicCast(resolved, 0, desc_1420db9f8, desc_1420dbd80, 0);  // src: GUESS (medium) RTTI-cast result
-                rec->unk08 = cast;
+                rec->explosion = cast;
                 recs = this->data;
-                if (rec->unk08 == 0 && form != nullptr && g_BGSBipedModelList_ResolveListFormRef_flag == 0) {
+                if (rec->explosion == 0 && form != nullptr && g_BGSBipedModelList_ResolveListFormRef_flag == 0) {
                     g_BGSBipedModelList_ResolveListFormRef_flag = 1;  // re-entry guard
                     void* obj = form;  // src: GUESS (medium) deferred-fixup target
                     ((fn_defer_t)(*(const TESForm_vtbl**)obj)->GetFormEditorID)(obj);  // class: RECORDED (memory, call not seen)
@@ -452,7 +452,7 @@ void BGSDestructibleObjectForm::ResolveDestructionStages(ScrollItem* form /* src
                     recs = this->data;
                 }
             }
-            long long debrisId = ((Struct_1401d2dc0_idx*)(((char**)recs->stagesArray)[idx]))->unk10;  // src: GUESS (medium) debris form id
+            long long debrisId = ((Struct_1401d2dc0_idx*)(((char**)recs->stagesArray)[idx]))->debris;  // src: GUESS (medium) debris form id
             if (debrisId != 0) {
                 int formId = debrisId;  // src: GUESS (medium) form id
                 unsigned long long fileIndex = TESForm_GetFile(form, 0xffffffffu);  // src: GUESS (low) compile index
@@ -469,7 +469,7 @@ void BGSDestructibleObjectForm::ResolveDestructionStages(ScrollItem* form /* src
                     recs = this->data;
                 }
             }
-            TESModelTextureSwap* extra = (TESModelTextureSwap*)(((Struct_1401d2dc0_idx*)(((char**)recs->stagesArray)[idx]))->unk20);  // src: GUESS (low) third record field
+            TESModelTextureSwap* extra = (TESModelTextureSwap*)(((Struct_1401d2dc0_idx*)(((char**)recs->stagesArray)[idx]))->textureSwap);  // src: GUESS (low) third record field
             if (extra != nullptr) {
                 extra->InitItem((BGSHeadPart*)form);
                 recs = this->data;
@@ -478,8 +478,8 @@ void BGSDestructibleObjectForm::ResolveDestructionStages(ScrollItem* form /* src
         } while ((unsigned int)idx < recs->numStages);
     }
     if (form->formType == '+') {
-        Struct_1401d2dc0_subObj* subObj = (Struct_1401d2dc0_subObj*)(((Struct_1401d2dc0_a1*)form)->unkE8);  // src: GUESS (low) vtable-bearing sub-object at +0xE8
-        float value = ((fn_f_t)(*(const ActorValueOwner_vtbl**)(&(((Struct_1401d2dc0_a1*)form)->unkE8)))->GetActorValue)(&(((Struct_1401d2dc0_a1*)form)->unkE8), 0x18);  // src: GUESS (low) vfunc result
+        Struct_1401d2dc0_subObj* subObj = (Struct_1401d2dc0_subObj*)(((Struct_1401d2dc0_a1*)form)->actorValueOwner);  // src: GUESS (low) vtable-bearing sub-object at +0xE8
+        float value = ((fn_f_t)(*(const ActorValueOwner_vtbl**)(&(((Struct_1401d2dc0_a1*)form)->actorValueOwner)))->GetActorValue)(&(((Struct_1401d2dc0_a1*)form)->actorValueOwner), 0x18);  // src: GUESS (low) vfunc result
         *(int*)this->data = value;
     }
 }
@@ -545,7 +545,7 @@ void* BGSDestructibleObjectForm::PreloadReplacementModels(TESObjectACTI* owner /
     SKD_FN(1401d5ac0);
     Struct_1401d5ac0_slot* slot = (Struct_1401d5ac0_slot*)*(char**)&(*(TESFileArray**)&this->data);  // src: GUESS (medium) holder node at +0x8
     if (slot) {
-        if (!slot->unk18) {
+        if (!slot->preloadedModels) {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             QueuedFile* fresh = (QueuedFile*)((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (medium) newly allocated object [retyped fresh -> QueuedFile: GUESS (confidence: medium), read off the code]
@@ -557,7 +557,7 @@ void* BGSDestructibleObjectForm::PreloadReplacementModels(TESObjectACTI* owner /
                 if (fresh)
                     _InterlockedIncrement((volatile long*)&fresh->refCount);
                 slotReload->unk18 = fresh;
-                if (oldObj && _InterlockedExchangeAdd((volatile long*)&oldObj->unk08, -1) == 1)
+                if (oldObj && _InterlockedExchangeAdd((volatile long*)&oldObj->refCount, -1) == 1)
                     ((PolymorphicObject*)oldObj)->DeletingDtor(1);
             }
             BGSDestructibleObjectForm_QueueFiles((TESForm*)this, owner, 5, ((Struct_BGSDestructibleObjectForm_data*)(*(TESFileArray**)&this->data))->preloadedReplacementModels);
@@ -572,8 +572,8 @@ void* BGSDestructibleObjectForm::PreloadReplacementModels(TESObjectACTI* owner /
             }
         }
         slot = (Struct_1401d5ac0_slot*)*(char**)&(*(TESFileArray**)&this->data);
-        if (slot->unk18)
-            _InterlockedIncrement((volatile long*)&slot->unk10);
+        if (slot->preloadedModels)
+            _InterlockedIncrement((volatile long*)&slot->useCount);
     }
     return slot;  // src: GUESS (low)
 }

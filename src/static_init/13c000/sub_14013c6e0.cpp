@@ -6,7 +6,7 @@ namespace {
 // Struct_14013c6e0_b_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14013c6e0_b_2 {
     unsigned char _pad_0[0x58];
-    unsigned char unk58[0x8];           // 58  src: SHAPE (embedded object: address only)
+    unsigned char nextElement[0x8];           // 58  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14013c6e0_b_2) == 0x60, "Struct_14013c6e0_b_2 layout");
 }
@@ -15,9 +15,9 @@ namespace {
 // Struct_14013c6e0_b: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14013c6e0_b {
     unsigned char _pad_0[0x28];
-    char* unk28;                        // 28
-    void* unk30;                        // 30
-    void* unk38;                        // 38
+    char* begin;                        // 28  src: GUESS (medium)
+    void* end;                        // 30  src: GUESS (medium)
+    void* capacityEnd;                        // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14013c6e0_b) == 0x40, "Struct_14013c6e0_b layout");
 }
@@ -47,14 +47,14 @@ static inline void msvc_free_block(char* p, size_t n) {
 }
 
 extern "C" void sub_14013c6e0(char* first, char* last) {
-    for (Struct_14013c6e0_b* b = (Struct_14013c6e0_b*)first; (char*)b != last; b = (Struct_14013c6e0_b*)((Struct_14013c6e0_b_2*)b)->unk58) {
-        char* begin = b->unk28;
+    for (Struct_14013c6e0_b* b = (Struct_14013c6e0_b*)first; (char*)b != last; b = (Struct_14013c6e0_b*)((Struct_14013c6e0_b_2*)b)->nextElement) {
+        char* begin = b->begin;
         if (begin) {
-            size_t cap = (*(size_t*)&b->unk38 - (size_t)begin) & ~(size_t)7;
+            size_t cap = (*(size_t*)&b->capacityEnd - (size_t)begin) & ~(size_t)7;
             msvc_free_block(begin, cap);
-            *(void**)&b->unk28 = 0;
-            b->unk30 = 0;
-            b->unk38 = 0;
+            *(void**)&b->begin = 0;
+            b->end = 0;
+            b->capacityEnd = 0;
         }
     }
 }

@@ -28,7 +28,7 @@ namespace {
 struct Struct_140c8eae0_a2 {
     void* spheres;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* motion;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c8eae0_a2) == 0x18, "Struct_140c8eae0_a2 layout");
 }
@@ -36,7 +36,7 @@ namespace {
 // Struct_140c8eae0_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c8eae0_holder {
     unsigned char _pad_0[0x8];
-    Struct_140c8eae0_target* unk08;  // 08
+    Struct_140c8eae0_target* childAgent;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c8eae0_holder) == 0x10, "Struct_140c8eae0_holder layout");
 }
@@ -51,8 +51,8 @@ namespace {
 // Struct_140c8eae0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c8eae0_self {
     unsigned char _pad_0[0x18];
-    Struct_140c8eae0_holder* unk18;     // 18
-    int unk20;                          // 20
+    Struct_140c8eae0_holder* childEntries;     // 18  src: GUESS (low)
+    int sphereCount;                          // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140c8eae0_self) == 0x28, "Struct_140c8eae0_self layout");
@@ -108,7 +108,7 @@ void hkpMultiSphereAgent::linearCast_140c8eae0(void* a2__p, void* a3__p, void* a
     Opaque_140c8eae0_a4* bodyB = (Opaque_140c8eae0_a4*)a4__p;
     Opaque_140c8eae0_a5* castInfo = (Opaque_140c8eae0_a5*)a5__p;
     Opaque_140c8eae0_a6* collectorOut = (Opaque_140c8eae0_a6*)a6__p;
-    const TransformContext* src = (const TransformContext*)castIn->unk10;
+    const TransformContext* src = (const TransformContext*)castIn->motion;
     const __m128* spheres = (const __m128*)castIn->spheres;
 
     TransformContext localCtx;
@@ -133,8 +133,8 @@ void hkpMultiSphereAgent::linearCast_140c8eae0(void* a2__p, void* a3__p, void* a
     StackSphereShape sphereShape;
     hkpSphereShape_ctor((char*)&sphereShape, 0.0f);
 
-    int idx = self->unk20 - 1;
-    Struct_140c8eae0_holder* holder = self->unk18;
+    int idx = self->sphereCount - 1;
+    Struct_140c8eae0_holder* holder = self->childEntries;
 
     ChildInput input;
     input.ctx = &localCtx;
@@ -147,14 +147,14 @@ void hkpMultiSphereAgent::linearCast_140c8eae0(void* a2__p, void* a3__p, void* a
             __m128 x = _mm_mul_ps(_mm_shuffle_ps(v, v, 0x00), localCtx.m0);
             __m128 y = _mm_mul_ps(_mm_shuffle_ps(v, v, 0x55), localCtx.m1);
             __m128 z = _mm_mul_ps(_mm_shuffle_ps(v, v, 0xAA), localCtx.m2);
-            const TransformContext* curSrc = (const TransformContext*)castIn->unk10;
+            const TransformContext* curSrc = (const TransformContext*)castIn->motion;
             localCtx.m3 = _mm_add_ps(_mm_add_ps(_mm_add_ps(y, x), z), curSrc->m3);
 
             sphereShape.radius = *(const float*)((const char*)cur + 0xC);
             input.shape = &sphereShape;
             input.key = idx;
 
-            Struct_140c8eae0_target* target = holder->unk08;
+            Struct_140c8eae0_target* target = holder->childAgent;
             typedef void (*Fn)(void*, ChildInput*, void*, void*, void*, void*);
             (*(Fn*)(target->unk00)->unk28)(target, &input, bodyA, bodyB, castInfo, collectorOut);
 

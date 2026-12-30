@@ -9,8 +9,8 @@ namespace {
 // Struct_1409b0ea0_entries: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409b0ea0_entries {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    void* unk10;                        // 10
+    char* callbackList;                        // 08  src: GUESS (medium)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b0ea0_entries) == 0x18, "Struct_1409b0ea0_entries layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_1409b0ea0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409b0ea0_list {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int capacity;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x4];
     unsigned int unk0C;  // 0C
     unsigned char _pad_10[0x10];
@@ -37,19 +37,19 @@ extern "C" void sub_1409b0ea0(Struct_1409b0ea0_list* list /* src: GUESS (low) */
     // list+0x20: entry buffer, list+4: 64-bit count/capacity pair, list+0xc: flags
     Struct_1409b0ea0_entries* entries = (Struct_1409b0ea0_entries*)list->entries;  // src: GUESS (medium)
     if (!entries) {
-        *(unsigned long long*)&list->unk04 = 0;
+        *(unsigned long long*)&list->capacity = 0;
         list->unk0C = 0;
         return;
     }
-    unsigned remaining = list->unk04;  // src: GUESS (medium)
+    unsigned remaining = list->capacity;  // src: GUESS (medium)
     if (remaining) {
         do {
             --remaining;
             // each entry is 0x18 bytes; release its ref-counted pointer if it is set
-            if (entries->unk10) {
-                EmptyFunction_b1850(entries, &entries->unk08);
-                entries->unk10 = 0;
-                SkyrimScript__Internal__CallbackList* refCounted = (SkyrimScript__Internal__CallbackList*)entries->unk08;  // src: GUESS (medium) [retyped refCounted -> SkyrimScript__Internal__CallbackList: GUESS (confidence: medium), read off the code]
+            if (entries->next) {
+                EmptyFunction_b1850(entries, &entries->callbackList);
+                entries->next = 0;
+                SkyrimScript__Internal__CallbackList* refCounted = (SkyrimScript__Internal__CallbackList*)entries->callbackList;  // src: GUESS (medium) [retyped refCounted -> SkyrimScript__Internal__CallbackList: GUESS (confidence: medium), read off the code]
                 // the entry drops its reference; the object is destroyed only when the count was 1
                 if (refCounted && _InterlockedExchangeAdd((volatile long*)&refCounted->_refCount, -1) == 1)
                     ((PolymorphicObject*)refCounted)->DeletingDtor(1);
@@ -63,7 +63,7 @@ extern "C" void sub_1409b0ea0(Struct_1409b0ea0_list* list /* src: GUESS (low) */
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // free the buffer through the memory manager (MemoryManager::Deallocate)
     MemoryManager_Instance_cbuffer.Deallocate(entries, false);
-    *(unsigned long long*)&list->unk04 = 0;
+    *(unsigned long long*)&list->capacity = 0;
     list->entries = 0;
     list->unk0C = 0;
 }

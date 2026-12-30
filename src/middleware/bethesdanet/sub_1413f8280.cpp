@@ -20,10 +20,10 @@ struct Struct_1413f8280_c {
 struct Struct_1413f8280_item {
     bnet::Vector<void*> first;          // 00  // src: GUESS (low)
     bnet::Vector<void*> second;         // 18  // src: GUESS (low)
-    Struct_1413f8280_a unk30;           // 30
-    Struct_1413f8280_b unk70;           // 70
+    Struct_1413f8280_a firstText;           // 30  src: GUESS (low)
+    Struct_1413f8280_b secondText;           // 70  src: GUESS (low)
     unsigned long long unkB8;           // B8
-    Struct_1413f8280_c unkC0;           // C0
+    Struct_1413f8280_c thirdText;           // C0  src: GUESS (low)
 };
 static_assert(offsetof(Struct_1413f8280_item, unkB8) == 0xB8 && sizeof(Struct_1413f8280_item) == 0x108, "Struct_1413f8280_item layout");
 
@@ -52,10 +52,10 @@ extern "C" Struct_1413f8280_item* sub_1413f8280(Struct_1413f8280_item* first /* 
     for (; first != last; ++first, ++to) {
         MoveConstruct(&to->first, &first->first);
         MoveConstruct(&to->second, &first->second);
-        FixedString_FixedString_Move_f97b0(&to->unk30, &first->unk30);
-        FixedString_FixedString_Move_f9860(&to->unk70, &first->unk70);
+        FixedString_FixedString_Move_f97b0(&to->firstText, &first->firstText);
+        FixedString_FixedString_Move_f9860(&to->secondText, &first->secondText);
         to->unkB8 = first->unkB8;
-        FixedString_FixedString_Move_0c6e0(&to->unkC0, &first->unkC0);
+        FixedString_FixedString_Move_0c6e0(&to->thirdText, &first->thirdText);
     }
     return to;
 }

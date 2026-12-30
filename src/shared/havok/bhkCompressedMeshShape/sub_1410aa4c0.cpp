@@ -11,12 +11,12 @@ namespace {
 // Struct_1410aa4c0_newElem: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_1410aa4c0_newElem {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x8];           // 04  src: SHAPE (embedded object: address only)
-    int unk0C;                          // 0C
-    unsigned int unk10;                 // 10
-    unsigned char unk14[0x8];           // 14  src: SHAPE (embedded object: address only)
-    int unk1C;                          // 1C
-    unsigned long long unk20;           // 20
+    unsigned char secondItems[0x8];           // 04  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    int secondCount;                          // 0C  src: GUESS (low)
+    unsigned int secondCapacity;                 // 10  src: GUESS (low)
+    unsigned char thirdItems[0x8];           // 14  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    int thirdCount;                          // 1C  src: GUESS (low)
+    unsigned long long thirdCapacity;           // 20  src: GUESS (low)
     unsigned char _pad_28[0x28];
 };
 static_assert(sizeof(Struct_1410aa4c0_newElem) == 0x50, "Struct_1410aa4c0_newElem layout");
@@ -84,12 +84,12 @@ extern "C" void sub_1410aa4c0(clib::BSTArray<void>* arr /* src: GUESS (medium) *
                         *(long long*)((char*)newElem - 0xC) = 0;
                         *(int*)((char*)newElem - 4) = 0;
                         *(unsigned*)newElem = 0x80000000u;
-                        *(long long*)newElem->unk04 = 0;
-                        newElem->unk0C = 0;
-                        newElem->unk10 = 0x80000000u;
-                        *(long long*)newElem->unk14 = 0;
-                        newElem->unk1C = 0;
-                        newElem->unk20 = 0xFFFFFFFF80000000ULL;
+                        *(long long*)newElem->secondItems = 0;
+                        newElem->secondCount = 0;
+                        newElem->secondCapacity = 0x80000000u;
+                        *(long long*)newElem->thirdItems = 0;
+                        newElem->thirdCount = 0;
+                        newElem->thirdCapacity = 0xFFFFFFFF80000000ULL;
                         _mm_storeu_ps((float*)((char*)newElem - 0x1C), _mm_setzero_ps());
                     }
                     ++newElem;

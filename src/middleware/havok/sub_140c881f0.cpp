@@ -10,13 +10,13 @@ namespace {
 // Struct_140c881f0_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c881f0_v7 {
     void* unk00;                        // 00
-    unsigned short unk08;               // 08
-    unsigned short unk0A;               // 0A
+    unsigned short memSizeAndFlags;               // 08  src: GUESS (medium)
+    unsigned short refCount;               // 0A  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* contactMgr;                        // 10  src: GUESS (low)
-    unsigned char unk18[0x10];          // 18  src: SHAPE (embedded object: address only)
-    long long unk28;                    // 28
-    long long unk30;                    // 30
+    unsigned char triangleCache[0x10];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    long long contactPointIds;                    // 28  src: GUESS (low)
+    long long moreContactPointIds;                    // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c881f0_v7) == 0x38, "Struct_140c881f0_v7 layout");
 }
@@ -30,13 +30,13 @@ extern "C" void hkpCollideTriangleUtil_setupClosestPointTriangleCache(void*, voi
 extern "C" void* sub_140c881f0(void* bodyA, void* bodyB, void* input, void* contactMgr) {
     hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Struct_140c881f0_v7* result = (Struct_140c881f0_v7*)Value->heap->blockAlloc(0x38);
-    result->unk08 = 0xFFFF;
-    result->unk0A = 1;
+    result->memSizeAndFlags = 0xFFFF;
+    result->refCount = 1;
     result->contactMgr = contactMgr;
     result->unk00 = hkpMultiSphereTriangleAgent_vftable;
-    result->unk28 = -1;
-    result->unk30 = -1;
-    hkpCollideTriangleUtil_setupClosestPointTriangleCache((char*)*(void**)bodyA + 0x30, &result->unk18);
+    result->contactPointIds = -1;
+    result->moreContactPointIds = -1;
+    hkpCollideTriangleUtil_setupClosestPointTriangleCache((char*)*(void**)bodyA + 0x30, &result->triangleCache);
     result->unk00 = hkpSymmetricAgentLinearCast_hkpMultiSphereTriangleAgent_vftable;
     return result;
 }

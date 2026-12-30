@@ -14,9 +14,9 @@ namespace {
 // Struct_140aeab00_a2: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140aeab00_a2 {
     unsigned char _pad_0[0x22];
-    unsigned short unk22;  // 22
+    unsigned short numPosedBones;  // 22  src: GUESS (medium)
     unsigned char _pad_24[0x2C];
-    char* unk50;  // 50
+    char* characterSetup;  // 50  src: GUESS (medium)
 };
 }
 
@@ -24,7 +24,7 @@ namespace {
 // Struct_140aeab00_data: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140aeab00_data {
     unsigned char _pad_0[0x4];
-    float unk04;  // 04
+    float weight;  // 04  src: GUESS (medium)
 };
 }
 
@@ -38,7 +38,7 @@ struct Struct_hkbBehaviorGraph_rootGenerator_el_2 {
 namespace {
 // Struct_140aeab00_data_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140aeab00_data_el {
-    unsigned char unk00[0x30];  // 00
+    unsigned char transform[0x30];  // 00  src: GUESS (medium)
 };
 }
 
@@ -46,7 +46,7 @@ namespace {
 // Struct_140aeab00_v77: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140aeab00_v77 {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+    unsigned char trackToBoneIndices[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140aeab00_v77) == 0x40, "Struct_140aeab00_v77 layout");
 }
@@ -55,7 +55,7 @@ namespace {
 // Struct_140aeab00_v94: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140aeab00_v94 {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* skeleton;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140aeab00_v94) == 0x20, "Struct_140aeab00_v94 layout");
 }
@@ -135,7 +135,7 @@ extern "C" void sub_140aeab00(hkbClipGenerator* self, char** ctxRef /* src: GUES
         numberOfTransformTracks = animation->numberOfTransformTracks;
     else
         numberOfTransformTracks = hkaSampleAndCombineUtils_getMaxTrackIndex(animationBinding->transformTrackToBoneIndices.data, 0, numBones, animation->numberOfTransformTracks) + 1;
-    short numPosedBones = ((Struct_140aeab00_a2*)(*ctxRef))->unk22;
+    short numPosedBones = ((Struct_140aeab00_a2*)(*ctxRef))->numPosedBones;
     if (numPosedBones > (short)-1 && (int)numPosedBones < numberOfTransformTracks)
         numberOfTransformTracks = numPosedBones;
 
@@ -173,7 +173,7 @@ extern "C" void sub_140aeab00(hkbClipGenerator* self, char** ctxRef /* src: GUES
             if (isMainClip)
                 wt = F(kFloat_1_copy10) - usedWeight;
             else
-                wt = ((Struct_140aeab00_data*)((char*)self->echos.data + offset))->unk04;
+                wt = ((Struct_140aeab00_data*)((char*)self->echos.data + offset))->weight;
             float currentWeight = (index >= self->echos.size) ? 0.0f : wt;
             usedWeight = usedWeight + currentWeight;
             sampledAnimation->samplePartialTracks(echoTime, numberOfTransformTracks, echoPose, numTracks, tracks, a7);
@@ -250,7 +250,7 @@ extern "C" void sub_140aeab00(hkbClipGenerator* self, char** ctxRef /* src: GUES
 
     void* mirrorSkel = nullptr;
     if (self->flags & 4)
-        mirrorSkel = hkbCharacterSetup_getMirroredSkeleton(((Struct_140aeab00_a2*)(*ctxRef))->unk50);
+        mirrorSkel = hkbCharacterSetup_getMirroredSkeleton(((Struct_140aeab00_a2*)(*ctxRef))->characterSetup);
     hkaDefaultAnimationControlMapperData* mapperData = self->mapperData;
     char* mappedPose;
     int poseAllocated = 0;
@@ -258,7 +258,7 @@ extern "C" void sub_140aeab00(hkbClipGenerator* self, char** ctxRef /* src: GUES
         numberOfTransformTracks = mapperData->dstTrackToBoneIndices.size;
         Struct_140aeab00_v94* v94 = (Struct_140aeab00_v94*)*(char**)&mapperData->mapper;
         mappedPose = lifoAlloc(0x30 * numberOfTransformTracks, poseAllocated);
-        hkaSkeleton* unk18 = (hkaSkeleton*)v94->unk18;
+        hkaSkeleton* unk18 = (hkaSkeleton*)v94->skeleton;
         for (int j = 0; j < numberOfTransformTracks; ++j) {
             const __m128* s = (const __m128*)&((Struct_140aeab00_data_el*)(*(char**)((char*)unk18 + offsetof(hkaSkeleton, referencePose.data))))[((short*)(*(char**)((char*)mapperData + offsetof(hkaDefaultAnimationControlMapperData, dstTrackToBoneIndices.data))))[j]];
             __m128* d = (__m128*)&((Struct_hkbBehaviorGraph_rootGenerator_el_2*)mappedPose)[j];
@@ -272,7 +272,7 @@ extern "C" void sub_140aeab00(hkbClipGenerator* self, char** ctxRef /* src: GUES
         mappedPose = (char*)poseA;
     }
     Struct_140aeab00_v77* boneMap = (Struct_140aeab00_v77*)*(char**)&self->mapperData;
-    char* trackToBone = boneMap ? (char*)&boneMap->unk38 : (char*)&object->transformTrackToBoneIndices;
+    char* trackToBone = boneMap ? (char*)&boneMap->trackToBoneIndices : (char*)&object->transformTrackToBoneIndices;
     hkbClipGenerator_copyTracksToPose(numberOfTransformTracks, mappedPose, numBones, pose, filled, trackToBone, (char)object->blendHint == 1, mirrorSkel, 1);
     if (self->mapperData)
         lifoFree(mappedPose, poseAllocated);

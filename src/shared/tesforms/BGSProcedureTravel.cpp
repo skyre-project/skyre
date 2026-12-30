@@ -38,7 +38,7 @@ namespace {
 // Struct_1404880c0_arContext: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1404880c0_arContext {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* parameterContext;  // 10  src: GUESS (medium)
 };
 }
 
@@ -185,7 +185,7 @@ char BGSProcedureTravel::InitExecState(void* arContext /* name src: FO4_PDB */) 
     // if no child, or its vtbl+0x90 probe reports false, re-resolve and store the flag
     if (!child || (flag = child->IsValid()) == 0) {
         refData->unk10 = this->AllocateLocation((Struct_1404696e0*)arContext, 0, (s64*)&refData->unk08);
-        void* ownerUnk10 = ((Struct_1404880c0_arContext*)(*(char**)arContext))->unk10;
+        void* ownerUnk10 = ((Struct_1404880c0_arContext*)(*(char**)arContext))->parameterContext;
         unsigned char* found = (unsigned char*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 2, (Struct_14044bcd0*)ownerUnk10);  // src: GUESS (medium)
         if (found)
             flag = (found[8] & 2) != 0;

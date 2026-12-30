@@ -12,7 +12,7 @@ namespace {
 // Struct_140bd9ad0_oldOwner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bd9ad0_oldOwner {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140bd9ad0_oldOwner) == 0x10, "Struct_140bd9ad0_oldOwner layout");
@@ -22,11 +22,11 @@ namespace {
 // Struct_140bd9ad0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bd9ad0_owner {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char readWriteLock[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int inlineCount;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0xF4];
-    unsigned char unk108[0x18];         // 108  src: SHAPE (embedded object: address only)
-    unsigned char unk120[0x8];          // 120  src: SHAPE (embedded object: address only)
+    unsigned char heapGraphs[0x18];         // 108  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char spinLock[0x8];          // 120  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bd9ad0_owner) == 0x128, "Struct_140bd9ad0_owner layout");
 }
@@ -44,7 +44,7 @@ namespace {
 // Struct_140bd9ad0_heapOwners: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bd9ad0_heapOwners {
     void* ownerData;                        // 00  src: GUESS (low)
-    unsigned int unk08;                 // 08
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -88,23 +88,23 @@ namespace {
 // Struct_140bd9ad0_owner_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
 struct Struct_140bd9ad0_owner_a {
     unsigned char _pad_0[0x18];
-    void* unk18[1];  // 18
+    void* inlineGraphs[1];  // 18  src: GUESS (medium)
 };
 }
 
 extern "C" char sub_140bd9ad0(Struct_140bd9ad0_owner* owner /* src: GUESS (low) */, BShkbAnimationGraph* graph /* src: GUESS (medium) */) {
-    char* ownerLock = (char*)&owner->unk08;  // src: GUESS (medium)
+    char* ownerLock = (char*)&owner->readWriteLock;  // src: GUESS (medium)
     BSReadWriteLock_LockForWrite(ownerLock);
     if (graph)
         _InterlockedIncrement((volatile long*)&graph->_refCount);
     char ret = 0;  // src: GUESS (medium) return value
     {
         LockGuard g;
-        BSAutoLock_BSSpinLock_ctor(&g.p, &owner->unk120);
+        BSAutoLock_BSSpinLock_ctor(&g.p, &owner->spinLock);
         unsigned inlineCount = owner->inlineCount;  // src: GUESS (medium)
         if (inlineCount >= 0x1e) {
             // heap owner array: data at +0, capacity at +8, count at +0x10
-            Struct_140bd9ad0_heapOwners* heapOwners = (Struct_140bd9ad0_heapOwners*)&owner->unk108;  // src: GUESS (medium)
+            Struct_140bd9ad0_heapOwners* heapOwners = (Struct_140bd9ad0_heapOwners*)&owner->heapGraphs;  // src: GUESS (medium)
             unsigned cnt = heapOwners->count;  // src: GUESS (medium)
             unsigned foundIdx = 0xFFFFFFFF;  // src: GUESS (medium)
             char** ownerData = (char**)heapOwners->ownerData;  // src: GUESS (medium)
@@ -119,7 +119,7 @@ extern "C" char sub_140bd9ad0(Struct_140bd9ad0_owner* owner /* src: GUESS (low) 
                 allocFunctor[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
                 allocFunctor[1] = heapOwners;
                 unsigned newIdx = BSTArrayBase_AddUninitialized(&heapOwners->count, allocFunctor,  // src: GUESS (low)
-                                                                heapOwners->unk08, 8);  // src: GUESS (medium)
+                                                                heapOwners->capacity, 8);  // src: GUESS (medium)
                 allocFunctor[0] = BSTArrayBase_IAllocatorFunctor_vftable;
                 ret = newIdx;
                 if (newIdx != 0xFFFFFFFF) {
@@ -133,7 +133,7 @@ extern "C" char sub_140bd9ad0(Struct_140bd9ad0_owner* owner /* src: GUESS (low) 
             unsigned k = 0;  // src: GUESS (high)
             bool isFound = false;  // src: GUESS (medium)
             for (; k < inlineCount; k++) {
-                if (*ARRAY_ELEMENT(void*, ((Struct_140bd9ad0_owner_a*)owner)->unk18, k) == (void*)graph) {
+                if (*ARRAY_ELEMENT(void*, ((Struct_140bd9ad0_owner_a*)owner)->inlineGraphs, k) == (void*)graph) {
                     isFound = true;
                     break;
                 }
@@ -150,7 +150,7 @@ extern "C" char sub_140bd9ad0(Struct_140bd9ad0_owner* owner /* src: GUESS (low) 
                         _InterlockedIncrement((volatile long*)&graph->_refCount);
                     slot->graph = graph;
                     if (oldOwner) {
-                        long prevRefs = _InterlockedExchangeAdd((volatile long*)&oldOwner->unk08, -1);  // src: GUESS (medium)
+                        long prevRefs = _InterlockedExchangeAdd((volatile long*)&oldOwner->refCount, -1);  // src: GUESS (medium)
                         if (prevRefs == 1)
                             ((PolymorphicObject*)oldOwner)->DeletingDtor(1);
                     }

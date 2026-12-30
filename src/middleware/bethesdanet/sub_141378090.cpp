@@ -21,7 +21,7 @@ struct Struct_141378090_a3 {
     unsigned char _pad_0[0x8];
     int unk08;  // 08
     unsigned char _pad_C[0x1C];
-    long long unk28;  // 28
+    long long itemCount;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141378090_a3) == 0x30, "Struct_141378090_a3 layout");
 }
@@ -52,7 +52,7 @@ extern "C" void** sub_141378090(Struct_141378090_a1* self, void* download /* src
     copy = (*(void* (**)(void*, long long*))(*(char**)callback + 0x18))(callback, &s.v10);
     bnet_DownloadRequest_ctor_76c50(self, download, copy);
     self->unk00 = off_141AFBAB8;
-    if (!object->unk08 && object->unk28) {
+    if (!object->unk08 && object->itemCount) {
         jsonWriter = JsonWriter_ctor_07e40(writerStorage, object);
         JsonWriter_assign(&self->unk21FB8, jsonWriter);
         bnet_TextBuffers_Clear(writerStorage);

@@ -17,7 +17,7 @@ namespace {
 // Struct_140d8b350_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d8b350_v8 {
     unsigned char _pad_0[0x25E0];
-    unsigned int unk25E0;  // 25E0
+    unsigned int flags;  // 25E0  src: GUESS (medium)
     unsigned char _pad_25E4[0x4];
 };
 static_assert(sizeof(Struct_140d8b350_v8) == 0x25E8, "Struct_140d8b350_v8 layout");
@@ -26,9 +26,9 @@ static_assert(sizeof(Struct_140d8b350_v8) == 0x25E8, "Struct_140d8b350_v8 layout
 namespace {
 // Struct_140d8b350_v11: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d8b350_v11 {
-    void* unk00;  // 00
+    void* chars;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d8b350_v11) == 0x18, "Struct_140d8b350_v11 layout");
@@ -39,9 +39,9 @@ namespace {
 struct Struct_140d8b350_v4 {
     Struct_140d8b350_unk00* unk00;  // 00
     unsigned char _pad_8[0x110];
-    void* unk118;  // 118
+    void* docView;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x50];
-    void* unk170;  // 170
+    void* cssHolder;  // 170  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d8b350_v4) == 0x178, "Struct_140d8b350_v4 layout");
 }
@@ -58,17 +58,17 @@ extern "C" void sub_140d8b350(GASFnCall* self /* src: GUESS (medium) */) {
         char* thisObject = (char*)(void*)self->ThisPtr;
         Struct_140d8b350_v4* textCharacter = (Struct_140d8b350_v4*)(thisObject - 0x98);
         if (!thisObject) textCharacter = 0;
-        char* unk170 = (char*)textCharacter->unk170;
+        char* unk170 = (char*)textCharacter->cssHolder;
         if ((!unk170 || !*(long long*)unk170) && (*(int*)(uint32_t*)&self->NArgs) >= 1) {
             long long ctx = (long long)(Struct_140d192f0*)self->Env;
             char* argValue = GASFnCall_Arg(self, 0);
             Struct_140d8b350_v11* object;
             GASValue_ToStringImpl(argValue, (long long*)&object, ctx, -1, 0);
-            Scaleform_Render_Text_DocView_AppendText_48710(textCharacter->unk118, object->unk00, -1);
+            Scaleform_Render_Text_DocView_AppendText_48710(textCharacter->docView, object->chars, -1);
             Struct_140d8b350_v8* movieRoot = (Struct_140d8b350_v8*)(*(void* (**)(void*))(textCharacter->unk00)->unkA8)(textCharacter);
             if (movieRoot)
-                movieRoot->unk25E0 |= 0x400u;
-            if (--object->unk10 == 0)
+                movieRoot->flags |= 0x400u;
+            if (--object->refCount == 0)
                 GASStringNode_ReleaseNode((Obj*)object);
         }
     }

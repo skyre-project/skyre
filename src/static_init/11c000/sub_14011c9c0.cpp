@@ -5,8 +5,8 @@ namespace {
 // Struct_14011c9c0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14011c9c0_p {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    char* unk10;                        // 10
+    char* end;                        // 08  src: GUESS (medium)
+    char* capacityEnd;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14011c9c0_p) == 0x18, "Struct_14011c9c0_p layout");
 }
@@ -16,9 +16,9 @@ extern "C" char* sub_14011e180(char* self, const char* src);
 
 extern "C" char* sub_14011c9c0(Vec* v, const void* val) {
   Struct_14011c9c0_p* p = (Struct_14011c9c0_p*)v;
-  if (p->unk10 == p->unk08)
-    return std_vector_Emplace_reallocate_1db90(v, p->unk08, val);
-  char* r = sub_14011e180(p->unk08, (const char*)val);
-  p->unk08 += 0xF8;
+  if (p->capacityEnd == p->end)
+    return std_vector_Emplace_reallocate_1db90(v, p->end, val);
+  char* r = sub_14011e180(p->end, (const char*)val);
+  p->end += 0xF8;
   return r;
 }

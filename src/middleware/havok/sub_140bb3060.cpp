@@ -6,13 +6,13 @@ namespace {
 struct Struct_140bb3060_a1 {
     void* unk00;  // 00
     unsigned char _pad_8[0x10];
-    unsigned long long unk18;           // 18
-    unsigned int unk20;                 // 20
-    unsigned int unk24;                 // 24
+    unsigned long long entries;           // 18  src: GUESS (low)
+    unsigned int count;                 // 20  src: GUESS (low)
+    unsigned int capacityAndFlags;                 // 24  src: GUESS (low)
     unsigned char unk28;                // 28
     unsigned char _pad_29[0x7];
     unsigned long long unk30;           // 30
-    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned short unk40;               // 40
     unsigned char _pad_42[0x6];
 };
@@ -23,12 +23,12 @@ extern "C" char DAT_141a03348[];
 extern "C" char* hkStringPtr_ctor_a77c0(char* a);  // 140aa77c0
 
 extern "C" char* sub_140bb3060(Struct_140bb3060_a1* self /* src: GUESS (high) */) {
-    self->unk24 = 0x80000000;
-    self->unk18 = 0;
-    self->unk20 = 0;
+    self->capacityAndFlags = 0x80000000;
+    self->entries = 0;
+    self->count = 0;
     self->unk28 = 0;
     self->unk00 = hkbNode_vftable;
-    hkStringPtr_ctor_a77c0((char*)&self->unk38);
+    hkStringPtr_ctor_a77c0((char*)&self->name);
     self->unk30 |= 1ULL;
     self->unk40 = 0xFFFF;
     self->unk00 = BSBoneSwitchGenerator_vftable;

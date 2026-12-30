@@ -33,7 +33,7 @@ namespace {
 // Struct_1407e2e50_info: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1407e2e50_info {
     unsigned char _pad_0[0x2];
-    unsigned short unk02;  // 02
+    unsigned short systemGroup;  // 02  src: GUESS (medium)
 };
 }
 
@@ -41,7 +41,7 @@ namespace {
 // Struct_1407e2e50_DAT_1420a9df8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407e2e50_DAT_1420a9df8 {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float settingValue;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407e2e50_DAT_1420a9df8) == 0xC, "Struct_1407e2e50_DAT_1420a9df8 layout");
 }
@@ -50,7 +50,7 @@ namespace {
 // Struct_1407e2e50_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407e2e50_p {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407e2e50_p) == 0x1B, "Struct_1407e2e50_p layout");
 }
@@ -70,7 +70,7 @@ namespace {
 // Struct_1407e2e50_hit: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407e2e50_hit {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float hitFraction;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x3C];
     void* body;  // 50  src: GUESS (low)
 };
@@ -165,10 +165,10 @@ static_assert(offsetof(Collector, hits) == 0x10 && offsetof(Collector, capacityA
 // Reconstructed from the retail asm (11-25, reached in a retail shout scene; was a trap stub).
 void ConeProjectile::CheckEnvironment(float delta /* src: GUESS (high) */) {
     SKD_FN(1407e2e50);
-    const float reach = ((Struct_1407e2e50_DAT_1420a9df8*)Setting_fConeProjectileEnvironmentDistance)->unk08;  // src: GUESS (medium)
+    const float reach = ((Struct_1407e2e50_DAT_1420a9df8*)Setting_fConeProjectileEnvironmentDistance)->settingValue;  // src: GUESS (medium)
     const float elapsed = delta + this->environmentTimer;  // src: GUESS (medium)
     this->environmentTimer = elapsed;
-    if (!(elapsed >= ((Struct_1407e2e50_DAT_1420a9df8*)Setting_fConeProjectileEnvironmentTimer)->unk08))
+    if (!(elapsed >= ((Struct_1407e2e50_DAT_1420a9df8*)Setting_fConeProjectileEnvironmentTimer)->settingValue))
         return;
     *(unsigned int*)&this->environmentTimer = 0;
 
@@ -207,11 +207,11 @@ void ConeProjectile::CheckEnvironment(float delta /* src: GUESS (high) */) {
     unsigned handle = this->shooter;  // src: GUESS (high) shooter
     ActorRef shooter;  // src: GUESS (high)
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, &shooter.p);
-    Actor* actor = (Actor*)(shooter.p && ((Struct_1407e2e50_p*)shooter.p)->unk1A == 0x3e ? shooter.p : nullptr);  // src: GUESS (high)
+    Actor* actor = (Actor*)(shooter.p && ((Struct_1407e2e50_p*)shooter.p)->formType == 0x3e ? shooter.p : nullptr);  // src: GUESS (high)
     unsigned group;  // src: GUESS (high) collision system group
     if (actor) {
         unsigned info[2];  // src: GUESS (low)
-        group = ((Struct_1407e2e50_info*)(actor->GetCollisionFilter(info)))->unk02;
+        group = ((Struct_1407e2e50_info*)(actor->GetCollisionFilter(info)))->systemGroup;
     } else {
         bhkCollisionFilter* filter = bhkCollisionFilter_pInstance;  // src: GUESS (high)
         group = (unsigned short)(filter->nextSystemGroup + 1);
@@ -238,7 +238,7 @@ void ConeProjectile::CheckEnvironment(float delta /* src: GUESS (high) */) {
         float hitPos[3];  // src: GUESS (high)
         hitPos[0] = pos[0];
         hitPos[1] = pos[1];
-        hitPos[2] = rayZ * hit->unk10 + pos[2];
+        hitPos[2] = rayZ * hit->hitFraction + pos[2];
         const float dx = pos[0] - hitPos[0];  // src: GUESS (high)
         const float dy = pos[1] - hitPos[1];  // src: GUESS (high)
         const float dz = pos[2] - hitPos[2];  // src: GUESS (high)
@@ -259,6 +259,6 @@ void ConeProjectile::CheckEnvironment(float delta /* src: GUESS (high) */) {
     }
     if (nearWater) {
         pos[2] = waterHeight;
-        BGSWaterCollisionManager_PlaySplashEffects_249c0((kFloat_1_copy10 - (reach - waterDist) / reach) * height * ((Struct_1407e2e50_DAT_1420a9df8*)Setting_fConeProjectileWaterScaleMult)->unk08, pos);
+        BGSWaterCollisionManager_PlaySplashEffects_249c0((kFloat_1_copy10 - (reach - waterDist) / reach) * height * ((Struct_1407e2e50_DAT_1420a9df8*)Setting_fConeProjectileWaterScaleMult)->settingValue, pos);
     }
 }

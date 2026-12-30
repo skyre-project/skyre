@@ -10,11 +10,11 @@ namespace {
 // Struct_141520610_group: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141520610_group {
     unsigned char _pad_0[0x58];
-    int unk58;  // 58
+    int instanceRenderer;  // 58  src: GUESS (low) (field of BSBatchRenderer)
     unsigned char _pad_5C[0x4];
-    void* unk60;  // 60
+    void* passList;  // 60  src: GUESS (medium)
     unsigned char _pad_68[0x4];
-    char unk6C;  // 6C
+    char autoClearPasses;  // 6C  src: GUESS (low) (field of BSBatchRenderer)
     unsigned char _pad_6D[0x3];
 };
 static_assert(sizeof(Struct_141520610_group) == 0x70, "Struct_141520610_group layout");
@@ -26,17 +26,17 @@ extern "C" long long sub_14155ee00(void*);
 extern "C" long long sub_141520610(BSShaderAccumulator* self /* src: GUESS (medium) */) {
     if (self->camera) {
         Struct_141520610_group* group = (Struct_141520610_group*)self->batchRenderer;  // src: GUESS (low)
-        if (group->unk6C) {
+        if (group->autoClearPasses) {
             // Drain the singly linked entry list, releasing each entry as it is unlinked.
-            BSSimpleListNode* entry = (BSSimpleListNode*)group->unk60;  // src: GUESS (medium)
+            BSSimpleListNode* entry = (BSSimpleListNode*)group->passList;  // src: GUESS (medium)
             while (entry) {
                 void** nextLink = (void**)&entry->next;  // src: GUESS (medium)
                 entry = entry->next;
                 *nextLink = 0;
-                BSBatchRenderer_ReturnPassListNodeToPool((BSSimpleListNode*)group->unk60, g_BSBatchRenderer_GeometryGroup_Render_data);
-                group->unk60 = entry;
+                BSBatchRenderer_ReturnPassListNodeToPool((BSSimpleListNode*)group->passList, g_BSBatchRenderer_GeometryGroup_Render_data);
+                group->passList = entry;
             }
-            group->unk58 = 0;
+            group->instanceRenderer = 0;
         }
         return sub_14155ee00(self->batchRenderer);
     }

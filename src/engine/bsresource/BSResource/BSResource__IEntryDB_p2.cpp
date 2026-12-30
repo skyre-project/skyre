@@ -11,7 +11,7 @@ namespace {
 // Struct_140ecd910_this_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140ecd910_this_el {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;                 // 08
+    unsigned int lock;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0xC];          // 0C
 };
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_140ecd910_job: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ecd910_job {
     Struct_140ecd910_unk00* unk00;      // 00
-    unsigned int unk08;                 // 08
+    unsigned int state;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     long long bucketHead;  // 10  src: GUESS (low)
 };
@@ -68,10 +68,10 @@ int BSResource__IEntryDB::ProcessDeferredJobs(long long context /* src: GUESS (m
         if (((long long*)this)[(unsigned long long)bucket * 3 + 2] != 0) {
             Struct_140ecd910_job* job = 0;  // src: GUESS (medium)
             while (true) {
-                bool acquired = (int)_InterlockedCompareExchange((long*)&((Struct_140ecd910_this_el*)((long long*)this))[(unsigned long long)bucket].unk08, 1, 0) == 0;  // src: GUESS (medium)
+                bool acquired = (int)_InterlockedCompareExchange((long*)&((Struct_140ecd910_this_el*)((long long*)this))[(unsigned long long)bucket].lock, 1, 0) == 0;  // src: GUESS (medium)
                 while (!acquired) {
                     Sleep(0);
-                    acquired = (int)_InterlockedCompareExchange((long*)&((Struct_140ecd910_this_el*)((long long*)this))[(unsigned long long)bucket].unk08, 1, 0) == 0;
+                    acquired = (int)_InterlockedCompareExchange((long*)&((Struct_140ecd910_this_el*)((long long*)this))[(unsigned long long)bucket].lock, 1, 0) == 0;
                 }
                 s64* bucketHead = ((long long*)this) + (unsigned long long)bucket * 3 + 2;  // src: GUESS (medium)
                 Struct_140ecd910_job* next = (Struct_140ecd910_job*)(*bucketHead);  // src: GUESS (medium)
@@ -85,21 +85,21 @@ int BSResource__IEntryDB::ProcessDeferredJobs(long long context /* src: GUESS (m
                     if (*bucketHead == 0)
                         ((long long*)this)[(unsigned long long)bucket * 3 + 3] = (long long)bucketHead;
                 }
-                *(unsigned*)&((Struct_140ecd910_this_el*)((long long*)this))[(unsigned long long)bucket].unk08 = 0;
+                *(unsigned*)&((Struct_140ecd910_this_el*)((long long*)this))[(unsigned long long)bucket].lock = 0;
                 if (!acquired)
                     break;
 
-                int readyState = _InterlockedCompareExchange((long*)&job->unk08, 1, 0);  // src: GUESS (medium)
+                int readyState = _InterlockedCompareExchange((long*)&job->state, 1, 0);  // src: GUESS (medium)
                 if (readyState == 0) {
                     char readyFlag = ((VF)(*(const BSResource__IEntryDB__PostFlushNotify_vtbl**)((long long*)job))->DoOnNotify)((long long*)job);  // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
                     if (readyFlag == '\0') {
-                        job->unk08 = 0;
+                        job->state = 0;
                         ((VF)(*(const BSResource__IEntryDB__PostFlushNotify_vtbl**)((long long*)job))->DoOnFinalize)((long long*)job);  // class: RECORDED (receiver seen in the original game)
                         lastBucket = bucket;
                     } else {
                         *requeueTail = (long long)job;
                         requeueTail = &job->bucketHead;
-                        job->unk08 = 0;
+                        job->state = 0;
                         requeuedCount = requeuedCount + 1;
                         lastBucket = bucket;
                     }

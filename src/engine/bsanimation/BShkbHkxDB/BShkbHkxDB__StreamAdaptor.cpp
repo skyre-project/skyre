@@ -30,7 +30,7 @@ namespace {
 struct Struct_140bc69c0_inner {
     Struct_140bc69c0_unk00* unk00;  // 00
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int refCountAndFlags;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140bc69c0_inner) == 0x18, "Struct_140bc69c0_inner layout");
@@ -56,21 +56,21 @@ void** BShkbHkxDB__StreamAdaptor::Destruct_140bc69c0() {
     SKD_FN(140bc69c0);
     *((void**)this) = BShkbHkxDB_StreamAdaptor_vftable;
     Struct_140bc69c0_inner* inner = (Struct_140bc69c0_inner*)((void**)this)[2];  // src: GUESS (low)
-    _m_prefetchw(&inner->unk10);
+    _m_prefetchw(&inner->refCountAndFlags);
     long flags;  // src: GUESS (low)
     do {
-        flags = inner->unk10;
-    } while (flags != _InterlockedCompareExchange((volatile long*)&inner->unk10, flags & (long)0xFFFFFFF1u, flags));
+        flags = inner->refCountAndFlags;
+    } while (flags != _InterlockedCompareExchange((volatile long*)&inner->refCountAndFlags, flags & (long)0xFFFFFFF1u, flags));
     (*(void (**)(void*))(inner->unk00)->unk10)(inner);
     Struct_140bc69c0_inner* refHolder = (Struct_140bc69c0_inner*)((void**)this)[2];  // src: GUESS (low)
     if (refHolder) {
-        long refCount = refHolder->unk10;  // src: GUESS (low)
+        long refCount = refHolder->refCountAndFlags;  // src: GUESS (low)
         long prevCount;  // src: GUESS (low)
         int newCount;  // src: GUESS (low)
         do {
             prevCount = refCount;
             newCount = (int)refCount - 0x1000;
-            refCount = _InterlockedCompareExchange((volatile long*)&refHolder->unk10, newCount, refCount);
+            refCount = _InterlockedCompareExchange((volatile long*)&refHolder->refCountAndFlags, newCount, refCount);
         } while (refCount != prevCount);
         // release the object once the count drops to zero (low 12 bits clear)
         if (((unsigned)newCount & 0xFFFFF000u) == 0)

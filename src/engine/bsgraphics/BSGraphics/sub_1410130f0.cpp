@@ -5,7 +5,7 @@ namespace {
 // Struct_1410130f0_entry1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410130f0_entry1 {
     unsigned char _pad_0[0x18];
-    long long unk18;  // 18
+    long long stateRef;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410130f0_entry1) == 0x20, "Struct_1410130f0_entry1 layout");
 }
@@ -31,27 +31,27 @@ extern "C" long long sub_1410130f0(long long* slots /* src: GUESS (low) */) {
         }
         unsigned nextI = i + 1;  // src: GUESS (low)
         Struct_1410130f0_entry1* entry1 = (Struct_1410130f0_entry1*)&slots[2 * nextI];  // src: GUESS (low)
-        unsigned idx1 = entry1->unk18;  // src: GUESS (low)
+        unsigned idx1 = entry1->stateRef;  // src: GUESS (low)
         if (idx1) {
             if (!nextI)
-                entry1->unk18 = ((long long*)g_SaveRecordToStream_data)[idx1];
+                entry1->stateRef = ((long long*)g_SaveRecordToStream_data)[idx1];
             if (!i)
-                entry1->unk18 = ((long long*)g_SaveRecordToStream_data_2)[idx1];
+                entry1->stateRef = ((long long*)g_SaveRecordToStream_data_2)[idx1];
             else if (i == 1)
-                entry1->unk18 = ((long long*)g_SaveRecordToStream_data_3)[idx1];
+                entry1->stateRef = ((long long*)g_SaveRecordToStream_data_3)[idx1];
         } else {
             slots[2 * nextI + 4] = (long long)g_BSGraphics_ResolveSlotIndices_data;
         }
         unsigned j = i + 2;  // src: GUESS (low)
         Struct_1410130f0_entry1* entry2 = (Struct_1410130f0_entry1*)&slots[2 * j];  // src: GUESS (low)
-        unsigned idx2 = entry2->unk18;  // src: GUESS (low)
+        unsigned idx2 = entry2->stateRef;  // src: GUESS (low)
         if (idx2) {
             if (!j)
-                entry2->unk18 = ((long long*)g_SaveRecordToStream_data)[idx2];
+                entry2->stateRef = ((long long*)g_SaveRecordToStream_data)[idx2];
             if (i == 0xFFFFFFFFu)
-                entry2->unk18 = ((long long*)g_SaveRecordToStream_data_2)[idx2];
+                entry2->stateRef = ((long long*)g_SaveRecordToStream_data_2)[idx2];
             else if (!i)
-                entry2->unk18 = ((long long*)g_SaveRecordToStream_data_3)[idx2];
+                entry2->stateRef = ((long long*)g_SaveRecordToStream_data_3)[idx2];
         } else {
             slots[2 * j + 4] = (long long)g_BSGraphics_ResolveSlotIndices_data;
         }

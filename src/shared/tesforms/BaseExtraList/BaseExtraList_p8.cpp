@@ -58,7 +58,7 @@ namespace {
 // Struct_1401571c0_tlsCache_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1401571c0_tlsCache_h {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20
+    unsigned char cachedEntries[0x8];  // 20  src: GUESS (medium)
 };
 }
 namespace {
@@ -81,8 +81,8 @@ struct Struct_1401571c0_tlsCache {
     unsigned char _pad_0[0x10];
     int cacheEpoch;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    void* unk18;                        // 18
-    unsigned char unk20[0x1];           // 20 only its address is used: extent unknown
+    void* cachedList;                        // 18  src: GUESS (medium)
+    unsigned char cachedEntries[0x1];           // 20 only its address is used: extent unknown  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401571c0_tlsCache) == 0x28, "Struct_1401571c0_tlsCache layout");
 }
@@ -304,27 +304,27 @@ BSExtraData* BaseExtraList::GetComponentByTypeId(int id) {
     if (typeBits && (typeId >> 3) < 0x17 && (typeBits[typeId >> 3] & (1 << (typeId & 7)))) {
         BSExtraData* cached = 0;  // src: GUESS (medium)
         Struct_1401571c0_tlsCache* tlsCache = (Struct_1401571c0_tlsCache*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium)
-        if (((char*)this) == (char*)tlsCache->unk18) {
+        if (((char*)this) == (char*)tlsCache->cachedList) {
             int cacheEpoch = GlobalStateCounter;  // src: GUESS (medium)
             if (tlsCache->cacheEpoch != cacheEpoch) {
                 // global epoch changed: drop the cached entries
-                tlsCache->unk18 = 0;
-                crt_memset(&tlsCache->unk20, 0, 0x5b0);
+                tlsCache->cachedList = 0;
+                crt_memset(&tlsCache->cachedEntries, 0, 0x5b0);
                 tlsCache->cacheEpoch = cacheEpoch;
             }
-            if (typeId < 0xb6) cached = (BSExtraData*)((void***)((Struct_1401571c0_tlsCache_h*)tlsCache)->unk20)[(long long)id];
+            if (typeId < 0xb6) cached = (BSExtraData*)((void***)((Struct_1401571c0_tlsCache_h*)tlsCache)->cachedEntries)[(long long)id];
         }
         if (!cached) {
             for (ExtraDataListEntry* child = (ExtraDataListEntry*)this->data; child; child = child->next) {  // src: GUESS (medium)
                 unsigned childTypeId = ((unsigned int (*)(void*))(*(const BSExtraData_vtbl**)child)->GetType)(child);  // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
                 if (childTypeId == typeId) {
-                    if (((char*)this) != (char*)tlsCache->unk18) {
+                    if (((char*)this) != (char*)tlsCache->cachedList) {
                         // owner changed: reset the slots and retake ownership
-                        crt_memset(&tlsCache->unk20, 0, 0x5b0);
-                        tlsCache->unk18 = this;
+                        crt_memset(&tlsCache->cachedEntries, 0, 0x5b0);
+                        tlsCache->cachedList = this;
                     }
                     childTypeId = ((unsigned int (*)(void*))(*(const BSExtraData_vtbl**)child)->GetType)(child);  // class: RECORDED (receiver seen in the original game)
-                    ((void**)((Struct_1401571c0_tlsCache_h*)tlsCache)->unk20)[(unsigned long long)childTypeId] = child;
+                    ((void**)((Struct_1401571c0_tlsCache_h*)tlsCache)->cachedEntries)[(unsigned long long)childTypeId] = child;
                     return (BSExtraData*)child;  // src: GUESS (low)
                 }
             }

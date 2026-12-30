@@ -15,14 +15,14 @@ namespace {
 // Struct_141544ab0_TimerUpdateMultibound: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141544ab0_TimerUpdateMultibound {
     unsigned char _pad_0[0x200];
-    char* unk200;  // 200
+    char* sunLight;  // 200  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_141544ab0_g_BSBloodSplatterShader_SetupTechnique_data_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_141544ab0_g_BSBloodSplatterShader_SetupTechnique_data_el {
-    long long unk00;                    // 00
+    long long resourceView;                    // 00  src: GUESS (medium)
     unsigned char _pad_8[0x28];         // 08
 };
 }
@@ -31,7 +31,7 @@ namespace {
 // Struct_141544ab0_x200: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141544ab0_x200 {
     unsigned char _pad_0[0x48];
-    char* unk48;  // 48
+    char* light;  // 48  src: GUESS (medium)
 };
 }
 
@@ -39,7 +39,7 @@ namespace {
 // Struct_141544ab0_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141544ab0_rec {
     unsigned char _pad_0[0x11C];
-    float unk11C;  // 11C
+    float diffuseColor;  // 11C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141544ab0_rec) == 0x120, "Struct_141544ab0_rec layout");
 }
@@ -48,7 +48,7 @@ namespace {
 // Struct_141544ab0_base: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141544ab0_base {
     unsigned char _pad_0[0x18];
-    float unk18;  // 18
+    float altSnowColor;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141544ab0_base) == 0x1C, "Struct_141544ab0_base layout");
 }
@@ -120,9 +120,9 @@ int BSImagespaceShader::RenderSnowSSS(int techniqueIndex /* src: GUESS (low) */,
         g_BSGraphics_Renderer_Init_07b70_ptr = g_BSImagespaceShader_RenderSnowSSS_qword;
         g_BSGraphics_Renderer_Init_07b70_index |= 1u;
     }
-    if (g_BSGraphics_Renderer_Init_07b70_ptr_2 != ((Struct_141544ab0_g_BSBloodSplatterShader_SetupTechnique_data_el*)g_BSBloodSplatterShader_SetupTechnique_data)[(long long)techniqueIndex].unk00) {
+    if (g_BSGraphics_Renderer_Init_07b70_ptr_2 != ((Struct_141544ab0_g_BSBloodSplatterShader_SetupTechnique_data_el*)g_BSBloodSplatterShader_SetupTechnique_data)[(long long)techniqueIndex].resourceView) {
         stateFlagsA |= 2u;
-        g_BSGraphics_Renderer_Init_07b70_ptr_2 = ((Struct_141544ab0_g_BSBloodSplatterShader_SetupTechnique_data_el*)g_BSBloodSplatterShader_SetupTechnique_data)[(long long)techniqueIndex].unk00;
+        g_BSGraphics_Renderer_Init_07b70_ptr_2 = ((Struct_141544ab0_g_BSBloodSplatterShader_SetupTechnique_data_el*)g_BSBloodSplatterShader_SetupTechnique_data)[(long long)techniqueIndex].resourceView;
         g_BSGraphics_Renderer_Init_07b70_index = stateFlagsA;
     }
     if (g_BSGraphics_Renderer_Init_07b70_ptr_3 != g_BSImagespaceShader_qword) {
@@ -161,10 +161,10 @@ int BSImagespaceShader::RenderSnowSSS(int techniqueIndex /* src: GUESS (low) */,
     if (mode == 0) {
         src = &base->unk0C;
     } else if (mode == 1) {
-        src = &((Struct_141544ab0_base*)base)->unk18;
+        src = &((Struct_141544ab0_base*)base)->altSnowColor;
     } else if (mode == 2) {
-        Struct_141544ab0_rec* rec = (Struct_141544ab0_rec*)((Struct_141544ab0_x200*)(((Struct_141544ab0_TimerUpdateMultibound*)(((char**)&g_pMainShadowSceneNode)[0]))->unk200))->unk48;  // src: GUESS (low)
-        src = &rec->unk11C;
+        Struct_141544ab0_rec* rec = (Struct_141544ab0_rec*)((Struct_141544ab0_x200*)(((Struct_141544ab0_TimerUpdateMultibound*)(((char**)&g_pMainShadowSceneNode)[0]))->sunLight))->light;  // src: GUESS (low)
+        src = &rec->diffuseColor;
     } else if (mode == 3) {
         paramX = fSnowSSSColorR_Display;
         paramY = fSnowSSSColorG_Display;

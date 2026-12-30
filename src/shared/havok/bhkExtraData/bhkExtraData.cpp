@@ -19,7 +19,7 @@ namespace {
 // Struct_1410c1920_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410c1920_obj {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410c1920_obj) == 0xC, "Struct_1410c1920_obj layout");
 }
@@ -40,10 +40,10 @@ namespace {
 // Struct_1410c1920_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410c1920_node {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
-    unsigned int unk20;                 // 20
+    void* items;                        // 18  src: GUESS (medium)
+    unsigned int capacity;                 // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
-    unsigned unk28;  // 28
+    unsigned count;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410c1920_node) == 0x30, "Struct_1410c1920_node layout");
 }
@@ -260,7 +260,7 @@ char* bhkExtraData::CreateClone(char* ctx /* src: GUESS (low) */) {
     *tagSlot = 0x3E;
     NiExtraData_CopyMembers(this, (char*)node, ctx);  // src: GUESS (low)
     unsigned count = this->objects.size;  // src: GUESS (medium)
-    BSTArray_NiPointer_Resize((char*)&node->unk18, count);  // src: GUESS (low)
+    BSTArray_NiPointer_Resize((char*)&node->items, count);  // src: GUESS (low)
     u64 off = 0;
     if (count) {
         do {
@@ -270,12 +270,12 @@ char* bhkExtraData::CreateClone(char* ctx /* src: GUESS (low) */) {
                 if (obj) {
                     AllocFunctor allocator;  // src: GUESS (low)
                     allocator.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-                    allocator.base = (char*)&node->unk18;
-                    unsigned allocIndex = BSTArrayBase_AddUninitialized(&node->unk28, &allocator, node->unk20, 8);  // src: GUESS (low)
+                    allocator.base = (char*)&node->items;
+                    unsigned allocIndex = BSTArrayBase_AddUninitialized(&node->count, &allocator, node->capacity, 8);  // src: GUESS (low)
                     allocator.vt = BSTArrayBase_IAllocatorFunctor_vftable;
                     if (allocIndex != 0xFFFFFFFFu) {
-                        ((void**)node->unk18)[allocIndex] = obj;
-                        _InterlockedIncrement((volatile long*)&obj->unk08);
+                        ((void**)node->items)[allocIndex] = obj;
+                        _InterlockedIncrement((volatile long*)&obj->refCount);
                     }
                 }
             }

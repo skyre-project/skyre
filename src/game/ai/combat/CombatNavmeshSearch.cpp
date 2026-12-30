@@ -48,8 +48,8 @@ struct Opaque_1408e1eb0_extraB;
 namespace {
 // Struct_1408e1eb0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408e1eb0_owner {
-    void* unk00;                        // 00
-    unsigned short unk08;               // 08
+    void* navmesh;                        // 00  src: GUESS (medium)
+    unsigned short triangleIndex;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_1408e1eb0_owner) == 0x10, "Struct_1408e1eb0_owner layout");
@@ -57,8 +57,8 @@ static_assert(sizeof(Struct_1408e1eb0_owner) == 0x10, "Struct_1408e1eb0_owner la
 namespace {
 // Struct_1408e1eb0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408e1eb0_node {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned long long searchNode;           // 08  src: GUESS (medium)
     Struct_1408e1eb0_node* next;       // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408e1eb0_node) == 0x18, "Struct_1408e1eb0_node layout");
@@ -68,9 +68,9 @@ namespace {
 struct Struct_1408e1eb0_self {
     Struct_1408e1eb0_unk00* unk00;  // 00
     unsigned char _pad_8[0x44];
-    unsigned int unk4C;  // 4C
+    unsigned int nodeMapCapacity;  // 4C  src: GUESS (low) (field of CombatNavmeshSearch)
     unsigned char _pad_50[0x8];
-    void* unk58;  // 58
+    void* nodeMapSentinel;  // 58  src: GUESS (low) (field of CombatNavmeshSearch)
     unsigned char _pad_60[0x8];
     void* buckets;  // 68  src: GUESS (low)
 };
@@ -145,21 +145,21 @@ unsigned long long CombatNavmeshSearch::GetOrAddNode(void* owner__p, void* extra
     if (cached)
         return cached;  // src: GUESS (low)
     u64 notFound = 0;  // src: GUESS (medium)
-    unsigned long long hashKey = (unsigned long long)((*(unsigned int (**)(void*))(*(char**)owner->unk00 + 8))(owner->unk00) << 0x10)  // src: GUESS (medium)
-                                 | (unsigned long long)owner->unk08;
+    unsigned long long hashKey = (unsigned long long)((*(unsigned int (**)(void*))(*(char**)owner->navmesh + 8))(owner->navmesh) << 0x10)  // src: GUESS (medium)
+                                 | (unsigned long long)owner->triangleIndex;
     unsigned bucketHash;  // src: GUESS (medium)
     BSCRC32_CRC_8Bytes(&bucketHash, hashKey);
     char* buckets = (char*)self->buckets;  // src: GUESS (medium)
     if (buckets) {
-        Struct_1408e1eb0_node* bucketHead = (Struct_1408e1eb0_node*)(buckets + 0x18ULL * (bucketHash & (unsigned int)(self->unk4C - 1)));  // src: GUESS (medium)
+        Struct_1408e1eb0_node* bucketHead = (Struct_1408e1eb0_node*)(buckets + 0x18ULL * (bucketHash & (unsigned int)(self->nodeMapCapacity - 1)));  // src: GUESS (medium)
         if (bucketHead->next) {
             Struct_1408e1eb0_node* node = bucketHead;  // src: GUESS (medium)
-            while (node->unk00 != hashKey) {
+            while (node->key != hashKey) {
                 node = node->next;
-                if ((unsigned long long*)node == (unsigned long long*)self->unk58)
+                if ((unsigned long long*)node == (unsigned long long*)self->nodeMapSentinel)
                     return 0;
             }
-            return node->unk08;  // src: GUESS (low)
+            return node->searchNode;  // src: GUESS (low)
         }
     }
     return notFound;  // src: GUESS (low)

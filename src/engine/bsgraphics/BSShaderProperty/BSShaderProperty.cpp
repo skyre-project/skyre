@@ -89,10 +89,10 @@ static_assert(sizeof(Struct_1415336e0_entryA) == 0x20, "Struct_1415336e0_entryA 
 namespace {
 // Struct_1414e7dd0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414e7dd0_entry {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long shader;                    // 00  src: GUESS (medium)
+    long long shaderProperty;                    // 08  src: GUESS (medium)
     long long unk10;                    // 10
-    int unk18;                          // 18
+    int passEnum;                          // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1414e7dd0_entry) == 0x20, "Struct_1414e7dd0_entry layout");
@@ -367,11 +367,11 @@ long long* BSShaderProperty::GetSilhouetteRenderPass(long long payload /* src: G
             entry = (Struct_1414e7dd0_entry*)((long long*)this)[10];
         }
         // only rewrite the record when its stamp differs from the global
-        if (entry->unk00 != BSUtilityShader_pInstance) {
-            entry->unk00 = BSUtilityShader_pInstance;
-            entry->unk08 = (long long)this;
+        if (entry->shader != BSUtilityShader_pInstance) {
+            entry->shader = BSUtilityShader_pInstance;
+            entry->shaderProperty = (long long)this;
             entry->unk10 = payload;
-            entry->unk18 = (flags | 0x80000) + 0x2B;
+            entry->passEnum = (flags | 0x80000) + 0x2B;
         }
     }
     return (long long*)this + 10;

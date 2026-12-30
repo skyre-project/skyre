@@ -91,7 +91,7 @@ namespace {
 // Struct_1406d7160_e: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1406d7160_e {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* baseEffect;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406d7160_e) == 0x18, "Struct_1406d7160_e layout");
 }
@@ -633,16 +633,16 @@ namespace {
 // Struct_1406d6520_objectReference: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406d6520_objectReference {
     unsigned char _pad_0[0xA8];
-    char* unkA8;  // A8
+    char* spellList;  // A8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406d6520_objectReference) == 0xB0, "Struct_1406d6520_objectReference layout");
 }
 namespace {
 // Struct_1406d6520_effectTable: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406d6520_effectTable {
-    void* unk00;  // 00
+    void* spells;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
-    unsigned int unk18;  // 18
+    unsigned int spellCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1406d6520_effectTable) == 0x20, "Struct_1406d6520_effectTable layout");
@@ -678,7 +678,7 @@ namespace {
 // Struct_1406d7160_tgt: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406d7160_tgt {
     unsigned char _pad_0[0xB8];
-    unsigned char unkB8[0x8];  // B8  src: SHAPE (embedded object: address only)
+    unsigned char actorValueOwner[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406d7160_tgt) == 0xC0, "Struct_1406d7160_tgt layout");
 }
@@ -686,8 +686,8 @@ namespace {
 // Struct_1406d7160_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406d7160_self {
     unsigned char _pad_0[0xA0];
-    unsigned char unkA0[0x18];          // A0  src: SHAPE (embedded object: address only)
-    unsigned char unkB8[0x8];           // B8  src: SHAPE (embedded object: address only)
+    unsigned char magicTarget[0x18];          // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char actorValueOwner[0x8];           // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406d7160_self) == 0xC0, "Struct_1406d7160_self layout");
 }
@@ -703,17 +703,17 @@ extern "C" void ActorMagicCaster_ReAddLight(void*, void*);  // 1405c17e0
 namespace {
 // Struct_1406d8400_probe: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406d8400_probe {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long aggressor;                    // 00  src: GUESS (medium)
+    long long magicItem;                    // 08  src: GUESS (medium)
+    long long effect;                    // 10  src: GUESS (medium)
     unsigned char _pad_18[0x18];
-    float unk30;                        // 30
-    float unk34;                        // 34
-    float unk38;                        // 38
+    float posX;                        // 30  src: GUESS (medium)
+    float posY;                        // 34  src: GUESS (medium)
+    float posZ;                        // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
     float defaultResult;  // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
-    char unk48;  // 48
+    char isEnabled;  // 48  src: GUESS (low)
     unsigned char _pad_49[0x7];
 };
 static_assert(sizeof(Struct_1406d8400_probe) == 0x50, "Struct_1406d8400_probe layout");
@@ -885,8 +885,8 @@ namespace {
 // Struct_1406c8d50_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406c8d50_record {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;                 // 28
-    unsigned int unk2C;                 // 2C
+    unsigned int flags;                 // 28  src: GUESS (medium)
+    unsigned int otherFlags;                 // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406c8d50_record) == 0x30, "Struct_1406c8d50_record layout");
 }
@@ -895,7 +895,7 @@ namespace {
 struct Struct_1406c8d50_refObj {
     long long unk00;  // 00
     unsigned char _pad_8[0xF0];
-    Struct_1406c8d50_unkF8* unkF8;  // F8
+    Struct_1406c8d50_unkF8* currentProcess;  // F8  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_1406c8d50_refObj) == 0x100, "Struct_1406c8d50_refObj layout");
 }
@@ -1583,7 +1583,7 @@ long long Actor::UnloadPermanentMagic() {
     unsigned int kindMask = 0x412;  // src: GUESS (low) bitmask of child kinds to release
     s64 retval;  // src: GUESS (low) return value
     for (;;) {
-        Struct_1406d6520* objTable = (Struct_1406d6520*)((Struct_1406d6520_objectReference*)this->data.objectReference)->unkA8;  // src: GUESS (medium) table of child objects
+        Struct_1406d6520* objTable = (Struct_1406d6520*)((Struct_1406d6520_objectReference*)this->data.objectReference)->spellList;  // src: GUESS (medium) table of child objects
         if (!objTable) break;
         if (i >= objTable->unk18) break;
         SpellItem* child = (SpellItem*)(((char**)objTable->unk00)[i]);  // src: GUESS (medium) child object
@@ -1605,8 +1605,8 @@ long long Actor::UnloadPermanentMagic() {
         for (unsigned int j = 0;; j = j + 1) {  // src: GUESS (high) loop index over effect table
             Struct_1406d6520_effectTable* effectTable = (Struct_1406d6520_effectTable*)*(char**)&race->actorEffects;  // src: GUESS (medium) effect table
             if (!effectTable) break;
-            if (j >= effectTable->unk18) break;
-            SpellItem* effect = (SpellItem*)(((char**)effectTable->unk00)[j]);  // src: GUESS (medium) effect object
+            if (j >= effectTable->spellCount) break;
+            SpellItem* effect = (SpellItem*)(((char**)effectTable->spells)[j]);  // src: GUESS (medium) effect object
             if (!effect) break;
             unsigned int effectKind = ((unsigned int (*)(char*))(*(SpellItem_vtbl**)(effect))->GetSpellType)((char*)effect);  // src: GUESS (low) effect kind
             if (effectKind <= 10 && ((kindMask >> effectKind) & 1))
@@ -1714,14 +1714,14 @@ bool Actor::WouldSpellKill(TESObjectREFR* tgt /* src: GUESS (medium) */, MagicIt
         scale = kFloat_1_copy10;
     } else {
         float f = cont->CalculateTotalGoldValue(tgt);  // MagicItem::CalculateTotalGoldValue
-        scale = MagicFormulas_CalcDualCastingEffectivenessMult(tgt != 0 ? (char*)((Struct_1406d7160_tgt*)tgt)->unkB8 : 0, f);
+        scale = MagicFormulas_CalcDualCastingEffectivenessMult(tgt != 0 ? (char*)((Struct_1406d7160_tgt*)tgt)->actorValueOwner : 0, f);
     }
     unsigned count = cont->effects.size;  // src: GUESS (high) -- loop bound from effects.size
     if (count != 0) {
         unsigned i = 0;  // src: GUESS (high) -- loop index
         do {
             char* e = (i < cont->effects.size) ? ((char**)cont->effects.data)[i] : 0;  // src: GUESS (medium) -- entry
-            EffectSetting* item = (EffectSetting*)(((Struct_1406d7160_e*)e)->unk10);  // src: GUESS (medium) -- entry item
+            EffectSetting* item = (EffectSetting*)(((Struct_1406d7160_e*)e)->baseEffect);  // src: GUESS (medium) -- entry item
             if (((item->data.flags >> 2) & 1) != 0 && (int)item->data.primaryAV == 0x18 &&
                 EffectSetting_IsTrue_Conditions(item, self, tgt) != 0) {
                 float mag = 0.0f;  // src: GUESS (medium) -- per-entry magnitude
@@ -1741,11 +1741,11 @@ bool Actor::WouldSpellKill(TESObjectREFR* tgt /* src: GUESS (medium) */, MagicIt
                 if (!skip) mag = EffectItem_GetMagnitude(e);
                 float w = EffectItem_GetDuration(e);  // src: GUESS (medium) -- per-entry weight
                 if (useScale != 0) {
-                    unsigned fl = ((EffectSetting*)(((Struct_1406d7160_e*)e)->unk10))->data.flags;  // src: GUESS (low) -- item flags
+                    unsigned fl = ((EffectSetting*)(((Struct_1406d7160_e*)e)->baseEffect))->data.flags;  // src: GUESS (low) -- item flags
                     if (((fl >> 0x16) & 1) != 0) w = w * scale;
                     if (((fl >> 0x15) & 1) != 0) mag = mag * scale;
                 }
-                float resistance = ((MagicTarget*)((Struct_1406d7160_self*)self)->unkA0)->CheckResistance(cont, (Effect*)e, nullptr);  // src: GUESS (low) -- per-entry weight from sub-object; class: GUESS (confidence: medium) (read, not recorded)
+                float resistance = ((MagicTarget*)((Struct_1406d7160_self*)self)->magicTarget)->CheckResistance(cont, (Effect*)e, nullptr);  // src: GUESS (low) -- per-entry weight from sub-object; class: GUESS (confidence: medium) (read, not recorded)
                 float t = mag * resistance;  // src: GUESS (medium) -- weighted magnitude
                 sumA = sumA + t;
                 if (0.0f < w) {
@@ -1758,7 +1758,7 @@ bool Actor::WouldSpellKill(TESObjectREFR* tgt /* src: GUESS (medium) */, MagicIt
             i++;
         } while (i < cont->effects.size);
     }
-    char* st = (char*)((Struct_1406d7160_self*)self)->unkB8;  // src: GUESS (medium) -- capacity stats block
+    char* st = (char*)((Struct_1406d7160_self*)self)->actorValueOwner;  // src: GUESS (medium) -- capacity stats block
     float cap = ((ActorValueOwner*)st)->GetActorValue(0x18);  // src: GUESS (medium) -- capacity; class: GUESS (confidence: medium) (read, not recorded)
     float red = ((ActorValueOwner*)st)->GetActorValue(0x3f);  // src: GUESS (medium) -- reduction; class: GUESS (confidence: medium) (read, not recorded)
     if (0.0f < red) {
@@ -1797,22 +1797,22 @@ char Actor::EvaluateCollisionProbe(void* probe__p) {
     SKD_FN(1406d8400);
     Struct_1406d8400_probe* probe /* src: GUESS (low) */ = (Struct_1406d8400_probe*)probe__p;
     // flag byte at +0x48 gates the whole probe
-    if (!probe->unk48)
+    if (!probe->isEnabled)
         return 0;
-    char* target = (char*)probe->unk10;  // src: GUESS (medium)
+    char* target = (char*)probe->effect;  // src: GUESS (medium)
     if (!target || !EffectItem_IsHostile(target))
         return 0;
-    float fx = probe->unk30;  // src: GUESS (medium)
-    float fy = probe->unk34;  // src: GUESS (medium)
-    float fz = probe->unk38;  // src: GUESS (medium)
+    float fx = probe->posX;  // src: GUESS (medium)
+    float fy = probe->posY;  // src: GUESS (medium)
+    float fz = probe->posZ;  // src: GUESS (medium)
     // skip when the stored vector equals the global reference vector
     if ((*(float*)&NiPoint3_ZERO) == fx && g_HighProcessData_ctor_float == fy && g_HighProcessData_ctor_float_2 == fz)
         return 0;
-    if (!this->IsPointInViewCone(&probe->unk30, fWardAngleForExplosions))
+    if (!this->IsPointInViewCone(&probe->posX, fWardAngleForExplosions))
         return 0;
     float defaultResult;  // src: GUESS (medium)
     defaultResult = kFloat_1_copy10;
-    unsigned char ok = Actor_CheckWardPower(this, (void*)probe->unk00, (void*)probe->unk08, &defaultResult, (void*)probe->unk10);  // src: GUESS (low)
+    unsigned char ok = Actor_CheckWardPower(this, (void*)probe->aggressor, (void*)probe->magicItem, &defaultResult, (void*)probe->effect);  // src: GUESS (low)
     // on failure, write the default result back into the probe
     if (!ok)
         probe->defaultResult = defaultResult;
@@ -2235,10 +2235,10 @@ long long Actor::AreCombatTargetsInCombatantFaction() {
             if (refObj != 0) {
                 unsigned char passed;  // src: GUESS (medium) item pass result
                 Struct_1406c8d50_record* record;  // src: GUESS (medium) record of refObj[0x1f]
-                if (refObj->unkF8 == 0 || (record = (refObj->unkF8)->unk50) == 0 || ((~(unsigned char)(record->unk2C >> 0x1b)) & 1) != 0)
+                if (refObj->currentProcess == 0 || (record = (refObj->currentProcess)->unk50) == 0 || ((~(unsigned char)(record->otherFlags >> 0x1b)) & 1) != 0)
                     passed = (*(unsigned char (**)(void*))(refObj->unk00 + 0x698))(refObj);
                 else
-                    passed = (unsigned char)(record->unk28 >> 3) & 1;
+                    passed = (unsigned char)(record->flags >> 3) & 1;
                 if (passed == 0) return 0;
             }
             unsigned nextIndex = (unsigned)index + 1;  // src: GUESS (low) next loop index

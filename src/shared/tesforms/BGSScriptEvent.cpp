@@ -12,7 +12,7 @@ extern "C" unsigned DAT_14219e55c;
 namespace {
 // Struct_140532500_DAT_1432040f0_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140532500_DAT_1432040f0_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char eventMember[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x10];
 };
 static_assert(sizeof(Struct_140532500_DAT_1432040f0_el) == 0x18, "Struct_140532500_DAT_1432040f0_el layout");
@@ -88,42 +88,42 @@ long long BGSScriptEvent::CreateMembers() {
         index = BSTArrayBase_AddUninitialized(g_BGSScriptEvent_CreateMembers_BSTArrayBase, &allocFn, g_BGSScriptEvent_CreateMembers_int, 0x18);
         allocFn.vt = BSTArrayBase_IAllocatorFunctor_vftable;
         if (index != 0xFFFFFFFFu)
-            BGSStoryEventMember_ctor(((Struct_140532500_DAT_1432040f0_el*)BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSScriptEvent_MemberArray)[index].unk00, 4, str_Keyword, str_K1);
+            BGSStoryEventMember_ctor(((Struct_140532500_DAT_1432040f0_el*)BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSScriptEvent_MemberArray)[index].eventMember, 4, str_Keyword, str_K1);
 
         allocFn.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         allocFn.p = &BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSScriptEvent_MemberArray;
         index = BSTArrayBase_AddUninitialized(g_BGSScriptEvent_CreateMembers_BSTArrayBase, &allocFn, g_BGSScriptEvent_CreateMembers_int, 0x18);
         allocFn.vt = BSTArrayBase_IAllocatorFunctor_vftable;
         if (index != 0xFFFFFFFFu)
-            BGSStoryEventMember_ctor(((Struct_140532500_DAT_1432040f0_el*)BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSScriptEvent_MemberArray)[index].unk00, 2, str_Location, str_L1);
+            BGSStoryEventMember_ctor(((Struct_140532500_DAT_1432040f0_el*)BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSScriptEvent_MemberArray)[index].eventMember, 2, str_Location, str_L1);
 
         allocFn.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         allocFn.p = &BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSScriptEvent_MemberArray;
         index = BSTArrayBase_AddUninitialized(g_BGSScriptEvent_CreateMembers_BSTArrayBase, &allocFn, g_BGSScriptEvent_CreateMembers_int, 0x18);
         allocFn.vt = BSTArrayBase_IAllocatorFunctor_vftable;
         if (index != 0xFFFFFFFFu)
-            BGSStoryEventMember_ctor(((Struct_140532500_DAT_1432040f0_el*)BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSScriptEvent_MemberArray)[index].unk00, 0, str_Ref1, str_R1);
+            BGSStoryEventMember_ctor(((Struct_140532500_DAT_1432040f0_el*)BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSScriptEvent_MemberArray)[index].eventMember, 0, str_Ref1, str_R1);
 
         allocFn.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         allocFn.p = &BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSScriptEvent_MemberArray;
         index = BSTArrayBase_AddUninitialized(g_BGSScriptEvent_CreateMembers_BSTArrayBase, &allocFn, g_BGSScriptEvent_CreateMembers_int, 0x18);
         allocFn.vt = BSTArrayBase_IAllocatorFunctor_vftable;
         if (index != 0xFFFFFFFFu)
-            BGSStoryEventMember_ctor(((Struct_140532500_DAT_1432040f0_el*)BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSScriptEvent_MemberArray)[index].unk00, 0, str_Ref2, str_R2);
+            BGSStoryEventMember_ctor(((Struct_140532500_DAT_1432040f0_el*)BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSScriptEvent_MemberArray)[index].eventMember, 0, str_Ref2, str_R2);
 
         allocFn.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         allocFn.p = &BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSScriptEvent_MemberArray;
         index = BSTArrayBase_AddUninitialized(g_BGSScriptEvent_CreateMembers_BSTArrayBase, &allocFn, g_BGSScriptEvent_CreateMembers_int, 0x18);
         allocFn.vt = BSTArrayBase_IAllocatorFunctor_vftable;
         if (index != 0xFFFFFFFFu)
-            BGSStoryEventMember_ctor(((Struct_140532500_DAT_1432040f0_el*)BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSScriptEvent_MemberArray)[index].unk00, 3, str_Value1, str_V1);
+            BGSStoryEventMember_ctor(((Struct_140532500_DAT_1432040f0_el*)BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSScriptEvent_MemberArray)[index].eventMember, 3, str_Value1, str_V1);
 
         allocFn.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         allocFn.p = &BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSScriptEvent_MemberArray;
         index = BSTArrayBase_AddUninitialized(g_BGSScriptEvent_CreateMembers_BSTArrayBase, &allocFn, g_BGSScriptEvent_CreateMembers_int, 0x18);
         allocFn.vt = BSTArrayBase_IAllocatorFunctor_vftable;
         if (index != 0xFFFFFFFFu)
-            return (long long)BGSStoryEventMember_ctor(((Struct_140532500_DAT_1432040f0_el*)BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSScriptEvent_MemberArray)[index].unk00, 3, str_Value2, str_V2);
+            return (long long)BGSStoryEventMember_ctor(((Struct_140532500_DAT_1432040f0_el*)BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_BGSScriptEvent_MemberArray)[index].eventMember, 3, str_Value2, str_V2);
         return index;
     } catch (...) {
         throw;

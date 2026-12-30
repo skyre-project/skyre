@@ -47,8 +47,8 @@ static_assert(sizeof(Struct_14120a420_triA) == 0x10, "Struct_14120a420_triA layo
 namespace {
 // Struct_14120a420_navRefA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14120a420_navRefA {
-    Struct_14120a420_unk00* unk00;      // 00
-    unsigned short unk08;               // 08
+    Struct_14120a420_unk00* navMesh;      // 00  src: GUESS (medium)
+    unsigned short triangleIndex;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_14120a420_navRefA) == 0x10, "Struct_14120a420_navRefA layout");
@@ -58,18 +58,18 @@ namespace {
 // Struct_14120a420_filter: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14120a420_filter {
     unsigned char _pad_0[0x50];
-    unsigned int unk50;                 // 50
-    unsigned int unk54;                 // 54
+    unsigned int requiredFlags;                 // 50  src: GUESS (medium)
+    unsigned int excludedFlags;                 // 54  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14120a420_filter) == 0x58, "Struct_14120a420_filter layout");
 }
 extern "C" unsigned int sub_14120a420(Struct_14120a420_filterHolder* filterHolder /* src: GUESS (medium) */, Struct_14120a420_navRefA* navRefB /* src: GUESS (medium) */, Struct_14120a420_navRefA* navRefA /* src: GUESS (medium) */) {
-    Struct_14120a420_triA* triA = &((Struct_14120a420_triA*)navRefA->unk00->unk28)[navRefA->unk08];  // src: GUESS (medium)
-    Opaque_14120a420_triB* triB = (Opaque_14120a420_triB*)&((Struct_14120a420_unk28_el*)navRefB->unk00->unk28)[navRefB->unk08];  // src: GUESS (medium)
+    Struct_14120a420_triA* triA = &((Struct_14120a420_triA*)navRefA->navMesh->unk28)[navRefA->triangleIndex];  // src: GUESS (medium)
+    Opaque_14120a420_triB* triB = (Opaque_14120a420_triB*)&((Struct_14120a420_unk28_el*)navRefB->navMesh->unk28)[navRefB->triangleIndex];  // src: GUESS (medium)
     if (triB && triA) {
         Struct_14120a420_filter* filter = filterHolder->filter;  // src: GUESS (medium)
         unsigned triFlags = triA->triFlags;  // src: GUESS (medium)
-        if ((triFlags & filter->unk54) == 0 && (triFlags & filter->unk50) == filter->unk50)
+        if ((triFlags & filter->excludedFlags) == 0 && (triFlags & filter->requiredFlags) == filter->requiredFlags)
             return (unsigned int)(bool)(true);
     }
     return (unsigned int)(bool)(false);

@@ -21,9 +21,9 @@ namespace {
 struct Struct_14078a420_owner {
     unsigned char _pad_0[0x8];
     char* slotArray;                        // 08  src: GUESS (low)
-    unsigned int unk10;                 // 10
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char size[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14078a420_owner) == 0x20, "Struct_14078a420_owner layout");
 }
@@ -34,8 +34,8 @@ struct Opaque_14078a420_slotArray;
 namespace {
 // Struct_14078a420_outCtx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14078a420_outCtx {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* otherActors;                        // 00  src: GUESS (low)
+    void* matchingActors;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14078a420_outCtx) == 0x10, "Struct_14078a420_outCtx layout");
 }
@@ -77,18 +77,18 @@ extern "C" int sub_14078a420(clib::BSTArray<void>* handleList /* src: GUESS (med
                     unsigned slot;  // src: GUESS (medium)
                     Struct_14078a420_owner* owner;  // src: GUESS (medium)
                     if (sub_1406af630(obj)) {
-                        owner = (Struct_14078a420_owner*)outCtx->unk08;
+                        owner = (Struct_14078a420_owner*)outCtx->matchingActors;
                         ScrapFunctor functor;  // src: GUESS (low)
                         functor.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
                         functor.p = (char*)owner;
-                        slot = BSTArrayBase_AddUninitialized(&owner->unk18, &functor, owner->unk10, 8);
+                        slot = BSTArrayBase_AddUninitialized(&owner->size, &functor, owner->capacity, 8);
                         functor.vt = BSTArrayBase_IAllocatorFunctor_vftable;
                     } else {
-                        owner = (Struct_14078a420_owner*)outCtx->unk00;
+                        owner = (Struct_14078a420_owner*)outCtx->otherActors;
                         ScrapFunctor functor;  // src: GUESS (low)
                         functor.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
                         functor.p = (char*)owner;
-                        slot = BSTArrayBase_AddUninitialized(&owner->unk18, &functor, owner->unk10, 8);
+                        slot = BSTArrayBase_AddUninitialized(&owner->size, &functor, owner->capacity, 8);
                         functor.vt = BSTArrayBase_IAllocatorFunctor_vftable;
                     }
                     if (slot != 0xFFFFFFFFu) {

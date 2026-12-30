@@ -13,7 +13,7 @@ namespace {
 // Struct_14030e510_regionEntry_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14030e510_regionEntry_2 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* mapName;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14030e510_regionEntry_2) == 0x18, "Struct_14030e510_regionEntry_2 layout");
 }
@@ -22,7 +22,7 @@ namespace {
 // Struct_14030e510_listObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14030e510_listObj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char regions[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14030e510_listObj) == 0x10, "Struct_14030e510_listObj layout");
 }
@@ -40,7 +40,7 @@ namespace {
 // Struct_14030e510_regionEntry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14030e510_regionEntry {
     unsigned char _pad_0[0x8];
-    unsigned char unk08;  // 08
+    unsigned char isOverride;  // 08  src: GUESS (low)
     unsigned char _pad_9[0x1];
     unsigned char prio;  // 0A  src: GUESS (low)
 };
@@ -63,11 +63,11 @@ namespace {
 // Struct_14030e510_item: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14030e510_item {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0xC];
-    void* unk20;                        // 20
+    void* dataList;                        // 20  src: GUESS (medium)
     void* subList;                        // 28  src: GUESS (low)
-    void* unk30;                        // 30
+    void* worldSpace;                        // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14030e510_item) == 0x38, "Struct_14030e510_item layout");
 }
@@ -144,7 +144,7 @@ extern "C" char** sub_14030e510(TESWorldSpace* self /* src: GUESS (low) */, floa
                 long long arg = TESRegionList_GetDerivedData_55840(rgnList, 4u, pos, (long long)self);
                 char* regionEntry = ((char* (*)(void*, long long))((const TESRegionDataManager_vtbl*)vtbl)->AsRegionDataMap)(unkDb0, arg);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
                 if (regionEntry) {
-                    BSFixedString_assign_b11e0(&TESWorldSpace_GetMapNameForLocation_lastMapName, (char**)&((Struct_14030e510_regionEntry_2*)regionEntry)->unk10);
+                    BSFixedString_assign_b11e0(&TESWorldSpace_GetMapNameForLocation_lastMapName, (char**)&((Struct_14030e510_regionEntry_2*)regionEntry)->mapName);
                 } else {
                     BSFixedString_assign_b11e0(&TESWorldSpace_GetMapNameForLocation_lastMapName, (char**)&cell->fullName);
                 }
@@ -153,7 +153,7 @@ extern "C" char** sub_14030e510(TESWorldSpace* self /* src: GUESS (low) */, floa
             }
         } else {
             Struct_14030e510_listObj* listObj = (Struct_14030e510_listObj*)(*(char**)&g_pTESDataHandler->regionList);
-            Struct_14030e510_cur* node = (Struct_14030e510_cur*)&listObj->unk08;
+            Struct_14030e510_cur* node = (Struct_14030e510_cur*)&listObj->regions;
             if (!listObj) {
                 node = nullptr;
             }
@@ -166,12 +166,12 @@ extern "C" char** sub_14030e510(TESWorldSpace* self /* src: GUESS (low) */, floa
                     if (!item) {
                         break;
                     }
-                    if (((item->unk10 >> 5) & 1) == 0 && (char*)item->unk30 == (char*)self) {
+                    if (((item->formFlags >> 5) & 1) == 0 && (char*)item->worldSpace == (char*)self) {
                         Struct_14030e510_cur* subList = (Struct_14030e510_cur*)item->subList;
                         if (subList && (subList->next != nullptr || subList->poly != nullptr)) {
                             void* unkDb0 = g_pTESDataHandler->regionDataManager;
                             Struct_14030e510_vtbl* vtbl = (Struct_14030e510_vtbl*)*(void**)unkDb0;
-                            TESRegionData* arg = TESRegionDataList_Find(item->unk20, 4);
+                            TESRegionData* arg = TESRegionDataList_Find(item->dataList, 4);
                             Struct_14030e510_regionEntry* regionEntry = (Struct_14030e510_regionEntry*)((char* (*)(void*, void*))((const TESRegionDataManager_vtbl*)vtbl)->AsRegionDataMap)(unkDb0, arg);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
                             if (regionEntry) {
                                 Struct_14030e510_cur* cur = (Struct_14030e510_cur*)item->subList;
@@ -189,7 +189,7 @@ extern "C" char** sub_14030e510(TESWorldSpace* self /* src: GUESS (low) */, floa
                                             goto next_item;
                                         }
                                     }
-                                    unsigned char flag = regionEntry->unk08;
+                                    unsigned char flag = regionEntry->isOverride;
                                     unsigned char prio;
                                     if (flag) {
                                         if (!bestFlag || (int)regionEntry->prio > bestPrio) {
@@ -203,7 +203,7 @@ extern "C" char** sub_14030e510(TESWorldSpace* self /* src: GUESS (low) */, floa
                                         update_best:
                                             bestFlag = flag;
                                             bestPrio = prio;
-                                            BSFixedString_assign_b11e0(&TESWorldSpace_GetMapNameForLocation_lastMapName, &((Struct_14030e510_regionEntry_2*)regionEntry)->unk10);
+                                            BSFixedString_assign_b11e0(&TESWorldSpace_GetMapNameForLocation_lastMapName, &((Struct_14030e510_regionEntry_2*)regionEntry)->mapName);
                                         }
                                     }
                                 }

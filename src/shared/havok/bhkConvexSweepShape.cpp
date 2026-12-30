@@ -17,7 +17,7 @@ namespace {
 // Struct_1410ac640_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410ac640_record {
     unsigned int unk00;                 // 00
-    float unk04;                        // 04
+    float radius;                        // 04  src: GUESS (low)
     unsigned long long unk08;           // 08
     unsigned int unk10;                 // 10
     unsigned int unk14;                 // 14
@@ -124,7 +124,7 @@ void* bhkConvexSweepShape::GetOrCreateSerializable(bool* wasNull /* src: GUESS (
         // ScrapHeap::Allocate (per known-names list)
         Struct_1410ac640_record* record = (Struct_1410ac640_record*)heap->Allocate(0x18, 0x10);  // src: GUESS (medium)
         record->unk00 = 0;
-        record->unk04 = g_bhkConvexVerticesShape_Create_af070_float;
+        record->radius = g_bhkConvexVerticesShape_Create_af070_float;
         record->unk08 = 0;
         record->unk10 = 0x41a00000u;
         record->unk14 = 0x40a00000u;

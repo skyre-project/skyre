@@ -10,7 +10,7 @@ namespace {
 // Struct_140d61ac0_unk290: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d61ac0_unk290 {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long lowercaseNode;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d61ac0_unk290) == 0x10, "Struct_140d61ac0_unk290 layout");
 }
@@ -38,8 +38,8 @@ namespace {
 // Struct_140d61ac0_v12: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d61ac0_v12 {
     unsigned char _pad_0[0x288];
-    long long unk288;                   // 288
-    long long unk290;                   // 290
+    long long protoName;                   // 288  src: GUESS (medium)
+    long long constructorName;                   // 290  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d61ac0_v12) == 0x298, "Struct_140d61ac0_v12 layout");
 }
@@ -52,13 +52,13 @@ extern "C" char sub_140d61ac0(long long objectInterface /* src: GUESS (medium) *
     GASStringNode* node = name->pNode;
     bool matchesConstructor;
     if ((unsigned char)(char)stringContext->SWFVersion > 6) {
-        matchesConstructor = context->unk290 == (long long)node;
+        matchesConstructor = context->constructorName == (long long)node;
     } else {
         if (!node->pLower) {
             GASString_ResolveLowercase_Impl((unsigned long long*)node);
             node = name->pNode;
         }
-        matchesConstructor = ((Struct_140d61ac0_unk290*)context->unk290)->unk08 == (long long)node->pLower;
+        matchesConstructor = ((Struct_140d61ac0_unk290*)context->constructorName)->lowercaseNode == (long long)node->pLower;
     }
     char isConstructor2 = matchesConstructor;
     if (matchesConstructor)
@@ -66,14 +66,14 @@ extern "C" char sub_140d61ac0(long long objectInterface /* src: GUESS (medium) *
     Struct_140d61ac0_v12* reloadedContext = (Struct_140d61ac0_v12*)stringContext->pContext;
     bool matchesProto;
     if ((unsigned char)(char)stringContext->SWFVersion > 6) {
-        matchesProto = reloadedContext->unk288 == (long long)name->pNode;
+        matchesProto = reloadedContext->protoName == (long long)name->pNode;
     } else {
         node = name->pNode;
         if (!node->pLower) {
             GASString_ResolveLowercase_Impl((unsigned long long*)node);
             node = name->pNode;
         }
-        matchesProto = ((Struct_140d61ac0_unk290*)reloadedContext->unk288)->unk08 == (long long)node->pLower;
+        matchesProto = ((Struct_140d61ac0_unk290*)reloadedContext->protoName)->lowercaseNode == (long long)node->pLower;
     }
     if (matchesProto)
         return GASPrototypeBase_GetMemberRawConstructor(objectInterface + 0x58, objectInterface - 0x20, (long long)stringContext, (long long*)name, value, isConstructor2);

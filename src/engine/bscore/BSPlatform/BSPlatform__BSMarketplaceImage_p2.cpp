@@ -32,7 +32,7 @@ namespace {
 // Struct_1412eacb0_a4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1412eacb0_a4 {
     unsigned char _pad_0[0x38];
-    unsigned long long unk38;  // 38
+    unsigned long long callbackImpl;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412eacb0_a4) == 0x40, "Struct_1412eacb0_a4 layout");
 }
@@ -243,18 +243,18 @@ int64_t BSPlatform__BSMarketplaceImage::MediaImageDownload_1412eacb0(int request
                 BSAsyncRequestBase_ctor((BSPlatform__BSAsyncRequestBase*)asyncReq, &res);
                 asyncReq[0] = (uint64_t)vtbl_141ae3f88;
                 Struct_1412eacb0_a4* fnStorage = (Struct_1412eacb0_a4*)(asyncReq + 9);
-                fnStorage->unk38 = 0;
-                uintptr_t fnTarget = doneCallback->unk38;
+                fnStorage->callbackImpl = 0;
+                uintptr_t fnTarget = doneCallback->callbackImpl;
                 if (fnTarget) {
                     if (fnTarget != (uintptr_t)doneCallback) {
-                        fnStorage->unk38 = fnTarget;
-                        doneCallback->unk38 = 0;
+                        fnStorage->callbackImpl = fnTarget;
+                        doneCallback->callbackImpl = 0;
                     } else {
-                        fnStorage->unk38 = (*(uint64_t (**)(uintptr_t, uint64_t*))(*(uintptr_t*)fnTarget + 8))(fnTarget, (uint64_t*)fnStorage);
-                        uintptr_t fnTarget2 = doneCallback->unk38;
+                        fnStorage->callbackImpl = (*(uint64_t (**)(uintptr_t, uint64_t*))(*(uintptr_t*)fnTarget + 8))(fnTarget, (uint64_t*)fnStorage);
+                        uintptr_t fnTarget2 = doneCallback->callbackImpl;
                         if (fnTarget2) {
                             (*(void (**)(uintptr_t, bool))(*(uintptr_t*)fnTarget2 + 0x20))(fnTarget2, fnTarget2 != (uintptr_t)doneCallback);
-                            doneCallback->unk38 = 0;
+                            doneCallback->callbackImpl = 0;
                         }
                     }
                 }
@@ -270,10 +270,10 @@ int64_t BSPlatform__BSMarketplaceImage::MediaImageDownload_1412eacb0(int request
         operator_delete_sized(chunk, 0x40);
     }
 
-    uintptr_t fnRem = doneCallback->unk38;
+    uintptr_t fnRem = doneCallback->callbackImpl;
     if (fnRem) {
         (*(void (**)(uintptr_t, bool))(*(uintptr_t*)fnRem + 0x20))(fnRem, fnRem != (uintptr_t)doneCallback);
-        doneCallback->unk38 = 0;
+        doneCallback->callbackImpl = 0;
     }
 
     return handle;

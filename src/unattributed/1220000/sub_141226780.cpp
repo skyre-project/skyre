@@ -6,20 +6,20 @@
 namespace {
 // Struct_141226780_records: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_141226780_records {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    signed char unk08;                  // 08
+    float positionX;                        // 00  src: GUESS (medium)
+    float positionY;                        // 04  src: GUESS (medium)
+    signed char flags;                  // 08  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_141226780_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141226780_self {
-    unsigned int unk00;  // 00
+    unsigned int capacityFlags;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* records;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x70];
-    unsigned unk80;  // 80
+    unsigned count;  // 80  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141226780_self) == 0x88, "Struct_141226780_self layout");
 }
@@ -36,16 +36,16 @@ extern "C" unsigned sub_141226780(Struct_141226780_self* self /* src: GUESS (low
         allocArgs[0] = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_120_vftable;
         allocArgs[1] = self;
         // Reserve a slot in the array at self+0x80; capacity is the low 31 bits of the first dword.
-        slotIndex = BSTArrayBase_AddUninitialized(&self->unk80, allocArgs,  // src: GUESS (low)
-                                                  self->unk00 & 0x7FFFFFFFu, 0xCu);
+        slotIndex = BSTArrayBase_AddUninitialized(&self->count, allocArgs,  // src: GUESS (low)
+                                                  self->capacityFlags & 0x7FFFFFFFu, 0xCu);
         if (slotIndex != 0xFFFFFFFFu) {
             char* records = (char*)&self->records;  // src: GUESS (medium)
-            if ((int)self->unk00 >= 0)
+            if ((int)self->capacityFlags >= 0)
                 records = (char*)self->records;
             unsigned long long recordOffset = 3ull * (unsigned long long)slotIndex;  // src: GUESS (medium)
-            ((Struct_141226780_records*)(&((unsigned int*)records)[recordOffset]))->unk00 = x;
-            ((Struct_141226780_records*)(&((unsigned int*)records)[recordOffset]))->unk04 = y;
-            ((Struct_141226780_records*)(&((unsigned int*)records)[recordOffset]))->unk08 = flag;
+            ((Struct_141226780_records*)(&((unsigned int*)records)[recordOffset]))->positionX = x;
+            ((Struct_141226780_records*)(&((unsigned int*)records)[recordOffset]))->positionY = y;
+            ((Struct_141226780_records*)(&((unsigned int*)records)[recordOffset]))->flags = flag;
         }
     } catch (...) {
         throw;

@@ -11,7 +11,7 @@ namespace {
 // Struct_140ac8b80_a3: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140ac8b80_a3 {
     unsigned char _pad_0[0x34];
-    short unk34;  // 34
+    short poseOffset;  // 34  src: GUESS (medium)
 };
 }
 
@@ -21,11 +21,11 @@ struct Struct_140ac8b80_anim {
     unsigned char _pad_0[0x4];
     int state;  // 04  src: GUESS (low)
     unsigned char _pad_8[0x2A];
-    short unk32;  // 32
+    short boneCount;  // 32  src: GUESS (medium)
     unsigned char _pad_34[0x24];
-    float unk58;  // 58
+    float blendWeight;  // 58  src: GUESS (low)
     unsigned char _pad_5C[0x1C];
-    float unk78;  // 78
+    float extraWeight;  // 78  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ac8b80_anim) == 0x7C, "Struct_140ac8b80_anim layout");
 }
@@ -78,7 +78,7 @@ extern "C" void sub_140ac8b80(Struct_140ac8b80* driver /* src: GUESS (low) */, u
                 if (driver->unkA0) {
                     Struct_140ac8b80_anim* anim = (Struct_140ac8b80_anim*)*animHolder;
                     float ratio = driver->unkC0 / driver->unk10;
-                    int count = (anim->state > 2) ? anim->unk32 : 0;
+                    int count = (anim->state > 2) ? anim->boneCount : 0;
                     Lifo* tls = (Lifo*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                     int byteCount = (count * 3) << 4;
                     char* cur = tls->m_cur;
@@ -91,14 +91,14 @@ extern "C" void sub_140ac8b80(Struct_140ac8b80* driver /* src: GUESS (low) */, u
                         tls->m_cur = next;
                         buf = cur;
                     }
-                    char* dst = (char*)*animHolder + ((Struct_140ac8b80_a3*)(*animHolder))->unk34;
+                    char* dst = (char*)*animHolder + ((Struct_140ac8b80_a3*)(*animHolder))->poseOffset;
                     hkaSkeletonUtils_blendPoses(
                         count,
                         (long long)driver->unkA0,
                         (long long)dst,
                         ratio,
                         (__m128*)buf);
-                    char* dst2 = (char*)*animHolder + ((Struct_140ac8b80_a3*)(*animHolder))->unk34;
+                    char* dst2 = (char*)*animHolder + ((Struct_140ac8b80_a3*)(*animHolder))->poseOffset;
                     hkString_memCpy(dst2, buf, (char*)(uintptr_t)(unsigned int)byteCount);
                     hkMemoryRouter* tls2 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                     int releaseAligned = (alignedSize + 0xF) & ~0xF;
@@ -125,11 +125,11 @@ extern "C" void sub_140ac8b80(Struct_140ac8b80* driver /* src: GUESS (low) */, u
             float f6 = 0.0f;
             float f7 = 0.0f;
             int state = anim->state;
-            if (state > 4 && IsPositive(anim->unk58)) {
-                f7 = anim->unk58;
+            if (state > 4 && IsPositive(anim->blendWeight)) {
+                f7 = anim->blendWeight;
             }
-            if (state > 6 && IsPositive(anim->unk78)) {
-                f6 = anim->unk78;
+            if (state > 6 && IsPositive(anim->extraWeight)) {
+                f6 = anim->extraWeight;
             }
             if (!driver->unkCA && !driver->unkCB) {
                 hkbRagdollDriver_mapRagdollPoseToHighRes(

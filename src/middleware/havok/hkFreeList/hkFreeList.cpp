@@ -54,11 +54,11 @@ static_assert(sizeof(Struct_140abc2a0_a1) == 0x60, "Struct_140abc2a0_a1 layout")
 namespace {
 // Struct_140abc740_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140abc740_a1 {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long freeHead;           // 00  src: GUESS (medium)
+    unsigned long long elementSize;           // 08  src: GUESS (medium)
     unsigned char _pad_10[0x30];
-    unsigned long long unk40;           // 40
-    unsigned long long unk48;           // 48
+    unsigned long long top;           // 40  src: GUESS (medium)
+    unsigned long long blockEnd;           // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140abc740_a1) == 0x50, "Struct_140abc740_a1 layout");
 }
@@ -134,15 +134,15 @@ int64_t hkFreeList::_calculateBlockAllocatedSize(void* a2__p) {
 uint64_t hkFreeList::_moveTopToFree() {
     SKD_FN(140abc740);
     Struct_140abc740_a1* self = (Struct_140abc740_a1*)this;
-    uint64_t* cur = reinterpret_cast<uint64_t*>(self->unk40);
-    uint64_t* head = reinterpret_cast<uint64_t*>(self->unk00);
-    while (reinterpret_cast<uintptr_t>(cur) < self->unk48) {
+    uint64_t* cur = reinterpret_cast<uint64_t*>(self->top);
+    uint64_t* head = reinterpret_cast<uint64_t*>(self->freeHead);
+    while (reinterpret_cast<uintptr_t>(cur) < self->blockEnd) {
         *cur = reinterpret_cast<uintptr_t>(head);
         head = cur;
-        cur = reinterpret_cast<uint64_t*>(reinterpret_cast<char*>(cur) + self->unk08);
+        cur = reinterpret_cast<uint64_t*>(reinterpret_cast<char*>(cur) + self->elementSize);
     }
-    self->unk00 = reinterpret_cast<uintptr_t>(head);
-    self->unk48 = 0;
-    self->unk40 = 0;
+    self->freeHead = reinterpret_cast<uintptr_t>(head);
+    self->blockEnd = 0;
+    self->top = 0;
     return 0;
 }

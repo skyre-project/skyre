@@ -110,13 +110,13 @@ namespace {
 // Struct_14041ecd0_info: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14041ecd0_info {
     unsigned char _pad_0[0x168];
-    void* unk168;                       // 168
-    float unk170;                       // 170
+    void* referenceObject;                       // 168  src: GUESS (low)
+    float magnitude;                       // 170  src: GUESS (low)
     unsigned char _pad_174[0xC];
-    float unk180;  // 180
+    float multiplier;  // 180  src: GUESS (low)
     unsigned char _pad_184[0x19];
-    signed char unk19D;                 // 19D
-    unsigned char unk19E;               // 19E
+    signed char skillIndex;                 // 19D  src: GUESS (low)
+    unsigned char flags;               // 19E  src: GUESS (medium)
     unsigned char _pad_19F[0x1];
 };
 static_assert(sizeof(Struct_14041ecd0_info) == 0x1A0, "Struct_14041ecd0_info layout");
@@ -276,21 +276,21 @@ float ActorValueOwner::GetValue(void* valueInfo__p) {
     Struct_14041ecd0_info* valueInfo /* src: GUESS (low) */ = (Struct_14041ecd0_info*)valueInfo__p;
     Struct_14041ecd0_info* info = valueInfo;  // src: GUESS (low) - the struct the getter reads from
     float result;
-    if ((unsigned)((int)info->unk19D + 1) > 7) {
+    if ((unsigned)((int)info->skillIndex + 1) > 7) {
         RTDynamicCast_a97da(this, 0, ActorValueOwner_TypeDescriptor, TESObjectREFR_TypeDescriptor, 0);
         float scale = 0.0f;  // src: GUESS (low) - multiplier from the cast object or default
-        if ((info->unk19E & 2) != 0) {
-            Struct_14041ecd0_ownerObj* scaleObj = (Struct_14041ecd0_ownerObj*)info->unk168;  // src: GUESS (low)
+        if ((info->flags & 2) != 0) {
+            Struct_14041ecd0_ownerObj* scaleObj = (Struct_14041ecd0_ownerObj*)info->referenceObject;  // src: GUESS (low)
             if (scaleObj)
                 scale = scaleObj->scale;
             else
                 scale = g_TESFile_LoadDNAMData_float;
         }
-        result = (scale * info->unk170) * info->unk180;
+        result = (scale * info->magnitude) * info->multiplier;
     } else {
-        result = info->unk170;
+        result = info->magnitude;
     }
-    Struct_14041ecd0_ownerObj* ownerObj = (Struct_14041ecd0_ownerObj*)info->unk168;  // src: GUESS (low) - object whose byte at +0x18 gives the multiplier
+    Struct_14041ecd0_ownerObj* ownerObj = (Struct_14041ecd0_ownerObj*)info->referenceObject;  // src: GUESS (low) - object whose byte at +0x18 gives the multiplier
     unsigned char factor;  // src: GUESS (low)
     if (ownerObj)
         factor = ownerObj->factor;

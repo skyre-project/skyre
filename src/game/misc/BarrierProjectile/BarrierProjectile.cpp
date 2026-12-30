@@ -69,7 +69,7 @@ namespace {
 // Struct_1407deca0_parent: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407deca0_parent {
     unsigned char _pad_0[0x122];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407deca0_parent) == 0x124, "Struct_1407deca0_parent layout");
 }
@@ -106,7 +106,7 @@ namespace {
 // Struct_1407def90_helper: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407def90_helper {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int value;  // 18  src: GUESS (low) (field of BSXFlags)
 };
 static_assert(sizeof(Struct_1407def90_helper) == 0x1C, "Struct_1407def90_helper layout");
 }
@@ -118,10 +118,10 @@ namespace {
 // Struct_1407def90_cb: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407def90_cb {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int refCountFlags;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned long long unk10;           // 10
-    unsigned int unk18;                 // 18
+    unsigned int shapeType;                 // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1407def90_cb) == 0x20, "Struct_1407def90_cb layout");
@@ -512,7 +512,7 @@ NiAVObject* BarrierProjectile::Load3D(char backgroundLoading /* src: GUESS (medi
             Node_1407deca0* newNode = new Node_1407deca0();  // src: GUESS (medium)
             NiPtr<Node_1407deca0> newNodePtr(newNode);  // src: GUESS (medium)
             unsigned int i = 0;  // src: GUESS (low)
-            while (((Struct_1407deca0_parent*)parent)->unk122 != 0) {
+            while (((Struct_1407deca0_parent*)parent)->childCount != 0) {
                 NiPtr<RefObj> child;  // src: GUESS (medium)
                 (*(void(__fastcall**)(RefObj*, unsigned int, RefObj**))((Struct_1407deca0_vtbl*)parent->vtbl)->unk1C8)(parent, i, &child.p);
                 (*(void(__fastcall**)(Node_1407deca0*, RefObj*, bool))((Struct_1407deca0_vtbl_2*)newNode->vtbl)->unk1A8)(newNode, child.p, true);
@@ -576,9 +576,9 @@ void BarrierProjectile::InitHavok() {
         boxMem->memSizeAndFlags = 0x40;
         Opaque_1407def90_box* box = (Opaque_1407def90_box*)hkpBoxShape_ctor(boxMem, &he, hkConvexShapeDefaultRadius);
         Struct_1407def90_cb* cb = (Struct_1407def90_cb*)HkAlloc(0x20);
-        cb->unk08 = 0x1ffff;
+        cb->refCountFlags = 0x1ffff;
         cb->unk10 = 0;
-        cb->unk18 = 0x1e;
+        cb->shapeType = 0x1e;
         cb->unk00 = ((char*)vtbl_14193cb90) - 0x70;  // BarrierPhantomCallbackShape vtable (0x14193cb20)
         hkpBvShape* bvMem = (hkpBvShape*)HkAlloc(0x38);
         bvMem->memSizeAndFlags = 0x38;
@@ -603,7 +603,7 @@ void BarrierProjectile::InitHavok() {
             NiObjectNET_AddExtraData_ead40(node, helper);
             core1_tlsAllocTag = tag2;
         }
-        helper->unk18 |= 2;
+        helper->value |= 2;
 
         PhantomCinfo cinfo;
         cinfo.shape = bvShape;

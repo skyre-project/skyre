@@ -45,7 +45,7 @@ namespace {
 // Struct_14024b180_cursor_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14024b180_cursor_2 {
     unsigned char _pad_0[0x1C];
-    unsigned char unk1C[0x4];  // 1C  src: SHAPE (embedded object: address only)
+    unsigned char nextBone[0x4];  // 1C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14024b180_cursor_2) == 0x20, "Struct_14024b180_cursor_2 layout");
 }
@@ -275,9 +275,9 @@ namespace {
 struct Struct_14024bbe0_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x38];
-    void* unk40;  // 40
+    void* collisionObject;  // 40  src: GUESS (low) (field of NiNode)
     unsigned char _pad_48[0xD0];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
     unsigned short childCount;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
@@ -341,7 +341,7 @@ namespace {
 // Struct_14024bfb0_inner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14024bfb0_inner {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14024bfb0_inner) == 0x28, "Struct_14024bfb0_inner layout");
 }
@@ -349,7 +349,7 @@ namespace {
 // Struct_14024bfb0_table: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14024bfb0_table {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* boneArray;  // 08  src: GUESS (low) (field of RagDollData)
 };
 static_assert(sizeof(Struct_14024bfb0_table) == 0x10, "Struct_14024bfb0_table layout");
 }
@@ -365,7 +365,7 @@ namespace {
 // Struct_14024bfb0_subObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14024bfb0_subObj {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int motionFlags;  // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14024bfb0_subObj) == 0x30, "Struct_14024bfb0_subObj layout");
 }
@@ -373,7 +373,7 @@ namespace {
 // Struct_14024bfb0_wrapper: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14024bfb0_wrapper {
     unsigned char _pad_0[0x10];
-    Struct_14024bfb0_inner* unk10;  // 10
+    Struct_14024bfb0_inner* havokObject;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14024bfb0_wrapper) == 0x18, "Struct_14024bfb0_wrapper layout");
 }
@@ -383,10 +383,10 @@ struct Struct_14024bfb0_node {
     Struct_14024bfb0_unk00* unk00;  // 00
     unsigned char _pad_8[0x38];
     void* collisionObj;                        // 40  src: GUESS (low)
-    unsigned char unk48[0x24];          // 48  src: SHAPE (embedded object: address only)
-    float unk6C;                        // 6C
-    float unk70;                        // 70
-    float unk74;                        // 74
+    unsigned char local[0x24];          // 48  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSFadeNode)
+    float localPosX;                        // 6C  src: GUESS (medium)
+    float localPosY;                        // 70  src: GUESS (medium)
+    float localPosZ;                        // 74  src: GUESS (medium)
     unsigned char _pad_78[0xA0];
     void* children;  // 118  src: GUESS (low)
     unsigned char _pad_120[0x2];
@@ -415,7 +415,7 @@ namespace {
 // Struct_14024c1e0_DAT_14331c458: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14024c1e0_DAT_14331c458 {
     unsigned char _pad_0[0x4];
-    float unk04;  // 04
+    float y;  // 04  src: GUESS (low) (field of NiPoint3)
 };
 static_assert(sizeof(Struct_14024c1e0_DAT_14331c458) == 0x8, "Struct_14024c1e0_DAT_14331c458 layout");
 }
@@ -432,7 +432,7 @@ namespace {
 struct Struct_14024c1e0_target {
     char* unk00;  // 00
     unsigned char _pad_8[0x40];
-    unsigned char unk48[0x10];          // 48  src: SHAPE (embedded object: address only)
+    unsigned char localRotation[0x10];          // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk58[0x10];          // 58  src: SHAPE (embedded object: address only)
     int unk68;                          // 68
     unsigned char _pad_6C[0x4];
@@ -443,9 +443,9 @@ namespace {
 // Struct_14024c1e0_nestedRec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14024c1e0_nestedRec {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_14024c1e0_nestedRec) == 0x128, "Struct_14024c1e0_nestedRec layout");
@@ -535,7 +535,7 @@ unsigned long long RagDollData::Load(TESFile* apFile /* name src: FO4_PDB */) {
                     ((Struct_14024b180_cursor_b*)cursor)[-1].unk00 = 0;
                     *(unsigned long long*)cursor = 0;
                     cursor->unk08 = 0;
-                    cursor = (Struct_14024b180_cursor*)((Struct_14024b180_cursor_2*)cursor)->unk1C;
+                    cursor = (Struct_14024b180_cursor*)((Struct_14024b180_cursor_2*)cursor)->nextBone;
                     slotCount = slotCount - 1;
                 } while (slotCount != 0);
             }
@@ -733,7 +733,7 @@ unsigned char RagDollData::CountRagDollBones(void* self__p) {
     Struct_14024bbe0_self* self = (Struct_14024bbe0_self*)self__p;
     unsigned char count = 0;  // src: GUESS (medium)
     if (self) {
-        Struct_14024bbe0_child* parent = (Struct_14024bbe0_child*)self->unk40;  // src: GUESS (medium)
+        Struct_14024bbe0_child* parent = (Struct_14024bbe0_child*)self->collisionObject;  // src: GUESS (medium)
         if (parent) {
             Struct_14024bbe0_child* owner = (Struct_14024bbe0_child*)((void* (*)(void*))(((void**)parent->unk00))[0x90 / 8])(parent);  // src: GUESS (low)
             if (owner && ((char (*)(void*))(((void**)owner->unk00))[0x180 / 8])(owner)) {
@@ -747,7 +747,7 @@ unsigned char RagDollData::CountRagDollBones(void* self__p) {
             s64 byteOff = 0;  // src: GUESS (medium) [retyped byteOff -> s64: GUESS (confidence: low), read off the code]
             u64 remaining = childCount;  // src: GUESS (medium)
             do {
-                Struct_14024bbe0_child* child = (Struct_14024bbe0_child*)*(void***)(byteOff + (char*)self->unk118);  // src: GUESS (medium)
+                Struct_14024bbe0_child* child = (Struct_14024bbe0_child*)*(void***)(byteOff + (char*)self->children);  // src: GUESS (medium)
                 if (child) {
                     Opaque_14024bbe0_childNode* childNode = (Opaque_14024bbe0_childNode*)((void* (*)(void*))(((void**)child->unk00))[0x18 / 8])(child);  // src: GUESS (low)
                     if (childNode) count += RagDollData_CountRagDollBones((Struct_14024bbe0_self*)childNode);  // src: GUESS (low)
@@ -845,27 +845,27 @@ bool RagDollData::UpdateNodeFromRagDollData(BSFadeNode* nodeObj /* src: GUESS (m
                 }
 
                 Struct_14024bfb0_wrapper* wrapper = (Struct_14024bfb0_wrapper*)bhkObj->body;  // src: GUESS (low)
-                Struct_14024bfb0_inner* inner = wrapper->unk10;  // src: GUESS (low)
-                Struct_14024bfb0_subObj* subObj = (Struct_14024bfb0_subObj*)(inner ? (char*)&inner->unk20 : nullptr);  // src: GUESS (low)
+                Struct_14024bfb0_inner* inner = wrapper->havokObject;  // src: GUESS (low)
+                Struct_14024bfb0_subObj* subObj = (Struct_14024bfb0_subObj*)(inner ? (char*)&inner->collidable : nullptr);  // src: GUESS (low)
                 uint32_t motionType = 0;  // src: GUESS (medium) (motion type bits 8..12)
                 if (inner && subObj) {
-                    motionType = (subObj->unk2C >> 8) & 0x1F;
+                    motionType = (subObj->motionFlags >> 8) & 0x1F;
                 }
 
-                const NodeEntry* entries = (const NodeEntry*)((Struct_14024bfb0_table*)table)->unk08;  // src: GUESS (medium)
+                const NodeEntry* entries = (const NodeEntry*)((Struct_14024bfb0_table*)table)->boneArray;  // src: GUESS (medium)
                 const NodeEntry* entry = &entries[*index];  // src: GUESS (medium)
                 if (entry->type != (uint8_t)motionType) {
                     return false;
                 }
 
-                node->unk6C = entry->pos[0];
-                node->unk70 = entry->pos[1];
-                node->unk74 = entry->pos[2];
+                node->localPosX = entry->pos[0];
+                node->localPosY = entry->pos[1];
+                node->localPosZ = entry->pos[2];
 
-                const NodeEntry* rotEntry = &((const NodeEntry*)((Struct_14024bfb0_table*)table)->unk08)[*index];  // src: GUESS (medium)
+                const NodeEntry* rotEntry = &((const NodeEntry*)((Struct_14024bfb0_table*)table)->boneArray)[*index];  // src: GUESS (medium)
                 M3_14024bfb0 rot;  // src: GUESS (medium)
                 ((void (*)(M3_14024bfb0* out, float a2, float a3, float a4))NiMatrix3_FromEulerAnglesXYZ)(&rot, rotEntry->euler[0], rotEntry->euler[1], rotEntry->euler[2]);
-                (*(M3_14024bfb0*)&node->unk48) = rot;
+                (*(M3_14024bfb0*)&node->local) = rot;
 
                 *(uint16_t*)&bhkObj->flags |= 0x40;
                 bhkObj->SetMotionType(1, nullptr, nullptr);
@@ -926,18 +926,18 @@ void RagDollData::UpdateBip01NodeFromRagdollData(TESObjectREFR* obj /* src: GUES
         if (candidate) nested = (char*)obj->Get3D2();
     }
     // compare key against the cached 3-float value at ((char*)DAT_14331c458)/460
-    if (key[4] != *(float*)((char*)NiPoint3_ZERO) || ((Struct_14024c1e0_DAT_14331c458*)((char*)NiPoint3_ZERO))->unk04 != key[5] || *(float*)g_HighProcessData_ctor_float_2 != key[6]) {
+    if (key[4] != *(float*)((char*)NiPoint3_ZERO) || ((Struct_14024c1e0_DAT_14331c458*)((char*)NiPoint3_ZERO))->y != key[5] || *(float*)g_HighProcessData_ctor_float_2 != key[6]) {
         if (nested) {
             Tmp tmp;  // src: GUESS (low)
             ((void (*)(void* out, float a2, float a3, float a4))NiMatrix3_FromEulerAnglesXYZ)(tmp.v8, key[4], key[5], key[6]);
             Struct_14024c1e0_nestedRec* nestedRec = (Struct_14024c1e0_nestedRec*)(*(char* (**)(char*))(*(char**)nested + 0x18))(nested);  // src: GUESS (low)
             if (nestedRec) {
-                if (nestedRec->unk122) {
-                    Struct_14024c1e0_target* target = (Struct_14024c1e0_target*)*(char**)(nestedRec->unk118);  // src: GUESS (low)
+                if (nestedRec->childCount) {
+                    Struct_14024c1e0_target* target = (Struct_14024c1e0_target*)*(char**)(nestedRec->children);  // src: GUESS (low)
                     if (target) {
                         tmp.v11 = 0;
                         // copy the 0x30-byte record into the target
-                        (*(P16*)&target->unk48) = *(P16*)tmp.v8;
+                        (*(P16*)&target->localRotation) = *(P16*)tmp.v8;
                         (*(P16*)&target->unk58) = *(P16*)((Struct_14024c1e0_v8*)tmp.v8)->unk10;
                         target->unk68 = tmp.v9;
                         char* targetVtbl = target->unk00;  // src: GUESS (low)

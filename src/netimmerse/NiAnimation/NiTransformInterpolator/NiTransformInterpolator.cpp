@@ -51,8 +51,8 @@ namespace {
 struct Struct_140f63ca0_keyArray {
     unsigned char _pad_0[0x4];
     float scaleKey;                        // 04  src: GUESS (low)
-    float unk08;                        // 08
-    float unk0C;                        // 0C
+    float y;                        // 08  src: GUESS (low)
+    float z;                        // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f63ca0_keyArray) == 0x10, "Struct_140f63ca0_keyArray layout");
 }
@@ -487,8 +487,8 @@ void NiTransformInterpolator::Collapse() {
             }
         } else {
             float x = keyArray->scaleKey;  // src: GUESS (low) first key value x
-            float y = keyArray->unk08;  // src: GUESS (low) first key value y
-            float z = keyArray->unk0C;  // src: GUESS (low) first key value z
+            float y = keyArray->y;  // src: GUESS (low) first key value y
+            float z = keyArray->z;  // src: GUESS (low) first key value z
             bool collapse;  // src: GUESS (medium) keys can be dropped
             if (keyCount == 1) {
                 collapse = true;

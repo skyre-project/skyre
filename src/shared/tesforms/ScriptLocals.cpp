@@ -65,9 +65,9 @@ extern "C" unsigned int DAT_14369a278;
 namespace {
 // Struct_1403424e0_entryRecord: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403424e0_entryRecord {
-    unsigned int unk00;  // 00
+    unsigned int variableId;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    double unk08;  // 08
+    double variableValue;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403424e0_entryRecord) == 0x10, "Struct_1403424e0_entryRecord layout");
 }
@@ -207,7 +207,7 @@ namespace {
 // Struct_140342990_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140342990_entry {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int flags;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140342990_entry) == 0xC, "Struct_140342990_entry layout");
 }
@@ -370,15 +370,15 @@ void ScriptLocals::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
     while (entry) {
         Struct_1403424e0_entryRecord* entryRecord = (Struct_1403424e0_entryRecord*)entry->entryRecord;  // src: GUESS (medium)
         if (entryRecord) {
-            unsigned* entryValue = (unsigned int*)&entryRecord->unk08;  // src: GUESS (medium)
-            if (entryRecord->unk08 != 0.0) {
+            unsigned* entryValue = (unsigned int*)&entryRecord->variableValue;  // src: GUESS (medium)
+            if (entryRecord->variableValue != 0.0) {
                 if (this->masterScript) {
                     Struct_1403424e0_entry* listNode = (Struct_1403424e0_entry*)&this->masterScript->refObjects;  // src: GUESS (low)
                     if ((unsigned long long)this->masterScript != 0xFFFFFFFFFFFFFFA0ULL) {
                         while (listNode->entryRecord) {
-                            if (listNode->entryRecord->unk18 == entryRecord->unk00) {
+                            if (listNode->entryRecord->unk18 == entryRecord->variableId) {
                                 unsigned value = *entryValue;  // src: GUESS (low)
-                                unsigned taggedId = entryRecord->unk00 | 0x80000000u;  // src: GUESS (low) flagged id
+                                unsigned taggedId = entryRecord->variableId | 0x80000000u;  // src: GUESS (low) flagged id
                                 put5((char*)buf, &taggedId, 4, 4);
                                 BGSSaveGameBuffer_SaveFormID_39a80(buf, value, 0);
                                 goto LABEL_10;
@@ -662,7 +662,7 @@ void* ScriptLocals::Revert() {
         if (!entry)
             break;
         cursor = (Struct_1403420d0*)cursor->unk08;
-        entry->unk08 = 0;  // clear flags on entry
+        entry->flags = 0;  // clear flags on entry
     }
     // rebuild the copy at +0x18 only when the owner pointer is set
     if (self->masterScript) {

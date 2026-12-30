@@ -7,9 +7,9 @@
 namespace {
 // Struct_140d81f90_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d81f90_a1 {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* capacity;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d81f90_a1) == 0x18, "Struct_140d81f90_a1 layout");
 }
@@ -18,14 +18,14 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void sub_140d81f90(Struct_140d81f90_a1* arr /* src: GUESS (medium) */, int64_t owner /* src: GUESS (medium) */, uint64_t newCount /* src: GUESS (medium) */) {
     (void)owner;
-    void* cur = arr->unk00;
+    void* cur = arr->entries;
     if (newCount == 0) {
         if (cur != nullptr) {
             void* alloc = GMemory_pGlobalHeap;
             ((GMemoryHeap*)alloc)->vtbl->Free((GMemoryHeap*)alloc, cur);
-            arr->unk00 = nullptr;
+            arr->entries = nullptr;
         }
-        arr->unk10 = nullptr;
+        arr->capacity = nullptr;
         return;
     }
 
@@ -33,12 +33,12 @@ extern "C" void sub_140d81f90(Struct_140d81f90_a1* arr /* src: GUESS (medium) */
     uint64_t cap = (newCount + 3) & ~uint64_t(3);
     uint64_t bytes = cap * 8;
     if (cur != nullptr) {
-        arr->unk00 = ((GMemoryHeap*)alloc)->vtbl->Realloc((GMemoryHeap*)alloc, cur, bytes);
-        arr->unk10 = (void*)cap;
+        arr->entries = ((GMemoryHeap*)alloc)->vtbl->Realloc((GMemoryHeap*)alloc, cur, bytes);
+        arr->capacity = (void*)cap;
         return;
     }
 
     int tag = 0x108;
-    arr->unk00 = ((GMemoryHeap*)alloc)->vtbl->Alloc_A((GMemoryHeap*)alloc, bytes, &tag);
-    arr->unk10 = (void*)cap;
+    arr->entries = ((GMemoryHeap*)alloc)->vtbl->Alloc_A((GMemoryHeap*)alloc, bytes, &tag);
+    arr->capacity = (void*)cap;
 }

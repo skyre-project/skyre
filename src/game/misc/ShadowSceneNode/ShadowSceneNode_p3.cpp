@@ -252,8 +252,8 @@ struct SpinLockGuard {
 namespace {
 // Struct_14150e680_guardSlot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14150e680_guardSlot {
-    int unk00;                          // 00
-    int unk04;                          // 04
+    int owningThread;                          // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14150e680_guardSlot) == 0x8, "Struct_14150e680_guardSlot layout");
 }
@@ -282,7 +282,7 @@ namespace {
 // Struct_14150cd30_target_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14150cd30_target_2 {
     unsigned char _pad_0[0x128];
-    unsigned char unk128[0x8];  // 128  src: SHAPE (embedded object: address only)
+    unsigned char radius[0x8];  // 128  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NiPointLight)
 };
 static_assert(sizeof(Struct_14150cd30_target_2) == 0x130, "Struct_14150cd30_target_2 layout");
 }
@@ -306,9 +306,9 @@ namespace {
 // Struct_14150cd30_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14150cd30_node {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_14150cd30_node) == 0x128, "Struct_14150cd30_node layout");
@@ -377,18 +377,18 @@ namespace {
 // Struct_141511070_lightObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141511070_lightObj {
     unsigned char _pad_0[0xA0];
-    float unkA0;                        // A0
-    float unkA4;                        // A4
-    float unkA8;                        // A8
+    float x;                        // A0  src: GUESS (medium)
+    float y;                        // A4  src: GUESS (medium)
+    float z;                        // A8  src: GUESS (medium)
     unsigned char _pad_AC[0x48];
-    unsigned char unkF4;  // F4
+    unsigned char flags;  // F4  src: GUESS (low) (field of NiLight)
     unsigned char _pad_F5[0x27];
-    float unk11C;                       // 11C
-    float unk120;                       // 120
-    float unk124;                       // 124
-    float unk128;                       // 128
+    float red;                       // 11C  src: GUESS (low)
+    float green;                       // 120  src: GUESS (low)
+    float blue;                       // 124  src: GUESS (low)
+    float radius;                       // 128  src: GUESS (medium)
     unsigned char _pad_12C[0x8];
-    float unk134;  // 134
+    float fade;  // 134  src: GUESS (low) (field of NiLight)
 };
 static_assert(sizeof(Struct_141511070_lightObj) == 0x138, "Struct_141511070_lightObj layout");
 }
@@ -663,14 +663,14 @@ void ShadowSceneNode::AddLightToQueue(BSLight* item /* src: GUESS (medium) */) {
     Struct_14150e680_guardSlot* guardSlot = guard;  // src: GUESS (medium) per-thread lock record: owner thread id at +0, recursion count at +4
     if (guardSlot) {
         _mm_lfence();
-        if (*(volatile long*)&guardSlot->unk00 == (long)GetCurrentThreadId()) {
-            if (*(volatile long*)&guardSlot->unk04 == 1) {
+        if (*(volatile long*)&guardSlot->owningThread == (long)GetCurrentThreadId()) {
+            if (*(volatile long*)&guardSlot->lockCount == 1) {
                 // last recursion level: clear owner, then drop count
-                guardSlot->unk00 = 0;
+                guardSlot->owningThread = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&guardSlot->unk04, 0, 1);
+                _InterlockedCompareExchange((volatile long*)&guardSlot->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&guardSlot->unk04);
+                _InterlockedDecrement((volatile long*)&guardSlot->lockCount);
             }
         }
     }
@@ -1112,9 +1112,9 @@ unsigned int ShadowSceneNode::AddAllLightsFromNode_Recurse(void* node__p, float 
     Struct_14150cd30_node* node /* src: GUESS (medium) */ = (Struct_14150cd30_node*)node__p;
     unsigned int matchCount = 0;  // src: GUESS (medium)
     unsigned int childIndex = 0;  // src: GUESS (medium)
-    if (node->unk122 > 0) {
+    if (node->childCount > 0) {
         do {
-            void** child = ((void***)node->unk118)[childIndex];
+            void** child = ((void***)node->children)[childIndex];
             if (child) {
                 Opaque_14150cd30_childNode* childNode = (Opaque_14150cd30_childNode*)(*(char* (**)(void**))(*(char**)child + 0x18))(child);  // src: GUESS (medium)
                 if (childNode) {
@@ -1156,7 +1156,7 @@ unsigned int ShadowSceneNode::AddAllLightsFromNode_Recurse(void* node__p, float 
                         if (target) {
                             __m128 v = _mm_unpacklo_ps(_mm_set_ss(val), _mm_setzero_ps());
                             uint32_t zero = 0;  // src: GUESS (low)
-                            _mm_storel_pi((__m64*)((Struct_14150cd30_target_2*)target)->unk128, v);
+                            _mm_storel_pi((__m64*)((Struct_14150cd30_target_2*)target)->radius, v);
                             target->unk130 = zero;
                         }
                         ++matchCount;
@@ -1164,7 +1164,7 @@ unsigned int ShadowSceneNode::AddAllLightsFromNode_Recurse(void* node__p, float 
                 }
             }
             ++childIndex;
-        } while (childIndex < node->unk122);
+        } while (childIndex < node->childCount);
     }
     return matchCount;  // src: GUESS (low)
 }
@@ -1357,10 +1357,10 @@ bool ShadowSceneNode::ComputeAverageLightPos(float* samplePos /* src: GUESS (med
                 if (lightCount >= 100)
                     break;
                 Struct_141511070_lightObj* lightObj = (Struct_141511070_lightObj*)lightRef->lightObj;  // src: GUESS (medium)
-                if ((lightObj->unkF4 & 1) == 0) {
-                    float dx = lightObj->unkA0 - samplePos[0];  // src: GUESS (medium)
-                    float dy = lightObj->unkA4 - samplePos[1];  // src: GUESS (medium)
-                    float dz = lightObj->unkA8 - samplePos[2];  // src: GUESS (medium)
+                if ((lightObj->flags & 1) == 0) {
+                    float dx = lightObj->x - samplePos[0];  // src: GUESS (medium)
+                    float dy = lightObj->y - samplePos[1];  // src: GUESS (medium)
+                    float dz = lightObj->z - samplePos[2];  // src: GUESS (medium)
                     float dist = Sqrt((dy * dy + dx * dx) + dz * dz);
                     float nx, ny, nz;
                     if (dist <= 0.000001f) {
@@ -1373,9 +1373,9 @@ bool ShadowSceneNode::ComputeAverageLightPos(float* samplePos /* src: GUESS (med
                         nz = dz * (1.0f / dist);
                     }
                     unsigned i = lightCount++;
-                    float w = (Min(Max(1.0f - (dist - amb) / lightObj->unk128, 0.0f), 1.0f) *
+                    float w = (Min(Max(1.0f - (dist - amb) / lightObj->radius, 0.0f), 1.0f) *
                                Max((ny * surfaceNormal[1] + nx * surfaceNormal[0]) + nz * surfaceNormal[2], 0.0f)) *
-                              ((((lightObj->unk120 + lightObj->unk11C) + lightObj->unk124) * lightObj->unk134));
+                              ((((lightObj->green + lightObj->red) + lightObj->blue) * lightObj->fade));
                     w = w * 0.33333334f;
                     weights[i] = w;
                     weights2[i] = w;

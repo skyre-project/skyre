@@ -7,10 +7,10 @@ namespace {
 // Struct_140f5fce0_outRecord: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f5fce0_outRecord {
     float negmax;                        // 00  src: GUESS (low)
-    float unk04;                        // 04
-    float unk08;                        // 08
-    unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
-    unsigned int unk10;                 // 10
+    float translateY;                        // 04  src: GUESS (medium)
+    float translateZ;                        // 08  src: GUESS (medium)
+    unsigned char rotation[0x4];           // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int rotationX;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x8];
     float scaleOut;  // 1C  src: GUESS (low)
 };
@@ -43,11 +43,11 @@ extern "C" void sub_140f5fce0(float* srcTriple /* src: GUESS (medium) */, Struct
     _mm_storeu_ps(matrix, _mm_loadu_ps((const float*)NiMatrix3_IDENTITY));
     _mm_storeu_ps(matrix + 4, _mm_loadu_ps((const float*)(NiMatrix3_IDENTITY + 0x10)));
     if (srcTriple[4] == negmax) {
-        outRecord->unk10 = 0xFF7FFFFF;
+        outRecord->rotationX = 0xFF7FFFFF;
     } else {
         float* rotated = (float*)NiQuaternion_UnitInverse(rotTmp, srcTriple + 3);  // src: GUESS (medium) returns rotTmp
-        _mm_storeu_ps((float*)&outRecord->unk0C, _mm_loadu_ps(rotated));
-        NiQuaternion_ToRotation(&outRecord->unk0C, matrix);
+        _mm_storeu_ps((float*)&outRecord->rotation, _mm_loadu_ps(rotated));
+        NiQuaternion_ToRotation(&outRecord->rotation, matrix);
     }
     if (*srcTriple == negmax) {
         outRecord->negmax = negmax;
@@ -60,8 +60,8 @@ extern "C" void sub_140f5fce0(float* srcTriple /* src: GUESS (medium) */, Struct
         float termX6 = negX * matrix[6];  // src: GUESS (low) partial product
         float termZ0 = negZ * constScalar;  // src: GUESS (low) partial product
         float dotRow0 = ((negY * matrix[1]) + (negX * matrix[0])) + (negZ * matrix[2]);  // src: GUESS (low) row dot product
-        outRecord->unk04 = (termXY + (negZ * matrix[5])) * invScale;
-        outRecord->unk08 = ((termYZ7 + termX6) + termZ0) * invScale;
+        outRecord->translateY = (termXY + (negZ * matrix[5])) * invScale;
+        outRecord->translateZ = ((termYZ7 + termX6) + termZ0) * invScale;
         outRecord->negmax = dotRow0 * invScale;
     }
 }

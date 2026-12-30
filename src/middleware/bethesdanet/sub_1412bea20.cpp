@@ -6,7 +6,7 @@ namespace {
 // Struct_1412bea20_b: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412bea20_b {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* callback;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412bea20_b) == 0x40, "Struct_1412bea20_b layout");
 }
@@ -14,10 +14,10 @@ static_assert(sizeof(Struct_1412bea20_b) == 0x40, "Struct_1412bea20_b layout");
 namespace {
 // Struct_1412bea20_s: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412bea20_s {
-    char* unk00;                        // 00
-    void* unk08;                        // 08
+    char* platform;                        // 00  src: GUESS (medium)
+    void* entries;                        // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1412bea20_s) == 0x20, "Struct_1412bea20_s layout");
@@ -31,21 +31,21 @@ extern "C" long long sub_1412bea20(Struct_1412bea20_s* s, Struct_1412bea20_b* b)
     v8_ff_t& buffer = *reinterpret_cast<v8_ff_t*>(v8_ff + 0x0);
     typedef volatile long long v9_ff_t;
     v9_ff_t& copy = *reinterpret_cast<v9_ff_t*>(v8_ff + 0x38);
-    char* p = s->unk00;
-    if (p && p[0xa] && s->unk18) {
-        char* target = *(char**)s->unk08;
+    char* p = s->platform;
+    if (p && p[0xa] && s->count) {
+        char* target = *(char**)s->entries;
         if (target) {
             copy = 0;
-            void* callbackFn = b->unk38;
+            void* callbackFn = b->callback;
             if (callbackFn)
                 copy = (*(long long (**)(void*, void*))(*(char**)callbackFn))(callbackFn, buffer);
             r = (*(long long (**)(void*, void*))(*(char**)target + 0x10))(target, buffer);
         }
     }
-    void* callbackHolder = b->unk38;
+    void* callbackHolder = b->callback;
     if (callbackHolder) {
         (*(void (**)(void*, bool))(*(char**)callbackHolder + 0x20))(callbackHolder, callbackHolder != (void*)b);
-        b->unk38 = 0;
+        b->callback = 0;
     }
     return r;
 }

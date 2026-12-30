@@ -8,10 +8,10 @@ namespace {
 // Struct_140d1ef30_r: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d1ef30_r {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* pBuffer;                        // 10  src: GUESS (low) (field of GASActionBufferData)
+    void* BufferLen;                        // 18  src: GUESS (low) (field of GASActionBufferData)
     int unk20;                          // 20
     unsigned char _pad_24[0x4];
 };
@@ -28,9 +28,9 @@ extern "C" GASActionBufferData* sub_140d1ef30() {
         return nullptr;
     r->unk00 = GRefCountImplCore_vftable;
     r->unk00 = GASActionBufferData_vftable;
-    r->unk10 = 0;
-    r->unk18 = 0;
+    r->pBuffer = 0;
+    r->BufferLen = 0;
     r->unk20 = 0;
-    r->unk08 = 1;
+    r->refCount = 1;
     return (GASActionBufferData*)r;
 }

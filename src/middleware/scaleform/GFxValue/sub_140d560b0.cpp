@@ -21,7 +21,7 @@ namespace {
 // Struct_140d560b0_a: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d560b0_a {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int resourceId;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d560b0_a) == 0x1C, "Struct_140d560b0_a layout");
 }
@@ -39,7 +39,7 @@ namespace {
 // Struct_140d560b0_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d560b0_v11 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* namePath;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d560b0_v11) == 0x20, "Struct_140d560b0_v11 layout");
 }
@@ -48,7 +48,7 @@ namespace {
 // Struct_140d560b0_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d560b0_v13 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* namePath;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d560b0_v13) == 0x20, "Struct_140d560b0_v13 layout");
 }
@@ -57,7 +57,7 @@ namespace {
 // Struct_140d560b0_v23: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d560b0_v23 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d560b0_v23) == 0xC, "Struct_140d560b0_v23 layout");
 }
@@ -66,7 +66,7 @@ namespace {
 // Struct_140d560b0_v28: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d560b0_v28 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* namePath;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d560b0_v28) == 0x20, "Struct_140d560b0_v28 layout");
 }
@@ -172,10 +172,10 @@ extern "C" long long sub_140d560b0(GASFnCall* fnCall) {
             const char* missingName = (const char*)*nameNode;
             Struct_140d560b0_v11* missingLog = (Struct_140d560b0_v11*)logCtx(targetChar);
             result = GFxLogBase_GFxCharacter_LogScriptWarning(targetChar + 3, "Error: %s.attachMovie() failed - export name \"%s\" is not found.\n",
-                                                              *(long long*)missingLog->unk18, missingName);
+                                                              *(long long*)missingLog->namePath, missingName);
         } else if (((*(Vf10*)(*(char**)pdata.a + 0x10))((void*)pdata.a) & 0x8000) != 0) {
             init.res = pdata.a;
-            int unk18 = ((Struct_140d560b0_a*)pdata.a)->unk18;
+            int unk18 = ((Struct_140d560b0_a*)pdata.a)->resourceId;
             init.extra = pdata.b->unk48;
             init.flag = unk18;
             void* depthArgument = GASFnCall_Arg((char*)fnCall, 2);
@@ -198,7 +198,7 @@ extern "C" long long sub_140d560b0(GASFnCall* fnCall) {
                 const char* depthName = (const char*)*nameNode;
                 Struct_140d560b0_v28* depthLog = (Struct_140d560b0_v28*)logCtx(targetChar);
                 GFxLogBase_GFxCharacter_LogScriptWarning(targetChar + 3, "Error: %s.attachMovie(\"%s\") failed - depth (%d) must be >= 0\n",
-                                                         *(long long*)depthLog->unk18, depthName, p.id);
+                                                         *(long long*)depthLog->namePath, depthName, p.id);
             } else {
                 long long pinitSource;
                 if (fnCall->NArgs == 4) {
@@ -213,7 +213,7 @@ extern "C" long long sub_140d560b0(GASFnCall* fnCall) {
                 Struct_140d560b0_v23* newCharacter = (Struct_140d560b0_v23*)GFxSprite_AddDisplayObject((long long)targetChar, &p, &newNameNode, 0, pinitSource, 0xFFFFFFFFLL, 1, &init.res, 0);
                 char* heldCharacter = (char*)newCharacter;
                 if (newCharacter)
-                    ++newCharacter->unk08;
+                    ++newCharacter->refCount;
                 int* rc = (int*)(newNameNode + 0x10);
                 if ((*rc)-- == 1)
                     GASStringNode_ReleaseNode((void*)newNameNode);
@@ -233,7 +233,7 @@ extern "C" long long sub_140d560b0(GASFnCall* fnCall) {
             const char* spriteName = (const char*)*nameNode;
             Struct_140d560b0_v13* spriteLog = (Struct_140d560b0_v13*)logCtx(targetChar);
             result = GFxLogBase_GFxCharacter_LogScriptWarning(targetChar + 3, "Error: %s.attachMovie() failed - \"%s\" is not a movieclip.\n",
-                                                              *(long long*)spriteLog->unk18, spriteName);
+                                                              *(long long*)spriteLog->namePath, spriteName);
         }
         if (pdata.a)
             GFxResource_Release_07fb0((void**)pdata.a);

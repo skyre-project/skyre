@@ -15,10 +15,10 @@ struct Struct_140dcfdc0_LL {
 namespace {
 // Struct_140dcfdc0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dcfdc0_a1 {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long entries;                    // 00  src: GUESS (medium)
+    long long count;                    // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    long long unk18;  // 18
+    long long text;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dcfdc0_a1) == 0x20, "Struct_140dcfdc0_a1 layout");
 }
@@ -27,17 +27,17 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void GRefCountNTSImpl_Release(void*);  // 140cf3270
 
 extern "C" long long sub_140dcfdc0(Struct_140dcfdc0_a1* charRefs /* src: GUESS (medium) */) {
-    if (_InterlockedExchangeAdd(&((GString__DataDesc*)(charRefs->unk18 & ~3LL))->RefCount, -1) == 1) {
+    if (_InterlockedExchangeAdd(&((GString__DataDesc*)(charRefs->text & ~3LL))->RefCount, -1) == 1) {
         GMemoryHeap* mm = GMemory_pGlobalHeap;
-        mm->vtbl->Free(mm, (void*)(charRefs->unk18 & ~3LL));
+        mm->vtbl->Free(mm, (void*)(charRefs->text & ~3LL));
     }
-    unsigned long long v2 = charRefs->unk08;
-    long long* i = (long long*)(charRefs->unk00 + 0x10 * v2 - 0x10);
+    unsigned long long v2 = charRefs->count;
+    long long* i = (long long*)(charRefs->entries + 0x10 * v2 - 0x10);
     for (; v2; --v2) {
         if (*i)
             GRefCountNTSImpl_Release((void*)*i);
         i -= 2;
     }
     GMemoryHeap* mm2 = GMemory_pGlobalHeap;
-    return ((long long (*)(void*, void*))mm2->vtbl->Free)(mm2, (void*)(charRefs->unk00));
+    return ((long long (*)(void*, void*))mm2->vtbl->Free)(mm2, (void*)(charRefs->entries));
 }

@@ -8,7 +8,7 @@ namespace {
 // Struct_140512330_keyOf_node: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140512330_keyOf_node {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* sortKey;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140512330_keyOf_node) == 0x28, "Struct_140512330_keyOf_node layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_140512330_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140512330_cur {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* next;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140512330_cur) == 0x20, "Struct_140512330_cur layout");
 }
@@ -41,7 +41,7 @@ namespace {
 // Struct_140512330_leftNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140512330_leftNode {
     unsigned char _pad_0[0x18];
-    Struct_140512330_leftNode* unk18;  // 18
+    Struct_140512330_leftNode* next;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140512330_leftNode) == 0x20, "Struct_140512330_leftNode layout");
 }
@@ -49,7 +49,7 @@ static_assert(sizeof(Struct_140512330_leftNode) == 0x20, "Struct_140512330_leftN
 namespace {
 // Reads the sort key of a list node via the object at +0x20; a missing object sorts as 0.
 __forceinline unsigned long long keyOf(Struct_140512330_keyOf_node* node /* src: GUESS (medium) */) {
-    void* obj = node->unk20;  // src: GUESS (medium)
+    void* obj = node->sortKey;  // src: GUESS (medium)
     if (!obj) return 0;
     return (unsigned long long)((BSResource__StreamBase*)obj)->DoGetKey();  // class: GUESS (confidence: medium) (read, not recorded)
 }
@@ -90,23 +90,23 @@ extern "C" void* sub_140512330(long long sentinel /* src: GUESS (low) */, Struct
             probe = runWidth;
             // Advance 'right' to the start of the next run, stopping at list end.
             do {
-                right = right->unk18;
+                right = right->next;
                 ++leftRemaining;
                 --probe;
             } while (probe && right);
             while (leftRemaining) {
                 if (rightRemaining && right && (keyLeft = keyOf((Struct_140512330_keyOf_node*)cur), keyRight = keyOf((Struct_140512330_keyOf_node*)right), keyLeft >= keyRight)) {
                 LABEL_10:
-                    rightNextLink = (void**)&right->unk18;
+                    rightNextLink = (void**)&right->next;
                     rightNode = right;
-                    right = right->unk18;
+                    right = right->next;
                     --rightRemaining;
                     *link = rightNode;
                     link = rightNextLink;
                 } else {
-                    leftNextLink = (void**)&cur->unk18;
+                    leftNextLink = (void**)&cur->next;
                     leftNode = (Struct_140512330_leftNode*)cur;
-                    cur = (Struct_140512330_cur*)cur->unk18;
+                    cur = (Struct_140512330_cur*)cur->next;
                     --leftRemaining;
                     *link = leftNode;
                     link = leftNextLink;

@@ -10,9 +10,9 @@ struct Struct_141426110_p {
     void* unk28;                        // 28
     void* unk30;                        // 30
     unsigned char _pad_38[0x17A0];
-    unsigned char unk17D8[0x28];        // 17D8  src: SHAPE (embedded object: address only)
-    void* unk1800;                      // 1800
-    unsigned char unk1808[0x8];         // 1808  src: SHAPE (embedded object: address only)
+    unsigned char childList[0x28];        // 17D8  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    void* jsonValue;                      // 1800  src: GUESS (medium)
+    unsigned char valueDeleter[0x8];         // 1808  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141426110_p) == 0x1810, "Struct_141426110_p layout");
 }
@@ -26,11 +26,11 @@ extern "C" void sub_141426110(void* self) {
     if (!self) return;
     Struct_141426110_p* p = (Struct_141426110_p*)self;
     try {
-        void (*hook)(void*) = *(void (**)(void*))(&p->unk1808);
+        void (*hook)(void*) = *(void (**)(void*))(&p->valueDeleter);
         if (hook)
-            hook(p->unk1800);
-        p->unk1800 = nullptr;
-        bnet_JsonNode_ClearChildren(&p->unk17D8);
+            hook(p->jsonValue);
+        p->jsonValue = nullptr;
+        bnet_JsonNode_ClearChildren(&p->childList);
         void* v = p->unk20;
         if (v) {
             if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)

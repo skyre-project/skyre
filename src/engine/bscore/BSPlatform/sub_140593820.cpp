@@ -11,9 +11,9 @@ namespace {
 // Struct_140593820_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140593820_record {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int resultCode;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x1C];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+    unsigned char content[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140593820_record) == 0x40, "Struct_140593820_record layout");
 }
@@ -22,7 +22,7 @@ namespace {
 // Struct_140593820_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140593820_self {
     unsigned char _pad_0[0x58];
-    unsigned char unk58[0x18];          // 58  src: SHAPE (embedded object: address only)
+    unsigned char pendingEntries[0x18];          // 58  src: SHAPE (embedded object: address only); name src: GUESS (low)
     int tick;                          // 70  src: GUESS (medium)
     unsigned char _pad_74[0x4];
 };
@@ -32,7 +32,7 @@ static_assert(sizeof(Struct_140593820_self) == 0x78, "Struct_140593820_self layo
 namespace {
 // Struct_140593820_entryArray: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140593820_entryArray {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -54,7 +54,7 @@ static_assert(sizeof(Struct_140593820_recordHandle_unk00) == 0x28, "Struct_14059
 namespace {
 // Struct_140593820_recordHandle: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140593820_recordHandle {
-    Struct_140593820_recordHandle_unk00* unk00;  // 00
+    Struct_140593820_recordHandle_unk00* result;  // 00  src: GUESS (low)
     void* refHandle;                                 // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140593820_recordHandle) == 0x10, "Struct_140593820_recordHandle layout");
@@ -67,7 +67,7 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
 extern "C" unsigned char sub_140593820(Struct_140593820_self* self /* src: GUESS (medium) */, Struct_140593820_recordHandle* recordHandle /* src: GUESS (medium) */) {
     unsigned char result;  // src: GUESS (medium)
     // record types that count as the "accepted" class
-    switch (recordHandle->unk00->unk18) {
+    switch (recordHandle->result->unk18) {
     case 0x00:
     case 0x24:
     case 0x2B:
@@ -92,15 +92,15 @@ extern "C" unsigned char sub_140593820(Struct_140593820_self* self /* src: GUESS
         tick = tick - 1;
         self->tick = tick;
     }
-    Struct_140593820_record* record = (Struct_140593820_record*)recordHandle->unk00;  // src: GUESS (medium)
-    Struct_140593820_entryArray* entryArray = (Struct_140593820_entryArray*)&self->unk58;  // src: GUESS (medium)
-    if (!record->unk18) {
-        BSTArray_AppendAndInitElement(entryArray, (BSPlatform__BSUserContent*)&record->unk38);
+    Struct_140593820_record* record = (Struct_140593820_record*)recordHandle->result;  // src: GUESS (medium)
+    Struct_140593820_entryArray* entryArray = (Struct_140593820_entryArray*)&self->pendingEntries;  // src: GUESS (medium)
+    if (!record->resultCode) {
+        BSTArray_AppendAndInitElement(entryArray, (BSPlatform__BSUserContent*)&record->content);
         tick = self->tick;
     }
     if (!tick) {
-        BSPlatform_NotifyUserContentEvent(0x26, entryArray, recordHandle->unk00->unk24, 0);
-        char* entry = (char*)entryArray->unk00;  // src: GUESS (medium)
+        BSPlatform_NotifyUserContentEvent(0x26, entryArray, recordHandle->result->unk24, 0);
+        char* entry = (char*)entryArray->entries;  // src: GUESS (medium)
         if (entry) {
             unsigned count = entryArray->count;  // src: GUESS (medium)
             if (count) {

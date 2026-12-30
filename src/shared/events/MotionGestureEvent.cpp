@@ -7,15 +7,15 @@ namespace {
 // Struct_140cfb230_src: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cfb230_src {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int device;  // 08  src: GUESS (low) (field of MotionGestureEvent)
     unsigned char _pad_C[0x14];
-    int unk20;  // 20
+    int idCode;  // 20  src: GUESS (low) (field of MotionGestureEvent)
     unsigned char _pad_24[0x4];
     int unk28;                          // 28
-    int unk2C;                          // 2C
-    unsigned char unk30;                // 30
+    int hand;                          // 2C  src: GUESS (low) (field of MotionGestureEvent)
+    unsigned char isPressed;                // 30  src: GUESS (low) (field of MotionGestureEvent)
     unsigned char _pad_31[0x3];
-    int unk34;  // 34
+    int acceleration;  // 34  src: GUESS (low) (field of MotionGestureEvent)
 };
 static_assert(sizeof(Struct_140cfb230_src) == 0x38, "Struct_140cfb230_src layout");
 }
@@ -46,13 +46,13 @@ MotionGestureEvent* MotionGestureEvent::Construct(char* src /* src: GUESS (mediu
         this->idCode = -1;
         *(char**)this = MotionGestureEvent_vftable;  // vtable pointer
         this->eventType = 7;
-        this->device = ((Struct_140cfb230_src*)src)->unk08;
-        this->idCode = ((Struct_140cfb230_src*)src)->unk20;
+        this->device = ((Struct_140cfb230_src*)src)->device;
+        this->idCode = ((Struct_140cfb230_src*)src)->idCode;
         this->unk28 = ((Struct_140cfb230_src*)src)->unk28;
-        this->hand = ((Struct_140cfb230_src*)src)->unk2C;
-        *(unsigned char*)&this->isPressed = ((Struct_140cfb230_src*)src)->unk30;
+        this->hand = ((Struct_140cfb230_src*)src)->hand;
+        *(unsigned char*)&this->isPressed = ((Struct_140cfb230_src*)src)->isPressed;
         BSFixedString_assign_b11e0(&this->userEvent, src + 0x18);  // BSFixedString::operator= on userEvent
-        this->acceleration = ((Struct_140cfb230_src*)src)->unk34;
+        this->acceleration = ((Struct_140cfb230_src*)src)->acceleration;
     } catch (...) {
         throw;
     }

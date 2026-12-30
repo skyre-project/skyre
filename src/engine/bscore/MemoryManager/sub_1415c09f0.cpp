@@ -11,7 +11,7 @@ namespace {
 // Struct_1415c09f0_DAT_1420dac60_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415c09f0_DAT_1420dac60_el {
     unsigned char _pad_0[0x2];
-    unsigned short unk02;  // 02
+    unsigned short upperCodePoint;  // 02  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415c09f0_DAT_1420dac60_el) == 0x4, "Struct_1415c09f0_DAT_1420dac60_el layout");
 }
@@ -19,10 +19,10 @@ static_assert(sizeof(Struct_1415c09f0_DAT_1420dac60_el) == 0x4, "Struct_1415c09f
 namespace {
 // Struct_1415c09f0_inStr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415c09f0_inStr {
-    unsigned long long unk00;  // 00
+    unsigned long long chars;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long length;           // 10  src: GUESS (medium)
+    unsigned long long capacity;           // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415c09f0_inStr) == 0x20, "Struct_1415c09f0_inStr layout");
 }
@@ -34,15 +34,15 @@ extern "C" short utf8_decode_code_point(void* idx, void* src);  // 1415c0ba0
 extern "C" void sub_1415c09f0(Struct_1415c09f0_inStr* inStr /* src: GUESS (high) */, Struct_1415c09f0_inStr* outStr /* src: GUESS (high) */) {
     unsigned long long nextIdx;  // src: GUESS (medium) decode cursor shared with sub_1415c0ba0
     unsigned long long* outBuf = (unsigned long long*)outStr;  // src: GUESS (medium) data pointer of outStr
-    outStr->unk10 = 0;
-    if (outStr->unk18 >= 0x10) outBuf = (unsigned long long*)outStr->unk00;
+    outStr->length = 0;
+    if (outStr->capacity >= 0x10) outBuf = (unsigned long long*)outStr->chars;
     *(char*)outBuf = 0;
     unsigned long long pos = 0;  // src: GUESS (medium) byte position in inStr
     nextIdx = 0;
-    if (pos < inStr->unk10) {
+    if (pos < inStr->length) {
         do {
             unsigned long long* inBuf = (unsigned long long*)inStr;  // src: GUESS (medium) data pointer of inStr
-            if (inStr->unk18 >= 0x10) inBuf = (unsigned long long*)inStr->unk00;
+            if (inStr->capacity >= 0x10) inBuf = (unsigned long long*)inStr->chars;
             if (((char*)inBuf)[pos] < 0) {
                 unsigned short codePoint = utf8_decode_code_point(&nextIdx, inStr);  // src: GUESS (medium) decoded CP1252 char
                 u64 decodedEnd = nextIdx;  // src: GUESS (medium) position after decode
@@ -52,7 +52,7 @@ extern "C" void sub_1415c09f0(Struct_1415c09f0_inStr* inStr /* src: GUESS (high)
                     unsigned short* entry = g_BSStringUtil_ToUpperUTF8_data;  // src: GUESS (medium) current {key, mapped} pair
                     do {
                         if (*entry == codePoint) {
-                            codePoint = ((Struct_1415c09f0_DAT_1420dac60_el*)g_BSStringUtil_ToUpperUTF8_data)[(unsigned long long)tableIdx].unk02;
+                            codePoint = ((Struct_1415c09f0_DAT_1420dac60_el*)g_BSStringUtil_ToUpperUTF8_data)[(unsigned long long)tableIdx].upperCodePoint;
                             break;
                         }
                         ++tableIdx;
@@ -90,6 +90,6 @@ extern "C" void sub_1415c09f0(Struct_1415c09f0_inStr* inStr /* src: GUESS (high)
                 nextIdx = nextIdx + 1;
                 pos = nextIdx;
             }
-        } while (pos < inStr->unk10);
+        } while (pos < inStr->length);
     }
 }

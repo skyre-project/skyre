@@ -13,7 +13,7 @@ namespace {
 // Struct_140e736a0_v22: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e736a0_v22 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e736a0_v22) == 0x18, "Struct_140e736a0_v22 layout");
 }
@@ -63,7 +63,7 @@ extern "C" long long* sub_140e736a0(Struct_140e6e410* table /* src: GUESS (mediu
     newTable->unk00 = 0;
     newTable->unk08 = cap - 1;
     {
-        Ent* ents = (Ent*)((Struct_140e736a0_v22*)newTable)->unk10;
+        Ent* ents = (Ent*)((Struct_140e736a0_v22*)newTable)->entries;
         for (unsigned long long i = 0; i < cap; ++i) ents[i].next = -2;
     }
     if (table->unk00) {
@@ -81,7 +81,7 @@ extern "C" long long* sub_140e736a0(Struct_140e6e410* table /* src: GUESS (mediu
                 GHashSetBase_GFxFontCacheManagerImpl_VectorGlyphKey_CheckExpand((long long**)&newTable, heapOwner);
                 unsigned long long idx = h & (unsigned long long)newTable->unk08;
                 ++*(unsigned long long*)&newTable->unk00;
-                Ent* ents = (Ent*)((Struct_140e736a0_v22*)newTable)->unk10;
+                Ent* ents = (Ent*)((Struct_140e736a0_v22*)newTable)->entries;
                 Ent* e = &ents[idx];
                 long long occNext = e->next;
                 if (occNext == -2) {

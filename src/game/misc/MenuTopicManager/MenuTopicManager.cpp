@@ -66,7 +66,7 @@ namespace {
 // Struct_1405f04b0_refHandle: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1405f04b0_refHandle {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28
+    unsigned char refCount[0x8];  // 28  src: GUESS (medium)
 };
 }
 
@@ -255,7 +255,7 @@ namespace {
 // Struct_1405f04b0_altObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405f04b0_altObj {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* topic;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f04b0_altObj) == 0x38, "Struct_1405f04b0_altObj layout");
 }
@@ -267,7 +267,7 @@ namespace {
 struct Struct_1405f04b0_refObj {
     void* unk00;  // 00
     unsigned char _pad_8[0x18];
-    Struct_1405ee850_unk20* unk20;  // 20
+    Struct_1405ee850_unk20* handleRefObject;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f04b0_refObj) == 0x28, "Struct_1405f04b0_refObj layout");
 }
@@ -284,7 +284,7 @@ static_assert(sizeof(Struct_1405f1560_head) == 0x10, "Struct_1405f1560_head layo
 namespace {
 // Struct_1405f04b0_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405f04b0_bucket {
-    long long unk00;                    // 00
+    long long key;                    // 00  src: GUESS (medium)
     long long matchKey;                    // 08  src: GUESS (low)
     void* next;                        // 10  src: GUESS (medium)
 };
@@ -296,13 +296,13 @@ namespace {
 struct Struct_1405f04b0_entry {
     Struct_1405f04b0_entry* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    char unk10;  // 10
+    char hasRootTopicInfo;  // 10  src: GUESS (low)
     unsigned char _pad_11[0x1F];
     long long rootTopicInfo;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x10];
     char unk48;  // 48
     unsigned char _pad_49[0x7];
-    long long unk50;  // 50
+    long long extraData;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f04b0_entry) == 0x58, "Struct_1405f04b0_entry layout");
 }
@@ -667,7 +667,7 @@ namespace {
 // Struct_1405f0250_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405f0250_entry {
     unsigned char _pad_0[0x1C];
-    unsigned char unk1C[0x4];  // 1C  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x4];  // 1C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f0250_entry) == 0x20, "Struct_1405f0250_entry layout");
 }
@@ -676,10 +676,10 @@ namespace {
 // Struct_1405f0250_candidate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405f0250_candidate {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;  // 20
+    unsigned int flags;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0xC];
     long long handler;                    // 30  src: GUESS (low)
-    int unk38;                          // 38
+    int kind;                          // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_1405f0250_candidate) == 0x40, "Struct_1405f0250_candidate layout");
@@ -688,7 +688,7 @@ namespace {
 // Struct_1405f0250_formList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405f0250_formList {
     unsigned char _pad_0[0x58];
-    void* unk58;  // 58
+    void* forms;  // 58  src: GUESS (medium)
     unsigned char _pad_60[0x8];
     unsigned int count;  // 68  src: GUESS (low)
     unsigned char _pad_6C[0x4];
@@ -1342,9 +1342,9 @@ long long MenuTopicManager::LoadNextTopicList() {
     unsigned hash = 0;  // src: GUESS (medium)
     BSPointerHandleManagerInterface_GetSmartPointer(&this->speaker, (Struct_14017be10*)&refHandle);
     if (entry || (entry = (Struct_1405f04b0_entry*)this->lastSelectedDialogue) != nullptr) {
-        extra = entry->unk50;
+        extra = entry->extraData;
         if (!entry->unk48) {
-            if (entry->unk10) {
+            if (entry->hasRootTopicInfo) {
                 *(long long*)&this->rootTopicInfo = entry->rootTopicInfo;
                 cur = (TESTopicKeyEntry*)sub_1403f4a40((void*)entry->rootTopicInfo);
             } else {
@@ -1371,7 +1371,7 @@ long long MenuTopicManager::LoadNextTopicList() {
                 if (g_TESTopicInfo_ptr) {
                     Struct_1405f04b0_bucket* bucket = ARRAY_ELEMENT(Struct_1405f04b0_bucket, g_TESTopicInfo_ptr, (hash & (unsigned)(g_TESTopicInfo_int - 1)));  // src: GUESS (medium)
                     if (bucket->next) {
-                        while (bucket->unk00 != key) {
+                        while (bucket->key != key) {
                             bucket = (Struct_1405f04b0_bucket*)bucket->next;
                             if ((char*)bucket == (*(char**)g_TESTopicInfo_InitItemImpl_ptr)) goto lookupDone;
                         }
@@ -1391,14 +1391,14 @@ long long MenuTopicManager::LoadNextTopicList() {
         g_MenuTopicManager_flag = 0;
     } else if (refObj && ((TESObjectREFR*)refObj)->GetExclusiveBranch()) {
         Struct_1405f04b0_altObj* altObj = (Struct_1405f04b0_altObj*)((TESObjectREFR*)refObj)->GetExclusiveBranch();  // src: GUESS (medium)
-        ret = (Struct_1405f04b0_ret*)MenuTopicManager_CreateMenuTopic(this, (TESTopic*)(altObj->unk30), (Opaque_1405f1560_extra*)extra, false);  // src: GUESS (low)
+        ret = (Struct_1405f04b0_ret*)MenuTopicManager_CreateMenuTopic(this, (TESTopic*)(altObj->topic), (Opaque_1405f1560_extra*)extra, false);  // src: GUESS (low)
     } else {
         this->UpdateDialogueQueue(nullptr, nullptr);
     }
     if (refObj) {
-        ret = (Struct_1405f04b0_ret*)(unsigned)(_InterlockedExchangeAdd((volatile long*)&((Struct_1405f04b0_refHandle*)refObj)->unk28[0], -1) - 1);
+        ret = (Struct_1405f04b0_ret*)(unsigned)(_InterlockedExchangeAdd((volatile long*)&((Struct_1405f04b0_refHandle*)refObj)->refCount[0], -1) - 1);
         if (((long long)ret & 0x3ff) == 0)
-            return ((long long (*)(void*))(*(const NiRefObject_vtbl**)&refObj->unk20)->DeleteThis)(&refObj->unk20);
+            return ((long long (*)(void*))(*(const NiRefObject_vtbl**)&refObj->handleRefObject)->DeleteThis)(&refObj->handleRefObject);
     }
     return (long long)ret;  // src: GUESS (low)
 }
@@ -1697,7 +1697,7 @@ long long MenuTopicManager::TESForm_FindFirstMatchingRegisteredForm(Actor* filte
     long long* iter;  // src: GUESS (medium)
     bool noMatch;  // src: GUESS (medium)
     if (formList->count)
-        iter = (long long*)formList->unk58;
+        iter = (long long*)formList->forms;
     else
         iter = nullptr;
     while (true) {
@@ -1706,7 +1706,7 @@ long long MenuTopicManager::TESForm_FindFirstMatchingRegisteredForm(Actor* filte
         savedFlags = flagsTmp;
         long long endIter;  // src: GUESS (medium)
         if ((unsigned int)count) {
-            endIter = (long long)formList->unk58 + 8 * count;
+            endIter = (long long)formList->forms + 8 * count;
             flagsTmp = savedFlags;
         } else
             endIter = 0;
@@ -1724,13 +1724,13 @@ long long MenuTopicManager::TESForm_FindFirstMatchingRegisteredForm(Actor* filte
             long long lastMatch = 0;  // src: GUESS (medium)
             s64 countSaved = 2;  // src: GUESS (low)
             do {
-                long long dataBase = *(long long*)entry->unk1C;  // src: GUESS (medium)
+                long long dataBase = *(long long*)entry->entries;  // src: GUESS (medium)
                 long long* cur = nullptr;  // src: GUESS (medium)
                 unsigned long long dataEnd = 0;  // src: GUESS (medium)
                 long long* end;  // src: GUESS (medium)
                 if (dataBase) {
                     char stop = 0;  // src: GUESS (low)
-                    cur = *(long long**)entry->unk1C;
+                    cur = *(long long**)entry->entries;
                     dataEnd = dataBase + 0x18LL * *(unsigned int*)entry;
                     do {
                         if ((unsigned long long)cur >= dataEnd)
@@ -1754,14 +1754,14 @@ long long MenuTopicManager::TESForm_FindFirstMatchingRegisteredForm(Actor* filte
                         Struct_1405f0250_candidate* candidate = (Struct_1405f0250_candidate*)*cur;  // src: GUESS (medium)
                         loopState = 1;
                         if (*cur) {
-                            if ((candidate->unk20 & 2) != 0) {
-                                int kind = candidate->unk38;  // src: GUESS (low)
+                            if ((candidate->flags & 2) != 0) {
+                                int kind = candidate->kind;  // src: GUESS (low)
                                 if (!kind || (!fallbackForm && kind == 1)) {
                                     TESTopic* handler = (TESTopic*)candidate->handler;  // src: GUESS (low)
                                     if (handler) {
                                         char dummy = 0;  // src: GUESS (low)
                                         if (handler->GetBestTopicInfo((uint8_t*)&dummy, filterCtx, (Actor*)(*(long long*)&g_pPlayer), 0, 0, 0)) {
-                                            if (!candidate->unk38) {
+                                            if (!candidate->kind) {
                                                 matchedForm = (long long)candidate;
                                                 loopState = 0;
                                                 lastMatch = (long long)candidate;

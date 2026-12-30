@@ -16,7 +16,7 @@ namespace {
 // Struct_140fae620_ctx: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fae620_ctx {
     unsigned char _pad_0[0x168];
-    Struct_140fae620_node* unk168;  // 168
+    Struct_140fae620_node* modifierList;  // 168  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fae620_ctx) == 0x170, "Struct_140fae620_ctx layout");
 }
@@ -51,7 +51,7 @@ namespace {
 struct Struct_140fae620_node {
     Struct_140fae620_node* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    Struct_140fae620_entry* unk10;  // 10
+    Struct_140fae620_entry* modifier;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fae620_node) == 0x18, "Struct_140fae620_node layout");
 }
@@ -61,7 +61,7 @@ namespace {
 struct Struct_140fae620_entry {
     Struct_140fae620_unk00* unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* name;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fae620_entry) == 0x18, "Struct_140fae620_entry layout");
 }
@@ -157,13 +157,13 @@ bool NiPSysEmitterInitialRadiusCtlr::InterpTargetIsCorrectType(NiObjectNET* ctx 
     Struct_140fae620_entry* entry;  // src: GUESS (low) list entry whose key matches this->unk50
     Struct_140fae620_chain* chain;  // src: GUESS (low) result of entry's getter, walked against sentinel
     if (!((NiPSysModifierCtlr*)this)->InterpTargetIsCorrectType((char*)ctx)) goto fail;
-    node = ((Struct_140fae620_ctx*)ctx)->unk168;
+    node = ((Struct_140fae620_ctx*)ctx)->modifierList;
     if (!node) goto fail;
     for (;;) {
-        entry = node->unk10;
+        entry = node->modifier;
         node = node->next;
         if (entry) {
-            if ((char*)entry->unk10 == (char*)(*(void**)&this->modifierName)) break;
+            if ((char*)entry->name == (char*)(*(void**)&this->modifierName)) break;
         }
         if (!node) goto fail;
     }

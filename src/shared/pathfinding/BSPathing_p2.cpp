@@ -50,7 +50,7 @@ namespace {
 // Struct_1411b94c0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411b94c0_obj {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x48];
     unsigned char unk54[0x4];  // 54  src: SHAPE (embedded object: address only)
 };
@@ -59,10 +59,10 @@ namespace {
 // Struct_1411b94c0_scrap: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411b94c0_scrap {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    int unk10;                          // 10
+    void* items;                        // 08  src: GUESS (medium)
+    int capacity;                          // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 }
@@ -385,21 +385,21 @@ unsigned BSPathing::FindClosestEdges(Struct_141207fd0* self /* src: GUESS (mediu
     float scale = fFindClosestEdgesRadius_BSPathing;  // src: GUESS (low)
     char scrap[0x20];  // src: GUESS (medium) scratch buffer holding a refcounted array at +0x8
     _mm_storeu_si128((__m128i*)scrap, _mm_setzero_si128());
-    ((Struct_1411b94c0_scrap*)scrap)->unk10 = 0;
-    BSTArrayBase_ctor((char*)&((Struct_1411b94c0_scrap*)scrap)->unk18);
+    ((Struct_1411b94c0_scrap*)scrap)->capacity = 0;
+    BSTArrayBase_ctor((char*)&((Struct_1411b94c0_scrap*)scrap)->count);
     // virtual slot 3 on the global object fills the scrap buffer
     ((BSPathingCellManager*)BSPathingCellManager_pInstance)->FindPotentialNavmeshesForLocation1(self, scale, scrap);
     unsigned result = BSPathing_FindClosestEdges_b9630(self_1411b94c0, (char*)self, flags, scrap, scale, extra) ? 2u : 0u;  // src: GUESS (medium)
-    void** data = (void**)((Struct_1411b94c0_scrap*)scrap)->unk08;  // src: GUESS (medium) array of object pointers
+    void** data = (void**)((Struct_1411b94c0_scrap*)scrap)->items;  // src: GUESS (medium) array of object pointers
     if (data) {
-        unsigned n = ((Struct_1411b94c0_scrap*)scrap)->unk18;  // src: GUESS (medium) element count
+        unsigned n = ((Struct_1411b94c0_scrap*)scrap)->count;  // src: GUESS (medium) element count
         if (n) {
             void** p = data;  // src: GUESS (medium) cursor
             unsigned cnt = n;  // src: GUESS (medium) remaining count
             do {
                 Struct_1411b94c0_obj* obj = (Struct_1411b94c0_obj*)*p;  // src: GUESS (medium)
                 // drop our reference; the last release calls the virtual destructor
-                if (obj && _InterlockedExchangeAdd((volatile long*)&obj->unk08, -1) == 1)
+                if (obj && _InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) == 1)
                     ((PolymorphicObject*)obj)->DeletingDtor(1);
                 ++p;
                 --cnt;
@@ -407,8 +407,8 @@ unsigned BSPathing::FindClosestEdges(Struct_141207fd0* self /* src: GUESS (mediu
         }
         BSScrapArrayAllocator_Deallocate(scrap);
     }
-    ((Struct_1411b94c0_scrap*)scrap)->unk18 = 0;
-    ((void (*)(void*))BSTArrayBase_dtor_e0ca0)((char*)&((Struct_1411b94c0_scrap*)scrap)->unk18);
+    ((Struct_1411b94c0_scrap*)scrap)->count = 0;
+    ((void (*)(void*))BSTArrayBase_dtor_e0ca0)((char*)&((Struct_1411b94c0_scrap*)scrap)->count);
     return result;
 }
 

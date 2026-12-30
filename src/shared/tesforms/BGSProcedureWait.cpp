@@ -15,7 +15,7 @@ namespace {
 // Struct_140494500_arContext: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140494500_arContext {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* parameterContext;  // 10  src: GUESS (medium)
 };
 }
 
@@ -29,7 +29,7 @@ namespace {
 // Struct_140494500_lookupHit: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140494500_lookupHit {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float waitDuration;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140494500_lookupHit) == 0x18, "Struct_140494500_lookupHit layout");
@@ -39,7 +39,7 @@ namespace {
 // Struct_140494500_waitEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140494500_waitEntry {
     unsigned char _pad_0[0x8];
-    unsigned char unk08;  // 08
+    unsigned char flags;  // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_140494500_waitEntry) == 0x10, "Struct_140494500_waitEntry layout");
@@ -49,7 +49,7 @@ namespace {
 // Struct_140494500_timerEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140494500_timerEntry {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float timeRemaining;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140494500_timerEntry) == 0x10, "Struct_140494500_timerEntry layout");
@@ -108,15 +108,15 @@ char BGSProcedureWait::Process(char** arContext /* name src: FO4_PDB */) {
         else
             stepDelta = entry->unk30;
         Struct_140494500_timerEntry* timerEntry = (Struct_140494500_timerEntry*)arContext[1];  // src: GUESS (low)
-        if (timerEntry->unk08 < 0.0f) {
-            Struct_140494500_lookupHit* lookupHit = (Struct_140494500_lookupHit*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 0, ((Struct_140494500_arContext*)(*arContext))->unk10);  // src: GUESS (low)
-            float initTimer = lookupHit ? lookupHit->unk10 : *(float*)kFloat_10;  // src: GUESS (low)
-            timerEntry->unk08 = initTimer;
+        if (timerEntry->timeRemaining < 0.0f) {
+            Struct_140494500_lookupHit* lookupHit = (Struct_140494500_lookupHit*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 0, ((Struct_140494500_arContext*)(*arContext))->parameterContext);  // src: GUESS (low)
+            float initTimer = lookupHit ? lookupHit->waitDuration : *(float*)kFloat_10;  // src: GUESS (low)
+            timerEntry->timeRemaining = initTimer;
         }
-        Struct_140494500_waitEntry* waitEntry = (Struct_140494500_waitEntry*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 1, ((Struct_140494500_arContext*)(*arContext))->unk10);  // src: GUESS (low)
+        Struct_140494500_waitEntry* waitEntry = (Struct_140494500_waitEntry*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 1, ((Struct_140494500_arContext*)(*arContext))->parameterContext);  // src: GUESS (low)
         status = (unsigned char)(uintptr_t)waitEntry;
         if (waitEntry) {
-            status = waitEntry->unk08 >> 1;
+            status = waitEntry->flags >> 1;
             if (status & 1) {
                 status = actor->IsMoving();
                 if (status) {
@@ -126,10 +126,10 @@ char BGSProcedureWait::Process(char** arContext /* name src: FO4_PDB */) {
                 }
             }
         }
-        float timerLeft = timerEntry->unk08;  // src: GUESS (low)
+        float timerLeft = timerEntry->timeRemaining;  // src: GUESS (low)
         if (timerLeft > 0.0f) {
             float timerNext = timerLeft - stepDelta;  // src: GUESS (low)
-            timerEntry->unk08 = timerNext;
+            timerEntry->timeRemaining = timerNext;
             if (timerNext <= 0.0f)
                 status = BGSProcessContext_SetNodeSucceeded(arContext);
         }

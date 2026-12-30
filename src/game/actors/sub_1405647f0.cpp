@@ -10,8 +10,8 @@ namespace {
 // Struct_1405647f0_elem: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405647f0_elem {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // +08
-    long long unk10;                    // 10
+    unsigned char mapped[0x8];  // +08  src: GUESS (low)
+    long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405647f0_elem) == 0x18, "Struct_1405647f0_elem layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_1405647f0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405647f0_self {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];           // 04  src: SHAPE (embedded object: address only)
+    unsigned char capacityAndFree[0x4];           // 04  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405647f0_self) == 0x8, "Struct_1405647f0_self layout");
 }
@@ -53,9 +53,9 @@ extern "C" void sub_1405647f0(clib::BSTScatterTableBody* self) noexcept {
         while (count) {
             --count;
             // Only elements with a non-null field at +0x10 hold a resource to tear down.
-            if (entry->unk10) {
-                EmptyFunction_64b60(entry, entry->unk08);
-                entry->unk10 = 0;
+            if (entry->next) {
+                EmptyFunction_64b60(entry, entry->mapped);
+                entry->next = 0;
                 ElementKey_1405647f0 keyScope(entry);
             }
             ++entry;
@@ -63,11 +63,11 @@ extern "C" void sub_1405647f0(clib::BSTScatterTableBody* self) noexcept {
         // Free the array storage through the memory manager (sub_140cde6a0 = MemoryManager::Deallocate).
         void* old = self->entries;
         Instance_1405647f0().Deallocate(old, false);
-        *(long long*)((Struct_1405647f0_self*)self)->unk04 = 0;
+        *(long long*)((Struct_1405647f0_self*)self)->capacityAndFree = 0;
         self->entries = 0;
         self->good = 0;
     } else {
-        *(long long*)((Struct_1405647f0_self*)self)->unk04 = 0;
+        *(long long*)((Struct_1405647f0_self*)self)->capacityAndFree = 0;
         self->good = 0;
     }
 }

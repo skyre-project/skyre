@@ -10,7 +10,7 @@ namespace {
 // Struct_1405931b0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405931b0_obj {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int resultCode;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x1C];
     unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
 };
@@ -20,8 +20,8 @@ static_assert(sizeof(Struct_1405931b0_obj) == 0x40, "Struct_1405931b0_obj layout
 namespace {
 // Struct_1405931b0_slots: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405931b0_slots {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* result;                        // 00  src: GUESS (low)
+    void* refBlock;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405931b0_slots) == 0x10, "Struct_1405931b0_slots layout");
 }
@@ -29,9 +29,9 @@ static_assert(sizeof(Struct_1405931b0_slots) == 0x10, "Struct_1405931b0_slots la
 extern "C" void sub_140586f30(void* p);
 
 extern "C" unsigned char sub_1405931b0(Opaque_1405931b0_ctx* ctx /* src: GUESS (low) */, Struct_1405931b0_slots* slots /* src: GUESS (low) */) {
-    Struct_1405931b0_obj* obj = (Struct_1405931b0_obj*)slots->unk00;  // src: GUESS (low)
+    Struct_1405931b0_obj* obj = (Struct_1405931b0_obj*)slots->result;  // src: GUESS (low)
     unsigned char flag;  // src: GUESS (medium)
-    switch (obj->unk18) {
+    switch (obj->resultCode) {
     case 0:
     case 0x24:
     case 0x2B:
@@ -52,9 +52,9 @@ extern "C" unsigned char sub_1405931b0(Opaque_1405931b0_ctx* ctx /* src: GUESS (
         break;
     }
     // Type id 0 has an embedded member that needs its own release.
-    if (!obj->unk18)
+    if (!obj->resultCode)
         sub_140586f30(&obj->unk38);
-    volatile long* refCount = (volatile long*)slots->unk08;  // src: GUESS (medium)
+    volatile long* refCount = (volatile long*)slots->refBlock;  // src: GUESS (medium)
     if (refCount) {
         // Last strong reference: destroy the object, then drop the weak count.
         if (!(_InterlockedExchangeAdd(refCount + 2, -1) - 1)) {

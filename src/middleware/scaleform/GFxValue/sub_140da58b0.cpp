@@ -20,7 +20,7 @@ namespace {
 // Struct_140da58b0_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140da58b0_v10 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140da58b0_v10) == 0x14, "Struct_140da58b0_v10 layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_140da58b0_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140da58b0_v11 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140da58b0_v11) == 0x14, "Struct_140da58b0_v11 layout");
 }
@@ -38,7 +38,7 @@ namespace {
 // Struct_140da58b0_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140da58b0_v6 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140da58b0_v6) == 0x14, "Struct_140da58b0_v6 layout");
 }
@@ -87,7 +87,7 @@ extern "C" GASFunctionRef* sub_140da58b0(GASFunctionRef* constructor /* src: GUE
         Struct_140da58b0_v10* colorTransformProto = (Struct_140da58b0_v10*)GASColorTransformProto_ctor(protoMemory, &s, prototype, constructor);
         object = (Struct_140da58b0_v6*)colorTransformProto;
         if (colorTransformProto)
-            colorTransformProto->unk10 = (colorTransformProto->unk10 + 1) & 0x8FFFFFFF;
+            colorTransformProto->refCount = (colorTransformProto->refCount + 1) & 0x8FFFFFFF;
     }
     long long savedObject = (long long)object;
     int nameKey = 0x10;
@@ -97,9 +97,9 @@ extern "C" GASFunctionRef* sub_140da58b0(GASFunctionRef* constructor /* src: GUE
     GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add((long long**)((long long*)globalContext + 0xA0), (long long*)globalContext + 0xA0, (void**)keyValues, 0xB8908FFCB768F015ULL);
     Struct_140da58b0_v11* releasedProto = (Struct_140da58b0_v11*)savedObject;
     if (releasedProto) {
-        unsigned int unk10 = releasedProto->unk10;
+        unsigned int unk10 = releasedProto->refCount;
         if (unk10 & 0x3FFFFFF) {
-            releasedProto->unk10 = unk10 - 1;
+            releasedProto->refCount = unk10 - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)releasedProto);
         }
     }
@@ -111,9 +111,9 @@ extern "C" GASFunctionRef* sub_140da58b0(GASFunctionRef* constructor /* src: GUE
         (char*)&globalContext->FlashGeomPackage->objectInterfaceVtable, &s, (long long*)globalContext + 0x12, value, &nameKey);
     GASValue_dtor((char*)keyValues);
     if (object) {
-        unsigned int unk10 = object->unk10;
+        unsigned int unk10 = object->refCount;
         if (unk10 & 0x3FFFFFF) {
-            object->unk10 = unk10 - 1;
+            object->refCount = unk10 - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)object);
         }
     }

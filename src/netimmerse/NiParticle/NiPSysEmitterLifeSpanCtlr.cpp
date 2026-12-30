@@ -16,7 +16,7 @@ namespace {
 // Struct_140faea20_subject: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140faea20_subject {
     unsigned char _pad_0[0x168];
-    Struct_140faea20_chainNode* unk168;  // 168
+    Struct_140faea20_chainNode* modifierList;  // 168  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140faea20_subject) == 0x170, "Struct_140faea20_subject layout");
 }
@@ -43,7 +43,7 @@ namespace {
 struct Struct_140faea20_chainNode {
     Struct_140faea20_chainNode* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    Struct_140faea20_entry* unk10;  // 10
+    Struct_140faea20_entry* modifier;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140faea20_chainNode) == 0x18, "Struct_140faea20_chainNode layout");
 }
@@ -62,7 +62,7 @@ namespace {
 struct Struct_140faea20_entry {
     Struct_140faea20_unk00* unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* name;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140faea20_entry) == 0x18, "Struct_140faea20_entry layout");
 }
@@ -153,15 +153,15 @@ bool NiPSysEmitterLifeSpanCtlr::InterpTargetIsCorrectType(NiObjectNET* subject /
     // base check first: the modifier-level test must pass before walking the list
     if (!((NiPSysModifierCtlr*)this)->InterpTargetIsCorrectType((char*)subject))
         return 0;
-    Struct_140faea20_chainNode* chainNode = ((Struct_140faea20_subject*)subject)->unk168;  // src: GUESS (medium) head of list at subject+0x168
+    Struct_140faea20_chainNode* chainNode = ((Struct_140faea20_subject*)subject)->modifierList;  // src: GUESS (medium) head of list at subject+0x168
     if (!chainNode)
         return 0;
     Struct_140faea20_entry* entry;  // src: GUESS (medium) list entry whose payload matches this->unk50
     for (;;) {
-        entry = chainNode->unk10;
+        entry = chainNode->modifier;
         chainNode = chainNode->next;
         if (entry) {
-            if (entry->unk10 == *(void**)&this->modifierName)
+            if (entry->name == *(void**)&this->modifierName)
                 break;
         }
         if (!chainNode)

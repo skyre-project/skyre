@@ -8,12 +8,12 @@ namespace {
 // Struct_140b1a5e0_internalStateOut: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b1a5e0_internalStateOut {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
-    int unk50;                          // 50
-    char unk54;                         // 54
+    unsigned char nextSampleEvents[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char nextSampleReals[0x10];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char nextSampleBools[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char nextSampleInts[0x10];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int time;                          // 50  src: GUESS (medium)
+    char isEnabled;                         // 54  src: GUESS (medium)
     unsigned char _pad_55[0x3];
 };
 static_assert(sizeof(Struct_140b1a5e0_internalStateOut) == 0x58, "Struct_140b1a5e0_internalStateOut layout");
@@ -51,10 +51,10 @@ struct HkArrayInt {
 }  // namespace
 
 extern "C" void sub_140b1a5e0(hkbSequence* self /* src: GUESS (high) */, Struct_140b1a5e0_internalStateOut* internalStateOut /* name src: FO4_PDB */) {
-    ((HkArrayInt*)&internalStateOut->unk10)->copyFrom(*(const HkArrayInt*)(unsigned char(*)[0x10]) & self->nextSampleEvents.data);
-    ((HkArrayInt*)&internalStateOut->unk20)->copyFrom(*(const HkArrayInt*)(unsigned char(*)[0x10]) & self->nextSampleReals.data);
-    ((HkArrayInt*)&internalStateOut->unk30)->copyFrom(*(const HkArrayInt*)(unsigned char(*)[0x10]) & self->nextSampleBools.data);
-    ((HkArrayInt*)&internalStateOut->unk40)->copyFrom(*(const HkArrayInt*)(unsigned char(*)[0x10]) & self->nextSampleInts.data);
-    internalStateOut->unk50 = *(int*)&self->time;
-    internalStateOut->unk54 = *(char*)&self->isEnabled;
+    ((HkArrayInt*)&internalStateOut->nextSampleEvents)->copyFrom(*(const HkArrayInt*)(unsigned char(*)[0x10]) & self->nextSampleEvents.data);
+    ((HkArrayInt*)&internalStateOut->nextSampleReals)->copyFrom(*(const HkArrayInt*)(unsigned char(*)[0x10]) & self->nextSampleReals.data);
+    ((HkArrayInt*)&internalStateOut->nextSampleBools)->copyFrom(*(const HkArrayInt*)(unsigned char(*)[0x10]) & self->nextSampleBools.data);
+    ((HkArrayInt*)&internalStateOut->nextSampleInts)->copyFrom(*(const HkArrayInt*)(unsigned char(*)[0x10]) & self->nextSampleInts.data);
+    internalStateOut->time = *(int*)&self->time;
+    internalStateOut->isEnabled = *(char*)&self->isEnabled;
 }

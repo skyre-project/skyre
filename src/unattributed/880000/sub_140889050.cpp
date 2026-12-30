@@ -20,17 +20,17 @@ static_assert(sizeof(Struct_140889050_unk00) == 0x140, "Struct_140889050_unk00 l
 namespace {
 // Struct_140889050_threadSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140889050_threadSlot {
-    Struct_140889050_unk00* unk00;  // 00
+    Struct_140889050_unk00* currentThread;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140889050_threadSlot) == 0x8, "Struct_140889050_threadSlot layout");
 }
 
 extern "C" void sub_140889050(char* self /* src: GUESS (low) */) {
     Struct_140889050_threadSlot* threadSlot = (Struct_140889050_threadSlot*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x6a0);  // src: GUESS (medium) TLS-indexed per-thread block
-    unsigned int result = ConditionalChildSelector_SelectChild(self + 1, threadSlot->unk00->unk138, 0xFFFFFFFF);  // src: GUESS (medium) lookup result, 0xFFFFFFFF = miss
+    unsigned int result = ConditionalChildSelector_SelectChild(self + 1, threadSlot->currentThread->unk138, 0xFFFFFFFF);  // src: GUESS (medium) lookup result, 0xFFFFFFFF = miss
     if (result != 0xFFFFFFFF)
-        return CombatBehaviorThread_Descend(threadSlot->unk00, (char*)(unsigned long long)result);
-    CombatBehaviorThread_SetStatus(threadSlot->unk00, (char*)1);
+        return CombatBehaviorThread_Descend(threadSlot->currentThread, (char*)(unsigned long long)result);
+    CombatBehaviorThread_SetStatus(threadSlot->currentThread, (char*)1);
     // CombatBehaviorThread::Ascend
-    return CombatBehaviorThread_Ascend(threadSlot->unk00);
+    return CombatBehaviorThread_Ascend(threadSlot->currentThread);
 }

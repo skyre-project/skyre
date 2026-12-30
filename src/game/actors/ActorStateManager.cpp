@@ -330,9 +330,9 @@ namespace {
 // Struct_1406e2110_actor_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406e2110_actor_2 {
     unsigned char _pad_0[0xB8];
-    void* unkB8;  // B8
+    void* actorValueOwner;  // B8  src: GUESS (medium)
     unsigned char _pad_C0[0xA0];
-    void* unk160;  // 160
+    void* combatController;  // 160  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_1406e2110_actor_2) == 0x168, "Struct_1406e2110_actor_2 layout");
 }
@@ -340,7 +340,7 @@ namespace {
 // Struct_1406e2110_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406e2110_p {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int flags;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406e2110_p) == 0x2C, "Struct_1406e2110_p layout");
 }
@@ -366,7 +366,7 @@ namespace {
 // Struct_1406e2110_actor_unk40: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1406e2110_actor::unk40; class not known)
 struct Struct_1406e2110_actor_unk40 {
     unsigned char _pad_0[0x130];
-    void* unk130;  // 130
+    void* attackDataMap;  // 130  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406e2110_actor_unk40) == 0x138, "Struct_1406e2110_actor_unk40 layout");
 }
@@ -592,15 +592,15 @@ bool ActorStateManager::TestInterpretedAction(TESActionData* action /* src: GUES
         TESObjectREFR* actor = 0;  // src: GUESS (medium)
         if ((char)target->formType == 0x3e) actor = target;
         if (actor) {
-            Struct_1406e2110_extra* extra = (Struct_1406e2110_extra*)(((Struct_1406e2110_actor_2*)actor)->unk160);  // src: GUESS (low)
+            Struct_1406e2110_extra* extra = (Struct_1406e2110_extra*)(((Struct_1406e2110_actor_2*)actor)->combatController);  // src: GUESS (low)
             if (!(extra && !extra->unk43 && !extra->unk42)) {
                 Ref72 g;  // looked-up counted form ref, released by destructor (src: GUESS (low))
                 g.p = 0;
-                BGSAttackDataMap_Find_AttackDataMap(((Struct_1406e2110_actor_unk40*)actor->data.objectReference)->unk130, &action->animEvent, &g.p);
+                BGSAttackDataMap_Find_AttackDataMap(((Struct_1406e2110_actor_unk40*)actor->data.objectReference)->attackDataMap, &action->animEvent, &g.p);
                 if (g.p) {
                     // flags bit 2 on the looked-up form short-circuits to the flash path
-                    if (((unsigned char)(((Struct_1406e2110_p*)g.p)->unk28 >> 2) & 1) && ((Actor*)actor)->IsPowerAttackCoolingDown()) goto L14;
-                    if (CombatFormulas_CalcAttackActionPointsDrain(&(((Struct_1406e2110_actor_2*)actor)->unkB8), (BGSAttackData*)g.p) > 0.0f && ((ActorValueOwner*)&(((Struct_1406e2110_actor_2*)actor)->unkB8))->GetActorValue(0x1a) <= 0.0f) {
+                    if (((unsigned char)(((Struct_1406e2110_p*)g.p)->flags >> 2) & 1) && ((Actor*)actor)->IsPowerAttackCoolingDown()) goto L14;
+                    if (CombatFormulas_CalcAttackActionPointsDrain(&(((Struct_1406e2110_actor_2*)actor)->actorValueOwner), (BGSAttackData*)g.p) > 0.0f && ((ActorValueOwner*)&(((Struct_1406e2110_actor_2*)actor)->actorValueOwner))->GetActorValue(0x1a) <= 0.0f) {
                         if ((char*)actor != TESObjectREFR_pPlayerRefr) {
                         L15:
                             ok = false;

@@ -19,11 +19,11 @@ namespace {
 // Struct_140a01640_functor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a01640_functor {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned int flags;                 // 0C  src: GUESS (low)
-    unsigned int unk10;                 // 10
+    unsigned int actorHandle;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    void* unk18;  // 18
+    void* virtualMachine;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a01640_functor) == 0x20, "Struct_140a01640_functor layout");
 }
@@ -80,11 +80,11 @@ extern "C" char sub_140a01640(BSScript__Internal__VirtualMachine* owner /* src: 
     Struct_140a01640_functor* functor = (Struct_140a01640_functor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium) MoveToPackLocFunctor
     if (functor) {
         unsigned* formIdPtr = ((Actor*)ref)->GetActorHandle(&refId);  // src: GUESS (low)
-        functor->unk08 = 0;
+        functor->refCount = 0;
         functor->flags = flags;
         functor->unk00 = SkyrimScript_MoveToPackLocFunctor_vftable;
-        functor->unk10 = *formIdPtr;
-        functor->unk18 = owner;
+        functor->actorHandle = *formIdPtr;
+        functor->virtualMachine = owner;
         if (owner)
             _InterlockedIncrement((volatile long*)&owner->_refCount);
     } else {
@@ -92,7 +92,7 @@ extern "C" char sub_140a01640(BSScript__Internal__VirtualMachine* owner /* src: 
     }
     void* functorRef = functor;  // src: GUESS (medium)
     if (functor)
-        _InterlockedIncrement((volatile long*)&functor->unk08);
+        _InterlockedIncrement((volatile long*)&functor->refCount);
     Hold g = {(char*)functor};
     bool queued = GameVM_pInstance->QueuePostRenderCall(&functorRef);  // src: GUESS (medium)
     return queued;  // src: GUESS (low)

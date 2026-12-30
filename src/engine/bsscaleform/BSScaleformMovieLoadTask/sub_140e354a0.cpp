@@ -7,8 +7,8 @@ struct Opaque_140e354a0_unusedCtx;
 namespace {
 // Struct_140e354a0_argList: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e354a0_argList {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long args;           // 00  src: GUESS (medium)
+    unsigned long long argCount;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e354a0_argList) == 0x10, "Struct_140e354a0_argList layout");
 }
@@ -17,9 +17,9 @@ namespace {
 // Struct_140e354a0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e354a0_obj {
     unsigned char _pad_0[0x38];
-    unsigned int unk38;  // 38
+    unsigned int color;  // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x6];
-    unsigned short unk42;  // 42
+    unsigned short presentMask;  // 42  src: GUESS (medium)
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_140e354a0_obj) == 0x48, "Struct_140e354a0_obj layout");
@@ -28,8 +28,8 @@ static_assert(sizeof(Struct_140e354a0_obj) == 0x48, "Struct_140e354a0_obj layout
 namespace {
 // Struct_140e354a0_objList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e354a0_objList {
-    unsigned long long unk00;           // 00
-    long long unk08;                    // 08
+    unsigned long long entries;           // 00  src: GUESS (medium)
+    long long count;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e354a0_objList) == 0x10, "Struct_140e354a0_objList layout");
 }
@@ -52,10 +52,10 @@ extern "C" long long sub_140e354a0(Opaque_140e354a0_unusedCtx* unusedCtx /* src:
     int ch;  // src: GUESS (medium) current character
     unsigned char chLow;  // src: GUESS (low) low byte of ch
 
-    arg = (unsigned int*)argList->unk00;
+    arg = (unsigned int*)argList->args;
     index = 0;
     ret = 0;
-    if (*arg != 2 || (ret = 1, argList->unk08 >= 2)) {
+    if (*arg != 2 || (ret = 1, argList->argCount >= 2)) {
         ret *= 3;
         if (arg[2 * ret] == 4 && *(unsigned long long*)&arg[2 * ret + 4] == 7) {
             charPtr = (unsigned short*)((char*)*(unsigned long long*)&arg[2 * ret + 2] + 2);
@@ -95,17 +95,17 @@ extern "C" long long sub_140e354a0(Opaque_140e354a0_unusedCtx* unusedCtx /* src:
                 goto LABEL_12;
             }
         LABEL_14:
-            if (objList->unk08) {
+            if (objList->count) {
                 packedRgb = parsedValue & 0xFFFFFF;
                 do {
-                    ret = objList->unk00;
+                    ret = objList->entries;
                     obj = (Struct_140e354a0_obj*)*(long long*)(ret + 8 * index);
                     index++;
                     // Replace the low 24 bits at +0x38 and set flag bit 0 at +0x42.
-                    obj->unk38 &= 0xFF000000;
-                    obj->unk38 |= packedRgb;
-                    obj->unk42 |= 1;
-                } while (index < (unsigned long long)objList->unk08);
+                    obj->color &= 0xFF000000;
+                    obj->color |= packedRgb;
+                    obj->presentMask |= 1;
+                } while (index < (unsigned long long)objList->count);
             }
             return ret;
         }

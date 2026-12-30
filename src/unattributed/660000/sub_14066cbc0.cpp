@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_14066cbc0_slot_unk00) == 0x10, "Struct_14066cbc0_slo
 namespace {
 // Struct_14066cbc0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14066cbc0_slot {
-    Struct_14066cbc0_slot_unk00* unk00;  // 00
+    Struct_14066cbc0_slot_unk00* node;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14066cbc0_slot) == 0x8, "Struct_14066cbc0_slot layout");
 }
@@ -31,11 +31,11 @@ namespace {
 // Struct_14066cbc0_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14066cbc0_target {
     unsigned char _pad_0[0xF4];
-    unsigned int unkF4;  // F4
+    unsigned int flags;  // F4  src: GUESS (medium)
     unsigned char _pad_F8[0x11];
-    char unk109;  // 109
+    char fadeFlags;  // 109  src: GUESS (low)
     unsigned char _pad_10A[0x26];
-    float unk130;  // 130
+    float fadeCooldown;  // 130  src: GUESS (low)
     unsigned char _pad_134[0x4];
 };
 static_assert(sizeof(Struct_14066cbc0_target) == 0x138, "Struct_14066cbc0_target layout");
@@ -47,13 +47,13 @@ extern "C" char DAT_1420d663c[];
 
 extern "C" float sub_14066cbc0(Opaque_14066c370_owner* owner /* src: GUESS (low) */, Struct_14066cbc0_slot* slot /* src: GUESS (medium) */) {
     float value;  // src: GUESS (medium)
-    if (slot->unk00) {
-        Struct_14066cbc0_target* target = (Struct_14066cbc0_target*)(char*)((NiObject*)slot->unk00)->AsFadeNode();  // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
+    if (slot->node) {
+        Struct_14066cbc0_target* target = (Struct_14066cbc0_target*)(char*)((NiObject*)slot->node)->AsFadeNode();  // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
         // Queue only when the target is not flagged, the global gate is set, and no cooldown is active.
-        if (!target || ((target->unkF4 >> 15) & 1) || !BSFadeNode_bFadeEnabled[0] || (value = 0.0f, target->unk130 > 0.0f) || (target->unk109 & 4)) {
+        if (!target || ((target->flags >> 15) & 1) || !BSFadeNode_bFadeEnabled[0] || (value = 0.0f, target->fadeCooldown > 0.0f) || (target->fadeFlags & 4)) {
             // Take a reference on the handle before handing it off.
-            _InterlockedIncrement((volatile long*)&slot->unk00->unk08);
-            return ((float (*)(char**, void*, char*, int))BSJobs_JobList_AddJob)((char**)owner, (void*)sub_14066c180, (char*)slot->unk00, 0);
+            _InterlockedIncrement((volatile long*)&slot->node->unk08);
+            return ((float (*)(char**, void*, char*, int))BSJobs_JobList_AddJob)((char**)owner, (void*)sub_14066c180, (char*)slot->node, 0);
         }
     }
     return value;  // src: GUESS (low)

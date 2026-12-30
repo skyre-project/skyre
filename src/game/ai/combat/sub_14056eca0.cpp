@@ -9,13 +9,13 @@ namespace {
 // Struct_14056eca0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14056eca0_self {
     unsigned char _pad_0[0x4];
-    float unk04;                        // 04
+    float radius;                        // 04  src: GUESS (low)
     unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
     float unk18;                        // 18
     unsigned char _pad_1C[0xC];
-    float unk28;                        // 28
-    float unk2C;                        // 2C
-    float unk30;                        // 30
+    float centerX;                        // 28  src: GUESS (medium)
+    float centerY;                        // 2C  src: GUESS (medium)
+    float centerZ;                        // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_14056eca0_self) == 0x38, "Struct_14056eca0_self layout");
@@ -42,9 +42,9 @@ extern "C" unsigned int sub_14056eca0(Struct_14056eca0_self* self /* src: GUESS 
     _mm_storeu_ps(blk.v1, _mm_loadu_ps((float*)&self->unk08));
     blk.hdr = g_InitCollisionPairDispatchTable_index_6;
     _mm_storeu_ps(blk.v2, _mm_loadu_ps(&self->unk18));
-    blk.a = self->unk04;
-    blk.z[0] = self->unk28 - ctx[10];
-    blk.z[1] = self->unk2C - ctx[11];
-    blk.z[2] = self->unk30 - ctx[12];
+    blk.a = self->radius;
+    blk.z[0] = self->centerX - ctx[10];
+    blk.z[1] = self->centerY - ctx[11];
+    blk.z[2] = self->centerZ - ctx[12];
     return (unsigned int)(bool)(sub_14056b580(&blk, ctx + 1));
 }

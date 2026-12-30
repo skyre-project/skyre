@@ -36,7 +36,7 @@ namespace {
 // Struct_14082dcd0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14082dcd0_obj {
     unsigned char _pad_0[0xB8];
-    unsigned char unkB8[0x8];  // B8  src: SHAPE (embedded object: address only)
+    unsigned char actorValueOwner[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14082dcd0_obj) == 0xC0, "Struct_14082dcd0_obj layout");
 }
@@ -45,7 +45,7 @@ namespace {
 // Struct_14082dcd0_base: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14082dcd0_base {
     unsigned char _pad_0[0x200];
-    unsigned short unk200;  // 200
+    unsigned short armorRating;  // 200  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14082dcd0_base) == 0x202, "Struct_14082dcd0_base layout");
 }
@@ -54,11 +54,11 @@ namespace {
 // Struct_14082dcd0_controller: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14082dcd0_controller {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int attackerHandle;  // 28  src: GUESS (low) (field of CombatController)
     unsigned char _pad_2C[0x9C];
-    int unkC8;  // C8
+    int cacheCount;  // C8  src: GUESS (low) (field of CombatController)
     unsigned char _pad_CC[0x4];
-    void* unkD0;  // D0
+    void* cachedAttacker;  // D0  src: GUESS (low) (field of CombatController)
 };
 static_assert(sizeof(Struct_14082dcd0_controller) == 0xD8, "Struct_14082dcd0_controller layout");
 }
@@ -155,11 +155,11 @@ float CombatInventoryItemShield::CalculateScore(void* apCombatController /* name
     Struct_14082dcd0_controller* controller = (Struct_14082dcd0_controller*)apCombatController;
     Struct_14082dcd0_base* base = (Struct_14082dcd0_base*)this->item;  // src: GUESS (medium) item form whose u16 at +0x200 scales the result
     Handle h;  // src: GUESS (medium) handle read from the controller (id or direct pointer)
-    if (controller->unkC8) {
-        h.ptr = (char*)controller->unkD0;
+    if (controller->cacheCount) {
+        h.ptr = (char*)controller->cachedAttacker;
         h.id = 0;
     } else {
-        h.id = controller->unk28;
+        h.id = controller->attackerHandle;
         h.ptr = 0;
     }
     char* out = 0;  // src: GUESS (medium) resolved object returned by the handle lookup
@@ -173,8 +173,8 @@ float CombatInventoryItemShield::CalculateScore(void* apCombatController /* name
     } else {
         obj = (Struct_14082dcd0_obj*)h.ptr;
     }
-    float scale = (float)base->unk200 * 0.01f;  // src: GUESS (medium) u16 field scaled by 1%
-    ActorValueOwner* o = (ActorValueOwner*)&obj->unkB8;  // src: GUESS (medium) embedded sub-object holding the getter vtable
+    float scale = (float)base->armorRating * 0.01f;  // src: GUESS (medium) u16 field scaled by 1%
+    ActorValueOwner* o = (ActorValueOwner*)&obj->actorValueOwner;  // src: GUESS (medium) embedded sub-object holding the getter vtable
     float r = o->GetActorValue(9);  // src: GUESS (low) raw getter result
     return r * scale * 0.01f;
 }

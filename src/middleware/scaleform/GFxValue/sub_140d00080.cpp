@@ -10,7 +10,7 @@ namespace {
 // Struct_140d00080_v18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d00080_v18 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d00080_v18) == 0x14, "Struct_140d00080_v18 layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_140d00080_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d00080_v7 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d00080_v7) == 0x14, "Struct_140d00080_v7 layout");
 }
@@ -38,9 +38,9 @@ namespace {
 // Struct_140d00080_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d00080_a1 {
     unsigned char _pad_0[0x58];
-    void* unk58;  // 58
+    void* targetCharacter;  // 58  src: GUESS (low)
     unsigned char _pad_60[0x2448];
-    Struct_140d00080_a1_unk24A8* unk24A8;  // 24A8
+    Struct_140d00080_a1_unk24A8* variableCache;  // 24A8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d00080_a1) == 0x24B0, "Struct_140d00080_a1 layout");
 }
@@ -58,9 +58,9 @@ static_assert(sizeof(Struct_140d00080_v10) == 0x10, "Struct_140d00080_v10 layout
 namespace {
 // Struct_140d00080_v16: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d00080_v16 {
-    void* unk00;  // 00
+    void* chars;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d00080_v16) == 0x18, "Struct_140d00080_v16 layout");
@@ -82,20 +82,20 @@ extern "C" long long sub_140d00080(Struct_140d00080_a1* self, long long ppathToV
     long long textHandle;
     long long varname;
     long long pbuff = 0;
-    char* unk58 = (char*)self->unk58;
+    char* unk58 = (char*)self->targetCharacter;
     if (!unk58)
         return 0;
     GASEnvironment* environment = (GASEnvironment*)(*(void* (**)(void*))(*(char**)unk58 + 0xE0))(unk58);
     Struct_140d00080_v7* stringNode = (Struct_140d00080_v7*)GASStringManager_CreateStringNode_09c80((void*)((GASGlobalContext*)((void*)environment->StringContext_pContext))->StringManager, (void*)ppathToVar);
     varname = (long long)stringNode;
-    ++stringNode->unk10;
+    ++stringNode->refCount;
     presult[0] = 0;
     if (GASEnvironment_GetVariable(environment, &varname, presult, 0, 0, 0, 0)) {
-        self->unk24A8->unk30 = 0;
-        GArrayDataBase_GASString_Resize(&self->unk24A8->unk10, 1);
+        self->variableCache->unk30 = 0;
+        GArrayDataBase_GASString_Resize(&self->variableCache->unk10, 1);
         GASValue_ToStringImpl(presult, &textHandle, (long long)environment, -1, 0);
         int length = GASString_GetLength(&textHandle);
-        Struct_140d00080_v10* unk24A8 = (Struct_140d00080_v10*)self->unk24A8;
+        Struct_140d00080_v10* unk24A8 = (Struct_140d00080_v10*)self->variableCache;
         unsigned paddedSize = 2 * (unsigned)length + 0x1001;
         unsigned unk08 = unk24A8->size;
         unsigned clampedSize = paddedSize & 0xFFFFF000;
@@ -112,12 +112,12 @@ extern "C" long long sub_140d00080(Struct_140d00080_a1* self, long long ppathToV
         pbuff = (long long)unk24A8->pbuff;
         GUTF8Util_DecodeString((void*)pbuff, *(void**)textHandle, 0xFFFFFFFFFFFFFFFFull);
         Struct_140d00080_v16* decodedNode = (Struct_140d00080_v16*)textHandle;
-        if (--decodedNode->unk10 == 0)
+        if (--decodedNode->refCount == 0)
             GASStringNode_ReleaseNode((Obj*)decodedNode);
     }
     GASValue_dtor(presult);
     Struct_140d00080_v18* nameNode = (Struct_140d00080_v18*)varname;
-    if (--nameNode->unk10 == 0)
+    if (--nameNode->refCount == 0)
         GASStringNode_ReleaseNode((Obj*)nameNode);
     return pbuff;
 }

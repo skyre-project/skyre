@@ -15,9 +15,9 @@ namespace {
 // Struct_140e0b1d0_posStream: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e0b1d0_posStream {
     unsigned char _pad_0[0x4C];
-    int unk4C;                          // 4C
-    int unk50;                          // 50
-    int unk54;                          // 54
+    int bufferPos;                          // 4C  src: GUESS (medium)
+    int dataSize;                          // 50  src: GUESS (medium)
+    int filePos;                          // 54  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e0b1d0_posStream) == 0x58, "Struct_140e0b1d0_posStream layout");
 }
@@ -26,9 +26,9 @@ namespace {
 // Struct_140e0b1d0_primaryStream: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e0b1d0_primaryStream {
     unsigned char _pad_0[0x4C];
-    int unk4C;                          // 4C
-    int unk50;                          // 50
-    int unk54;                          // 54
+    int bufferPos;                          // 4C  src: GUESS (medium)
+    int dataSize;                          // 50  src: GUESS (medium)
+    int filePos;                          // 54  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e0b1d0_primaryStream) == 0x58, "Struct_140e0b1d0_primaryStream layout");
 }
@@ -65,7 +65,7 @@ extern "C" void sub_140e0b1d0(Struct_140e0ec50* self /* src: GUESS (medium) */) 
     if (!primaryStream) {
         primaryStream = (Struct_140e0b1d0_primaryStream*)defStream;
     }
-    int curPos = primaryStream->unk54 - primaryStream->unk50 + primaryStream->unk4C;  // src: GUESS (medium)
+    int curPos = primaryStream->filePos - primaryStream->dataSize + primaryStream->bufferPos;  // src: GUESS (medium)
     GFxLogBase_LogParse_2b8b0(&self->unk20[0], "  GFx_DefineBitsJpeg3Loader: charid = %d pos = %d\n", charId, curPos);
 
     unsigned int alphaOff = GFxLoadProcess_ReadU32(self);  // src: GUESS (medium)
@@ -74,7 +74,7 @@ extern "C" void sub_140e0b1d0(Struct_140e0ec50* self /* src: GUESS (medium) */) 
     if (!posStream) {
         posStream = (Struct_140e0b1d0_posStream*)defStream;
     }
-    int targetPos = posStream->unk54 - posStream->unk50 + posStream->unk4C + (int)alphaOff;  // src: GUESS (medium)
+    int targetPos = posStream->filePos - posStream->dataSize + posStream->bufferPos + (int)alphaOff;  // src: GUESS (medium)
 
     GFxRasterImage* img = nullptr;  // src: GUESS (medium)
     void* zlib = stateHolder->zlib;  // src: GUESS (medium)

@@ -10,7 +10,7 @@ namespace {
 // Struct_141347cd0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141347cd0_a1 {
     unsigned char _pad_0[0xB690];
-    unsigned char unkB690[0x18];        // B690  src: SHAPE (embedded object: address only)
+    unsigned char functionTable[0x18];        // B690  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* unkB6A8;                      // B6A8
     unsigned char _pad_B6B0[0x10];
     void* unkB6C0;  // B6C0
@@ -78,7 +78,7 @@ extern "C" void** sub_141347cd0(Struct_141347cd0_a1* owner /* src: GUESS (low) *
     if (proc) {
         void* table = ((void* (*)())proc)();
         if (table) {
-            crt_memcpy_s_49690(&owner->unkB690, 0x100, table, 0x100);
+            crt_memcpy_s_49690(&owner->functionTable, 0x100, table, 0x100);
             if (owner->unkB6A8 && owner->unkB6C0 &&
                 owner->unkB758 && owner->unkB760) {
                 out[0] = sp.ptr;

@@ -1093,13 +1093,13 @@ __forceinline void NoteEvent(Group* group, Enemy* enemy, const DetectionState* d
 namespace {
 // Struct_14081a690_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14081a690_elem {
-    unsigned int unk00;                 // 00
-    int unk04;                          // 04
-    float unk08;                        // 08
+    unsigned int targetHandle;                 // 00  src: GUESS (medium)
+    int detectionLevel;                          // 04  src: GUESS (medium)
+    float stealthPoints;                        // 08  src: GUESS (low)
     unsigned char _pad_C[0x80];
     float outFloat;  // 8C  src: GUESS (low)
     unsigned char _pad_90[0x16];
-    unsigned char unkA6;  // A6
+    unsigned char flags;  // A6  src: GUESS (medium)
     unsigned char _pad_A7[0x1];
 };
 static_assert(sizeof(Struct_14081a690_elem) == 0xA8, "Struct_14081a690_elem layout");
@@ -1260,9 +1260,9 @@ namespace {
 // Struct_14081cd70_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14081cd70_obj {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk28[0xC0];          // 28  src: SHAPE (embedded object: address only)
-    unsigned int unkE8;                 // E8
+    unsigned char refObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char refCount[0xC0];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int boolBits;                 // E8  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_14081cd70_obj) == 0xEC, "Struct_14081cd70_obj layout");
 }
@@ -1700,7 +1700,7 @@ namespace {
 // Struct_14081f4d0_proc: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14081f4d0_proc {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* state;  // 08  src: GUESS (low) (field of CombatController)
 };
 static_assert(sizeof(Struct_14081f4d0_proc) == 0x10, "Struct_14081f4d0_proc layout");
 }
@@ -1709,7 +1709,7 @@ namespace {
 struct Struct_14081f4d0_entry {
     unsigned char _pad_0[0x4];
     float playerStrength;                        // 04  src: GUESS (low)
-    float unk08;                        // 08
+    float combatStrength;                        // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14081f4d0_entry) == 0x10, "Struct_14081f4d0_entry layout");
@@ -1808,7 +1808,7 @@ struct Struct_14081fac0_e {
     unsigned char _pad_0[0x4];
     unsigned int unk04;  // 04
     unsigned char _pad_8[0x98];
-    unsigned int unkA0;  // A0
+    unsigned int refHandle;  // A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14081fac0_e) == 0xA4, "Struct_14081fac0_e layout");
 }
@@ -2077,7 +2077,7 @@ namespace {
 // Struct_140821930_refr_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140821930_refr_2 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char refObject[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140821930_refr_2) == 0x28, "Struct_140821930_refr_2 layout");
 }
@@ -2085,16 +2085,16 @@ namespace {
 // Struct_140821930_refr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140821930_refr {
     unsigned char _pad_0[0x104];
-    unsigned int unk104;  // 104
+    unsigned int targetHandle;  // 104  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140821930_refr) == 0x108, "Struct_140821930_refr layout");
 }
 namespace {
 // Struct_140821930_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140821930_entry {
-    unsigned int unk00;  // 00
+    unsigned int targetHandle;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xA0];
-    unsigned short unkA4;  // A4
+    unsigned short attackerCount;  // A4  src: GUESS (medium)
     unsigned char _pad_A6[0x2];
 };
 static_assert(sizeof(Struct_140821930_entry) == 0xA8, "Struct_140821930_entry layout");
@@ -2807,7 +2807,7 @@ bool CombatGroup::GetTargetDetectionData(Actor* keyObj /* src: GUESS (medium) */
         unsigned target = *id_ptr;  // src: GUESS (medium)
         while (true) {
             Struct_14081a690_elem* elem = &((Struct_14081a690_elem*)base)[(size_t)i];  // src: GUESS (medium)
-            if (elem->unk00 == target) {
+            if (elem->targetHandle == target) {
                 found = elem;
                 break;
             }
@@ -2816,14 +2816,14 @@ bool CombatGroup::GetTargetDetectionData(Actor* keyObj /* src: GUESS (medium) */
         }
     }
     if (found) {
-        int c = found->unk04;  // src: GUESS (medium)
+        int c = found->detectionLevel;  // src: GUESS (medium)
         // a level above zero does not count while +8 is above zero or flag bit 1 is set (as in sub_14081ad90)
-        const bool held = !(found->unk08 <= 0.0f) || ((found->unkA6 >> 1) & 1) != 0;
+        const bool held = !(found->stealthPoints <= 0.0f) || ((found->flags >> 1) & 1) != 0;
         val = c > 0 && held ? 0 : c;
         *outValue = val;
         *outFloat = found->outFloat;
-        outFlags->unk00 = found->unkA6 & 1;
-        *outFlag = ((found->unkA6 >> 1) & 1) != 0;
+        outFlags->unk00 = found->flags & 1;
+        *outFlag = ((found->flags >> 1) & 1) != 0;
     } else {
         *outValue = -1000;
         unsigned flt = 0xFF7FFFFFu;  // src: GUESS (medium) (bit pattern of -FLT_MAX)
@@ -3109,13 +3109,13 @@ void* CombatGroup::IsInCombatWithGuard() {
         obj = 0;
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handle, &obj);  // src: GUESS (low)
         if (obj) {
-            if ((obj->unkE8 & 0x40000000) != 0)
+            if ((obj->boolBits & 0x40000000) != 0)
                 break;
         }
         if (obj) {
             // release the handle's refcount block
-            char* refBlock = (char*)&obj->unk20;  // src: GUESS (medium) refcount block
-            int refs = _InterlockedExchangeAdd((volatile long*)&obj->unk28, -1) - 1;  // src: GUESS (medium) refcount after release
+            char* refBlock = (char*)&obj->refObject;  // src: GUESS (medium) refcount block
+            int refs = _InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) - 1;  // src: GUESS (medium) refcount after release
             if ((refs & 0x3FF) == 0)
                 ((NiRefObject*)refBlock)->DeleteThis();
         }
@@ -3123,8 +3123,8 @@ void* CombatGroup::IsInCombatWithGuard() {
             return 0;
     }
     // release the refcount block of the matched object before returning it
-    char* refBlock2 = (char*)&obj->unk20;  // src: GUESS (medium) refcount block
-    int refs2 = _InterlockedExchangeAdd((volatile long*)&obj->unk28, -1) - 1;  // src: GUESS (medium) refcount after release
+    char* refBlock2 = (char*)&obj->refObject;  // src: GUESS (medium) refcount block
+    int refs2 = _InterlockedExchangeAdd((volatile long*)&obj->refCount, -1) - 1;  // src: GUESS (medium) refcount after release
     if ((refs2 & 0x3FF) == 0)
         ((NiRefObject*)refBlock2)->DeleteThis();
     return obj;  // src: GUESS (low)
@@ -4012,20 +4012,20 @@ void CombatGroup::UpdateCombatStrength() {
                     if ((char*)actor == (*(char**)&g_pPlayer)) {
                         float playerStrength = Actor_GetCachedDPS((*(char**)&g_pPlayer));  // src: GUESS (confidence: medium)
                         entry->playerStrength = playerStrength;
-                        entry->unk08 = ((Actor*)(*(char**)&g_pPlayer))->CalculateCombatStrength(playerStrength);
+                        entry->combatStrength = ((Actor*)(*(char**)&g_pPlayer))->CalculateCombatStrength(playerStrength);
                     } else {
                         Struct_14081f4d0_proc* proc = (Struct_14081f4d0_proc*)actor->combatController;
                         if (proc) {
                             unsigned char res = CombatController_IsFleeing((char*)proc);
-                            entry->playerStrength = ((CombatState*)proc->unk08)->continuousDamageTaken;
-                            entry->unk08 = ((CombatState*)proc->unk08)->confidenceModifier;
+                            entry->playerStrength = ((CombatState*)proc->state)->continuousDamageTaken;
+                            entry->combatStrength = ((CombatState*)proc->state)->confidenceModifier;
                             if (res) {
                                 skipAdd = true;
                             }
                         }
                     }
                     if (!skipAdd) {
-                        float val8 = entry->unk08;
+                        float val8 = entry->combatStrength;
                         if (val8 >= 0.0f && 0.0f <= entry->playerStrength) {
                             this->memberCombatStrength = val8 + this->memberCombatStrength;
                             this->unkCC = this->unkCC + entry->playerStrength;
@@ -4070,7 +4070,7 @@ void CombatGroup::UpdateCombatStrength() {
                     } else {
                         Struct_14081f4d0_proc* proc = (Struct_14081f4d0_proc*)actor->combatController;
                         if (proc) {
-                            val = ((CombatState*)proc->unk08)->confidenceModifier;
+                            val = ((CombatState*)proc->state)->confidenceModifier;
                         } else {
                             val = actor->CalculateCombatStrength(defArg);
                         }
@@ -4178,7 +4178,7 @@ void CombatGroup::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */, void*
             Write((char*)buf, e + 8, 4);
             Write((char*)buf, e + 0xa4, 2);
             Write((char*)buf, e + 0xa6, 2);
-            WriteActorHandle((char*)buf, ((Struct_14081fac0_e*)e)->unkA0);
+            WriteActorHandle((char*)buf, ((Struct_14081fac0_e*)e)->refHandle);
             BGSWorldLocation_SaveGame(e + 0x10, buf);
             BGSWorldLocation_SaveGame(e + 0x28, buf);
             BGSWorldLocation_SaveGame(e + 0x40, buf);
@@ -4851,7 +4851,7 @@ void CombatGroup::UpdateAttackerCounts() {
     do {
         Struct_140821930_entry* entry = (Struct_140821930_entry*)((char*)self->unk08 + entryOff);  // src: GUESS (medium)
         // reset the per-record match counter before scanning handles
-        entry->unkA4 = 0;
+        entry->attackerCount = 0;
         if (handleCount) {
             uintptr_t handleOff = 0;  // src: GUESS (medium)
             u64 handleRemaining = handleCount;  // src: GUESS (medium)
@@ -4861,10 +4861,10 @@ void CombatGroup::UpdateAttackerCounts() {
                 ((bool (*)(void* handle /* src: GUESS (high) */, void* out /* src: GUESS (high) */))BSPointerHandleManagerInterface_GetSmartPointer_676c0)(&handle, &guard.p);
                 Struct_140821930_refr* refr = (Struct_140821930_refr*)guard.p;  // src: GUESS (medium)
                 if (refr && (char*)refr != (*(char**)&g_pPlayer)) {
-                    if (refr->unk104 == entry->unk00)
-                        ++entry->unkA4;
+                    if (refr->targetHandle == entry->targetHandle)
+                        ++entry->attackerCount;
                     // release the reference taken by the handle lookup
-                    NiRefObject* refCount = (NiRefObject*)((Struct_140821930_refr_2*)refr)->unk20;  // src: GUESS (medium)
+                    NiRefObject* refCount = (NiRefObject*)((Struct_140821930_refr_2*)refr)->refObject;  // src: GUESS (medium)
                     if (((_InterlockedExchangeAdd((volatile long*)&refCount->_refCount, -1) - 1) & 0x3FF) == 0) {
                         refCount->DeleteThis();
                     }

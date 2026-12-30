@@ -12,7 +12,7 @@ namespace {
 // Struct_14049e410_unk40: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14049e410_unk40 {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14049e410_unk40) == 0x1B, "Struct_14049e410_unk40 layout");
 }
@@ -21,7 +21,7 @@ namespace {
 // Struct_14049e410_form: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14049e410_form {
     unsigned char _pad_0[0x1A];
-    char unk1A;  // 1A
+    char formType;  // 1A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14049e410_form) == 0x1B, "Struct_14049e410_form layout");
 }
@@ -30,11 +30,11 @@ namespace {
 // Struct_14049e410_baseObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14049e410_baseObj {
     unsigned char _pad_0[0x1A];
-    char unk1A;  // 1A
+    char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
     unsigned char _pad_1B[0x25];
-    long long unk40;  // 40
+    long long baseObject;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0x14];
-    float unk5C;  // 5C
+    float locationZ;  // 5C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14049e410_baseObj) == 0x60, "Struct_14049e410_baseObj layout");
 }
@@ -43,7 +43,7 @@ namespace {
 // Struct_14049e410_bound: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14049e410_bound {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float z;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14049e410_bound) == 0xC, "Struct_14049e410_bound layout");
 }
@@ -116,7 +116,7 @@ void TESPackage::SetNeverRun(long long target, char on) {
 // NiPointer dtor yields the -2 EH frame.
 float TESPackage::GetPackageRadiusActorToRefTarget(long long* form /* src: GUESS (low) */, long long resolveCtx /* src: GUESS (low) */, long long resolveFlags /* src: GUESS (low) */) {
     SKD_FN(14049e410);
-    Actor* ownerRef = (Actor*)((((Struct_14049e410_form*)form)->unk1A == '>') ? form : 0);  // src: GUESS (low)
+    Actor* ownerRef = (Actor*)((((Struct_14049e410_form*)form)->formType == '>') ? form : 0);  // src: GUESS (low)
     char resolveOut[8];  // src: GUESS (low)
     char boundBuf1[12];  // src: GUESS (low)
     char boundBuf2[44];  // src: GUESS (low)
@@ -135,32 +135,32 @@ float TESPackage::GetPackageRadiusActorToRefTarget(long long* form /* src: GUESS
             return value;  // src: GUESS (low)
         }
         int cost;  // src: GUESS (high)
-        if (baseObj->unk40 == pXMarkerHeading || baseObj->unk40 == pXMarker) {
+        if (baseObj->baseObject == pXMarkerHeading || baseObj->baseObject == pXMarker) {
             cost = 0x14;
         } else {
             TESPackage* targetObj = (TESPackage*)ExtraDataList_GetPackageExtra((long long)&ownerRef->extraList);  // src: GUESS (low)
             if ((((char)this->packData.packType != '\x1c' || targetObj == nullptr || targetObj->packTarg == nullptr) &&
                  (this->packTarg == nullptr || (int)this->procedureType == 0x18)) ||
                 (cost = PackageTarget_GetTargValue((long long)this->packTarg), cost == 0)) {  // retail passes it in rcx (Hex-Rays dropped the argument, 2026-11-11)
-                long long baseRefCheck = (baseObj->unk1A == '>') ? (long long)baseObj : 0;  // src: GUESS (low)
+                long long baseRefCheck = (baseObj->formType == '>') ? (long long)baseObj : 0;  // src: GUESS (low)
                 value = fAIDistanceRadiusMinLocation;
                 if (baseRefCheck != 0)
                     return value;  // src: GUESS (low)
                 value = TESObjectREFR_GetModelBoundSize((long long)baseObj);  // src: GUESS (low)
                 cost = value;
-                unsigned char formTypeId = ((Struct_14049e410_unk40*)baseObj->unk40)->unk1A;  // src: GUESS (low)
+                unsigned char formTypeId = ((Struct_14049e410_unk40*)baseObj->baseObject)->formType;  // src: GUESS (low)
                 if ((0x23 < formTypeId || (0xc11000000ULL >> (formTypeId & 0x3f) & 1) == 0) && ownerRef != 0) {
                     float halfSize = sub_1406874a0((long long)ownerRef);  // src: GUESS (low)
                     cost = cost + (int)halfSize;
                     value = Actor_GetEyeLevel(ownerRef);  // src: GUESS (low)
                     float dist = (value + ownerRef->data.location.z) - halfSize;  // src: GUESS (low)
-                    value = baseObj->unk5C;
+                    value = baseObj->locationZ;
                     Struct_14049e410_bound* bound;  // src: GUESS (low)
                     if (value < dist &&
                         (bound = (Struct_14049e410_bound*)((VF)(*(const TESObjectREFR_vtbl**)form)->GetBoundMax)(form, boundBuf1),  // class: GUESS (confidence: medium) (read, not recorded)
-                         dist - value < bound->unk08 * 0.5f)) {
+                         dist - value < bound->z * 0.5f)) {
                         bound = (Struct_14049e410_bound*)((VF)(*(const TESObjectREFR_vtbl**)form)->GetBoundMax)(form, boundBuf2);  // class: GUESS (confidence: medium) (read, not recorded)
-                        cost = cost + (int)(bound->unk08 * 0.5f);
+                        cost = cost + (int)(bound->z * 0.5f);
                     }
                 }
                 value = fAIDistanceRadiusMinLocation;

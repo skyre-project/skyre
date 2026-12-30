@@ -7,7 +7,7 @@ struct Struct_141409440_result {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* number;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141409440_result) == 0x18, "Struct_141409440_result layout");
 }
@@ -18,7 +18,7 @@ struct Struct_141409440_src {
     unsigned char _pad_0[0x8];
     unsigned int unk08;  // 08
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* number;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141409440_src) == 0x18, "Struct_141409440_src layout");
 }
@@ -32,6 +32,6 @@ extern "C" void* sub_141409440(Struct_141409440_src* src) {
     unsigned int unk08 = src->unk08;
     result->unk00 = bnet_CustomData_DoubleValue_vftable;
     result->unk08 = unk08;
-    result->unk10 = src->unk10;
+    result->number = src->number;
     return result;
 }

@@ -8,7 +8,7 @@ namespace {
 // Struct_1410b0390_p1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410b0390_p1 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char vertexA[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410b0390_p1) == 0x38, "Struct_1410b0390_p1 layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_1410b0390_p2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410b0390_p2 {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+    unsigned char vertexB[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410b0390_p2) == 0x48, "Struct_1410b0390_p2 layout");
 }
@@ -26,9 +26,9 @@ namespace {
 // Struct_1410b0390_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410b0390_a2 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
-    float unk30;                        // 30
+    unsigned char vertexA[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char vertexB[0x10];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    float cylinderRadius;                        // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410b0390_a2) == 0x34, "Struct_1410b0390_a2 layout");
 }
@@ -48,16 +48,16 @@ extern "C" void sub_1410b0390(bhkRefObject* self, Struct_1410b0390_a2* info /* s
     bhkConvexShape_GetCinfo(self, info);
 
     Struct_1410b0390_p1* primaryShape = (Struct_1410b0390_p1*)self->referencedObject;
-    const Float4* primaryVector = primaryShape ? (const Float4*)&primaryShape->unk30 : &kVec4_Zero_copy2;
-    (*(Float4*)&info->unk10) = *primaryVector;
+    const Float4* primaryVector = primaryShape ? (const Float4*)&primaryShape->vertexA : &kVec4_Zero_copy2;
+    (*(Float4*)&info->vertexA) = *primaryVector;
 
     Struct_1410b0390_p2* secondaryShape = (Struct_1410b0390_p2*)self->referencedObject;
-    const Float4* secondaryVector = secondaryShape ? (const Float4*)&secondaryShape->unk40 : &kVec4_Zero_copy2;
-    (*(Float4*)&info->unk20) = *secondaryVector;
+    const Float4* secondaryVector = secondaryShape ? (const Float4*)&secondaryShape->vertexB : &kVec4_Zero_copy2;
+    (*(Float4*)&info->vertexB) = *secondaryVector;
 
     hkReferencedObject* shape = self->referencedObject;
     if (shape)
-        info->unk30 = hkpCylinderShape_GetCylRadius(shape);
+        info->cylinderRadius = hkpCylinderShape_GetCylRadius(shape);
     else
-        info->unk30 = 0.0f;
+        info->cylinderRadius = 0.0f;
 }

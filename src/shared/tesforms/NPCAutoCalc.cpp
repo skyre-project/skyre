@@ -11,22 +11,22 @@ namespace {
 // Struct_1403c9480_blk_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1403c9480_blk_el {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x10];  // 08
+    unsigned char record[0x10];  // 08  src: GUESS (low)
 };
 }
 namespace {
 // Struct_1403c9480_b: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403c9480_b {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char pairPool[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403c9480_b) == 0x10, "Struct_1403c9480_b layout");
 }
 namespace {
 // Struct_1403c9480_r: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403c9480_r {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int actorValue;                 // 00  src: GUESS (low)
+    unsigned int weight;                 // 04  src: GUESS (low)
     unsigned long long unk08;           // 08
     unsigned long long unk10;           // 10
 };
@@ -64,9 +64,9 @@ char* NPCAutoCalc::GetAVWeightPairPool() {
         if (blk) {
             *(unsigned long long*)blk = 0;
             for (unsigned k = 0; k < 21; ++k) {
-                Struct_1403c9480_r* r = (Struct_1403c9480_r*)&((Struct_1403c9480_blk_el*)blk)[k].unk08[0];
-                r->unk00 = 0xFFFFFFFFu;
-                r->unk04 = 0;
+                Struct_1403c9480_r* r = (Struct_1403c9480_r*)&((Struct_1403c9480_blk_el*)blk)[k].record[0];
+                r->actorValue = 0xFFFFFFFFu;
+                r->weight = 0;
                 r->unk08 = 0;
                 r->unk10 = 0;
             }
@@ -81,5 +81,5 @@ char* NPCAutoCalc::GetAVWeightPairPool() {
         } while (head != prev);
     }
     Struct_1403c9480_b* b = (Struct_1403c9480_b*)boot_tls668;
-    return b ? (char*)&b->unk08 : 0;
+    return b ? (char*)&b->pairPool : 0;
 }

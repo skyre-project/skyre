@@ -9,7 +9,7 @@ namespace {
 struct Struct_1412760c0_cur {
     unsigned char _pad_0[0x28];
     unsigned long long unk28;           // 28
-    char* unk30;                        // 30
+    char* text;                        // 30  src: GUESS (low)
     unsigned char _pad_38[0x8];
 };
 static_assert(sizeof(Struct_1412760c0_cur) == 0x40, "Struct_1412760c0_cur layout");
@@ -19,7 +19,7 @@ namespace {
 // Struct_1412760c0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412760c0_a1 {
     unsigned char _pad_0[0x150];
-    char* unk150;  // 150
+    char* entries;  // 150  src: GUESS (medium)
     unsigned char _pad_158[0x8];
     unsigned int count;  // 160  src: GUESS (low)
     unsigned char _pad_164[0x4];
@@ -31,9 +31,9 @@ namespace {
 // Struct_1412760c0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412760c0_a2 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412760c0_a2) == 0x18, "Struct_1412760c0_a2 layout");
 }
@@ -43,7 +43,7 @@ namespace {
 struct Struct_1412760c0_dst {
     unsigned char _pad_0[0x28];
     unsigned long long unk28;           // 28
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
+    unsigned char text[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412760c0_dst) == 0x38, "Struct_1412760c0_dst layout");
 }
@@ -82,27 +82,27 @@ struct FunctorGuard {
 }
 
 extern "C" char* sub_1412760c0(Struct_1412760c0_a1* source /* src: GUESS (medium) */, Struct_1412760c0_a2* dest /* src: GUESS (medium) */) {
-    Struct_1412760c0_cur* cur = (Struct_1412760c0_cur*)(source->count ? source->unk150 : 0);
+    Struct_1412760c0_cur* cur = (Struct_1412760c0_cur*)(source->count ? source->entries : 0);
     char* end;
     while (true) {
         unsigned int count = source->count;
-        end = count ? (source->unk150 + ((unsigned long long)count << 6)) : 0;
+        end = count ? (source->entries + ((unsigned long long)count << 6)) : 0;
         if ((char*)cur == end)
             break;
 
         unsigned int idx;
         {
             FunctorGuard fg(((char*)dest));
-            idx = BSTArrayBase_AddUninitialized((unsigned*)&dest->unk10, &fg.f, dest->unk08, 0x40);
+            idx = BSTArrayBase_AddUninitialized((unsigned*)&dest->count, &fg.f, dest->capacity, 0x40);
         }
         if (idx != 0xFFFFFFFFu) {
             Struct_1412760c0_dst* dst = (Struct_1412760c0_dst*)(*(char**)dest + ((unsigned long long)idx << 6));
             BSPlatform_ContentId_ContentId_Copy((Rec*)dst, (const Rec*)cur);
             dst->unk28 = cur->unk28;
-            BSStr* s = (BSStr*)&dst->unk30;
+            BSStr* s = (BSStr*)&dst->text;
             s->p = 0;
             s->len = 0;
-            const char* srcStr = cur->unk30;
+            const char* srcStr = cur->text;
             if (!srcStr)
                 srcStr = &str_Empty_19;
             BSString_Set_0d710(s, srcStr, 0);

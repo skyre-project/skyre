@@ -70,10 +70,10 @@ namespace {
 // Struct_14092cda0_params: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14092cda0_params {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int deviceType;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x1C];
-    float unk28;                        // 28
-    float unk2C;                        // 2C
+    float buttonValue;                        // 28  src: GUESS (medium)
+    float heldSeconds;                        // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14092cda0_params) == 0x30, "Struct_14092cda0_params layout");
 }
@@ -92,14 +92,14 @@ namespace {
 struct Struct_14092c660_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned char unk10[0x20];          // 10  src: SHAPE (embedded object: address only)
+    unsigned char uiMovie[0x20];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of FavoritesMenu)
     void* unk30;                        // 30
     unsigned char _pad_38[0x4];
     unsigned short unk3C;  // 3C
     unsigned char _pad_3E[0x2];
-    unsigned char unk40[0x18];          // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk58[0x10];          // 58  src: SHAPE (embedded object: address only)
-    unsigned char unk68[0x8];           // 68  src: SHAPE (embedded object: address only)
+    unsigned char root[0x18];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of FavoritesMenu)
+    unsigned char favorites[0x10];          // 58  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of FavoritesMenu)
+    unsigned char count[0x8];           // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     int unk70;                          // 70
     unsigned char _pad_74[0x4];
 };
@@ -122,9 +122,9 @@ struct Struct_14092e930_self {
     unsigned char _pad_8[0x28];
     void* unk30;  // 30
     unsigned char _pad_38[0x8];
-    unsigned char unk40[0x18];          // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk58[0x10];          // 58  src: SHAPE (embedded object: address only)
-    unsigned char unk68[0x8];           // 68  src: SHAPE (embedded object: address only)
+    unsigned char root[0x18];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of FavoritesMenu)
+    unsigned char favorites[0x10];          // 58  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of FavoritesMenu)
+    unsigned char count[0x8];           // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14092e930_self) == 0x70, "Struct_14092e930_self layout");
 }
@@ -354,7 +354,7 @@ namespace {
 // Struct_14092ccd0_arg: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14092ccd0_arg {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int valueType;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     double selection;  // 10  src: GUESS (low)
 };
@@ -364,10 +364,10 @@ namespace {
 // Struct_14092ccd0_callbackData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14092ccd0_callbackData {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* menu;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    void* unk28;                        // 28
-    unsigned int unk30;                 // 30
+    void* args;                        // 28  src: GUESS (medium)
+    unsigned int argCount;                 // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_14092ccd0_callbackData) == 0x38, "Struct_14092ccd0_callbackData layout");
@@ -392,11 +392,11 @@ FavoritesMenu* FavoritesMenu::Construct() {
     self->unk30 = FavoritesMenu_vftable_MenuEventHandler;
     this->root.objectInterface = 0;
     this->root.type = 0;
-    BSTArrayHeapAllocator_ctor((char*)&self->unk58);  // src: GUESS (low)
-    BSTArrayBase_ctor((char*)&self->unk68);  // src: GUESS (low)
+    BSTArrayHeapAllocator_ctor((char*)&self->favorites);  // src: GUESS (low)
+    BSTArrayBase_ctor((char*)&self->count);  // src: GUESS (low)
     self->unk70 = 0;
     this->menuFlags = 0xa401;
-    BSScaleformManager_pInstance->LoadMovie((IMenu*)self, (void**)&self->unk10, str_FavoritesMenu, 2, 0.0f);  // src: GUESS (low)
+    BSScaleformManager_pInstance->LoadMovie((IMenu*)self, (void**)&self->uiMovie, str_FavoritesMenu, 2, 0.0f);  // src: GUESS (low)
     this->inputContext = 6;
     Hold menuHolder;  // src: GUESS (low)
     Hold controlsFlag;  // src: GUESS (low)
@@ -406,7 +406,7 @@ FavoritesMenu* FavoritesMenu::Construct() {
     controlsFlag.flags = 0;
     void* obj = this->uiMovie;  // src: GUESS (low)
     (*(void (**)(void*, Hold*, const char*))(*(char**)obj + 0x88))(obj, &menuHolder, str_MenuHolder);
-    GFxValue_ObjectInterface_GetMember((void**)menuHolder.p, (VObj*)menuHolder.q, str_MenuMc, (char*)&self->unk40,  // src: GUESS (low)
+    GFxValue_ObjectInterface_GetMember((void**)menuHolder.p, (VObj*)menuHolder.q, str_MenuMc, (char*)&self->root,  // src: GUESS (low)
                                        (unsigned char)(menuHolder.flags & 0x8f) == 8);
     if (GFxValue_ObjectInterface_GetMember((void**)this->root.objectInterface, (VObj*)this->root.value, str_bPCControlsReady,  // src: GUESS (low)
                                            (char*)&controlsFlag, (unsigned char)((int)this->root.type & 0x8f) == 8)) {
@@ -501,21 +501,21 @@ unsigned int FavoritesMenu::ProcessButton(char* params /* src: GUESS (medium) */
     Struct_14092cda0_self* self /* src: GUESS (medium) */ = (Struct_14092cda0_self*)this;
     unsigned char flagOld = self->flagOld;  // src: GUESS (medium) original flag, returned unchanged
     if (!flagOld) {
-        if (((Struct_14092cda0_params*)params)->unk28 == 0.0f)
+        if (((Struct_14092cda0_params*)params)->buttonValue == 0.0f)
             goto L6;
-        if (((Struct_14092cda0_params*)params)->unk08 != 2) {
-            if (((Struct_14092cda0_params*)params)->unk2C != 0.0f)
+        if (((Struct_14092cda0_params*)params)->deviceType != 2) {
+            if (((Struct_14092cda0_params*)params)->heldSeconds != 0.0f)
                 goto L5;
             goto L9;
         }
-        if (*(float*)fHotKeyDelay_Controls <= ((Struct_14092cda0_params*)params)->unk2C)
+        if (*(float*)fHotKeyDelay_Controls <= ((Struct_14092cda0_params*)params)->heldSeconds)
             goto L9;
     }
 L5:
-    if (((Struct_14092cda0_params*)params)->unk28 != 0.0f)
+    if (((Struct_14092cda0_params*)params)->buttonValue != 0.0f)
         return (unsigned int)(unsigned char)(flagOld);
 L6:
-    if (0.0f > ((Struct_14092cda0_params*)params)->unk2C)
+    if (0.0f > ((Struct_14092cda0_params*)params)->heldSeconds)
         return (unsigned int)(unsigned char)(flagOld);
     self->flagOld = 0;
     return (unsigned int)(unsigned char)(flagOld);
@@ -551,14 +551,14 @@ FavoritesMenu* FavoritesMenu::DeletingDtor(unsigned int flags /* src: GUESS (med
         g_pMenuControls->UnregisterHandler((MenuEventHandler*)&self->unk30);
         FavoritesMenu_CleanupFavorites(self);
         if (this->favorites.data) {
-            BSTArrayHeapAllocator_Deallocate((void**)&self->unk58);
+            BSTArrayHeapAllocator_Deallocate((void**)&self->favorites);
             this->favorites.size = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&self->unk68);
-        BSTArrayHeapAllocator_dtor(&self->unk58);
+        BSTArrayBase_dtor_e0ca0(&self->count);
+        BSTArrayHeapAllocator_dtor(&self->favorites);
         // bit 6 of the flags word at +0x48 marks an owned GFx value to release
         if (((unsigned char)(this->root.type >> 6) & 1)) {
-            GFxValue_ObjectInterface_ObjectRelease(this->root.objectInterface, (GFxValue*)&self->unk40, (int*)this->root.value);
+            GFxValue_ObjectInterface_ObjectRelease(this->root.objectInterface, (GFxValue*)&self->root, (int*)this->root.value);
             this->root.objectInterface = 0;
         }
         self->unk30 = MenuEventHandler_vftable;
@@ -748,16 +748,16 @@ void FavoritesMenu::ItemSelect() {
     SKD_FN(14092ccd0);
     Struct_14092ccd0_callbackData* callbackData /* src: GUESS (medium) */ = (Struct_14092ccd0_callbackData*)this;
     // Argument list at +0x28 with count at +0x30; first argument must be a 0.0/1.0 value.
-    if (callbackData->unk30 > 0) {
-        Struct_14092ccd0_arg* arg = (Struct_14092ccd0_arg*)callbackData->unk28;  // src: GUESS (medium)
-        if ((arg->unk08 & 0x8F) == 3) {
+    if (callbackData->argCount > 0) {
+        Struct_14092ccd0_arg* arg = (Struct_14092ccd0_arg*)callbackData->args;  // src: GUESS (medium)
+        if ((arg->valueType & 0x8F) == 3) {
             double selection = arg->selection;  // src: GUESS (medium)
             if (selection == 0.0) {
-                FavoritesMenu* self = (FavoritesMenu*)callbackData->unk18;  // src: GUESS (medium) [retyped self -> FavoritesMenu: GUESS (confidence: medium), read off the code]
+                FavoritesMenu* self = (FavoritesMenu*)callbackData->menu;  // src: GUESS (medium) [retyped self -> FavoritesMenu: GUESS (confidence: medium), read off the code]
                 long long getterResult = ((GetterFn)BGSEquipSlot_GetRightHandSlot)();  // src: GUESS (low)
                 ((long long (*)(FavoritesMenu* menuObj /* src: GUESS (low) */, long long value /* src: GUESS (low) */))FavoritesMenu_UseSelectedItem)(self, getterResult);
             } else if (selection == 1.0) {
-                FavoritesMenu* self = (FavoritesMenu*)callbackData->unk18;  // src: GUESS (medium)
+                FavoritesMenu* self = (FavoritesMenu*)callbackData->menu;  // src: GUESS (medium)
                 long long getterResult = ((GetterFn)BGSEquipSlot_GetLeftHandSlot)();  // src: GUESS (low)
                 ((long long (*)(FavoritesMenu* menuObj /* src: GUESS (low) */, long long value /* src: GUESS (low) */))FavoritesMenu_UseSelectedItem)(self, getterResult);
             }
@@ -765,5 +765,5 @@ void FavoritesMenu::ItemSelect() {
         }
     }
     // Fallback: no valid selection argument, forward a zero value.
-    ((long long (*)(FavoritesMenu* menuObj /* src: GUESS (low) */, long long value /* src: GUESS (low) */))FavoritesMenu_UseSelectedItem)((FavoritesMenu*)callbackData->unk18, 0);
+    ((long long (*)(FavoritesMenu* menuObj /* src: GUESS (low) */, long long value /* src: GUESS (low) */))FavoritesMenu_UseSelectedItem)((FavoritesMenu*)callbackData->menu, 0);
 }

@@ -127,7 +127,7 @@ namespace {
 // Struct_1414dc2e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414dc2e0_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char scatterTable[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414dc2e0_self) == 0x10, "Struct_1414dc2e0_self layout");
 }
@@ -135,7 +135,7 @@ namespace {
 // Struct_1414dc2e0_table_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414dc2e0_table_2 {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char capacity[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414dc2e0_table_2) == 0x8, "Struct_1414dc2e0_table_2 layout");
 }
@@ -143,10 +143,10 @@ namespace {
 // Struct_1414dc2e0_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414dc2e0_table {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;                 // 0C
-    void* unk10;                        // 10
-    void* unk18;                        // 18
-    long long unk20;                    // 20
+    unsigned int freeIndex;                 // 0C  src: GUESS (medium)
+    void* sentinel;                        // 10  src: GUESS (medium)
+    void* allocator;                        // 18  src: GUESS (medium)
+    long long entries;                    // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414dc2e0_table) == 0x28, "Struct_1414dc2e0_table layout");
 }
@@ -240,12 +240,12 @@ void BSTScatterTable::Destruct_140854890() noexcept {
 char* BSTScatterTable::Construct_1414dc2e0() {
     SKD_FN(1414dc2e0);
     Struct_1414dc2e0_self* self = (Struct_1414dc2e0_self*)this;
-    Struct_1414dc2e0_table* table = (Struct_1414dc2e0_table*)&self->unk08;  // src: GUESS (medium) scatter table embedded at +8 of holder
+    Struct_1414dc2e0_table* table = (Struct_1414dc2e0_table*)&self->scatterTable;  // src: GUESS (medium) scatter table embedded at +8 of holder
     void* volatile keep = table;  // src: GUESS (low) retail keeps the in-construction table address in its unwind slot
-    *(long long*)((Struct_1414dc2e0_table_2*)table)->unk04 = 0;
-    table->unk0C = 0;
-    table->unk10 = g_BSScript_UnlinkedTypes_InstructionStream_UnpackStream_data;
-    table->unk18 = MMHeap();
-    table->unk20 = 0;
+    *(long long*)((Struct_1414dc2e0_table_2*)table)->capacity = 0;
+    table->freeIndex = 0;
+    table->sentinel = g_BSScript_UnlinkedTypes_InstructionStream_UnpackStream_data;
+    table->allocator = MMHeap();
+    table->entries = 0;
     return (char*)self;
 }

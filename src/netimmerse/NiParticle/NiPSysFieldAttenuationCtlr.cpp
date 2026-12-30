@@ -18,7 +18,7 @@ namespace {
 // Struct_140fafa20_ctx: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fafa20_ctx {
     unsigned char _pad_0[0x168];
-    Struct_140fafa20_node* unk168;  // 168
+    Struct_140fafa20_node* modifierList;  // 168  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fafa20_ctx) == 0x170, "Struct_140fafa20_ctx layout");
 }
@@ -54,7 +54,7 @@ namespace {
 struct Struct_140fafa20_node {
     Struct_140fafa20_node* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    Struct_140fafa20_entry* unk10;  // 10
+    Struct_140fafa20_entry* modifier;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fafa20_node) == 0x18, "Struct_140fafa20_node layout");
 }
@@ -64,7 +64,7 @@ namespace {
 struct Struct_140fafa20_entry {
     Struct_140fafa20_unk00* unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* name;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fafa20_entry) == 0x18, "Struct_140fafa20_entry layout");
 }
@@ -148,14 +148,14 @@ bool NiPSysFieldAttenuationCtlr::InterpTargetIsCorrectType(NiObjectNET* ctx /* s
     Struct_140fafa20_chain* chain;  // src: GUESS (medium)
     if (!((NiPSysModifierCtlr*)this)->InterpTargetIsCorrectType((char*)ctx))
         goto L6;
-    node = ((Struct_140fafa20_ctx*)ctx)->unk168;
+    node = ((Struct_140fafa20_ctx*)ctx)->modifierList;
     if (!node)
         goto L6;
     while (1) {
-        entry = node->unk10;
+        entry = node->modifier;
         node = node->next;
         if (entry) {
-            if ((char*)entry->unk10 == (char*)(*(void**)&this->modifierName))
+            if ((char*)entry->name == (char*)(*(void**)&this->modifierName))
                 break;
         }
         if (!node)

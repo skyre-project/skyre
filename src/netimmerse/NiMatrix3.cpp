@@ -173,14 +173,14 @@ __forceinline void Step(Matrix3& matrix, float* diagonal, float* offDiagonal) {
 namespace {
 // Struct_140eddf60_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140eddf60_self {
-    float unk00;  // 00
+    float entryXX;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x8];
     float zComponent;                        // 0C  src: GUESS (low)
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
-    float unk1C;                        // 1C
-    float unk20;                        // 20
+    float entryYY;                        // 10  src: GUESS (low)
+    float entryYZ;                        // 14  src: GUESS (low)
+    float entryZX;                        // 18  src: GUESS (low)
+    float entryZY;                        // 1C  src: GUESS (low)
+    float entryZZ;                        // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140eddf60_self) == 0x28, "Struct_140eddf60_self layout");
@@ -189,14 +189,14 @@ static_assert(sizeof(Struct_140eddf60_self) == 0x28, "Struct_140eddf60_self layo
 namespace {
 // Struct_140ede070_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ede070_self {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
-    float unk0C;                        // 0C
+    float entryXX;                        // 00  src: GUESS (low)
+    float entryXY;                        // 04  src: GUESS (low)
+    float entryXZ;                        // 08  src: GUESS (low)
+    float entryYX;                        // 0C  src: GUESS (low)
     unsigned char _pad_10[0x8];
     float sinValue;                        // 18  src: GUESS (low)
-    float unk1C;                        // 1C
-    float unk20;                        // 20
+    float entryZY;                        // 1C  src: GUESS (low)
+    float entryZZ;                        // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140ede070_self) == 0x28, "Struct_140ede070_self layout");
@@ -630,12 +630,12 @@ char NiMatrix3::ToEulerAngles(float* outFirst /* src: GUESS (low) */, float* out
     *outAngle = -angle;
     // Gimbal-lock cases at +/- pi/2: only one angle is recoverable and the second is zeroed.
     if (-angle >= 1.5707964f) {
-        *outFirst = -FastATan2Approx(self->unk1C, self->unk20);
+        *outFirst = -FastATan2Approx(self->entryZY, self->entryZZ);
     } else if (angle >= 1.5707964f) {
-        *outFirst = FastATan2Approx(self->unk1C, self->unk20);
+        *outFirst = FastATan2Approx(self->entryZY, self->entryZZ);
     } else {
-        *outFirst = -FastATan2Approx(-self->unk18, self->unk00);
-        *outSecond = -FastATan2Approx(-self->unk14, self->unk10);
+        *outFirst = -FastATan2Approx(-self->entryZX, self->entryXX);
+        *outSecond = -FastATan2Approx(-self->entryYZ, self->entryYY);
         return 1;
     }
     *outSecond = 0.0f;
@@ -661,19 +661,19 @@ char NiMatrix3::GetEulerAngles(float* outYaw /* src: GUESS (low) */, float* outP
     *outPitch = angle;
     if (angle >= 1.5707964f) goto L5;
     if (angle <= -1.5707964f) goto E3;
-    *outYaw = -FastATan2Approx(self->unk0C, self->unk00);
-    *outRoll = -FastATan2Approx(self->unk1C, self->unk20);
+    *outYaw = -FastATan2Approx(self->entryYX, self->entryXX);
+    *outRoll = -FastATan2Approx(self->entryZY, self->entryZZ);
     return 1;
     // gimbal lock at +90 degrees: roll is folded into yaw
 L5: {
-    float r = FastATan2Approx(-self->unk04, self->unk08);  // src: GUESS (low)
+    float r = FastATan2Approx(-self->entryXY, self->entryXZ);  // src: GUESS (low)
     *outRoll = 0.0f;
     *outYaw = -r;
 }
     return 0;
     // gimbal lock at -90 degrees: same fold, sign kept
 E3: {
-    float r = FastATan2Approx(-self->unk04, self->unk08);  // src: GUESS (low)
+    float r = FastATan2Approx(-self->entryXY, self->entryXZ);  // src: GUESS (low)
     *outRoll = 0.0f;
     *outYaw = r;
 }

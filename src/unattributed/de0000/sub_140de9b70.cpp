@@ -8,8 +8,8 @@ namespace {
 // Struct_140de9b70_entries: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140de9b70_entries {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned long long sizeMask;           // 08  src: GUESS (medium)
+    unsigned char slots[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140de9b70_entries) == 0x18, "Struct_140de9b70_entries layout");
 }
@@ -18,8 +18,8 @@ namespace {
 // Struct_140de9b70_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140de9b70_entry {
     unsigned long long index;           // 00  src: GUESS (low)
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long hashIndex;           // 08  src: GUESS (medium)
+    unsigned long long key;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140de9b70_entry) == 0x18, "Struct_140de9b70_entry layout");
 }
@@ -27,8 +27,8 @@ static_assert(sizeof(Struct_140de9b70_entry) == 0x18, "Struct_140de9b70_entry la
 namespace {
 // Struct_140de9b70_out: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140de9b70_out {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long table;                    // 00  src: GUESS (medium)
+    long long index;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140de9b70_out) == 0x10, "Struct_140de9b70_out layout");
 }
@@ -63,16 +63,16 @@ extern "C" long long* sub_140de9b70(s64* table /* src: GUESS (medium) */, Struct
         keySeventh = key[6];
         keyEighth = key[7];
         // mix the 8 key bytes, then mask with the table's bucket mask
-        bucket_hash = (keyFirst + 0x5D02F409D62AEE81ULL * keySeventh + 0xD7C3E496A311B1BFULL * keyEighth + 0x9B302C28162C613FULL * keySixth + 0xFC5D1543EC5F01ULL * keyFifth + 0x1003FULL * (keySecond + 0x1003FULL * (keyThird + 0x1003FULL * keyFourth)) - 0x514D9AFBC3E934FBULL) & entries->unk08;
+        bucket_hash = (keyFirst + 0x5D02F409D62AEE81ULL * keySeventh + 0xD7C3E496A311B1BFULL * keyEighth + 0x9B302C28162C613FULL * keySixth + 0xFC5D1543EC5F01ULL * keyFifth + 0x1003FULL * (keySecond + 0x1003FULL * (keyThird + 0x1003FULL * keyFourth)) - 0x514D9AFBC3E934FBULL) & entries->sizeMask;
         index = bucket_hash;
-        entry = (Struct_140de9b70_entry*)((char*)&entries->unk10 + 0x20 * bucket_hash);
-        if (entry->index != 0xFFFFFFFFFFFFFFFEULL && entry->unk08 == bucket_hash) {
+        entry = (Struct_140de9b70_entry*)((char*)&entries->slots + 0x20 * bucket_hash);
+        if (entry->index != 0xFFFFFFFFFFFFFFFEULL && entry->hashIndex == bucket_hash) {
             // walk the collision chain until the stored key matches
-            while (entry->unk08 != bucket_hash || entry->unk10 != *(unsigned long long*)key) {
+            while (entry->hashIndex != bucket_hash || entry->key != *(unsigned long long*)key) {
                 index = entry->index;
                 if (index == -1)
                     goto LABEL_8;
-                entry = (Struct_140de9b70_entry*)((char*)&entries->unk10 + 0x20 * (unsigned long long)index);
+                entry = (Struct_140de9b70_entry*)((char*)&entries->slots + 0x20 * (unsigned long long)index);
             }
         } else {
         LABEL_8:
@@ -88,7 +88,7 @@ extern "C" long long* sub_140de9b70(s64* table /* src: GUESS (medium) */, Struct
         ret_table = nullptr;
         ret_index = 0;
     }
-    out->unk00 = (long long)ret_table;
-    out->unk08 = ret_index;
+    out->table = (long long)ret_table;
+    out->index = ret_index;
     return result;
 }

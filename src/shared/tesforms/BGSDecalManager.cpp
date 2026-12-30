@@ -156,9 +156,9 @@ namespace {
 // Struct_1401ffca0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401ffca0_p {
     unsigned char _pad_0[0x128];
-    char* unk128;  // 128
+    char* decals;  // 128  src: GUESS (medium)
     unsigned char _pad_130[0x8];
-    unsigned int unk138;  // 138
+    unsigned int decalCount;  // 138  src: GUESS (medium)
     unsigned char _pad_13C[0x4];
 };
 static_assert(sizeof(Struct_1401ffca0_p) == 0x140, "Struct_1401ffca0_p layout");
@@ -167,11 +167,11 @@ namespace {
 // Struct_1401ffca0_p_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401ffca0_p_2 {
     unsigned char _pad_0[0x18];
-    long long unk18;  // 18
+    long long parentCell;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    unsigned int unk28;  // 28
+    unsigned int effectID;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x28];
-    unsigned char unk54;  // 54
+    unsigned char removeFlag;  // 54  src: GUESS (low)
     unsigned char _pad_55[0x3];
 };
 static_assert(sizeof(Struct_1401ffca0_p_2) == 0x58, "Struct_1401ffca0_p_2 layout");
@@ -731,16 +731,16 @@ void BGSDecalManager::RemoveAllDecalsFromCell(TESObjectCELL* key /* src: GUESS (
             if (obj.p) {
                 // flag at +0x140 gates the entry list
                 if (!obj.p[0x140]) {
-                    unsigned entryCount = ((Struct_1401ffca0_p*)obj.p)->unk138;  // src: GUESS (medium)
+                    unsigned entryCount = ((Struct_1401ffca0_p*)obj.p)->decalCount;  // src: GUESS (medium)
                     if (entryCount) {
                         for (long long idx = (int)(entryCount - 1); idx >= 0; --idx)  // src: GUESS (medium)
                         {
-                            Ref entry(((char**)((Struct_1401ffca0_p*)obj.p)->unk128)[idx]);  // src: GUESS (medium)
+                            Ref entry(((char**)((Struct_1401ffca0_p*)obj.p)->decals)[idx]);  // src: GUESS (medium)
                             if (entry.p) {
                                 void* typeTag = ((NiObject*)entry.p)->GetRTTI();  // src: GUESS (low); class: RECORDED (receiver seen in the original game)
                                 // match only entries of the expected type whose key equals the argument
-                                if (typeTag == BSTempEffectSimpleDecal_ms_RTTI && ((Struct_1401ffca0_p_2*)entry.p)->unk18 == (long long)key)
-                                    BGSDecalManager_RemoveDecal(self, ((Struct_1401ffca0_p_2*)entry.p)->unk28, ((Struct_1401ffca0_p_2*)entry.p)->unk54);
+                                if (typeTag == BSTempEffectSimpleDecal_ms_RTTI && ((Struct_1401ffca0_p_2*)entry.p)->parentCell == (long long)key)
+                                    BGSDecalManager_RemoveDecal(self, ((Struct_1401ffca0_p_2*)entry.p)->effectID, ((Struct_1401ffca0_p_2*)entry.p)->removeFlag);
                             }
                         }
                     }

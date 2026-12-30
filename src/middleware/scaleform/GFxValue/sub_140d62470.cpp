@@ -27,7 +27,7 @@ namespace {
 // Struct_140d62470_self: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140d62470_self {
     unsigned char _pad_0[0x130];
-    void* unk130;  // 130
+    void* worldMatrix;  // 130  src: GUESS (medium)
 };
 }
 
@@ -35,7 +35,7 @@ namespace {
 // Struct_140d62470_v22: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d62470_v22 {
     unsigned char _pad_0[0x30];
-    long long unk30;  // 30
+    long long parent;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d62470_v22) == 0x38, "Struct_140d62470_v22 layout");
 }
@@ -53,8 +53,8 @@ namespace {
 // Struct_140d62470_v21: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d62470_v21 {
     unsigned char _pad_0[0x94];
-    unsigned short unk94;               // 94
-    unsigned char unk96;                // 96
+    unsigned short clipDepth;               // 94  src: GUESS (medium)
+    unsigned char flags;                // 96  src: GUESS (medium)
     unsigned char _pad_97[0x1];
 };
 static_assert(sizeof(Struct_140d62470_v21) == 0x98, "Struct_140d62470_v21 layout");
@@ -131,7 +131,7 @@ extern "C" GFxASCharacter* sub_140d62470(GFxSprite* self, float* point /* src: G
             *(long long*)(vA8((char*)self)(self) + 0x128) = view3D;
         NiMatrix4_SetIdentity(buffer);
         GFxCharacter_GetWorldMatrix3D(self, buffer);
-        ((Struct_140d62470_self*)(vA8((char*)self)(self)))->unk130 = buffer;
+        ((Struct_140d62470_self*)(vA8((char*)self)(self)))->worldMatrix = buffer;
         GScreenToWorld_GetWorldPoint(vA8((char*)self)(self) + 0x110, localPoint);
     } else {
         GMatrix2D_TransformByInverse(M, ptOut, point);
@@ -152,7 +152,7 @@ extern "C" GFxASCharacter* sub_140d62470(GFxSprite* self, float* point /* src: G
                     *(long long*)(vA8((char*)self)(self) + 0x128) = view3D;
                 NiMatrix4_SetIdentity(buffer);
                 GFxCharacter_GetWorldMatrix3D(mask, buffer);
-                ((Struct_140d62470_self*)(vA8((char*)self)(self)))->unk130 = buffer;
+                ((Struct_140d62470_self*)(vA8((char*)self)(self)))->worldMatrix = buffer;
                 GScreenToWorld_GetWorldPoint(vA8((char*)self)(self) + 0x110, ptOut);
             } else {
                 GFxMatrix2D_SetIdentity(mat34);
@@ -182,7 +182,7 @@ extern "C" GFxASCharacter* sub_140d62470(GFxSprite* self, float* point /* src: G
     if (remaining >= 0) {
         while (true) {
             Struct_140d62470_v21* childCharacter = (Struct_140d62470_v21*)((char**)self->DisplayList_DisplayObjectArray)[remaining];
-            if ((size && (!data[remaining] || childCharacter->unk94)) || (childCharacter->unk96 & 2) != 0)
+            if ((size && (!data[remaining] || childCharacter->clipDepth)) || (childCharacter->flags & 2) != 0)
                 goto next;
             {
                 Struct_140d62470_v22* mouseEntity = (Struct_140d62470_v22*)(*(Vf90*)(*(char**)childCharacter + 0x90))(childCharacter, localPoint, characterTopMostParams);
@@ -198,7 +198,7 @@ extern "C" GFxASCharacter* sub_140d62470(GFxSprite* self, float* point /* src: G
                         goto brk;
                 }
                 if (mouseEntity && (char*)mouseEntity != (char*)self) {
-                    long long unk30 = mouseEntity->unk30;
+                    long long unk30 = mouseEntity->parent;
                     if (!unk30 || !(*(VfB*)(*(char**)unk30 + 0x20))((void*)unk30))
                         goto done;
                     hitAreaHolder = (long long)mouseEntity;

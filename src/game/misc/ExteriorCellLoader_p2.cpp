@@ -22,8 +22,8 @@ namespace {
 // Struct_1402a2030_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402a2030_cur {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    char* unk10;                        // 10
+    void* task;                        // 08  src: GUESS (medium)
+    char* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402a2030_cur) == 0x18, "Struct_1402a2030_cur layout");
 }
@@ -46,7 +46,7 @@ namespace {
 // Struct_1402a2210_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402a2210_oldRef {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1402a2210_oldRef) == 0x10, "Struct_1402a2210_oldRef layout");
@@ -55,15 +55,15 @@ namespace {
 // Struct_1402a2210_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402a2210_cur {
     unsigned char _pad_0[0x8];
-    QueuedPromoteReferencesTask* unk08;     // 08
-    char* unk10;                        // 10
+    QueuedPromoteReferencesTask* task;     // 08  src: GUESS (medium)
+    char* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402a2210_cur) == 0x18, "Struct_1402a2210_cur layout");
 }
 namespace {
 // Struct_1402a2210_busyFlag: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402a2210_busyFlag {
-    unsigned char unk00;  // 00
+    unsigned char isBusy;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x7];
 };
 static_assert(sizeof(Struct_1402a2210_busyFlag) == 0x8, "Struct_1402a2210_busyFlag layout");
@@ -95,7 +95,7 @@ unsigned int ExteriorCellLoader::ProcessPendingGridRequests() {
         do {
             if ((char*)cur >= end)
                 break;
-            if (cur->unk10)
+            if (cur->next)
                 found = 1;
             else
                 ++cur;
@@ -113,10 +113,10 @@ unsigned int ExteriorCellLoader::ProcessPendingGridRequests() {
         if ((char*)cur != stop) {
             do {
                 if (cur) {
-                    volatile long* next = *(volatile long**)&cur->unk08;  // src: GUESS (low)
+                    volatile long* next = *(volatile long**)&cur->task;  // src: GUESS (low)
                     if (held != next) {
                         volatile long* prev = held;  // src: GUESS (low)
-                        held = *(volatile long**)&cur->unk08;
+                        held = *(volatile long**)&cur->task;
                         if (next)
                             _InterlockedIncrement(next + 2);
                         held_next = next;
@@ -133,7 +133,7 @@ unsigned int ExteriorCellLoader::ProcessPendingGridRequests() {
                     cur = (Struct_1402a2030_cur*)range[0];
                     do
                         ++cur;
-                    while ((char*)cur < range[1] && !cur->unk10);
+                    while ((char*)cur < range[1] && !cur->next);
                     range[0] = (char*)cur;
                     ++skipped;
                 } else {
@@ -171,7 +171,7 @@ void ExteriorCellLoader::RefreshGridRefs() {
         iter.cur = entries;
         do {
             if (iter.cur >= iter.end) break;
-            if (((Struct_1402a2210_cur*)iter.cur)->unk10)
+            if (((Struct_1402a2210_cur*)iter.cur)->next)
                 found = 1;
             else
                 iter.cur += 0x18;
@@ -183,17 +183,17 @@ void ExteriorCellLoader::RefreshGridRefs() {
         entriesEnd = 0;  // src: GUESS (low)
     entryRef = 0;
     Struct_1402a2210_busyFlag* busyFlag = (Struct_1402a2210_busyFlag*)&boot_tls5e8;  // src: GUESS (medium) TLS busy flag
-    busyFlag->unk00 = 1;  // mark this thread busy for the duration of the walk
+    busyFlag->isBusy = 1;  // mark this thread busy for the duration of the walk
     while (iter.cur != entriesEnd) {
         if (iter.cur) {
-            QueuedPromoteReferencesTask* newRef = ((Struct_1402a2210_cur*)iter.cur)->unk08;  // src: GUESS (medium) ref from entry
+            QueuedPromoteReferencesTask* newRef = ((Struct_1402a2210_cur*)iter.cur)->task;  // src: GUESS (medium) ref from entry
             if ((char*)heldRef != (char*)newRef) {
                 Struct_1402a2210_oldRef* oldRef = (Struct_1402a2210_oldRef*)heldRef;  // src: GUESS (low)
-                heldRef = (QueuedPromoteReferencesTask*)((Struct_1402a2210_cur*)iter.cur)->unk08;
+                heldRef = (QueuedPromoteReferencesTask*)((Struct_1402a2210_cur*)iter.cur)->task;
                 if (newRef) _InterlockedIncrement((volatile long*)&newRef->refCount);
                 entryRef = (QueuedPromoteReferencesTask*)newRef;
                 if (oldRef) {
-                    if (_InterlockedExchangeAdd((volatile long*)&oldRef->unk08, -1) == 1)
+                    if (_InterlockedExchangeAdd((volatile long*)&oldRef->refCount, -1) == 1)
                         ((PolymorphicObject*)oldRef)->DeletingDtor(1);
                     heldRef = entryRef;
                 }
@@ -205,14 +205,14 @@ void ExteriorCellLoader::RefreshGridRefs() {
         if (state > 1) {
             do
                 iter.cur += 0x18;
-            while (iter.cur < iter.end && !((Struct_1402a2210_cur*)iter.cur)->unk10);
+            while (iter.cur < iter.end && !((Struct_1402a2210_cur*)iter.cur)->next);
         } else {
             entryRef->PostProcess();
             BSTHashMap_RemoveAndAdvance((char*)SCATTER_BODY(&this->queuedCellMap), (char**)nextIter, (char**)&iter);  // src: GUESS (low)
             iter = nextIter[0];
         }
     }
-    busyFlag->unk00 = 0;
+    busyFlag->isBusy = 0;
     if (heldRef && _InterlockedExchangeAdd((volatile long*)&heldRef->refCount, -1) == 1)
         ((PolymorphicObject*)entryRef)->DeletingDtor(1);
     BSReadWriteLock_UnlockForWrite(this);  // release the write lock (BSReadWriteLock::UnlockForWrite)

@@ -8,10 +8,10 @@ namespace {
 // Struct_141086bf0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141086bf0_a1 {
     unsigned char _pad_0[0x90];
-    float unk90;  // 90
+    float radius;  // 90  src: GUESS (low)
     unsigned char _pad_94[0x4];
-    void* unk98;                        // 98
-    float unkA0;                        // A0
+    void* meshData;                        // 98  src: GUESS (medium)
+    float originalRadius;                        // A0  src: GUESS (low)
     unsigned char _pad_A4[0x4];
 };
 static_assert(sizeof(Struct_141086bf0_a1) == 0xA8, "Struct_141086bf0_a1 layout");
@@ -37,13 +37,13 @@ extern "C" void sub_141086bf0(__m128* shapeState /* src: GUESS (low) */, __m128*
     shapeState[4] = mat[1];
     shapeState[5] = mat[2];
     shapeState[6] = mat[3];
-    MeshData* mesh = (MeshData*)((Struct_141086bf0_a1*)shapeState)->unk98;
-    ((Struct_141086bf0_a1*)shapeState)->unk90 = ((Struct_141086bf0_a1*)shapeState)->unkA0;
+    MeshData* mesh = (MeshData*)((Struct_141086bf0_a1*)shapeState)->meshData;
+    ((Struct_141086bf0_a1*)shapeState)->radius = ((Struct_141086bf0_a1*)shapeState)->originalRadius;
     shapeState[7] = kVec4_3p40282e38_3p40282e38_3p40282e38_0;
     shapeState[8] = kVec4_Neg3p40282e38_Neg3p40282e38_Neg3p40282e38_0;
     if (mesh->numVerts > 0) {
         do {
-            MeshData* m = (MeshData*)((Struct_141086bf0_a1*)shapeState)->unk98;
+            MeshData* m = (MeshData*)((Struct_141086bf0_a1*)shapeState)->meshData;
             float* v = m->verts + i * 3;
             __m128 pt;
             pt.m128_f32[0] = v[0];
@@ -58,6 +58,6 @@ extern "C" void sub_141086bf0(__m128* shapeState /* src: GUESS (low) */, __m128*
             ++i;
             shapeState[7] = _mm_min_ps(shapeState[7], xformed);
             shapeState[8] = _mm_max_ps(shapeState[8], xformed);
-        } while (i < ((MeshData*)((Struct_141086bf0_a1*)shapeState)->unk98)->numVerts);
+        } while (i < ((MeshData*)((Struct_141086bf0_a1*)shapeState)->meshData)->numVerts);
     }
 }

@@ -13,25 +13,25 @@ namespace {
 // Struct_1411902a0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411902a0_self {
     unsigned char _pad_0[0x68];
-    Struct_1411902a0_self_unk68* unk68;  // 68
-    void* unk70;                         // 70
+    Struct_1411902a0_self_unk68* renderer;  // 68  src: GUESS (low)
+    void* texture;                         // 70  src: GUESS (low)
     unsigned char _pad_78[0x38];
-    unsigned char unkB0[0x8];  // B0  src: SHAPE (embedded object: address only)
+    unsigned char extraTextures[0x8];  // B0  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411902a0_self) == 0xB8, "Struct_1411902a0_self layout");
 }
 extern "C" char sub_1411902a0(Struct_1411902a0_self* self /* src: GUESS (high) */, unsigned int count /* src: GUESS (low) */) {
     {
         // Fixed entry at self+0x70, always dispatched (no null check).
-        char* subsystem = self->unk68->unk498;  // src: GUESS (medium)
-        (*(void (**)(void*, void*, unsigned int))(*(char**)subsystem + 0x78))(subsystem, self->unk70, count);
+        char* subsystem = self->renderer->unk498;  // src: GUESS (medium)
+        (*(void (**)(void*, void*, unsigned int))(*(char**)subsystem + 0x78))(subsystem, self->texture, count);
     }
     // Three array slots starting at self+0xB0; each is dispatched only if non-null.
-    char** slot = (char**)&self->unkB0;  // src: GUESS (medium)
+    char** slot = (char**)&self->extraTextures;  // src: GUESS (medium)
     int remaining = 3;  // src: GUESS (medium)
     do {
         if (*slot) {
-            char* subsystem = self->unk68->unk498;  // src: GUESS (medium)
+            char* subsystem = self->renderer->unk498;  // src: GUESS (medium)
             (*(void (**)(void*, void*, unsigned int))(*(char**)subsystem + 0x78))(subsystem, *slot, count);
         }
         ++slot;

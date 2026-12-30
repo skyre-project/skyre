@@ -10,7 +10,7 @@ namespace {
 // Struct_1409b2f50_nodeA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b2f50_nodeA {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char table[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409b2f50_nodeA) == 0x10, "Struct_1409b2f50_nodeA layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_1409b2f50_nodeB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b2f50_nodeB {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char table[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409b2f50_nodeB) == 0x10, "Struct_1409b2f50_nodeB layout");
 }
@@ -26,8 +26,8 @@ namespace {
 // Struct_1409b2f50_nodeC: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b2f50_nodeC {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char scriptName[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char functionName[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b2f50_nodeC) == 0x18, "Struct_1409b2f50_nodeC layout");
 }
@@ -35,7 +35,7 @@ namespace {
 // Struct_1409b2f50_releaseA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b2f50_releaseA {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b2f50_releaseA) == 0x18, "Struct_1409b2f50_releaseA layout");
 }
@@ -43,7 +43,7 @@ namespace {
 // Struct_1409b2f50_releaseB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b2f50_releaseB {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b2f50_releaseB) == 0x18, "Struct_1409b2f50_releaseB layout");
 }
@@ -51,8 +51,8 @@ namespace {
 // Struct_1409b2f50_releaseC: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b2f50_releaseC {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char scriptName[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char functionName[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b2f50_releaseC) == 0x18, "Struct_1409b2f50_releaseC layout");
 }
@@ -60,7 +60,7 @@ namespace {
 // Struct_1409b2f50_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409b2f50_self {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b2f50_self) == 0x38, "Struct_1409b2f50_self layout");
 }
@@ -235,13 +235,13 @@ bool SkyrimScript__FragmentSystem::GetQuestFragment(int key0 /* src: GUESS (low)
     Opaque_1409b2f50_outA* outA /* src: GUESS (medium) */ = (Opaque_1409b2f50_outA*)outA__p;
     Opaque_1409b2f50_outB* outB /* src: GUESS (medium) */ = (Opaque_1409b2f50_outB*)outB__p;
     // Lock lives at +0x30 of the owner object.
-    Guard g((char*)((Struct_1409b2f50_self*)self)->unk30);
+    Guard g((char*)((Struct_1409b2f50_self*)self)->lock);
     Struct_1409b2f50_nodeA* nodeA = 0;  // src: GUESS (medium)
     bool hasFirstEntry = BSTHashMapBase_GetAt_b7860(self, &key0, (char**)&nodeA) != 0 && nodeA != 0;  // src: GUESS (low)
     Struct_1409b2f50_nodeB* nodeB = 0;  // src: GUESS (medium)
     bool hasSecondEntry = false;  // src: GUESS (medium)
     if (hasFirstEntry) {
-        char r = BSTHashMap_Lookup_b7930(&nodeA->unk08, &key1, (char**)&nodeB);  // src: GUESS (medium)
+        char r = BSTHashMap_Lookup_b7930(&nodeA->table, &key1, (char**)&nodeB);  // src: GUESS (medium)
         if (r && nodeB)
             hasSecondEntry = true;
     }
@@ -250,11 +250,11 @@ bool SkyrimScript__FragmentSystem::GetQuestFragment(int key0 /* src: GUESS (low)
     bool hasThirdEntry = false;  // src: GUESS (medium)
     char* pairSrc = 0;  // src: GUESS (medium)
     if (hasSecondEntry) {
-        char r = BSTHashMap_Lookup_b7600(&nodeB->unk08, &key2, &nodeCRaw);  // src: GUESS (medium)
+        char r = BSTHashMap_Lookup_b7600(&nodeB->table, &key2, &nodeCRaw);  // src: GUESS (medium)
         nodeC = (Struct_1409b2f50_nodeC*)nodeCRaw;
         if (r && nodeC) {
             hasThirdEntry = true;
-            pairSrc = (char*)&nodeC->unk08;
+            pairSrc = (char*)&nodeC->scriptName;
         }
     }
     if (!hasThirdEntry)
@@ -262,26 +262,26 @@ bool SkyrimScript__FragmentSystem::GetQuestFragment(int key0 /* src: GUESS (low)
     BSFixedString_assign_b11e0((char**)outA, (char**)pairSrc);
     char* pairSrc2;  // src: GUESS (medium)
     if (hasThirdEntry)
-        pairSrc2 = (char*)&nodeC->unk10;
+        pairSrc2 = (char*)&nodeC->functionName;
     else
         pairSrc2 = (char*)GetEmptyUserEvent();
     BSFixedString_assign_b11e0((char**)outB, (char**)pairSrc2);
     if (nodeC) {
         if (_InterlockedExchangeAdd((volatile long*)nodeC, -1) == 1) {
             Struct_1409b2f50_releaseC* releaseC = (Struct_1409b2f50_releaseC*)nodeCRaw;  // src: GUESS (medium)
-            BSFixedString_Release((clib::BSFixedString*)&releaseC->unk10);
-            BSFixedString_Release((clib::BSFixedString*)&releaseC->unk08);
+            BSFixedString_Release((clib::BSFixedString*)&releaseC->functionName);
+            BSFixedString_Release((clib::BSFixedString*)&releaseC->scriptName);
             operator_delete_sized(releaseC, 0x18);
         }
     }
     if (nodeB && _InterlockedExchangeAdd((volatile long*)nodeB, -1) == 1) {
         Struct_1409b2f50_releaseB* releaseB = (Struct_1409b2f50_releaseB*)nodeB;  // src: GUESS (medium)
-        ClearSharedEntryArray(&releaseB->unk10);
+        ClearSharedEntryArray(&releaseB->entries);
         operator_delete_sized(releaseB, 0x38);
     }
     if (nodeA && _InterlockedExchangeAdd((volatile long*)nodeA, -1) == 1) {
         Struct_1409b2f50_releaseA* releaseA = (Struct_1409b2f50_releaseA*)nodeA;  // src: GUESS (medium)
-        ReleaseEntryArray_b7200(&releaseA->unk10);
+        ReleaseEntryArray_b7200(&releaseA->entries);
         operator_delete_sized(releaseA, 0x38);
     }
     return hasThirdEntry;  // src: GUESS (low)

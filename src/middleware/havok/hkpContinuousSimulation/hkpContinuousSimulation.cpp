@@ -146,12 +146,12 @@ namespace {
 // Struct_1410d6ca0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410d6ca0_a1 {
     unsigned char _pad_0[0x40];
-    void* unk40;                        // 40
-    unsigned int unk48;                 // 48
-    int unk4C;                          // 4C
-    void* unk50;                        // 50
+    void* toiEvents;                        // 40  src: GUESS (medium)
+    unsigned int toiEventCount;                 // 48  src: GUESS (medium)
+    int toiEventCapacity;                          // 4C  src: GUESS (medium)
+    void* psiEntities;                        // 50  src: GUESS (medium)
     unsigned char _pad_58[0x8];
-    void* unk60;  // 60
+    void* toiResourceManager;  // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410d6ca0_a1) == 0x68, "Struct_1410d6ca0_a1 layout");
 }
@@ -378,18 +378,18 @@ done:
 void hkpContinuousSimulation::calcContentStatistics_1410d6ca0(char* collector /* src: GUESS (medium) */) {
     SKD_FN(1410d6ca0);
     Struct_1410d6ca0_a1* self = (Struct_1410d6ca0_a1*)this;
-    int unk4C = self->unk4C;
+    int unk4C = self->toiEventCapacity;
     if (unk4C >= 0 || collector[0x20]) {
-        int allocatedSize = (int)hkStatisticsCollector_getAllocatedSize(self->unk40, 0x90u * ((unsigned)unk4C & 0x3fffffffu));
+        int allocatedSize = (int)hkStatisticsCollector_getAllocatedSize(self->toiEvents, 0x90u * ((unsigned)unk4C & 0x3fffffffu));
         (*(void (**)(char*, int, const char*, void*, unsigned, int))(*(char**)collector + 0x28))(
-            collector, 3, "toiEvents", self->unk40, 0x90u * self->unk48, allocatedSize);
+            collector, 3, "toiEvents", self->toiEvents, 0x90u * self->toiEventCount, allocatedSize);
     }
     (*(void (**)(char*, const char*, void*, int))(*(char**)collector + 0x18))(
-        collector, "toiResourceManager", self->unk60, 0);
-    unsigned int entitiesBytes = sub_140aa68c0((char*)&self->unk50);
-    int eventsSize = (int)hkStatisticsCollector_getAllocatedSize(self->unk50, entitiesBytes);
+        collector, "toiResourceManager", self->toiResourceManager, 0);
+    unsigned int entitiesBytes = sub_140aa68c0((char*)&self->psiEntities);
+    int eventsSize = (int)hkStatisticsCollector_getAllocatedSize(self->psiEntities, entitiesBytes);
     (*(void (**)(char*, int, const char*, void*, unsigned, int))(*(char**)collector + 0x28))(
-        collector, 1, "entitiesNeedingPsiCollisionDetection", self->unk50, entitiesBytes, eventsSize);
+        collector, 1, "entitiesNeedingPsiCollisionDetection", self->psiEntities, entitiesBytes, eventsSize);
     hkReferencedObject_calcContentStatistics((char*)self, collector, hkpSimulationClass);
 }
 

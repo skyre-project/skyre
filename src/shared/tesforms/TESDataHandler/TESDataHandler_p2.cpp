@@ -56,7 +56,7 @@ namespace {
 // Struct_1401be1b0_item: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401be1b0_item {
     unsigned char _pad_0[0x300];
-    unsigned char unk300[0x8];  // 300  src: SHAPE (embedded object: address only)
+    unsigned char lastWriteTime[0x8];  // 300  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401be1b0_item) == 0x308, "Struct_1401be1b0_item layout");
 }
@@ -164,10 +164,10 @@ static_assert(sizeof(Struct_1401b6a70_bucket) == 0x28, "Struct_1401b6a70_bucket 
 namespace {
 // Struct_1401be1b0_ext: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401be1b0_ext {
-    char unk00;                         // 00
-    char unk01;                         // 01
-    char unk02;                         // 02
-    char unk03;                         // 03
+    char charE;                         // 00  src: GUESS (medium)
+    char charS;                         // 01  src: GUESS (medium)
+    char typeChar;                         // 02  src: GUESS (medium)
+    char terminator;                         // 03  src: GUESS (medium)
     unsigned char _pad_4[0x4];
 };
 static_assert(sizeof(Struct_1401be1b0_ext) == 0x8, "Struct_1401be1b0_ext layout");
@@ -460,7 +460,7 @@ namespace {
 // Struct_1403d9f50_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403d9f50_unk00 {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int formID;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403d9f50_unk00) == 0x18, "Struct_1403d9f50_unk00 layout");
 }
@@ -469,14 +469,14 @@ struct Opaque_1403d9f50_first;
 namespace {
 // Struct_1403d9f50_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403d9f50_base {
-    void* unk00;  // 00
+    void* form;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403d9f50_base) == 0x8, "Struct_1403d9f50_base layout");
 }
 namespace {
 // Struct_1403d9f50_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403d9f50_node {
-    void* unk00;                        // 00
+    void* file;                        // 00  src: GUESS (medium)
     void* next;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403d9f50_node) == 0x10, "Struct_1403d9f50_node layout");
@@ -1462,9 +1462,9 @@ void TESDataHandler::FindAndInsertFiles(const char* dir /* src: GUESS (high) */)
             c = *p++;
         } while (c);
         if (!ext) continue;
-        if (tolower((const char)ext->unk00) != 'e' || tolower((const char)ext->unk01) != 's') continue;
-        int t = tolower((const char)ext->unk02);  // src: GUESS (low) third extension char
-        if (((t - 0x6c) & 0xfffffffa) != 0 || t == 'q' || (const char)ext->unk03 != 0) continue;
+        if (tolower((const char)ext->charE) != 'e' || tolower((const char)ext->charS) != 's') continue;
+        int t = tolower((const char)ext->typeChar);  // src: GUESS (low) third extension char
+        if (((t - 0x6c) & 0xfffffffa) != 0 || t == 'q' || (const char)ext->terminator != 0) continue;
         FILETIME lastWrite = st.fd.ftLastWriteTime;
         if (!(((unsigned long long)st.fd.nFileSizeHigh << 32) | st.fd.nFileSizeLow)) continue;
         if (this->GetListFile(st.fd.cFileName)) continue;
@@ -1484,12 +1484,12 @@ void TESDataHandler::FindAndInsertFiles(const char* dir /* src: GUESS (high) */)
                 if (!item) break;
                 bool before;  // src: GUESS (high) new file sorts ahead of item
                 if (TESFile_GetMaster((char*)item) && TESFile_GetMaster((char*)file)) {
-                    FILETIME ft = *(FILETIME*)item->unk300;  // src: GUESS (medium) item last-write time
+                    FILETIME ft = *(FILETIME*)item->lastWriteTime;  // src: GUESS (medium) item last-write time
                     before = CompareFileTime(&ft, &lastWrite) >= 0;
                 } else if (TESFile_GetMaster((char*)item) || TESFile_GetMaster((char*)file)) {
                     before = TESFile_GetMaster((char*)file) != 0;
                 } else {
-                    FILETIME ft = *(FILETIME*)item->unk300;  // src: GUESS (medium) item last-write time
+                    FILETIME ft = *(FILETIME*)item->lastWriteTime;  // src: GUESS (medium) item last-write time
                     before = CompareFileTime(&ft, &lastWrite) >= 0;
                 }
                 if (before) {
@@ -2456,7 +2456,7 @@ void TESDataHandler::DispatchSortedMatchingForms() {
             char** data = arr.data;  // src: GUESS (medium)
             Struct_1403d9f50_base* base = (Struct_1403d9f50_base*)data;  // src: GUESS (medium)
         partition_loop:
-            unsigned int pivot = ((Struct_1403d9f50_unk00*)base->unk00)->unk14;  // src: GUESS (medium)
+            unsigned int pivot = ((Struct_1403d9f50_unk00*)base->form)->formID;  // src: GUESS (medium)
             do {
                 if (*(unsigned int*)(data[hi] + 0x14) <= pivot) {
                     while (*(unsigned int*)(data[lo] + 0x14) <= pivot) {
@@ -2475,8 +2475,8 @@ void TESDataHandler::DispatchSortedMatchingForms() {
         partition_done:
             Struct_1403d9f50_base* hiPtr = (Struct_1403d9f50_base*)&data[hi];  // src: GUESS (medium)
             Opaque_1403d9f50_first* first = (Opaque_1403d9f50_first*)*data;  // src: GUESS (medium)
-            *data = (char*)hiPtr->unk00;
-            hiPtr->unk00 = first;
+            *data = (char*)hiPtr->form;
+            hiPtr->form = first;
             if (hi != 0)
                 QuickSortFormsByFormID(&arr, &cmpDummy, 0, hi - 1);
             if (hi < arr.size - 1)
@@ -2490,9 +2490,9 @@ void TESDataHandler::DispatchSortedMatchingForms() {
     if (node != nullptr) {
         do {
             char* next = (char*)node->next;  // src: GUESS (medium)
-            if (!next && !node->unk00)
+            if (!next && !node->file)
                 break;
-            TESFile* elem = (TESFile*)node->unk00;  // src: GUESS (medium) [retyped elem -> TESFile: GUESS (confidence: medium), read off the code]
+            TESFile* elem = (TESFile*)node->file;  // src: GUESS (medium) [retyped elem -> TESFile: GUESS (confidence: medium), read off the code]
             node = (Struct_1403d9f50_node*)next;
             if (TESFile_IsCompiledFile((char*)elem) && elem != (TESFile*)mgr2->activeFile) {
                 for (unsigned int i = 0; i < arr.size; ++i)  // src: GUESS (medium)

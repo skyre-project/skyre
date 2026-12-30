@@ -12,7 +12,7 @@ namespace {
 // Struct_1410559f0_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410559f0_data {
     unsigned char _pad_0[0x38];
-    unsigned short unk38;  // 38
+    unsigned short brokenOffset;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410559f0_data) == 0x3A, "Struct_1410559f0_data layout");
 }
@@ -21,7 +21,7 @@ namespace {
 // Struct_1410559f0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410559f0_v4 {
     unsigned char _pad_0[0x430];
-    char* unk430;  // 430
+    char* bhkOwner;  // 430  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410559f0_v4) == 0x438, "Struct_1410559f0_v4 layout");
 }
@@ -29,9 +29,9 @@ static_assert(sizeof(Struct_1410559f0_v4) == 0x438, "Struct_1410559f0_v4 layout"
 namespace {
 // Struct_1410559f0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410559f0_a2 {
-    void* unk00;                        // 00
-    int unk08;                          // 08
-    unsigned int unk0C;                 // 0C
+    void* entities;                        // 00  src: GUESS (medium)
+    int count;                          // 08  src: GUESS (medium)
+    unsigned int capacityAndFlags;                 // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410559f0_a2) == 0x10, "Struct_1410559f0_a2 layout");
 }
@@ -65,7 +65,7 @@ extern "C" void sub_1410559f0(hkpEntity* entity, Struct_1410559f0_a2* object /* 
     Struct_1410559f0_v4* world = (Struct_1410559f0_v4*)entity->world;
     int index = 0;
     if (world) {
-        char* unk430 = world->unk430;
+        char* unk430 = world->bhkOwner;
         if (unk430) bhkWorld_LockForRead(unk430);
     }
     if (entity->constraintsSlave.size > 0) {
@@ -73,24 +73,24 @@ extern "C" void sub_1410559f0(hkpEntity* entity, Struct_1410559f0_a2* object /* 
         do {
             hkpConstraintInstance* constraintInstance = (hkpConstraintInstance*)*(char**)((char*)entity->constraintsSlave.data + offset);
             unsigned char enabledFlag;
-            if (*(unsigned char*)hkpConstraintInstance_isEnabled(constraintInstance, &enabledFlag) && (unsigned)constraintInstance->data->getType() != 0xB && ((unsigned)constraintInstance->data->getType() != 0xC || !*(unsigned char*)((char*)constraintInstance->internal->runtime + ((Struct_1410559f0_data*)constraintInstance->data)->unk38))) {
+            if (*(unsigned char*)hkpConstraintInstance_isEnabled(constraintInstance, &enabledFlag) && (unsigned)constraintInstance->data->getType() != 0xB && ((unsigned)constraintInstance->data->getType() != 0xC || !*(unsigned char*)((char*)constraintInstance->internal->runtime + ((Struct_1410559f0_data*)constraintInstance->data)->brokenOffset))) {
                 char* otherEntity = (char*)constraintInstance->entities[0];
                 if (otherEntity == (char*)entity) otherEntity = (char*)constraintInstance->entities[1];
                 sub_1410559f0((hkpEntity*)otherEntity, object);
-                int unk08 = object->unk08;
-                if (unk08 == (int)(object->unk0C & 0x3fffffff)) {
+                int unk08 = object->count;
+                if (unk08 == (int)(object->capacityAndFlags & 0x3fffffff)) {
                     hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)object, 8);
-                    unk08 = object->unk08;
+                    unk08 = object->count;
                 }
-                ((void**)object->unk00)[(ptrdiff_t)unk08] = otherEntity;
-                ++object->unk08;
+                ((void**)object->entities)[(ptrdiff_t)unk08] = otherEntity;
+                ++object->count;
             }
             ++index;
             offset += 8;
         } while (index < entity->constraintsSlave.size);
     }
     if (world) {
-        char* unk430 = world->unk430;
+        char* unk430 = world->bhkOwner;
         if (unk430) bhkWorld_UnlockForRead(unk430);
     }
 }

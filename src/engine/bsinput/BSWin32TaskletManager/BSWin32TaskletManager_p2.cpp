@@ -11,7 +11,7 @@
 namespace {
 // Struct_140ec5700_unkA8_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140ec5700_unkA8_el {
-    long long unk00;  // 00
+    long long head;  // 00  src: GUESS (medium)
 };
 }
 struct BSTaskletManager;
@@ -20,7 +20,7 @@ namespace {
 // Struct_140ec5700_groupData: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ec5700_groupData {
     unsigned char _pad_0[0x44];
-    unsigned int unk44;  // 44
+    unsigned int priority;  // 44  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ec5700_groupData) == 0x48, "Struct_140ec5700_groupData layout");
 }
@@ -46,7 +46,7 @@ namespace {
 // Struct_140ec5700_this_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
 struct Struct_140ec5700_this_a {
     unsigned char _pad_0[0x2A8];
-    void* unk2A8[1];  // 2A8
+    void* queueTails[1];  // 2A8  src: GUESS (medium)
 };
 }
 
@@ -58,15 +58,15 @@ char BSWin32TaskletManager::QueueTaskData(BSWin32TaskletData* slot /* src: GUESS
     if (!slot->groupData)
         return 0;
     EnterCriticalSection((LPCRITICAL_SECTION) & this->queueLock[0]);
-    unsigned long long priority = ((Struct_140ec5700_groupData*)slot->groupData)->unk44;  // src: GUESS (medium)
+    unsigned long long priority = ((Struct_140ec5700_groupData*)slot->groupData)->priority;  // src: GUESS (medium)
     // clamp priority to the 64 per-priority list heads
     if ((unsigned int)priority >= 0x40)
         priority = 0x3f;
     // empty list: tail pointer starts at the list head itself
-    if (!((Struct_140ec5700_unkA8_el*)(&this->queueHead))[priority].unk00)
-        *(char**)&((Struct_140ec5700_this_a*)this)->unk2A8[priority] = (char*)&((Struct_140ec5700_unkA8_el*)(&this->queueHead))[priority];
-    **(char***)&((Struct_140ec5700_this_a*)this)->unk2A8[priority] = (char*)slot;
-    *(char**)&((Struct_140ec5700_this_a*)this)->unk2A8[priority] = (char*)&slot->link;
+    if (!((Struct_140ec5700_unkA8_el*)(&this->queueHead))[priority].head)
+        *(char**)&((Struct_140ec5700_this_a*)this)->queueTails[priority] = (char*)&((Struct_140ec5700_unkA8_el*)(&this->queueHead))[priority];
+    **(char***)&((Struct_140ec5700_this_a*)this)->queueTails[priority] = (char*)slot;
+    *(char**)&((Struct_140ec5700_this_a*)this)->queueTails[priority] = (char*)&slot->link;
     slot->link = 0;
     slot->yielding = 0;
     LeaveCriticalSection((LPCRITICAL_SECTION) & this->queueLock[0]);

@@ -5,7 +5,7 @@ namespace {
 // Struct_140e77540_bytes1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e77540_bytes1 {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C;  // 0C
+    unsigned char flags;  // 0C  src: GUESS (medium)
     unsigned char _pad_D[0x3];
 };
 static_assert(sizeof(Struct_140e77540_bytes1) == 0x10, "Struct_140e77540_bytes1 layout");
@@ -55,18 +55,18 @@ __forceinline bool fieldMatch(unsigned char flagByte1 /* src: GUESS (medium) */,
 extern "C" bool sub_140e77540(int* rec1 /* src: GUESS (medium) */, int* right /* name src: FO4_PDB */, unsigned int flags /* src: GUESS (medium) */) {
     Struct_140e77540_bytes1* bytes1 = (Struct_140e77540_bytes1*)rec1;  // src: GUESS (medium)
     Struct_140e77540_bytes1* bytes2 = (Struct_140e77540_bytes1*)right;  // src: GUESS (medium)
-    if ((flags & 7) != 0 && ((bytes1->unk0C ^ bytes2->unk0C) & 7) != 0)
+    if ((flags & 7) != 0 && ((bytes1->flags ^ bytes2->flags) & 7) != 0)
         return false;
     if (flags & 8) {
-        if (!fieldMatch(bytes1->unk0C, bytes2->unk0C, rec1, right, 0, 3))
+        if (!fieldMatch(bytes1->flags, bytes2->flags, rec1, right, 0, 3))
             return false;
     }
     if (flags & 0x10) {
-        if (!fieldMatch(bytes1->unk0C, bytes2->unk0C, rec1, right, 1, 4))
+        if (!fieldMatch(bytes1->flags, bytes2->flags, rec1, right, 1, 4))
             return false;
     }
     if (flags & 0x20) {
-        if (!fieldMatch(bytes1->unk0C, bytes2->unk0C, rec1, right, 2, 5))
+        if (!fieldMatch(bytes1->flags, bytes2->flags, rec1, right, 2, 5))
             return false;
     }
     return true;

@@ -119,7 +119,7 @@ namespace {
 // Struct_14049f9a0_flagsA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14049f9a0_flagsA {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long flags;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14049f9a0_flagsA) == 0x10, "Struct_14049f9a0_flagsA layout");
 }
@@ -137,7 +137,7 @@ namespace {
 // Struct_14049f9a0_flagsC: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14049f9a0_flagsC {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long flags;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14049f9a0_flagsC) == 0x10, "Struct_14049f9a0_flagsC layout");
 }
@@ -145,9 +145,9 @@ static_assert(sizeof(Struct_14049f9a0_flagsC) == 0x10, "Struct_14049f9a0_flagsC 
 namespace {
 // Struct_14049ed10_oldNameMap: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14049ed10_oldNameMap {
-    long unk00;  // 00
+    long refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char nameMap[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BGSPackageDataNameMap)
 };
 static_assert(sizeof(Struct_14049ed10_oldNameMap) == 0x10, "Struct_14049ed10_oldNameMap layout");
 }
@@ -166,7 +166,7 @@ namespace {
 // Struct_14049f9a0_keyA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14049f9a0_keyA {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float floatSetting;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14049f9a0_keyA) == 0x18, "Struct_14049f9a0_keyA layout");
@@ -307,7 +307,7 @@ namespace {
 // Struct_14049f640_singleton: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14049f640_singleton {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char packageTarget[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14049f640_singleton) == 0x18, "Struct_14049f640_singleton layout");
 }
@@ -323,7 +323,7 @@ namespace {
 // Struct_14049f640_flagObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14049f640_flagObj {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long flags;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14049f640_flagObj) == 0x10, "Struct_14049f640_flagObj layout");
 }
@@ -378,12 +378,12 @@ TESCustomPackageData* TESCustomPackageData::Construct_14049ed10(TESFile* source 
         if (allocated)
             newNameMap = (volatile long*)((BGSPackageDataNameMap*)allocated)->Construct();
         volatile Struct_14049ed10_oldNameMap* oldNameMap = (Struct_14049ed10_oldNameMap*)this->nameMap;  // src: GUESS (medium)
-        if (newNameMap != &oldNameMap->unk00) {
+        if (newNameMap != &oldNameMap->refCount) {
             if (newNameMap)
                 _InterlockedIncrement(newNameMap);
             *(volatile long**)&this->nameMap = newNameMap;
-            if (oldNameMap && _InterlockedExchangeAdd(&oldNameMap->unk00, -1) == 1) {
-                BSTArray_dtor_9fd40((char*)&oldNameMap->unk08);
+            if (oldNameMap && _InterlockedExchangeAdd(&oldNameMap->refCount, -1) == 1) {
+                BSTArray_dtor_9fd40((char*)&oldNameMap->nameMap);
                 operator_delete_sized((void*)oldNameMap, 0x20);
             }
         }
@@ -655,15 +655,15 @@ void TESCustomPackageData::CreateEscortFollowerPackage(char* sourceRef /* src: G
     }
 
     Struct_14049f9a0_keyA* keyA = (Struct_14049f9a0_keyA*)sub_1404508f0(&kPackageDataFloatTypeName);  // src: GUESS (low)
-    keyA->unk10 = followDistance;
+    keyA->floatSetting = followDistance;
     ((unsigned char (*)(char* a1, void* a2, unsigned char a3))BGSPackageDataList_Add)((char*)procList, keyA, 0xFF);
 
     Struct_14049f9a0_keyA* keyB = (Struct_14049f9a0_keyA*)sub_1404508f0(&kPackageDataFloatTypeName);  // src: GUESS (low)
-    keyB->unk10 = followRadius;
+    keyB->floatSetting = followRadius;
     ((unsigned char (*)(char* a1, void* a2, unsigned char a3))BGSPackageDataList_Add)((char*)procList, keyB, 0xFF);
 
     Struct_14049f9a0_flagsA* flagsA = (Struct_14049f9a0_flagsA*)sub_1404508f0(&(*(unsigned long long*)&kPackageDataBoolTypeName));  // src: GUESS (low)
-    flagsA->unk08 &= ~2ULL;
+    flagsA->flags &= ~2ULL;
     ((unsigned char (*)(char* a1, void* a2, unsigned char a3))BGSPackageDataList_Add)((char*)procList, flagsA, 0xFF);
 
     Struct_14049f9a0_flagsB* flagsB = (Struct_14049f9a0_flagsB*)sub_1404508f0(&(*(unsigned long long*)&kPackageDataBoolTypeName));  // src: GUESS (low)
@@ -676,7 +676,7 @@ void TESCustomPackageData::CreateEscortFollowerPackage(char* sourceRef /* src: G
     ((unsigned char (*)(char* a1, void* a2, unsigned char a3))BGSPackageDataList_Add)((char*)procList, flagsB, 0xFF);
 
     Struct_14049f9a0_flagsC* flagsC = (Struct_14049f9a0_flagsC*)sub_1404508f0(&(*(unsigned long long*)&kPackageDataBoolTypeName));  // src: GUESS (low)
-    flagsC->unk08 &= ~2ULL;
+    flagsC->flags &= ~2ULL;
     ((unsigned char (*)(char* a1, void* a2, unsigned char a3))BGSPackageDataList_Add)((char*)procList, flagsC, 0xFF);
 
     *((char*)((Struct_14049f9a0_followPackage*)followPackage)->unk38) = flagByte;
@@ -754,7 +754,7 @@ void TESCustomPackageData::InitWarnToLeavePackageData(TESObjectREFR* src /* src:
     char* keyA;  // src: GUESS (low)
     char* slotPtr;  // src: GUESS (low)
     if (singleton) {
-        slotPtr = (char*)&singleton->unk10;
+        slotPtr = (char*)&singleton->packageTarget;
         keyA = (char*)singleton;
     } else {
         // fallback slot/key when the singleton lookup fails
@@ -769,7 +769,7 @@ void TESCustomPackageData::InitWarnToLeavePackageData(TESObjectREFR* src /* src:
     char* objC = ((char* (*)(char* p))sub_1404508f0)((char*)objB);  // src: GUESS (low)
     (*(void (**)(char*, char*))(*(char**)objC + 0x18))(objC, (char*)&other->unk08);
     Struct_14049f640_flagObj* flagObj = (Struct_14049f640_flagObj*)((char* (*)(char* p))sub_1404508f0)(kPackageDataBoolTypeName);  // src: GUESS (low)
-    flagObj->unk08 |= 2;
+    flagObj->flags |= 2;
     ((void (*)(void* self))BGSPackageDataList_DeleteData)(&this->data);
     ((void (*)(char* self, char* p, unsigned char k))BGSPackageDataList_Add)((char*)&this->data, keyA, 0);
     ((void (*)(char* self, char* p, unsigned char k))BGSPackageDataList_Add)((char*)&this->data, objC, 1);

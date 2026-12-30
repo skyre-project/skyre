@@ -7,7 +7,7 @@ namespace {
 // Struct_14057f900_DAT_1431a5690: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14057f900_DAT_1431a5690 {
     unsigned char _pad_0[0x128];
-    unsigned char unk128;  // 128
+    unsigned char isTextEntry;  // 128  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14057f900_DAT_1431a5690) == 0x129, "Struct_14057f900_DAT_1431a5690 layout");
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_14057f900_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14057f900_a1 {
     unsigned char _pad_0[0x50];
-    char* unk50;  // 50
+    char* dataProducer;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14057f900_a1) == 0x58, "Struct_14057f900_a1 layout");
 }
@@ -24,8 +24,8 @@ static_assert(sizeof(Struct_14057f900_a1) == 0x58, "Struct_14057f900_a1 layout")
 namespace {
 // Struct_14057f900_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14057f900_a3 {
-    void* unk00;                        // 00
-    long long unk08;                    // 08
+    void* argumentsBegin;                        // 00  src: GUESS (medium)
+    long long argumentsEnd;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14057f900_a3) == 0x10, "Struct_14057f900_a3 layout");
 }
@@ -48,15 +48,15 @@ struct Arg12 {
 }
 
 extern "C" unsigned long long sub_14057f900(Struct_14057f900_a1* menu /* src: GUESS (medium) */, int command /* src: GUESS (medium) */, Struct_14057f900_a3* object /* src: GUESS (low) */) {
-    unsigned long long result = MarketplaceDataProducer_HandleCommand(menu->unk50, command, (char*)object);
+    unsigned long long result = MarketplaceDataProducer_HandleCommand(menu->dataProducer, command, (char*)object);
     if (!(unsigned char)result) {
         int fromCommand = command - 0x16;
         if (fromCommand == 0) {
-            if (!((Struct_14057f900_DAT_1431a5690*)ControlMap_pInstance)->unk128)
+            if (!((Struct_14057f900_DAT_1431a5690*)ControlMap_pInstance)->isTextEntry)
                 ControlMap_SetTextEntryMode(ControlMap_pInstance, true);
-            char* unk00 = (char*)object->unk00;
+            char* unk00 = (char*)object->argumentsBegin;
             unsigned long long argument = 0;
-            long long argumentBytes = object->unk08 - (long long)object->unk00;
+            long long argumentBytes = object->argumentsEnd - (long long)object->argumentsBegin;
             Arg12 a;
             a.f0 = 0;
             a.f3 = 0;
@@ -73,7 +73,7 @@ extern "C" unsigned long long sub_14057f900(Struct_14057f900_a1* menu /* src: GU
             char* obj = (char*)BSInputDeviceManager_QVkeyboard((char*)g_Main_ctor_ptr);
             return (*(unsigned long long (**)(void*, void*))(*(char**)obj + 0x58))(obj, &a);
         } else if (fromCommand == 1) {
-            if (((Struct_14057f900_DAT_1431a5690*)ControlMap_pInstance)->unk128)
+            if (((Struct_14057f900_DAT_1431a5690*)ControlMap_pInstance)->isTextEntry)
                 return ControlMap_SetTextEntryMode(ControlMap_pInstance, false);
         }
     }

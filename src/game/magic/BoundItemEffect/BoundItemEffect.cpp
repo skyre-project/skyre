@@ -27,13 +27,13 @@ namespace {
 // Struct_1405c35d0_self: the fields this code uses; src: SHAPE (5 accesses, class not known)
 struct Struct_1405c35d0_self {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int boundObjectId;  // 04  src: GUESS (low)
     unsigned char _pad_8[0x8];
     void* unk10;  // 10
     unsigned char _pad_18[0x8];
-    void* unk20;  // 20
+    void* magicTarget;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x30];
-    int unk58;                          // 58
+    int equipState;                          // 58  src: GUESS (low)
     unsigned char _pad_5C[0x4];         // 5C
 };
 }
@@ -232,9 +232,9 @@ BSEventNotifyControl BoundItemEffect::ProcessEvent(const ActorInventoryEvent* ev
     SKD_FN(1405c35d0);
     ActorInventoryEvent* event = (ActorInventoryEvent*)event_;  // EVID1 w10: the typed parameter, read as before
     BSTEventSink* self /* src: GUESS (medium) */ = (BSTEventSink*)(&static_cast<BSTEventSinkT<ActorInventoryEvent>&>(*this));
-    if (!((Struct_1405c35d0_self*)self)[-1].unk20)
+    if (!((Struct_1405c35d0_self*)self)[-1].magicTarget)
         return BSEventNotifyControl::kContinue;
-    int state /* src: GUESS (low) */ = ((Struct_1405c35d0_self*)self)[-1].unk58;
+    int state /* src: GUESS (low) */ = ((Struct_1405c35d0_self*)self)[-1].equipState;
     int stateCopy /* src: GUESS (low) */ = state;
     if (*(char*)&event->equipIndex) {
         if (state)
@@ -245,9 +245,9 @@ BSEventNotifyControl BoundItemEffect::ProcessEvent(const ActorInventoryEvent* ev
         return BSEventNotifyControl::kContinue;
 L6:
     if ((event->event & 0xFFFFFFFDu) == 0) {
-        int recordId /* src: GUESS (low) */ = ((Struct_1405c35d0_self*)self)[-1].unk04;
+        int recordId /* src: GUESS (low) */ = ((Struct_1405c35d0_self*)self)[-1].boundObjectId;
         Opaque_1405c35d0_target* target /* src: GUESS (low) */ = (Opaque_1405c35d0_target*)((Struct_1405c35d0_self*)self)[-1].unk10;
-        Opaque_1405c35d0_owner* owner /* src: GUESS (low) */ = (Opaque_1405c35d0_owner*)((Struct_1405c35d0_self*)self)[-1].unk20;
+        Opaque_1405c35d0_owner* owner /* src: GUESS (low) */ = (Opaque_1405c35d0_owner*)((Struct_1405c35d0_self*)self)[-1].magicTarget;
         int idArg /* src: GUESS (low) */ = recordId;
         MagicTarget_DispelFromBoundObject_ctor(owner, target, &idArg, 0, 0, stateCopy);
     }

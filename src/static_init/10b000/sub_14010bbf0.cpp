@@ -22,11 +22,11 @@ namespace {
 // Struct_14010bbf0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14010bbf0_self {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* dayNames;                        // 10  src: GUESS (low)
+    void* monthNames;                        // 18  src: GUESS (medium)
+    void* amPmNames;                        // 20  src: GUESS (medium)
     unsigned char _pad_28[0x4];
-    unsigned char unk2C[0x4];           // 2C  src: SHAPE (embedded object: address only)
+    unsigned char conversionState[0x4];           // 2C  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14010bbf0_self) == 0x30, "Struct_14010bbf0_self layout");
 }
@@ -58,11 +58,11 @@ extern "C" void* crt_wcsdup(void*);  // 14010b920
 extern "C" __int64 sub_14010bbf0(void* timeInfo /* src: GUESS (medium) */, __int64 unusedArg /* src: GUESS (low) */, void* locale /* src: GUESS (medium) */) {
     Struct_14010bbf0_self* self = (Struct_14010bbf0_self*)timeInfo;
     Cvtvec cvtvec;
-    *(Cvtvec*)&self->unk2C = *sub_10000000000000146(locale, &cvtvec);
+    *(Cvtvec*)&self->conversionState = *sub_10000000000000146(locale, &cvtvec);
     void* text = sub_10000000000000147(locale);
-    self->unk10 = crt_wcsdup(text);
+    self->dayNames = crt_wcsdup(text);
     unsigned short* wideMonths = (unsigned short*)sub_10000000000000148(locale);  // src: GUESS (confidence: low) (read off the code: v6 -> unsigned short*)
-    self->unk18 = crt_wcsdup(wideMonths);
+    self->monthNames = crt_wcsdup(wideMonths);
     Struct_14010bbf0_p* p = (Struct_14010bbf0_p*)sub_1000000000000023b(0xD, 2);
     if (!p) {
         sub_10000000000000144();
@@ -71,6 +71,6 @@ extern "C" __int64 sub_14010bbf0(void* timeInfo /* src: GUESS (medium) */, __int
     p->unk10 = *(double*)wstr_MPm;
     unsigned short w = *(unsigned short*)DAT_141b545a8;
     p->unk18 = w;
-    self->unk20 = p;
+    self->amPmNames = p;
     return (__int64)w;
 }

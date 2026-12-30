@@ -10,8 +10,8 @@ namespace {
 struct Struct_140202480_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;                        // 10
-    unsigned int unk18;                 // 18
+    void* entries;                        // 10  src: GUESS (medium)
+    unsigned int entryCount;                 // 18  src: GUESS (medium)
     int capacity;                          // 1C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140202480_self) == 0x20, "Struct_140202480_self layout");
@@ -21,15 +21,15 @@ extern "C" char vtbl_1417fde48[];
 extern "C" char vtbl_1417fde30[];
 extern "C" void sub_140202480(Struct_140202480_self* self) {
     self->unk00 = vtbl_1417fde48;
-    self->unk18 = 0;
+    self->entryCount = 0;
     int cap = self->capacity;
     if (cap >= 0) {
         try {
-            (*(void (**)(void*, void*, unsigned))(hkContainerTempAllocator_s_alloc + 0x20))(&hkContainerTempAllocator_s_alloc, self->unk10,
+            (*(void (**)(void*, void*, unsigned))(hkContainerTempAllocator_s_alloc + 0x20))(&hkContainerTempAllocator_s_alloc, self->entries,
                                                                                             ((unsigned)cap & 0x3fffffff) * 0x60);
         } catch (...) { throw; }
     }
-    self->unk10 = 0;
+    self->entries = 0;
     self->capacity = 0x80000000;
     self->unk00 = vtbl_1417fde30;
 }

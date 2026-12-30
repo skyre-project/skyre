@@ -56,7 +56,7 @@
 namespace {
 // Struct_14100abb0_table_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14100abb0_table_el {
-    unsigned char unk00[0x20];  // 00
+    unsigned char volumeTexture[0x20];  // 00  src: GUESS (medium)
 };
 }
 
@@ -226,10 +226,10 @@ namespace {
 // Struct_14100abb0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14100abb0_entry {
     unsigned char _pad_0[0x2778];
-    void* unk2778;                      // 2778
-    unsigned char unk2780[0x8];         // 2780
-    unsigned long long unk2788;         // 2788
-    unsigned int unk2790;               // 2790
+    void* texture;                      // 2778  src: GUESS (medium)
+    unsigned char accessView[0x8];         // 2780  src: GUESS (medium)
+    unsigned long long resourceView;         // 2788  src: GUESS (medium)
+    unsigned int refCount;               // 2790  src: GUESS (medium)
     unsigned char _pad_2794[0x4];
 };
 static_assert(sizeof(Struct_14100abb0_entry) == 0x2798, "Struct_14100abb0_entry layout");
@@ -648,9 +648,9 @@ namespace {
 // Struct_141537460_camSrc: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141537460_camSrc {
     unsigned char _pad_0[0xA0];
-    unsigned int unkA0;                 // A0
-    unsigned int unkA4;                 // A4
-    unsigned int unkA8;                 // A8
+    unsigned int posX;                 // A0  src: GUESS (low)
+    unsigned int posY;                 // A4  src: GUESS (low)
+    unsigned int posZ;                 // A8  src: GUESS (low)
     unsigned char _pad_AC[0x4];
 };
 static_assert(sizeof(Struct_141537460_camSrc) == 0xB0, "Struct_141537460_camSrc layout");
@@ -1057,11 +1057,11 @@ long BSGraphics::Create3DTexture(char* table /* src: GUESS (medium) */, unsigned
     texDesc.misc = bits >> 32;
     Struct_14100abb0_entry* entry = (Struct_14100abb0_entry*)&((Struct_14100abb0_table_el*)table)[slot];  // src: GUESS (medium)
     void* device = BSGraphics_pDevice;  // src: GUESS (medium)
-    long hr = ((long (*)(void*, void*, void*, void*))(*(ID3D11Device_vtbl**)device)->CreateTexture3D)(device, &texDesc, 0, &entry->unk2778);  // src: GUESS (medium); class: GUESS (confidence: medium) (read, not recorded)
+    long hr = ((long (*)(void*, void*, void*, void*))(*(ID3D11Device_vtbl**)device)->CreateTexture3D)(device, &texDesc, 0, &entry->texture);  // src: GUESS (medium); class: GUESS (confidence: medium) (read, not recorded)
     if (hr >= 0) {
-        entry->unk2790 = 1;
+        entry->refCount = 1;
         if (usage == 3) {
-            entry->unk2788 = 0;
+            entry->resourceView = 0;
         } else {
             SrvDesc srvDesc;  // src: GUESS (medium)
             srvDesc.extra = 0;
@@ -1070,7 +1070,7 @@ long BSGraphics::Create3DTexture(char* table /* src: GUESS (medium) */, unsigned
             srvDesc.mostDetailed = 0;
             srvDesc.mips = texDesc.mips;
             device = BSGraphics_pDevice;
-            ((long (*)(void*, void*, void*, void*))(*(ID3D11Device_vtbl**)device)->CreateShaderResourceView)(device, entry->unk2778, &srvDesc, &entry->unk2788);  // class: GUESS (confidence: medium) (read, not recorded)
+            ((long (*)(void*, void*, void*, void*))(*(ID3D11Device_vtbl**)device)->CreateShaderResourceView)(device, entry->texture, &srvDesc, &entry->resourceView);  // class: GUESS (confidence: medium) (read, not recorded)
             UavDesc uavDesc;  // src: GUESS (medium)
             uavDesc.format = format;
             uavDesc.dim = 8;
@@ -1078,7 +1078,7 @@ long BSGraphics::Create3DTexture(char* table /* src: GUESS (medium) */, unsigned
             uavDesc.firstW = 0;
             uavDesc.wSize = depth;
             device = BSGraphics_pDevice;
-            hr = ((long (*)(void*, void*, void*, void*))(*(ID3D11Device_vtbl**)device)->CreateUnorderedAccessView)(device, entry->unk2778, &uavDesc, &entry->unk2780);  // class: GUESS (confidence: medium) (read, not recorded)
+            hr = ((long (*)(void*, void*, void*, void*))(*(ID3D11Device_vtbl**)device)->CreateUnorderedAccessView)(device, entry->texture, &uavDesc, &entry->accessView);  // class: GUESS (confidence: medium) (read, not recorded)
         }
     }
     return hr;  // src: GUESS (low)
@@ -1648,14 +1648,14 @@ void BSGraphics::UpdateCameraState() {
     g_pBSFadeNode_2->AccumulateOffsetScale(&g_BSGraphics_UpdateCameraState_float_5, &g_BSGraphics_UpdateCameraState_float_8);
     Struct_141537460_camSrc* camSrc = (Struct_141537460_camSrc*)g_pNiCamera_2;  // src: GUESS (medium) (source of copy into rendererState)
     ShadowSceneNode* rendererState = g_pMainShadowSceneNode;  // src: GUESS (medium) (destination of first copy)
-    *(u32*)&rendererState->cameraPos.x = camSrc->unkA0;
-    *(u32*)&rendererState->cameraPos.y = camSrc->unkA4;
-    *(u32*)&rendererState->cameraPos.z = camSrc->unkA8;
+    *(u32*)&rendererState->cameraPos.x = camSrc->posX;
+    *(u32*)&rendererState->cameraPos.y = camSrc->posY;
+    *(u32*)&rendererState->cameraPos.z = camSrc->posZ;
     Struct_141537460_camSrc* camSrc2 = (Struct_141537460_camSrc*)g_pNiCamera_2;  // src: GUESS (medium) (source of copy into otherState)
     BSShaderAccumulator* otherState = g_pBSShaderAccumulator_4;  // src: GUESS (low) (destination of second copy)
-    *(u32*)&otherState->eyePosition.x = camSrc2->unkA0;
-    *(u32*)&otherState->eyePosition.y = camSrc2->unkA4;
-    *(u32*)&otherState->eyePosition.z = camSrc2->unkA8;
+    *(u32*)&otherState->eyePosition.x = camSrc2->posX;
+    *(u32*)&otherState->eyePosition.y = camSrc2->posY;
+    *(u32*)&otherState->eyePosition.z = camSrc2->posZ;
     rendererState = g_pMainShadowSceneNode;
     rendererState->lightingOffset.x = g_BSGraphics_UpdateCameraState_float_5;
     rendererState->lightingOffset.y = g_BSGraphics_UpdateCameraState_float_6;

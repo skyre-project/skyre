@@ -5,7 +5,7 @@ namespace {
 // Struct_1403b8390_subObjA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403b8390_subObjA {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char arrayBase[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403b8390_subObjA) == 0x18, "Struct_1403b8390_subObjA layout");
 }
@@ -27,7 +27,7 @@ struct Struct_1403b8390_self {
     char* unk20;                        // 20
     unsigned char _pad_28[0x8];
     long long unk30;                    // 30
-    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
+    unsigned char loadedIdleArrayBuffer[0x8];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESIdleManager)
 };
 static_assert(sizeof(Struct_1403b8390_self) == 0x40, "Struct_1403b8390_self layout");
 }
@@ -45,9 +45,9 @@ extern "C" char* sub_1403b8390(Struct_1403b8390_self* self /* src: GUESS (medium
         self->unk1C = 0;
         self->unk20 = g_InitSingletonInstance_data;
         self->unk30 = 0;
-        Struct_1403b8390_subObjA* subObjA = (Struct_1403b8390_subObjA*)&self->unk38;  // src: GUESS (low)
+        Struct_1403b8390_subObjA* subObjA = (Struct_1403b8390_subObjA*)&self->loadedIdleArrayBuffer;  // src: GUESS (low)
         BSTArrayHeapAllocator_ctor(subObjA);
-        BSTArrayBase_ctor(&subObjA->unk10);
+        BSTArrayBase_ctor(&subObjA->arrayBase);
     } catch (...) {
         throw;
     }

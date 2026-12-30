@@ -5,7 +5,7 @@
 namespace {
 // Struct_14122e6e0_a1_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14122e6e0_a1_el {
-    unsigned char unk00[0xC];  // 00
+    unsigned char point[0xC];  // 00  src: GUESS (medium)
 };
 }
 struct NiPoint3;
@@ -16,9 +16,9 @@ namespace {
 // field names: those of VelocityObstacle::ObstaclePolygon at the same offsets
 struct Struct_14122e6e0_a1 {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int capacityFlags;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    float unk20;  // 20
+    float points;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x74];
     int segCount;  // 98  src: GUESS (low)
     unsigned char _pad_9C[0x4];
@@ -32,9 +32,9 @@ namespace {
 // Struct_14122e6e0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14122e6e0_a2 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* points;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    int unk18;  // 18
+    int pointCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x18];
     char segOk;  // 34  src: GUESS (low)
     unsigned char _pad_35[0x3];
@@ -57,22 +57,22 @@ extern "C" long long sub_14122e6e0(Struct_14122e6e0_a1* inputPolyline /* src: GU
         do {
             if (!keepGoing)
                 break;
-            int mode18 = polyline->unk18;  // src: GUESS (low) sign selects inline vs indirect storage
-            float* pointsA = &polyline->unk20;  // src: GUESS (medium) first-point buffer of polyline
+            int mode18 = polyline->capacityFlags;  // src: GUESS (low) sign selects inline vs indirect storage
+            float* pointsA = &polyline->points;  // src: GUESS (medium) first-point buffer of polyline
             if (mode18 >= 0)
                 pointsA = *(float**)pointsA;
-            float* pointsB = &polyline->unk20;  // src: GUESS (medium) second-point buffer of polyline
+            float* pointsB = &polyline->points;  // src: GUESS (medium) second-point buffer of polyline
             if (mode18 >= 0)
                 pointsB = *(float**)pointsB;
             nextSeg = segIndex + 1;
             unsigned int pairIdx = 0;  // src: GUESS (medium) current point of polygon
             keepGoing = 1;
             s64 offsetA = 3LL * segIndex;  // src: GUESS (low) float offset into pointsB
-            if (polygon->unk18 != 1) {
+            if (polygon->pointCount != 1) {
                 do {
                     if (!keepGoing)
                         break;
-                    float* pts2 = (float*)polygon->unk08;  // src: GUESS (medium) point buffer of polygon
+                    float* pts2 = (float*)polygon->points;  // src: GUESS (medium) point buffer of polygon
                     unsigned int nextIdx = pairIdx + 1;  // src: GUESS (medium) next point of polygon
                     // each point is ONE {x, y} record (retail [rbp+8], [rbp+0x18], [rbp+0x20], [rsp+0x20]): the callee reads p[1]
                     float edgeStart[2], q1[2], q2[2], q3[2];  // src: GUESS (low) two-float point records for the callee
@@ -88,7 +88,7 @@ extern "C" long long sub_14122e6e0(Struct_14122e6e0_a1* inputPolyline /* src: GU
                     polygon->segOk = segOk;
                     pairIdx = nextIdx;
                     keepGoing = !segOk;
-                } while (pairIdx < (unsigned int)(polygon->unk18 - 1));
+                } while (pairIdx < (unsigned int)(polygon->pointCount - 1));
             }
             segCount = polyline->segCount;
             segIndex = nextSeg;
@@ -96,11 +96,11 @@ extern "C" long long sub_14122e6e0(Struct_14122e6e0_a1* inputPolyline /* src: GU
         } while (nextSeg < (unsigned int)ret);
     }
     if (!polyline->type && keepGoing) {
-        int mode18b = polyline->unk18;  // src: GUESS (low) same flag as above
-        void* firstPt = &polyline->unk20;  // src: GUESS (low) first point of polyline
+        int mode18b = polyline->capacityFlags;  // src: GUESS (low) same flag as above
+        void* firstPt = &polyline->points;  // src: GUESS (low) first point of polyline
         if (mode18b >= 0)
             firstPt = *(void**)firstPt;
-        char* lastPt = (char*)&polyline->unk20;  // src: GUESS (low) last point base of polyline
+        char* lastPt = (char*)&polyline->points;  // src: GUESS (low) last point base of polyline
         if (mode18b >= 0)
             lastPt = *(char**)lastPt;
         return CheckPathAgainstPolygonFunctor_call(polygon, (char*)ARRAY_ELEMENT(Struct_14122e6e0_a1_el, lastPt, (unsigned int)(segCount - 1)), firstPt);

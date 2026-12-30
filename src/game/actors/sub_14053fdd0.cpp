@@ -7,9 +7,9 @@ namespace {
 // Struct_14053fdd0_cursor: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14053fdd0_cursor {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int weight;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    long long unk10;  // 10
+    long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14053fdd0_cursor) == 0x18, "Struct_14053fdd0_cursor layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_14053fdd0_outPair: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_14053fdd0_outPair {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int weight;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14053fdd0_outPair) == 0x10, "Struct_14053fdd0_outPair layout");
@@ -31,9 +31,9 @@ namespace {
 // Struct_14053fdd0_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14053fdd0_record {
     float weight;                        // 00  src: GUESS (low)
-    short unk04;                        // 04
+    short tag;                        // 04  src: GUESS (medium)
     short pairCount;                        // 06  src: GUESS (low)
-    unsigned char unk08[0x1];           // 08 only its address is used: extent unknown
+    unsigned char pairs[0x1];           // 08 only its address is used: extent unknown  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14053fdd0_record) == 0xC, "Struct_14053fdd0_record layout");
 }
@@ -56,12 +56,12 @@ extern "C" void* sub_14053fdd0(short tag /* src: GUESS (low) */, clib::BSTScatte
     Struct_14053fdd0_record* result = record;  // src: GUESS (medium)
     if (!record)
         return 0;
-    record->unk04 = tag;
+    record->tag = tag;
     Struct_14053fdd0_cursor* cursor = 0;  // src: GUESS (medium)
     record->pairCount = pairCount;
     char* rangeEnd = 0;  // src: GUESS (medium)
     record->weight = weight;
-    Struct_14053fdd0_outPair* outPair = (Struct_14053fdd0_outPair*)&record->unk08;  // src: GUESS (medium)
+    Struct_14053fdd0_outPair* outPair = (Struct_14053fdd0_outPair*)&record->pairs;  // src: GUESS (medium)
     char* listBegin = (char*)src->entries;  // src: GUESS (medium)
     if (listBegin) {
         char found = 0;  // src: GUESS (low)
@@ -70,7 +70,7 @@ extern "C" void* sub_14053fdd0(short tag /* src: GUESS (low) */, clib::BSTScatte
         do {
             if ((char*)cursor >= rangeEnd)
                 break;
-            if (cursor->unk10)
+            if (cursor->next)
                 found = 1;
             else
                 ++cursor;
@@ -82,11 +82,11 @@ extern "C" void* sub_14053fdd0(short tag /* src: GUESS (low) */, clib::BSTScatte
         BSFixedString_ctor_b1040(outPair, loaded);
         if (cursor) {
             BSFixedString_assign_b11e0(outPair, cursor);
-            outPair->unk08 = cursor->unk08;
+            outPair->weight = cursor->weight;
         }
         do
             ++cursor;
-        while ((char*)cursor < rangeEnd && !cursor->unk10);
+        while ((char*)cursor < rangeEnd && !cursor->next);
     }
     return result;
 }

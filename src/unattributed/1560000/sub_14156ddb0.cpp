@@ -6,7 +6,7 @@
 namespace {
 // Struct_14156ddb0_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14156ddb0_dst {
-    void* unk00;  // 00
+    void* chars;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14156ddb0_dst) == 0x8, "Struct_14156ddb0_dst layout");
 }
@@ -18,17 +18,17 @@ extern "C" void* NiString_Allocate(long long n);  // 14156e470
 extern "C" void* memcpy(void* d, const void* s, size_t n);
 
 extern "C" char** sub_14156ddb0(Struct_14156ddb0_dst* dst /* src: GUESS (high) */, const char* src /* src: GUESS (high) */) {
-    char* oldBuf = (char*)dst->unk00;  // src: GUESS (medium)
+    char* oldBuf = (char*)dst->chars;  // src: GUESS (medium)
     if (src != oldBuf) {
         if (oldBuf) {
             // release the old refcounted buffer; free it when the count hits zero
             _InterlockedDecrement64((volatile long long*)(oldBuf - 0x10));
             if (*(volatile long long*)(oldBuf - 0x10) == 0) {
-                char* freeBuf = (char*)dst->unk00;  // src: GUESS (medium)
+                char* freeBuf = (char*)dst->chars;  // src: GUESS (medium)
                 if (freeBuf)
                     crt_NiFree(freeBuf - 0x18);
             }
-            dst->unk00 = 0;
+            dst->chars = 0;
         }
         if (!src)
             goto LABEL_14;
@@ -43,7 +43,7 @@ extern "C" char** sub_14156ddb0(Struct_14156ddb0_dst* dst /* src: GUESS (high) *
         if (newBuf) {
             memcpy(newBuf, src, srcLen + 1);
             *(unsigned long long*)(newStr - 0x8) = srcLen;
-            dst->unk00 = newStr;
+            dst->chars = newStr;
             // recompute the length of the copied string for the header
             do
                 ++copyLen;
@@ -51,7 +51,7 @@ extern "C" char** sub_14156ddb0(Struct_14156ddb0_dst* dst /* src: GUESS (high) *
             *(unsigned long long*)(newStr - 0x8) = copyLen;
         } else {
         LABEL_14:
-            dst->unk00 = 0;
+            dst->chars = 0;
         }
     }
     return (char**)dst;  // src: GUESS (low)

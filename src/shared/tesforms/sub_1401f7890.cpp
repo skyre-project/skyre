@@ -10,7 +10,7 @@ namespace {
 // Struct_1401f7890_elems_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401f7890_elems_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char entryValue[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401f7890_elems_2) == 0x10, "Struct_1401f7890_elems_2 layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_1401f7890_elems: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401f7890_elems {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401f7890_elems) == 0x18, "Struct_1401f7890_elems layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_1401f7890_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401f7890_self {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char capacity[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401f7890_self) == 0x8, "Struct_1401f7890_self layout");
 }
@@ -56,9 +56,9 @@ extern "C" void sub_1401f7890(clib::BSTScatterTableBody* self /* src: GUESS (med
             do {
                 --count;
                 // destroy only elements that still hold a live object
-                if (elems->unk10) {
-                    EmptyFunction_f8080(elems, ((Struct_1401f7890_elems_2*)elems)->unk08);
-                    elems->unk10 = 0;
+                if (elems->next) {
+                    EmptyFunction_f8080(elems, ((Struct_1401f7890_elems_2*)elems)->entryValue);
+                    elems->next = 0;
                     BSFixedString_Release(elems);
                 }
                 ++elems;
@@ -66,11 +66,11 @@ extern "C" void sub_1401f7890(clib::BSTScatterTableBody* self /* src: GUESS (med
             elems = (Struct_1401f7890_elems*)self->entries;
         }
         MemoryManager_Instance_1401f7890().Deallocate(elems, false);
-        *(uint64_t*)((Struct_1401f7890_self*)self)->unk04 = 0;
+        *(uint64_t*)((Struct_1401f7890_self*)self)->capacity = 0;
         self->entries = 0;
         self->good = 0;
     } else {
-        *(uint64_t*)((Struct_1401f7890_self*)self)->unk04 = 0;
+        *(uint64_t*)((Struct_1401f7890_self*)self)->capacity = 0;
         self->good = 0;
     }
 }

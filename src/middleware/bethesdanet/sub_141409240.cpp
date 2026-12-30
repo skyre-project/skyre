@@ -8,7 +8,7 @@ struct Struct_141409240_a1 {
     unsigned char _pad_0[0x8];
     unsigned int unk08;  // 08
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int number;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141409240_a1) == 0x14, "Struct_141409240_a1 layout");
 }
@@ -19,7 +19,7 @@ struct Struct_141409240_r {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int number;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_141409240_r) == 0x18, "Struct_141409240_r layout");
@@ -34,6 +34,6 @@ extern "C" void* sub_141409240(Struct_141409240_a1* self /* src: GUESS (medium) 
     unsigned unk08 = self->unk08;
     r->unk00 = bnet_CustomData_UInt32Value_vftable;
     r->unk08 = unk08;
-    r->unk10 = self->unk10;
+    r->number = self->number;
     return r;
 }

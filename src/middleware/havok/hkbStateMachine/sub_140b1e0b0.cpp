@@ -36,17 +36,17 @@ namespace {
 // Struct_140b1e0b0_internalStateIn: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b1e0b0_internalStateIn {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
-    int unk18;                          // 18
+    unsigned char activeTransitions[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int activeCount;                          // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
-    int unk48;                          // 48
+    unsigned char transitionFlags[0x10];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char wildcardFlags[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char delayedTransitions[0x8];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int delayedCount;                          // 48  src: GUESS (medium)
     unsigned char _pad_4C[0x4];
     unsigned int timeInState;                 // 50  src: GUESS (medium)
     unsigned int lastLocalTime;                 // 54  src: GUESS (medium)
-    unsigned int unk58;                 // 58
+    unsigned int currentStateId;                 // 58  src: GUESS (medium)
     unsigned int stateID;                 // 5C  src: GUESS (medium)
     unsigned int nextStartStateIndexOverride;                 // 60  src: GUESS (medium)
     unsigned char stateOrTransitionChanged;                // 64  src: GUESS (medium)
@@ -135,13 +135,13 @@ __forceinline void AssignBytes(char* dstArr, const char* srcArr) {
 extern "C" void hkbStateMachine_setCurrentStateID(hkbStateMachine* self, unsigned int v);  // 140af94f0
 
 extern "C" void sub_140b1e0b0(hkbStateMachine* self, Struct_140b1e0b0_internalStateIn* internalStateIn /* name src: FO4_PDB */) {
-    AssignRecords((char*)&self->activeTransitions, (char* const*)&internalStateIn->unk10, internalStateIn->unk18, 0x28, true);
-    AssignBytes((char*)&self->transitionFlags, (char*)&internalStateIn->unk20);
-    AssignBytes((char*)&self->wildcardTransitionFlags, (char*)&internalStateIn->unk30);
-    AssignRecords((char*)&self->delayedTransitions, (char* const*)&internalStateIn->unk40, internalStateIn->unk48, 0x18, false);
+    AssignRecords((char*)&self->activeTransitions, (char* const*)&internalStateIn->activeTransitions, internalStateIn->activeCount, 0x28, true);
+    AssignBytes((char*)&self->transitionFlags, (char*)&internalStateIn->transitionFlags);
+    AssignBytes((char*)&self->wildcardTransitionFlags, (char*)&internalStateIn->wildcardFlags);
+    AssignRecords((char*)&self->delayedTransitions, (char* const*)&internalStateIn->delayedTransitions, internalStateIn->delayedCount, 0x18, false);
     *(unsigned int*)&self->timeInState = internalStateIn->timeInState;
     *(unsigned int*)&self->lastLocalTime = internalStateIn->lastLocalTime;
-    hkbStateMachine_setCurrentStateID(self, internalStateIn->unk58);
+    hkbStateMachine_setCurrentStateID(self, internalStateIn->currentStateId);
     self->previousStateID = internalStateIn->stateID;
     self->nextStartStateIndexOverride = internalStateIn->nextStartStateIndexOverride;
     *(unsigned char*)&self->stateOrTransitionChanged = internalStateIn->stateOrTransitionChanged;

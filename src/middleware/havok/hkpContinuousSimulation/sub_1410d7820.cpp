@@ -15,7 +15,7 @@
 namespace {
 // Struct_1410d7820_dispatcher_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1410d7820_dispatcher_el {
-    unsigned int unk00;                 // 00
+    unsigned int usePredictive;                 // 00  src: GUESS (low)
     unsigned char _pad_4[0x3C];         // 04
 };
 }
@@ -23,10 +23,10 @@ struct Struct_1410d7820_dispatcher_el {
 namespace {
 // Struct_1410d7820_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410d7820_v11 {
-    char* unk00;                        // 00
+    char* timerName;                        // 00  src: GUESS (medium)
     unsigned int timeStamp;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410d7820_v11) == 0x18, "Struct_1410d7820_v11 layout");
 }
@@ -34,10 +34,10 @@ static_assert(sizeof(Struct_1410d7820_v11) == 0x18, "Struct_1410d7820_v11 layout
 namespace {
 // Struct_1410d7820_v18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410d7820_v18 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timestamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410d7820_v18) == 0x18, "Struct_1410d7820_v18 layout");
 }
@@ -65,10 +65,10 @@ extern "C" unsigned long long* sub_1410d7820(hkpContinuousSimulation* self, void
     hkpAgentNnEntry* Value = (hkpAgentNnEntry*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_1410d7820_v11* unk08 = (Struct_1410d7820_v11*)(void*)Value->contactMgr;
     if ((unsigned long long)unk08 < (unsigned long long)(void*)Value->collidable[0]) {
-        unk08->unk00 = "TtNarrowPhaseTOI";
+        unk08->timerName = "TtNarrowPhaseTOI";
         unsigned long long timeStamp = __rdtsc();
         unk08->timeStamp = timeStamp;
-        *(void**)&Value->contactMgr = &unk08->unk10;
+        *(void**)&Value->contactMgr = &unk08->nextRecord;
     }
     long long index = 0;
     long long savedNumEntries = numEntries;
@@ -92,7 +92,7 @@ extern "C" unsigned long long* sub_1410d7820(hkpContinuousSimulation* self, void
             } else {
                 *(unsigned long long*)&collisionInput->collisionQualityInfo = (unsigned long long)collisionInput->dispatcher + 0x2750 + ((long long)(signed char)(int8_t)object->collisionQualityIndex << 6);
             }
-            collisionInput->createPredictiveAgents = ((Struct_1410d7820_dispatcher_el*)&collisionInput->dispatcher->collisionQualityInfo[0].useContinuousPhysics)[(long long)(signed char)(int8_t)object->collisionQualityIndex].unk00;
+            collisionInput->createPredictiveAgents = ((Struct_1410d7820_dispatcher_el*)&collisionInput->dispatcher->collisionQualityInfo[0].useContinuousPhysics)[(long long)(signed char)(int8_t)object->collisionQualityIndex].usePredictive;
             hkAgentNnMachine_ProcessAgent(object, collisionInput, &ctx, (void*)object->contactMgr);
             if (ctx.ptr != ctx.buf) {
                 void* obj = (void*)object->contactMgr;
@@ -107,11 +107,11 @@ extern "C" unsigned long long* sub_1410d7820(hkpContinuousSimulation* self, void
     hkpAgentNnEntry* savedResult = result;
     Struct_1410d7820_v18* monitorEntry = (Struct_1410d7820_v18*)(void*)result->contactMgr;
     if ((unsigned long long)monitorEntry < (unsigned long long)(void*)result->collidable[0]) {
-        monitorEntry->unk00 = str_Et;
+        monitorEntry->timerName = str_Et;
         unsigned long long t = __rdtsc();
         result = (hkpAgentNnEntry*)t;
-        monitorEntry->unk08 = t;
-        *(void**)&savedResult->contactMgr = &monitorEntry->unk10;
+        monitorEntry->timestamp = t;
+        *(void**)&savedResult->contactMgr = &monitorEntry->nextRecord;
     }
     return (unsigned long long*)result;
 }

@@ -115,9 +115,9 @@ namespace {
 // Struct_140eb5c00_currentRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140eb5c00_currentRef {
     unsigned char _pad_0[0x188];
-    int unk188;  // 188
+    int refCount;  // 188  src: GUESS (medium)
     unsigned char _pad_18C[0x4];
-    unsigned char unk190[0x8];  // 190  src: SHAPE (embedded object: address only)
+    unsigned char fileList[0x8];  // 190  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140eb5c00_currentRef) == 0x198, "Struct_140eb5c00_currentRef layout");
 }
@@ -125,7 +125,7 @@ namespace {
 // Struct_140eb5c00_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140eb5c00_entry {
     unsigned char _pad_0[0x190];
-    unsigned char unk190[0x8];  // 190  src: SHAPE (embedded object: address only)
+    unsigned char fileList[0x8];  // 190  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140eb5c00_entry) == 0x198, "Struct_140eb5c00_entry layout");
 }
@@ -133,7 +133,7 @@ namespace {
 // Struct_140eb5c00_newRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140eb5c00_newRef {
     unsigned char _pad_0[0x188];
-    int unk188;  // 188
+    int refCount;  // 188  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140eb5c00_newRef) == 0x18C, "Struct_140eb5c00_newRef layout");
 }
@@ -141,7 +141,7 @@ namespace {
 // Struct_140eb5c00_DAT_1433016c8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140eb5c00_DAT_1433016c8 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int archiveCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140eb5c00_DAT_1433016c8) == 0x14, "Struct_140eb5c00_DAT_1433016c8 layout");
 }
@@ -489,12 +489,12 @@ long long ArchiveManager::GetArchiveForFileEntry(u64 addr /* src: GUESS (medium)
     Struct_140eb5c00_currentRef* currentRef = (Struct_140eb5c00_currentRef*)(*(void**)&ArchiveManager_spLastArchive);  // src: GUESS (medium)
     Struct_140eb53b0* result = 0;  // src: GUESS (medium)
     if (currentRef)
-        _InterlockedIncrement((volatile long*)&currentRef->unk188);
+        _InterlockedIncrement((volatile long*)&currentRef->refCount);
     RefHold hold(((char*)currentRef));  // src: GUESS (low)
-    if (currentRef && BSArchive_IsFileEntryInArchive(&currentRef->unk190, addr)) {
+    if (currentRef && BSArchive_IsFileEntryInArchive(&currentRef->fileList, addr)) {
         result = (Struct_140eb53b0*)currentRef;
     } else {
-        unsigned count = ((Struct_140eb5c00_DAT_1433016c8*)ArchiveManager_pArchiveList)->unk10;  // src: GUESS (medium)
+        unsigned count = ((Struct_140eb5c00_DAT_1433016c8*)ArchiveManager_pArchiveList)->archiveCount;  // src: GUESS (medium)
         if (count) {
             char** it = *(char***)ArchiveManager_pArchiveList;  // src: GUESS (medium)
             char** end = it + count;  // src: GUESS (medium)
@@ -503,12 +503,12 @@ long long ArchiveManager::GetArchiveForFileEntry(u64 addr /* src: GUESS (medium)
                     if (result)
                         break;
                     Struct_140eb5c00_entry* entry = (Struct_140eb5c00_entry*)*it;  // src: GUESS (medium)
-                    if (entry && (char*)entry != (char*)currentRef && BSArchive_IsFileEntryInArchive(&entry->unk190, addr)) {
+                    if (entry && (char*)entry != (char*)currentRef && BSArchive_IsFileEntryInArchive(&entry->fileList, addr)) {
                         Struct_140eb5c00_newRef* newRef = (Struct_140eb5c00_newRef*)*it;  // src: GUESS (medium)
                         char* oldRef = (char*)(*(void**)&ArchiveManager_spLastArchive);  // src: GUESS (medium)
                         if (oldRef != (char*)newRef) {
                             if (newRef)
-                                _InterlockedIncrement((volatile long*)&newRef->unk188);
+                                _InterlockedIncrement((volatile long*)&newRef->refCount);
                             (*(void**)&ArchiveManager_spLastArchive) = newRef;
                             if (oldRef)
                                 relref(oldRef);

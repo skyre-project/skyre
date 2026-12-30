@@ -36,7 +36,7 @@ namespace {
 // Struct_1405ec490_cursor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405ec490_cursor {
     unsigned char _pad_0[0x8];
-    Struct_1405ec490_cursor* unk08;  // 08
+    Struct_1405ec490_cursor* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405ec490_cursor) == 0x10, "Struct_1405ec490_cursor layout");
 }
@@ -45,7 +45,7 @@ namespace {
 // Struct_1405ec490_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405ec490_entry {
     unsigned char _pad_0[0x40];
-    Struct_1405ec490_entry* unk40;  // 40
+    Struct_1405ec490_entry* next;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405ec490_entry) == 0x48, "Struct_1405ec490_entry layout");
 }
@@ -53,8 +53,8 @@ static_assert(sizeof(Struct_1405ec490_entry) == 0x48, "Struct_1405ec490_entry la
 namespace {
 // Struct_1405ec490_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405ec490_node {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* item;                        // 00  src: GUESS (medium)
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405ec490_node) == 0x10, "Struct_1405ec490_node layout");
 }
@@ -146,15 +146,15 @@ struct TargetObj {
 namespace {
 // Struct_1405ec8e0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405ec8e0_node {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long response;                    // 00  src: GUESS (medium)
+    long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405ec8e0_node) == 0x10, "Struct_1405ec8e0_node layout");
 }
 namespace {
 // Struct_1405ec8e0_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405ec8e0_rec {
-    long long unk00;  // 00
+    long long text;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     int unk10;                          // 10
     int flags;                          // 14  src: GUESS (low)
@@ -188,7 +188,7 @@ DialogueItem* DialogueItem::Ctor(TESQuest* ownerForm /* src: GUESS (low) */, TES
         ListGuard guard;  // src: GUESS (medium) RAII release of the result list
         guard.p = 0;
         TESTopicInfo_GetResponseList_Thunk(srcContainer, &guard.p);
-        for (Struct_1405ec490_entry* entry = (Struct_1405ec490_entry*)guard.p; entry; entry = entry->unk40) {  // src: GUESS (medium) walks result list
+        for (Struct_1405ec490_entry* entry = (Struct_1405ec490_entry*)guard.p; entry; entry = entry->next) {  // src: GUESS (medium) walks result list
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             Opaque_1405ec490_record* record = (Opaque_1405ec490_record*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, 0);  // src: GUESS (medium) 0x40-byte record
@@ -199,21 +199,21 @@ DialogueItem* DialogueItem::Ctor(TESQuest* ownerForm /* src: GUESS (low) */, TES
                 item = 0;
             if (item) {
                 Struct_1405ec490_node* tail = (Struct_1405ec490_node*)&this->responses;  // src: GUESS (medium) list tail cursor
-                for (Struct_1405ec490_cursor* cursor = (Struct_1405ec490_cursor*)this->responses.next; cursor; cursor = cursor->unk08)  // src: GUESS (medium) list walk
+                for (Struct_1405ec490_cursor* cursor = (Struct_1405ec490_cursor*)this->responses.next; cursor; cursor = cursor->next)  // src: GUESS (medium) list walk
                     tail = (Struct_1405ec490_node*)cursor;
-                if (tail->unk00) {
+                if (tail->item) {
                     if (MemoryManager_Instance_uiinitFence != 2)
                         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                     Struct_1405ec490_node* node = (Struct_1405ec490_node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium) 0x10-byte link node
                     if (node) {
-                        node->unk00 = item;
-                        node->unk08 = 0;
-                        tail->unk08 = node;
+                        node->item = item;
+                        node->next = 0;
+                        tail->next = node;
                     } else {
-                        tail->unk08 = 0;
+                        tail->next = 0;
                     }
                 } else {
-                    tail->unk00 = item;
+                    tail->item = item;
                 }
             }
         }
@@ -358,10 +358,10 @@ void DialogueItem::DumpResponses(__int64 ctx /* src: GUESS (low) */, __int64 unu
     int index = 1;  // src: GUESS (medium)
     if (list != (__int64*)0xFFFFFFFFFFFFFFF8ULL) {
         do {
-            nextLink = (__int64**)&node->unk08;
-            if (!node->unk08 && !node->unk00)
+            nextLink = (__int64**)&node->next;
+            if (!node->next && !node->response)
                 break;
-            Struct_1405ec8e0_rec* rec = (Struct_1405ec8e0_rec*)node->unk00;  // src: GUESS (medium)
+            Struct_1405ec8e0_rec* rec = (Struct_1405ec8e0_rec*)node->response;  // src: GUESS (medium)
             void* object = (void*)rec->unk18;  // src: GUESS (medium)
             if (!object) {
                 // Fall back to the vtable call when the record has no inline object.
@@ -373,7 +373,7 @@ void DialogueItem::DumpResponses(__int64 ctx /* src: GUESS (low) */, __int64 unu
             }
             int flags = rec->flags;  // src: GUESS (medium)
             int value10 = rec->unk10;  // src: GUESS (medium)
-            char* name = rec->unk00 ? (char*)rec->unk00 : str_Empty_19;  // src: GUESS (medium)
+            char* name = rec->text ? (char*)rec->text : str_Empty_19;  // src: GUESS (medium)
             const char* ownerName = (const char*)TESObjectREFR_GetBaseFullName((char*)list[7]);  // src: GUESS (medium)
             DebugLogPrintf(str_ISSIIS, index, ownerName, name, value10, flags, object);
             node = (Struct_1405ec8e0_node*)*nextLink;

@@ -24,7 +24,7 @@ namespace {
 // Struct_14023d080_cEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14023d080_cEntry {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* boundObject;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14023d080_cEntry) == 0x10, "Struct_14023d080_cEntry layout");
 }
@@ -249,14 +249,14 @@ void InventoryChanges::CreateCopyofList(void* a2__p, TESObjectREFR* targetRef /*
 
     for (unsigned int idx = 0; idx < count; ++idx) {
         Struct_14023d080_cEntry* cEntry = (Struct_14023d080_cEntry*)entries[idx];
-        Opaque_14023d080_boundObj* boundObj = (Opaque_14023d080_boundObj*)cEntry->unk08;
+        Opaque_14023d080_boundObj* boundObj = (Opaque_14023d080_boundObj*)cEntry->boundObject;
         Opaque_14023d080_levItem* levItem = (Opaque_14023d080_levItem*)RTDynamicCast_a97da(boundObj, 0, desc_1420dba80, desc_1420e0118, 0);
 
         InvEntry* newEntry = new InvEntry();
 
         TESObjectREFR* ref2 = (TESObjectREFR*)srcChanges->unk08;
         char* cont2 = ref2 ? (char*)ref2->GetContainer() : nullptr;
-        int baseCount = TESContainer_GetObjectCount((const Container*)cont2, cEntry->unk08);
+        int baseCount = TESContainer_GetObjectCount((const Container*)cont2, cEntry->boundObject);
 
         if (!newEntry->list) {
             newEntry->list = new ListNode();
@@ -267,7 +267,7 @@ void InventoryChanges::CreateCopyofList(void* a2__p, TESObjectREFR* targetRef /*
             continue;
         }
 
-        Opaque_14023d080_boundObj* targetForm = (Opaque_14023d080_boundObj*)cEntry->unk08;
+        Opaque_14023d080_boundObj* targetForm = (Opaque_14023d080_boundObj*)cEntry->boundObject;
         Struct_14023d080_curNode* node = (Struct_14023d080_curNode*)srcChanges->unk00;
         bool searching = true;
         InvEntry* foundEntry = nullptr;
@@ -379,7 +379,7 @@ void InventoryChanges::CreateCopyofList(void* a2__p, TESObjectREFR* targetRef /*
                     }
 
                     newEntry->countDelta = foundEntry->countDelta - unwornSum3 + baseCount;
-                    newEntry->obj = cEntry->unk08;
+                    newEntry->obj = cEntry->boundObject;
 
                     bool skip2 = false;
                     for (ListNode* p = newEntry->list; p && p->item; p = p->next) {
@@ -418,7 +418,7 @@ void InventoryChanges::CreateCopyofList(void* a2__p, TESObjectREFR* targetRef /*
             newEntry->countDelta = baseCount;
         }
 
-        newEntry->obj = cEntry->unk08;
+        newEntry->obj = cEntry->boundObject;
 
         if (foundEntry && ItemChange_HasUniqueID(foundEntry)) {
             for (ListNode* kk = foundEntry->list; kk && kk->item; kk = kk->next) {

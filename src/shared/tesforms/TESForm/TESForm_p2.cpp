@@ -222,7 +222,7 @@ namespace {
 // Struct_1401e7910_entries_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401e7910_entries_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char form[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401e7910_entries_2) == 0x10, "Struct_1401e7910_entries_2 layout");
 }
@@ -231,7 +231,7 @@ namespace {
 // Struct_1401e7910_sharedBuf: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401e7910_sharedBuf {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char formMap[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401e7910_sharedBuf) == 0x10, "Struct_1401e7910_sharedBuf layout");
 }
@@ -240,7 +240,7 @@ namespace {
 // Struct_1401e7910_entries: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401e7910_entries {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401e7910_entries) == 0x18, "Struct_1401e7910_entries layout");
 }
@@ -287,11 +287,11 @@ namespace {
 // Struct_140310d90_form: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140310d90_form {
     unsigned char _pad_0[0x88];
-    void* unk88;  // 88
+    void* persistentCell;  // 88  src: GUESS (low)
     unsigned char _pad_90[0x12];
-    unsigned char unkA2;  // A2
+    unsigned char parentFlags;  // A2  src: GUESS (medium)
     unsigned char _pad_A3[0xB5];
-    long long unk158;  // 158
+    long long parentWorld;  // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140310d90_form) == 0x160, "Struct_140310d90_form layout");
 }
@@ -567,8 +567,8 @@ extern "C" unsigned long long sub_14043d7f0(unsigned long long a, void* b);
 namespace {
 // Struct_14046c370_link: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14046c370_link {
-    void* unk00;                        // 00
-    unsigned char unk08;                // 08
+    void* actor;                        // 00  src: GUESS (medium)
+    unsigned char skipDead;                // 08  src: GUESS (low)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_14046c370_link) == 0x10, "Struct_14046c370_link layout");
@@ -578,12 +578,12 @@ namespace {
 struct Struct_14046c370_cand {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (low) (field of Actor)
     unsigned char _pad_14[0x48];
     float threshold;                        // 5C  src: GUESS (low)
-    long long unk60;                    // 60
+    long long parentCell;                    // 60  src: GUESS (low) (field of Actor)
     unsigned char _pad_68[0x80];
-    unsigned int unkE8;  // E8
+    unsigned int boolBits;  // E8  src: GUESS (low) (field of Actor)
     unsigned char _pad_EC[0x4];
 };
 static_assert(sizeof(Struct_14046c370_cand) == 0xF0, "Struct_14046c370_cand layout");
@@ -627,7 +627,7 @@ namespace {
 // Struct_1406b82a0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406b82a0_self {
     unsigned char _pad_0[0x12];
-    unsigned short unk12;  // 12
+    unsigned short entryCount;  // 12  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406b82a0_self) == 0x14, "Struct_1406b82a0_self layout");
 }
@@ -643,8 +643,8 @@ namespace {
 // Struct_1406b82a0_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406b82a0_ref {
     unsigned char _pad_0[0x20];
-    Struct_1406b82a0_unk20* unk20;      // 20
-    unsigned char unk28[0xD0];          // 28  src: SHAPE (embedded object: address only)
+    Struct_1406b82a0_unk20* handleRefBase;      // 20  src: GUESS (medium)
+    unsigned char refCount[0xD0];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* handler;                        // F8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406b82a0_ref) == 0x100, "Struct_1406b82a0_ref layout");
@@ -653,9 +653,9 @@ namespace {
 // Struct_1406b82a0_sourceFile: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406b82a0_sourceFile {
     unsigned char _pad_0[0x20];
-    Struct_1406b82a0_unk20_el* unk20;  // 20
+    Struct_1406b82a0_unk20_el* handles;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
-    unsigned int unk30;  // 30
+    unsigned int handleCount;  // 30  src: GUESS (medium)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_1406b82a0_sourceFile) == 0x38, "Struct_1406b82a0_sourceFile layout");
@@ -763,11 +763,11 @@ extern "C" unsigned DAT_1421a3cac;
 namespace {
 // Struct_1401e5ce0_out: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401e5ce0_out {
-    unsigned char unk00;                // 00
-    unsigned char unk01;                // 01
-    unsigned char unk02;                // 02
-    unsigned char unk03;                // 03
-    unsigned char unk04;                // 04
+    unsigned char lowChar;                // 00  src: GUESS (medium)
+    unsigned char midLowChar;                // 01  src: GUESS (medium)
+    unsigned char midHighChar;                // 02  src: GUESS (medium)
+    unsigned char highChar;                // 03  src: GUESS (medium)
+    unsigned char terminator;                // 04  src: GUESS (medium)
     unsigned char _pad_5[0x3];
 };
 static_assert(sizeof(Struct_1401e5ce0_out) == 0x8, "Struct_1401e5ce0_out layout");
@@ -882,7 +882,7 @@ TESForm* TESForm::DeletingDtor(int flags /* src: GUESS (medium) */) {
         core1_tlsAllocTag = 0x65;
         Struct_1401e7910_sharedBuf* sharedBuf = (Struct_1401e7910_sharedBuf*)(*(void**)&TESForm_pAllForms);  // src: GUESS (low)
         if (sharedBuf) {
-            BSTHashMap_unsigned_int_TESForm_dtor(sharedBuf->unk08);
+            BSTHashMap_unsigned_int_TESForm_dtor(sharedBuf->formMap);
             operator_delete_sized(sharedBuf, 0x30);
             TESForm_pAllForms = nullptr;
         }
@@ -894,9 +894,9 @@ TESForm* TESForm::DeletingDtor(int flags /* src: GUESS (medium) */) {
                 if (count) {
                     do {
                         --count;
-                        if (entries->unk10) {
-                            BSTScatterTableKernel_NoOpFunctor_e7cd0(entries, ((Struct_1401e7910_entries_2*)entries)->unk08);
-                            entries->unk10 = 0;
+                        if (entries->next) {
+                            BSTScatterTableKernel_NoOpFunctor_e7cd0(entries, ((Struct_1401e7910_entries_2*)entries)->form);
+                            entries->next = 0;
                             BSFixedString_Release((clib::BSFixedString*)entries);
                         }
                         ++entries;
@@ -910,7 +910,7 @@ TESForm* TESForm::DeletingDtor(int flags /* src: GUESS (medium) */) {
             }
             instance->unk0C = 0;
             instance->unk10 = 0;
-            BSTHashMap_BSFixedString_TESForm_dtor(((Struct_1401e7910_sharedBuf*)instance)->unk08);
+            BSTHashMap_BSFixedString_TESForm_dtor(((Struct_1401e7910_sharedBuf*)instance)->formMap);
             operator_delete_sized(instance, 0x30);
             TESForm_pAllFormsByEditorID = 0;
         }
@@ -929,10 +929,10 @@ __int64 TESForm::ReleaseRootHandleAndChildren(Opaque_140310d90_a2* visitor /* sr
     Struct_140310d90_form* form /* src: GUESS (medium) */ = (Struct_140310d90_form*)this;
     __int64 result;  // src: GUESS (high) returned at end
     for (;;) {
-        result = form->unk158;
-        if (!result || (form->unkA2 & 4) == 0 || skipGlobalScan)
+        result = form->parentWorld;
+        if (!result || (form->parentFlags & 4) == 0 || skipGlobalScan)
             break;
-        if ((form->unkA2 & 4) != 0) {
+        if ((form->parentFlags & 4) != 0) {
             form = (Struct_140310d90_form*)result;
             skipGlobalScan = 0;
         } else {
@@ -940,7 +940,7 @@ __int64 TESForm::ReleaseRootHandleAndChildren(Opaque_140310d90_a2* visitor /* sr
         }
     }
     {
-        TESObjectCELL* handle = (TESObjectCELL*)form->unk88;  // src: GUESS (medium) +0x88 handle
+        TESObjectCELL* handle = (TESObjectCELL*)form->persistentCell;  // src: GUESS (medium) +0x88 handle
         if (handle)
             result = sub_1402c1720(handle, visitor);  // ForEachLocked on the root's handle
     }
@@ -1553,12 +1553,12 @@ char TESForm::ValidateStealTarget(void* link__p) {
     if (!this || !link)
         return 0;
     // vtable slot 0x4C8 gates the this when the link flag byte is set
-    if (link->unk08 &&
+    if (link->skipDead &&
         ((TESObjectREFR*)this)->IsDead(0))
         return 0;
     if (this->formFlags & 0x4820)
         return 0;
-    target = (Actor*)link->unk00;
+    target = (Actor*)link->actor;
     if (!target)
         return 0;
     cand = 0;
@@ -1574,23 +1574,23 @@ char TESForm::ValidateStealTarget(void* link__p) {
         isOwned = ((unsigned char (*)(char*, char*))CombatController_IsTarget)((char*)target->combatController, (char*)cand) != 0;
     }
     if ((char*)cand == (char*)target || (char*)target == (char*)TESObjectREFR_pPlayerRefr || isOwned ||
-        (cand->unk10 & 0x800) ||
-        (link->unk08 != isOwned &&
+        (cand->formFlags & 0x800) ||
+        (link->skipDead != isOwned &&
          ((TESObjectREFR*)cand)->IsDead(0)) ||
-        (cand->unk10 & 0x20) ||
-        !(cand->unkE8 & 0x40000000))
+        (cand->formFlags & 0x20) ||
+        !(cand->boolBits & 0x40000000))
         return 0;
     threshold = cand->threshold;
     // distance test: reject when too far (or too close, on the other branch)
     if (Actor_DoesSwim((char*)target) && Actor_IsAllowedToSwim((long long*)target)) {
         if (Actor_SwimsOnly((char*)target)) {
-            if (cand->unk60) {
+            if (cand->parentCell) {
                 float dist = TESObjectREFR_GetRelevantWaterHeight((char*)cand);  // src: GUESS (low)
                 if (dist < threshold)
                     return 0;
             }
         }
-    } else if (cand->unk60) {
+    } else if (cand->parentCell) {
         float dist = TESObjectREFR_GetRelevantWaterHeight((char*)cand);  // src: GUESS (low)
         if (dist > threshold)
             return 0;
@@ -1628,14 +1628,14 @@ __int64 TESForm::DispatchActionToReferences(int* actionCode /* src: GUESS (low) 
     SKD_FN(1406b82a0);
     unsigned sourceIndex = 0;  // src: GUESS (medium)
     __int64 slotCount = 0;  // src: GUESS (medium)
-    if (((Struct_1406b82a0_self*)this)->unk12) {
+    if (((Struct_1406b82a0_self*)this)->entryCount) {
         do {
             Struct_1406b82a0_sourceFile* sourceFile = (Struct_1406b82a0_sourceFile*)((char**)this->sourceFiles.array)[(__int64)sourceIndex];  // src: GUESS (low)
             if (sourceFile) {
                 unsigned handleIndex = 0;  // src: GUESS (medium)
-                if (sourceFile->unk30 > 0) {
+                if (sourceFile->handleCount > 0) {
                     do {
-                        unsigned handle = sourceFile->unk20[(__int64)handleIndex].unk00;  // src: GUESS (medium)
+                        unsigned handle = sourceFile->handles[(__int64)handleIndex].unk00;  // src: GUESS (medium)
                         Struct_1406b82a0_ref* resolvedRef = 0;  // src: GUESS (medium)
                         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handle, (char**)&resolvedRef);
                         Struct_1406b82a0_ref* ref = resolvedRef;  // src: GUESS (medium)
@@ -1649,16 +1649,16 @@ __int64 TESForm::DispatchActionToReferences(int* actionCode /* src: GUESS (low) 
                             }
                         }
                         if (ref) {
-                            long oldRefCount = _InterlockedExchangeAdd((volatile long*)&ref->unk28, -1);  // src: GUESS (medium)
+                            long oldRefCount = _InterlockedExchangeAdd((volatile long*)&ref->refCount, -1);  // src: GUESS (medium)
                             if (((oldRefCount - 1) & 0x3FF) == 0)
-                                ((NiRefObject*)&ref->unk20)->DeleteThis();
+                                ((NiRefObject*)&ref->handleRefBase)->DeleteThis();
                         }
                         ++handleIndex;
-                    } while (handleIndex < sourceFile->unk30);
+                    } while (handleIndex < sourceFile->handleCount);
                 }
             }
             ++sourceIndex;
-            slotCount = ((Struct_1406b82a0_self*)this)->unk12;
+            slotCount = ((Struct_1406b82a0_self*)this)->entryCount;
         } while (sourceIndex < (unsigned)slotCount);
     }
     return slotCount;  // src: GUESS (low)
@@ -2121,11 +2121,11 @@ void TESForm::ChunkIDToString(unsigned id /* src: GUESS (high) */, void* out__p,
     Struct_1401e5ce0_out* out /* src: GUESS (high) */ = (Struct_1401e5ce0_out*)out__p;
     if (out) {
         if (cap >= 5) {
-            out->unk00 = (unsigned char)id;
-            out->unk01 = (unsigned char)(id >> 8);
-            out->unk02 = (unsigned char)(id >> 16);
-            out->unk03 = (unsigned char)(id >> 24);
-            out->unk04 = 0;
+            out->lowChar = (unsigned char)id;
+            out->midLowChar = (unsigned char)(id >> 8);
+            out->midHighChar = (unsigned char)(id >> 16);
+            out->highChar = (unsigned char)(id >> 24);
+            out->terminator = 0;
         }
     }
 }

@@ -22,7 +22,7 @@ namespace {
 // Struct_140a0a580_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a0a580_p {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* typeInfo;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a0a580_p) == 0x10, "Struct_140a0a580_p layout");
 }
@@ -31,7 +31,7 @@ namespace {
 // Struct_140a0a580_p_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a0a580_p_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a0a580_p_2) == 0x10, "Struct_140a0a580_p_2 layout");
 }
@@ -40,7 +40,7 @@ namespace {
 // Struct_140a0a580_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a0a580_entry {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a0a580_entry) == 0x10, "Struct_140a0a580_entry layout");
 }
@@ -146,9 +146,9 @@ extern "C" unsigned long long* sub_140a0a580(unsigned long long* out /* src: GUE
     void* resolved = ((void*(__fastcall*)(char*, unsigned int, void*))(*(const BSScript__IObjectHandlePolicy_vtbl**)resolver)->GetHandleForObject)(resolver, 0x29, owner);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
 
     if (!((bool(__fastcall*)(char*, void*, uintptr_t, long long*))(*(const BSScript__IVirtualMachine_vtbl**)host)->FindBoundObject)(  // class: GUESS (confidence: medium) (read, not recorded)
-            host, resolved, *(uintptr_t*)&entry->unk08, &rec.p)) {
+            host, resolved, *(uintptr_t*)&entry->name, &rec.p)) {
         if (((bool(__fastcall*)(char*, uintptr_t, long long*))(*(const BSScript__IVirtualMachine_vtbl**)host)->CreateObject2)(  // class: GUESS (confidence: medium) (read, not recorded)
-                host, (uintptr_t)&entry->unk08, &rec.p)) {
+                host, (uintptr_t)&entry->name, &rec.p)) {
             if (!rec.p)
                 return out;  // src: GUESS (low)
 
@@ -156,13 +156,13 @@ extern "C" unsigned long long* sub_140a0a580(unsigned long long* out /* src: GUE
             unsigned int index = 0;  // src: GUESS (low)
             {
                 PtrGuard refHolder;
-                RefObj* rcObj = (RefObj*)((Struct_140a0a580_p*)rec.p)->unk08;  // src: GUESS (low)
+                RefObj* rcObj = (RefObj*)((Struct_140a0a580_p*)rec.p)->typeInfo;  // src: GUESS (low)
                 if (rcObj) {
                     _InterlockedIncrement(&rcObj->rc);
                     refHolder.p = rcObj;
                 }
                 if (((bool(__fastcall*)(char*, char*, unsigned int*))(*(const BSScript__IVirtualMachine_vtbl**)host)->GetTypeIDForScriptObject)(  // class: GUESS (confidence: medium) (read, not recorded)
-                        host, (char*)((Struct_140a0a580_p_2*)refHolder.p)->unk08, &index)) {
+                        host, (char*)((Struct_140a0a580_p_2*)refHolder.p)->name, &index)) {
                     void* handle = ((void*(__fastcall*)(char*, unsigned int, void*))(*(const BSScript__IObjectHandlePolicy_vtbl**)altResolver)->GetHandleForObject)(altResolver, 0x29, owner);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
                     if (((bool(__fastcall*)(char*, unsigned int, void*))(*(const BSScript__IObjectHandlePolicy_vtbl**)altResolver)->HandleIsType)(altResolver, index, handle) ||  // class: GUESS (confidence: medium) (read, not recorded)
                         handle == ((void*(__fastcall*)(char*))(*(const BSScript__IObjectHandlePolicy_vtbl**)altResolver)->EmptyHandle)(altResolver)) {  // class: GUESS (confidence: medium) (read, not recorded)

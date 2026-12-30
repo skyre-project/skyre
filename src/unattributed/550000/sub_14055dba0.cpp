@@ -29,7 +29,7 @@ static_assert(sizeof(Struct_14055dba0_unk6A0) == 0x160, "Struct_14055dba0_unk6A0
 namespace {
 // Struct_14055dba0_outArg: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14055dba0_outArg {
-    void* unk00;  // 00
+    void* aimController;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14055dba0_outArg) == 0x8, "Struct_14055dba0_outArg layout");
 }
@@ -47,11 +47,11 @@ namespace {
 // Struct_14055dba0_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14055dba0_obj {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int targetHandle;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x9C];
-    int unkC8;  // C8
+    int isResolved;  // C8  src: GUESS (low)
     unsigned char _pad_CC[0x4];
-    void* unkD0;  // D0
+    void* resolvedTarget;  // D0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14055dba0_obj) == 0xD8, "Struct_14055dba0_obj layout");
 }
@@ -85,11 +85,11 @@ extern "C" unsigned char sub_14055dba0(Struct_14055dba0_outArg* outArg /* src: G
     Struct_14055dba0_threadData* threadData = (Struct_14055dba0_threadData*)tlsArray[g_tls_index];  // src: GUESS (medium)
     Struct_14055dba0_obj* obj = (Struct_14055dba0_obj*)((Struct_14055dba0_unk158*)threadData->unk6A0->unk158)->unk20;  // src: GUESS (low)
     HandleRef target;  // src: GUESS (medium)
-    if (obj->unkC8) {
-        target.p = (char*)obj->unkD0;
+    if (obj->isResolved) {
+        target.p = (char*)obj->resolvedTarget;
         target.h = 0;
     } else {
-        target.h = obj->unk28;
+        target.h = obj->targetHandle;
         target.p = 0;
     }
     char* resolved = 0;  // src: GUESS (medium)
@@ -104,7 +104,7 @@ extern "C" unsigned char sub_14055dba0(Struct_14055dba0_outArg* outArg /* src: G
         callTarget = (CombatAnimation*)target.p;
     }
     bool ok = CombatAnimation_ConstructAndExecute_0e4c0((char*)callTarget, 6);  // src: GUESS (medium)
-    if (ok && outArg->unk00)
-        CombatProjectileAimController_UpdateAimPoint((CombatProjectileAimController*)outArg->unk00);
+    if (ok && outArg->aimController)
+        CombatProjectileAimController_UpdateAimPoint((CombatProjectileAimController*)outArg->aimController);
     return ok;  // src: GUESS (low)
 }

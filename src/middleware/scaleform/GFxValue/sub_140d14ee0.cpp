@@ -13,7 +13,7 @@ namespace {
 // Struct_140d14ee0_unk00_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d14ee0_unk00_b {
     unsigned char _pad_0[0x18];
-    long long unk18;  // 18
+    long long name;  // 18  src: GUESS (medium)
 };
 }
 
@@ -29,8 +29,8 @@ namespace {
 // Struct_140d14ee0_unk00: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140d14ee0_unk00 {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
-    long long unk18;                    // 18
+    long long nextIndex;                    // 10  src: GUESS (medium)
+    long long name;                    // 18  src: GUESS (medium)
 };
 }
 
@@ -38,7 +38,7 @@ namespace {
 // Struct_140d14ee0_x18: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d14ee0_x18 {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int hashValue;  // 14  src: GUESS (medium)
 };
 }
 
@@ -46,7 +46,7 @@ namespace {
 // Struct_140d14ee0_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d14ee0_v12 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d14ee0_v12) == 0x14, "Struct_140d14ee0_v12 layout");
 }
@@ -94,14 +94,14 @@ extern "C" void* sub_140d14ee0(Struct_140d12070* self /* src: GUESS (medium) */,
         long long oldCount = ((Struct_140d12070_unk00*)self->unk00)->unk08 + 1;
         do {
             long long unk00 = self->unk00;
-            if (((Struct_140d14ee0_unk00*)((char*)self->unk00 + offset))->unk10 != (long long)0xFFFFFFFFFFFFFFFEull) {
+            if (((Struct_140d14ee0_unk00*)((char*)self->unk00 + offset))->nextIndex != (long long)0xFFFFFFFFFFFFFFFEull) {
                 GHashSetBase_GHashNode_GASString_GASMember_add((void**)&object, (void*)pmemAddr, (char*)self->unk00 + offset + 0x18,
-                                                               ((Struct_140d14ee0_x18*)(((Struct_140d14ee0_unk00_b*)((char*)unk00 + offset))->unk18))->unk14);
+                                                               ((Struct_140d14ee0_x18*)(((Struct_140d14ee0_unk00_b*)((char*)unk00 + offset))->name))->hashValue);
                 GASValue_dtor((char*)self->unk00 + offset + 0x20);
-                Struct_140d14ee0_v12* oldNode = (Struct_140d14ee0_v12*)((Struct_140d14ee0_unk00*)((char*)self->unk00 + offset))->unk18;
-                if ((oldNode->unk10)-- == 1)
+                Struct_140d14ee0_v12* oldNode = (Struct_140d14ee0_v12*)((Struct_140d14ee0_unk00*)((char*)self->unk00 + offset))->name;
+                if ((oldNode->refCount)-- == 1)
                     GASStringNode_ReleaseNode((Obj*)oldNode);
-                ((Struct_140d14ee0_unk00*)((char*)self->unk00 + offset))->unk10 = 0xFFFFFFFFFFFFFFFEull;
+                ((Struct_140d14ee0_unk00*)((char*)self->unk00 + offset))->nextIndex = 0xFFFFFFFFFFFFFFFEull;
             }
             offset += 0x30;
             --oldCount;

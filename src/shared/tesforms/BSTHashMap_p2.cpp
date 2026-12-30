@@ -11,7 +11,7 @@ namespace {
 // Struct_1407c7eb0_a1: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1407c7eb0_a1 {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 }
 
@@ -26,7 +26,7 @@ namespace {
 // Struct_1407c7eb0_buffer: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407c7eb0_buffer {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407c7eb0_buffer) == 0x18, "Struct_1407c7eb0_buffer layout");
 }
@@ -36,10 +36,10 @@ namespace {
 // Struct_1407c7eb0_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407c7eb0_table {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
-    char* unk10;                        // 10
+    unsigned int capacity;                 // 04  src: GUESS (medium)
+    unsigned int freeCount;                 // 08  src: GUESS (medium)
+    unsigned int freeIndex;                 // 0C  src: GUESS (medium)
+    char* sentinel;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
     void* buffer;  // 20  src: GUESS (low)
 };
@@ -71,10 +71,10 @@ __int64 BSTHashMap::Construct_1407c7eb0(clib::BSTScatterTable* src /* src: GUESS
     } else {
         capacity = 0;
     }
-    table->unk04 = capacity;
-    table->unk08 = capacity;
-    table->unk0C = capacity;
-    table->unk10 = g_BSResponse_LoadTable_data;
+    table->capacity = capacity;
+    table->freeCount = capacity;
+    table->freeIndex = capacity;
+    table->sentinel = g_BSResponse_LoadTable_data;
     Opaque_1407c7eb0_buffer* buffer;  // src: GUESS (medium) 0x18-byte entry storage
     if (count) {
         if (*(volatile int*)MemoryManager_Instance_uiinitFence != 2)
@@ -86,9 +86,9 @@ __int64 BSTHashMap::Construct_1407c7eb0(clib::BSTScatterTable* src /* src: GUESS
     table->buffer = buffer;
     if (count) {
         if (buffer) {
-            int remaining = table->unk04;  // src: GUESS (medium) slot count to clear
+            int remaining = table->capacity;  // src: GUESS (medium) slot count to clear
             if (remaining) {
-                unsigned long long* dst = &((Struct_1407c7eb0_buffer*)buffer)->unk10;  // src: GUESS (low) key field of each entry
+                unsigned long long* dst = &((Struct_1407c7eb0_buffer*)buffer)->next;  // src: GUESS (low) key field of each entry
                 do {
                     *dst = 0;
                     dst += 3;
@@ -107,7 +107,7 @@ __int64 BSTHashMap::Construct_1407c7eb0(clib::BSTScatterTable* src /* src: GUESS
         do {
             if ((unsigned long long)cur >= srcEnd)
                 break;
-            if (((Struct_1407c7eb0_a1*)cur)->unk10)
+            if (((Struct_1407c7eb0_a1*)cur)->next)
                 found = 1;
             else
                 cur += 3;
@@ -118,7 +118,7 @@ __int64 BSTHashMap::Construct_1407c7eb0(clib::BSTScatterTable* src /* src: GUESS
         BSTScatterTable_InsertOrAssign_c7cb0(table, cur, cur + 1);
         do
             cur += 3;
-        while ((unsigned long long)cur < srcEnd && !((Struct_1407c7eb0_a1*)cur)->unk10);
+        while ((unsigned long long)cur < srcEnd && !((Struct_1407c7eb0_a1*)cur)->next);
     }
     return (__int64)self;
 }

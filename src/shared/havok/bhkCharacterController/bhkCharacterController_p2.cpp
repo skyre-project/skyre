@@ -30,9 +30,9 @@ namespace {
 // Struct_141063e80_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141063e80_obj {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* world;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char collidable[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141063e80_obj) == 0x28, "Struct_141063e80_obj layout");
 }
@@ -46,7 +46,7 @@ namespace {
 // Struct_141063e80_a: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141063e80_a {
     unsigned char _pad_0[0x10];
-    Struct_141063e80_b* unk10;  // 10
+    Struct_141063e80_b* referencedShape;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141063e80_a) == 0x18, "Struct_141063e80_a layout");
 }
@@ -54,9 +54,9 @@ namespace {
 // Struct_141063e80_b: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141063e80_b {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int shapeType;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    float unk20;  // 20
+    float radius;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_141063e80_b) == 0x28, "Struct_141063e80_b layout");
@@ -66,7 +66,7 @@ namespace {
 struct Struct_141063e80_coll {
     void* shape;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x24];
-    unsigned int unk2C;  // 2C
+    unsigned int filterInfo;  // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141063e80_coll) == 0x30, "Struct_141063e80_coll layout");
 }
@@ -188,14 +188,14 @@ namespace {
 // Struct_1410646d0_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410646d0_block {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int shapeType;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
     float delta;  // 20  src: GUESS (low)
     unsigned char _pad_24[0xC];
-    float unk30;  // 30
+    float vertexA;  // 30  src: GUESS (medium)
     unsigned char _pad_34[0x8];
     int baseBits;                          // 3C  src: GUESS (low)
-    float unk40;                        // 40
+    float vertexB;                        // 40  src: GUESS (medium)
     unsigned char _pad_44[0x8];
     int tailBits;  // 4C  src: GUESS (low)
 };
@@ -234,7 +234,7 @@ namespace {
 struct Struct_141064c30_obj {
     Struct_141064c30_unk00_2* unk00;  // 00
     unsigned char _pad_8[0x30];
-    char unk38;  // 38
+    char isActive;  // 38  src: GUESS (medium)
     unsigned char _pad_39[0x7];
 };
 static_assert(sizeof(Struct_141064c30_obj) == 0x40, "Struct_141064c30_obj layout");
@@ -281,8 +281,8 @@ bool bhkCharacterController::CheckGoodPos(void* arg__p, const Struct_141063e80* 
     float s = ((Actor*)this)->unk290.unk00;
     Struct_141063e80_a* a = (Struct_141063e80_a*)*(char**)&((Actor*)this)->unk280;
     if (a) {
-        Struct_141063e80_b* b = a->unk10;
-        if (b && b->unk18 == 5) s = b ? b->unk20 : g_bhkConvexVerticesShape_Create_af070_float;
+        Struct_141063e80_b* b = a->referencedShape;
+        if (b && b->shapeType == 5) s = b ? b->radius : g_bhkConvexVerticesShape_Create_af070_float;
     }
     s *= kFloat_Neg0p9;
     float depthLimit = -fGoodPosCheckDepth_HAVOK;
@@ -290,7 +290,7 @@ bool bhkCharacterController::CheckGoodPos(void* arg__p, const Struct_141063e80* 
     float castDepthLimit = -fGoodPosCastCheckDepth_HAVOK;
     castDepthLimit = castDepthLimit > s ? castDepthLimit : s;
     Struct_141063e80_obj* obj = (Struct_141063e80_obj*)CallSlot<void*>(&bhkCharacterController_vtbl::GetBodyImpl, ((Actor*)this));  // class: GUESS (confidence: medium) (read, not recorded)
-    char* world = obj ? obj->unk10 : 0;
+    char* world = obj ? obj->world : 0;
     if (!world || !obj) return !blocked;
     ClosestCollector closest;
     AllCollector all;
@@ -309,7 +309,7 @@ bool bhkCharacterController::CheckGoodPos(void* arg__p, const Struct_141063e80* 
             bhkCharacterController_SetHavokPosition(((Actor*)this), arg);
             to = ((Xf*)CallSlot<void*>(&NiObject_vtbl::AsFadeNode, obj))->t;  // class: GUESS (confidence: medium) (read, not recorded)
             _mm_store_ps(in.to, to);
-            hkpWorld_LinearCast(world, &obj->unk20, &in, &closest, &all);
+            hkpWorld_LinearCast(world, &obj->collidable, &in, &closest, &all);
             RootCdPoint* p = all.data;
             for (int i = 0; i < all.size; ++i, ++p) {
                 if (blocked) break;
@@ -325,7 +325,7 @@ bool bhkCharacterController::CheckGoodPos(void* arg__p, const Struct_141063e80* 
         }
     }
     if (moved && doSecond && !blocked) {
-        Struct_141063e80_coll* coll = (Struct_141063e80_coll*)&obj->unk20;
+        Struct_141063e80_coll* coll = (Struct_141063e80_coll*)&obj->collidable;
         if (coll) {
             WorldLock lk(world, 0);
             AllCollector start;
@@ -335,7 +335,7 @@ bool bhkCharacterController::CheckGoodPos(void* arg__p, const Struct_141063e80* 
             unsigned long long m = flags->unk00 ? 0x1c15000ull : 0;
             m = flags->unk01 ? (m | 0x340000100ull) : m;
             m = flags->unk02 ? (m | 0x20000ull) : m;
-            unsigned fi = (coll->unk2C & 0xffffffab) | 0x2b;
+            unsigned fi = (coll->filterInfo & 0xffffffab) | 0x2b;
             m = flags->unk03 ? (m | 0x9c00220eull) : m;
             bhkCollisionFilter_SetLayerCollisionMask(bhkCollisionFilter_pInstance, 0x2b, m);
             struct alignas(16) Body {
@@ -415,11 +415,11 @@ void bhkCharacterController::AdjustLinkedBlockZOffset(float delta /* src: GUESS 
     if (!linked) return;
     Struct_1410646d0_block* block = (Struct_1410646d0_block*)linked->referencedObject;  // src: GUESS (medium)
     if (!block) return;
-    if (block->unk18 != 5) return;
+    if (block->shapeType != 5) return;
     float base = block->delta;  // src: GUESS (medium)
     float offset = base - delta;  // src: GUESS (low)
-    __m128 vecA = _mm_loadu_ps(&block->unk30);  // src: GUESS (medium)
-    __m128 vecB = _mm_loadu_ps(&block->unk40);  // src: GUESS (medium)
+    __m128 vecA = _mm_loadu_ps(&block->vertexA);  // src: GUESS (medium)
+    __m128 vecB = _mm_loadu_ps(&block->vertexB);  // src: GUESS (medium)
     // Lane 2 of each block holds the z component being shifted.
     float zB = _mm_cvtss_f32(_mm_shuffle_ps(vecB, vecB, 0xAA)) - offset;  // src: GUESS (low)
     int baseBits = *(int*)&block->delta;  // src: GUESS (medium)
@@ -429,12 +429,12 @@ void bhkCharacterController::AdjustLinkedBlockZOffset(float delta /* src: GUESS 
     _mm_storeu_ps(lanesB, vecB);
     lanesA[2] = zA;
     lanesB[2] = zB;
-    _mm_storeu_ps(&block->unk30, _mm_loadu_ps(lanesA));
+    _mm_storeu_ps(&block->vertexA, _mm_loadu_ps(lanesA));
     block->baseBits = baseBits;
     Struct_1410646d0_block* block2 = (Struct_1410646d0_block*)linked->referencedObject;  // src: GUESS (medium)
     if (block2) {
         int tailBits = *(int*)&block2->delta;  // src: GUESS (medium)
-        _mm_storeu_ps(&block2->unk40, _mm_loadu_ps(lanesB));
+        _mm_storeu_ps(&block2->vertexB, _mm_loadu_ps(lanesB));
         block2->tailBits = tailBits;
         Struct_1410646d0_block* block3 = (Struct_1410646d0_block*)linked->referencedObject;  // src: GUESS (medium)
         if (block3)
@@ -448,7 +448,7 @@ void bhkCharacterController::SyncSubobjectActiveState(bool flag /* src: GUESS (m
     SKD_FN(141064c30);
     Struct_141064c30_self* self /* src: GUESS (medium) */ = (Struct_141064c30_self*)this;
     Struct_141064c30_obj* obj = (Struct_141064c30_obj*)self->unk270;  // src: GUESS (medium)
-    if (obj && obj->unk38 != flag) {
+    if (obj && obj->isActive != flag) {
         if (flag) {
             long long value = (*(long long (**)(void*))(self->unk00)->unk78)(self);  // src: GUESS (low)
             (*(void (**)(void*, long long))(obj->unk00)->unk148)(obj, value);

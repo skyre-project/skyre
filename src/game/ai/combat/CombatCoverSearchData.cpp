@@ -88,7 +88,7 @@ namespace {
 // Struct_140813f00_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140813f00_p {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int z;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140813f00_p) == 0xC, "Struct_140813f00_p layout");
 }
@@ -109,7 +109,7 @@ struct Struct_140813f00_self {
     Struct_140813f00_unk38_el* secondaryThreatArray;   // 38
     unsigned int capacity;                 // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
-    unsigned int unk48;  // 48
+    unsigned int secondaryThreatCount;  // 48  src: GUESS (medium)
     unsigned char _pad_4C[0x4];
     void* aimController;  // 50
 };
@@ -241,7 +241,7 @@ void CombatCoverSearchData::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (me
     size_t off = 0;  // src: GUESS (medium) (byte offset into element array)
     size_t count = want;  // src: GUESS (medium) (elements left to read)
     if (want) {
-        unsigned int curSize = self->unk48;  // src: GUESS (medium) (current element count)
+        unsigned int curSize = self->secondaryThreatCount;  // src: GUESS (medium) (current element count)
         if (want != curSize) {
             unsigned int cap = self->capacity;  // src: GUESS (medium) (array capacity)
             if (want > cap) {
@@ -252,7 +252,7 @@ void CombatCoverSearchData::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (me
                     ok = BSTArrayHeapAllocator_Reallocate(&self->secondaryThreatArray, want, curSize, 0, 0, 0xc);
                 if (!ok)
                     goto read_loop;
-                unsigned int oldSize = self->unk48;  // src: GUESS (medium) (size before growth)
+                unsigned int oldSize = self->secondaryThreatCount;  // src: GUESS (medium) (size before growth)
                 ZeroInitArrayRange_f8890(&self->secondaryThreatArray, oldSize, want - oldSize);
             } else if (want >= curSize) {
                 unsigned int diff = want - curSize;  // src: GUESS (medium) (number of new elements)
@@ -261,16 +261,16 @@ void CombatCoverSearchData::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (me
                     uint64_t rem = diff;  // src: GUESS (medium) (elements to zero)
                     do {
                         *(uint64_t*)p = 0;
-                        p->unk08 = 0;
+                        p->z = 0;
                         ++p;
                         --rem;
                     } while (rem);
                 }
             }
-            self->unk48 = want;
+            self->secondaryThreatCount = want;
         }
     } else {
-        self->unk48 = 0;
+        self->secondaryThreatCount = 0;
     }
 
 read_loop:

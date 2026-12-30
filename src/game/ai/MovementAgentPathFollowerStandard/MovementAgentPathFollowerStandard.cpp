@@ -146,7 +146,7 @@ namespace {
 // Struct_1411cf0b0_unkF8: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1411cf0b0_unkF8 {
     unsigned char _pad_0[0x83];
-    unsigned char unk83;  // 83
+    unsigned char flags;  // 83  src: GUESS (medium)
 };
 }
 
@@ -193,12 +193,12 @@ namespace {
 // Struct_1411cfe00_agentState: the fields this code uses; src: SHAPE (5 accesses, class not known)
 struct Struct_1411cfe00_agentState {
     unsigned char _pad_0[0x4C];
-    float unk4C;  // 4C
+    float desiredSpeed;  // 4C  src: GUESS (medium)
     unsigned char _pad_50[0x24];
-    float unk74;  // 74
+    float acceleration;  // 74  src: GUESS (low)
     unsigned char _pad_78[0x4];
-    float unk7C;                        // 7C
-    float unk80;                        // 80
+    float deltaTime;                        // 7C  src: GUESS (low)
+    float deceleration;                        // 80  src: GUESS (low)
 };
 }
 namespace {
@@ -236,7 +236,7 @@ namespace {
 // Struct_1411cf000_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1411cf000_p {
     unsigned char _pad_0[0x83];
-    signed char unk83;  // 83
+    signed char flags;  // 83  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411cf000_p) == 0x84, "Struct_1411cf000_p layout");
 }
@@ -285,11 +285,11 @@ namespace {
 // Struct_1411ce850_s: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411ce850_s {
     unsigned char _pad_0[0xD8];
-    float unkD8;  // D8
+    float lastParameter;  // D8  src: GUESS (medium)
     unsigned char _pad_DC[0x14];
-    int unkF0;  // F0
+    int state;  // F0  src: GUESS (medium)
     unsigned char _pad_F4[0xC];
-    Struct_1411ce850_target* unk100;  // 100
+    Struct_1411ce850_target* path;  // 100  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411ce850_s) == 0x108, "Struct_1411ce850_s layout");
 }
@@ -307,10 +307,10 @@ namespace {
 // Struct_1411cf0b0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411cf0b0_a1 {
     unsigned char _pad_0[0xF8];
-    char* unkF8;                        // F8
-    void* unk100;                       // 100
+    char* request;                        // F8  src: GUESS (medium)
+    void* path;                       // 100  src: GUESS (medium)
     unsigned char _pad_108[0x20];
-    float unk128;  // 128
+    float stoppingParameter;  // 128  src: GUESS (medium)
     unsigned char _pad_12C[0x4];
 };
 static_assert(sizeof(Struct_1411cf0b0_a1) == 0x130, "Struct_1411cf0b0_a1 layout");
@@ -357,7 +357,7 @@ namespace {
 // Struct_1411cfe00_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411cfe00_self {
     unsigned char _pad_0[0xD0];
-    unsigned char unkD0[0x8];  // D0  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // D0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411cfe00_self) == 0xD8, "Struct_1411cfe00_self layout");
 }
@@ -369,9 +369,9 @@ namespace {
 // Struct_1411cdfd0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411cdfd0_self {
     unsigned char _pad_0[0xD4];
-    float unkD4;                        // D4
-    float unkD8;                        // D8
-    float unkDC;                        // DC
+    float pathPointX;                        // D4  src: GUESS (medium)
+    float pathPointY;                        // D8  src: GUESS (medium)
+    float pathPointZ;                        // DC  src: GUESS (medium)
     unsigned char _pad_E0[0x10];
     unsigned char lastPointOnPath[0x8];  // F0  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (MovementAgentPathFollowerStandard::LastPointOnPath)
     unsigned int state;                  // F8  src: GUESS (low)
@@ -399,14 +399,14 @@ namespace {
 // Struct_1411cf430_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411cf430_self {
     unsigned char _pad_0[0xCC];
-    float unkCC;                        // CC
-    float unkD0;                        // D0
-    float unkD4;                        // D4
-    float unkD8;                        // D8
+    float pathPointX;                        // CC  src: GUESS (medium)
+    float pathPointY;                        // D0  src: GUESS (medium)
+    float pathPointZ;                        // D4  src: GUESS (medium)
+    float lastParameter;                        // D8  src: GUESS (medium)
     unsigned char _pad_DC[0x14];
     int followState;  // F0  src: GUESS (low)
     unsigned char _pad_F4[0xC];
-    Struct_1411ce850_target* unk100;  // 100
+    Struct_1411ce850_target* path;  // 100  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411cf430_self) == 0x108, "Struct_1411cf430_self layout");
 }
@@ -448,7 +448,7 @@ namespace {
 // Struct_1411cdfd0_cfg: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411cdfd0_cfg {
     unsigned char _pad_0[0xC0];
-    float unkC0;  // C0
+    float radius;  // C0  src: GUESS (medium)
     unsigned char _pad_C4[0x4];
 };
 static_assert(sizeof(Struct_1411cdfd0_cfg) == 0xC8, "Struct_1411cdfd0_cfg layout");
@@ -458,7 +458,7 @@ namespace {
 // Struct_1411ce120_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411ce120_target {
     unsigned char _pad_0[0x2A];
-    unsigned char unk2A;  // 2A
+    unsigned char flags;  // 2A  src: GUESS (medium)
     unsigned char _pad_2B[0x5];
 };
 static_assert(sizeof(Struct_1411ce120_target) == 0x30, "Struct_1411ce120_target layout");
@@ -477,14 +477,14 @@ namespace {
 // Struct_1411ce770_pathData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411ce770_pathData {
     unsigned char _pad_0[0x80];
-    int unk80;  // 80
+    int totalCount;  // 80  src: GUESS (low)
     unsigned char _pad_84[0x8];
-    int unk8C;                          // 8C
-    void* unk90;                        // 90
+    int currentIndex;                          // 8C  src: GUESS (low)
+    void* nodes;                        // 90  src: GUESS (medium)
     unsigned char _pad_98[0x8];
     int count;  // A0  src: GUESS (low)
     unsigned char _pad_A4[0x4];
-    unsigned char unkA8;  // A8
+    unsigned char isPartial;  // A8  src: GUESS (low)
     unsigned char _pad_A9[0x7];
 };
 static_assert(sizeof(Struct_1411ce770_pathData) == 0xB0, "Struct_1411ce770_pathData layout");
@@ -494,7 +494,7 @@ namespace {
 // Struct_1411ce850_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411ce850_target {
     unsigned char _pad_0[0xA0];
-    int unkA0;  // A0
+    int nodeCount;  // A0  src: GUESS (medium)
     unsigned char _pad_A4[0x4];
 };
 static_assert(sizeof(Struct_1411ce850_target) == 0xA8, "Struct_1411ce850_target layout");
@@ -550,11 +550,11 @@ namespace {
 // Struct_1411cf000_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411cf000_a1 {
     unsigned char _pad_0[0xE8];
-    unsigned char unkE8[0x10];          // E8
-    void* unkF8;                        // F8
-    Struct_1411cf000_unk100* unk100;    // 100
+    unsigned char lock[0x10];          // E8  src: GUESS (medium)
+    void* request;                        // F8  src: GUESS (medium)
+    Struct_1411cf000_unk100* path;    // 100  src: GUESS (medium)
     unsigned char _pad_108[0x20];
-    float unk128;  // 128
+    float stoppingParameter;  // 128  src: GUESS (medium)
     unsigned char _pad_12C[0x4];
 };
 static_assert(sizeof(Struct_1411cf000_a1) == 0x130, "Struct_1411cf000_a1 layout");
@@ -564,14 +564,14 @@ namespace {
 // Struct_1411ce5b0_pathData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411ce5b0_pathData {
     unsigned char _pad_0[0x80];
-    int unk80;  // 80
+    int totalCount;  // 80  src: GUESS (low)
     unsigned char _pad_84[0x8];
-    int unk8C;                          // 8C
-    void* unk90;                        // 90
+    int currentIndex;                          // 8C  src: GUESS (low)
+    void* nodes;                        // 90  src: GUESS (medium)
     unsigned char _pad_98[0x8];
     int nodeCount;  // A0  src: GUESS (low)
     unsigned char _pad_A4[0x4];
-    char unkA8;  // A8
+    char isPartial;  // A8  src: GUESS (low)
     unsigned char _pad_A9[0x7];
 };
 static_assert(sizeof(Struct_1411ce5b0_pathData) == 0xB0, "Struct_1411ce5b0_pathData layout");
@@ -599,7 +599,7 @@ namespace {
 // Struct_1411ce5b0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411ce5b0_self {
     unsigned char _pad_0[0xE8];
-    unsigned char unkE8[0x8];           // E8  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];           // E8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     int state;                          // F0  src: GUESS (low)
     unsigned char _pad_F4[0x4];
     Struct_1411ce5b0_self_unkF8* fallback;    // F8  src: GUESS (low)
@@ -612,15 +612,15 @@ namespace {
 // Struct_1411cee90_ctrl: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411cee90_ctrl {
     unsigned char _pad_0[0x80];
-    int unk80;  // 80
+    int totalCount;  // 80  src: GUESS (low)
     unsigned char _pad_84[0x8];
-    int unk8C;                          // 8C
-    void* unk90;                        // 90
+    int currentIndex;                          // 8C  src: GUESS (low)
+    void* nodes;                        // 90  src: GUESS (medium)
     unsigned char _pad_98[0x8];
     int segCount;  // A0  src: GUESS (low)
     unsigned char _pad_A4[0x4];
-    unsigned char unkA8;                // A8
-    unsigned char unkA9;                // A9
+    unsigned char isPartial;                // A8  src: GUESS (low)
+    unsigned char isTruncated;                // A9  src: GUESS (low)
     unsigned char _pad_AA[0x6];
 };
 static_assert(sizeof(Struct_1411cee90_ctrl) == 0xB0, "Struct_1411cee90_ctrl layout");
@@ -630,12 +630,12 @@ namespace {
 // Struct_1411cee90_raw: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411cee90_raw {
     unsigned char _pad_0[0xD8];
-    float unkD8;  // D8
+    float lastParameter;  // D8  src: GUESS (medium)
     unsigned char _pad_DC[0xC];
-    unsigned char unkE8[0x8];           // E8
+    unsigned char lock[0x8];           // E8  src: GUESS (medium)
     int pathMode;                          // F0  src: GUESS (low)
     unsigned char _pad_F4[0x4];
-    void* unkF8;                        // F8
+    void* request;                        // F8  src: GUESS (medium)
     void* ctrl;                       // 100  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411cee90_raw) == 0x108, "Struct_1411cee90_raw layout");
@@ -1453,7 +1453,7 @@ void MovementAgentPathFollowerStandard::PathManagerUpdate(void* unusedArg /* src
         IMovementState* owner = (IMovementState*)((Struct_1411cdfd0_self_b*)self)[-1].unk00;  // src: GUESS (medium)
         int mode = owner->DoGetCharacterState();  // src: GUESS (medium)
         Struct_1411cdfd0_cfg* cfg = self->cfg;  // src: GUESS (medium)
-        float thresh = fMaxDistFromPathRadiusMult_Pathfinding * cfg->unkC0;  // src: GUESS (medium)
+        float thresh = fMaxDistFromPathRadiusMult_Pathfinding * cfg->radius;  // src: GUESS (medium)
         float thresh_sq = thresh * thresh;  // src: GUESS (medium)
         float dist_sq = 0.0f;  // src: GUESS (medium)
 
@@ -1464,9 +1464,9 @@ void MovementAgentPathFollowerStandard::PathManagerUpdate(void* unusedArg /* src
         IMovementState* ownerForPos = (IMovementState*)((Struct_1411cdfd0_self_b*)self)[-1].unk00;  // src: GUESS (medium)
         ownerForPos->DoGetLocation((clib::NiPoint3*)&pos);
 
-        float dx = *(float*)&pos.xy - self->unkD4;  // src: GUESS (medium)
-        float dy = *((float*)&pos.xy + 1) - self->unkD8;  // src: GUESS (medium)
-        float dz = pos.z - self->unkDC;  // src: GUESS (medium)
+        float dx = *(float*)&pos.xy - self->pathPointX;  // src: GUESS (medium)
+        float dy = *((float*)&pos.xy + 1) - self->pathPointY;  // src: GUESS (medium)
+        float dz = pos.z - self->pathPointZ;  // src: GUESS (medium)
 
         if (mode != 0) {
             if ((uint32_t)(mode - 3) <= 2) {
@@ -1506,7 +1506,7 @@ void MovementAgentPathFollowerStandard::AddRestrictionsForRepath(void** ctx /* s
 
             if (*(void**)BSPathingLocation_GetCell(tmpObj.data) != nullptr) {
                 bool proceed = false;  // src: GUESS (medium) (set when the target may be updated)
-                if ((target->unk2A & 2) != 0 || *(void**)BSPathingLocation_GetCell((char*)target) == nullptr) {
+                if ((target->flags & 2) != 0 || *(void**)BSPathingLocation_GetCell((char*)target) == nullptr) {
                     proceed = true;
                 } else {
                     u64* holder /* src: GUESS (low) */ = (u64*)*(void**)BSPathingLocation_GetCell(tmpObj.data);
@@ -1589,8 +1589,8 @@ unsigned int MovementAgentPathFollowerStandard::IsMoving() {
 unsigned int MovementAgentPathFollowerStandard::GetCurrentGoalAndRadius(unsigned int* outPos /* src: GUESS (medium) */, unsigned int* outValue /* src: GUESS (medium) */) {
     SKD_FN(1411ce5b0);
     Struct_1411ce5b0_self* self /* src: GUESS (high) */ = (Struct_1411ce5b0_self*)this;
-    LockGuard_1411ce5b0 g{(char*)&self->unkE8};  // src: GUESS (medium)
-    BSReadWriteLock_LockForRead((unsigned*)&self->unkE8);
+    LockGuard_1411ce5b0 g{(char*)&self->lock};  // src: GUESS (medium)
+    BSReadWriteLock_LockForRead((unsigned*)&self->lock);
     unsigned char found = 0;  // src: GUESS (medium)
     int state = self->state;  // src: GUESS (medium)
     if ((unsigned)(state - 1) <= 7 || state == 0xD) {
@@ -1598,8 +1598,8 @@ unsigned int MovementAgentPathFollowerStandard::GetCurrentGoalAndRadius(unsigned
         if (pathData) {
             int nodeCount = pathData->nodeCount;  // src: GUESS (medium)
             if (nodeCount) {
-                unsigned int* node = (unsigned int*)ARRAY_ELEMENT(Struct_1411ce5b0_unk90_el, pathData->unk90, (unsigned)(nodeCount - 1));  // src: GUESS (medium)
-                if (node && (pathData->unkA8 || pathData->unk8C != pathData->unk80 - 1 || BSPathingNode_IsTeleportDoorNode((Struct_141204080*)node) || self->pathData->unkA9 || (self->fallback->unk82 & 2) != 0)) {
+                unsigned int* node = (unsigned int*)ARRAY_ELEMENT(Struct_1411ce5b0_unk90_el, pathData->nodes, (unsigned)(nodeCount - 1));  // src: GUESS (medium)
+                if (node && (pathData->isPartial || pathData->currentIndex != pathData->totalCount - 1 || BSPathingNode_IsTeleportDoorNode((Struct_141204080*)node) || self->pathData->unkA9 || (self->fallback->unk82 & 2) != 0)) {
                     outPos[0] = node[0];
                     outPos[1] = node[1];
                     outPos[2] = node[2];
@@ -1632,11 +1632,11 @@ unsigned int MovementAgentPathFollowerStandard::HasCurrentGoalAngle() {
         if (pathData) {
             int count = pathData->count;  // src: GUESS (low)
             if (count) {
-                Opaque_1411ce770_segment* segment = (Opaque_1411ce770_segment*)ARRAY_ELEMENT(Struct_1411ce770_unk90_el, pathData->unk90, (unsigned)(count - 1));  // src: GUESS (low)
+                Opaque_1411ce770_segment* segment = (Opaque_1411ce770_segment*)ARRAY_ELEMENT(Struct_1411ce770_unk90_el, pathData->nodes, (unsigned)(count - 1));  // src: GUESS (low)
                 if (segment) {
-                    if (pathData->unkA8) {
+                    if (pathData->isPartial) {
                         hasSegment = true;
-                    } else if (pathData->unk8C != pathData->unk80 - 1 && BSPathingNode_IsTeleportDoorNode((Struct_141204080*)segment)) {
+                    } else if (pathData->currentIndex != pathData->totalCount - 1 && BSPathingNode_IsTeleportDoorNode((Struct_141204080*)segment)) {
                         hasSegment = true;
                     }
                 }
@@ -1662,13 +1662,13 @@ unsigned int MovementAgentPathFollowerStandard::CalculateAnticipatedLocation(flo
     unsigned char success = 0;  // src: GUESS (medium)
     int state = *(int*)(float*)&((MovementAgentPathFollowerStandard*)&((Struct_1411ce850_s_b*)s)[-1].unk00[0])->state;  // src: GUESS (low)
     if ((unsigned)(state - 1) <= 7 || state == 0xD) {
-        Struct_1411ce850_target* target = ((Struct_1411ce850_s*)s)->unk100;  // src: GUESS (low)
+        Struct_1411ce850_target* target = ((Struct_1411ce850_s*)s)->path;  // src: GUESS (low)
         if (target) {
-            if (target->unkA0) {
+            if (target->nodeCount) {
                 IMovementState* owner = *(IMovementState**)&((Struct_1411ce850_s_b*)s)[-1].movementState;  // src: GUESS (low)
                 float ownerSpeed = owner->DoGetMovementSpeed();  // src: GUESS (low)
                 float outValue = 0.0f;  // src: GUESS (low)
-                BSPathingSolution_ComputeApproxLocationForDistance(((Struct_1411ce850_s*)s)->unk100, ((Struct_1411ce850_s*)s)->unkD8, ownerSpeed * scale, &outValue, out);
+                BSPathingSolution_ComputeApproxLocationForDistance(((Struct_1411ce850_s*)s)->path, ((Struct_1411ce850_s*)s)->lastParameter, ownerSpeed * scale, &outValue, out);
                 success = 1;
             }
         }
@@ -1687,7 +1687,7 @@ unsigned int MovementAgentPathFollowerStandard::CalculateAnticipatedLocationAndD
         int st = *(int*)(float*)&((MovementAgentPathFollowerStandard*)&((Struct_1411ce920_self_b*)self)[-1].unk00[0])->state;
         if ((unsigned)(st - 1) <= 7 || st == 0xD) {
             Struct_1411ce850_target* o = (Struct_1411ce850_target*)(*(void**)(float*)&((MovementAgentPathFollowerStandard*)&((Struct_1411ce920_self_b*)self)[-1].unk00[0])->path);
-            if (o && o->unkA0) {
+            if (o && o->nodeCount) {
                 void* c = ((Struct_1411ce920_self_b*)self)[-1].movementState;
                 float v = ((IMovementState*)c)->DoGetMovementSpeed() * scale;  // class: GUESS (confidence: medium) (read, not recorded)
                 float lf = *(float*)(uint32_t*)&((MovementAgentPathFollowerStandard*)&((Struct_1411ce920_self_b*)self)[-1].unk00[0])->lastParameter;
@@ -1758,7 +1758,7 @@ unsigned int MovementAgentPathFollowerStandard::FindPointOnPath(float dt /* src:
     if ((unsigned)(state - 1) <= 7 || state == 0xD) {
         Struct_1411ce850_target* planner = (Struct_1411ce850_target*)*(char**)(float*)&((MovementAgentPathFollowerStandard*)&((Struct_1411cec20_this*)this)[-1].unk00[0])->path;  // src: GUESS (medium)
         if (planner) {
-            if (planner->unkA0) {
+            if (planner->nodeCount) {
                 float outValue = -1.0f;  // src: GUESS (low)
                 result = ((int (*)(void* planner /* src: GUESS (medium) */, float a2 /* src: GUESS (low) */, float dt /* src: GUESS (low) */, bool a4 /* src: GUESS (low) */, long long outValuePtr /* src: GUESS (low) */, long long target /* src: GUESS (low) */, float a7 /* src: GUESS (low) */))BSPathingSolution_FindPointOnPath)(planner, (*(float*)(uint32_t*)&((MovementAgentPathFollowerStandard*)&((Struct_1411cec20_this*)this)[-1].unk00[0])->lastParameter), dt, true, (long long)&outValue, (long long)target, 1.0f) && BSPathingSolution_FindTangentOnPath((MovementAgentPathFollowerStandard*)*(char**)(float*)&((MovementAgentPathFollowerStandard*)&((Struct_1411cec20_this*)this)[-1].unk00[0])->path, outValue, outArg);
             }
@@ -1772,7 +1772,7 @@ unsigned int MovementAgentPathFollowerStandard::FindPointOnPath(float dt /* src:
 unsigned int MovementAgentPathFollowerStandard::GetDistanceToCurrentGoal(float* outDistance /* src: GUESS (medium) */) {
     SKD_FN(1411cee90);
     Struct_1411cee90_raw* raw = (Struct_1411cee90_raw*)this;  // byte-offset access to the fields below (src: GUESS (low))
-    char* lockPtr = (char*)&raw->unkE8;  // BSReadWriteLock at +0xE8 (src: GUESS (low))
+    char* lockPtr = (char*)&raw->lock;  // BSReadWriteLock at +0xE8 (src: GUESS (low))
     BSReadWriteLock_LockForRead((unsigned*)lockPtr);  // src: GUESS (low)
     LockGuard_1411cee90 g(lockPtr);  // src: GUESS (low)
     unsigned char result;  // src: GUESS (medium)
@@ -1782,16 +1782,16 @@ unsigned int MovementAgentPathFollowerStandard::GetDistanceToCurrentGoal(float* 
         (segCtrl = (MovementAgentPathFollowerStandard*)raw->ctrl) != 0 && segCtrl->unkA0) {
         result = 1;
         unsigned n = segCtrl->unkA0 - 1;  // src: GUESS (low)
-        float baseDist = BSPathingSolution_ComputeDistanceBetweenParameters(segCtrl, raw->unkD8, (float)(long long)n);  // src: GUESS (medium)
+        float baseDist = BSPathingSolution_ComputeDistanceBetweenParameters(segCtrl, raw->lastParameter, (float)(long long)n);  // src: GUESS (medium)
         float dist = baseDist;  // src: GUESS (medium)
         Struct_1411cee90_ctrl* ctrl = (Struct_1411cee90_ctrl*)raw->ctrl;  // src: GUESS (medium)
-        if (!ctrl->unkA8 && !ctrl->unkA9 &&
-            ctrl->unk8C == ctrl->unk80 - 1) {
-            float* target = (float*)raw->unkF8;  // src: GUESS (medium)
+        if (!ctrl->isPartial && !ctrl->isTruncated &&
+            ctrl->currentIndex == ctrl->totalCount - 1) {
+            float* target = (float*)raw->request;  // src: GUESS (medium)
             int segCount = ctrl->segCount;  // src: GUESS (medium)
             float* lastSeg;  // src: GUESS (medium)
             if (segCount)
-                lastSeg = (float*)ARRAY_ELEMENT(Struct_1411cee90_unk90_el, ctrl->unk90, (unsigned)(segCount - 1));
+                lastSeg = (float*)ARRAY_ELEMENT(Struct_1411cee90_unk90_el, ctrl->nodes, (unsigned)(segCount - 1));
             else
                 lastSeg = nullptr;
             float dz = lastSeg[2] - target[0x18];  // src: GUESS (medium)
@@ -1815,14 +1815,14 @@ unsigned int MovementAgentPathFollowerStandard::GetDistanceToCurrentGoal(float* 
 unsigned int MovementAgentPathFollowerStandard::GetDistanceToStoppingPoint(Opaque_1411cf000_a2* distance /* src: GUESS (medium) */) {
     SKD_FN(1411cf000);
     Struct_1411cf000_a1* follower = (Struct_1411cf000_a1*)this;
-    void* lockObj = &follower->unkE8;  // src: GUESS (confidence: medium)
+    void* lockObj = &follower->lock;  // src: GUESS (confidence: medium)
     BSReadWriteLock_LockForRead((unsigned*)lockObj);
     LockGuard_1411cf000 g;
     g.p = lockObj;
-    float f = follower->unk128;
-    Struct_1411cf000_p* p = (Struct_1411cf000_p*)follower->unkF8;
-    if (p && (p->unk83 & 3) == 1) {
-        unsigned v = (unsigned)(follower->unk100->unkA0) - 1;
+    float f = follower->stoppingParameter;
+    Struct_1411cf000_p* p = (Struct_1411cf000_p*)follower->request;
+    if (p && (p->flags & 3) == 1) {
+        unsigned v = (unsigned)(follower->path->unkA0) - 1;
         f = (float)(long long)v;
     }
     unsigned char r = MovementAgentPathFollowerStandard_GetDistanceToParameterImpl((MovementAgentPathFollowerStandard*)((char*)follower - 0x28), f, (float*)distance);
@@ -1839,13 +1839,13 @@ unsigned int MovementAgentPathFollowerStandard::GetStoppingPoint(Opaque_1411cf0b
     BSReadWriteLock_LockForRead(lock);
     LockGuard_1411cf0b0 g{lock};
     bool r = false;
-    float f = ((Struct_1411cf0b0_a1*)((MovementAgentPathFollowerStandard*)this))->unk128;  // an unfinished path: the stored parameter, not the last point
-    if (((Struct_1411cf0b0_a1*)((MovementAgentPathFollowerStandard*)this))->unkF8 && ((((Struct_1411cf0b0_unkF8*)(((Struct_1411cf0b0_a1*)((MovementAgentPathFollowerStandard*)this))->unkF8))->unk83) & 3) == 1) {
-        unsigned n = ((MovementAgentPathFollowerStandard*)(((Struct_1411cf0b0_a1*)((MovementAgentPathFollowerStandard*)this))->unk100))->unkA0 - 1;
+    float f = ((Struct_1411cf0b0_a1*)((MovementAgentPathFollowerStandard*)this))->stoppingParameter;  // an unfinished path: the stored parameter, not the last point
+    if (((Struct_1411cf0b0_a1*)((MovementAgentPathFollowerStandard*)this))->request && ((((Struct_1411cf0b0_unkF8*)(((Struct_1411cf0b0_a1*)((MovementAgentPathFollowerStandard*)this))->request))->flags) & 3) == 1) {
+        unsigned n = ((MovementAgentPathFollowerStandard*)(((Struct_1411cf0b0_a1*)((MovementAgentPathFollowerStandard*)this))->path))->unkA0 - 1;
         f = (float)(long long)n;
     }
-    if (((Struct_1411cf0b0_a1*)((MovementAgentPathFollowerStandard*)this))->unk100 && MovementAgentPathFollowerStandard_GetDistanceToParameterImpl((MovementAgentPathFollowerStandard*)((char*)((MovementAgentPathFollowerStandard*)this) - 0x28), f, (float*)distance)) {
-        if (BSPathingSolution_ComputeLocationFromParameter((MovementAgentPathFollowerStandard*)((Struct_1411cf0b0_a1*)((MovementAgentPathFollowerStandard*)this))->unk100, f, (float*)outPosition))
+    if (((Struct_1411cf0b0_a1*)((MovementAgentPathFollowerStandard*)this))->path && MovementAgentPathFollowerStandard_GetDistanceToParameterImpl((MovementAgentPathFollowerStandard*)((char*)((MovementAgentPathFollowerStandard*)this) - 0x28), f, (float*)distance)) {
+        if (BSPathingSolution_ComputeLocationFromParameter((MovementAgentPathFollowerStandard*)((Struct_1411cf0b0_a1*)((MovementAgentPathFollowerStandard*)this))->path, f, (float*)outPosition))
             r = true;
     }
     return (unsigned int)(bool)(r);
@@ -1909,8 +1909,8 @@ unsigned int MovementAgentPathFollowerStandard::GetCurrentPathDirection(Opaque_1
     int followState = self->followState;  // src: GUESS (medium)
     if ((unsigned)(followState - 1) > 7 && followState != 0xD)
         return 0;
-    Struct_1411ce850_target* pathData = self->unk100;  // src: GUESS (low)
-    if (!pathData || pathData->unkA0 == 0)
+    Struct_1411ce850_target* pathData = self->path;  // src: GUESS (low)
+    if (!pathData || pathData->nodeCount == 0)
         return 0;
     IMovementState* owner = (IMovementState*)((Struct_1411cf430_self_b*)self)[-1].unk00;  // src: GUESS (low)
     float outPos[3];  // src: GUESS (medium)
@@ -1918,15 +1918,15 @@ unsigned int MovementAgentPathFollowerStandard::GetCurrentPathDirection(Opaque_1
     outPos[1] = 0.0f;
     outPos[2] = 0.0f;
     owner->DoGetLocation((clib::NiPoint3*)outPos);
-    float dy = self->unkD0 - outPos[1];  // src: GUESS (low)
-    MovementAgentPathFollowerStandard* pathDataForCall = (MovementAgentPathFollowerStandard*)(self->unk100);  // src: GUESS (low)
+    float dy = self->pathPointY - outPos[1];  // src: GUESS (low)
+    MovementAgentPathFollowerStandard* pathDataForCall = (MovementAgentPathFollowerStandard*)(self->path);  // src: GUESS (low)
     float delta[3];  // src: GUESS (medium)
-    delta[0] = self->unkCC - outPos[0];
-    float dz = self->unkD4 - outPos[2];  // src: GUESS (low)
+    delta[0] = self->pathPointX - outPos[0];
+    float dz = self->pathPointZ - outPos[2];  // src: GUESS (low)
     delta[1] = dy;
     delta[2] = dz;
 
-    return (unsigned int)(unsigned char)(PathFollowerStateFollowPathToParameter_ComputeCurrentPathDirection_46250(pathDataForCall, delta, self->unkD8, &self->unkCC, extra));  // retail xmm2 = this+0xd8
+    return (unsigned int)(unsigned char)(PathFollowerStateFollowPathToParameter_ComputeCurrentPathDirection_46250(pathDataForCall, delta, self->lastParameter, &self->pathPointX, extra));  // retail xmm2 = this+0xd8
 }
 
 // sub_1411cf510  name: MovementAgentPathFollowerStandard::StopMoving  // src: FO4_PDB (order: between 1411cd130 and 1411d16a0; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 530, here 797)
@@ -1944,7 +1944,7 @@ unsigned int MovementAgentPathFollowerStandard::StopMoving(int checkOnly /* src:
     unsigned int state = *(unsigned int*)&follower->unkE8;
     if ((state - 1) <= 7 || state == 0xd) {
         Struct_1411ce850_target* path = (Struct_1411ce850_target*)((Struct_1411cf510_follower*)follower)->pathSolution;
-        if (path && path->unkA0 != 0) {
+        if (path && path->nodeCount != 0) {
             float actorPos[3] = {0.0f, 0.0f, 0.0f};  // src: GUESS (medium)
             IMovementState* owner = (IMovementState*)((Struct_1411cf510_follower_b*)follower)[-1].owner;  // src: GUESS (low)
             owner->DoGetLocation((clib::NiPoint3*)actorPos);
@@ -2076,18 +2076,18 @@ void MovementAgentPathFollowerStandard::SaveGame(PathingStreamSaveGame* archive 
 void MovementAgentPathFollowerStandard::UpdateSmallDelta(void** agentState /* src: GUESS (low) */) {
     SKD_FN(1411cfe00);
     IMovementHandlerAgent* self /* src: GUESS (medium) */ = (IMovementHandlerAgent*)this;
-    char* lock = (char*)((Struct_1411cfe00_self*)self)->unkD0;
+    char* lock = (char*)((Struct_1411cfe00_self*)self)->lock;
     BSReadWriteLock_LockForRead((unsigned*)lock);
     LockGuard_1411cfe00 g = {lock};
     float rotationSpeed = ((IMovementState*)(((Struct_1411cfe00_self_b*)self)[-1].unk00))->DoGetRotationSpeed();
     float floorSpeed = 0.0f;  // src: GUESS (medium)
     void* planner = (char*)self - 0x18;  // src: GUESS (low)
-    if (((bool (*)(void*, float, float, float, float, float*))(*(const IMovementQueryPathFollowing_vtbl**)planner)->CalculateMaximumSpeedToFollowPath)(planner, rotationSpeed, ((Struct_1411cfe00_agentState*)(*agentState))->unk80, ((Struct_1411cfe00_agentState*)(*agentState))->unk74, ((Struct_1411cfe00_agentState*)(*agentState))->unk7C, &floorSpeed)) {
-        float speedLimit = ((Struct_1411cfe00_agentState*)(*agentState))->unk4C;  // src: GUESS (medium)
+    if (((bool (*)(void*, float, float, float, float, float*))(*(const IMovementQueryPathFollowing_vtbl**)planner)->CalculateMaximumSpeedToFollowPath)(planner, rotationSpeed, ((Struct_1411cfe00_agentState*)(*agentState))->deceleration, ((Struct_1411cfe00_agentState*)(*agentState))->acceleration, ((Struct_1411cfe00_agentState*)(*agentState))->deltaTime, &floorSpeed)) {
+        float speedLimit = ((Struct_1411cfe00_agentState*)(*agentState))->desiredSpeed;  // src: GUESS (medium)
         float speed = IMovementState_DenormalizeSpeed(((Struct_1411cfe00_self_b*)self)[-1].unk00, fMinNormalizedSpeedForSlowdown_Pathfinding);  // src: GUESS (medium)
         speed = speed > floorSpeed ? speed : floorSpeed;
         speed = speed < speedLimit ? speed : speedLimit;
-        ((Struct_1411cfe00_agentState*)(*agentState))->unk4C = speed;
+        ((Struct_1411cfe00_agentState*)(*agentState))->desiredSpeed = speed;
     }
 }
 

@@ -18,7 +18,7 @@
 namespace {
 // Struct_140308290_directionalAmbientLightingColors_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140308290_directionalAmbientLightingColors_el {
-    unsigned char unk00[0x20];  // 00
+    unsigned char lightingColors[0x20];  // 00  src: GUESS (medium)
 };
 }
 
@@ -26,14 +26,14 @@ namespace {
 // Struct_140308290_newEntry: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140308290_newEntry {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int soundType;  // 04  src: GUESS (low)
 };
 }
 
 namespace {
 // Struct_140308290_this_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140308290_this_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char cloudTexture[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x8];
 };
 static_assert(sizeof(Struct_140308290_this_el) == 0x10, "Struct_140308290_this_el layout");
@@ -71,11 +71,11 @@ namespace {
 // Struct_140309230_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140309230_this {
     unsigned char _pad_0[0x248];
-    unsigned long long unk248;          // 248
-    unsigned long long unk250;          // 250
-    unsigned long long unk258;          // 258
-    unsigned char unk260[0x208];        // 260  src: SHAPE (embedded object: address only)
-    unsigned int unk468;                // 468
+    unsigned long long cloudSpeedXSecond;          // 248  src: GUESS (low)
+    unsigned long long cloudSpeedXThird;          // 250  src: GUESS (low)
+    unsigned long long cloudSpeedXFourth;          // 258  src: GUESS (low)
+    unsigned char cloudColors[0x208];        // 260  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int cloudAlphas;                // 468  src: GUESS (low)
     unsigned char _pad_46C[0x4];
 };
 static_assert(sizeof(Struct_140309230_this) == 0x470, "Struct_140309230_this layout");
@@ -107,7 +107,7 @@ struct Opaque_140309420_pendingNode;
 namespace {
 // Struct_140308290_listHead: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140308290_listHead {
-    void* unk00;                        // 00
+    void* sound;                        // 00  src: GUESS (medium)
     Struct_140308290_listHead* next;   // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140308290_listHead) == 0x10, "Struct_140308290_listHead layout");
@@ -498,7 +498,7 @@ bool TESWeather::Load(TESFile* mod) {
                     default: {
                         unsigned slotIndex = subrecordType - 0x58543030;  // src: GUESS (medium) 00TX..1FTX slot index
                         if (slotIndex <= 0x1F) {
-                            TESTexture_LoadTextureChunk(((Struct_140308290_this_el*)this)[slotIndex + 2ULL].unk00, (char*)mod);
+                            TESTexture_LoadTextureChunk(((Struct_140308290_this_el*)this)[slotIndex + 2ULL].cloudTexture, (char*)mod);
                             textureSlotMask |= 1u << slotIndex;
                         }
                         break;
@@ -523,7 +523,7 @@ bool TESWeather::Load(TESFile* mod) {
                 } else {
                     unsigned slotIndex = subrecordType - 0x58543030;  // src: GUESS (medium) 00TX..1FTX slot index
                     if (slotIndex <= 0x1F) {
-                        TESTexture_LoadTextureChunk(((Struct_140308290_this_el*)this)[slotIndex + 2ULL].unk00, (char*)mod);
+                        TESTexture_LoadTextureChunk(((Struct_140308290_this_el*)this)[slotIndex + 2ULL].cloudTexture, (char*)mod);
                         textureSlotMask |= 1u << slotIndex;
                     }
                 }
@@ -662,26 +662,26 @@ bool TESWeather::Load(TESFile* mod) {
                         mod->ReadData(newEntry, 8);
                         if (*(char*)&mod->isBigEndian) {
                             ((unsigned*)newEntry)[0] = Bswap(((unsigned*)newEntry)[0]);
-                            ((Struct_140308290_newEntry*)newEntry)->unk04 = Bswap(((unsigned*)newEntry)[1]);
+                            ((Struct_140308290_newEntry*)newEntry)->soundType = Bswap(((unsigned*)newEntry)[1]);
                         }
                         ((TESForm*)newEntry)->AddCompileIndex(mod);
                         if (newEntry) {
                             Struct_140308290_listHead* listHead = (Struct_140308290_listHead*)&this->sounds;  // src: GUESS (medium) head of intrusive list
                             for (void** i = (void**)listHead->next; i; i = (void**)i[1])
                                 listHead = (Struct_140308290_listHead*)i;
-                            if (listHead->unk00) {
+                            if (listHead->sound) {
                                 if (MemoryManager_Instance_uiinitFence != 2)
                                     MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                                 Struct_140308290_listHead* node = (Struct_140308290_listHead*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium) new list link
                                 if (node) {
-                                    node->unk00 = newEntry;
+                                    node->sound = newEntry;
                                     node->next = 0;
                                     listHead->next = node;
                                 } else {
                                     listHead->next = 0;
                                 }
                             } else {
-                                listHead->unk00 = newEntry;
+                                listHead->sound = newEntry;
                             }
                         }
                         break;
@@ -703,7 +703,7 @@ bool TESWeather::Load(TESFile* mod) {
                     default: {
                         unsigned slotIndex = subrecordType - 0x58543030;  // src: GUESS (medium) 00TX..1FTX slot index
                         if (slotIndex <= 0x1F) {
-                            TESTexture_LoadTextureChunk(((Struct_140308290_this_el*)this)[slotIndex + 2ULL].unk00, (char*)mod);
+                            TESTexture_LoadTextureChunk(((Struct_140308290_this_el*)this)[slotIndex + 2ULL].cloudTexture, (char*)mod);
                             textureSlotMask |= 1u << slotIndex;
                         }
                         break;
@@ -713,7 +713,7 @@ bool TESWeather::Load(TESFile* mod) {
             } else {
                 unsigned slotIndex = subrecordType - 0x58543030;  // src: GUESS (medium) 00TX..1FTX slot index
                 if (slotIndex <= 0x1F) {
-                    TESTexture_LoadTextureChunk(((Struct_140308290_this_el*)this)[slotIndex + 2ULL].unk00, (char*)mod);
+                    TESTexture_LoadTextureChunk(((Struct_140308290_this_el*)this)[slotIndex + 2ULL].cloudTexture, (char*)mod);
                     textureSlotMask |= 1u << slotIndex;
                 }
             }
@@ -901,12 +901,12 @@ long long TESWeather::InitializeData_140309230() {
     *(unsigned long long*)((char*)this + offsetof(TESWeather, cloudLayerSpeedY[16])) = 0x7F7F7F7F7F7F7F7FULL;
     *(unsigned long long*)((char*)this + offsetof(TESWeather, cloudLayerSpeedY[24])) = 0x7F7F7F7F7F7F7F7FULL;
     *(unsigned long long*)&this->cloudLayerSpeedX = 0x7F7F7F7F7F7F7F7FULL;
-    ((Struct_140309230_this*)this)->unk248 = 0x7F7F7F7F7F7F7F7FULL;
-    ((Struct_140309230_this*)this)->unk250 = 0x7F7F7F7F7F7F7F7FULL;
-    ((Struct_140309230_this*)this)->unk258 = 0x7F7F7F7F7F7F7F7FULL;
-    crt_memset(((Struct_140309230_this*)this)->unk260, 0, 0x200);
+    ((Struct_140309230_this*)this)->cloudSpeedXSecond = 0x7F7F7F7F7F7F7F7FULL;
+    ((Struct_140309230_this*)this)->cloudSpeedXThird = 0x7F7F7F7F7F7F7F7FULL;
+    ((Struct_140309230_this*)this)->cloudSpeedXFourth = 0x7F7F7F7F7F7F7F7FULL;
+    crt_memset(((Struct_140309230_this*)this)->cloudColors, 0, 0x200);
     // fill 32 blocks of four dwords with 1.0f, walking backwards from 0x468
-    unsigned int* cursor = &((Struct_140309230_this*)this)->unk468;  // src: GUESS (medium)
+    unsigned int* cursor = &((Struct_140309230_this*)this)->cloudAlphas;  // src: GUESS (medium)
     s64 remaining = 0x20;  // src: GUESS (medium)
     do {
         cursor[-2] = 0x3F800000;
@@ -952,9 +952,9 @@ void TESWeather::ClearData() {
     if (soundList) {
         Struct_140308290_listHead* node = soundList;  // src: GUESS (medium) walks the sound node chain
         do {
-            if (!node->unk00)
+            if (!node->sound)
                 break;
-            operator_delete_sized(node->unk00, 8);
+            operator_delete_sized(node->sound, 8);
             node = node->next;
         } while (node);
     }
@@ -969,7 +969,7 @@ void TESWeather::ClearData() {
             operator_delete_sized(pendingNode, 16);
         }
     }
-    soundList->unk00 = 0;
+    soundList->sound = 0;
     if (this->skyStatics.data) {
         BSTArrayHeapAllocator_Deallocate((void**)&this->skyStatics);
         this->skyStatics.size = 0;

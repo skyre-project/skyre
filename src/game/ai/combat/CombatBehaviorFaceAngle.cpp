@@ -17,7 +17,7 @@ namespace {
 // Struct_1408bb510_unk158: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1408bb510_unk158 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* context;  // 20  src: GUESS (medium)
 };
 }
 struct CombatAimController;
@@ -66,7 +66,7 @@ namespace {
 // Struct_1408bb510_resolvedRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408bb510_resolvedRef {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char handleRefObject[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408bb510_resolvedRef) == 0x28, "Struct_1408bb510_resolvedRef layout");
 }
@@ -74,7 +74,7 @@ namespace {
 // Struct_1408bb510_ptr_tls6a0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408bb510_ptr_tls6a0 {
     unsigned char _pad_0[0x158];
-    char* unk158;  // 158
+    char* controller;  // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408bb510_ptr_tls6a0) == 0x160, "Struct_1408bb510_ptr_tls6a0 layout");
 }
@@ -82,8 +82,8 @@ namespace {
 // Struct_1408bb510_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408bb510_target {
     unsigned char _pad_0[0x54];
-    float unk54;                        // 54
-    float unk58;                        // 58
+    float posX;                        // 54  src: GUESS (medium)
+    float posY;                        // 58  src: GUESS (medium)
     float posZ;                        // 5C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408bb510_target) == 0x60, "Struct_1408bb510_target layout");
@@ -162,7 +162,7 @@ void CombatBehaviorFaceAngle::Update() {
     __m128 sincos = sincosf_a8050(aim->angle);  // src: GUESS (high) -- sin/cos of heading
     float offsetY = _mm_cvtss_f32(_mm_shuffle_ps(sincos, sincos, 1));  // src: GUESS (high) -- cos part, goes to y
     float offsetX = _mm_cvtss_f32(sincos);  // src: GUESS (high) -- sin part, goes to x
-    CombatThreadContext* combatCtl = (CombatThreadContext*)((Struct_1408bb510_unk158*)(((Struct_1408bb510_ptr_tls6a0*)ptr_tls6a0)->unk158))->unk20;  // src: GUESS (medium) -- combat controller
+    CombatThreadContext* combatCtl = (CombatThreadContext*)((Struct_1408bb510_unk158*)(((Struct_1408bb510_ptr_tls6a0*)ptr_tls6a0)->controller))->context;  // src: GUESS (medium) -- combat controller
     Struct_1408bb510_resolvedRef* resolvedRef = 0;  // src: GUESS (medium) -- refcounted handle target, released at end
     Struct_1408bb510_target* target;  // src: GUESS (medium) -- attacker actor
     unsigned handle;  // src: GUESS (high) -- BSPointerHandle value
@@ -181,14 +181,14 @@ void CombatBehaviorFaceAngle::Update() {
     }
     float aimPos[3];  // src: GUESS (high) -- {x, y, z} point passed to the aim controller
     float posZ = target->posZ;  // src: GUESS (medium) -- target z
-    offsetY += target->unk58;
-    offsetX += target->unk54;
+    offsetY += target->posY;
+    offsetX += target->posX;
     aimPos[0] = offsetX;
     aimPos[1] = offsetY;
     aimPos[2] = posZ;
     CombatAimController_SetAim(aim->aimController, aimPos);
     if (resolvedRef) {
-        NiRefObject* refCountBlock = (NiRefObject*)&resolvedRef->unk20;  // src: GUESS (low) -- refcount block of the resolved ref
+        NiRefObject* refCountBlock = (NiRefObject*)&resolvedRef->handleRefObject;  // src: GUESS (low) -- refcount block of the resolved ref
         if (((_InterlockedExchangeAdd((volatile long*)&refCountBlock->_refCount, -1) - 1) & 0x3ff) == 0)
             refCountBlock->DeleteThis();
     }

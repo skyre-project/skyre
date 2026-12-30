@@ -11,7 +11,7 @@ namespace {
 // Struct_140fb5080_newObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fb5080_newObj {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fb5080_newObj) == 0xC, "Struct_140fb5080_newObj layout");
 }
@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_140fb5080_newObj) == 0xC, "Struct_140fb5080_newObj l
 namespace {
 // Struct_140fb5080_newObjPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fb5080_newObjPtr {
-    void* unk00;  // 00
+    void* refObject;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fb5080_newObjPtr) == 0x8, "Struct_140fb5080_newObjPtr layout");
 }
@@ -54,7 +54,7 @@ extern "C" unsigned int sub_140fb5080(NiTObjectArray* table /* src: GUESS (low) 
         slotTable = (char**)table->_data;
         Opaque_140fb5080_oldSlotObj* oldSlotObj = (Opaque_140fb5080_oldSlotObj*)((void**)slotTable)[slotIdx];  // src: GUESS (medium)
         // +0x14 counts non-null slots; keep it in step with the swap
-        if ((char*)newObjPtr->unk00 == NiTObjectArray_SetAt_static_ptr) {
+        if ((char*)newObjPtr->refObject == NiTObjectArray_SetAt_static_ptr) {
             if (oldSlotObj != NiTObjectArray_SetAt_static_ptr)
                 --table->_size;
         } else if (oldSlotObj == NiTObjectArray_SetAt_static_ptr) {
@@ -62,18 +62,18 @@ extern "C" unsigned int sub_140fb5080(NiTObjectArray* table /* src: GUESS (low) 
         }
     } else {
         table->_freeIdx = slotIdx + 1;
-        if ((char*)newObjPtr->unk00 != NiTObjectArray_SetAt_static_ptr)
+        if ((char*)newObjPtr->refObject != NiTObjectArray_SetAt_static_ptr)
             ++table->_size;
         slotTable = (char**)table->_data;
     }
-    Struct_140fb5080_newObj* newObj = (Struct_140fb5080_newObj*)newObjPtr->unk00;  // src: GUESS (medium)
+    Struct_140fb5080_newObj* newObj = (Struct_140fb5080_newObj*)newObjPtr->refObject;  // src: GUESS (medium)
     Struct_140fb5080_newObjPtr* slotPtr = (Struct_140fb5080_newObjPtr*)&slotTable[slotIdx];  // src: GUESS (medium)
-    NiRefObject* oldObj = (NiRefObject*)slotPtr->unk00;  // src: GUESS (medium)
-    if (((char*)oldObj) != (char*)newObjPtr->unk00) {
+    NiRefObject* oldObj = (NiRefObject*)slotPtr->refObject;  // src: GUESS (medium)
+    if (((char*)oldObj) != (char*)newObjPtr->refObject) {
         // add a reference to the new object, then release the old one (vtbl+8 is the destructor path)
         if (newObj)
-            _InterlockedIncrement((volatile long*)&newObj->unk08);
-        slotPtr->unk00 = newObj;
+            _InterlockedIncrement((volatile long*)&newObj->refCount);
+        slotPtr->refObject = newObj;
         if (oldObj && _InterlockedExchangeAdd((volatile long*)&oldObj->_refCount, -1) == 1)
             oldObj->DeleteThis();
     }

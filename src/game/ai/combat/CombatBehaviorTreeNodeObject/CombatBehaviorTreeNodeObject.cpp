@@ -103,7 +103,7 @@ namespace {
 // Struct_1408893a0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408893a0_unk00 {
     unsigned char _pad_0[0x138];
-    char* unk138;  // 138
+    char* currentNode;  // 138  src: GUESS (low) (field of CombatBehaviorThread)
 };
 static_assert(sizeof(Struct_1408893a0_unk00) == 0x140, "Struct_1408893a0_unk00 layout");
 }
@@ -113,7 +113,7 @@ namespace {
 struct Struct_1408a7440_cmdDst {
     unsigned char _pad_0[0x4];
     unsigned int unk04;                 // 04
-    float unk08;                        // 08
+    float timerStart;                        // 08  src: GUESS (low)
     unsigned int unk0C;                 // 0C
 };
 static_assert(sizeof(Struct_1408a7440_cmdDst) == 0x10, "Struct_1408a7440_cmdDst layout");
@@ -159,7 +159,7 @@ static_assert(sizeof(Struct_1408893a0_tlsCtx_unk00) == 0x95, "Struct_1408893a0_t
 namespace {
 // Struct_1408893a0_tlsCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408893a0_tlsCtx {
-    Struct_1408893a0_tlsCtx_unk00* unk00;  // 00
+    Struct_1408893a0_tlsCtx_unk00* currentThread;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408893a0_tlsCtx) == 0x8, "Struct_1408893a0_tlsCtx layout");
 }
@@ -192,8 +192,8 @@ namespace {
 // Struct_1408a7440_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408a7440_ctx {
     unsigned char _pad_0[0x128];
-    unsigned char unk128[0x30];           // 128  src: SHAPE (embedded object: address only)
-    Struct_1408a7440_ctx_unk158* unk158;  // 158
+    unsigned char contextRef[0x30];           // 128  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    Struct_1408a7440_ctx_unk158* controller;  // 158  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408a7440_ctx) == 0x160, "Struct_1408a7440_ctx layout");
 }
@@ -374,9 +374,9 @@ struct Struct_1408d8710_actorState {
     unsigned char _pad_0[0x28];
     unsigned int hasHandle;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x9C];
-    int unkC8;  // C8
+    int cacheCount;  // C8  src: GUESS (low) (field of CombatController)
     unsigned char _pad_CC[0x4];
-    void* unkD0;  // D0
+    void* cachedAttacker;  // D0  src: GUESS (low) (field of CombatController)
 };
 static_assert(sizeof(Struct_1408d8710_actorState) == 0xD8, "Struct_1408d8710_actorState layout");
 }
@@ -387,7 +387,7 @@ struct Struct_1408d8710_combatCtx {
     unsigned char _pad_0[0x10];
     void* handler;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
-    void* unk20;  // 20
+    void* potion;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408d8710_combatCtx) == 0x28, "Struct_1408d8710_combatCtx layout");
 }
@@ -818,14 +818,14 @@ void CombatBehaviorTreeNodeObject::Enter_ValueChildSelector(char* apThread /* na
     // Per-thread context lives in the TLS block at slot +0x6a0.
     ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (high)
     Struct_1408893a0_tlsCtx* slot = (Struct_1408893a0_tlsCtx*)&tlsBase->unk6A0;  // src: GUESS (high)
-    unsigned int matchIndex = ValueChildSelector_SelectChild(namePtr + 1, ((Struct_14087ca20_unk00*)slot->unk00)->unk138, 0xFFFFFFFFu);  // src: GUESS (medium)
-    Opaque_14087ca20_threadCtx* threadCtx = (Opaque_14087ca20_threadCtx*)slot->unk00;  // src: GUESS (medium)
+    unsigned int matchIndex = ValueChildSelector_SelectChild(namePtr + 1, ((Struct_14087ca20_unk00*)slot->currentThread)->unk138, 0xFFFFFFFFu);  // src: GUESS (medium)
+    Opaque_14087ca20_threadCtx* threadCtx = (Opaque_14087ca20_threadCtx*)slot->currentThread;  // src: GUESS (medium)
     if (matchIndex != 0xFFFFFFFFu) {
         CombatBehaviorThread_Descend((char*)threadCtx, (char*)(uintptr_t)matchIndex);
         return;
     }
     CombatBehaviorThread_SetStatus((char*)threadCtx, (char*)1);
-    CombatBehaviorThread_Ascend((char*)slot->unk00);
+    CombatBehaviorThread_Ascend((char*)slot->currentThread);
 }
 
 // sub_14087cab0  name: CombatBehaviorTreeNodeObject<CombatBehaviorDynamicConditionalNode>::Enter  // src: LE_MAP (?Enter@?$CombatBehaviorTreeNodeObject@VCombatBehaviorDynamicConditionalNode@@@@UBEXPAVCombatBehaviorThread@@@Z, matched by vtable slot 0x2 of ?$CombatBehaviorTreeNodeObject@VCombatBehaviorDynamicConditionalNode@@)
@@ -1094,13 +1094,13 @@ void CombatBehaviorTreeNodeObject::Enter_ConditionalChildSelector(char* apThread
     ByteBuffer_ReserveAdvance((void**)apThread, (Struct_14055f110*)&reserveOut, 1);
     char* state = *(char**)apThread + ((Struct_14055f420_apThread*)apThread)->unk120;  // src: GUESS (medium) this state slot in the tree buffer
     Struct_1408893a0_tlsCtx* tlsCtx = (Struct_1408893a0_tlsCtx*)&ptr_tls6a0;  // src: GUESS (medium) thread context pointer
-    int childIndex = ConditionalChildSelector_SelectChild(state + 1, ((Struct_1408893a0_unk00*)tlsCtx->unk00)->unk138, -1);  // src: GUESS (medium) child lookup result
+    int childIndex = ConditionalChildSelector_SelectChild(state + 1, ((Struct_1408893a0_unk00*)tlsCtx->currentThread)->currentNode, -1);  // src: GUESS (medium) child lookup result
     if (childIndex != -1) {
-        ((void (*)(char* ctx /* src: GUESS (medium) */, unsigned index /* src: GUESS (medium) */))CombatBehaviorThread_Descend)((char*)tlsCtx->unk00, childIndex);
+        ((void (*)(char* ctx /* src: GUESS (medium) */, unsigned index /* src: GUESS (medium) */))CombatBehaviorThread_Descend)((char*)tlsCtx->currentThread, childIndex);
         return;
     }
-    ((void (*)(char* ctx /* src: GUESS (medium) */, bool flag /* src: GUESS (medium) */))CombatBehaviorThread_SetStatus)((char*)tlsCtx->unk00, true);
-    CombatBehaviorThread_Ascend((char*)tlsCtx->unk00);
+    ((void (*)(char* ctx /* src: GUESS (medium) */, bool flag /* src: GUESS (medium) */))CombatBehaviorThread_SetStatus)((char*)tlsCtx->currentThread, true);
+    CombatBehaviorThread_Ascend((char*)tlsCtx->currentThread);
 }
 
 // sub_140889430  name: CombatBehaviorTreeNodeObject<CombatBehaviorChildSelector<RandomValueChildSelector> >::Enter  // src: LE_MAP (?Enter@?$CombatBehaviorTreeNodeObject@V?$CombatBehaviorChildSelector@VRandomValueChildSelector@@@@@@UBEXPAVCombatBehaviorThread@@@Z, matched by vtable slot 0x2 of ?$CombatBehaviorTreeNodeObject@V?$CombatBehaviorChildSelector@VRandomValueChildSelector@@@@)
@@ -1117,12 +1117,12 @@ void CombatBehaviorTreeNodeObject::Enter_RandomValueChildSelector(void** owner /
     ((Struct_140889430_owner*)((char*)owner[0] + slot.off))->unk04 = 0;
     Struct_140889430_base* base = (Struct_140889430_base*)((char*)owner[0] + ((Struct_14055f420_apThread*)owner)->unk120);  // src: GUESS (medium)
     Struct_1408893a0_tlsCtx* tls = (Struct_1408893a0_tlsCtx*)(((char**)__readgsqword(0x58))[(g_tls_index)] + 0x6a0);  // src: GUESS (medium)
-    unsigned int idx = CombatBehaviorTreeNode_SelectWeightedChild(&base->unk04, ((Struct_14087ca20_unk00*)tls->unk00)->unk138, 0xFFFFFFFFu);  // src: GUESS (low)
-    Opaque_140889430_thread* thread = (Opaque_140889430_thread*)tls->unk00;  // src: GUESS (low)
+    unsigned int idx = CombatBehaviorTreeNode_SelectWeightedChild(&base->unk04, ((Struct_14087ca20_unk00*)tls->currentThread)->unk138, 0xFFFFFFFFu);  // src: GUESS (low)
+    Opaque_140889430_thread* thread = (Opaque_140889430_thread*)tls->currentThread;  // src: GUESS (low)
     if (idx != 0xFFFFFFFFu)
         return CombatBehaviorThread_Descend((char*)thread, (char*)(unsigned long long)idx);
     CombatBehaviorThread_SetStatus((char*)thread, (char*)1);
-    return CombatBehaviorThread_Ascend((char*)tls->unk00);
+    return CombatBehaviorThread_Ascend((char*)tls->currentThread);
 }
 
 // sub_1408894d0  name: CombatBehaviorTreeNodeObject<CombatBehaviorAdvance>::Enter  // src: LE_MAP (?Enter@?$CombatBehaviorTreeNodeObject@VCombatBehaviorAdvance@@@@UBEXPAVCombatBehaviorThread@@@Z, matched by vtable slot 0x2 of ?$CombatBehaviorTreeNodeObject@VCombatBehaviorAdvance@@)
@@ -1546,9 +1546,9 @@ void CombatBehaviorTreeNodeObject::Enter_CombatBehaviorForceSuccess(void* apThre
     unsigned int slotIndex = (g_tls_index);  // src: GUESS (medium) TLS index
     // TLS block pointer for this thread, indexed by the module's slot, then +0x6a0 holds the slot entry.
     Struct_1408893a0_tlsCtx* slotEntry = (Struct_1408893a0_tlsCtx*)((char*)((char**)__readgsqword(0x58))[slotIndex] + 0x6a0);  // src: GUESS (medium)
-    CombatBehaviorThread_SetStatus((char*)slotEntry->unk00, 0);
+    CombatBehaviorThread_SetStatus((char*)slotEntry->currentThread, 0);
     // Tail-call into CombatBehaviorThread::Ascend.
-    return CombatBehaviorThread_Ascend((char*)slotEntry->unk00);
+    return CombatBehaviorThread_Ascend((char*)slotEntry->currentThread);
 }
 
 // sub_1408a7440  name: CombatBehaviorTreeNodeObject<CombatBehaviorHide>::Enter  // src: LE_MAP (?Enter@?$CombatBehaviorTreeNodeObject@VCombatBehaviorHide@@@@UBEXPAVCombatBehaviorThread@@@Z, matched by vtable slot 0x2 of ?$CombatBehaviorTreeNodeObject@VCombatBehaviorHide@@)
@@ -1560,15 +1560,15 @@ void CombatBehaviorTreeNodeObject::Enter_CombatBehaviorHide(void** apThread /* n
     ByteBuffer_ReserveAdvance(apThread, (Struct_14055f110*)out, 0x14);
     Struct_1408a7440_cmdDst* cmdDst /* src: GUESS (medium) */ = (Struct_1408a7440_cmdDst*)((char*)*apThread + *((unsigned int*)out + 2));
     *(uint64_t*)cmdDst = 0;
-    *(uint64_t*)&cmdDst->unk08 = 0;
+    *(uint64_t*)&cmdDst->timerStart = 0;
     *(float*)cmdDst = AITimer_fTimer;
     cmdDst->unk04 = 0x461c4000;
-    cmdDst->unk08 = AITimer_fTimer;
+    cmdDst->timerStart = AITimer_fTimer;
     cmdDst->unk0C = 0x3f800000;
 
     Struct_1408a7440_tlsBlock* tlsBlock /* src: GUESS (low) */ = (Struct_1408a7440_tlsBlock*)((char**)__readgsqword(0x58))[_tls_index];
     Struct_1408a7440_ctx* ctx = tlsBlock->context;  // src: GUESS (low) per-thread AI context
-    CombatController* aiState /* src: GUESS (low) */ = (CombatController*)ctx->unk158->unk20;  // src: GUESS (confidence: low) (read off the code: member Struct_1408a7440_ctx_unk158::unk20 (char*, 8 bytes at +0x20))
+    CombatController* aiState /* src: GUESS (low) */ = (CombatController*)ctx->controller->unk20;  // src: GUESS (confidence: low) (read off the code: member Struct_1408a7440_ctx_unk158::unk20 (char*, 8 bytes at +0x20))
 
     char* target;  // src: GUESS (medium) move target object
     unsigned int handle;  // src: GUESS (medium) target handle
@@ -1592,17 +1592,17 @@ void CombatBehaviorTreeNodeObject::Enter_CombatBehaviorHide(void** apThread /* n
     }
     guard.p2 = target;
 
-    __m128i ctxVec = _mm_loadu_si128((const __m128i*)&ctx->unk128);  // src: GUESS (low) packed base and offset
+    __m128i ctxVec = _mm_loadu_si128((const __m128i*)&ctx->contextRef);  // src: GUESS (low) packed base and offset
     __m128i ctxVecCopy = ctxVec;  // src: GUESS (low) copy for lane access
     Struct_1408893a0_tlsCtx* base_ptr = (Struct_1408893a0_tlsCtx*)_mm_cvtsi128_si64(ctxVec);  // src: GUESS (low) array base
     Struct_1408893a0_tlsCtx* p_item = nullptr;  // src: GUESS (low) selected item slot
     if (base_ptr != 0) {
         uint32_t itemOffset = ((uint32_t*)&ctxVecCopy)[2];  // src: GUESS (low) offset lane
-        p_item = (Struct_1408893a0_tlsCtx*)((char*)base_ptr->unk00 + itemOffset);
+        p_item = (Struct_1408893a0_tlsCtx*)((char*)base_ptr->currentThread + itemOffset);
     }
 
-    if (p_item->unk00 && (p_item->unk00->unk94 & 1) != 0) {
-        CombatController* arg = (CombatController*)ctx->unk158->unk20;  // src: GUESS (low) AI state argument
+    if (p_item->currentThread && (p_item->currentThread->unk94 & 1) != 0) {
+        CombatController* arg = (CombatController*)ctx->controller->unk20;  // src: GUESS (low) AI state argument
         CombatController_ForceStance((char*)arg, 1);
     }
 
@@ -2358,7 +2358,7 @@ void CombatBehaviorTreeNodeObject::Enter_CombatBehaviorDrinkPotion(void* owner /
     void* resultBuf[2];  // src: GUESS (medium) sub_14055f110 writes {ptr; u32 @+8}
     ByteBuffer_ReserveAdvance((void**)owner, (Struct_14055f110*)resultBuf, 1u);
     Struct_1408893a0_tlsCtx* threadState = (Struct_1408893a0_tlsCtx*)(*(char**)((char*)__readgsqword(0x58) + (g_tls_index) * 8) + 0x6a0);  // src: GUESS (low)
-    Tmp14 handleRef = *(Tmp14*)((Struct_1408a7440_ctx*)threadState->unk00)->unk128;  // src: GUESS (medium)
+    Tmp14 handleRef = *(Tmp14*)((Struct_1408a7440_ctx*)threadState->currentThread)->contextRef;  // src: GUESS (medium)
     Struct_1408b0710_sceneRoot* tempRef = 0;  // src: GUESS (medium)
     Struct_1408d8710_combatCtx* combatCtx;  // src: GUESS (low)
     if (handleRef.lo)
@@ -2366,12 +2366,12 @@ void CombatBehaviorTreeNodeObject::Enter_CombatBehaviorDrinkPotion(void* owner /
     else
         combatCtx = 0;
     if (CombatBehaviorContextMagic_CheckStartCast(combatCtx)) {
-        Struct_1408a7440_ctx* state = (Struct_1408a7440_ctx*)threadState->unk00;  // src: GUESS (low)
-        Struct_1408d8710_actorState* actorState = (Struct_1408d8710_actorState*)state->unk158->unk20;  // src: GUESS (low)
+        Struct_1408a7440_ctx* state = (Struct_1408a7440_ctx*)threadState->currentThread;  // src: GUESS (low)
+        Struct_1408d8710_actorState* actorState = (Struct_1408d8710_actorState*)state->controller->unk20;  // src: GUESS (low)
         unsigned hasHandle;  // src: GUESS (low)
         Actor* target;  // src: GUESS (medium) (the slot 0x10F call below is Actor::DrinkPotion)
-        if (actorState->unkC8) {
-            target = (Actor*)actorState->unkD0;
+        if (actorState->cacheCount) {
+            target = (Actor*)actorState->cachedAttacker;
             hasHandle = 0;
         } else {
             hasHandle = actorState->hasHandle;
@@ -2396,19 +2396,19 @@ void CombatBehaviorTreeNodeObject::Enter_CombatBehaviorDrinkPotion(void* owner /
         } else {
             tempSlotCopy = (char*)target;
         }
-        unsigned char shouldAscend = (*(Actor_vtbl**)target)->DrinkPotion(target, (AlchemyItem*)combatCtx->unk20, 0);  // src: COMMONLIB (Actor vtable slot 0x10F DrinkPotion(potion, extraList))
+        unsigned char shouldAscend = (*(Actor_vtbl**)target)->DrinkPotion(target, (AlchemyItem*)combatCtx->potion, 0);  // src: COMMONLIB (Actor vtable slot 0x10F DrinkPotion(potion, extraList))
         if (shouldAscend) {
             CombatMagicCaster* handler = (CombatMagicCaster*)combatCtx->handler;  // src: GUESS (low)
-            handler->NotifyStartCast((CombatController*)((Struct_1408a7440_ctx*)threadState->unk00)->unk158->unk20);
+            handler->NotifyStartCast((CombatController*)((Struct_1408a7440_ctx*)threadState->currentThread)->controller->unk20);
         }
         if (tempRef) {
             if ((_InterlockedDecrement((volatile long*)&tempRef->unk28) & 0x3ff) == 0)
                 ((NiRefObject*)&tempRef->unk20)->DeleteThis();
         }
         if (shouldAscend)
-            return CombatBehaviorThread_Ascend((char*)threadState->unk00);
+            return CombatBehaviorThread_Ascend((char*)threadState->currentThread);
     }
-    Struct_1408a7440_ctx* threadObj = (Struct_1408a7440_ctx*)threadState->unk00;  // src: GUESS (low)
+    Struct_1408a7440_ctx* threadObj = (Struct_1408a7440_ctx*)threadState->currentThread;  // src: GUESS (low)
     CombatBehaviorThread_SetStatus((char*)threadObj, (char*)1);
     return CombatBehaviorThread_Ascend((char*)threadObj);
 }

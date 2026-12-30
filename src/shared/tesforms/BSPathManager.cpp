@@ -17,7 +17,7 @@ namespace {
 // Struct_1411f30e0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411f30e0_arr {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x20];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char messages[0x20];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSActorPathingMessageQueue)
     unsigned char messagesALock[0x8];   // 28  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (BSActorPathingMessageQueue::MessagesALock)
 };
 static_assert(sizeof(Struct_1411f30e0_arr) == 0x30, "Struct_1411f30e0_arr layout");
@@ -26,8 +26,8 @@ namespace {
 // Struct_1411f30e0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411f30e0_unk00 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x48];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk58[0x8];           // 58  src: SHAPE (embedded object: address only)
+    unsigned char startLocation[0x48];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char goalLocation[0x8];           // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f30e0_unk00) == 0x60, "Struct_1411f30e0_unk00 layout");
 }
@@ -35,18 +35,18 @@ namespace {
 // Struct_1411f30e0_DAT_143350a00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411f30e0_DAT_143350a00 {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* failedSolution;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411f30e0_DAT_143350a00) == 0x38, "Struct_1411f30e0_DAT_143350a00 layout");
 }
 namespace {
 // Struct_1411f30e0_sa: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411f30e0_sa {
-    unsigned int unk00;  // 00
+    unsigned int capacityBits;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char entryCount[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f30e0_sa) == 0x20, "Struct_1411f30e0_sa layout");
 }
@@ -193,15 +193,15 @@ bool BSPathManager::BuildPath(Struct_1408dc9d0* src /* src: GUESS (medium) */, S
     TagScope tag(0x4e);  // src: GUESS (low)
     bool r;  // src: GUESS (medium)
     if (bDisableUnloadedPaths_Pathfinding) {
-        TypePtr a(*(TypeInfo**)BSPathingLocation_GetCell((char*)((Struct_1411f30e0_unk00*)src->ptr)->unk10));  // src: GUESS (low)
-        TypePtr b(*(TypeInfo**)BSPathingLocation_GetCell((char*)((Struct_1411f30e0_unk00*)src->ptr)->unk58));  // src: GUESS (low)
+        TypePtr a(*(TypeInfo**)BSPathingLocation_GetCell((char*)((Struct_1411f30e0_unk00*)src->ptr)->startLocation));  // src: GUESS (low)
+        TypePtr b(*(TypeInfo**)BSPathingLocation_GetCell((char*)((Struct_1411f30e0_unk00*)src->ptr)->goalLocation));  // src: GUESS (low)
         r = a.p && (a.IsAny() || (!a.IsAny() && b.p && b.IsAny()) || a.p == b.p);
         if (!r) return r;
     }
     if (bBackgroundPathing_Pathfinding && immediate && !self->unk09) {
         r = PathManagerImpl_BuildPath(self->impl, (char**)src, (char**)dst);
         if (!r) {
-            Request req(1, (Var*)((Struct_1411f30e0_DAT_143350a00*)MovementManager_pInstance)->unk30);  // src: GUESS (low)
+            Request req(1, (Var*)((Struct_1411f30e0_DAT_143350a00*)MovementManager_pInstance)->failedSolution);  // src: GUESS (low)
             BSActorPathingMessageQueue_Push((char*)dst->ptr, &req);
         }
         return r;
@@ -213,11 +213,11 @@ bool BSPathManager::BuildPath(Struct_1408dc9d0* src /* src: GUESS (medium) */, S
     {
         Struct_1411f30e0_arr* arr = (Struct_1411f30e0_arr*)dst->ptr;  // src: GUESS (medium)
         LockGuard g((char*)&arr->messagesALock);  // src: GUESS (low)
-        Struct_1411f30e0_sa* sa = (Struct_1411f30e0_sa*)&arr->unk08;  // src: GUESS (medium)
+        Struct_1411f30e0_sa* sa = (Struct_1411f30e0_sa*)&arr->messages;  // src: GUESS (medium)
         SmallFn fn(((char*)sa));  // src: GUESS (low)
-        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&sa->unk18, (IAllocatorFunctor*)&fn, sa->unk00 & 0x7fffffff, 0x10);  // src: GUESS (medium)
+        unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&sa->entryCount, (IAllocatorFunctor*)&fn, sa->capacityBits & 0x7fffffff, 0x10);  // src: GUESS (medium)
         if (idx != 0xffffffffu) {
-            Elem* data = (int)sa->unk00 < 0 ? (Elem*)&sa->unk08 : (Elem*)sa->unk08;  // src: GUESS (medium)
+            Elem* data = (int)sa->capacityBits < 0 ? (Elem*)&sa->entries : (Elem*)sa->entries;  // src: GUESS (medium)
             data[idx].kind = req.kind;
             data[idx].var = req.var.p;
             if (req.var.p) _InterlockedIncrement(&req.var.p->rc);

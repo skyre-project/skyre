@@ -8,7 +8,7 @@ namespace {
 // Struct_140bcfa30_v10: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bcfa30_v10 {
     unsigned char _pad_0[0x80];
-    int unk80;  // 80
+    int freeCount;  // 80  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bcfa30_v10) == 0x84, "Struct_140bcfa30_v10 layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_140bcfa30_v11: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bcfa30_v11 {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bcfa30_v11) == 0x18, "Struct_140bcfa30_v11 layout");
 }
@@ -35,10 +35,10 @@ namespace {
 // Struct_140bcfa30_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bcfa30_a2 {
     unsigned char _pad_0[0x8];
-    Struct_140bcfa30_a2_unk08* unk08;   // 08
-    unsigned int unk10;                 // 10
+    Struct_140bcfa30_a2_unk08* names;   // 08  src: GUESS (medium)
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140bcfa30_a2) == 0x20, "Struct_140bcfa30_a2 layout");
@@ -62,9 +62,9 @@ struct Scrap {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long sub_140bcfa30(BShkbAnimationGraph* self, Struct_140bcfa30_a2* object /* src: GUESS (low) */) {
-    char* unk08 = (char*)object->unk08;
+    char* unk08 = (char*)object->names;
     unsigned long long visitEnd = 0;
-    unsigned* unk18 = &object->unk18;
+    unsigned* unk18 = &object->count;
     if (unk08) {
         if (*unk18) {
             unsigned long long remaining = *unk18;
@@ -77,11 +77,11 @@ extern "C" unsigned long long sub_140bcfa30(BShkbAnimationGraph* self, Struct_14
         *unk18 = 0;
     }
     BShkbHkxDB__ProjectDBData* projectDBData = self->projectDBData;
-    int auiNewAllocSize = (int)projectDBData->unk7C - (((Struct_140bcfa30_v10*)projectDBData)->unk80);
+    int auiNewAllocSize = (int)projectDBData->unk7C - (((Struct_140bcfa30_v10*)projectDBData)->freeCount);
     unsigned long long result;
     {
         Scrap fn(((char*)object));
-        result = BSTArrayBase_SetAllocSize(unk18, &fn, object->unk10, auiNewAllocSize, 8);
+        result = BSTArrayBase_SetAllocSize(unk18, &fn, object->capacity, auiNewAllocSize, 8);
     }
     projectDBData = self->projectDBData;
     Struct_140bcfa30_v11* cursor = 0;
@@ -94,7 +94,7 @@ extern "C" unsigned long long sub_140bcfa30(BShkbAnimationGraph* self, Struct_14
         do {
             if ((unsigned long long)cursor >= channelsEnd)
                 break;
-            if (cursor->unk10)
+            if (cursor->next)
                 stopped = 1;
             else
                 ++cursor;
@@ -105,13 +105,13 @@ extern "C" unsigned long long sub_140bcfa30(BShkbAnimationGraph* self, Struct_14
     while ((unsigned long long)cursor != visitEnd) {
         {
             Scrap fn(((char*)object));
-            result = BSTArrayBase_AddUninitialized(unk18, &fn, object->unk10, 8);
+            result = BSTArrayBase_AddUninitialized(unk18, &fn, object->capacity, 8);
         }
         if ((unsigned)result != 0xffffffffu)
-            BSFixedString_ctor_b1040(&((unsigned long long*)object->unk08)[(unsigned)result], cursor);
+            BSFixedString_ctor_b1040(&((unsigned long long*)object->names)[(unsigned)result], cursor);
         do
             ++cursor;
-        while ((unsigned long long)cursor < channelsEnd && !cursor->unk10);
+        while ((unsigned long long)cursor < channelsEnd && !cursor->next);
     }
     return result;
 }

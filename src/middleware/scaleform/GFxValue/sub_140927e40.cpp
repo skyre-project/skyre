@@ -7,15 +7,15 @@ namespace {
 // Struct_140927e40_a1: the fields this code uses; src: SHAPE (6 accesses, class not known)
 struct Struct_140927e40_a1 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* movieView;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0xE0];
-    char* unk100;  // 100
+    char* ingredientEntries;  // 100  src: GUESS (medium)
     unsigned char _pad_108[0x10];
-    int unk118;  // 118
+    int indexCapacity;  // 118  src: GUESS (medium)
     unsigned char _pad_11C[0x4];
-    char* unk120;  // 120
+    char* selectedIndices;  // 120  src: GUESS (medium)
     unsigned char _pad_128[0x8];
-    unsigned int unk130;  // 130
+    unsigned int selectedCount;  // 130  src: GUESS (medium)
 };
 }
 
@@ -76,7 +76,7 @@ struct GFxValue {
 
 extern "C" void sub_140927e40(char* menu /* src: GUESS (medium) */) {
     GFxValue arr;
-    void* movie = ((Struct_140927e40_a1*)menu)->unk18;
+    void* movie = ((Struct_140927e40_a1*)menu)->movieView;
     (*reinterpret_cast<void (**)(void*, GFxValue*)>(*reinterpret_cast<char**>(movie) + 0x70))(movie, &arr);
 
     char** defaults[3];
@@ -89,13 +89,13 @@ extern "C" void sub_140927e40(char* menu /* src: GUESS (medium) */) {
     do {
         void*** entry = nullptr;
         const char* name;
-        if (i < ((Struct_140927e40_a1*)menu)->unk130) {
+        if (i < ((Struct_140927e40_a1*)menu)->selectedCount) {
             char* idxBase = menu + 0x120;
-            if (((Struct_140927e40_a1*)menu)->unk118 >= 0) {
-                idxBase = ((Struct_140927e40_a1*)menu)->unk120;
+            if (((Struct_140927e40_a1*)menu)->indexCapacity >= 0) {
+                idxBase = ((Struct_140927e40_a1*)menu)->selectedIndices;
             }
             unsigned int idx = *reinterpret_cast<unsigned int*>(idxBase + static_cast<size_t>(i) * 4);
-            entry = reinterpret_cast<void***>(((Struct_140927e40_a1*)menu)->unk100 + static_cast<size_t>(idx) * 0x10);
+            entry = reinterpret_cast<void***>(((Struct_140927e40_a1*)menu)->ingredientEntries + static_cast<size_t>(idx) * 0x10);
             if (entry) {
                 name = TESForm_GetFullName(**entry);
                 goto have_name;
@@ -104,7 +104,7 @@ extern "C" void sub_140927e40(char* menu /* src: GUESS (medium) */) {
         name = (*defPtr)[1];
 
     have_name:
-        void* view = ((Struct_140927e40_a1*)menu)->unk18;
+        void* view = ((Struct_140927e40_a1*)menu)->movieView;
         if (view && (arr.type & 0x8F) == 7) {
             GFxValue elem;
             (*reinterpret_cast<void (**)(void*, GFxValue*, void*, void*, int)>(*reinterpret_cast<char**>(view) + 0x68))(

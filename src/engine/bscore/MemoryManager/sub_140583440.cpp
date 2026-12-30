@@ -9,10 +9,10 @@ namespace {
 // Struct_140583440_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140583440_self {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
-    void* unk20;                        // 20
-    void* unk28;                        // 28
-    void* unk30;                        // 30
+    void* entries;                        // 18  src: GUESS (medium)
+    void* entriesEnd;                        // 20  src: GUESS (medium)
+    void* capacityEnd;                        // 28  src: GUESS (medium)
+    void* head;                        // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140583440_self) == 0x38, "Struct_140583440_self layout");
 }
@@ -24,7 +24,7 @@ extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo_noreturn
 
 extern "C" void sub_140583440(Struct_140583440_self* self /* src: GUESS (medium) */) {
     // Free the linked list hanging off slot 6 first.
-    void** node = (void**)self->unk30;  // src: GUESS (medium)
+    void** node = (void**)self->head;  // src: GUESS (medium)
     void** next;  // src: GUESS (medium)
     if (node) {
         do {
@@ -36,10 +36,10 @@ extern "C" void sub_140583440(Struct_140583440_self* self /* src: GUESS (medium)
             node = next;
         } while (next);
     }
-    self->unk30 = 0;
+    self->head = 0;
     // Free each pointer entry in the range [slot 3, slot 4).
-    void** cur = (void**)self->unk18;  // src: GUESS (medium)
-    for (; cur != (void**)self->unk20; ++cur) {
+    void** cur = (void**)self->entries;  // src: GUESS (medium)
+    for (; cur != (void**)self->entriesEnd; ++cur) {
         Opaque_140583440_entry* entry = (Opaque_140583440_entry*)*cur;  // src: GUESS (medium)
         if (entry) {
             FreeBlockAndNull(entry);  // FreeBlockAndNull
@@ -47,18 +47,18 @@ extern "C" void sub_140583440(Struct_140583440_self* self /* src: GUESS (medium)
         }
     }
     // Release the vector block; large blocks store their base pointer 8 bytes before the data.
-    char* block = (char*)self->unk18;  // src: GUESS (medium)
+    char* block = (char*)self->entries;  // src: GUESS (medium)
     if (block) {
-        if ((((uintptr_t)self->unk28 - (uintptr_t)block) & ~(uintptr_t)7) >= 0x1000) {
+        if ((((uintptr_t)self->capacityEnd - (uintptr_t)block) & ~(uintptr_t)7) >= 0x1000) {
             uintptr_t offset = (uintptr_t)block - *(uintptr_t*)(block - 8) - 8;  // src: GUESS (low)
             if (offset > 0x1f)
                 _invalid_parameter_noinfo_noreturn();
             block = (char*)*(uintptr_t*)(block - 8);
         }
         ((void (*)(void*))operator_delete_sized)(block);
-        self->unk18 = 0;
-        self->unk20 = 0;
-        self->unk28 = 0;
+        self->entries = 0;
+        self->entriesEnd = 0;
+        self->capacityEnd = 0;
     }
     FreeBlockAndNull(self);  // FreeBlockAndNull
 }

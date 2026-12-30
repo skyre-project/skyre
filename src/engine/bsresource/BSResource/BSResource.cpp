@@ -31,7 +31,7 @@ namespace {
 // Struct_14042eb70_poolBase: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14042eb70_poolBase {
     unsigned char _pad_0[0x2000];
-    unsigned char unk2000[0x8];  // 2000
+    unsigned char recycleRing[0x8];  // 2000  src: GUESS (medium)
 };
 }
 extern "C" long long BSResource_EntryDB_GetSingleton();  // 140ed2f00
@@ -287,11 +287,11 @@ namespace {
 // Struct_14042eb70_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14042eb70_mgr {
     unsigned char _pad_0[0x128];
-    unsigned char unk128[0x30];         // 128  src: SHAPE (embedded object: address only)
-    int unk158;                         // 158
+    unsigned char releaseQueue[0x30];         // 128  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int releasedCount;                         // 158  src: GUESS (low)
     unsigned char _pad_15C[0xC];
-    unsigned char unk168[0x3000];       // 168  src: SHAPE (embedded object: address only)
-    unsigned char unk3168[0x8];         // 3168  src: SHAPE (embedded object: address only)
+    unsigned char requestPool[0x3000];       // 168  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char recycleIndex[0x8];         // 3168  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14042eb70_mgr) == 0x3170, "Struct_14042eb70_mgr layout");
 }
@@ -796,7 +796,7 @@ void BSResource::ReleaseEntry_14042eb70(void* mgr__p, Struct_14042d8f0* entry /*
                 state = _InterlockedCompareExchange((volatile long*)&entry->unk0C, newState, state);
                 if (state == prevState) {
                     if (!refCount)
-                        BSResource_EntryQueue_Push_2ee60(&mgr->unk128, entry, mgr->unk158 + 1);
+                        BSResource_EntryQueue_Push_2ee60(&mgr->releaseQueue, entry, mgr->releasedCount + 1);
                     return;
                 }
             }
@@ -804,13 +804,13 @@ void BSResource::ReleaseEntry_14042eb70(void* mgr__p, Struct_14042d8f0* entry /*
             state = _InterlockedCompareExchange((volatile long*)&entry->unk0C, 0xF0000000, state);
             if (state == prevState) {
                 unsigned long long pendingNode = (unsigned long long)entry->unk10;  // src: GUESS (medium) (pending node pointer)
-                unsigned long long poolBase = (unsigned long long)&mgr->unk168;  // src: GUESS (medium) (node pool base)
+                unsigned long long poolBase = (unsigned long long)&mgr->requestPool;  // src: GUESS (medium) (node pool base)
                 unsigned spinCount = 0;  // src: GUESS (medium) (spin iterations before sleep)
                 entry->unk10 = 0;
                 if (pendingNode && pendingNode >= poolBase && pendingNode < (unsigned long long)mgr + 0x2168) {
                     ((void (*)(void* ptr /* src: GUESS (low) */))BSFixedString_Release)((void*)&((Struct_140428120*)pendingNode)->unk08);
-                    unsigned long long slot = poolBase + 8ull * (unsigned)_InterlockedExchangeAdd((volatile long*)&mgr->unk3168, 1);  // src: GUESS (medium) (per-thread slot in pool)
-                    while (_InterlockedCompareExchange64((volatile long long*)&((Struct_14042eb70_poolBase*)slot)->unk2000[0], pendingNode, 0)) {
+                    unsigned long long slot = poolBase + 8ull * (unsigned)_InterlockedExchangeAdd((volatile long*)&mgr->recycleIndex, 1);  // src: GUESS (medium) (per-thread slot in pool)
+                    while (_InterlockedCompareExchange64((volatile long long*)&((Struct_14042eb70_poolBase*)slot)->recycleRing[0], pendingNode, 0)) {
                         unsigned long sleepMs;  // src: GUESS (medium) (backoff delay)
                         if (spinCount >= 0x2710) {
                             sleepMs = 1;
@@ -841,7 +841,7 @@ void BSResource::ReleaseEntry_14042eb70(void* mgr__p, Struct_14042d8f0* entry /*
     Struct_140428120* node = (Struct_140428120*)entry->unk10;  // src: GUESS (medium) (node detached for release)
     entry->unk10 = 0;
     int needsRelease = sub_14042e7c0(mgr, entry, node->unk08, node, flags);  // src: GUESS (medium) (nonzero means deferred release)
-    BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_FreeLoadRequest(&mgr->unk168, (unsigned long long)node);
+    BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_FreeLoadRequest(&mgr->requestPool, (unsigned long long)node);
     if (needsRelease) {
         long curState = entry->unk0C;  // src: GUESS (low)
         long expected;  // src: GUESS (low)
@@ -857,7 +857,7 @@ void BSResource::ReleaseEntry_14042eb70(void* mgr__p, Struct_14042d8f0* entry /*
                 if ((lockedState & 0x7FFFFFF) != 0) break;
                 lockedState = _InterlockedCompareExchange((volatile long*)&entry->unk0C, 0x40000000, lockedState);
                 if (lockedState == expected) {
-                    BSResource_EntryQueue_Push_2ee60(&mgr->unk128, entry, mgr->unk158 + 1);
+                    BSResource_EntryQueue_Push_2ee60(&mgr->releaseQueue, entry, mgr->releasedCount + 1);
                     return;
                 }
             }

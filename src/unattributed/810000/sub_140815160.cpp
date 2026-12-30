@@ -11,7 +11,7 @@ namespace {
 // Struct_140815160_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140815160_p {
     unsigned char _pad_0[0x94];
-    unsigned int unk94;  // 94
+    unsigned int obstacleMoveTime;  // 94  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140815160_p) == 0x98, "Struct_140815160_p layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_140815160_DAT_143254a78: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140815160_DAT_143254a78 {
     unsigned char _pad_0[0x30];
-    char* unk30;  // 30
+    char* coverMap;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140815160_DAT_143254a78) == 0x38, "Struct_140815160_DAT_143254a78 layout");
 }
@@ -38,9 +38,9 @@ namespace {
 // Struct_140815160_query: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140815160_query {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short triangleIndex;  // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
-    unsigned short unk10;  // 10
+    unsigned short edgeIndex;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140815160_query) == 0x12, "Struct_140815160_query layout");
 }
@@ -135,7 +135,7 @@ extern "C" bool sub_140815160(Struct_140815160_query* query /* src: GUESS (low) 
         uint8_t b[4];
     } info;
 
-    uint8_t r = BSNavmesh_GetCoverData(*(char**)query, query->unk08, query->unk10, &info.b[1], &info.b[2]);
+    uint8_t r = BSNavmesh_GetCoverData(*(char**)query, query->triangleIndex, query->edgeIndex, &info.b[1], &info.b[2]);
     uint8_t c = r;
     info.b[0] = r;
     info.b[3] = (r == 2);
@@ -224,8 +224,8 @@ extern "C" bool sub_140815160(Struct_140815160_query* query /* src: GUESS (low) 
                     RefGuard guard;
                     guard.p = nullptr;
                     float lastTime = kFloat_NegMax;
-                    if (sub_1411e6810(*(char**)query, query->unk08, (void**)&guard.p)) {
-                        uint32_t ts = ((Struct_140815160_p*)guard.p)->unk94;
+                    if (sub_1411e6810(*(char**)query, query->triangleIndex, (void**)&guard.p)) {
+                        uint32_t ts = ((Struct_140815160_p*)guard.p)->obstacleMoveTime;
                         if (ts != 0) {
                             uint32_t diff = appTimer - ts;
                             lastTime = AITimer_fTimer - (float)(int64_t)diff * kFloat_0p001;
@@ -244,7 +244,7 @@ extern "C" bool sub_140815160(Struct_140815160_query* query /* src: GUESS (low) 
                         arr.cap = 0;
                         BSTArrayBase_ctor((char*)&arr.size);
 
-                        if (CombatCoverMap_FindCoverReservations(((Struct_140815160_DAT_143254a78*)pCombatManager)->unk30, (char*)&obj, (void*)&state->searchDataActorHandle, &arr)) {
+                        if (CombatCoverMap_FindCoverReservations(((Struct_140815160_DAT_143254a78*)pCombatManager)->coverMap, (char*)&obj, (void*)&state->searchDataActorHandle, &arr)) {
                             for (uint32_t i = 0; i < arr.size; ++i) {
                                 if (CombatCoverUtilities_CheckCoverLocation(&obj, arr.data[i], (int64_t)state)) {
                                     status = 0x10;

@@ -29,7 +29,7 @@ struct Struct_1415f0720_a1_2 {
     unsigned char _pad_0[0xBC];
     unsigned char unkBC[0x8];           // BC  src: SHAPE (embedded object: address only)
     unsigned char unkC4[0xC];           // C4  src: SHAPE (embedded object: address only)
-    unsigned char unkD0[0x8];           // D0  src: SHAPE (embedded object: address only)
+    unsigned char callbacks[0x8];           // D0  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415f0720_a1_2) == 0xD8, "Struct_1415f0720_a1_2 layout");
 }
@@ -39,7 +39,7 @@ namespace {
 // Struct_1415f0720_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415f0720_v6 {
     unsigned char _pad_0[0xB0];
-    char* unkB0;  // B0
+    char* textureSlot;  // B0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415f0720_v6) == 0xB8, "Struct_1415f0720_v6 layout");
 }
@@ -160,7 +160,7 @@ char* UI_Manager::Construct_1415f0720(int menuMode /* src: GUESS (low) */) {
     *(uint64_t*)((Struct_1415f0720_a1_2*)object)->unkBC = 0;
     *(uint64_t*)((Struct_1415f0720_a1_2*)object)->unkC4 = 0;
 
-    char* unkD0 = (char*)((Struct_1415f0720_a1_2*)object)->unkD0;
+    char* unkD0 = (char*)((Struct_1415f0720_a1_2*)object)->callbacks;
     void* volatile tmp56 = unkD0;
     void* volatile tmp57;
     SubD0* embeddedObj = new (unkD0) SubD0();
@@ -186,7 +186,7 @@ char* UI_Manager::Construct_1415f0720(int menuMode /* src: GUESS (low) */) {
         data = nullptr;
     }
 found_v8:
-    unk78->unkB0 = (char*)data;
+    unk78->textureSlot = (char*)data;
     float tileWidth = kFloat_50;
     float tileHeight = tileWidth;
     if (data) {

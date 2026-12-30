@@ -33,7 +33,7 @@ namespace {
 // Struct_14087ff30_tlsCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14087ff30_tlsCtx {
     unsigned char _pad_0[0x158];
-    Struct_14087ff30_unk158* unk158;  // 158
+    Struct_14087ff30_unk158* behaviorController;  // 158  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14087ff30_tlsCtx) == 0x160, "Struct_14087ff30_tlsCtx layout");
 }
@@ -42,11 +42,11 @@ namespace {
 // Struct_14087ff30_subObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14087ff30_subObj {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int attackerHandle;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x9C];
-    unsigned int unkC8;  // C8
+    unsigned int cacheCount;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x4];
-    void* unkD0;  // D0
+    void* cachedAttacker;  // D0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14087ff30_subObj) == 0xD8, "Struct_14087ff30_subObj layout");
 }
@@ -82,15 +82,15 @@ struct RefPair {
 extern "C" void sub_14087ff30() {
     Struct_14087ff30_tlsBase* tlsBase = (Struct_14087ff30_tlsBase*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium) per-thread data block
     Struct_14087ff30_tlsCtx* tlsCtx = tlsBase->tlsContext;  // src: GUESS (low) context stored at TLS +0x6A0
-    Struct_14087ff30_subObj* subObj = (tlsCtx->unk158)->unk20;  // src: GUESS (low) nested object at ctx+0x158 -> +0x20
+    Struct_14087ff30_subObj* subObj = (tlsCtx->behaviorController)->unk20;  // src: GUESS (low) nested object at ctx+0x158 -> +0x20
 
     char* target;  // src: GUESS (medium) pointer passed to sub_14080e4c0
     unsigned int handle;  // src: GUESS (medium) form handle, zero means no handle
-    if (subObj->unkC8 != 0) {
-        target = (char*)subObj->unkD0;
+    if (subObj->cacheCount != 0) {
+        target = (char*)subObj->cachedAttacker;
         handle = 0;
     } else {
-        handle = subObj->unk28;
+        handle = subObj->attackerHandle;
         target = nullptr;
     }
 

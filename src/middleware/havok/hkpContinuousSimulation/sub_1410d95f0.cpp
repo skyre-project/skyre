@@ -9,7 +9,7 @@ namespace {
 // Struct_1410d95f0_base: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1410d95f0_base {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* collidable;  // 08  src: GUESS (low)
 };
 }
 
@@ -17,7 +17,7 @@ namespace {
 // Struct_1410d95f0_ptr2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410d95f0_ptr2 {
     unsigned char _pad_0[0x20];
-    signed char unk20;  // 20
+    signed char ownerOffset;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410d95f0_ptr2) == 0x21, "Struct_1410d95f0_ptr2 layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_1410d95f0_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410d95f0_item {
     unsigned char _pad_0[0x10];
-    unsigned char unk10;  // 10
+    unsigned char stamp;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410d95f0_item) == 0x11, "Struct_1410d95f0_item layout");
 }
@@ -39,8 +39,8 @@ struct Struct_1410d95f0_node {
     unsigned char _pad_FE[0x62];
     unsigned char type;  // 160  src: GUESS (low)
     unsigned char _pad_161[0xF];
-    unsigned char unk170[0x40];         // 170  src: SHAPE (embedded object: address only)
-    unsigned char unk1B0[0x8];          // 1B0  src: SHAPE (embedded object: address only)
+    unsigned char transform[0x40];         // 170  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char sweptTransform[0x8];          // 1B0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410d95f0_node) == 0x1B8, "Struct_1410d95f0_node layout");
 }
@@ -78,9 +78,9 @@ extern "C" void sub_1410d95f0(hkpRigidBody* body /* src: GUESS (medium) */, int 
         do {
             char* base = (char*)localArr.data;
             Struct_1410d95f0_item* item = (Struct_1410d95f0_item*)*(char**)(base + offset);
-            if (minStamp <= (int)item->unk10) {
-                Struct_1410d95f0_ptr2* ptr2 = (Struct_1410d95f0_ptr2*)((Struct_1410d95f0_base*)((char*)base + offset))->unk08;
-                Struct_1410d95f0_node* node = (Struct_1410d95f0_node*)((char*)ptr2 + (int8_t)ptr2->unk20);
+            if (minStamp <= (int)item->stamp) {
+                Struct_1410d95f0_ptr2* ptr2 = (Struct_1410d95f0_ptr2*)((Struct_1410d95f0_base*)((char*)base + offset))->collidable;
+                Struct_1410d95f0_node* node = (Struct_1410d95f0_node*)((char*)ptr2 + (int8_t)ptr2->ownerOffset);
                 uint8_t type = node->type;
                 if (type == 5 || (uint8_t)(*flagMap)[node->index] < 8u) {
                     if (type != 5) {
@@ -88,7 +88,7 @@ extern "C" void sub_1410d95f0(hkpRigidBody* body /* src: GUESS (medium) */, int 
                         char* flags = *flagMap;
                         if (flags[idx] == 0) {
                             flags[idx] = 1;
-                            hkSweptTransformUtil_lerp2((__m128*)&node->unk1B0, time, (__m128*)&node->unk170);
+                            hkSweptTransformUtil_lerp2((__m128*)&node->sweptTransform, time, (__m128*)&node->transform);
                         }
                     }
                     if (output->size == (int)(output->capAndFlags & 0x3FFFFFFFu)) {

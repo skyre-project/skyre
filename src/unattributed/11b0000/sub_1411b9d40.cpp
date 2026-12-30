@@ -10,9 +10,9 @@ namespace {
 // Struct_1411b9d40_edges: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411b9d40_edges {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int capacity;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411b9d40_edges) == 0x1C, "Struct_1411b9d40_edges layout");
 }
@@ -24,9 +24,9 @@ namespace {
 // Struct_1411b9d40_edgeArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411b9d40_edgeArray {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1411b9d40_edgeArray) == 0x20, "Struct_1411b9d40_edgeArray layout");
@@ -103,14 +103,14 @@ extern "C" bool sub_1411b9d40(void* /*unused*/, void** query /* src: GUESS (low)
     f.radiusSq = radius * radius;
     f.f5 = f5;
     f.f6 = f6;
-    if (edgeArray->unk08)
-        edgeArray->unk18 = 0;
-    unsigned cap = ((Struct_1411b9d40_edges*)f.edges)->unk10;  // src: GUESS (medium)
-    unsigned need = ((Struct_1411b9d40_edges*)f.edges)->unk18 + 10;  // src: GUESS (medium)
+    if (edgeArray->entries)
+        edgeArray->count = 0;
+    unsigned cap = ((Struct_1411b9d40_edges*)f.edges)->capacity;  // src: GUESS (medium)
+    unsigned need = ((Struct_1411b9d40_edges*)f.edges)->count + 10;  // src: GUESS (medium)
     if (need > cap) {
         Functor fn = {BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, f.edges};  // src: GUESS (low) // grow-callback functor for the caller array
         BSTArrayBase_SetAllocSize(f.edges + 0x18, &fn, cap, need, 0x28);
     }
     sub_1411c4560((void*)sub_1411c6fd0, query, owner, radius, &f);
-    return edgeArray->unk18 != 0;
+    return edgeArray->count != 0;
 }

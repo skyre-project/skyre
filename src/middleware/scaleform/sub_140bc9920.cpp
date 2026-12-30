@@ -6,7 +6,7 @@ namespace {
 // Struct_140bc9920_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bc9920_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bc9920_self) == 0x10, "Struct_140bc9920_self layout");
 }
@@ -15,7 +15,7 @@ namespace {
 // Struct_140bc9920_v5: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bc9920_v5 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* listener;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bc9920_v5) == 0x20, "Struct_140bc9920_v5 layout");
 }
@@ -41,11 +41,11 @@ extern "C" void sub_140bc9920(_A0xfa78e63f__GraphPhysicsStepListener* self) {
         unsigned i = 0;
         do {
             Struct_140bc9920_v5* stepRecord = (Struct_140bc9920_v5*)(&((unsigned long long*)self)[(size_t)i]);
-            BShkbAnimationGraph_ReadRagdollPostStep(stepRecord->unk18, buf);
-            Struct_140bc9920_self* obj = (Struct_140bc9920_self*)stepRecord->unk18;
+            BShkbAnimationGraph_ReadRagdollPostStep(stepRecord->listener, buf);
+            Struct_140bc9920_self* obj = (Struct_140bc9920_self*)stepRecord->listener;
             if (obj) {
-                stepRecord->unk18 = 0;
-                if (_InterlockedExchangeAdd((volatile long*)obj->unk08, -1) == 1)
+                stepRecord->listener = 0;
+                if (_InterlockedExchangeAdd((volatile long*)obj->refCount, -1) == 1)
                     (*(void (**)(void*, int))(*(char**)obj))(obj, 1);
             }
             ++i;
@@ -69,7 +69,7 @@ extern "C" void sub_140bc9920(_A0xfa78e63f__GraphPhysicsStepListener* self) {
                 size_t cnt2 = m;
                 do {
                     Struct_140bc9920_self* obj = (Struct_140bc9920_self*)*arr;
-                    if (obj && _InterlockedExchangeAdd((volatile long*)obj->unk08, -1) == 1)
+                    if (obj && _InterlockedExchangeAdd((volatile long*)obj->refCount, -1) == 1)
                         (*(void (**)(void*, int))(*(char**)obj))(obj, 1);
                     ++arr;
                     --cnt2;

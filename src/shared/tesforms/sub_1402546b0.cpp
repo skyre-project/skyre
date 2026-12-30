@@ -12,7 +12,7 @@ namespace {
 // Struct_1402546b0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402546b0_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402546b0_self) == 0x10, "Struct_1402546b0_self layout");
 }
@@ -21,7 +21,7 @@ namespace {
 // Struct_1402546b0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402546b0_node {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402546b0_node) == 0x10, "Struct_1402546b0_node layout");
 }
@@ -29,8 +29,8 @@ static_assert(sizeof(Struct_1402546b0_node) == 0x10, "Struct_1402546b0_node layo
 namespace {
 // Struct_1402546b0_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402546b0_cur {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long item;           // 00  src: GUESS (medium)
+    unsigned long long next;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402546b0_cur) == 0x10, "Struct_1402546b0_cur layout");
 }
@@ -46,34 +46,34 @@ extern "C" bool sub_1402546b0(Struct_1402546b0* self, u64 value /* src: GUESS (m
     unsigned long long* newNode;  // src: GUESS (medium) 16-byte node allocated for a non-empty tail
     if (!value)
         return 0;
-    tail = (Struct_1402546b0_cur*)((Struct_1402546b0_self*)self)->unk08;
-    cur = (Struct_1402546b0_cur*)((Struct_1402546b0_self*)self)->unk08;
+    tail = (Struct_1402546b0_cur*)((Struct_1402546b0_self*)self)->entries;
+    cur = (Struct_1402546b0_cur*)((Struct_1402546b0_self*)self)->entries;
     if (cur) {
-        while (cur->unk00 != value) {
-            cur = (Struct_1402546b0_cur*)cur->unk08;
+        while (cur->item != value) {
+            cur = (Struct_1402546b0_cur*)cur->next;
             if (!cur)
                 goto LABEL_5;
         }
         return 0;
     }
 LABEL_5:
-    for (node = (Struct_1402546b0_node*)self->unk10; node; node = (Struct_1402546b0_node*)node->unk08)
+    for (node = (Struct_1402546b0_node*)self->unk10; node; node = (Struct_1402546b0_node*)node->next)
         tail = (Struct_1402546b0_cur*)node;
-    if (tail->unk00) {
+    if (tail->item) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         newNode = (unsigned long long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
         if (newNode) {
             *newNode = value;
             newNode[1] = 0;
-            tail->unk08 = (unsigned long long)newNode;
+            tail->next = (unsigned long long)newNode;
         } else {
-            tail->unk08 = 0;
+            tail->next = 0;
         }
         ++self->unk1C;
         return 1;
     } else {
-        tail->unk00 = value;
+        tail->item = value;
         ++self->unk1C;
         return 1;
     }

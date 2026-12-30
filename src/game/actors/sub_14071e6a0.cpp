@@ -9,7 +9,7 @@ namespace {
 // Struct_14071e6a0_payload: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14071e6a0_payload {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14071e6a0_payload) == 0xC, "Struct_14071e6a0_payload layout");
 }
@@ -19,7 +19,7 @@ namespace {
 struct Struct_14071e6a0_dst {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* payload;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14071e6a0_dst) == 0x10, "Struct_14071e6a0_dst layout");
 }
@@ -43,11 +43,11 @@ extern "C" bool sub_14071e6a0(clib::BSTArray<void>* array /* src: GUESS (medium)
         // slot at index: 16-byte element, copy entry then take a reference on the payload
         Struct_14071e6a0_dst* dst = &((Struct_14071e6a0_dst*)array->data)[(size_t)index];  // src: GUESS (medium)
         dst->unk00 = src->unk00;
-        dst->unk08 = src->unk08;
-        Struct_14071e6a0_payload* payload = (Struct_14071e6a0_payload*)src->unk08;  // src: GUESS (medium)
+        dst->payload = src->payload;
+        Struct_14071e6a0_payload* payload = (Struct_14071e6a0_payload*)src->payload;  // src: GUESS (medium)
         if (payload)
-            _InterlockedIncrement((volatile long*)&payload->unk08);
-        dst->unk08 = payload;
+            _InterlockedIncrement((volatile long*)&payload->refCount);
+        dst->payload = payload;
     }
     return inserted;  // src: GUESS (low)
 }

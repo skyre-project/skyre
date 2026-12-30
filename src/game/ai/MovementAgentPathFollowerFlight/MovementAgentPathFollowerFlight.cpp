@@ -31,7 +31,7 @@ struct Struct_1412284c0_a1_b {
 namespace {
 // Struct_141228600_self_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141228600_self_b {
-    void* unk00;                        // 00
+    void* movementState;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];         // 08
 };
 }
@@ -60,7 +60,7 @@ namespace {
 // Struct_1412296e0_ctrl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412296e0_ctrl {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1412296e0_ctrl) == 0x10, "Struct_1412296e0_ctrl layout");
@@ -113,11 +113,11 @@ namespace {
 // Struct_141228600_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141228600_self {
     unsigned char _pad_0[0x14];
-    float unk14;                        // 14
+    float distanceTraveled;                        // 14  src: GUESS (medium)
     unsigned char _pad_18[0x8];
     char* pathMgr;                        // 20  src: GUESS (low)
     unsigned char _pad_28[0x8];
-    int unk30;                          // 30
+    int pathNodeIndex;                          // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
     unsigned char unk38[0x40];          // 38  src: SHAPE (embedded object: address only)
     unsigned char curve[0x8];           // 78  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (MovementAgentPathFollowerFlight::Curve)
@@ -135,7 +135,7 @@ namespace {
 // Struct_141228600_pathMgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141228600_pathMgr {
     unsigned char _pad_0[0xA0];
-    int unkA0;                          // A0
+    int nodeCount;                          // A0  src: GUESS (medium)
     unsigned char _pad_A4[0x4];
 };
 static_assert(sizeof(Struct_141228600_pathMgr) == 0xA8, "Struct_141228600_pathMgr layout");
@@ -155,14 +155,14 @@ namespace {
 // Struct_1412283f0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1412283f0_a1 {
     unsigned char _pad_0[0x18];
-    int unk18;                          // 18
-    int unk1C;                          // 1C
-    void* unk20;                        // 20
-    void* unk28;                        // 28
-    long long unk30;                    // 30
+    int state;                          // 18  src: GUESS (low)
+    int solutionDistance;                          // 1C  src: GUESS (low)
+    void* request;                        // 20  src: GUESS (medium)
+    void* path;                        // 28  src: GUESS (medium)
+    long long nodeIndices;                    // 30  src: GUESS (low)
     unsigned char _pad_38[0x8];
-    unsigned char unk40[0x40];          // 40
-    unsigned char unk80[0x1];           // 80 only its address is used: extent unknown
+    unsigned char curve[0x40];          // 40  src: GUESS (medium)
+    unsigned char lock[0x1];           // 80 only its address is used: extent unknown  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412283f0_a1) == 0x88, "Struct_1412283f0_a1 layout");
 }
@@ -518,25 +518,25 @@ void MovementAgentPathFollowerFlight::UpdateSmallDelta(__int64 scale /* src: GUE
 long long MovementAgentPathFollowerFlight::ClearPath() {
     SKD_FN(1412283f0);
     Struct_1412283f0_a1* follower = (Struct_1412283f0_a1*)this;
-    LockGuard_1412283f0 g((char*)&follower->unk80);
-    PathingRequestFlyHover* unk20 = (PathingRequestFlyHover*)follower->unk20;  // src: GUESS (confidence: medium) (read off the code: v2 -> PathingRequestFlyHover)
+    LockGuard_1412283f0 g((char*)&follower->lock);
+    PathingRequestFlyHover* unk20 = (PathingRequestFlyHover*)follower->request;  // src: GUESS (confidence: medium) (read off the code: v2 -> PathingRequestFlyHover)
     if (unk20) {
-        follower->unk20 = 0;
+        follower->request = 0;
         if (_InterlockedExchangeAdd((volatile long*)&unk20->_refCount, -1) == 1)
             ((PolymorphicObject*)unk20)->DeletingDtor(1);
     }
-    volatile long* unk28 = (volatile long*)follower->unk28;
+    volatile long* unk28 = (volatile long*)follower->path;
     if (unk28) {
-        follower->unk28 = 0;
+        follower->path = 0;
         if (_InterlockedExchangeAdd(unk28, -1) == 1) {
             BSPathingSolution_dtor((char*)unk28);
             operator_delete_sized((void*)unk28, 0xb0);  // retail frees (p, size); this was sub_1415a743c() with no arguments
         }
     }
-    follower->unk18 = 0;
-    sub_141574550((char*)&follower->unk40);
-    follower->unk30 = 0;
-    follower->unk1C = 0;
+    follower->state = 0;
+    sub_141574550((char*)&follower->curve);
+    follower->nodeIndices = 0;
+    follower->solutionDistance = 0;
     return 0;
 }
 
@@ -594,14 +594,14 @@ unsigned int MovementAgentPathFollowerFlight::CalculateAnticipatedLocation(float
   unsigned char handled = 0;  // src: GUESS (medium)
   if ((*(int*)(uint64_t*)&whole->unk38) == 1) {
     Struct_141228600_pathMgr* pathMgr = (Struct_141228600_pathMgr*)self->pathMgr;  // src: GUESS (medium)
-    if (pathMgr && pathMgr->unkA0 != 0) {
-      IMovementState* target = *(IMovementState**)&((Struct_141228600_self_b*)self)[-1].unk00;  // src: GUESS (low)
+    if (pathMgr && pathMgr->nodeCount != 0) {
+      IMovementState* target = *(IMovementState**)&((Struct_141228600_self_b*)self)[-1].movementState;  // src: GUESS (low)
       float speed = target->DoGetMovementSpeed();  // src: GUESS (low)
-      float pos = speed * dt + self->unk14;  // src: GUESS (low)
+      float pos = speed * dt + self->distanceTraveled;  // src: GUESS (low)
       float threshold = BSBezierCurve_QApproximateLength(&self->unk38);  // src: GUESS (low)
       if (pos >= threshold) {
         float zero = 0.0f;  // src: GUESS (low)
-        BSPathingSolution_ComputeApproxLocationForDistance((MovementAgentPathFollowerStandard*)self->pathMgr, (float)(unsigned int)(self->unk30 - 1),
+        BSPathingSolution_ComputeApproxLocationForDistance((MovementAgentPathFollowerStandard*)self->pathMgr, (float)(unsigned int)(self->pathNodeIndex - 1),
                       pos - threshold, &zero, (int*)ctx);
       } else {
         MovementAgentPathFollowerFlight_GetPositionAtDistance(&self->unk38, pos, ctx);
@@ -712,7 +712,7 @@ void** MovementAgentPathFollowerFlight::DeletingDtor(unsigned int flags /* src: 
         operator_delete_sized((void*)refCount, 0xb0);  // free 0xb0-byte block
     }
     Struct_1412296e0_ctrl* ctrl = (Struct_1412296e0_ctrl*)self_->request;  // src: GUESS (medium) (control block with refcount at +8)
-    if (ctrl && _InterlockedExchangeAdd((volatile long*)&ctrl->unk08, -1) == 1)
+    if (ctrl && _InterlockedExchangeAdd((volatile long*)&ctrl->refCount, -1) == 1)
         ((PolymorphicObject*)ctrl)->DeletingDtor(1);
     ((Struct_1412296e0_a0*)obj)->unk30 = IMovementQueryFlight_vftable;
     IMovementInterface_dtor_15fa0(obj + 6);  // src: GUESS (low)

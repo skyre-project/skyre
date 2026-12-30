@@ -166,7 +166,7 @@ namespace {
 // Struct_1402a1aa0_newRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402a1aa0_newRef {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402a1aa0_newRef) == 0xC, "Struct_1402a1aa0_newRef layout");
 }
@@ -174,7 +174,7 @@ namespace {
 // Struct_1402a1aa0_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402a1aa0_oldRef {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1402a1aa0_oldRef) == 0x10, "Struct_1402a1aa0_oldRef layout");
@@ -183,7 +183,7 @@ namespace {
 // Struct_1402a1aa0_prevRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402a1aa0_prevRef {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402a1aa0_prevRef) == 0x10, "Struct_1402a1aa0_prevRef layout");
 }
@@ -198,9 +198,9 @@ namespace {
 // Struct_1402a1aa0_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402a1aa0_table {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int capacity;  // 14  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    void* unk20;  // 20
+    void* sentinel;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
     void* buckets;  // 30  src: GUESS (low)
 };
@@ -209,7 +209,7 @@ static_assert(sizeof(Struct_1402a1aa0_table) == 0x38, "Struct_1402a1aa0_table la
 namespace {
 // Struct_1402a1aa0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402a1aa0_node {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* ref;                        // 08  src: GUESS (low)
     void* next;                        // 10  src: GUESS (medium)
@@ -494,7 +494,7 @@ void ExteriorCellLoader::GetQueuedCell(short keyHi /* src: GUESS (medium) */, un
     if (oldRef) {
         outRef->ref = 0;
         // Release the previously held reference; free the object when the count hits zero.
-        if (_InterlockedExchangeAdd((volatile long*)&oldRef->unk08, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&oldRef->refCount, -1) == 1)
             ((PolymorphicObject*)oldRef)->DeletingDtor(1);
     }
     // Table is guarded by a read lock for the whole lookup.
@@ -503,24 +503,24 @@ void ExteriorCellLoader::GetQueuedCell(short keyHi /* src: GUESS (medium) */, un
     ((void (*)(void* out, unsigned long long key))BSCRC32_CRC_4Bytes)(&hash, key);
     char* buckets = (char*)table->buckets;  // src: GUESS (medium)
     if (buckets) {
-        Struct_1402a1aa0_node* node = (Struct_1402a1aa0_node*)(buckets + 0x18 * (hash & (unsigned int)(table->unk14 - 1)));  // src: GUESS (medium)
+        Struct_1402a1aa0_node* node = (Struct_1402a1aa0_node*)(buckets + 0x18 * (hash & (unsigned int)(table->capacity - 1)));  // src: GUESS (medium)
         if (node->next != nullptr) {
             for (;;) {
-                if (node->unk00 == key) {
+                if (node->key == key) {
                     void* prevRef = outRef->ref;  // src: GUESS (medium)
                     Struct_1402a1aa0_newRef* newRef = (Struct_1402a1aa0_newRef*)node->ref;  // src: GUESS (medium)
                     if (prevRef != newRef) {
                         // Take a reference on the new value before swapping it in.
                         if (newRef)
-                            _InterlockedIncrement((volatile long*)&newRef->unk08);
+                            _InterlockedIncrement((volatile long*)&newRef->refCount);
                         outRef->ref = newRef;
-                        if (prevRef && _InterlockedExchangeAdd((volatile long*)((Struct_1402a1aa0_prevRef*)prevRef)->unk08, -1) == 1)
+                        if (prevRef && _InterlockedExchangeAdd((volatile long*)((Struct_1402a1aa0_prevRef*)prevRef)->refCount, -1) == 1)
                             ((PolymorphicObject*)prevRef)->DeletingDtor(1);
                     }
                     break;
                 }
                 node = (Struct_1402a1aa0_node*)node->next;
-                if ((char*)node == (char*)table->unk20)
+                if ((char*)node == (char*)table->sentinel)
                     break;
             }
         }

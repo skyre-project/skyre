@@ -23,7 +23,7 @@ namespace {
 // Struct_140dad710_env: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dad710_env {
     unsigned char _pad_0[0xF0];
-    Struct_140dad710_env_unkF0* unkF0;  // F0
+    Struct_140dad710_env_unkF0* stringContext;  // F0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dad710_env) == 0xF8, "Struct_140dad710_env layout");
 }
@@ -84,16 +84,16 @@ extern "C" void sub_140dad710(GASFnCall* call /* src: GUESS (medium) */) {
         flags = 0;
         (*(void (**)(char*, char*, char*, char*, char*))(*(char**)base + 0x50))(
             base,
-            (char*)&env->unkF0,
-            (char*)&env->unkF0->unk418,
+            (char*)&env->stringContext,
+            (char*)&env->stringContext->unk418,
             g_StaticInit_CachedDoublePair_byte,
             &flags);
 
         flags = 0;
         (*(void (**)(char*, char*, char*, char*, char*))(*(char**)base + 0x50))(
             base,
-            (char*)&env->unkF0,
-            (char*)&env->unkF0->unk420,
+            (char*)&env->stringContext,
+            (char*)&env->stringContext->unk420,
             g_StaticInit_CachedDoublePair_byte_2,
             &flags);
     }

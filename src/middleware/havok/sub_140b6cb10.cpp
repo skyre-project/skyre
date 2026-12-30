@@ -8,10 +8,10 @@
 namespace {
 // Struct_140b6cb10_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b6cb10_v11 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timestamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b6cb10_v11) == 0x18, "Struct_140b6cb10_v11 layout");
 }
@@ -19,10 +19,10 @@ static_assert(sizeof(Struct_140b6cb10_v11) == 0x18, "Struct_140b6cb10_v11 layout
 namespace {
 // Struct_140b6cb10_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b6cb10_v7 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timestamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b6cb10_v7) == 0x18, "Struct_140b6cb10_v7 layout");
 }
@@ -33,7 +33,7 @@ struct Struct_140b6cb10_Value {
     unsigned char _pad_0[0x8];
     unsigned long long recPtr;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long bufferEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b6cb10_Value) == 0x20, "Struct_140b6cb10_Value layout");
 }
@@ -44,7 +44,7 @@ struct Struct_140b6cb10_t {
     unsigned char _pad_0[0x8];
     unsigned long long endRec;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long bufferEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b6cb10_t) == 0x20, "Struct_140b6cb10_t layout");
 }
@@ -63,21 +63,21 @@ extern "C" unsigned long long sub_140b6cb10(hkpWorld* self, hkpContactProcessEve
         if (((unsigned long long*)result)[i]) {
             Struct_140b6cb10_Value* Value = (Struct_140b6cb10_Value*)TlsGetValue(hkMonitorStream_m_instance);
             Struct_140b6cb10_v7* recPtr = (Struct_140b6cb10_v7*)Value->recPtr;
-            if ((unsigned long long)recPtr < Value->unk18) {
-                recPtr->unk00 = str_TtcpProcCb;
-                recPtr->unk08 = __rdtsc();
-                Value->recPtr = (unsigned long long)&recPtr->unk10;
+            if ((unsigned long long)recPtr < Value->bufferEnd) {
+                recPtr->timerName = str_TtcpProcCb;
+                recPtr->timestamp = __rdtsc();
+                Value->recPtr = (unsigned long long)&recPtr->nextRecord;
             }
             void* listener = ((void**)self->contactListeners.data)[i];
             (*(void (**)(void*, void*, void*))(*(char**)listener + 0x30))(listener, evt, Value);
             Struct_140b6cb10_t* t = (Struct_140b6cb10_t*)TlsGetValue(hkMonitorStream_m_instance);
             result = (unsigned long long)t;
             Struct_140b6cb10_v11* endRec = (Struct_140b6cb10_v11*)t->endRec;
-            if ((unsigned long long)endRec < t->unk18) {
-                endRec->unk00 = str_Et;
+            if ((unsigned long long)endRec < t->bufferEnd) {
+                endRec->timerName = str_Et;
                 result = __rdtsc();
-                endRec->unk08 = result;
-                t->endRec = (unsigned long long)&endRec->unk10;
+                endRec->timestamp = result;
+                t->endRec = (unsigned long long)&endRec->nextRecord;
             }
         }
     }

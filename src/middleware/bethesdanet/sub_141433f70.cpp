@@ -16,10 +16,10 @@ namespace {
 // Struct_141433f70_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141433f70_self {
     unsigned char _pad_0[0x148];
-    float unk148;                       // 148
-    float unk14C;                       // 14C
-    unsigned char unk150[0x38];         // 150  src: SHAPE (embedded object: address only)
-    void* unk188;                       // 188
+    float progress;                       // 148  src: GUESS (medium)
+    float progressStep;                       // 14C  src: GUESS (medium)
+    unsigned char lock[0x38];         // 150  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* operation;                       // 188  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141433f70_self) == 0x190, "Struct_141433f70_self layout");
 }
@@ -41,7 +41,7 @@ struct LockGuard {
 }
 
 extern "C" void sub_141433f70(Struct_141433f70_self* self, Struct_141433f70_a2* result /* src: GUESS (medium) */) {
-    LockGuard g((char*)&self->unk150);
-    bnet_SetStepResult_25170(self->unk188, 5u, result->unk10, &result->unk18);
-    self->unk148 = self->unk14C + self->unk148;
+    LockGuard g((char*)&self->lock);
+    bnet_SetStepResult_25170(self->operation, 5u, result->unk10, &result->unk18);
+    self->progress = self->progressStep + self->progress;
 }

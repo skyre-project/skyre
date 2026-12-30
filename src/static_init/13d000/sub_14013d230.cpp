@@ -14,10 +14,10 @@ struct Struct_msvc_free_block_p {
 namespace {
 // Struct_14013d230_s: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14013d230_s {
-    char* unk00;                        // 00
+    char* chars;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    unsigned char length[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char capacity[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14013d230_s) == 0x20, "Struct_14013d230_s layout");
 }
@@ -48,16 +48,16 @@ static inline void msvc_free_block(char* p, size_t n) {
 
 extern "C" void ThrowStringLengthError(void);  // 14010f150
 extern "C" void sub_14013d230(Struct_14013d230_s* s, size_t n) {
-    size_t sz = *(size_t*)&s->unk10;
-    size_t cap = *(size_t*)&s->unk18;
+    size_t sz = *(size_t*)&s->length;
+    size_t cap = *(size_t*)&s->capacity;
     if (sz > n) return;
     if (cap == n) return;
     if (cap > n) {
         if (n < 0x10 && cap >= 0x10) {
-            char* p = s->unk00;
+            char* p = s->chars;
             memcpy(s, p, sz + 1);
             msvc_free_block(p, cap + 1);
-            *(size_t*)&s->unk18 = 0xf;
+            *(size_t*)&s->capacity = 0xf;
         }
         return;
     }
@@ -70,15 +70,15 @@ extern "C" void sub_14013d230(Struct_14013d230_s* s, size_t n) {
         if (ncap < t) c2 = t;
     }
     char* d = (char*)MemoryManager_AllocAligned_0ec50(c2 + 1);
-    *(size_t*)&s->unk10 = sz;
-    *(size_t*)&s->unk18 = c2;
+    *(size_t*)&s->length = sz;
+    *(size_t*)&s->capacity = c2;
     if (cap >= 0x10) {
-        char* old = s->unk00;
+        char* old = s->chars;
         memcpy(d, old, sz + 1);
         msvc_free_block(old, cap + 1);
     } else {
         memcpy(d, s, sz + 1);
     }
-    *(void**)&s->unk00 = d;
-    *(size_t*)&s->unk10 = sz;
+    *(void**)&s->chars = d;
+    *(size_t*)&s->length = sz;
 }

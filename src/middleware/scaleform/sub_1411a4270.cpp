@@ -13,9 +13,9 @@ namespace {
 // Struct_1411a4270_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411a4270_a1 {
     unsigned char _pad_0[0x28];
-    char unk28;  // 28
+    char isArray;  // 28  src: GUESS (medium)
     unsigned char _pad_29[0x7];
-    void* unk30;  // 30
+    void* handlers;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411a4270_a1) == 0x38, "Struct_1411a4270_a1 layout");
 }
@@ -23,9 +23,9 @@ static_assert(sizeof(Struct_1411a4270_a1) == 0x38, "Struct_1411a4270_a1 layout")
 namespace {
 // Struct_1411a4270_v5: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411a4270_v5 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* entries;                        // 00  src: GUESS (medium)
+    void* count;                        // 08  src: GUESS (medium)
+    void* capacity;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411a4270_v5) == 0x18, "Struct_1411a4270_v5 layout");
 }
@@ -53,32 +53,32 @@ __forceinline void push_back_ptr(void** v, void* val) {
 }
 
 extern "C" void sub_1411a4270(Struct_1411a4270_a1* self /* src: GUESS (medium) */, Struct_1411a4270_v5* handler /* src: GUESS (low) */) {
-    Opaque_1411a4270_v2* unk30 = (Opaque_1411a4270_v2*)(self->unk30);
+    Opaque_1411a4270_v2* unk30 = (Opaque_1411a4270_v2*)(self->handlers);
     Struct_1411a4270_v5* newArray;
     if (!unk30) {
-        self->unk30 = handler;
+        self->handlers = handler;
         return;
     }
-    if (self->unk28)
+    if (self->isArray)
         goto LABEL_14;
     {
         GMemoryHeap* obj = GMemory_pGlobalHeap;
         newArray = (Struct_1411a4270_v5*)obj->vtbl->Alloc_A(obj, 0x18, 0);
     }
     if (newArray) {
-        newArray->unk00 = 0;
-        newArray->unk08 = 0;
-        newArray->unk10 = 0;
+        newArray->entries = 0;
+        newArray->count = 0;
+        newArray->capacity = 0;
     } else {
         newArray = nullptr;
     }
-    self->unk30 = newArray;
+    self->handlers = newArray;
     if (!newArray)
         return;
     push_back_ptr((void**)newArray, unk30);
-    self->unk28 = 1;
+    self->isArray = 1;
 LABEL_14: {
-    Opaque_1411a4270_v11** handlers = (Opaque_1411a4270_v11**)self->unk30;
+    Opaque_1411a4270_v11** handlers = (Opaque_1411a4270_v11**)self->handlers;
     push_back_ptr((void**)handlers, handler);
 }
 }

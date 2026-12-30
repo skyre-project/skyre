@@ -9,8 +9,8 @@
 namespace {
 // Struct_14018d3c0_pivot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14018d3c0_pivot {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long secondaryKey;           // 00  src: GUESS (medium)
+    unsigned long long primaryKey;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14018d3c0_pivot) == 0x10, "Struct_14018d3c0_pivot layout");
 }
@@ -35,7 +35,7 @@ extern "C" unsigned sub_14018d3c0(int* self /* src: GUESS (medium) BSTArray head
 
     do {
         int flag = *self;  // src: GUESS (medium) inline-storage bit snapshot
-        unsigned long long pk = pivot->unk08;  // src: GUESS (medium) pivot key at +8
+        unsigned long long pk = pivot->primaryKey;  // src: GUESS (medium) pivot key at +8
 
         while (true) {
             // scan right: stop when elem[hi] is not greater than pivot
@@ -46,8 +46,8 @@ extern "C" unsigned sub_14018d3c0(int* self /* src: GUESS (medium) BSTArray head
             bool eq = false;  // src: GUESS (medium) primary tie flag
             if (k == pk) {
                 unsigned long long pivotLow = *(unsigned long long*)(data + (unsigned long long)hi * 4);  // src: GUESS (medium) secondary key at +0
-                lt = pivotLow < pivot->unk00;
-                eq = pivotLow == pivot->unk00;
+                lt = pivotLow < pivot->secondaryKey;
+                eq = pivotLow == pivot->secondaryKey;
             }
             if (lt || eq) break;
             hi = hi - 1;
@@ -61,8 +61,8 @@ extern "C" unsigned sub_14018d3c0(int* self /* src: GUESS (medium) BSTArray head
             bool lt = *(unsigned long long*)(data + j * 4 + 2) < pk;  // src: GUESS (medium) primary compare
             bool eq = false;  // src: GUESS (medium) primary tie flag
             if (*(unsigned long long*)(data + j * 4 + 2) == pk) {
-                lt = *(unsigned long long*)(data + j * 4) < pivot->unk00;
-                eq = *(unsigned long long*)(data + j * 4) == pivot->unk00;
+                lt = *(unsigned long long*)(data + j * 4) < pivot->secondaryKey;
+                eq = *(unsigned long long*)(data + j * 4) == pivot->secondaryKey;
             }
             if (!lt && !eq) break;
             unsigned jn = (int)j + 1;  // src: GUESS (medium) next left index

@@ -5,13 +5,13 @@ namespace {
 // Struct_141241670_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141241670_self {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
-    void* unk20;                        // 20
-    void* unk28;                        // 28
+    void* firstLocation;                        // 20  src: GUESS (low)
+    void* lastLocation;                        // 28  src: GUESS (low)
     void* unitDelta;                    // 30  // src: FO4_PDB (confidence: medium) (PathSmootherAddNodeForLargeZDeltaFunctor::rUnitDelta)
-    float unk38;                        // 38
-    float unk3C;                        // 3C
+    float scale;                        // 38  src: GUESS (low)
+    float threshold;                        // 3C  src: GUESS (low)
     void* outNodes;                     // 40  // src: FO4_PDB (confidence: medium) (PathSmootherAddNodeForLargeZDeltaFunctor::rOutNodes)
 };
 static_assert(sizeof(Struct_141241670_self) == 0x48, "Struct_141241670_self layout");
@@ -22,11 +22,11 @@ extern "C" bool GenerateLocationsAndTangents(void* self, void* a, void* b, float
 
 extern "C" bool sub_141241670(Struct_141241670_self* self /* src: GUESS (high) */) {
     // The +0x18 field gates the whole update; zero means no target.
-    bool hasTarget = self->unk18 != 0;  // src: GUESS (medium)
+    bool hasTarget = self->count != 0;  // src: GUESS (medium)
     if (!hasTarget)
         return hasTarget;  // src: GUESS (low) (always false on this path)
-    BSScrapArray_Insert_44110(self, 0, self->unk20);
-    BSTArray_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator_Add(self, self->unk28);
+    BSScrapArray_Insert_44110(self, 0, self->firstLocation);
+    BSTArray_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator_Add(self, self->lastLocation);
     return GenerateLocationsAndTangents(self, self->outNodes, self->unitDelta,
-                                        self->unk3C, self->unk38);
+                                        self->threshold, self->scale);
 }

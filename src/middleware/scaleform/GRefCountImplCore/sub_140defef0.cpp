@@ -8,9 +8,9 @@ namespace {
 // Struct_140defef0_s_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140defef0_s_2 {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
-    unsigned int unk1C;                 // 1C
+    unsigned int rectTop;                 // 14  src: GUESS (medium)
+    unsigned int rectRight;                 // 18  src: GUESS (medium)
+    unsigned int rectBottom;                 // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140defef0_s_2) == 0x20, "Struct_140defef0_s_2 layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_140defef0_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140defef0_v5 {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140defef0_v5) == 0x10, "Struct_140defef0_v5 layout");
@@ -71,17 +71,17 @@ extern "C" unsigned int sub_140defef0(GFxDisplayContextFilters* self, GFxDisplay
     if (filterRTT)
         _InterlockedExchangeAdd((volatile long*)&filterRTT->RefCount, 1);
     Struct_140defef0_v5* reloadedFilterRTT = (Struct_140defef0_v5*)d->pFilterRTT;
-    if (reloadedFilterRTT && _InterlockedExchangeAdd((volatile long*)&reloadedFilterRTT->unk08, -1) == 1)
+    if (reloadedFilterRTT && _InterlockedExchangeAdd((volatile long*)&reloadedFilterRTT->refCount, -1) == 1)
         (*(void (**)(void*, int))(reloadedFilterRTT->unk00))(reloadedFilterRTT, 1);
     d->pFilterRTT = s->pFilterRTT;
     d->mcWidth = s->mcWidth;
     d->mcHeight = s->mcHeight;
     unsigned int maskRect = (*(unsigned int*)&s->mcRect);
-    unsigned int unk1C = (((Struct_140defef0_s_2*)s)->unk1C);
-    unsigned int unk18 = (((Struct_140defef0_s_2*)s)->unk18);
-    (((Struct_140defef0_s_2*)d)->unk14) = (((Struct_140defef0_s_2*)s)->unk14);
-    (((Struct_140defef0_s_2*)d)->unk18) = unk18;
-    (((Struct_140defef0_s_2*)d)->unk1C) = unk1C;
+    unsigned int unk1C = (((Struct_140defef0_s_2*)s)->rectBottom);
+    unsigned int unk18 = (((Struct_140defef0_s_2*)s)->rectRight);
+    (((Struct_140defef0_s_2*)d)->rectTop) = (((Struct_140defef0_s_2*)s)->rectTop);
+    (((Struct_140defef0_s_2*)d)->rectRight) = unk18;
+    (((Struct_140defef0_s_2*)d)->rectBottom) = unk1C;
     (*(unsigned int*)&d->mcRect) = maskRect;
     d->scrXScale = s->scrXScale;
     unsigned int result = *(unsigned int*)&s->scrYScale;

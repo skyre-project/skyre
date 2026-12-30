@@ -22,7 +22,7 @@ namespace {
 // Struct_140d37060_v5: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d37060_v5 {
     unsigned char _pad_0[0x25E0];
-    unsigned int unk25E0;  // 25E0
+    unsigned int flags;  // 25E0  src: GUESS (medium)
     unsigned char _pad_25E4[0x4];
 };
 static_assert(sizeof(Struct_140d37060_v5) == 0x25E8, "Struct_140d37060_v5 layout");
@@ -43,16 +43,16 @@ extern "C" long long sub_140d37060(GFxASCharacter* self, char accept) {
     p->unkE8 = edx;
     unsigned int eax = edx & ~0x100000u;
     unsigned int unkE8 = edx | 0x100000u;
-    if ((movieRoot->unk25E0 & 0x200000u) == 0)
+    if ((movieRoot->flags & 0x200000u) == 0)
         unkE8 = eax;
     p->unkE8 = unkE8;
-    unsigned int unk25E0 = movieRoot->unk25E0;
+    unsigned int unk25E0 = movieRoot->flags;
     long long result = unk25E0 >> 0x15;
     if ((result & 1) && accept) {
         result = ((long long (*)(GMemoryHeap*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, (p->pGeomData));
         p->pGeomData = nullptr;
-        unk25E0 = movieRoot->unk25E0;
+        unk25E0 = movieRoot->flags;
     }
-    movieRoot->unk25E0 = unk25E0 | 0x400u;
+    movieRoot->flags = unk25E0 | 0x400u;
     return result;
 }

@@ -9,7 +9,7 @@ namespace {
 struct Struct_1405ac8c0_cur {
     unsigned char _pad_0[0x28];
     unsigned long long unk28;           // 28
-    unsigned long long unk30;           // 30
+    unsigned long long name;           // 30  src: GUESS (low)
     unsigned char _pad_38[0x8];
 };
 static_assert(sizeof(Struct_1405ac8c0_cur) == 0x40, "Struct_1405ac8c0_cur layout");
@@ -20,7 +20,7 @@ namespace {
 struct Struct_1405ac8c0_entry {
     unsigned char _pad_0[0x28];
     unsigned long long unk28;           // 28
-    unsigned long long unk30;           // 30
+    unsigned long long name;           // 30  src: GUESS (low)
     unsigned int unk38;                 // 38
     unsigned char _pad_3C[0x4];
 };
@@ -70,12 +70,12 @@ extern "C" char* sub_1405ac8c0(clib::BSTArray<void>* dst /* src: GUESS (medium) 
                 Struct_1405ac8c0_entry* entry = (Struct_1405ac8c0_entry*)(*(char**)dst + ((unsigned long long)index << 6));  // src: GUESS (medium) new entry
                 BSPlatform_ContentId_ContentId_Copy(entry, cur);
                 entry->unk28 = cur->unk28;
-                entry->unk30 = 0;
+                entry->name = 0;
                 entry->unk38 = 0;
                 const char* srcStr = str_Empty_19;  // src: GUESS (medium) default string when entry has none
-                if (cur->unk30)
-                    srcStr = (char*)cur->unk30;
-                BSString_Set_0d710(&entry->unk30, srcStr, 0);
+                if (cur->name)
+                    srcStr = (char*)cur->name;
+                BSString_Set_0d710(&entry->name, srcStr, 0);
             }
             ++cur;
         }

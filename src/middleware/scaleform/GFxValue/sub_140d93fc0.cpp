@@ -13,7 +13,7 @@ namespace {
 // Struct_140d93fc0_xFFFFFFFFFFFFFFFCll: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d93fc0_xFFFFFFFFFFFFFFFCll {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -21,7 +21,7 @@ namespace {
 // Struct_140d93fc0_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d93fc0_unkF0 {
     unsigned char _pad_0[0x4F8];
-    long long unk4F8;  // 4F8
+    long long stringManager;  // 4F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d93fc0_unkF0) == 0x500, "Struct_140d93fc0_unkF0 layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_140d93fc0_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d93fc0_v12 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d93fc0_v12) == 0x14, "Struct_140d93fc0_v12 layout");
 }
@@ -57,7 +57,7 @@ extern "C" long long* sub_140d93fc0(GFxEditTextCharacter* self, GASEnvironment* 
         Struct_140d93fc0* unk170 = (Struct_140d93fc0*)self->unk170;
         if (unk170 && unk170->unk00) {
             GASStringNode* emptyNode = (GASStringNode*)GASStringManager_CreateStringNode_0a130(
-                ((Struct_140d93fc0_unkF0*)(*(int64_t*)&object->StringContext_pContext))->unk4F8,
+                ((Struct_140d93fc0_unkF0*)(*(int64_t*)&object->StringContext_pContext))->stringManager,
                 (char*)((self->unk168 & 0xFFFFFFFFFFFFFFFCull) + 0xC),
                 *(unsigned long long*)(self->unk168 & 0xFFFFFFFFFFFFFFFCull) & 0x7FFFFFFFFFFFFFFFull);
             environment->__vftable = emptyNode;
@@ -69,31 +69,31 @@ extern "C" long long* sub_140d93fc0(GFxEditTextCharacter* self, GASEnvironment* 
         if ((htmlFlag & 1) != 0) {
             long long* html = (long long*)GFxTextDocView_GetHtml(unk118, &htmlHandle);
             stringNode = (Struct_140d93fc0_v12*)GASStringManager_CreateStringNode_0a130(
-                ((Struct_140d93fc0_unkF0*)(*(int64_t*)&object->StringContext_pContext))->unk4F8,
+                ((Struct_140d93fc0_unkF0*)(*(int64_t*)&object->StringContext_pContext))->stringManager,
                 (char*)((*html & 0xFFFFFFFFFFFFFFFCull) + 0xC),
                 *(unsigned long long*)(*html & 0xFFFFFFFFFFFFFFFCLL) & 0x7FFFFFFFFFFFFFFFull);
-            ++stringNode->unk10;
+            ++stringNode->refCount;
             copy = htmlHandle;
         } else {
             Struct_140d9e690* text = GFxTextDocView_GetText(unk118, &textHandle);
             stringNode = (Struct_140d93fc0_v12*)GASStringManager_CreateStringNode_0a130(
-                ((Struct_140d93fc0_unkF0*)(*(int64_t*)&object->StringContext_pContext))->unk4F8,
+                ((Struct_140d93fc0_unkF0*)(*(int64_t*)&object->StringContext_pContext))->stringManager,
                 (char*)(((long long)text->unk00 & 0xFFFFFFFFFFFFFFFCull) + 0xC),
                 *(unsigned long long*)((long long)text->unk00 & 0xFFFFFFFFFFFFFFFCLL) & 0x7FFFFFFFFFFFFFFFull);
-            ++stringNode->unk10;
+            ++stringNode->refCount;
             copy = textHandle;
         }
     } else {
         Struct_140d9e690* text = GFxTextDocView_GetText((long long)self->unk118, &textLength);
         stringNode = (Struct_140d93fc0_v12*)GASStringManager_CreateStringNode_0a130(
-            ((Struct_140d93fc0_unkF0*)(*(int64_t*)&object->StringContext_pContext))->unk4F8,
+            ((Struct_140d93fc0_unkF0*)(*(int64_t*)&object->StringContext_pContext))->stringManager,
             (char*)(((long long)text->unk00 & 0xFFFFFFFFFFFFFFFCull) + 0xC),
             *(unsigned long long*)((long long)text->unk00 & 0xFFFFFFFFFFFFFFFCLL) & 0x7FFFFFFFFFFFFFFFull);
-        ++stringNode->unk10;
+        ++stringNode->refCount;
         copy = textLength;
     }
     environment->__vftable = stringNode;
-    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d93fc0_xFFFFFFFFFFFFFFFCll*)(copy & 0xFFFFFFFFFFFFFFFCll))->unk08[0], -1) == 1)
+    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d93fc0_xFFFFFFFFFFFFFFFCll*)(copy & 0xFFFFFFFFFFFFFFFCll))->refCount[0], -1) == 1)
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(copy & 0xFFFFFFFFFFFFFFFCll));
     return (long long*)environment;
 }

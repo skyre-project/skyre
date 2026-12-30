@@ -140,7 +140,7 @@ namespace {
 // Struct_140eb8720_directories_1B8_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140eb8720_directories_1B8_el {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* files;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140eb8720_directories_1B8_el) == 0x18, "Struct_140eb8720_directories_1B8_el layout");
 }
@@ -149,8 +149,8 @@ namespace {
 // Struct_140eb8720_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140eb8720_record {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;                 // 08
-    int unk0C;                          // 0C
+    unsigned int offset;                 // 08  src: GUESS (medium)
+    int size;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140eb8720_record) == 0x10, "Struct_140eb8720_record layout");
 }
@@ -210,11 +210,11 @@ namespace {
 // Struct_140eb9500_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140eb9500_self {
     unsigned char _pad_0[0x1A0];
-    unsigned int unk1A0;  // 1A0
+    unsigned int directories;  // 1A0  src: GUESS (low) (field of Archive)
     unsigned char _pad_1A4[0x14];
-    Struct_140eb9500_unk1B8_el* unk1B8;  // 1B8
+    Struct_140eb9500_unk1B8_el* directoryEntries;  // 1B8  src: GUESS (low) (field of Archive)
     unsigned char _pad_1C0[0x48];
-    char unk208;  // 208
+    char archiveFlags;  // 208  src: GUESS (low) (field of Archive)
     unsigned char _pad_209[0x7];
 };
 static_assert(sizeof(Struct_140eb9500_self) == 0x210, "Struct_140eb9500_self layout");
@@ -459,15 +459,15 @@ unsigned long long Archive::FindFileInDirectory(unsigned long long folder /* src
 void* Archive::GetFile(u64 folderIndex /* src: GUESS (high) */, u64 fileIndex /* src: GUESS (high) */, int openFlags /* src: GUESS (low) */, const char* fileName /* src: GUESS (high) */) {
     SKD_FN(140eb8720);
     Opaque_140eb8720_created* created = 0;  // src: GUESS (high) result stays null when the record is invalid
-    Struct_140eb8720_record* record = (Struct_140eb8720_record*)(((Struct_140eb8720_directories_1B8_el*)this->directoryEntries)[folderIndex].unk10 + (fileIndex << 4));  // src: GUESS (high)
+    Struct_140eb8720_record* record = (Struct_140eb8720_record*)(((Struct_140eb8720_directories_1B8_el*)this->directoryEntries)[folderIndex].files + (fileIndex << 4));  // src: GUESS (high)
     if (record) {
-        if ((record->unk0C < 0) == ((this->archiveFlags & 8) != 0)) {
-            unsigned dataSize = (unsigned int)record->unk0C & 0x7fffffff;  // src: GUESS (medium) size word without flag bit
+        if ((record->size < 0) == ((this->archiveFlags & 8) != 0)) {
+            unsigned dataSize = (unsigned int)record->size & 0x7fffffff;  // src: GUESS (medium) size word without flag bit
             if (dataSize) {
-                if (((record->unk08 >> 0x1e) ^ (unsigned char)(this->flags.flag >> 2)) & 1)
-                    return new CompFile(fileName, (char*)this, dataSize, record->unk08 & 0x3fffffff, openFlags);
+                if (((record->offset >> 0x1e) ^ (unsigned char)(this->flags.flag >> 2)) & 1)
+                    return new CompFile(fileName, (char*)this, dataSize, record->offset & 0x3fffffff, openFlags);
                 else
-                    return new PlainFile(fileName, (char*)this, dataSize, record->unk08 & 0x3fffffff, openFlags);
+                    return new PlainFile(fileName, (char*)this, dataSize, record->offset & 0x3fffffff, openFlags);
             }
         }
     }
@@ -546,20 +546,20 @@ void Archive::DeleteFileData() {
     SKD_FN(140eb9500);
     Struct_140eb9500_self* self = (Struct_140eb9500_self*)this;
     // Bit 2 of the flags byte at +0x208 marks the list as not owned here; skip cleanup.
-    if (!(self->unk208 & 4)) {
-        if (self->unk1B8) {
-            for (unsigned entryIndex = 0; entryIndex < self->unk1A0; ++entryIndex) {  // src: GUESS (low)
-                Opaque_140eb9500_entry* entry = (Opaque_140eb9500_entry*)(self->unk1B8)[(size_t)entryIndex].unk10;  // src: GUESS (medium)
+    if (!(self->archiveFlags & 4)) {
+        if (self->directoryEntries) {
+            for (unsigned entryIndex = 0; entryIndex < self->directories; ++entryIndex) {  // src: GUESS (low)
+                Opaque_140eb9500_entry* entry = (Opaque_140eb9500_entry*)(self->directoryEntries)[(size_t)entryIndex].unk10;  // src: GUESS (medium)
                 if (MemoryManager_Instance_uiinitFence != 2)
                     MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                 MemoryManager_Instance_cbuffer.Deallocate(entry, false);
             }
-            Opaque_140eb9500_last* last = (Opaque_140eb9500_last*)self->unk1B8;  // src: GUESS (medium)
+            Opaque_140eb9500_last* last = (Opaque_140eb9500_last*)self->directoryEntries;  // src: GUESS (medium)
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             MemoryManager_Instance_cbuffer.Deallocate(last, false);
         }
-        self->unk1B8 = 0;
+        self->directoryEntries = 0;
     }
 }
 

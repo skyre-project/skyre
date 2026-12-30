@@ -12,9 +12,9 @@ namespace {
 // Struct_140dc7b60_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dc7b60_a1 {
     unsigned char _pad_0[0xD8];
-    unsigned char unkD8[0x18];          // D8  src: SHAPE (embedded object: address only)
-    unsigned char unkF0[0x18];          // F0  src: SHAPE (embedded object: address only)
-    Struct_140dc7b60_v4* unk108;        // 108
+    unsigned char firstFunction[0x18];          // D8  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char secondFunction[0x18];          // F0  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    Struct_140dc7b60_v4* listeners;        // 108  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dc7b60_a1) == 0x110, "Struct_140dc7b60_a1 layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_140dc7b60_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dc7b60_v4 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long count;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dc7b60_v4) == 0x10, "Struct_140dc7b60_v4 layout");
 }
@@ -34,13 +34,13 @@ extern "C" void GASFunctionRefBase_ForEachChild_GC_159d0(char** p, char* pool); 
 
 extern "C" void sub_140dc7b60(Struct_140dc7b60_a1* self, GRefCountCollector_323* prcc /* src: GUESS (medium) */) {
     GASObject_ForEachChild_GC_GRefCountBaseGC_323_ReleaseFunctor((long long)self, prcc);
-    GASFunctionRefBase_ForEachChild_GC_159d0((char**)&self->unkD8, (char*)prcc);
-    GASFunctionRefBase_ForEachChild_GC_159d0((char**)&self->unkF0, (char*)prcc);
-    Struct_140dc7b60_v4* unk108 = self->unk108;
+    GASFunctionRefBase_ForEachChild_GC_159d0((char**)&self->firstFunction, (char*)prcc);
+    GASFunctionRefBase_ForEachChild_GC_159d0((char**)&self->secondFunction, (char*)prcc);
+    Struct_140dc7b60_v4* unk108 = self->listeners;
     if (unk108) {
-        unsigned long long n = unk108->unk08;
+        unsigned long long n = unk108->count;
         for (unsigned long long i = 0; i < n; ++i) {
-            Struct_140dc7b60* object = (Struct_140dc7b60*)((char**)(*(char**)(self->unk108)))[i];
+            Struct_140dc7b60* object = (Struct_140dc7b60*)((char**)(*(char**)(self->listeners)))[i];
             if (object) {
                 --object->unk10;
                 if ((object->unk10 & 0x3ffffff) != 0) {

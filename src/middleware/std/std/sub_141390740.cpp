@@ -6,7 +6,7 @@ namespace {
 // Struct_141390740_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141390740_a2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char message[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141390740_a2) == 0x10, "Struct_141390740_a2 layout");
 }
@@ -15,7 +15,7 @@ namespace {
 // Struct_141390740_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141390740_p {
     void* unk00;                        // 00
-    unsigned long long unk08;           // 08
+    unsigned long long message;           // 08  src: GUESS (medium)
     unsigned long long unk10;           // 10
 };
 static_assert(sizeof(Struct_141390740_p) == 0x18, "Struct_141390740_p layout");
@@ -26,8 +26,8 @@ extern "C" void crt_std_exception_copy(void* from, void* to);  // 1415a9840
 extern "C" void* sub_141390740(Struct_141390740_p* self, Struct_141390740_a2* other /* src: GUESS (low) */) {
     Struct_141390740_p* p = self;
     p->unk00 = std_exception_vftable;
-    p->unk08 = 0;
+    p->message = 0;
     p->unk10 = 0;
-    crt_std_exception_copy(&other->unk08, &p->unk08);
+    crt_std_exception_copy(&other->message, &p->message);
     return self;
 }

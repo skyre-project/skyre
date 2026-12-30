@@ -10,7 +10,7 @@ namespace {
 // Struct_140a484c0_held: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a484c0_held {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140a484c0_held) == 0x10, "Struct_140a484c0_held layout");
@@ -20,11 +20,11 @@ namespace {
 // Struct_140a484c0_functor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a484c0_functor {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     int resetFlags;                          // 0C  src: GUESS (low)
-    unsigned int unk10;                 // 10
-    int unk14;                          // 14
-    void* unk18;                        // 18
+    unsigned int targetHandle;                 // 10  src: GUESS (medium)
+    int sourceHandle;                          // 14  src: GUESS (medium)
+    void* virtualMachine;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a484c0_functor) == 0x20, "Struct_140a484c0_functor layout");
 }
@@ -56,12 +56,12 @@ extern "C" bool sub_140a484c0(BSScript__Internal__VirtualMachine* self /* src: G
         else
             handle = BSUntypedPointerHandle_16_10_hNull;
         unsigned* targetHandlePtr = targetRef->GetHandle(&targetHandle);  // src: GUESS (low)
-        functor->unk08 = 0;
+        functor->refCount = 0;
         functor->resetFlags = resetFlags;
         functor->unk00 = SkyrimScript_ResetFunctor_vftable;
-        functor->unk10 = *targetHandlePtr;
-        functor->unk14 = handle;
-        functor->unk18 = self;
+        functor->targetHandle = *targetHandlePtr;
+        functor->sourceHandle = handle;
+        functor->virtualMachine = self;
         if (self)
             _InterlockedIncrement((volatile long*)&self->_refCount);
     } else {
@@ -69,10 +69,10 @@ extern "C" bool sub_140a484c0(BSScript__Internal__VirtualMachine* self /* src: G
     }
     key[0] = functor;
     if (functor)
-        _InterlockedIncrement((volatile long*)&functor->unk08);
+        _InterlockedIncrement((volatile long*)&functor->refCount);
     bool dispatched = GameVM_pInstance->QueuePostRenderCall(key);  // src: GUESS (medium)
     Struct_140a484c0_held* held = (Struct_140a484c0_held*)key[0];  // src: GUESS (medium)
-    if (held && _InterlockedExchangeAdd((volatile long*)&held->unk08, -1) == 1)
+    if (held && _InterlockedExchangeAdd((volatile long*)&held->refCount, -1) == 1)
         ((PolymorphicObject*)held)->DeletingDtor(1);
     return dispatched;  // src: GUESS (low)
 }

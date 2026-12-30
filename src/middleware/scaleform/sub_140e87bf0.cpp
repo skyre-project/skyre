@@ -7,8 +7,8 @@
 namespace {
 // Struct_140e87bf0_vertexPage: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140e87bf0_vertexPage {
-    double unk00;                       // 00
-    int unk08;                          // 08
+    double position;                       // 00  src: GUESS (medium)
+    int vertexId;                          // 08  src: GUESS (medium)
 };
 }
 extern "C" void GArrayPagedBase_allocatePage_87d10(Struct_140e87bf0* self, unsigned long long idx);  // 140e87d10
@@ -26,8 +26,8 @@ extern "C" unsigned int sub_140e87bf0(GStrokerAA* self, float x /* src: GUESS (m
     float pr[2];
     pr[0] = x;
     pr[1] = y;
-    ((Struct_140e87bf0_vertexPage*)(&((unsigned int*)vertexPage)[wordIndex]))->unk00 = *(double*)pr;
-    ((Struct_140e87bf0_vertexPage*)(&((unsigned int*)vertexPage)[wordIndex]))->unk08 = id;
+    ((Struct_140e87bf0_vertexPage*)(&((unsigned int*)vertexPage)[wordIndex]))->position = *(double*)pr;
+    ((Struct_140e87bf0_vertexPage*)(&((unsigned int*)vertexPage)[wordIndex]))->vertexId = id;
     (vertices->unk00)++;
     return (unsigned int)vertices->unk00 - 1;
 }

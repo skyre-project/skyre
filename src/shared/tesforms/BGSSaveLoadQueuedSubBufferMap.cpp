@@ -14,8 +14,8 @@
 namespace {
 // Struct_140638900_slotRecord_b: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_140638900_slotRecord_b {
-    int unk00;                          // 00
-    int unk04;                          // 04
+    int capacity;                          // 00  src: GUESS (medium)
+    int freeCount;                          // 04  src: GUESS (medium)
 };
 }
 // sub_1406388c0: constructs a 3-element array of 0x30-byte objects at a1 via the EH vector ctor iterator; returns a1.
@@ -27,7 +27,7 @@ namespace {
 // Struct_140638900_entryArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140638900_entryArray {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140638900_entryArray) == 0x18, "Struct_140638900_entryArray layout");
 }
@@ -35,7 +35,7 @@ namespace {
 // Struct_140638900_slotRecord: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_140638900_slotRecord {
     unsigned char _pad_0[0x14];
-    unsigned char unk14[0x4];  // 14  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x4];  // 14  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_18[0x18];
 };
 static_assert(sizeof(Struct_140638900_slotRecord) == 0x30, "Struct_140638900_slotRecord layout");
@@ -145,12 +145,12 @@ void BGSSaveLoadQueuedSubBufferMap::Destruct_140638900() {
     Struct_140638900_slotRecord* slotRecord = (Struct_140638900_slotRecord*)(self + 0x14);  // src: GUESS (medium) first of 3 slot records
     int slotsLeft = 3;  // src: GUESS (high) loop counter over the 3 slots
     do {
-        Struct_140638900_entryArray* entryArray = (Struct_140638900_entryArray*)*(char**)slotRecord->unk14;  // src: GUESS (medium) array of 0x18-byte entries
+        Struct_140638900_entryArray* entryArray = (Struct_140638900_entryArray*)*(char**)slotRecord->entries;  // src: GUESS (medium) array of 0x18-byte entries
         int entryCount;  // src: GUESS (medium) number of entries in the array
         if (entryArray) {
-            entryCount = ((Struct_140638900_slotRecord_b*)slotRecord)[-1].unk00;
+            entryCount = ((Struct_140638900_slotRecord_b*)slotRecord)[-1].capacity;
             if (entryCount) {
-                unsigned long long* entryCursor = &entryArray->unk10;  // src: GUESS (low) entry cursor
+                unsigned long long* entryCursor = &entryArray->next;  // src: GUESS (low) entry cursor
                 do {
                     --entryCount;
                     if (*entryCursor) {
@@ -162,14 +162,14 @@ void BGSSaveLoadQueuedSubBufferMap::Destruct_140638900() {
                     }
                     entryCursor += 3;
                 } while (entryCount);
-                entryCount = ((Struct_140638900_slotRecord_b*)slotRecord)[-1].unk00;
+                entryCount = ((Struct_140638900_slotRecord_b*)slotRecord)[-1].capacity;
             }
         } else {
             // no backing array: reset the count so the slot reads as empty
-            ((Struct_140638900_slotRecord_b*)slotRecord)[-1].unk00 = 0;
+            ((Struct_140638900_slotRecord_b*)slotRecord)[-1].capacity = 0;
             entryCount = 0;
         }
-        ((Struct_140638900_slotRecord_b*)slotRecord)[-1].unk04 = entryCount;
+        ((Struct_140638900_slotRecord_b*)slotRecord)[-1].freeCount = entryCount;
         *(int*)slotRecord = entryCount;
         ++slotRecord;
     } while (--slotsLeft);

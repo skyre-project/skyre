@@ -28,7 +28,7 @@ namespace {
 // Struct_141297710_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141297710_a1 {
     unsigned char _pad_0[0x98];
-    char* unk98;  // 98
+    char* text;  // 98  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141297710_a1) == 0xA0, "Struct_141297710_a1 layout");
 }
@@ -37,7 +37,7 @@ namespace {
 // Struct_141297710_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141297710_a2 {
     unsigned char _pad_0[0x38];
-    char* unk38;  // 38
+    char* callback;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141297710_a2) == 0x40, "Struct_141297710_a2 layout");
 }
@@ -86,8 +86,8 @@ extern "C" unsigned long long sub_141297710(Struct_141297710_a1* self /* src: GU
         ((Struct_141297710_blob*)blob)->unk4A8 = 0;
         callbackVtable = bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_vftable;
         const char* unk98 = str_Empty_19;
-        if (self->unk98)
-            unk98 = self->unk98;
+        if (self->text)
+            unk98 = self->text;
         char** globalContext = (char**)((void* (*)(char*))sub_1412b71c0)((char*)self);
         unsigned long long releaseNoteId = (unsigned long long)BSPlatform_ContentId_GetText((char*)self);
         bnet_Mods_DeleteReleaseNotes(requestSlot, *globalContext, releaseNoteId, unk98, &callbackVtable);
@@ -109,10 +109,10 @@ extern "C" unsigned long long sub_141297710(Struct_141297710_a1* self /* src: GU
         }
         std_shared_ptr_dtor_84e80(callbackHolder);
     }
-    char* unk38 = object->unk38;
+    char* unk38 = object->callback;
     if (unk38) {
         (*(void (**)(char*, char))(*(char**)unk38 + 0x20))(unk38, unk38 != (char*)object);
-        object->unk38 = nullptr;
+        object->callback = nullptr;
     }
     return result;
 }

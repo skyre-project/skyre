@@ -17,8 +17,8 @@ namespace {
 // Struct_140ec1e70_handleTable: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ec1e70_handleTable {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    unsigned int unk10;                 // 10
+    long long slots;                    // 08  src: GUESS (medium)
+    unsigned int slotCount;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140ec1e70_handleTable) == 0x18, "Struct_140ec1e70_handleTable layout");
@@ -30,8 +30,8 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" __int64 sub_140ec1e70(Struct_140ec1e70_handleTable* handleTable /* src: GUESS (medium) */) {
     __int64 result = 0;
     // Walk the slot array; each non-null slot holds a block of handles to close.
-    for (unsigned i = 0; i < handleTable->unk10;) {  // src: GUESS (low)
-        result = handleTable->unk08;
+    for (unsigned i = 0; i < handleTable->slotCount;) {  // src: GUESS (low)
+        result = handleTable->slots;
         Struct_140ec2020* slot = (Struct_140ec2020*)(result + 8ull * i);  // src: GUESS (medium)
         Struct_140ec2020* block = (Struct_140ec2020*)slot->unk00;  // src: GUESS (medium)
         if (block) {

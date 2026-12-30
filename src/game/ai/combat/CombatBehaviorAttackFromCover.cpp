@@ -19,7 +19,7 @@ namespace {
 // Struct_1408d3d20_aiState_3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408d3d20_aiState_3 {
     unsigned char _pad_0[0x128];
-    unsigned char unk128[0x8];  // 128  src: SHAPE (embedded object: address only)
+    unsigned char contextStack[0x8];  // 128  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408d3d20_aiState_3) == 0x130, "Struct_1408d3d20_aiState_3 layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_1408d3d20_target_3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408d3d20_target_3 {
     unsigned char _pad_0[0x78];
-    unsigned char unk78[0x8];  // 78  src: SHAPE (embedded object: address only)
+    unsigned char coverLocation[0x8];  // 78  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408d3d20_target_3) == 0x80, "Struct_1408d3d20_target_3 layout");
 }
@@ -35,8 +35,8 @@ namespace {
 // Struct_1408d3d20_resolvedObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408d3d20_resolvedObj {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    int unk28;                          // 28
+    unsigned char handleRefObject[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int refCount;                          // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408d3d20_resolvedObj) == 0x2C, "Struct_1408d3d20_resolvedObj layout");
 }
@@ -62,7 +62,7 @@ struct Struct_1408d3d20_target;
 namespace {
 // Struct_1408d3d20_handleSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408d3d20_handleSlot {
-    Struct_1408d3d20_target* unk00;  // 00
+    Struct_1408d3d20_target* context;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408d3d20_handleSlot) == 0x8, "Struct_1408d3d20_handleSlot layout");
 }
@@ -91,7 +91,7 @@ struct Struct_1408d3d20_combatCtx {
     unsigned char _pad_0[0x28];
     unsigned int targetId;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x9C];
-    unsigned int unkC8;  // C8
+    unsigned int useActorPointers;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x4];
     void* targetObj;  // D0  src: GUESS (low)
 };
@@ -242,18 +242,18 @@ void CombatBehaviorAttackFromCover::Enter() {
     Struct_1408d3d20_tlsData* tlsData = (Struct_1408d3d20_tlsData*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium) (TLS slot lookup)
     Struct_1408d3d20_aiState_2* aiState = (Struct_1408d3d20_aiState_2*)tlsData->aiState;  // src: GUESS (low) (TLS sub-object)
     Buf buf;
-    buf.x = _mm_loadu_si128((const __m128i*)((Struct_1408d3d20_aiState_3*)aiState)->unk128);
+    buf.x = _mm_loadu_si128((const __m128i*)((Struct_1408d3d20_aiState_3*)aiState)->contextStack);
     Struct_1408d3d20_handleSlot* handleSlot = 0;  // src: GUESS (medium) (handle slot pointer)
     if (buf.b.base)
         handleSlot = (Struct_1408d3d20_handleSlot*)(*(char**)buf.b.base + buf.b.off);
-    Struct_1408d3d20_target_2* target = (Struct_1408d3d20_target_2*)handleSlot->unk00;  // src: GUESS (low) (object behind handle)
+    Struct_1408d3d20_target_2* target = (Struct_1408d3d20_target_2*)handleSlot->context;  // src: GUESS (low) (object behind handle)
     unsigned targetFlags = target->targetFlags;  // src: GUESS (medium) (flags word)
     if ((unsigned char)(targetFlags >> 2) & 1) {
         Struct_1408d3d20_combatCtrl* combatCtrl = (Struct_1408d3d20_combatCtrl*)aiState->combatCtrl;  // src: GUESS (low) (controller)
         Struct_1408d3d20_combatCtx* combatCtx = (Struct_1408d3d20_combatCtx*)combatCtrl->combatContext;  // src: GUESS (low) (context)
         char* targetObj;  // src: GUESS (low) (resolved target object)
         unsigned targetId;  // src: GUESS (low) (target handle id)
-        if (combatCtx->unkC8) {
+        if (combatCtx->useActorPointers) {
             targetObj = (char*)combatCtx->targetObj;
             targetId = 0;
         } else {
@@ -266,9 +266,9 @@ void CombatBehaviorAttackFromCover::Enter() {
         if (targetId) {
             BSPointerHandleManagerInterface_GetSmartPointer_676c0(&buf.h.id, (char**)&resolvedObj);
             targetObj = (char*)resolvedObj;
-            target = (Struct_1408d3d20_target_2*)handleSlot->unk00;
+            target = (Struct_1408d3d20_target_2*)handleSlot->context;
         }
-        CombatPathT* newObj = CombatPathUtilities_CreatePath_eca50(targetObj, ((Struct_1408d3d20_target_3*)target)->unk78, kFloat_Neg1_copy2, 1, 0xFFFFFFFFFFFFFFFEull);  // src: GUESS (low) (new ref-counted object)
+        CombatPathT* newObj = CombatPathUtilities_CreatePath_eca50(targetObj, ((Struct_1408d3d20_target_3*)target)->coverLocation, kFloat_Neg1_copy2, 1, 0xFFFFFFFFFFFFFFFEull);  // src: GUESS (low) (new ref-counted object)
         NiRefObject* oldObj = (NiRefObject*)out->path;  // src: GUESS (medium) (previous held object)
         if ((void*)oldObj != newObj) {
             if (newObj)
@@ -279,8 +279,8 @@ void CombatBehaviorAttackFromCover::Enter() {
         }
         CombatPath_Start((long long*)out->path);
         if (resolvedObj) {
-            char* refBase = (char*)&resolvedObj->unk20;  // src: GUESS (low) (embedded ref base)
-            long prevCount = _InterlockedExchangeAdd((long*)&resolvedObj->unk28, -1);  // src: GUESS (low) (ref count before release)
+            char* refBase = (char*)&resolvedObj->handleRefObject;  // src: GUESS (low) (embedded ref base)
+            long prevCount = _InterlockedExchangeAdd((long*)&resolvedObj->refCount, -1);  // src: GUESS (low) (ref count before release)
             if (((prevCount - 1) & 0x3FF) == 0)
                 ((NiRefObject*)refBase)->DeleteThis();
         }

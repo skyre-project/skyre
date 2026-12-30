@@ -112,9 +112,9 @@ namespace {
 // Struct_1414ac550_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414ac550_found {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long parentName;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* typeIndices;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
     unsigned int count;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
@@ -125,10 +125,10 @@ namespace {
 // Struct_1414ac550_dstArray: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414ac550_dstArray {
     unsigned char _pad_0[0x8];
-    unsigned int* unk08;                // 08; src: GUESS (confidence: low) (read off the code: dstArray->unk08 -> unsigned int*)
+    unsigned int* entries;                // 08; src: GUESS (confidence: low) (read off the code: dstArray->unk08 -> unsigned int*); name src: GUESS (medium)
     unsigned int count;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    unsigned int unk18;  // 18
+    unsigned int size;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1414ac550_dstArray) == 0x20, "Struct_1414ac550_dstArray layout");
@@ -276,33 +276,33 @@ unsigned char BSScript__Internal__ReadableTypeTable::BuildTypeIndexArrayRecursiv
         node = found;
         guard.p = (__int64)node;
         if (found_ok && node &&
-            (node->unk08 == *(__int64*)GetEmptyUserEvent() ||
-             BSScript_Internal_ReadableTypeTable_BuildTypeIndexArrayRecursive(keyPtr, &node->unk08, dstArray))) {
-            unsigned needed = dstArray->unk18 + node->count;  // src: GUESS (medium)
+            (node->parentName == *(__int64*)GetEmptyUserEvent() ||
+             BSScript_Internal_ReadableTypeTable_BuildTypeIndexArrayRecursive(keyPtr, &node->parentName, dstArray))) {
+            unsigned needed = dstArray->size + node->count;  // src: GUESS (medium)
             unsigned curCount = dstArray->count;  // src: GUESS (medium)
             unsigned char grown = 1;  // src: GUESS (medium) — capacity-ensure succeeded
             if (curCount < needed) {
                 __int64 grow_alloc[2];  // src: GUESS (low) — allocator functor pair
                 grow_alloc[0] = (__int64)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
                 grow_alloc[1] = (__int64)dstArray;
-                grown = BSTArrayBase_SetAllocSize(&dstArray->unk18, grow_alloc, curCount, needed, 4);
+                grown = BSTArrayBase_SetAllocSize(&dstArray->size, grow_alloc, curCount, needed, 4);
                 grow_alloc[0] = (__int64)BSTArrayBase_IAllocatorFunctor_vftable;
             }
             if (grown) {
                 unsigned srcCount = node->count;  // src: GUESS (medium)
                 if (srcCount) {
-                    unsigned* srcIt = (unsigned int*)node->unk18;  // src: GUESS (medium)
+                    unsigned* srcIt = (unsigned int*)node->typeIndices;  // src: GUESS (medium)
                     unsigned* srcEnd = srcIt + srcCount;  // src: GUESS (medium)
                     for (; srcIt != srcEnd; ++srcIt) {
                         __int64 pushAlloc[2];  // src: GUESS (low) — allocator functor pair
                         pushAlloc[0] = (__int64)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
                         pushAlloc[1] = (__int64)dstArray;
-                        unsigned slot = BSTArrayBase_AddUninitialized(&dstArray->unk18,  // src: GUESS (medium)
+                        unsigned slot = BSTArrayBase_AddUninitialized(&dstArray->size,  // src: GUESS (medium)
                                                                       pushAlloc,
                                                                       dstArray->count, 4);
                         pushAlloc[0] = (__int64)BSTArrayBase_IAllocatorFunctor_vftable;
                         if (slot != 0xFFFFFFFFu)
-                            dstArray->unk08[slot] = *srcIt;
+                            dstArray->entries[slot] = *srcIt;
                     }
                 }
                 result = 1;

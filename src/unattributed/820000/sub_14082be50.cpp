@@ -8,7 +8,7 @@ namespace {
 // Struct_14082be50_item: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14082be50_item {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14082be50_item) == 0x10, "Struct_14082be50_item layout");
 }
@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_14082be50_item) == 0x10, "Struct_14082be50_item layo
 namespace {
 // Struct_14082be50_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14082be50_slot {
-    void* unk00;  // 00
+    void* item;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14082be50_slot) == 0x8, "Struct_14082be50_slot layout");
 }
@@ -47,11 +47,11 @@ extern "C" __int64 sub_14082be50(clib::BSTArray<void>* array /* src: GUESS (medi
                                                   array->capacity, index, 8);
         if ((char)result) {
             Struct_14082be50_slot* slot = &((Struct_14082be50_slot*)array->data)[(unsigned __int64)index];  // src: GUESS (medium) (element address)
-            slot->unk00 = src->unk00;
-            Opaque_14082be50_item* item = (Opaque_14082be50_item*)src->unk00;  // src: GUESS (medium) (element pointer)
+            slot->item = src->item;
+            Opaque_14082be50_item* item = (Opaque_14082be50_item*)src->item;  // src: GUESS (medium) (element pointer)
             if (item)
-                _InterlockedIncrement((volatile long*)((Struct_14082be50_item*)item)->unk08);  // AddRef
-            slot->unk00 = item;
+                _InterlockedIncrement((volatile long*)((Struct_14082be50_item*)item)->refCount);  // AddRef
+            slot->item = item;
         }
     } catch (...) {
         throw;

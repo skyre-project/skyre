@@ -9,7 +9,7 @@ namespace {
 struct Struct_140436400_cur {
     unsigned char _pad_0[0x8];
     void* next;                        // 08  src: GUESS (low)
-    unsigned long long unk10;           // 10
+    unsigned long long chainLink;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140436400_cur) == 0x18, "Struct_140436400_cur layout");
 }
@@ -36,10 +36,10 @@ namespace {
 // Struct_140436400_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140436400_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x4];           // 08
-    unsigned int unk0C;                 // 0C
+    unsigned char table[0x4];           // 08  src: GUESS (medium)
+    unsigned int capacity;                 // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x18];
-    unsigned long long unk28;           // 28
+    unsigned long long entries;           // 28  src: GUESS (medium)
     unsigned char lock[0x1];            // 30 only its address is used: extent unknown  // src: FO4_PDB (confidence: medium) (BSFaceGenModelMap::Lock)
 };
 static_assert(sizeof(Struct_140436400_self) == 0x38, "Struct_140436400_self layout");
@@ -98,15 +98,15 @@ extern "C" void sub_140436400(Struct_140436400_self* self /* src: GUESS (medium)
 
     Struct_140436400_cur* cur = 0;  // src: GUESS (low) (current entry pointer)
     unsigned long long end = 0;  // src: GUESS (low) (one past last entry)
-    unsigned long long base = self->unk28;  // src: GUESS (medium) (entry table base)
+    unsigned long long base = self->entries;  // src: GUESS (medium) (entry table base)
     if (base) {
-        end = base + 0x18ULL * self->unk0C;
+        end = base + 0x18ULL * self->capacity;
         bool found = false;  // src: GUESS (low) (first live entry found)
         cur = (Struct_140436400_cur*)base;
         do {
             if ((unsigned long long)cur >= end)
                 break;
-            if (cur->unk10)
+            if (cur->chainLink)
                 found = true;
             else
                 ++cur;
@@ -119,8 +119,8 @@ extern "C" void sub_140436400(Struct_140436400_self* self /* src: GUESS (medium)
 
     RefObj* p = nullptr;  // src: GUESS (low) (ref-counted object of the current entry)
     while (true) {
-        unsigned long long b = self->unk28;  // src: GUESS (low) (table base, reloaded)
-        unsigned long long finish = b ? (b + 0x18ULL * self->unk0C) : 0ULL;  // src: GUESS (low) (table end, reloaded)
+        unsigned long long b = self->entries;  // src: GUESS (low) (table base, reloaded)
+        unsigned long long finish = b ? (b + 0x18ULL * self->capacity) : 0ULL;  // src: GUESS (low) (table end, reloaded)
         if ((unsigned long long)cur == finish)
             break;
 
@@ -149,10 +149,10 @@ extern "C" void sub_140436400(Struct_140436400_self* self /* src: GUESS (medium)
             do {
                 ++cur;
                 it.cur = (unsigned long long)cur;
-            } while ((unsigned long long)cur < it.end && !cur->unk10);
+            } while ((unsigned long long)cur < it.end && !cur->chainLink);
         } else {
             EraseOut out;  // src: GUESS (low) (output of the erase helper)
-            BSTScatterTable_Erase(&self->unk08, &out, &it);
+            BSTScatterTable_Erase(&self->table, &out, &it);
             *(__m128i*)&it = _mm_loadu_si128((const __m128i*)&out);
             cur = (Struct_140436400_cur*)it.cur;
         }

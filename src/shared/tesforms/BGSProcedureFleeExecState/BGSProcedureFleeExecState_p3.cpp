@@ -64,7 +64,7 @@ namespace {
 // Struct_14046b300_handleObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14046b300_handleObj {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char handleRefCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14046b300_handleObj) == 0x10, "Struct_14046b300_handleObj layout");
 }
@@ -72,7 +72,7 @@ namespace {
 // Struct_14046b300_outPos: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14046b300_outPos {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int z;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14046b300_outPos) == 0xC, "Struct_14046b300_outPos layout");
 }
@@ -81,9 +81,9 @@ namespace {
 // Struct_14046b300_otherRef: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14046b300_otherRef {
     unsigned char _pad_0[0x54];
-    float unk54;                        // 54
-    float unk58;                        // 58
-    float unk5C;                        // 5C
+    float x;                        // 54  src: GUESS (medium)
+    float y;                        // 58  src: GUESS (medium)
+    float z;                        // 5C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14046b300_otherRef) == 0x60, "Struct_14046b300_otherRef layout");
 }
@@ -100,7 +100,7 @@ struct Struct_14046b300_self {
     unsigned char _pad_2C[0x34];
     unsigned int teleportDoorHandle;  // 60
     unsigned char _pad_64[0x5];
-    unsigned char unk69;  // 69
+    unsigned char isExterior;  // 69  src: GUESS (low)
     unsigned char _pad_6A[0x6];
 };
 static_assert(sizeof(Struct_14046b300_self) == 0x70, "Struct_14046b300_self layout");
@@ -195,9 +195,9 @@ float* BGSProcedureFleeExecState::CalculateFleePointExterior(float* outPos /* sr
     Struct_14046b300_self* self /* src: GUESS (medium) */ = (Struct_14046b300_self*)this;
     Struct_14046b300_otherRef* otherRef /* src: GUESS (medium) */ = (Struct_14046b300_otherRef*)otherRef__p;
     *(uint64_t*)outPos = 0;
-    ((Struct_14046b300_outPos*)outPos)->unk08 = 0;
+    ((Struct_14046b300_outPos*)outPos)->z = 0;
 
-    if (self->unk69 != 0) {
+    if (self->isExterior != 0) {
         pcombatActor = (char*)otherRef;
         if (allowSnap && TESObjectREFR_GetRefPersists((char*)srcRef)) {
             float searchRadius = kFloat_4000;  // src: GUESS (low)
@@ -234,16 +234,16 @@ float* BGSProcedureFleeExecState::CalculateFleePointExterior(float* outPos /* sr
             if (heldRef) {
                 spstaticTeleportDoor = nullptr;
                 Struct_14046b300_handleObj* handleObj = (Struct_14046b300_handleObj*)&static_cast<BSHandleRefObject&>(*heldRef);  // src: GUESS (medium)
-                if ((_InterlockedDecrement((volatile long*)&handleObj->unk08) & 0x3FF) == 0) {
+                if ((_InterlockedDecrement((volatile long*)&handleObj->handleRefCount) & 0x3FF) == 0) {
                     ((NiRefObject*)handleObj)->DeleteThis();
                 }
             }
         } else if (otherRef) {
             NiPoint3 dirA;  // src: GUESS (low)
-            dirA.x = srcRef->data.location.x - otherRef->unk54;
+            dirA.x = srcRef->data.location.x - otherRef->x;
             float scaleA = fFleeDistanceExterior;  // src: GUESS (low)
-            dirA.y = srcRef->data.location.y - otherRef->unk58;
-            dirA.z = srcRef->data.location.z - otherRef->unk5C;
+            dirA.y = srcRef->data.location.y - otherRef->y;
+            dirA.z = srcRef->data.location.z - otherRef->z;
             NiPoint3_Unitize(&dirA.x);
 
             float probeX = dirA.x * scaleA + srcRef->data.location.x;  // src: GUESS (low)
@@ -263,10 +263,10 @@ float* BGSProcedureFleeExecState::CalculateFleePointExterior(float* outPos /* sr
 
             if (dirA.x == outPos[0] && dirA.y == outPos[1] && dirA.z == outPos[2]) {
                 NiPoint3 dirB;  // src: GUESS (low)
-                dirB.x = otherRef->unk54 - srcRef->data.location.x;
+                dirB.x = otherRef->x - srcRef->data.location.x;
                 float scaleB = fFleeDistanceExterior;  // src: GUESS (low)
-                dirB.y = otherRef->unk58 - srcRef->data.location.y;
-                dirB.z = otherRef->unk5C - srcRef->data.location.z;
+                dirB.y = otherRef->y - srcRef->data.location.y;
+                dirB.z = otherRef->z - srcRef->data.location.z;
                 NiPoint3_Unitize(&dirB.x);
 
                 TESObjectCELL* cellB = (TESObjectCELL*)(*(void**)&srcRef->parentCell);  // src: GUESS (low)

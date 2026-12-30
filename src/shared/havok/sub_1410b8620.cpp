@@ -12,7 +12,7 @@ namespace {
 // Struct_1410b8620_shapeHolder: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410b8620_shapeHolder {
     unsigned char _pad_0[0x170];
-    unsigned char unk170[0x8];  // 170  src: SHAPE (embedded object: address only)
+    unsigned char transform[0x8];  // 170  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410b8620_shapeHolder) == 0x178, "Struct_1410b8620_shapeHolder layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_1410b8620_collObjA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410b8620_collObjA {
     unsigned char _pad_0[0x18];
-    Struct_1410b8620_rigidA* unk18;  // 18
+    Struct_1410b8620_rigidA* wrapper;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410b8620_collObjA) == 0x20, "Struct_1410b8620_collObjA layout");
 }
@@ -39,7 +39,7 @@ namespace {
 // Struct_1410b8620_collObjB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410b8620_collObjB {
     unsigned char _pad_0[0x18];
-    Struct_1410b8620_rigidA* unk18;  // 18
+    Struct_1410b8620_rigidA* wrapper;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410b8620_collObjB) == 0x20, "Struct_1410b8620_collObjB layout");
 }
@@ -48,7 +48,7 @@ namespace {
 // Struct_1410b8620_rigidA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410b8620_rigidA {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* referencedObject;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410b8620_rigidA) == 0x18, "Struct_1410b8620_rigidA layout");
 }
@@ -220,15 +220,15 @@ extern "C" void* sub_1410b8620(bhkRefObject* body /* src: GUESS (medium) */, flo
     FixedCinfo fixedCinfo(flag);
 
     Struct_1410b8620_collObjB* collObjB = (Struct_1410b8620_collObjB*)(*(void* (**)(void*))(*(uintptr_t*)body + 0x1a8))(body);  // src: GUESS (low)
-    Struct_1410b8620_rigidA* rigidB = (Struct_1410b8620_rigidA*)(collObjB ? (void*)collObjB->unk18 : nullptr);  // src: GUESS (low)
+    Struct_1410b8620_rigidA* rigidB = (Struct_1410b8620_rigidA*)(collObjB ? (void*)collObjB->wrapper : nullptr);  // src: GUESS (low)
 
     Struct_1410b8620_collObjA* collObjA = (Struct_1410b8620_collObjA*)(*(void* (**)(void*))(*(uintptr_t*)body + 0x1a0))(body);  // src: GUESS (low)
-    Struct_1410b8620_rigidA* rigidA = (Struct_1410b8620_rigidA*)(collObjA ? (void*)collObjA->unk18 : nullptr);  // src: GUESS (low)
-    fixedCinfo.bodyA = rigidA ? rigidA->unk10 : nullptr;
-    fixedCinfo.bodyB = rigidB ? rigidB->unk10 : nullptr;
+    Struct_1410b8620_rigidA* rigidA = (Struct_1410b8620_rigidA*)(collObjA ? (void*)collObjA->wrapper : nullptr);  // src: GUESS (low)
+    fixedCinfo.bodyA = rigidA ? rigidA->referencedObject : nullptr;
+    fixedCinfo.bodyB = rigidB ? rigidB->referencedObject : nullptr;
 
     Opaque_1410b8620_shapeHolder* shapeHolder = (Opaque_1410b8620_shapeHolder*)(*(void* (**)(void*))(*(uintptr_t*)body + 0x1a0))(body);  // src: GUESS (low)
-    void* shapeData = shapeHolder ? (void*)((Struct_1410b8620_shapeHolder*)shapeHolder)->unk170 : (void*)hkTransformIdentity;  // src: GUESS (low)
+    void* shapeData = shapeHolder ? (void*)((Struct_1410b8620_shapeHolder*)shapeHolder)->transform : (void*)hkTransformIdentity;  // src: GUESS (low)
     hkFixedConstraintCinfo_BuildConstraint(&fixedCinfo.vftable, shapeData);
 
     void* constraint;  // src: GUESS (medium)

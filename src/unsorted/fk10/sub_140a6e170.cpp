@@ -43,18 +43,18 @@ namespace {
 // Struct_140a6e170_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a6e170_a2 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* saveName;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
-    unsigned char unk28[0x18];          // 28
+    unsigned char version[0x18];          // 28  src: GUESS (medium)
     void* title;                        // 40  src: GUESS (low)
     unsigned char _pad_48[0x8];
-    void* unk50;  // 50
+    void* fileNames;  // 50  src: GUESS (medium)
     unsigned char _pad_58[0x8];
     unsigned int count;  // 60  src: GUESS (low)
     unsigned char _pad_64[0x4];
-    void* unk68;                        // 68
-    void* unk70;                        // 70
-    unsigned char unk78;                // 78
+    void* filesSize;                        // 68  src: GUESS (medium)
+    void* timestamp;                        // 70  src: GUESS (medium)
+    unsigned char isAchievementSafe;                // 78  src: GUESS (medium)
     unsigned char _pad_79[0x7];
 };
 static_assert(sizeof(Struct_140a6e170_a2) == 0x80, "Struct_140a6e170_a2 layout");
@@ -158,7 +158,7 @@ extern "C" void sub_140a6e170(void* a1, Struct_140a6e170_a2* info /* src: GUESS 
     unsigned int count = info->count;
     for (unsigned int i = 0; i < count; ++i) {
         TempVal tmp;
-        const char* s = ((const char**)(info->unk50))[i];
+        const char* s = ((const char**)(info->fileNames))[i];
         Opaque_140a6e170_v6* fileNode = (Opaque_140a6e170_v6*)Json_Value_ctor_7be00(tmp.buf, s);
         Value** filesArray = (Value**)Json_Value_at_7d8b0((void**)document.buf, "Files");
         Value* fileSlot = Json_Value_at_7d610(filesArray, i);
@@ -167,12 +167,12 @@ extern "C" void sub_140a6e170(void* a1, Struct_140a6e170_a2* info /* src: GUESS 
 
     {
         TempVal tmp;
-        JsonValueNode* sizeNode = (JsonValueNode*)Json_Value_ctor_7bf80(tmp.buf, (char*)info->unk68);  // src: GUESS (confidence: low) (read off the code: sizeNode -> JsonValueNode)
+        JsonValueNode* sizeNode = (JsonValueNode*)Json_Value_ctor_7bf80(tmp.buf, (char*)info->filesSize);  // src: GUESS (confidence: low) (read off the code: sizeNode -> JsonValueNode)
         Opaque_140a6e170_v10* sizeSlot = (Opaque_140a6e170_v10*)Json_Value_at_7d8b0((void**)document.buf, "FilesSize");
         Json_Value_assign((char*)sizeSlot, (char*)sizeNode);
     }
 
-    RecGuard rec((const Rec*)&info->unk28);
+    RecGuard rec((const Rec*)&info->version);
 
     {
         char numBuf[24];
@@ -239,14 +239,14 @@ extern "C" void sub_140a6e170(void* a1, Struct_140a6e170_a2* info /* src: GUESS 
 
     {
         TempVal holderJson;
-        Opaque_140a6e170_v26* timestampNode = (Opaque_140a6e170_v26*)Json_Value_ctor_7bf80(holderJson.buf, (char*)info->unk70);
+        Opaque_140a6e170_v26* timestampNode = (Opaque_140a6e170_v26*)Json_Value_ctor_7bf80(holderJson.buf, (char*)info->timestamp);
         Opaque_140a6e170_v27* timestampSlot = (Opaque_140a6e170_v27*)Json_Value_at_7d8b0((void**)document.buf, "Timestamp");
         Json_Value_assign((char*)timestampSlot, (char*)timestampNode);
     }
 
     {
         TempVal holderJson;
-        Opaque_140a6e170_v28* achievementNode = (Opaque_140a6e170_v28*)Json_Value_ctor_7bfa0(holderJson.buf, (char*)(uintptr_t)(info->unk78));
+        Opaque_140a6e170_v28* achievementNode = (Opaque_140a6e170_v28*)Json_Value_ctor_7bfa0(holderJson.buf, (char*)(uintptr_t)(info->isAchievementSafe));
         Opaque_140a6e170_v29* achievementSlot = (Opaque_140a6e170_v29*)Json_Value_at_7d8b0((void**)document.buf, "AchievementSafe");
         Json_Value_assign((char*)achievementSlot, (char*)achievementNode);
     }
@@ -255,8 +255,8 @@ extern "C" void sub_140a6e170(void* a1, Struct_140a6e170_a2* info /* src: GUESS 
         TempVal holderJson;
         JsonValueNode* documentNode = (JsonValueNode*)Json_Value_ctor_7bad0((__int64)holderJson.buf, (__int64)document.buf);  // src: GUESS (confidence: low) (read off the code: documentNode -> JsonValueNode)
         const char* key = defStr;
-        if (info->unk18) {
-            key = (const char*)info->unk18;
+        if (info->saveName) {
+            key = (const char*)info->saveName;
         }
         Opaque_140a6e170_v31* keySlot = (Opaque_140a6e170_v31*)Json_Value_at_7d8b0((void**)root, key);
         Json_Value_assign((char*)keySlot, (char*)documentNode);

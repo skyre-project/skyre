@@ -20,7 +20,7 @@ namespace {
 struct Struct_1404e45b0_writer {
     Struct_1404e45b0_unk00* unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* writeCursor;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404e45b0_writer) == 0x18, "Struct_1404e45b0_writer layout");
 }
@@ -48,8 +48,8 @@ char MasterFilePathingStreamWriteToBuffer::DoWrite(const void** stream /* src: G
     // vtable slot 4 (0x20) of the writer is called with the count before the copy
     (*(void (**)(void*, unsigned int))(writer->unk00)->unk20)(writer, count);
     if (count) {
-        crt_memcpy_s_0c240(writer->unk10, count, *stream, count);
-        writer->unk10 = (char*)writer->unk10 + count;
+        crt_memcpy_s_0c240(writer->writeCursor, count, *stream, count);
+        writer->writeCursor = (char*)writer->writeCursor + count;
     }
     return 1;
 }

@@ -8,8 +8,8 @@
 namespace {
 // Struct_1409fa8b0_lock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409fa8b0_lock {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int ownerThread;                 // 00  src: GUESS (medium)
+    unsigned int lockCount;                 // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409fa8b0_lock) == 0x8, "Struct_1409fa8b0_lock layout");
 }
@@ -71,13 +71,13 @@ extern "C" void sub_1409fa8b0(BSTEventSource* self /* src: GUESS (high) */, long
     }
     if (lock) {
         _mm_lfence();
-        if (lock->unk00 == GetCurrentThreadId()) {
-            if (lock->unk04 == 1) {
-                lock->unk00 = 0;
+        if (lock->ownerThread == GetCurrentThreadId()) {
+            if (lock->lockCount == 1) {
+                lock->ownerThread = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&lock->unk04, 0, 1);
+                _InterlockedCompareExchange((volatile long*)&lock->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&lock->unk04);
+                _InterlockedDecrement((volatile long*)&lock->lockCount);
             }
         }
     }

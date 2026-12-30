@@ -86,9 +86,9 @@ namespace {
 struct Struct_140e48710_selfBytes {
     Struct_140e48710_unk00* unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* styledText;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x1B0];
-    unsigned char unk1C8;  // 1C8
+    unsigned char flags;  // 1C8  src: GUESS (medium)
     unsigned char _pad_1C9[0x7];
 };
 static_assert(sizeof(Struct_140e48710_selfBytes) == 0x1D0, "Struct_140e48710_selfBytes layout");
@@ -756,7 +756,7 @@ namespace {
 struct Struct_140e4c870_pGlyph {
     unsigned char _pad_0[0x2];
     unsigned short adv;               // 02  src: GUESS (low)
-    unsigned short unk04;               // 04
+    unsigned short lengthAndFlags;               // 04  src: GUESS (medium)
     unsigned short flags;               // 06  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e4c870_pGlyph) == 0x8, "Struct_140e4c870_pGlyph layout");
@@ -765,21 +765,21 @@ namespace {
 // Struct_140e4c870_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e4c870_a2 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long rightAndBottom;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e4c870_a2) == 0x10, "Struct_140e4c870_a2 layout");
 }
 namespace {
 // Struct_140e4c870_line: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e4c870_line {
-    unsigned int unk00;  // 00
+    unsigned int flags;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     unsigned int startPos;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    int unk10;  // 10
+    int lineTop;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x2];
-    unsigned short unk16;               // 16
-    int unk18;                          // 18
+    unsigned short shortHeight;               // 16  src: GUESS (medium)
+    int height;                          // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140e4c870_line) == 0x20, "Struct_140e4c870_line layout");
@@ -852,9 +852,9 @@ namespace {
 // Struct_140e4cf30_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e4cf30_cur {
     unsigned char _pad_0[0x2];
-    unsigned short unk02;               // 02
-    unsigned short unk04;               // 04
-    unsigned short unk06;               // 06
+    unsigned short advance;               // 02  src: GUESS (medium)
+    unsigned short lengthAndFlags;               // 04  src: GUESS (medium)
+    unsigned short flags;               // 06  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e4cf30_cur) == 0x8, "Struct_140e4cf30_cur layout");
 }
@@ -1073,7 +1073,7 @@ namespace {
 // Struct_140e4faf0_candidate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e4faf0_candidate {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int lineTop;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140e4faf0_candidate) == 0x18, "Struct_140e4faf0_candidate layout");
@@ -1081,16 +1081,16 @@ static_assert(sizeof(Struct_140e4faf0_candidate) == 0x18, "Struct_140e4faf0_cand
 namespace {
 // Struct_140e4faf0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e4faf0_entry {
-    unsigned int unk00;  // 00
+    unsigned int flags;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0xC];
-    int unk10;  // 10
+    int lineTop;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x2];
-    unsigned short unk16;               // 16
-    unsigned int unk18;                 // 18
+    unsigned short shortHeight;               // 16  src: GUESS (medium)
+    unsigned int height;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x1];
-    unsigned char unk1D;  // 1D
+    unsigned char shortLeading;  // 1D  src: GUESS (medium)
     unsigned char _pad_1E[0xA];
-    unsigned short unk28;  // 28
+    unsigned short leading;  // 28  src: GUESS (medium)
     unsigned char _pad_2A[0x6];
 };
 static_assert(sizeof(Struct_140e4faf0_entry) == 0x30, "Struct_140e4faf0_entry layout");
@@ -1107,8 +1107,8 @@ namespace {
 // Struct_140e500c0_children: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e500c0_children {
     unsigned char _pad_0[0x18];
-    char* unk18;                        // 18
-    unsigned int unk20;                 // 20
+    char* paragraphs;                        // 18  src: GUESS (medium)
+    unsigned int count;                 // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140e500c0_children) == 0x28, "Struct_140e500c0_children layout");
@@ -1125,7 +1125,7 @@ namespace {
 // Struct_140e500c0_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e500c0_child {
     unsigned char _pad_0[0x18];
-    Struct_140e500c0_child_unk18* unk18;  // 18
+    Struct_140e500c0_child_unk18* format;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e500c0_child) == 0x20, "Struct_140e500c0_child layout");
 }
@@ -1138,16 +1138,16 @@ void Scaleform__Render__Text__DocView::AppendText(const char* str /* src: GUESS 
     SKD_FN(140e48710);
     Doc* self = (Doc*)this;
     Struct_140e48710_selfBytes* selfBytes = (Struct_140e48710_selfBytes*)self;  // src: GUESS (low) (byte view of self, used for raw offsets)
-    long long rangeLen = StyledText_GetTextLength(selfBytes->unk10);  // src: GUESS (medium) (length from range lookup)
+    long long rangeLen = StyledText_GetTextLength(selfBytes->styledText);  // src: GUESS (medium) (length from range lookup)
     long long pfmt;  // src: GUESS (low) (out-param of sub_140e41ca0, passed to 3c400)
     long long fmt;  // src: GUESS (low) (out-param of sub_140e41ca0, passed to 3c400)
-    if (rangeLen && GFxStyledText_GetTextAndParagraphFormat(selfBytes->unk10, &fmt, &pfmt, rangeLen - 1)) {
-        GFxStyledText_AppendString(selfBytes->unk10, str, len,
-                                   (~((unsigned)selfBytes->unk1C8 >> 3)) & 1,
+    if (rangeLen && GFxStyledText_GetTextAndParagraphFormat(selfBytes->styledText, &fmt, &pfmt, rangeLen - 1)) {
+        GFxStyledText_AppendString(selfBytes->styledText, str, len,
+                                   (~((unsigned)selfBytes->flags >> 3)) & 1,
                                    (char*)fmt, (void*)pfmt);
     } else {
-        sub_140e3c3e0(selfBytes->unk10, str, len,
-                      (~((unsigned)selfBytes->unk1C8 >> 3)) & 1);
+        sub_140e3c3e0(selfBytes->styledText, str, len,
+                      (~((unsigned)selfBytes->flags >> 3)) & 1);
     }
     (*(void (**)(void*, int))(selfBytes->unk00)->unk08)(selfBytes, 6);
 }
@@ -1509,7 +1509,7 @@ bool Scaleform__Render__Text__DocView::GetCharBoundaries(float* bounds /* src: G
     if (lineIt.arr && (uint64_t)(uint32_t)lineIt.idx < lineIt.arr[1] && lineIt.idx >= 0) {
         Struct_140e4c870_line* line = (Struct_140e4c870_line*)((char**)lineIt.arr[0])[(uint32_t)lineIt.idx];
         uint32_t startPos = line->startPos;
-        if ((line->unk00 >> 31) != 0) {
+        if ((line->flags >> 31) != 0) {
             startPos &= 0xFFFFFFu;
             if (startPos == 0xFFFFFFu)
                 startPos = 0xFFFFFFFFu;
@@ -1530,7 +1530,7 @@ bool Scaleform__Render__Text__DocView::GetCharBoundaries(float* bounds /* src: G
                 if (((flags >> 8) & 1) == 0) {
                     *(uint64_t*)bounds = 0;
                     res = true;
-                    ((Struct_140e4c870_a2*)bounds)->unk08 = 0;
+                    ((Struct_140e4c870_a2*)bounds)->rightAndBottom = 0;
 
                     int32_t adv = pGlyph->adv;
                     uint8_t negFlag = (*(uint8_t*)&pGlyph->flags >> 6) & 1;
@@ -1542,15 +1542,15 @@ bool Scaleform__Render__Text__DocView::GetCharBoundaries(float* bounds /* src: G
                     bounds[2] = fAdv;
 
                     int32_t h;
-                    if ((line->unk00 >> 31) != 0)
-                        h = line->unk16;
+                    if ((line->flags >> 31) != 0)
+                        h = line->shortHeight;
                     else
-                        h = line->unk18;
+                        h = line->height;
 
                     float x = (float)advSum + 40.0f;
                     float fH = h;
                     bounds[3] = fH;
-                    float y = line->unk10;
+                    float y = line->lineTop;
                     bounds[2] = fAdv + x;
                     bounds[0] = x + 0.0f;
                     bounds[3] = fH + y;
@@ -1566,13 +1566,13 @@ bool Scaleform__Render__Text__DocView::GetCharBoundaries(float* bounds /* src: G
             uint32_t cnt = glyphIt.count;
             advSum += step;
             if (!cnt) {
-                cnt = pGlyph->unk04 >> 12;
+                cnt = pGlyph->lengthAndFlags >> 12;
                 glyphIt.count = cnt;
             }
 
             ++pGlyph;
             glyphIt.cur = (uint64_t)pGlyph;
-            if ((pGlyph->unk04 & 0xF000) != 0 && cnt && !GHighlighterPosIterator_IsFinished(glyphIt.subIter)) {
+            if ((pGlyph->lengthAndFlags & 0xF000) != 0 && cnt && !GHighlighterPosIterator_IsFinished(glyphIt.subIter)) {
                 GHighlighterPosIterator_add(glyphIt.subIter, (char*)(uintptr_t)glyphIt.count);
                 glyphIt.count = 0;
             }
@@ -1688,25 +1688,25 @@ unsigned long long Scaleform__Render__Text__DocView::GetCursorPosInLineByOffset(
     unsigned result = 0;  // src: GUESS (medium)
     // walk the 8-byte records until the target position is crossed
     while (scan.cur && scan.cur < scan.end) {
-        unsigned step = ((Struct_140e4cf30_cur*)scan.cur)->unk02;  // src: GUESS (low)
-        unsigned short flags = ((Struct_140e4cf30_cur*)scan.cur)->unk06;  // src: GUESS (low)
+        unsigned step = ((Struct_140e4cf30_cur*)scan.cur)->advance;  // src: GUESS (low)
+        unsigned short flags = ((Struct_140e4cf30_cur*)scan.cur)->flags;  // src: GUESS (low)
         if (flags & 0x40)
-            step = -((Struct_140e4cf30_cur*)scan.cur)->unk02;
+            step = -((Struct_140e4cf30_cur*)scan.cur)->advance;
         if ((float)(unsigned int)(step + accum) > target) {
             if ((target - (float)accum) > (float)(step >> 1))
-                result += ((Struct_140e4cf30_cur*)scan.cur)->unk04 >> 0xC;
+                result += ((Struct_140e4cf30_cur*)scan.cur)->lengthAndFlags >> 0xC;
             break;
         }
         accum += step;
         if ((flags & 0x100) == 0)
-            result += ((Struct_140e4cf30_cur*)scan.cur)->unk04 >> 0xC;
+            result += ((Struct_140e4cf30_cur*)scan.cur)->lengthAndFlags >> 0xC;
         unsigned cached = scan.b4;  // src: GUESS (low)
         if (!scan.b4) {
-            cached = ((Struct_140e4cf30_cur*)scan.cur)->unk04 >> 0xC;
+            cached = ((Struct_140e4cf30_cur*)scan.cur)->lengthAndFlags >> 0xC;
             scan.b4 = cached;
         }
         scan.cur += 8;
-        if ((((Struct_140e4cf30_cur*)scan.cur)->unk04 & 0xF000) != 0 && cached && !GHighlighterPosIterator_IsFinished(scan.v14)) {
+        if ((((Struct_140e4cf30_cur*)scan.cur)->lengthAndFlags & 0xF000) != 0 && cached && !GHighlighterPosIterator_IsFinished(scan.v14)) {
             GHighlighterPosIterator_add(scan.v14, (char*)(size_t)scan.b4);
             scan.b4 = 0;
         }
@@ -2051,16 +2051,16 @@ char Scaleform__Render__Text__DocView::SetBottomVScroll(unsigned int targetIndex
     Struct_140e4faf0_entry* entry = (Struct_140e4faf0_entry*)items[index];  // src: GUESS (medium)
     unsigned int lineHeight;  // src: GUESS (low)
     int extraSpacing;  // src: GUESS (low)
-    if (((entry->unk00) >> 31) != 0) {
-        int8_t d = entry->unk1D;
-        lineHeight = entry->unk16;
+    if (((entry->flags) >> 31) != 0) {
+        int8_t d = entry->shortLeading;
+        lineHeight = entry->shortHeight;
         extraSpacing = (d <= 0) ? 0 : (int)d;
     } else {
-        int16_t d = entry->unk28;
-        lineHeight = entry->unk18;
+        int16_t d = entry->leading;
+        lineHeight = entry->height;
         extraSpacing = (d <= 0) ? 0 : (int)d;
     }
-    int itemBottom = entry->unk10 + extraSpacing + lineHeight;  // src: GUESS (low)
+    int itemBottom = entry->lineTop + extraSpacing + lineHeight;  // src: GUESS (low)
     unsigned int topIndex = targetIndex;  // src: GUESS (medium)
     float scrollThreshold = ((float)itemBottom - self->unk80) + self->unk78;  // src: GUESS (low)
     // Walk upward from the target until an item's top sits within the viewport threshold.
@@ -2071,7 +2071,7 @@ char Scaleform__Render__Text__DocView::SetBottomVScroll(unsigned int targetIndex
         if ((int32_t)targetIndex < 0)
             break;
         Struct_140e4faf0_candidate* candidate = (Struct_140e4faf0_candidate*)items[(uint32_t)targetIndex];  // src: GUESS (low)
-        if (scrollThreshold > (float)(candidate->unk10))
+        if (scrollThreshold > (float)(candidate->lineTop))
             break;
         topIndex = index;
         --targetIndex;
@@ -2156,15 +2156,15 @@ void Scaleform__Render__Text__DocView::SetViewRect(float* r /* src: GUESS (mediu
                 goto bad;
             children = (Struct_140e500c0_children*)self->unk10;
             idx = 0;
-            if (children->unk20 != 0) {
+            if (children->count != 0) {
                 do {
-                    if (idx < (unsigned)*(unsigned long long*)&children->unk20)
-                        child = (Struct_140e500c0_child*)((char**)children->unk18)[idx];
+                    if (idx < (unsigned)*(unsigned long long*)&children->count)
+                        child = (Struct_140e500c0_child*)((char**)children->paragraphs)[idx];
                     else
                         child = 0;
-                    if ((child->unk18->unk1A & 0x600) != 0) goto bad;
+                    if ((child->format->unk1A & 0x600) != 0) goto bad;
                     idx = idx + 1;
-                } while (idx < children->unk20);
+                } while (idx < children->count);
             }
         }
         newHeight = (unsigned)(long long)(self->unk164 - self->unk15C);

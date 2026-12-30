@@ -534,8 +534,8 @@ namespace {
 // Struct_1406fde70_heldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406fde70_heldRef {
     unsigned char _pad_0[0x20];
-    Struct_1406fde70_unk20* unk20;      // 20
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    Struct_1406fde70_unk20* handleRefObject;      // 20  src: GUESS (medium)
+    unsigned char refCount[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406fde70_heldRef) == 0x30, "Struct_1406fde70_heldRef layout");
 }
@@ -543,7 +543,7 @@ namespace {
 // Struct_1406fde70_otherRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406fde70_otherRef {
     unsigned char _pad_0[0xD8];
-    unsigned int unkD8;  // D8
+    unsigned int procedureType;  // D8  src: GUESS (low)
     unsigned char _pad_DC[0x4];
 };
 static_assert(sizeof(Struct_1406fde70_otherRef) == 0xE0, "Struct_1406fde70_otherRef layout");
@@ -554,7 +554,7 @@ struct Struct_1406fde70_slot {
     unsigned char _pad_0[0x8];
     Struct_1406fde70_otherRef* otherRef;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int targetHandle;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1406fde70_slot) == 0x20, "Struct_1406fde70_slot layout");
@@ -1401,21 +1401,21 @@ void AIProcess::NotifyGuardAboutActivation(Actor* actor /* src: GUESS (medium) *
                 for (;;) {
                     Struct_1406fde70_slot* slot = (Struct_1406fde70_slot*)slots[slotIndex];  // src: GUESS (low)
                     Struct_1406fde70_otherRef* otherRef = slot->otherRef;  // src: GUESS (low)
-                    unsigned handle = slot->unk18;  // src: GUESS (low)
+                    unsigned handle = slot->targetHandle;  // src: GUESS (low)
                     char* resolved[2];  // src: GUESS (low)
                     resolved[0] = 0;
                     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, resolved);
                     heldRef = (Struct_1406fde70_heldRef*)resolved[0];
                     if (otherRef) {
-                        if (otherRef->unkD8 == 0x27 && resolved[0] == expectedRef && actor->CanAttackActor((Actor*)validTarget)) {
+                        if (otherRef->procedureType == 0x27 && resolved[0] == expectedRef && actor->CanAttackActor((Actor*)validTarget)) {
                             foundMatch = true;
                             break;
                         }
                     }
                     // release the handle's ref; the last holder destroys the object
                     if (heldRef) {
-                        if ((_InterlockedExchangeAdd((volatile long*)&heldRef->unk28, -1) - 1 & 0x3FF) == 0)
-                            ((NiRefObject*)&heldRef->unk20)->DeleteThis();
+                        if ((_InterlockedExchangeAdd((volatile long*)&heldRef->refCount, -1) - 1 & 0x3FF) == 0)
+                            ((NiRefObject*)&heldRef->handleRefObject)->DeleteThis();
                     }
                     if (++slotIndex >= 2)
                         return;
@@ -1423,8 +1423,8 @@ void AIProcess::NotifyGuardAboutActivation(Actor* actor /* src: GUESS (medium) *
                 if (foundMatch) {
                     AIProcess_EnterCombat(this, actor, (long long)validTarget, 0);
                     // release the ref kept from the matched slot
-                    if (heldRef && (_InterlockedExchangeAdd((volatile long*)&heldRef->unk28, -1) - 1 & 0x3FF) == 0)
-                        ((NiRefObject*)&heldRef->unk20)->DeleteThis();
+                    if (heldRef && (_InterlockedExchangeAdd((volatile long*)&heldRef->refCount, -1) - 1 & 0x3FF) == 0)
+                        ((NiRefObject*)&heldRef->handleRefObject)->DeleteThis();
                 }
             } else if (actor->CanAttackActor((Actor*)validTarget)) {
                 AIProcess_EnterCombat(this, actor, (long long)validTarget, 0);

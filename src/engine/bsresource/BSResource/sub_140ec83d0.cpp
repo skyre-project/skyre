@@ -17,8 +17,8 @@ namespace {
 // Struct_140ec83d0_DAT_14331b4c0: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140ec83d0_DAT_14331b4c0 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x1C];          // 10
-    int unk2C;                          // 2C
+    unsigned char entryTree[0x1C];          // 10  src: GUESS (medium)
+    int treeDepth;                          // 2C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ec83d0_DAT_14331b4c0) == 0x30, "Struct_140ec83d0_DAT_14331b4c0 layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_140ec83d0_cachedRec_v: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140ec83d0_cachedRec_v {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];           // 18
+    unsigned char name[0x8];           // 18  src: GUESS (medium)
     void* streamRef;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ec83d0_cachedRec_v) == 0x28, "Struct_140ec83d0_cachedRec_v layout");
@@ -39,7 +39,7 @@ namespace {
 // Struct_140ec83d0_slotBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ec83d0_slotBlock {
     unsigned char _pad_0[0x3FC];
-    unsigned int unk3FC;  // 3FC
+    unsigned int entryCount;  // 3FC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ec83d0_slotBlock) == 0x400, "Struct_140ec83d0_slotBlock layout");
 }
@@ -48,9 +48,9 @@ namespace {
 // Struct_140ec83d0_cachedRec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ec83d0_cachedRec {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int sizeAndFlags;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x10];
-    void* unk20;  // 20
+    void* stream;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ec83d0_cachedRec) == 0x28, "Struct_140ec83d0_cachedRec layout");
 }
@@ -80,25 +80,25 @@ struct Holder {
 
 extern "C" void sub_140ec83d0(Struct_140ec8080* self /* src: GUESS (medium) */, Struct_140ec9c20* key /* src: GUESS (medium) */, void** stream /* src: GUESS (medium) */) {
     BPlusTreeCursorState* keyPtr = (BPlusTreeCursorState*)&self->unk08[0];  // src: GUESS (medium) key hash slot inside cursor
-    if (BSResource_BPlusTree_FindWithCursor(((Struct_140ec83d0_DAT_14331b4c0*)g_BSResource_InitEntryDB_ptr)->unk10, keyPtr, key)) {
-        int depth = ((Struct_140ec83d0_DAT_14331b4c0*)g_BSResource_InitEntryDB_ptr)->unk2C;  // src: GUESS (medium) tree depth
+    if (BSResource_BPlusTree_FindWithCursor(((Struct_140ec83d0_DAT_14331b4c0*)g_BSResource_InitEntryDB_ptr)->entryTree, keyPtr, key)) {
+        int depth = ((Struct_140ec83d0_DAT_14331b4c0*)g_BSResource_InitEntryDB_ptr)->treeDepth;  // src: GUESS (medium) tree depth
         if ((self->unkA8) == depth) {
             unsigned lastLevel = depth - 1;  // src: GUESS (medium) deepest slot level
             Struct_140ec83d0_slotBlock* slotBlock = (Struct_140ec83d0_slotBlock*)(F_(char*, (char*)self, 0x10 * (unsigned long long)lastLevel + 8));  // src: GUESS (low)
             unsigned slotIdx = F_(unsigned, (char*)self, 4 * (unsigned long long)lastLevel + 0x88);  // src: GUESS (low)
-            if (slotIdx < (slotBlock->unk3FC & 0x7fffffffu)) {
+            if (slotIdx < (slotBlock->entryCount & 0x7fffffffu)) {
                 Struct_140ec83d0_cachedRec* rec = (Struct_140ec83d0_cachedRec*)(F_(char*, slotBlock, 8 * (unsigned long long)slotIdx));  // src: GUESS (medium)
                 self->unkB0 = rec;
-                if (rec->unk0C < 0) {
+                if (rec->sizeAndFlags < 0) {
                     TagScope tag(8);  // src: GUESS (low) alloc-tag scope guard
                     Struct_140ec83d0_cachedRec_v* cachedRec = (Struct_140ec83d0_cachedRec_v*)((char*)self->unkB0);  // src: GUESS (medium)
                     volatile long* streamRef = (volatile long*)cachedRec->streamRef;  // src: GUESS (medium) held stream ref
                     if (streamRef && _InterlockedExchangeAdd(streamRef, -1) == 1) BSResource_ArchiveStream_dtor_ca520((void*)streamRef, 1);
-                    BSFixedString_Release(cachedRec->unk18);
+                    BSFixedString_Release(cachedRec->name);
                     BSResourceStreamRequest_ctor(self->unkB0, key, stream);
                     return;
                 } else {
-                    BSTSmartPointer_assign_c6ab0(&rec->unk20, stream);
+                    BSTSmartPointer_assign_c6ab0(&rec->stream, stream);
                     return;
                 }
             }
@@ -107,5 +107,5 @@ extern "C" void sub_140ec83d0(Struct_140ec8080* self /* src: GUESS (medium) */, 
     TagScope tag(8);  // src: GUESS (low) alloc-tag scope guard
     Holder holder;  // src: GUESS (medium) owns the new record until insert
     holder.p = new Rec((void*)key, (void*)stream);
-    BTree_InsertIntoBlockList(((Struct_140ec83d0_DAT_14331b4c0*)g_BSResource_InitEntryDB_ptr)->unk10, keyPtr, &holder, &self->unkB0, 0);
+    BTree_InsertIntoBlockList(((Struct_140ec83d0_DAT_14331b4c0*)g_BSResource_InitEntryDB_ptr)->entryTree, keyPtr, &holder, &self->unkB0, 0);
 }

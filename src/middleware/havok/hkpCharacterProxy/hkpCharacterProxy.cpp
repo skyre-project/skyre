@@ -23,7 +23,7 @@ namespace {
 // Struct_140ba0bb0_off: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ba0bb0_off {
     unsigned char _pad_0[0x30];
-    char* unk30;  // 30
+    char* collidable;  // 30  src: GUESS (medium)
 };
 }
 
@@ -31,7 +31,7 @@ namespace {
 // Struct_140ba0ff0_i: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ba0ff0_i {
     unsigned char _pad_0[0x48];
-    char* unk48;  // 48
+    char* rigidBody;  // 48  src: GUESS (medium)
 };
 }
 
@@ -39,8 +39,8 @@ namespace {
 // Struct_140ba0bb0_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ba0bb0_a1_2 {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
-    int unk18;                          // 18
+    long long manifold;                    // 10  src: GUESS (low)
+    int manifoldCount;                          // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140ba0bb0_a1_2) == 0x20, "Struct_140ba0bb0_a1_2 layout");
@@ -90,9 +90,9 @@ namespace {
 // Struct_140ba0bb0_ent: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ba0bb0_ent {
     unsigned char _pad_0[0x20];
-    signed char unk20;  // 20
+    signed char ownerOffset;  // 20  src: GUESS (medium)
     unsigned char _pad_21[0x7];
-    char unk28;  // 28
+    char ownerType;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ba0bb0_ent) == 0x29, "Struct_140ba0bb0_ent layout");
 }
@@ -101,7 +101,7 @@ namespace {
 // Struct_140ba0ff0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ba0ff0_this {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char entityListener[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ba0ff0_this) == 0x18, "Struct_140ba0ff0_this layout");
 }
@@ -148,7 +148,7 @@ namespace {
 // Struct_140ba0ff0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ba0ff0_v9 {
     unsigned char _pad_0[0x48];
-    char* unk48;  // 48
+    char* rigidBody;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ba0ff0_v9) == 0x50, "Struct_140ba0ff0_v9 layout");
 }
@@ -467,17 +467,17 @@ long long* hkpCharacterProxy::EntityRemovedCallback(hkpWorldObject* entity /* sr
         }
     }
     {
-        int lastSlot = (((Struct_140ba0bb0_a1_2*)((hkpCharacterProxy*)this))->unk18) - 1;
+        int lastSlot = (((Struct_140ba0bb0_a1_2*)((hkpCharacterProxy*)this))->manifoldCount) - 1;
         long long lastSlotWide = lastSlot;
         if (lastSlot >= 0) {
             long long off = (long long)lastSlot << 6;
             do {
-                Struct_140ba0bb0_ent* ent = (Struct_140ba0bb0_ent*)((Struct_140ba0bb0_off*)((char*)off + (((Struct_140ba0bb0_a1_2*)((hkpCharacterProxy*)this))->unk10)))->unk30;
-                char* obj = (ent->unk28 == 1) ? (char*)ent + ent->unk20 : (char*)0;
+                Struct_140ba0bb0_ent* ent = (Struct_140ba0bb0_ent*)((Struct_140ba0bb0_off*)((char*)off + (((Struct_140ba0bb0_a1_2*)((hkpCharacterProxy*)this))->manifold)))->collidable;
+                char* obj = (ent->ownerType == 1) ? (char*)ent + ent->ownerOffset : (char*)0;
                 if (obj == (char*)entity) {
-                    long long nc = --(((Struct_140ba0bb0_a1_2*)((hkpCharacterProxy*)this))->unk18);
+                    long long nc = --(((Struct_140ba0bb0_a1_2*)((hkpCharacterProxy*)this))->manifoldCount);
                     if ((int)nc != lastSlot) {
-                        long long base = (((Struct_140ba0bb0_a1_2*)((hkpCharacterProxy*)this))->unk10);
+                        long long base = (((Struct_140ba0bb0_a1_2*)((hkpCharacterProxy*)this))->manifold);
                         long long* d = (long long*)(off + base);
                         long long delta = (base + (nc << 6)) - (long long)d;
                         long long c8 = 8;
@@ -566,9 +566,9 @@ void hkpCharacterProxy::processTriggerVolumes(uintptr_t* volumes /* src: GUESS (
             }
             if ((*(unsigned char*)volumes & 1) == 0) {
                 if (this)
-                    ((void (*)(char* s, void* key))hkpEntity_removeEntityListener)(volume->unk48, (char*)((Struct_140ba0ff0_this*)this)->unk10);
+                    ((void (*)(char* s, void* key))hkpEntity_removeEntityListener)(volume->rigidBody, (char*)((Struct_140ba0ff0_this*)this)->entityListener);
                 else
-                    ((void (*)(char* s, void* key))hkpEntity_removeEntityListener)(volume->unk48, 0);
+                    ((void (*)(char* s, void* key))hkpEntity_removeEntityListener)(volume->rigidBody, 0);
                 rr = 2;
                 goto L26;
             }
@@ -584,9 +584,9 @@ void hkpCharacterProxy::processTriggerVolumes(uintptr_t* volumes /* src: GUESS (
                 arr.data[arr.count] = (void*)volume;
                 arr.count++;
                 if (this)
-                    hkpEntity_addEntityListener(volume->unk48, (char*)((Struct_140ba0ff0_this*)this)->unk10);
+                    hkpEntity_addEntityListener(volume->rigidBody, (char*)((Struct_140ba0ff0_this*)this)->entityListener);
                 else
-                    hkpEntity_addEntityListener(volume->unk48, 0);
+                    hkpEntity_addEntityListener(volume->rigidBody, 0);
                 rr = 1;
             } else {
                 rr = 3;
@@ -604,7 +604,7 @@ L29:
     cnt = this->overlappingTriggerVolumes.size;
     for (i = 0; i < cnt; i++) {
         tab = (void**)this->overlappingTriggerVolumes.data;
-        ((void (*)(char* s, void* key))hkpEntity_removeEntityListener)(((Struct_140ba0ff0_i*)tab[i])->unk48, (char*)((Struct_140ba0ff0_this*)this)->unk10);
+        ((void (*)(char* s, void* key))hkpEntity_removeEntityListener)(((Struct_140ba0ff0_i*)tab[i])->rigidBody, (char*)((Struct_140ba0ff0_this*)this)->entityListener);
         tab = (void**)this->overlappingTriggerVolumes.data;
         o = (char*)tab[i];
         (*(void (**)(void*, char*, int))(*(char**)o + 0x18))(o, (char*)this, 2);

@@ -15,7 +15,7 @@ struct Struct_140d8db40_p_3 {
     int unk40;                          // 40
     unsigned char _pad_44[0x5];
     unsigned char unk49[0x2];           // 49  src: SHAPE (embedded object: address only)
-    unsigned char unk4B;                // 4B
+    unsigned char colorAlpha;                // 4B  src: GUESS (low)
     unsigned char _pad_4C[0x4];
 };
 static_assert(sizeof(Struct_140d8db40_p_3) == 0x50, "Struct_140d8db40_p_3 layout");
@@ -90,7 +90,7 @@ extern "C" void* sub_140d8db40(GFxEditTextCharacterDef* fontDef /* src: GUESS (m
     (p->Alignment) = 0;
     *(unsigned short*)(*(unsigned char(*)[3])((Struct_140d8db40_p_3*)p)->unk49) = 0;
     (*(unsigned char*)&p->Color) = 0;
-    (((Struct_140d8db40_p_3*)p)->unk4B) = 0xFF;
+    (((Struct_140d8db40_p_3*)p)->colorAlpha) = 0xFF;
     *(uint64_t*)(*(unsigned char(*)[8])(&p->TextRect)) = 0;
     *(uint64_t*)(*(unsigned char(*)[13])((Struct_140d8db40_p_3*)p)->unk3C) = 0;
     return fontDef;

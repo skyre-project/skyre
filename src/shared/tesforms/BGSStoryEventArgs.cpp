@@ -9,7 +9,7 @@ namespace {
 // Struct_140532820_self_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140532820_self_h {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char argValues[0x8];  // 08  src: GUESS (medium)
 };
 }
 namespace {
@@ -24,14 +24,14 @@ namespace {
 // Struct_140532820_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140532820_self {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int eventKey;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140532820_self) == 0x8, "Struct_140532820_self layout");
 }
 namespace {
 // Struct_140532820_argTable: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140532820_argTable {
-    Struct_140532820_unk00_el* unk00;  // 00
+    Struct_140532820_unk00_el* eventMembers;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -64,7 +64,7 @@ BGSStoryEventManager* BGSStoryEventArgs::Construct_140532820(unsigned int eventK
     SKD_FN(140532820);
     BGSStoryEventManager* self /* src: GUESS (medium) */ = (BGSStoryEventManager*)this;
     *(unsigned int*)self = 0xFFFFFFFFu;
-    ((Struct_140532820_self*)self)->unk04 = eventKey;
+    ((Struct_140532820_self*)self)->eventKey = eventKey;
     TagScope g;  // src: GUESS (medium) (RAII alloc-tag guard, restores on exit)
     *(unsigned long long*)&self->registeredEvents.capacity = 0;
     *(unsigned long long*)&self->registeredEvents.size = 0;
@@ -72,27 +72,27 @@ BGSStoryEventManager* BGSStoryEventArgs::Construct_140532820(unsigned int eventK
     *(unsigned long long*)&self->registeredEventIDs.pad08 = 0;
     *(unsigned long long*)&self->registeredEventIDs.free = 0;
     self->registeredEventIDs.sentinel = nullptr;
-    unsigned int key = ((Struct_140532820_self*)self)->unk04;  // src: GUESS (high)
+    unsigned int key = ((Struct_140532820_self*)self)->eventKey;  // src: GUESS (high)
     if (key != 0xFFFFFFFFu && argBuf) {
         Struct_140532820_argTable* argTable = (Struct_140532820_argTable*)BGSStoryEventManager_GetEventMemberArray(BGSStoryEventManager_func(), key);  // src: GUESS (medium)
         if (argTable && argTable->count) {
             unsigned int idx = 0;  // src: GUESS (medium)
             unsigned int count;  // src: GUESS (medium)
             do {
-                unsigned int argType = argTable->unk00[idx].unk00;  // src: GUESS (medium)
+                unsigned int argType = argTable->eventMembers[idx].unk00;  // src: GUESS (medium)
                 if (argType == 0 || argType == 3) {
-                    ((unsigned long long*)((Struct_140532820_self_h*)self)->unk08)[idx] = *(unsigned int*)argBuf;
+                    ((unsigned long long*)((Struct_140532820_self_h*)self)->argValues)[idx] = *(unsigned int*)argBuf;
                     argBuf += 4;
                     count = argTable->count;
                     if (idx + 1 < count) {
-                        unsigned int nextType = argTable->unk00[idx + 1].unk00;  // src: GUESS (medium)
+                        unsigned int nextType = argTable->eventMembers[idx + 1].unk00;  // src: GUESS (medium)
                         int nextSize = (nextType == 0 || nextType == 3) ? 4 : 8;  // src: GUESS (low)
                         count = argTable->count;
                         if (nextSize == 8 && ((unsigned long long)argBuf & 7))
                             argBuf += 4;
                     }
                 } else {
-                    ((unsigned long long*)((Struct_140532820_self_h*)self)->unk08)[idx] = *(unsigned long long*)argBuf;
+                    ((unsigned long long*)((Struct_140532820_self_h*)self)->argValues)[idx] = *(unsigned long long*)argBuf;
                     argBuf += 8;
                     count = argTable->count;
                 }

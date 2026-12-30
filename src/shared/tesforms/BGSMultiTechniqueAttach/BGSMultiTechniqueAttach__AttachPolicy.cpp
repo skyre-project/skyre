@@ -18,7 +18,7 @@ namespace {
 // Struct_1401f8320_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401f8320_obj {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401f8320_obj) == 0x18, "Struct_1401f8320_obj layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_1401f8320_info: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401f8320_info {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int attachType;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401f8320_info) == 0x1C, "Struct_1401f8320_info layout");
 }
@@ -35,7 +35,7 @@ static_assert(sizeof(Struct_1401f8320_info) == 0x1C, "Struct_1401f8320_info layo
 namespace {
 // Struct_1401f8320_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401f8320_list {
-    void* unk00;  // 00
+    void* items;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -47,9 +47,9 @@ namespace {
 // Struct_1401f8320_ref: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401f8320_ref {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_1401f8320_ref) == 0x128, "Struct_1401f8320_ref layout");
@@ -100,13 +100,13 @@ bool BGSMultiTechniqueAttach__AttachPolicy::Attach(char** arpAttachObjsA /* name
     if (ref) {
         Struct_1401f8320_info* info = (Struct_1401f8320_info*)((NiObjectNET*)ref)->GetExtraData((long long*)g_strAttachT);  // src: GUESS (low)
         bool match = false;  // src: GUESS (low)
-        if (info->unk18 == 1)
+        if (info->attachType == 1)
             match = ref != 0;
         anyMatch = match;
         unsigned i = 0;  // src: GUESS (low)
         if (match) {
-            while (i < ref->unk122) {
-                NiObjectNET* item = (NiObjectNET*)((char**)ref->unk118)[(unsigned long long)i];  // src: GUESS (low)
+            while (i < ref->childCount) {
+                NiObjectNET* item = (NiObjectNET*)((char**)ref->children)[(unsigned long long)i];  // src: GUESS (low)
                 if (item && !item->GetExtraData((long long*)g_strAttachT))
                     anyMatch = false;
                 ++i;
@@ -122,7 +122,7 @@ bool BGSMultiTechniqueAttach__AttachPolicy::Attach(char** arpAttachObjsA /* name
         char* newObj;  // src: GUESS (medium)
         if (obj) {
             BSTArrayHeapAllocator_ctor((char*)obj);
-            BSTArrayBase_ctor((char*)&obj->unk10);
+            BSTArrayBase_ctor((char*)&obj->count);
             newObj = (char*)obj;
         } else {
             newObj = 0;
@@ -132,10 +132,10 @@ bool BGSMultiTechniqueAttach__AttachPolicy::Attach(char** arpAttachObjsA /* name
         Struct_1401f8320_list* list = (Struct_1401f8320_list*)*arpAttachObjsA;  // src: GUESS (medium)
         char** it = 0;  // src: GUESS (low)
         if (list->count)
-            it = (char**)list->unk00;
+            it = (char**)list->items;
         for (;;) {
             unsigned long long count = (unsigned int)list->count;  // src: GUESS (low)
-            char** end = count ? (char**)list->unk00 + count : 0;  // src: GUESS (low)
+            char** end = count ? (char**)list->items + count : 0;  // src: GUESS (low)
             if (it == end)
                 break;
             NiAVObject* child = (NiAVObject*)*(char**)it;  // src: GUESS (medium)

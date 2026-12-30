@@ -80,7 +80,7 @@ namespace {
 // Struct_1402d3f60_unk00: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1402d3f60_unk00 {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x8];  // 30
+    unsigned char refCount[0x8];  // 30  src: GUESS (medium)
 };
 }
 namespace {
@@ -94,7 +94,7 @@ static_assert(sizeof(Struct_1402d3f60_ref_unk00) == 0x38, "Struct_1402d3f60_ref_
 namespace {
 // Struct_1402d3f60_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402d3f60_ref {
-    Struct_1402d3f60_ref_unk00* unk00;  // 00
+    Struct_1402d3f60_ref_unk00* navMesh;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402d3f60_ref) == 0x8, "Struct_1402d3f60_ref layout");
 }
@@ -221,14 +221,14 @@ unsigned NavMeshArray::AddNavMesh(void* ref__p) {
             idx = BSTArrayBase_AddUninitialized(&arr->size, &fn, arr->capacity, 8);
         }
         if (idx != 0xFFFFFFFFu) {
-            char* o = (char*)ref->unk00;  // src: GUESS (medium) -- object being stored in the slot
+            char* o = (char*)ref->navMesh;  // src: GUESS (medium) -- object being stored in the slot
             ((char**)arr->data)[idx] = o;
-            if (ref->unk00)
-                _InterlockedIncrement((volatile long*)&ref->unk00->unk30);  // +1 ref for the stored pointer
+            if (ref->navMesh)
+                _InterlockedIncrement((volatile long*)&ref->navMesh->unk30);  // +1 ref for the stored pointer
         }
     }
-    char* o = (char*)ref->unk00;  // src: GUESS (medium) -- by-value reference to release
-    if (o && _InterlockedExchangeAdd((volatile long*)&((Struct_1402d3f60_unk00*)o)->unk30[0], -1) == 1) {
+    char* o = (char*)ref->navMesh;  // src: GUESS (medium) -- by-value reference to release
+    if (o && _InterlockedExchangeAdd((volatile long*)&((Struct_1402d3f60_unk00*)o)->refCount[0], -1) == 1) {
         typedef void (*Fn)(void*, int);
         ((PolymorphicObject*)o)->DeletingDtor(1);  // last reference dropped: call vtable slot 0 (destructor-like)
     }

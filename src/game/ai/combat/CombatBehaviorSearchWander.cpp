@@ -21,7 +21,7 @@ namespace {
 // Struct_1408c7430_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408c7430_unk158 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* context;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408c7430_unk158) == 0x28, "Struct_1408c7430_unk158 layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_1408c7430_tls: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408c7430_tls {
     unsigned char _pad_0[0x158];
-    char* unk158;  // 158
+    char* controller;  // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408c7430_tls) == 0x160, "Struct_1408c7430_tls layout");
 }
@@ -37,7 +37,7 @@ namespace {
 // Struct_1408c7430_combatCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408c7430_combatCtx {
     unsigned char _pad_0[0xE0];
-    void* unkE0;  // E0
+    void* searchData;  // E0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408c7430_combatCtx) == 0xE8, "Struct_1408c7430_combatCtx layout");
 }
@@ -45,7 +45,7 @@ namespace {
 // Struct_1408c7430_obj2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408c7430_obj2 {
     unsigned char _pad_0[0xBA];
-    unsigned short unkBA;  // BA
+    unsigned short flags;  // BA  src: GUESS (medium)
     unsigned char _pad_BC[0x4];
 };
 static_assert(sizeof(Struct_1408c7430_obj2) == 0xC0, "Struct_1408c7430_obj2 layout");
@@ -54,11 +54,11 @@ namespace {
 // Struct_1408c7430_ctrl: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408c7430_ctrl {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int actorHandle;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x9C];
-    int unkC8;  // C8
+    int useActorPointers;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x4];
-    void* unkD0;  // D0
+    void* actorPointer;  // D0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408c7430_ctrl) == 0xD8, "Struct_1408c7430_ctrl layout");
 }
@@ -222,13 +222,13 @@ void CombatBehaviorSearchWander::Enter() {
     SKD_FN(1408c7430);
     s64* lock /* src: GUESS (medium) */ = (s64*)this;
     Struct_1408c7430_tls* tls = (Struct_1408c7430_tls*)get_tls_6a0();  // src: GUESS (medium)
-    Struct_1408c7430_ctrl* ctrl = (Struct_1408c7430_ctrl*)((Struct_1408c7430_unk158*)tls->unk158)->unk20;  // src: GUESS (medium)
+    Struct_1408c7430_ctrl* ctrl = (Struct_1408c7430_ctrl*)((Struct_1408c7430_unk158*)tls->controller)->context;  // src: GUESS (medium)
     HandleLookup hl;
-    if (ctrl->unkC8 != 0) {
-        hl.p = (char*)ctrl->unkD0;
+    if (ctrl->useActorPointers != 0) {
+        hl.p = (char*)ctrl->actorPointer;
         hl.h = 0;
     } else {
-        hl.h = ctrl->unk28;
+        hl.h = ctrl->actorHandle;
         hl.p = nullptr;
     }
 
@@ -240,10 +240,10 @@ void CombatBehaviorSearchWander::Enter() {
     }
     Actor* actor = (Actor*)(hl.p);  // src: GUESS (medium)
 
-    Struct_1408c7430_combatCtx* combatCtx = (Struct_1408c7430_combatCtx*)*(char**)((Struct_1408c7430_unk158*)tls->unk158)->unk20;  // src: GUESS (low)
+    Struct_1408c7430_combatCtx* combatCtx = (Struct_1408c7430_combatCtx*)*(char**)((Struct_1408c7430_unk158*)tls->controller)->context;  // src: GUESS (low)
     unsigned int tmp_id;
     unsigned int actorId = *((Actor*)actor)->GetActorHandle(&tmp_id);  // src: GUESS (medium)
-    SearchCtx ctx((int)actorId, (char*)combatCtx->unkE0);
+    SearchCtx ctx((int)actorId, (char*)combatCtx->searchData);
 
     TempStr ts;
     ts.a = 0;
@@ -277,7 +277,7 @@ void CombatBehaviorSearchWander::Enter() {
 
     cur = (CombatPath*)(*lock);
     Struct_1408c7430_obj2* obj2 = (Struct_1408c7430_obj2*)cur->GetRequest();  // src: GUESS (low)
-    obj2->unkBA |= 1;
+    obj2->flags |= 1;
 
     CombatPath_Start((long long*)(*lock));
 }

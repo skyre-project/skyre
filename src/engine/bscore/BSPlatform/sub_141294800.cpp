@@ -7,7 +7,7 @@ namespace {
 // Struct_141294800_holder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141294800_holder {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* callbackImpl;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141294800_holder) == 0x40, "Struct_141294800_holder layout");
 }
@@ -27,30 +27,30 @@ extern "C" void sub_141294800(BSPlatform__BSBNETFile__marketplaceDownload__marke
     FuncStorage temp;  // src: GUESS (medium) local small-buffer storage
     temp.impl = nullptr;
 
-    void* cur = holder->unk38;  // src: GUESS (medium) current impl pointer
+    void* cur = holder->callbackImpl;  // src: GUESS (medium) current impl pointer
     if (cur) {
         if (cur == (void*)holder) {
             // Stored inline: move it into temp via the vtable move slot
             temp.impl = (*(void* (**)(void*, void*))(*(char**)cur + 0x8))(cur, temp.buf);
-            void* inlineCur = holder->unk38;  // src: GUESS (medium) re-read after move
+            void* inlineCur = holder->callbackImpl;  // src: GUESS (medium) re-read after move
             if (inlineCur) {
                 (*(void (**)(void*, bool))(*(char**)inlineCur + 0x20))(inlineCur, inlineCur != (void*)holder);
-                holder->unk38 = nullptr;
+                holder->callbackImpl = nullptr;
             }
         } else {
             // Stored on the heap: take ownership without destroying
             temp.impl = cur;
-            holder->unk38 = nullptr;
+            holder->callbackImpl = nullptr;
         }
     }
 
     bnet_AsyncOperationProxy_Cancel(&self->operationProxy[0]);
 
-    void* after = holder->unk38;  // src: GUESS (medium) impl pointer after the call
+    void* after = holder->callbackImpl;  // src: GUESS (medium) impl pointer after the call
     void* remaining = nullptr;  // src: GUESS (medium) impl left to destroy
     if (after) {
         (*(void (**)(void*, bool))(*(char**)after + 0x20))(after, after != (void*)holder);
-        holder->unk38 = nullptr;
+        holder->callbackImpl = nullptr;
         remaining = nullptr;
     } else {
         remaining = after;
@@ -59,7 +59,7 @@ extern "C" void sub_141294800(BSPlatform__BSBNETFile__marketplaceDownload__marke
     if ((void*)holder != (void*)temp.buf) {
         if (remaining) {
             (*(void (**)(void*, bool))(*(char**)remaining + 0x20))(remaining, remaining != (void*)holder);
-            holder->unk38 = nullptr;
+            holder->callbackImpl = nullptr;
         }
         std_function_Move_From(holder, &temp);
     }

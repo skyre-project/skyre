@@ -8,8 +8,8 @@ namespace {
 // Struct_141426770_cur: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_141426770_cur {
     unsigned char _pad_0[0x18];
-    char* unk18;                        // 18
-    unsigned long long unk20;           // 20
+    char* text;                        // 18  src: GUESS (medium)
+    unsigned long long textLength;           // 20  src: GUESS (medium)
     unsigned char _pad_28[0x20];
 };
 static_assert(sizeof(Struct_141426770_cur) == 0x48, "Struct_141426770_cur layout");
@@ -19,8 +19,8 @@ namespace {
 // Struct_141426770_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141426770_base {
     unsigned char _pad_0[0x30];
-    unsigned long long unk30;           // 30
-    char* unk38;                        // 38
+    unsigned long long count;           // 30  src: GUESS (medium)
+    char* elements;                        // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141426770_base) == 0x40, "Struct_141426770_base layout");
 }
@@ -30,7 +30,7 @@ namespace {
 struct Struct_141426770_node {
     unsigned char _pad_0[0x30];
     unsigned long long count;           // 30  src: GUESS (low)
-    char* unk38;                        // 38
+    char* elements;                        // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141426770_node) == 0x40, "Struct_141426770_node layout");
 }
@@ -92,7 +92,7 @@ extern "C" __int64 sub_141426770(char* root /* src: GUESS (medium) */, char* pat
         return err;
     }
 
-    Struct_141426770_cur* cur = (Struct_141426770_cur*)node->unk38;
+    Struct_141426770_cur* cur = (Struct_141426770_cur*)node->elements;
     unsigned long long count = node->count;
     __int64 first = numbers[0];
     unsigned long long cap;
@@ -111,7 +111,7 @@ extern "C" __int64 sub_141426770(char* root /* src: GUESS (medium) */, char* pat
 
     for (;;) {
         Struct_141426770_base* base = (Struct_141426770_base*)node;
-        if ((char*)cur == base->unk38 + 0x48ULL * base->unk30) {
+        if ((char*)cur == base->elements + 0x48ULL * base->count) {
             return err;
         }
         if (*(unsigned int*)cur != 4) {
@@ -121,7 +121,7 @@ extern "C" __int64 sub_141426770(char* root /* src: GUESS (medium) */, char* pat
         int val;
         int valCopy;
         {
-            TempStr str((const char*)cur->unk18, cur->unk20);
+            TempStr str((const char*)cur->text, cur->textLength);
             const char* cstr = str.buf;
             if (str.p2 != str.p0) {
                 cstr = str.p0;

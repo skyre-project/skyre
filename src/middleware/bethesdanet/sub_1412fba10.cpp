@@ -8,9 +8,9 @@ namespace {
 // Struct_1412fba10_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412fba10_a1 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x60];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk70[0x19E0];        // 70  src: SHAPE (embedded object: address only)
-    unsigned char unk1A50[0x8];         // 1A50  src: SHAPE (embedded object: address only)
+    unsigned char inlineStorage[0x60];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char logCallback[0x19E0];        // 70  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char isCreated[0x8];         // 1A50  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412fba10_a1) == 0x1A58, "Struct_1412fba10_a1 layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_1412fba10_dst1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412fba10_dst1 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char inlineStorage[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412fba10_dst1) == 0x18, "Struct_1412fba10_dst1 layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_1412fba10_src1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412fba10_src1 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char inlineStorage[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412fba10_src1) == 0x18, "Struct_1412fba10_src1 layout");
 }
@@ -37,7 +37,7 @@ namespace {
 // Struct_1412fba10_src2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412fba10_src2 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char inlineStorage[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412fba10_src2) == 0x18, "Struct_1412fba10_src2 layout");
 }
@@ -46,9 +46,9 @@ namespace {
 // Struct_1412fba10_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412fba10_a2 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x70];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk80[0x70];          // 80  src: SHAPE (embedded object: address only)
-    int unkF0;                          // F0
+    unsigned char callback[0x70];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char logCallback[0x70];          // 80  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    int logLevel;                          // F0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412fba10_a2) == 0xF4, "Struct_1412fba10_a2 layout");
 }
@@ -127,15 +127,15 @@ extern "C" long long sub_1412fba10(Struct_1412fba10_a1* self /* src: GUESS (medi
     _InterlockedExchange64(&g_bnet_SecureSocketCount, 0);
     _InterlockedExchange64(&g_bnet_PlainSocketCount, 0);
 
-    Struct_1412fba10_src1* src1 = (Struct_1412fba10_src1*)&source->unk80;
-    Struct_1412fba10_dst1* dst1 = (Struct_1412fba10_dst1*)&self->unk70;
+    Struct_1412fba10_src1* src1 = (Struct_1412fba10_src1*)&source->logCallback;
+    Struct_1412fba10_dst1* dst1 = (Struct_1412fba10_dst1*)&self->logCallback;
     if ((char*)dst1 != (char*)src1) {
         void* ownedValue = ((void**)src1)[0];
-        if (ownedValue && ownedValue == (char*)&src1->unk10) {
+        if (ownedValue && ownedValue == (char*)&src1->inlineStorage) {
             {
                 SmallGuard g1;
                 long long* r = (*(long long* (**)(void*, void*, void*, long long))(*(char**)ownedValue + 0x18))(
-                    ownedValue, &g1, &dst1->unk10, 0x60);
+                    ownedValue, &g1, &dst1->inlineStorage, 0x60);
                 bnet_OwnedPointer_assign_59990((long long*)dst1, r);
             }
             void (*fn)(void*) = (void (*)(void*))((void**)src1)[1];
@@ -154,7 +154,7 @@ extern "C" long long sub_1412fba10(Struct_1412fba10_a1* self /* src: GUESS (medi
         box1.storage[0] = vtbl_141ae6ce8;
         box1.p = box1.storage;
         box1.fn = DestroyObject_fd0b0;
-        bnet_Logger_Start(&box1, source->unkF0);
+        bnet_Logger_Start(&box1, source->logLevel);
     }
 
     if (!bnet_Logger_IsMuted(g_bnet_LogCategory_BdkEngineState, 2)) {
@@ -164,14 +164,14 @@ extern "C" long long sub_1412fba10(Struct_1412fba10_a1* self /* src: GUESS (medi
             bnet_ReportLog_bdk_engine_state((void*)2, str_BDKCreating);
     }
 
-    Struct_1412fba10_src2* src2 = (Struct_1412fba10_src2*)&source->unk10;
+    Struct_1412fba10_src2* src2 = (Struct_1412fba10_src2*)&source->callback;
     if ((char*)self != (char*)src2) {
         void* ownedFunctor = ((void**)src2)[0];
-        if (ownedFunctor && ownedFunctor == (char*)&src2->unk10) {
+        if (ownedFunctor && ownedFunctor == (char*)&src2->inlineStorage) {
             {
                 SmallGuard g2;
                 long long* r = (*(long long* (**)(void*, void*, void*, long long))(*(char**)ownedFunctor + 0x18))(
-                    ownedFunctor, &g2, &self->unk10, 0x60);
+                    ownedFunctor, &g2, &self->inlineStorage, 0x60);
                 bnet_std_Functional_assign_fa0b0((long long*)self, r);
             }
             void (*fn)(void*) = (void (*)(void*))((void**)src2)[1];
@@ -194,6 +194,6 @@ extern "C" long long sub_1412fba10(Struct_1412fba10_a1* self /* src: GUESS (medi
     }
 
     bnet_TomCryptLibrary_Initialize();
-    _InterlockedExchange8((volatile char*)&self->unk1A50, 1);
+    _InterlockedExchange8((volatile char*)&self->isCreated, 1);
     return 0;
 }

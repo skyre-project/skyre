@@ -31,10 +31,10 @@ namespace {
 // Struct_1409cda50_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409cda50_self {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0xC];           // 0C  src: SHAPE (embedded object: address only)
-    unsigned char unk18[0xC];           // 18  src: SHAPE (embedded object: address only)
-    unsigned int unk24;                 // 24
-    unsigned int unk28;                 // 28
+    unsigned char lock[0xC];           // 0C  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char entryMap[0xC];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned int capacity;                 // 24  src: GUESS (medium)
+    unsigned int freeCount;                 // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
     void* sentinel;  // 30  src: GUESS (low)
     unsigned char _pad_38[0x8];
@@ -169,9 +169,9 @@ struct TableEntry {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1409cda50(Struct_1409cda50_self* self /* src: GUESS (medium) */, unsigned int keyIn /* src: GUESS (medium) */, unsigned char flag /* src: GUESS (low) */) {
     unsigned int key = keyIn;
-    LockGuard lock((volatile unsigned long*)&self->unk0C);
+    LockGuard lock((volatile unsigned long*)&self->lock);
     EntryPtr entry;
-    if (BSTHashMap_Lookup_ce370((char*)&self->unk18, &keyIn, (void**)&entry.p) && entry.p) {
+    if (BSTHashMap_Lookup_ce370((char*)&self->entryMap, &keyIn, (void**)&entry.p) && entry.p) {
         TagScope tag(0x14);
         RefGuard ref;
         RefObj* ctx = (RefObj*)GameVM_pInstance->impl;
@@ -215,7 +215,7 @@ extern "C" void sub_1409cda50(Struct_1409cda50_self* self /* src: GUESS (medium)
         BSCRC32_CRC_4Bytes(&hash, key);
         TableEntry* table = (TableEntry*)self->table;
         if (table) {
-            TableEntry* cur = &table[hash & (self->unk24 - 1)];
+            TableEntry* cur = &table[hash & (self->capacity - 1)];
             if (cur->next) {
                 TableEntry* prev = nullptr;
                 TableEntry* sentinel = (TableEntry*)self->sentinel;
@@ -251,7 +251,7 @@ extern "C" void sub_1409cda50(Struct_1409cda50_self* self /* src: GUESS (medium)
                     }
                     nxt->next = nullptr;
                 }
-                ++self->unk28;
+                ++self->freeCount;
             }
         }
     done:;

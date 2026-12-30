@@ -18,7 +18,7 @@ namespace {
 // Struct_140d39ce0_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d39ce0_v7 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d39ce0_v7) == 0x18, "Struct_140d39ce0_v7 layout");
@@ -28,7 +28,7 @@ namespace {
 // Struct_140d39ce0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d39ce0_v8 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d39ce0_v8) == 0x18, "Struct_140d39ce0_v8 layout");
@@ -38,9 +38,9 @@ namespace {
 // Struct_140d39ce0_v6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d39ce0_v6 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0xC];
-    Struct_140d39ce0_unk20* unk20;  // 20
+    Struct_140d39ce0_unk20* objectInterface;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d39ce0_v6) == 0x28, "Struct_140d39ce0_v6 layout");
 }
@@ -52,25 +52,25 @@ extern "C" char sub_140d39ce0(GFxASCharacter* self, GASStringContext* stringCont
     Struct_140d39ce0_v6* memberHolder = (Struct_140d39ce0_v6*)sprite;
     char r = 0;
     if (memberHolder) {
-        memberHolder->unk10 = (memberHolder->unk10 + 1) & 0x8fffffffu;
-        r = (*(char (**)(char*, char*, char*))(memberHolder->unk20)->unk68)((char*)&memberHolder->unk20, (char*)stringContext, (char*)protoObj);
+        memberHolder->refCount = (memberHolder->refCount + 1) & 0x8fffffffu;
+        r = (*(char (**)(char*, char*, char*))(memberHolder->objectInterface)->unk68)((char*)&memberHolder->objectInterface, (char*)stringContext, (char*)protoObj);
     }
     if (protoObj) {
         protoObj->RefCount = (protoObj->RefCount + 1) & 0x8fffffffu;
     }
     Struct_140d39ce0_v8* weakProxy = (Struct_140d39ce0_v8*)self->pWeakProxy;
     if (weakProxy) {
-        unsigned c = weakProxy->unk10;
+        unsigned c = weakProxy->refCount;
         if (c & 0x3ffffffu) {
-            weakProxy->unk10 = c - 1;
+            weakProxy->refCount = c - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)weakProxy);
         }
     }
     *(void**)&self->pWeakProxy = protoObj;
     if (sprite) {
-        unsigned c = sprite->unk10;
+        unsigned c = sprite->refCount;
         if (c & 0x3ffffffu) {
-            sprite->unk10 = c - 1;
+            sprite->refCount = c - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)sprite);
         }
     }

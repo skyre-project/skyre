@@ -11,7 +11,7 @@ namespace {
 // Struct_141157480_a1_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141157480_a1_h {
     unsigned char _pad_0[0x470];
-    unsigned char unk470[0x8];  // 470
+    unsigned char hintGrid[0x8];  // 470  src: GUESS (medium)
 };
 }
 
@@ -19,7 +19,7 @@ namespace {
 // Struct_141157480_tri_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141157480_tri_h {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28
+    unsigned char links[0x8];  // 28  src: GUESS (medium)
 };
 }
 
@@ -27,7 +27,7 @@ namespace {
 // Struct_141157480_tri_hh: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141157480_tri_hh {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28
+    unsigned char links[0x8];  // 28  src: GUESS (medium)
 };
 }
 
@@ -35,7 +35,7 @@ namespace {
 // Struct_141157480_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141157480_a1 {
     unsigned char _pad_0[0x40];
-    void* unk40;                        // 40
+    void* triangles;                        // 40  src: GUESS (medium)
     int budget;                          // 48  src: GUESS (low)
     unsigned char _pad_4C[0x4];
 };
@@ -87,10 +87,10 @@ static Edge* InvalidEdge() {
 }
 
 extern "C" LocResult* sub_141157480(Struct_141157480_a1* locator /* src: GUESS (medium) */, LocResult* locResult /* src: GUESS (medium) */, int a3, int a4) {
-    unsigned long long hint = ((unsigned long long*)((Struct_141157480_a1_h*)locator)->unk470)[(((long long)a3 >> 11) + (((long long)a4 >> 7) & ~0xFLL))];
+    unsigned long long hint = ((unsigned long long*)((Struct_141157480_a1_h*)locator)->hintGrid)[(((long long)a3 >> 11) + (((long long)a4 >> 7) & ~0xFLL))];
     if (!hint)
-        hint = (unsigned long long)locator->unk40;
-    unsigned long long* list = (unsigned long long*)locator->unk40;
+        hint = (unsigned long long)locator->triangles;
+    unsigned long long* list = (unsigned long long*)locator->triangles;
     Edge cur;
     cur.tri = hint;
     cur.idx = 0;
@@ -104,7 +104,7 @@ extern "C" LocResult* sub_141157480(Struct_141157480_a1* locator /* src: GUESS (
             int o = ORIENT(tri, k);
             if (o < 0) {
                 do {
-                    unsigned long long nb = ((unsigned long long*)((Struct_141157480_tri_h*)tri)->unk28)[(long long)k];
+                    unsigned long long nb = ((unsigned long long*)((Struct_141157480_tri_h*)tri)->links)[(long long)k];
                     int nidx = nb & 3;
                     tri = nb & ~3ULL;
                     k = NEXT(nidx);
@@ -170,7 +170,7 @@ extern "C" LocResult* sub_141157480(Struct_141157480_a1* locator /* src: GUESS (
                     }
                     o = -pv;
                     --steps;
-                    unsigned long long nb = ((unsigned long long*)((Struct_141157480_tri_hh*)pe.tri)->unk28)[(long long)pe.idx];
+                    unsigned long long nb = ((unsigned long long*)((Struct_141157480_tri_hh*)pe.tri)->links)[(long long)pe.idx];
                     cur.tri = nb & ~3ULL;
                     cur.idx = nb & 3;
                     if (steps <= 0)

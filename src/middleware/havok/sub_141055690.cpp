@@ -18,10 +18,10 @@ namespace {
 // Struct_141055690_sa: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141055690_sa {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    void* entries;                        // 08  src: GUESS (medium)
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_141055690_sa) == 0x20, "Struct_141055690_sa layout");
@@ -85,9 +85,9 @@ extern "C" unsigned long long sub_141055690(NiNode* self_, Struct_141055690_sa* 
                             char ok;
                             {
                                 Fn fn(((char*)sa));
-                                ok = BSTArrayBase_InsertUninitialized(&sa->unk18, &fn, sa->unk08, sa->unk10, 0, 0x10);
+                                ok = BSTArrayBase_InsertUninitialized(&sa->count, &fn, sa->entries, sa->capacity, 0, 0x10);
                             }
-                            if (ok) *(Entry*)sa->unk08 = e;
+                            if (ok) *(Entry*)sa->entries = e;
                         }
                         ++i;
                     } while (i < self_->children.freeIdx);
@@ -95,10 +95,10 @@ extern "C" unsigned long long sub_141055690(NiNode* self_, Struct_141055690_sa* 
             }
         }
     }
-    unsigned sz = sa->unk18;
+    unsigned sz = sa->count;
     if (!sz || matchedObj) return matchedObj;
     unsigned idx = sz - 1;
-    Entry e = ((Entry*)sa->unk08)[idx];
-    sa->unk18 = idx;
+    Entry e = ((Entry*)sa->entries)[idx];
+    sa->count = idx;
     return sub_141055690((BSFadeNode*)e.obj, sa, limit, e.depth);
 }

@@ -10,9 +10,9 @@ namespace {
 struct Struct_140ee4630_base {
     unsigned char _pad_0[0x2D8];
     int state;                         // 2D8  src: GUESS (low)
-    unsigned char unk2DC;               // 2DC
+    unsigned char isSucceeded;               // 2DC  src: GUESS (low)
     unsigned char _pad_2DD[0x13];
-    void* unk2F0;  // 2F0
+    void* thread;  // 2F0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ee4630_base) == 0x2F8, "Struct_140ee4630_base layout");
 }
@@ -23,17 +23,17 @@ extern "C" unsigned char sub_140ee4630(Struct_140ee4630_base* self /* src: GUESS
     Struct_140ee4630_base* base = self;  // src: GUESS (medium)
     int state = base->state;  // src: GUESS (medium)
     if (state == 4) {
-        NiThread_Resume_Thunk(base->unk2F0);
+        NiThread_Resume_Thunk(base->thread);
         base->state = 1;
     } else if ((unsigned)(state - 1) > 1) {
-        return base->unk2DC;
+        return base->isSucceeded;
     }
     if (WaitForSingleObject(g_StaticInit_CreateSemaphore_ptr, 0xFFFFFFFF) != 0x102)
         _InterlockedDecrement(&g_ExecuteAndSignalCompletion_int);
-    void** held = (void**)base->unk2F0;  // src: GUESS (medium)
+    void** held = (void**)base->thread;  // src: GUESS (medium)
     if (held)
         ((PolymorphicObject*)held)->DeletingDtor(1);
-    base->unk2F0 = 0;
+    base->thread = 0;
     base->state = 0;
-    return base->unk2DC;
+    return base->isSucceeded;
 }

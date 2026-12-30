@@ -19,7 +19,7 @@ namespace {
 // Struct_14090e890_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14090e890_dst {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
+    unsigned char commandText[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int unk20;                 // 20
     unsigned int unk24;                 // 24
     unsigned int unk28;                 // 28
@@ -137,7 +137,7 @@ extern "C" unsigned int sub_14090e890(const char* iniName /* src: GUESS (high) *
                     const char* keyText = (const char*)tmp.s1.data;
                     BSString_Set_0d710(dst, keyText ? keyText : str_Empty_19, 0);
                     const char* commandText = (const char*)tmp.s2.data;
-                    BSString_Set_0d710(&dst->unk10, commandText ? commandText : str_Empty_19, 0);
+                    BSString_Set_0d710(&dst->commandText, commandText ? commandText : str_Empty_19, 0);
                     dst->unk20 = tmp.d0;
                     dst->unk24 = tmp.d1;
                     dst->unk28 = tmp.d2;

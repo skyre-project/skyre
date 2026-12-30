@@ -15,7 +15,7 @@ namespace {
 // Struct_140d0e090_v: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d0e090_v {
     unsigned char _pad_0[0x8];
-    double unk08;  // 08
+    double payload;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d0e090_v) == 0x10, "Struct_140d0e090_v layout");
 }
@@ -24,7 +24,7 @@ namespace {
 // Struct_140d0e090_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d0e090_unkF0 {
     unsigned char _pad_0[0x2C8];
-    unsigned char unk2C8[0x8];  // 2C8  src: SHAPE (embedded object: address only)
+    unsigned char valueOfString[0x8];  // 2C8  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d0e090_unkF0) == 0x2D0, "Struct_140d0e090_unkF0 layout");
 }
@@ -33,7 +33,7 @@ namespace {
 // Struct_140d0e090_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d0e090_obj {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d0e090_obj) == 0x18, "Struct_140d0e090_obj layout");
 }
@@ -76,11 +76,11 @@ struct CallCtx {
 
 extern "C" double sub_140d0e090(Val* v, GASEnvironment* env) {
     unsigned char t = v->type;
-    if (t == 3) return ((Struct_140d0e090_v*)v)->unk08;
-    if (t == 4) return *(int*)&((Struct_140d0e090_v*)v)->unk08;
+    if (t == 3) return ((Struct_140d0e090_v*)v)->payload;
+    if (t == 4) return *(int*)&((Struct_140d0e090_v*)v)->payload;
     if (t == 5) {
         double d;
-        if (StringToNumber(&d, **(char***)&((Struct_140d0e090_v*)v)->unk08) != 0)
+        if (StringToNumber(&d, **(char***)&((Struct_140d0e090_v*)v)->payload) != 0)
             return d;
         return GASNumberUtil_NaN();
     }
@@ -90,14 +90,14 @@ extern "C" double sub_140d0e090(Val* v, GASEnvironment* env) {
         return 0.0;
     }
     if (t == 2) {
-        if (*(char*)&((Struct_140d0e090_v*)v)->unk08 != 0)
+        if (*(char*)&((Struct_140d0e090_v*)v)->payload != 0)
             return 1.0;
         return 0.0;
     }
     if (t == 7)
         return GASNumberUtil_NaN();
     if (t == 6) {
-        if (*(long long*)&((Struct_140d0e090_v*)v)->unk08 == 0)
+        if (*(long long*)&((Struct_140d0e090_v*)v)->payload == 0)
             return 0.0;
     } else if (t != 8) {
         if (t != 0 && t != 10)
@@ -113,7 +113,7 @@ extern "C" double sub_140d0e090(Val* v, GASEnvironment* env) {
     void** iface = (void**)GASValue_ToObjectInterface(v, env);  // retail 0x140d0e154: rcx/rdx = v/env untouched
     double result;
     if (env != 0 &&
-        (*(char (**)(void*, void*, void*, void*))((char*)*iface + 0x58))(iface, &env->StringContext_pContext, ((Struct_140d0e090_unkF0*)(*(int64_t*)&env->StringContext_pContext))->unk2C8, &member) != 0) {
+        (*(char (**)(void*, void*, void*, void*))((char*)*iface + 0x58))(iface, &env->StringContext_pContext, ((Struct_140d0e090_unkF0*)(*(int64_t*)&env->StringContext_pContext))->valueOfString, &member) != 0) {
         unsigned short depth = env->FuncCallNestingLevel;
         env->FuncCallNestingLevel = depth + 1;
         if (depth < 0xff) {
@@ -125,7 +125,7 @@ extern "C" double sub_140d0e090(Val* v, GASEnvironment* env) {
                 hold.flags = 0;
                 hold.obj = member.obj;
                 if (hold.obj != 0) {
-                    unsigned* rc = (unsigned*)((Struct_140d0e090_obj*)hold.obj)->unk10;
+                    unsigned* rc = (unsigned*)((Struct_140d0e090_obj*)hold.obj)->refCount;
                     *rc = *rc + 1;
                     *rc = *rc & 0x8fffffffu;
                 }
@@ -160,7 +160,7 @@ extern "C" double sub_140d0e090(Val* v, GASEnvironment* env) {
             else
                 result = GASNumberUtil_NaN();
             if (!(hold.flags & 2) && hold.obj != 0) {
-                unsigned* rc = (unsigned*)((Struct_140d0e090_obj*)hold.obj)->unk10;
+                unsigned* rc = (unsigned*)((Struct_140d0e090_obj*)hold.obj)->refCount;
                 if ((*rc & 0x3ffffffu) != 0) {
                     *rc = *rc - 1;
                     GRefCountBaseGC_323_ReleaseInternal(hold.obj);
@@ -168,7 +168,7 @@ extern "C" double sub_140d0e090(Val* v, GASEnvironment* env) {
             }
             hold.obj = 0;
             if (!(hold.flags & 1) && hold.self != 0) {
-                unsigned* rc = (unsigned*)(hold.self)->unk10;
+                unsigned* rc = (unsigned*)(hold.self)->refCount;
                 if ((*rc & 0x3ffffffu) != 0) {
                     *rc = *rc - 1;
                     GRefCountBaseGC_323_ReleaseInternal(hold.self);

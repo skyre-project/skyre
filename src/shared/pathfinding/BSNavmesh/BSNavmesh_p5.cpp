@@ -30,7 +30,7 @@ namespace {
 // Struct_1411dfa20_entryBase_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1411dfa20_entryBase_h {
     unsigned char _pad_0[0x6];
-    unsigned char unk06[0x8];  // 06
+    unsigned char edgeNeighbors[0x8];  // 06  src: GUESS (medium)
 };
 }
 
@@ -73,28 +73,28 @@ struct Struct_1411deeb0_self {
     unsigned char _pad_0[0x10];
     void* vertices;  // 10
     unsigned char _pad_18[0x8];
-    unsigned int unk20;  // 20
+    unsigned int vertexCount;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
     void* triangles;  // 28
     unsigned char _pad_30[0x8];
-    unsigned int unk38;  // 38
+    unsigned int triangleCount;  // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
     void* extraEdgeInfo;  // 40
     unsigned char _pad_48[0x8];
-    unsigned int unk50;  // 50
+    unsigned int extraEdgeCount;  // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4];
     void* doorPortals;  // 58
     unsigned char _pad_60[0x8];
-    unsigned int unk68;  // 68
+    unsigned int doorPortalCount;  // 68  src: GUESS (medium)
     unsigned char _pad_6C[0x1C];
     void* coverArray;  // 88
     unsigned char _pad_90[0x8];
-    unsigned int unk98;  // 98
+    unsigned int coverCount;  // 98  src: GUESS (medium)
     unsigned char _pad_9C[0x4];
     unsigned char meshGrid[0x30];       // A0  // src: FO4_PDB (confidence: medium) (BSNavmesh::MeshGrid)
     void* obstacles;                        // D0
     unsigned char _pad_D8[0x8];
-    unsigned int unkE0;  // E0
+    unsigned int obstacleCount;  // E0  src: GUESS (medium)
     unsigned char _pad_E4[0x4];
 };
 static_assert(sizeof(Struct_1411deeb0_self) == 0xE8, "Struct_1411deeb0_self layout");
@@ -147,7 +147,7 @@ namespace {
 // Struct_1411dfa20_resolved: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411dfa20_resolved {
     unsigned char _pad_0[0x38];
-    unsigned int unk38;  // 38
+    unsigned int triangleCount;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411dfa20_resolved) == 0x3C, "Struct_1411dfa20_resolved layout");
 }
@@ -823,24 +823,24 @@ void BSNavmesh::DoClearNavMesh() {
     TagScope_1411deeb0 tag(0x4C);
     if (self->vertices) {
         BSTArrayHeapAllocator_Deallocate(&self->vertices);
-        self->unk20 = 0;
+        self->vertexCount = 0;
     }
     if (self->triangles) {
         BSTArrayHeapAllocator_Deallocate(&self->triangles);
-        self->unk38 = 0;
+        self->triangleCount = 0;
     }
     if (self->extraEdgeInfo) {
         BSTArrayHeapAllocator_Deallocate(&self->extraEdgeInfo);
-        self->unk50 = 0;
+        self->extraEdgeCount = 0;
     }
     BSNavmeshGrid_Clear(&self->meshGrid);
     if (self->coverArray) {
         BSTArrayHeapAllocator_Deallocate(&self->coverArray);
-        self->unk98 = 0;
+        self->coverCount = 0;
     }
     volatile long** refArray = (volatile long**)self->obstacles;  // src: GUESS (medium) array of refcounted objects
     if (refArray) {
-        unsigned count = self->unkE0;  // src: GUESS (medium) element count
+        unsigned count = self->obstacleCount;  // src: GUESS (medium) element count
         if (count) {
             size_t remaining = count;  // src: GUESS (low) loop counter
             do {
@@ -852,11 +852,11 @@ void BSNavmesh::DoClearNavMesh() {
             } while (remaining);
         }
         BSTArrayHeapAllocator_Deallocate(&self->obstacles);
-        self->unkE0 = 0;
+        self->obstacleCount = 0;
     }
     void** entries = (void**)self->doorPortals;  // src: GUESS (medium) array of object/holder pairs
     if (entries) {
-        unsigned count = self->unk68;  // src: GUESS (medium) element count
+        unsigned count = self->doorPortalCount;  // src: GUESS (medium) element count
         if (count) {
             size_t remaining = count;  // src: GUESS (low) loop counter
             do {
@@ -868,7 +868,7 @@ void BSNavmesh::DoClearNavMesh() {
             } while (remaining);
         }
         BSTArrayHeapAllocator_Deallocate(&self->doorPortals);
-        self->unk68 = 0;
+        self->doorPortalCount = 0;
     }
 }
 
@@ -910,7 +910,7 @@ namespace {
 // Struct_1411dfa20_entry_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
 struct Struct_1411dfa20_entry_a {
     unsigned char _pad_0[0x6];
-    unsigned short unk06[1];  // 06
+    unsigned short edgeNeighbors[1];  // 06  src: GUESS (medium)
 };
 }
 
@@ -922,15 +922,15 @@ bool BSNavmesh::GetMatchingTri(unsigned short tableIndex /* src: GUESS (medium) 
     unsigned short resultValue;  // src: GUESS (medium)
     char* entryBase = (char*)self->unk28;  // src: GUESS (medium)
     Struct_1411dfa20_entry* entry = ARRAY_ELEMENT(Struct_1411dfa20_entry, entryBase, (unsigned)tableIndex);  // src: GUESS (medium)
-    if (((Struct_1411dfa20_entry_a*)entry)->unk06[(long long)slot] != 0xFFFF) {
+    if (((Struct_1411dfa20_entry_a*)entry)->edgeNeighbors[(long long)slot] != 0xFFFF) {
         unsigned flags = entry->flags;  // src: GUESS (medium)
         if (!_bittest((long*)&flags, slot)) {
             *outRef = (char*)self;
-            resultValue = ((Struct_1411dfa20_entry_a*)entry)->unk06[(long long)slot];
+            resultValue = ((Struct_1411dfa20_entry_a*)entry)->edgeNeighbors[(long long)slot];
             goto tail;
         }
         if (slot <= 2) {
-            unsigned long long index = ((unsigned short*)((Struct_1411dfa20_entryBase_h*)entryBase)->unk06)[((long long)slot + 8 * (unsigned long long)tableIndex)];  // src: GUESS (medium)
+            unsigned long long index = ((unsigned short*)((Struct_1411dfa20_entryBase_h*)entryBase)->edgeNeighbors)[((long long)slot + 8 * (unsigned long long)tableIndex)];  // src: GUESS (medium)
             if ((unsigned)index < self->nodeMapFree) {
                 Struct_1411dfa20_record* record = (Struct_1411dfa20_record*)&((Struct_1411dfa20_unk40_el*)self->unk40)[index];  // src: GUESS (medium)
                 if (record) {
@@ -942,7 +942,7 @@ bool BSNavmesh::GetMatchingTri(unsigned short tableIndex /* src: GUESS (medium) 
                             if (BSPathingQueue_GetFirst(lookup, &resolved)) {
                                 *outRef = (char*)resolved;
                                 unsigned value = record->unk08;  // src: GUESS (low)
-                                if (value < resolved->unk38) {
+                                if (value < resolved->triangleCount) {
                                     resultValue = value;
                                     goto tail;
                                 }

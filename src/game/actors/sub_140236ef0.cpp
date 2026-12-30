@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_140236ef0_chainCur) == 0x10, "Struct_140236ef0_chain
 namespace {
 // Struct_140236ef0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140236ef0_node {
-    long long unk00;                    // 00
+    long long entryData;                    // 00  src: GUESS (medium)
     long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140236ef0_node) == 0x10, "Struct_140236ef0_node layout");
@@ -67,7 +67,7 @@ extern "C" long long sub_140236ef0(InventoryChanges* listHead /* src: GUESS (low
     unsigned char matched;  // src: GUESS (medium) result of sub_140164840 test
     for (;;) {
         if (!node) goto L25;
-        entry = (InventoryEntryData*)node->unk00;
+        entry = (InventoryEntryData*)node->entryData;
         if (!entry) goto L25;
         chainHead = (Struct_140231280*)entry->extraLists;
         found = false;

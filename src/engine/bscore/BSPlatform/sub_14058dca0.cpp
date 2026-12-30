@@ -16,9 +16,9 @@ namespace {
 // Struct_14058dca0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14058dca0_owner {
     unsigned char _pad_0[0xE0];
-    Struct_14058dca0_unkE0_el* unkE0;  // E0
+    Struct_14058dca0_unkE0_el* entries;  // E0  src: GUESS (medium)
     unsigned char _pad_E8[0x8];
-    unsigned int unkF0;  // F0
+    unsigned int entryCount;  // F0  src: GUESS (medium)
     unsigned char _pad_F4[0x4];
 };
 static_assert(sizeof(Struct_14058dca0_owner) == 0xF8, "Struct_14058dca0_owner layout");
@@ -36,7 +36,7 @@ static_assert(sizeof(Struct_14058dca0_query) == 0x88, "Struct_14058dca0_query la
 namespace {
 // Struct_14058dca0_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14058dca0_rec {
-    int unk00;  // 00
+    int contentId;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* recName;  // 08  src: GUESS (low)
 };
@@ -94,9 +94,9 @@ extern "C" unsigned char sub_14058dca0(Struct_14058dca0_owner* owner /* src: GUE
         tokenName = nameStr.p;
     BSPlatform_ContentId_SetFromPath(&token, tokenName);
     FreeBlockAndNull(&nameStr);
-    if (owner->unkF0 != 0) {
+    if (owner->entryCount != 0) {
         do {
-            rec = (Struct_14058dca0_rec*)(owner->unkE0)[(size_t)index].unk00;
+            rec = (Struct_14058dca0_rec*)(owner->entries)[(size_t)index].unk00;
             recTokStr = str_Empty_19;
             if (token.str)
                 recTokStr = token.str;
@@ -110,13 +110,13 @@ extern "C" unsigned char sub_14058dca0(Struct_14058dca0_owner* owner /* src: GUE
             } else if (recName) {
                 goto nextRecord;  // src: GUESS (low)
             }
-            if (rec->unk00 == token.id) {  // id match
+            if (rec->contentId == token.id) {  // id match
                 found = 1;
                 goto done;  // src: GUESS (low)
             }
         nextRecord:
             ++index;
-        } while (index < owner->unkF0);
+        } while (index < owner->entryCount);
     }
     found = 0;
 done:

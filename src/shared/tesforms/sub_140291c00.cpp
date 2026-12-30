@@ -8,11 +8,11 @@ namespace {
 // Struct_140291c00_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140291c00_table {
     unsigned char _pad_0[0x90];
-    unsigned long unk90;  // 90
+    unsigned long lock;  // 90  src: GUESS (medium)
     unsigned char _pad_94[0x40];
-    unsigned int unkD4;  // D4
+    unsigned int capacity;  // D4  src: GUESS (medium)
     unsigned char _pad_D8[0x8];
-    void* unkE0;  // E0
+    void* sentinel;  // E0  src: GUESS (medium)
     unsigned char _pad_E8[0x8];
     void* entries;  // F0  src: GUESS (low)
 };
@@ -22,8 +22,8 @@ static_assert(sizeof(Struct_140291c00_table) == 0xF8, "Struct_140291c00_table la
 namespace {
 // Struct_140291c00_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140291c00_entry {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int key;                 // 00  src: GUESS (medium)
+    unsigned int expireTime;                 // 04  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     void* next;  // 10  src: GUESS (medium)
 };
@@ -61,16 +61,16 @@ extern "C" bool sub_140291c00(Struct_140291c00_table* table /* src: GUESS (mediu
                               unsigned short keyLo /* src: GUESS (medium) */) {
     unsigned key = (unsigned)keyLo | ((unsigned)keyHi << 16);  // src: GUESS (medium)
     LockGuard guard;  // src: GUESS (high)
-    BSAutoLock_BSSpinLock_ctor(&guard, &table->unk90);
+    BSAutoLock_BSSpinLock_ctor(&guard, &table->lock);
     unsigned hash;  // src: GUESS (medium)
     BSCRC32_CRC_4Bytes(&hash, key);
     unsigned char found;  // src: GUESS (high)
     char* entries = (char*)table->entries;  // src: GUESS (medium)
     if (entries) {
-        Struct_140291c00_entry* entry = (Struct_140291c00_entry*)(entries + 0x18ull * ((unsigned long long)(table->unkD4 - 1) & hash));  // src: GUESS (medium)
-        for (bool noNext = entry->next == 0; !noNext; noNext = (char*)entry == (char*)table->unkE0) {
-            if (entry->unk00 == key) {
-                if (appTimer <= entry->unk04)
+        Struct_140291c00_entry* entry = (Struct_140291c00_entry*)(entries + 0x18ull * ((unsigned long long)(table->capacity - 1) & hash));  // src: GUESS (medium)
+        for (bool noNext = entry->next == 0; !noNext; noNext = (char*)entry == (char*)table->sentinel) {
+            if (entry->key == key) {
+                if (appTimer <= entry->expireTime)
                     break;
                 found = 1;
                 goto LABEL_9;

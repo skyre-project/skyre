@@ -7,32 +7,32 @@
 namespace {
 // Struct_140d50560_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d50560_a1 {
-    long long unk00;  // 00
+    long long entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    long long unk10;  // 10
+    long long capacity;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d50560_a1) == 0x18, "Struct_140d50560_a1 layout");
 }
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void sub_140d50560(Struct_140d50560_a1* self, long long pheapAddr /* src: GUESS (medium) */, unsigned long long newCapacity /* src: GUESS (medium) */) {
-    long long unk00 = self->unk00;
+    long long unk00 = self->entries;
     if (newCapacity == 0) {
         if (unk00) {
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(unk00));
-            self->unk00 = 0;
-            self->unk10 = 0;
+            self->entries = 0;
+            self->capacity = 0;
             return;
         }
-        self->unk10 = 0;
+        self->capacity = 0;
         return;
     }
     unsigned long long n = (newCapacity + 3) & ~3ULL;
     if (unk00) {
-        self->unk00 = (long long)GMemory_pGlobalHeap->vtbl->Realloc(GMemory_pGlobalHeap, (void*)unk00, n << 5);
-        self->unk10 = n;
+        self->entries = (long long)GMemory_pGlobalHeap->vtbl->Realloc(GMemory_pGlobalHeap, (void*)unk00, n << 5);
+        self->capacity = n;
         return;
     }
     int flag = 2;
-    self->unk00 = (long long)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, n << 5, &flag);
-    self->unk10 = n;
+    self->entries = (long long)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, n << 5, &flag);
+    self->capacity = n;
 }

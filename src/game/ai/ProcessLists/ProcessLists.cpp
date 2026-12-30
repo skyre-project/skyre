@@ -63,7 +63,7 @@ namespace {
 // Struct_140785420_entry_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140785420_entry_2 {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+    unsigned char isFinished[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140785420_entry_2) == 0x48, "Struct_140785420_entry_2 layout");
 }
@@ -72,9 +72,9 @@ namespace {
 // Struct_140781c50_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140781c50_obj {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int crimeType;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x4];
-    unsigned int unk0C;  // 0C
+    unsigned int targetHandle;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140781c50_obj) == 0x10, "Struct_140781c50_obj layout");
 }
@@ -83,7 +83,7 @@ namespace {
 // Struct_140785310_value: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140785310_value {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long baseRtti;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140785310_value) == 0x10, "Struct_140785310_value layout");
 }
@@ -92,9 +92,9 @@ namespace {
 // Struct_140785420_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140785420_entry {
     unsigned char _pad_0[0x38];
-    unsigned int unk38;  // 38
+    unsigned int targetHandle;  // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x7C];
-    char* unkB8;  // B8
+    char* artObject;  // B8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140785420_entry) == 0xC0, "Struct_140785420_entry layout");
 }
@@ -127,9 +127,9 @@ struct Struct_140785310_entry {
     unsigned char _pad_0[0x38];
     unsigned int entryKey;  // 38  src: GUESS (low)
     unsigned char _pad_3C[0x4];
-    unsigned char unk40;  // 40
+    unsigned char isFinished;  // 40  src: GUESS (medium)
     unsigned char _pad_41[0xC7];
-    void* unk108;  // 108
+    void* effectShader;  // 108  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140785310_entry) == 0x110, "Struct_140785310_entry layout");
 }
@@ -137,8 +137,8 @@ static_assert(sizeof(Struct_140785310_entry) == 0x110, "Struct_140785310_entry l
 namespace {
 // Struct_140785310_lock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140785310_lock {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int owningThread;                 // 00  src: GUESS (medium)
+    unsigned int lockCount;                 // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140785310_lock) == 0x8, "Struct_140785310_lock layout");
 }
@@ -146,8 +146,8 @@ static_assert(sizeof(Struct_140785310_lock) == 0x8, "Struct_140785310_lock layou
 namespace {
 // Struct_140785420_lock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140785420_lock {
-    unsigned int unk00;                 // 00
-    int unk04;                          // 04
+    unsigned int owningThread;                 // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140785420_lock) == 0x8, "Struct_140785420_lock layout");
 }
@@ -198,8 +198,8 @@ static_assert(sizeof(Struct_140781980_table) == 0x18, "Struct_140781980_table la
 namespace {
 // Struct_140781c50_newNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140781c50_newNode {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* item;                        // 00  src: GUESS (medium)
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140781c50_newNode) == 0x10, "Struct_140781c50_newNode layout");
 }
@@ -1049,7 +1049,7 @@ namespace {
 // Struct_14078ad20_scrapArr_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14078ad20_scrapArr_2 {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int size;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14078ad20_scrapArr_2) == 0x1C, "Struct_14078ad20_scrapArr_2 layout");
 }
@@ -1058,7 +1058,7 @@ namespace {
 struct Struct_14078ad20_scrapArr {
     unsigned char _pad_0[0x8];
     void* items;                        // 08  src: GUESS (low)
-    unsigned int unk10;                 // 10
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14078ad20_scrapArr) == 0x18, "Struct_14078ad20_scrapArr layout");
@@ -1067,10 +1067,10 @@ namespace {
 // Struct_14078ad20_actor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14078ad20_actor {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x2C];          // 28  src: SHAPE (embedded object: address only)
-    float unk54;                        // 54
-    float unk58;                        // 58
-    float unk5C;                        // 5C
+    unsigned char refCount[0x2C];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    float posX;                        // 54  src: GUESS (medium)
+    float posY;                        // 58  src: GUESS (medium)
+    float posZ;                        // 5C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14078ad20_actor) == 0x60, "Struct_14078ad20_actor layout");
 }
@@ -1234,7 +1234,7 @@ namespace {
 // Struct_1407ef290_unk08: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1407ef290_unk08 {
     unsigned char _pad_0[0xBC];
-    float unkBC;  // BC
+    float magnitudeOverride;  // BC  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407ef290_unk08) == 0xC0, "Struct_1407ef290_unk08 layout");
 }
@@ -1246,7 +1246,7 @@ namespace {
 // Struct_1407ef290_refr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407ef290_refr {
     unsigned char _pad_0[0xA0];
-    long long unkA0;  // A0
+    long long magicTarget;  // A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407ef290_refr) == 0xA8, "Struct_1407ef290_refr layout");
 }
@@ -1254,7 +1254,7 @@ namespace {
 // Struct_1407ef290_callBuf: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407ef290_callBuf {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char magicCaster[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407ef290_callBuf) == 0x18, "Struct_1407ef290_callBuf layout");
 }
@@ -1262,13 +1262,13 @@ namespace {
 // Struct_1407ef290_origin: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407ef290_origin {
     unsigned char _pad_0[0x54];
-    float unk54;                        // 54
-    float unk58;                        // 58
-    float unk5C;                        // 5C
+    float posX;                        // 54  src: GUESS (medium)
+    float posY;                        // 58  src: GUESS (medium)
+    float posZ;                        // 5C  src: GUESS (medium)
     unsigned char _pad_60[0x38];
-    void* unk98;  // 98
+    void* spell;  // 98  src: GUESS (medium)
     unsigned char _pad_A0[0x20];
-    void* unkC0;  // C0
+    void* effectSource;  // C0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407ef290_origin) == 0xC8, "Struct_1407ef290_origin layout");
 }
@@ -1576,8 +1576,8 @@ void ProcessLists::AddtoGlobalCrimeList(char* obj /* src: GUESS (medium) */) {
     SKD_FN(140781c50);
     if (obj == 0) return;
     // Only objects whose tag matches the global DAT_143230774 are tracked.
-    if (((Struct_140781c50_obj*)obj)->unk0C != hPlayer) return;
-    unsigned kind = ((Struct_140781c50_obj*)obj)->unk04;  // src: GUESS (medium)
+    if (((Struct_140781c50_obj*)obj)->targetHandle != hPlayer) return;
+    unsigned kind = ((Struct_140781c50_obj*)obj)->crimeType;  // src: GUESS (medium)
     if (kind > 6) return;
     char** listHead = ((char***)(&this->globalCrimes[0]))[(long long)(int)kind];  // src: GUESS (medium)
     char** node = listHead;  // src: GUESS (medium)
@@ -1599,15 +1599,15 @@ void ProcessLists::AddtoGlobalCrimeList(char* obj /* src: GUESS (medium) */) {
     if (listHead[0] != 0) {
         Struct_140781c50_newNode* newNode = (Struct_140781c50_newNode*)MMAlloc17(0x10);  // src: GUESS (medium)
         if (newNode != 0) {
-            newNode->unk00 = listHead[0];
-            newNode->unk08 = 0;
+            newNode->item = listHead[0];
+            newNode->next = 0;
         }
-        newNode->unk08 = listHead[1];
+        newNode->next = listHead[1];
         listHead[1] = (char*)newNode;
     }
     listHead[0] = obj;
 store:
-    ((char***)(&this->globalCrimes[0]))[(long long)*(int*)&((Struct_140781c50_obj*)obj)->unk04] = listHead;
+    ((char***)(&this->globalCrimes[0]))[(long long)*(int*)&((Struct_140781c50_obj*)obj)->crimeType] = listHead;
 }
 
 // sub_140783130  name: ProcessLists::UpdateHighActors  // src: COMMUNITY (CrashLogger; the code agrees: loops highActorHandles queueing or running actor updates)
@@ -1858,15 +1858,15 @@ int ProcessLists::NotifyEntriesRemoved(TESObjectREFR* key /* src: GUESS (low) */
             value = (unsigned long long)((NiObject*)(*ARRAY_ELEMENT(void*, entries, entryIndex)))->GetRTTI();  // class: GUESS (confidence: medium) (read, not recorded)
             if (value) {
                 while (value != (unsigned long long)ShaderReferenceEffect_ms_RTTI) {
-                    value = ((Struct_140785310_value*)value)->unk08;
+                    value = ((Struct_140785310_value*)value)->baseRtti;
                     if (!value)
                         goto LABEL_10;
                 }
                 entryKey = entry->entryKey;
                 unsigned* found = key->GetHandle(&outValue);  // src: GUESS (medium)
                 value = (unsigned long long)found;
-                if (entryKey == *found && entry->unk108 == (void*)owner)
-                    entry->unk40 = 1;
+                if (entryKey == *found && entry->effectShader == (void*)owner)
+                    entry->isFinished = 1;
             }
         }
     LABEL_10:;
@@ -1875,13 +1875,13 @@ int ProcessLists::NotifyEntriesRemoved(TESObjectREFR* key /* src: GUESS (low) */
     if (lock) {
         _mm_lfence();
         value = GetCurrentThreadId();
-        if (lock->unk00 == (unsigned)value) {
-            if (lock->unk04 == 1) {
-                lock->unk00 = 0;
+        if (lock->owningThread == (unsigned)value) {
+            if (lock->lockCount == 1) {
+                lock->owningThread = 0;
                 _mm_mfence();
-                value = _InterlockedCompareExchange((volatile long*)&lock->unk04, 0, 1);
+                value = _InterlockedCompareExchange((volatile long*)&lock->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&lock->unk04);
+                _InterlockedDecrement((volatile long*)&lock->lockCount);
             }
         }
     }
@@ -1908,10 +1908,10 @@ int ProcessLists::FinishModelEffect(TESObjectREFR* ref /* src: GUESS (low) (pass
                     if (!node)
                         goto LABEL_10;
                 }
-                key = entry->unk38;
+                key = entry->targetHandle;
                 unsigned* ptr = ref->GetHandle(&tmp);  // src: GUESS (low) (lookup result pointer)
-                if (key == *ptr && entry->unkB8 == (char*)form)
-                    *((char*)((Struct_140785420_entry_2*)entry)->unk40) = 1;
+                if (key == *ptr && entry->artObject == (char*)form)
+                    *((char*)((Struct_140785420_entry_2*)entry)->isFinished) = 1;
             }
         }
     LABEL_10:;
@@ -1919,13 +1919,13 @@ int ProcessLists::FinishModelEffect(TESObjectREFR* ref /* src: GUESS (low) (pass
     if (lock) {
         _mm_lfence();
         result = GetCurrentThreadId();
-        if (lock->unk00 == (unsigned)result) {
-            if ((long)lock->unk04 == 1) {
-                lock->unk00 = 0;
+        if (lock->owningThread == (unsigned)result) {
+            if ((long)lock->lockCount == 1) {
+                lock->owningThread = 0;
                 _mm_mfence();
-                result = _InterlockedCompareExchange((volatile long*)&lock->unk04, 0, 1);
+                result = _InterlockedCompareExchange((volatile long*)&lock->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&lock->unk04);
+                _InterlockedDecrement((volatile long*)&lock->lockCount);
             }
         }
     }
@@ -2475,9 +2475,9 @@ void ProcessLists::GetActorsbyPtrFunctorFilter(float* center /* src: GUESS (medi
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handleList[i], &guard.p);
         Struct_14078ad20_actor* actor = (Struct_14078ad20_actor*)guard.p;  // src: GUESS (medium)
         if (actor) {
-            float dz = actor->unk5C - center[2];  // src: GUESS (medium)
-            float dy = actor->unk58 - center[1];  // src: GUESS (medium)
-            float dx = actor->unk54 - center[0];  // src: GUESS (medium)
+            float dz = actor->posZ - center[2];  // src: GUESS (medium)
+            float dy = actor->posY - center[1];  // src: GUESS (medium)
+            float dx = actor->posX - center[0];  // src: GUESS (medium)
             float distSq = dx * dx + dy * dy;  // src: GUESS (medium)
             if (!ignoreZ) {
                 distSq += dz * dz;
@@ -2489,12 +2489,12 @@ void ProcessLists::GetActorsbyPtrFunctorFilter(float* center /* src: GUESS (medi
                     unsigned slot;  // src: GUESS (medium) index into scrap array
                     {
                         AllocFunctor_14078ad20 alloc(((char*)scrapArr));
-                        slot = ((unsigned (*)(unsigned* size, IAllocatorFunctor_14078ad20* alloc, unsigned cap, unsigned arg))BSTArrayBase_AddUninitialized)(&((Struct_14078ad20_scrapArr_2*)scrapArr)->unk18, (IAllocatorFunctor_14078ad20*)&alloc, scrapArr->unk10, 8);
+                        slot = ((unsigned (*)(unsigned* size, IAllocatorFunctor_14078ad20* alloc, unsigned cap, unsigned arg))BSTArrayBase_AddUninitialized)(&((Struct_14078ad20_scrapArr_2*)scrapArr)->size, (IAllocatorFunctor_14078ad20*)&alloc, scrapArr->capacity, 8);
                     }
                     if (slot != 0xFFFFFFFF) {
                         char** items = (char**)scrapArr->items;  // src: GUESS (medium)
                         items[slot] = (char*)actor;
-                        _InterlockedIncrement((volatile long*)&actor->unk28);  // extra ref for stored copy
+                        _InterlockedIncrement((volatile long*)&actor->refCount);  // extra ref for stored copy
                         actor = (Struct_14078ad20_actor*)guard.p;
                         items[slot] = (char*)actor;
                     }
@@ -2524,7 +2524,7 @@ void ProcessLists::GetActorsbyPtrFunctorFilter(float* center /* src: GUESS (medi
         if ((*(bool (**)(void*, void*))(*(uintptr_t*)filter + 8))(filter, player)) {
             Struct_14078ad20_scrapArr* scrapArr = (Struct_14078ad20_scrapArr*)ctx->scrapArr;  // src: GUESS (medium)
             AllocFunctorNoReset alloc(((char*)scrapArr));
-            unsigned slot = ((unsigned (*)(unsigned* size, IAllocatorFunctor_14078ad20* alloc, unsigned cap, unsigned arg))BSTArrayBase_AddUninitialized)(&((Struct_14078ad20_scrapArr_2*)scrapArr)->unk18, (IAllocatorFunctor_14078ad20*)&alloc, scrapArr->unk10, 8);  // src: GUESS (medium)
+            unsigned slot = ((unsigned (*)(unsigned* size, IAllocatorFunctor_14078ad20* alloc, unsigned cap, unsigned arg))BSTArrayBase_AddUninitialized)(&((Struct_14078ad20_scrapArr_2*)scrapArr)->size, (IAllocatorFunctor_14078ad20*)&alloc, scrapArr->capacity, 8);  // src: GUESS (medium)
             if (slot != 0xFFFFFFFF) {
                 char** items = (char**)scrapArr->items;  // src: GUESS (medium)
                 items[slot] = (char*)player;
@@ -2605,15 +2605,15 @@ int ProcessLists::ForHighProcessArray(Struct_1407ef290* filter /* src: GUESS (lo
             if (((char*)refr) != (char*)excluded) {
                 if (!excluded || Actor_GetHostileToActor((Actor*)refr, excluded)) {
                     Struct_1407ef290_origin* origin = (Struct_1407ef290_origin*)*(char**)&filter->unk08;  // src: GUESS (medium) reference point for distance
-                    float deltaX = origin->unk54 - refr->data.location.x;
-                    float deltaY = origin->unk58 - refr->data.location.y;
-                    float deltaZ = origin->unk5C - refr->data.location.z;
+                    float deltaX = origin->posX - refr->data.location.x;
+                    float deltaY = origin->posY - refr->data.location.y;
+                    float deltaZ = origin->posZ - refr->data.location.z;
                     float dist = (deltaX * deltaX + deltaY * deltaY) + deltaZ * deltaZ;
                     if (dist <= filter->unk10) {
-                        origin = (Struct_1407ef290_origin*)origin->unkC0;
-                        SpellItem* target = (SpellItem*)origin->unk98;  // src: GUESS (low) object to act on
+                        origin = (Struct_1407ef290_origin*)origin->effectSource;
+                        SpellItem* target = (SpellItem*)origin->spell;  // src: GUESS (low) object to act on
                         if (target) {
-                            if (!MagicTarget_IsSpellTarget((MagicTarget*)&((Struct_1407ef290_refr*)refr)->unkA0, target)) {
+                            if (!MagicTarget_IsSpellTarget((MagicTarget*)&((Struct_1407ef290_refr*)refr)->magicTarget, target)) {
                                 // sub_1405d8d20 writes to +0x64, sub_1405d8e10 reads to +0x60 (retail room 0x80)
                                 long long callBuf[13];  // src: GUESS (low) 0x68-byte scratch buffer
                                 NonActorMagicCaster_ctor_d8d20(callBuf);
@@ -2621,8 +2621,8 @@ int ProcessLists::ForHighProcessArray(Struct_1407ef290* filter /* src: GUESS (lo
                                 if (filter->unk00)
                                     dispatch = ((char* (*)(char*, int))(*(const TESObjectREFR_vtbl**)((char*)filter->unk00))->GetMagicCaster)((char*)filter->unk00, 3);  // class: GUESS (confidence: medium) (read, not recorded)
                                 else
-                                    dispatch = (char*)((Struct_1407ef290_callBuf*)callBuf)->unk10;  // retail lea rcx,[rsp+0x60]: the caster sub-object of callBuf (rsp+0x50; sub_1405d8d20 sets its vtable at +0x10)
-                                ((void (*)(char*, void*, long long, char*, float, char, float, long long))(*(const MagicCaster_vtbl**)dispatch)->CastSpellImmediate)(dispatch, target, 0, (char*)refr, 1.0f, 0, ((Struct_1407ef290_unk08*)filter->unk08)->unkBC, 0);  // class: GUESS (confidence: medium) (read, not recorded)
+                                    dispatch = (char*)((Struct_1407ef290_callBuf*)callBuf)->magicCaster;  // retail lea rcx,[rsp+0x60]: the caster sub-object of callBuf (rsp+0x50; sub_1405d8d20 sets its vtable at +0x10)
+                                ((void (*)(char*, void*, long long, char*, float, char, float, long long))(*(const MagicCaster_vtbl**)dispatch)->CastSpellImmediate)(dispatch, target, 0, (char*)refr, 1.0f, 0, ((Struct_1407ef290_unk08*)filter->unk08)->magnitudeOverride, 0);  // class: GUESS (confidence: medium) (read, not recorded)
                                 result = NonActorMagicCaster_dtor_d8e10(callBuf);
                             }
                         }

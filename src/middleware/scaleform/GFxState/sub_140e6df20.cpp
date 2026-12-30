@@ -8,7 +8,7 @@ namespace {
 // Struct_140e6df20_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e6df20_unk00 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e6df20_unk00) == 0x18, "Struct_140e6df20_unk00 layout");
 }
@@ -55,8 +55,8 @@ extern "C" void* sub_140e6df20(Struct_140e6df20_self* target /* src: GUESS (medi
         long long offset = 0;
         unsigned long long remaining = self->BatchDesc->unk08 + 1;
         do {
-            if (*(long long*)(offset + (char*)((Struct_140e6df20_unk00*)self->BatchDesc)->unk10) != -2)
-                *(long long*)(offset + (char*)((Struct_140e6df20_unk00*)self->BatchDesc)->unk10) = -2;
+            if (*(long long*)(offset + (char*)((Struct_140e6df20_unk00*)self->BatchDesc)->entries) != -2)
+                *(long long*)(offset + (char*)((Struct_140e6df20_unk00*)self->BatchDesc)->entries) = -2;
             offset += 0x40;
             --remaining;
         } while (remaining);

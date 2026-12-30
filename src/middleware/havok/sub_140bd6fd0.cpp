@@ -10,11 +10,11 @@
 namespace {
 // Struct_140bd6fd0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bd6fd0_p {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    void* heap;                        // 00  src: GUESS (medium)
+    void* entries;                        // 08  src: GUESS (medium)
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bd6fd0_p) == 0x20, "Struct_140bd6fd0_p layout");
 }
@@ -32,14 +32,14 @@ struct AllocFunctor {
 
 extern "C" char* sub_140bd6fd0(Struct_140bd6fd0_p* p, unsigned int n) {
     try {
-        p->unk00 = 0;
-        p->unk08 = 0;
-        p->unk10 = 0;
-        BSTArrayBase_ctor((char*)&p->unk18);
+        p->heap = 0;
+        p->entries = 0;
+        p->capacity = 0;
+        BSTArrayBase_ctor((char*)&p->count);
         AllocFunctor f;
         f.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
         f.self = (char*)p;
-        BSTArrayBase_InitialReserve(&p->unk18, (void***)&f, n, 0x10);
+        BSTArrayBase_InitialReserve(&p->count, (void***)&f, n, 0x10);
     } catch (...) {
         throw;
     }

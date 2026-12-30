@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_1402974b0_ref_unk00) == 0x1B, "Struct_1402974b0_ref_
 namespace {
 // Struct_1402974b0_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402974b0_ref {
-    Struct_1402974b0_ref_unk00* unk00;  // 00
+    Struct_1402974b0_ref_unk00* object;  // 00  src: GUESS (low) (field of InventoryEntryData)
 };
 static_assert(sizeof(Struct_1402974b0_ref) == 0x8, "Struct_1402974b0_ref layout");
 }
@@ -24,14 +24,14 @@ static_assert(sizeof(Struct_1402974b0_ref) == 0x8, "Struct_1402974b0_ref layout"
 namespace {
 // Struct_1402974b0_key: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402974b0_key {
-    unsigned int unk00;  // 00
+    unsigned int formType;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* keyRef;                        // 08  src: GUESS (low)
-    void* unk10;                        // 10
-    unsigned unk18;                     // 18
+    void* filterContext;                        // 10  src: GUESS (medium)
+    unsigned refHandle;                     // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    void* unk20;                        // 20
-    int unk28;                          // 28
+    void* filter;                        // 20  src: GUESS (medium)
+    int matchCount;                          // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_1402974b0_key) == 0x30, "Struct_1402974b0_key layout");
@@ -57,17 +57,17 @@ struct RefHold {
 extern "C" bool sub_1402974b0(Struct_1402974b0_ref* ref /* src: GUESS (medium) */, Struct_1402974b0_key* key /* src: GUESS (medium) */) {
     char* keyRef = (char*)key->keyRef;  // src: GUESS (medium) (cached ref in key record)
     if (keyRef) {
-        if ((char*)ref->unk00 != keyRef)
+        if ((char*)ref->object != keyRef)
             return 0;
-    } else if ((unsigned)ref->unk00->unk1A != key->unk00) {
+    } else if ((unsigned)ref->object->unk1A != key->formType) {
         return 0;
     }
     if (!InventoryEntryData_GetCountDelta(ref))
         return 0;
-    ++key->unk28;
+    ++key->matchCount;
     char* heldRef = 0;  // src: GUESS (medium) (out-param of sub_14017ebe0)
-    BSPointerHandleManagerInterface_GetSmartPointer(&key->unk18, &heldRef);
+    BSPointerHandleManagerInterface_GetSmartPointer(&key->refHandle, &heldRef);
     RefHold h(heldRef);
-    bool matched = (((bool (*)(char*, char*, char*))key->unk20))(heldRef, (char*)ref, (char*)key->unk10);  // src: GUESS (low) (gated dispatch result)
+    bool matched = (((bool (*)(char*, char*, char*))key->filter))(heldRef, (char*)ref, (char*)key->filterContext);  // src: GUESS (low) (gated dispatch result)
     return matched;  // src: GUESS (low)
 }

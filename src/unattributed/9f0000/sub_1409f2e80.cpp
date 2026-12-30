@@ -8,14 +8,14 @@ namespace {
 // Struct_1409f2e80_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409f2e80_self {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x18];          // 18
-    void* unk30;                        // 30
+    unsigned char pendingRegisters[0x18];          // 18  src: GUESS (medium)
+    void* pendingUnregisters;                        // 30  src: GUESS (medium)
     unsigned char _pad_38[0x8];
     unsigned int count;  // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
-    unsigned unk48;  // 48
+    unsigned lock;  // 48  src: GUESS (medium)
     unsigned char _pad_4C[0x4];
-    char unk50;  // 50
+    char isNotifying;  // 50  src: GUESS (medium)
     unsigned char _pad_51[0x7];
 };
 static_assert(sizeof(Struct_1409f2e80_self) == 0x58, "Struct_1409f2e80_self layout");
@@ -71,9 +71,9 @@ extern "C" void sub_1409f2e80(Struct_1409f2e80_self* self /* src: GUESS (high) *
     if (!item)
         return;
     s64 itemCopy /* src: GUESS (medium) */ = item;
-    LockRel g /* src: GUESS (medium) */ ((unsigned*)&self->unk48);
-    if (self->unk50) {
-        Arr* arr /* src: GUESS (medium) */ = (Arr*)&self->unk18;
+    LockRel g /* src: GUESS (medium) */ ((unsigned*)&self->lock);
+    if (self->isNotifying) {
+        Arr* arr /* src: GUESS (medium) */ = (Arr*)&self->pendingRegisters;
         if (FindIdx(arr, item) == 0xFFFFFFFFu)
             BSTArray_Push_d6940(arr, &itemCopy);
     } else {
@@ -88,13 +88,13 @@ extern "C" void sub_1409f2e80(Struct_1409f2e80_self* self /* src: GUESS (high) *
         unsigned i /* src: GUESS (low) */ = 0;
         if (count) {
             while (index == 0xFFFFFFFFu) {
-                if (((long long*)self->unk30)[i] == item) index = i;
+                if (((long long*)self->pendingUnregisters)[i] == item) index = i;
                 if (++i >= count) break;
             }
             if (index != 0xFFFFFFFFu) {
                 int moveCount /* src: GUESS (low) */ = 1;
                 if (count - index == 1) moveCount = count - index - 1;
-                BSTArrayBase_MoveItems(&self->count, self->unk30, index, count - moveCount, moveCount, 8);
+                BSTArrayBase_MoveItems(&self->count, self->pendingUnregisters, index, count - moveCount, moveCount, 8);
                 --self->count;
             }
         }

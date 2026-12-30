@@ -12,7 +12,7 @@ namespace {
 // Struct_1415386a0_newRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415386a0_newRef {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415386a0_newRef) == 0xC, "Struct_1415386a0_newRef layout");
 }
@@ -98,7 +98,7 @@ extern "C" void sub_1415386a0(Struct_14152bad0* self /* src: GUESS (medium) */) 
     char* oldRef = loc.p2;  // src: GUESS (medium)
     if (oldRef != (char*)newRef) {
         if (newRef)
-            _InterlockedIncrement((volatile long*)&newRef->unk08);
+            _InterlockedIncrement((volatile long*)&newRef->refCount);
         loc.p2 = (char*)newRef;
         release_ref(oldRef);
     }

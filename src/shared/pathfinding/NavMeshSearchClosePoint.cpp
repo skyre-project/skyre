@@ -17,7 +17,7 @@ namespace {
 // Struct_1404e77c0_listHead: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 5 accesses, class not known)
 struct Struct_1404e77c0_listHead {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
+    unsigned long long head;           // 08  src: GUESS (low)
     unsigned long long unk10;           // 10
     unsigned long long unk18;           // 18
     unsigned long long unk20;           // 20
@@ -65,7 +65,7 @@ namespace {
 // Struct_1404e77c0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404e77c0_self {
     unsigned char _pad_0[0x78];
-    unsigned char unk78[0x8];  // 78  src: SHAPE (embedded object: address only)
+    unsigned char openNodeBuckets[0x8];  // 78  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of NavMeshSearchClosePoint)
 };
 static_assert(sizeof(Struct_1404e77c0_self) == 0x80, "Struct_1404e77c0_self layout");
 }
@@ -247,7 +247,7 @@ NavMeshSearchClosePoint* NavMeshSearchClosePoint::Construct() {
     *(void**)self = vtbl_1418de218;
     u64* listHead = &self->nodeHeap;  // src: GUESS (medium) self-linked sentinel node
     listHead[0] = 0;
-    *(u64*)&((Struct_1404e77c0_listHead*)listHead)->unk08 = (u64)listHead;
+    *(u64*)&((Struct_1404e77c0_listHead*)listHead)->head = (u64)listHead;
     *(u64*)&((Struct_1404e77c0_listHead*)listHead)->unk10 = 0;
     *(u64*)&((Struct_1404e77c0_listHead*)listHead)->unk18 = 0;
     *(u64*)&((Struct_1404e77c0_listHead*)listHead)->unk20 = 0;
@@ -258,7 +258,7 @@ NavMeshSearchClosePoint* NavMeshSearchClosePoint::Construct() {
     *(void**)&this->nodeMapSentinel = g_NavMeshSearchClosePoint_ctor_data;
     self->nodeMapEntries = 0;
     this->searchQueueMaxFitness = 0xBF800000u;  // float -1.0f
-    crt_memset(((Struct_1404e77c0_self*)self)->unk78, 0, 0xA0);  // src: GUESS (low)
+    crt_memset(((Struct_1404e77c0_self*)self)->openNodeBuckets, 0, 0xA0);  // src: GUESS (low)
     self->bestNodeSoFar = 0;
     self->lastSearchedNode = 0;
     self->startAStarNode = 0;

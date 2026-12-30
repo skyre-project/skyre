@@ -14,7 +14,7 @@ struct Struct_1413a4710_p {
     void* unkE0;                        // E0
     unsigned int unkE8;                 // E8
     unsigned char _pad_EC[0x4];
-    unsigned char unkF0[0x8];  // F0  src: SHAPE (embedded object: address only)
+    unsigned char queues[0x8];  // F0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413a4710_p) == 0xF8, "Struct_1413a4710_p layout");
 }
@@ -36,7 +36,7 @@ extern "C" void* sub_1413a4710(void* self /* src: GUESS (medium) */) {
     p->unk18 = bnet_Composite_NonThreadSafe_vftable_for_IJobCollection;
     p->unkE0 = bnet_ProducerConsumerQueue_Job_NonThreadSafe_vftable;
     p->unkE8 = 0;
-    EHVectorConstructorIterator(&p->unkF0, 0x18, 2, std_vector_ctor_09fe0, std_vector_dtor_0a340);
+    EHVectorConstructorIterator(&p->queues, 0x18, 2, std_vector_ctor_09fe0, std_vector_dtor_0a340);
     p->unk00 = bnet_Sequence_NonThreadSafe_vftable;
     p->unk18 = bnet_Sequence_NonThreadSafe_vftable_for_IJobCollection;
     return self;

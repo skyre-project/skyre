@@ -14,9 +14,9 @@ struct Opaque_1411eeca0_a4;
 namespace {
 // Struct_1411eeca0_tri: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411eeca0_tri {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* firstVertex;                        // 00  src: GUESS (medium)
+    void* secondVertex;                        // 08  src: GUESS (medium)
+    void* thirdVertex;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411eeca0_tri) == 0x18, "Struct_1411eeca0_tri layout");
 }
@@ -45,9 +45,9 @@ struct OwnerList {
 extern "C" bool sub_1411eeca0(TriOwner* self, Opaque_1411eeca0_a2* vertexA /* src: GUESS (low) */, Opaque_1411eeca0_a3* vertexB /* src: GUESS (low) */, Opaque_1411eeca0_a4* vertexC /* src: GUESS (low) */, OwnerList* owners /* src: GUESS (low) */) {
     for (uint32_t i = 0; i < self->count; ++i) {
         Struct_1411eeca0_tri* tri = (Struct_1411eeca0_tri*)self->tris[i];
-        int matchesA = (tri->unk00 == vertexA || tri->unk08 == vertexA || tri->unk10 == vertexA) ? 1 : 0;
-        int matchesB = (tri->unk00 == vertexB || tri->unk08 == vertexB || tri->unk10 == vertexB) ? 1 : 0;
-        int matchesC = (tri->unk00 == vertexC || tri->unk08 == vertexC || tri->unk10 == vertexC) ? 1 : 0;
+        int matchesA = (tri->firstVertex == vertexA || tri->secondVertex == vertexA || tri->thirdVertex == vertexA) ? 1 : 0;
+        int matchesB = (tri->firstVertex == vertexB || tri->secondVertex == vertexB || tri->thirdVertex == vertexB) ? 1 : 0;
+        int matchesC = (tri->firstVertex == vertexC || tri->secondVertex == vertexC || tri->thirdVertex == vertexC) ? 1 : 0;
         if (matchesB + matchesC + matchesA == 3)
             return false;
         if ((matchesA != 1 || matchesC != matchesA) && !EditorNavMeshBounds_CheckEdgeAgainstTriangle(self, vertexA, vertexC, tri))

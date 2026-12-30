@@ -11,8 +11,8 @@ namespace {
 // Struct_1404d1b00_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404d1b00_entry {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    long long unk10;                    // 10
+    void* mappedValue;                        // 08  src: GUESS (medium)
+    long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404d1b00_entry) == 0x18, "Struct_1404d1b00_entry layout");
 }
@@ -21,7 +21,7 @@ namespace {
 // Struct_1404d1b00_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404d1b00_self {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char capacity[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404d1b00_self) == 0x8, "Struct_1404d1b00_self layout");
 }
@@ -31,7 +31,7 @@ namespace {
 struct Struct_1404d1b00_refObj {
     long unk00;  // 00
     unsigned char _pad_4[0x4];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404d1b00_refObj) == 0xC, "Struct_1404d1b00_refObj layout");
 }
@@ -50,13 +50,13 @@ extern "C" long long sub_1404d1b00(clib::BSTScatterTableBody* self /* src: GUESS
         if (remaining) {
             do {
                 --remaining;
-                if (entry->unk10) {
-                    lastResult = releaseFn(entry, &entry->unk08);
-                    entry->unk10 = 0;
-                    volatile Struct_1404d1b00_refObj* refObj = (Struct_1404d1b00_refObj*)*(volatile long**)&entry->unk08;  // src: GUESS (medium)
+                if (entry->next) {
+                    lastResult = releaseFn(entry, &entry->mappedValue);
+                    entry->next = 0;
+                    volatile Struct_1404d1b00_refObj* refObj = (Struct_1404d1b00_refObj*)*(volatile long**)&entry->mappedValue;  // src: GUESS (medium)
                     if (refObj) {
                         // count at +8 (retail lock xadd [rcx+0x8]; `refObj + 1` on a long* was +4: cellfix4, atomic_audit --offsets)
-                        lastResult = (unsigned int)_InterlockedExchangeAdd((volatile long*)&refObj->unk08, -1);
+                        lastResult = (unsigned int)_InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1);
                         if ((int)lastResult == 1)
                             lastResult = ((long long (*)(volatile long*))(*(const NiRefObject_vtbl**)&refObj->unk00)->DeleteThis)(&refObj->unk00);
                     }
@@ -77,7 +77,7 @@ extern "C" long long sub_1404d1b00(clib::BSTScatterTableBody* self /* src: GUESS
         self->free = remaining;
         self->good = remaining;
     } else {
-        *(long long*)((Struct_1404d1b00_self*)self)->unk04 = 0;
+        *(long long*)((Struct_1404d1b00_self*)self)->capacity = 0;
         self->good = 0;
     }
     return lastResult;  // src: GUESS (low)

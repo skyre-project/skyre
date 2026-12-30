@@ -8,7 +8,7 @@ namespace {
 // Struct_1404ddc50_outArr_3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404ddc50_outArr_3 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404ddc50_outArr_3) == 0x14, "Struct_1404ddc50_outArr_3 layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_1404ddc50_outArr_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404ddc50_outArr_2 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404ddc50_outArr_2) == 0xC, "Struct_1404ddc50_outArr_2 layout");
 }
@@ -36,10 +36,10 @@ namespace {
 // Struct_1404ddc50_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404ddc50_entry {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x14];
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
+    unsigned char refObjectBase[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char refCount[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404ddc50_entry) == 0x38, "Struct_1404ddc50_entry layout");
 }
@@ -98,16 +98,16 @@ extern "C" void sub_1404ddc50(Struct_1404ddc50_refList* refList /* src: GUESS (m
         char** endIt = it + entryCount;  // src: GUESS (medium)
         for (; it != endIt; ++it) {
             Struct_1404ddc50_entry* entry = (Struct_1404ddc50_entry*)*it;  // src: GUESS (medium)
-            if ((entry->unk10 & 0x20) == 0) {
-                Struct_1404ddc50_ref* ref = (Struct_1404ddc50_ref*)(entry ? (char*)&entry->unk28 : 0);  // src: GUESS (medium)
+            if ((entry->formFlags & 0x20) == 0) {
+                Struct_1404ddc50_ref* ref = (Struct_1404ddc50_ref*)(entry ? (char*)&entry->refObjectBase : 0);  // src: GUESS (medium)
                 if (entry)
-                    _InterlockedIncrement((volatile long*)&entry->unk30);
+                    _InterlockedIncrement((volatile long*)&entry->refCount);
                 unsigned long long handle = BSNavmesh_QNavmeshInfo((char*)ref);  // src: GUESS (low)
                 Struct_1404ddc50_outArr_2* outArr = (Struct_1404ddc50_outArr_2*)outHolder->outArr;  // src: GUESS (medium)
                 AllocFunctor allocator;  // src: GUESS (low)
                 allocator.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
                 allocator.arr = (char*)outArr;
-                unsigned index = BSTArrayBase_AddUninitialized(&((Struct_1404ddc50_outArr_3*)outArr)->unk10, &allocator, outArr->unk08, 8);  // src: GUESS (low)
+                unsigned index = BSTArrayBase_AddUninitialized(&((Struct_1404ddc50_outArr_3*)outArr)->count, &allocator, outArr->capacity, 8);  // src: GUESS (low)
                 allocator.vt = BSTArrayBase_IAllocatorFunctor_vftable;
                 if (index != 0xFFFFFFFF)
                     *(unsigned long long*)(*(char**)outArr + 8ULL * index) = handle;

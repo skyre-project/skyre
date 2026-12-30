@@ -5,7 +5,7 @@ namespace {
 // Struct_141268db0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141268db0_a2 {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long length;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141268db0_a2) == 0x10, "Struct_141268db0_a2 layout");
 }
@@ -14,8 +14,8 @@ namespace {
 // Struct_141268db0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141268db0_a3 {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    long long length;                    // 08  src: GUESS (medium)
+    unsigned char inlineText[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141268db0_a3) == 0x18, "Struct_141268db0_a3 layout");
 }
@@ -23,11 +23,11 @@ extern "C" void FixedString_Append_71270(void* a, void* b, long long c);  // 141
 
 extern "C" long long sub_141268db0(long long a1, Struct_141268db0_a2* dest /* src: GUESS (medium) */, Struct_141268db0_a3* source /* src: GUESS (medium) */) {
     try {
-        dest->unk08 = 0;
+        dest->length = 0;
         ((char*)dest)[0x10] = 0;
-        FixedString_Append_71270(dest, &source->unk10, source->unk08);
-        source->unk08 = 0;
-        *(char*)&source->unk10 = 0;
+        FixedString_Append_71270(dest, &source->inlineText, source->length);
+        source->length = 0;
+        *(char*)&source->inlineText = 0;
     } catch (...) {
         throw;
     }

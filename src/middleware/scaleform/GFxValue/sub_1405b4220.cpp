@@ -24,8 +24,8 @@ namespace {
 // Struct_1405b4220_v3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405b4220_v3 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    long long unk20;                    // 20
+    unsigned char bodyText[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    long long buttonTexts;                    // 20  src: GUESS (medium)
     unsigned char _pad_28[0x10];
     int unk38;  // 38
     unsigned char _pad_3C[0x4];
@@ -92,9 +92,9 @@ struct ObjB {
 
 extern "C" unsigned int sub_1405b4220(char* mod /* src: GUESS (medium) */) {
     Struct_1405b4220_v3* messageData = (Struct_1405b4220_v3*)new ObjA();
-    BSString_Set_0d710((BSStr*)&messageData->unk10, sDeleteLibraryModConfirm, 0);
-    BSTArray_AppendStringSlot(&messageData->unk20, sNo);
-    BSTArray_AppendStringSlot(&messageData->unk20, sYes);
+    BSString_Set_0d710((BSStr*)&messageData->bodyText, sDeleteLibraryModConfirm, 0);
+    BSTArray_AppendStringSlot(&messageData->buttonTexts, sNo);
+    BSTArray_AppendStringSlot(&messageData->buttonTexts, sYes);
     messageData->unk38 = 0x19;
 
     ObjB* objB = new ObjB(mod);

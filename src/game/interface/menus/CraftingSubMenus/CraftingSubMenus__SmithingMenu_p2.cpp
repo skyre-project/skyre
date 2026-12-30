@@ -12,14 +12,14 @@
 namespace {
 // Struct_140920c30_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140920c30_record {
-    void* unk00;  // 00
+    void* inventoryEntry;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     void* unk10;  // 10
     unsigned char _pad_18[0x8];
-    float unk20;                        // 20
-    float unk24;                        // 24
-    char unk28;                         // 28
-    char unk29;                         // 29
+    float currentHealth;                        // 20  src: GUESS (medium)
+    float maxHealth;                        // 24  src: GUESS (medium)
+    char hasMaterials;                         // 28  src: GUESS (low)
+    char hasPerk;                         // 29  src: GUESS (medium)
     unsigned char _pad_2A[0x6];
 };
 static_assert(sizeof(Struct_140920c30_record) == 0x30, "Struct_140920c30_record layout");
@@ -58,9 +58,9 @@ long long CraftingSubMenus__SmithingMenu::ProcessCurrentRecord() {
     if (recordIndex >= this->recipes.size)
         return recordIndex;  // src: GUESS (low)
     Struct_140920c30_record* record = &((Struct_140920c30_record*)this->recipes.data)[(unsigned long long)recordIndex];  // src: GUESS (medium) record stride 0x30
-    float rangeSpan = record->unk24 - record->unk20;  // src: GUESS (medium) range of record floats
+    float rangeSpan = record->maxHealth - record->currentHealth;  // src: GUESS (medium) range of record floats
     unsigned char flag;  // src: GUESS (low) record flag byte at 0x29
-    if (rangeSpan >= 1.0f && record->unk28 && (flag = record->unk29) != 0) {
+    if (rangeSpan >= 1.0f && record->hasMaterials && (flag = record->hasPerk) != 0) {
         if (record->unk10) {
             // Lazy one-time init of the allocator state.
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -91,7 +91,7 @@ long long CraftingSubMenus__SmithingMenu::ProcessCurrentRecord() {
             return MessageBoxMenu_QueueMessage(message);
         }
     } else {
-        flag = record->unk29;
+        flag = record->hasPerk;
     }
     void* text;  // src: GUESS (medium) notification string selected by flags
     if (flag) {
@@ -99,7 +99,7 @@ long long CraftingSubMenus__SmithingMenu::ProcessCurrentRecord() {
         if (rangeSpan >= 1.0f)
             text = sLackRequiredToImprove;
     } else {
-        MagicItem* enchant = InventoryEntryData_GetEnchantment((InventoryEntryData*)record->unk00);  // src: GUESS (medium) enchantment lookup result
+        MagicItem* enchant = InventoryEntryData_GetEnchantment((InventoryEntryData*)record->inventoryEntry);  // src: GUESS (medium) enchantment lookup result
         text = enchant ? sLackRequiredPerkToImproveMagical : sLackRequiredPerksToImprove;
     }
     SendHUDMessage_ShowHUDMessage((const char*)text, 0, true);

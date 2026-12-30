@@ -9,38 +9,38 @@ namespace {
 // Struct_140c05c10_dispatcher_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c05c10_dispatcher_h {
     unsigned char _pad_0[0x1CF0];
-    unsigned char unk1CF0[0x8];  // 1CF0
+    unsigned char agentFunctions[0x8];  // 1CF0  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140c05c10_dispatcher_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c05c10_dispatcher_el {
-    unsigned char unk00[0x90];  // 00
+    unsigned char processFunction[0x90];  // 00  src: GUESS (low)
 };
 }
 
 namespace {
 // Struct_140c05c10_a: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c05c10_a {
-    unsigned char unk00;                // 00
-    unsigned char unk01;                // 01
+    unsigned char entryKind;                // 00  src: GUESS (low)
+    unsigned char agentType;                // 01  src: GUESS (medium)
     unsigned char _pad_2[0x6];
-    long long unk08;  // 08
+    long long contactMgr;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    long long unk18;                    // 18
-    long long unk20;                    // 20
+    long long bodyA;                    // 18  src: GUESS (medium)
+    long long bodyB;                    // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
+    unsigned char agentData[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char transformedAgentData[0x8];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c05c10_a) == 0x48, "Struct_140c05c10_a layout");
 }
 extern "C" long long hkAgentMachine_processTransformedShapes(long long, void*, void*, int, void*);  // 140c07230
 extern "C" void sub_140c05c10(Struct_140c05c10_a* a, hkpProcessCollisionInput* b, hkpSimulationIsland* c) {
-    unsigned t = a->unk00;
-    long long u3 = a->unk18;
-    long long u4 = a->unk20;
+    unsigned t = a->entryKind;
+    long long u3 = a->bodyA;
+    long long u4 = a->bodyB;
     unsigned k = t - 2;
     if (k > 0xc) return;
     for (;;) {
@@ -48,10 +48,10 @@ extern "C" void sub_140c05c10(Struct_140c05c10_a* a, hkpProcessCollisionInput* b
         switch (k) {
         case 0:
         case 4:
-            p = (unsigned char*)&a->unk30;
+            p = (unsigned char*)&a->agentData;
             break;
         case 2:
-            p = (unsigned char*)&a->unk40;
+            p = (unsigned char*)&a->transformedAgentData;
             break;
         case 8:
         case 10:
@@ -72,9 +72,9 @@ extern "C" void sub_140c05c10(Struct_140c05c10_a* a, hkpProcessCollisionInput* b
             return;
         }
         typedef void (*H)(unsigned char*, unsigned char*, long long, long long, long long*, long long, void*);
-        H h = *(H*)&((Struct_140c05c10_dispatcher_el*)((Struct_140c05c10_dispatcher_h*)b->dispatcher)->unk1CF0)[(unsigned long long)a->unk01].unk00[0];
+        H h = *(H*)&((Struct_140c05c10_dispatcher_el*)((Struct_140c05c10_dispatcher_h*)b->dispatcher)->agentFunctions)[(unsigned long long)a->agentType].processFunction[0];
         if (h == 0) return;
-        h((unsigned char*)a, p, u3, u4, (long long*)b, a->unk08, c);
+        h((unsigned char*)a, p, u3, u4, (long long*)b, a->contactMgr, c);
         return;
     }
 }

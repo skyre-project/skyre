@@ -11,7 +11,7 @@ namespace {
 // Struct_1412c5740_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412c5740_a1 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* platform;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412c5740_a1) == 0x10, "Struct_1412c5740_a1 layout");
 }
@@ -133,7 +133,7 @@ struct AllocTask {
 
 extern "C" long long sub_1412c5740(Struct_1412c5740_a1* owner /* src: GUESS (medium) */, Struct_1412c5740_a2* source /* src: GUESS (medium) */, void** src /* src: GUESS (medium) */) {
     long long result = -1;
-    if (BSPlatform_BSBethesdaPlatform_IsAvailable(owner->unk08)) {
+    if (BSPlatform_BSBethesdaPlatform_IsAvailable(owner->platform)) {
         CollectionData col;
         sub_1412770e0(source, col.raw);
 

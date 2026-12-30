@@ -6,7 +6,7 @@ namespace {
 // Struct_141259ee0_a1_3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141259ee0_a1_3 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char length[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141259ee0_a1_3) == 0x10, "Struct_141259ee0_a1_3 layout");
 }
@@ -15,7 +15,7 @@ namespace {
 // Struct_141259ee0_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141259ee0_a1_2 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char buffer[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141259ee0_a1_2) == 0x18, "Struct_141259ee0_a1_2 layout");
 }
@@ -45,12 +45,12 @@ extern "C" void sub_141259ee0(Struct_141259ee0_a1_2* self /* src: GUESS (medium)
     if (from) {
         if (length) {
             FixedString_WarnUnless_5a320(self, 1, str_SourceIsBiggerThanAvailableSpaceOnBuffer);
-            size_t n = 0x63 - *(size_t*)&(*(unsigned char(*)[8])((Struct_141259ee0_a1_3*)self)->unk08);
+            size_t n = 0x63 - *(size_t*)&(*(unsigned char(*)[8])((Struct_141259ee0_a1_3*)self)->length);
             if (length < n)
                 n = length;
-            crt_memcpy_s_5ab80((char*)self->unk10 + *(size_t*)&(*(unsigned char(*)[8])((Struct_141259ee0_a1_3*)self)->unk08), n, from, n);
-            *(size_t*)&(*(unsigned char(*)[8])((Struct_141259ee0_a1_3*)self)->unk08) += n;
-            *((char*)self->unk10 + *(size_t*)&(*(unsigned char(*)[8])((Struct_141259ee0_a1_3*)self)->unk08)) = 0;
+            crt_memcpy_s_5ab80((char*)self->buffer + *(size_t*)&(*(unsigned char(*)[8])((Struct_141259ee0_a1_3*)self)->length), n, from, n);
+            *(size_t*)&(*(unsigned char(*)[8])((Struct_141259ee0_a1_3*)self)->length) += n;
+            *((char*)self->buffer + *(size_t*)&(*(unsigned char(*)[8])((Struct_141259ee0_a1_3*)self)->length)) = 0;
         }
     } else if (length && !bnet_Logger_IsMuted(g_bnet_LogCategory_BdkMemory, 3)) {
         if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(size_t)g_bnet_LogCategory_BdkMemory) <= 3)

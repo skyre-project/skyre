@@ -28,11 +28,11 @@ struct Struct_141392f40_sender {
     unsigned char _pad_0[0x30];
     void* socket;  // 30  // src: GUESS (confidence: low) (tested by sub_141418960)
     unsigned char _pad_38[0x11];
-    unsigned char unk49;  // 49
+    unsigned char isClosed;  // 49  src: GUESS (low)
     unsigned char _pad_4a[0x6];
 };
 static_assert(offsetof(Struct_141392f40_sender, socket) == 0x30, "sender socket");
-static_assert(offsetof(Struct_141392f40_sender, unk49) == 0x49, "sender unk49");
+static_assert(offsetof(Struct_141392f40_sender, isClosed) == 0x49, "sender unk49");
 static_assert(sizeof(Struct_141392f40_sender) == 0x50, "Struct_141392f40_sender layout");
 
 // one 0x130-byte entry of the handler map; src: SHAPE
@@ -65,7 +65,7 @@ struct Struct_141392f40_user {
     Struct_141392f40_refCount* senderRef;  // 28  shared_ptr control block
     unsigned char lock[0x8];               // 30
     char* entriesBegin;                    // 38  small vector of entries
-    char* unk40;                           // 40
+    char* entriesEnd;                           // 40  src: GUESS (low)
     unsigned long long unk48;              // 48
     unsigned long long entryCount;         // 50
     unsigned char entriesInline[0x130];    // 58
@@ -133,7 +133,7 @@ extern "C" void sub_141392f40(Struct_141392f40_user* user /* src: GUESS (high) *
 
     unsigned short key[2] = {systemId, messageId};
     char* found = bnet_FlatMap_find(&user->entriesBegin, key);
-    char* base = user->entriesBegin == user->unk40 ? (char*)user->entriesInline : user->entriesBegin;
+    char* base = user->entriesBegin == user->entriesEnd ? (char*)user->entriesInline : user->entriesBegin;
     char* end = base + user->entryCount * 0x130;
 
     if (found != end) {
@@ -164,7 +164,7 @@ extern "C" void sub_141392f40(Struct_141392f40_user* user /* src: GUESS (high) *
         Struct_141392f40_sender* sender = user->sender;
         crt_Unlock_shared_ptr_spin_lock();
 
-        if (sender && sender->socket && !sub_141418960(sender->socket) && !sender->unk49) {
+        if (sender && sender->socket && !sub_141418960(sender->socket) && !sender->isClosed) {
             unsigned short ids[1] = {messageId};
             Struct_141392f40_message message;
             message.systemId = systemId;

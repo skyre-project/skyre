@@ -13,7 +13,7 @@ struct Struct_1413cfa80_a {
     unsigned char unk230[0x68];         // 230  src: SHAPE (embedded object: address only)
     unsigned char unk298[0x58];         // 298  src: SHAPE (embedded object: address only)
     unsigned char unk2F0[0x188];        // 2F0  src: SHAPE (embedded object: address only)
-    unsigned char unk478[0x8];          // 478  src: SHAPE (embedded object: address only)
+    unsigned char buffer[0x8];          // 478  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1413cfa80_a) == 0x480, "Struct_1413cfa80_a layout");
 }
@@ -37,7 +37,7 @@ __forceinline void release_slot(void** s) {
 }
 
 extern "C" void sub_1413cfa80(Struct_1413cfa80_a* a) {
-    bnet_Buffer_dtor_cc8b0(&a->unk478);
+    bnet_Buffer_dtor_cc8b0(&a->buffer);
     release_slot((void**)&a->unk2F0);
     release_slot((void**)&a->unk298);
     release_slot((void**)&a->unk230);

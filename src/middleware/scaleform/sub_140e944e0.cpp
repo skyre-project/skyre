@@ -17,12 +17,12 @@ struct Struct_140e944e0_a1 {
     unsigned char _pad_0[0x1F8];
     void* verts;  // 1F8  src: GUESS (low)
     unsigned char _pad_200[0xF8];
-    unsigned int unk2F8;  // 2F8
+    unsigned int leftCount;  // 2F8  src: GUESS (medium)
     unsigned char _pad_2FC[0x14];
-    void* unk310;                       // 310
-    unsigned int unk318;                // 318
+    void* leftChain;                       // 310  src: GUESS (medium)
+    unsigned int rightCount;                // 318  src: GUESS (medium)
     unsigned char _pad_31C[0x14];
-    void* unk330;  // 330
+    void* rightChain;  // 330  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e944e0_a1) == 0x338, "Struct_140e944e0_a1 layout");
 }
@@ -65,22 +65,22 @@ extern "C" void sub_140e944e0(Struct_140e944e0_a1* tessellator /* src: GUESS (me
     unsigned j = 1;  // right chain cursor
 
     {
-        unsigned* l0 = *(unsigned int**)tessellator->unk310;
+        unsigned* l0 = *(unsigned int**)tessellator->leftChain;
         unsigned a = l0[0];
         unsigned c = l0[1];
-        unsigned b = (*(unsigned int**)tessellator->unk330)[1];
+        unsigned b = (*(unsigned int**)tessellator->rightChain)[1];
         AddTriangle((char*)tessellator, a, b, c);
     }
 
     unsigned nextJ = 2;
-    unsigned lastI = tessellator->unk2F8 - 1;
-    unsigned lastJ = tessellator->unk318 - 1;
+    unsigned lastI = tessellator->leftCount - 1;
+    unsigned lastJ = tessellator->rightCount - 1;
     unsigned nextI = 2;
 
     for (;;) {
         if (i < lastI && j < lastJ) {
-            unsigned** left = (unsigned int**)tessellator->unk310;
-            unsigned** right = (unsigned int**)tessellator->unk330;
+            unsigned** left = (unsigned int**)tessellator->leftChain;
+            unsigned** right = (unsigned int**)tessellator->rightChain;
             unsigned A = ChainAt(left, i);
             unsigned B = ChainAt(right, j);
             unsigned C = ChainAt(left, nextI);
@@ -136,17 +136,17 @@ extern "C" void sub_140e944e0(Struct_140e944e0_a1* tessellator /* src: GUESS (me
             return;
 
         // one chain is exhausted: fan the rest of the other one
-        unsigned** left = (unsigned int**)tessellator->unk310;
+        unsigned** left = (unsigned int**)tessellator->leftChain;
         unsigned a = ChainAt(left, i);
         unsigned b, c;
         if (i < lastI) {
-            unsigned** right = (unsigned int**)tessellator->unk330;
+            unsigned** right = (unsigned int**)tessellator->rightChain;
             ++i;
             ++nextI;
             b = ChainAt(right, j);
             c = ChainAt(left, i);
         } else {
-            unsigned** right = (unsigned int**)tessellator->unk330;
+            unsigned** right = (unsigned int**)tessellator->rightChain;
             unsigned oldJ = j;
             ++j;
             ++nextJ;

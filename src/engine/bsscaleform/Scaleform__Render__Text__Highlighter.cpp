@@ -62,7 +62,7 @@ namespace {
 // Struct_140e77c00_other: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e77c00_other {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x38];          // 28  src: SHAPE (embedded object: address only)
+    unsigned char compositionText[0x38];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long correctionPos;                    // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e77c00_other) == 0x68, "Struct_140e77c00_other layout");
@@ -70,11 +70,11 @@ static_assert(sizeof(Struct_140e77c00_other) == 0x68, "Struct_140e77c00_other la
 namespace {
 // Struct_140e77c00_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e77c00_rec {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long startIndex;           // 00  src: GUESS (medium)
+    unsigned long long length;           // 08  src: GUESS (low)
     unsigned long long delta;           // 10  src: GUESS (low)
-    unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
+    unsigned long long glyphIndex;           // 18  src: GUESS (medium)
+    unsigned long long glyphCount;           // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e77c00_rec) == 0x28, "Struct_140e77c00_rec layout");
 }
@@ -207,7 +207,7 @@ void Scaleform__Render__Text__Highlighter::UpdateGlyphIndices(void* other__p) {
     self->correctionPos = 0;
     if (other != 0) {
         self->correctionPos = other->correctionPos;  // source limit taken from other+0x60
-        long long relocated = GetWideStringLength_40870(&other->unk28);  // src: GUESS (medium)
+        long long relocated = GetWideStringLength_40870(&other->compositionText);  // src: GUESS (medium)
         self->correctionLen = relocated;
     }
     long long count = self->highlightersSize;  // src: GUESS (medium)
@@ -216,10 +216,10 @@ void Scaleform__Render__Text__Highlighter::UpdateGlyphIndices(void* other__p) {
         long long offset = 0;  // src: GUESS (medium)
         do {
             Struct_140e77c00_rec* rec = (Struct_140e77c00_rec*)(self->highlightersData + offset);  // src: GUESS (medium)
-            unsigned long long lo = rec->unk00;  // src: GUESS (low)
-            unsigned long long hi = rec->unk08;  // src: GUESS (low)
-            rec->unk18 = lo;
-            rec->unk20 = hi;
+            unsigned long long lo = rec->startIndex;  // src: GUESS (low)
+            unsigned long long hi = rec->length;  // src: GUESS (low)
+            rec->glyphIndex = lo;
+            rec->glyphCount = hi;
             unsigned long long newBase = self->correctionLen;  // src: GUESS (medium)
             if (newBase != 0) {
                 unsigned long long limit = self->correctionPos;  // src: GUESS (medium)
@@ -227,14 +227,14 @@ void Scaleform__Render__Text__Highlighter::UpdateGlyphIndices(void* other__p) {
                 if (inRange(limit, lo, hi)) {
                     delta = rec->delta;
                     if ((long long)delta < 0) {
-                        rec->unk20 = newBase + hi;
+                        rec->glyphCount = newBase + hi;
                         goto next;
                     }
                 } else {
                     delta = newBase;
                     if (!(limit < lo)) goto next;
                 }
-                rec->unk18 = delta + lo;
+                rec->glyphIndex = delta + lo;
             }
         next:
             offset += 0x40;

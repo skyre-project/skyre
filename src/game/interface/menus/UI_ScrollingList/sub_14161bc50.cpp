@@ -20,7 +20,7 @@ namespace {
 // Struct_14161bc50_elemData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14161bc50_elemData {
     unsigned char _pad_0[0x50];
-    int unk50;  // 50
+    int controlId;  // 50  src: GUESS (low)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_14161bc50_elemData) == 0x58, "Struct_14161bc50_elemData layout");
@@ -40,7 +40,7 @@ namespace {
 // Struct_14161bc50_entryVec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14161bc50_entryVec {
     unsigned long long vecBegin;           // 00  src: GUESS (low)
-    unsigned long long unk08;           // 08
+    unsigned long long vecEnd;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14161bc50_entryVec) == 0x10, "Struct_14161bc50_entryVec layout");
 }
@@ -50,7 +50,7 @@ extern "C" char DAT_141b5b570[];
 extern "C" char sub_14161bc50(Opaque_14161bc50_dispatchArg* dispatchArg /* src: GUESS (low) */, Struct_14161bc50_elemData* matchKey /* src: GUESS (low) */, Struct_14161bc50_entryVec* entryVec /* src: GUESS (medium) */) {
     int64_t vecBegin = entryVec->vecBegin;  // src: GUESS (medium)
     int index = 0;  // src: GUESS (medium)
-    int64_t count = ((int64_t)entryVec->unk08 - (int64_t)entryVec->vecBegin) >> 3;  // src: GUESS (medium)
+    int64_t count = ((int64_t)entryVec->vecEnd - (int64_t)entryVec->vecBegin) >> 3;  // src: GUESS (medium)
     if (count == 0)
         return 0;
     for (int64_t offset = 0;; offset += 8) {
@@ -63,7 +63,7 @@ extern "C" char sub_14161bc50(Opaque_14161bc50_dispatchArg* dispatchArg /* src: 
             Struct_14161bc50_elemData* elemData = elem->elemData;  // src: GUESS (low)
             if (!elemData)
                 goto next;
-            matched = elemData->unk50 == matchKey->unk50;
+            matched = elemData->controlId == matchKey->controlId;
         }
         if (matched) {
             char* target = *(char**)((int64_t)entryVec->vecBegin + (int64_t)index * 8);  // src: GUESS (low)
@@ -72,7 +72,7 @@ extern "C" char sub_14161bc50(Opaque_14161bc50_dispatchArg* dispatchArg /* src: 
         }
     next:
         vecBegin = entryVec->vecBegin;
-        if ((unsigned __int64)(int64_t)(++index) >= (unsigned __int64)(((int64_t)entryVec->unk08 - (int64_t)entryVec->vecBegin) >> 3))
+        if ((unsigned __int64)(int64_t)(++index) >= (unsigned __int64)(((int64_t)entryVec->vecEnd - (int64_t)entryVec->vecBegin) >> 3))
             return 0;
     }
 }

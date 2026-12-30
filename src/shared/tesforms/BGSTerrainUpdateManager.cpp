@@ -319,7 +319,7 @@ namespace {
 // Struct_14051c0d0_apNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14051c0d0_apNode {
     unsigned char _pad_0[0x38];
-    char* unk38;  // 38
+    char* parent;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14051c0d0_apNode) == 0x40, "Struct_14051c0d0_apNode layout");
 }
@@ -328,7 +328,7 @@ namespace {
 struct Struct_14051c0d0_entry {
     Struct_14051c0d0_unk00* unk00;      // 00
     void* partnerLink;                        // 08  src: GUESS (low)
-    unsigned int unk10;                 // 10
+    unsigned int contentType;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14051c0d0_entry) == 0x18, "Struct_14051c0d0_entry layout");
@@ -573,10 +573,10 @@ char BGSTerrainUpdateManager::CheckForRedundantUpdates(void* apNode__p, unsigned
         return 0;
     for (;;) {
         Struct_14051c0d0_entry* entry = (Struct_14051c0d0_entry*)*(char**)((char*)entryList->data + entryIndex * 8);  // src: GUESS (medium)
-        if (entry->unk10 == *eContentType) {
+        if (entry->contentType == *eContentType) {
             if (!(*(unsigned int (**)(void*))(entry->unk00)->unk28)(entry) || (*(unsigned int (**)(void*))(entry->unk00)->unk28)(entry) == 3) {
                 char* partnerLink = (char*)entry->partnerLink;  // src: GUESS (medium)
-                if (partnerLink == apNode->unk38)
+                if (partnerLink == apNode->parent)
                     return 1;
                 if (partnerLink == (char*)apNode)
                     return 1;

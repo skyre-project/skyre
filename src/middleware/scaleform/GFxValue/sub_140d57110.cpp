@@ -11,7 +11,7 @@ namespace {
 // Struct_140d57110_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d57110_target {
     unsigned char _pad_0[0x98];
-    unsigned char unk98[0x8];  // 98  src: SHAPE (embedded object: address only)
+    unsigned char objectInterface[0x8];  // 98  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d57110_target) == 0xA0, "Struct_140d57110_target layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_140d57110_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d57110_unkF0 {
     unsigned char _pad_0[0x520];
-    void* unk520;  // 520
+    void* heap;  // 520  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d57110_unkF0) == 0x528, "Struct_140d57110_unkF0 layout");
 }
@@ -108,7 +108,7 @@ extern "C" void sub_140d57110(Struct_140d57110_a1* fnCall /* src: GUESS (medium)
     }
 
     GASObject* boundsObject = 0;
-    char* targetSprite = target ? (char*)GASObjectInterface_ToSprite_14810((void**)&target->unk98) : 0;
+    char* targetSprite = target ? (char*)GASObjectInterface_ToSprite_14810((void**)&target->objectInterface) : 0;
 
     GRectF bounds = {0.0f, 0.0f, 0.0f, 0.0f};
     float mat[6];
@@ -132,7 +132,7 @@ extern "C" void sub_140d57110(Struct_140d57110_a1* fnCall /* src: GUESS (medium)
     }
 
     GASEnvironment* env = (GASEnvironment*)fnCall->Env;
-    void* heap = ((Struct_140d57110_unkF0*)(*(int64_t*)&env->StringContext_pContext))->unk520;
+    void* heap = ((Struct_140d57110_unkF0*)(*(int64_t*)&env->StringContext_pContext))->heap;
     typedef void**(__fastcall * AllocFn)(void*, size_t, size_t);
     void** mem = (*(AllocFn*)(*(char**)heap + 0x50))(heap, 0x68, 0);
     if (mem)

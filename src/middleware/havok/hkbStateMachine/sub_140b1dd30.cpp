@@ -35,12 +35,12 @@ namespace {
 // Struct_140b1dd30_internalStateOut: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b1dd30_internalStateOut {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
-    unsigned int unk50;                 // 50
-    unsigned int unk54;                 // 54
+    unsigned char activeTransitions[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char transitionFlags[0x10];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char wildcardFlags[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char delayedTransitions[0x10];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned int timeInState;                 // 50  src: GUESS (medium)
+    unsigned int lastLocalTime;                 // 54  src: GUESS (medium)
     unsigned int currentStateID;                 // 58  src: GUESS (medium)
     unsigned int stateID;                 // 5C  src: GUESS (medium)
     unsigned int nextStartStateIndexOverride;                 // 60  src: GUESS (medium)
@@ -128,12 +128,12 @@ __forceinline void AssignBytes(char* dstArr, const char* srcArr) {
 }  // namespace
 
 extern "C" void sub_140b1dd30(hkbStateMachine* self, Struct_140b1dd30_internalStateOut* internalStateOut /* name src: FO4_PDB */) {
-    AssignRecords((char*)&internalStateOut->unk10, (char* const*)&self->activeTransitions, self->activeTransitions.size, 0x28, true);
-    AssignBytes((char*)&internalStateOut->unk20, (char*)&self->transitionFlags);
-    AssignBytes((char*)&internalStateOut->unk30, (char*)&self->wildcardTransitionFlags);
-    AssignRecords((char*)&internalStateOut->unk40, (char* const*)&self->delayedTransitions, self->delayedTransitions.size, 0x18, false);
-    internalStateOut->unk50 = *(unsigned int*)&self->timeInState;
-    internalStateOut->unk54 = *(unsigned int*)&self->lastLocalTime;
+    AssignRecords((char*)&internalStateOut->activeTransitions, (char* const*)&self->activeTransitions, self->activeTransitions.size, 0x28, true);
+    AssignBytes((char*)&internalStateOut->transitionFlags, (char*)&self->transitionFlags);
+    AssignBytes((char*)&internalStateOut->wildcardFlags, (char*)&self->wildcardTransitionFlags);
+    AssignRecords((char*)&internalStateOut->delayedTransitions, (char* const*)&self->delayedTransitions, self->delayedTransitions.size, 0x18, false);
+    internalStateOut->timeInState = *(unsigned int*)&self->timeInState;
+    internalStateOut->lastLocalTime = *(unsigned int*)&self->lastLocalTime;
     internalStateOut->currentStateID = self->currentStateID;
     internalStateOut->stateID = self->previousStateID;
     internalStateOut->nextStartStateIndexOverride = self->nextStartStateIndexOverride;

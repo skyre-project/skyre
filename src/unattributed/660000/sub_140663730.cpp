@@ -8,20 +8,20 @@
 namespace {
 // Struct_140663730_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140663730_self {
-    void* unk00;  // 00
+    void* sinks;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int sinkCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    void* unk18;  // 18
+    void* pendingRegisters;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    unsigned int unk28;  // 28
+    unsigned int pendingCount;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
-    void* unk30;  // 30
+    void* pendingUnregisters;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x8];
     unsigned int count;  // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
-    unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
-    char unk50;                         // 50
+    unsigned char lock[0x8];           // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char isNotifying;                         // 50  src: GUESS (medium)
     unsigned char _pad_51[0x7];
 };
 static_assert(sizeof(Struct_140663730_self) == 0x58, "Struct_140663730_self layout");
@@ -72,28 +72,28 @@ extern "C" void sub_140663730(Struct_140663730_self* self /* src: GUESS (medium)
     if (!key)
         return;
     LockGuard guard;  // src: GUESS (medium)
-    BSAutoLock_BSSpinLock_ctor(&guard.p, &self->unk48);
+    BSAutoLock_BSSpinLock_ctor(&guard.p, &self->lock);
 
     clib::BSTArray<void>* target;  // src: GUESS (medium) [retyped target -> clib::BSTArray<void>: GUESS (confidence: medium), read off the code]
     unsigned foundIdx;  // src: GUESS (medium)
-    if (self->unk50) {
-        target = (clib::BSTArray<void>*)&self->unk18;
-        foundIdx = findPtr((void**)self->unk18, self->unk28, key);
+    if (self->isNotifying) {
+        target = (clib::BSTArray<void>*)&self->pendingRegisters;
+        foundIdx = findPtr((void**)self->pendingRegisters, self->pendingCount, key);
     } else {
         target = (clib::BSTArray<void>*)self;
-        foundIdx = findPtr(*(void***)self, self->unk10, key);
+        foundIdx = findPtr(*(void***)self, self->sinkCount, key);
     }
     if (foundIdx == 0xFFFFFFFF)
         BSTArray_void_push_back_da3e0(target, &key);
 
     // Second array: erase the entry at pos by shifting the tail down.
     unsigned count = self->count;  // src: GUESS (medium)
-    unsigned pos = findPtr((void**)self->unk30, count, key);  // src: GUESS (medium)
+    unsigned pos = findPtr((void**)self->pendingUnregisters, count, key);  // src: GUESS (medium)
     if (pos != 0xFFFFFFFF) {
         unsigned tail = count - pos - 1;  // src: GUESS (medium)
         unsigned moveCount = 1;  // src: GUESS (medium)
         if (tail < moveCount) moveCount = tail;
-        BSTArrayBase_MoveItems(&self->count, self->unk30, pos, count - moveCount, moveCount, 8);
+        BSTArrayBase_MoveItems(&self->count, self->pendingUnregisters, pos, count - moveCount, moveCount, 8);
         --*(int*)&self->count;
     }
 }

@@ -9,16 +9,16 @@ extern "C" void ScrapHeap_Deallocate(void*, void*);  // 140cdfc60: ScrapHeap::De
 namespace {
 // Struct_1414a8220_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix (array stride 0x18); src: SHAPE (class not known)
 struct Struct_1414a8220_entry {
-    unsigned char unk00[0x8];           // 00  src: SHAPE (embedded object: address only)
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    void* unk10;                        // 10
+    unsigned char name[0x8];           // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char payload[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414a8220_entry) == 0x18, "Struct_1414a8220_entry layout");
 // Struct_1414a8220_table: a record only this function uses, as far as it is known; src: SHAPE (the class is taken to be BSTScatterTable (confidence: medium), field names from there)
 struct Struct_1414a8220_table {
     unsigned char _pad_0[0x4];
-    int unk04;                          // 04  (cleared together with +08 by one 8-byte store)
-    int unk08;                          // 08
+    int tableSize;                          // 04  (cleared together with +08 by one 8-byte store)  src: GUESS (medium)
+    int freeCount;                          // 08  src: GUESS (medium)
     int capacity;                          // 0C
     unsigned char _pad_10[0x8];
     void* sentinel;                        // 18
@@ -29,13 +29,13 @@ static_assert(sizeof(Struct_1414a8220_table) == 0x28, "Struct_1414a8220_table la
 extern "C" void sub_1414a8220(Struct_1414a8220_table* table /* src: GUESS (medium) */) {
   Struct_1414a8220_entry* entry = table->allocPad;  // src: GUESS (medium) first entry of the array
   if (entry) {
-    int remaining = table->unk04;  // src: GUESS (medium) live slot count
+    int remaining = table->tableSize;  // src: GUESS (medium) live slot count
     if (remaining) {
       do {
         --remaining;
-        if (entry->unk10) {  // src: GUESS (medium) entry is live when link is set
-          T(EmptyFunction_a8750(entry, &entry->unk08);)
-          entry->unk10 = 0;
+        if (entry->next) {  // src: GUESS (medium) entry is live when link is set
+          T(EmptyFunction_a8750(entry, &entry->payload);)
+          entry->next = 0;
           T(BSFixedString_Release(entry);)
         }
         ++entry;
@@ -43,11 +43,11 @@ extern "C" void sub_1414a8220(Struct_1414a8220_table* table /* src: GUESS (mediu
       entry = table->allocPad;
     }
     T(ScrapHeap_Deallocate(table->sentinel, entry);)  // release array through the table allocator
-    *(long long*)&table->unk04 = 0;
+    *(long long*)&table->tableSize = 0;
     table->allocPad = 0;
     table->capacity = 0;
   } else {
-    *(long long*)&table->unk04 = 0;
+    *(long long*)&table->tableSize = 0;
     table->capacity = 0;
   }
 }

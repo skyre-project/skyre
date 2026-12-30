@@ -10,7 +10,7 @@ namespace {
 // Struct_140246c20_poolBase: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140246c20_poolBase {
     unsigned char _pad_0[0x400];
-    unsigned char unk400[0x8];  // 400
+    unsigned char recycleRing[0x8];  // 400  src: GUESS (medium)
 };
 }
 struct BSResourceEntry;
@@ -19,9 +19,9 @@ namespace {
 // Struct_140246c20_mgr_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140246c20_mgr_2 {
     unsigned char _pad_0[0x128];
-    unsigned char unk128[0x40];         // 128  src: SHAPE (embedded object: address only)
-    unsigned char unk168[0x600];        // 168  src: SHAPE (embedded object: address only)
-    unsigned char unk768[0x8];          // 768  src: SHAPE (embedded object: address only)
+    unsigned char releaseQueue[0x40];         // 128  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char requestPool[0x600];        // 168  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char recycleIndex[0x8];          // 768  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140246c20_mgr_2) == 0x770, "Struct_140246c20_mgr_2 layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_140246c20_mgr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140246c20_mgr {
     unsigned char _pad_0[0x158];
-    int unk158;  // 158
+    int releasedCount;  // 158  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140246c20_mgr) == 0x15C, "Struct_140246c20_mgr layout");
 }
@@ -39,7 +39,7 @@ namespace {
 // Struct_140246c20_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140246c20_node {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140246c20_node) == 0x10, "Struct_140246c20_node layout");
 }
@@ -71,7 +71,7 @@ extern "C" void sub_140246c20(Struct_140246c20_mgr* mgr /* src: GUESS (medium) *
                 if (bits == prevBits) {
                     if (!refCount) {
                     L8:
-                        BSResource_QueueEntryForDeferredRelease(((Struct_140246c20_mgr_2*)mgr)->unk128, job, mgr->unk158 + 1);
+                        BSResource_QueueEntryForDeferredRelease(((Struct_140246c20_mgr_2*)mgr)->releaseQueue, job, mgr->releasedCount + 1);
                     }
                     return;
                 }
@@ -84,9 +84,9 @@ extern "C" void sub_140246c20(Struct_140246c20_mgr* mgr /* src: GUESS (medium) *
                 unsigned spins = 0;  // src: GUESS (medium)
                 job->loadRequest = 0;
                 if (node && (unsigned long long)node >= poolBase && (unsigned long long)node < (unsigned long long)mgr + 0x568) {
-                    BSFixedString_Release(&node->unk08);
-                    unsigned long long bucket = poolBase + 8ull * (unsigned)_InterlockedExchangeAdd((volatile long*)((Struct_140246c20_mgr_2*)mgr)->unk768, 1);  // src: GUESS (medium)
-                    while (_InterlockedCompareExchange64((volatile long long*)&((Struct_140246c20_poolBase*)bucket)->unk400[0], (long long)node, 0)) {
+                    BSFixedString_Release(&node->name);
+                    unsigned long long bucket = poolBase + 8ull * (unsigned)_InterlockedExchangeAdd((volatile long*)((Struct_140246c20_mgr_2*)mgr)->recycleIndex, 1);  // src: GUESS (medium)
+                    while (_InterlockedCompareExchange64((volatile long long*)&((Struct_140246c20_poolBase*)bucket)->recycleRing[0], (long long)node, 0)) {
                         unsigned w;  // src: GUESS (low)
                         if (spins >= 0x2710)
                             w = 1;
@@ -117,7 +117,7 @@ extern "C" void sub_140246c20(Struct_140246c20_mgr* mgr /* src: GUESS (medium) *
     Struct_140246c20* slot = (Struct_140246c20*)job->loadRequest;  // src: GUESS (medium)
     job->loadRequest = 0;
     int cancelled = LipSynchAnimDB_DecompressTask(mgr, job, (void*)slot->unk08, slot, kind);  // src: GUESS (medium)
-    BSResourcePool_ReturnSlot(((Struct_140246c20_mgr_2*)mgr)->unk168, (unsigned long long)slot);
+    BSResourcePool_ReturnSlot(((Struct_140246c20_mgr_2*)mgr)->requestPool, (unsigned long long)slot);
     if (cancelled) {
         int cur = *state, seen;  // src: GUESS (medium)
         do {

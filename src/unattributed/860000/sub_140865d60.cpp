@@ -8,7 +8,7 @@ namespace {
 // Struct_140865d60_item: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140865d60_item {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140865d60_item) == 0x10, "Struct_140865d60_item layout");
 }
@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_140865d60_item) == 0x10, "Struct_140865d60_item layo
 namespace {
 // Struct_140865d60_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140865d60_slot {
-    void* unk00;  // 00
+    void* item;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140865d60_slot) == 0x8, "Struct_140865d60_slot layout");
 }
@@ -41,11 +41,11 @@ extern "C" bool sub_140865d60(clib::BSScrapArray<void>* self /* src: GUESS (medi
     bool ok = BSTArrayBase_InsertUninitialized(&self->size, &allocator, self->data, self->capacity, index, 8);  // src: GUESS (medium)
     if (ok) {
         Struct_140865d60_slot* slot = &((Struct_140865d60_slot*)self->data)[(size_t)index];  // src: GUESS (medium)
-        slot->unk00 = src->unk00;
-        Opaque_140865d60_item* item = (Opaque_140865d60_item*)src->unk00;  // src: GUESS (medium)
+        slot->item = src->item;
+        Opaque_140865d60_item* item = (Opaque_140865d60_item*)src->item;  // src: GUESS (medium)
         if (item)
-            _InterlockedIncrement((volatile long*)((Struct_140865d60_item*)item)->unk08);  // refcount bump
-        slot->unk00 = item;
+            _InterlockedIncrement((volatile long*)((Struct_140865d60_item*)item)->refCount);  // refcount bump
+        slot->item = item;
     }
     return ok;  // src: GUESS (low)
 }

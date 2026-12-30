@@ -12,12 +12,12 @@ namespace {
 // Struct_1410af5e0_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410af5e0_owner {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    int unk10;                          // 10
-    int unk14;                          // 14
-    void* unk18;                        // 18
-    int unk20;                          // 20
-    int unk24;                          // 24
+    void* firstItems;                        // 08  src: GUESS (medium)
+    int firstCount;                          // 10  src: GUESS (medium)
+    int firstCapacity;                          // 14  src: GUESS (medium)
+    void* secondItems;                        // 18  src: GUESS (medium)
+    int secondCount;                          // 20  src: GUESS (medium)
+    int secondCapacity;                          // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410af5e0_owner) == 0x28, "Struct_1410af5e0_owner layout");
 }
@@ -61,6 +61,6 @@ struct ItemArray_1410af5e0 {
 // body: MUDCRAB (bshavok/Item16Array_10af5e0.cpp)
 extern "C" void sub_1410af5e0(Struct_1410af5e0_owner* owner /* src: GUESS (low) */) {
     // declared first, so the second array (+0x18) is given back first
-    ItemArray_1410af5e0 first{owner->unk08, owner->unk10, owner->unk14};
-    ItemArray_1410af5e0 second{owner->unk18, owner->unk20, owner->unk24};
+    ItemArray_1410af5e0 first{owner->firstItems, owner->firstCount, owner->firstCapacity};
+    ItemArray_1410af5e0 second{owner->secondItems, owner->secondCount, owner->secondCapacity};
 }

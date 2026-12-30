@@ -67,8 +67,8 @@ static_assert(sizeof(Struct_1409d9120_vtbl) == 0x160, "Struct_1409d9120_vtbl lay
 namespace {
 // Struct_1409d8440_lockWord: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409d8440_lockWord {
-    unsigned int unk00;                 // 00
-    int unk04;                          // 04
+    unsigned int owningThread;                 // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409d8440_lockWord) == 0x8, "Struct_1409d8440_lockWord layout");
 }
@@ -86,7 +86,7 @@ namespace {
 // Struct_1409d92a0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409d92a0_entry {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;                 // 08
+    unsigned int expireTime;                 // 08  src: GUESS (medium)
     unsigned int timeoutMs;                 // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409d92a0_entry) == 0x10, "Struct_1409d92a0_entry layout");
@@ -95,8 +95,8 @@ static_assert(sizeof(Struct_1409d92a0_entry) == 0x10, "Struct_1409d92a0_entry la
 namespace {
 // Struct_1409d92a0_lockWord: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409d92a0_lockWord {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int owningThread;                 // 00  src: GUESS (medium)
+    unsigned int lockCount;                 // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409d92a0_lockWord) == 0x8, "Struct_1409d92a0_lockWord layout");
 }
@@ -104,8 +104,8 @@ static_assert(sizeof(Struct_1409d92a0_lockWord) == 0x8, "Struct_1409d92a0_lockWo
 namespace {
 // Struct_1409da960_recLock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409da960_recLock {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int owningThread;                 // 00  src: GUESS (medium)
+    unsigned int lockCount;                 // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409da960_recLock) == 0x8, "Struct_1409da960_recLock layout");
 }
@@ -308,10 +308,10 @@ struct QueuedItem {
 namespace {
 // Struct_1409d92a0_newEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409d92a0_newEntry {
-    unsigned int unk00;                 // 00
+    unsigned int refCount;                 // 00  src: GUESS (medium)
     char unk04;                         // 04
     unsigned char _pad_5[0x3];
-    unsigned int unk08;                 // 08
+    unsigned int expireTime;                 // 08  src: GUESS (medium)
     unsigned int timeoutMs;                 // 0C  src: GUESS (low)
     void* sink;                        // 10  src: GUESS (low)
 };
@@ -1249,7 +1249,7 @@ namespace {
 // Struct_1409e6b70_vm: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409e6b70_vm {
     unsigned char _pad_0[0x8979];
-    unsigned char unk8979[0x7];  // 8979  src: SHAPE (embedded object: address only)
+    unsigned char allocator[0x7];  // 8979  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409e6b70_vm) == 0x8980, "Struct_1409e6b70_vm layout");
 }
@@ -1257,8 +1257,8 @@ namespace {
 // Struct_1409e6b70_set1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409e6b70_set1 {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
+    unsigned int capacity;                 // 04  src: GUESS (medium)
+    unsigned int freeCount;                 // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409e6b70_set1) == 0xC, "Struct_1409e6b70_set1 layout");
 }
@@ -1361,13 +1361,13 @@ long long SkyrimVM::DispatchRenderSafeCalls(float seconds /* src: GUESS (low) */
     // release the lock if this thread owns it (recursive count in +4)
     if (lockWord) {
         _mm_lfence();
-        if (lockWord->unk00 == GetCurrentThreadId()) {
-            if ((long)lockWord->unk04 == 1) {
-                lockWord->unk00 = 0;
+        if (lockWord->owningThread == GetCurrentThreadId()) {
+            if ((long)lockWord->lockCount == 1) {
+                lockWord->owningThread = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&lockWord->unk04, 0, 1);
+                _InterlockedCompareExchange((volatile long*)&lockWord->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&lockWord->unk04);
+                _InterlockedDecrement((volatile long*)&lockWord->lockCount);
             }
         }
     }
@@ -1637,7 +1637,7 @@ unsigned int SkyrimVM::RegisterQueuedWait(float timeoutSec /* src: GUESS (medium
             entryOwned = found;
         }
         entry->timeoutMs = timeoutMs;
-        entry->unk08 = timeoutMs + SkyrimVM_GetTimeOutsideMenus(this);
+        entry->expireTime = timeoutMs + SkyrimVM_GetTimeOutsideMenus(this);
         unsigned int n = this->queuedOnUpdateEvents.size;  // src: GUESS (medium) -- reread count
         for (unsigned int i = 0; i < n; ++i) {
             if (slot != 0xFFFFFFFF)
@@ -1656,9 +1656,9 @@ unsigned int SkyrimVM::RegisterQueuedWait(float timeoutSec /* src: GUESS (medium
         callArgs[0] = newEntry;
         if (newEntry) {
             unsigned int timeBase = SkyrimVM_GetTimeOutsideMenus(this);  // src: GUESS (medium)
-            newEntry->unk00 = 0;
+            newEntry->refCount = 0;
             newEntry->unk04 = flag;
-            newEntry->unk08 = timeoutMs + timeBase;
+            newEntry->expireTime = timeoutMs + timeBase;
             newEntry->timeoutMs = timeoutMs;
             newEntry->sink = sink;
             _InterlockedIncrement((volatile long*)newEntry);
@@ -1689,13 +1689,13 @@ unsigned int SkyrimVM::RegisterQueuedWait(float timeoutSec /* src: GUESS (medium
 
     if (lockWord) {
         _mm_lfence();
-        if (lockWord->unk00 == GetCurrentThreadId()) {
-            if (lockWord->unk04 == 1) {
-                lockWord->unk00 = 0;
+        if (lockWord->owningThread == GetCurrentThreadId()) {
+            if (lockWord->lockCount == 1) {
+                lockWord->owningThread = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&lockWord->unk04, 0, 1);
+                _InterlockedCompareExchange((volatile long*)&lockWord->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&lockWord->unk04);
+                _InterlockedDecrement((volatile long*)&lockWord->lockCount);
             }
         }
     }
@@ -1958,13 +1958,13 @@ unsigned long SkyrimVM::ReleaseRecursiveLock_1409da960(unsigned long long key /*
         if (recLock) {
             _mm_lfence();
             result = GetCurrentThreadId();
-            if ((DWORD)recLock->unk00 == result) {
-                if ((DWORD)recLock->unk04 == 1) {
-                    recLock->unk00 = 0;
+            if ((DWORD)recLock->owningThread == result) {
+                if ((DWORD)recLock->lockCount == 1) {
+                    recLock->owningThread = 0;
                     _mm_mfence();
-                    return _InterlockedCompareExchange((volatile long*)&recLock->unk04, 0, 1);
+                    return _InterlockedCompareExchange((volatile long*)&recLock->lockCount, 0, 1);
                 } else {
-                    _InterlockedDecrement((volatile long*)&recLock->unk04);
+                    _InterlockedDecrement((volatile long*)&recLock->lockCount);
                 }
             }
         }
@@ -2725,7 +2725,7 @@ bool SkyrimVM::LoadEntryMap(BSScript__IHandleReaderWriter* loader /* src: GUESS 
                 break;
             cap += cap;
         }
-        Struct_1409e6b70* mem = (Struct_1409e6b70*)sub_1409f1130(((Struct_1409e6b70_vm*)this)->unk8979, cap);  // src: GUESS (medium)
+        Struct_1409e6b70* mem = (Struct_1409e6b70*)sub_1409f1130(((Struct_1409e6b70_vm*)this)->allocator, cap);  // src: GUESS (medium)
         this->InventoryEventFilterMap.entries = mem;
         if (mem) {
             this->InventoryEventFilterMap.capacity = cap;
@@ -2780,8 +2780,8 @@ bool SkyrimVM::LoadEntryMap(BSScript__IHandleReaderWriter* loader /* src: GUESS 
                             if (!ok)
                                 break;
                         }
-                        if (ok && (((Struct_1409e6b70_set1*)raw->set1)->unk04 != ((Struct_1409e6b70_set1*)raw->set1)->unk08 ||
-                                   ((Struct_1409e6b70_set1*)raw->set2)->unk04 != ((Struct_1409e6b70_set1*)raw->set2)->unk08)) {
+                        if (ok && (((Struct_1409e6b70_set1*)raw->set1)->capacity != ((Struct_1409e6b70_set1*)raw->set1)->freeCount ||
+                                   ((Struct_1409e6b70_set1*)raw->set2)->capacity != ((Struct_1409e6b70_set1*)raw->set2)->freeCount)) {
                             BSScatterTable_Insert_ebc00((char*)SCATTER_BODY(&this->InventoryEventFilterMap), &key, (volatile long**)&node.ptr);
                         }
                     }

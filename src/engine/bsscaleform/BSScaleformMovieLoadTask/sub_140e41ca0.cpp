@@ -12,7 +12,7 @@ namespace {
 // Struct_140e41ca0_idx: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140e41ca0_idx {
     unsigned char _pad_0[0x38];
-    unsigned long long unk38;  // 38
+    unsigned long long paraStart;  // 38  src: GUESS (medium)
 };
 }
 
@@ -24,7 +24,7 @@ struct Struct_140e41ca0_node {
     unsigned char _pad_10[0x8];
     void* pFormat;  // 18
     unsigned char _pad_20[0x18];
-    unsigned long long unk38;  // 38
+    unsigned long long paraStart;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e41ca0_node) == 0x40, "Struct_140e41ca0_node layout");
 }
@@ -33,7 +33,7 @@ namespace {
 // Struct_140e41ca0_arr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e41ca0_arr {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int count;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e41ca0_arr) == 0xC, "Struct_140e41ca0_arr layout");
 }
@@ -42,8 +42,8 @@ namespace {
 // Struct_140e41ca0_run: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e41ca0_run {
     unsigned long long runStart;           // 00  src: GUESS (low)
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long runLength;           // 08  src: GUESS (medium)
+    unsigned long long format;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e41ca0_run) == 0x18, "Struct_140e41ca0_run layout");
 }
@@ -94,7 +94,7 @@ extern "C" unsigned int sub_140e41ca0(Struct_140e41ca0_table* table /* src: GUES
         do {
             unsigned long long mid = ((unsigned long long)count >> 1) + idx;
             Struct_140e41ca0_node* node = (Struct_140e41ca0_node*)((unsigned long long*)arr[0])[mid];
-            unsigned long long base = node->unk38;
+            unsigned long long base = node->paraStart;
             if ((key >= base && key < base + node->Text_Size) || (int)base - (int)key >= 0) {
                 count >>= 1;
             } else {
@@ -108,13 +108,13 @@ extern "C" unsigned int sub_140e41ca0(Struct_140e41ca0_table* table /* src: GUES
     bool have = false;
     if (idx < table->Paragraphs_Size) {
         Struct_140e41ca0_node* node = (Struct_140e41ca0_node*)((unsigned long long*)arr[0])[idx];
-        unsigned long long base = node->unk38;
+        unsigned long long base = node->paraStart;
         if ((key >= base && key < base + node->Text_Size) || (int)base == (int)key)
             have = true;
     }
     if (have) {
         matchIdx = (int)idx;
-        offset = key - ((Struct_140e41ca0_idx*)(((char**)arr[0])[(int)idx]))->unk38;
+        offset = key - ((Struct_140e41ca0_idx*)(((char**)arr[0])[(int)idx]))->paraStart;
     } else {
         offset = (unsigned long long)outValue;
         arr = 0;
@@ -122,7 +122,7 @@ extern "C" unsigned int sub_140e41ca0(Struct_140e41ca0_table* table /* src: GUES
 
     unsigned char matched = 0;
     long long resultVal = 0;  // src: GUESS (medium) (resolved value pair, first half)
-    if (!arr || matchIdx < 0 || matchIdx >= ((Struct_140e41ca0_arr*)arr)->unk08)
+    if (!arr || matchIdx < 0 || matchIdx >= ((Struct_140e41ca0_arr*)arr)->count)
         goto defaults;
     {
         Struct_140e41ca0_node* node = (Struct_140e41ca0_node*)((char**)arr[0])[matchIdx];
@@ -141,7 +141,7 @@ extern "C" unsigned int sub_140e41ca0(Struct_140e41ca0_table* table /* src: GUES
                 runStart = run->runStart;
                 text0 = cur.text[0];
                 if (cur.pos >= runStart) {
-                    Struct_140e42450* r = (Struct_140e42450*)GFxTextParagraph_StyledTextRun_Set(&cur, text0 + 2 * runStart, runStart, run->unk08, (void*)run->unk10);
+                    Struct_140e42450* r = (Struct_140e42450*)GFxTextParagraph_StyledTextRun_Set(&cur, text0 + 2 * runStart, runStart, run->runLength, (void*)run->format);
                     rcOut = cur.rc;
                     if (r->unk18)
                         resultVal = r->unk18;

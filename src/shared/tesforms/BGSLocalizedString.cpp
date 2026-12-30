@@ -13,7 +13,7 @@ namespace {
 // Struct_14020d450_DAT_1421a3e88: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14020d450_DAT_1421a3e88 {
     unsigned char _pad_0[0x1C];
-    unsigned int unk1C;  // 1C
+    unsigned int depth;  // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14020d450_DAT_1421a3e88) == 0x20, "Struct_14020d450_DAT_1421a3e88 layout");
 }
@@ -21,16 +21,16 @@ namespace {
 // Struct_14020d450_leaf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14020d450_leaf {
     unsigned char _pad_0[0x3FC];
-    unsigned int unk3FC;  // 3FC
+    unsigned int entryCount;  // 3FC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14020d450_leaf) == 0x400, "Struct_14020d450_leaf layout");
 }
 namespace {
 // Struct_14020d450_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14020d450_e {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned int stringID;                 // 00  src: GUESS (medium)
+    unsigned int fileIndex;                 // 04  src: GUESS (medium)
+    unsigned char text[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14020d450_e) == 0x10, "Struct_14020d450_e layout");
 }
@@ -109,16 +109,16 @@ long long BGSLocalizedString::LoadChunk(TESFile* file /* src: GUESS (high) */) {
             u64 key = lo | ((unsigned long long)fileIdx << 32);  // src: GUESS (medium)
             bool hit = BTree_FindWithPath(PLInfoMap, &path, &key);  // src: GUESS (medium)
             if (hit) {
-                unsigned levels = ((Struct_14020d450_DAT_1421a3e88*)PLInfoMap)->unk1C;  // src: GUESS (medium)
+                unsigned levels = ((Struct_14020d450_DAT_1421a3e88*)PLInfoMap)->depth;  // src: GUESS (medium)
                 if (path.depth == levels) {
                     unsigned last = levels - 1;  // src: GUESS (medium)
                     Struct_14020d450_leaf* leaf = (Struct_14020d450_leaf*)path.lv[last].node;  // src: GUESS (medium)
                     unsigned long long k = path.idx[last];  // src: GUESS (low)
-                    if ((unsigned)k < (leaf->unk3FC & 0x7fffffffu)) {
+                    if ((unsigned)k < (leaf->entryCount & 0x7fffffffu)) {
                         Struct_14020d450_e* e = &((Struct_14020d450_e*)leaf)[k];  // src: GUESS (low)
-                        found.a = e->unk00;
-                        found.b = e->unk04;
-                        BSFixedString_assign_b11e0(&found.s.p, (char**)&e->unk08);
+                        found.a = e->stringID;
+                        found.b = e->fileIndex;
+                        BSFixedString_assign_b11e0(&found.s.p, (char**)&e->text);
                         BSFixedString_assign_b11e0(((char**)this), &found.s.p);
                     }
                 }

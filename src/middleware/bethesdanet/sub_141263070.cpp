@@ -6,11 +6,11 @@
 namespace {
 // Struct_141263070_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141263070_p {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
-    long long unk18;                    // 18
-    unsigned char unk20;                // 20
+    long long begin;                    // 00  src: GUESS (low)
+    long long end;                    // 08  src: GUESS (low)
+    long long capacityEnd;                    // 10  src: GUESS (low)
+    long long length;                    // 18  src: GUESS (low)
+    unsigned char inlineText;                // 20  src: GUESS (low)
     unsigned char _pad_21[0x7];
 };
 static_assert(sizeof(Struct_141263070_p) == 0x28, "Struct_141263070_p layout");
@@ -22,13 +22,13 @@ extern "C" void* sub_141263070(void* self, long long* textPtr /* src: GUESS (med
     Struct_141263070_p* p = (Struct_141263070_p*)self;
     try {
         long long v = *textPtr;
-        p->unk00 = 0;
-        p->unk08 = 0;
-        p->unk10 = 0;
-        p->unk18 = 0;
-        p->unk20 = 0;
+        p->begin = 0;
+        p->end = 0;
+        p->capacityEnd = 0;
+        p->length = 0;
+        p->inlineText = 0;
         _ReadWriteBarrier();
-        p->unk08 = p->unk00;
+        p->end = p->begin;
         FixedString_Assign_OrWarn_70950(self, v);
     } catch (...) {
         throw;

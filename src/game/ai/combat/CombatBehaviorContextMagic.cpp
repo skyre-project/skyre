@@ -444,7 +444,7 @@ namespace {
 // Struct_1408b4860_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408b4860_unk158 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* context;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408b4860_unk158) == 0x28, "Struct_1408b4860_unk158 layout");
 }
@@ -459,7 +459,7 @@ static_assert(sizeof(Struct_1408b4860_unk00) == 0x160, "Struct_1408b4860_unk00 l
 namespace {
 // Struct_1408b4860_threadSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408b4860_threadSlot {
-    Struct_1408b4860_unk00* unk00;  // 00
+    Struct_1408b4860_unk00* thread;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408b4860_threadSlot) == 0x8, "Struct_1408b4860_threadSlot layout");
 }
@@ -469,9 +469,9 @@ struct Struct_1408b4860_state {
     unsigned char _pad_0[0x28];
     unsigned int targetId;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x9C];
-    int unkC8;  // C8
+    int useActorPointers;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x4];
-    void* unkD0;  // D0
+    void* targetPointer;  // D0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408b4860_state) == 0xD8, "Struct_1408b4860_state layout");
 }
@@ -491,7 +491,7 @@ namespace {
 // Struct_1408b4a00_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408b4a00_unk158 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* context;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408b4a00_unk158) == 0x28, "Struct_1408b4a00_unk158 layout");
 }
@@ -514,7 +514,7 @@ static_assert(sizeof(Struct_1408b4a00_unk08) == 0x8, "Struct_1408b4a00_unk08 lay
 namespace {
 // Struct_1408b4a00_tlsSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408b4a00_tlsSlot {
-    Struct_1408b4a00_unk00* unk00;  // 00
+    Struct_1408b4a00_unk00* thread;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408b4a00_tlsSlot) == 0x8, "Struct_1408b4a00_tlsSlot layout");
 }
@@ -522,7 +522,7 @@ namespace {
 // Struct_1408b4a00_cache: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408b4a00_cache {
     unsigned char _pad_0[0x8];
-    Struct_1408b4a00_unk08* unk08;  // 08
+    Struct_1408b4a00_unk08* detectionState;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x1C];
     unsigned int expectedKey;  // 2C  src: GUESS (low)
 };
@@ -634,7 +634,7 @@ namespace {
 // Struct_1408b4dd0_handleObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408b4dd0_handleObj {
     unsigned char _pad_0[0xB8];
-    char* unkB8;  // B8
+    char* actorValueOwner;  // B8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408b4dd0_handleObj) == 0xC0, "Struct_1408b4dd0_handleObj layout");
 }
@@ -677,7 +677,7 @@ struct Struct_1408b4dd0_target;
 namespace {
 // Struct_1408b4dd0_args: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408b4dd0_args {
-    Struct_1408b4dd0_target* unk00;     // 00
+    Struct_1408b4dd0_target* caster;     // 00  src: GUESS (low)
     void* magic;                        // 08  // src: FO4_PDB (confidence: medium) (CombatBehaviorContextMagic::pMagic)
 };
 static_assert(sizeof(Struct_1408b4dd0_args) == 0x10, "Struct_1408b4dd0_args layout");
@@ -688,7 +688,7 @@ struct Struct_1408b4dd0_ctxC {
     unsigned char _pad_0[0x28];
     unsigned int handleId;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x9C];
-    unsigned int unkC8;  // C8
+    unsigned int useActorPointers;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x4];
     Struct_1408b4dd0_handleObj* handleObj;  // D0  src: GUESS (low)
 };
@@ -1021,11 +1021,11 @@ unsigned char CombatBehaviorContextMagic::CheckStartCast() {
     guard.p = 0;
     char** threadLocals = (char**)__readgsqword(0x58);  // src: GUESS (medium) TLS block
     Struct_1408b4860_threadSlot* threadSlot = (Struct_1408b4860_threadSlot*)(threadLocals[g_tls_index] + 0x6A0);  // src: GUESS (medium) per-thread slot
-    Struct_1408b4860_state* state = (Struct_1408b4860_state*)((Struct_1408b4860_unk158*)threadSlot->unk00->unk158)->unk20;  // src: GUESS (low) state object
+    Struct_1408b4860_state* state = (Struct_1408b4860_state*)((Struct_1408b4860_unk158*)threadSlot->thread->unk158)->context;  // src: GUESS (low) state object
     Actor* target;  // src: GUESS (medium) object resolved from state [retyped target -> Actor: GUESS (confidence: medium), read off the code]
     unsigned targetId;  // src: GUESS (medium) handle id when no direct target
-    if (state->unkC8) {
-        target = (Actor*)state->unkD0;
+    if (state->useActorPointers) {
+        target = (Actor*)state->targetPointer;
         targetId = 0;
     } else {
         targetId = state->targetId;
@@ -1045,7 +1045,7 @@ unsigned char CombatBehaviorContextMagic::CheckStartCast() {
     int kind = ((int (*)(void*))(*(ActorMagicCaster_vtbl**)obj)->GetCastingSource)(obj);  // src: GUESS (low) virtual query result
     // Gate: no blocking state, Actor::CanPerformVoiceAction passes, and kind 1 excludes the sub_1406d6b30 case.
     if (!obj->currentSpell && sub_1406cbc60(target, kind) && (kind != 1 || !Actor_GetIsDualCasting(target)))
-        result = ((CombatMagicCaster*)(self->parent))->CheckStartCast((CombatController*)(((Struct_1408b4860_unk158*)threadSlot->unk00->unk158)->unk20));
+        result = ((CombatMagicCaster*)(self->parent))->CheckStartCast((CombatController*)(((Struct_1408b4860_unk158*)threadSlot->thread->unk158)->context));
     return result;
 }
 
@@ -1060,7 +1060,7 @@ unsigned char CombatBehaviorContextMagic::CheckDetection() {
     pending.ok = 0;
     pending.p = 0;
     // parent is a CombatBehaviorTreeNode whose vtable slot 0x50 is queried
-    ((CombatMagicCaster*)self->parent)->GetMagicTarget((char*)&pending.ok, ((Struct_1408b4a00_unk158*)tlsSlot->unk00->unk158)->unk20);
+    ((CombatMagicCaster*)self->parent)->GetMagicTarget((char*)&pending.ok, ((Struct_1408b4a00_unk158*)tlsSlot->thread->unk158)->context);
     char* handleOut[2];  // src: GUESS (medium) out slots for resolved handle
     char* guardRef = 0;  // src: GUESS (medium) object owned by RefGuard_1408b4a00
     TESObjectREFR* ref;  // src: GUESS (medium) resolved reference [retyped ref -> TESObjectREFR: GUESS (confidence: medium), read off the code]
@@ -1074,12 +1074,12 @@ unsigned char CombatBehaviorContextMagic::CheckDetection() {
     }
     handleOut[1] = (char*)ref;
     RefGuard_1408b4a00 g = {guardRef};
-    Struct_1408b4a00_cache* cache = (Struct_1408b4a00_cache*)((Struct_1408b4a00_unk158*)tlsSlot->unk00->unk158)->unk20;  // src: GUESS (medium) cached object
+    Struct_1408b4a00_cache* cache = (Struct_1408b4a00_cache*)((Struct_1408b4a00_unk158*)tlsSlot->thread->unk158)->context;  // src: GUESS (medium) cached object
     if (ref) {
         unsigned expectedKey = cache->expectedKey;  // src: GUESS (medium) key stored in cache
         unsigned key;  // src: GUESS (medium) key of the resolved reference
         if (*ref->GetHandle(&key) == expectedKey)
-            matched = cache->unk08->unk07;
+            matched = cache->detectionState->unk07;
     }
     return matched;  // src: GUESS (low)
 }
@@ -1144,7 +1144,7 @@ bool CombatBehaviorContextMagic::CheckDualCastCost() {
 
     unsigned int handleId;  // src: GUESS (medium) (handle id half)
     Struct_1408b4dd0_handleObj* handleObj;  // src: GUESS (medium) (handle object half)
-    if (ctxC->unkC8) {
+    if (ctxC->useActorPointers) {
         handleObj = ctxC->handleObj;
         handleId = 0;
     } else {
@@ -1169,7 +1169,7 @@ bool CombatBehaviorContextMagic::CheckDualCastCost() {
     outPair[1] = (char*)handleObj;
     guard.p = resolved;
 
-    Struct_1408b4dd0_target* target = args->unk00;  // src: GUESS (low)
+    Struct_1408b4dd0_target* target = args->caster;  // src: GUESS (low)
     MagicItem* targetOwner = (MagicItem*)target->targetOwner;  // src: GUESS (low)
     float score = target->score;  // src: GUESS (medium) (compared against 1.0f)
     if (targetOwner) {
@@ -1181,12 +1181,12 @@ bool CombatBehaviorContextMagic::CheckDualCastCost() {
         score = ((MagicItem*)args->magic)->CalculateTotalGoldValue(handleObj);  // MagicItem::CalculateTotalGoldValue
     }
 
-    char* resultBase = (char*)&handleObj->unkB8;  // src: GUESS (low)
+    char* resultBase = (char*)&handleObj->actorValueOwner;  // src: GUESS (low)
     if (!handleObj)
         resultBase = 0;
     float threshold = MagicFormulas_CalcDualCastCost(resultBase, score);  // src: GUESS (medium)
     int resourceIdx = MagicUtilities_GetAssociatedResource(args->magic, 0);  // MagicUtilities::GetAssociatedResource (src: GUESS (medium))
-    bool result = resourceIdx == -1 || (*(float (**)(void*, int))(handleObj->unkB8 + 8))(&handleObj->unkB8, resourceIdx) >= threshold;  // src: GUESS (medium)
+    bool result = resourceIdx == -1 || (*(float (**)(void*, int))(handleObj->actorValueOwner + 8))(&handleObj->actorValueOwner, resourceIdx) >= threshold;  // src: GUESS (medium)
     return result;
 }
 

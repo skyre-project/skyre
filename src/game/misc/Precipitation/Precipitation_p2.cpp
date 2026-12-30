@@ -25,7 +25,7 @@ namespace {
 // Struct_14040eed0_data_data: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_14040eed0_data_data {
     unsigned char _pad_0[0x24];
-    unsigned int unk24;  // 24
+    unsigned int particleType;  // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14040eed0_data_data) == 0x28, "Struct_14040eed0_data_data layout");
 }
@@ -43,11 +43,11 @@ namespace {
 // Struct_14040f890_cam: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14040f890_cam {
     unsigned char _pad_0[0x48];
-    float unk48;  // 48
+    float rotation;  // 48  src: GUESS (medium)
     unsigned char _pad_4C[0xC];
-    float unk58;  // 58
+    float rotationMiddle;  // 58  src: GUESS (low)
     unsigned char _pad_5C[0xC];
-    float unk68;  // 68
+    float rotationLast;  // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14040f890_cam) == 0x6C, "Struct_14040f890_cam layout");
 }
@@ -56,15 +56,15 @@ namespace {
 // Struct_14040f890_refF: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14040f890_refF {
     unsigned char _pad_0[0x7C];
-    float unk7C;  // 7C
+    float forwardX;  // 7C  src: GUESS (medium)
     unsigned char _pad_80[0x8];
-    float unk88;  // 88
+    float forwardY;  // 88  src: GUESS (medium)
     unsigned char _pad_8C[0x8];
-    float unk94;  // 94
+    float forwardZ;  // 94  src: GUESS (medium)
     unsigned char _pad_98[0x8];
-    float unkA0;                        // A0
-    float unkA4;                        // A4
-    float unkA8;                        // A8
+    float x;                        // A0  src: GUESS (medium)
+    float y;                        // A4  src: GUESS (medium)
+    float z;                        // A8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14040f890_refF) == 0xAC, "Struct_14040f890_refF layout");
 }
@@ -87,7 +87,7 @@ namespace {
 // Struct_14040eed0_subData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14040eed0_subData {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;                 // 28
+    unsigned int cubeSize;                 // 28  src: GUESS (medium)
     float particleDensity;                        // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14040eed0_subData) == 0x30, "Struct_14040eed0_subData layout");
@@ -202,9 +202,9 @@ extern "C" long long BGSShaderParticleGeometryData_CreateShaderGeometry(BGSShade
 namespace {
 // Struct_14040fed0_DAT_1431e0d68: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14040fed0_DAT_1431e0d68 {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float x;                        // 00  src: GUESS (medium)
+    float y;                        // 04  src: GUESS (medium)
+    float z;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14040fed0_DAT_1431e0d68) == 0xC, "Struct_14040fed0_DAT_1431e0d68 layout");
 }
@@ -342,10 +342,10 @@ void Precipitation::Update(float deltaTime /* src: GUESS (low) */) {
 
     BGSShaderParticleGeometryData* prevSub = (BGSShaderParticleGeometryData*)(wPrev ? (char*)wPrev->precipitationData : nullptr);  // src: GUESS (medium)
 
-    bool prevType0 = prevSub && (((Struct_14040eed0_data_data*)prevSub->data.data)->unk24 == 0);  // src: GUESS (medium)
-    bool prevType1 = prevSub && (((Struct_14040eed0_data_data*)prevSub->data.data)->unk24 == 1);  // src: GUESS (medium)
-    bool currType0 = currSub && (((Struct_14040eed0_data_data*)currSub->data.data)->unk24 == 0);  // src: GUESS (medium)
-    bool currType1 = currSub && (((Struct_14040eed0_data_data*)currSub->data.data)->unk24 == 1);  // src: GUESS (medium)
+    bool prevType0 = prevSub && (((Struct_14040eed0_data_data*)prevSub->data.data)->particleType == 0);  // src: GUESS (medium)
+    bool prevType1 = prevSub && (((Struct_14040eed0_data_data*)prevSub->data.data)->particleType == 1);  // src: GUESS (medium)
+    bool currType0 = currSub && (((Struct_14040eed0_data_data*)currSub->data.data)->particleType == 0);  // src: GUESS (medium)
+    bool currType1 = currSub && (((Struct_14040eed0_data_data*)currSub->data.data)->particleType == 1);  // src: GUESS (medium)
 
     TESWaterSystem* mgr = TESWaterSystem_pInstance;  // src: GUESS (medium)
     float one = kFloat_1_copy10;  // src: GUESS (low)
@@ -406,7 +406,7 @@ void Precipitation::Update(float deltaTime /* src: GUESS (low) */) {
             this->lastCubeSize = Precipitation_fCurrentCubeSize;
             *(uint32_t*)&this->lastParticleDensity = prev84;
             Struct_14040eed0_subData* subData = (Struct_14040eed0_subData*)*(char**)&currSub->data.data;  // src: GUESS (medium)
-            Precipitation_fCurrentCubeSize = subData->unk28;
+            Precipitation_fCurrentCubeSize = subData->cubeSize;
             float particleDensity = subData->particleDensity;  // src: GUESS (medium)
             this->currentParticleDensity = particleDensity;
             float absV2c = _mm_cvtss_f32(_mm_and_ps(_mm_set_ss(particleDensity), *(__m128*)kMask_AllA));  // src: GUESS (low)
@@ -564,7 +564,7 @@ void Precipitation::UpdateProjection(Opaque_14040f890_camHolder__p* camHolder__p
     matrixPartA = _mm_shuffle_ps(matrixPartA, matrixPartA, 0xC6);
     matrixPartA = _mm_move_ss(matrixPartA, _mm_set_ss(nrx));
     matrixPartA = _mm_shuffle_ps(matrixPartA, matrixPartA, 0xC9);
-    _mm_storeu_ps(&((Struct_14040f890_cam*)cam)->unk48, matrixPartA);
+    _mm_storeu_ps(&((Struct_14040f890_cam*)cam)->rotation, matrixPartA);
 
     __m128 matrixPartB = _mm_set_ss(dz);
     matrixPartB = _mm_shuffle_ps(matrixPartB, matrixPartB, 0x00);
@@ -574,8 +574,8 @@ void Precipitation::UpdateProjection(Opaque_14040f890_camHolder__p* camHolder__p
     matrixPartB = _mm_shuffle_ps(matrixPartB, matrixPartB, 0x36);
     matrixPartB = _mm_move_ss(matrixPartB, _mm_set_ss(nry));
     matrixPartB = _mm_shuffle_ps(matrixPartB, matrixPartB, 0xE1);
-    _mm_storeu_ps(&((Struct_14040f890_cam*)cam)->unk58, matrixPartB);
-    ((Struct_14040f890_cam*)cam)->unk68 = nrz;
+    _mm_storeu_ps(&((Struct_14040f890_cam*)cam)->rotationMiddle, matrixPartB);
+    ((Struct_14040f890_cam*)cam)->rotationLast = nrz;
 
     float step = Precipitation_fCurrentCubeSize * 0.0078125f;
 
@@ -601,9 +601,9 @@ void Precipitation::UpdateProjection(Opaque_14040f890_camHolder__p* camHolder__p
     float offY = negScale * camF->world.rotate.entry[1][0];
     float offX = negScale * camF->world.rotate.entry[0][0];
 
-    float posZ = (scale * ((Struct_14040f890_refF*)refF)->unk94 * 0.5f + ((Struct_14040f890_refF*)refF)->unkA8) + (offZ + offZ);
-    float posY = (scale * ((Struct_14040f890_refF*)refF)->unk88 * 0.5f + ((Struct_14040f890_refF*)refF)->unkA4) + (offY + offY);
-    float posX = (scale * ((Struct_14040f890_refF*)refF)->unk7C * 0.5f + ((Struct_14040f890_refF*)refF)->unkA0) + (offX + offX);
+    float posZ = (scale * ((Struct_14040f890_refF*)refF)->forwardZ * 0.5f + ((Struct_14040f890_refF*)refF)->z) + (offZ + offZ);
+    float posY = (scale * ((Struct_14040f890_refF*)refF)->forwardY * 0.5f + ((Struct_14040f890_refF*)refF)->y) + (offY + offY);
+    float posX = (scale * ((Struct_14040f890_refF*)refF)->forwardX * 0.5f + ((Struct_14040f890_refF*)refF)->x) + (offX + offX);
 
     float distRight = (posX * planeRight.x + posY * planeRight.y + posZ * planeRight.z) - planeRight.d;
     float distUp = (posX * planeUp.x + posY * planeUp.y + posZ * planeUp.z) - planeUp.d;
@@ -738,12 +738,12 @@ void Precipitation::UpdateRainOcclusionData(BGSShaderParticleGeometryData* geome
 
     if (len > kFloat_1em6_copy2) {
         float invLen = kFloat_1_copy10 / len;
-        ((Struct_14040fed0_DAT_1431e0d68*)((char*)g_Precipitation_float))->unk00 = vx * invLen;
-        ((Struct_14040fed0_DAT_1431e0d68*)((char*)g_Precipitation_float))->unk04 = vy * invLen;
-        ((Struct_14040fed0_DAT_1431e0d68*)((char*)g_Precipitation_float))->unk08 = vz * invLen;
+        ((Struct_14040fed0_DAT_1431e0d68*)((char*)g_Precipitation_float))->x = vx * invLen;
+        ((Struct_14040fed0_DAT_1431e0d68*)((char*)g_Precipitation_float))->y = vy * invLen;
+        ((Struct_14040fed0_DAT_1431e0d68*)((char*)g_Precipitation_float))->z = vz * invLen;
     } else {
-        *(uint64_t*)&((Struct_14040fed0_DAT_1431e0d68*)((char*)g_Precipitation_float))->unk00 = 0;
-        *(uint32_t*)&((Struct_14040fed0_DAT_1431e0d68*)((char*)g_Precipitation_float))->unk08 = 0;
+        *(uint64_t*)&((Struct_14040fed0_DAT_1431e0d68*)((char*)g_Precipitation_float))->x = 0;
+        *(uint32_t*)&((Struct_14040fed0_DAT_1431e0d68*)((char*)g_Precipitation_float))->z = 0;
     }
 }
 

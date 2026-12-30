@@ -9,8 +9,8 @@ struct TESDataHandler;
 namespace {
 // Struct_1401c7420_cursor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401c7420_cursor {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long fileName;           // 00  src: GUESS (medium)
+    unsigned long long next;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401c7420_cursor) == 0x10, "Struct_1401c7420_cursor layout");
 }
@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_1401c7420_cursor) == 0x10, "Struct_1401c7420_cursor 
 namespace {
 // Struct_1401c7420_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401c7420_node {
-    long long unk00;                    // 00
+    long long file;                    // 00  src: GUESS (medium)
     long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401c7420_node) == 0x10, "Struct_1401c7420_node layout");
@@ -63,7 +63,7 @@ extern "C" unsigned long long* sub_1401c7420(const char* path /* src: GUESS (med
     unsigned long long* next;  // src: GUESS (medium) next child slot
     if (node) {
         do {
-            entry = node->unk00;
+            entry = node->file;
             if (!entry) break;
             if (!_stricmp(upperPath, (const char*)(entry + 0x58))) {
                 if (entry) goto LABEL_12;
@@ -86,9 +86,9 @@ extern "C" unsigned long long* sub_1401c7420(const char* path /* src: GUESS (med
 LABEL_12:
     // Recurse over child entries stored at offset 0x440.
     for (cursor = (Struct_1401c7420_cursor*)(entry + 0x440); cursor; cursor = (Struct_1401c7420_cursor*)*next) {
-        next = &cursor->unk08;
-        if (!cursor->unk08 && !cursor->unk00) break;
-        sub_1401c7420((const char*)cursor->unk00, dir);  // src: GUESS (low)
+        next = &cursor->next;
+        if (!cursor->next && !cursor->fileName) break;
+        sub_1401c7420((const char*)cursor->fileName, dir);  // src: GUESS (low)
     }
     return (unsigned long long*)cursor;  // src: GUESS (low)
 }

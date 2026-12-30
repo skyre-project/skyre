@@ -30,7 +30,7 @@ namespace {
 // Struct_1414b6850_stacksToSuspend: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414b6850_stacksToSuspend {
     unsigned char _pad_0[0x810];
-    unsigned int unk810;  // 810
+    unsigned int count;  // 810  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414b6850_stacksToSuspend) == 0x814, "Struct_1414b6850_stacksToSuspend layout");
 }
@@ -39,7 +39,7 @@ namespace {
 // Struct_1414b6850_stacksToSuspendOverflow: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414b6850_stacksToSuspendOverflow {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414b6850_stacksToSuspendOverflow) == 0x14, "Struct_1414b6850_stacksToSuspendOverflow layout");
 }
@@ -717,7 +717,7 @@ unsigned int BSScript__Internal__VirtualMachine::Save(BSMemStorage* stream /* sr
         suspendWriter.a = stream;
         suspendWriter.b = this;
         suspendWriter.ok = 1;
-        unsigned suspendCount = ((Struct_1414b6850_stacksToSuspend*)scriptInternalVirtualMachine->stacksToSuspend)->unk810 + ((Struct_1414b6850_stacksToSuspendOverflow*)scriptInternalVirtualMachine->stacksToSuspendOverflow)->unk10;
+        unsigned suspendCount = ((Struct_1414b6850_stacksToSuspend*)scriptInternalVirtualMachine->stacksToSuspend)->count + ((Struct_1414b6850_stacksToSuspendOverflow*)scriptInternalVirtualMachine->stacksToSuspendOverflow)->count;
         if (*(char*)&stream->swapBytes)
             suspendCount = _byteswap_ulong(suspendCount);
         int e = wr((char*)stream, &suspendCount);
@@ -728,8 +728,8 @@ unsigned int BSScript__Internal__VirtualMachine::Save(BSMemStorage* stream /* sr
             isCountWritten = suspendWriter.ok != 0;
         }
         bool done = false;
-        if (isCountWritten && !BSStream_WriteUInt32((char*)stream, ((Struct_1414b6850_stacksToSuspendOverflow*)scriptInternalVirtualMachine->stacksToResumeOverflow)->unk10 +
-                                                            ((Struct_1414b6850_stacksToSuspend*)scriptInternalVirtualMachine->stacksToResume)->unk810)) {
+        if (isCountWritten && !BSStream_WriteUInt32((char*)stream, ((Struct_1414b6850_stacksToSuspendOverflow*)scriptInternalVirtualMachine->stacksToResumeOverflow)->count +
+                                                            ((Struct_1414b6850_stacksToSuspend*)scriptInternalVirtualMachine->stacksToResume)->count)) {
             BSScript_Internal_WriteSuspendedStackQueue(scriptInternalVirtualMachine->stacksToResume, &suspendWriter);
             BSTArray_ForEach(scriptInternalVirtualMachine->stacksToResumeOverflow, &suspendWriter);
             if (suspendWriter.ok) {

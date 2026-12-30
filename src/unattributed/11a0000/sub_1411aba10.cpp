@@ -6,7 +6,7 @@
 namespace {
 // Struct_1411aba10_outKeyword: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411aba10_outKeyword {
-    void* unk00;  // 00
+    void* keyword;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x270];
     unsigned long long unk278;  // 278
 };
@@ -25,7 +25,7 @@ extern "C" unsigned long long sub_1411aba10(Struct_141196a30* self /* src: GUESS
     int extraSpacesRemoved = 0;  // src: GUESS (medium)
     char Buffer[40];  // src: GUESS (medium)
     unsigned long long cookie = security_cookie ^ (unsigned long long)&cookie;  // src: GUESS (medium)
-    outKeyword->unk00 = 0;
+    outKeyword->keyword = 0;
     char* src = keyword;  // src: GUESS (high)
     if (!keyword) {
         png_warning_a16f0((PngReadContext*)self, "zero length keyword");
@@ -43,7 +43,7 @@ extern "C" unsigned long long sub_1411aba10(Struct_141196a30* self /* src: GUESS
     }
     {
         char* out = (char*)png_malloc_warn((PngReadContext*)self, len + 2);  // src: GUESS (medium)
-        outKeyword->unk00 = out;
+        outKeyword->keyword = out;
         char* dst = out;  // src: GUESS (medium)
         if (!out) {
             png_warning_a16f0((PngReadContext*)self, "Out of memory while procesing keyword");
@@ -64,14 +64,14 @@ extern "C" unsigned long long sub_1411aba10(Struct_141196a30* self /* src: GUESS
         }
         *dst = 0;
         // trim trailing spaces
-        char* tail = (char*)(len + (unsigned long long)outKeyword->unk00 - 1);  // src: GUESS (medium)
+        char* tail = (char*)(len + (unsigned long long)outKeyword->keyword - 1);  // src: GUESS (medium)
         if (*tail == 0x20) {
             png_warning_a16f0((PngReadContext*)self, "trailing spaces removed from keyword");
             for (; *tail == 0x20; --len)
                 *tail-- = 0;
         }
         // trim leading spaces
-        char* head = (char*)outKeyword->unk00;  // src: GUESS (medium)
+        char* head = (char*)outKeyword->keyword;  // src: GUESS (medium)
         if (*head == 0x20) {
             png_warning_a16f0((PngReadContext*)self, "leading spaces removed from keyword");
             for (; *head == 0x20; --len)
@@ -80,7 +80,7 @@ extern "C" unsigned long long sub_1411aba10(Struct_141196a30* self /* src: GUESS
         // collapse interior runs of spaces
         char c = *head;  // src: GUESS (medium)
         int lastWasSpace = 0;  // src: GUESS (medium)
-        char* w = (char*)outKeyword->unk00;  // src: GUESS (medium)
+        char* w = (char*)outKeyword->keyword;  // src: GUESS (medium)
         for (; c; ++head) {
             if (c == 0x20) {
                 if (lastWasSpace) {
@@ -110,8 +110,8 @@ extern "C" unsigned long long sub_1411aba10(Struct_141196a30* self /* src: GUESS
             result = len;
             goto done;
         } else {
-            png_free(self, outKeyword->unk00);
-            outKeyword->unk00 = 0;
+            png_free(self, outKeyword->keyword);
+            outKeyword->keyword = 0;
             png_warning_a16f0((PngReadContext*)self, "Zero length keyword");
             result = 0;
             goto done;

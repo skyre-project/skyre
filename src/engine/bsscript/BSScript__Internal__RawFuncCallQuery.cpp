@@ -9,7 +9,7 @@
 namespace {
 // Struct_1414c65a0_entries_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1414c65a0_entries_el {
-    unsigned char unk00[0x10];  // 00
+    unsigned char variable[0x10];  // 00  src: GUESS (medium)
 };
 }
 
@@ -17,7 +17,7 @@ namespace {
 // Struct_1414c65a0_members: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c65a0_members {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c65a0_members) == 0x18, "Struct_1414c65a0_members layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_1414c65a0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414c65a0_this {
     unsigned char _pad_0[0x30];
-    unsigned long long unk30;  // 30
+    unsigned long long selfPayload;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414c65a0_this) == 0x38, "Struct_1414c65a0_this layout");
 }
@@ -35,9 +35,9 @@ namespace {
 // Struct_1414c65a0_inArray: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414c65a0_inArray {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1414c65a0_inArray) == 0x20, "Struct_1414c65a0_inArray layout");
@@ -46,8 +46,8 @@ static_assert(sizeof(Struct_1414c65a0_inArray) == 0x20, "Struct_1414c65a0_inArra
 namespace {
 // Struct_1414c65a0_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414c65a0_slot {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long type;           // 00  src: GUESS (medium)
+    unsigned long long payload;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c65a0_slot) == 0x10, "Struct_1414c65a0_slot layout");
 }
@@ -89,33 +89,33 @@ BSScript__Internal__RawFuncCallQuery* BSScript__Internal__RawFuncCallQuery::RawF
     BSFixedString_ctor_b1040((void**)&this->name, srcNames);  // src: GUESS (low)
     *(unsigned long long*)&this->self = 0;
     *(unsigned*)&this->self = 0;
-    ((Struct_1414c65a0_this*)this)->unk30 = 0;
+    ((Struct_1414c65a0_this*)this)->selfPayload = 0;
     BSScript_Variable_Assign((unsigned long long*)&this->self, srcData);  // src: GUESS (low)
     Struct_1414c65a0_members* members = (Struct_1414c65a0_members*)&this->args;  // src: GUESS (medium) (sub-object base)
     BSTArrayHeapAllocator_ctor((char*)members);
-    BSTArrayBase_ctor((char*)&members->unk10);
+    BSTArrayBase_ctor((char*)&members->count);
 
     void** pairArr[2];  // src: GUESS (medium) (two-entry argument pair)
     pairArr[0] = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     pairArr[1] = (void**)members;
-    BSTArrayBase_InitialReserve(&members->unk10, pairArr, ((Struct_1414c65a0_inArray*)inArray)->unk18, 0x10u);
+    BSTArrayBase_InitialReserve(&members->count, pairArr, ((Struct_1414c65a0_inArray*)inArray)->count, 0x10u);
     pairArr[0] = (void**)BSTArrayBase_IAllocatorFunctor_vftable;
 
-    unsigned count = ((Struct_1414c65a0_inArray*)inArray)->unk18;  // src: GUESS (medium) (element count)
+    unsigned count = ((Struct_1414c65a0_inArray*)inArray)->count;  // src: GUESS (medium) (element count)
     if (count) {
-        char* entries = ((Struct_1414c65a0_inArray*)inArray)->unk08;  // src: GUESS (medium) (16-byte entry array)
+        char* entries = ((Struct_1414c65a0_inArray*)inArray)->entries;  // src: GUESS (medium) (16-byte entry array)
         char* entriesEnd = (char*)&((Struct_1414c65a0_entries_el*)entries)[(unsigned long long)count];  // src: GUESS (medium)
         for (char* cur = entries; cur != entriesEnd; cur += 0x10) {  // src: GUESS (medium)
             void* pairArg[2];  // src: GUESS (medium) (allocator argument pair)
             pairArg[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
             pairArg[1] = members;
-            unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&members->unk10, (IAllocatorFunctor*)pairArg,  // src: GUESS (low)
+            unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&members->count, (IAllocatorFunctor*)pairArg,  // src: GUESS (low)
                                                          this->args.capacity, 0x10u);  // src: GUESS (low)
             pairArg[0] = BSTArrayBase_IAllocatorFunctor_vftable;
             if (idx != 0xFFFFFFFFu) {
                 Struct_1414c65a0_slot* slot = &((Struct_1414c65a0_slot*)(*(char**)members))[(unsigned long long)idx];  // src: GUESS (medium)
-                slot->unk00 = 0;
-                slot->unk08 = 0;
+                slot->type = 0;
+                slot->payload = 0;
                 BSScript_Variable_Assign((unsigned long long*)slot, (unsigned long long*)cur);
             }
         }

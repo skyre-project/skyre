@@ -6,10 +6,10 @@
 namespace {
 // Struct_1409b7600_old_value: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b7600_old_value {
-    long unk00;  // 00
+    long refCount;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char firstName[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char secondName[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409b7600_old_value) == 0x18, "Struct_1409b7600_old_value layout");
 }
@@ -21,9 +21,9 @@ struct Struct_1409b7600_node;
 namespace {
 // Struct_1409b7600_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b7600_node {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* mappedItem;                        // 08  src: GUESS (low)
     Struct_1409b7600_node* next;       // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b7600_node) == 0x18, "Struct_1409b7600_node layout");
@@ -45,22 +45,22 @@ extern "C" bool sub_1409b7600(clib::BSTScatterTable* table /* src: GUESS (medium
     Struct_1409b7600_node* node = &((Struct_1409b7600_node*)buckets)[idx];  // src: GUESS (medium)
     if (node->next == nullptr)
         return false;
-    while (node->unk00 != *key) {
+    while (node->key != *key) {
         node = node->next;
         if ((char*)node == (char*)table->sentinel)
             return false;
     }
-    volatile long* new_value = (volatile long*)node->unk08;  // src: GUESS (medium)
+    volatile long* new_value = (volatile long*)node->mappedItem;  // src: GUESS (medium)
     volatile Struct_1409b7600_old_value* old_value = (Struct_1409b7600_old_value*)*out_value;  // src: GUESS (medium)
-    if (new_value != &old_value->unk00) {
+    if (new_value != &old_value->refCount) {
         // retain the new value before dropping the old one
         if (new_value)
             _InterlockedIncrement(new_value);
         *out_value = new_value;
         if (old_value) {
-            if (_InterlockedExchangeAdd(&old_value->unk00, -1) == 1) {
-                BSFixedString_Release((clib::BSFixedString*)(&old_value->unk10));
-                BSFixedString_Release((clib::BSFixedString*)(&old_value->unk08));
+            if (_InterlockedExchangeAdd(&old_value->refCount, -1) == 1) {
+                BSFixedString_Release((clib::BSFixedString*)(&old_value->secondName));
+                BSFixedString_Release((clib::BSFixedString*)(&old_value->firstName));
                 operator_delete_sized((void*)old_value, 0x18);
             }
         }

@@ -12,14 +12,14 @@
 namespace {
 // Struct_1411da3c0_dstArr_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_1411da3c0_dstArr_el {
-    unsigned char unk00[0x48];  // 00
+    unsigned char node[0x48];  // 00  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_1411da3c0_srcElem: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_1411da3c0_srcElem {
-    char* unk00;                        // 00
+    char* cellRef;                        // 00  src: GUESS (low)
     unsigned int unk08;                 // 08
     unsigned int unk0C;                 // 0C
 };
@@ -29,7 +29,7 @@ namespace {
 // Struct_1411da3c0_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411da3c0_oldRef {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1411da3c0_oldRef) == 0x10, "Struct_1411da3c0_oldRef layout");
@@ -39,7 +39,7 @@ namespace {
 // Struct_1411da3c0_srcRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411da3c0_srcRef {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411da3c0_srcRef) == 0xC, "Struct_1411da3c0_srcRef layout");
 }
@@ -85,14 +85,14 @@ extern "C" char sub_1411da3c0(unsigned* srcArr /* src: GUESS (medium) */, clib::
                     Struct_1411da3c0_dstElem* dstElem = (Struct_1411da3c0_dstElem*)&((Struct_1411da3c0_dstArr_el*)(*(char**)dstArr))[(size_t)copied];  // src: GUESS (medium)
                     copied = copied + 1;
                     BSPathingLocation_assign(dstElem, srcElem - 0x40);
-                    Struct_1411da3c0_srcRef* srcRef = (Struct_1411da3c0_srcRef*)((Struct_1411da3c0_srcElem*)srcElem)[-1].unk00;  // src: GUESS (low)
+                    Struct_1411da3c0_srcRef* srcRef = (Struct_1411da3c0_srcRef*)((Struct_1411da3c0_srcElem*)srcElem)[-1].cellRef;  // src: GUESS (low)
                     Struct_1411da3c0_oldRef* oldRef = (Struct_1411da3c0_oldRef*)dstElem->ref;  // src: GUESS (low)
                     if ((char*)srcRef != (char*)oldRef) {
                         if (srcRef)
-                            _InterlockedIncrement((volatile long*)&srcRef->unk08);
+                            _InterlockedIncrement((volatile long*)&srcRef->refCount);
                         dstElem->ref = srcRef;
                         if (oldRef) {
-                            if (_InterlockedExchangeAdd((volatile long*)&oldRef->unk08, -1) == 1)
+                            if (_InterlockedExchangeAdd((volatile long*)&oldRef->refCount, -1) == 1)
                                 ((PolymorphicObject*)oldRef)->DeletingDtor(1);
                         }
                     }

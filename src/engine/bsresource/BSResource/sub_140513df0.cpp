@@ -13,17 +13,17 @@ namespace {
 // Struct_140513df0_self_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140513df0_self_h {
     unsigned char _pad_0[0x128];
-    unsigned char unk128[0x8];  // 128
+    unsigned char lanes[0x8];  // 128  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140513df0_self_el: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_140513df0_self_el {
-    int unk00;  // 00
+    int lock;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];           // 08
-    unsigned char unk10[0x8];           // 10
+    unsigned char head[0x8];           // 08  src: GUESS (medium)
+    unsigned char tail[0x8];           // 10  src: GUESS (medium)
 };
 }
 
@@ -48,10 +48,10 @@ extern "C" char sub_140513df0(char* self) {
     } while (stripe != (unsigned)_InterlockedCompareExchange((volatile long*)stripeIndex, (stripe - 1) & 1, stripe));
 
     Struct_140514060* item = 0;  // src: GUESS (medium) (node popped from the stripe list)
-    s64* listHead = (s64*)&((Struct_140513df0_self_el*)((Struct_140513df0_self_h*)self)->unk128)[stripe].unk08[0];  // src: GUESS (medium) (head pointer of the stripe list)
+    s64* listHead = (s64*)&((Struct_140513df0_self_el*)((Struct_140513df0_self_h*)self)->lanes)[stripe].head[0];  // src: GUESS (medium) (head pointer of the stripe list)
     char popped;  // src: GUESS (medium) (1 when a node was popped)
     for (;;) {
-        while (_InterlockedCompareExchange((volatile long*)&((Struct_140513df0_self_el*)((Struct_140513df0_self_h*)self)->unk128)[stripe], 1, 0))
+        while (_InterlockedCompareExchange((volatile long*)&((Struct_140513df0_self_el*)((Struct_140513df0_self_h*)self)->lanes)[stripe], 1, 0))
             Sleep(0);
         _mm_mfence();
         Struct_140513df0_front* front = (Struct_140513df0_front*)(*listHead);  // src: GUESS (medium) (current head node)
@@ -61,11 +61,11 @@ extern "C" char sub_140513df0(char* self) {
             popped = 1;
             front->listHead = 0;
             if (!*listHead)
-                *(long long**)&((Struct_140513df0_self_el*)((Struct_140513df0_self_h*)self)->unk128)[stripe].unk10[0] = listHead;
+                *(long long**)&((Struct_140513df0_self_el*)((Struct_140513df0_self_h*)self)->lanes)[stripe].tail[0] = listHead;
         } else {
             popped = 0;
         }
-        *(volatile long*)&((Struct_140513df0_self_el*)((Struct_140513df0_self_h*)self)->unk128)[stripe].unk00 = 0;
+        *(volatile long*)&((Struct_140513df0_self_el*)((Struct_140513df0_self_h*)self)->lanes)[stripe].lock = 0;
         _mm_mfence();
         if (!popped)
             break;

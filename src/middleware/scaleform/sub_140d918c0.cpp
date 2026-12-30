@@ -11,10 +11,10 @@ namespace {
 // Struct_140d918c0_a1: a record only this function uses, as far as it is known; src: SHAPE (passed to methods of GFxLoadProcess, field names from there)
 struct Struct_140d918c0_a1 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x18];          // 20  src: SHAPE (embedded object: address only)
+    unsigned char parseLog[0x18];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     char* pLoadData;                        // 38
     unsigned char _pad_40[0x8];
-    unsigned char unk48[0x3A0];         // 48  src: SHAPE (embedded object: address only)
+    unsigned char stream[0x3A0];         // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     char* pAltStream;                       // 3E8
 };
 static_assert(sizeof(Struct_140d918c0_a1) == 0x3F0, "Struct_140d918c0_a1 layout");
@@ -24,8 +24,8 @@ namespace {
 // Struct_140d918c0_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d918c0_v15 {
     unsigned char _pad_0[0x60];
-    unsigned char unk60[0x10];          // 60  src: SHAPE (embedded object: address only)
-    unsigned short unk70;               // 70
+    unsigned char textFlags[0x10];          // 60  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned short flags;               // 70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d918c0_v15) == 0x72, "Struct_140d918c0_v15 layout");
 }
@@ -56,7 +56,7 @@ extern "C" void sub_140d918c0(Struct_140d918c0_a1* object /* src: GUESS (low) */
     unsigned short characterId = GFxLoadProcess_ReadU16((char*)object);
     Struct_140d271d0* unk3E8 = (Struct_140d271d0*)object->pAltStream;
     if (!unk3E8)
-        unk3E8 = (Struct_140d271d0*)&object->unk48;
+        unk3E8 = (Struct_140d271d0*)&object->stream;
 
     unsigned int ebp = GFxStream_ReadUInt(unk3E8, 2);
     unsigned int r14 = GFxStream_ReadUInt(unk3E8, 3);
@@ -87,13 +87,13 @@ extern "C" void sub_140d918c0(Struct_140d918c0_a1* object /* src: GUESS (low) */
     unsigned int rid = sharpnessBits;
 
     if (GFxStream_IsVerboseParse((char*)unk3E8)) {
-        GFxLogBase_LogParse_2b8b0(&object->unk20, str_CSMTextSettingsId, (unsigned int)characterId);
-        GFxLogBase_LogParse_2b8b0(&object->unk20, str_FlagTypeGridFit,
+        GFxLogBase_LogParse_2b8b0(&object->parseLog, str_CSMTextSettingsId, (unsigned int)characterId);
+        GFxLogBase_LogParse_2b8b0(&object->parseLog, str_FlagTypeGridFit,
                                   ebp ? (void*)str_Internal : (void*)str_System,
                                   DAT_141a30618[r14]);
         float f19 = *(float*)&thicknessStorage;
         float f18 = *(float*)&rid;
-        GFxLogBase_LogParse_2b8b0(&object->unk20, str_ThinknessSharpnesss, (double)f19, (double)f18);
+        GFxLogBase_LogParse_2b8b0(&object->parseLog, str_ThinknessSharpnesss, (double)f19, (double)f18);
     }
 
     char* unk38 = object->pLoadData;
@@ -106,9 +106,9 @@ extern "C" void sub_140d918c0(Struct_140d918c0_a1* object /* src: GUESS (low) */
             Struct_140d918c0_v15* ptr = (Struct_140d918c0_v15*)def.ptr;
             if (ptr) {
                 if (((*(unsigned int (**)(void*))(*(char**)ptr + 0x10))(ptr) & 0xff00) == 0x8300) {
-                    ptr->unk70 |= 0x400;
+                    ptr->flags |= 0x400;
                 } else if (((*(unsigned int (**)(void*))(*(char**)ptr + 0x10))(ptr) & 0xff00) == 0x8200) {
-                    *(unsigned char*)&ptr->unk60 |= 1;
+                    *(unsigned char*)&ptr->textFlags |= 1;
                 }
             }
         }

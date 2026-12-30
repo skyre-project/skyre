@@ -10,7 +10,7 @@ namespace {
 struct Struct_1404301e0_p {
     char* unk00;  // 00
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1404301e0_p) == 0x18, "Struct_1404301e0_p layout");
@@ -20,7 +20,7 @@ namespace {
 // Struct_1404301e0_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404301e0_ctx {
     unsigned char _pad_0[0x160];
-    long long unk160;  // 160
+    long long loader;  // 160  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404301e0_ctx) == 0x168, "Struct_1404301e0_ctx layout");
 }
@@ -31,7 +31,7 @@ struct Struct_1404301e0_lockObj {
     unsigned char _pad_0[0xC];
     int lockWord;  // 0C  src: GUESS (low)
     unsigned char _pad_10[0x10];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char stream[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404301e0_lockObj) == 0x28, "Struct_1404301e0_lockObj layout");
 }
@@ -57,7 +57,7 @@ L_retry:  // somebody else changed the word meanwhile: from the start
             lockBits = lockWord & 0x70000000;
             if (lockWord != 1)
                 break;
-            BSTSmartPointer_CompareExchange_51e20(&lockObj->unk20, &lockObj->unk20, &held);
+            BSTSmartPointer_CompareExchange_51e20(&lockObj->stream, &lockObj->stream, &held);
             if (held) {
                 prevWord = _InterlockedCompareExchange((volatile long*)&lockObj->lockWord, 0x20000001, 1);
                 lockWord = prevWord;
@@ -68,7 +68,7 @@ L_retry:  // somebody else changed the word meanwhile: from the start
                 }
                 continue;
             } else {
-                if (ctx->unk160 == 0)
+                if (ctx->loader == 0)
                     return 1;
                 lockWord = _InterlockedCompareExchange((volatile long*)&lockObj->lockWord, 0x10000001, 1);
                 if (lockWord == 1) {
@@ -88,7 +88,7 @@ L_retry:  // somebody else changed the word meanwhile: from the start
         lockWord = lockObj->lockWord;
     }
     if (lockBits == 0x50000000) {
-        BSTSmartPointer_CompareExchange_51e20(&lockObj->unk20, &lockObj->unk20, &held);
+        BSTSmartPointer_CompareExchange_51e20(&lockObj->stream, &lockObj->stream, &held);
         if (!held)
             return 1;
         prevWord = _InterlockedCompareExchange((volatile long*)&lockObj->lockWord, (lockWord & 0x7FFFFFF) | 0x20000000, lockWord);
@@ -108,11 +108,11 @@ L20: {
     // Drop the reference taken above; free only when the refcount reaches zero.
     Struct_1404301e0_p* p = (Struct_1404301e0_p*)held;
     if (p) {
-        curVal = p->unk10;
+        curVal = p->refCount;
         do {
             prevCur = curVal;
             nextVal = curVal - 0x1000;
-            curVal = _InterlockedCompareExchange((volatile long*)&p->unk10, nextVal, curVal);
+            curVal = _InterlockedCompareExchange((volatile long*)&p->refCount, nextVal, curVal);
         } while (curVal != prevCur);
         if ((nextVal & 0xFFFFF000) == 0)
             ((PolymorphicObject*)p)->DeletingDtor(1);

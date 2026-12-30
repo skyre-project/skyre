@@ -20,9 +20,9 @@ struct Struct_140307460_out {
     unsigned char _pad_0[0xAC];
     unsigned int specularBrightness;  // AC
     unsigned char _pad_B0[0x44];
-    unsigned int unkF4;                 // F4
-    unsigned int unkF8;                 // F8
-    unsigned int unkFC;                 // FC
+    unsigned int depthPropertyY;                 // F4  src: GUESS (low)
+    unsigned int depthPropertyZ;                 // F8  src: GUESS (low)
+    unsigned int depthPropertyW;                 // FC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140307460_out) == 0x100, "Struct_140307460_out layout");
 }
@@ -31,10 +31,10 @@ namespace {
 // Struct_140307460_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140307460_this {
     unsigned char _pad_0[0x1A0];
-    unsigned int unk1A0;                // 1A0
-    unsigned int unk1A4;                // 1A4
-    unsigned int unk1A8;                // 1A8
-    unsigned int unk1AC;                // 1AC
+    unsigned int depthPropertyX;                // 1A0  src: GUESS (low)
+    unsigned int depthPropertyY;                // 1A4  src: GUESS (low)
+    unsigned int depthPropertyZ;                // 1A8  src: GUESS (low)
+    unsigned int depthPropertyW;                // 1AC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140307460_this) == 0x1B0, "Struct_140307460_this layout");
 }
@@ -159,10 +159,10 @@ unsigned TESWaterForm::UpdateWaterMaterial(BSWaterShaderMaterial* out /* src: GU
         delta = delta + 0.0000099999997f;
     out->aboveWaterFogRange = delta;
     out->aboveWaterFogAmount = fmax_(f32((char*)&this->data.aboveWaterFogAmount) * 4.0f, 1.0f);
-    *(unsigned*)&out->depthProperties = ((Struct_140307460_this*)this)->unk1A0;
-    ((Struct_140307460_out*)out)->unkF4 = ((Struct_140307460_this*)this)->unk1A4;
-    ((Struct_140307460_out*)out)->unkF8 = ((Struct_140307460_this*)this)->unk1A8;
-    ((Struct_140307460_out*)out)->unkFC = ((Struct_140307460_this*)this)->unk1AC;
+    *(unsigned*)&out->depthProperties = ((Struct_140307460_this*)this)->depthPropertyX;
+    ((Struct_140307460_out*)out)->depthPropertyY = ((Struct_140307460_this*)this)->depthPropertyY;
+    ((Struct_140307460_out*)out)->depthPropertyZ = ((Struct_140307460_this*)this)->depthPropertyZ;
+    ((Struct_140307460_out*)out)->depthPropertyW = ((Struct_140307460_this*)this)->depthPropertyW;
     vec = &out->uvScaleA[0];
     vec[0] = f32((char*)&this->data.uvScaleA[0]);
     vec[1] = f32((char*)&this->data.uvScaleA[1]);

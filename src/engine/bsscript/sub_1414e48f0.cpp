@@ -10,7 +10,7 @@ namespace {
 // Struct_1414e48f0_cand: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414e48f0_cand {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414e48f0_cand) == 0x18, "Struct_1414e48f0_cand layout");
 }
@@ -18,9 +18,9 @@ static_assert(sizeof(Struct_1414e48f0_cand) == 0x18, "Struct_1414e48f0_cand layo
 namespace {
 // Struct_1414e48f0_newEntries: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414e48f0_newEntries {
-    unsigned long long unk00;  // 00
+    unsigned long long key;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414e48f0_newEntries) == 0x18, "Struct_1414e48f0_newEntries layout");
 }
@@ -40,12 +40,12 @@ extern "C" void sub_1414e48f0(clib::BSTScatterTableBody* table /* src: GUESS (me
     if (!oldBucketCount)
         newBucketCount = 8;  // minimum table size
     Struct_1414e48f0_newEntries* newEntries = (Struct_1414e48f0_newEntries*)ScrapHeap_Allocate((ScrapHeap*)table->allocPad, 0x18ULL * newBucketCount, 8);  // src: GUESS (medium) new entry array
-    table->entries = &newEntries->unk00;
+    table->entries = &newEntries->key;
     table->capacity = newBucketCount;
     table->free = newBucketCount;
     table->good = newBucketCount;
     if (newEntries && newBucketCount) {
-        u64* cursor = &newEntries->unk10;  // src: GUESS (medium) chain-head field of each new entry
+        u64* cursor = &newEntries->next;  // src: GUESS (medium) chain-head field of each new entry
         do {
             *cursor = 0;
             cursor += 3;
@@ -73,7 +73,7 @@ extern "C" void sub_1414e48f0(clib::BSTScatterTableBody* table /* src: GUESS (me
                                 freeIdx = (unsigned)mask & (freeIdx - 1);
                                 table->good = freeIdx;
                                 cand = entries + 0x18ULL * freeIdx;
-                                if (((Struct_1414e48f0_cand*)cand)->unk10)
+                                if (((Struct_1414e48f0_cand*)cand)->next)
                                     cand = freeSlot;
                                 freeSlot = cand;
                             } while (!cand);
@@ -85,8 +85,8 @@ extern "C" void sub_1414e48f0(clib::BSTScatterTableBody* table /* src: GUESS (me
                         if (bucket == head) {
                             if (freeSlot) {
                                 _mm_storeu_si128((__m128i*)freeSlot, _mm_loadu_si128((const __m128i*)oldEntry));
-                                ((Struct_1414e48f0_cand*)freeSlot)->unk10 = oldEntry[2];
-                                ((Struct_1414e48f0_cand*)freeSlot)->unk10 = bucket[2];
+                                ((Struct_1414e48f0_cand*)freeSlot)->next = oldEntry[2];
+                                ((Struct_1414e48f0_cand*)freeSlot)->next = bucket[2];
                                 bucket[2] = freeSlot;
                             } else {
                                 *_errno() = 0x16;
@@ -99,7 +99,7 @@ extern "C" void sub_1414e48f0(clib::BSTScatterTableBody* table /* src: GUESS (me
                                 head = prev;
                             if (freeSlot) {
                                 _mm_storeu_si128((__m128i*)freeSlot, _mm_loadu_si128((const __m128i*)bucket));
-                                ((Struct_1414e48f0_cand*)freeSlot)->unk10 = bucket[2];
+                                ((Struct_1414e48f0_cand*)freeSlot)->next = bucket[2];
                             } else {
                                 *_errno() = 0x16;
                                 _invalid_parameter_noinfo();

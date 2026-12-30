@@ -50,7 +50,7 @@ namespace {
 // Struct_141492ef0_unk08: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_141492ef0_unk08 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long payload;  // 08  src: GUESS (medium)
 };
 }
 
@@ -64,7 +64,7 @@ struct Struct_141492010_unk30_el {
 namespace {
 // Struct_141492ef0_rec_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141492ef0_rec_el {
-    unsigned char unk00[0x10];  // 00
+    unsigned char variableInfo[0x10];  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141492ef0_rec_el) == 0x10, "Struct_141492ef0_rec_el layout");
 }
@@ -157,7 +157,7 @@ struct ScriptObjectTypeEntry;
 namespace {
 // Struct_141492780_key: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141492780_key {
-    void* unk00;  // 00
+    void* chars;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141492780_key) == 0x8, "Struct_141492780_key layout");
 }
@@ -210,7 +210,7 @@ namespace {
 // Struct_141492ef0_rec: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141492ef0_rec {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long type;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141492ef0_rec) == 0x10, "Struct_141492ef0_rec layout");
 }
@@ -221,9 +221,9 @@ struct Struct_141492ef0_node {
     char* next;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
     unsigned int flags;                 // 20  src: GUESS (low)
-    unsigned int unk24;                 // 24
+    unsigned int initialValueCount;                 // 24  src: GUESS (low) (field of BSScript__ObjectTypeInfo)
     unsigned char _pad_28[0x8];
-    char* unk30;  // 30
+    char* data;  // 30  src: GUESS (low) (field of BSScript__ObjectTypeInfo)
 };
 static_assert(sizeof(Struct_141492ef0_node) == 0x38, "Struct_141492ef0_node layout");
 }
@@ -248,7 +248,7 @@ namespace {
 // Struct_141492bd0_table: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141492bd0_table {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141492bd0_table) == 0x18, "Struct_141492bd0_table layout");
 }
@@ -269,11 +269,11 @@ namespace {
 // Struct_141492bd0_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141492bd0_target {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
+    unsigned int capacity;                 // 0C  src: GUESS (medium)
+    unsigned int freeCount;                 // 10  src: GUESS (medium)
+    unsigned int lastFreeIndex;                 // 14  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    void* unk20;                        // 20
+    void* heap;                        // 20  src: GUESS (medium)
     void* table;                        // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141492bd0_target) == 0x30, "Struct_141492bd0_target layout");
@@ -651,14 +651,14 @@ bool BSScript__ObjectTypeInfo::HasStateFunction(void* name__p, void* key__p, boo
     Struct_141492780_key* key /* src: GUESS (medium) */ = (Struct_141492780_key*)key__p;
     unsigned int state = self->unk20 & 3;  // src: GUESS (medium)
     if (state == 3 || (!isExact && state == 2)) {
-        if ((*(void**)&sEmptyStateNameC) == name->unk00)
-            return BSScript_ObjectTypeInfo_FindLinkedEmptyStateMemberFunction(self, (const char*)key->unk00) != 0;
-        ScriptObjectTypeEntry* entry = ((ScriptObjectTypeEntry * (*)(BSScript__ObjectTypeInfo * a1, const char* a2)) BSScript_ObjectTypeInfo_FindLinkedState)((BSScript__ObjectTypeInfo*)self, (const char*)name->unk00);  // src: GUESS (medium)
+        if ((*(void**)&sEmptyStateNameC) == name->chars)
+            return BSScript_ObjectTypeInfo_FindLinkedEmptyStateMemberFunction(self, (const char*)key->chars) != 0;
+        ScriptObjectTypeEntry* entry = ((ScriptObjectTypeEntry * (*)(BSScript__ObjectTypeInfo * a1, const char* a2)) BSScript_ObjectTypeInfo_FindLinkedState)((BSScript__ObjectTypeInfo*)self, (const char*)name->chars);  // src: GUESS (medium)
         if (entry)
             return BSScript_ObjectTypeInfo_BinarySearch(self,
                                                         (char*)entry + ((unsigned long long)entry->key >> 9),
                                                         entry->key & 0x1FF,
-                                                        (const char*)key->unk00) != 0;
+                                                        (const char*)key->chars) != 0;
         return false;
     }
     if (state || isExact)
@@ -671,9 +671,9 @@ bool BSScript__ObjectTypeInfo::HasStateFunction(void* name__p, void* key__p, boo
                 break;
             BSScript__IFunction* item = node->value;  // src: GUESS (medium)
             void* itemKey = item->GetName();  // src: GUESS (low)
-            if (*(void**)itemKey == key->unk00 &&
+            if (*(void**)itemKey == key->chars &&
                 !item->GetIsStatic() &&
-                *(void**)(item->GetStateName()) == name->unk00) {
+                *(void**)(item->GetStateName()) == name->chars) {
                 found = item;
             } else {
                 node = node->next;
@@ -814,12 +814,12 @@ long long BSScript__ObjectTypeInfo::ConstructObjectMemberVars(unsigned long long
             flags = node->flags;
             out = outCursor;
         }
-        Struct_141492ef0_rec* rec = (Struct_141492ef0_rec*)ARRAY_ELEMENT(void*, node->unk30, ((flags >> 2) & 0x3f));  // src: GUESS (medium)
+        Struct_141492ef0_rec* rec = (Struct_141492ef0_rec*)ARRAY_ELEMENT(void*, node->data, ((flags >> 2) & 0x3f));  // src: GUESS (medium)
         char* recEnd = (char*)ARRAY_ELEMENT(Struct_141492ef0_rec_el, rec, ((flags >> 8) & 0x3ff));  // src: GUESS (medium)
         for (; (char*)rec != recEnd; ++rec) {
             if (status != 1) break;
-            *out = rec->unk08;
-            ((Struct_141492ef0_unk08*)out)->unk08 = 0;
+            *out = rec->type;
+            ((Struct_141492ef0_unk08*)out)->payload = 0;
             outCursor += 2;
             out = outCursor;
             status = 1;
@@ -829,11 +829,11 @@ long long BSScript__ObjectTypeInfo::ConstructObjectMemberVars(unsigned long long
     do {
         result = node->flags & 3;
         if ((*(unsigned char*)&node->flags & 3) != 3) break;
-        if ((node->unk24 & 0x3ff) != 0) {
+        if ((node->initialValueCount & 0x3ff) != 0) {
             unsigned idx = ((node->flags) >> 2) & 0x3f;  // src: GUESS (low)
             unsigned hi = ((node->flags) >> 8) & 0x3ff;  // src: GUESS (low)
-            long long* recs = (long long*)ARRAY_ELEMENT(void*, node->unk30, (idx + 2 * hi));  // src: GUESS (medium)
-            long long* recsEnd = recs + 3 * (node->unk24 & 0x3ff);  // src: GUESS (medium)
+            long long* recs = (long long*)ARRAY_ELEMENT(void*, node->data, (idx + 2 * hi));  // src: GUESS (medium)
+            long long* recsEnd = recs + 3 * (node->initialValueCount & 0x3ff);  // src: GUESS (medium)
             for (; recs != recsEnd; recs += 3)
                 BSScript_Variable_Assign(outArray + 2 * (unsigned long long)*(unsigned*)recs, recs + 1);
         }
@@ -982,7 +982,7 @@ __int64 BSScript__ObjectTypeInfo::GetVariableHash(void* target__p, bool fromTail
         count = (this->linkedValid >> 8) & 0x3ff;
     }
     // Only (re)allocate when the target has no table yet and nothing is registered.
-    if (count && !target->table && !target->unk0C) {
+    if (count && !target->table && !target->capacity) {
         unsigned shift = 0x1f;  // src: GUESS (medium)
         if (count > 1) {
             do {
@@ -991,14 +991,14 @@ __int64 BSScript__ObjectTypeInfo::GetVariableHash(void* target__p, bool fromTail
                 capacity *= 2;
             } while (capacity < count);
         }
-        Opaque_141492bd0_table* table = (Opaque_141492bd0_table*)ScrapHeap_Allocate((ScrapHeap*)target->unk20, 0x18ULL * capacity, 8);  // src: GUESS (medium)
+        Opaque_141492bd0_table* table = (Opaque_141492bd0_table*)ScrapHeap_Allocate((ScrapHeap*)target->heap, 0x18ULL * capacity, 8);  // src: GUESS (medium)
         target->table = table;
         if (table) {
-            target->unk0C = capacity;
-            target->unk10 = capacity;
-            target->unk14 = capacity;
+            target->capacity = capacity;
+            target->freeCount = capacity;
+            target->lastFreeIndex = capacity;
             if (capacity) {
-                char* entry = (char*)((Struct_141492bd0_table*)table)->unk10;  // src: GUESS (medium)
+                char* entry = (char*)((Struct_141492bd0_table*)table)->next;  // src: GUESS (medium)
                 do {
                     *(unsigned long long*)entry = 0;
                     entry += 0x18;

@@ -9,9 +9,9 @@ namespace {
 struct Struct_140c07630_self {
     unsigned short off;  // 00  src: GUESS (low)
     unsigned char _pad_2[0x6];
-    void* unk08;                        // 08
-    int unk10;                          // 10
-    unsigned int unk14;                 // 14
+    void* blocks;                        // 08  src: GUESS (medium)
+    int blockCount;                          // 10  src: GUESS (medium)
+    unsigned int capacityAndFlags;                 // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c07630_self) == 0x18, "Struct_140c07630_self layout");
 }
@@ -23,17 +23,17 @@ extern "C" char DAT_1420bce08[];
 extern "C" char* sub_140c07630(Struct_140c07630_self* self) {
     unsigned short off = self->off;
     if (off < 0x3c0) {
-        char* base = ((char**)self->unk08)[(long long)(self->unk10 - 1)];
+        char* base = ((char**)self->blocks)[(long long)(self->blockCount - 1)];
         self->off = (unsigned short)(unsigned char)((char*)self)[2] * 0x50 + off;
         return base + off;
     }
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void** mgr = (void**)tls->heap;
     char* blk = (char*)((hkMemoryAllocator*)mgr)->blockAlloc(0x3c0);
-    if ((unsigned int)self->unk10 == (self->unk14 & 0x3fffffff))
-        hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, &self->unk08, 8);
-    ((char**)self->unk08)[(long long)self->unk10] = blk;
-    self->unk10 += 1;
+    if ((unsigned int)self->blockCount == (self->capacityAndFlags & 0x3fffffff))
+        hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, &self->blocks, 8);
+    ((char**)self->blocks)[(long long)self->blockCount] = blk;
+    self->blockCount += 1;
     self->off = (unsigned short)(unsigned char)((char*)self)[2] * 0x50;
     return blk;
 }

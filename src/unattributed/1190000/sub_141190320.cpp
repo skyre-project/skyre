@@ -9,7 +9,7 @@ namespace {
 // Struct_141190320_records: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141190320_records {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int top;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141190320_records) == 0x8, "Struct_141190320_records layout");
 }
@@ -17,10 +17,10 @@ static_assert(sizeof(Struct_141190320_records) == 0x8, "Struct_141190320_records
 namespace {
 // Struct_141190320_params: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141190320_params {
-    int unk00;  // 00
+    int format;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x8];
-    int unk0C;                          // 0C
-    unsigned long long unk10;           // 10
+    int rowPitch;                          // 0C  src: GUESS (medium)
+    unsigned long long pixels;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141190320_params) == 0x18, "Struct_141190320_params layout");
 }
@@ -29,14 +29,14 @@ extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a8
 
 extern "C" void sub_141190320(GVClass_141ab7618* self /* src: GUESS (medium) */, unsigned int mode /* src: GUESS (low) */, int recordCount /* src: GUESS (medium) */, Struct_141190320_records* records /* src: GUESS (low) */, Struct_141190320_params* params /* src: GUESS (low) */) {
     if (self->unk70 && recordCount > 0) {
-        int* rec = &records->unk04;  // src: GUESS (medium)
+        int* rec = &records->top;  // src: GUESS (medium)
         u64 remaining = (unsigned int)recordCount;  // src: GUESS (medium)
         do {
             int top = rec[0];  // src: GUESS (medium)
             int width = rec[-1] + rec[3] - rec[1];  // src: GUESS (low)
             int rect[6];  // src: GUESS (medium)
             rect[0] = rec[-1];
-            int key = params->unk00;  // src: GUESS (low)
+            int key = params->format;  // src: GUESS (low)
             rect[3] = width;
             int height = top + rec[4] - rec[2];  // src: GUESS (low)
             rect[1] = top;
@@ -44,9 +44,9 @@ extern "C" void sub_141190320(GVClass_141ab7618* self /* src: GUESS (medium) */,
             rect[2] = 0;
             rect[5] = 1;
             int scale = sub_140e6a430(key);  // src: GUESS (low)
-            ((void (*)(void*, void*, unsigned int, int*, unsigned long long, int, int))(*(const ID3D11DeviceContext_vtbl**)self->unk68->unk498)->UpdateSubresource)(self->unk68->unk498, self->unk70, mode, rect, params->unk10  // class: GUESS (confidence: medium) (read, not recorded)
-                                                                                                                                                                                                                      + (unsigned int)(rec[1] * scale) + (unsigned long long)(unsigned int)(rec[2] * params->unk0C),
-                                                                                                                                                                    params->unk0C, 0);
+            ((void (*)(void*, void*, unsigned int, int*, unsigned long long, int, int))(*(const ID3D11DeviceContext_vtbl**)self->unk68->unk498)->UpdateSubresource)(self->unk68->unk498, self->unk70, mode, rect, params->pixels  // class: GUESS (confidence: medium) (read, not recorded)
+                                                                                                                                                                                                                      + (unsigned int)(rec[1] * scale) + (unsigned long long)(unsigned int)(rec[2] * params->rowPitch),
+                                                                                                                                                                    params->rowPitch, 0);
             rec += 6;
             --remaining;
         } while (remaining);

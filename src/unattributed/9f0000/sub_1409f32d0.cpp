@@ -8,14 +8,14 @@ namespace {
 // Struct_1409f32d0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409f32d0_self {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x18];          // 18
-    void* unk30;                        // 30
+    unsigned char pendingRegisters[0x18];          // 18  src: GUESS (medium)
+    void* pendingUnregisters;                        // 30  src: GUESS (medium)
     unsigned char _pad_38[0x8];
-    unsigned int unk40;  // 40
+    unsigned int unregisterCount;  // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
-    unsigned unk48;  // 48
+    unsigned lock;  // 48  src: GUESS (medium)
     unsigned char _pad_4C[0x4];
-    char unk50;  // 50
+    char isNotifying;  // 50  src: GUESS (medium)
     unsigned char _pad_51[0x7];
 };
 static_assert(sizeof(Struct_1409f32d0_self) == 0x58, "Struct_1409f32d0_self layout");
@@ -72,9 +72,9 @@ extern "C" void sub_1409f32d0(Struct_1409f32d0_self* self /* src: GUESS (medium)
     if (!item)
         return;
     s64 itemKey = item;  // src: GUESS (medium) -- copy taken by address for sub_140769d30
-    LockRel queueLock((unsigned*)&self->unk48);  // src: GUESS (medium) -- guards both lists
-    if (self->unk50) {
-        Arr* arr = (Arr*)&self->unk18;  // src: GUESS (low)
+    LockRel queueLock((unsigned*)&self->lock);  // src: GUESS (medium) -- guards both lists
+    if (self->isNotifying) {
+        Arr* arr = (Arr*)&self->pendingRegisters;  // src: GUESS (low)
         if (FindIdx(arr, item) == 0xFFFFFFFFu)
             BSTArray_void_PushBack(arr, &itemKey);
     } else {
@@ -83,19 +83,19 @@ extern "C" void sub_1409f32d0(Struct_1409f32d0_self* self /* src: GUESS (medium)
             BSTArray_void_PushBack(arr, &itemKey);
     }
     {
-        unsigned n = self->unk40;  // src: GUESS (medium) -- element count of the second list
+        unsigned n = self->unregisterCount;  // src: GUESS (medium) -- element count of the second list
         unsigned idx = 0xFFFFFFFFu;  // src: GUESS (medium) -- index of item in the second list, or -1
         unsigned i = 0;  // src: GUESS (medium) -- scan position
         if (n) {
             while (idx == 0xFFFFFFFFu) {
-                if (((long long*)self->unk30)[i] == item) idx = i;
+                if (((long long*)self->pendingUnregisters)[i] == item) idx = i;
                 if (++i >= n) break;
             }
             if (idx != 0xFFFFFFFFu) {
                 int cnt = 1;  // src: GUESS (low) -- number of elements to move down
                 if (n - idx == 1) cnt = n - idx - 1;
-                BSTArrayBase_MoveItems(&self->unk40, self->unk30, idx, n - cnt, cnt, 8);
-                --self->unk40;
+                BSTArrayBase_MoveItems(&self->unregisterCount, self->pendingUnregisters, idx, n - cnt, cnt, 8);
+                --self->unregisterCount;
             }
         }
     }

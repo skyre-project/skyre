@@ -8,7 +8,7 @@ namespace {
 // Struct_1401f41c0_entries_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401f41c0_entries_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char mappedItem[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401f41c0_entries_2) == 0x10, "Struct_1401f41c0_entries_2 layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_1401f41c0_entries: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401f41c0_entries {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401f41c0_entries) == 0x18, "Struct_1401f41c0_entries layout");
 }
@@ -26,9 +26,9 @@ namespace {
 // Struct_1401f41c0_container: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401f41c0_container {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int capacity;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x4];
-    int unk0C;  // 0C
+    int good;  // 0C  src: GUESS (low)
     unsigned char _pad_10[0x10];
     void* entries;  // 20  src: GUESS (low)
 };
@@ -44,13 +44,13 @@ extern "C" void sub_1401f41c0(Struct_1401f41c0_container* container /* src: GUES
     try {
         Struct_1401f41c0_entries* entries = (Struct_1401f41c0_entries*)container->entries;  // src: GUESS (medium)
         if (entries) {
-            int remaining = container->unk04;  // src: GUESS (medium)
+            int remaining = container->capacity;  // src: GUESS (medium)
             if (remaining) {
                 do {
                     --remaining;
-                    if (entries->unk10) {
-                        ((void (*)(char*, char*))EmptyFunction_901f0)((char*)entries, (char*)((Struct_1401f41c0_entries_2*)entries)->unk08);
-                        entries->unk10 = 0;
+                    if (entries->next) {
+                        ((void (*)(char*, char*))EmptyFunction_901f0)((char*)entries, (char*)((Struct_1401f41c0_entries_2*)entries)->mappedItem);
+                        entries->next = 0;
                         BSFixedString_Release(entries);
                     }
                     ++entries;
@@ -61,12 +61,12 @@ extern "C" void sub_1401f41c0(Struct_1401f41c0_container* container /* src: GUES
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             MemoryManager_Instance_cbuffer.Deallocate(entries, false);
-            *(long long*)&container->unk04 = 0;
+            *(long long*)&container->capacity = 0;
             container->entries = 0;
-            container->unk0C = 0;
+            container->good = 0;
         } else {
-            *(long long*)&container->unk04 = 0;
-            container->unk0C = 0;
+            *(long long*)&container->capacity = 0;
+            container->good = 0;
         }
     } catch (...) {
         throw;

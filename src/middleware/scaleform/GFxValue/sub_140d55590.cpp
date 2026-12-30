@@ -8,7 +8,7 @@
 namespace {
 // Struct_140d55590_v1_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d55590_v1_el {
-    char* unk00;  // 00
+    char* head;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
 };
 static_assert(sizeof(Struct_140d55590_v1_el) == 0x18, "Struct_140d55590_v1_el layout");
@@ -17,8 +17,8 @@ static_assert(sizeof(Struct_140d55590_v1_el) == 0x18, "Struct_140d55590_v1_el la
 namespace {
 // Struct_140d55590_pActionQueue_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d55590_pActionQueue_el {
-    unsigned char unk00[0x10];          // 00  src: SHAPE (embedded object: address only)
-    char* unk10;                        // 10
+    unsigned char head[0x10];          // 00  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    char* tail;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d55590_pActionQueue_el) == 0x18, "Struct_140d55590_pActionQueue_el layout");
 }
@@ -37,7 +37,7 @@ namespace {
 struct Struct_140d55590_v4 {
     char* nextEntry;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x60];
-    int unk68;  // 68
+    int sessionId;  // 68  src: GUESS (medium)
     unsigned char _pad_6C[0x4];
 };
 static_assert(sizeof(Struct_140d55590_v4) == 0x70, "Struct_140d55590_v4 layout");
@@ -47,7 +47,7 @@ namespace {
 // Struct_140d55590_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d55590_v7 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* insertEntry;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d55590_v7) == 0x10, "Struct_140d55590_v7 layout");
 }
@@ -91,12 +91,12 @@ extern "C" void* sub_140d55590(GFxMovieRoot__ActionQueueSessionIterator* self) {
     if (currentPrio < 6) {
     again:
         unk10 = 0;
-        unk00 = (Struct_140d55590_v4*)((Struct_140d55590_v1_el*)actionQueue)[(long long)currentPrio].unk00;
+        unk00 = (Struct_140d55590_v4*)((Struct_140d55590_v1_el*)actionQueue)[(long long)currentPrio].head;
         if (!unk00)
             goto next;
     scan:
         nextEntry = unk00->nextEntry;
-        if (unk00->unk68 == (int)self->SessionId)
+        if (unk00->sessionId == (int)self->SessionId)
             goto found;
         unk10 = (char*)unk00;
         unk00 = (Struct_140d55590_v4*)nextEntry;
@@ -112,15 +112,15 @@ extern "C" void* sub_140d55590(GFxMovieRoot__ActionQueueSessionIterator* self) {
         if (unk10)
             *(char**)unk10 = nextEntry;
         else
-            ((Struct_140d55590_v1_el*)actionQueue)[(long long)currentPrio].unk00 = nextEntry;
+            ((Struct_140d55590_v1_el*)actionQueue)[(long long)currentPrio].head = nextEntry;
         if (!unk00->nextEntry)
-            ((Struct_140d55590_pActionQueue_el*)self->pActionQueue)[(long long)self->CurrentPrio].unk10 = unk10;
-        queue = (Struct_140d55590_v7*)((Struct_140d55590_pActionQueue_el*)self->pActionQueue)[(long long)self->CurrentPrio].unk00;
-        if ((char*)unk00 == queue->unk08) {
+            ((Struct_140d55590_pActionQueue_el*)self->pActionQueue)[(long long)self->CurrentPrio].tail = unk10;
+        queue = (Struct_140d55590_v7*)((Struct_140d55590_pActionQueue_el*)self->pActionQueue)[(long long)self->CurrentPrio].head;
+        if ((char*)unk00 == queue->insertEntry) {
             newTail = unk00->nextEntry;
             if (!newTail)
                 newTail = unk10;
-            queue->unk08 = newTail;
+            queue->insertEntry = newTail;
         }
         unk00->nextEntry = 0;
     }

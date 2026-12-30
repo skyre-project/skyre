@@ -18,11 +18,11 @@ namespace {
 // Struct_1410a1750_arRouter: the fields this code uses; src: SHAPE (6 accesses, class not known)
 struct Struct_1410a1750_arRouter {
     unsigned char _pad_0[0x50];
-    void* unk50;                        // 50
-    void* unk58;                        // 58
-    void* unk60;                        // 60
-    void* unk68;                        // 68
-    void* unk70;                        // 70
+    void* heapAllocator;                        // 50  src: GUESS (medium)
+    void* tempAllocator;                        // 58  src: GUESS (low)
+    void* stackAllocator;                        // 60  src: GUESS (low)
+    void* solverAllocator;                        // 68  src: GUESS (medium)
+    void* threadMemory;                        // 70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410a1750_arRouter) == 0x78, "Struct_1410a1750_arRouter layout");
 }
@@ -106,22 +106,22 @@ void bhkMemorySystem::threadInit(void** arRouter /* name src: FO4_PDB */, const 
     SKD_FN(1410a1750);
     (void)name;
     // router slots are 8-byte pointers: [0xe] = +0x70, [0xa] = +0x50, [0xb] = +0x58, [0xc] = +0x60, [0xd] = +0x68
-    Opaque_1410a1750_routerTemp* routerTemp = (Opaque_1410a1750_routerTemp*)((Struct_1410a1750_arRouter*)arRouter)->unk70;  // src: GUESS (medium) router's existing temp allocator slot
+    Opaque_1410a1750_routerTemp* routerTemp = (Opaque_1410a1750_routerTemp*)((Struct_1410a1750_arRouter*)arRouter)->threadMemory;  // src: GUESS (medium) router's existing temp allocator slot
     void* tempBlock = &this->threadMemorySource[0];  // src: GUESS (medium) thread-memory block used as temp base
     if (routerTemp) {
         hkThreadMemory_setMemory(routerTemp, &this->threadMemorySource[0], 8);
         tempBlock = routerTemp;
     }
     if (aFlags & 1) {
-        ((Struct_1410a1750_arRouter*)arRouter)->unk58 = tempBlock;
-        ((Struct_1410a1750_arRouter*)arRouter)->unk50 = nullptr;
-        ((Struct_1410a1750_arRouter*)arRouter)->unk68 = nullptr;
-        ((Struct_1410a1750_arRouter*)arRouter)->unk60 = tempBlock;
+        ((Struct_1410a1750_arRouter*)arRouter)->tempAllocator = tempBlock;
+        ((Struct_1410a1750_arRouter*)arRouter)->heapAllocator = nullptr;
+        ((Struct_1410a1750_arRouter*)arRouter)->solverAllocator = nullptr;
+        ((Struct_1410a1750_arRouter*)arRouter)->stackAllocator = tempBlock;
     }
     if (aFlags & 2) {
         hkLifoAllocator_Init(arRouter, g_bhkLifoAllocator, g_bhkLifoAllocator, tempBlock);
-        ((Struct_1410a1750_arRouter*)arRouter)->unk50 = g_bhkLifoAllocator;
-        ((Struct_1410a1750_arRouter*)arRouter)->unk68 = &this->solverAllocator[0];
+        ((Struct_1410a1750_arRouter*)arRouter)->heapAllocator = g_bhkLifoAllocator;
+        ((Struct_1410a1750_arRouter*)arRouter)->solverAllocator = &this->solverAllocator[0];
     }
 }
 

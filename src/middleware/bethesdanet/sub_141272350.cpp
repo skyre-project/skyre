@@ -8,8 +8,8 @@ namespace {
 // Struct_141272350_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141272350_v7 {
     void* unk00;                        // 00
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    int refCount;                          // 08  src: GUESS (medium)
+    int weakCount;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141272350_v7) == 0x10, "Struct_141272350_v7 layout");
 }
@@ -26,9 +26,9 @@ static_assert(sizeof(Struct_141272350_a1_unk00) == 0x10, "Struct_141272350_a1_un
 namespace {
 // Struct_141272350_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141272350_a1 {
-    Struct_141272350_a1_unk00* unk00;  // 00
+    Struct_141272350_a1_unk00* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_141272350_a1) == 0x18, "Struct_141272350_a1 layout");
@@ -37,18 +37,18 @@ static_assert(sizeof(Struct_141272350_a1) == 0x18, "Struct_141272350_a1 layout")
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 
 extern "C" void sub_141272350(Struct_141272350_a1* self /* src: GUESS (medium) */, char freeMemory /* src: GUESS (medium) */) {
-    if (self->unk00) {
-        unsigned int unk10 = self->unk10;
+    if (self->entries) {
+        unsigned int unk10 = self->count;
         if (unk10) {
-            char** unk08 = (char**)&self->unk00->unk08;
+            char** unk08 = (char**)&self->entries->unk08;
             __int64 remaining = unk10;
             do {
                 Struct_141272350_v7* controlBlock = (Struct_141272350_v7*)*unk08;
                 if (controlBlock) {
-                    if (_InterlockedExchangeAdd((volatile long*)&controlBlock->unk08, -1) == 1) {
+                    if (_InterlockedExchangeAdd((volatile long*)&controlBlock->refCount, -1) == 1) {
                         void** vt = (void**)controlBlock->unk00;
                         ((void(__fastcall*)(char*))vt[0])((char*)controlBlock);
-                        if (_InterlockedExchangeAdd((volatile long*)&controlBlock->unk0C, -1) == 1) {
+                        if (_InterlockedExchangeAdd((volatile long*)&controlBlock->weakCount, -1) == 1) {
                             vt = (void**)controlBlock->unk00;
                             ((void(__fastcall*)(char*))vt[1])((char*)controlBlock);
                         }
@@ -60,6 +60,6 @@ extern "C" void sub_141272350(Struct_141272350_a1* self /* src: GUESS (medium) *
         }
         if (freeMemory)
             BSTArrayHeapAllocator_Deallocate((void**)self);
-        self->unk10 = 0;
+        self->count = 0;
     }
 }

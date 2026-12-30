@@ -36,7 +36,7 @@ namespace {
 // Struct_140ff60a0_segmentData_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ff60a0_segmentData_b {
     unsigned char _pad_0[0x8];
-    signed char unk08;  // 08
+    signed char hasTriangles;  // 08  src: GUESS (low)
 };
 }
 
@@ -44,9 +44,9 @@ namespace {
 // Struct_140ff60a0_segBase: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140ff60a0_segBase {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int triangleCount;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x4];
-    int unk0C;  // 0C
+    int activeTriangles;  // 0C  src: GUESS (low)
 };
 }
 
@@ -54,7 +54,7 @@ namespace {
 // Struct_140ff60a0_segmentData_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ff60a0_segmentData_el {
     unsigned char _pad_0[0x10];
-    char unk10;  // 10
+    char isDrawn;  // 10  src: GUESS (low)
     unsigned char _pad_11[0x3];
 };
 static_assert(sizeof(Struct_140ff60a0_segmentData_el) == 0x14, "Struct_140ff60a0_segmentData_el layout");
@@ -74,8 +74,8 @@ namespace {
 // Struct_140ff60a0_segmentData: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ff60a0_segmentData {
     unsigned char _pad_0[0xC];
-    int unk0C;                          // 0C
-    char unk10;                         // 10
+    int activeTriangles;                          // 0C  src: GUESS (low)
+    char isDrawn;                         // 10  src: GUESS (low)
     unsigned char _pad_11[0x3];
 };
 static_assert(sizeof(Struct_140ff60a0_segmentData) == 0x14, "Struct_140ff60a0_segmentData layout");
@@ -283,23 +283,23 @@ void BSSubIndexTriShape::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
             NiBinaryStream* countStream = stream->iStr;  // src: GUESS (low)
             readInfo = 4;
             *(int*)&countStream->_absoluteCurrentPos += (((StreamFn)countStream->_readFn))(countStream, countDst, 4, &readInfo, 1);
-            ((Struct_140ff60a0_segmentData_b*)((char*)this->segmentData + segOffset))->unk08 = 0;
+            ((Struct_140ff60a0_segmentData_b*)((char*)this->segmentData + segOffset))->hasTriangles = 0;
             char* segBase = (char*)this->segmentData;  // src: GUESS (medium)
-            int numTriangles = ((Struct_140ff60a0_segBase*)((char*)segBase + segOffset))->unk04;  // src: GUESS (medium)
+            int numTriangles = ((Struct_140ff60a0_segBase*)((char*)segBase + segOffset))->triangleCount;  // src: GUESS (medium)
             if (numTriangles) {
-                ((Struct_140ff60a0_segBase*)((char*)segBase + segOffset))->unk0C = numTriangles;
+                ((Struct_140ff60a0_segBase*)((char*)segBase + segOffset))->activeTriangles = numTriangles;
             } else {
-                ((Struct_140ff60a0_segBase*)((char*)segBase + segOffset))->unk0C = 0;
+                ((Struct_140ff60a0_segBase*)((char*)segBase + segOffset))->activeTriangles = 0;
                 *(int*)(segBase + segOffset) = 0;
             }
             ++i;
         } while (i < *numSegments);
     }
-    ((Struct_140ff60a0_segmentData*)this->segmentData)->unk10 = 1;
-    ((Struct_140ff60a0_segmentData*)this->segmentData)->unk0C = this->triangleCount;
+    ((Struct_140ff60a0_segmentData*)this->segmentData)->isDrawn = 1;
+    ((Struct_140ff60a0_segmentData*)this->segmentData)->activeTriangles = this->triangleCount;
     if (*numSegments > 1) {
         do {
-            ((Struct_140ff60a0_segmentData_el*)this->segmentData)[segIdx].unk10 = 0;
+            ((Struct_140ff60a0_segmentData_el*)this->segmentData)[segIdx].isDrawn = 0;
             char* segArr = (char*)this->segmentData;  // src: GUESS (medium)
             if (((Struct_BSSubIndexTriShape_segmentData_el*)segArr)[segIdx].unk04)
                 *(char*)&((Struct_BSSubIndexTriShape_segmentData_el*)segArr)[segIdx].unk08 = 1;

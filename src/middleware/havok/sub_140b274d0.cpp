@@ -13,19 +13,19 @@ namespace {
 struct Struct_140b274d0_modifier {
     unsigned char _pad_0[0x50];
     __m128 turn;                       // 50  output rotation  src: GUESS (low)
-    __m128 unk60;                       // 60  first position
-    __m128 unk70;                       // 70  second position
+    __m128 firstPosition;                       // 60  first position  src: GUESS (medium)
+    __m128 secondPosition;                       // 70  second position  src: GUESS (medium)
     __m128 rot;                       // 80  current rotation  src: GUESS (low)
-    __m128 unk90;                       // 90  up axis; also the fallback turn
-    __m128 unkA0;                       // A0  second direction
+    __m128 upAxis;                       // 90  up axis; also the fallback turn  src: GUESS (medium)
+    __m128 secondDirection;                       // A0  second direction  src: GUESS (medium)
     unsigned char resultIsDelta;                // B0  nonzero: store the turn alone
 };
 static_assert(offsetof(Struct_140b274d0_modifier, turn) == 0x50, "unk50 offset");
-static_assert(offsetof(Struct_140b274d0_modifier, unk60) == 0x60, "unk60 offset");
-static_assert(offsetof(Struct_140b274d0_modifier, unk70) == 0x70, "unk70 offset");
+static_assert(offsetof(Struct_140b274d0_modifier, firstPosition) == 0x60, "unk60 offset");
+static_assert(offsetof(Struct_140b274d0_modifier, secondPosition) == 0x70, "unk70 offset");
 static_assert(offsetof(Struct_140b274d0_modifier, rot) == 0x80, "unk80 offset");
-static_assert(offsetof(Struct_140b274d0_modifier, unk90) == 0x90, "unk90 offset");
-static_assert(offsetof(Struct_140b274d0_modifier, unkA0) == 0xA0, "unkA0 offset");
+static_assert(offsetof(Struct_140b274d0_modifier, upAxis) == 0x90, "unk90 offset");
+static_assert(offsetof(Struct_140b274d0_modifier, secondDirection) == 0xA0, "unkA0 offset");
 static_assert(offsetof(Struct_140b274d0_modifier, resultIsDelta) == 0xB0, "unkB0 offset");
 }
 
@@ -85,12 +85,12 @@ __forceinline __m128 ComposeRotation(__m128 turn, __m128 current) {
 }  // namespace
 
 extern "C" unsigned char* sub_140b274d0(Struct_140b274d0_modifier* self /* src: GUESS (high) */) {
-    const __m128 axis = self->unk90;
+    const __m128 axis = self->upAxis;
     const __m128 rot = self->rot;
     const __m128 k = _mm_loadu_ps(kVec4_Neg0p5);
 
     // First direction: the vector from unk70 to unk60, carried by the rotation and projected across the axis.
-    __m128 dir = _mm_sub_ps(self->unk60, self->unk70);
+    __m128 dir = _mm_sub_ps(self->firstPosition, self->secondPosition);
     __m128 rotW = _mm_shuffle_ps(rot, rot, 0xFF);
     __m128 cross = _mm_sub_ps(
         _mm_mul_ps(_mm_shuffle_ps(dir, dir, 0xC9), _mm_shuffle_ps(rot, rot, 0xD2)),
@@ -109,7 +109,7 @@ extern "C" unsigned char* sub_140b274d0(Struct_140b274d0_modifier* self /* src: 
         return result;
 
     // Second direction: unkA0 projected across the up axis.
-    __m128 secondUnit = NormalizeOrZero(ProjectAcrossAxis(self->unkA0, axis));
+    __m128 secondUnit = NormalizeOrZero(ProjectAcrossAxis(self->secondDirection, axis));
 
     result = hkVector4_isOk3(&secondUnit, &scalarOut);
     if (!*result)
@@ -119,7 +119,7 @@ extern "C" unsigned char* sub_140b274d0(Struct_140b274d0_modifier* self /* src: 
     scalarOut = _mm_cvtss_f32(Dot3Splat(secondUnit, firstUnit));
     __m128 turn;
     if (!(scalarOut >= DAT_1419e54c0)) {
-        turn = self->unk90;
+        turn = self->upAxis;
     } else {
         __m128 shortest;
         result = hkQuaternionf_setShortestRotation(&shortest, &secondUnit, &firstUnit);

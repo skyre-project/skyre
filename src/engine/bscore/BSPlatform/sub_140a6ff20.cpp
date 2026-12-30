@@ -9,7 +9,7 @@
 namespace {
 // Struct_140a6ff20_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a6ff20_entry {
-    unsigned int unk00;  // 00
+    unsigned int contentId;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* entryName;  // 08  src: GUESS (low)
 };
@@ -19,11 +19,11 @@ static_assert(sizeof(Struct_140a6ff20_entry) == 0x10, "Struct_140a6ff20_entry la
 namespace {
 // Struct_140a6ff20_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a6ff20_record {
-    unsigned int unk00;                 // 00
+    unsigned int contentId;                 // 00  src: GUESS (medium)
     unsigned int unk04;                 // 04
-    void* unk08;                        // 08
+    void* name;                        // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* altName;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a6ff20_record) == 0x20, "Struct_140a6ff20_record layout");
 }
@@ -61,16 +61,16 @@ extern "C" Struct_140a6d280* sub_140a6ff20(Struct_140a6caa0* self /* src: GUESS 
             s1_ff_t& recName = *reinterpret_cast<s1_ff_t*>(v15_ff.recName);  // src: GUESS (medium) record name string
             typedef StrH s2_ff_t;
             s2_ff_t& secondName = *reinterpret_cast<s2_ff_t*>(v15_ff.s2);  // src: GUESS (low) second string
-            key[0] = record->unk00;
+            key[0] = record->contentId;
             key[1] = record->unk04;
             recName.p = nullptr;
             recName.n = 0;
-            char* src1 = (char*)record->unk08;
+            char* src1 = (char*)record->name;
             if (!src1) src1 = str_Empty_19;
             BSString_Set_0d710(&recName, src1, 0);
             secondName.p = nullptr;
             secondName.n = 0;
-            char* src2 = (char*)record->unk18;
+            char* src2 = (char*)record->altName;
             if (!src2) src2 = str_Empty_19;
             BSString_Set_0d710(&secondName, src2, 0);
             unsigned long long offset = (unsigned long long)index << 7;  // src: GUESS (medium) entries are 0x80 bytes
@@ -80,7 +80,7 @@ extern "C" Struct_140a6d280* sub_140a6ff20(Struct_140a6caa0* self /* src: GUESS 
             const char* name = recName.p;  // src: GUESS (medium) record name text
             if (!name) name = str_Empty_19;
             bool namesMatch = entryName ? (_stricmp(name, entryName) == 0) : (recName.p == nullptr);  // src: GUESS (medium) case-insensitive compare
-            bool matched = namesMatch && key[0] == entry->unk00;  // src: GUESS (medium) name and key both match
+            bool matched = namesMatch && key[0] == entry->contentId;  // src: GUESS (medium) name and key both match
             BSPlatform_ContentId_dtor(key);
             if (matched)
                 return (Struct_140a6d280*)(offset + (unsigned long long)((*(void**)&self->unk118)));

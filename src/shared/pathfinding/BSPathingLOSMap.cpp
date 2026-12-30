@@ -125,7 +125,7 @@ namespace {
 // Struct_141202e40_newRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141202e40_newRef {
     unsigned char _pad_0[0x8];
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141202e40_newRef) == 0xC, "Struct_141202e40_newRef layout");
 }
@@ -133,7 +133,7 @@ namespace {
 // Struct_141202e40_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141202e40_oldRef {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_141202e40_oldRef) == 0x10, "Struct_141202e40_oldRef layout");
@@ -148,7 +148,7 @@ static_assert(sizeof(Struct_141202e40_outRef) == 0x8, "Struct_141202e40_outRef l
 namespace {
 // Struct_141202e40_bucketNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141202e40_bucketNode {
-    unsigned int unk00;                 // 00
+    unsigned int key;                 // 00  src: GUESS (medium)
     unsigned int accumLength;                 // 04  src: GUESS (low)
     void* next;                        // 08  src: GUESS (medium)
 };
@@ -159,9 +159,9 @@ namespace {
 // field names: those of BSPathingLOSMap at the same offsets
 struct Struct_141202e40_self {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;                 // 0C
+    unsigned int bucketCount;                 // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;                        // 18
+    void* sentinel;                        // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
     void* hashTable;                        // 28  src: GUESS (low)
     unsigned char _pad_30[0x8];
@@ -210,8 +210,8 @@ namespace {
 namespace {
 // Struct_141203070_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141203070_entry {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int key;                 // 00  src: GUESS (medium)
+    unsigned int offset;                 // 04  src: GUESS (medium)
     void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141203070_entry) == 0x10, "Struct_141203070_entry layout");
@@ -337,11 +337,11 @@ char BSPathingLOSMap::GetNavMeshAndTriangleForIndex(unsigned position /* src: GU
     char* hashTable = (char*)self->hashTable;  // src: GUESS (medium)
     if (!hashTable) return 0;
     // Bucket index is the hash masked by (bucketCount - 1).
-    Struct_141202e40_bucketNode* bucketNode = (Struct_141202e40_bucketNode*)(hashTable + 0x10 * ((unsigned long long)(self->unk0C - 1) & childHash));  // src: GUESS (medium)
+    Struct_141202e40_bucketNode* bucketNode = (Struct_141202e40_bucketNode*)(hashTable + 0x10 * ((unsigned long long)(self->bucketCount - 1) & childHash));  // src: GUESS (medium)
     if (!bucketNode->next) return 0;
-    while (bucketNode->unk00 != childKey) {
+    while (bucketNode->key != childKey) {
       bucketNode = (Struct_141202e40_bucketNode*)bucketNode->next;
-      if ((char*)bucketNode == (char*)self->unk18) return 0;
+      if ((char*)bucketNode == (char*)self->sentinel) return 0;
     }
     if (bucketNode->accumLength <= position) {
       ++childIndex;
@@ -355,10 +355,10 @@ char BSPathingLOSMap::GetNavMeshAndTriangleForIndex(unsigned position /* src: GU
   Struct_141202e40_oldRef* oldRef = (Struct_141202e40_oldRef*)outRef->ptr;  // src: GUESS (medium)
   if ((char*)newRef != (char*)oldRef) {
     // Take a reference on the new object before releasing the old one.
-    if (newRef) _InterlockedIncrement((volatile long*)&newRef->unk08);
+    if (newRef) _InterlockedIncrement((volatile long*)&newRef->refCount);
     outRef->ptr = newRef;
     if (oldRef) {
-      if (_InterlockedExchangeAdd((volatile long*)&oldRef->unk08, -1) == 1)
+      if (_InterlockedExchangeAdd((volatile long*)&oldRef->refCount, -1) == 1)
         ((PolymorphicObject*)oldRef)->DeletingDtor(1);
     }
   }
@@ -432,13 +432,13 @@ long long BSPathingLOSMap::GetArrayForNavMesh_03070(unsigned int key /* src: GUE
   Struct_141203070_entry* entry = &((Struct_141203070_entry*)buckets)[(hash & (unsigned int)(table->unk0C - 1))];  // src: GUESS (medium)
   if (!entry->next)
     return 0;
-  while (entry->unk00 != key) {
+  while (entry->key != key) {
     entry = (Struct_141203070_entry*)entry->next;
     // reached the sentinel end node: key not present
     if ((char*)entry == (char*)table->unk18)
       return 0;
   }
-  return (long long)table->unk30 + (long long)entry->unk04;
+  return (long long)table->unk30 + (long long)entry->offset;
 }
 
 // sub_141203110  name: BSPathingLOSMap::ClearUnseenTriangles  // src: FO4_PDB (?ClearUnseenTriangles@BSPathingLOSMap@@QEAAXXZ, best candidate within its source file (tools: small pool), confidence: low: score 7.4, 7.4 above the next one)

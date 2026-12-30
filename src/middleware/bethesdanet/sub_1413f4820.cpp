@@ -5,13 +5,13 @@
 namespace {
 // Struct_1413f4820_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413f4820_slot {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
-    unsigned char unk20;                // 20
+    unsigned long long begin;           // 00  src: GUESS (low)
+    unsigned long long end;           // 08  src: GUESS (low)
+    unsigned long long capacityEnd;           // 10  src: GUESS (low)
+    unsigned long long length;           // 18  src: GUESS (low)
+    unsigned char inlineText;                // 20  src: GUESS (low)
     unsigned char _pad_21[0x3F];
-    unsigned char unk60[0x8];  // 60  src: SHAPE (embedded object: address only)
+    unsigned char nextSlot[0x8];  // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413f4820_slot) == 0x68, "Struct_1413f4820_slot layout");
 }
@@ -48,13 +48,13 @@ extern "C" char* sub_1413f4820(char** extra /* src: GUESS (medium) */, char* pla
     char* inserted;
     try {
         Struct_1413f4820_slot* slot = (Struct_1413f4820_slot*)(buf + insertOffset);
-        afterNew = (char*)&slot->unk60;
-        slot->unk00 = 0;
-        slot->unk08 = 0;
-        slot->unk10 = 0;
-        slot->unk18 = 0;
-        slot->unk20 = 0;
-        slot->unk08 = *(unsigned long long*)(buf + insertOffset);
+        afterNew = (char*)&slot->nextSlot;
+        slot->begin = 0;
+        slot->end = 0;
+        slot->capacityEnd = 0;
+        slot->length = 0;
+        slot->inlineText = 0;
+        slot->end = *(unsigned long long*)(buf + insertOffset);
         inserted = buf + insertOffset;
         char* end = extra[1];
         char* begin = extra[0];

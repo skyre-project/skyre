@@ -64,8 +64,8 @@ namespace {
 // Struct_1404b5de0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404b5de0_entry {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    char* unk10;                        // 10
+    void* effect;                        // 08  src: GUESS (low)
+    char* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404b5de0_entry) == 0x18, "Struct_1404b5de0_entry layout");
 }
@@ -73,8 +73,8 @@ namespace {
 // Struct_1404b5de0_table: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404b5de0_table {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    char* unk10;                        // 10
+    char* refTarget;                        // 08  src: GUESS (low)
+    char* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404b5de0_table) == 0x18, "Struct_1404b5de0_table layout");
 }
@@ -226,7 +226,7 @@ void BSTempEffectWeaponBlood::ClearAllEffects() {
         do {
             if ((char*)entry >= tableEnd)
                 break;
-            if (entry->unk10)
+            if (entry->next)
                 found = 1;
             else
                 ++entry;
@@ -239,10 +239,10 @@ void BSTempEffectWeaponBlood::ClearAllEffects() {
         do {
             if (status != 1)
                 break;
-            status = RemoveEffectAt(*(void**)entry, entry->unk08);
+            status = RemoveEffectAt(*(void**)entry, entry->effect);
             do {
                 ++entry;
-            } while ((char*)entry < tableEnd && !entry->unk10);
+            } while ((char*)entry < tableEnd && !entry->next);
         } while ((char*)entry != limit);
         table = (Struct_1404b5de0_table*)g_BSTempEffectWeaponBlood_ptr;
         count = (*(int*)&g_BSTempEffectWeaponBlood_index);
@@ -251,10 +251,10 @@ void BSTempEffectWeaponBlood::ClearAllEffects() {
         if (count) {
             do {
                 --count;
-                if (table->unk10) {
-                    EmptyFunction_b6570(table, &table->unk08, status);
-                    table->unk10 = 0;
-                    NiRefObject* obj = (NiRefObject*)table->unk08;  // src: GUESS (medium) refcounted object held by the entry
+                if (table->next) {
+                    EmptyFunction_b6570(table, &table->refTarget, status);
+                    table->next = 0;
+                    NiRefObject* obj = (NiRefObject*)table->refTarget;  // src: GUESS (medium) refcounted object held by the entry
                     if (obj) {
                         if (_InterlockedExchangeAdd((volatile long*)&obj->_refCount, -1) == 1)
                             obj->DeleteThis();

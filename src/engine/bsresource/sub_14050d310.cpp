@@ -19,7 +19,7 @@ namespace {
 // Struct_14050d310_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14050d310_self {
     unsigned char _pad_0[0x4];
-    int unk04;                          // 04
+    int count;                          // 04  src: GUESS (medium)
     unsigned char _pad_8[0x4];
     int unk0C;                          // 0C
     unsigned char _pad_10[0x10];
@@ -33,10 +33,10 @@ extern "C" void EmptyFunction_0f0f0(void*, void*);  // 14050f0f0
 extern "C" void sub_14050d310(Struct_14050d310_self* self) {
   char* entries = (char*)self->entries;  // src: GUESS (medium) entry array base
   if (entries == 0) {
-    *(long long*)&self->unk04 = 0;
+    *(long long*)&self->count = 0;
     self->unk0C = 0;
   } else {
-    int remaining = self->unk04;  // src: GUESS (high) loop counts down the entry count
+    int remaining = self->count;  // src: GUESS (high) loop counts down the entry count
     if (remaining != 0) {
       do {
         remaining--;
@@ -50,7 +50,7 @@ extern "C" void sub_14050d310(Struct_14050d310_self* self) {
     }
     if (MemoryManager_Instance_uiinitFence != 2) TRY(MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence));
     TRY(MemoryManager_Instance_cbuffer.Deallocate(entries, 0));
-    *(long long*)&self->unk04 = 0;
+    *(long long*)&self->count = 0;
     self->entries = 0;
     self->unk0C = 0;
   }

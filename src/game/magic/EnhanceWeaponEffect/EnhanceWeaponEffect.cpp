@@ -74,7 +74,7 @@ namespace {
 // Struct_14064d720_enchantCandidate: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14064d720_enchantCandidate {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14064d720_enchantCandidate) == 0x1B, "Struct_14064d720_enchantCandidate layout");
 }
@@ -83,7 +83,7 @@ namespace {
 struct Struct_14064d720_effectRaw {
     unsigned char _pad_0[0xA0];
     unsigned char unkA0[0x8];           // A0  src: SHAPE (embedded object: address only)
-    int unkA8;                          // A8
+    int pendingActorValue;                          // A8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14064d720_effectRaw) == 0xAC, "Struct_14064d720_effectRaw layout");
 }
@@ -271,7 +271,7 @@ char EnhanceWeaponEffect::SetWeaponEnchantment() {
     SpellItem* candidate = 0;  // src: GUESS (low)
     if (*(char**)(((char*)((EffectSetting * (*)(ActiveEffect * a)) ActiveEffect_QEffectSetting)((ActiveEffect*)effectRaw)) + 0x70) != 0) {
         Struct_14064d720_enchantCandidate* enchantCandidate = (Struct_14064d720_enchantCandidate*)*(char**)(((char*)((EffectSetting * (*)(ActiveEffect * a)) ActiveEffect_QEffectSetting)((ActiveEffect*)effectRaw)) + 0x70);  // src: GUESS (low)
-        if (enchantCandidate->unk1A == 0x15)
+        if (enchantCandidate->formType == 0x15)
             candidate = (SpellItem*)*(char**)(((char*)((EffectSetting * (*)(ActiveEffect * a)) ActiveEffect_QEffectSetting)((ActiveEffect*)effectRaw)) + 0x70);
     }
     MagicTarget* obj = self->target;  // src: GUESS (medium)
@@ -308,15 +308,15 @@ char EnhanceWeaponEffect::SetWeaponEnchantment() {
     if (primaryWeapon) {
         if (!secondaryWeapon) {
             ((void (*)(char*, unsigned))(*(EnhanceWeaponEffect_vtbl**)(self))->SetActorValue)((char*)effectRaw, 0x84);
-            effectRaw->unkA8 = -1;
+            effectRaw->pendingActorValue = -1;
             return 1;
         }
     } else if (secondaryWeapon) {
         ((void (*)(char*, unsigned))(*(EnhanceWeaponEffect_vtbl**)(self))->SetActorValue)((char*)effectRaw, 0x55);
-        effectRaw->unkA8 = -1;
+        effectRaw->pendingActorValue = -1;
         return 1;
     }
     ((void (*)(char*, unsigned))(*(EnhanceWeaponEffect_vtbl**)(self))->SetActorValue)((char*)effectRaw, 0x55);
-    effectRaw->unkA8 = 0x84;
+    effectRaw->pendingActorValue = 0x84;
     return 1;
 }

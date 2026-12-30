@@ -19,7 +19,7 @@ namespace {
 // Struct_141073640_constraint: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141073640_constraint {
     unsigned char _pad_0[0x58];
-    Struct_141073640_motorDesc* unk58;  // 58
+    Struct_141073640_motorDesc* wrapper;  // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141073640_constraint) == 0x60, "Struct_141073640_constraint layout");
 }
@@ -37,7 +37,7 @@ namespace {
 // Struct_141073640_motorDesc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141073640_motorDesc {
     unsigned char _pad_0[0x10];
-    Struct_141073640_motorDesc_unk10* unk10;  // 10
+    Struct_141073640_motorDesc_unk10* constraintInstance;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141073640_motorDesc) == 0x18, "Struct_141073640_motorDesc layout");
 }
@@ -55,8 +55,8 @@ namespace {
 // Struct_141073640_constraints: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141073640_constraints {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
-    int unk28;                          // 28
+    void* constraints;                        // 20  src: GUESS (medium)
+    int constraintCount;                          // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_141073640_constraints) == 0x30, "Struct_141073640_constraints layout");
@@ -101,18 +101,18 @@ extern "C" bool sub_141073640(Struct_141073640_ragdoll* ragdoll /* src: GUESS (m
     bool result = true;  // src: GUESS (medium)
     int i = 0;  // src: GUESS (medium)
     Struct_141073640_constraints* constraints = (Struct_141073640_constraints*)ragdoll->constraints;  // src: GUESS (medium)
-    if (constraints->unk28 > 0) {
+    if (constraints->constraintCount > 0) {
         s64 byteOffset = 0;  // src: GUESS (medium)
         do {
-            Struct_141073640_constraint* constraint = (Struct_141073640_constraint*)*(char**)((char*)constraints->unk20 + byteOffset);  // src: GUESS (medium)
+            Struct_141073640_constraint* constraint = (Struct_141073640_constraint*)*(char**)((char*)constraints->constraints + byteOffset);  // src: GUESS (medium)
             if (constraint) {
-                Struct_141073640_motorDesc* motorDesc = constraint->unk58;  // src: GUESS (medium)
+                Struct_141073640_motorDesc* motorDesc = constraint->wrapper;  // src: GUESS (medium)
                 if (motorDesc) {
                     if (result) {
                         bool entryOk;  // src: GUESS (low)
                         {
                             TagScope scope(0x36);
-                            char* motor = motorDesc->unk10->unk18;  // src: GUESS (medium)
+                            char* motor = motorDesc->constraintInstance->unk18;  // src: GUESS (medium)
                             if ((*(unsigned int(__fastcall**)(char*))(*(char**)motor + 0x58))(motor) == 13) {
                                 motor = (char*)hkpMalleableConstraintData_getWrappedConstraintData(motor);
                             }
@@ -165,7 +165,7 @@ extern "C" bool sub_141073640(Struct_141073640_ragdoll* ragdoll /* src: GUESS (m
             ++i;
             byteOffset += 8;
             constraints = (Struct_141073640_constraints*)ragdoll->constraints;
-        } while (i < constraints->unk28);
+        } while (i < constraints->constraintCount);
     }
     return result;
 }

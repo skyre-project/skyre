@@ -14,7 +14,7 @@ namespace {
 // Struct_140b1b7f0_a3: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b1b7f0_a3 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* secondChild;  // 10  src: GUESS (medium)
 };
 }
 
@@ -66,9 +66,9 @@ static_assert(sizeof(Struct_140b1c330_v6) == 0x8C, "Struct_140b1c330_v6 layout")
 namespace {
 // Struct_140b1b7f0_v5: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b1b7f0_v5 {
-    void* unk00;                        // 00
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    void* children;                        // 00  src: GUESS (medium)
+    int childCount;                          // 08  src: GUESS (medium)
+    int capacityAndFlags;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b1b7f0_v5) == 0x10, "Struct_140b1b7f0_v5 layout");
 }
@@ -235,28 +235,28 @@ void hkbBlendingTransitionEffect::getChildren_1b7f0(char updateFlags /* src: GUE
             this->applySelfTransition = 0;
         }
         Struct_140b1b7f0_v5* primaryRec = (Struct_140b1b7f0_v5*)*(char**)childInfo;
-        int n = primaryRec->unk0C & 0x3fffffff;
+        int n = primaryRec->capacityAndFlags & 0x3fffffff;
         if (n < 1) {
             int c = 1;
             int t = n + n;
             if (t > c) c = t;
             hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)primaryRec, c, 0x10);
         }
-        primaryRec->unk08 = 1;
-        *(char**)(primaryRec->unk00) = (char*)this->toGenerator;
+        primaryRec->childCount = 1;
+        *(char**)(primaryRec->children) = (char*)this->toGenerator;
         if ((char*)this->fromGenerator == (char*)this->toGenerator) {
             (*(char**)(*(char**)childInfo))[9] = childInfo[9];
         } else {
             Struct_140b1b7f0_v5* secondRec = (Struct_140b1b7f0_v5*)*(char**)childInfo;
-            int m = secondRec->unk0C & 0x3fffffff;
+            int m = secondRec->capacityAndFlags & 0x3fffffff;
             if (m < 2) {
                 int c = 2;
                 int t = m + m;
                 if (t > c) c = t;
                 hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)*(char**)childInfo, c, 0x10);
             }
-            secondRec->unk08 = 2;
-            ((Struct_140b1b7f0_a3*)(*(char**)(*(char**)childInfo)))->unk10 = (char*)this->fromGenerator;
+            secondRec->childCount = 2;
+            ((Struct_140b1b7f0_a3*)(*(char**)(*(char**)childInfo)))->secondChild = (char*)this->fromGenerator;
             (*(char**)(*(char**)childInfo))[9] = childInfo[9];
             (*(char**)(*(char**)childInfo))[0x19] = 0;
             if (*(char*)&this->flags & 2) {

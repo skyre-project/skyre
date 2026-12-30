@@ -20,7 +20,7 @@ namespace {
 // Struct_140822070_slot_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140822070_slot_2 {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int secondHandle;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140822070_slot_2) == 0x8, "Struct_140822070_slot_2 layout");
 }
@@ -28,7 +28,7 @@ static_assert(sizeof(Struct_140822070_slot_2) == 0x8, "Struct_140822070_slot_2 l
 namespace {
 // Struct_140822070_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140822070_slot {
-    unsigned long long unk00;           // 00
+    unsigned long long firstHandle;           // 00  src: GUESS (low)
     unsigned short unk08;               // 08
     unsigned char unk0A;                // 0A
     unsigned char _pad_B[0x5];
@@ -81,7 +81,7 @@ extern "C" unsigned sub_140822070(clib::BSTArray<void>* arr /* src: GUESS (mediu
             TESObjectREFR* cachedRef = (TESObjectREFR*)(refPtr->ref);  // src: GUESS (low)
             RefGuard refGuard((char*)cachedRef);  // src: GUESS (medium) keeps cachedRef alive for this block
             Struct_140822070_slot* slot = (Struct_140822070_slot*)((Struct_140822070_data_el*)arr->data)[(size_t)idx].unk00;  // src: GUESS (medium)
-            slot->unk00 = 0;
+            slot->firstHandle = 0;
             slot->unk08 = 0;
             slot->unk0A = 0;
             unsigned id;  // src: GUESS (medium) form id written into the slot
@@ -98,7 +98,7 @@ extern "C" unsigned sub_140822070(clib::BSTArray<void>* arr /* src: GUESS (mediu
                 id = outId;
             } else
                 id = BSUntypedPointerHandle_16_10_hNull;
-            ((Struct_140822070_slot_2*)slot)->unk04 = id;
+            ((Struct_140822070_slot_2*)slot)->secondHandle = id;
         }
     }
     RelRef(refPtr->ref);

@@ -8,8 +8,8 @@ namespace {
 // Struct_140c67410_idx: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140c67410_idx {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10
-    unsigned char unk20[0x8];           // 20
+    unsigned char entryValue[0x10];          // 10  src: GUESS (medium)
+    unsigned char entryExtra[0x8];           // 20  src: GUESS (low)
 };
 }
 
@@ -17,8 +17,8 @@ namespace {
 // Struct_140c67410_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c67410_a1 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;                 // 08
-    int unk0C;                          // 0C
+    unsigned int elementCount;                 // 08  src: GUESS (medium)
+    int hashMod;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c67410_a1) == 0x10, "Struct_140c67410_a1 layout");
 }
@@ -38,12 +38,12 @@ extern "C" unsigned int sub_140c67410(Struct_140c67410_a1* table /* src: GUESS (
     unsigned int idx;
     HEnt* ent;
     HEnt* e;
-    cap = table->unk0C;
-    c2 = (table->unk08 & 0x7fffffffu) * 2u;
+    cap = table->hashMod;
+    c2 = (table->elementCount & 0x7fffffffu) * 2u;
     if (c2 > cap)
         hkMapBase_hkDataObject_Handle_resizeTable(table, (void*)allocator, 2 * cap + 2);
     isNewKey = 1;
-    mask = table->unk0C;
+    mask = table->hashMod;
     ent = (HEnt*)((__int64*)table)[0];
     idx = (unsigned int)mask & (0x9E3779B1u * (unsigned int)(key[0] >> 4));
     e = &ent[idx];
@@ -57,14 +57,14 @@ extern "C" unsigned int sub_140c67410(Struct_140c67410_a1* table /* src: GUESS (
         isNewKey = 0;
     }
 LABEL_9:
-    table->unk08 += isNewKey;
+    table->elementCount += isNewKey;
     {
         HEnt* dst = (HEnt*)((__int64*)table)[0];
         __m128i k = _mm_loadu_si128((const __m128i*)key);
         __m128i v = _mm_loadu_si128((const __m128i*)valueIn);
         _mm_storeu_si128((__m128i*)&ent[idx], k);
-        _mm_storeu_si128((__m128i*)&((Struct_140c67410_idx*)(&dst[idx]))->unk10[0], v);
-        ((unsigned long long*)&((Struct_140c67410_idx*)(&dst[idx]))->unk20[0])[0] = valueIn[2];
+        _mm_storeu_si128((__m128i*)&((Struct_140c67410_idx*)(&dst[idx]))->entryValue[0], v);
+        ((unsigned long long*)&((Struct_140c67410_idx*)(&dst[idx]))->entryExtra[0])[0] = valueIn[2];
     }
     return isNewKey;
 }

@@ -14,7 +14,7 @@ namespace {
 // Struct_140a670e0_keyStr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a670e0_keyStr {
     unsigned char _pad_0[0x2];
-    unsigned char unk02[0x6];  // 02  src: SHAPE (embedded object: address only)
+    unsigned char hexFormId[0x6];  // 02  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a670e0_keyStr) == 0x8, "Struct_140a670e0_keyStr layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_140a670e0_DAT_1431a5690: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a670e0_DAT_1431a5690 {
     unsigned char _pad_0[0x120];
-    unsigned int unk120;  // 120
+    unsigned int enabledControls;  // 120  src: GUESS (low) (field of ControlMap)
 };
 static_assert(sizeof(Struct_140a670e0_DAT_1431a5690) == 0x124, "Struct_140a670e0_DAT_1431a5690 layout");
 }
@@ -33,8 +33,8 @@ namespace {
 // Struct_140a670e0_outState: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a670e0_outState {
     unsigned char _pad_0[0x30];
-    void* unk30;                        // 30
-    unsigned long long unk38;           // 38
+    void* shout;                        // 30  src: GUESS (medium)
+    unsigned long long previousShout;           // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a670e0_outState) == 0x40, "Struct_140a670e0_outState layout");
 }
@@ -58,7 +58,7 @@ extern "C" __int64 sub_140a670e0(Struct_140a670e0_outState* outState /* src: GUE
     Struct_140a67280* keyStr = request->unk08;  // src: GUESS (high) request+8 holds the hex string
     int digit = keyStr->unk00 - 0x30;  // src: GUESS (low) leading digit of the string
     TESShout* found = 0;  // src: GUESS (medium) matching record [retyped found -> TESShout: GUESS (confidence: medium), read off the code]
-    unsigned hexKey = strtoul((char*)((Struct_140a670e0_keyStr*)keyStr)->unk02, 0, 0x10);  // src: GUESS (high) parse after 2-char prefix
+    unsigned hexKey = strtoul((char*)((Struct_140a670e0_keyStr*)keyStr)->hexFormId, 0, 0x10);  // src: GUESS (high) parse after 2-char prefix
     unsigned scanIndex = 0;  // src: GUESS (high) loop counter over 0x100 keys
     do {
         if (scanIndex > 0xFF)
@@ -69,8 +69,8 @@ extern "C" __int64 sub_140a670e0(Struct_140a670e0_outState* outState /* src: GUE
         ++scanIndex;
     } while (!found);
     unsigned char success = 0;  // src: GUESS (medium) result flag passed to sub_14098e7b0
-    if (found && (((Struct_140a670e0_DAT_1431a5690*)ControlMap_pInstance)->unk120 & 0x840) == 0x840 && !g_pMenuControls[0x81] && ((char*)found->variations[0].word)[0x12] & 1 && !Actor_GetCurrentVoiceState(g_pPlayer)) {
-        outState->unk30 = found;
+    if (found && (((Struct_140a670e0_DAT_1431a5690*)ControlMap_pInstance)->enabledControls & 0x840) == 0x840 && !g_pMenuControls[0x81] && ((char*)found->variations[0].word)[0x12] & 1 && !Actor_GetCurrentVoiceState(g_pPlayer)) {
+        outState->shout = found;
         int mode = -1;  // src: GUESS (low) selected from digit
         int step1 = digit - 1;  // src: GUESS (low)
         if (step1) {
@@ -85,14 +85,14 @@ extern "C" __int64 sub_140a670e0(Struct_140a670e0_outState* outState /* src: GUE
             mode = 0;
         }
         if (mode > TESShout_GetHighestUnlockedVariation(found))
-            mode = TESShout_GetHighestUnlockedVariation((TESShout*)outState->unk30);
+            mode = TESShout_GetHighestUnlockedVariation((TESShout*)outState->shout);
         unsigned long long id = Actor_GetEquippedShout(g_pPlayer);  // src: GUESS (medium) resolved form id
-        outState->unk38 = id;
+        outState->previousShout = id;
         if (!id)
-            outState->unk38 = Actor_GetEquippedPower(g_pPlayer);
+            outState->previousShout = Actor_GetEquippedPower(g_pPlayer);
         // ActorEquipManager::EquipShout
-        ActorEquipManager_EquipShout(ActorEquipManager_pInstance, (Actor*)g_pPlayer, (TESShout*)outState->unk30);
-        Actor_Shout((Actor*)g_pPlayer, (TESShout*)outState->unk30, mode, 0);
+        ActorEquipManager_EquipShout(ActorEquipManager_pInstance, (Actor*)g_pPlayer, (TESShout*)outState->shout);
+        Actor_Shout((Actor*)g_pPlayer, (TESShout*)outState->shout, mode, 0);
         success = 1;
     }
     return Menu_SendUserEvent(request, success);

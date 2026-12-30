@@ -27,9 +27,9 @@ static_assert(sizeof(Struct_14063a310_src) == 0x174, "Struct_14063a310_src layou
 namespace {
 // Struct_14063a310_oldBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14063a310_oldBlock {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long capacity;           // 00  src: GUESS (medium)
+    unsigned long long scrapBuffer;           // 08  src: GUESS (medium)
+    unsigned long long cursor;           // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14063a310_oldBlock) == 0x18, "Struct_14063a310_oldBlock layout");
 }
@@ -78,9 +78,9 @@ SaveStorageWrapper* SaveStorageWrapper::Construct(char* src /* src: GUESS (mediu
     Struct_14063a310_oldBlock* newBlock = (Struct_14063a310_oldBlock*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium) 0x18-byte wrapper block
     Struct_14063a310_oldBlock* resultBlock = newBlock;  // src: GUESS (low)
     if (newBlock) {
-        newBlock->unk00 = 0x500000;
-        MemoryManager_AutoScrapBuffer_ctor(&newBlock->unk08, 0x500000, 8);
-        newBlock->unk10 = newBlock->unk08;
+        newBlock->capacity = 0x500000;
+        MemoryManager_AutoScrapBuffer_ctor(&newBlock->scrapBuffer, 0x500000, 8);
+        newBlock->cursor = newBlock->scrapBuffer;
     } else {
         newBlock = 0;
     }
@@ -91,13 +91,13 @@ SaveStorageWrapper* SaveStorageWrapper::Construct(char* src /* src: GUESS (mediu
         *(void**)&ownedSlot->bufferSize = newBlock;
         newBlock = 0;
         if (oldBlock) {
-            MemoryManager_AutoScrapBuffer_dtor(&oldBlock->unk08);
+            MemoryManager_AutoScrapBuffer_dtor(&oldBlock->scrapBuffer);
             ((void (*)(void*, unsigned long long))operator_delete_sized)(oldBlock, 0x18);  // retail frees (p, size); this was sub_1415a743c() with no arguments
         }
     }
     this->useStreamBuffer = ((char*)ownedSlot->bufferSize != 0);
     if (newBlock) {
-        MemoryManager_AutoScrapBuffer_dtor(&newBlock->unk08);
+        MemoryManager_AutoScrapBuffer_dtor(&newBlock->scrapBuffer);
         ((void (*)(void*, unsigned long long))operator_delete_sized)(newBlock, 0x18);  // retail frees (p, size); this was sub_1415a743c() with no arguments
     }
     return this;  // src: GUESS (low)

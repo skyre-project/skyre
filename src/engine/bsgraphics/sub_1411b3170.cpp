@@ -10,7 +10,7 @@ namespace {
 // Struct_1411b3170_objA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411b3170_objA {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* resource;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411b3170_objA) == 0x10, "Struct_1411b3170_objA layout");
 }
@@ -19,9 +19,9 @@ namespace {
 // Struct_1411b3170_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411b3170_self {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int entryCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x1C];
-    void* unk38;                        // 38
+    void* entries;                        // 38  src: GUESS (medium)
     void* refs;                        // 40  src: GUESS (low)
     unsigned char _pad_48[0x8];
     unsigned int count;  // 50  src: GUESS (low)
@@ -41,13 +41,13 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 
 extern "C" void sub_1411b3170(Struct_1411b3170_self* self /* src: GUESS (medium) */) {
     try {
-        if (self->unk38) {
-            for (unsigned i = 0; i < self->unk18; ++i) {  // src: GUESS (high) loop index over the entry array
-                volatile int* entry = ((volatile int**)self->unk38)[i];  // src: GUESS (low)
+        if (self->entries) {
+            for (unsigned i = 0; i < self->entryCount; ++i) {  // src: GUESS (high) loop index over the entry array
+                volatile int* entry = ((volatile int**)self->entries)[i];  // src: GUESS (low)
                 if (entry)
                     BSRefCountedObject_DecRefAndFree(BSGraphics_gRenderer, entry);
             }
-            self->unk38 = 0;
+            self->entries = 0;
             char** refs = (char**)self->refs;  // src: GUESS (low)
             if (refs) {
                 unsigned count = self->count;  // src: GUESS (low)
@@ -65,13 +65,13 @@ extern "C" void sub_1411b3170(Struct_1411b3170_self* self /* src: GUESS (medium)
             self->count = 0;
             Struct_1411b3170_objA* objA = (Struct_1411b3170_objA*)self->objA;  // src: GUESS (low) first owned object, released with size 0x68
             if (objA) {
-                (*(void (**)(char*))(*(char**)(objA->unk08) + 0x10))((char*)objA->unk08);
+                (*(void (**)(char*))(*(char**)(objA->resource) + 0x10))((char*)objA->resource);
                 operator_delete_sized(self->objA, 0x68);
                 self->objA = 0;
             }
             Struct_1411b3170_objA* objB = (Struct_1411b3170_objA*)self->objB;  // src: GUESS (low) second owned object, released with size 0x80
             if (objB) {
-                (*(void (**)(char*))(*(char**)(objB->unk08) + 0x10))((char*)objB->unk08);
+                (*(void (**)(char*))(*(char**)(objB->resource) + 0x10))((char*)objB->resource);
                 operator_delete_sized(self->objB, 0x80);
                 self->objB = 0;
             }

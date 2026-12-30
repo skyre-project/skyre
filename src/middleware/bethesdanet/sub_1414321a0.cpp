@@ -13,7 +13,7 @@ struct Struct_1414321a0_self {
     unsigned char unkF0[0x30];          // F0  src: SHAPE (embedded object: address only)
     void* unk120;                       // 120
     unsigned char _pad_128[0x30];
-    unsigned char unk158[0x8];  // 158  src: SHAPE (embedded object: address only)
+    unsigned char operation[0x8];  // 158  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414321a0_self) == 0x160, "Struct_1414321a0_self layout");
 }
@@ -28,7 +28,7 @@ extern "C" void CRT_EHVectorDestructorIterator(void* ptr, unsigned long long siz
 extern "C" void std_vector_dtor_0a340(void* p);  // 14130a340
 
 extern "C" void sub_1414321a0(Struct_1414321a0_self* self) {
-    bnet_Operation_dtor_03f90((void**)&self->unk158);
+    bnet_Operation_dtor_03f90((void**)&self->operation);
     self->unk120 = bnet_impl_Observable_AsyncOperation_vftable;
     bnet_Subscription_Detach((char*)&self->unk120);
     CRT_EHVectorDestructorIterator(&self->unkF0, 0x18, 2, std_vector_dtor_0a340);

@@ -28,7 +28,7 @@ namespace {
 // Struct_1405ed830_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405ed830_e {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405ed830_e) == 0x10, "Struct_1405ed830_e layout");
 }
@@ -41,14 +41,14 @@ namespace {
 // Struct_1405ed830_it: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405ed830_it {
     unsigned char _pad_0[0x8];
-    Struct_1405ed830_it* unk08;  // 08
+    Struct_1405ed830_it* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405ed830_it) == 0x10, "Struct_1405ed830_it layout");
 }
 namespace {
 // Struct_1405ed830_link: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405ed830_link {
-    void* unk00;                        // 00
+    void* response;                        // 00  src: GUESS (medium)
     void* linkNode;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405ed830_link) == 0x10, "Struct_1405ed830_link layout");
@@ -56,8 +56,8 @@ static_assert(sizeof(Struct_1405ed830_link) == 0x10, "Struct_1405ed830_link layo
 namespace {
 // Struct_1405ed830_linkNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405ed830_linkNode {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long response;                    // 00  src: GUESS (medium)
+    long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405ed830_linkNode) == 0x10, "Struct_1405ed830_linkNode layout");
 }
@@ -171,7 +171,7 @@ DialogueResponseEntry* MenuTopic::Construct_1405ed830(TESQuest* sourceStream /* 
             NameTmp nm;  // src: GUESS (low)
             Struct_1405ed830_e* e = (Struct_1405ed830_e*)lookup((char*)animRef);  // src: GUESS (low)
             if (e)
-                BSFixedString_assign_b11e0(&nm, (char*)&e->unk08);
+                BSFixedString_assign_b11e0(&nm, (char*)&e->name);
             const char* name = SkipIDTagPrefix(&nm);  // src: GUESS (low)
             BSString_Set_0d710(record, name, 0);  // src: GUESS (low)
         } else {
@@ -224,21 +224,21 @@ DialogueResponseEntry* MenuTopic::Construct_1405ed830(TESQuest* sourceStream /* 
                         child = (long long)DialogueResponse_ctor(mem, topic, listOwner, (char*)parentRec, (long long)node);
                     if (child) {
                         Struct_1405ed830_link* link = (Struct_1405ed830_link*)&record->responses;  // src: GUESS (low)
-                        for (Struct_1405ed830_it* it = (Struct_1405ed830_it*)record->nextResponseNode; it; it = it->unk08)  // src: GUESS (low)
+                        for (Struct_1405ed830_it* it = (Struct_1405ed830_it*)record->nextResponseNode; it; it = it->next)  // src: GUESS (low)
                             link = (Struct_1405ed830_link*)it;
-                        if (link->unk00) {
+                        if (link->response) {
                             if (MemoryManager_Instance_uiinitFence != 2)
                                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                             Struct_1405ed830_linkNode* linkNode = (Struct_1405ed830_linkNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (low)
                             if (linkNode) {
-                                linkNode->unk00 = child;
-                                linkNode->unk08 = 0;
+                                linkNode->response = child;
+                                linkNode->next = 0;
                                 link->linkNode = linkNode;
                             } else {
                                 link->linkNode = 0;
                             }
                         } else {
-                            link->unk00 = (char*)child;
+                            link->response = (char*)child;
                         }
                     }
                     ++childCount;

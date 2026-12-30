@@ -8,14 +8,14 @@ namespace {
 // Struct_1409f2ff0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409f2ff0_self {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x18];          // 18
-    void* unk30;                        // 30
+    unsigned char pendingRegisters[0x18];          // 18  src: GUESS (medium)
+    void* pendingUnregisters;                        // 30  src: GUESS (medium)
     unsigned char _pad_38[0x8];
     unsigned int count;  // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
-    unsigned unk48;  // 48
+    unsigned lock;  // 48  src: GUESS (medium)
     unsigned char _pad_4C[0x4];
-    char unk50;  // 50
+    char isNotifying;  // 50  src: GUESS (medium)
     unsigned char _pad_51[0x7];
 };
 static_assert(sizeof(Struct_1409f2ff0_self) == 0x58, "Struct_1409f2ff0_self layout");
@@ -71,9 +71,9 @@ extern "C" void sub_1409f2ff0(Struct_1409f2ff0_self* self /* src: GUESS (medium)
     if (!entry)
         return;
     s64 key = entry;  // src: GUESS (medium) -- address passed to sub_1406bcc70 as the key
-    LockRel queueLock((unsigned*)&self->unk48);  // src: GUESS (medium) -- RAII guard for queue lock
-    if (self->unk50) {
-        Arr* arr = (Arr*)&self->unk18;  // src: GUESS (medium)
+    LockRel queueLock((unsigned*)&self->lock);  // src: GUESS (medium) -- RAII guard for queue lock
+    if (self->isNotifying) {
+        Arr* arr = (Arr*)&self->pendingRegisters;  // src: GUESS (medium)
         if (FindIdx(arr, entry) == 0xFFFFFFFFu)
             BSTArray_Push_bcc70(arr, &key);
     } else {
@@ -87,13 +87,13 @@ extern "C" void sub_1409f2ff0(Struct_1409f2ff0_self* self /* src: GUESS (medium)
         unsigned i = 0;  // src: GUESS (medium)
         if (count) {
             while (index == 0xFFFFFFFFu) {
-                if (((long long*)self->unk30)[i] == entry) index = i;
+                if (((long long*)self->pendingUnregisters)[i] == entry) index = i;
                 if (++i >= count) break;
             }
             if (index != 0xFFFFFFFFu) {
                 int cnt = 1;  // src: GUESS (medium)
                 if (count - index == 1) cnt = count - index - 1;
-                BSTArrayBase_MoveItems(&self->count, self->unk30, index, count - cnt, cnt, 8);
+                BSTArrayBase_MoveItems(&self->count, self->pendingUnregisters, index, count - cnt, cnt, 8);
                 --self->count;
             }
         }

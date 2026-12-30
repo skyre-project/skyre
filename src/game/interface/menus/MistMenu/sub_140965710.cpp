@@ -26,7 +26,7 @@ namespace {
 // Struct_140965710_slotTable: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140965710_slotTable {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char messages[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of UIMessageQueue)
 };
 static_assert(sizeof(Struct_140965710_slotTable) == 0x10, "Struct_140965710_slotTable layout");
 }
@@ -40,10 +40,10 @@ namespace {
 // Struct_140965710_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140965710_slot {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int messageType;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    long long unk10;                    // 10
-    char unk18;                         // 18
+    long long payload;                    // 10  src: GUESS (medium)
+    char isPooled;                         // 18  src: GUESS (medium)
     unsigned char _pad_19[0x7];
 };
 static_assert(sizeof(Struct_140965710_slot) == 0x20, "Struct_140965710_slot layout");
@@ -135,11 +135,11 @@ extern "C" MistMenu* sub_140965710(char resetMenu /* src: GUESS (medium) */) {
         // inline slot available: construct the entry in place
         Struct_140965710_slot* slot = &((Struct_140965710_slot*)slotTable)[((unsigned long long)slotCount + 0x1c)];  // src: GUESS (medium)
         BSFixedString_assign_b11e0(slot, &globalCtx->mistMenu);
-        slot->unk08 = 1;
-        slot->unk10 = 0;
-        slot->unk18 = 1;
+        slot->messageType = 1;
+        slot->payload = 0;
+        slot->isPooled = 1;
         slotRef = (Opaque_140965710_slotRef*)&((Struct_140965710_slotTable_el*)slotTable)[((unsigned long long)(((UIMessageQueue*)slotTable)->poolUsed) + 0x1c)];
-        ((BSTCommonStaticMessageQueue*)&slotTable->unk08)->Push(&slotRef);  // src: GUESS (confidence: medium) (read off the code: vcall BSTCommonStaticMessageQueue)
+        ((BSTCommonStaticMessageQueue*)&slotTable->messages)->Push(&slotRef);  // src: GUESS (confidence: medium) (read off the code: vcall BSTCommonStaticMessageQueue)
         ++((UIMessageQueue*)slotTable)->poolUsed;
     } else {
         // table full: fall back to a heap-allocated node
@@ -149,7 +149,7 @@ extern "C" MistMenu* sub_140965710(char resetMenu /* src: GUESS (medium) */) {
         node->type = 1;
         node->zero = 0;
         node->flag = 0;
-        if (!((BSTCommonStaticMessageQueue*)&slotTable->unk08)->Push(&pending)) {
+        if (!((BSTCommonStaticMessageQueue*)&slotTable->messages)->Push(&pending)) {
             delete pending;  // src: GUESS (low)
         }
     }

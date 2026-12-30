@@ -7,12 +7,12 @@ namespace {
 // Struct_140550c40_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140550c40_v6 {
     unsigned char _pad_0[0x78];
-    int unk78;  // 78
+    int smallCapacity;  // 78  src: GUESS (low)
     unsigned char _pad_7C[0x4];
-    void* unk80;                        // 80
-    unsigned int unk88;                 // 88
+    void* smallData;                        // 80  src: GUESS (medium)
+    unsigned int smallCount;                 // 88  src: GUESS (low)
     unsigned char _pad_8C[0x4];
-    unsigned int unk90;  // 90
+    unsigned int updateCount;  // 90  src: GUESS (low)
     unsigned char _pad_94[0x4];
 };
 static_assert(sizeof(Struct_140550c40_v6) == 0x98, "Struct_140550c40_v6 layout");
@@ -78,13 +78,13 @@ extern "C" void sub_140550c40(char* manager /* src: GUESS (medium) */) {
         for (char** it = self->begin(); it != self->end(); ++it) {
             ElemPtr elem(*it);
             Struct_140550c40_v6* instance = (Struct_140550c40_v6*)elem.p;
-            for (uint32_t i = 0; i < instance->unk90; ++i) {
+            for (uint32_t i = 0; i < instance->updateCount; ++i) {
                 (*(void (**)(char*))(*(char**)instance + 0x38))((char*)instance);
             }
-            void* heapData = instance->unk78 < 0 ? (void*)&instance->unk80 : instance->unk80;
+            void* heapData = instance->smallCapacity < 0 ? (void*)&instance->smallData : instance->smallData;
             if (heapData) {
-                BSTSmallArrayHeapAllocatorCore_Deallocate(&instance->unk78);
-                instance->unk88 = 0;
+                BSTSmallArrayHeapAllocatorCore_Deallocate(&instance->smallCapacity);
+                instance->smallCount = 0;
             }
         }
     }

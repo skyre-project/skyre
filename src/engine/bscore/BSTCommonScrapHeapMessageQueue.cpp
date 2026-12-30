@@ -13,8 +13,8 @@ struct ScrapHeap;
 namespace {
 // Struct_1406628a0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406628a0_node {
-    unsigned long long unk00;           // 00
-    float unk08;                        // 08
+    unsigned long long next;           // 00  src: GUESS (medium)
+    float message;                        // 08  src: GUESS (low)
     unsigned char _pad_C[0xC];
     float unk18;  // 18
     unsigned char _pad_1C[0xC];
@@ -38,7 +38,7 @@ namespace {
 // Struct_140662920_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140662920_node {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
+    unsigned char message[0x10];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk18[0x10];          // 18  src: SHAPE (embedded object: address only)
     unsigned char unk28[0x10];          // 28  src: SHAPE (embedded object: address only)
     unsigned char unk38[0x10];          // 38  src: SHAPE (embedded object: address only)
@@ -95,7 +95,7 @@ char BSTCommonScrapHeapMessageQueue::Pop(void* out) {
         return 0;
     float* dst = (float*)out;  // src: GUESS (high) destination copied from node
     // copy 128 bytes (eight 16-byte vectors) out of the node
-    _mm_storeu_ps(dst + 0x0, _mm_loadu_ps(&node->unk08));
+    _mm_storeu_ps(dst + 0x0, _mm_loadu_ps(&node->message));
     _mm_storeu_ps(dst + 0x4, _mm_loadu_ps(&node->unk18));
     _mm_storeu_ps(dst + 0x8, _mm_loadu_ps(&node->unk28));
     _mm_storeu_ps(dst + 0xC, _mm_loadu_ps(&node->unk38));
@@ -104,7 +104,7 @@ char BSTCommonScrapHeapMessageQueue::Pop(void* out) {
     _mm_storeu_ps(dst + 0x18, _mm_loadu_ps(&node->unk68));
     _mm_storeu_ps(dst + 0x1C, _mm_loadu_ps(&node->unk78));
     // unlink: store the node's first qword back into this+0x18
-    *(uint64_t*)&this->head = node->unk00;
+    *(uint64_t*)&this->head = node->next;
     // return the consumed node to the heap at this+0x10
     this->scrapHeap->Deallocate((u64)node);
     return 1;
@@ -118,9 +118,9 @@ unsigned int BSTCommonScrapHeapMessageQueue::PushInternal(__m128i* aMessage /* n
     // ScrapHeap::Allocate(heap, 0x88, 8)
     u64* node = ScrapHeap_Allocate(list->scrapHeap, 0x88, 8);  // src: GUESS (medium)
     node[0] = 0;
-    crt_memset(((Struct_140662920_node*)node)->unk08, 0, 0x80);
+    crt_memset(((Struct_140662920_node*)node)->message, 0, 0x80);
     u64** tailLink = (u64**)&list->head;  // src: GUESS (medium)
-    _mm_storeu_si128((__m128i*)((Struct_140662920_node*)node)->unk08, _mm_loadu_si128(aMessage + 0));
+    _mm_storeu_si128((__m128i*)((Struct_140662920_node*)node)->message, _mm_loadu_si128(aMessage + 0));
     _mm_storeu_si128((__m128i*)((Struct_140662920_node*)node)->unk18, _mm_loadu_si128(aMessage + 1));
     _mm_storeu_si128((__m128i*)((Struct_140662920_node*)node)->unk28, _mm_loadu_si128(aMessage + 2));
     _mm_storeu_si128((__m128i*)((Struct_140662920_node*)node)->unk38, _mm_loadu_si128(aMessage + 3));

@@ -15,17 +15,17 @@ namespace {
 // Struct_1410d3b80_outPtr: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1410d3b80_outPtr {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x8];  // 0C
+    unsigned char radius[0x8];  // 0C  src: GUESS (low)
 };
 }
 
 namespace {
 // Struct_1410d3b80_curTimer: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410d3b80_curTimer {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timestamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410d3b80_curTimer) == 0x18, "Struct_1410d3b80_curTimer layout");
 }
@@ -33,10 +33,10 @@ static_assert(sizeof(Struct_1410d3b80_curTimer) == 0x18, "Struct_1410d3b80_curTi
 namespace {
 // Struct_1410d3b80_curTimerEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410d3b80_curTimerEnd {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timestamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410d3b80_curTimerEnd) == 0x18, "Struct_1410d3b80_curTimerEnd layout");
 }
@@ -47,7 +47,7 @@ struct Struct_1410d3b80_tlsTimer {
     unsigned char _pad_0[0x8];
     unsigned long long timer;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long bufferEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410d3b80_tlsTimer) == 0x20, "Struct_1410d3b80_tlsTimer layout");
 }
@@ -58,7 +58,7 @@ struct Struct_1410d3b80_tlsTimerEnd {
     unsigned char _pad_0[0x8];
     unsigned long long timerEnd;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long bufferEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410d3b80_tlsTimerEnd) == 0x20, "Struct_1410d3b80_tlsTimerEnd layout");
 }
@@ -94,10 +94,10 @@ extern "C" void hkTransform_setMulInverseMul_a4460(__m128* out, const __m128* A,
 extern "C" void sub_1410d3b80(hkpHeightFieldAgent* agent /* src: GUESS (medium) */, hkpCdBody* cdBodyOne /* src: GUESS (medium) */, hkpCdBody* cdBodyTwo /* src: GUESS (medium) */, hkpProcessCollisionInput* collInput /* src: GUESS (medium) */, hkpProcessCollisionOutput* collOutput /* src: GUESS (medium) */) {
     Struct_1410d3b80_tlsTimer* tlsTimer = (Struct_1410d3b80_tlsTimer*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_1410d3b80_curTimer* curTimer = (Struct_1410d3b80_curTimer*)tlsTimer->timer;
-    if ((uint64_t)curTimer < tlsTimer->unk18) {
-        curTimer->unk00 = str_TtHeightField;
-        curTimer->unk08 = __rdtsc();
-        tlsTimer->timer = (uint64_t)&curTimer->unk10;
+    if ((uint64_t)curTimer < tlsTimer->bufferEnd) {
+        curTimer->timerName = str_TtHeightField;
+        curTimer->timestamp = __rdtsc();
+        tlsTimer->timer = (uint64_t)&curTimer->nextRecord;
     }
 
     uintptr_t bodyA = (uintptr_t)cdBodyOne->shape;
@@ -173,7 +173,7 @@ extern "C" void sub_1410d3b80(hkpHeightFieldAgent* agent /* src: GUESS (medium) 
                 }
             } else {
                 __m128* dst = (__m128*)collOutput->firstFreeContactPoint;
-                __m128 rad = _mm_load_ss((const float*)&((Struct_1410d3b80_outPtr*)((char*)outPtr + bufDiff))->unk0C[0]);
+                __m128 rad = _mm_load_ss((const float*)&((Struct_1410d3b80_outPtr*)((char*)outPtr + bufDiff))->radius[0]);
                 rad = _mm_xor_ps(rad, signMask);
                 __m128 dir = *outPtr;
                 __m128 pt = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(rad, rad, 0x00), dir), *(__m128*)((char*)outPtr + bufDiff));
@@ -232,9 +232,9 @@ extern "C" void sub_1410d3b80(hkpHeightFieldAgent* agent /* src: GUESS (medium) 
 
     Struct_1410d3b80_tlsTimerEnd* tlsTimerEnd = (Struct_1410d3b80_tlsTimerEnd*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_1410d3b80_curTimerEnd* curTimerEnd = (Struct_1410d3b80_curTimerEnd*)tlsTimerEnd->timerEnd;
-    if ((uint64_t)curTimerEnd < tlsTimerEnd->unk18) {
-        curTimerEnd->unk00 = str_Et;
-        curTimerEnd->unk08 = __rdtsc();
-        tlsTimerEnd->timerEnd = (uint64_t)&curTimerEnd->unk10;
+    if ((uint64_t)curTimerEnd < tlsTimerEnd->bufferEnd) {
+        curTimerEnd->timerName = str_Et;
+        curTimerEnd->timestamp = __rdtsc();
+        tlsTimerEnd->timerEnd = (uint64_t)&curTimerEnd->nextRecord;
     }
 }

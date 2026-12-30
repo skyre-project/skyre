@@ -9,7 +9,7 @@ namespace {
 // Struct_141196d20_unk108: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141196d20_unk108 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* entries;  // 10  src: GUESS (medium)
 };
 }
 
@@ -17,7 +17,7 @@ namespace {
 // Struct_141196d20_unk108_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141196d20_unk108_b {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* entries;  // 10  src: GUESS (medium)
 };
 }
 
@@ -33,7 +33,7 @@ namespace {
 // Struct_141196d20_unkE0_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141196d20_unkE0_el {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* buffer;                        // 08  src: GUESS (low)
     unsigned char _pad_10[0x10];        // 10
 };
 }
@@ -41,7 +41,7 @@ struct Struct_141196d20_unkE0_el {
 namespace {
 // Struct_141196d20_unk08_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_141196d20_unk08_el {
-    void* unk00;                        // 00
+    void* buffer;                        // 00  src: GUESS (low)
     unsigned char _pad_8[0x18];         // 08
 };
 }
@@ -50,7 +50,7 @@ namespace {
 // Struct_141196d20_unk40_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141196d20_unk40_el {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char buffer[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_10[0x10];
 };
 static_assert(sizeof(Struct_141196d20_unk40_el) == 0x20, "Struct_141196d20_unk40_el layout");
@@ -60,7 +60,7 @@ namespace {
 // Struct_141196d20_unkE0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141196d20_unkE0 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char firstBuffer[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141196d20_unkE0) == 0x10, "Struct_141196d20_unkE0 layout");
 }
@@ -75,7 +75,7 @@ extern "C" void sub_141196d20(char* mgr, PngInfo* obj, unsigned mask, int idx) {
     if ((((obj->freeMe & mask) >> 14) & 1)) {
         if (idx != -1) {
             if (obj->unk40) {
-                char* slot = (char*)((Struct_141196d20_unk40_el*)obj->unk40)[(long long)idx].unk08;
+                char* slot = (char*)((Struct_141196d20_unk40_el*)obj->unk40)[(long long)idx].buffer;
                 if (*(void**)slot) {
                     FREE_(*(void**)slot);
                     F_(void*, (*(char**)&obj->unk40), (long long)idx * 0x20 + 8) = 0;
@@ -135,9 +135,9 @@ extern "C" void sub_141196d20(char* mgr, PngInfo* obj, unsigned mask, int idx) {
             if (obj->unk108) {
                 long long off = (long long)idx * 0x20;
                 FREE_(*(void**)((*(char**)&obj->unk108) + off));
-                FREE_(((Struct_141196d20_unk108*)((char*)(*(char**)&obj->unk108) + off))->unk10);
+                FREE_(((Struct_141196d20_unk108*)((char*)(*(char**)&obj->unk108) + off))->entries);
                 *(void**)((char*)obj->unk108 + off) = 0;
-                ((Struct_141196d20_unk108_b*)((char*)obj->unk108 + off))->unk10 = 0;
+                ((Struct_141196d20_unk108_b*)((char*)obj->unk108 + off))->entries = 0;
             }
         } else {
             if (obj->unk110 == 0) {
@@ -164,8 +164,8 @@ extern "C" void sub_141196d20(char* mgr, PngInfo* obj, unsigned mask, int idx) {
     if ((((obj->freeMe & mask) >> 9) & 1)) {
         if (idx != -1) {
             if (obj->unkE0) {
-                FREE_(((Struct_141196d20_unkE0_el*)(*(char**)&obj->unkE0))[(long long)idx].unk08);
-                ((Struct_141196d20_unk08_el*)(((Struct_141196d20_unkE0*)obj->unkE0)->unk08))[(long long)idx].unk00 = 0;
+                FREE_(((Struct_141196d20_unkE0_el*)(*(char**)&obj->unkE0))[(long long)idx].buffer);
+                ((Struct_141196d20_unk08_el*)(((Struct_141196d20_unkE0*)obj->unkE0)->firstBuffer))[(long long)idx].buffer = 0;
             }
         } else {
             if (obj->unkE8) {

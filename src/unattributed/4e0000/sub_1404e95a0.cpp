@@ -7,7 +7,7 @@ namespace {
 // Struct_1404e95a0_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404e95a0_refObj {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1404e95a0_refObj) == 0x10, "Struct_1404e95a0_refObj layout");
@@ -17,15 +17,15 @@ namespace {
 // Struct_1404e95a0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404e95a0_self {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int smallArray;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x10C];
-    int unk118;  // 118
+    int capacity;  // 118  src: GUESS (medium)
     unsigned char _pad_11C[0x4];
     void* recPtr;  // 120  src: GUESS (low)
     unsigned char _pad_128[0x38];
-    int unk160;  // 160
+    int count;  // 160  src: GUESS (medium)
     unsigned char _pad_164[0x14];
-    void* unk178;  // 178
+    void* heldRef;  // 178  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404e95a0_self) == 0x180, "Struct_1404e95a0_self layout");
 }
@@ -36,20 +36,20 @@ extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* rec);  // 140ce2
 
 extern "C" void sub_1404e95a0(Struct_1404e95a0_self* self /* src: GUESS (high) */) {
     try {
-        Struct_1404e95a0_refObj* refObj = (Struct_1404e95a0_refObj*)self->unk178;  // src: GUESS (medium) refcounted member held at +0x178
+        Struct_1404e95a0_refObj* refObj = (Struct_1404e95a0_refObj*)self->heldRef;  // src: GUESS (medium) refcounted member held at +0x178
         // Drop the reference; on last release call the object's first vtable slot.
-        if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->unk08, -1) == 1)
+        if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) == 1)
             ((PolymorphicObject*)refObj)->DeletingDtor(1);
         char* recPtr = (char*)&self->recPtr;  // src: GUESS (low) inline or indirect record pointer
-        if (self->unk118 >= 0)
+        if (self->capacity >= 0)
             recPtr = (char*)self->recPtr;
         if (recPtr) {
-            BSTSmallArrayHeapAllocatorCore_Deallocate(&self->unk118);
-            self->unk160 = 0;
+            BSTSmallArrayHeapAllocatorCore_Deallocate(&self->capacity);
+            self->count = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&self->unk160);
+        BSTArrayBase_dtor_e0ca0(&self->count);
         // sub_1404e94a0 is BSTSmallArray::Clear (per known-name list), applied to the base at this+8.
-        return BSTSmallArray_Clear_e94a0(&self->unk08);
+        return BSTSmallArray_Clear_e94a0(&self->smallArray);
     } catch (...) {
         throw;
     }

@@ -7,8 +7,8 @@ namespace {
 // Struct_14137e310_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14137e310_o {
     unsigned char _pad_0[0x2B0];
-    unsigned char unk2B0[0x8];          // 2B0  src: SHAPE (embedded object: address only)
-    void* unk2B8;                       // 2B8
+    unsigned char text[0x8];          // 2B0  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    void* textBuffer;                       // 2B8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14137e310_o) == 0x2C0, "Struct_14137e310_o layout");
 }
@@ -17,8 +17,8 @@ namespace {
 // Struct_14137e310_s: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14137e310_s {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned char unk10;                // 10
+    void* heapBuffer;                        // 08  src: GUESS (low)
+    unsigned char inlineBuffer;                // 10  src: GUESS (low)
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_14137e310_s) == 0x18, "Struct_14137e310_s layout");
@@ -36,9 +36,9 @@ extern "C" void FixedString_Append_28a50(char* self, const char* text);  // 1413
 
 extern "C" void sub_14137e310(Struct_14137e310_self* self, const char* text /* src: GUESS (medium) */) {
     Struct_14137e310_o* o = (Struct_14137e310_o*)self->unk23028;
-    if (o->unk2B8) return;
-    Struct_14137e310_s* s = (Struct_14137e310_s*)&o->unk2B0;
-    s->unk08 = nullptr;
-    s->unk10 = 0;
+    if (o->textBuffer) return;
+    Struct_14137e310_s* s = (Struct_14137e310_s*)&o->text;
+    s->heapBuffer = nullptr;
+    s->inlineBuffer = 0;
     FixedString_Append_28a50((char*)s, text);
 }

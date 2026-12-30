@@ -20,18 +20,18 @@ namespace {
 // Struct_14079beb0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14079beb0_obj {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x110];         // 50  src: SHAPE (embedded object: address only)
-    unsigned char unk160[0x8];          // 160  src: SHAPE (embedded object: address only)
+    unsigned char interfaceCount[0x8];           // 48  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char pathFollowers[0x110];         // 50  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char singletonBase[0x8];          // 160  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14079beb0_obj) == 0x168, "Struct_14079beb0_obj layout");
 }
 namespace {
 // Struct_14079beb0_second: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14079beb0_second {
-    unsigned int unk00;  // 00
+    unsigned int capacityFlags;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x104];
-    unsigned char unk108[0x8];  // 108  src: SHAPE (embedded object: address only)
+    unsigned char size[0x8];  // 108  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14079beb0_second) == 0x110, "Struct_14079beb0_second layout");
 }
@@ -101,11 +101,11 @@ void* MovementAgent::Construct_14079beb0() {
     unsigned* self = (unsigned*)obj;  // src: GUESS (low)
     try {
         *self = 0x80000000u;
-        BSTArrayBase_ctor(((Struct_14079beb0_obj*)obj)->unk48);  // src: GUESS (low)
-        Struct_14079beb0_second* second = (Struct_14079beb0_second*)((Struct_14079beb0_obj*)obj)->unk50;  // src: GUESS (low)
-        second->unk00 = 0x80000000u;
-        BSTArrayBase_ctor(&second->unk108);
-        char* tail = (char*)((Struct_14079beb0_obj*)obj)->unk160;  // src: GUESS (low)
+        BSTArrayBase_ctor(((Struct_14079beb0_obj*)obj)->interfaceCount);  // src: GUESS (low)
+        Struct_14079beb0_second* second = (Struct_14079beb0_second*)((Struct_14079beb0_obj*)obj)->pathFollowers;  // src: GUESS (low)
+        second->capacityFlags = 0x80000000u;
+        BSTArrayBase_ctor(&second->size);
+        char* tail = (char*)((Struct_14079beb0_obj*)obj)->singletonBase;  // src: GUESS (low)
         if (tail)
             g_Main_Shutdown_ptr_12 = tail - 0x160;
         else
@@ -115,7 +115,7 @@ void* MovementAgent::Construct_14079beb0() {
         Opaque_14079beb0_ifaceB* ifaceB = (Opaque_14079beb0_ifaceB*)MovementPlannerArbiter_GetSingleton();  // src: GUESS (low)
         BSTSmallArray_BSFixedString_8_Add(self, ifaceB);
         Opaque_14079beb0_ifaceC* ifaceC = (Opaque_14079beb0_ifaceC*)MovementAgentPathFollowerVirtual_GetPathFollowerName();  // src: GUESS (low)
-        BSTSmallArray_BSFixedString_32_Add(&second->unk00, ifaceC);
+        BSTSmallArray_BSFixedString_32_Add(&second->capacityFlags, ifaceC);
     } catch (...) {
         throw;
     }

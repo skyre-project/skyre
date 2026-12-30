@@ -8,7 +8,7 @@ namespace {
 // Struct_1414aafe0_table: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414aafe0_table {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int capacity;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x4];
     unsigned int unk14;  // 14
 };
@@ -19,7 +19,7 @@ namespace {
 // Struct_1414aafe0_list: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414aafe0_list {
     unsigned char _pad_0[0x38];
-    unsigned int unk38;  // 38
+    unsigned int count;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414aafe0_list) == 0x3C, "Struct_1414aafe0_list layout");
 }
@@ -71,7 +71,7 @@ extern "C" unsigned long long sub_1414aafe0(Struct_1414aafe0* container /* src: 
         hashOut = table;
         if (table) {
             tmp = (u64)(table + 1);
-            *(u64*)&((Struct_1414aafe0_table*)table)->unk0C = 0;
+            *(u64*)&((Struct_1414aafe0_table*)table)->capacity = 0;
             ((Struct_1414aafe0_table*)table)->unk14 = 0;
             table[3] = (u64)g_BSScriptHashTable_FindOrInsert_data;
             if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -91,7 +91,7 @@ extern "C" unsigned long long sub_1414aafe0(Struct_1414aafe0* container /* src: 
     tableData = table + 1;
     BSCRC32_CRC_8Bytes(&hashOut, *key);
     buckets = (u64*)table[5];
-    if (buckets && (bucket = buckets + 0x18 / 8 * ((u64)(((Struct_1414aafe0_table*)table)->unk0C - 1) & (u64)hashOut), bucket[2])) {
+    if (buckets && (bucket = buckets + 0x18 / 8 * ((u64)(((Struct_1414aafe0_table*)table)->capacity - 1) & (u64)hashOut), bucket[2])) {
         found = *key;
         while (*bucket != found) {
             bucket = (u64*)bucket[2];
@@ -113,7 +113,7 @@ LABEL_18:
             list[4] = 0;
             list[5] = 0;
             list[6] = 0;
-            ((Struct_1414aafe0_list*)list)->unk38 = 0;
+            ((Struct_1414aafe0_list*)list)->count = 0;
         } else {
             list = nullptr;
         }
@@ -124,7 +124,7 @@ LABEL_18:
             list = (u64*)container->unk00;
         }
     }
-    *(unsigned*)&tmp = ((Struct_1414aafe0_list*)list)->unk38;
+    *(unsigned*)&tmp = ((Struct_1414aafe0_list*)list)->count;
     chunkEnd = list[3];
     if (!chunkEnd || (slot = (u64*)list[5], slot == (u64*)(chunkEnd + 0x100))) {
         slot = (u64*)list[4];
@@ -142,7 +142,7 @@ LABEL_18:
         if (!list[6]) list[6] = (u64)slot;
     }
     list[5] = (u64)(slot + 1);
-    ++((Struct_1414aafe0_list*)list)->unk38;
+    ++((Struct_1414aafe0_list*)list)->count;
     BSFixedString_ctor_b1040(slot, key);
     sub_1414adee0(tableData, key, &tmp, &hashOut);
     return 0;

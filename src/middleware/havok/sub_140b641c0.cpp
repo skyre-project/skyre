@@ -11,8 +11,8 @@ namespace {
 // Struct_140b641c0_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b641c0_result {
     unsigned char _pad_0[0x30];
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
+    unsigned char pivotA[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char pivotB[0x8];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b641c0_result) == 0x48, "Struct_140b641c0_result layout");
 }
@@ -20,12 +20,12 @@ static_assert(sizeof(Struct_140b641c0_result) == 0x48, "Struct_140b641c0_result 
 namespace {
 // Struct_140b641c0_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b641c0_v8 {
-    short unk00;  // 00
+    short atomType;  // 00  src: GUESS (medium)
     unsigned char _pad_2[0xE];
-    short unk10;  // 10
+    short atomSize;  // 10  src: GUESS (medium)
     unsigned char _pad_12[0x1E];
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
+    unsigned char pivotA[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char pivotB[0x8];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b641c0_v8) == 0x48, "Struct_140b641c0_v8 layout");
 }
@@ -38,19 +38,19 @@ extern "C" unsigned int DAT_14325a844;
 extern "C" long long sub_140b641c0(hkpConstraintInstance* constr /* src: GUESS (medium) */, __m128* pivotA /* src: GUESS (medium) */, __m128* pivotB /* src: GUESS (medium) */) {
     Struct_140b641c0_result* result = (Struct_140b641c0_result*)hkpConstraintInstance_FindModifierAtom(constr, 0x1b);
     if (result) {
-        (*(__m128*)&result->unk30) = *pivotA;
-        *(__m128*)&result->unk40 = *pivotB;
+        (*(__m128*)&result->pivotA) = *pivotA;
+        *(__m128*)&result->pivotB = *pivotB;
         return (long long)result;
     }
     hkMemoryRouter* tv = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tv->heap;
     Struct_140b641c0_v8* atomBlk = (Struct_140b641c0_v8*)obj->blockAlloc(0x50);
     if (atomBlk) {
-        atomBlk->unk00 = 0x1b;
-        atomBlk->unk10 = 0x50;
+        atomBlk->atomType = 0x1b;
+        atomBlk->atomSize = 0x50;
     }
-    (*(__m128*)&atomBlk->unk30) = *pivotA;
-    *(__m128*)&atomBlk->unk40 = *pivotB;
+    (*(__m128*)&atomBlk->pivotA) = *pivotA;
+    *(__m128*)&atomBlk->pivotB = *pivotB;
     return ((long long (*)(long long, long long*, short*))hkpWorldConstraintUtil_addModifier)(
         (long long)constr, (long long*)constr->owner, (short*)atomBlk);
 }

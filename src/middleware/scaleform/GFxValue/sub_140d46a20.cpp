@@ -18,7 +18,7 @@ namespace {
 struct Struct_140d46a20_v9 {
     Struct_140d46a20_unk00* unk00;  // 00
     unsigned char _pad_8[0x28];
-    void* unk30;  // 30
+    void* parent;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d46a20_v9) == 0x38, "Struct_140d46a20_v9 layout");
 }
@@ -40,15 +40,15 @@ extern "C" long long sub_140d46a20(GFxMovieRoot* self, GFxDisplayContext* contex
     if (unk25F0) {
         do {
             Struct_140d46a20_v9* topmostCharacter = (Struct_140d46a20_v9*)((char**)self->TopmostLevelCharacters)[index];
-            char* unk30 = (char*)topmostCharacter->unk30;
+            char* unk30 = (char*)topmostCharacter->parent;
             unsigned long long matrix[3];
             GFxMatrix2D_SetIdentity(matrix);
             GFxCharacter_GetWorldMatrix_35960(unk30, (unsigned*)matrix);
-            char* charBase = (char*)topmostCharacter->unk30;
+            char* charBase = (char*)topmostCharacter->parent;
             char buffer[32];
             GRenderer_Cxform_ctor(buffer);
             GFxCharacter_GetWorldCxform(charBase, buffer);
-            char* charNode = (char*)topmostCharacter->unk30;
+            char* charNode = (char*)topmostCharacter->parent;
             char worldMatrix[64];
             NiMatrix4_SetIdentity(worldMatrix);
             GFxCharacter_GetWorldMatrix3D(charNode, worldMatrix);

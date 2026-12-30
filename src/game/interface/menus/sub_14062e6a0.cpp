@@ -11,10 +11,10 @@ namespace {
 // Struct_14062e6a0_DAT_1431dff88: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14062e6a0_DAT_1431dff88 {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int capacity;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x4];
     int unk0C;                          // 0C
-    char* unk10;                        // 10
+    char* endEntry;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14062e6a0_DAT_1431dff88) == 0x18, "Struct_14062e6a0_DAT_1431dff88 layout");
 }
@@ -30,8 +30,8 @@ static_assert(sizeof(Struct_14062e6a0_obj) == 0x8, "Struct_14062e6a0_obj layout"
 namespace {
 // Struct_14062e6a0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14062e6a0_entry {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned long long creator;           // 08  src: GUESS (medium)
     unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14062e6a0_entry) == 0x18, "Struct_14062e6a0_entry layout");
@@ -55,8 +55,8 @@ extern "C" IUIMessageData* sub_14062e6a0(unsigned long long* key /* src: GUESS (
         _Init_thread_header(&MenuManager_FindOrCreateMenuRecord_guard);
         if (MenuManager_FindOrCreateMenuRecord_guard == -1) {
             memset(MenuManager_FindOrCreateMenuRecord_static_data_2, 0, 0x1a0);
-            *(long long*)&((Struct_14062e6a0_DAT_1431dff88*)MenuManager_FindOrCreateMenuRecord_static_data_2)->unk04 = 0;
-            ((Struct_14062e6a0_DAT_1431dff88*)MenuManager_FindOrCreateMenuRecord_static_data_2)->unk10 = MenuManager_FindOrCreateMenuRecord_static_data;
+            *(long long*)&((Struct_14062e6a0_DAT_1431dff88*)MenuManager_FindOrCreateMenuRecord_static_data_2)->capacity = 0;
+            ((Struct_14062e6a0_DAT_1431dff88*)MenuManager_FindOrCreateMenuRecord_static_data_2)->endEntry = MenuManager_FindOrCreateMenuRecord_static_data;
             ((Struct_14062e6a0_DAT_1431dff88*)MenuManager_FindOrCreateMenuRecord_static_data_2)->unk0C = 0;
             MenuManager_FindOrCreateMenuRecord_static_pFactoryEntry_2 = 0;
             atexit(dtor_14174a6d0);
@@ -67,18 +67,18 @@ extern "C" IUIMessageData* sub_14062e6a0(unsigned long long* key /* src: GUESS (
     BSCRC32_CRC_8Bytes(&hash, *key);
     if (MenuManager_FindOrCreateMenuRecord_static_pFactoryEntry_2 != 0) {
         // bucket index: hash masked by (bucket count - 1)
-        unsigned long long bucket = (unsigned long long)(((Struct_14062e6a0_DAT_1431dff88*)MenuManager_FindOrCreateMenuRecord_static_data_2)->unk04 - 1u) & hash;  // src: GUESS (medium)
+        unsigned long long bucket = (unsigned long long)(((Struct_14062e6a0_DAT_1431dff88*)MenuManager_FindOrCreateMenuRecord_static_data_2)->capacity - 1u) & hash;  // src: GUESS (medium)
         Struct_14062e6a0_entry* entry = &((Struct_14062e6a0_entry*)MenuManager_FindOrCreateMenuRecord_static_pFactoryEntry_2)[bucket];  // src: GUESS (low)
         if (entry->next != 0) {
             do {
-                if (entry->unk00 == *key) {
-                    Struct_14062e6a0_obj* obj = (Struct_14062e6a0_obj*)entry->unk08;  // src: GUESS (medium)
+                if (entry->key == *key) {
+                    Struct_14062e6a0_obj* obj = (Struct_14062e6a0_obj*)entry->creator;  // src: GUESS (medium)
                     if (obj == 0) return nullptr;
                     typedef long long (*Fn)(void*);  // src: GUESS (low)
                     return (IUIMessageData*)(((Fn)(*(const AutoRegisterCreator_vtbl**)obj)->Create)(obj));
                 }
                 entry = (Struct_14062e6a0_entry*)entry->next;
-            } while ((char*)entry != ((Struct_14062e6a0_DAT_1431dff88*)MenuManager_FindOrCreateMenuRecord_static_data_2)->unk10);
+            } while ((char*)entry != ((Struct_14062e6a0_DAT_1431dff88*)MenuManager_FindOrCreateMenuRecord_static_data_2)->endEntry);
         }
     }
     return nullptr;

@@ -245,8 +245,8 @@ namespace {
 // Struct_14040e8b0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14040e8b0_v9 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0xF8];          // 08  src: SHAPE (embedded object: address only)
-    char* unk100;                       // 100
+    unsigned char slots[0xF8];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    char* nextBlock;                       // 100  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14040e8b0_v9) == 0x108, "Struct_14040e8b0_v9 layout");
 }
@@ -655,12 +655,12 @@ void Moon::AddRandomTexturePath(Sky* sky, Struct_14040d030* object /* src: GUESS
                 if (!lastBlock || (newNode = (Struct_14040e8b0_v9*)*(char**)&object->unk28, (char*)newNode == (char*)&lastBlock->unk100)) {
                     newNode = (Struct_14040e8b0_v9*)*(char**)&object->unk20;
                     if (newNode)
-                        object->unk20 = newNode->unk100;
+                        object->unk20 = newNode->nextBlock;
                     else
                         newNode = (Struct_14040e8b0_v9*)((char* (*)(char*, char*))AllocateFromScrapHeap)((char*)object, (char*)0x108);
-                    newNode->unk100 = 0;
+                    newNode->nextBlock = 0;
                     *(char**)object->unk10 = (char*)newNode;
-                    object->unk10 = &newNode->unk100;
+                    object->unk10 = &newNode->nextBlock;
                     bool zf = (char*)object->unk30 == 0;
                     *(char**)&object->unk18 = (char*)newNode;
                     *(char**)&object->unk28 = (char*)newNode;
@@ -668,7 +668,7 @@ void Moon::AddRandomTexturePath(Sky* sky, Struct_14040d030* object /* src: GUESS
                         *(char**)&object->unk30 = (char*)newNode;
                 }
                 ++*(int*)&object->unk38;
-                *(char**)&object->unk28 = (char*)&newNode->unk08;
+                *(char**)&object->unk28 = (char*)&newNode->slots;
                 BSFixedString_ctor_b0f90(newNode, texturePath);
             }
         }

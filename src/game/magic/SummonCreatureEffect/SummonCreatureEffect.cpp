@@ -46,7 +46,7 @@ namespace {
 // Struct_1405e3540_lockState: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405e3540_lockState {
     unsigned int threadId;                 // 00  src: GUESS (low)
-    unsigned int unk04;                 // 04
+    unsigned int lockCount;                 // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405e3540_lockState) == 0x8, "Struct_1405e3540_lockState layout");
 }
@@ -56,9 +56,9 @@ namespace {
 struct Struct_1405e3540_actor {
     Struct_1405e3540_unk00* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (low) (field of Actor)
     unsigned char _pad_14[0xE4];
-    void* unkF8;  // F8
+    void* currentProcess;  // F8  src: GUESS (low) (field of Actor)
 };
 static_assert(sizeof(Struct_1405e3540_actor) == 0x100, "Struct_1405e3540_actor layout");
 }
@@ -272,14 +272,14 @@ int SummonCreatureEffect::Finish_1405e3540() {
             (*(void (**)(void*, unsigned long long, unsigned long long))(actorRaw->unk00)->unk360)(actorRaw, 0, 0);
             _mm_lfence();
             if (lockState->threadId == GetCurrentThreadId()) {
-                if (lockState->unk04 == 1) {
+                if (lockState->lockCount == 1) {
                     lockState->threadId = 0;
                     _mm_mfence();
-                    _InterlockedCompareExchange((volatile long*)&lockState->unk04, 0, 1);
+                    _InterlockedCompareExchange((volatile long*)&lockState->lockCount, 0, 1);
                     actor = (Actor*)actorRaw;
                     goto LABEL_23;
                 }
-                _InterlockedDecrement((volatile long*)&lockState->unk04);
+                _InterlockedDecrement((volatile long*)&lockState->lockCount);
             LABEL_21:
                 actor = (Actor*)actorRaw;
             }

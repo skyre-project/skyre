@@ -21,7 +21,7 @@ namespace {
 // Struct_14135e3f0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14135e3f0_v8 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char inlineText[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14135e3f0_v8) == 0x28, "Struct_14135e3f0_v8 layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_14135e3f0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14135e3f0_a3 {
     unsigned char _pad_0[0x158];
-    unsigned char unk158;  // 158
+    unsigned char isLocalized;  // 158  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14135e3f0_a3) == 0x159, "Struct_14135e3f0_a3 layout");
 }
@@ -78,7 +78,7 @@ extern "C" unsigned long long* sub_14135e3f0(Struct_14135e3f0_a1* self, unsigned
     urlText = (Struct_14135e3f0_v8*)sub_14135ec20(urlBuffer, query);
     unk20 = *(unsigned long long*)urlText;
     if (((unsigned long long*)urlText)[2] == *(unsigned long long*)urlText)
-        unk20 = (unsigned long long)&urlText->unk20;
+        unk20 = (unsigned long long)&urlText->inlineText;
     bnet_Request_ctor_d39a0(self, 0xA, (void*)unk20, 0, 0, 0);
     self->unk00 = bnet_Mods_ListContentRequest_Base_vftable;
     JsonWriter_ctor_ffec0(&self->unk21FB8);
@@ -107,7 +107,7 @@ extern "C" unsigned long long* sub_14135e3f0(Struct_14135e3f0_a1* self, unsigned
         tokenSession[1] = c;
     }
     bnet_Request_AddSessionToken(self, tokenSession, false);
-    if (query->unk158) {
+    if (query->isLocalized) {
         releasedSession[0] = 0;
         releasedSession[1] = 0;
         {

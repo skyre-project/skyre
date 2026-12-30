@@ -36,7 +36,7 @@ namespace {
 // Struct_14091b680_subObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14091b680_subObj {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14091b680_subObj) == 0x18, "Struct_14091b680_subObj layout");
 }
@@ -54,7 +54,7 @@ namespace {
 // Struct_14091b680_retained: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14091b680_retained {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14091b680_retained) == 0x30, "Struct_14091b680_retained layout");
 }
@@ -75,7 +75,7 @@ struct Struct_14091b680_self {
     unsigned char _pad_8[0x8];
     void* unk10;  // 10
     unsigned char _pad_18[0xE8];
-    unsigned char unk100[0x24];  // 100  src: SHAPE (embedded object: address only)
+    unsigned char recipes[0x24];  // 100  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_14091b680_self) == 0x128, "Struct_14091b680_self layout");
@@ -530,9 +530,9 @@ CraftingSubMenus__SmithingMenu* CraftingSubMenus__SmithingMenu::SmithingMenu(lon
     self->unk00 = vtbl_141973c40;
     self->unk10 = vtbl_141973c88;
 
-    Struct_14091b680_subObj* subObj = (Struct_14091b680_subObj*)&self->unk100;  // src: GUESS (low) embedded sub-object at +0x100
+    Struct_14091b680_subObj* subObj = (Struct_14091b680_subObj*)&self->recipes;  // src: GUESS (low) embedded sub-object at +0x100
     BSTArrayHeapAllocator_ctor((char*)subObj);
-    BSTArrayBase_ctor((char*)&subObj->unk10);
+    BSTArrayBase_ctor((char*)&subObj->count);
 
     *(uint64_t*)((Struct_14091b680_self_2*)self)->unk124 = 0;
     this->recipesByItemFormID.good = 0;
@@ -542,7 +542,7 @@ CraftingSubMenus__SmithingMenu* CraftingSubMenus__SmithingMenu::SmithingMenu(lon
     *(void**)&this->furnitureRef = *refHolder;
     Opaque_14091b680_retained* retained = (Opaque_14091b680_retained*)*refHolder;  // src: GUESS (medium) object whose +0x28 is a refcount
     if (retained) {
-        _InterlockedIncrement((volatile long*)((Struct_14091b680_retained*)retained)->unk28);
+        _InterlockedIncrement((volatile long*)((Struct_14091b680_retained*)retained)->refCount);
     }
     *(void**)&this->furnitureRef = retained;
 

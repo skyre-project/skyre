@@ -9,8 +9,8 @@ struct Opaque_1414aac50_tmp;
 namespace {
 // Struct_1414aac50_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414aac50_self {
-    void* unk00;                        // 00
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    void* sourceString;                        // 00  src: GUESS (medium)
+    unsigned char cachedString[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414aac50_self) == 0x10, "Struct_1414aac50_self layout");
 }
@@ -28,12 +28,12 @@ struct Scrap {
 
 // Returns the string slot at offset 8; the temp is only written when the slot is empty.
 extern "C" char* sub_1414aac50(Struct_1414aac50_self* self /* src: GUESS (medium) */) {
-    if (!self->unk00 || !*(char*)self->unk00)
-        return (char*)&self->unk08;
-    if ((int)BSFixedString_length(&self->unk08) == 0) {
+    if (!self->sourceString || !*(char*)self->sourceString)
+        return (char*)&self->cachedString;
+    if ((int)BSFixedString_length(&self->cachedString) == 0) {
         Scrap scrap;  // src: GUESS (low)
-        Opaque_1414aac50_tmp* tmp = (Opaque_1414aac50_tmp*)BSFixedString_ctor_b0f90(&scrap.v, (char*)self->unk00);  // src: GUESS (low)
-        BSFixedString_MoveAssign(&self->unk08, tmp);
+        Opaque_1414aac50_tmp* tmp = (Opaque_1414aac50_tmp*)BSFixedString_ctor_b0f90(&scrap.v, (char*)self->sourceString);  // src: GUESS (low)
+        BSFixedString_MoveAssign(&self->cachedString, tmp);
     }
-    return (char*)&self->unk08;
+    return (char*)&self->cachedString;
 }

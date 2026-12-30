@@ -9,7 +9,7 @@ namespace {
 // Struct_140deb840_buckets_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140deb840_buckets_el {
     unsigned char unk00[0x10];          // 00  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextSlot[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char _pad_18[0x8];
 };
 static_assert(sizeof(Struct_140deb840_buckets_el) == 0x20, "Struct_140deb840_buckets_el layout");
@@ -18,8 +18,8 @@ static_assert(sizeof(Struct_140deb840_buckets_el) == 0x20, "Struct_140deb840_buc
 namespace {
 // Struct_140deb840_newNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140deb840_newNode {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned long long mappedString;           // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140deb840_newNode) == 0x10, "Struct_140deb840_newNode layout");
 }
@@ -28,8 +28,8 @@ namespace {
 // Struct_140deb840_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140deb840_node {
     unsigned long long index;           // 00  src: GUESS (low)
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long homeSlot;           // 08  src: GUESS (medium)
+    unsigned long long key;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140deb840_node) == 0x18, "Struct_140deb840_node layout");
 }
@@ -53,24 +53,24 @@ extern "C" void sub_140deb840(Struct_140deb840* table /* src: GUESS (medium) */,
     }
     unsigned long long index = hash & buckets->entryCount;  // src: GUESS (medium) (bucket index)
     long long prevIndex = index;  // src: GUESS (low) (chain index)
-    Struct_140deb840_node* node = (Struct_140deb840_node*)((Struct_140deb840_buckets_el*)buckets)[index].unk10;  // src: GUESS (medium) (bucket node)
-    if (node->index == 0xFFFFFFFFFFFFFFFEULL || node->unk08 != index) {
+    Struct_140deb840_node* node = (Struct_140deb840_node*)((Struct_140deb840_buckets_el*)buckets)[index].nextSlot;  // src: GUESS (medium) (bucket node)
+    if (node->index == 0xFFFFFFFFFFFFFFFEULL || node->homeSlot != index) {
         GHashSetBase_Add(table, table, callArgs, hash);
         return;
     }
-    while (node->unk08 != index || node->unk10 != *(unsigned long long*)key) {
+    while (node->homeSlot != index || node->key != *(unsigned long long*)key) {
         prevIndex = node->index;
         if (node->index == 0xFFFFFFFFFFFFFFFFULL) {
             GHashSetBase_Add(table, table, callArgs, hash);
             return;
         }
-        node = (Struct_140deb840_node*)((Struct_140deb840_buckets_el*)buckets)[prevIndex].unk10;
+        node = (Struct_140deb840_node*)((Struct_140deb840_buckets_el*)buckets)[prevIndex].nextSlot;
     }
     if (prevIndex < 0) {
         GHashSetBase_Add(table, table, callArgs, hash);
         return;
     }
     Struct_140deb840_newNode* newNode = (Struct_140deb840_newNode*)((Struct_140deb840_buckets_el*)buckets)[prevIndex + 1].unk00;  // src: GUESS (low) (slot after chain end)
-    newNode->unk00 = *(unsigned long long*)key;
-    GString_assign_fd1f0(&newNode->unk08, value);
+    newNode->key = *(unsigned long long*)key;
+    GString_assign_fd1f0(&newNode->mappedString, value);
 }

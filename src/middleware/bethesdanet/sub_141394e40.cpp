@@ -6,7 +6,7 @@ namespace {
 // Struct_141394e40_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141394e40_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* context;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141394e40_a1) == 0x10, "Struct_141394e40_a1 layout");
 }
@@ -14,8 +14,8 @@ static_assert(sizeof(Struct_141394e40_a1) == 0x10, "Struct_141394e40_a1 layout")
 namespace {
 // Struct_141394e40_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141394e40_a2 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* callable;                        // 00  src: GUESS (medium)
+    void* deleter;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141394e40_a2) == 0x10, "Struct_141394e40_a2 layout");
 }
@@ -23,8 +23,8 @@ static_assert(sizeof(Struct_141394e40_a2) == 0x10, "Struct_141394e40_a2 layout")
 namespace {
 // Struct_141394e40_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141394e40_v5 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* callable;                        // 00  src: GUESS (medium)
+    void* deleter;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141394e40_v5) == 0x10, "Struct_141394e40_v5 layout");
 }
@@ -40,11 +40,11 @@ struct Guard {
 }
 extern "C" void* sub_141394e40(Struct_141394e40_a1* self /* src: GUESS (medium) */, Struct_141394e40_a2* out /* src: GUESS (medium) */, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     Guard g;
-    void* unk08 = self->unk08;
+    void* unk08 = self->context;
     Struct_141394e40_v5* functional = (Struct_141394e40_v5*)bnet_std_Functional_ctor_8c560(&g.val, &unk08, buffer, room);
-    out->unk00 = functional->unk00;
-    out->unk08 = functional->unk08;
-    functional->unk00 = 0;
-    functional->unk08 = 0;
+    out->callable = functional->callable;
+    out->deleter = functional->deleter;
+    functional->callable = 0;
+    functional->deleter = 0;
     return out;
 }

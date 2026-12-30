@@ -7,12 +7,12 @@ namespace {
 // Struct_140a769b0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a769b0_entry {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x18];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk48[0x30];          // 48  src: SHAPE (embedded object: address only)
-    unsigned char unk78[0x20];          // 78  src: SHAPE (embedded object: address only)
-    unsigned char unk98[0x8];           // 98  src: SHAPE (embedded object: address only)
+    unsigned char secondString[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char thirdString[0x10];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char stringArray[0x18];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char contentId[0x30];          // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char nameBlock[0x20];          // 78  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char lastString[0x8];           // 98  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a769b0_entry) == 0xA0, "Struct_140a769b0_entry layout");
 }
@@ -30,12 +30,12 @@ extern "C" void sub_140a769b0(clib::BSTArray<void>* arr /* src: GUESS (medium) *
         Struct_140a769b0_entry* entry = (Struct_140a769b0_entry*)((char**)arr->data)[idx];  // src: GUESS (medium)
         if (entry) {
             // Release each embedded member, then free the element block (0xB0 bytes).
-            FreeBlockAndNull(&entry->unk98);
-            FreeBlockAndNull_Member08(&entry->unk78);
-            BSPlatform_ContentId_dtor(&entry->unk48);
-            BSTArray_BSFixedString_dtor(&entry->unk30);
-            FreeBlockAndNull(&entry->unk20);
-            FreeBlockAndNull(&entry->unk10);
+            FreeBlockAndNull(&entry->lastString);
+            FreeBlockAndNull_Member08(&entry->nameBlock);
+            BSPlatform_ContentId_dtor(&entry->contentId);
+            BSTArray_BSFixedString_dtor(&entry->stringArray);
+            FreeBlockAndNull(&entry->thirdString);
+            FreeBlockAndNull(&entry->secondString);
             FreeBlockAndNull(entry);
             operator_delete_sized(entry, 0xb0);
         }

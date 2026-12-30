@@ -65,7 +65,7 @@ namespace {
 // Struct_140989240_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140989240_child {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* light;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140989240_child) == 0x30, "Struct_140989240_child layout");
 }
@@ -73,7 +73,7 @@ namespace {
 // Struct_140989240_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140989240_slot {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* childLight;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140989240_slot) == 0x38, "Struct_140989240_slot layout");
 }
@@ -316,21 +316,21 @@ void UI3DSceneManager::Destruct_140989240() {
     do {
         Struct_140989240_slot* slot = (Struct_140989240_slot*)*(char**)(byteOff + (char*)this->menuLights.data);  // src: GUESS (medium)
         if (slot) {
-            if (slot->unk30) {
-                MenuLight_DeleteChildren(slot->unk30);
-                Struct_140989240_child* child = (Struct_140989240_child*)slot->unk30;  // src: GUESS (medium)
+            if (slot->childLight) {
+                MenuLight_DeleteChildren(slot->childLight);
+                Struct_140989240_child* child = (Struct_140989240_child*)slot->childLight;  // src: GUESS (medium)
                 if (child) {
-                    volatile long* childRef = (volatile long*)child->unk28;  // src: GUESS (medium)
+                    volatile long* childRef = (volatile long*)child->light;  // src: GUESS (medium)
                     if (childRef) RelRef(childRef);
                     operator_delete_sized(child, 0x38);
                 }
             }
-            slot->unk30 = 0;
+            slot->childLight = 0;
         }
         char* slots = (char*)this->menuLights.data;  // src: GUESS (medium)
         Struct_140989240_child* slotObj = (Struct_140989240_child*)*(char**)(byteOff + slots);  // src: GUESS (medium)
         if (slotObj) {
-            volatile long* objRef = (volatile long*)slotObj->unk28;  // src: GUESS (medium)
+            volatile long* objRef = (volatile long*)slotObj->light;  // src: GUESS (medium)
             if (objRef) RelRef(objRef);
             operator_delete_sized(slotObj, 0x38);
             slots = (char*)this->menuLights.data;

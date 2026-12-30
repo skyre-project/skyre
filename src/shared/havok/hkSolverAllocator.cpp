@@ -13,10 +13,10 @@ struct Struct_1410e0820_self {
     unsigned int numAllocatedBlocks;                 // 20
     unsigned char _pad_24[0xC];
     void* freeElems;                        // 30
-    unsigned int unk38;                 // 38
-    unsigned int unk3C;                 // 3C
-    unsigned char unk40[0x400];         // 40
-    unsigned char unk440[0x1];          // 440 only its address is used: extent unknown
+    unsigned int freeElemCount;                 // 38  src: GUESS (medium)
+    unsigned int freeElemCapacity;                 // 3C  src: GUESS (medium)
+    unsigned char elemsBuf[0x400];         // 40  src: GUESS (low) (field of hkSolverAllocator)
+    unsigned char criticalSection[0x1];          // 440 only its address is used: extent unknown  src: GUESS (low) (field of hkSolverAllocator)
 };
 static_assert(sizeof(Struct_1410e0820_self) == 0x448, "Struct_1410e0820_self layout");
 }
@@ -41,17 +41,17 @@ static_assert(sizeof(Struct_1410e0b90_region) == 0x18, "Struct_1410e0b90_region 
 void hkSolverAllocator::setBuffer(char* buffer /* src: GUESS (medium) */, int size /* src: GUESS (medium) */) {
     SKD_FN(1410e0820);
     Struct_1410e0820_self* self = (Struct_1410e0820_self*)this;
-    EnterCriticalSection((LPCRITICAL_SECTION)(&self->unk440));
-    self->unk3C = 0x80000040u;
-    self->unk38 = 0;
-    self->freeElems = &self->unk40;
+    EnterCriticalSection((LPCRITICAL_SECTION)(&self->criticalSection));
+    self->freeElemCapacity = 0x80000040u;
+    self->freeElemCount = 0;
+    self->freeElems = &self->elemsBuf;
     self->numAllocatedBlocks = 0;
     if (!buffer)
         size = 0;
     self->bufferStart = buffer;
     self->currentEnd = buffer;
     self->bufferEnd = buffer + (long long)size;
-    LeaveCriticalSection((LPCRITICAL_SECTION)(&self->unk440));
+    LeaveCriticalSection((LPCRITICAL_SECTION)(&self->criticalSection));
 }
 
 // sub_1410e0930  name: hkSolverAllocator::blockFree  // src: LE_MAP (?blockFree@hkSolverAllocator@@UAEXPAXH@Z, matched by vtable slot 0x2 of hkSolverAllocator)

@@ -9,17 +9,17 @@ namespace {
 // the font data object; src: SHAPE (unk<offset>)
 struct Struct_140e16e20_font {
     unsigned char _pad_0[0x28];
-    char* unk28;  // 28  data base the reader walks
+    char* glyphData;  // 28  data base the reader walks  src: GUESS (medium)
     unsigned char _pad_30[0x20];
-    char** unk50;                       // 50  points at the glyph table base
-    unsigned int unk58;                 // 58  glyph count
-    unsigned int unk5C;                 // 5C  glyph table offset
+    char** glyphTable;                       // 50  points at the glyph table base  src: GUESS (medium)
+    unsigned int glyphCount;                 // 58  glyph count  src: GUESS (medium)
+    unsigned int glyphTableOffset;                 // 5C  glyph table offset  src: GUESS (medium)
     unsigned char _pad_60[0x24];
     int unitsPerEm;  // 84  units per em  src: GUESS (low)
 };
-static_assert(offsetof(Struct_140e16e20_font, unk28) == 0x28, "unk28");
-static_assert(offsetof(Struct_140e16e20_font, unk50) == 0x50, "unk50");
-static_assert(offsetof(Struct_140e16e20_font, unk58) == 0x58, "unk58");
+static_assert(offsetof(Struct_140e16e20_font, glyphData) == 0x28, "unk28");
+static_assert(offsetof(Struct_140e16e20_font, glyphTable) == 0x50, "unk50");
+static_assert(offsetof(Struct_140e16e20_font, glyphCount) == 0x58, "unk58");
 static_assert(offsetof(Struct_140e16e20_font, unitsPerEm) == 0x84, "unk84");
 static_assert(sizeof(Struct_140e16e20_font) == 0x88, "Struct_140e16e20_font layout");
 
@@ -55,14 +55,14 @@ static_assert(sizeof(Struct_140e16e20_edge) == 0x14, "Struct_140e16e20_edge layo
 struct Struct_140e16e20_path {
     unsigned long long unk00;  // 00
     unsigned char _pad_8[0x18];
-    void* unk20;  // 20  buffer freed at the end
+    void* edgeBuffer;  // 20  buffer freed at the end  src: GUESS (low)
     unsigned char _pad_28[0x10];
-    int unk38;  // 38  non-zero when the path has edges
+    int edgeCount;  // 38  non-zero when the path has edges  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
     unsigned char unk40[0x8];
 };
-static_assert(offsetof(Struct_140e16e20_path, unk20) == 0x20, "unk20");
-static_assert(offsetof(Struct_140e16e20_path, unk38) == 0x38, "unk38");
+static_assert(offsetof(Struct_140e16e20_path, edgeBuffer) == 0x20, "unk20");
+static_assert(offsetof(Struct_140e16e20_path, edgeCount) == 0x38, "unk38");
 static_assert(sizeof(Struct_140e16e20_path) == 0x48, "Struct_140e16e20_path layout");
 
 struct Struct_140e16e20_heap {
@@ -89,13 +89,13 @@ __forceinline int Scale(int v, int unitsPerEm) { return (v << 10) / unitsPerEm; 
 }
 
 extern "C" char* sub_140e16e20(Struct_140e16e20_font* font /* src: GUESS (medium) */, unsigned int index /* src: GUESS (high) */) {
-    if (index >= font->unk58)
+    if (index >= font->glyphCount)
         return nullptr;
 
-    unsigned int entry = index * 8 + 4 + font->unk5C;
+    unsigned int entry = index * 8 + 4 + font->glyphTableOffset;
     Struct_140e16e20_reader reader;
-    reader.data = &font->unk28;
-    const unsigned char* table = (const unsigned char*)*font->unk50;
+    reader.data = &font->glyphData;
+    const unsigned char* table = (const unsigned char*)*font->glyphTable;
     unsigned int glyphPos = ((((unsigned int)table[entry + 3u] << 8 | table[entry + 2u]) << 8 | table[entry + 1u]) << 8) | table[entry];
     GFxGlyphPathIterator_GArrayUnsafeLH_POD_ReadBounds(&reader, glyphPos);
 
@@ -210,9 +210,9 @@ extern "C" char* sub_140e16e20(Struct_140e16e20_font* font /* src: GUESS (medium
             } while (edges != 0);
         }
 
-        if (path.unk38 != 0) {
+        if (path.edgeCount != 0) {
             GFxPathPacker_ClosePath(&path);
-            if (path.unk38 != 0)
+            if (path.edgeCount != 0)
                 GFxPathPacker_Pack(&path, shape + 0x40, shape + 0x58);
             added = true;
         }
@@ -225,6 +225,6 @@ extern "C" char* sub_140e16e20(Struct_140e16e20_font* font /* src: GUESS (medium
             ((void (*)(void*, unsigned int))(*(void***)shape)[0])(shape, 1);
         shape = nullptr;
     }
-    ((void (*)(void*, void*))GMemory_pGlobalHeap->vtbl[0x60 / 8])(GMemory_pGlobalHeap, path.unk20);
+    ((void (*)(void*, void*))GMemory_pGlobalHeap->vtbl[0x60 / 8])(GMemory_pGlobalHeap, path.edgeBuffer);
     return shape;
 }

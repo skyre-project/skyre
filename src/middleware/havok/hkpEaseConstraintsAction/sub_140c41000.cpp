@@ -7,7 +7,7 @@ namespace {
 // Struct_140c41000_off: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c41000_off {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* constraintData;  // 18  src: GUESS (medium)
 };
 }
 
@@ -47,7 +47,7 @@ extern "C" void sub_140c41000(ArrData* dstArr /* src: GUESS (medium) */, SrcArr*
     if (srcList->count > 0) {
         size_t off = 0;
         do {
-            Struct_140c41000_v6* constraintRef = (Struct_140c41000_v6*)((Struct_140c41000_off*)(*(char**)((char*)srcList->data + off)))->unk18;
+            Struct_140c41000_v6* constraintRef = (Struct_140c41000_v6*)((Struct_140c41000_off*)(*(char**)((char*)srcList->data + off)))->constraintData;
             int r = ((hkpConstraintData*)constraintRef)->getType();
             if (r != 2) {
                 if (r == 7) {

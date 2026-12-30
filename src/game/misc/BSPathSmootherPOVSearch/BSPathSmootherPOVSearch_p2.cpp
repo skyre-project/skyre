@@ -187,7 +187,7 @@ namespace {
 // Struct_14123b4c0_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14123b4c0_unk08 {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
+    unsigned char exitPoint[0x8];  // 38  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14123b4c0_unk08) == 0x40, "Struct_14123b4c0_unk08 layout");
 }
@@ -204,7 +204,7 @@ namespace {
 // Struct_14123b4c0_pairs: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14123b4c0_pairs {
     unsigned char _pad_0[0x8];
-    Struct_14123b4c0_pair* unk08;  // 08
+    Struct_14123b4c0_pair* links;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14123b4c0_pairs) == 0x10, "Struct_14123b4c0_pairs layout");
 }
@@ -376,7 +376,7 @@ long long BSPathSmootherPOVSearch::CreatePathingNodes(void* pairs__p, void* skel
         do {
             char* bones = (char*)skeleton->bones;  // src: GUESS (medium)
             next = i + 1;
-            Struct_14123b4c0_pair* pair = &pairs->unk08[(unsigned long long)next];  // src: GUESS (medium)
+            Struct_14123b4c0_pair* pair = &pairs->links[(unsigned long long)next];  // src: GUESS (medium)
             long long offA = 0x60LL * i;  // src: GUESS (medium)
             int pairScale = pair->pairScale;  // src: GUESS (low)
             unsigned int buf[5];  // src: GUESS (low)
@@ -397,7 +397,7 @@ long long BSPathSmootherPOVSearch::CreatePathingNodes(void* pairs__p, void* skel
     }
     obj = self->nodeGenerator;
     return (*(long long (**)(void*, void*, void*))(*(char**)obj + 0x8))(
-        obj, 0x60LL * (unsigned int)(boneCount - 1) + (char*)((Struct_14123b4c0_unk08*)skeleton->bones)->unk38, ((char*)NiPoint3_ZERO));
+        obj, 0x60LL * (unsigned int)(boneCount - 1) + (char*)((Struct_14123b4c0_unk08*)skeleton->bones)->exitPoint, ((char*)NiPoint3_ZERO));
 }
 
 // sub_14123e0b0  name: BSPathSmootherPOVSearch::~BSPathSmootherPOVSearch  // src: GUESS (confidence: high) (calls the class destructor, then frees 0x2f8 bytes when flags&1 is set)

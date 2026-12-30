@@ -9,11 +9,11 @@ struct Struct_1412c32a0_b {
     unsigned char _pad_0[0x38];
     void* ref;  // 38  src: GUESS (low)
     unsigned char _pad_40[0x20];
-    void* unk60;  // 60
+    void* entries;  // 60  src: GUESS (medium)
     unsigned char _pad_68[0x8];
-    int unk70;  // 70
+    int count;  // 70  src: GUESS (medium)
     unsigned char _pad_74[0x4];
-    unsigned char unk78[0x18];          // 78  src: SHAPE (embedded object: address only)
+    unsigned char items[0x18];          // 78  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unk90[0x8];           // 90  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1412c32a0_b) == 0x98, "Struct_1412c32a0_b layout");
@@ -28,13 +28,13 @@ extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 extern "C" void sub_1412c32a0(_Ref_count_obj* self) {
     Struct_1412c32a0_b* b = (Struct_1412c32a0_b*)&self->unk10;
     FreeBlockAndNull((void**)&b->unk90);
-    BSTArray_dtor_85690(&b->unk78);
-    if (b->unk60) {
-        BSTArrayHeapAllocator_Deallocate(&b->unk60);
-        b->unk70 = 0;
+    BSTArray_dtor_85690(&b->items);
+    if (b->entries) {
+        BSTArrayHeapAllocator_Deallocate(&b->entries);
+        b->count = 0;
     }
-    ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(&b->unk70);
-    ((void (*)(void*))BSTArrayHeapAllocator_dtor)(&b->unk60);
+    ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(&b->count);
+    ((void (*)(void*))BSTArrayHeapAllocator_dtor)(&b->entries);
     char* heldRef = (char*)b->ref;
     if (heldRef) {
         (*(void (**)(void*, bool))(*(char**)heldRef + 0x20))(heldRef, heldRef != (char*)b);

@@ -9,7 +9,7 @@ namespace {
 // Struct_1414c7eb0_srcObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c7eb0_srcObj {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c7eb0_srcObj) == 0xC, "Struct_1414c7eb0_srcObj layout");
 }
@@ -19,8 +19,8 @@ namespace {
 struct Struct_1414c7eb0_dst {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* stack;                        // 08  src: GUESS (medium)
+    void* query;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c7eb0_dst) == 0x18, "Struct_1414c7eb0_dst layout");
 }
@@ -31,22 +31,22 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" char* sub_1414c7eb0(Struct_1414c7eb0_dst* dst /* src: GUESS (high) */, Struct_1414c7950* src /* src: GUESS (high) */) {
     dst->unk00 = *(int*)src;
     volatile long* srcRefCount = *(volatile long**)&src->unk08;  // src: GUESS (medium) refcount block at +8
-    volatile long* dstRefCount = (volatile long*)dst->unk08;  // src: GUESS (medium) refcount block at +8
+    volatile long* dstRefCount = (volatile long*)dst->stack;  // src: GUESS (medium) refcount block at +8
     if (srcRefCount != dstRefCount) {
         if (srcRefCount)
             _InterlockedIncrement(srcRefCount);
-        *(volatile long**)&dst->unk08 = srcRefCount;
+        *(volatile long**)&dst->stack = srcRefCount;
         if (dstRefCount && _InterlockedExchangeAdd(dstRefCount, -1) == 1) {
             BSScript_Stack_Dtor((BSScript__Stack*)dstRefCount);
             operator_delete_sized((char*)dstRefCount, 0xa0);
         }
     }
     Struct_1414c7eb0_srcObj* srcObj = (Struct_1414c7eb0_srcObj*)*(char**)&src->unk10;  // src: GUESS (medium) refcounted object at +0x10
-    BSScript__Internal__RawFuncCallQuery* dstObj = (BSScript__Internal__RawFuncCallQuery*)dst->unk10;  // src: GUESS (medium) refcounted object at +0x10 [retyped dstObj -> BSScript__Internal__RawFuncCallQuery: GUESS (confidence: medium), read off the code]
+    BSScript__Internal__RawFuncCallQuery* dstObj = (BSScript__Internal__RawFuncCallQuery*)dst->query;  // src: GUESS (medium) refcounted object at +0x10 [retyped dstObj -> BSScript__Internal__RawFuncCallQuery: GUESS (confidence: medium), read off the code]
     if ((char*)srcObj != (char*)dstObj) {
         if (srcObj)
-            _InterlockedIncrement((volatile long*)&srcObj->unk08);
-        dst->unk10 = srcObj;
+            _InterlockedIncrement((volatile long*)&srcObj->refCount);
+        dst->query = srcObj;
         if (dstObj && _InterlockedExchangeAdd((volatile long*)&dstObj->_refCount, -1) == 1)
             ((void (*)(void*, int))(*(BSScript__Internal__RawFuncCallQuery_vtbl**)dstObj)->__vecDelDtor)(dstObj, 1);
     }

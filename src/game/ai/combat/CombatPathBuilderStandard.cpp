@@ -220,7 +220,7 @@ static_assert(sizeof(Struct_1408e0290_PathSolution_obj) == 0x10, "Struct_1408e02
 namespace {
 // Struct_1408e0290_p70: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408e0290_p70 {
-    void* unk00;  // 00
+    void* cell;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408e0290_p70) == 0x8, "Struct_1408e0290_p70 layout");
 }
@@ -230,9 +230,9 @@ namespace {
 // Struct_1408e0290_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408e0290_arr {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int virtualNodeCapacity;  // 08  src: GUESS (low) (field of BSPathingSolution)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* virtualNodes;  // 10  src: GUESS (low) (field of BSPathingSolution)
     unsigned char _pad_18[0x68];
     unsigned int count;  // 80  src: GUESS (low)
     unsigned char _pad_84[0x8];
@@ -551,14 +551,14 @@ namespace {
 // Struct_1408e0c90_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408e0c90_a1_2 {
     unsigned char _pad_0[0x50];
-    unsigned char unk50[0xB0];          // 50  src: SHAPE (embedded object: address only)
-    void* unk100;                       // 100
+    unsigned char goalLocation[0xB0];          // 50  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of CombatPathBuilderStandard)
+    void* startNodes;                       // 100  src: GUESS (low)
     unsigned char _pad_108[0x8];
-    int unk110;  // 110
+    int startNodeCount;  // 110  src: GUESS (low)
     unsigned char _pad_114[0x74];
-    void* unk188;  // 188
+    void* goalNodes;  // 188  src: GUESS (low)
     unsigned char _pad_190[0x8];
-    int unk198;  // 198
+    int goalNodeCount;  // 198  src: GUESS (low)
     unsigned char _pad_19C[0x4];
 };
 static_assert(sizeof(Struct_1408e0c90_a1_2) == 0x1A0, "Struct_1408e0c90_a1_2 layout");
@@ -940,14 +940,14 @@ void CombatPathBuilderStandard::BuildHighLevelPath() {
     }
 
     Struct_1408e0290_p70* cellHolder = (Struct_1408e0290_p70*)BSPathingLocation_GetCell((char*)startPos);  // src: GUESS (low) (resolved start handle)
-    BSPathingCell* obj = (BSPathingCell*)cellHolder->unk00;
+    BSPathingCell* obj = (BSPathingCell*)cellHolder->cell;
     if (obj && obj->QAttached()) {
         Struct_1408e0290_arr* arr = (Struct_1408e0290_arr*)self->solution;  // src: GUESS (medium) (element array of the route)
         uint32_t count = arr->count;  // src: GUESS (medium) (element count)
         uint32_t lastIdx = count - 1;  // src: GUESS (low) (index of last usable element)
         if (count > 1) {
             while (true) {
-                char* base = arr->unk08 < 0 ? (char*)&arr->unk10 : (char*)arr->unk10;
+                char* base = arr->virtualNodeCapacity < 0 ? (char*)&arr->virtualNodes : (char*)arr->virtualNodes;
                 Opaque_1408e0290_elem* elem = (Opaque_1408e0290_elem*)&((Struct_1408e0290_a1_el*)base)[(uint64_t)candIdx];
                 BSPathingCell* eobj = *(BSPathingCell**)BSPathingLocation_GetCell((char*)elem);
                 if (!eobj || !eobj->QAttached() || BSVirtualPathingNode_IsVirtualTeleportDoorNode((char*)elem)) {
@@ -970,9 +970,9 @@ void CombatPathBuilderStandard::BuildHighLevelPath() {
         Struct_1408e0290_arr* arr2 = (Struct_1408e0290_arr*)self->solution;  // src: GUESS (medium) (element array after re-sort)
         int32_t idx = arr2->index;  // src: GUESS (low) (chosen element index)
         if (idx >= 0) {
-            char* base2 = (char*)&arr2->unk10;
-            if (arr2->unk08 >= 0) {
-                base2 = (char*)arr2->unk10;
+            char* base2 = (char*)&arr2->virtualNodes;
+            if (arr2->virtualNodeCapacity >= 0) {
+                base2 = (char*)arr2->virtualNodes;
             }
             outRec = (uint32_t*)&((Struct_1408e0290_base2_el*)base2)[(int64_t)idx];
         }
@@ -1141,21 +1141,21 @@ void CombatPathBuilderStandard::BuildStraightPath() {
     CombatPathBuilderT* pathBuilder = (CombatPathBuilderT*)this;
     Struct_1408df400* pathRequest = pathBuilder->request;  // src: GUESS (confidence: medium)
     if ((pathRequest->unk104 & 6) == 0) {
-        if (CombatPathBuilder_CheckNavmeshPath(pathBuilder, &pathBuilder->startLocation[0], ((Struct_1408e0c90_a1_2*)pathBuilder)->unk50)) {
+        if (CombatPathBuilder_CheckNavmeshPath(pathBuilder, &pathBuilder->startLocation[0], ((Struct_1408e0c90_a1_2*)pathBuilder)->goalLocation)) {
             int i = 0;
-            if ((((Struct_1408e0c90_a1_2*)pathBuilder)->unk110) - 1 > 0) {
+            if ((((Struct_1408e0c90_a1_2*)pathBuilder)->startNodeCount) - 1 > 0) {
                 do {
                     char* mgr = (char*)pathBuilder->solution;
-                    const Obj48* src = (const Obj48*)&((Struct_1408e0c90_unk188_el*)(((Struct_1408e0c90_a1_2*)pathBuilder)->unk100))[i];
+                    const Obj48* src = (const Obj48*)&((Struct_1408e0c90_unk188_el*)(((Struct_1408e0c90_a1_2*)pathBuilder)->startNodes))[i];
                     PushEntry(mgr, *src);
                     ++i;
-                } while (i < (((Struct_1408e0c90_a1_2*)pathBuilder)->unk110) - 1);
+                } while (i < (((Struct_1408e0c90_a1_2*)pathBuilder)->startNodeCount) - 1);
             }
             BSTArray_Add_f9830(pathBuilder->solution, &pathBuilder->startLocation[0], &NiPoint3_ZERO);
-            BSTArray_Add_f9830(pathBuilder->solution, ((Struct_1408e0c90_a1_2*)pathBuilder)->unk50, &NiPoint3_ZERO);
-            for (int j = (((Struct_1408e0c90_a1_2*)pathBuilder)->unk198) - 2; j >= 0; --j) {
+            BSTArray_Add_f9830(pathBuilder->solution, ((Struct_1408e0c90_a1_2*)pathBuilder)->goalLocation, &NiPoint3_ZERO);
+            for (int j = (((Struct_1408e0c90_a1_2*)pathBuilder)->goalNodeCount) - 2; j >= 0; --j) {
                 char* mgr = (char*)pathBuilder->solution;
-                const Obj48* src = (const Obj48*)&((Struct_1408e0c90_unk188_el*)(((Struct_1408e0c90_a1_2*)pathBuilder)->unk188))[j];
+                const Obj48* src = (const Obj48*)&((Struct_1408e0c90_unk188_el*)(((Struct_1408e0c90_a1_2*)pathBuilder)->goalNodes))[j];
                 PushEntry(mgr, *src);
             }
             pathBuilder->state = 3;

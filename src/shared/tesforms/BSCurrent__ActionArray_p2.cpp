@@ -59,9 +59,9 @@ namespace {
 // Struct_140fcc700_v: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fcc700_v {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
+    unsigned char tailVector[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char extraVector[0x10];          // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char extraEndVector[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fcc700_v) == 0x38, "Struct_140fcc700_v layout");
 }
@@ -201,19 +201,19 @@ char* BSCurrent__ActionArray::Add_140fcc700(void* head__p, void* tail__p, char* 
     if (!v)
         return 0;
     memcpy(v, head, 16);
-    memcpy(&v->unk10, tail, 16);
+    memcpy(&v->tailVector, tail, 16);
     if (type == 0) {
-        memcpy(&v->unk20, kVec4_Zero_copy3, 16);
+        memcpy(&v->extraVector, kVec4_Zero_copy3, 16);
     } else if (type == 1) {
-        memcpy(&v->unk20, extra0, 16);
+        memcpy(&v->extraVector, extra0, 16);
     } else if (type == 2 || type == 3) {
-        memcpy(&v->unk20, extra0, 16);
-        memcpy(&v->unk30, extra1, 16);
+        memcpy(&v->extraVector, extra0, 16);
+        memcpy(&v->extraEndVector, extra1, 16);
     }
     float k[4];  // src: GUESS (low) header scratch copy
-    memcpy(k, &v->unk20, 16);
+    memcpy(k, &v->extraVector, 16);
     memcpy(&k[3], &type, 4);  // stamp type into the last float slot of the header
-    memcpy(&v->unk20, k, 16);
+    memcpy(&v->extraVector, k, 16);
     return (char*)v;
 }
 

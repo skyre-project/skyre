@@ -12,7 +12,7 @@ struct Struct_1412b9cb0_a1 {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
     char* unk10;                        // 10
-    unsigned char unk18;                // 18
+    unsigned char isBundle;                // 18  src: GUESS (medium)
     unsigned char _pad_19[0x7];
 };
 static_assert(sizeof(Struct_1412b9cb0_a1) == 0x20, "Struct_1412b9cb0_a1 layout");
@@ -101,7 +101,7 @@ extern "C" int64_t sub_1412b9cb0(Struct_1412b9cb0_a1* self /* src: GUESS (medium
         ResultHolder res;
         CallbackStorage cb;
 
-        if (self->unk18) {
+        if (self->isBundle) {
             req.f10 = self->unk10;
             cb.storage[0] = &vtbl_141addd18;
             cb.callablePtr = (void***)(&cb.storage[0]);

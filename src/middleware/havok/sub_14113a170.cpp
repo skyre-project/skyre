@@ -8,9 +8,9 @@ namespace {
 // Struct_14113a170_skipNode: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_14113a170_skipNode {
     unsigned char _pad_0[0x20];
-    unsigned long long unk20;           // 20
-    int unk28;                          // 28
-    int unk2C;                          // 2C
+    unsigned long long userData;           // 20  src: GUESS (medium)
+    int rightIndex;                          // 28  src: GUESS (medium)
+    int nextIndex;                          // 2C  src: GUESS (medium)
 };
 }
 
@@ -18,7 +18,7 @@ namespace {
 // Struct_14113a170_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14113a170_a1_2 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char rootNode[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14113a170_a1_2) == 0x18, "Struct_14113a170_a1_2 layout");
 }
@@ -27,8 +27,8 @@ namespace {
 // Struct_14113a170_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14113a170_a1 {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char rootNode[0x10];          // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char nodeManager[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14113a170_a1) == 0x28, "Struct_14113a170_a1 layout");
 }
@@ -45,7 +45,7 @@ extern "C" int sub_14113a170(Struct_14113a170_a1* tree /* src: GUESS (medium) */
     if (!tree)
         return 0;
 
-    __m128* node = *reinterpret_cast<__m128**>((char*)((Struct_14113a170_a1_2*)tree)->unk10);
+    __m128* node = *reinterpret_cast<__m128**>((char*)((Struct_14113a170_a1_2*)tree)->rootNode);
     if (!node)
         return 0;
 
@@ -65,14 +65,14 @@ extern "C" int sub_14113a170(Struct_14113a170_a1* tree /* src: GUESS (medium) */
 
     do {
         __m128 boxMin = _mm_sub_ps(node[0], pad);
-        int skipIdx = ((Struct_14113a170_skipNode*)node)->unk2C;
+        int skipIdx = ((Struct_14113a170_skipNode*)node)->nextIndex;
         __m128 boxMax = _mm_add_ps(node[1], pad);
 
         __m128* skipNode;
         if (skipIdx == 0x7FFFFFFF)
             skipNode = nullptr;
         else
-            skipNode = reinterpret_cast<__m128*>(hkAabbTreeNodeManager_getNode((char*)&tree->unk20, reinterpret_cast<char*>(static_cast<uintptr_t>(static_cast<uint32_t>(skipIdx)))));
+            skipNode = reinterpret_cast<__m128*>(hkAabbTreeNodeManager_getNode((char*)&tree->nodeManager, reinterpret_cast<char*>(static_cast<uintptr_t>(static_cast<uint32_t>(skipIdx)))));
 
         __m128 t0 = _mm_mul_ps(_mm_sub_ps(boxMin, rayStart), invDelta);
         __m128 t1 = _mm_mul_ps(_mm_sub_ps(boxMax, rayStart), invDelta);
@@ -86,9 +86,9 @@ extern "C" int sub_14113a170(Struct_14113a170_a1* tree /* src: GUESS (medium) */
         __m128 tExit = _mm_min_ps(_mm_min_ps(tMax, maxT), maxYZ);
 
         if ((_mm_movemask_ps(_mm_cmplt_ps(tEnter, tExit)) & 1) != 0) {
-            if (((Struct_14113a170_skipNode*)node)->unk28 >= 0) {
-                int childIdx = *(int*)&((Struct_14113a170_skipNode*)node)->unk20;
-                node = reinterpret_cast<__m128*>(hkAabbTreeNodeManager_getNode((char*)&tree->unk20, reinterpret_cast<char*>(static_cast<uintptr_t>(static_cast<uint32_t>(childIdx)))));
+            if (((Struct_14113a170_skipNode*)node)->rightIndex >= 0) {
+                int childIdx = *(int*)&((Struct_14113a170_skipNode*)node)->userData;
+                node = reinterpret_cast<__m128*>(hkAabbTreeNodeManager_getNode((char*)&tree->nodeManager, reinterpret_cast<char*>(static_cast<uintptr_t>(static_cast<uint32_t>(childIdx)))));
                 continue;
             }
             if (hitCallback) {
@@ -96,7 +96,7 @@ extern "C" int sub_14113a170(Struct_14113a170_a1* tree /* src: GUESS (medium) */
                 __m128 v = _mm_set_ss(newMaxT);
                 maxT = _mm_shuffle_ps(v, v, 0);
             } else if (hitOut) {
-                *hitOut++ = *(uint64_t*)&((Struct_14113a170_skipNode*)node)->unk20;
+                *hitOut++ = *(uint64_t*)&((Struct_14113a170_skipNode*)node)->userData;
                 if (count >= hitLimit)
                     return count;
             }

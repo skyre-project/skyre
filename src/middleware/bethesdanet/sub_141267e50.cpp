@@ -6,7 +6,7 @@ namespace {
 // Struct_141267e50_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141267e50_v13 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141267e50_v13) == 0xC, "Struct_141267e50_v13 layout");
 }
@@ -15,8 +15,8 @@ namespace {
 // Struct_141267e50_v22: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141267e50_v22 {
     char* unk00;                        // 00
-    unsigned char unk08[0x4];           // 08  src: SHAPE (embedded object: address only)
-    int unk0C;                          // 0C
+    unsigned char refCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int weakCount;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141267e50_v22) == 0x10, "Struct_141267e50_v22 layout");
 }
@@ -25,7 +25,7 @@ namespace {
 // Struct_141267e50_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141267e50_v9 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141267e50_v9) == 0xC, "Struct_141267e50_v9 layout");
 }
@@ -34,7 +34,7 @@ namespace {
 // Struct_141267e50_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141267e50_v11 {
     unsigned char _pad_0[0x18];
-    long long unk18;  // 18
+    long long sortKey;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141267e50_v11) == 0x20, "Struct_141267e50_v11 layout");
 }
@@ -62,7 +62,7 @@ extern "C" __int64 sub_141267e50(Elem* e, __int64 holeIndex /* src: GUESS (mediu
             Struct_141267e50_v9* valueBlock = (Struct_141267e50_v9*)valuePtr[1];
             parentIndex = (holeIndex - 1) >> 1;
             if (valueBlock) {
-                _InterlockedIncrement((volatile long*)&valueBlock->unk08);
+                _InterlockedIncrement((volatile long*)&valueBlock->refCount);
                 valueBlock = (Struct_141267e50_v9*)valuePtr[1];
             }
             Struct_141267e50_v11* value = (Struct_141267e50_v11*)valuePtr[0];
@@ -70,12 +70,12 @@ extern "C" __int64 sub_141267e50(Elem* e, __int64 holeIndex /* src: GUESS (mediu
             Elem* element = &e[parentIndex];
             Struct_141267e50_v13* parentBlock = (Struct_141267e50_v13*)element->c;
             if (parentBlock) {
-                _InterlockedIncrement((volatile long*)&parentBlock->unk08);
+                _InterlockedIncrement((volatile long*)&parentBlock->refCount);
                 parentBlock = (Struct_141267e50_v13*)element->c;
                 value = (Struct_141267e50_v11*)savedValue;
             }
             __int64 parentKey = *(__int64*)(*(char**)element + 0x18);
-            __int64 unk18 = value->unk18;
+            __int64 unk18 = value->sortKey;
             relUse((char*)parentBlock);
             relUse((char*)valueBlock);
             if (parentKey >= unk18)
@@ -101,10 +101,10 @@ extern "C" __int64 sub_141267e50(Elem* e, __int64 holeIndex /* src: GUESS (mediu
     Struct_141267e50_v22* oldBlock = (Struct_141267e50_v22*)dst->c;
     dst->c = insertedBlock;
     if (oldBlock) {
-        result = _InterlockedExchangeAdd((volatile long*)&oldBlock->unk08, -1);
+        result = _InterlockedExchangeAdd((volatile long*)&oldBlock->refCount, -1);
         if ((int)result == 1) {
             result = (*(__int64 (**)(void*))(oldBlock->unk00))(oldBlock);
-            if (_InterlockedExchangeAdd((volatile long*)&oldBlock->unk0C, -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&oldBlock->weakCount, -1) == 1)
                 return (*(__int64 (**)(void*))(oldBlock->unk00 + 8))(oldBlock);
         }
     }

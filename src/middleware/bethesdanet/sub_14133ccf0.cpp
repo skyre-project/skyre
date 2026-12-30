@@ -9,7 +9,7 @@ namespace {
 // Struct_14133ccf0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14133ccf0_a2 {
     unsigned char _pad_0[0x38];
-    unsigned long long unk38;  // 38
+    unsigned long long callback;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14133ccf0_a2) == 0x40, "Struct_14133ccf0_a2 layout");
 }
@@ -141,18 +141,18 @@ extern "C" int64_t sub_14133ccf0(const char* a1, Struct_14133ccf0_a2* callback /
                 asyncReq[0] = (uint64_t)vtbl_141aef710;
                 uint64_t* fnDst = asyncReq + 9;
                 fnDst[7] = 0;
-                uint64_t fnImpl = callback->unk38;
+                uint64_t fnImpl = callback->callback;
                 if (fnImpl) {
                     if (fnImpl == (uint64_t)callback) {
                         fnDst[7] = (*(uint64_t (**)(uint64_t, uint64_t*))(*(uint64_t*)fnImpl + 0x8))(fnImpl, fnDst);
-                        uint64_t curImpl = callback->unk38;
+                        uint64_t curImpl = callback->callback;
                         if (curImpl) {
                             (*(void (**)(uint64_t, bool))(*(uint64_t*)curImpl + 0x20))(curImpl, curImpl != (uint64_t)callback);
-                            callback->unk38 = 0;
+                            callback->callback = 0;
                         }
                     } else {
                         fnDst[7] = fnImpl;
-                        callback->unk38 = 0;
+                        callback->callback = 0;
                     }
                 }
             } else {
@@ -182,10 +182,10 @@ extern "C" int64_t sub_14133ccf0(const char* a1, Struct_14133ccf0_a2* callback /
         }
     }
 
-    uint64_t fnImpl = callback->unk38;
+    uint64_t fnImpl = callback->callback;
     if (fnImpl) {
         (*(void (**)(uint64_t, bool))(*(uint64_t*)fnImpl + 0x20))(fnImpl, fnImpl != (uint64_t)callback);
-        callback->unk38 = 0;
+        callback->callback = 0;
     }
 
     return handle;

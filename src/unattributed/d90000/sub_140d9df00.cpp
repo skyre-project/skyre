@@ -14,9 +14,9 @@ namespace {
 // Struct_140d9df00_subobj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d9df00_subobj {
     unsigned char _pad_0[0x180];
-    char* unk180;  // 180
+    char* editorKit;  // 180  src: GUESS (medium)
     unsigned char _pad_188[0x2458];
-    unsigned int unk25E0;  // 25E0
+    unsigned int flags;  // 25E0  src: GUESS (medium)
     unsigned char _pad_25E4[0x4];
 };
 static_assert(sizeof(Struct_140d9df00_subobj) == 0x25E8, "Struct_140d9df00_subobj layout");
@@ -27,15 +27,15 @@ namespace {
 struct Struct_140d9df00_self {
     Struct_140d9df00_unk00* unk00;  // 00
     unsigned char _pad_8[0x110];
-    Struct_140d9df00_subobj* unk118;  // 118
+    Struct_140d9df00_subobj* docView;  // 118  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d9df00_self) == 0x120, "Struct_140d9df00_self layout");
 }
 extern "C" void GFxTextEditorKit_ClearWideCursor(char* obj);  // 140e513a0
 
 extern "C" long long sub_140d9df00(Struct_140d9df00_self* self, bool flag /* src: GUESS (medium) */) {
-    Struct_140d9df00_subobj* subobj = self->unk118;  // src: GUESS (low)
-    Struct_140d9df00* inner = (Struct_140d9df00*)subobj->unk180;  // src: GUESS (low)
+    Struct_140d9df00_subobj* subobj = self->docView;  // src: GUESS (low)
+    Struct_140d9df00* inner = (Struct_140d9df00*)subobj->editorKit;  // src: GUESS (low)
     if (inner) {
         if (flag)
             inner->unk88 |= 0x100;
@@ -43,7 +43,7 @@ extern "C" long long sub_140d9df00(Struct_140d9df00_self* self, bool flag /* src
             GFxTextEditorKit_ClearWideCursor((char*)inner);  // retail passes it (Hex-Rays dropped the argument, 2026-11-11)
         subobj = (Struct_140d9df00_subobj*)(*(char* (**)(void*))(self->unk00)->unkA8)(self);  // reused: virtual call result
         if (subobj)
-            subobj->unk25E0 |= 0x400;
+            subobj->flags |= 0x400;
     }
     return (long long)subobj;
 }

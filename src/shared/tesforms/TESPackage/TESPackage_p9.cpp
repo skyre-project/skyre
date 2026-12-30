@@ -11,9 +11,9 @@ namespace {
 // Struct_140497580_child: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140497580_child {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    char* unk10;                        // 10
-    char* unk18;                        // 18
+    char* location;                        // 08  src: GUESS (medium)
+    char* otherLocation;                        // 10  src: GUESS (low)
+    char* dialogueLocation;                        // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140497580_child) == 0x20, "Struct_140497580_child layout");
 }
@@ -58,20 +58,20 @@ long long TESPackage::GetPackageSearchLocation() {
     Struct_140497580_child* child = (Struct_140497580_child*)this->data;  // src: GUESS (low) (linked child record of package data)
     if (child != 0) {
         if (kind == 0xF || kind == 0x1C)
-            child = (Struct_140497580_child*)child->unk18;
+            child = (Struct_140497580_child*)child->dialogueLocation;
         else if (kind == 3)
-            child = (Struct_140497580_child*)child->unk08;
+            child = (Struct_140497580_child*)child->location;
         else if (kind == 2)
-            child = (Struct_140497580_child*)child->unk08;
+            child = (Struct_140497580_child*)child->location;
         else if (kind == 9)
-            child = (Struct_140497580_child*)child->unk08;
+            child = (Struct_140497580_child*)child->location;
         else if (kind == 8)
-            child = (Struct_140497580_child*)child->unk08;
+            child = (Struct_140497580_child*)child->location;
         else if (kind == 1)
-            child = (Struct_140497580_child*)child->unk08;
+            child = (Struct_140497580_child*)child->location;
         else {
             if (kind != 0x10) goto L_tail;
-            child = (Struct_140497580_child*)child->unk10;
+            child = (Struct_140497580_child*)child->otherLocation;
         }
         if (child != 0 && PackageLocation_GetLocType((PackageLocation*)child) == 7) return reinterpret_cast<long long>(this->packLoc);
     }

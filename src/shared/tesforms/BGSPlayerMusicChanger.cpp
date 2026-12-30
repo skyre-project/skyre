@@ -95,7 +95,7 @@ struct Struct_1405eb1e0_DAT_143211a20 {
     long long unk58;                    // 58
     unsigned char unk60;                // 60
     unsigned char _pad_61[0xF];
-    long long unk70;  // 70
+    long long lastCellMusic;  // 70  src: GUESS (low) (field of BGSPlayerMusicChanger)
 };
 static_assert(sizeof(Struct_1405eb1e0_DAT_143211a20) == 0x78, "Struct_1405eb1e0_DAT_143211a20 layout");
 }
@@ -232,7 +232,7 @@ long long* BGSPlayerMusicChanger::GetSingleton() {
         ((Struct_1405eb1e0_DAT_143211a20*)g_BGSPlayerMusicChanger)->unk00 = BGSPlayerMusicChanger_vftable;
         ((Struct_1405eb1e0_DAT_143211a20*)g_BGSPlayerMusicChanger)->unk08 = BGSPlayerMusicChanger_vftable_BSTEventSink;
         ((BGSPlayerMusicChanger*)g_BGSPlayerMusicChanger)->player = nullptr;
-        ((Struct_1405eb1e0_DAT_143211a20*)g_BGSPlayerMusicChanger)->unk70 = 0;
+        ((Struct_1405eb1e0_DAT_143211a20*)g_BGSPlayerMusicChanger)->lastCellMusic = 0;
         crt_atexit(sub_141792620);
         crt_Init_thread_footer(&BGSSaveLoadGlobalData_LoadLocationData_guard);
         return (long long*)&g_BGSPlayerMusicChanger;

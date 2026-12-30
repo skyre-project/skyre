@@ -8,7 +8,7 @@ namespace {
 // Struct_140b028e0_indices: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140b028e0_indices {
     unsigned char _pad_0[0x40];
-    float unk40;  // 40
+    float blendWeight;  // 40  src: GUESS (medium)
 };
 }
 
@@ -16,7 +16,7 @@ namespace {
 // Struct_140b028e0_count: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140b028e0_count {
     unsigned char _pad_0[0x40];
-    float unk40;  // 40
+    float blendWeight;  // 40  src: GUESS (medium)
 };
 }
 
@@ -24,7 +24,7 @@ namespace {
 // Struct_140b028e0_last: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b028e0_last {
     unsigned char _pad_0[0x40];
-    float unk40;  // 40
+    float blendWeight;  // 40  src: GUESS (medium)
 };
 }
 
@@ -32,7 +32,7 @@ namespace {
 // Struct_140b028e0_idx: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b028e0_idx {
     unsigned char _pad_0[0x40];
-    float unk40;  // 40
+    float blendWeight;  // 40  src: GUESS (medium)
 };
 }
 
@@ -40,7 +40,7 @@ namespace {
 // Struct_140b028e0_idx_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140b028e0_idx_b {
     unsigned char _pad_0[0x40];
-    float unk40;  // 40
+    float blendWeight;  // 40  src: GUESS (medium)
 };
 }
 
@@ -89,8 +89,8 @@ extern "C" void sub_140b028e0(hkbBlenderGenerator* self) {
     } else {
         short* indices = arr->data;
         char** table = (char**)self->children.data;
-        minVal = ((Struct_140b028e0_indices*)(table[indices[0]]))->unk40;
-        maxVal = ((Struct_140b028e0_count*)(table[indices[count - 1]]))->unk40;
+        minVal = ((Struct_140b028e0_indices*)(table[indices[0]]))->blendWeight;
+        maxVal = ((Struct_140b028e0_count*)(table[indices[count - 1]]))->blendWeight;
     }
 
     float curVal = self->blendParameter;
@@ -118,8 +118,8 @@ extern "C" void sub_140b028e0(hkbBlenderGenerator* self) {
     if (idx == 0 && flag) {
         short* indices = arr->data;
         char** table = (char**)self->children.data;
-        float firstVal = ((Struct_140b028e0_indices*)(table[indices[0]]))->unk40;
-        float lastVal = ((Struct_140b028e0_count*)(table[indices[count - 1]]))->unk40;
+        float firstVal = ((Struct_140b028e0_indices*)(table[indices[0]]))->blendWeight;
+        float lastVal = ((Struct_140b028e0_count*)(table[indices[count - 1]]))->blendWeight;
         float denom = (self->maxCyclicBlendParameter - lastVal) + (firstVal - self->minCyclicBlendParameter);
         self->endIntervalWeight = 1.0f - ((firstVal - minVal) / denom);
     } else if (idx >= count) {
@@ -128,8 +128,8 @@ extern "C" void sub_140b028e0(hkbBlenderGenerator* self) {
             short* indices = arr->data;
             idx = 0;
             char** table = (char**)self->children.data;
-            float lastVal = ((Struct_140b028e0_last*)(table[indices[last]]))->unk40;
-            float firstVal = ((Struct_140b028e0_indices*)(table[indices[0]]))->unk40;
+            float lastVal = ((Struct_140b028e0_last*)(table[indices[last]]))->blendWeight;
+            float firstVal = ((Struct_140b028e0_indices*)(table[indices[0]]))->blendWeight;
             float denom = (firstVal - self->minCyclicBlendParameter) + (self->maxCyclicBlendParameter - lastVal);
             self->endIntervalWeight = (minVal - lastVal) / denom;
         } else {
@@ -139,8 +139,8 @@ extern "C" void sub_140b028e0(hkbBlenderGenerator* self) {
     } else {
         short* indices = arr->data;
         char** table = (char**)self->children.data;
-        float prevVal = ((Struct_140b028e0_idx*)(table[indices[idx - 1]]))->unk40;
-        float nextVal = ((Struct_140b028e0_idx_b*)(table[indices[idx]]))->unk40;
+        float prevVal = ((Struct_140b028e0_idx*)(table[indices[idx - 1]]))->blendWeight;
+        float nextVal = ((Struct_140b028e0_idx_b*)(table[indices[idx]]))->blendWeight;
         self->endIntervalWeight = (minVal - prevVal) / (nextVal - prevVal);
     }
 

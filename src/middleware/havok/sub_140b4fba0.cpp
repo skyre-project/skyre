@@ -15,13 +15,13 @@ namespace {
 struct Struct_140b4fba0_o {
     unsigned char _pad_0[0x30];
     unsigned char atoms_transforms_transformA[0x10];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x10];          // 50  src: SHAPE (embedded object: address only)
-    unsigned char unk60[0x10];          // 60  src: SHAPE (embedded object: address only)
+    unsigned char axisAPerp[0x10];          // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char axisACross[0x10];          // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char pivotA[0x10];          // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char atoms_transforms_transformB[0x10];          // 70  src: SHAPE (embedded object: address only)
-    unsigned char unk80[0x10];          // 80  src: SHAPE (embedded object: address only)
-    unsigned char unk90[0x10];          // 90  src: SHAPE (embedded object: address only)
-    unsigned char unkA0[0x8];           // A0  src: SHAPE (embedded object: address only)
+    unsigned char axisBPerp[0x10];          // 80  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char axisBCross[0x10];          // 90  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char pivotB[0x8];           // A0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b4fba0_o) == 0xA8, "Struct_140b4fba0_o layout");
 }
@@ -52,15 +52,15 @@ __forceinline __m128 crossv(__m128 a, __m128 b) {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __m128* sub_140b4fba0(Struct_140b4fba0_o* o, __m128* pivotA /* src: GUESS (medium) */, __m128* pivotB /* src: GUESS (medium) */, __m128* axisA /* src: GUESS (medium) */, __m128* axisB /* src: GUESS (medium) */, __m128* axisAPerp /* src: GUESS (medium) */, __m128* axisBPerp /* src: GUESS (medium) */) {
-    *(__m128*)o->unk60 = _mm_load_ps((const float*)pivotA);
-    *(__m128*)o->unkA0 = _mm_load_ps((const float*)pivotB);
+    *(__m128*)o->pivotA = _mm_load_ps((const float*)pivotA);
+    *(__m128*)o->pivotB = _mm_load_ps((const float*)pivotB);
     *(__m128*)o->atoms_transforms_transformA = nrmScale(_mm_load_ps((const float*)axisA));
     __m128 axisAPerpUnit = nrmScale(_mm_load_ps((const float*)axisAPerp));
-    *(__m128*)o->unk40 = axisAPerpUnit;
-    *(__m128*)o->unk50 = crossv(*(__m128*)o->atoms_transforms_transformA, axisAPerpUnit);
+    *(__m128*)o->axisAPerp = axisAPerpUnit;
+    *(__m128*)o->axisACross = crossv(*(__m128*)o->atoms_transforms_transformA, axisAPerpUnit);
     *(__m128*)o->atoms_transforms_transformB = nrmScale(_mm_load_ps((const float*)axisB));
     __m128 axisBPerpUnit = nrmScale(_mm_load_ps((const float*)axisBPerp));
-    *(__m128*)o->unk80 = axisBPerpUnit;
-    *(__m128*)o->unk90 = crossv(*(__m128*)o->atoms_transforms_transformB, axisBPerpUnit);
+    *(__m128*)o->axisBPerp = axisBPerpUnit;
+    *(__m128*)o->axisBCross = crossv(*(__m128*)o->atoms_transforms_transformB, axisBPerpUnit);
     return axisBPerp;
 }

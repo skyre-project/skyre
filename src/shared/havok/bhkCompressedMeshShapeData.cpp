@@ -559,10 +559,10 @@ namespace {
 // Struct_1410ab5f0_base: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410ab5f0_base {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x28];          // 18  src: SHAPE (embedded object: address only)
+    unsigned char wIndexMask[0x28];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of bhkCompressedMeshShapeData)
     int unk40;                          // 40
     unsigned char _pad_44[0xC];
-    int unk50;  // 50
+    int materials;  // 50  src: GUESS (low) (field of bhkCompressedMeshShapeData)
     unsigned char _pad_54[0x54];
     int unkA8;  // A8
     unsigned char _pad_AC[0xC];
@@ -1112,9 +1112,9 @@ __int64 bhkCompressedMeshShapeData::Destruct_1410ab5f0() {
     FreeArr((char*)base, 0xB0, 0xBC, 0x24);
     base->unkA8 = 0;
     FreeArr((char*)base, 0xA0, 0xAC, 0x14);
-    base->unk50 = 0;
+    base->materials = 0;
     FreeArr((char*)base, 0x48, 0x54, 0x10);
     base->unk40 = 0;
     FreeArr((char*)base, 0x38, 0x44, 0x50);
-    return hkArrayPair_Free(&base->unk18);
+    return hkArrayPair_Free(&base->wIndexMask);
 }

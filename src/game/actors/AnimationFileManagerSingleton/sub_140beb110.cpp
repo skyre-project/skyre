@@ -5,9 +5,9 @@ namespace {
 // Struct_140beb110_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140beb110_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    int unk18;  // 18
+    int size;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
     unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
 };
@@ -22,12 +22,12 @@ extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" void sub_140beb110(Struct_140beb110_self* self /* src: GUESS (medium) */) {
     try {
         BSTArray_dtor_1bff0(&self->unk20);
-        if (self->unk08) {
-            BSTArrayHeapAllocator_Deallocate(&self->unk08);
-            self->unk18 = 0;
+        if (self->entries) {
+            BSTArrayHeapAllocator_Deallocate(&self->entries);
+            self->size = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&self->unk18);
-        BSTArrayHeapAllocator_dtor(&self->unk08);
+        BSTArrayBase_dtor_e0ca0(&self->size);
+        BSTArrayHeapAllocator_dtor(&self->entries);
     } catch (...) {
         throw;
     }

@@ -23,7 +23,7 @@ namespace {
 // Struct_1408db740_refObj_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408db740_refObj_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408db740_refObj_2) == 0x10, "Struct_1408db740_refObj_2 layout");
 }
@@ -31,7 +31,7 @@ namespace {
 // Struct_1408db740_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408db740_refObj {
     unsigned char _pad_0[0x100];
-    unsigned int unk100;  // 100
+    unsigned int actor;  // 100  src: GUESS (medium)
     unsigned char _pad_104[0x24];
     unsigned int unk128;                // 128
     unsigned int unk12C;                // 12C
@@ -42,7 +42,7 @@ namespace {
 // Struct_1408db740_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408db740_src {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int actor;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1408db740_src) == 0x18, "Struct_1408db740_src layout");
@@ -76,11 +76,11 @@ void CombatPathRequestFlyingAttack::SetupRequest(void* src__p) {
     Struct_1408db740_src* src /* src: GUESS (low) */ = (Struct_1408db740_src*)src__p;
     Struct_1408db740_refObj* refObj = (self->unk00)->unk118;  // src: GUESS (medium)
     if (refObj)
-        _InterlockedIncrement((volatile long*)((Struct_1408db740_refObj_2*)refObj)->unk08);
-    refObj->unk100 = src->unk10;
+        _InterlockedIncrement((volatile long*)((Struct_1408db740_refObj_2*)refObj)->refCount);
+    refObj->actor = src->actor;
     refObj->unk128 = 0x46;
     refObj->unk12C = self->unk08;
     // Drop the temporary reference; the last release calls the object's slot 0 (destructor).
-    if (_InterlockedExchangeAdd((volatile long*)((Struct_1408db740_refObj_2*)refObj)->unk08, -1) == 1)
+    if (_InterlockedExchangeAdd((volatile long*)((Struct_1408db740_refObj_2*)refObj)->refCount, -1) == 1)
         ((PolymorphicObject*)((char*)refObj))->DeletingDtor(1);
 }

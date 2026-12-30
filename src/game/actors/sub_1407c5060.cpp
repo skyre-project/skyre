@@ -11,7 +11,7 @@ namespace {
 // Struct_1407c5060_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407c5060_record {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char size[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
     void* unk18;                        // 18
     unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
     unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
@@ -62,13 +62,13 @@ extern "C" long long sub_1407c5060() {
             BSTArrayHeapAllocator_ctor(record);
         } catch (...) { throw; }
         try {
-            BSTArrayBase_ctor(&record->unk10);
+            BSTArrayBase_ctor(&record->size);
         } catch (...) { throw; }
         void* arrA[2];  // src: GUESS (low) BSTArray init args
         arrA[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         arrA[1] = record;
         try {
-            BSTArrayBase_InitialReserve(&record->unk10, arrA, 0, 8);
+            BSTArrayBase_InitialReserve(&record->size, arrA, 0, 8);
         } catch (...) { throw; }
         arrA[0] = BSTArrayBase_IAllocatorFunctor_vftable;
         record->unk18 = 0;

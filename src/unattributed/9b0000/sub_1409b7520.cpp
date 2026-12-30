@@ -10,12 +10,12 @@ struct Struct_1409b7520_node;
 namespace {
 // Struct_1409b7520_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b7520_node {
-    int unk00;  // 00
+    int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* ref;                        // 08  src: GUESS (low)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-    Struct_1409b7520_node* unk20;       // 20
+    unsigned char firstName[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char secondName[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    Struct_1409b7520_node* next;       // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b7520_node) == 0x28, "Struct_1409b7520_node layout");
 }
@@ -33,9 +33,9 @@ extern "C" char sub_1409b7520(clib::BSTScatterTable* self /* src: GUESS (medium)
         return found;  // src: GUESS (low)
     // bucket count is a power of two, so (count - 1) works as a mask on the hash
     Struct_1409b7520_node* node = &((Struct_1409b7520_node*)buckets)[(hash & (unsigned)(self->capacity - 1))];  // src: GUESS (medium) bucket node
-    if (node->unk20) {
-        while (node->unk00 != *key) {
-            node = node->unk20;
+    if (node->next) {
+        while (node->key != *key) {
+            node = node->next;
             if ((char*)node == (char*)self->sentinel)
                 return found;  // src: GUESS (low)
         }
@@ -47,8 +47,8 @@ extern "C" char sub_1409b7520(clib::BSTScatterTable* self /* src: GUESS (medium)
             *dst = newRef;
             BSScript_BoundScript_DecRef((int*)oldRef);
         }
-        BSFixedString_assign_b11e0(dst + 1, &node->unk10);
-        BSFixedString_assign_b11e0(dst + 2, &node->unk18);
+        BSFixedString_assign_b11e0(dst + 1, &node->firstName);
+        BSFixedString_assign_b11e0(dst + 2, &node->secondName);
         return 1;
     }
     return found;  // src: GUESS (low)

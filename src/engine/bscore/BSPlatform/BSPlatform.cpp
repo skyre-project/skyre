@@ -18,9 +18,9 @@ namespace {
 // Struct_140595b40_r: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140595b40_r {
     unsigned char _pad_0[0x28];
-    unsigned char unk28[0x18];          // 28
+    unsigned char fileRecord[0x18];          // 28  src: GUESS (low)
     void* name;                        // 40  src: GUESS (low)
-    unsigned long long unk48;           // 48
+    unsigned long long size;           // 48  src: GUESS (medium)
     unsigned char _pad_50[0x28];
     void* unk78;                        // 78
     char unk80;                         // 80
@@ -167,11 +167,11 @@ long long BSPlatform::PopulateMarketplaceContent() {
                     MarketplaceContent_SetFileRecord(obj, fileRecord);
                 } else {
                     BSStringT_Assign((MarketplaceContentEntry*)obj, (const char*)rawName);
-                    Rec* fileRecord = (Rec*)Rec_ctor_e7ac0(&k, &r->unk28);
+                    Rec* fileRecord = (Rec*)Rec_ctor_e7ac0(&k, &r->fileRecord);
                     MarketplaceContent_SetFileRecord(obj, fileRecord);
                 }
                 BSString_Assign_0d190(obj + 0x60, (const char*)r->unk78);
-                MarketplaceContentEntry_SetSize((MarketplaceContentEntry*)obj, r->unk48);
+                MarketplaceContentEntry_SetSize((MarketplaceContentEntry*)obj, r->size);
                 sub_1415bd850(obj, r->unk81);
                 unsigned char enabled = (r->unk80 == 0 || r->unk81 != 0) ? 0 : 1;
                 sub_1415bd860(obj, enabled);

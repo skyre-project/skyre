@@ -9,7 +9,7 @@ namespace {
 // Struct_1411939c0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411939c0_a1 {
     unsigned char _pad_0[0x668];
-    unsigned char unk668[0x8];  // 668  src: SHAPE (embedded object: address only)
+    unsigned char tinyBins[0x8];  // 668  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411939c0_a1) == 0x670, "Struct_1411939c0_a1 layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_1411939c0_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411939c0_v14 {
     unsigned char _pad_0[0x20];
-    unsigned long long unk20;  // 20
+    unsigned long long useCount;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411939c0_v14) == 0x28, "Struct_1411939c0_v14 layout");
 }
@@ -50,12 +50,12 @@ extern "C" __int64 sub_1411939c0(Struct_141193720* self, unsigned long long size
             unsigned long long tinyIndex = (dataSize - 1) >> unk18;
             unsigned int i6 = tinyIndex;
             void** tinyBin = *(void***)((char*)heapAllocEngine + 0x10 * (i6 + 0x67));
-            if (tinyBin != (void**)((char*)((Struct_1411939c0_a1*)heapAllocEngine)->unk668 + 0x10 * i6) || (tinyBin = (void**)GHeapAllocEngine_allocSegmentTiny(heapAllocEngine, i6)) != 0)
+            if (tinyBin != (void**)((char*)((Struct_1411939c0_a1*)heapAllocEngine)->tinyBins + 0x10 * i6) || (tinyBin = (void**)GHeapAllocEngine_allocSegmentTiny(heapAllocEngine, i6)) != 0)
                 return TakeBlk((char*)heapAllocEngine, tinyBin, i6);
             unsigned long long binIndex = (dataSize - 1) >> heapAllocEngine->unk18;
             unsigned int i8 = binIndex;
             void** smallBin = *(void***)((char*)heapAllocEngine + 0x10 * (i8 + 0x67));
-            if (smallBin != (void**)((char*)((Struct_1411939c0_a1*)heapAllocEngine)->unk668 + 0x10 * i8) || (smallBin = (void**)GHeapAllocEngine_allocSegmentTiny(heapAllocEngine, i8)) != 0)
+            if (smallBin != (void**)((char*)((Struct_1411939c0_a1*)heapAllocEngine)->tinyBins + 0x10 * i8) || (smallBin = (void**)GHeapAllocEngine_allocSegmentTiny(heapAllocEngine, i8)) != 0)
                 return TakeBlk((char*)heapAllocEngine, smallBin, i8);
         }
     }
@@ -75,6 +75,6 @@ extern "C" __int64 sub_1411939c0(Struct_141193720* self, unsigned long long size
         }
         if (!limHandlerOK) return 0;
     }
-    ++allocSeg->unk20;
+    ++allocSeg->useCount;
     return result;
 }

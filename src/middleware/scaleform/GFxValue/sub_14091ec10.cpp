@@ -9,9 +9,9 @@ namespace {
 // Struct_14091ec10_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14091ec10_v3 {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int entryKind;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x10];
-    float unk20;  // 20
+    float sliderValue;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_14091ec10_v3) == 0x28, "Struct_14091ec10_v3 layout");
@@ -22,18 +22,18 @@ namespace {
 // field names: those of CraftingSubMenus::EnchantConstructMenu at the same offsets
 struct Struct_14091ec10_v2 {
     unsigned char _pad_0[0x38];
-    void* unk38;                        // 38
-    unsigned int unk40;                 // 40
+    void* menuInterface;                        // 38  src: GUESS (medium)
+    unsigned int menuType;                 // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
-    void* unk48;  // 48
+    void* menuObject;  // 48  src: GUESS (medium)
     unsigned char _pad_50[0xC8];
     void* listEntries;  // 118
     unsigned char _pad_120[0x8];
-    unsigned int unk128;  // 128
+    unsigned int listEntryCount;  // 128  src: GUESS (medium)
     unsigned char _pad_12C[0x74];
     void* craftItemPreview;  // 1A0
     unsigned char _pad_1A8[0x38];
-    long long unk1E0;  // 1E0
+    long long craftItem;  // 1E0  src: GUESS (low)
     unsigned char _pad_1E8[0x18];
     unsigned int sliderEnchantmentIndex;  // 200
     unsigned char _pad_204[0xC];
@@ -75,29 +75,29 @@ extern "C" long long sub_14091ec10(FxDelegateArgs* self) {
     Struct_14091ec10_v2* enchantConstructMenu = (Struct_14091ec10_v2*)self->_handler;
     if (self->_numArgs) {
         unsigned idx = enchantConstructMenu->sliderEnchantmentIndex;
-        if (idx < enchantConstructMenu->unk128) {
+        if (idx < enchantConstructMenu->listEntryCount) {
             Struct_14091ec10_v3* listEntry = (Struct_14091ec10_v3*)((char**)enchantConstructMenu->listEntries)[(long long)idx];
-            if (listEntry->unk0C == 0x10) {
-                float previousValue = listEntry->unk20;
-                listEntry->unk20 = *(double*)&self->_args->Value;
+            if (listEntry->entryKind == 0x10) {
+                float previousValue = listEntry->sliderValue;
+                listEntry->sliderValue = *(double*)&self->_args->Value;
                 CraftingSubMenus_EnchantConstructMenu_UpdateEnchantment(enchantConstructMenu);
                 if (enchantConstructMenu->chargeAmount < enchantConstructMenu->enchantmentCost) {
                     SendHUDMessage_ShowHUDMessage(sEnchantInsufficientCharge, 0, true);
                     void* c = TESAudio_GetNoActivationSound();
                     UIUtils_PlayMenuSound_92170((char*)c);
-                    listEntry->unk20 = previousValue;
+                    listEntry->sliderValue = previousValue;
                     CraftingSubMenus_EnchantConstructMenu_UpdateEnchantment(enchantConstructMenu);
                     Rec r;
                     r.a = 0;
                     r.b = 3;
                     r.c = previousValue;
-                    GFxValue_ObjectInterface_Invoke((void**)enchantConstructMenu->unk38, (char*)enchantConstructMenu->unk48, 0,
+                    GFxValue_ObjectInterface_Invoke((void**)enchantConstructMenu->menuInterface, (char*)enchantConstructMenu->menuObject, 0,
                                                     str_SetSliderValue, (char*)&r.a, 1,
-                                                    (enchantConstructMenu->unk40 & 0x8F) == 8);
+                                                    (enchantConstructMenu->menuType & 0x8F) == 8);
                 }
                 CraftingSubMenus_EnchantConstructMenu_SetFilter(enchantConstructMenu, enchantConstructMenu->enabledFilters, 0);
                 CraftingSubMenus_EnchantConstructMenu_UpdateEntryList(enchantConstructMenu, &enchantConstructMenu->listEntries, 0);
-                result = (char*)(enchantConstructMenu->unk1E0);
+                result = (char*)(enchantConstructMenu->craftItem);
                 if (result) {
                     Rec q;
                     q.a = 0;

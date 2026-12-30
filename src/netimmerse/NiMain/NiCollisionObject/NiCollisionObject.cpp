@@ -26,11 +26,11 @@ namespace {
 // Struct_14104d800_request: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14104d800_request {
     unsigned char _pad_0[0x10];
-    unsigned char unk10;  // 10
+    unsigned char flags;  // 10  src: GUESS (medium)
     unsigned char _pad_11[0x7];
-    int unk18;  // 18
+    int collisionGroup;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    int unk20;  // 20
+    int updateCount;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
     int unk28;  // 28
 };
@@ -93,7 +93,7 @@ namespace {
 // Struct_14104d800_table_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
 struct Struct_14104d800_table_a {
     unsigned char _pad_0[0xD0];
-    int unkD0[1];  // D0
+    int layerCollisionGroups[1];  // D0  src: GUESS (low) (field of bhkCollisionFilter)
 };
 }
 extern "C" long long NiCloningProcess_AddCloneMapping(void*, void*, void*);  // 140edc750
@@ -132,7 +132,7 @@ void NiCollisionObject::ProcessUpdateRequest(char* request /* src: GUESS (medium
     blend = self->AsBhkBlendCollisionObject();
     if (blend) {
         blendFlags = *(unsigned short*)&blend->flags;
-        if (((Struct_14104d800_request*)request)->unk20)
+        if (((Struct_14104d800_request*)request)->updateCount)
             newBlendFlags = blendFlags & 0xFEFF;
         else
             newBlendFlags = blendFlags | 0x100;
@@ -141,7 +141,7 @@ void NiCollisionObject::ProcessUpdateRequest(char* request /* src: GUESS (medium
     nodeFlags = (*(unsigned short*)&static_cast<bhkNiCollisionObject*>(this)->flags);
     clearedFlags = nodeFlags & 0xFFFB;
     newFlags = nodeFlags | 4;
-    enableBit = ((Struct_14104d800_request*)request)->unk10 & 1;
+    enableBit = ((Struct_14104d800_request*)request)->flags & 1;
     if (!enableBit)
         newFlags = clearedFlags;
     *(unsigned short*)&self->flags = newFlags;  // src: GUESS (confidence: medium) (read off the code: member bhkNiCollisionObject)
@@ -156,12 +156,12 @@ void NiCollisionObject::ProcessUpdateRequest(char* request /* src: GUESS (medium
         if (shapeData && shapeData != (void*)-0x20)
             shapeKey = shapeData->collidable.broadPhaseHandle.collisionFilterInfo;
         tableId = shapeKey >> 16;
-        if (((Struct_14104d800_request*)request)->unk18) {
-            tableId = ((Struct_14104d800_request*)request)->unk18;
+        if (((Struct_14104d800_request*)request)->collisionGroup) {
+            tableId = ((Struct_14104d800_request*)request)->collisionGroup;
         } else {
             if (!tableId) {
                 table = bhkCollisionFilter_pInstance;
-                tableId = *ARRAY_ELEMENT(int, ((Struct_14104d800_table_a*)table)->unkD0, (shapeKey & 0x7F));
+                tableId = *ARRAY_ELEMENT(int, ((Struct_14104d800_table_a*)table)->layerCollisionGroups, (shapeKey & 0x7F));
                 if (!tableId) {
                     tableId = (unsigned short)(table->nextSystemGroup + 1);
                     table->nextSystemGroup = tableId;
@@ -172,7 +172,7 @@ void NiCollisionObject::ProcessUpdateRequest(char* request /* src: GUESS (medium
                 }
                 allocated = 1;
             }
-            ((Struct_14104d800_request*)request)->unk18 = tableId;
+            ((Struct_14104d800_request*)request)->collisionGroup = tableId;
             if (!allocated)
                 goto label25;
         }
@@ -194,8 +194,8 @@ label25:
     zeroArg.f = 0.0f;
     sceneObj->UpdateWorldData((NiUpdateData*)&zeroArg);
 done:
-    *(unsigned*)&((Struct_14104d800_request*)request)->unk10 &= 0xFFFFFFFEu;
-    (((Struct_14104d800_request*)request)->unk20)++;
+    *(unsigned*)&((Struct_14104d800_request*)request)->flags &= 0xFFFFFFFEu;
+    (((Struct_14104d800_request*)request)->updateCount)++;
 }
 
 // sub_14156ad70  name: NiCollisionObject::LoadBinary  // src: COMMONLIB (vtable slot 0x18: void LoadBinary(NiStream& a_stream) override)

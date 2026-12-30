@@ -10,12 +10,12 @@ namespace {
 // Struct_14117a640_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14117a640_self {
     unsigned char _pad_0[0x4];
-    float unk04;                        // 04
-    float unk08;                        // 08
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
+    float cursorX;                        // 04  src: GUESS (medium)
+    float cursorY;                        // 08  src: GUESS (medium)
+    float minX;                        // 0C  src: GUESS (medium)
+    float minY;                        // 10  src: GUESS (medium)
+    float maxX;                        // 14  src: GUESS (medium)
+    float maxY;                        // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x10];
     int cursorCount;  // 2C  src: GUESS (low)
 };
@@ -51,18 +51,18 @@ extern "C" void sub_14117a640(Struct_14117a640_self* self /* src: GUESS (medium)
     TagScope scope(0x46);  // src: GUESS (low)
 
     // clamp X against the stored bound, then store the result
-    float maxX = self->unk14;  // src: GUESS (low)
+    float maxX = self->maxX;  // src: GUESS (low)
     if (cursorX <= maxX) {
-        maxX = maxss(self->unk0C, cursorX);
+        maxX = maxss(self->minX, cursorX);
     }
-    self->unk04 = maxX;
+    self->cursorX = maxX;
 
     // clamp Y against the stored bound, then store the result
-    float maxY = self->unk18;  // src: GUESS (low)
+    float maxY = self->maxY;  // src: GUESS (low)
     if (cursorY <= maxY) {
-        maxY = maxss(self->unk10, cursorY);
+        maxY = maxss(self->minY, cursorY);
     }
-    self->unk08 = maxY;
+    self->cursorY = maxY;
 
     InterfaceStrings* eventSink = g_pInterfaceStrings;  // src: GUESS (medium)
     char* event = BSInputEventPool_AddMouseEvent(g_BSInputDeviceManager_ctor_ptr, 1, 0, maxX, maxY, 0.0f, 0);  // src: GUESS (medium)

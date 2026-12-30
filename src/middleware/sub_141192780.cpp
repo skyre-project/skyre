@@ -16,13 +16,13 @@ namespace {
 struct Struct_141192780_v9 {
     unsigned char _pad_0[0x8];
     void* next;                        // 08  src: GUESS (medium)
-    Struct_141192780_v9_unk10* unk10;   // 10
-    unsigned int unk18;                 // 18
+    Struct_141192780_v9_unk10* segment;   // 10  src: GUESS (medium)
+    unsigned int blockCount;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    unsigned long long unk20;  // 20
+    unsigned long long largeBlockCount;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
-    long long unk30;                    // 30
-    void* unk38;                        // 38
+    long long leftChild;                    // 30  src: GUESS (low)
+    void* rightChild;                        // 38  src: GUESS (low)
     unsigned char _pad_40[0xFBF];
     unsigned char unkFFF[0x1];  // FFF  src: SHAPE (embedded object: address only)
 };
@@ -33,23 +33,23 @@ extern "C" long long sub_141192780(long long a1, long long root, long long visit
     if (root) {
         Struct_141192780_v9* unk38 = (Struct_141192780_v9*)root;
         do {
-            sub_141192780(a1, unk38->unk30, visitor, shift, cat);
+            sub_141192780(a1, unk38->leftChild, visitor, shift, cat);
             Struct_141192780_v9* unk08 = unk38;
             do {
-                unsigned long long unk18 = unk08->unk18;
+                unsigned long long unk18 = unk08->blockCount;
                 unsigned long long alignedStart = ((unsigned long long)&unk08->unkFFF) & 0xFFFFFFFFFFFFF000ULL;
                 if (unk18 >= 0x41)
-                    unk18 = unk08->unk20;
+                    unk18 = unk08->largeBlockCount;
                 result = alignedStart + 0x1000;
                 unsigned long long end = ((unsigned long long)unk08 + (unk18 << shift)) & 0xFFFFFFFFFFFFF000ULL;
                 if (alignedStart + 0x1000 <= end)
                     result = (*(long long (**)(void*, unsigned int, unsigned long long, unsigned long long, unsigned long long))(*(char**)visitor + 8))(
                         (void*)visitor, cat,
-                        unk08->unk10->unk28,
+                        unk08->segment->unk28,
                         alignedStart, end - alignedStart);
                 unk08 = (Struct_141192780_v9*)unk08->next;
             } while (unk08 != unk38);
-            unk38 = (Struct_141192780_v9*)unk38->unk38;
+            unk38 = (Struct_141192780_v9*)unk38->rightChild;
         } while (unk38);
     }
     return result;

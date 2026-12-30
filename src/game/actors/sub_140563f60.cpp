@@ -20,7 +20,7 @@ struct Opaque_140563f60_obj;
 namespace {
 // Struct_140563f60_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140563f60_entry {
-    Struct_140563f60_unk00* unk00;  // 00
+    Struct_140563f60_unk00* element;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140563f60_entry) == 0x8, "Struct_140563f60_entry layout");
 }
@@ -33,7 +33,7 @@ struct Struct_140563f60_self {
     unsigned char _pad_88[0x8];
     unsigned int count;  // 90  src: GUESS (low)
     unsigned char _pad_94[0x4];
-    void* unk98;  // 98
+    void* cachedElement;  // 98  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140563f60_self) == 0xA0, "Struct_140563f60_self layout");
 }
@@ -57,15 +57,15 @@ extern "C" void sub_140563f60(Struct_140563f60_self* self, Opaque_140563f60_obj*
         do {
             entry = (Struct_140563f60_entry*)&entries[index];
             // match the element whose key sits at +0x18
-            if (entry->unk00->unk18 == obj)
+            if (entry->element->unk18 == obj)
                 break;
             index = index + 1;
         } while (index < count);
         if (index >= count)
             return;
         // clear the cached pointer if it refers to the removed element
-        if ((char*)entry->unk00 == (char*)self->unk98)
-            self->unk98 = 0;
+        if ((char*)entry->element == (char*)self->cachedElement)
+            self->cachedElement = 0;
         if (count == 1) {
             if (entries) {
                 NiRefObject* refCounted = (NiRefObject*)*entries;  // src: GUESS (medium) refcounted element pointer
@@ -76,7 +76,7 @@ extern "C" void sub_140563f60(Struct_140563f60_self* self, Opaque_140563f60_obj*
                 self->count = 0;
             }
         } else {
-            NiRefObject* released = (NiRefObject*)entry->unk00;  // src: GUESS (medium) element being removed
+            NiRefObject* released = (NiRefObject*)entry->element;  // src: GUESS (medium) element being removed
             // release the removed element's reference before compacting
             if (released && _InterlockedExchangeAdd((long*)&released->_refCount, -1) == 1)
                 released->DeleteThis();

@@ -7,7 +7,7 @@ namespace {
 // Struct_141064b90_newRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141064b90_newRef {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141064b90_newRef) == 0x10, "Struct_141064b90_newRef layout");
 }
@@ -29,22 +29,22 @@ namespace {
 struct Struct_141064b90_selfBytes {
     Struct_141064b90_unk00* unk00;  // 00
     unsigned char _pad_8[0x268];
-    void* unk270;  // 270
+    void* attachedRef;  // 270  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141064b90_selfBytes) == 0x278, "Struct_141064b90_selfBytes layout");
 }
 
 extern "C" void sub_141064b90(Struct_141064b90_selfBytes* self, volatile Struct_141064b90_newRef* newRef /* src: GUESS (medium) */) {
     Struct_141064b90_selfBytes* selfBytes = self;  // src: GUESS (medium)
-    NiRefObject* oldRef = (NiRefObject*)selfBytes->unk270;  // src: GUESS (medium)
+    NiRefObject* oldRef = (NiRefObject*)selfBytes->attachedRef;  // src: GUESS (medium)
     if (oldRef != (void*)newRef) {
         if (oldRef)
             (*(void (**)(void*))(*(char**)oldRef + 0x150))(oldRef);
-        oldRef = (NiRefObject*)selfBytes->unk270;
+        oldRef = (NiRefObject*)selfBytes->attachedRef;
         if (oldRef != (void*)newRef) {
             if (newRef)
-                _InterlockedIncrement((volatile long*)newRef->unk08);
-            selfBytes->unk270 = (void*)newRef;
+                _InterlockedIncrement((volatile long*)newRef->refCount);
+            selfBytes->attachedRef = (void*)newRef;
             // Release the previous reference; destroy it when the count drops to zero.
             if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)
                 oldRef->DeleteThis();
@@ -52,7 +52,7 @@ extern "C" void sub_141064b90(Struct_141064b90_selfBytes* self, volatile Struct_
         // Virtual slot 0x78 on self supplies the object to notify with.
         Opaque_141064b90_notifyArg* notifyArg = (Opaque_141064b90_notifyArg*)(*(void* (**)(void*))(selfBytes->unk00)->unk78)(selfBytes);  // src: GUESS (low)
         if (notifyArg) {
-            NiRefObject* currentRef = (NiRefObject*)selfBytes->unk270;  // src: GUESS (medium)
+            NiRefObject* currentRef = (NiRefObject*)selfBytes->attachedRef;  // src: GUESS (medium)
             if (currentRef)
                 (*(void (**)(void*, void*))(*(char**)currentRef + 0x148))(currentRef, notifyArg);
         }

@@ -33,14 +33,14 @@ namespace {
 // Struct_14149ca70_newRef: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14149ca70_newRef {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_14149ca70_base_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14149ca70_base_el {
-    unsigned int* unk00;                // 00
+    unsigned int* page;                // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];          // 08
 };
 }
@@ -48,7 +48,7 @@ struct Struct_14149ca70_base_el {
 namespace {
 // Struct_14149ca70_base2_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14149ca70_base2_el {
-    unsigned long long unk00;           // 00
+    unsigned long long page;           // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];          // 08
 };
 }
@@ -56,7 +56,7 @@ struct Struct_14149ca70_base2_el {
 namespace {
 // Struct_14149ca70_srcArr_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14149ca70_srcArr_el {
-    unsigned char unk00[0x10];  // 00
+    unsigned char argument[0x10];  // 00  src: GUESS (medium)
 };
 }
 namespace {
@@ -112,9 +112,9 @@ namespace {
 // Struct_14149ca70_srcList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14149ca70_srcList {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14149ca70_srcList) == 0x20, "Struct_14149ca70_srcList layout");
@@ -495,7 +495,7 @@ bool BSScript__StackFrame::InitFrame(Struct_14149ca70* apFunc /* name src: FO4_P
     unsigned long long oldRef = (unsigned long long)self->owningFunction;  // src: GUESS (medium)
     if (newRef != oldRef) {
         if (newRef)
-            _InterlockedIncrement((volatile long*)&((Struct_14149ca70_newRef*)newRef)->unk08[0]);
+            _InterlockedIncrement((volatile long*)&((Struct_14149ca70_newRef*)newRef)->refCount[0]);
         *(unsigned long long*)&self->owningFunction = newRef;
         if (oldRef && _InterlockedExchangeAdd((volatile long*)&((BSScript__Internal__AutoPropGetFunction*)oldRef)->_refCount, -1) == 1)
             ((PolymorphicObject*)oldRef)->DeletingDtor(1);
@@ -526,7 +526,7 @@ bool BSScript__StackFrame::InitFrame(Struct_14149ca70* apFunc /* name src: FO4_P
             char* base = (char*)&owner->unk20;  // src: GUESS (medium)
             if (owner->unk18 >= 0)
                 base = *(char**)base;
-            unsigned int* entry = ((Struct_14149ca70_base_el*)base)[(unsigned long long)idx].unk00;  // src: GUESS (medium)
+            unsigned int* entry = ((Struct_14149ca70_base_el*)base)[(unsigned long long)idx].page;  // src: GUESS (medium)
             found = (unsigned long long)self >= (unsigned long long)(entry + 1) && (unsigned long long)self < (unsigned long long)entry + *entry + 4;
             next = idx + 1;  // src: GUESS (low)
             if (found)
@@ -541,20 +541,20 @@ bool BSScript__StackFrame::InitFrame(Struct_14149ca70* apFunc /* name src: FO4_P
     unsigned int limit = 0;  // src: GUESS (medium)
     do {
         prevI = i;
-        if (i >= srcList->unk18)
+        if (i >= srcList->count)
             break;
         limit = self->size;
         result = i < limit;
         if (i < limit) {
             Struct_14149d500* owner2 = (Struct_14149d500*)self->parent;  // src: GUESS (medium)
-            unsigned long long srcArr = srcList->unk08;  // src: GUESS (medium)
+            unsigned long long srcArr = srcList->entries;  // src: GUESS (medium)
             unsigned int slotIdx = idx;  // src: GUESS (medium)
             unsigned int offsetOut = 0;  // src: GUESS (medium)
             BSScript_Stack_CalculateVariablePosition(owner2, self, i, &slotIdx, &offsetOut);
             char* base2 = (char*)&owner2->unk20;  // src: GUESS (medium)
             if (owner2->unk18 >= 0)
                 base2 = *(char**)base2;
-            unsigned long long slot = ((Struct_14149ca70_base2_el*)base2)[(unsigned long long)slotIdx].unk00;  // src: GUESS (medium)
+            unsigned long long slot = ((Struct_14149ca70_base2_el*)base2)[(unsigned long long)slotIdx].page;  // src: GUESS (medium)
             BSScript_Variable_Assign((unsigned long long*)(slot + offsetOut + 4), (unsigned long long*)&((Struct_14149ca70_srcArr_el*)srcArr)[(unsigned long long)i]);
         }
         ++i;

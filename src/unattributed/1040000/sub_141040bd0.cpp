@@ -16,7 +16,7 @@ struct Opaque_141040bd0_aux2;
 namespace {
 // Struct_141040bd0_dstHi: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141040bd0_dstHi {
-    unsigned char unk00;  // 00
+    unsigned char channelByte;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x7];
 };
 static_assert(sizeof(Struct_141040bd0_dstHi) == 0x8, "Struct_141040bd0_dstHi layout");
@@ -106,14 +106,14 @@ extern "C" void sub_141040bd0(
                 if (errLo >= bestErr) {
                     continue;
                 }
-                dstLo->unk00 = srcLo->unk00;
+                dstLo->channelByte = srcLo->channelByte;
                 updateLo = true;
                 bestErr = errLo;
             } else {
                 if (errHi >= bestErr) {
                     continue;
                 }
-                dstHi->unk00 = srcHi->unk00;
+                dstHi->channelByte = srcHi->channelByte;
                 updateLo = false;
                 bestErr = errHi;
             }
@@ -125,9 +125,9 @@ extern "C" void sub_141040bd0(
                  errNext = RefineEndpointChannel(ctx, selector, aux0, aux1, aux2, channel, outEndpoints, &candNext, errNext, updateLo))  // src: GUESS (low)
             {
                 if (updateLo) {
-                    dstHi->unk00 = srcHi->unk00;
+                    dstHi->channelByte = srcHi->channelByte;
                 } else {
-                    dstLo->unk00 = srcLo->unk00;
+                    dstLo->channelByte = srcLo->channelByte;
                 }
                 updateLo = !updateLo;
                 bestErr = errNext;

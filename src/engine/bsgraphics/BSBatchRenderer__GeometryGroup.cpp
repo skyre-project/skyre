@@ -67,7 +67,7 @@ namespace {
 // Struct_14155df50_pooled: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14155df50_pooled {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char next[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14155df50_pooled) == 0x10, "Struct_14155df50_pooled layout");
 }
@@ -75,11 +75,11 @@ namespace {
 // Struct_14155df50_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14155df50_owner {
     unsigned char _pad_0[0x58];
-    unsigned int unk58;  // 58
+    unsigned int passCount;  // 58  src: GUESS (low)
     unsigned char _pad_5C[0x4];
     char* pooled;  // 60  src: GUESS (medium)
     unsigned char _pad_68[0x4];
-    unsigned char unk6C;  // 6C
+    unsigned char ownsPasses;  // 6C  src: GUESS (low)
     unsigned char _pad_6D[0x3];
 };
 static_assert(sizeof(Struct_14155df50_owner) == 0x70, "Struct_14155df50_owner layout");
@@ -88,7 +88,7 @@ namespace {
 // Struct_14155df50_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14155df50_node {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14155df50_node) == 0x10, "Struct_14155df50_node layout");
 }
@@ -96,7 +96,7 @@ namespace {
 // Struct_14155df50_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14155df50_target {
     unsigned char _pad_0[0x30];
-    unsigned short unk30;  // 30
+    unsigned short alphaFlags;  // 30  src: GUESS (medium)
     unsigned char _pad_32[0x6];
 };
 static_assert(sizeof(Struct_14155df50_target) == 0x38, "Struct_14155df50_target layout");
@@ -221,7 +221,7 @@ void BSBatchRenderer__GeometryGroup::Render(unsigned mask /* src: GUESS (medium)
                         }
                         Struct_14155df50_target* target = (Struct_14155df50_target*)(*(char**)&node->geometry->alphaProperty);  // src: GUESS (medium) (target info)
                         unsigned needsFlag = 0;  // src: GUESS (low) (flag from target bit 9)
-                        if (target && ((target->unk30 >> 9) & 1))
+                        if (target && ((target->alphaFlags >> 9) & 1))
                             needsFlag = 1;
                         BSBatchRenderer_RenderPassImmediately(node, nodeId, needsFlag, mask);
                     }
@@ -244,12 +244,12 @@ void BSBatchRenderer__GeometryGroup::Render(unsigned mask /* src: GUESS (medium)
     {
         Struct_14155df50_owner* owner = (Struct_14155df50_owner*)*(char**)self;
         if (owner) {
-            if (!owner->unk6C) return;
+            if (!owner->ownsPasses) return;
             Struct_14155df50_pooled* pooled = (Struct_14155df50_pooled*)owner->pooled;  // src: GUESS (medium) (pooled node chain)
             if (pooled) {
                 unsigned* tlsTag = &core1_tlsAllocTag;  // src: GUESS (low)
                 do {
-                    char* nextPtr = (char*)&pooled->unk08;  // src: GUESS (low)
+                    char* nextPtr = (char*)&pooled->next;  // src: GUESS (low)
                     pooled = (Struct_14155df50_pooled*)*(char**)nextPtr;
                     *(char**)nextPtr = 0;
                     Struct_14155df50_node* node = (Struct_14155df50_node*)owner->pooled;
@@ -259,14 +259,14 @@ void BSBatchRenderer__GeometryGroup::Render(unsigned mask /* src: GUESS (medium)
                         void* lock;
                         BSAutoLock_BSSpinLock_ctor(&lock, g_BSBatchRenderer_RegisterPassCommon_data);
                         ReleaseGuard guard = {&lock};
-                        node->unk08 = g_BSBatchRenderer_GeometryGroup_Render_data;
+                        node->next = g_BSBatchRenderer_GeometryGroup_Render_data;
                         g_BSBatchRenderer_GeometryGroup_Render_data = node;
                     }
                     *tlsTag = savedTag;
                     owner->pooled = (char*)pooled;
                 } while (pooled);
             }
-            owner->unk58 = 0;
+            owner->passCount = 0;
         }
     }
 done:

@@ -10,7 +10,7 @@ namespace {
 // Struct_140cd1a50_refCounted: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cd1a50_refCounted {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cd1a50_refCounted) == 0x10, "Struct_140cd1a50_refCounted layout");
 }
@@ -19,8 +19,8 @@ namespace {
 // Struct_140cd1a50_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cd1a50_entry {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    void* unk10;                        // 10
+    char* refTarget;                        // 08  src: GUESS (low)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cd1a50_entry) == 0x18, "Struct_140cd1a50_entry layout");
 }
@@ -41,7 +41,7 @@ namespace {
 struct Struct_140cd1a50_table {
     unsigned char _pad_0[0x4];
     int capacity;                          // 04
-    int unk08;                          // 08
+    int freeCount;                          // 08  src: GUESS (medium)
     int good;                          // 0C
     unsigned char _pad_10[0x10];
     void* entries;  // 20
@@ -61,12 +61,12 @@ extern "C" __int64 sub_140cd1a50(Struct_140cd1a50_table* table /* src: GUESS (me
             do {
                 --remaining;
                 // entries with a live payload at +0x10: run the callback, clear it, drop the +8 reference
-                if (entry->unk10) {
-                    ret = releaseEntry((__int64)entry, (__int64)&entry->unk08);
-                    entry->unk10 = 0;
-                    Struct_140cd1a50_refCounted* refCounted = (Struct_140cd1a50_refCounted*)entry->unk08;  // src: GUESS (medium)
+                if (entry->next) {
+                    ret = releaseEntry((__int64)entry, (__int64)&entry->refTarget);
+                    entry->next = 0;
+                    Struct_140cd1a50_refCounted* refCounted = (Struct_140cd1a50_refCounted*)entry->refTarget;  // src: GUESS (medium)
                     if (refCounted) {
-                        ret = (unsigned int)_InterlockedExchangeAdd((volatile long*)&refCounted->unk08, -1);
+                        ret = (unsigned int)_InterlockedExchangeAdd((volatile long*)&refCounted->refCount, -1);
                         if ((int)ret == 1)
                             ret = ((long long (*)(char*))(*(const NiRefObject_vtbl**)refCounted)->DeleteThis)((char*)refCounted);  // class: GUESS (confidence: high) (read, not recorded)
                     }
@@ -88,7 +88,7 @@ extern "C" __int64 sub_140cd1a50(Struct_140cd1a50_table* table /* src: GUESS (me
             table->entries = 0;
             remaining = 0;
         }
-        table->unk08 = remaining;
+        table->freeCount = remaining;
         table->good = remaining;
     } else {
         *(unsigned long long*)&table->capacity = 0;

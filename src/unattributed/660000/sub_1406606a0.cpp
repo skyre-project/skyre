@@ -12,8 +12,8 @@ struct Struct_1406606a0_last;
 namespace {
 // Struct_1406606a0_last: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406606a0_last {
-    Struct_1406606a0_last* unk00;       // 00
-    Struct_1406606a0_last* unk08;       // 08
+    Struct_1406606a0_last* next;       // 00  src: GUESS (medium)
+    Struct_1406606a0_last* prev;       // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406606a0_last) == 0x10, "Struct_1406606a0_last layout");
 }
@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_1406606a0_last) == 0x10, "Struct_1406606a0_last layo
 namespace {
 // Struct_1406606a0_list_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406606a0_list_slot {
-    Struct_1406606a0_last* unk00;  // 00
+    Struct_1406606a0_last* head;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406606a0_list_slot) == 0x8, "Struct_1406606a0_list_slot layout");
 }
@@ -29,8 +29,8 @@ static_assert(sizeof(Struct_1406606a0_list_slot) == 0x8, "Struct_1406606a0_list_
 namespace {
 // Struct_1406606a0_head: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406606a0_head {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 00  src: GUESS (medium)
+    void* prev;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406606a0_head) == 0x10, "Struct_1406606a0_head layout");
 }
@@ -39,9 +39,9 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 
 extern "C" void sub_1406606a0(Struct_1406606a0_list_slot* list_slot /* src: GUESS (medium) */) {
-    Struct_1406606a0_head* head = (Struct_1406606a0_head*)list_slot->unk00;  // src: GUESS (medium)
+    Struct_1406606a0_head* head = (Struct_1406606a0_head*)list_slot->head;  // src: GUESS (medium)
     if (head) {
-        void** cur = (void**)head->unk00;  // src: GUESS (medium)
+        void** cur = (void**)head->next;  // src: GUESS (medium)
         if (cur != (void**)head) {
             void** next;  // src: GUESS (medium)
             // walk the ring, freeing each node; the head slot is re-read every pass
@@ -52,18 +52,18 @@ extern "C" void sub_1406606a0(Struct_1406606a0_list_slot* list_slot /* src: GUES
                     MemoryManager_Instance_cbuffer.Deallocate(cur, false);
                 } catch (...) { throw; }
                 cur = next;
-                head = (Struct_1406606a0_head*)list_slot->unk00;
-            } while (next != (void**)list_slot->unk00);
+                head = (Struct_1406606a0_head*)list_slot->head;
+            } while (next != (void**)list_slot->head);
         }
-        head->unk08 = head;
-        *(void**)list_slot->unk00 = list_slot->unk00;
-        Struct_1406606a0_last* last = list_slot->unk00;  // src: GUESS (medium)
+        head->prev = head;
+        *(void**)list_slot->head = list_slot->head;
+        Struct_1406606a0_last* last = list_slot->head;  // src: GUESS (medium)
         if (last) {
             if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             try {
                 MemoryManager_Instance_cbuffer.Deallocate(last, false);
             } catch (...) { throw; }
-            list_slot->unk00 = 0;
+            list_slot->head = 0;
         }
     }
 }

@@ -7,7 +7,7 @@
 namespace {
 // Struct_1410e79d0_arr_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1410e79d0_arr_el {
-    unsigned char unk00[0x24];  // 00
+    unsigned char record[0x24];  // 00  src: GUESS (low)
 };
 }
 
@@ -15,11 +15,11 @@ namespace {
 // Struct_1410e79d0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410e79d0_a1 {
     unsigned char _pad_0[0xB0];
-    unsigned char unkB0[0x8];           // B0  src: SHAPE (embedded object: address only)
-    int unkB8;                          // B8
-    int unkBC;                          // BC
+    unsigned char records[0x8];           // B0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int recordCount;                          // B8  src: GUESS (medium)
+    int recordCapacity;                          // BC  src: GUESS (medium)
     unsigned char _pad_C0[0x8];
-    int unkC8;  // C8
+    int materialCount;  // C8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410e79d0_a1) == 0xCC, "Struct_1410e79d0_a1 layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_1410e79d0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410e79d0_arr {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int count;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410e79d0_arr) == 0xC, "Struct_1410e79d0_arr layout");
 }
@@ -50,15 +50,15 @@ extern "C" int sub_1410e79d0(Struct_1410e79d0_a1* builder /* src: GUESS (medium)
     e.d[4] = 0;
     e.d[5] = mesh->convexPieces.size;
     e.d[6] = 0;
-    e.d[7] = builder->unkC8;
+    e.d[7] = builder->materialCount;
     e.d[8] = 0;
-    Struct_1410e79d0_arr* arr = (Struct_1410e79d0_arr*)&builder->unkB0;
-    if (builder->unkB8 == (builder->unkBC & 0x3fffffff))
+    Struct_1410e79d0_arr* arr = (Struct_1410e79d0_arr*)&builder->records;
+    if (builder->recordCount == (builder->recordCapacity & 0x3fffffff))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)arr, 0x24);
-    char* dst = (char*)&((Struct_1410e79d0_arr_el*)(*(char**)arr))[(long long)arr->unk08];
+    char* dst = (char*)&((Struct_1410e79d0_arr_el*)(*(char**)arr))[(long long)arr->count];
     if (dst) {
         *(ElemRec*)dst = e;
     }
-    ++arr->unk08;
-    return builder->unkB8 - 1;
+    ++arr->count;
+    return builder->recordCount - 1;
 }

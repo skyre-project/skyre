@@ -20,7 +20,7 @@ struct Struct_140c06de0_dst {
 namespace {
 // Struct_140c06de0_x70_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c06de0_x70_el {
-    char* unk00;                        // 00
+    char* agentEntry;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];          // 08
 };
 }
@@ -28,7 +28,7 @@ struct Struct_140c06de0_x70_el {
 namespace {
 // Struct_140c06de0_x70_el_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c06de0_x70_el_b {
-    char* unk00;                        // 00
+    char* agentEntry;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];          // 08
 };
 }
@@ -37,9 +37,9 @@ namespace {
 // Struct_140c06de0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c06de0_a1 {
     unsigned char _pad_0[0x2];
-    unsigned char unk02[0x12];          // 02  src: SHAPE (embedded object: address only)
+    unsigned char entrySize[0x12];          // 02  src: SHAPE (embedded object: address only); name src: GUESS (low)
     int capFlags;                          // 14  src: GUESS (low)
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    unsigned char localStorage[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c06de0_a1) == 0x20, "Struct_140c06de0_a1 layout");
 }
@@ -49,7 +49,7 @@ extern "C" char DAT_1420bce08[];
 extern "C" void hkArrayUtil_reduce(void** al, long long* arr, int es, void* buf, unsigned cap);  // 140aa3820
 
 extern "C" void sub_140c06de0(Struct_140c06de0_a1* track /* src: GUESS (low) */, hkpAgentNnEntry* agent /* src: GUESS (low) */) {
-    unsigned int unit = *((unsigned char*)track->unk02);
+    unsigned int unit = *((unsigned char*)track->entrySize);
     long long* arr = (long long*)((unsigned short*)track + 4);
     int* arrSize = (int*)((unsigned short*)track + 8);
     unsigned int bytes = (unit * 5) << 4;
@@ -70,8 +70,8 @@ extern "C" void sub_140c06de0(Struct_140c06de0_a1* track /* src: GUESS (low) */,
             dst += 4;
         } while (n > 0);
         unsigned int idx2 = agent->agentIndexOnCollidable[1];
-        ((Struct_140c06de0_x70_el*)(*(long long*)&((hkpLinkedCollidable*)agent->collidable[0])->collisionEntries.data))[(unsigned long long)agent->agentIndexOnCollidable[0]].unk00 = (char*)agent;
-        ((Struct_140c06de0_x70_el_b*)(*(long long*)&((hkpLinkedCollidable*)agent->collidable[1])->collisionEntries.data))[(unsigned long long)idx2].unk00 = (char*)agent;
+        ((Struct_140c06de0_x70_el*)(*(long long*)&((hkpLinkedCollidable*)agent->collidable[0])->collisionEntries.data))[(unsigned long long)agent->agentIndexOnCollidable[0]].agentEntry = (char*)agent;
+        ((Struct_140c06de0_x70_el_b*)(*(long long*)&((hkpLinkedCollidable*)agent->collidable[1])->collisionEntries.data))[(unsigned long long)idx2].agentEntry = (char*)agent;
     }
     unsigned short nv = *(unsigned short*)track + (unsigned short)(unit * 0xFFB0u);
     *(unsigned short*)track = nv;
@@ -93,7 +93,7 @@ extern "C" void sub_140c06de0(Struct_140c06de0_a1* track /* src: GUESS (low) */,
         x |= x >> 1;
         int want = (int)x + 1;
         if (want < 1) {
-            hkArrayUtil_reduce((void**)hkContainerHeapAllocator_s_alloc, arr, 8, track->unk18, 1);
+            hkArrayUtil_reduce((void**)hkContainerHeapAllocator_s_alloc, arr, 8, track->localStorage, 1);
         } else if (want < (capFlags & 0x3fffffff)) {
             hkArrayUtil_reduce((void**)hkContainerHeapAllocator_s_alloc, arr, 8, 0, want);
         }

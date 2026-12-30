@@ -21,7 +21,7 @@ namespace {
 // Struct_140cdd7e0_tls_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cdd7e0_tls_2 {
     unsigned char _pad_0[0x6D0];
-    unsigned char unk6D0[0x8];  // 6D0  src: SHAPE (embedded object: address only)
+    unsigned char scrapHeap[0x8];  // 6D0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cdd7e0_tls_2) == 0x6D8, "Struct_140cdd7e0_tls_2 layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_140cdd7e0_unk6C0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cdd7e0_unk6C0 {
     unsigned char _pad_0[0x90];
-    long long unk90;  // 90
+    long long next;  // 90  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cdd7e0_unk6C0) == 0x98, "Struct_140cdd7e0_unk6C0 layout");
 }
@@ -39,7 +39,7 @@ namespace {
 // Struct_140cdd7e0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cdd7e0_obj {
     unsigned char _pad_0[0x90];
-    void* unk90;  // 90
+    void* next;  // 90  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cdd7e0_obj) == 0x98, "Struct_140cdd7e0_obj layout");
 }
@@ -58,7 +58,7 @@ struct Struct_140cdd7e0_tls {
     unsigned char _pad_0[0x6C0];
     void* heap;  // 6C0  src: GUESS (low)
     unsigned char _pad_6C8[0xA0];
-    unsigned int unk768;  // 768
+    unsigned int allocationTag;  // 768  src: GUESS (medium)
     unsigned char _pad_76C[0x4];
 };
 static_assert(sizeof(Struct_140cdd7e0_tls) == 0x770, "Struct_140cdd7e0_tls layout");
@@ -210,9 +210,9 @@ namespace {
 struct Struct_1415e3f40_ancestor {
     unsigned char _pad_0[0x8];
     long long next;                    // 08  src: GUESS (medium)
-    void* unk10;                        // 10
+    void* right;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x1];
-    char unk19;  // 19
+    char isNil;  // 19  src: GUESS (medium)
     unsigned char _pad_1A[0x6];
 };
 static_assert(sizeof(Struct_1415e3f40_ancestor) == 0x20, "Struct_1415e3f40_ancestor layout");
@@ -221,7 +221,7 @@ namespace {
 // Struct_1415e3f40_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415e3f40_entry {
     unsigned char _pad_0[0xC];
-    char unk0C;  // 0C
+    char isExternal;  // 0C  src: GUESS (low)
     unsigned char _pad_D[0xB];
     int unk18;  // 18
     unsigned char _pad_1C[0x4];
@@ -234,7 +234,7 @@ namespace {
 struct Struct_1415e3f40_leftmost {
     long long leftmost;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x11];
-    char unk19;  // 19
+    char isNil;  // 19  src: GUESS (medium)
     unsigned char _pad_1A[0x6];
 };
 static_assert(sizeof(Struct_1415e3f40_leftmost) == 0x20, "Struct_1415e3f40_leftmost layout");
@@ -285,26 +285,26 @@ ScrapHeap* MemoryManager::GetThreadScrapHeap(const char* name) {
     Struct_140cdd7e0_tls* tls = (Struct_140cdd7e0_tls*)*(char**)(__readgsqword(0x58) + 8ull * _tls_index);  // src: GUESS (medium)
     ScrapHeap* heap = (ScrapHeap*)tls->heap;  // src: GUESS (medium)
     if (!heap) {
-        unsigned savedTag = tls->unk768;  // src: GUESS (medium)
-        tls->unk768 = 0;
-        Struct_140cdd7e0_obj* obj = (Struct_140cdd7e0_obj*)((Struct_140cdd7e0_tls_2*)tls)->unk6D0;  // embedded ScrapHeap object  // src: GUESS (high)
+        unsigned savedTag = tls->allocationTag;  // src: GUESS (medium)
+        tls->allocationTag = 0;
+        Struct_140cdd7e0_obj* obj = (Struct_140cdd7e0_obj*)((Struct_140cdd7e0_tls_2*)tls)->scrapHeap;  // embedded ScrapHeap object  // src: GUESS (high)
         const char* nm = PTR_s_ScrapHeap_Thread_1420cc9a0;  // src: GUESS (medium)
         if (name) nm = name;
         unsigned ctorArg = Return0x4000000_3bce0();  // src: GUESS (low)
         ScrapHeap_ctor(obj, ctorArg, 0x20000, nm);
-        obj->unk90 = 0;
+        obj->next = 0;
         tls->heap = obj;
         long long head = (long long)this->threadScrapHeap;  // src: GUESS (medium)
         long long seen;  // src: GUESS (medium)
         do {
-            ((Struct_140cdd7e0_unk6C0*)tls->heap)->unk90 = head;
+            ((Struct_140cdd7e0_unk6C0*)tls->heap)->next = head;
             seen = _InterlockedCompareExchange64((volatile long long*)&this->threadScrapHeap,
                                                  (long long)tls->heap, head);
             bool retry = (seen != head);  // src: GUESS (high)
             head = seen;
             if (!retry) break;
         } while (true);
-        tls->unk768 = savedTag;
+        tls->allocationTag = savedTag;
         heap = (ScrapHeap*)tls->heap;
     }
     return heap;
@@ -634,7 +634,7 @@ void MemoryManager::ShutdownGlobalObjectRegistry() {
             do {
                 Struct_1415e3f40_entry* entry = (Struct_1415e3f40_entry*)node[5];  // src: GUESS (medium)
                 if (entry) {
-                    if (!entry->unk0C) {
+                    if (!entry->isExternal) {
                         entry->unk18 = 0;
                         ReleaseMenuTexture((void*)((long long)entry + 0x10));
                         entry->unk20 = 0;
@@ -642,10 +642,10 @@ void MemoryManager::ShutdownGlobalObjectRegistry() {
                     operator_delete_sized(entry, 0x28);
                 }
                 Struct_1415e3f40_leftmost* right = (Struct_1415e3f40_leftmost*)node[2];  // src: GUESS (medium)
-                if (right->unk19) {
+                if (right->isNil) {
                     Struct_1415e3f40_ancestor* ancestor = (Struct_1415e3f40_ancestor*)node[1];  // src: GUESS (medium)
-                    while (!ancestor->unk19) {
-                        if (node != (long long*)ancestor->unk10)
+                    while (!ancestor->isNil) {
+                        if (node != (long long*)ancestor->right)
                             break;
                         node = (long long*)ancestor;
                         ancestor = (Struct_1415e3f40_ancestor*)ancestor->next;
@@ -653,7 +653,7 @@ void MemoryManager::ShutdownGlobalObjectRegistry() {
                     node = (long long*)ancestor;
                 } else {
                     Struct_1415e3f40_leftmost* leftmost = (Struct_1415e3f40_leftmost*)right->leftmost;  // src: GUESS (medium)
-                    for (node = (long long*)right; !leftmost->unk19; leftmost = (Struct_1415e3f40_leftmost*)leftmost->leftmost)
+                    for (node = (long long*)right; !leftmost->isNil; leftmost = (Struct_1415e3f40_leftmost*)leftmost->leftmost)
                         node = (long long*)leftmost;
                 }
             } while (node != (long long*)tree->unk00);

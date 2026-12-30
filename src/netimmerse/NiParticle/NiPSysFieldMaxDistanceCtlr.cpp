@@ -40,7 +40,7 @@ namespace {
 struct Struct_140fb0220_node {
     Struct_140fb0220_node* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    Struct_140fb0220_candidate* unk10;  // 10
+    Struct_140fb0220_candidate* modifier;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fb0220_node) == 0x18, "Struct_140fb0220_node layout");
 }
@@ -49,7 +49,7 @@ namespace {
 // Struct_140fb0220_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fb0220_owner {
     unsigned char _pad_0[0x168];
-    Struct_140fb0220_node* unk168;  // 168
+    Struct_140fb0220_node* modifierList;  // 168  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fb0220_owner) == 0x170, "Struct_140fb0220_owner layout");
 }
@@ -61,7 +61,7 @@ namespace {
 struct Struct_140fb0220_candidate {
     Struct_140fb0220_unk00* unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* name;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fb0220_candidate) == 0x18, "Struct_140fb0220_candidate layout");
 }
@@ -146,15 +146,15 @@ bool NiPSysFieldMaxDistanceCtlr::InterpTargetIsCorrectType(NiObjectNET* owner__p
     Struct_140fb0220_owner* owner = (Struct_140fb0220_owner*)owner__p;
     if (!((NiPSysModifierCtlr*)this)->InterpTargetIsCorrectType((char*)owner))
         return 0;
-    Struct_140fb0220_node* node = owner->unk168;  // list head at +0x168 (src: GUESS (low))
+    Struct_140fb0220_node* node = owner->modifierList;  // list head at +0x168 (src: GUESS (low))
     if (!node)
         return 0;
     Struct_140fb0220_candidate* candidate;  // src: GUESS (low)
     for (;;) {
-        candidate = node->unk10;
+        candidate = node->modifier;
         node = node->next;
         if (candidate) {
-            if ((char*)candidate->unk10 == (char*)(*(void**)&this->modifierName))
+            if ((char*)candidate->name == (char*)(*(void**)&this->modifierName))
                 break;
         }
         if (!node)

@@ -9,8 +9,8 @@ namespace {
 // Struct_1408127e0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408127e0_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x28];          // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
+    unsigned char reservations[0x28];          // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char lock[0x8];           // 30  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408127e0_self) == 0x38, "Struct_1408127e0_self layout");
 }
@@ -20,7 +20,7 @@ namespace {
 struct Struct_1408127e0_request {
     unsigned char _pad_0[0x10];
     unsigned char unk10[0x20];          // 10  src: SHAPE (embedded object: address only)
-    unsigned int unk30;                 // 30
+    unsigned int key;                 // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408127e0_request) == 0x34, "Struct_1408127e0_request layout");
 }
@@ -35,9 +35,9 @@ struct Opaque_1408127e0_bucketArray;
 namespace {
 // Struct_1408127e0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408127e0_entry {
-    unsigned int unk00;  // 00
+    unsigned int key;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* reservation;                        // 08  src: GUESS (medium)
     Struct_1408127e0_entry* next;      // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408127e0_entry) == 0x18, "Struct_1408127e0_entry layout");
@@ -66,9 +66,9 @@ struct LockGuard {
 }
 
 extern "C" bool sub_1408127e0(clib::BSTScatterTable* self /* src: GUESS (medium) */, Struct_1408127e0_request* request /* src: GUESS (low) */) {
-    LockGuard g((char*)((Struct_1408127e0_self*)self)->unk30);
-    unsigned key = request->unk30;  // src: GUESS (medium)
-    clib::BSTScatterTableBody* tableBase = (clib::BSTScatterTableBody*)((Struct_1408127e0_self*)self)->unk08;  // src: GUESS (low) [retyped tableBase -> clib::BSTScatterTableBody: GUESS (confidence: medium), read off the code]
+    LockGuard g((char*)((Struct_1408127e0_self*)self)->lock);
+    unsigned key = request->key;  // src: GUESS (medium)
+    clib::BSTScatterTableBody* tableBase = (clib::BSTScatterTableBody*)((Struct_1408127e0_self*)self)->reservations;  // src: GUESS (low) [retyped tableBase -> clib::BSTScatterTableBody: GUESS (confidence: medium), read off the code]
     Struct_140811630* hashOrAlloc;  // src: GUESS (low) reused for hash value, then new allocation
     BSCRC32_CRC_4Bytes(&hashOrAlloc, key);
     char* found = 0;  // src: GUESS (medium)
@@ -77,8 +77,8 @@ extern "C" bool sub_1408127e0(clib::BSTScatterTable* self /* src: GUESS (medium)
         unsigned long long bucketIndex = (self->capacity - 1) & *(unsigned*)&hashOrAlloc;  // src: GUESS (low)
         Struct_1408127e0_entry* entry = &((Struct_1408127e0_entry*)bucketArray)[bucketIndex];  // src: GUESS (low)
         while (entry->next != nullptr) {
-            if (entry->unk00 == key) {
-                found = (char*)entry->unk08;
+            if (entry->key == key) {
+                found = (char*)entry->reservation;
                 goto LABEL_13;
             }
             entry = entry->next;
@@ -94,7 +94,7 @@ extern "C" bool sub_1408127e0(clib::BSTScatterTable* self /* src: GUESS (medium)
     else
         found = 0;
     Struct_140811630* foundCopy = (Struct_140811630*)found;  // src: GUESS (low)
-    unsigned keyCopy = request->unk30;  // src: GUESS (low)
+    unsigned keyCopy = request->key;  // src: GUESS (low)
     BSTHashMap_Insert_12900(tableBase, &keyCopy, (char**)&foundCopy, (void**)&hashOrAlloc);
 LABEL_13:
     bool result = CombatCoverReservation_ReserveCover(found, (char*)request);  // src: GUESS (medium)

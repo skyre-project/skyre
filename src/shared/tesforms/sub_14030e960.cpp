@@ -7,8 +7,8 @@ namespace {
 // Struct_14030e960_entry_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14030e960_entry_2 {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long item;                    // 08  src: GUESS (medium)
+    long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14030e960_entry_2) == 0x18, "Struct_14030e960_entry_2 layout");
 }
@@ -17,8 +17,8 @@ namespace {
 // Struct_14030e960_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14030e960_entry {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long item;                    // 08  src: GUESS (medium)
+    long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14030e960_entry) == 0x18, "Struct_14030e960_entry layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_14030e960_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14030e960_self {
     unsigned char _pad_0[0x64];
-    unsigned int unk64;  // 64
+    unsigned int capacity;  // 64  src: GUESS (medium)
     unsigned char _pad_68[0x18];
     long long table;  // 80  src: GUESS (low)
 };
@@ -55,18 +55,18 @@ extern "C" long long sub_14030e960(Struct_14030e960_self* self /* src: GUESS (hi
     int hasEntry = 1;  // src: GUESS (low)
     unsigned long long scanEnd;  // src: GUESS (medium)
     if (table) {
-        entryEnd = (unsigned long long)table + 0x18ULL * self->unk64;
+        entryEnd = (unsigned long long)table + 0x18ULL * self->capacity;
         unsigned char foundValid = 0;  // src: GUESS (medium)
         entry = (Struct_14030e960_entry_2*)self->table;
         do {
             if ((unsigned long long)entry >= entryEnd)
                 break;
-            if (entry->unk10)
+            if (entry->next)
                 foundValid = 1;
             else
                 ++entry;
         } while (!foundValid);
-        scanEnd = (unsigned long long)table + 0x18ULL * self->unk64;
+        scanEnd = (unsigned long long)table + 0x18ULL * self->capacity;
     } else {
         scanEnd = 0;
     }
@@ -74,13 +74,13 @@ extern "C" long long sub_14030e960(Struct_14030e960_self* self /* src: GUESS (hi
         s64 prevResult = result;  // src: GUESS (medium)
         if (!hasEntry)
             break;
-        result = entry->unk08;
+        result = entry->item;
         if (skip)
             result = prevResult;
         hasEntry = (skip-- != 0);
         do {
             ++entry;
-        } while ((unsigned long long)entry < entryEnd && !entry->unk10);
+        } while ((unsigned long long)entry < entryEnd && !entry->next);
     }
     return result;
 }

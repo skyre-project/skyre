@@ -15,10 +15,10 @@ static_assert(sizeof(Struct_140917a90_a2_unk00) == 0x18, "Struct_140917a90_a2_un
 namespace {
 // Struct_140917a90_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140917a90_a2 {
-    Struct_140917a90_a2_unk00* unk00;   // 00
-    unsigned int unk08;                 // 08
+    Struct_140917a90_a2_unk00* entries;   // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
     void* flt;  // 18  src: GUESS (low)
 };
@@ -29,8 +29,8 @@ namespace {
 // Struct_140917a90_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140917a90_e {
     void* fullName;                        // 00  src: GUESS (low)
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    int ownedCount;                          // 08  src: GUESS (low)
+    int requiredCount;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140917a90_e) == 0x10, "Struct_140917a90_e layout");
 }
@@ -83,17 +83,17 @@ extern "C" int sub_140917a90(BGSConstructibleObject* recipe /* src: GUESS (mediu
         AllocF af;
         af.vt = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         af.owner = (char*)results;
-        unsigned v13 = BSTArrayBase_AddUninitialized(&results->unk10, (IAllocatorFunctor*)&af, results->unk08, 0x10);
+        unsigned v13 = BSTArrayBase_AddUninitialized(&results->count, (IAllocatorFunctor*)&af, results->capacity, 0x10);
         af.vt = (void**)BSTArrayBase_IAllocatorFunctor_vftable;
         if (v13 != 0xFFFFFFFFu) {
-            Struct_140917a90_e* e = &((Struct_140917a90_e*)results->unk00)[v13];
+            Struct_140917a90_e* e = &((Struct_140917a90_e*)results->entries)[v13];
             e->fullName = fullName;
             int t = 0;
             if (filterResult >= 0) t = filterResult;
-            e->unk08 = t;
+            e->ownedCount = t;
             int u = 0;
             if (requiredCount > 0) u = requiredCount;
-            e->unk0C = u;
+            e->requiredCount = u;
         }
     }
     return 1;

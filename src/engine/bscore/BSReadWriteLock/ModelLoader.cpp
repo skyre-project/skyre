@@ -133,7 +133,7 @@ namespace {
 // Struct_140197aa0_extra: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_140197aa0_extra {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long baseType;  // 08  src: GUESS (medium)
 };
 }
 
@@ -539,11 +539,11 @@ namespace {
 // Struct_140197aa0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140197aa0_node {
     unsigned char _pad_0[0x118];
-    long long unk118;  // 118
+    long long children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    short unk122;  // 122
+    short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x8];
-    unsigned int unk12C;  // 12C
+    unsigned int addonIndex;  // 12C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140197aa0_node) == 0x130, "Struct_140197aa0_node layout");
 }
@@ -1499,9 +1499,9 @@ void ModelLoader::LoadAddons(void* node__p) {
 
     // walk the node's extra-data list looking for the marker
     long long* extra = (long long*)((NiObject*)node)->GetRTTI();  // src: GUESS (medium)
-    for (; extra != 0; extra = (long long*)((Struct_140197aa0_extra*)extra)->unk08) {
+    for (; extra != 0; extra = (long long*)((Struct_140197aa0_extra*)extra)->baseType) {
         if (extra == (long long*)BSValueNode_ms_RTTI) {
-            BGSAddonNode* cell = TESDataHandler_GetAddonNode((TESDataHandler*)g_pTESDataHandler, node->unk12C);  // src: GUESS (medium)
+            BGSAddonNode* cell = TESDataHandler_GetAddonNode((TESDataHandler*)g_pTESDataHandler, node->addonIndex);  // src: GUESS (medium)
             if (cell != nullptr && (cell->data.flags & 1) == 0) {
                 s64 resolved = 0;  // src: GUESS (medium)
                 unsigned queryArgs[3] = {0, 3, 0x1010001};  // src: GUESS (low)
@@ -1517,17 +1517,17 @@ void ModelLoader::LoadAddons(void* node__p) {
     }
 
     // recurse into children
-    if (node->unk122 != 0) {
+    if (node->childCount != 0) {
         u64 childIdx = 0;  // src: GUESS (medium)
         do {
-            long long* child = ((long long**)node->unk118)[childIdx];  // src: GUESS (medium)
+            long long* child = ((long long**)node->children)[childIdx];  // src: GUESS (medium)
             if (child != 0) {
                 long long childNode = (long long)((NiObject*)child)->AsNode();  // src: GUESS (medium)
                 if (childNode != 0)
                     ModelLoader_LoadAddons(ctx, (Struct_140197aa0_node*)childNode);
             }
             ++childIdx;
-        } while ((unsigned)childIdx < (unsigned short)node->unk122);
+        } while ((unsigned)childIdx < (unsigned short)node->childCount);
     }
 }
 

@@ -8,10 +8,10 @@ namespace {
 // Struct_1415db1a0_huff: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415db1a0_huff {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x400];         // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk408[0x1640];       // 408  src: SHAPE (embedded object: address only)
-    unsigned char unk1A48[0x400];       // 1A48  src: SHAPE (embedded object: address only)
-    unsigned char unk1E48[0x8];         // 1E48  src: SHAPE (embedded object: address only)
+    unsigned char dcTable[0x400];         // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char dcSymbols[0x1640];       // 408  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char acTable[0x400];       // 1A48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char acSymbols[0x8];         // 1E48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415db1a0_huff) == 0x1E50, "Struct_1415db1a0_huff layout");
 }
@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_1415db1a0_huff) == 0x1E50, "Struct_1415db1a0_huff la
 namespace {
 // Struct_1415db1a0_jpeg_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415db1a0_jpeg_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char huffmanTable[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0x688];
 };
 static_assert(sizeof(Struct_1415db1a0_jpeg_el) == 0x690, "Struct_1415db1a0_jpeg_el layout");
@@ -120,22 +120,22 @@ extern "C" int sub_1415db1a0(JpegDecodeState* jpeg /* src: GUESS (medium) */, in
                 numValues += codeCounts[i];
             }
             segLen -= 17;
-            Struct_1415db1a0_huff* huff = (Struct_1415db1a0_huff*)((Struct_1415db1a0_jpeg_el*)jpeg)[(int64_t)tableIdx].unk00;  // src: GUESS (medium) per-table Huffman block
+            Struct_1415db1a0_huff* huff = (Struct_1415db1a0_huff*)((Struct_1415db1a0_jpeg_el*)jpeg)[(int64_t)tableIdx].huffmanTable;  // src: GUESS (medium) per-table Huffman block
             unsigned char* values;  // src: GUESS (medium) symbol values for this table
             if (tableClass == 0) {
-                if (!BuildHuffmanDecodeTable_ddb70(&huff->unk08, codeCounts))
+                if (!BuildHuffmanDecodeTable_ddb70(&huff->dcTable, codeCounts))
                     return 0;
-                values = (unsigned char*)&huff->unk408;
+                values = (unsigned char*)&huff->dcSymbols;
             } else {
-                if (!BuildHuffmanDecodeTable_ddb70(&huff->unk1A48, codeCounts))
+                if (!BuildHuffmanDecodeTable_ddb70(&huff->acTable, codeCounts))
                     return 0;
-                values = (unsigned char*)&huff->unk1E48;
+                values = (unsigned char*)&huff->acSymbols;
             }
             for (int i = 0; i < numValues; ++i)
                 values[i] = get8_inline((stbi_ctx*)jpeg->vtable);
             if (tableClass != 0) {
                 int16_t* fast_ac = (int16_t*)((unsigned char*)&jpeg->fastAcTables + ((uint64_t)(unsigned int)tableIdx << 10));  // src: GUESS (medium) 9-bit AC fast lookup
-                unsigned char* fast = (unsigned char*)&huff->unk1A48;  // src: GUESS (medium) 9-bit code lookup
+                unsigned char* fast = (unsigned char*)&huff->acTable;  // src: GUESS (medium) 9-bit code lookup
                 for (int i = 0; i < (1 << 9); ++i) {
                     unsigned char fast_v = fast[i];
                     fast_ac[i] = 0;

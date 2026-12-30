@@ -7,9 +7,9 @@ namespace {
 // Struct_1411517b0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411517b0_self {
     void* unk00;                        // 00
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
-    int unk14;                          // 14
+    void* hits;                        // 08  src: GUESS (medium)
+    unsigned int hitCount;                 // 10  src: GUESS (medium)
+    int capacityAndFlags;                          // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411517b0_self) == 0x18, "Struct_1411517b0_self layout");
 }
@@ -19,13 +19,13 @@ extern "C" void operator_delete_sized();  // 1415a743c
 
 extern "C" void* sub_1411517b0(void* aabbCollector /* src: GUESS (medium) */, char flags) {
     Struct_1411517b0_self* self = (Struct_1411517b0_self*)aabbCollector;
-    int unk14 = self->unk14;
-    self->unk10 = 0;
+    int unk14 = self->capacityAndFlags;
+    self->hitCount = 0;
     if (unk14 >= 0) {
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->unk08, (unsigned int)((unk14 & 0x3fffffff) << 3));
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->hits, (unsigned int)((unk14 & 0x3fffffff) << 3));
     }
-    self->unk08 = 0;
-    self->unk14 = 0x80000000;
+    self->hits = 0;
+    self->capacityAndFlags = 0x80000000;
     self->unk00 = hkAabbTreeQueryUtils_hkAabbTreeData_hkAabbTreeAabb_unsigned_int_Collector_vftable;
     if ((flags & 1) != 0)
         ((void (*)(void*, unsigned int))operator_delete_sized)(aabbCollector, 0x18);

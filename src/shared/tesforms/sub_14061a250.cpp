@@ -10,7 +10,7 @@ namespace {
 // Struct_14061a250_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14061a250_unk00 {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int formId;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14061a250_unk00) == 0x18, "Struct_14061a250_unk00 layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_14061a250_objectReference: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14061a250_objectReference {
     unsigned char _pad_0[0xE8];
-    unsigned char unkE8[0x8];  // E8  src: SHAPE (embedded object: address only)
+    unsigned char actorValueOwner[0x8];  // E8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14061a250_objectReference) == 0xF0, "Struct_14061a250_objectReference layout");
 }
@@ -37,7 +37,7 @@ namespace {
 // Struct_14061a250_changeTracker: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14061a250_changeTracker {
     unsigned char _pad_0[0xA0];
-    unsigned char unkA0[0x8];  // A0  src: SHAPE (embedded object: address only)
+    unsigned char pendingRefs[0x8];  // A0  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14061a250_changeTracker) == 0xA8, "Struct_14061a250_changeTracker layout");
 }
@@ -94,7 +94,7 @@ extern "C" bool sub_14061a250(Struct_14061a250_changeTracker* changeTracker /* s
     typedef char* (*GetRefFn)(void*);
     TESObjectREFR* ref = (TESObjectREFR*)((*(GetRefFn*)(*(char**)curRef + 0x160))(curRef));  // src: GUESS (medium)
     if (ref && (changeFlags & 0xE) != 0) {
-        unsigned formId = ((Struct_14061a250_unk00*)refHandle->ref)->unk14;  // src: GUESS (medium)
+        unsigned formId = ((Struct_14061a250_unk00*)refHandle->ref)->formId;  // src: GUESS (medium)
         if (TESDataHandler_IsFormIDCreated(g_pTESDataHandler, (char*)(uintptr_t)formId) ||
             (unsigned char)TESObjectREFR_MoveToEditorLocation((long long*)ref, nullptr, 0)) {
             TESObjectREFR* actor = nullptr;  // src: GUESS (medium)
@@ -106,7 +106,7 @@ extern "C" bool sub_14061a250(Struct_14061a250_changeTracker* changeTracker /* s
                 return false;
             }
             if (actor) {
-                Struct_14061a250_avOwner* avOwner = (Struct_14061a250_avOwner*)((Struct_14061a250_objectReference*)actor->data.objectReference)->unkE8;  // src: GUESS (medium)
+                Struct_14061a250_avOwner* avOwner = (Struct_14061a250_avOwner*)((Struct_14061a250_objectReference*)actor->data.objectReference)->actorValueOwner;  // src: GUESS (medium)
                 typedef float (*GetAvFn)(void*, unsigned);
                 if ((*(GetAvFn*)(avOwner->unk00)->unk08)(avOwner, changeFlags + 0x18) > 0.0f) {
                     bool noHandle = (actor->_refCount & 0x3FF) == 0;  // src: GUESS (low)
@@ -117,7 +117,7 @@ extern "C" bool sub_14061a250(Struct_14061a250_changeTracker* changeTracker /* s
                     } else {
                         BSPointerHandleManager_GetHandle(&handle, actor);
                     }
-                    BSTScatterTable_InsertOrAssign_1abb0(changeTracker->unkA0, &refId, &handle, &refHandle);
+                    BSTScatterTable_InsertOrAssign_1abb0(changeTracker->pendingRefs, &refId, &handle, &refHandle);
                 }
             }
             return true;

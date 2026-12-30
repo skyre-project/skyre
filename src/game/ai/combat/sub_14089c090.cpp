@@ -24,7 +24,7 @@ namespace {
 // Struct_14089c090_cursor_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14089c090_cursor_2 {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14089c090_cursor_2) == 0x10, "Struct_14089c090_cursor_2 layout");
 }
@@ -34,7 +34,7 @@ namespace {
 // Struct_14089c090_cursor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14089c090_cursor {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14089c090_cursor) == 0x10, "Struct_14089c090_cursor layout");
 }
@@ -43,7 +43,7 @@ namespace {
 // Struct_14089c090_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14089c090_self {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int capacity;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x18];
     long long entries;  // 28  src: GUESS (low)
 };
@@ -60,25 +60,25 @@ extern "C" __int64 sub_14089c090(Struct_14089c090_self* self /* src: GUESS (medi
     char discard;  // src: GUESS (low)
     if (entries) {
         cursor = (Struct_14089c090_cursor_2*)entries;
-        end = (char*)((Struct_14089c090_entries_el*)entries)[(unsigned __int64)self->unk0C].unk00;
+        end = (char*)((Struct_14089c090_entries_el*)entries)[(unsigned __int64)self->capacity].unk00;
         unsigned char foundLive = 0;  // src: GUESS (medium)
         do {
             if ((char*)cursor >= end)
                 break;
             nextAfterFirst = (__int64)((Struct_14089c090_cursor_3*)cursor)->unk10;
-            if (cursor->unk08)
+            if (cursor->next)
                 foundLive = 1;
             else
                 ++cursor;
         } while (!foundLive);
-        walkEnd = (char*)((Struct_14089c090_entries_el*)entries)[(unsigned __int64)self->unk0C].unk00;
+        walkEnd = (char*)((Struct_14089c090_entries_el*)entries)[(unsigned __int64)self->capacity].unk00;
     }
     // Visit each live entry; the payload pointer at +8 decides whether an entry is skipped.
     while ((char*)cursor != walkEnd) {
         BSTScatterTable_Insert_9c160((char*)(*ctx) + 8, cursor, ((Struct_14089c090_cursor_3*)cursor)->unk04, &discard);
         do
             ++cursor;
-        while ((char*)cursor < end && !cursor->unk08);
+        while ((char*)cursor < end && !cursor->next);
     }
     return nextAfterFirst;  // src: GUESS (low)
 }

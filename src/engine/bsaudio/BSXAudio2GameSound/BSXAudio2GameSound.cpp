@@ -158,9 +158,9 @@ namespace {
 // Struct_140cda2e0_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cda2e0_this {
     unsigned char _pad_0[0x188];
-    unsigned int unk188;                // 188
-    unsigned int unk18C;                // 18C
-    unsigned int unk190;                // 190
+    unsigned int emitterX;                // 188  src: GUESS (low)
+    unsigned int emitterZ;                // 18C  src: GUESS (low)
+    unsigned int emitterY;                // 190  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140cda2e0_this) == 0x194, "Struct_140cda2e0_this layout");
 }
@@ -169,8 +169,8 @@ namespace {
 // Struct_140cda2e0_position: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cda2e0_position {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
+    unsigned int y;                 // 04  src: GUESS (medium)
+    unsigned int z;                 // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cda2e0_position) == 0xC, "Struct_140cda2e0_position layout");
 }
@@ -212,7 +212,7 @@ namespace {
 // Struct_140cda2e0_soundGlobals: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cda2e0_soundGlobals {
     unsigned char _pad_0[0x18];
-    double unk18;                       // 18
+    double listenerPosition;                       // 18  src: GUESS (low)
     unsigned int tailWord;                 // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
@@ -1008,14 +1008,14 @@ long long BSXAudio2GameSound::SetEmitterPositionImpl(float* position /* src: GUE
     unsigned tailWord;  // src: GUESS (low)
     if ((this->soundType & 0x400) != 0) {
         Struct_140cda2e0_soundGlobals* soundGlobals = (Struct_140cda2e0_soundGlobals*)BSXAudio2GameSound_pXAudioListener;  // src: GUESS (low)
-        *(double*)&((Struct_140cda2e0_this*)this)->unk188 = soundGlobals->unk18;
+        *(double*)&((Struct_140cda2e0_this*)this)->emitterX = soundGlobals->listenerPosition;
         tailWord = soundGlobals->tailWord;
     } else {
-        ((Struct_140cda2e0_this*)this)->unk188 = *(unsigned*)position;
-        ((Struct_140cda2e0_this*)this)->unk18C = ((Struct_140cda2e0_position*)position)->unk08;
-        tailWord = ((Struct_140cda2e0_position*)position)->unk04;
+        ((Struct_140cda2e0_this*)this)->emitterX = *(unsigned*)position;
+        ((Struct_140cda2e0_this*)this)->emitterZ = ((Struct_140cda2e0_position*)position)->z;
+        tailWord = ((Struct_140cda2e0_position*)position)->y;
     }
-    ((Struct_140cda2e0_this*)this)->unk190 = tailWord;
+    ((Struct_140cda2e0_this*)this)->emitterY = tailWord;
     unsigned long long manager = BSAudioManager_GetSingleton_ca610();  // src: GUESS (medium)
     float* point = ((float* (*)(unsigned long long))(void*)BSAudioManager_GetListenerPosition)(manager);  // src: GUESS (medium)
     float dy = position[1] - point[1];

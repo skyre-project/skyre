@@ -191,11 +191,11 @@ namespace {
 // Struct_140f3dd60_listA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f3dd60_listA {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* children;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x2];
-    unsigned short unk1A;  // 1A
+    unsigned short childCount;  // 1A  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    unsigned int unk20;  // 20
+    unsigned int matchIndex;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140f3dd60_listA) == 0x28, "Struct_140f3dd60_listA layout");
@@ -230,11 +230,11 @@ namespace {
 // Struct_140f3dfd0_listA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f3dfd0_listA {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* children;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x2];
-    unsigned short unk1A;  // 1A
+    unsigned short childCount;  // 1A  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    unsigned int unk20;  // 20
+    unsigned int matchIndex;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140f3dfd0_listA) == 0x28, "Struct_140f3dfd0_listA layout");
@@ -505,14 +505,14 @@ bool NiUnionBV::UnionUnionTestIntersect(float t /* src: GUESS (medium) */, void*
     Struct_140f3dd60_listA* listA /* src: GUESS (medium) */ = (Struct_140f3dd60_listA*)listA__p;
     Opaque_140f3dd60_ctx* ctx /* src: GUESS (low) */ = (Opaque_140f3dd60_ctx*)ctx__p;
     Struct_140f3dd60_listA* listB /* src: GUESS (medium) */ = (Struct_140f3dd60_listA*)listB__p;
-    for (unsigned i = 0; i < listA->unk1A; ++i) {
-        void* itemA = ((void**)listA->unk10)[i];
-        for (unsigned j = 0; j < listB->unk1A; ++j) {
-            void* itemB = ((void**)listB->unk10)[j];
+    for (unsigned i = 0; i < listA->childCount; ++i) {
+        void* itemA = ((void**)listA->children)[i];
+        for (unsigned j = 0; j < listB->childCount; ++j) {
+            void* itemB = ((void**)listB->children)[j];
             if (((char (*)(float, void*, void*, void*, void*))NiBoundingVolume_TestIntersect)(t, itemA, ctx, itemB, extra)) {
                 // Record the matching indices in both lists before reporting success
-                listA->unk20 = i;
-                listB->unk20 = j;
+                listA->matchIndex = i;
+                listB->matchIndex = j;
                 return true;
             }
         }
@@ -556,24 +556,24 @@ char NiUnionBV::UnionUnionFindIntersect(float fTime /* src: GUESS (high) */, voi
     unsigned int idxA = 0;  // src: GUESS (medium)
     unsigned int idxB;  // src: GUESS (medium)
     __int64 itemA;  // src: GUESS (medium)
-    if (!listA->unk1A)
+    if (!listA->childCount)
         return 0;
     for (;;) {
         idxB = 0;
-        itemA = *(__int64*)((char*)listA->unk10 + 8 * idxA);
-        if (listB->unk1A) {
+        itemA = *(__int64*)((char*)listA->children + 8 * idxA);
+        if (listB->childCount) {
             for (;;) {
-                if (NiBoundingVolume_FindIntersect(fTime, itemA, sharedCtx, *(__int64*)((char*)listB->unk10 + 8 * idxB),
+                if (NiBoundingVolume_FindIntersect(fTime, itemA, sharedCtx, *(__int64*)((char*)listB->children + 8 * idxB),
                                                    extra5, extra6, extra7, flagArg, extra9, extra10)) {
-                    listA->unk20 = idxA;
-                    listB->unk20 = idxB;
+                    listA->matchIndex = idxA;
+                    listB->matchIndex = idxB;
                     return 1;
                 }
-                if (++idxB >= listB->unk1A)
+                if (++idxB >= listB->childCount)
                     break;
             }
         }
-        if (++idxA >= listA->unk1A)
+        if (++idxA >= listA->childCount)
             return 0;
     }
 }

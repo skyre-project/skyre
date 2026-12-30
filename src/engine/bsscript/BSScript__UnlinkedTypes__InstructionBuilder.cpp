@@ -8,7 +8,7 @@ namespace {
 // Struct_1414d8fc0_unk18: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1414d8fc0_unk18 {
     unsigned char _pad_0[0x4];
-    unsigned short unk04;  // 04
+    unsigned short argumentCount;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414d8fc0_unk18) == 0x6, "Struct_1414d8fc0_unk18 layout");
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_1414d8fc0_unk28: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1414d8fc0_unk28 {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x8];  // 0C
+    unsigned char objectArgument[0x8];  // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414d8fc0_unk28) == 0x14, "Struct_1414d8fc0_unk28 layout");
 }
@@ -24,8 +24,8 @@ namespace {
 // Struct_1414d8fc0_pending: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414d8fc0_pending {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0xC];           // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk24[0x4];           // 24  src: SHAPE (embedded object: address only)
+    unsigned char destArgument[0xC];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char valueArgument[0x4];           // 24  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414d8fc0_pending) == 0x28, "Struct_1414d8fc0_pending layout");
 }
@@ -53,8 +53,8 @@ namespace {
 // Struct_1414d92b0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414d92b0_unk00 {
     unsigned char _pad_0[0x38];
-    char* unk38;                        // 38
-    void* unk40;                        // 40
+    char* tailBlock;                        // 38  src: GUESS (medium)
+    void* tailNextLink;                        // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414d92b0_unk00) == 0x48, "Struct_1414d92b0_unk00 layout");
 }
@@ -65,9 +65,9 @@ namespace {
 // Struct_1414d92b0_argList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414d92b0_argList {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int argumentCount;  // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x28];
-    Struct_1414d92b0_block* unk38;  // 38
+    Struct_1414d92b0_block* tailBlock;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414d92b0_argList) == 0x40, "Struct_1414d92b0_argList layout");
 }
@@ -75,7 +75,7 @@ namespace {
 // Struct_1414d92b0_block: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414d92b0_block {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
+    unsigned long long next;           // 08  src: GUESS (medium)
     unsigned int blockUsed;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
     void* entries;  // 18  src: GUESS (low)
@@ -151,9 +151,9 @@ void BSScript__UnlinkedTypes__InstructionBuilder::Destruct_1414d8fc0() {
                         ValueTmp propVal;  // src: GUESS (low) (temporary value for the arg)
                         InstructionStream_AppendArg(self, BSScript_ByteCode_Argument_CreateStringLiteral(&propVal, &propName.h));  // src: GUESS (low)
                     }
-                    InstructionStream_AppendArg(self, ((Struct_1414d8fc0_unk28*)self->unk28)->unk0C);
+                    InstructionStream_AppendArg(self, ((Struct_1414d8fc0_unk28*)self->unk28)->objectArgument);
                     Struct_1414d8fc0_pending* pending = (Struct_1414d8fc0_pending*)*(char**)&self->unk28;  // src: GUESS (medium) (pending array base)
-                    InstructionStream_AppendArg(self, self->unk08 == 0x1C ? (char*)&pending->unk18 : (char*)&pending->unk24);
+                    InstructionStream_AppendArg(self, self->unk08 == 0x1C ? (char*)&pending->destArgument : (char*)&pending->valueArgument);
                 }
             }
             active = self->unk20;
@@ -164,7 +164,7 @@ void BSScript__UnlinkedTypes__InstructionBuilder::Destruct_1414d8fc0() {
         BSScript_UnlinkedTypes_InstructionBuilder_RevertAllArguments(self);
     }
     *(int*)self->unk18 = self->unk08;
-    ((Struct_1414d8fc0_unk18*)self->unk18)->unk04 = *(unsigned short*)&self->unk10;
+    ((Struct_1414d8fc0_unk18*)self->unk18)->argumentCount = *(unsigned short*)&self->unk10;
     BSTArray_Value_Destroy(&self->unk28);
 }
 
@@ -176,19 +176,19 @@ void BSScript__UnlinkedTypes__InstructionBuilder::RevertAllArguments() {
     SKD_FN(1414d92b0);
     Struct_1414d8fc0* cursor /* src: GUESS (high) */ = (Struct_1414d8fc0*)this;
     Struct_1414d92b0_argList* argList = (Struct_1414d92b0_argList*)cursor->builder;  // src: GUESS (medium)
-    Struct_1414d92b0_block* block = argList->unk38;  // src: GUESS (medium)
+    Struct_1414d92b0_block* block = argList->tailBlock;  // src: GUESS (medium)
     if (block) {
-        argList->unk0C -= cursor->unk10;
+        argList->argumentCount -= cursor->unk10;
         unsigned pendingLeft = cursor->unk10;  // src: GUESS (medium)
         unsigned long long* dropBlock = 0;  // src: GUESS (medium)
         while (pendingLeft) {
             if (dropBlock) {
                 // Unlink the block that was fully consumed and free it.
                 block = (Struct_1414d92b0_block*)*dropBlock;
-                block->unk08 = 0;
-                ((Struct_1414d92b0_unk00*)cursor->builder)->unk40 = &block->unk08;
+                block->next = 0;
+                ((Struct_1414d92b0_unk00*)cursor->builder)->tailNextLink = &block->next;
                 ScrapHeap_Deallocate(*(void**)cursor->builder, dropBlock);
-                ((Struct_1414d92b0_unk00*)cursor->builder)->unk38 = (char*)block;
+                ((Struct_1414d92b0_unk00*)cursor->builder)->tailBlock = (char*)block;
                 pendingLeft = cursor->unk10;
             }
             unsigned blockUsed = block->blockUsed;  // src: GUESS (medium)

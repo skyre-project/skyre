@@ -11,7 +11,7 @@ namespace {
 // Struct_14127d090_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14127d090_a1 {
     unsigned char _pad_0[0x88];
-    unsigned char unk88[0x8];  // 88  src: SHAPE (embedded object: address only)
+    unsigned char users[0x8];  // 88  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14127d090_a1) == 0x90, "Struct_14127d090_a1 layout");
 }
@@ -20,9 +20,9 @@ namespace {
 // Struct_14127d090_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14127d090_v10 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14127d090_v10) == 0x18, "Struct_14127d090_v10 layout");
 }
@@ -30,8 +30,8 @@ static_assert(sizeof(Struct_14127d090_v10) == 0x18, "Struct_14127d090_v10 layout
 namespace {
 // Struct_14127d090_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14127d090_v14 {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned long long text;           // 00  src: GUESS (medium)
+    unsigned int textSize;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14127d090_v14) == 0x10, "Struct_14127d090_v14 layout");
@@ -101,18 +101,18 @@ extern "C" void sub_14127d090(Struct_14127d090_a1* self /* src: GUESS (medium) *
         if (!Json_Value_isNull((char*)usersValue)) {
             index = 0;
             if (Json_Value_size(usersValue)) {
-                unk88 = (Struct_14127d090_v10*)&self->unk88;
+                unk88 = (Struct_14127d090_v10*)&self->users;
                 do {
                     userValue = (unsigned long long*)Json_Value_at_7da10(usersValue, index);
                     userText = Json_Value_asCString(userValue);
                     jsonInput[0] = (unsigned long long)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
                     jsonInput[1] = (unsigned long long)unk88;
-                    slotIndex = BSTArrayBase_AddUninitialized((unsigned*)&unk88->unk10, (IAllocatorFunctor*)jsonInput, unk88->unk08, 0x10u);
+                    slotIndex = BSTArrayBase_AddUninitialized((unsigned*)&unk88->count, (IAllocatorFunctor*)jsonInput, unk88->capacity, 0x10u);
                     jsonInput[0] = (unsigned long long)BSTArrayBase_IAllocatorFunctor_vftable;
                     if (slotIndex != 0xFFFFFFFFu) {
                         entry = (Struct_14127d090_v14*)(*(unsigned long long*)unk88 + 0x10ULL * slotIndex);
-                        entry->unk00 = 0;
-                        entry->unk08 = 0;
+                        entry->text = 0;
+                        entry->textSize = 0;
                         BSString_Set_0d710((BSStr*)entry, userText, 0);
                     }
                     ++index;

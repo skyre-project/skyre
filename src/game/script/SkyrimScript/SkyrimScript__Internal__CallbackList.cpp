@@ -38,7 +38,7 @@ namespace {
 // Struct_1409adbb0_held_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409adbb0_held_2 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char eventName[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409adbb0_held_2) == 0x20, "Struct_1409adbb0_held_2 layout");
 }
@@ -47,7 +47,7 @@ namespace {
 // Struct_1409b1300_newNode_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409b1300_newNode_2 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* eventName;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b1300_newNode_2) == 0x20, "Struct_1409b1300_newNode_2 layout");
 }
@@ -65,7 +65,7 @@ namespace {
 // Struct_1409adfc0_dbgRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409adfc0_dbgRef {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409adfc0_dbgRef) == 0xC, "Struct_1409adfc0_dbgRef layout");
 }
@@ -74,8 +74,8 @@ namespace {
 // Struct_1409adbb0_cursor: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409adbb0_cursor {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* held;                        // 08  src: GUESS (medium)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409adbb0_cursor) == 0x18, "Struct_1409adbb0_cursor layout");
 }
@@ -84,8 +84,8 @@ namespace {
 // Struct_1409adbb0_held: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409adbb0_held {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    void* handle;                        // 08  src: GUESS (medium)
+    unsigned int formId;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1409adbb0_held) == 0x18, "Struct_1409adbb0_held layout");
@@ -95,8 +95,8 @@ namespace {
 // Struct_1409adfc0_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409adfc0_cur {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    char* unk10;                        // 10
+    char* held;                        // 08  src: GUESS (medium)
+    char* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409adfc0_cur) == 0x18, "Struct_1409adfc0_cur layout");
 }
@@ -125,7 +125,7 @@ namespace {
 // Struct_1409adfc0_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409adfc0_ref {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* handle;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409adfc0_ref) == 0x10, "Struct_1409adfc0_ref layout");
 }
@@ -137,10 +137,10 @@ namespace {
 // Struct_1409adfc0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409adfc0_entry {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
+    unsigned int refCount;                 // 04  src: GUESS (medium)
+    unsigned int stackId;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* virtualMachine;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409adfc0_entry) == 0x18, "Struct_1409adfc0_entry layout");
 }
@@ -150,9 +150,9 @@ namespace {
 struct Struct_1409adbb0_entry {
     unsigned char _pad_0[0x4];
     int refCount;                          // 04  src: GUESS (medium)
-    unsigned int unk08;                 // 08
+    unsigned int stackId;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* virtualMachine;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409adbb0_entry) == 0x18, "Struct_1409adbb0_entry layout");
 }
@@ -160,8 +160,8 @@ static_assert(sizeof(Struct_1409adbb0_entry) == 0x18, "Struct_1409adbb0_entry la
 namespace {
 // Struct_1409b1300_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409b1300_node {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long handle;           // 00  src: GUESS (medium)
+    unsigned long long entry;           // 08  src: GUESS (medium)
     unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b1300_node) == 0x18, "Struct_1409b1300_node layout");
@@ -363,11 +363,11 @@ unsigned SkyrimScript__Internal__CallbackList::Flush() {
             if (newRefCount)
                 continue;
         }
-        BSScript__IVirtualMachine* target = (BSScript__IVirtualMachine*)entry->unk10;  // src: GUESS (medium) object to notify
+        BSScript__IVirtualMachine* target = (BSScript__IVirtualMachine*)entry->virtualMachine;  // src: GUESS (medium) object to notify
         Variant variant;  // src: GUESS (medium)
         variant.a = 5;
         variant.b = 1;
-        target->ReturnFromLatent(entry->unk08, &variant);
+        target->ReturnFromLatent(entry->stackId, &variant);
         BSScript_Variable_Cleanup(&variant);
     }
     ReleaseRefCountedArrayEntries_b1540(&this->pendingLatentReturns, 1);
@@ -381,7 +381,7 @@ unsigned SkyrimScript__Internal__CallbackList::Flush() {
         do {
             if ((char*)cursor >= cursorEnd)
                 break;
-            if (cursor->unk10)
+            if (cursor->next)
                 foundOccupied = 1;
             else
                 ++cursor;
@@ -394,20 +394,20 @@ unsigned SkyrimScript__Internal__CallbackList::Flush() {
             break;
         Struct_1409adbb0_held* held = 0;  // src: GUESS (medium) string holder with extra ref
         if (cursor) {
-            volatile long* heldRef = *(volatile long**)&cursor->unk08;  // src: GUESS (medium)
+            volatile long* heldRef = *(volatile long**)&cursor->held;  // src: GUESS (medium)
             if (heldRef) {
                 held = (Struct_1409adbb0_held*)heldRef;
                 _InterlockedIncrement(heldRef);
             }
         }
-        SkyrimVM_SendOnAnimationEvent(GameVM_pInstance, held->unk08, held->unk10, ((Struct_1409adbb0_held_2*)held)->unk18);
+        SkyrimVM_SendOnAnimationEvent(GameVM_pInstance, held->handle, held->formId, ((Struct_1409adbb0_held_2*)held)->eventName);
         if (_InterlockedExchangeAdd((volatile long*)held, -1) == 1) {
-            BSFixedString_Release((clib::BSFixedString*)((Struct_1409adbb0_held_2*)held)->unk18);
+            BSFixedString_Release((clib::BSFixedString*)((Struct_1409adbb0_held_2*)held)->eventName);
             operator_delete_sized(held, 0x20);
         }
         do
             ++cursor;
-        while ((char*)cursor < cursorEnd && !cursor->unk10);
+        while ((char*)cursor < cursorEnd && !cursor->next);
     }
     core1_tlsAllocTag = prevAllocTag;
     return prevAllocTag;  // src: GUESS (low)
@@ -440,11 +440,11 @@ bool SkyrimScript__Internal__CallbackList::Load(char* predicate /* src: GUESS (l
                 _InterlockedIncrement((volatile long*)&*(int*)&dbg->_refCount);
                 dbgRefHeld = dbg;
             }
-            bool entryOk = (char*)entry->unk10 == (char*)dbgRef &&  // src: GUESS (low)
-                           !ChkB0(ctx, entry->unk04) &&
-                           !ChkB0(ctx, entry->unk08);  // src: GUESS (medium)
+            bool entryOk = (char*)entry->virtualMachine == (char*)dbgRef &&  // src: GUESS (low)
+                           !ChkB0(ctx, entry->refCount) &&
+                           !ChkB0(ctx, entry->stackId);  // src: GUESS (medium)
             // release the reference taken above; destroy the object on last release
-            if (dbgRef && _InterlockedExchangeAdd((volatile long*)&dbgRef->unk08, -1) == 1)
+            if (dbgRef && _InterlockedExchangeAdd((volatile long*)&dbgRef->refCount, -1) == 1)
                 ((PolymorphicObject*)dbgRefHeld)->DeletingDtor(1u);
             if (!entryOk)
                 return false;
@@ -464,7 +464,7 @@ bool SkyrimScript__Internal__CallbackList::Load(char* predicate /* src: GUESS (l
         do {
             if ((char*)cur >= curEnd)
                 break;
-            if (cur->unk10)
+            if (cur->next)
                 done = 1;
             else
                 ++cur;
@@ -477,12 +477,12 @@ bool SkyrimScript__Internal__CallbackList::Load(char* predicate /* src: GUESS (l
         Struct_1409adfc0_ref* ref = 0;  // src: GUESS (medium)
         // Call the predicate's vtable slot 0x10 on each entry until one fails.
         allOk = allOk &&
-                (ref = (Struct_1409adfc0_ref*)cur->unk08) != 0 &&
-                pred->WriteHandle((BSStorage*)ctx, (uint64_t)ref->unk08);
+                (ref = (Struct_1409adfc0_ref*)cur->held) != 0 &&
+                pred->WriteHandle((BSStorage*)ctx, (uint64_t)ref->handle);
         chainOk = allOk;
         do
             ++cur;
-        while ((char*)cur < curEnd && !cur->unk10);
+        while ((char*)cur < curEnd && !cur->next);
     }
     return allOk;  // src: GUESS (low)
 }
@@ -650,8 +650,8 @@ long long SkyrimScript__Internal__CallbackList::FindAndAcquire(long long key /* 
         Struct_1409b1300_node* node = &((Struct_1409b1300_node*)bucketArray)[(hash & (unsigned)((int)self->registeredHandles.capacity - 1))];  // src: GUESS (medium) bucket node
         bool atEnd = node->next == 0;  // src: GUESS (medium) end-of-chain flag
         while (!atEnd) {
-            if (node->unk00 == (unsigned long long)lookupKey) {
-                volatile long* refObj = (volatile long*)node->unk08;  // src: GUESS (medium) refcounted found object
+            if (node->handle == (unsigned long long)lookupKey) {
+                volatile long* refObj = (volatile long*)node->entry;  // src: GUESS (medium) refcounted found object
                 if (refObj) {
                     _InterlockedIncrement(refObj);
                     g.p = refObj;
@@ -675,8 +675,8 @@ long long SkyrimScript__Internal__CallbackList::FindAndAcquire(long long key /* 
         *(int*)newNode = 0;
         newNode->lookupKey = lookupKey;
         newNode->flags = flags;
-        outNodes[2] = &((Struct_1409b1300_newNode_2*)newNode)->unk18;
-        BSFixedString_ctor_b1040(&((Struct_1409b1300_newNode_2*)newNode)->unk18, (void* const*)&self->eventName);
+        outNodes[2] = &((Struct_1409b1300_newNode_2*)newNode)->eventName;
+        BSFixedString_ctor_b1040(&((Struct_1409b1300_newNode_2*)newNode)->eventName, (void* const*)&self->eventName);
     } else {
         newNode = 0;
     }
@@ -688,7 +688,7 @@ long long SkyrimScript__Internal__CallbackList::FindAndAcquire(long long key /* 
     ((void (*)(char* self, long long* key, void** out, void** extra))BSTScrapHashMap_Insert_b0ae0)((char*)SCATTER_BODY(&self->registeredHandles), &savedKey, outNodes, (void**)&extra);
     if (newNode) {
         if (_InterlockedExchangeAdd((volatile long*)newNode, -1) == 1) {
-            BSFixedString_Release((clib::BSFixedString*)(&((Struct_1409b1300_newNode_2*)newNode)->unk18));
+            BSFixedString_Release((clib::BSFixedString*)(&((Struct_1409b1300_newNode_2*)newNode)->eventName));
             operator_delete_sized(newNode, 0x20);
         }
         lookupKey = savedKey;

@@ -10,7 +10,7 @@ struct Struct_140937b30_dst {
     unsigned char _pad_44[0x4];
     void* unk48;                        // 48
     void* unk50;                        // 50
-    int unk58;                          // 58
+    int expireTime;                          // 58  src: GUESS (medium)
     unsigned char _pad_5C[0x4];
 };
 static_assert(sizeof(Struct_140937b30_dst) == 0x60, "Struct_140937b30_dst layout");
@@ -47,6 +47,6 @@ extern "C" void sub_140937b30(void* unused /* src: GUESS (high) */, Struct_14093
         BSString_Set_0d710(dst, text, 0);
         dst->unk40 = src->unk10;
         // sum of two globals stored at +0x58
-        dst->unk58 = appTimer + iObjectivesWaitTime_Interface;
+        dst->expireTime = appTimer + iObjectivesWaitTime_Interface;
     }
 }

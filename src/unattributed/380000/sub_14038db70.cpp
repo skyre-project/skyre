@@ -32,7 +32,7 @@ namespace {
 // Struct_14038db70_info: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14038db70_info {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int formID;  // 14  src: GUESS (low) (field of BGSPerk)
 };
 static_assert(sizeof(Struct_14038db70_info) == 0x18, "Struct_14038db70_info layout");
 }
@@ -40,7 +40,7 @@ static_assert(sizeof(Struct_14038db70_info) == 0x18, "Struct_14038db70_info layo
 namespace {
 // Struct_14038db70_args: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14038db70_args {
-    void* unk00;                        // 00
+    void* collectedItems;                        // 00  src: GUESS (medium)
     void* objB;                        // 08  src: GUESS (low)
     void* outFloat;                        // 10  src: GUESS (low)
 };
@@ -52,8 +52,8 @@ namespace {
 struct Struct_14038db70_item {
     Struct_14038db70_unk00* unk00;  // 00
     unsigned char _pad_8[0x10];
-    void* unk18;                        // 18
-    char unk20;                         // 20
+    void* spell;                        // 18  src: GUESS (medium)
+    char flags;                         // 20  src: GUESS (medium)
     unsigned char _pad_21[0x7];
 };
 static_assert(sizeof(Struct_14038db70_item) == 0x28, "Struct_14038db70_item layout");
@@ -155,19 +155,19 @@ extern "C" void sub_14038db70(RefObj* ownerRef /* src: GUESS (low) */, int phase
         if (formType != 4) return;
     }
 
-    BSTArrayBase* arr = (BSTArrayBase*)args->unk00;  // src: GUESS (medium)
+    BSTArrayBase* arr = (BSTArrayBase*)args->collectedItems;  // src: GUESS (medium)
     RefObj* objB = (RefObj*)args->objB;  // src: GUESS (medium)
     float* outFloat = (float*)args->outFloat;  // src: GUESS (medium)
 
     if (!arr || !item) return;
 
-    if (item->unk20 & 1) {
+    if (item->flags & 1) {
         uint16_t id = ((BGSEntryPointFunctionData*)item)->GetID();  // src: GUESS (medium)
         Struct_14038db70_info* info = (Struct_14038db70_info*)((BGSEntryPointFunctionData*)item)->GetParentPerk();  // src: GUESS (medium)
         if (id != 0xFFFF && info != nullptr) {
             RefPtr refA(ownerRef);  // src: GUESS (medium)
             RefPtr refB(objB);  // src: GUESS (medium)
-            int val = info->unk14;  // src: GUESS (medium)
+            int val = info->formID;  // src: GUESS (medium)
 
             if (BookMenu_InitBook_guard > boot_tls2a08) {
                 crt_Init_thread_header(&BookMenu_InitBook_guard);
@@ -184,7 +184,7 @@ extern "C" void sub_14038db70(RefObj* ownerRef /* src: GUESS (low) */, int phase
             }
         }
 
-        long long* ptr18 = (long long*)item->unk18;  // src: GUESS (medium)
+        long long* ptr18 = (long long*)item->spell;  // src: GUESS (medium)
         if (ptr18 && objB) {
             PlayerCharacter* g = g_pPlayer;  // src: GUESS (low)
             Opaque_14038db70_mgr* mgr = (Opaque_14038db70_mgr*)((long long* (*)(void*, unsigned int))(*(const PlayerCharacter_vtbl**)(g))->GetMagicCaster)(g, 3);  // src: GUESS (low)
@@ -200,7 +200,7 @@ extern "C" void sub_14038db70(RefObj* ownerRef /* src: GUESS (low) */, int phase
         }
     }
 
-    if (((uint8_t)item->unk20 >> 1) & 1) {
+    if (((uint8_t)item->flags >> 1) & 1) {
         if (outFloat) {
             *outFloat = 1.0f;
         }

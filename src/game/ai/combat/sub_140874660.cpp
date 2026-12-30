@@ -8,8 +8,8 @@ namespace {
 // Struct_140874660_cursor: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140874660_cursor {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long treeEntry;           // 08  src: GUESS (low)
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140874660_cursor) == 0x18, "Struct_140874660_cursor layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_140874660_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140874660_node {
     unsigned char _pad_0[0x10];
-    CombatBehaviorTreeRootNode* unk10;  // 10; src: GUESS (confidence: low) (read off the code: node->unk10 -> CombatBehaviorTreeRootNode)
+    CombatBehaviorTreeRootNode* rootNode;  // 10; src: GUESS (confidence: low) (read off the code: node->unk10 -> CombatBehaviorTreeRootNode); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140874660_node) == 0x18, "Struct_140874660_node layout");
 }
@@ -35,7 +35,7 @@ extern "C" __int64 sub_140874660(Struct_140874660* self /* src: GUESS (high) */,
         do {
             if ((unsigned long long)cursor >= tableEnd)
                 break;
-            if (cursor->unk10)
+            if (cursor->next)
                 found = 1;
             else
                 ++cursor;
@@ -49,12 +49,12 @@ extern "C" __int64 sub_140874660(Struct_140874660* self /* src: GUESS (high) */,
             break;
         Struct_140874660_node* node = 0;  // src: GUESS (medium)
         if (cursor)
-            node = (Struct_140874660_node*)cursor->unk08;
-        if ((unsigned long long)node->unk10->name.data == *key)
-            return (long long)node->unk10;
+            node = (Struct_140874660_node*)cursor->treeEntry;
+        if ((unsigned long long)node->rootNode->name.data == *key)
+            return (long long)node->rootNode;
         do
             ++cursor;
-        while ((unsigned long long)cursor < tableEnd && !cursor->unk10);
+        while ((unsigned long long)cursor < tableEnd && !cursor->next);
     }
     return 0;
 }

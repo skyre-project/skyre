@@ -16,7 +16,7 @@ namespace {
 // Struct_140cff5f0_newNode_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140cff5f0_newNode_b {
     unsigned char _pad_0[0xC];
-    signed char unk0C;  // 0C
+    signed char terminator;  // 0C  src: GUESS (medium)
 };
 }
 
@@ -24,7 +24,7 @@ namespace {
 // Struct_140cff5f0_newNode_c: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140cff5f0_newNode_c {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x8];  // 0C
+    unsigned char chars[0x8];  // 0C  src: GUESS (medium)
 };
 }
 
@@ -32,8 +32,8 @@ namespace {
 // Struct_140cff5f0_oldNode: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140cff5f0_oldNode {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x4];  // +08
-    unsigned char unk0C[0x8];  // 0C
+    unsigned char refCount[0x4];  // +08  src: GUESS (medium)
+    unsigned char chars[0x8];  // 0C  src: GUESS (medium)
 };
 }
 
@@ -41,7 +41,7 @@ namespace {
 // Struct_140cff5f0_newNode_d: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140cff5f0_newNode_d {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x8];  // 0C
+    unsigned char chars[0x8];  // 0C  src: GUESS (medium)
 };
 }
 
@@ -49,7 +49,7 @@ namespace {
 // Struct_140cff5f0_dstStr: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140cff5f0_dstStr {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long heap;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cff5f0_dstStr) == 0x10, "Struct_140cff5f0_dstStr layout");
 }
@@ -58,7 +58,7 @@ namespace {
 // Struct_140cff5f0_newNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cff5f0_newNode {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cff5f0_newNode) == 0xC, "Struct_140cff5f0_newNode layout");
 }
@@ -109,7 +109,7 @@ extern "C" unsigned long long* sub_140cff5f0(Struct_140cfea00* srcStr /* src: GU
                     allocator = (long long*)((GMemoryHeap*)GMemory_pGlobalHeap)->vtbl->GetAllocHeap((GMemoryHeap*)GMemory_pGlobalHeap, dstStr);
                 else {
                     allocator = 0;
-                    if (dstTag == 2) allocator = (long long*)((Struct_140cff5f0_dstStr*)dstStr)->unk08;
+                    if (dstTag == 2) allocator = (long long*)((Struct_140cff5f0_dstStr*)dstStr)->heap;
                 }
             }
             long long newLen = oldLen + copyLen;  // src: GUESS (medium) total length after concat
@@ -117,15 +117,15 @@ extern "C" unsigned long long* sub_140cff5f0(Struct_140cfea00* srcStr /* src: GU
                 _InterlockedIncrement(&g_GString_data);
             } else {
                 newNode = (Struct_140cff5f0_newNode*)((long long (*)(long long*, long long, int))(*(const GMemoryHeap_vtbl**)allocator)->Alloc_A)(allocator, newLen + 0x10, 0);
-                ((Struct_140cff5f0_newNode_b*)((char*)newNode + newLen))->unk0C = 0;
-                newNode->unk08 = 1;
+                ((Struct_140cff5f0_newNode_b*)((char*)newNode + newLen))->terminator = 0;
+                newNode->refCount = 1;
                 *(long long*)newNode = newLen;
             }
-            memcpy((void*)&((Struct_140cff5f0_newNode_c*)newNode)->unk0C[0], (void*)&((Struct_140cff5f0_oldNode*)oldNode)->unk0C[0], oldLen);
-            memcpy((void*)&((Struct_140cff5f0_newNode_d*)((char*)newNode + oldLen))->unk0C[0], chunkBuf, copyLen);
+            memcpy((void*)&((Struct_140cff5f0_newNode_c*)newNode)->chars[0], (void*)&((Struct_140cff5f0_oldNode*)oldNode)->chars[0], oldLen);
+            memcpy((void*)&((Struct_140cff5f0_newNode_d*)((char*)newNode + oldLen))->chars[0], chunkBuf, copyLen);
             dstStr->unk00 = (unsigned long long)((unsigned)dstStr->unk00 & 3) | (unsigned long long)newNode;
 
-            unsigned oldRef = _InterlockedExchangeAdd((long*)&((Struct_140cff5f0_oldNode*)oldNode)->unk08[0], -1);  // src: GUESS (medium) old refcount before release
+            unsigned oldRef = _InterlockedExchangeAdd((long*)&((Struct_140cff5f0_oldNode*)oldNode)->refCount[0], -1);  // src: GUESS (medium) old refcount before release
             if ((int)oldRef == 1)
                 ((GMemoryHeap*)GMemory_pGlobalHeap)->vtbl->Free((GMemoryHeap*)GMemory_pGlobalHeap, oldNode);
         }

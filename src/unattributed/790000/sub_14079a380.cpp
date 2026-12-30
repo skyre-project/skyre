@@ -8,9 +8,9 @@ struct Struct_14079a380_self {
     unsigned char _pad_0[0x4];
     unsigned int count;  // 04  src: GUESS (low)
     unsigned char _pad_8[0x4];
-    unsigned int unk0C;  // 0C
+    unsigned int freeCursor;  // 0C  src: GUESS (low)
     unsigned char _pad_10[0x308];
-    void* unk318;  // 318
+    void* entries;  // 318  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14079a380_self) == 0x320, "Struct_14079a380_self layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_14079a380_entry_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14079a380_entry_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char mappedItem[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14079a380_entry_2) == 0x10, "Struct_14079a380_entry_2 layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_14079a380_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14079a380_entry {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14079a380_entry) == 0x18, "Struct_14079a380_entry layout");
 }
@@ -40,27 +40,27 @@ extern "C" void sub_14079a380(Struct_14079a380_self* owner /* src: GUESS (medium
     try {
         Struct_14079a380_self* self = owner;  // src: GUESS (medium)
         // entry list starts at +0x318; count is at +4
-        Struct_14079a380_entry* entry = (Struct_14079a380_entry*)self->unk318;  // src: GUESS (medium)
+        Struct_14079a380_entry* entry = (Struct_14079a380_entry*)self->entries;  // src: GUESS (medium)
         if (entry) {
             unsigned int count = self->count;  // src: GUESS (medium)
             if (count) {
                 do {
                     --count;
                     // a live entry has a non-null pointer at +0x10; release it before clearing
-                    if (entry->unk10) {
-                        ((void (*)(void*, void*))EmptyFunction_9ad00)(entry, ((Struct_14079a380_entry_2*)entry)->unk08);
-                        entry->unk10 = 0;
+                    if (entry->next) {
+                        ((void (*)(void*, void*))EmptyFunction_9ad00)(entry, ((Struct_14079a380_entry_2*)entry)->mappedItem);
+                        entry->next = 0;
                         BSFixedString_Release(entry);
                     }
                     ++entry;
                 } while (count);
             }
             *(unsigned long long*)&self->count = 0;
-            self->unk318 = 0;
-            self->unk0C = 0;
+            self->entries = 0;
+            self->freeCursor = 0;
         } else {
             *(unsigned long long*)&self->count = 0;
-            self->unk0C = 0;
+            self->freeCursor = 0;
         }
     } catch (...) {
         throw;

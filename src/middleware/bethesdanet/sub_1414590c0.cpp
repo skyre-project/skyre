@@ -16,7 +16,7 @@ struct Struct_1414590c0_entry {
     unsigned long long unk18;           // 18
     char inlineText[0x20];              // 20  // src: GUESS (confidence: medium) (text used when text == textEnd)
     void* writer;                       // 40  // src: GUESS (confidence: high) (object: slot 5 gives the size, slot 1 writes the bytes)
-    unsigned long long unk48;           // 48
+    unsigned long long deleter;           // 48  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414590c0_entry) == 0x50, "Struct_1414590c0_entry layout");
 
@@ -60,10 +60,10 @@ typedef void (*ReleaseFn)(void* handle);
 // Struct_1414590c0_name: a name text with its own heap buffer plus the writer's handle and its release callback; src: SHAPE (class not known)
 struct Struct_1414590c0_name {
     char* data;                         // 00  // src: GUESS (confidence: medium) (heap text, freed after the entry is done)
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long last;           // 08  src: GUESS (low)
+    unsigned long long end;           // 10  src: GUESS (low)
     unsigned long long unk18;           // 18
-    unsigned char unk20;                // 20  // src: GUESS (confidence: low) (flag, cleared)
+    unsigned char inlineText;                // 20  // src: GUESS (confidence: low) (flag, cleared); name src: GUESS (low)
     unsigned char _pad_21[0x1F];
     void* handle;                       // 40  // src: GUESS (confidence: medium) (what the writer returned)
     ReleaseFn release;                  // 48  // src: GUESS (confidence: medium) (called with handle unless the list took it over)
@@ -115,10 +115,10 @@ extern "C" Struct_1414590c0_dest* sub_1414590c0(Struct_1414590c0_source* source 
 
         Struct_1414590c0_name name;
         name.data = nullptr;
-        name.unk10 = 0;
+        name.end = 0;
         name.unk18 = 0;
-        name.unk20 = 0;
-        name.unk08 = 0;
+        name.inlineText = 0;
+        name.last = 0;
         FixedString_Append_58f90(&name, EntryText(entry));
         name.handle = handle;
         name.release = DestroyObject_57bf0;

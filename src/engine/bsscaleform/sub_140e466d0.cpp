@@ -7,8 +7,8 @@
 namespace {
 // Struct_140e466d0_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e466d0_rec {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long startPos;           // 00  src: GUESS (medium)
+    unsigned long long length;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e466d0_rec) == 0x10, "Struct_140e466d0_rec layout");
 }
@@ -32,10 +32,10 @@ extern "C" void* sub_140e466d0(Struct_140e3b9a0* self /* src: GUESS (medium) cur
                 char* entries = *(char**)(*(char**)&self->unk28);  // src: GUESS (low)
                 unsigned long long pos = self->unk40;
                 Struct_140e466d0_rec* rec = (Struct_140e466d0_rec*)(entries + 8 * entryOff);
-                cur = rec->unk00;
-                if (pos >= rec->unk00) {
+                cur = rec->startPos;
+                if (pos >= rec->startPos) {
                     // consume this entry: add its delta and step to the next index
-                    cur = pos + rec->unk08;
+                    cur = pos + rec->length;
                     self->unk40 = cur;
                     long long next = self->unk30;
                     if (next < *(long long*)((char*)self->unk28 + 8))

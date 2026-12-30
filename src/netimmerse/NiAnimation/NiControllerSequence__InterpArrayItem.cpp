@@ -35,10 +35,10 @@ static_assert(sizeof(Struct_140f59970_unk00) == 0x68, "Struct_140f59970_unk00 la
 namespace {
 // Struct_140f59970_pair: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f59970_pair {
-    void* unk00;                        // 00
+    void* interpolator;                        // 00  src: GUESS (medium)
     void* unk08;                        // 08
     unsigned char _pad_10[0x9];
-    unsigned char unk19[0x7];  // 19  src: SHAPE (embedded object: address only)
+    unsigned char priority[0x7];  // 19  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f59970_pair) == 0x20, "Struct_140f59970_pair layout");
 }
@@ -46,9 +46,9 @@ namespace {
 // Struct_140f59970_sub: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f59970_sub {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int currentPos;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0xC];
-    void* unk18;  // 18
+    void* writeFn;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f59970_sub) == 0x20, "Struct_140f59970_sub layout");
 }
@@ -57,7 +57,7 @@ namespace {
 struct Struct_140f59970_target {
     Struct_140f59970_unk00* unk00;  // 00
     unsigned char _pad_8[0x298];
-    void* unk2A0;  // 2A0
+    void* oStr;  // 2A0  src: GUESS (low) (field of NiStream)
 };
 static_assert(sizeof(Struct_140f59970_target) == 0x2A8, "Struct_140f59970_target layout");
 }
@@ -69,10 +69,10 @@ struct Opaque_140f59ab0_subB;
 namespace {
 // Struct_140f59ab0_recB: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f59ab0_recB {
-    void* unk00;                        // 00
+    void* interpolator;                        // 00  src: GUESS (low)
     void* unk08;                        // 08
     unsigned char _pad_10[0x9];
-    char unk19;  // 19
+    char priority;  // 19  src: GUESS (medium)
     unsigned char _pad_1A[0x6];
 };
 static_assert(sizeof(Struct_140f59ab0_recB) == 0x20, "Struct_140f59ab0_recB layout");
@@ -132,12 +132,12 @@ int NiControllerSequence__InterpArrayItem::SaveBinary(void* target__p) {
     SKD_FN(140f59970);
     Struct_140f59970_pair* pair /* src: GUESS (low) */ = (Struct_140f59970_pair*)this;
     Struct_140f59970_target* target /* src: GUESS (low) */ = (Struct_140f59970_target*)target__p;
-    ((NiStream*)target)->SaveLinkID((NiObject*)pair->unk00);
+    ((NiStream*)target)->SaveLinkID((NiObject*)pair->interpolator);
     ((NiStream*)target)->SaveLinkID((NiObject*)pair->unk08);
-    Struct_140f59970_sub* sub = (Struct_140f59970_sub*)target->unk2A0;  // src: GUESS (low) -- sub-object at +0x2a0, owner of the +0x18 callback
+    Struct_140f59970_sub* sub = (Struct_140f59970_sub*)target->oStr;  // src: GUESS (low) -- sub-object at +0x2a0, owner of the +0x18 callback
     int one = 1;  // src: GUESS (medium) -- passed by pointer as a single-element count
-    int result = (((int (*)(void*, void*, int, int*, int))sub->unk18))(sub, &pair->unk19, 1, &one, 1);  // src: GUESS (medium)
-    sub->unk08 += result;  // accumulate callback result into sub->+8
+    int result = (((int (*)(void*, void*, int, int*, int))sub->writeFn))(sub, &pair->priority, 1, &one, 1);  // src: GUESS (medium)
+    sub->currentPos += result;  // accumulate callback result into sub->+8
     return result;
 }
 
@@ -149,8 +149,8 @@ bool NiControllerSequence__InterpArrayItem::IsEqual(void* recordB__p) {
     Struct_140f59ab0_recB* recordB /* src: GUESS (low) */ = (Struct_140f59ab0_recB*)recordB__p;
     Struct_140f59ab0_recB* recA = recordA;  // src: GUESS (medium)
     Struct_140f59ab0_recB* recB = recordB;  // src: GUESS (medium)
-    void* ptrA = recA->unk00;  // src: GUESS (medium)
-    Opaque_140f59ab0_ptrB* ptrB = (Opaque_140f59ab0_ptrB*)recB->unk00;  // src: GUESS (medium)
+    void* ptrA = recA->interpolator;  // src: GUESS (medium)
+    Opaque_140f59ab0_ptrB* ptrB = (Opaque_140f59ab0_ptrB*)recB->interpolator;  // src: GUESS (medium)
     // vfunc at +0xE0 (slot 0x1C) is an equality test on the sub-object.
     if (ptrA) {
         if (!ptrB || !(*(unsigned char (**)(void*, void*))(*(char**)ptrA + 0xE0))(ptrA, ptrB))
@@ -162,10 +162,10 @@ bool NiControllerSequence__InterpArrayItem::IsEqual(void* recordB__p) {
     Opaque_140f59ab0_subB* subB = (Opaque_140f59ab0_subB*)recB->unk08;  // src: GUESS (medium)
     if (!subA) {
         if (!subB)
-            return recA->unk19 == recB->unk19;
+            return recA->priority == recB->priority;
         return false;
     }
     if (!subB || !(*(unsigned char (**)(void*, void*))(*(char**)subA + 0xE0))(subA, subB))
         return false;
-    return recA->unk19 == recB->unk19;
+    return recA->priority == recB->priority;
 }

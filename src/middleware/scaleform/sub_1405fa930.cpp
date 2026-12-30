@@ -11,7 +11,7 @@ namespace {
 // Struct_1405fa930_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405fa930_v11 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405fa930_v11) == 0xC, "Struct_1405fa930_v11 layout");
 }
@@ -21,7 +21,7 @@ namespace {
 struct Struct_1405fa930_v12 {
     void* unk00;  // 00
     unsigned char _pad_8[0x4];
-    int unk0C;  // 0C
+    int weakCount;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405fa930_v12) == 0x10, "Struct_1405fa930_v12 layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_1405fa930_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405fa930_v6 {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char responseQueue[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405fa930_v6) == 0x50, "Struct_1405fa930_v6 layout");
 }
@@ -39,7 +39,7 @@ namespace {
 // Struct_1405fa930_DAT_1432049c0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405fa930_DAT_1432049c0 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char requestList[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405fa930_DAT_1432049c0) == 0x10, "Struct_1405fa930_DAT_1432049c0 layout");
 }
@@ -50,7 +50,7 @@ struct Struct_1405fa930_v9 {
     unsigned char _pad_0[0x20];
     int unk20;                          // 20
     int unk24;                          // 24
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    unsigned char text[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405fa930_v9) == 0x30, "Struct_1405fa930_v9 layout");
 }
@@ -97,7 +97,7 @@ extern "C" void sub_1405fa930(int requestKind /* src: GUESS (low) */, void* key 
     unsigned long long sharedOut[2];
 
     BSStringRecord_InitEmpty(&recordTag);
-    if (BNETRequestList_Take(((Struct_1405fa930_DAT_1432049c0*)g_pRequester)->unk08, key, &recordTag)) {
+    if (BNETRequestList_Take(((Struct_1405fa930_DAT_1432049c0*)g_pRequester)->requestList, key, &recordTag)) {
         kindArg = requestKind;
         Struct_1405fa930_v6* requester = (Struct_1405fa930_v6*)g_pRequester;
         char* defaultText = str_Empty_19;
@@ -109,7 +109,7 @@ extern "C" void sub_1405fa930(int requestKind /* src: GUESS (low) */, void* key 
         Struct_1405fa930_v9* sharedData = (Struct_1405fa930_v9*)sharedOut[0];
         sharedData->unk20 = unk20;
         sharedData->unk24 = unk24;
-        char* unk28 = (char*)&sharedData->unk28;
+        char* unk28 = (char*)&sharedData->text;
         if (recordText)
             defaultText = recordText;
         BSString_Set_0d710((BSStr*)unk28, defaultText, 0);
@@ -117,18 +117,18 @@ extern "C" void sub_1405fa930(int requestKind /* src: GUESS (low) */, void* key 
         pair[1] = 0;
         Struct_1405fa930_v11* controlBlock = (Struct_1405fa930_v11*)sharedOut[1];
         if (controlBlock) {
-            _InterlockedIncrement((volatile long*)&controlBlock->unk08);
+            _InterlockedIncrement((volatile long*)&controlBlock->refCount);
             controlBlock = (Struct_1405fa930_v11*)sharedOut[1];
         }
         pair[0] = sharedOut[0];
         pair[1] = sharedOut[1];
-        BNETRequester_QueueResponse(&requester->unk48, pair);
+        BNETRequester_QueueResponse(&requester->responseQueue, pair);
         if (controlBlock) {
-            if (_InterlockedExchangeAdd((volatile long*)&controlBlock->unk08, -1) == 1) {
+            if (_InterlockedExchangeAdd((volatile long*)&controlBlock->refCount, -1) == 1) {
                 Struct_1405fa930_v12* releasedBlock = (Struct_1405fa930_v12*)sharedOut[1];
                 void** vt = (void**)releasedBlock->unk00;
                 ((void (*)(void*))vt[0])(releasedBlock);
-                if (_InterlockedExchangeAdd((volatile long*)&releasedBlock->unk0C, -1) == 1) {
+                if (_InterlockedExchangeAdd((volatile long*)&releasedBlock->weakCount, -1) == 1) {
                     void** vt2 = *(void***)sharedOut[1];
                     ((void (*)(void*))vt2[1])((void*)sharedOut[1]);
                 }

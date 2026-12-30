@@ -19,13 +19,13 @@ struct Struct_141020fb0_self {
     void* ptrA;                        // 10  src: GUESS (low)
     void* ptrB;                        // 18  src: GUESS (low)
     void* ptrC;                        // 20  src: GUESS (low)
-    long long unk28;                    // 28
+    long long arraySize;                    // 28  src: GUESS (low)
     long long initVal;                    // 30  src: GUESS (low)
     int unk38;                          // 38
     int slotCount;                          // 3C  src: GUESS (low)
-    int unk40;                          // 40
+    int dimension;                          // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
-    void* unk48;                        // 48
+    void* images;                        // 48  src: GUESS (medium)
     void* context;                        // 50  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141020fb0_self) == 0x58, "Struct_141020fb0_self layout");
@@ -56,16 +56,16 @@ extern "C" int sub_141020fb0(Struct_141020fb0_self* self /* src: GUESS (medium) 
     self->ptrA = ptrA;
     self->ptrB = ptrB;
     self->ptrC = ptrC;
-    self->unk28 = 1;
+    self->arraySize = 1;
     self->unk38 = 0;
     self->slotCount = slotCount;
-    self->unk40 = 4;
+    self->dimension = 4;
     u64 elemCount /* src: GUESS (medium) */;
     unsigned long long scratch[4] /* src: GUESS (low) */;
     DirectX_DetermineImageArray(&self->ptrA, 0, &elemCount, scratch);
     unsigned long long count /* src: GUESS (medium) */ = elemCount;
     void* elems /* src: GUESS (medium) */ = new Elem0x30[elemCount];
-    self->unk48 = elems;
+    self->images = elems;
     if (elems) {
         self->count = count;
         // Zero-fill the new element array (count * 0x30 bytes).
@@ -74,7 +74,7 @@ extern "C" int sub_141020fb0(Struct_141020fb0_self* self /* src: GUESS (medium) 
         Opaque_141020fb0_ctx* ctx /* src: GUESS (low) */ = (Opaque_141020fb0_ctx*)ourMemalign(0x10, seed);
         self->context = ctx;
         if (ctx) {
-            void* elemsPtr /* src: GUESS (low) */ = self->unk48;
+            void* elemsPtr /* src: GUESS (low) */ = self->images;
             self->seed = seed;
             if (DirectX_SetupImageArray(ctx, seed, &self->ptrA, 0, elemsPtr, count))
                 return 0;

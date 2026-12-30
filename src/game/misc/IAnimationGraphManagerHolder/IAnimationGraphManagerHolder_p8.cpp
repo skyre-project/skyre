@@ -16,13 +16,13 @@ namespace {
 // Struct_140552f10_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140552f10_target {
     unsigned char _pad_0[0x40];
-    int unk40;  // 40
+    int graphCapacity;  // 40  src: GUESS (medium)
     unsigned char _pad_44[0x4];
-    void* unk48;                        // 48
-    unsigned int unk50;                 // 50
+    void* graphs;                        // 48  src: GUESS (medium)
+    unsigned int graphCount;                 // 50  src: GUESS (medium)
     unsigned char _pad_54[0x4C];
-    unsigned char unkA0[0x10];          // A0  src: SHAPE (embedded object: address only)
-    unsigned int unkB0;                 // B0
+    unsigned char updateLock[0x10];          // A0  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSAnimationGraphManager)
+    unsigned int activeGraph;                 // B0  src: GUESS (low) (field of BSAnimationGraphManager)
     unsigned char _pad_B4[0x4];
 };
 static_assert(sizeof(Struct_140552f10_target) == 0xB8, "Struct_140552f10_target layout");
@@ -40,10 +40,10 @@ void IAnimationGraphManagerHolder::GetAnimationGraphProjectName(void* arg__p) {
     if (((char (*)(void*, void*))(((void**)self->unk00))[0x10 / 8])(self, &ref.p) != 0) {
         Struct_140552f10_target* target = (Struct_140552f10_target*)ref.p;  // src: GUESS (medium) -- object resolved through vfn 0x10
         TagScope tag2(0x3a);  // src: GUESS (low) -- nested allocation tag scope under the lock
-        LockGuard guard(((char*)&target->unkA0));  // src: GUESS (medium) -- lock at +0xa0 guards the cursor
-        if (target->unkB0 < target->unk50) {
-            char* elems = (target->unk40 < 0) ? (char*)&target->unk48 : (char*)target->unk48;  // src: GUESS (low) -- element storage, inline or heap
-            sub_140549350(&argCopy, elems + (unsigned long long)target->unkB0 * 8);
+        LockGuard guard(((char*)&target->updateLock));  // src: GUESS (medium) -- lock at +0xa0 guards the cursor
+        if (target->activeGraph < target->graphCount) {
+            char* elems = (target->graphCapacity < 0) ? (char*)&target->graphs : (char*)target->graphs;  // src: GUESS (low) -- element storage, inline or heap
+            sub_140549350(&argCopy, elems + (unsigned long long)target->activeGraph * 8);
         }
     }
 }

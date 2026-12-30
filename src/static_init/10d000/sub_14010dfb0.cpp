@@ -7,8 +7,8 @@
 namespace {
 // Struct_14010dfb0_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14010dfb0_e {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* chars;                        // 00  src: GUESS (medium)
+    unsigned int lengthAndCapacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14010dfb0_e) == 0x10, "Struct_14010dfb0_e layout");
@@ -18,10 +18,10 @@ namespace {
 // Struct_14010dfb0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14010dfb0_self {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    char* entries;                        // 08  src: GUESS (medium)
+    unsigned int capacity;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14010dfb0_self) == 0x20, "Struct_14010dfb0_self layout");
 }
@@ -47,14 +47,14 @@ extern "C" unsigned sub_14010dfb0(Struct_14010dfb0_self* self, char** source /* 
     ScrapFunctor f;
     f.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     f.owner = self;
-    unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&self->unk18, (IAllocatorFunctor*)&f,
-                                 self->unk10, 0x10);
+    unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&self->count, (IAllocatorFunctor*)&f,
+                                 self->capacity, 0x10);
     f.vt = BSTArrayBase_IAllocatorFunctor_vftable;
     if (idx != 0xFFFFFFFFu) {
         unsigned long long off = (unsigned long long)idx << 4;
-        Struct_14010dfb0_e* e = (Struct_14010dfb0_e*)(self->unk08 + off);
-        e->unk00 = 0;
-        e->unk08 = 0;
+        Struct_14010dfb0_e* e = (Struct_14010dfb0_e*)(self->entries + off);
+        e->chars = 0;
+        e->lengthAndCapacity = 0;
         char* src = str_Empty_19;
         char* p = *source;
         if (p)

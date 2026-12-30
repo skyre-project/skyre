@@ -14,9 +14,9 @@ static_assert(sizeof(Struct_1401823a0_unk08) == 0xC, "Struct_1401823a0_unk08 lay
 namespace {
 // Struct_1401823a0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401823a0_slot {
-    int unk00;  // 00
+    int handleBits;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    Struct_1401823a0_unk08* unk08;  // 08
+    Struct_1401823a0_unk08* refObject;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401823a0_slot) == 0x10, "Struct_1401823a0_slot layout");
 }
@@ -28,7 +28,7 @@ struct Struct_1401823a0_self {
     unsigned char _pad_18[0x8];
     unsigned int count;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
-    unsigned char unk28[0x1];  // 28 only its address is used: extent unknown
+    unsigned char lock[0x1];  // 28 only its address is used: extent unknown  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401823a0_self) == 0x30, "Struct_1401823a0_self layout");
 }
@@ -51,7 +51,7 @@ struct LockGuard {
 unsigned char ExtraKeywords::RemoveOverride(int formId /* src: GUESS (medium) */) {
     SKD_FN(1401823a0);
     Struct_1401823a0_self* self = (Struct_1401823a0_self*)this;
-    char* lock = (char*)&self->unk28;  // src: GUESS (medium)
+    char* lock = (char*)&self->lock;  // src: GUESS (medium)
     BSReadWriteLock_LockForWrite(lock);
     LockGuard g = {lock};
     unsigned char result = 0;  // src: GUESS (medium)
@@ -75,7 +75,7 @@ unsigned char ExtraKeywords::RemoveOverride(int formId /* src: GUESS (medium) */
         unsigned int index = key & 0xfffff;  // src: GUESS (low)
         unsigned int flagBits = key & 0x3f00000;  // src: GUESS (low)
         Struct_1401823a0_slot* slot = (Struct_1401823a0_slot*)(BSPointerHandleManager_5_HandleEntries + (index << 4));  // src: GUESS (low)
-        if (delta > 0.0f && (((unsigned int)slot->unk00 >> 26) & 1) && ((unsigned int)slot->unk00 & 0x3f00000) == flagBits && (slot->unk08->unk08 >> 11) == index) {
+        if (delta > 0.0f && (((unsigned int)slot->handleBits >> 26) & 1) && ((unsigned int)slot->handleBits & 0x3f00000) == flagBits && (slot->refObject->unk08 >> 11) == index) {
             result = 1;
         } else {
             // Remove the entry: shift the tail down over it.

@@ -9,7 +9,7 @@ namespace {
 // Struct_1408b9770_ptr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408b9770_ptr {
     unsigned char _pad_0[0xC8];
-    unsigned int unkC8;  // C8
+    unsigned int flags;  // C8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408b9770_ptr) == 0xCC, "Struct_1408b9770_ptr layout");
 }
@@ -33,7 +33,7 @@ namespace {
 // Struct_1408b9770_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408b9770_ctx {
     unsigned char _pad_0[0x158];
-    Struct_1408b9770_ctx_unk158* unk158;  // 158
+    Struct_1408b9770_ctx_unk158* combatController;  // 158  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408b9770_ctx) == 0x160, "Struct_1408b9770_ctx layout");
 }
@@ -42,11 +42,11 @@ namespace {
 // Struct_1408b9770_ctxTarget: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408b9770_ctxTarget {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int handle;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x9C];
-    unsigned int unkC8;  // C8
+    unsigned int hasCachedPointer;  // C8  src: GUESS (low)
     unsigned char _pad_CC[0x4];
-    void* unkD0;  // D0
+    void* cachedPointer;  // D0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408b9770_ctxTarget) == 0xD8, "Struct_1408b9770_ctxTarget layout");
 }
@@ -108,19 +108,19 @@ extern "C" void sub_1408b9770() {
     Struct_1408b9770_ctx* ctx = (Struct_1408b9770_ctx*)*ctxSlot;  // src: GUESS (medium)
 
     // object reached through ctx+0x158 -> +0x20
-    Struct_1408b9770_ctxTarget* ctxTarget = ctx->unk158->unk20;  // src: GUESS (low)
+    Struct_1408b9770_ctxTarget* ctxTarget = ctx->combatController->unk20;  // src: GUESS (low)
     HandleOrPtr targetHandle;  // src: GUESS (medium)
-    if (ctxTarget->unkC8) {
-        targetHandle.ptr = (char*)ctxTarget->unkD0;
+    if (ctxTarget->hasCachedPointer) {
+        targetHandle.ptr = (char*)ctxTarget->cachedPointer;
         targetHandle.handle = 0;
     } else {
-        targetHandle.handle = ctxTarget->unk28;
+        targetHandle.handle = ctxTarget->handle;
         targetHandle.ptr = nullptr;
     }
     RefWrap targetRef(targetHandle);  // src: GUESS (medium)
 
     // flag bits 0xB0000000 at +0xC8 gate the command
-    if ((((Struct_1408b9770_ptr*)targetRef.ptr)->unkC8 & 0xB0000000) == 0) {
+    if ((((Struct_1408b9770_ptr*)targetRef.ptr)->flags & 0xB0000000) == 0) {
         ParamIter paramIter = *(ParamIter*)((char*)*ctxSlot + 0x128);  // src: GUESS (medium)
         Opaque_1408b9770_paramValue* paramValue = nullptr;  // src: GUESS (low)
         if (paramIter.base) {

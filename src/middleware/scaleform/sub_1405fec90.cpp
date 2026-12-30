@@ -16,7 +16,7 @@ namespace {
 // Struct_1405fec90_t: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405fec90_t {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405fec90_t) == 0xC, "Struct_1405fec90_t layout");
 }
@@ -24,8 +24,8 @@ static_assert(sizeof(Struct_1405fec90_t) == 0xC, "Struct_1405fec90_t layout");
 namespace {
 // Struct_1405fec90_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405fec90_a2 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* receiver;                        // 00  src: GUESS (low)
+    void* controlBlock;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405fec90_a2) == 0x10, "Struct_1405fec90_a2 layout");
 }
@@ -34,7 +34,7 @@ namespace {
 // Struct_1405fec90_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405fec90_a3 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* callbackImpl;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405fec90_a3) == 0x40, "Struct_1405fec90_a3 layout");
 }
@@ -76,17 +76,17 @@ extern "C" long long sub_1405fec90(long long requestId /* src: GUESS (low) */, S
     if (memory) {
         functorRecord[4] = functionCopy;
         copy = 0;
-        unk38 = (void**)functorSource->unk38;
+        unk38 = (void**)functorSource->callbackImpl;
         if (unk38)
             copy = (long long)(*(void* (**)(void*, void*))(*unk38))(unk38, functionCopy);
         refPair[0] = 0;
         refPair[1] = 0;
-        Struct_1405fec90_t* t = (Struct_1405fec90_t*)object->unk08;
+        Struct_1405fec90_t* t = (Struct_1405fec90_t*)object->controlBlock;
         if (t) {
-            _InterlockedIncrement((volatile long*)&t->unk08);
-            t = (Struct_1405fec90_t*)object->unk08;
+            _InterlockedIncrement((volatile long*)&t->refCount);
+            t = (Struct_1405fec90_t*)object->controlBlock;
         }
-        refPair[0] = (long long)object->unk00;
+        refPair[0] = (long long)object->receiver;
         refPair[1] = (long long)t;
         targetObj = (long long)TargetObj_ctor_ff1b0(memory, requestId, refPair, functionCopy, targetArg);
     } else {
@@ -97,7 +97,7 @@ extern "C" long long sub_1405fec90(long long requestId /* src: GUESS (low) */, S
     slotIndex = BSTArrayBase_AddUninitialized((unsigned*)g_FileStreamRequests_DestroyAll_BSTArrayBase, (IAllocatorFunctor*)functorRecord, DAT_143211b08, 8);
     result = (long long)g_FileStreamRequests_DestroyAll_BSTArrayHeapAllocator;
     ((long long*)g_FileStreamRequests_DestroyAll_BSTArrayHeapAllocator)[slotIndex] = targetObj;
-    unk08 = (volatile long*)object->unk08;
+    unk08 = (volatile long*)object->controlBlock;
     if (unk08) {
         result = _InterlockedExchangeAdd(unk08 + 2, -1);
         if (result == 1) {
@@ -107,10 +107,10 @@ extern "C" long long sub_1405fec90(long long requestId /* src: GUESS (low) */, S
         }
     }
     unk00 = ((Struct_1405fec90_a3_2*)functorSource)->unk00;
-    unk00 = functorSource->unk38;
+    unk00 = functorSource->callbackImpl;
     if (unk00) {
         result = (*(long long (**)(void*, bool))(*(char**)unk00 + 0x20))(unk00, unk00 != (void*)functorSource);
-        functorSource->unk38 = 0;
+        functorSource->callbackImpl = 0;
     }
     return result;
 }

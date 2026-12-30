@@ -9,7 +9,7 @@ namespace {
 // Struct_141368680_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141368680_a3 {
     unsigned char _pad_0[0x158];
-    unsigned char unk158[0x8];  // 158  src: SHAPE (embedded object: address only)
+    unsigned char isLocalized[0x8];  // 158  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_141368680_a3) == 0x160, "Struct_141368680_a3 layout");
 }
@@ -17,11 +17,11 @@ static_assert(sizeof(Struct_141368680_a3) == 0x160, "Struct_141368680_a3 layout"
 namespace {
 // Struct_141368680_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141368680_v8 {
-    unsigned long long unk00;  // 00
+    unsigned long long heapText;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;  // 10
+    unsigned long long heapTextEnd;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char inlineText[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141368680_v8) == 0x28, "Struct_141368680_v8 layout");
 }
@@ -58,15 +58,15 @@ extern "C" void* sub_141368680(void* self, unsigned int platform /* src: GUESS (
     unsigned long long cookie = security_cookie ^ (unsigned long long)(&urlStorage);
     {
         Struct_141368680_v8* searchCollectionUrl = (Struct_141368680_v8*)bnet_Mods_BuildSearchCollectionUrl(urlStorage, query);
-        char* unk00 = (char*)searchCollectionUrl->unk00;
-        if (searchCollectionUrl->unk10 == searchCollectionUrl->unk00)
-            unk00 = (char*)&searchCollectionUrl->unk20;
+        char* unk00 = (char*)searchCollectionUrl->heapText;
+        if (searchCollectionUrl->heapTextEnd == searchCollectionUrl->heapText)
+            unk00 = (char*)&searchCollectionUrl->inlineText;
         Cleanup g{urlStorage};
         bnet_Mods_ListCollectionRequest_Base_ctor(self, 0xA, unk00, 0, contentType, false, false);
     }
     *(void**)self = DAT_141af8360;
     bnet_Request_AddStandardHeaders(self);
-    if (*(char*)&query->unk158)
+    if (*(char*)&query->isLocalized)
         bnet_Request_AddLanguageHeader(self, platform);
     crt_security_check_cookie(cookie ^ (unsigned long long)(&cookie));
     return self;

@@ -10,8 +10,8 @@ namespace {
 struct Struct_1402441a0_result {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0xC];
-    char* unk10;                        // 10
-    char* unk18;                        // 18
+    char* phonemeRows;                        // 10  src: GUESS (low)
+    char* modifierRows;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402441a0_result) == 0x20, "Struct_1402441a0_result layout");
 }
@@ -63,8 +63,8 @@ extern "C" unsigned* sub_1402441a0(unsigned* src /* src: GUESS (medium) */, unsi
         if (rowWidth) {
             for (;;) {
                 if ((unsigned long long)srcOff + 4 > srcSize) goto fail;
-                ((char**)result->unk10)[rowIdx];
-                *ARRAY_ELEMENT(unsigned, (((char**)result->unk10)[rowIdx]), colIdx) =
+                ((char**)result->phonemeRows)[rowIdx];
+                *ARRAY_ELEMENT(unsigned, (((char**)result->phonemeRows)[rowIdx]), colIdx) =
                     *(unsigned*)((char*)src + srcOff);
                 srcOff += 4;
                 colIdx++;
@@ -77,7 +77,7 @@ extern "C" unsigned* sub_1402441a0(unsigned* src /* src: GUESS (medium) */, unsi
             for (;;) {
                 curOff = srcOff;
                 if ((unsigned long long)curOff + 4 > srcSize) goto fail;
-                scaleRow = ((float**)result->unk18)[rowIdx];
+                scaleRow = ((float**)result->modifierRows)[rowIdx];
                 *(unsigned*)((char*)scaleRow + rowByteOff) = *(unsigned*)((char*)src + curOff);
                 srcOff += 4;
                 floatIdx++;

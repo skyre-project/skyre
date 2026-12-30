@@ -8,7 +8,7 @@ namespace {
 // Struct_1405fa500_globals: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405fa500_globals {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char responseQueue[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405fa500_globals) == 0x50, "Struct_1405fa500_globals layout");
 }
@@ -18,7 +18,7 @@ namespace {
 struct Struct_1405fa500_releasing {
     void* unk00;  // 00
     unsigned char _pad_8[0x4];
-    int unk0C;  // 0C
+    int weakCount;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405fa500_releasing) == 0x10, "Struct_1405fa500_releasing layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_1405fa500_tempRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405fa500_tempRef {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int useCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405fa500_tempRef) == 0xC, "Struct_1405fa500_tempRef layout");
 }
@@ -36,7 +36,7 @@ namespace {
 // Struct_1405fa500_DAT_1432049c0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405fa500_DAT_1432049c0 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char pendingRequests[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405fa500_DAT_1432049c0) == 0x10, "Struct_1405fa500_DAT_1432049c0 layout");
 }
@@ -50,7 +50,7 @@ struct Struct_1405fa500_record {
     unsigned char _pad_0[0x20];
     int nameLength;                          // 20  src: GUESS (low)
     int recFlags;                          // 24  src: GUESS (low)
-    unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
+    unsigned char path[0x8];           // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405fa500_record) == 0x30, "Struct_1405fa500_record layout");
 }
@@ -96,7 +96,7 @@ extern "C" void sub_1405fa500(int kind /* src: GUESS (low) */, void* source /* s
     unsigned long long pending[2];  // src: GUESS (medium)
 
     BSStringRecord_InitEmpty(&o);
-    if (BNETRequestList_Take(((Struct_1405fa500_DAT_1432049c0*)g_pRequester)->unk08, source, &o)) {
+    if (BNETRequestList_Take(((Struct_1405fa500_DAT_1432049c0*)g_pRequester)->pendingRequests, source, &o)) {
         pathField = kind;
         Struct_1405fa500_globals* globals = (Struct_1405fa500_globals*)g_pRequester;  // src: GUESS (medium)
         const char* srcName = str_Empty_19;  // src: GUESS (medium)
@@ -110,23 +110,23 @@ extern "C" void sub_1405fa500(int kind /* src: GUESS (low) */, void* source /* s
         record->recFlags = recFlags;
         if (pathChars)
             srcName = pathChars;
-        BSString_Set_0d710(&record->unk28, srcName, 0);
+        BSString_Set_0d710(&record->path, srcName, 0);
         pending[0] = 0;
         pending[1] = 0;
         Struct_1405fa500_tempRef* tempRef = (Struct_1405fa500_tempRef*)result[1];  // src: GUESS (medium)
         if (tempRef) {
-            _InterlockedIncrement((volatile long*)&tempRef->unk08);
+            _InterlockedIncrement((volatile long*)&tempRef->useCount);
             tempRef = (Struct_1405fa500_tempRef*)result[1];
         }
         pending[0] = result[0];
         pending[1] = result[1];
-        BNETRequester_QueueResponse(&globals->unk48, pending);
+        BNETRequester_QueueResponse(&globals->responseQueue, pending);
         if (tempRef) {
-            if (_InterlockedExchangeAdd((volatile long*)&tempRef->unk08, -1) == 1) {
+            if (_InterlockedExchangeAdd((volatile long*)&tempRef->useCount, -1) == 1) {
                 Struct_1405fa500_releasing* releasing = (Struct_1405fa500_releasing*)result[1];  // src: GUESS (low)
                 void** vtbl = (void**)releasing->unk00;  // src: GUESS (low)
                 ((void (*)(void*))vtbl[0])(releasing);
-                if (_InterlockedExchangeAdd((volatile long*)&releasing->unk0C, -1) == 1) {
+                if (_InterlockedExchangeAdd((volatile long*)&releasing->weakCount, -1) == 1) {
                     void** vtbl2 = *(void***)result[1];  // src: GUESS (low)
                     ((void (*)(void*))vtbl2[1])((void*)result[1]);
                 }

@@ -14,7 +14,7 @@ namespace {
 // Struct_140da1da0_unk30: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140da1da0_unk30 {
     unsigned char _pad_0[0xF0];
-    unsigned char unkF0[0x8];  // F0  src: SHAPE (embedded object: address only)
+    unsigned char stringContext[0x8];  // F0  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140da1da0_unk30) == 0xF8, "Struct_140da1da0_unk30 layout");
 }
@@ -118,7 +118,7 @@ extern "C" void sub_140da1da0(GASFnCall* call /* src: GUESS (medium) */) {
     Value ptProps[2];
     GASPointObject_GetProperties_af380(
         (char*)ptObj,
-        reinterpret_cast<__int64*>((char*)((Struct_140da1da0_unk30*)call->Env)->unkF0),
+        reinterpret_cast<__int64*>((char*)((Struct_140da1da0_unk30*)call->Env)->stringContext),
         reinterpret_cast<__int64>(ptProps));
 
     Struct_140d5f5e0* env = (Struct_140d5f5e0*)call->Env;
@@ -167,7 +167,7 @@ extern "C" void sub_140da1da0(GASFnCall* call /* src: GUESS (medium) */) {
 
         GASPointObject_SetProperties_afa20(
             (char*)newPt,
-            reinterpret_cast<long long*>((char*)((Struct_140da1da0_unk30*)call->Env)->unkF0),
+            reinterpret_cast<long long*>((char*)((Struct_140da1da0_unk30*)call->Env)->stringContext),
             reinterpret_cast<char*>(rProps));
         GASValue_SetAsObject((char*)call->Result, (char*)newPt);
     }

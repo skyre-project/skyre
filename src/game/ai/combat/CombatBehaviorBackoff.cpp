@@ -20,14 +20,14 @@ namespace {
 // Struct_1408854b0_unk158_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1408854b0_unk158_b {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* combatController;  // 20  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_1408854b0_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408854b0_unk158 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* context;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408854b0_unk158) == 0x28, "Struct_1408854b0_unk158 layout");
 }
@@ -35,7 +35,7 @@ namespace {
 // Struct_1408854b0_combat_tls6a0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408854b0_combat_tls6a0 {
     unsigned char _pad_0[0x158];
-    char* unk158;  // 158
+    char* controller;  // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408854b0_combat_tls6a0) == 0x160, "Struct_1408854b0_combat_tls6a0 layout");
 }
@@ -217,7 +217,7 @@ void CombatBehaviorBackoff::Enter() {
     SKD_FN(1408854b0);
     clib::BSTArray<void>* pathOut /* src: GUESS (low) */ = (clib::BSTArray<void>*)this;
     Struct_140898650* tlsCtx = (Struct_140898650*)combat_tls6a0;  // src: GUESS (medium)
-    CombatBehaviorContext* combatState = (CombatBehaviorContext*)((Struct_1408854b0_unk158*)tlsCtx->unk158)->unk20;  // src: GUESS (medium)
+    CombatBehaviorContext* combatState = (CombatBehaviorContext*)((Struct_1408854b0_unk158*)tlsCtx->unk158)->context;  // src: GUESS (medium)
 
     // Pick the first actor: a direct pointer when flagged, otherwise a handle to resolve.
     Actor* actor1;  // src: GUESS (medium)
@@ -245,7 +245,7 @@ void CombatBehaviorBackoff::Enter() {
     guard1.cached = (char*)actor1;
 
     // Pick the second actor the same way, using the other state offsets.
-    CombatBehaviorContext* combatState2 = (CombatBehaviorContext*)((Struct_1408854b0_unk158*)tlsCtx->unk158)->unk20;  // src: GUESS (medium)
+    CombatBehaviorContext* combatState2 = (CombatBehaviorContext*)((Struct_1408854b0_unk158*)tlsCtx->unk158)->context;  // src: GUESS (medium)
     Actor* actor2;  // src: GUESS (medium)
     unsigned handle2;  // src: GUESS (medium)
     if (combatState2->state != 0) {
@@ -276,7 +276,7 @@ void CombatBehaviorBackoff::Enter() {
         !actor1->IsMovementAnimationDriven() &&
         actor1->IsPointInViewCone(&actor2->data.location.x, kFloat_1p047198)) {
         Struct_140898650* curCtx = (Struct_140898650*)combat_tls6a0;  // src: GUESS (medium)
-        Struct_1408854b0_subObj* subObj = (Struct_1408854b0_subObj*)*(char**)&((CombatBehaviorContext*)(((Struct_1408854b0_unk158*)curCtx->unk158)->unk20))->unk10;  // src: GUESS (medium)
+        Struct_1408854b0_subObj* subObj = (Struct_1408854b0_subObj*)*(char**)&((CombatBehaviorContext*)(((Struct_1408854b0_unk158*)curCtx->unk158)->context))->unk10;  // src: GUESS (medium)
         float dist = subObj->dist;  // src: GUESS (medium)
 
         float extraDist = 0.0f;  // src: GUESS (medium)
@@ -309,7 +309,7 @@ void CombatBehaviorBackoff::Enter() {
             targetPos.z = delta.z * scale + startZ;
 
             float radius = CombatPath_CalculateSpeed_d9bb0((char*)actor1, 1, 1);  // src: GUESS (low)
-            CombatController* navState = (CombatController*)(((Struct_1408854b0_unk158_b*)(((Struct_1408854b0_combat_tls6a0*)combat_tls6a0)->unk158))->unk20);  // src: GUESS (medium)
+            CombatController* navState = (CombatController*)(((Struct_1408854b0_unk158_b*)(((Struct_1408854b0_combat_tls6a0*)combat_tls6a0)->controller))->combatController);  // src: GUESS (medium)
             if (CombatController_CheckStraightPath(navState, &targetPos.x, radius, kFloat_64)) {
                 CombatPathT* path = (CombatPathT*)CombatPathUtilities_CreateStraightPath(actor1, (int*)&targetPos.x, kFloat_Neg1_copy2, 1);  // src: GUESS (medium)
                 BSTSmartPointer_CombatPath_Set((volatile long**)pathOut, (volatile long*)path);

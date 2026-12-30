@@ -7,9 +7,9 @@
 namespace {
 // Struct_140e07180_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e07180_self {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* capacity;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e07180_self) == 0x18, "Struct_140e07180_self layout");
 }
@@ -17,28 +17,28 @@ static_assert(sizeof(Struct_140e07180_self) == 0x18, "Struct_140e07180_self layo
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void sub_140e07180(Struct_140e07180_self* self, void* heapAddr, unsigned long long newCap) {
-    void* oldData = self->unk00;
+    void* oldData = self->entries;
     if (!newCap) {
         if (oldData) {
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, oldData);
-            self->unk00 = 0;
-            self->unk10 = 0;
+            self->entries = 0;
+            self->capacity = 0;
             return;
         }
-        self->unk10 = 0;
+        self->capacity = 0;
         return;
     }
 
     unsigned long long cap = (newCap + 3) & ~3ULL;
     unsigned long long bytes = cap << 5;
     if (oldData) {
-        self->unk00 = ((void* (*)(void*, void*, unsigned long long, unsigned long long))GMemory_pGlobalHeap->vtbl->Realloc)(
+        self->entries = ((void* (*)(void*, void*, unsigned long long, unsigned long long))GMemory_pGlobalHeap->vtbl->Realloc)(
             GMemory_pGlobalHeap, oldData, bytes, 0);
-        self->unk10 = (void*)cap;
+        self->capacity = (void*)cap;
         return;
     }
 
     int allocInfo = 0x103;
-    self->unk00 = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, heapAddr, bytes, &allocInfo);
-    self->unk10 = (void*)cap;
+    self->entries = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, heapAddr, bytes, &allocInfo);
+    self->capacity = (void*)cap;
 }

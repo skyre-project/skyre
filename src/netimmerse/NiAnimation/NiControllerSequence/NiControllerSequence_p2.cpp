@@ -48,8 +48,8 @@ static_assert(sizeof(Struct_140f58b80_cloningProcess) == 0x10, "Struct_140f58b80
 namespace {
 // Struct_140f55200_idTagMem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f55200_idTagMem {
-    unsigned long long unk00;           // 00
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned long long count;           // 00  src: GUESS (medium)
+    unsigned char items[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f55200_idTagMem) == 0x10, "Struct_140f55200_idTagMem layout");
 }
@@ -57,8 +57,8 @@ static_assert(sizeof(Struct_140f55200_idTagMem) == 0x10, "Struct_140f55200_idTag
 namespace {
 // Struct_140f55200_interpMem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f55200_interpMem {
-    unsigned long long unk00;           // 00
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned long long count;           // 00  src: GUESS (medium)
+    unsigned char items[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f55200_interpMem) == 0x10, "Struct_140f55200_interpMem layout");
 }
@@ -331,8 +331,8 @@ NiControllerSequence* NiControllerSequence::Construct_140f55200(void* src /* src
         Struct_140f55200_interpMem* interpMem = (Struct_140f55200_interpMem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, false);  // src: GUESS (medium) raw block, count header + elements
         char* interpData;  // src: GUESS (medium) element base after count header
         if (interpMem) {
-            interpMem->unk00 = count64;
-            interpData = (char*)&interpMem->unk08;
+            interpMem->count = count64;
+            interpData = (char*)&interpMem->items;
             EHVectorConstructorIterator(interpData, 0x20, count64, NiControllerSequence_InterpArrayItem_ctor, NiControllerSequence_ReleaseMembers);
         } else {
             interpData = nullptr;
@@ -345,8 +345,8 @@ NiControllerSequence* NiControllerSequence::Construct_140f55200(void* src /* src
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         Struct_140f55200_idTagMem* idTagMem = (Struct_140f55200_idTagMem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize2, 0, false);  // src: GUESS (medium) raw block, count header + elements
         if (idTagMem) {
-            idTagMem->unk00 = count2;
-            idTagData = (char*)&idTagMem->unk08;
+            idTagMem->count = count2;
+            idTagData = (char*)&idTagMem->items;
             EHVectorConstructorIterator(idTagData, 0x28, count2, NiControllerSequence_IDTag_ctor, NiControllerSequence_IDTag_dtor);
         }
         this->idTagArray.unk00 = idTagData;

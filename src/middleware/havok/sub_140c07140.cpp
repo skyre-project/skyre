@@ -7,14 +7,14 @@ namespace {
 // Struct_140c07140_dispatcher_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c07140_dispatcher_h {
     unsigned char _pad_0[0x1D08];
-    unsigned char unk1D08[0x8];  // 1D08
+    unsigned char agentFunctions[0x8];  // 1D08  src: GUESS (medium)
 };
 }
 
 namespace {
 // Struct_140c07140_dispatcher_el: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140c07140_dispatcher_el {
-    unsigned char unk00[0x90];  // 00
+    unsigned char updateFunction[0x90];  // 00  src: GUESS (low)
 };
 }
 
@@ -22,10 +22,10 @@ namespace {
 // Struct_140c07140_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c07140_p {
     unsigned char _pad_0[0x28];
-    float unk28;  // 28
+    float lastTime;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
-    unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
+    unsigned char agentData[0x10];          // 30  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char transformedAgentData[0x8];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c07140_p) == 0x48, "Struct_140c07140_p layout");
 }
@@ -38,19 +38,19 @@ extern "C" void sub_140c07140(Struct_140c07140_p* p, float a, float b, hkpCollis
     case 6:
     case 10:
     case 0xe:
-        h = *(Handler*)&((Struct_140c07140_dispatcher_el*)((Struct_140c07140_dispatcher_h*)tbl->dispatcher)->unk1D08)[(unsigned long long)((unsigned char*)p)[1]].unk00[0];
+        h = *(Handler*)&((Struct_140c07140_dispatcher_el*)((Struct_140c07140_dispatcher_h*)tbl->dispatcher)->agentFunctions)[(unsigned long long)((unsigned char*)p)[1]].updateFunction[0];
         if (h == 0) return;
-        arg = (unsigned char*)&p->unk30;
+        arg = (unsigned char*)&p->agentData;
         break;
     case 4:
     case 0xc:
-        arg = (unsigned char*)&p->unk40;
-        if (a == p->unk28) {
-            p->unk28 = b;
+        arg = (unsigned char*)&p->transformedAgentData;
+        if (a == p->lastTime) {
+            p->lastTime = b;
         } else {
-            *(unsigned int*)&p->unk28 = 0xbf800000u;
+            *(unsigned int*)&p->lastTime = 0xbf800000u;
         }
-        h = *(Handler*)&((Struct_140c07140_dispatcher_el*)((Struct_140c07140_dispatcher_h*)tbl->dispatcher)->unk1D08)[(unsigned long long)((unsigned char*)p)[1]].unk00[0];
+        h = *(Handler*)&((Struct_140c07140_dispatcher_el*)((Struct_140c07140_dispatcher_h*)tbl->dispatcher)->agentFunctions)[(unsigned long long)((unsigned char*)p)[1]].updateFunction[0];
         if (h == 0) return;
         break;
     default:

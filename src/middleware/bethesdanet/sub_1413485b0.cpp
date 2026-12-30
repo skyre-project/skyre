@@ -29,7 +29,7 @@ namespace {
 // Struct_1413485b0_g: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413485b0_g {
     unsigned char _pad_0[0x1A70];
-    Struct_1413485b0_unk1A70* unk1A70;  // 1A70
+    Struct_1413485b0_unk1A70* network;  // 1A70  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413485b0_g) == 0x1A78, "Struct_1413485b0_g layout");
 }
@@ -38,9 +38,9 @@ namespace {
 // Struct_1413485b0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413485b0_self {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* jobQueue;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x728];
-    unsigned char unk740[0xAF10];       // 740  src: SHAPE (embedded object: address only)
+    unsigned char httpSession[0xAF10];       // 740  src: SHAPE (embedded object: address only); name src: GUESS (low)
     void* unkB650;                      // B650
 };
 static_assert(sizeof(Struct_1413485b0_self) == 0xB658, "Struct_1413485b0_self layout");
@@ -68,12 +68,12 @@ struct Moved {
 
 extern "C" void* sub_1413485b0(Struct_1413485b0_self* self, void* out, void* arg) {
     Struct_1413485b0_g* g = (Struct_1413485b0_g*)bnet_GetGlobalContext();
-    if (g->unk1A70->unkB960 > 2) {
+    if (g->network->unkB960 > 2) {
         bnet_AsyncOperationProxy_AsyncOperationProxy_Empty(out);
         return out;
     }
     Owned h;
-    bnet_MakeWinHttpRequest(&h, arg, self->unkB650, &self->unk740, 0);
+    bnet_MakeWinHttpRequest(&h, arg, self->unkB650, &self->httpSession, 0);
     bnet_AsyncOperationProxy_ctor_ed4b0(out, h.obj ? (char*)(h.obj)->unk18 : 0);
     Moved m;
     m.obj = h.obj;
@@ -81,6 +81,6 @@ extern "C" void* sub_1413485b0(Struct_1413485b0_self* self, void* out, void* arg
     h.obj = 0;
     h.fn = 0;
     typedef void (*SinkFn)(void*, Moved*);
-    (*(SinkFn*)self->unk10)(&self->unk10, &m);
+    (*(SinkFn*)self->jobQueue)(&self->jobQueue, &m);
     return out;
 }

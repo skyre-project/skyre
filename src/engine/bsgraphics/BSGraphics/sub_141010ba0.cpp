@@ -10,9 +10,9 @@ namespace {
 // Struct_141010ba0_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141010ba0_table {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int capacity;  // 2C  src: GUESS (medium)
     unsigned char _pad_30[0x8];
-    void* unk38;  // 38
+    void* sentinel;  // 38  src: GUESS (medium)
     unsigned char _pad_40[0x8];
     unsigned long long bucketTable;  // 48  src: GUESS (low)
 };
@@ -23,8 +23,8 @@ namespace {
 // Struct_141010ba0_valueNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141010ba0_valueNode {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long startTime;           // 10  src: GUESS (medium)
+    unsigned long long endTime;           // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141010ba0_valueNode) == 0x20, "Struct_141010ba0_valueNode layout");
 }
@@ -32,7 +32,7 @@ static_assert(sizeof(Struct_141010ba0_valueNode) == 0x20, "Struct_141010ba0_valu
 namespace {
 // Struct_141010ba0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141010ba0_entry {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     unsigned long long valueNode;           // 08  src: GUESS (low)
     unsigned long long next;           // 10  src: GUESS (medium)
 };
@@ -54,18 +54,18 @@ extern "C" char sub_141010ba0(Opaque_141010ba0_a1* a1 /* src: GUESS (low) */, un
     if (!bucketTable)
         goto L5;
     // bucket entries are 0x18 bytes; mask is bucketCount - 1
-    Struct_141010ba0_entry* entry = (Struct_141010ba0_entry*)(bucketTable + 0x18ULL * (hash & (table->unk2C - 1)));  // src: GUESS (medium)
+    Struct_141010ba0_entry* entry = (Struct_141010ba0_entry*)(bucketTable + 0x18ULL * (hash & (table->capacity - 1)));  // src: GUESS (medium)
     if (!entry->next)
         goto L5;
-    while (entry->unk00 != *key) {
+    while (entry->key != *key) {
         entry = (Struct_141010ba0_entry*)entry->next;
-        if ((unsigned long long*)entry == (unsigned long long*)table->unk38)
+        if ((unsigned long long*)entry == (unsigned long long*)table->sentinel)
             goto L5;
     }
     {
         Struct_141010ba0_valueNode* valueNode = (Struct_141010ba0_valueNode*)entry->valueNode;  // src: GUESS (medium)
         if (valueNode) {
-            *outSize = valueNode->unk18 - valueNode->unk10;
+            *outSize = valueNode->endTime - valueNode->startTime;
             return 1;
         }
     }

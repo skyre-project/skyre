@@ -7,7 +7,7 @@ namespace {
 // Struct_1401c55b0_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401c55b0_obj {
     unsigned char _pad_0[0x58];
-    unsigned char unk58[0x8];  // 58  src: SHAPE (embedded object: address only)
+    unsigned char fileName[0x8];  // 58  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of TESFile)
 };
 static_assert(sizeof(Struct_1401c55b0_obj) == 0x60, "Struct_1401c55b0_obj layout");
 }
@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_1401c55b0_obj) == 0x60, "Struct_1401c55b0_obj layout
 namespace {
 // Struct_1401c55b0_flagPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401c55b0_flagPtr {
-    void* unk00;  // 00
+    void* foundFlag;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401c55b0_flagPtr) == 0x8, "Struct_1401c55b0_flagPtr layout");
 }
@@ -26,9 +26,9 @@ struct Opaque_1401c55b0_obj;
 namespace {
 // Struct_1401c55b0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401c55b0_self {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1401c55b0_self) == 0x18, "Struct_1401c55b0_self layout");
@@ -39,17 +39,17 @@ extern "C" bool BSGameDataSystemUtility_IsDLCMasterOrCCFile(const char*);  // 14
 extern "C" char sub_140a69260(void*, void*);
 extern "C" void* DAT_1421a36f8;
 extern "C" int sub_1401c55b0(Struct_1401c55b0_self* self /* src: GUESS (medium) */, Struct_1401c55b0_flagPtr* flagPtr /* src: GUESS (medium) */) {
-    if (self->unk10 == 0) return true;
-    void** entry = (void**)self->unk00;  // src: GUESS (medium) first list element
-    void** entryEnd = entry + self->unk10;  // src: GUESS (medium) one past last element
+    if (self->count == 0) return true;
+    void** entry = (void**)self->entries;  // src: GUESS (medium) first list element
+    void** entryEnd = entry + self->count;  // src: GUESS (medium) one past last element
     if (entry == entryEnd) return true;
     do {
         Opaque_1401c55b0_obj* obj = (Opaque_1401c55b0_obj*)*entry;  // src: GUESS (medium) current list item
         if (obj != 0 && TESFile_IsCompiledFile((TESFile*)obj) != 0 && TESFile_GetCompileIndex(obj) != 0 &&
-            BSGameDataSystemUtility_IsDLCMasterOrCCFile((const char*)((Struct_1401c55b0_obj*)obj)->unk58) == 0 && sub_140a69260(g_Main_Init_ptr, ((Struct_1401c55b0_obj*)obj)->unk58) == 0) {
+            BSGameDataSystemUtility_IsDLCMasterOrCCFile((const char*)((Struct_1401c55b0_obj*)obj)->fileName) == 0 && sub_140a69260(g_Main_Init_ptr, ((Struct_1401c55b0_obj*)obj)->fileName) == 0) {
             // item passes the filter: mark the output flag
-            *(char*)flagPtr->unk00 = 1;
+            *(char*)flagPtr->foundFlag = 1;
         }
-    } while (*(char*)flagPtr->unk00 == 0 && ++entry != entryEnd);
-    return *(char*)flagPtr->unk00 == 0;
+    } while (*(char*)flagPtr->foundFlag == 0 && ++entry != entryEnd);
+    return *(char*)flagPtr->foundFlag == 0;
 }

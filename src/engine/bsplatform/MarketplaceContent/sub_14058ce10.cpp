@@ -26,7 +26,7 @@ namespace {
 // Struct_14058ce10_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14058ce10_node {
     unsigned char _pad_0[0x8];
-    Struct_14058ce10_it* unk08;         // 08
+    Struct_14058ce10_it* parent;         // 08  src: GUESS (medium)
     char* next;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x28];
     Struct_14058ce10_reg* reg;  // 40  src: GUESS (low)
@@ -54,7 +54,7 @@ namespace {
 struct Struct_14058ce10_records {
     Struct_14058ce10_d* recIt;          // 00  src: GUESS (low)
     long long recEnd;                    // 08  src: GUESS (low)
-    long long unk10;                    // 10
+    long long capacityEnd;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14058ce10_records) == 0x18, "Struct_14058ce10_records layout");
 }
@@ -72,10 +72,10 @@ namespace {
 // Struct_14058ce10_it: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14058ce10_it {
     Struct_14058ce10_it_unk00* nextLeft;   // 00  src: GUESS (low)
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* parent;                        // 08  src: GUESS (medium)
+    void* right;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x1];
-    char unk19;  // 19
+    char isNil;  // 19  src: GUESS (medium)
     unsigned char _pad_1A[0x6];
 };
 static_assert(sizeof(Struct_14058ce10_it) == 0x20, "Struct_14058ce10_it layout");
@@ -166,7 +166,7 @@ extern "C" long long sub_14058ce10(Struct_14058ce10_records* records /* src: GUE
                     } while ((char*)recIt != recEnd);
                 }
                 if (!dupFound) {
-                    if ((char*)records->unk10 == recEnd) {
+                    if ((char*)records->capacityEnd == recEnd) {
                         vector_Emplace_reallocate_1de30(records, (MarketplaceContent*)recEnd, (MarketplaceContent*)rec.d);
                     } else {
                         MarketplaceContent_ctor((MarketplaceContent*)recEnd, rec.d);
@@ -176,9 +176,9 @@ extern "C" long long sub_14058ce10(Struct_14058ce10_records* records /* src: GUE
             }
         }
         it = (Struct_14058ce10_it*)node->next;
-        if (it->unk19) {
-            for (it = node->unk08; !it->unk19; it = (Struct_14058ce10_it*)it->unk08) {
-                if ((char*)node != (char*)it->unk10)
+        if (it->isNil) {
+            for (it = node->parent; !it->isNil; it = (Struct_14058ce10_it*)it->parent) {
+                if ((char*)node != (char*)it->right)
                     break;
                 node = (Struct_14058ce10_node*)it;
             }
@@ -191,7 +191,7 @@ extern "C" long long sub_14058ce10(Struct_14058ce10_records* records /* src: GUE
                     node = (Struct_14058ce10_node*)nextLeft;
                     it = (Struct_14058ce10_it*)*(char**)nextLeft;
                     nextLeft = (char*)it->nextLeft;
-                } while (!it->unk19);
+                } while (!it->isNil);
             }
         }
     } while ((char*)node != g_pNode);

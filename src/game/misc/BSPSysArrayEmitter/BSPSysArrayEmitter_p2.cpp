@@ -15,7 +15,7 @@ namespace {
 // Struct_140fe0b60_newObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fe0b60_newObj {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fe0b60_newObj) == 0xC, "Struct_140fe0b60_newObj layout");
 }
@@ -103,7 +103,7 @@ void BSPSysArrayEmitter::CopyMembers(Struct_140fe0b60* dst__p, __int64 ctx /* sr
             if (((char*)oldObj) != (char*)newObj) {
                 // Swap the slot to the new object, keeping refcounts balanced.
                 if (newObj)
-                    _InterlockedIncrement((volatile long*)&newObj->unk08);
+                    _InterlockedIncrement((volatile long*)&newObj->refCount);
                 *slot = (char*)newObj;
                 if (oldObj) {
                     if (_InterlockedExchangeAdd((volatile long*)&oldObj->_refCount, -1) == 1)

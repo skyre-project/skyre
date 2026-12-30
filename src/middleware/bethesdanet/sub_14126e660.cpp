@@ -5,9 +5,9 @@
 namespace {
 // Struct_14126e660_a: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14126e660_a {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* begin;                        // 00  src: GUESS (medium)
+    void* end;                        // 08  src: GUESS (medium)
+    void* capacityEnd;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14126e660_a) == 0x18, "Struct_14126e660_a layout");
 }
@@ -17,15 +17,15 @@ extern "C" void* DAT_143356370;
 
 extern "C" void sub_14126e660(void* self) {
     Struct_14126e660_a* a = (Struct_14126e660_a*)self;
-    void* p = a->unk00;
+    void* p = a->begin;
     if (p) {
-        std_Destroy_range_0x910(p, a->unk08, self);
+        std_Destroy_range_0x910(p, a->end, self);
         if (g_bnet_ModDetails_dtor_pItem) {
             if (g_bnet_ModDetails_dtor_ptr)
-                ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(a->unk00);
+                ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(a->begin);
         }
-        a->unk00 = 0;
-        a->unk08 = 0;
-        a->unk10 = 0;
+        a->begin = 0;
+        a->end = 0;
+        a->capacityEnd = 0;
     }
 }

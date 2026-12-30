@@ -7,7 +7,7 @@ namespace {
 // Struct_140affb60_pl: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140affb60_pl {
     unsigned char _pad_0[0x2];
-    unsigned char unk02;  // 02
+    unsigned char flags;  // 02  src: GUESS (medium)
 };
 }
 
@@ -15,12 +15,12 @@ namespace {
 // Struct_140affb60_p2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140affb60_p2 {
     unsigned char _pad_0[0x10];
-    int unk10;                          // 10
-    int unk14;                          // 14
+    int memberOffset;                          // 10  src: GUESS (medium)
+    int elementOffset;                          // 14  src: GUESS (medium)
     unsigned char _pad_18[0xA];
-    unsigned char unk22;  // 22
+    unsigned char memberType;  // 22  src: GUESS (medium)
     unsigned char _pad_23[0x1];
-    unsigned char unk24;  // 24
+    unsigned char isOutput;  // 24  src: GUESS (medium)
     unsigned char _pad_25[0x3];
 };
 static_assert(sizeof(Struct_140affb60_p2) == 0x28, "Struct_140affb60_p2 layout");
@@ -37,20 +37,20 @@ extern "C" void sub_140affb60(hkbVariableBindingSet* self, Struct_140affb60_p2* 
     l18[0] = 0;
     long long l1 = hkbUtils_findMemberByPath(rootObject, *(unsigned long long*)rec & 0xfffffffffffffffeULL, &b, (unsigned long long*)rec + 1, l18, &l20);
     if (l1 == 0) {
-        rec->unk10 = 0xffffffffu;
+        rec->memberOffset = 0xffffffffu;
         return;
     }
     if (l20 == 0) {
-        rec->unk10 = ((int)l1 - (int)rootObject) + 1;
+        rec->memberOffset = ((int)l1 - (int)rootObject) + 1;
     } else {
-        rec->unk10 = ((int)(long long)l20 - (int)rootObject) + 1;
-        rec->unk14 = ((int)l1 - *l20) + 1;
+        rec->memberOffset = ((int)(long long)l20 - (int)rootObject) + 1;
+        rec->elementOffset = ((int)l1 - *l20) + 1;
     }
-    rec->unk22 = b;
-    rec->unk24 = 0;
+    rec->memberType = b;
+    rec->isOutput = 0;
     long long* pl = hkClassMember_getAttribute(l18[0], "hkb.RoleAttribute");
-    if (pl != 0 && (((Struct_140affb60_pl*)(*pl))->unk02 & 0x10) != 0) {
-        rec->unk24 = 1;
+    if (pl != 0 && (((Struct_140affb60_pl*)(*pl))->flags & 0x10) != 0) {
+        rec->isOutput = 1;
         self->hasOutputBinding = 1;
     }
 }

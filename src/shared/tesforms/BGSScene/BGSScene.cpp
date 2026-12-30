@@ -63,7 +63,7 @@ namespace {
 // Struct_1403a8060_callback: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403a8060_callback {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403a8060_callback) == 0xC, "Struct_1403a8060_callback layout");
 }
@@ -72,7 +72,7 @@ namespace {
 // Struct_1403a8060_menu: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403a8060_menu {
     unsigned char _pad_0[0xDC];
-    unsigned char unkDC;  // DC
+    unsigned char flags;  // DC  src: GUESS (medium)
     unsigned char _pad_DD[0x16B];
     long long unk248;  // 248
 };
@@ -662,7 +662,7 @@ namespace {
 // Struct_1403a94b0_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403a94b0_unk00 {
     unsigned char _pad_0[0x98];
-    char* unk98;  // 98
+    char* parentQuest;  // 98  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403a94b0_unk00) == 0xA0, "Struct_1403a94b0_unk00 layout");
 }
@@ -670,7 +670,7 @@ namespace {
 // Struct_1403a94b0_ch: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403a94b0_ch {
     unsigned char _pad_0[0xF8];
-    char* unkF8;  // F8
+    char* currentProcess;  // F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403a94b0_ch) == 0x100, "Struct_1403a94b0_ch layout");
 }
@@ -678,11 +678,11 @@ namespace {
 // Struct_1403a94b0_action: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403a94b0_action {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int aliasId;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x8];
-    unsigned char unk14;  // 14
+    unsigned char flags;  // 14  src: GUESS (medium)
     unsigned char _pad_15[0xB];
-    unsigned long long unk20;  // 20
+    unsigned long long editorLocation;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403a94b0_action) == 0x28, "Struct_1403a94b0_action layout");
 }
@@ -714,9 +714,9 @@ namespace {
 // Struct_1403a7d20_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403a7d20_entry {
     Struct_1403a7d20_unk00* unk00;      // 00
-    unsigned int unk08;                 // 08
+    unsigned int aliasId;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x8];
-    unsigned char unk14;  // 14
+    unsigned char flags;  // 14  src: GUESS (medium)
     unsigned char _pad_15[0x3];
 };
 static_assert(sizeof(Struct_1403a7d20_entry) == 0x18, "Struct_1403a7d20_entry layout");
@@ -728,7 +728,7 @@ struct Struct_1403a7d20_self {
     unsigned char _pad_0[0x80];
     void* actions;  // 80
     unsigned char _pad_88[0x8];
-    unsigned int unk90;  // 90
+    unsigned int actionCount;  // 90  src: GUESS (medium)
     unsigned char _pad_94[0x4];
     void* parentQuest;  // 98
 };
@@ -1354,13 +1354,13 @@ void BGSScene::SetSceneActive(char enable /* src: GUESS (high) */, BGSScene* oth
         evt.kind = 1;
         ListenerList_Dispatch(scriptHolder + 0xc08, (void**)&evt);
         if (evt.callback != 0) {
-            if (_InterlockedExchangeAdd((long*)&((Struct_1403a8060_callback*)evt.callback)->unk08, -1) == 1)
+            if (_InterlockedExchangeAdd((long*)&((Struct_1403a8060_callback*)evt.callback)->refCount, -1) == 1)
                 ((PolymorphicObject*)evt.callback)->DeletingDtor(1);
         }
         bytes->isStopPending = 1;
 
         Struct_1403a8060_menu* menu = (Struct_1403a8060_menu*)(long long)this->parentQuest;  // src: GUESS (low) menu-owned data block at this+0x98
-        if ((menu->unkDC & 1) != 0 && *(char*)&menu->unkDC >= 0 &&
+        if ((menu->flags & 1) != 0 && *(char*)&menu->flags >= 0 &&
             menu->unk248 == 0) {
             if (obj == 0) return;
             if (_InterlockedExchangeAdd((long*)&obj->_refCount, -1) != 1) return;
@@ -1374,7 +1374,7 @@ void BGSScene::SetSceneActive(char enable /* src: GUESS (high) */, BGSScene* oth
     }
 
     Struct_1403a8060_menu* menu = (Struct_1403a8060_menu*)(long long)this->parentQuest;  // src: GUESS (low) menu-owned data block at this+0x98
-    if ((menu->unkDC & 1) == 0 || *(char*)&menu->unkDC < 0 ||
+    if ((menu->flags & 1) == 0 || *(char*)&menu->flags < 0 ||
         menu->unk248 != 0 || bytes->isScriptCallbackReceived != 0) {
         if (g_BGSScene_flag != 0 && bytes->isRandomScene != 0) g_BGSScene_flag = 0;
         this->ForEachAction(0);
@@ -2157,7 +2157,7 @@ unsigned int BGSScene::StopAllActions(void* action__p) {
 
     // Resolve the alias handle for the scene's parent quest.
     unsigned int handle = 0;
-    unsigned int* aliasHandle = ((unsigned int* (*)(TESQuest* self, void* out, unsigned int key))TESQuest_GetAliasedRef)((TESQuest*)(*(Struct_1403a94b0_unk00**)ctx)->unk98, &handle, action->unk08);  // src: GUESS (low)
+    unsigned int* aliasHandle = ((unsigned int* (*)(TESQuest* self, void* out, unsigned int key))TESQuest_GetAliasedRef)((TESQuest*)(*(Struct_1403a94b0_unk00**)ctx)->parentQuest, &handle, action->aliasId);  // src: GUESS (low)
 
     char* resolved = nullptr;
     ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_7ed00)(aliasHandle, &resolved);  // src: GUESS (low)
@@ -2166,14 +2166,14 @@ unsigned int BGSScene::StopAllActions(void* action__p) {
     unsigned int res = 1;
     char* refObj = resolved;  // src: GUESS (low)
 
-    if (refObj && refObj == (char*)ctx->sourceFiles.array && (action->unk14 & 1) != 0 &&
+    if (refObj && refObj == (char*)ctx->sourceFiles.array && (action->flags & 1) != 0 &&
         (*(unsigned int (**)(char*))(*(char**)action + 0x38))((char*)action) == ctx->formFlags) {
         if (!(*(bool (**)(char*))(*(char**)action + 0x28))((char*)action)) {
             Struct_1403a94b0_ch* ch = (Struct_1403a94b0_ch*)((refObj[0x1A] == 0x3E) ? refObj : nullptr);  // src: GUESS (low)
             if ((*(unsigned int (**)(char*))(*(char**)action + 0x38))((char*)action) != 0 ||
                 !ch ||
-                ch->unkF8 == nullptr ||
-                Actor_GetEditorLocCoord(ch->unkF8) == action->unk20) {
+                ch->currentProcess == nullptr ||
+                Actor_GetEditorLocCoord(ch->currentProcess) == action->editorLocation) {
                 (*(void (**)(char*, char*))(*(char**)action + 0x88))((char*)action, (char*)(*(Struct_1403a94b0_unk00**)ctx));
             }
         }
@@ -2194,7 +2194,7 @@ long long BGSScene::FindMatchingAliasEntry(Actor* ctx /* src: GUESS (medium) */)
     Struct_1403a7d20_entry* entry;  // src: GUESS (medium)
     unsigned aliasHandle;  // src: GUESS (low)
     unsigned ctxHandle;  // src: GUESS (low)
-    ret = self->unk90;
+    ret = self->actionCount;
     if ((unsigned)ret) {
         entryIt = (long long*)self->actions;
         entryEnd = &entryIt[ret];
@@ -2202,9 +2202,9 @@ long long BGSScene::FindMatchingAliasEntry(Actor* ctx /* src: GUESS (medium) */)
             while (1) {
                 entry = (Struct_1403a7d20_entry*)*entryIt;
                 if (entry) {
-                    if ((entry->unk14 & 1) != 0) {
+                    if ((entry->flags & 1) != 0) {
                         // Resolve the alias ref handle for this entry (TESQuest::GetAliasedRef).
-                        ((unsigned int* (*)(TESQuest* self, void* out, unsigned int key))TESQuest_GetAliasedRef)((TESQuest*)self->parentQuest, &aliasHandle, entry->unk08);
+                        ((unsigned int* (*)(TESQuest* self, void* out, unsigned int key))TESQuest_GetAliasedRef)((TESQuest*)self->parentQuest, &aliasHandle, entry->aliasId);
                         ret = (long long)ctx->GetHandle(&ctxHandle);  // src: GUESS (low)
                         if (aliasHandle == *(unsigned*)ret) {
                             ret = (*(int (**)(char*))(entry->unk00)->unk38)((char*)entry);

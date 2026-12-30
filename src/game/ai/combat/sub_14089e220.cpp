@@ -13,7 +13,7 @@ namespace {
 // Struct_14089e220_newRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14089e220_newRef {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14089e220_newRef) == 0x10, "Struct_14089e220_newRef layout");
@@ -23,7 +23,7 @@ namespace {
 // Struct_14089e220_oldRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14089e220_oldRef {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14089e220_oldRef) == 0x10, "Struct_14089e220_oldRef layout");
@@ -33,7 +33,7 @@ namespace {
 // Struct_14089e220_resolved: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14089e220_resolved {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14089e220_resolved) == 0x10, "Struct_14089e220_resolved layout");
@@ -76,20 +76,20 @@ extern "C" void* sub_14089e220(Struct_14089e220_slots* slots /* src: GUESS (medi
         (*(void (**)(void*, char**))(*(char**)h.d + 0x68))(h.d, (char**)&resolved);
         newRef = (Struct_14089e220_newRef*)resolved;
         if (newRef)
-            _InterlockedIncrement((volatile long*)&newRef->unk08);
+            _InterlockedIncrement((volatile long*)&newRef->refCount);
         oldRef = (Struct_14089e220_oldRef*)slots->ref;
         if ((char*)newRef != (char*)oldRef) {
             if (newRef)
-                _InterlockedIncrement((volatile long*)&newRef->unk08);
+                _InterlockedIncrement((volatile long*)&newRef->refCount);
             slots->ref = (long long)newRef;
             // Release the previous occupant; destroy it when this was the last reference.
-            if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->unk08, -1) == 1)
+            if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->refCount, -1) == 1)
                 ((PolymorphicObject*)oldRef)->DeletingDtor(1);
         }
         // Drop the local references taken above.
-        if (newRef && _InterlockedExchangeAdd((volatile long*)&newRef->unk08, -1) == 1)
+        if (newRef && _InterlockedExchangeAdd((volatile long*)&newRef->refCount, -1) == 1)
             ((PolymorphicObject*)newRef)->DeletingDtor(1);
-        if (resolved && _InterlockedExchangeAdd((volatile long*)&resolved->unk08, -1) == 1)
+        if (resolved && _InterlockedExchangeAdd((volatile long*)&resolved->refCount, -1) == 1)
             ((PolymorphicObject*)resolved)->DeletingDtor(1);
     }
     CombatPathingGoalPolicyFindTargetLocation_LoadGame((long long*)slots + 1, source);

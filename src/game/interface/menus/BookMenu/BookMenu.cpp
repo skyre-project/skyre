@@ -29,7 +29,7 @@ namespace {
 struct Struct_140907d90_v35 {
     unsigned char _pad_0[0x20];
     unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    int unk28;                          // 28
+    int refCount;                          // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140907d90_v35) == 0x2C, "Struct_140907d90_v35 layout");
 }
@@ -38,7 +38,7 @@ namespace {
 // Struct_140907d90_geo: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140907d90_geo {
     unsigned char _pad_0[0x15A];
-    unsigned short unk15A;  // 15A
+    unsigned short vertexCount;  // 15A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140907d90_geo) == 0x15C, "Struct_140907d90_geo layout");
 }
@@ -47,9 +47,9 @@ namespace {
 // Struct_140907d90_matPtr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140907d90_matPtr {
     unsigned char _pad_0[0x30];
-    unsigned int unk30;  // 30
+    unsigned int uniqueCode;  // 30  src: GUESS (low) (field of BSShaderMaterial)
     unsigned char _pad_34[0x1C];
-    unsigned int unk50;  // 50
+    unsigned int renderTargetIndex;  // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140907d90_matPtr) == 0x54, "Struct_140907d90_matPtr layout");
 }
@@ -409,7 +409,7 @@ void* BookMenu::InitBook() {
         float minV = 0.0f;
 
         if (geo && geo->type == 3) {
-            uint16_t vertexCount = ((Struct_140907d90_geo*)geo)->unk15A;
+            uint16_t vertexCount = ((Struct_140907d90_geo*)geo)->vertexCount;
             if (vertexCount >= 4 && (geo->vertexDesc.desc & 0x80200000000000ULL) != 0) {
                 BSGeometryRendererData* triBuf = geo->rendererData;  // src: GUESS (medium)
                 if (MemoryManager_Instance_uiinitFence != 2) {
@@ -507,11 +507,11 @@ void* BookMenu::InitBook() {
                 }
                 BSShaderProperty* shaderProp = (BSShaderProperty*)targetNode->shaderProp;  // src: GUESS (medium)
                 Struct_140907d90_matPtr* matPtr = (Struct_140907d90_matPtr*)*(char**)&shaderProp->material;  // src: GUESS (low)
-                if (matPtr->unk30 == 0) {
+                if (matPtr->uniqueCode == 0) {
                     shaderProp->SetMaterial((BSShaderMaterial*)matPtr, true);
                     matPtr = (Struct_140907d90_matPtr*)*(char**)&shaderProp->material;
                 }
-                matPtr->unk50 = pageIdx + 0x69;
+                matPtr->renderTargetIndex = pageIdx + 0x69;
                 (this->numRenderTargets)++;
                 pageIdx++;
                 namePtr++;
@@ -526,7 +526,7 @@ void* BookMenu::InitBook() {
 
     Struct_140907d90_v35* bookReference = (Struct_140907d90_v35*)BookMenu_spBookREFR;
     if (bookReference) {
-        _InterlockedIncrement((volatile long*)&bookReference->unk28);
+        _InterlockedIncrement((volatile long*)&bookReference->refCount);
     }
     char* resolvedRef = (char*)bookReference;
     unsigned int uniqueId = 0;
@@ -560,7 +560,7 @@ void* BookMenu::InitBook() {
         HandleData hd;
         hd.ptr = (char*)bookReference;
         if (bookReference) {
-            _InterlockedIncrement((volatile long*)&bookReference->unk28);
+            _InterlockedIncrement((volatile long*)&bookReference->refCount);
             bookReference = (Struct_140907d90_v35*)resolvedRef;
         }
         hd.ptr = (char*)bookReference;

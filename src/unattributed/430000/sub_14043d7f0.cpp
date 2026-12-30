@@ -18,9 +18,9 @@ static_assert(sizeof(Struct_14043d7f0_ctx_unk10) == 0x120, "Struct_14043d7f0_ctx
 namespace {
 // Struct_14043d7f0_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14043d7f0_ctx {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    Struct_14043d7f0_ctx_unk10* unk10;  // 10
+    void* npc;                        // 00  src: GUESS (medium)
+    void* faceNode;                        // 08  src: GUESS (medium)
+    Struct_14043d7f0_ctx_unk10* headPart;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14043d7f0_ctx) == 0x18, "Struct_14043d7f0_ctx layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_14043d7f0_childOwner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14043d7f0_childOwner {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
     unsigned short childCount;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
@@ -56,7 +56,7 @@ extern "C" int sub_14043d7f0(NiObject* node /* src: GUESS (medium) */, Struct_14
             do {
                 if (childHit == 1)
                     return 1;
-                result = sub_14043d7f0((NiObject*)(*(char**)((char*)childOwner->unk118 + byteOffset)), ctx);
+                result = sub_14043d7f0((NiObject*)(*(char**)((char*)childOwner->children + byteOffset)), ctx);
                 ++i;
                 byteOffset += 8;
                 childHit = result;
@@ -72,12 +72,12 @@ L10: {
         NiNode* itemRef = item->parent;  // src: GUESS (low)
         if (itemRef &&
             (char*)itemRef->GetRTTI() == BSFaceGenNiNode_ms_RTTI &&
-            (char*)item->parent == (char*)ctx->unk08 &&
-            item->name.data == ctx->unk10->unk118) {
+            (char*)item->parent == (char*)ctx->faceNode &&
+            item->name.data == ctx->headPart->unk118) {
             g_pMainShadowSceneNode->RemoveObject((NiNode*)item, true, true);
-            NiNode* target = (NiNode*)ctx->unk08;  // src: GUESS (low)
+            NiNode* target = (NiNode*)ctx->faceNode;  // src: GUESS (low)
             target->DetachChild2(item);
-            TESNPC_RemoveHeadPart((char*)ctx->unk00, (char*)ctx->unk10);
+            TESNPC_RemoveHeadPart((char*)ctx->npc, (char*)ctx->headPart);
             return 1;
         }
     }

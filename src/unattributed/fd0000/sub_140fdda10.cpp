@@ -22,11 +22,11 @@ struct Struct_140fdda10_self {
     void* unk00;  // 00
     unsigned char _pad_8[0xE8];
     unsigned int unkF0;                 // F0
-    unsigned int unkF4;                 // F4
+    unsigned int flags;                 // F4  src: GUESS (medium)
     unsigned char _pad_F8[0x20];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_140fdda10_self) == 0x128, "Struct_140fdda10_self layout");
@@ -37,7 +37,7 @@ extern "C" void sub_140fdda10(Struct_140fdda10_self* self /* src: GUESS (medium)
 extern "C" void sub_140fdda10(Struct_140fdda10_self* self /* src: GUESS (medium) */) {
     if (!self) return;
     char* vtbl = (char*)self->unk00;  // src: GUESS (medium)
-    self->unkF4 |= 0x2800u;
+    self->flags |= 0x2800u;
     self->unkF0 = 0x3f800000u;
     Struct_140fdda10_node* node = (Struct_140fdda10_node*)(*(void* (**)(void*))(vtbl + 0x10))(self);  // src: GUESS (low)
     bool found = false;  // src: GUESS (medium)
@@ -53,12 +53,12 @@ extern "C" void sub_140fdda10(Struct_140fdda10_self* self /* src: GUESS (medium)
         }
     }
     Struct_140fdda10_self* target = (Struct_140fdda10_self*)(found ? (char*)self : nullptr);  // src: GUESS (medium)
-    if (target && target->unk122) {
+    if (target && target->childCount) {
         unsigned i = 0;  // src: GUESS (high)
         do {
             // Recurse into each child in the array at +0x118.
-            sub_140fdda10((Struct_140fdda10_self*)(*(char**)((char*)target->unk118 + 8 * i)));
+            sub_140fdda10((Struct_140fdda10_self*)(*(char**)((char*)target->children + 8 * i)));
             i++;
-        } while (i < target->unk122);
+        } while (i < target->childCount);
     }
 }

@@ -10,7 +10,7 @@ struct Struct_140446460_entry;
 namespace {
 // Struct_140446460_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140446460_entry {
-    void* unk00;  // 00
+    void* key;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     Struct_140446460_entry* next;  // 10  src: GUESS (medium)
 };
@@ -20,14 +20,14 @@ namespace {
 // Struct_140446460_visitCtx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140446460_visitCtx {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x4];           // 08
-    unsigned int unk0C;                 // 0C
+    unsigned char visitedSet[0x4];           // 08  src: GUESS (medium)
+    unsigned int bucketCount;                 // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* sentinel;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
     void* buckets;                        // 28  src: GUESS (low)
     unsigned int rangeY;                 // 30  src: GUESS (low)
-    unsigned int unk34;                 // 34
+    unsigned int maxGridX;                 // 34  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140446460_visitCtx) == 0x38, "Struct_140446460_visitCtx layout");
 }
@@ -51,13 +51,13 @@ unsigned int BGSSkillPerkTreeNode::VisitNodeRecursive(Struct_140446460* visited_
     BSCRC32_CRC_8Bytes(&hash, (unsigned long long)this);  // src: GUESS (low)
     char* buckets = (char*)visitCtx->buckets;  // src: GUESS (low)
     if (buckets) {
-        unsigned long long bucketIdx = hash & (visitCtx->unk0C - 1);
+        unsigned long long bucketIdx = hash & (visitCtx->bucketCount - 1);
         Struct_140446460_entry* entry = &((Struct_140446460_entry*)buckets)[bucketIdx];  // src: GUESS (medium)
         if (entry->next != nullptr) {
             do {
-                if (entry->unk00 == this) return result;
+                if (entry->key == this) return result;
                 entry = entry->next;
-            } while ((char*)entry != (char*)visitCtx->unk18);
+            } while ((char*)entry != (char*)visitCtx->sentinel);
         }
     }
 
@@ -65,13 +65,13 @@ unsigned int BGSSkillPerkTreeNode::VisitNodeRecursive(Struct_140446460* visited_
     if (this->perk) {
         unsigned int rangeY = visitCtx->rangeY;  // src: GUESS (medium)
         if (rangeY == 0xFFFF || rangeY == this->perkGridY) {
-            unsigned int rangeX = visitCtx->unk34;  // src: GUESS (medium)
-            if (rangeX == 0xFFFF || this->perkGridX > rangeX) visitCtx->unk34 = this->perkGridX;
+            unsigned int rangeX = visitCtx->maxGridX;  // src: GUESS (medium)
+            if (rangeX == 0xFFFF || this->perkGridX > rangeX) visitCtx->maxGridX = this->perkGridX;
         }
     }
     *(unsigned char*)&hash = 1;
     key = this;
-    BSScatterTable_Insert_46780(&visitCtx->unk08, &key, &hash, &outByte);
+    BSScatterTable_Insert_46780(&visitCtx->visitedSet, &key, &hash, &outByte);
     for (unsigned int childIdx = 0; childIdx < this->children.size;) {  // src: GUESS (medium)
         result = this->children.items[childIdx]->VisitNodeRecursive((Struct_140446460*)visited);  // src: GUESS (low)
         childIdx++;

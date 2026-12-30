@@ -7,7 +7,7 @@ namespace {
 struct Struct_14018c770_src {
     unsigned char _pad_0[0x10];
     unsigned char unk10[0x4];           // 10  src: SHAPE (embedded object: address only)
-    int unk14;                          // 14
+    int refHandle;                          // 14  src: GUESS (medium)
     char* unk18;                        // 18
     char* unk20;                        // 20
     unsigned char unk28[0xC];           // 28  src: SHAPE (embedded object: address only)
@@ -24,7 +24,7 @@ extern "C" void BGSSaveGameBuffer_WriteRefHandle(BGSSaveGameBuffer* buf, const v
 extern "C" void sub_14018c770(Struct_14018c770_src* src /* src: GUESS (medium) */, BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
     int fieldAt14;  // src: GUESS (low) (field at +0x14, passed by pointer)
     BGSSaveGameBuffer_SaveDataEndian(buf, &src->unk10, 4, 4, 0);
-    fieldAt14 = src->unk14;
+    fieldAt14 = src->refHandle;
     BGSSaveGameBuffer_WriteRefHandle(buf, &fieldAt14, 0);
     BGSSaveGameBuffer_SaveString(buf, src->unk18, 0);
     BGSSaveGameBuffer_SaveString(buf, src->unk20, 0);

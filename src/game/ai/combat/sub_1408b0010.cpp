@@ -17,7 +17,7 @@ namespace {
 // Struct_1408b0010_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408b0010_self {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];           // 04  src: SHAPE (embedded object: address only)
+    unsigned char childSelector[0x4];           // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int slotResult;                 // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408b0010_self) == 0xC, "Struct_1408b0010_self layout");
@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_1408b0010_self) == 0xC, "Struct_1408b0010_self layou
 namespace {
 // Struct_1408b0010_ownerSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408b0010_ownerSlot {
-    Struct_1408b0010_unk00* unk00;  // 00
+    Struct_1408b0010_unk00* behaviorThread;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408b0010_ownerSlot) == 0x8, "Struct_1408b0010_ownerSlot layout");
 }
@@ -44,13 +44,13 @@ extern "C" void CombatBehaviorThread_SetStatus(void* a, void* b);  // 1408732d0
 extern "C" void sub_1408b0010(Struct_1408b0010_self* self /* src: GUESS (medium) */) {
     char* tls = (char*)__readgsqword(0x58);  // src: GUESS (high) thread-local base from GS:[0x58]
     Struct_1408b0010_ownerSlot* ownerSlot = (Struct_1408b0010_ownerSlot*)(*(char**)(tls + (unsigned long long)g_tls_index * 8) + 0x6a0);  // src: GUESS (medium) slot holding owner pointer
-    unsigned int slotResult = WeightedRandomChildSelector_SelectChild(&self->unk04, (CombatBehaviorTreeNode*)ownerSlot->unk00->unk138);  // src: GUESS (medium) lookup result
+    unsigned int slotResult = WeightedRandomChildSelector_SelectChild(&self->childSelector, (CombatBehaviorTreeNode*)ownerSlot->behaviorThread->unk138);  // src: GUESS (medium) lookup result
     self->slotResult = slotResult;
-    Opaque_1408b0010_owner* owner = (Opaque_1408b0010_owner*)ownerSlot->unk00;  // src: GUESS (medium) object the slot points to
+    Opaque_1408b0010_owner* owner = (Opaque_1408b0010_owner*)ownerSlot->behaviorThread;  // src: GUESS (medium) object the slot points to
     if (slotResult != 0xFFFFFFFFu) {
         CombatBehaviorThread_Descend(owner, (char*)(unsigned long long)slotResult);
         return;
     }
     CombatBehaviorThread_SetStatus(owner, (char*)1);
-    CombatBehaviorThread_Ascend(ownerSlot->unk00);
+    CombatBehaviorThread_Ascend(ownerSlot->behaviorThread);
 }

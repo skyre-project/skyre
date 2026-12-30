@@ -131,11 +131,11 @@ namespace {
 struct Struct_140f20730_self {
     Struct_140f20730_unk00* unk00;  // 00
     unsigned char _pad_8[0x38];
-    void* unk40;  // 40
+    void* collisionObject;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0xD0];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_140f20730_self) == 0x128, "Struct_140f20730_self layout");
@@ -249,13 +249,13 @@ namespace {
 // Struct_140f21b60_ownerA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f21b60_ownerA {
     unsigned char _pad_0[0x40];
-    long long unk40;  // 40
+    long long collisionObject;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0xD0];
-    long long unk118;  // 118
+    long long children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
     unsigned short countA;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x8];
-    int unk12C;  // 12C
+    int activeIndex;  // 12C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f21b60_ownerA) == 0x130, "Struct_140f21b60_ownerA layout");
 }
@@ -263,13 +263,13 @@ namespace {
 // Struct_140f21b60_ownerB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f21b60_ownerB {
     unsigned char _pad_0[0x40];
-    long long unk40;  // 40
+    long long collisionObject;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0xD0];
-    long long unk118;  // 118
+    long long children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
     unsigned short count;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x8];
-    int unk12C;  // 12C
+    int activeIndex;  // 12C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f21b60_ownerB) == 0x130, "Struct_140f21b60_ownerB layout");
 }
@@ -289,7 +289,7 @@ namespace {
 // Struct_140f21d50_h: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f21d50_h {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f21d50_h) == 0x10, "Struct_140f21d50_h layout");
 }
@@ -297,7 +297,7 @@ namespace {
 // Struct_140f21d50_obj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f21d50_obj {
     unsigned char _pad_0[0x12C];
-    int unk12C;  // 12C
+    int activeIndex;  // 12C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f21d50_obj) == 0x130, "Struct_140f21d50_obj layout");
 }
@@ -313,7 +313,7 @@ namespace {
 // Struct_140f21d50_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f21d50_r {
     unsigned char _pad_0[0x8];
-    Struct_140f21d50_r* unk08;  // 08
+    Struct_140f21d50_r* baseRtti;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f21d50_r) == 0x10, "Struct_140f21d50_r layout");
 }
@@ -367,7 +367,7 @@ namespace {
 struct Struct_140f22820_paramsA {
     unsigned char _pad_0[0x10];
     void* unk10;                        // 10
-    int unk18;                          // 18
+    int maxDepth;                          // 18  src: GUESS (medium)
     unsigned int unk1C;                 // 1C
 };
 static_assert(sizeof(Struct_140f22820_paramsA) == 0x20, "Struct_140f22820_paramsA layout");
@@ -507,7 +507,7 @@ void NiCollisionTraversals::UpdateWorldData(void* node /* src: GUESS (medium) */
     };
     Struct_140f20730_self* self = (Struct_140f20730_self*)node;  // src: GUESS (high) alias of the node parameter
     if (!self) return;
-    char* obj = (char*)self->unk40;  // src: GUESS (medium) child object at +0x40
+    char* obj = (char*)self->collisionObject;  // src: GUESS (medium) child object at +0x40
     unsigned int childIndex = 0;  // src: GUESS (high) loop counter over child array
     if (obj) {
         Out out;  // src: GUESS (medium) out-parameter for the vfunc at +0x130
@@ -516,13 +516,13 @@ void NiCollisionTraversals::UpdateWorldData(void* node /* src: GUESS (medium) */
         (*(void (**)(void*, Out*))(*(char**)obj + 0x130))(obj, &out);
     }
     Opaque_140f20730_virtualResult* virtualResult = (Opaque_140f20730_virtualResult*)(*(void* (**)(void*))((char*)(self->unk00)->unk18))(self);  // src: GUESS (low) virtual check result
-    if (virtualResult && self->unk122) {
+    if (virtualResult && self->childCount) {
         do {
-            void* child = *(void**)((char*)self->unk118 + 8 * childIndex);  // src: GUESS (medium) array element
+            void* child = *(void**)((char*)self->children + 8 * childIndex);  // src: GUESS (medium) array element
             if (child)
                 NiCollisionTraversals_UpdateWorldData(child);
             childIndex = (unsigned int)(childIndex + 1);
-        } while (childIndex < self->unk122);
+        } while (childIndex < self->childCount);
     }
 }
 
@@ -792,10 +792,10 @@ L21:
 int NiCollisionTraversals::TestCollisionDataAndCollisions(float scale /* src: GUESS (low) */, Struct_140f20b20* lhs /* src: GUESS (medium) */, Struct_140f20b20* rhs /* src: GUESS (medium) */, Struct_140f20b20* ctx /* src: GUESS (low) */) {
     SKD_FN(140f21b60);
     Struct_140f21b60_ownerA* ownerA = (Struct_140f21b60_ownerA*)*(char**)&lhs->unk10;  // src: GUESS (medium)
-    if (ownerA->unk40 != 0 ||
+    if (ownerA->collisionObject != 0 ||
         !(*(long long (**)(void*))(*(char**)ownerA + 0x18))(ownerA)) {
         Struct_140f21b60_ownerB* ownerB = (Struct_140f21b60_ownerB*)*(char**)&rhs->unk10;  // src: GUESS (medium)
-        if (!ownerB->unk40 &&
+        if (!ownerB->collisionObject &&
             (*(long long (**)(void*))(*(char**)ownerB + 0x18))(ownerB)) {
             unsigned int count = ownerB->count;  // src: GUESS (medium)
             Struct_140f21b60_node* node = (Struct_140f21b60_node*)(*(long long (**)(void*))(*(char**)ownerB + 0x10))(ownerB);  // src: GUESS (medium)
@@ -805,13 +805,13 @@ int NiCollisionTraversals::TestCollisionDataAndCollisions(float scale /* src: GU
                     node = (Struct_140f21b60_node*)node->next;
                     if (!node) goto L21;
                 }
-                count = ownerB->unk12C + 1;
+                count = ownerB->activeIndex + 1;
             }
         L21:
             int index = 0;  // src: GUESS (medium)
             if (count) {
                 for (long long offset = 0;; offset += 8) {  // src: GUESS (medium)
-                    Struct_140f20b20* child = (Struct_140f20b20*)*(long long*)(offset + ownerB->unk118);  // src: GUESS (medium)
+                    Struct_140f20b20* child = (Struct_140f20b20*)*(long long*)(offset + ownerB->children);  // src: GUESS (medium)
                     if (child) {
                         Ctx c;  // src: GUESS (medium)
                         c.p = rhs->unk08;
@@ -838,13 +838,13 @@ int NiCollisionTraversals::TestCollisionDataAndCollisions(float scale /* src: GU
             nodeA = (Struct_140f21b60_nodeA*)nodeA->next;
             if (!nodeA) goto L8;
         }
-        countA = ownerA->unk12C + 1;
+        countA = ownerA->activeIndex + 1;
     }
 L8:
     int indexA = 0;  // src: GUESS (medium)
     if (!countA) return 0;
     for (long long offsetA = 0;; offsetA += 8) {  // src: GUESS (medium)
-        Struct_140f20b20* childA = (Struct_140f20b20*)*(long long*)(offsetA + ownerA->unk118);  // src: GUESS (medium)
+        Struct_140f20b20* childA = (Struct_140f20b20*)*(long long*)(offsetA + ownerA->children);  // src: GUESS (medium)
         if (childA) {
             Ctx c;  // src: GUESS (medium)
             c.p = lhs->unk08;
@@ -884,7 +884,7 @@ char NiCollisionTraversals::FindIntersectionsNode(float* origin /* src: GUESS (h
     bool isNode = false;  // src: GUESS (medium)
     if (obj) {
         Struct_140f21d50_r* r = (Struct_140f21d50_r*)((GetRtti)(*(const NiNode_vtbl**)obj)->GetRTTI)(obj);  // class: GUESS (confidence: medium) (read, not recorded)
-        for (; r; r = r->unk08) {
+        for (; r; r = r->baseRtti) {
             if ((char*)r == NiSwitchNode_ms_RTTI) {
                 isNode = true;
                 break;
@@ -893,7 +893,7 @@ char NiCollisionTraversals::FindIntersectionsNode(float* origin /* src: GUESS (h
     }
     if (isNode) {
         hit = 0;
-        int preferredChild = ((Struct_140f21d50_obj*)obj)->unk12C;  // src: GUESS (medium)
+        int preferredChild = ((Struct_140f21d50_obj*)obj)->activeIndex;  // src: GUESS (medium)
         if (preferredChild >= 0) {
             if (FirstHitDone((int*)queryCtx))
                 return 1;
@@ -917,7 +917,7 @@ char NiCollisionTraversals::FindIntersectionsNode(float* origin /* src: GUESS (h
                         h = (Struct_140f21d50_h*)*it;
                         if (h) {
                             found = (char*)h;
-                            _InterlockedIncrement((volatile long*)&h->unk08);
+                            _InterlockedIncrement((volatile long*)&h->refCount);
                         }
                         break;
                     }
@@ -1033,7 +1033,7 @@ unsigned char NiCollisionTraversals::Test_OBBvsABV(float fTime /* src: GUESS (me
         reinterpret_cast<void (*)(void*, unsigned)>(NiCollisionData_CreateOBB)(bodyA, paramsA->unk1C);
         reinterpret_cast<void (*)(void*, unsigned)>(NiCollisionData_CreateOBB)(bodyB, paramsB->unk1C);
         collided = NiCollisionData_TestOBBCollisions(bodyA, fTime, bodyB, paramsA->unk10, paramsB->unk10,  // src: GUESS (low)
-                                                     paramsA->unk18, paramsB->unk18);
+                                                     paramsA->maxDepth, paramsB->maxDepth);
     } else {
         collided = NiCollisionUtils_TriToBndVolTestIntersect(fTime, refA, refB, fallbackArg);  // src: GUESS (low)
     }

@@ -8,7 +8,7 @@ namespace {
 // Struct_140574c80_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140574c80_a1_2 {
     unsigned char _pad_0[0x60];
-    unsigned char unk60[0x8];  // 60  src: SHAPE (embedded object: address only)
+    unsigned char rootObject[0x8];  // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140574c80_a1_2) == 0x68, "Struct_140574c80_a1_2 layout");
 }
@@ -17,11 +17,11 @@ namespace {
 // Struct_140574c80_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140574c80_a1 {
     unsigned char _pad_0[0x50];
-    unsigned char unk50[0x8];           // 50  src: SHAPE (embedded object: address only)
-    unsigned char unk58[0x8];           // 58  src: SHAPE (embedded object: address only)
-    unsigned char unk60[0x38];          // 60  src: SHAPE (embedded object: address only)
-    unsigned char unk98[0xC8];          // 98  src: SHAPE (embedded object: address only)
-    unsigned char unk160[0x8];          // 160  src: SHAPE (embedded object: address only)
+    unsigned char rootInterface[0x8];           // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char rootType[0x8];           // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char rootObject[0x38];          // 60  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char entryCatalog[0xC8];          // 98  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char imageLoader[0x8];          // 160  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140574c80_a1) == 0x168, "Struct_140574c80_a1 layout");
 }
@@ -110,7 +110,7 @@ extern "C" void sub_140574c80(Struct_140574c80_a1* menu /* src: GUESS (medium) *
         if (ev->str28) {
             name = ev->str28;
         }
-        ImageLoader_MoveEntryToRemoveList((char*)&menu->unk160, name);
+        ImageLoader_MoveEntryToRemoveList((char*)&menu->imageLoader, name);
     } else if (t == 2 || t == 0x17) {
         *keepEvent = 0;
         if (g_bContentMenuHandleNextDetailImageFailure != 0) {
@@ -124,7 +124,7 @@ extern "C" void sub_140574c80(Struct_140574c80_a1* menu /* src: GUESS (medium) *
                 key = event.ptr->str08;
             }
 
-            reinterpret_cast<const GFxValue*>((char*)&menu->unk98)->GetMember(key, &entry);
+            reinterpret_cast<const GFxValue*>((char*)&menu->entryCatalog)->GetMember(key, &entry);
 
             if ((entry.type & 0x8F) != 0) {
                 entry.GetMember("gallery", &gallery);
@@ -160,13 +160,13 @@ extern "C" void sub_140574c80(Struct_140574c80_a1* menu /* src: GUESS (medium) *
                 }
 
                 GFxValue_ObjectInterface_Invoke(
-                    *(void***)&menu->unk50,
-                    *reinterpret_cast<char**>((char*)((Struct_140574c80_a1_2*)menu)->unk60),
+                    *(void***)&menu->rootInterface,
+                    *reinterpret_cast<char**>((char*)((Struct_140574c80_a1_2*)menu)->rootObject),
                     0,
                     "onDataObjectChange",
                     reinterpret_cast<char*>(&entry),
                     1,
-                    (*(unsigned int*)&menu->unk58 & 0x8F) == 8);
+                    (*(unsigned int*)&menu->rootType & 0x8F) == 8);
             }
         }
     }

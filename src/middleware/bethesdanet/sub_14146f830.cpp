@@ -9,9 +9,9 @@ namespace {
 struct Struct_14146f830_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x18];
-    void* unk20;  // 20
+    void* controlBlock;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x8];
-    unsigned char unk30[0x370];         // 30  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x370];         // 30  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unk3A0[0x8];          // 3A0  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14146f830_self) == 0x3A8, "Struct_14146f830_self layout");
@@ -25,9 +25,9 @@ extern "C" char DAT_141afd3e0[];
 
 extern "C" void* sub_14146f830(Struct_14146f830_self* self, char flags) {
     std_shared_ptr_dtor_84e80((void**)&self->unk3A0);
-    FixedVector_clear_9b8d0(&self->unk30);
-    std_vector_dtor_6f540(&self->unk30);
-    volatile long* unk20 = (volatile long*)self->unk20;
+    FixedVector_clear_9b8d0(&self->entries);
+    std_vector_dtor_6f540(&self->entries);
+    volatile long* unk20 = (volatile long*)self->controlBlock;
     if (unk20 && _InterlockedExchangeAdd(unk20 + 3, -1) == 1)
         (*(void (**)(volatile long*))(*(char**)unk20 + 8))(unk20);
     self->unk00 = bnet_Job_vftable;

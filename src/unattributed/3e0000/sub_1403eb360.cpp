@@ -7,7 +7,7 @@ namespace {
 // Struct_1403eb360_entries_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403eb360_entries_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char mappedItem[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403eb360_entries_2) == 0x10, "Struct_1403eb360_entries_2 layout");
 }
@@ -16,7 +16,7 @@ namespace {
 // Struct_1403eb360_entries: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403eb360_entries {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403eb360_entries) == 0x18, "Struct_1403eb360_entries layout");
 }
@@ -27,7 +27,7 @@ struct Struct_1403eb360_self {
     unsigned char _pad_0[0x4];
     int count;  // 04  src: GUESS (low)
     unsigned char _pad_8[0x4];
-    int unk0C;  // 0C
+    int good;  // 0C  src: GUESS (low)
     unsigned char _pad_10[0x10];
     void* entries;  // 20  src: GUESS (low)
 };
@@ -45,9 +45,9 @@ extern "C" void sub_1403eb360(Struct_1403eb360_self* self /* src: GUESS (high) *
             do {
                 --count;
                 // release each entry's sub-object if it was set
-                if (entries->unk10) {
-                    ((void (*)(char*, char*))EmptyFunction_ebe80)((char*)entries, (char*)((Struct_1403eb360_entries_2*)entries)->unk08);
-                    entries->unk10 = 0;
+                if (entries->next) {
+                    ((void (*)(char*, char*))EmptyFunction_ebe80)((char*)entries, (char*)((Struct_1403eb360_entries_2*)entries)->mappedItem);
+                    entries->next = 0;
                 }
                 ++entries;
             } while (count);
@@ -58,9 +58,9 @@ extern "C" void sub_1403eb360(Struct_1403eb360_self* self /* src: GUESS (high) *
         MemoryManager_Instance_cbuffer.Deallocate(entries, false);
         *(long long*)&self->count = 0;
         self->entries = 0;
-        self->unk0C = 0;
+        self->good = 0;
     } else {
         *(long long*)&self->count = 0;
-        self->unk0C = 0;
+        self->good = 0;
     }
 }

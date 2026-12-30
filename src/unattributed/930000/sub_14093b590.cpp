@@ -13,7 +13,7 @@ namespace {
 // Struct_14093b590_subObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14093b590_subObj {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14093b590_subObj) == 0x18, "Struct_14093b590_subObj layout");
 }
@@ -29,7 +29,7 @@ struct Struct_14093b590_self {
     unsigned int unk18;                 // 18
     unsigned char _pad_1C[0x4];
     void* unk20;                        // 20
-    unsigned char unk28[0x18];          // 28  src: SHAPE (embedded object: address only)
+    unsigned char entryArray[0x18];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned int unk40;                 // 40
     unsigned char _pad_44[0x4];
     void* unk48;                        // 48
@@ -55,9 +55,9 @@ extern "C" char* sub_14093b590(Struct_14093b590_self* self /* src: GUESS (high) 
         self->unk10 = 0;
         self->unk18 = 0;
         self->unk20 = 0;
-        Struct_14093b590_subObj* subObj = (Struct_14093b590_subObj*)&self->unk28;  // src: GUESS (medium) (first embedded sub-object)
+        Struct_14093b590_subObj* subObj = (Struct_14093b590_subObj*)&self->entryArray;  // src: GUESS (medium) (first embedded sub-object)
         BSTArrayHeapAllocator_ctor(subObj);
-        BSTArrayBase_ctor(&subObj->unk10);
+        BSTArrayBase_ctor(&subObj->count);
         self->unk40 = 0;
         self->unk48 = 0;
         self->unk50 = 0;

@@ -5,7 +5,7 @@
 namespace {
 // Struct_14156de80_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14156de80_dst {
-    void* unk00;  // 00
+    void* chars;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14156de80_dst) == 0x8, "Struct_14156de80_dst layout");
 }
@@ -16,17 +16,17 @@ extern "C" void* crt_memcpy(void* dst, const void* src, unsigned long long n);  
 
 // Refcounted string buffer assign: release old buffer, copy src into a new one (header at -0x10 refcount, -8 length).
 extern "C" char** sub_14156de80(Struct_14156de80_dst* dst /* src: GUESS (high) */, const char* src /* src: GUESS (high) */) {
-    char* oldBuf = (char*)dst->unk00;  // src: GUESS (high)
+    char* oldBuf = (char*)dst->chars;  // src: GUESS (high)
     if (src != oldBuf) {
         if (oldBuf) {
             // Drop our reference on the old buffer; free it when the count reaches zero.
             _InterlockedDecrement64((volatile long long*)(oldBuf - 0x10));
             if (*(volatile long long*)(oldBuf - 0x10) == 0) {
-                char* freeBuf = (char*)dst->unk00;  // src: GUESS (medium)
+                char* freeBuf = (char*)dst->chars;  // src: GUESS (medium)
                 if (freeBuf)
                     crt_NiFree(freeBuf - 0x18);
             }
-            dst->unk00 = nullptr;
+            dst->chars = nullptr;
         }
         if (!src)
             goto LABEL_14;
@@ -40,7 +40,7 @@ extern "C" char** sub_14156de80(Struct_14156de80_dst* dst /* src: GUESS (high) *
             // Copy including the terminating NUL.
             crt_memcpy(newBuf, src, srcLen + 1);
             *(unsigned long long*)(newBuf - 8) = srcLen;
-            dst->unk00 = newBuf;
+            dst->chars = newBuf;
             u64 newLen = 0xFFFFFFFFFFFFFFFFULL;  // src: GUESS (medium)
             // strlen(newBuf), stored back as the buffer length.
             do
@@ -49,7 +49,7 @@ extern "C" char** sub_14156de80(Struct_14156de80_dst* dst /* src: GUESS (high) *
             *(unsigned long long*)(newBuf - 8) = newLen;
         } else {
         LABEL_14:
-            dst->unk00 = nullptr;
+            dst->chars = nullptr;
         }
     }
     return (char**)dst;

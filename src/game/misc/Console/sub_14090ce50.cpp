@@ -6,7 +6,7 @@ namespace {
 // Struct_14090ce50_dstData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14090ce50_dstData {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x10];          // 10
+    unsigned char secondText[0x10];          // 10  src: GUESS (medium)
     int unk20;                          // 20
     int unk24;                          // 24
     unsigned char unk28;                // 28
@@ -43,7 +43,7 @@ extern "C" char* sub_14090ce50(Struct_14090ce50_dstData* dstData /* src: GUESS (
     // Second string falls back to the global empty string when unset.
     if (srcData->secondText)
         secondText = (char*)srcData->secondText;
-    BSString_Set_0d710(&dstData->unk10, secondText, 0);  // src: GUESS (low)
+    BSString_Set_0d710(&dstData->secondText, secondText, 0);  // src: GUESS (low)
     dstData->unk20 = srcData->unk20;
     dstData->unk24 = srcData->unk24;
     dstData->unk28 = srcData->unk28;

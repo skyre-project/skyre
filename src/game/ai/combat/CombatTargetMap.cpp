@@ -189,7 +189,7 @@ namespace {
 // Struct_14085c8c0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14085c8c0_self {
     unsigned char _pad_0[0x30];
-    unsigned int unk30;  // 30
+    unsigned int lock;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14085c8c0_self) == 0x34, "Struct_14085c8c0_self layout");
 }
@@ -198,9 +198,9 @@ struct Opaque_14085c8c0_entry;
 namespace {
 // Struct_14085c8c0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14085c8c0_node {
-    unsigned int unk00;  // 00
+    unsigned int targetHandle;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* reservation;                        // 08  src: GUESS (medium)
     void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14085c8c0_node) == 0x18, "Struct_14085c8c0_node layout");
@@ -479,7 +479,7 @@ unsigned char CombatTargetMap::GetUnreservedAngle(unsigned key /* src: GUESS (me
     SKD_FN(14085c8c0);
     clib::BSTScatterTable* self /* src: GUESS (high) */ = (clib::BSTScatterTable*)this;
     __m128* out /* src: GUESS (medium) */ = (__m128*)out__p;
-    LockGuard_14085c8c0 g = {(char*)&((Struct_14085c8c0_self*)self)->unk30};
+    LockGuard_14085c8c0 g = {(char*)&((Struct_14085c8c0_self*)self)->lock};
     __m128 pair;  // src: GUESS (low)
     unsigned hash;  // src: GUESS (medium)
     unsigned char result;  // src: GUESS (high)
@@ -487,16 +487,16 @@ unsigned char CombatTargetMap::GetUnreservedAngle(unsigned key /* src: GUESS (me
     Struct_14085c8c0_node* node;  // src: GUESS (medium)
     Opaque_14085c8c0_entry* entry;  // src: GUESS (medium)
     int lookupKey;  // src: GUESS (medium)
-    pair.m128_u64[0] = (unsigned long long)(&((Struct_14085c8c0_self*)self)->unk30);
-    BSReadWriteLock_LockForRead(&((Struct_14085c8c0_self*)self)->unk30);
+    pair.m128_u64[0] = (unsigned long long)(&((Struct_14085c8c0_self*)self)->lock);
+    BSReadWriteLock_LockForRead(&((Struct_14085c8c0_self*)self)->lock);
     result = 1;
     BSCRC32_CRC_4Bytes(&hash, key);
     bucket = (char*)self->entries;
     if (bucket) {
         node = (Struct_14085c8c0_node*)(bucket + 0x18 * (unsigned long long)(hash & (unsigned)(self->capacity - 1)));
         for (bool i = node->next == 0; !i; i = (char*)node == (char*)self->sentinel) {
-            if (node->unk00 == key) {
-                entry = (Opaque_14085c8c0_entry*)node->unk08;
+            if (node->targetHandle == key) {
+                entry = (Opaque_14085c8c0_entry*)node->reservation;
                 if (!entry)
                     break;
                 lookupKey = *keyIn;

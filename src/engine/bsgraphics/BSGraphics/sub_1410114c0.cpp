@@ -12,12 +12,12 @@ namespace {
 // Struct_1410114c0_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410114c0_rec {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int bytecodeLength;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    unsigned char unk18[0x30];          // 18  src: SHAPE (embedded object: address only)
+    unsigned char stateSlots[0x30];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
     unsigned char unk50[0x18];          // 50  src: SHAPE (embedded object: address only)
-    unsigned char unk68[0x8];           // 68  src: SHAPE (embedded object: address only)
+    unsigned char bytecode[0x8];           // 68  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410114c0_rec) == 0x70, "Struct_1410114c0_rec layout");
 }
@@ -29,12 +29,12 @@ extern "C" char DAT_143331ab0[];
 
 extern "C" long long sub_1410114c0(Struct_1410114c0_rec* rec /* src: GUESS (medium) */, char* stream /* src: GUESS (medium) */) {
     char* writer = stream + 8;  // src: GUESS (medium) (stream + 8 is the write cursor)
-    BSIOStreamTraits_Write(writer, &rec->unk10, 4);
+    BSIOStreamTraits_Write(writer, &rec->bytecodeLength, 4);
     BSIOStreamTraits_Write(writer, rec, 4);
     BSIOStreamTraits_Write(writer, &rec->unk48, 8);
     BSIOStreamTraits_Write(writer, &rec->unk50, 0x14);
     unsigned int tableIndex = 0;  // src: GUESS (high) (selects one of three lookup tables)
-    char* slot = (char*)&rec->unk18;  // src: GUESS (medium) (16-byte stride entries)
+    char* slot = (char*)&rec->stateSlots;  // src: GUESS (medium) (16-byte stride entries)
     do {
         long long value = *(long long*)slot;  // src: GUESS (medium) (non-zero means set)
         unsigned char found = 0;  // src: GUESS (medium) (matched table position)
@@ -69,5 +69,5 @@ extern "C" long long sub_1410114c0(Struct_1410114c0_rec* rec /* src: GUESS (medi
     } while (tableIndex < 3);
     char zero = 0;  // src: GUESS (medium) (trailing zero byte)
     BSIOStreamTraits_Write(writer, &zero, 1);
-    return BSIOStreamTraits_Write(writer, &rec->unk68, rec->unk10);
+    return BSIOStreamTraits_Write(writer, &rec->bytecode, rec->bytecodeLength);
 }

@@ -10,7 +10,7 @@ namespace {
 // Struct_140bd9e90_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bd9e90_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char secondName[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
     unsigned int unk10;                 // 10
     unsigned int unk14;                 // 14
     unsigned int unk18;                 // 18
@@ -23,7 +23,7 @@ extern "C" void* BSFixedString_ctor_b1040(void*, void*);  // 140eb1040
 extern "C" void sub_140bd9e90(Struct_140bd9e90_self* self, u64 b /* src: GUESS (low) */, Opaque_140bd9e90_base* base /* src: GUESS (low) */, Struct_140bd6030* src /* src: GUESS (low) */) {
     // base init, then copy-construct the sub-object at +0x8 from src
     BSFixedString_ctor_b1040(self, base);
-    BSFixedString_ctor_b1040(&self->unk08, src);
+    BSFixedString_ctor_b1040(&self->secondName, src);
     self->unk10 = src->unk08;
     self->unk14 = src->unk0C;
     self->unk18 = src->unk10;

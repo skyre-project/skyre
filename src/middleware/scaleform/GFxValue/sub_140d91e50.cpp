@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_140d91e50_ref) == 0x78, "Struct_140d91e50_ref layout
 // Struct_140d91e50_node: the fields read through holder+0x180; src: SHAPE (class not known)
 struct Struct_140d91e50_node {
     unsigned char _pad_0[0x88];
-    unsigned short unk88;  // 88  flag word; the low byte is read on its own
+    unsigned short flags;  // 88  flag word; the low byte is read on its own  src: GUESS (medium)
     unsigned char _pad_8A[0x6];
 };
 static_assert(sizeof(Struct_140d91e50_node) == 0x90, "Struct_140d91e50_node layout");
@@ -29,8 +29,8 @@ static_assert(sizeof(Struct_140d91e50_holder) == 0x188, "Struct_140d91e50_holder
 // Struct_140d91e50_owner: the object the argument points to, only the fields this function reads; src: SHAPE (class not known)
 struct Struct_140d91e50_owner {
     unsigned char _pad_0[0x110];
-    Struct_140d91e50_ref* unk110;       // 110
-    Struct_140d91e50_holder* unk118;    // 118
+    Struct_140d91e50_ref* textDef;       // 110  src: GUESS (medium)
+    Struct_140d91e50_holder* docView;    // 118  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d91e50_owner) == 0x120, "Struct_140d91e50_owner layout");
 }  // namespace
@@ -38,16 +38,16 @@ static_assert(sizeof(Struct_140d91e50_owner) == 0x120, "Struct_140d91e50_owner l
 extern "C" unsigned long long GFxTextEditorKit_GetCursorPos(char* a);  // 140e51d30
 
 extern "C" unsigned long long sub_140d91e50(Struct_140d91e50_owner* self /* src: GUESS (medium) */) {
-    Struct_140d91e50_node* node = self->unk118->unk180;
+    Struct_140d91e50_node* node = self->docView->unk180;
     unsigned int flags;
     if (node)
-        flags = node->unk88 & 0xFF;
+        flags = node->flags & 0xFF;
     else
-        flags = self->unk110->unk70 >> 3;
+        flags = self->textDef->unk70 >> 3;
 
     bool usable = (flags & 1) == 0;
     if (!usable) {
-        unsigned int flags2 = node ? (unsigned int)(node->unk88 >> 1) : (unsigned int)(self->unk110->unk70 >> 5);
+        unsigned int flags2 = node ? (unsigned int)(node->flags >> 1) : (unsigned int)(self->textDef->unk70 >> 5);
         usable = (flags2 & 1) != 0;
     }
     if (usable && node)

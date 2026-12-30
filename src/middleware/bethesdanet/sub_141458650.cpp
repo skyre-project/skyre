@@ -8,7 +8,7 @@ struct Struct_141458650_p {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141458650_p) == 0x18, "Struct_141458650_p layout");
 }
@@ -19,7 +19,7 @@ struct Struct_141458650_s {
     unsigned char _pad_0[0x8];
     unsigned int unk08;  // 08
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char entries[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141458650_s) == 0x18, "Struct_141458650_s layout");
 }
@@ -31,11 +31,11 @@ extern "C" void* sub_141458650(Struct_141458650_p* p, Struct_141458650_s* s) {
     p->unk00 = bnet_CustomData_Value_vftable;
     p->unk08 = s->unk08;
     p->unk00 = bnet_CustomData_Container_vftable;
-    void** q = (void**)&p->unk10;
+    void** q = (void**)&p->entries;
     q[0] = 0;
     q[1] = 0;
     q[2] = 0;
     q[3] = 0;
-    bnet_FixedVector_bnet_CustomData_Entry_assign_Move(q, &s->unk10);
+    bnet_FixedVector_bnet_CustomData_Entry_assign_Move(q, &s->entries);
     return p;
 }

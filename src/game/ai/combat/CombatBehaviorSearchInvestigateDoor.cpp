@@ -143,7 +143,7 @@ namespace {
 // Struct_1408c85a0_unk158: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408c85a0_unk158 {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* context;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408c85a0_unk158) == 0x28, "Struct_1408c85a0_unk158 layout");
 }
@@ -151,7 +151,7 @@ namespace {
 // Struct_1408c85a0_curTask: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408c85a0_curTask {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int state;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408c85a0_curTask) == 0x18, "Struct_1408c85a0_curTask layout");
 }
@@ -159,14 +159,14 @@ namespace {
 // Struct_1408c85a0_tlsState: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408c85a0_tlsState {
     unsigned char _pad_0[0x158];
-    char* unk158;  // 158
+    char* controller;  // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408c85a0_tlsState) == 0x160, "Struct_1408c85a0_tlsState layout");
 }
 namespace {
 // Struct_1408c85a0_mgrSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408c85a0_mgrSlot {
-    void* unk00;  // 00
+    void* combatGroup;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408c85a0_mgrSlot) == 0x8, "Struct_1408c85a0_mgrSlot layout");
 }
@@ -381,14 +381,14 @@ void CombatBehaviorSearchInvestigateDoor::Update() {
     if (owner) {
         owner->Update();
         NiRefObject* curTask = (NiRefObject*)self->path;  // src: GUESS (medium)
-        int taskState = ((Struct_1408c85a0_curTask*)curTask)->unk14;  // src: GUESS (medium)
+        int taskState = ((Struct_1408c85a0_curTask*)curTask)->state;  // src: GUESS (medium)
         if (taskState == 5) {
             RefGuard_1408c85a0 handleRef;  // src: GUESS (medium)
             BSPointerHandleManagerInterface_GetSmartPointer(&self->searchDoorHandle, &handleRef.p);
             char* targetRef = handleRef.p;  // src: GUESS (medium)
             if (targetRef) {
                 Struct_1408c85a0_tlsState* tlsState = (Struct_1408c85a0_tlsState*)tls_6a0_tls6a0;  // src: GUESS (medium)
-                char* manager = (char*)(*(char***)((Struct_1408c85a0_unk158*)tlsState->unk158)->unk20);  // src: GUESS (low)
+                char* manager = (char*)(*(char***)((Struct_1408c85a0_unk158*)tlsState->controller)->context);  // src: GUESS (low)
                 CombatGroup_FailedToInvestigateSearchDoor(manager, (TESObjectREFR*)targetRef);
             }
             Opaque_1408c85a0_tlsObj* tlsObj = (Opaque_1408c85a0_tlsObj*)tls_6a0_tls6a0;  // src: GUESS (medium)
@@ -408,9 +408,9 @@ void CombatBehaviorSearchInvestigateDoor::Update() {
         char* targetRef = handleRef.p;  // src: GUESS (medium)
         if (targetRef) {
             Struct_1408c85a0_tlsState* tlsState = (Struct_1408c85a0_tlsState*)tls_6a0_tls6a0;  // src: GUESS (medium)
-            Struct_1408c85a0_mgrSlot* mgrSlot = (Struct_1408c85a0_mgrSlot*)*(char**)&((Struct_1408c85a0_unk158*)tlsState->unk158)->unk20;  // src: GUESS (low)
-            CombatGroup_InvestigatedSearchDoor((char*)mgrSlot->unk00, (TESObjectREFR*)targetRef);
-            Struct_1408c85a0* mgrSlot2 = (Struct_1408c85a0*)*(char**)(((Struct_1408c85a0_tlsState*)tls_6a0_tls6a0)->unk158 + 0x20);  // src: GUESS (low)
+            Struct_1408c85a0_mgrSlot* mgrSlot = (Struct_1408c85a0_mgrSlot*)*(char**)&((Struct_1408c85a0_unk158*)tlsState->controller)->context;  // src: GUESS (low)
+            CombatGroup_InvestigatedSearchDoor((char*)mgrSlot->combatGroup, (TESObjectREFR*)targetRef);
+            Struct_1408c85a0* mgrSlot2 = (Struct_1408c85a0*)*(char**)(((Struct_1408c85a0_tlsState*)tls_6a0_tls6a0)->controller + 0x20);  // src: GUESS (low)
             char* target;  // src: GUESS (medium)
             unsigned handle;  // src: GUESS (medium)
             if ((unsigned int)mgrSlot2->unkC8 != 0) {

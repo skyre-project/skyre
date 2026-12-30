@@ -13,9 +13,9 @@ struct Struct_1409bc0c0_entry {
     unsigned char _pad_0[0x8];
     unsigned int itemCount;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    char* unk10;  // 10
+    char* items;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x10];
-    void* unk28;  // 28
+    void* next;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409bc0c0_entry) == 0x30, "Struct_1409bc0c0_entry layout");
 }
@@ -29,7 +29,7 @@ struct Opaque_1409bc510_scriptsGuard;
 namespace {
 // Struct_1409bc0c0_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409bc0c0_item {
-    unsigned long long unk00;           // 00
+    unsigned long long scriptObject;           // 00  src: GUESS (low)
     unsigned long long unk08;           // 08
     unsigned long long unk10;           // 10
 };
@@ -39,8 +39,8 @@ static_assert(sizeof(Struct_1409bc0c0_item) == 0x18, "Struct_1409bc0c0_item layo
 namespace {
 // Struct_1409bc370_lockRecord: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409bc370_lockRecord {
-    unsigned int unk00;                 // 00
-    int unk04;                          // 04
+    unsigned int owningThread;                 // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409bc370_lockRecord) == 0x8, "Struct_1409bc370_lockRecord layout");
 }
@@ -96,7 +96,7 @@ unsigned SkyrimScript__ObjectBindPolicy::ClearAllCallbacks() {
         do {
             if ((char*)entry >= entryEnd)
                 break;
-            if (entry->unk28)
+            if (entry->next)
                 foundOccupied = true;
             else
                 ++entry;
@@ -109,19 +109,19 @@ unsigned SkyrimScript__ObjectBindPolicy::ClearAllCallbacks() {
         do {
             char* entryKey = *(char**)entry;  // src: GUESS (medium)
             unsigned itemCount = entry->itemCount;  // src: GUESS (medium)
-            char* itemData = (itemCount <= 1) ? (char*)&entry->unk10 : entry->unk10;  // src: GUESS (medium)
+            char* itemData = (itemCount <= 1) ? (char*)&entry->items : entry->items;  // src: GUESS (medium)
             unsigned idx = 0;  // src: GUESS (medium)
             if (itemCount) {
                 do {
                     Struct_1409bc0c0_item* item = (Struct_1409bc0c0_item*)(itemData + 0x18ull * idx);  // src: GUESS (medium)
-                    if (item->unk00 && (item->unk08 || item->unk10))
+                    if (item->scriptObject && (item->unk08 || item->unk10))
                         ((void (*)(char*, char*, void*, void*))(*(SkyrimScript__ObjectBindPolicy_vtbl**)(this))->Unk_09)((char*)this, entryKey, item, &item->unk08);
                     ++idx;
                 } while (idx < entry->itemCount);
             }
             do
                 ++entry;
-            while ((char*)entry < entryEnd && !entry->unk28);
+            while ((char*)entry < entryEnd && !entry->next);
         } while ((char*)entry != lastEntry);
     }
     BSTScatterTable_Clear_bf770(tableSelf, (void**)&origTag, true);  // src: GUESS (low)
@@ -156,13 +156,13 @@ unsigned long SkyrimScript__ObjectBindPolicy::sub_1409bc370() {
     if (owner) {
         _mm_lfence();
         result = GetCurrentThreadId();
-        if (owner->unk00 == result) {
-            if (*(volatile long*)&owner->unk04 == 1) {
-                owner->unk00 = 0;
+        if (owner->owningThread == result) {
+            if (*(volatile long*)&owner->lockCount == 1) {
+                owner->owningThread = 0;
                 _mm_mfence();
-                return _InterlockedCompareExchange((volatile long*)&owner->unk04, 0, 1);
+                return _InterlockedCompareExchange((volatile long*)&owner->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&owner->unk04);
+                _InterlockedDecrement((volatile long*)&owner->lockCount);
             }
         }
     }
@@ -189,13 +189,13 @@ unsigned int SkyrimScript__ObjectBindPolicy::ResetBindings() {
         this->unfilledAliasHandles.size = 0;
     }
     Struct_1409bc370_lockRecord* owner = lockGuard;  // src: GUESS (low)
-    if (owner && (_mm_lfence(), returnValue = GetCurrentThreadId(), owner->unk00 == returnValue)) {
-        if ((long)owner->unk04 == 1) {
-            owner->unk00 = 0;
+    if (owner && (_mm_lfence(), returnValue = GetCurrentThreadId(), owner->owningThread == returnValue)) {
+        if ((long)owner->lockCount == 1) {
+            owner->owningThread = 0;
             _mm_mfence();
-            _InterlockedCompareExchange((volatile long*)&owner->unk04, 0, 1);
+            _InterlockedCompareExchange((volatile long*)&owner->lockCount, 0, 1);
         } else {
-            _InterlockedDecrement((volatile long*)&owner->unk04);
+            _InterlockedDecrement((volatile long*)&owner->lockCount);
         }
         returnValue = restoreTag;
         *tlsTag = restoreTag;

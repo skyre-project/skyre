@@ -17,7 +17,7 @@ namespace {
 // Struct_140dccb20_rc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dccb20_rc {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140dccb20_rc) == 0x18, "Struct_140dccb20_rc layout");
@@ -27,7 +27,7 @@ namespace {
 // Struct_140dccb20_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dccb20_result {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long sizeMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dccb20_result) == 0x10, "Struct_140dccb20_result layout");
 }
@@ -36,9 +36,9 @@ namespace {
 // Struct_140dccb20_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dccb20_e {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
-    Struct_140dccb20_rc* unk18;         // 18
-    Struct_140dccb20_unk20* unk20;      // 20
+    long long nextIndex;                    // 10  src: GUESS (medium)
+    Struct_140dccb20_rc* name;         // 18  src: GUESS (medium)
+    Struct_140dccb20_unk20* memberValue;      // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dccb20_e) == 0x28, "Struct_140dccb20_e layout");
 }
@@ -50,15 +50,15 @@ extern "C" long long sub_140dccb20(long long* entryHandle /* src: GUESS (medium)
     Struct_140dccb20_result* result = (Struct_140dccb20_result*)(*entryHandle);
     if (result) {
         long long off = 0;
-        long long n = result->unk08 + 1;
+        long long n = result->sizeMask + 1;
         do {
             Struct_140dccb20_e* e = (Struct_140dccb20_e*)(off + *entryHandle);
-            if (e->unk10 != -2) {
-                Struct_140dccb20_rc* rc = e->unk18;
-                if ((rc->unk10)-- == 1)
+            if (e->nextIndex != -2) {
+                Struct_140dccb20_rc* rc = e->name;
+                if ((rc->refCount)-- == 1)
                     GASStringNode_ReleaseNode((Obj*)rc);
-                (*(void (**)(void*))(e->unk20)->unk08)(&e->unk20);
-                e->unk10 = -2;
+                (*(void (**)(void*))(e->memberValue)->unk08)(&e->memberValue);
+                e->nextIndex = -2;
             }
             off += 0x20;
             --n;

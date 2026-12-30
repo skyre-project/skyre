@@ -5,7 +5,7 @@ namespace {
 // Struct_141220c10_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141220c10_self {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int capacity;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x4];
     unsigned int unk0C;  // 0C
     unsigned char _pad_10[0xC8];
@@ -19,7 +19,7 @@ namespace {
 // Struct_141220c10_payload: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_141220c10_payload {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long next;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
 };
 static_assert(sizeof(Struct_141220c10_payload) == 0x18, "Struct_141220c10_payload layout");
@@ -32,25 +32,25 @@ extern "C" void sub_141220c10(Struct_141220c10_self* owner /* src: GUESS (medium
     try {
         char* entries = (char*)self->entries;  // src: GUESS (medium) (array base at +0xd8)
         if (entries) {
-            unsigned remaining = self->unk04;  // src: GUESS (medium) (entry count at +0x4)
+            unsigned remaining = self->capacity;  // src: GUESS (medium) (entry count at +0x4)
             if (remaining) {
                 Struct_141220c10_payload* payload = (Struct_141220c10_payload*)(entries + 8);  // src: GUESS (low) (per-entry field past the first 8 bytes)
                 do {
                     --remaining;
-                    if (payload->unk08) {
+                    if (payload->next) {
                         EmptyFunction_20cf0(entries, payload);
-                        payload->unk08 = 0;
+                        payload->next = 0;
                         BSFixedString_Release(payload);
                     }
                     entries += 0x18;
                     ++payload;
                 } while (remaining);
             }
-            *(long long*)&self->unk04 = 0;
+            *(long long*)&self->capacity = 0;
             self->entries = 0;
             self->unk0C = 0;
         } else {
-            *(long long*)&self->unk04 = 0;
+            *(long long*)&self->capacity = 0;
             self->unk0C = 0;
         }
     } catch (...) {

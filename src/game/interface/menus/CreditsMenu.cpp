@@ -47,7 +47,7 @@ namespace {
 // Struct_140929620_queue: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140929620_queue {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x370];         // 08  src: SHAPE (embedded object: address only)
+    unsigned char messageQueue[0x370];         // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned int index;                // 378  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140929620_queue) == 0x37C, "Struct_140929620_queue layout");
@@ -362,7 +362,7 @@ void CreditsMenu::Call(Struct_140929620* params /* src: GUESS (medium) */) {
             slot->val = 0;
             slot->flag = 1;
             itemPtr = (MsgItem*)((Struct_140929620_queue_el*)queue)[((uint64_t)(queue->index) + 0x1C)].unk00;
-            void* handler = &queue->unk08;  // src: GUESS (low)
+            void* handler = &queue->messageQueue;  // src: GUESS (low)
             (*(bool (**)(void*, MsgItem**))(*(char**)handler + 8))(handler, &itemPtr);
             ++queue->index;
             SendUIMessage_On_5ab50();
@@ -373,7 +373,7 @@ void CreditsMenu::Call(Struct_140929620* params /* src: GUESS (medium) */) {
             p->type = 3;
             p->val = 0;
             p->flag = 0;
-            void* handler = &queue->unk08;  // src: GUESS (low)
+            void* handler = &queue->messageQueue;  // src: GUESS (low)
             if (!(*(bool (**)(void*, MsgItem**))(*(char**)handler + 8))(handler, &itemPtr)) {
                 delete itemPtr;
             }

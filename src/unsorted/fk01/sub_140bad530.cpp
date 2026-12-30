@@ -10,14 +10,14 @@ namespace {
 // Struct_140bad530_bytes: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bad530_bytes {
     unsigned char _pad_0[0x12F];
-    unsigned char unk12F;               // 12F
-    unsigned char unk130;               // 130
+    unsigned char twistAxisIndex;               // 12F  src: GUESS (low)
+    unsigned char refAxisIndex;               // 130  src: GUESS (low)
     unsigned char _pad_131[0x12];
-    unsigned char unk143;               // 143
-    unsigned char unk144;               // 144
+    unsigned char coneAxisIndexA;               // 143  src: GUESS (low)
+    unsigned char coneAxisIndexB;               // 144  src: GUESS (low)
     unsigned char _pad_145[0x12];
-    unsigned char unk157;               // 157
-    unsigned char unk158;               // 158
+    unsigned char planeAxisIndexA;               // 157  src: GUESS (low)
+    unsigned char planeAxisIndexB;               // 158  src: GUESS (low)
     unsigned char _pad_159[0x7];
 };
 static_assert(sizeof(Struct_140bad530_bytes) == 0x160, "Struct_140bad530_bytes layout");
@@ -94,14 +94,14 @@ extern "C" int sub_140bad530(hkpConstraintInstance* sourceInstance /* src: GUESS
 
         __m128 transformedA, worldBasisB, twistAxisB, twistAxisA;
 
-        hkMatrix3_TransformVector(&transformedA, xfA, &basisA[(const uint8_t)bytes->unk143]);
-        hkMatrix3_TransformVector(&worldBasisB, xfB, &basisB[(const uint8_t)bytes->unk144]);
+        hkMatrix3_TransformVector(&transformedA, xfA, &basisA[(const uint8_t)bytes->coneAxisIndexA]);
+        hkMatrix3_TransformVector(&worldBasisB, xfB, &basisB[(const uint8_t)bytes->coneAxisIndexB]);
         float firstDot = dot3(transformedA, worldBasisB);
         float ang1 = safe_acos(firstDot);
         floats[0x14c / 4] = max_ss(ang1 + 0.0099999998f, floats[0x14c / 4]);
 
-        hkMatrix3_TransformVector(&transformedA, xfA, &basisA[(const uint8_t)bytes->unk157]);
-        hkMatrix3_TransformVector(&worldBasisB, xfB, &basisB[(const uint8_t)bytes->unk158]);
+        hkMatrix3_TransformVector(&transformedA, xfA, &basisA[(const uint8_t)bytes->planeAxisIndexA]);
+        hkMatrix3_TransformVector(&worldBasisB, xfB, &basisB[(const uint8_t)bytes->planeAxisIndexB]);
         float secondDot = dot3(transformedA, worldBasisB);
         float ang2 = safe_acos(secondDot);
         const float half_pi = 1.5707964f;
@@ -111,10 +111,10 @@ extern "C" int sub_140bad530(hkpConstraintInstance* sourceInstance /* src: GUESS
             floats[0x15c / 4] = min_ss(-(ang2 - half_pi) - 0.0099999998f, floats[0x15c / 4]);
         }
 
-        hkMatrix3_TransformVector(&transformedA, xfA, &basisA[(const uint8_t)bytes->unk12F]);
-        hkMatrix3_TransformVector(&worldBasisB, xfB, &basisB[(const uint8_t)bytes->unk12F]);
-        hkMatrix3_TransformVector(&twistAxisA, xfA, &basisA[(const uint8_t)bytes->unk130]);
-        hkMatrix3_TransformVector(&twistAxisB, xfB, &basisB[(const uint8_t)bytes->unk130]);
+        hkMatrix3_TransformVector(&transformedA, xfA, &basisA[(const uint8_t)bytes->twistAxisIndex]);
+        hkMatrix3_TransformVector(&worldBasisB, xfB, &basisB[(const uint8_t)bytes->twistAxisIndex]);
+        hkMatrix3_TransformVector(&twistAxisA, xfA, &basisA[(const uint8_t)bytes->refAxisIndex]);
+        hkMatrix3_TransformVector(&twistAxisB, xfB, &basisB[(const uint8_t)bytes->refAxisIndex]);
 
         __m128 dummyAxis;
         float twistAng;

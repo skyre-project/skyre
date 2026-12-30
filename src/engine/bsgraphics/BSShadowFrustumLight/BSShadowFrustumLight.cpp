@@ -23,7 +23,7 @@ namespace {
 // Struct_141587ae0_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141587ae0_data {
     unsigned char _pad_0[0x40];
-    Struct_141587ae0_shadowMap* unk40;  // 40
+    Struct_141587ae0_shadowMap* camera;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141587ae0_data) == 0x48, "Struct_141587ae0_data layout");
 }
@@ -78,14 +78,14 @@ namespace {
 // Struct_141587ae0_shadowMap: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141587ae0_shadowMap {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x10];          // 48
-    unsigned char unk58[0x10];          // 58
-    int unk68;                          // 68
-    int unk6C;                          // 6C
-    int unk70;                          // 70
-    int unk74;                          // 74
+    unsigned char local[0x10];          // 48  src: GUESS (low) (field of NiCamera)
+    unsigned char localRotationMiddle[0x10];          // 58  src: GUESS (low)
+    int localRotationLast;                          // 68  src: GUESS (low)
+    int translateX;                          // 6C  src: GUESS (low)
+    int translateY;                          // 70  src: GUESS (low)
+    int translateZ;                          // 74  src: GUESS (low)
     unsigned char _pad_78[0xD8];
-    unsigned char unk150[0x18];         // 150
+    unsigned char viewFrustum[0x18];         // 150  src: GUESS (low) (field of NiCamera)
     int unk168;                         // 168
     unsigned char _pad_16C[0x4];
 };
@@ -311,22 +311,22 @@ void BSShadowFrustumLight::Render(void* index /* src: COMMONLIB (vtable slot 0xa
 void BSShadowFrustumLight::SetLight_141587ae0(NiLight* light /* src: GUESS (medium) */) {
     SKD_FN(141587ae0);
     this->BSLight::SetLight(light);
-    Struct_141587ae0_shadowMap* shadowMap = ((Struct_141587ae0_data*)this->shadowMapDataList.data)->unk40;  // src: GUESS (low)
+    Struct_141587ae0_shadowMap* shadowMap = ((Struct_141587ae0_data*)this->shadowMapDataList.data)->camera;  // src: GUESS (low)
     V148 tmp;  // src: GUESS (low)
-    memcpy(&tmp, &shadowMap->unk150, 16);
+    memcpy(&tmp, &shadowMap->viewFrustum, 16);
     float radiusX = light->radius.x;  // src: GUESS (medium)
     tmp.x = this->nearDistance;
     tmp.y = radiusX;
     tmp.z = shadowMap->unk168;
     NiCamera_SetViewFrustum(shadowMap, &tmp);
     NiLight* srcLight = this->light;  // src: GUESS (low)
-    shadowMap->unk6C = *(int*)&srcLight->local.translate.x;
-    shadowMap->unk70 = *(int*)&srcLight->local.translate.y;
-    shadowMap->unk74 = *(int*)&srcLight->local.translate.z;
+    shadowMap->translateX = *(int*)&srcLight->local.translate.x;
+    shadowMap->translateY = *(int*)&srcLight->local.translate.y;
+    shadowMap->translateZ = *(int*)&srcLight->local.translate.z;
     NiLight* srcLightCopy = this->light;  // src: GUESS (low)
-    memcpy(&shadowMap->unk48, &srcLightCopy->local, 16);
-    memcpy(&shadowMap->unk58, &srcLightCopy->local.rotate.entry[1][1], 16);
-    shadowMap->unk68 = *(int*)&srcLightCopy->local.rotate.entry[2][2];
+    memcpy(&shadowMap->local, &srcLightCopy->local, 16);
+    memcpy(&shadowMap->localRotationMiddle, &srcLightCopy->local.rotate.entry[1][1], 16);
+    shadowMap->localRotationLast = *(int*)&srcLightCopy->local.rotate.entry[2][2];
     // splitlocal_fix: retail stack record rsp+0x50..0x58 {zeroLo +0x0, zeroHi +0x4} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v13[0x0 + 0x10];
     using slf_v13_t0 = int;

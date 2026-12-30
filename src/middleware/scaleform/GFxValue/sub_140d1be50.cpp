@@ -7,7 +7,7 @@ namespace {
 // Struct_140d1be50_key: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d1be50_key {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int hashValue;  // 14  src: GUESS (medium)
 };
 }
 
@@ -15,7 +15,7 @@ namespace {
 // Struct_140d1be50_140d1be50: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d1be50_140d1be50 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long lowercaseNode;  // 08  src: GUESS (medium)
 };
 }
 
@@ -23,7 +23,7 @@ namespace {
 // Struct_140d1be50_unk08: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d1be50_unk08 {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int hashValue;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d1be50_unk08) == 0x18, "Struct_140d1be50_unk08 layout");
 }
@@ -41,7 +41,7 @@ namespace {
 // Struct_140d1be50_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d1be50_entry {
     long long index;                    // 00  src: GUESS (low)
-    long long unk08;                    // 08
+    long long key;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d1be50_entry) == 0x10, "Struct_140d1be50_entry layout");
 }
@@ -50,9 +50,9 @@ namespace {
 // Struct_140d1be50_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d1be50_node {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long lowercaseNode;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x4];
-    unsigned int unk14;  // 14
+    unsigned int hashValue;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d1be50_node) == 0x18, "Struct_140d1be50_node layout");
 }
@@ -63,22 +63,22 @@ extern "C" long long sub_140d1be50(void* self, void* key) {
     if (!table)
         return -1;
     unsigned long long mask = table->mask;
-    unsigned long long home = (unsigned long long)*(unsigned*)&((Struct_140d1be50_key*)(**(char***)key))->unk14 & mask;
+    unsigned long long home = (unsigned long long)*(unsigned*)&((Struct_140d1be50_key*)(**(char***)key))->hashValue & mask;
     long long index = home;
     Struct_140d1be50_entry* entry = (Struct_140d1be50_entry*)(&((unsigned long long*)table)[5 * home + 2]);
     if (entry->index == -2)
         return -1;
-    if (((unsigned long long)((Struct_140d1be50_unk08*)entry->unk08)->unk14 & mask) != home)
+    if (((unsigned long long)((Struct_140d1be50_unk08*)entry->key)->hashValue & mask) != home)
         return -1;
     for (;;) {
-        Struct_140d1be50_node* node = (Struct_140d1be50_node*)entry->unk08;
-        if (((unsigned long long)node->unk14 & table->mask) == home) {
+        Struct_140d1be50_node* node = (Struct_140d1be50_node*)entry->key;
+        if (((unsigned long long)node->hashValue & table->mask) == home) {
             char** k = *(char***)key;
-            if (node->unk08 == 0) {
+            if (node->lowercaseNode == 0) {
                 GASString_ResolveLowercase_Impl((unsigned long long*)node);
-                node = (Struct_140d1be50_node*)entry->unk08;
+                node = (Struct_140d1be50_node*)entry->key;
             }
-            if (((Struct_140d1be50_140d1be50*)(*k))->unk08 == node->unk08)
+            if (((Struct_140d1be50_140d1be50*)(*k))->lowercaseNode == node->lowercaseNode)
                 return index;
         }
         index = entry->index;

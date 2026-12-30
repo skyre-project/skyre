@@ -16,7 +16,7 @@ namespace {
 // Struct_14104fd20_ent: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14104fd20_ent {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* world;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14104fd20_ent) == 0x18, "Struct_14104fd20_ent layout");
 }
@@ -25,9 +25,9 @@ namespace {
 // Struct_14104fd20_coll: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14104fd20_coll {
     unsigned char _pad_0[0x20];
-    signed char unk20;  // 20
+    signed char ownerOffset;  // 20  src: GUESS (medium)
     unsigned char _pad_21[0x7];
-    unsigned char unk28;  // 28
+    unsigned char ownerType;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14104fd20_coll) == 0x29, "Struct_14104fd20_coll layout");
 }
@@ -36,7 +36,7 @@ namespace {
 // Struct_14104fd20_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14104fd20_node {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* rigidBodyWrapper;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14104fd20_node) == 0x20, "Struct_14104fd20_node layout");
 }
@@ -45,7 +45,7 @@ namespace {
 // Struct_14104fd20_rb: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14104fd20_rb {
     unsigned char _pad_0[0x160];
-    unsigned char unk160;  // 160
+    unsigned char motionType;  // 160  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14104fd20_rb) == 0x161, "Struct_14104fd20_rb layout");
 }
@@ -56,7 +56,7 @@ struct Struct_14104fd20_motion {
     unsigned char _pad_0[0x10];
     void* body;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
-    unsigned short unk20;  // 20
+    unsigned short flags;  // 20  src: GUESS (medium)
     unsigned char _pad_22[0x6];
 };
 static_assert(sizeof(Struct_14104fd20_motion) == 0x28, "Struct_14104fd20_motion layout");
@@ -184,7 +184,7 @@ extern "C" void sub_14104fd20(bhkSerializable* serialObj /* src: GUESS (medium) 
         char** backPtr = &entries[endIdx - 1];
         while (endIdx > 0) {
             Struct_14104fd20_ent* ent = (Struct_14104fd20_ent*)entries[i];
-            if (ent->unk10 == (char*)world) {
+            if (ent->world == (char*)world) {
                 entries[i] = *backPtr;
                 *backPtr = (char*)ent;
                 --validCount;
@@ -213,13 +213,13 @@ extern "C" void sub_14104fd20(bhkSerializable* serialObj /* src: GUESS (medium) 
                 Struct_14104fd20_coll* coll = (Struct_14104fd20_coll*)(ent + 0x20);
                 Struct_14104fd20_node* node;
                 Struct_14104fd20_motion* motion;
-                if (coll->unk28 == 1 &&
-                    (node = (Struct_14104fd20_node*)((char*)coll + coll->unk20)) != nullptr &&
-                    (motion = (Struct_14104fd20_motion*)node->unk18) != nullptr) {
+                if (coll->ownerType == 1 &&
+                    (node = (Struct_14104fd20_node*)((char*)coll + coll->ownerOffset)) != nullptr &&
+                    (motion = (Struct_14104fd20_motion*)node->rigidBodyWrapper) != nullptr) {
                     Struct_14104fd20_rb* rb = (Struct_14104fd20_rb*)motion->body;
                     int val;
                     if (rb) {
-                        val = rb->unk160;
+                        val = rb->motionType;
                     } else {
                         val = 5;
                     }
@@ -230,7 +230,7 @@ extern "C" void sub_14104fd20(bhkSerializable* serialObj /* src: GUESS (medium) 
                         localArr.m_data[localArr.m_size] = *cur;
                         ++localArr.m_size;
                     }
-                    motion->unk20 &= 0xffefu;
+                    motion->flags &= 0xffefu;
                     hkpEntity* body = (hkpEntity*)motion->body;
                     const __m128* linVelRef = body ? (const __m128*)&body->motion.linearVelocity : &kVec4_Zero_copy2;
                     __m128 diff1 = _mm_and_ps(_mm_sub_ps(_mm_loadu_ps((const float*)linVelRef), kVec4_Zero_copy2), kMask_AllA_copy2);

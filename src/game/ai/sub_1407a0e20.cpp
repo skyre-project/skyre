@@ -10,7 +10,7 @@ namespace {
 // Struct_1407a0e20_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407a0e20_self {
     unsigned char _pad_0[0x110];
-    unsigned char unk110[0x8];  // 110  src: SHAPE (embedded object: address only)
+    unsigned char agents[0x8];  // 110  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407a0e20_self) == 0x118, "Struct_1407a0e20_self layout");
 }
@@ -19,10 +19,10 @@ namespace {
 // Struct_1407a0e20_selfBytes: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407a0e20_selfBytes {
     unsigned char _pad_0[0x108];
-    unsigned char unk108[0x8];          // 108  src: SHAPE (embedded object: address only)
-    int unk110;                         // 110
+    unsigned char arbiterCount[0x8];          // 108  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int agentCapacity;                         // 110  src: GUESS (medium)
     unsigned char _pad_114[0x404];
-    unsigned char unk518[0x8];          // 518  src: SHAPE (embedded object: address only)
+    unsigned char agentCount[0x8];          // 518  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char unk520[0x8];          // 520  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1407a0e20_selfBytes) == 0x528, "Struct_1407a0e20_selfBytes layout");
@@ -83,11 +83,11 @@ extern "C" int* sub_1407a0e20(Struct_1407a0e20_self* self /* src: GUESS (medium)
 
     *(int*)self = 0x80000000u;
     try {
-        BSTArrayBase_ctor((char*)&selfBytes->unk108);
+        BSTArrayBase_ctor((char*)&selfBytes->arbiterCount);
     } catch (...) { throw; }
-    selfBytes->unk110 = 0x80000000u;
+    selfBytes->agentCapacity = 0x80000000u;
     try {
-        BSTArrayBase_ctor((char*)&selfBytes->unk518);
+        BSTArrayBase_ctor((char*)&selfBytes->agentCount);
     } catch (...) { throw; }
 
     char* subBuf = (char*)&selfBytes->unk520;  // src: GUESS (low)
@@ -263,7 +263,7 @@ extern "C" int* sub_1407a0e20(Struct_1407a0e20_self* self /* src: GUESS (medium)
     F.v49 = str_Empty_6;
     F.v50 = 4;
     try {
-        BSTArray_Add_a20d0(self->unk110, &F.v47);
+        BSTArray_Add_a20d0(self->agents, &F.v47);
     } catch (...) { throw; }
     BSFixedString_Release((clib::BSFixedString*)&F.v48);
     BSFixedString_Release((clib::BSFixedString*)&F.v47);
@@ -280,7 +280,7 @@ extern "C" int* sub_1407a0e20(Struct_1407a0e20_self* self /* src: GUESS (medium)
     F.v49 = str_Empty_6;
     F.v50 = 4;
     try {
-        BSTArray_Add_a20d0(self->unk110, &F.v47);
+        BSTArray_Add_a20d0(self->agents, &F.v47);
     } catch (...) { throw; }
     BSFixedString_Release((clib::BSFixedString*)&F.v48);
     BSFixedString_Release((clib::BSFixedString*)&F.v47);
@@ -297,7 +297,7 @@ extern "C" int* sub_1407a0e20(Struct_1407a0e20_self* self /* src: GUESS (medium)
     F.v49 = str_Empty_6;
     F.v50 = 4;
     try {
-        BSTArray_Add_a20d0(self->unk110, &F.v47);
+        BSTArray_Add_a20d0(self->agents, &F.v47);
     } catch (...) { throw; }
     BSFixedString_Release((clib::BSFixedString*)&F.v48);
     BSFixedString_Release((clib::BSFixedString*)&F.v47);
@@ -314,7 +314,7 @@ extern "C" int* sub_1407a0e20(Struct_1407a0e20_self* self /* src: GUESS (medium)
     F.v49 = str_Empty_6;
     F.v50 = 4;
     try {
-        BSTArray_Add_a20d0(self->unk110, &F.v47);
+        BSTArray_Add_a20d0(self->agents, &F.v47);
     } catch (...) { throw; }
     BSFixedString_Release((clib::BSFixedString*)&F.v48);
     BSFixedString_Release((clib::BSFixedString*)&F.v47);
@@ -331,7 +331,7 @@ extern "C" int* sub_1407a0e20(Struct_1407a0e20_self* self /* src: GUESS (medium)
     F.v49 = str_Empty_6;
     F.v50 = 4;
     try {
-        BSTArray_Add_a20d0(self->unk110, &F.v47);
+        BSTArray_Add_a20d0(self->agents, &F.v47);
     } catch (...) { throw; }
     BSFixedString_Release((clib::BSFixedString*)&F.v48);
     BSFixedString_Release((clib::BSFixedString*)&F.v47);

@@ -6,10 +6,10 @@ namespace {
 // Struct_1413abce0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413abce0_self {
     unsigned char _pad_0[0x148];
-    float unk148;                       // 148
-    float unk14C;                       // 14C
-    unsigned char unk150[0x38];         // 150  src: SHAPE (embedded object: address only)
-    void* unk188;                       // 188
+    float budget;                       // 148  src: GUESS (low)
+    float budgetIncrement;                       // 14C  src: GUESS (low)
+    unsigned char lock[0x38];         // 150  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* results;                       // 188  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413abce0_self) == 0x190, "Struct_1413abce0_self layout");
 }
@@ -18,8 +18,8 @@ namespace {
 // Struct_1413abce0_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413abce0_src {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    void* errorKey;                        // 18  src: GUESS (medium)
+    unsigned char errorDetails[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1413abce0_src) == 0x28, "Struct_1413abce0_src layout");
 }
@@ -38,12 +38,12 @@ struct LockGuard {
 }
 
 extern "C" void sub_1413abce0(Struct_1413abce0_self* self, Struct_1413abce0_src* src) {
-    void* lk = &self->unk150;
+    void* lk = &self->lock;
     LockGuard g = {0};
     if (lk) {
         ((void (*)(void*))bnet_SharedMutex_lock)(lk);
         g.l = lk;
     }
-    bnet_SetStepResult(self->unk188, 4, src->unk18, &src->unk20);
-    self->unk148 = self->unk14C + self->unk148;
+    bnet_SetStepResult(self->results, 4, src->errorKey, &src->errorDetails);
+    self->budget = self->budgetIncrement + self->budget;
 }

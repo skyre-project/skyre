@@ -26,7 +26,7 @@ namespace {
 // Struct_1411d4a80_v15: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411d4a80_v15 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411d4a80_v15) == 0x10, "Struct_1411d4a80_v15 layout");
 }
@@ -36,7 +36,7 @@ namespace {
 struct Struct_1411d4a80_msg {
     long unk00;  // 00
     unsigned char _pad_4[0x4];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411d4a80_msg) == 0xC, "Struct_1411d4a80_msg layout");
 }
@@ -184,19 +184,19 @@ long long MovementPathManagerArbiter::SetCurrentPath(volatile long** pathRef /* 
             }
             msgSlot = &msg->unk00;
             if (msg)
-                _InterlockedIncrement((volatile long*)&msg->unk08);
+                _InterlockedIncrement((volatile long*)&msg->refCount);
             postRef = &msg->unk00;
             if (msg)
-                _InterlockedIncrement((volatile long*)&msg->unk08);
+                _InterlockedIncrement((volatile long*)&msg->refCount);
             ret = ((long long (*)(void*, volatile long**))(*(const IMovementMessageInterface_vtbl**)driver)->PostMessage)(driver, &postRef);
             volatile long* sent = postRef;  // src: GUESS (low)
             if (postRef) {
-                ret = _InterlockedExchangeAdd((volatile long*)((Struct_1411d4a80_v15*)postRef)->unk08, -1);
+                ret = _InterlockedExchangeAdd((volatile long*)((Struct_1411d4a80_v15*)postRef)->refCount, -1);
                 if ((int)ret == 1)
                     ((PolymorphicObject*)sent)->DeletingDtor(1);
             }
             if (msg) {
-                if (_InterlockedExchangeAdd((volatile long*)&msg->unk08, -1) == 1)
+                if (_InterlockedExchangeAdd((volatile long*)&msg->refCount, -1) == 1)
                     return (long long)((PolymorphicObject*)msg)->DeletingDtor(1);
             }
         }

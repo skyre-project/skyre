@@ -8,9 +8,9 @@ namespace {
 // Struct_140df1590_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140df1590_node {
     unsigned char _pad_0[0x17D0];
-    void* unk17D0;  // 17D0
+    void* next;  // 17D0  src: GUESS (medium)
     unsigned char _pad_17D8[0xFD8];
-    void* unk27B0;  // 27B0
+    void* nextAlternate;  // 27B0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140df1590_node) == 0x27B8, "Struct_140df1590_node layout");
 }
@@ -20,7 +20,7 @@ namespace {
 struct Struct_140df1590_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* renderer;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
     void* unk20;  // 20
     unsigned char _pad_28[0x10];
@@ -28,7 +28,7 @@ struct Struct_140df1590_self {
     unsigned char _pad_40[0x40];
     void* unk80;  // 80
     unsigned char _pad_88[0x30];
-    unsigned char unkB8[0x8];  // B8  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // B8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140df1590_self) == 0xC0, "Struct_140df1590_self layout");
 }
@@ -46,21 +46,21 @@ extern "C" void* sub_140df1590(Struct_140df1590_self* cache /* src: GUESS (high)
     Struct_140df1590_self* self = cache;
     self->unk00 = GFxMeshCache_vftable;
     {
-        void* obj = self->unk10;
+        void* obj = self->renderer;
         (*(void (**)(void*, int))(*(char**)obj + 0x30))(obj, 0);
     }
     {
-        void* obj = self->unk10;
+        void* obj = self->renderer;
         (*(void (**)(void*, int))(*(char**)obj + 0x28))(obj, 0);
     }
     GFxMeshCache_Clear(cache);
-    DeleteCriticalSection((LPCRITICAL_SECTION)&self->unkB8);
+    DeleteCriticalSection((LPCRITICAL_SECTION)&self->lock);
     {
         Struct_140df1590_node* node = (Struct_140df1590_node*)self->unk80;
         if (node) {
             void* next;
             do {
-                next = node->unk27B0;
+                next = node->nextAlternate;
                 GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, node);
                 node = (Struct_140df1590_node*)next;
             } while (next);
@@ -71,7 +71,7 @@ extern "C" void* sub_140df1590(Struct_140df1590_self* cache /* src: GUESS (high)
         if (node) {
             void* next;
             do {
-                next = node->unk17D0;
+                next = node->next;
                 GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, node);
                 node = (Struct_140df1590_node*)next;
             } while (next);

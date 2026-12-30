@@ -25,7 +25,7 @@ namespace {
 // Struct_140d5da90_v10_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d5da90_v10_2 {
     unsigned char _pad_0[0x30];
-    unsigned long long unk30;  // 30
+    unsigned long long frameRectHigh;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d5da90_v10_2) == 0x38, "Struct_140d5da90_v10_2 layout");
 }
@@ -33,8 +33,8 @@ static_assert(sizeof(Struct_140d5da90_v10_2) == 0x38, "Struct_140d5da90_v10_2 la
 namespace {
 // Struct_140d5da90_v19: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d5da90_v19 {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long topLeft;           // 00  src: GUESS (medium)
+    unsigned long long bottomRight;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d5da90_v19) == 0x10, "Struct_140d5da90_v19 layout");
 }
@@ -43,7 +43,7 @@ namespace {
 // Struct_140d5da90_rc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d5da90_rc {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140d5da90_rc) == 0x10, "Struct_140d5da90_rc layout");
@@ -163,8 +163,8 @@ extern "C" char sub_140d5da90(GFxSprite* self, GFxDisplayContext* context) {
         void* prePassResult = filters->PrePassResult;
         if (prePassResult) {
             alignas(16) char frameRect[16];
-            ((Struct_140d5da90_v19*)frameRect)->unk00 = (*(unsigned long long*)&filters->FrameRect);
-            ((Struct_140d5da90_v19*)frameRect)->unk08 = (((Struct_140d5da90_v10_2*)filters)->unk30);
+            ((Struct_140d5da90_v19*)frameRect)->topLeft = (*(unsigned long long*)&filters->FrameRect);
+            ((Struct_140d5da90_v19*)frameRect)->bottomRight = (((Struct_140d5da90_v10_2*)filters)->frameRectHigh);
             sub_140deffa0(context, self, &(*(unsigned char(*)[8])(&filters->MainPassFilters)), prePassResult, frameRect, filters->Width, filters->Height);
             full = false;
         } else {
@@ -195,7 +195,7 @@ extern "C" char sub_140d5da90(GFxSprite* self, GFxDisplayContext* context) {
     if (viewportCulled) r = GFxDisplayContext_PopMask(context);
     Struct_140d5da90_rc* rc = (Struct_140d5da90_rc*)oldFilters.ref;
     if (rc) {
-        int old = _InterlockedExchangeAdd((volatile long*)&rc->unk08, -1);
+        int old = _InterlockedExchangeAdd((volatile long*)&rc->refCount, -1);
         r = old;
         if (old == 1) {
             if (rc) r = ((long long (*)(void*, int))((void**)rc->unk00)[0])(rc, 1);

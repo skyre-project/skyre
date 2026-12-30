@@ -26,9 +26,9 @@ namespace {
 // Struct_14066c880_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14066c880_self {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
+    unsigned int capacity;                 // 04  src: GUESS (medium)
+    unsigned int freeCount;                 // 08  src: GUESS (low)
+    unsigned int freeCursor;                 // 0C  src: GUESS (low)
     unsigned char _pad_10[0x10];
     void* arrayBase;  // 20  src: GUESS (low)
 };
@@ -42,7 +42,7 @@ extern "C" __int64 sub_14066c880(Struct_14066c880_self* self /* src: GUESS (medi
     __int64 lastResult = 0;  // src: GUESS (medium)
     Struct_14066c880_elem* elem = (Struct_14066c880_elem*)self->arrayBase;  // src: GUESS (high)
     if (elem) {
-        unsigned count = self->unk04;  // src: GUESS (high)
+        unsigned count = self->capacity;  // src: GUESS (high)
         if (count) {
             do {
                 --count;
@@ -58,22 +58,22 @@ extern "C" __int64 sub_14066c880(Struct_14066c880_self* self /* src: GUESS (medi
                 }
                 ++elem;
             } while (count);
-            count = self->unk04;
+            count = self->capacity;
         }
         if (freeArray) {
             Struct_14066c880_arrayBase* arrayBase = (Struct_14066c880_arrayBase*)self->arrayBase;  // src: GUESS (high)
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             MemoryManager_Instance_cbuffer.Deallocate(arrayBase, false);
-            self->unk04 = 0;
+            self->capacity = 0;
             self->arrayBase = 0;
             count = 0;
         }
-        self->unk08 = count;
-        self->unk0C = count;
+        self->freeCount = count;
+        self->freeCursor = count;
     } else {
-        *(long long*)&self->unk04 = 0;
-        self->unk0C = 0;
+        *(long long*)&self->capacity = 0;
+        self->freeCursor = 0;
     }
     return lastResult;  // src: GUESS (low)
 }

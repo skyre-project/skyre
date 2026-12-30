@@ -18,7 +18,7 @@ namespace {
 // Struct_141139590_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141139590_self {
     unsigned char _pad_0[0x8];
-    Struct_141139590_arr* unk08;  // 08
+    Struct_141139590_arr* pairArray;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141139590_self) == 0x10, "Struct_141139590_self layout");
 }
@@ -26,9 +26,9 @@ static_assert(sizeof(Struct_141139590_self) == 0x10, "Struct_141139590_self layo
 namespace {
 // Struct_141139590_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141139590_arr {
-    Struct_141139590_unk00_el* unk00;   // 00
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    Struct_141139590_unk00_el* pairs;   // 00  src: GUESS (medium)
+    int count;                          // 08  src: GUESS (medium)
+    int capacityAndFlags;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141139590_arr) == 0x10, "Struct_141139590_arr layout");
 }
@@ -44,13 +44,13 @@ extern "C" void hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize)
 // retwiden.py: returns a zero-extended 32-bit value like retail (it sets the whole eax on every return path and this is a
 // virtual: its callers may test eax). The value in al is unchanged.
 extern "C" unsigned int sub_141139590(Struct_141139590_self* self, __int64 firstNode /* src: GUESS (medium) */, __int64 secondNode /* src: GUESS (medium) */) {
-    Struct_141139590_arr* arr = self->unk08;
+    Struct_141139590_arr* arr = self->pairArray;
     Pair16 v = {firstNode, secondNode};
-    if (arr->unk08 == (arr->unk0C & 0x3FFFFFFF))
+    if (arr->count == (arr->capacityAndFlags & 0x3FFFFFFF))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)arr, 16);
-    char* unk00 = (char*)(arr->unk00)[(__int64)arr->unk08].unk00;
+    char* unk00 = (char*)(arr->pairs)[(__int64)arr->count].unk00;
     if (unk00)
         *(Pair16*)unk00 = v;
-    ++arr->unk08;
+    ++arr->count;
     return (unsigned int)(unsigned char)(0);
 }

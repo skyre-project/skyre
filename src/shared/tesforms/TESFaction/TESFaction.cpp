@@ -33,7 +33,7 @@ namespace {
 struct Struct_1403b3710_entry {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char texture[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403b3710_entry) == 0x18, "Struct_1403b3710_entry layout");
 }
@@ -42,7 +42,7 @@ namespace {
 // Struct_1403b3710_ownedC: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403b3710_ownedC {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char npcCounts[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403b3710_ownedC) == 0x10, "Struct_1403b3710_ownedC layout");
 }
@@ -69,7 +69,7 @@ struct PlayerCharacter;
 namespace {
 // Struct_1403b3710_entryList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403b3710_entryList {
-    void* unk00;                        // 00
+    void* rankData;                        // 00  src: GUESS (medium)
     void* nextNode;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403b3710_entryList) == 0x10, "Struct_1403b3710_entryList layout");
@@ -318,11 +318,11 @@ void TESFaction::Destruct_1403b3710() {
     Struct_1403b3710_entryList* entryList = (Struct_1403b3710_entryList*)((void**)this + 0x1C);  // src: GUESS (medium)
     for (;;) {
         Struct_1403b3710_entryList* nextNode = (Struct_1403b3710_entryList*)entryList->nextNode;  // src: GUESS (medium)
-        if (!nextNode && !entryList->unk00)
+        if (!nextNode && !entryList->rankData)
             break;
-        Struct_1403b3710_entry* entry = (Struct_1403b3710_entry*)entryList->unk00;  // src: GUESS (medium)
+        Struct_1403b3710_entry* entry = (Struct_1403b3710_entry*)entryList->rankData;  // src: GUESS (medium)
         if (entry) {
-            ((TESTexture*)&entry->unk10)->Destruct();
+            ((TESTexture*)&entry->texture)->Destruct();
             BSFixedString_Release((clib::BSFixedString*)(&entry->unk08));
             BSFixedString_Release((clib::BSFixedString*)entry);
             operator_delete_sized(entry, 0x20);
@@ -330,12 +330,12 @@ void TESFaction::Destruct_1403b3710() {
         }
         if (nextNode) {
             entryList->nextNode = nextNode->nextNode;
-            entryList->unk00 = nextNode->unk00;
+            entryList->rankData = nextNode->rankData;
             nextNode->nextNode = 0;
             BSSimpleList_RANK_DATA_dtor(nextNode);
             ((void (*)(void*))operator_delete_sized)(nextNode);
         } else {
-            entryList->unk00 = 0;
+            entryList->rankData = 0;
         }
     }
     PackageLocation* ownedA = (PackageLocation*)((void**)this)[0x17];  // src: GUESS (low)
@@ -348,7 +348,7 @@ void TESFaction::Destruct_1403b3710() {
     }
     Struct_1403b3710_ownedC* ownedC = (Struct_1403b3710_ownedC*)((void**)this)[0xA];  // src: GUESS (low)
     if (ownedC) {
-        BSTHashMap_TESNPC_const_unsigned_int_dtor((char*)&ownedC->unk08);
+        BSTHashMap_TESNPC_const_unsigned_int_dtor((char*)&ownedC->npcCounts);
         operator_delete_sized(ownedC, 0x30);
     }
     BSSimpleList_RANK_DATA_dtor(entryList);

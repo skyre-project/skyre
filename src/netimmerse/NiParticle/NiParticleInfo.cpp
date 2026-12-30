@@ -8,9 +8,9 @@
 namespace {
 // Struct_140fc1330_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fc1330_dst {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float velocityX;                        // 00  src: GUESS (low)
+    float velocityY;                        // 04  src: GUESS (low)
+    float velocityZ;                        // 08  src: GUESS (low)
     unsigned char unk0C[0x4];           // 0C
     unsigned char _pad_10[0x4];
     unsigned char unk14[0x8];  // 14
@@ -44,9 +44,9 @@ void* NiParticleInfo::Construct_140fc1330() {
     SKD_FN(140fc1330);
     Struct_140fc1330_dst* self = (Struct_140fc1330_dst*)this;
     Struct_140fc1330_dst* dst = self;  // src: GUESS (low) (byte view of the output struct)
-    dst->unk00 = NiPoint3_ZERO;
-    dst->unk04 = g_HighProcessData_ctor_float;
-    dst->unk08 = g_HighProcessData_ctor_float_2;
+    dst->velocityX = NiPoint3_ZERO;
+    dst->velocityY = g_HighProcessData_ctor_float;
+    dst->velocityZ = g_HighProcessData_ctor_float_2;
     *(uint64_t*)&dst->unk0C = 0;
     (*(uint64_t*)&dst->unk14) = 0;
     return self;

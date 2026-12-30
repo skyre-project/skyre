@@ -7,8 +7,8 @@ namespace {
 // Struct_14142dbd0_cur: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_14142dbd0_cur {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
+    unsigned long long text;           // 18  src: GUESS (low)
+    unsigned long long textLength;           // 20  src: GUESS (low)
     unsigned char _pad_28[0x20];
 };
 static_assert(sizeof(Struct_14142dbd0_cur) == 0x48, "Struct_14142dbd0_cur layout");
@@ -19,7 +19,7 @@ namespace {
 struct Struct_14142dbd0_node {
     unsigned char _pad_0[0x30];
     unsigned long long count;           // 30  src: GUESS (low)
-    char* unk38;                        // 38
+    char* elements;                        // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14142dbd0_node) == 0x40, "Struct_14142dbd0_node layout");
 }
@@ -51,7 +51,7 @@ extern "C" int sub_14142dbd0(char* root /* src: GUESS (medium) */, char* path /*
 
     Struct_14142dbd0_node* node = (Struct_14142dbd0_node*)nodePtr;
     long long first = out[0];
-    Struct_14142dbd0_cur* cur = (Struct_14142dbd0_cur*)node->unk38;
+    Struct_14142dbd0_cur* cur = (Struct_14142dbd0_cur*)node->elements;
     unsigned long long count = node->count;
 
     unsigned long long cap = (first == out[1]) ? 4ULL : (unsigned long long)((out[2] - first) >> 4);
@@ -62,13 +62,13 @@ extern "C" int sub_14142dbd0(char* root /* src: GUESS (medium) */, char* path /*
         node = (Struct_14142dbd0_node*)nodePtr;
     }
 
-    if ((char*)cur == node->unk38 + 0x48ULL * node->count)
+    if ((char*)cur == node->elements + 0x48ULL * node->count)
         return err;
 
     while (*(int*)cur == 3) {
         unsigned long long* end = (unsigned long long*)out[1];
-        unsigned long long lo = cur->unk18;
-        unsigned long long hi = cur->unk20;
+        unsigned long long lo = cur->text;
+        unsigned long long hi = cur->textLength;
         unsigned long long elem[2];
         elem[0] = lo;
         elem[1] = hi;
@@ -144,7 +144,7 @@ extern "C" int sub_14142dbd0(char* root /* src: GUESS (medium) */, char* path /*
 
         node = (Struct_14142dbd0_node*)nodePtr;
         ++cur;
-        if ((char*)cur == node->unk38 + 0x48ULL * node->count)
+        if ((char*)cur == node->elements + 0x48ULL * node->count)
             return err;
     }
 

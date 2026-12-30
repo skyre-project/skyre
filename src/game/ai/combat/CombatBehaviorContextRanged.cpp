@@ -32,14 +32,14 @@ namespace {
 // Struct_14055d650_outRef: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14055d650_outRef {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* weapon;  // 10  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_14055d650_projectileObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14055d650_projectileObj {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14055d650_projectileObj) == 0xC, "Struct_14055d650_projectileObj layout");
 }
@@ -78,7 +78,7 @@ struct Struct_14055d650_ctxSettingsAlt {
     unsigned char _pad_0[0x28];
     unsigned int handleRaw;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x9C];
-    int unkC8;  // C8
+    int useActorPointers;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x4];
     void* resolvedPtr;  // D0  src: GUESS (low)
 };
@@ -96,7 +96,7 @@ namespace {
 // Struct_14055d650_mainCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14055d650_mainCtx {
     unsigned char _pad_0[0x6A0];
-    Struct_14055d650_mainCtx_unk6A0* unk6A0;  // 6A0
+    Struct_14055d650_mainCtx_unk6A0* combatThread;  // 6A0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14055d650_mainCtx) == 0x6A8, "Struct_14055d650_mainCtx layout");
 }
@@ -147,8 +147,8 @@ volatile int** CombatBehaviorContextRanged::Construct_14055d650(CombatInventoryI
     *outRef = nullptr;
     Opaque_14055d650_tlsArray* tlsArray = (Opaque_14055d650_tlsArray*)__readgsqword(0x58);  // src: GUESS (medium)
     mainCtx = (Struct_14055d650_mainCtx*)((char**)tlsArray)[g_tls_index];
-    Struct_14055d650_ctxSettingsAlt* ctxSettings = (mainCtx->unk6A0->unk158)->unk20;  // src: GUESS (low)
-    if (ctxSettings->unkC8) {
+    Struct_14055d650_ctxSettingsAlt* ctxSettings = (mainCtx->combatThread->unk158)->unk20;  // src: GUESS (low)
+    if (ctxSettings->useActorPointers) {
         resolvedPtr = (Actor*)ctxSettings->resolvedPtr;
         handleRaw = 0;
     } else {
@@ -173,7 +173,7 @@ volatile int** CombatBehaviorContextRanged::Construct_14055d650(CombatInventoryI
         if (allocated) {
             SpellItem* itemModel = (SpellItem*)itemForm->itemModel;  // src: GUESS (low)
             BGSProjectile* projectile = (BGSProjectile*)(*(char**)&ammo->data_110.projectile);  // src: GUESS (low)
-            Struct_14055d650_ctxSettingsAlt* ctxSettingsAlt = (mainCtx->unk6A0->unk158)->unk20;  // src: GUESS (low)
+            Struct_14055d650_ctxSettingsAlt* ctxSettingsAlt = (mainCtx->combatThread->unk158)->unk20;  // src: GUESS (low)
             float maxRange = invItem->GetMaxRange();  // src: GUESS (low)
             NiNode* helperResult = (NiNode*)Actor_GetFireNode_92260(resolvedPtr, itemFormSaved);  // src: GUESS (low)
             projectileObj = (Struct_14055d650_projectileObj*)allocated->Construct(ctxSettingsAlt, projectile, itemModel, helperResult, maxRange, 4);
@@ -182,12 +182,12 @@ volatile int** CombatBehaviorContextRanged::Construct_14055d650(CombatInventoryI
         NiRefObject* prevRef = (NiRefObject*)*outRef;  // src: GUESS (low)
         if ((char*)prevRef != (char*)projectileObj) {
             if (projectileObj)
-                _InterlockedIncrement((volatile long*)&projectileObj->unk08);
+                _InterlockedIncrement((volatile long*)&projectileObj->refCount);
             *outRef = (volatile int*)projectileObj;
             if (prevRef && _InterlockedExchangeAdd((volatile long*)&prevRef->_refCount, -1) == 1)
                 prevRef->DeleteThis();
         }
-        ((Struct_14055d650_outRef*)(*outRef))->unk10 = (char*)itemForm;
+        ((Struct_14055d650_outRef*)(*outRef))->weapon = (char*)itemForm;
         Struct_14055d650_newRef* newRef = (Struct_14055d650_newRef*)*outRef;  // src: GUESS (low)
         newRef->fCombatRangedAimVariance = fCombatRangedAimVariance;
         ((CombatAimController*)newRef)->Update();

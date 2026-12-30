@@ -30,7 +30,7 @@ struct Struct_1401e7ab0_slot {
     unsigned char _pad_0[0x28];
     Struct_1401e7ab0_tlsEntry* tlsEntry;  // 28  src: GUESS (low)
     unsigned char _pad_30[0x4];
-    unsigned char unk34[0x4];  // 34  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x4];  // 34  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401e7ab0_slot) == 0x38, "Struct_1401e7ab0_slot layout");
 }
@@ -41,10 +41,10 @@ struct Opaque_1401e80c0_bufferOwner;
 namespace {
 // Struct_1401e7ab0_tlsEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401e7ab0_tlsEntry {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    Struct_1401e7ab0_unk08_el* unk08;   // 08
-    long unk10;                         // 10
+    unsigned int maxThreads;                 // 00  src: GUESS (medium)
+    unsigned int tlsSlot;                 // 04  src: GUESS (medium)
+    Struct_1401e7ab0_unk08_el* threadEntries;   // 08  src: GUESS (medium)
+    long nextIndex;                         // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401e7ab0_tlsEntry) == 0x18, "Struct_1401e7ab0_tlsEntry layout");
 }
@@ -122,18 +122,18 @@ __int64 BSVMLoadTask::Finish_1401e7ab0() {
     void* cached;  // src: GUESS (medium) TLS-cached value
     {
         LockRelease g;  // src: GUESS (medium) scoped lock release guard
-        BSAutoLock_BSSpinLock_ctor(&g.p, (volatile unsigned long*)&slot->unk34);
+        BSAutoLock_BSSpinLock_ctor(&g.p, (volatile unsigned long*)&slot->lock);
         Struct_1401e7ab0_tlsEntry* tlsEntry = slot->tlsEntry;  // src: GUESS (medium) TLS slot table entry
-        cached = TlsGetValue(tlsEntry->unk04);
+        cached = TlsGetValue(tlsEntry->tlsSlot);
         if (!cached) {
             cached = nullptr;
-            unsigned int tlsIndex = _InterlockedExchangeAdd(&tlsEntry->unk10, 1);  // src: GUESS (medium) allocated index
-            if (tlsIndex < tlsEntry->unk00) {
+            unsigned int tlsIndex = _InterlockedExchangeAdd(&tlsEntry->nextIndex, 1);  // src: GUESS (medium) allocated index
+            if (tlsIndex < tlsEntry->maxThreads) {
                 cached = (*(void* (**)(void*, unsigned int))(*(char**)slot + 8))(slot, tlsIndex);
                 unsigned __int64 tlsSlotOffset = (unsigned __int64)tlsIndex * 2;  // src: GUESS (low) table offset
-                *(void**)((char*)tlsEntry->unk08 + 8 * tlsSlotOffset + 8) = cached;
-                tlsEntry->unk08[tlsSlotOffset].unk00 = GetCurrentThreadId();
-                TlsSetValue(tlsEntry->unk04, cached);
+                *(void**)((char*)tlsEntry->threadEntries + 8 * tlsSlotOffset + 8) = cached;
+                tlsEntry->threadEntries[tlsSlotOffset].unk00 = GetCurrentThreadId();
+                TlsSetValue(tlsEntry->tlsSlot, cached);
             }
         }
         sub_14019d530(cached, &taskRef);

@@ -11,8 +11,8 @@ namespace {
 // Struct_140ece570_manager_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ece570_manager_2 {
     unsigned char _pad_0[0x14];
-    unsigned char unk14[0xC];           // 14  src: SHAPE (embedded object: address only)
-    unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
+    unsigned char lock[0xC];           // 14  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char listHead[0x8];           // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ece570_manager_2) == 0x28, "Struct_140ece570_manager_2 layout");
 }
@@ -21,7 +21,7 @@ namespace {
 // Struct_140ece570_manager: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ece570_manager {
     unsigned char _pad_0[0x30];
-    long long unk30;  // 30
+    long long freeList;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ece570_manager) == 0x38, "Struct_140ece570_manager layout");
 }
@@ -42,7 +42,7 @@ namespace {
 // Struct_140ece570_item: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ece570_item {
     Struct_140ece570_unk00* unk00;      // 00
-    char unk08;                         // 08
+    char mounted;                         // 08  src: GUESS (low) (field of BSResource__Location)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_140ece570_item) == 0x10, "Struct_140ece570_item layout");
@@ -77,8 +77,8 @@ extern "C" int sub_140ece570(Opaque_140ece570_target* target /* src: GUESS (medi
     long long result;  // src: GUESS (medium)
     LockGuard lockGuard;  // src: GUESS (medium)
     // Recursive lock on the manager; released by lockGuard's destructor.
-    BSAutoLock_BSSpinLock_ctor(&lockGuard.p, ((Struct_140ece570_manager_2*)manager)->unk14);
-    ResourceLocationListNode* cursor = (ResourceLocationListNode*)((Struct_140ece570_manager_2*)manager)->unk20;  // src: GUESS (medium)
+    BSAutoLock_BSSpinLock_ctor(&lockGuard.p, ((Struct_140ece570_manager_2*)manager)->lock);
+    ResourceLocationListNode* cursor = (ResourceLocationListNode*)((Struct_140ece570_manager_2*)manager)->listHead;  // src: GUESS (medium)
     for (;;) {
         ResourceLocationListNode* node = cursor->next;  // src: GUESS (medium)
         if (!node)
@@ -86,12 +86,12 @@ extern "C" int sub_140ece570(Opaque_140ece570_target* target /* src: GUESS (medi
         if (node->item == target) {
             // Unlink node and push it onto the free list at manager+0x30.
             cursor->next = node->next;
-            result = manager->unk30;
+            result = manager->freeList;
             *(long long*)&node->next = result;
-            *(void**)&manager->unk30 = node;
+            *(void**)&manager->freeList = node;
             Struct_140ece570_item* item = (Struct_140ece570_item*)node->item;  // src: GUESS (low)
             // Optional virtual release when the item's flag byte is set.
-            if (item->unk08)
+            if (item->mounted)
                 result = (unsigned int)((int (*)(char*))(*(const BSResource__Location_vtbl**)item)->DoUnmount)((char*)item);  // class: GUESS (confidence: medium) (read, not recorded)
             break;
         }

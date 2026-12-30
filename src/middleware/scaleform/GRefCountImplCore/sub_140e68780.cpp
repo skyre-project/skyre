@@ -11,10 +11,10 @@ struct Struct_140e68780_a1 {
     unsigned char unk08;                // 08
     unsigned char _pad_9[0x19F];
     unsigned long long unk1A8;          // 1A8
-    unsigned int unk1B0;                // 1B0
-    unsigned int unk1B4;                // 1B4
-    unsigned int unk1B8;                // 1B8
-    unsigned int unk1BC;                // 1BC
+    unsigned int minX;                // 1B0  src: GUESS (medium)
+    unsigned int minY;                // 1B4  src: GUESS (medium)
+    unsigned int maxX;                // 1B8  src: GUESS (medium)
+    unsigned int maxY;                // 1BC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e68780_a1) == 0x1C0, "Struct_140e68780_a1 layout");
 }
@@ -25,10 +25,10 @@ extern "C" char* sub_140e68780(Struct_140e68780_a1* resetTarget /* src: GUESS (l
     for (int o = 0x10; o <= 0x1a0; o += 8)
         *(unsigned long long*)((char*)resetTarget + o) = 0;
     resetTarget->unk1A8 = 0x3fffffff;
-    resetTarget->unk1B0 = 0x7149f2ca;
-    resetTarget->unk1B4 = 0x7149f2ca;
-    resetTarget->unk1B8 = 0xf149f2ca;
-    resetTarget->unk1BC = 0xf149f2ca;
+    resetTarget->minX = 0x7149f2ca;
+    resetTarget->minY = 0x7149f2ca;
+    resetTarget->maxX = 0xf149f2ca;
+    resetTarget->maxY = 0xf149f2ca;
     for (int o = 0x1c0; o <= 0x1f8; o += 8)
         *(unsigned long long*)((char*)resetTarget + o) = 0;
     for (int o = 0x208; o <= 0x360; o += 8)

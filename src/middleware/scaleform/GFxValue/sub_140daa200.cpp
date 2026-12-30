@@ -11,10 +11,10 @@ namespace {
 // Struct_140daa200_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140daa200_unkF0 {
     unsigned char _pad_0[0x78];
-    unsigned char unk78[0x10];          // 78  src: SHAPE (embedded object: address only)
-    unsigned char unk88[0x8];           // 88  src: SHAPE (embedded object: address only)
-    unsigned char unk90[0x498];         // 90  src: SHAPE (embedded object: address only)
-    char* unk528;                       // 528
+    unsigned char matrixName[0x10];          // 78  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char rectangleName[0x8];           // 88  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char colorTransformName[0x498];         // 90  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char* geomPackage;                       // 528  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140daa200_unkF0) == 0x530, "Struct_140daa200_unkF0 layout");
 }
@@ -42,7 +42,7 @@ extern "C" void** sub_140daa200(GASTransformObject* self, GASEnvironment* enviro
     unsigned long long protoObj = GASGlobalContext_GetPrototype((char*)(*(int64_t*)&environment->StringContext_pContext), 0xC);
     GASObject_Set_proto(&self->unk20, (long long*)&environment->StringContext_pContext, (char*)protoObj);
 
-    GASObject* object = GASEnvironment_OperatorNew_2c5e0(environment, ((Struct_140daa200_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->unk528, ((Struct_140daa200_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->unk78, 0, 0xFFFFFFFF);
+    GASObject* object = GASEnvironment_OperatorNew_2c5e0(environment, ((Struct_140daa200_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->geomPackage, ((Struct_140daa200_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->matrixName, 0, 0xFFFFFFFF);
     Struct_140cf42d0* matrix = (Struct_140cf42d0*)self->Matrix;
     if (matrix) {
         int c = matrix->unk10;
@@ -53,7 +53,7 @@ extern "C" void** sub_140daa200(GASTransformObject* self, GASEnvironment* enviro
     }
     *(void**)&self->Matrix = object;
 
-    GASObject* matrixObject = GASEnvironment_OperatorNew_2c5e0(environment, ((Struct_140daa200_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->unk528, ((Struct_140daa200_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->unk90, 0, 0xFFFFFFFF);
+    GASObject* matrixObject = GASEnvironment_OperatorNew_2c5e0(environment, ((Struct_140daa200_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->geomPackage, ((Struct_140daa200_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->colorTransformName, 0, 0xFFFFFFFF);
     Struct_140cf42d0* oldColorTransform = (Struct_140cf42d0*)self->ColorTransform;
     if (oldColorTransform) {
         int c = oldColorTransform->unk10;
@@ -64,7 +64,7 @@ extern "C" void** sub_140daa200(GASTransformObject* self, GASEnvironment* enviro
     }
     self->ColorTransform = matrixObject;
 
-    GASObject* colorTransform = GASEnvironment_OperatorNew_2c5e0(environment, ((Struct_140daa200_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->unk528, ((Struct_140daa200_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->unk88, 0, 0xFFFFFFFF);
+    GASObject* colorTransform = GASEnvironment_OperatorNew_2c5e0(environment, ((Struct_140daa200_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->geomPackage, ((Struct_140daa200_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->rectangleName, 0, 0xFFFFFFFF);
     Struct_140cf42d0* pixelBounds = (Struct_140cf42d0*)self->PixelBounds;
     if (pixelBounds) {
         int c = pixelBounds->unk10;

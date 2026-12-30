@@ -12,9 +12,9 @@ namespace {
 // Struct_1407ed620_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407ed620_self {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int lock;  // 04  src: GUESS (medium)
     unsigned char _pad_8[0x18];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char size[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of HazardHandleArray)
 };
 static_assert(sizeof(Struct_1407ed620_self) == 0x28, "Struct_1407ed620_self layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_1407ed620_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407ed620_obj {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int handleRefCount;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1407ed620_obj) == 0x10, "Struct_1407ed620_obj layout");
@@ -102,7 +102,7 @@ extern "C" void sub_1407ed620(HazardHandleArray* container /* src: GUESS (medium
     Struct_1407ed150* const self_ = (Struct_1407ed150*)container;
     Struct_1407ed620_self* self = (Struct_1407ed620_self*)container;  // src: GUESS (medium)
     TagScope tag(0x5E);  // src: GUESS (low)
-    SpinLockGuard guard((volatile unsigned long*)&self->unk04);  // src: GUESS (low)
+    SpinLockGuard guard((volatile unsigned long*)&self->lock);  // src: GUESS (low)
 
     // handle table entry for this index; zeroed once its slot is released
     uint32_t* handleElem = (uint32_t*)((char*)self_->unk10 + 4ULL * index);  // src: GUESS (medium)
@@ -114,7 +114,7 @@ extern "C" void sub_1407ed620(HazardHandleArray* container /* src: GUESS (medium
         uint32_t slotFlags = slot->flags;  // src: GUESS (medium)
         if ((slotFlags & 0x4000000u) != 0 && (slotFlags & 0x3F00000u) == (handle & 0x3F00000u)) {
             Struct_1407ed620_obj* obj = (Struct_1407ed620_obj*)slot->ptr;  // src: GUESS (low)
-            obj->unk08 &= 0x3FFu;
+            obj->handleRefCount &= 0x3FFu;
             NiRefObject* obj2 = (NiRefObject*)slot->ptr;  // src: GUESS (medium)
             if (obj2) {
                 slot->ptr = nullptr;
@@ -146,6 +146,6 @@ extern "C" void sub_1407ed620(HazardHandleArray* container /* src: GUESS (medium
         moveCount = remaining;
     }
     // shift the elements after index down by one
-    BSTArrayBase_MoveItems(&self->unk20, (char*)self_->unk10, index, count - moveCount, moveCount, 4);
+    BSTArrayBase_MoveItems(&self->size, (char*)self_->unk10, index, count - moveCount, moveCount, 4);
     --self_->unk20;
 }

@@ -5,10 +5,10 @@ namespace {
 // Struct_1405740e0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405740e0_a1 {
     unsigned char _pad_0[0x50];
-    void* unk50;                        // 50
-    int unk58;                          // 58
+    void* rootInterface;                        // 50  src: GUESS (medium)
+    int rootType;                          // 58  src: GUESS (medium)
     unsigned char _pad_5C[0x4];
-    void* unk60;  // 60
+    void* rootObject;  // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405740e0_a1) == 0x68, "Struct_1405740e0_a1 layout");
 }
@@ -16,10 +16,10 @@ static_assert(sizeof(Struct_1405740e0_a1) == 0x68, "Struct_1405740e0_a1 layout")
 namespace {
 // Struct_1405740e0_a4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405740e0_a4 {
-    void* unk00;                        // 00
-    int unk08;                          // 08
+    void* objectInterface;                        // 00  src: GUESS (medium)
+    int type;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* objectHandle;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405740e0_a4) == 0x18, "Struct_1405740e0_a4 layout");
 }
@@ -42,10 +42,10 @@ extern "C" long long sub_1405740e0(Struct_1405740e0_a1* menu /* src: GUESS (medi
     s.v7 = 0;
     s.v8 = 3;
     s.v9 = (double)(unsigned int)(2 * loadState);
-    GFxValue_ObjectInterface_SetMember((void**)pargs->unk00, (char*)pargs->unk10, "imageLoadState", &s.v7,
-                                       (pargs->unk08 & 0x8F) == 8);
+    GFxValue_ObjectInterface_SetMember((void**)pargs->objectInterface, (char*)pargs->objectHandle, "imageLoadState", &s.v7,
+                                       (pargs->type & 0x8F) == 8);
     if ((s.v8 >> 6) & 1)
         GFxValue_ObjectInterface_ObjectRelease((void*)s.v7, (char*)&s.v7, (int*)*(long long*)&s.v9);
-    return GFxValue_ObjectInterface_Invoke((void**)menu->unk50, (char*)menu->unk60, 0, "onDataObjectChange", (char*)pargs, 1,
-                                           (menu->unk58 & 0x8F) == 8);
+    return GFxValue_ObjectInterface_Invoke((void**)menu->rootInterface, (char*)menu->rootObject, 0, "onDataObjectChange", (char*)pargs, 1,
+                                           (menu->rootType & 0x8F) == 8);
 }

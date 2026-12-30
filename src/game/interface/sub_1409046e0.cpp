@@ -6,13 +6,13 @@
 namespace {
 // Struct_1409046e0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409046e0_self {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    void* unk18;  // 18
+    void* extraEntries;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
-    int unk28;  // 28
+    int extraCount;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_1409046e0_self) == 0x30, "Struct_1409046e0_self layout");
@@ -25,17 +25,17 @@ extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" void sub_1409046e0(Struct_1409046e0_self* owner /* src: GUESS (low) */) {
     Struct_1409046e0_self* self = owner;  // src: GUESS (medium)
     try {
-        if (self->unk18) {
-            BSTArrayHeapAllocator_Deallocate(&self->unk18);  // frees the buffer at +0x18
-            self->unk28 = 0;
+        if (self->extraEntries) {
+            BSTArrayHeapAllocator_Deallocate(&self->extraEntries);  // frees the buffer at +0x18
+            self->extraCount = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&self->unk28);
-        BSTArrayHeapAllocator_dtor(&self->unk18);
-        if (self->unk00) {
+        BSTArrayBase_dtor_e0ca0(&self->extraCount);
+        BSTArrayHeapAllocator_dtor(&self->extraEntries);
+        if (self->entries) {
             BSTArrayHeapAllocator_Deallocate(self);  // frees the buffer at +0x0
-            self->unk10 = 0;
+            self->count = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&self->unk10);
+        BSTArrayBase_dtor_e0ca0(&self->count);
         BSTArrayHeapAllocator_dtor(self);
     } catch (...) {
         throw;  // rethrow: cleanup only, no recovery

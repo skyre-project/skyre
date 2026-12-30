@@ -6,7 +6,7 @@ namespace {
 // Struct_1413bb710_unk23028: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1413bb710_unk23028 {
     unsigned char _pad_0[0x88];
-    long long unk88;  // 88
+    long long errorKey;  // 88  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413bb710_unk23028) == 0x90, "Struct_1413bb710_unk23028 layout");
 }
@@ -31,7 +31,7 @@ extern "C" void* sub_1413bb710(Struct_1413bb710_a1* self /* src: GUESS (medium) 
     if (bnet_HttpResponse_HasError((char*)object)) {
         (*(void (**)(char*, long long*, long long))(*(char**)self + 0x20))((char*)self, out, unk1E30);
     } else {
-        ((Struct_1413bb710_unk23028*)self->unk23028)->unk88 = unk1E30;
+        ((Struct_1413bb710_unk23028*)self->unk23028)->errorKey = unk1E30;
         out[0] = self->unk23028;
         out[1] = self->unk23030;
         self->unk23028 = 0;

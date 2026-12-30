@@ -6,7 +6,7 @@
 namespace {
 // Struct_141248700_data_el: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141248700_data_el {
-    unsigned char unk00[0x8];  // 00  src: SHAPE (embedded object: address only)
+    unsigned char curve[0x8];  // 00  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     unsigned char _pad_8[0xA0];
 };
 static_assert(sizeof(Struct_141248700_data_el) == 0xA8, "Struct_141248700_data_el layout");
@@ -25,11 +25,11 @@ namespace {
 // Struct_141248700_curve: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141248700_curve {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int capacityFlags;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
     void* firstPoints;  // 20  src: GUESS (low)
     unsigned char _pad_28[0x70];
-    unsigned int unk98;  // 98
+    unsigned int pointCount;  // 98  src: GUESS (medium)
     unsigned char _pad_9C[0x4];
 };
 static_assert(sizeof(Struct_141248700_curve) == 0xA0, "Struct_141248700_curve layout");
@@ -96,13 +96,13 @@ extern "C" unsigned int sub_141248700(float* xform /* src: GUESS (medium) */, cl
     unsigned int i = 0;  // src: GUESS (high)
     if (poly->size > 0) {
         do {
-            Struct_141248700_curve* curve = (Struct_141248700_curve*)((Struct_141248700_data_el*)poly->data)[(uint64_t)i].unk00;  // src: GUESS (medium)
+            Struct_141248700_curve* curve = (Struct_141248700_curve*)((Struct_141248700_data_el*)poly->data)[(uint64_t)i].curve;  // src: GUESS (medium)
             unsigned int j = 0;  // src: GUESS (high)
-            if (curve->unk98 != 1) {
+            if (curve->pointCount != 1) {
                 do {
                     float* firstPoints = (float*)&curve->firstPoints;  // src: GUESS (medium)
                     float* secondPoints = firstPoints;  // src: GUESS (medium)
-                    if (curve->unk18 >= 0) {
+                    if (curve->capacityFlags >= 0) {
                         secondPoints = *(float**)firstPoints;
                         firstPoints = (float*)curve->firstPoints;
                     }
@@ -148,7 +148,7 @@ extern "C" unsigned int sub_141248700(float* xform /* src: GUESS (medium) */, cl
                         }
                     }
                     j = next_j;
-                } while (j < curve->unk98 - 1);
+                } while (j < curve->pointCount - 1);
             }
             ++i;
         } while (i < poly->size);

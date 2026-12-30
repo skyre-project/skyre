@@ -13,7 +13,7 @@ namespace {
 // Struct_140c8d5f0_ent: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140c8d5f0_ent {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* childAgent;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c8d5f0_ent) == 0x10, "Struct_140c8d5f0_ent layout");
 }
@@ -21,10 +21,10 @@ static_assert(sizeof(Struct_140c8d5f0_ent) == 0x10, "Struct_140c8d5f0_ent layout
 namespace {
 // Struct_140c8d5f0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c8d5f0_p {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timestamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c8d5f0_p) == 0x18, "Struct_140c8d5f0_p layout");
 }
@@ -50,10 +50,10 @@ extern "C" void* sub_140c8d5f0(hkpShapeCollectionAgent* self /* src: GUESS (medi
     TlsBuf* v = (TlsBuf*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c8d5f0_p* p = (Struct_140c8d5f0_p*)v->cur;
     if ((char*)p < v->end) {
-        p->unk00 = str_TtShapeCollection;
+        p->timerName = str_TtShapeCollection;
         unsigned long long t = __rdtsc();
-        p->unk08 = t;
-        v->cur = (char*)&p->unk10;
+        p->timestamp = t;
+        v->cur = (char*)&p->nextRecord;
     }
     long long obj = (long long)bodyA->shape->getContainer();
     Struct_140c8d5f0_ent* ent = (Struct_140c8d5f0_ent*)self->agents.data;
@@ -67,16 +67,16 @@ extern "C" void* sub_140c8d5f0(hkpShapeCollectionAgent* self /* src: GUESS (medi
         long long r = (*(long long (**)(long long, unsigned, char*))(*(char**)obj + 0x28))(obj, w, buf);
         rec.k = w;
         rec.r = r;
-        void* h = ent->unk08;
+        void* h = ent->childAgent;
         (*(void (**)(void*, Rec*, void*, void*, void*))(*(char**)h + 0x30))(h, &rec, bodyB, collisionIn, collectorOut);
     }
     v = (TlsBuf*)TlsGetValue(hkMonitorStream_m_instance);
     p = (Struct_140c8d5f0_p*)v->cur;
     if ((char*)p < v->end) {
-        p->unk00 = str_Et;
+        p->timerName = str_Et;
         unsigned long long t = __rdtsc();
-        p->unk08 = t;
-        v->cur = (char*)&p->unk10;
+        p->timestamp = t;
+        v->cur = (char*)&p->nextRecord;
         return (void*)t;
     }
     return v;

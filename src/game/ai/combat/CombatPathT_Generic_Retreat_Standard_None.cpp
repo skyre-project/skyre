@@ -32,7 +32,7 @@ namespace {
 // Struct_140888d30_oldRequest: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140888d30_oldRequest {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -48,7 +48,7 @@ namespace {
 // Struct_140888d30_this: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140888d30_this {
     unsigned char _pad_0[0x50];
-    unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
+    unsigned char searchPolicy[0x8];  // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140888d30_this) == 0x58, "Struct_140888d30_this layout");
 }
@@ -56,13 +56,13 @@ static_assert(sizeof(Struct_140888d30_this) == 0x58, "Struct_140888d30_this layo
 namespace {
 // Struct_140888d30_request: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140888d30_request {
-    void* unk00;                        // 00
-    unsigned char unk08[0x110];         // 08  src: SHAPE (embedded object: address only)
+    void* _refCount;                        // 00  src: GUESS (low) (field of CombatPathingRequest)
+    unsigned char refCount[0x110];         // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     int unk118;                         // 118
     int unk11C;                         // 11C
     int unk120;                         // 120
     int unk124;                         // 124
-    unsigned char unk128[0x8];          // 128  src: SHAPE (embedded object: address only)
+    unsigned char searchPolicy[0x8];          // 128  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140888d30_request) == 0x130, "Struct_140888d30_request layout");
 }
@@ -219,12 +219,12 @@ void* CombatPathT_Generic_Retreat_Standard_None::CreatePathingRequest() {
     Struct_140888d30_request* request = (Struct_140888d30_request*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x138, 0, 0);  // src: GUESS (medium)
     if (request) {
         CombatPathingRequest_ctor_e4d90((void**)request);  // src: GUESS (low)
-        request->unk00 = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyRetreat_CombatP_vftable;
+        request->_refCount = CombatPathingRequestGeneric_CombatPathingRequestGeneric_CombatPathingGoalPolicyRetreat_CombatP_vftable;
         request->unk118 = (this->unk40);
         request->unk11C = this->unk44;
         request->unk120 = this->unk48;
         request->unk124 = this->unk4C;
-        _mm_storeu_si128((__m128i*)&request->unk128, _mm_loadu_si128((__m128i*)((Struct_140888d30_this*)this)->unk50));
+        _mm_storeu_si128((__m128i*)&request->searchPolicy, _mm_loadu_si128((__m128i*)((Struct_140888d30_this*)this)->searchPolicy));
     } else {
         request = 0;
     }
@@ -233,11 +233,11 @@ void* CombatPathT_Generic_Retreat_Standard_None::CreatePathingRequest() {
     if ((char*)request == oldRequest)
         return this->request;
     if (request)
-        _InterlockedIncrement((volatile long*)&request->unk08);
+        _InterlockedIncrement((volatile long*)&request->refCount);
     this->request = request;
     if (!oldRequest)
         return request;  // src: GUESS (low)
-    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140888d30_oldRequest*)oldRequest)->unk08[0], -1) == 1)
+    if (_InterlockedExchangeAdd((volatile long*)&((Struct_140888d30_oldRequest*)oldRequest)->refCount[0], -1) == 1)
         ((PolymorphicObject*)oldRequest)->DeletingDtor(1);
     return this->request;
 }
@@ -302,7 +302,7 @@ long long CombatPathT_Generic_Retreat_Standard_None::Load_14088bda0(BGSLoadGameB
         ((PolymorphicObject*)newRef)->DeletingDtor(1);
     PathingStreamLoadGame_dtor(fetcher);
     CombatPathingGoalPolicyRetreat_LoadGame((char*)&this->unk40, reader);
-    CombatPathingSearchPolicyStandard_LoadGame((char*)((Struct_140888d30_this*)this)->unk50, reader);
+    CombatPathingSearchPolicyStandard_LoadGame((char*)((Struct_140888d30_this*)this)->searchPolicy, reader);
     if ((int)this->state == 6) {
         CombatPath_Queue((CombatPath*)this);
     }
@@ -330,7 +330,7 @@ long long CombatPathT_Generic_Retreat_Standard_None::SaveGame_14088c1e0(BGSSaveG
         (*(void (**)(void*, void*))(*(char**)g.d + 0x60))(g.d, &r.p);
     }
     CombatPathingGoalPolicyRetreat_SaveGame((char*)&this->unk40, buf);
-    return CombatPathingSearchPolicyStandard_SaveGame((char*)((Struct_140888d30_this*)this)->unk50, buf);
+    return CombatPathingSearchPolicyStandard_SaveGame((char*)((Struct_140888d30_this*)this)->searchPolicy, buf);
 }
 // sub_14088c670  name: CombatPathT<CombatPathRequestGeneric<CombatPathingGoalPolicyRetreat,CombatPathingSearchPolicyStandard>,CombatPathDestinationNone>::StartRequest  // src: LE_MAP (by vtable slot, confidence: high: slot 0x9 of CombatPath; the LE vtable of the same class and base has the same number of slots (13) and this function there)
 // Reads a ref-counted pointer via sub_1402676c0, optionally bumps/calls sub_1406a56b0, releases refs; returns success flag.

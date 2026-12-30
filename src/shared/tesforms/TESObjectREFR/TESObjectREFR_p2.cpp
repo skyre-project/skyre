@@ -123,7 +123,7 @@ namespace {
 // Struct_140a56910_refHolder: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140a56910_refHolder {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -169,7 +169,7 @@ namespace {
 // Struct_1408ed620_controller: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408ed620_controller {
     unsigned char _pad_0[0x48];
-    unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
+    unsigned char goal[0x8];  // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408ed620_controller) == 0x50, "Struct_1408ed620_controller layout");
 }
@@ -178,7 +178,7 @@ namespace {
 // Struct_140a56910_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a56910_refObj {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140a56910_refObj) == 0x10, "Struct_140a56910_refObj layout");
@@ -508,13 +508,13 @@ namespace {
 // Struct_140a56910_functor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a56910_functor {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
+    unsigned int refCount;                 // 08  src: GUESS (medium)
+    unsigned int latentHandle;                 // 0C  src: GUESS (medium)
     unsigned int appTimer;                 // 10  src: GUESS (low)
     int handleVal;                          // 14  src: GUESS (low)
-    unsigned char unk18;                // 18
+    unsigned char enableFlags;                // 18  src: GUESS (medium)
     unsigned char _pad_19[0x7];
-    void* unk20;  // 20
+    void* virtualMachine;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a56910_functor) == 0x28, "Struct_140a56910_functor layout");
 }
@@ -2634,7 +2634,7 @@ char* TESObjectREFR::Create_1408ed620(Opaque_1408ed620_dest* dest /* src: GUESS 
     float scale = fDefaultAngleTolerance;  // src: GUESS (low)
     Struct_1408ed620_controller* controller = (Struct_1408ed620_controller*)((CombatPath*)request)->GetRequest();  // src: GUESS (low)
     scale = scale * kFloat_0p01745329;
-    BSPathingGoal_SetPointToFace(&controller->unk48, dest, scale, true);
+    BSPathingGoal_SetPointToFace(&controller->goal, dest, scale, true);
     CombatPath_SetSpeed_d95e0(request, flags);  // src: GUESS (low)
     return (char*)request;  // src: GUESS (low)
 }
@@ -2876,18 +2876,18 @@ char TESObjectREFR::Enable(char enable /* src: GUESS (medium) */, char notify /*
         refHolder[2] = functor;
         if (functor) {
             int handleVal = origSelf->formID;  // src: GUESS (low)
-            functor->unk08 = 0;
-            functor->unk0C = handle;
+            functor->refCount = 0;
+            functor->latentHandle = handle;
             functor->unk00 = SkyrimScript_EnableFunctor_vftable;
             functor->handleVal = handleVal;
-            functor->unk18 = 0;
-            functor->unk20 = extra;
+            functor->enableFlags = 0;
+            functor->virtualMachine = extra;
             if (extra)
                 _InterlockedIncrement((volatile long*)&((BSScript__IVirtualMachine*)extra)->_refCount);
             if (enable)
-                functor->unk18 |= 1u;
+                functor->enableFlags |= 1u;
             if (notify)
-                functor->unk18 |= 2u;
+                functor->enableFlags |= 2u;
             functor->appTimer = (appTimer);
             SkyrimScript_SetOrAddKeyValue(functor->handleVal, 1);
         } else {
@@ -2896,12 +2896,12 @@ char TESObjectREFR::Enable(char enable /* src: GUESS (medium) */, char notify /*
     }
     refHolder[0] = refHolder[2];
     if (refHolder[0])
-        _InterlockedIncrement((volatile long*)&((Struct_140a56910_refHolder*)refHolder[0])->unk08[0]);
+        _InterlockedIncrement((volatile long*)&((Struct_140a56910_refHolder*)refHolder[0])->refCount[0]);
     {
         // Queue the functor for dispatch via SkyrimVM::QueuePostRenderCall.
         bool result = GameVM_pInstance->QueuePostRenderCall(refHolder);  // src: GUESS (medium)
         Struct_140a56910_refObj* refObj = (Struct_140a56910_refObj*)refHolder[0];  // src: GUESS (low)
-        if (refHolder[0] && _InterlockedExchangeAdd((volatile long*)&refObj->unk08, -1) == 1)
+        if (refHolder[0] && _InterlockedExchangeAdd((volatile long*)&refObj->refCount, -1) == 1)
             ((PolymorphicObject*)refObj)->DeletingDtor(1);
         return result;
     }

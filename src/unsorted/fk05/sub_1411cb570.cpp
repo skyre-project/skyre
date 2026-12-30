@@ -14,12 +14,12 @@ struct Struct_1411cb570_raw {
     unsigned int unk88;                 // 88
     unsigned int unk8C;                 // 8C
     unsigned char _pad_90[0x2A];
-    unsigned short unkBA;  // BA
+    unsigned short flags;  // BA  src: GUESS (low)
     unsigned char _pad_BC[0x4];
     unsigned int unkC0;                 // C0
     unsigned int unkC4;                 // C4
     unsigned char _pad_C8[0x8];
-    unsigned int unkD0;  // D0
+    unsigned int stateFlags;  // D0  src: GUESS (low)
     unsigned char _pad_D4[0x4];
 };
 static_assert(sizeof(Struct_1411cb570_raw) == 0xD8, "Struct_1411cb570_raw layout");
@@ -156,8 +156,8 @@ extern "C" void* sub_1411cb570() {
     raw->unk88 = 0x43340000u;
     raw->unkC0 = 0x420C0000u;
     raw->unkC4 = 0x43000000u;
-    raw->unkD0 = (raw->unkD0 & 0xFFFFFFFDu) | 0x31u;
-    raw->unkBA |= 9u;
-    raw->unkD0 |= 0x400u;
+    raw->stateFlags = (raw->stateFlags & 0xFFFFFFFDu) | 0x31u;
+    raw->flags |= 9u;
+    raw->stateFlags |= 0x400u;
     return p;
 }

@@ -6,7 +6,7 @@
 namespace {
 // Struct_140e8bc90_hi: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e8bc90_hi {
-    double unk00;                       // 00
+    double sortKey;                       // 00  src: GUESS (low)
     int unk08;                          // 08
     unsigned char _pad_C[0x4];
 };
@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_140e8bc90_hi) == 0x10, "Struct_140e8bc90_hi layout")
 namespace {
 // Struct_140e8bc90_lo: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e8bc90_lo {
-    double unk00;                       // 00
+    double sortKey;                       // 00  src: GUESS (low)
     int unk08;                          // 08
     unsigned char _pad_C[0x4];
 };
@@ -40,11 +40,11 @@ extern "C" void sub_140e8bc90(long long* table /* src: GUESS (medium) */, unsign
                 unsigned long long savedSlot = v3;
                 Struct_140e8bc90_lo* lo = (Struct_140e8bc90_lo*)chunk_elem(table, v3);
                 Struct_140e8bc90_hi* hi = (Struct_140e8bc90_hi*)chunk_elem(table, v3 + 1);
-                double kd = hi->unk00;
+                double kd = hi->sortKey;
                 int kt = hi->unk08;
-                hi->unk00 = lo->unk00;
+                hi->sortKey = lo->sortKey;
                 hi->unk08 = lo->unk08;
-                lo->unk00 = kd;
+                lo->sortKey = kd;
                 lo->unk08 = kt;
                 if (v3 <= 0)
                     break;

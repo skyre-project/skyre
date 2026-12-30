@@ -10,7 +10,7 @@ namespace {
 // Struct_140c23e50_x28: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140c23e50_x28 {
     unsigned char _pad_0[0x4];
-    float unk04;  // 04
+    float depth;  // 04  src: GUESS (low)
 };
 }
 
@@ -18,9 +18,9 @@ namespace {
 // Struct_140c23e50_a0: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140c23e50_a0 {
     unsigned char _pad_0[0x20];
-    float unk20;  // 20
+    float targetVelocity;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
-    char* unk28;  // 28
+    char* contactPoint;  // 28  src: GUESS (low)
 };
 }
 
@@ -28,9 +28,9 @@ namespace {
 // Struct_140c23e50_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c23e50_ctx {
     unsigned char _pad_0[0x4];
-    float unk04;  // 04
+    float velocityScale;  // 04  src: GUESS (low)
     unsigned char _pad_8[0x18];
-    float unk20;                        // 20
+    float positionScale;                        // 20  src: GUESS (low)
     float scale;                        // 24  src: GUESS (low)
     unsigned char _pad_28[0x8];
     void* bodyA;                        // 30  src: GUESS (low)
@@ -42,11 +42,11 @@ static_assert(sizeof(Struct_140c23e50_ctx) == 0x40, "Struct_140c23e50_ctx layout
 namespace {
 // Struct_140c23e50_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c23e50_r {
-    float unk00;  // 00
+    float normalX;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x2C];
-    float unk30;  // 30
+    float targetSpeed;  // 30  src: GUESS (low)
     unsigned char _pad_34[0xC];
-    unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
+    unsigned char nextRow[0x8];  // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c23e50_r) == 0x48, "Struct_140c23e50_r layout");
 }
@@ -91,15 +91,15 @@ extern "C" char* sub_140c23e50(const __m128* in, Struct_140c23e50_ctx* ctx, char
     float eff = sum + kFloat_1p192093em7;
     *((float*)row + 0xb) = eff;
     *((float*)row + 7) = scale / eff;
-    *((float*)row + 3) = ((Struct_140c23e50_x28*)(((Struct_140c23e50_a0*)in)->unk28))->unk04 * ctx->unk20;
+    *((float*)row + 3) = ((Struct_140c23e50_x28*)(((Struct_140c23e50_a0*)in)->contactPoint))->depth * ctx->positionScale;
 
     Struct_140c23e50_r* r = (Struct_140c23e50_r*)*out;
-    char* next = (char*)&r->unk40;
+    char* next = (char*)&r->nextRow;
     *out = next;
-    float rhs = ((Struct_140c23e50_a0*)in)->unk20 * ctx->unk04;
-    float first = r->unk00 + kFloat_1p192093em7;
-    r->unk30 = rhs;
-    r->unk00 = first;
+    float rhs = ((Struct_140c23e50_a0*)in)->targetVelocity * ctx->velocityScale;
+    float first = r->normalX + kFloat_1p192093em7;
+    r->targetSpeed = rhs;
+    r->normalX = first;
     *(unsigned char*)r = 9;
     return next;
 }

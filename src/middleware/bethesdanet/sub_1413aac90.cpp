@@ -5,8 +5,8 @@ namespace {
 // Struct_1413aac90_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413aac90_a1 {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    char* queue;                        // 08  src: GUESS (low)
+    unsigned int index;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1413aac90_a1) == 0x18, "Struct_1413aac90_a1 layout");
@@ -18,7 +18,7 @@ struct Struct_1413aac90_a2 {
     long long unk00;  // 00
     unsigned char _pad_8[0x8];
     long long unk10;                    // 10
-    unsigned char unk18[0x428];         // 18  src: SHAPE (embedded object: address only)
+    unsigned char params[0x428];         // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long unk440;                   // 440
 };
 static_assert(sizeof(Struct_1413aac90_a2) == 0x448, "Struct_1413aac90_a2 layout");
@@ -41,9 +41,9 @@ extern "C" long long sub_1413aac90(Struct_1413aac90_a1* recordQueue /* src: GUES
     r.a = source->unk00;
     r.b = ((char*)source)[8];
     r.c = source->unk10;
-    bnet_DownloadParams_DownloadParams_Move(r.buf, (char*)&source->unk18);
+    bnet_DownloadParams_DownloadParams_Move(r.buf, (char*)&source->params);
     r.v11 = source->unk440;
-    unsigned n = recordQueue->unk10;
-    char* self = recordQueue->unk08;
+    unsigned n = recordQueue->index;
+    char* self = recordQueue->queue;
     return sub_1413ab5b0(self, &r, n);
 }

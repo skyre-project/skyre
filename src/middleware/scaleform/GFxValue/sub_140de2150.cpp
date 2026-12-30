@@ -19,7 +19,7 @@ struct Struct_140de2150_self {
     unsigned char _pad_8[0x18];
     void* unk20;  // 20
     unsigned char _pad_28[0xE0];
-    unsigned char unk108[0x8];  // 108  src: SHAPE (embedded object: address only)
+    unsigned char prototypeBase[0x8];  // 108  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140de2150_self) == 0x110, "Struct_140de2150_self layout");
 }
@@ -41,7 +41,7 @@ extern "C" void* sub_140de2150(Struct_140de2150_self* prototype /* src: GUESS (m
     Struct_140de2150_self* self = prototype;
     self->unk00 = GASPrototype_GASBlurFilterObject_GASEnvironment_vftable;
     self->unk20 = GASPrototype_GASBlurFilterObject_GASEnvironment_vftable_20;
-    Struct_140de2150_v4* unk108 = (Struct_140de2150_v4*)&self->unk108;
+    Struct_140de2150_v4* unk108 = (Struct_140de2150_v4*)&self->prototypeBase;
     unk108->unk00 = GASPrototype_GASBlurFilterObject_GASEnvironment_vftable_108;
     GASPrototypeBase_dtor((Rec*)unk108);
     self->unk00 = GASBlurFilterObject_vftable;

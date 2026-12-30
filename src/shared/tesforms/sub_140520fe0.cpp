@@ -8,8 +8,8 @@ namespace {
 // Struct_140520fe0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140520fe0_self {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x2020];        // 08
-    unsigned char unk2028[0x18];        // 2028
+    unsigned char entries[0x2020];        // 08  src: GUESS (medium)
+    unsigned char sharedArray[0x18];        // 2028  src: GUESS (medium)
     void* unk2040;                      // 2040
     void* unk2048;                      // 2048
 };
@@ -52,8 +52,8 @@ extern "C" void sub_140520fe0(Struct_140520fe0_self* self) {
     if (ref2040b && _InterlockedExchangeAdd(&ref2040b->rc, -1) == 1)
         ((NiRefObject*)ref2040b)->DeleteThis();
     // Tear down the RefCountedArray at +0x2028 (RefCountedArray::Release)
-    RefCountedArray_Release(&self->unk2028);
+    RefCountedArray_Release(&self->sharedArray);
     // Re-init the array at +8: 0x80 entries of 0x20 bytes
-    CRT_EHVectorDestructorIterator(&self->unk08, 0x20, 0x80, sub_140522710);
+    CRT_EHVectorDestructorIterator(&self->entries, 0x20, 0x80, sub_140522710);
     BGSAutoWater_pInstance = 0;
 }

@@ -21,7 +21,7 @@ namespace {
 // Struct_14050e440_self_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14050e440_self_h {
     unsigned char _pad_0[0x128];
-    unsigned char unk128[0x8];  // 128
+    unsigned char lanes[0x8];  // 128  src: GUESS (medium)
 };
 }
 
@@ -36,10 +36,10 @@ struct Struct_14051f400_self_h {
 namespace {
 // Struct_14050e440_self_el: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_14050e440_self_el {
-    int unk00;  // 00
+    int lock;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    unsigned char unk08[0x8];           // 08
-    unsigned char unk10[0x8];           // 10
+    unsigned char head[0x8];           // 08  src: GUESS (medium)
+    unsigned char tail[0x8];           // 10  src: GUESS (medium)
 };
 }
 
@@ -359,10 +359,10 @@ char BSResource::DrainStripedQueue(char* self) {
     } while (stripe != (unsigned)_InterlockedCompareExchange((volatile long*)stripeIndexPtr, (stripe - 1) & 1, stripe));
 
     Struct_14050e440_head* node = 0;  // src: GUESS (high) (node popped from the stripe list)
-    s64* stripeHead = (s64*)&((Struct_14050e440_self_el*)((Struct_14050e440_self_h*)self)->unk128)[stripe].unk08[0];  // src: GUESS (medium) (list head per stripe)
+    s64* stripeHead = (s64*)&((Struct_14050e440_self_el*)((Struct_14050e440_self_h*)self)->lanes)[stripe].head[0];  // src: GUESS (medium) (list head per stripe)
     char hasNode;  // src: GUESS (high) (1 when a node was popped, 0 when empty)
     for (;;) {
-        while (_InterlockedCompareExchange((volatile long*)&((Struct_14050e440_self_el*)((Struct_14050e440_self_h*)self)->unk128)[stripe], 1, 0))
+        while (_InterlockedCompareExchange((volatile long*)&((Struct_14050e440_self_el*)((Struct_14050e440_self_h*)self)->lanes)[stripe], 1, 0))
             Sleep(0);
         _mm_mfence();
         Struct_14050e440_head* head = (Struct_14050e440_head*)(*stripeHead);  // src: GUESS (medium) (popped list head)
@@ -372,11 +372,11 @@ char BSResource::DrainStripedQueue(char* self) {
             hasNode = 1;
             head->stripeHead = 0;
             if (!*stripeHead)
-                *(long long**)&((Struct_14050e440_self_el*)((Struct_14050e440_self_h*)self)->unk128)[stripe].unk10[0] = stripeHead;
+                *(long long**)&((Struct_14050e440_self_el*)((Struct_14050e440_self_h*)self)->lanes)[stripe].tail[0] = stripeHead;
         } else {
             hasNode = 0;
         }
-        *(volatile long*)&((Struct_14050e440_self_el*)((Struct_14050e440_self_h*)self)->unk128)[stripe].unk00 = 0;
+        *(volatile long*)&((Struct_14050e440_self_el*)((Struct_14050e440_self_h*)self)->lanes)[stripe].lock = 0;
         _mm_mfence();
         if (!hasNode)
             break;

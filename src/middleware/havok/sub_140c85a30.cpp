@@ -9,14 +9,14 @@ namespace {
 // Struct_140c85a30_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c85a30_v7 {
     void* unk00;                        // 00
-    unsigned short unk08;               // 08
-    unsigned short unk0A;               // 0A
+    unsigned short memSizeAndFlags;               // 08  src: GUESS (medium)
+    unsigned short refCount;               // 0A  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* mgr;                        // 10  src: GUESS (low)
-    int unk18;                          // 18
-    unsigned short unk1C;               // 1C
+    int contactPointIds;                          // 18  src: GUESS (low)
+    unsigned short otherContactPointId;               // 1C  src: GUESS (low)
     unsigned char _pad_1E[0x2];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char distanceCache[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c85a30_v7) == 0x28, "Struct_140c85a30_v7 layout");
 }
@@ -31,13 +31,13 @@ extern "C" void* sub_140c85a30(void* bodyA /* src: GUESS (medium) */, void* a2, 
     hkMemoryRouter* tv = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* obj = tv->heap;
     Struct_140c85a30_v7* newAgent = (Struct_140c85a30_v7*)obj->blockAlloc(0x38);
-    newAgent->unk08 = 0xFFFF;
-    newAgent->unk0A = 1;
+    newAgent->memSizeAndFlags = 0xFFFF;
+    newAgent->refCount = 1;
     newAgent->mgr = mgr;
     newAgent->unk00 = hkpCapsuleTriangleAgent_vftable;
-    newAgent->unk1C = 0xFFFF;
-    newAgent->unk18 = -1;
-    hkpCollideTriangleUtil_setupPointTriangleDistanceCache(*(char**)bodyA + 0x30, &newAgent->unk20);
+    newAgent->otherContactPointId = 0xFFFF;
+    newAgent->contactPointIds = -1;
+    hkpCollideTriangleUtil_setupPointTriangleDistanceCache(*(char**)bodyA + 0x30, &newAgent->distanceCache);
     newAgent->unk00 = hkpSymmetricAgentLinearCast_hkpCapsuleTriangleAgent_vftable;
     return newAgent;
 }

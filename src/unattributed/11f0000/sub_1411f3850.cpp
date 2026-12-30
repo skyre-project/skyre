@@ -9,7 +9,7 @@ namespace {
 // Struct_1411f3850_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411f3850_entry {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f3850_entry) == 0x2C, "Struct_1411f3850_entry layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_1411f3850_table_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411f3850_table_2 {
     unsigned char _pad_0[0x1090];
-    unsigned char unk1090[0x8];  // 1090  src: SHAPE (embedded object: address only)
+    unsigned char lock[0x8];  // 1090  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f3850_table_2) == 0x1098, "Struct_1411f3850_table_2 layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_1411f3850_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411f3850_p {
     unsigned char _pad_0[0x89];
-    char unk89;  // 89
+    char isRequested;  // 89  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411f3850_p) == 0x8A, "Struct_1411f3850_p layout");
 }
@@ -39,8 +39,8 @@ struct Struct_1411f3850_node;
 namespace {
 // Struct_1411f3850_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411f3850_node {
-    unsigned long long unk00;           // 00
-    Struct_1411f3850_entry* unk08;      // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    Struct_1411f3850_entry* mappedValue;      // 08  src: GUESS (medium)
     Struct_1411f3850_node* next;       // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f3850_node) == 0x18, "Struct_1411f3850_node layout");
@@ -50,9 +50,9 @@ namespace {
 // Struct_1411f3850_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411f3850_table {
     unsigned char _pad_0[0x10A4];
-    unsigned int unk10A4;  // 10A4
+    unsigned int capacity;  // 10A4  src: GUESS (medium)
     unsigned char _pad_10A8[0x8];
-    void* unk10B0;  // 10B0
+    void* sentinel;  // 10B0  src: GUESS (medium)
     unsigned char _pad_10B8[0x8];
     void* buckets;  // 10C0  src: GUESS (low)
 };
@@ -77,23 +77,23 @@ extern "C" bool sub_1411f3850(s64* ownerPtr /* src: GUESS (low) */, u64* keyPtr 
     Ref g;  // src: GUESS (low)
     g.p = 0;
     Struct_1411f3850_table* table = (Struct_1411f3850_table*)(*ownerPtr);  // src: GUESS (medium)
-    char* lockAddr = (char*)((Struct_1411f3850_table_2*)table)->unk1090;  // src: GUESS (medium)
+    char* lockAddr = (char*)((Struct_1411f3850_table_2*)table)->lock;  // src: GUESS (medium)
     BSReadWriteLock_LockForRead(lockAddr);
     unsigned long long key = *keyPtr;  // src: GUESS (medium)
     unsigned hash;  // src: GUESS (medium)
     BSCRC32_CRC_8Bytes(&hash, key);
     char* buckets = (char*)table->buckets;  // src: GUESS (medium)
     if (buckets) {
-        Struct_1411f3850_node* node = (Struct_1411f3850_node*)(buckets + 0x18ull * (hash & (unsigned)(table->unk10A4 - 1)));  // src: GUESS (medium)
-        for (bool atEnd = node->next == nullptr; !atEnd; atEnd = (char*)node == (char*)table->unk10B0) {  // src: GUESS (low)
-            if (node->unk00 == key) {
-                Struct_1411f3850_entry* entry = node->unk08;  // src: GUESS (medium)
+        Struct_1411f3850_node* node = (Struct_1411f3850_node*)(buckets + 0x18ull * (hash & (unsigned)(table->capacity - 1)));  // src: GUESS (medium)
+        for (bool atEnd = node->next == nullptr; !atEnd; atEnd = (char*)node == (char*)table->sentinel) {  // src: GUESS (low)
+            if (node->key == key) {
+                Struct_1411f3850_entry* entry = node->mappedValue;  // src: GUESS (medium)
                 if (entry) {
                     g.p = (char*)entry;
-                    _InterlockedIncrement((volatile long*)&entry->unk28);
-                    lockAddr = (char*)((Struct_1411f3850_table_2*)table)->unk1090;
+                    _InterlockedIncrement((volatile long*)&entry->refCount);
+                    lockAddr = (char*)((Struct_1411f3850_table_2*)table)->lock;
                 }
-                ((Struct_1411f3850_p*)g.p)->unk89 = 1;
+                ((Struct_1411f3850_p*)g.p)->isRequested = 1;
                 break;
             }
             node = node->next;

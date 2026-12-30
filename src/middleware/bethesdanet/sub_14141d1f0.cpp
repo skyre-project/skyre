@@ -4,9 +4,9 @@
 namespace {
 // Struct_14141d1f0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14141d1f0_a1 {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long first;           // 00  src: GUESS (low)
+    unsigned long long last;           // 08  src: GUESS (low)
+    unsigned long long end;           // 10  src: GUESS (low)
     unsigned long long unk18;           // 18
     unsigned short unk20;               // 20
     unsigned char _pad_22[0x6];
@@ -18,12 +18,12 @@ extern "C" void FixedStringW_AssignFromChar(void*, void*, unsigned long long);  
 
 extern "C" void* sub_14141d1f0(Struct_14141d1f0_a1* self, void* object /* src: GUESS (low) */) {
     try {
-        self->unk00 = 0;
-        self->unk08 = 0;
-        self->unk10 = 0;
+        self->first = 0;
+        self->last = 0;
+        self->end = 0;
         self->unk18 = 0;
         self->unk20 = 0;
-        self->unk08 = *(volatile unsigned long long*)&self->unk00;
+        self->last = *(volatile unsigned long long*)&self->first;
         unsigned long long n = bnet_StringLength(object);
         FixedStringW_AssignFromChar(self, object, n + 1);
     } catch (...) {

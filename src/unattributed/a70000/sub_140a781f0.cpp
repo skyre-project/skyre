@@ -7,8 +7,8 @@ namespace {
 // Struct_140a781f0_removed: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a781f0_removed {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char secondName[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char contentId[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a781f0_removed) == 0x18, "Struct_140a781f0_removed layout");
 }
@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_140a781f0_removed) == 0x18, "Struct_140a781f0_remove
 namespace {
 // Struct_140a781f0_key: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a781f0_key {
-    int unk00;  // 00
+    int firstID;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
     void* keyName;  // 08  src: GUESS (low)
 };
@@ -27,7 +27,7 @@ namespace {
 // Struct_140a781f0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a781f0_self {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* entries;  // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
     int count;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
@@ -39,8 +39,8 @@ namespace {
 // Struct_140a781f0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a781f0_entry {
     unsigned char _pad_0[0x10];
-    int unk10;                          // 10
-    int unk14;                          // 14
+    int firstID;                          // 10  src: GUESS (low)
+    int secondID;                          // 14  src: GUESS (low)
     void* nameSource;                        // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
     void* secondSource;  // 28  src: GUESS (low)
@@ -61,7 +61,7 @@ extern "C" void sub_140a781f0(Struct_140a781f0_self* self /* src: GUESS (medium)
     unsigned idx = 0;  // src: GUESS (high)
     if (self->count) {
         while (1) {
-            Struct_140a781f0_entry* entry = (Struct_140a781f0_entry*)((char**)self->unk18)[idx];  // src: GUESS (medium)
+            Struct_140a781f0_entry* entry = (Struct_140a781f0_entry*)((char**)self->entries)[idx];  // src: GUESS (medium)
             // ONE 0x28 record (retail rsp0-0x50): ids recordIds (+0x0), BSString String2/nameLength (+0x8), BSString v19_s (+0x18);
             // its dtor sub_14125ad10 frees both strings (they were separate locals)
             struct {
@@ -77,8 +77,8 @@ extern "C" void sub_140a781f0(Struct_140a781f0_self* self /* src: GUESS (medium)
             } rec;
             static_assert(sizeof(rec) == 0x28, "retail size");
             int(&recordIds)[2] = rec.v16;
-            recordIds[0] = entry->unk10;
-            recordIds[1] = entry->unk14;
+            recordIds[0] = entry->firstID;
+            recordIds[1] = entry->secondID;
             char*& String2 = rec.s8.a;
             int& nameLength = rec.s8.b;
             String2 = 0;
@@ -104,7 +104,7 @@ extern "C" void sub_140a781f0(Struct_140a781f0_self* self /* src: GUESS (medium)
             if (keyName)
                 keyStr = keyName;
             bool namesMatch = entryName ? _stricmp(keyStr, entryName) == 0 : keyName == 0;  // src: GUESS (medium)
-            bool match = namesMatch && key->unk00 == recordIds[0];  // src: GUESS (medium)
+            bool match = namesMatch && key->firstID == recordIds[0];  // src: GUESS (medium)
             BSPlatform_ContentId_dtor(&rec);
             if (match)
                 break;
@@ -113,21 +113,21 @@ extern "C" void sub_140a781f0(Struct_140a781f0_self* self /* src: GUESS (medium)
                 return;
             }
         }
-        Struct_140a781f0_removed* removed = (Struct_140a781f0_removed*)((char**)self->unk18)[idx];  // src: GUESS (medium)
+        Struct_140a781f0_removed* removed = (Struct_140a781f0_removed*)((char**)self->entries)[idx];  // src: GUESS (medium)
         if (removed) {
             // release both strings, then free the 0x38-byte entry
-            BSPlatform_ContentId_dtor(&removed->unk10);
-            BSFixedString_Release(&removed->unk08);
+            BSPlatform_ContentId_dtor(&removed->contentId);
+            BSFixedString_Release(&removed->secondName);
             BSFixedString_Release(removed);
             operator_delete_sized(removed, 0x38);
         }
         int count = self->count;  // src: GUESS (medium)
         if (count == 1) {
-            if (self->unk18)
+            if (self->entries)
                 self->count = 0;
         } else {
             // close the gap left by the removed entry
-            BSTArrayBase_MoveItems(&self->count, self->unk18, idx, idx + 1, count - idx - 1, 8);
+            BSTArrayBase_MoveItems(&self->count, self->entries, idx, idx + 1, count - idx - 1, 8);
             --self->count;
         }
     }

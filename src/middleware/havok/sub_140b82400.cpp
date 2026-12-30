@@ -7,10 +7,10 @@
 namespace {
 // Struct_140b82400_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b82400_v5 {
-    char* unk00;                        // 00
+    char* timerName;                        // 00  src: GUESS (medium)
     unsigned int timeStamp;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b82400_v5) == 0x18, "Struct_140b82400_v5 layout");
 }
@@ -18,10 +18,10 @@ static_assert(sizeof(Struct_140b82400_v5) == 0x18, "Struct_140b82400_v5 layout")
 namespace {
 // Struct_140b82400_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b82400_v9 {
-    char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    char* timerName;                        // 00  src: GUESS (medium)
+    unsigned int timestamp;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char nextRecord[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b82400_v9) == 0x18, "Struct_140b82400_v9 layout");
 }
@@ -30,9 +30,9 @@ namespace {
 // Struct_140b82400_Value: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b82400_Value {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long writeCursor;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long bufferEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b82400_Value) == 0x20, "Struct_140b82400_Value layout");
 }
@@ -43,7 +43,7 @@ struct Struct_140b82400_v8 {
     unsigned char _pad_0[0x8];
     unsigned long long timerCommand;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long bufferEnd;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b82400_v8) == 0x20, "Struct_140b82400_v8 layout");
 }
@@ -58,23 +58,23 @@ extern "C" unsigned __int64 sub_140b82400(hkpConstraintInstance* self) {
         result = (unsigned long long)self->listeners.data;
         if (((void**)self->listeners.data)[i]) {
             Struct_140b82400_Value* Value = (Struct_140b82400_Value*)TlsGetValue(hkMonitorStream_m_instance);
-            Struct_140b82400_v5* unk08 = (Struct_140b82400_v5*)Value->unk08;
-            if ((unsigned __int64)unk08 < Value->unk18) {
-                unk08->unk00 = str_TtconDeletedCb;
+            Struct_140b82400_v5* unk08 = (Struct_140b82400_v5*)Value->writeCursor;
+            if ((unsigned __int64)unk08 < Value->bufferEnd) {
+                unk08->timerName = str_TtconDeletedCb;
                 unsigned __int64 timeStamp = __rdtsc();
                 unk08->timeStamp = timeStamp;
-                Value->unk08 = (unsigned long long)&unk08->unk10;
+                Value->writeCursor = (unsigned long long)&unk08->nextRecord;
             }
             char* listener = ((char**)self->listeners.data)[i];
             (*(void (**)(void*, void*, void*))(*(char**)listener + 0x18))(listener, self, Value);
             Struct_140b82400_v8* monitorStream = (Struct_140b82400_v8*)TlsGetValue(hkMonitorStream_m_instance);
             result = (unsigned __int64)monitorStream;
             Struct_140b82400_v9* timerCommand = (Struct_140b82400_v9*)monitorStream->timerCommand;
-            if ((unsigned __int64)timerCommand < monitorStream->unk18) {
-                timerCommand->unk00 = str_Et;
+            if ((unsigned __int64)timerCommand < monitorStream->bufferEnd) {
+                timerCommand->timerName = str_Et;
                 result = __rdtsc();
-                timerCommand->unk08 = result;
-                monitorStream->timerCommand = (unsigned long long)&timerCommand->unk10;
+                timerCommand->timestamp = result;
+                monitorStream->timerCommand = (unsigned long long)&timerCommand->nextRecord;
             }
         }
     }

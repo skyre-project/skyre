@@ -33,14 +33,14 @@ namespace {
 // Struct_1402cee30_handed: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402cee30_handed {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int formFlags;  // 10  src: GUESS (low) (field of TESObjectREFR)
     unsigned char _pad_14[0x14];
-    unsigned char unk28[0x18];          // 28  src: SHAPE (embedded object: address only)
-    void* unk40;                        // 40
+    unsigned char refCount[0x18];          // 28  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* baseObject;                        // 40  src: GUESS (medium)
     unsigned char _pad_48[0xC];
-    float unk54;                        // 54
-    float unk58;                        // 58
-    float unk5C;                        // 5C
+    float locationX;                        // 54  src: GUESS (medium)
+    float locationY;                        // 58  src: GUESS (medium)
+    float locationZ;                        // 5C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402cee30_handed) == 0x60, "Struct_1402cee30_handed layout");
 }
@@ -83,18 +83,18 @@ extern "C" int sub_1402cee30(clib::BSTScatterTableBody* refSet /* src: GUESS (me
     while (cursor != stopAt) {
         Struct_1402cee30_handed* ref = (Struct_1402cee30_handed*)cursor->ref;
         if (ref)
-            _InterlockedIncrement((volatile long*)&ref->unk28);
+            _InterlockedIncrement((volatile long*)&ref->refCount);
         float** query = (float**)queryCtx->query;  // src: GUESS (medium) query struct: point, radius^2, output
-        if (ref && !(ref->unk10 & 0x820)) {
-            char* base = (char*)ref->unk40;  // src: GUESS (medium) reference's base object
+        if (ref && !(ref->formFlags & 0x820)) {
+            char* base = (char*)ref->baseObject;  // src: GUESS (medium) reference's base object
             if (((TESObjectDOOR*)base)->formType == 0x1d && base != pJailMarker && TESObjectREFR_GetTeleport((TESObjectREFR*)ref)) {
                 float* point = query[0];  // src: GUESS (medium) query point
-                float dx = point[0] - ref->unk54;  // src: GUESS (medium) x offset to query point
-                float dy = point[1] - ref->unk58;  // src: GUESS (medium) y offset to query point
-                float dz = point[2] - ref->unk5C;  // src: GUESS (medium) z offset to query point
+                float dx = point[0] - ref->locationX;  // src: GUESS (medium) x offset to query point
+                float dy = point[1] - ref->locationY;  // src: GUESS (medium) y offset to query point
+                float dz = point[2] - ref->locationZ;  // src: GUESS (medium) z offset to query point
                 if ((dx * dx + dy * dy) + dz * dz < *query[1]) {
                     Struct_1402cee30_handed* handed = ref;  // src: GUESS (medium) reference passed to the callback
-                    _InterlockedIncrement((volatile long*)&ref->unk28);
+                    _InterlockedIncrement((volatile long*)&ref->refCount);
                     BSTArray_Add(query[2], &handed);
                 }
             }

@@ -8,7 +8,7 @@ namespace {
 // Struct_140e65320_v3: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_140e65320_v3 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* cacheData;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x88];
 };
 static_assert(sizeof(Struct_140e65320_v3) == 0x98, "Struct_140e65320_v3 layout");
@@ -18,10 +18,10 @@ namespace {
 // Struct_140e65320_v5: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e65320_v5 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* buffer;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x10];
-    void* unk30;                        // 30
-    void* unk38;                        // 38
+    void* cacheEntry;                        // 30  src: GUESS (medium)
+    void* cacheData;                        // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e65320_v5) == 0x40, "Struct_140e65320_v5 layout");
 }
@@ -37,7 +37,7 @@ extern "C" __int64 sub_140e65320(char* strokes /* src: GUESS (medium) */, __int6
             if (*(void**)cursor)
                 (*(void (**)(void*, void*, int))(*(char**)*(void**)cursor + 0xE8))(*(void**)cursor, cursor, 1);
             *(void**)cursor = 0;
-            ((Struct_140e65320_v3*)cursor)->unk08 = 0;
+            ((Struct_140e65320_v3*)cursor)->cacheData = 0;
             void* cacheRelease = *(void**)(cursor - 0x68);
             if (cacheRelease)
                 (*(void (**)(void*, void*, int))(*(char**)cacheRelease + 0xE8))(cacheRelease, cursor - 0x68, 1);
@@ -45,12 +45,12 @@ extern "C" __int64 sub_140e65320(char* strokes /* src: GUESS (medium) */, __int6
             *(void**)(cursor - 0x60) = 0;
             Struct_140e65320_v5* object = (Struct_140e65320_v5*)*(char**)(cursor - 0x40);
             if (object) {
-                void* unk30 = object->unk30;
+                void* unk30 = object->cacheEntry;
                 if (unk30)
-                    (*(void (**)(void*, void*, int))(*(char**)unk30 + 0xE8))(unk30, &object->unk30, 2);
-                object->unk30 = 0;
-                object->unk38 = 0;
-                GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, object->unk18);
+                    (*(void (**)(void*, void*, int))(*(char**)unk30 + 0xE8))(unk30, &object->cacheEntry, 2);
+                object->cacheEntry = 0;
+                object->cacheData = 0;
+                GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, object->buffer);
                 GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, object);
             }
             sub_140e86b10(cursor - 0x20);

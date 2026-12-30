@@ -23,8 +23,8 @@ namespace {
 // Struct_140dacec0_unkF0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dacec0_unkF0 {
     unsigned char _pad_0[0x88];
-    unsigned char unk88[0x4A0];         // 88  src: SHAPE (embedded object: address only)
-    char* unk528;                       // 528
+    unsigned char rectangleName[0x4A0];         // 88  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char* geomPackage;                       // 528  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dacec0_unkF0) == 0x530, "Struct_140dacec0_unkF0 layout");
 }
@@ -33,7 +33,7 @@ namespace {
 // Struct_140dacec0_v23: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dacec0_v23 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dacec0_v23) == 0x14, "Struct_140dacec0_v23 layout");
 }
@@ -102,18 +102,18 @@ extern "C" void sub_140dacec0(void** self, GASEnvironment* environment, GFxImage
     f.v22 = (double)(float)(f.v24[3] - f.v24[1]);
     GASValue_assign(f.v28, f.v21);
     GASValue_dtor((char*)f.v21);
-    GASObject* object = GASEnvironment_OperatorNew_2c5e0(environment, ((Struct_140dacec0_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->unk528,
-                                                         ((Struct_140dacec0_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->unk88, 0, 0xFFFFFFFF);
+    GASObject* object = GASEnvironment_OperatorNew_2c5e0(environment, ((Struct_140dacec0_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->geomPackage,
+                                                         ((Struct_140dacec0_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->rectangleName, 0, 0xFFFFFFFF);
     GASRectangleObject_SetProperties_a9970((char*)object, (void**)&environment->StringContext_pContext, (char*)f.v25);
     Struct_140d12200* globalContext = (Struct_140d12200*)(*(int64_t*)&environment->StringContext_pContext);
     f.v20[0] = 4;
     f.v23 = (unsigned long long)GASStringManager_CreateConstStringNode((char*)globalContext->unk4F8, "rectangle", 9, 0);
-    ++((Struct_140dacec0_v23*)f.v23)->unk10;
+    ++((Struct_140dacec0_v23*)f.v23)->refCount;
     char* objectVtable = (char*)self[4];
     unsigned char* value = GASValue_ctor_0bb00(f.v21, (char*)object);
     (*(void (**)(void*, void*, void*, unsigned char*, unsigned char*))(objectVtable + 0x50))(
         self + 4, (void**)&environment->StringContext_pContext, &f.v23, value, f.v20);
-    int* rc = &((Struct_140dacec0_v23*)f.v23)->unk10;
+    int* rc = &((Struct_140dacec0_v23*)f.v23)->refCount;
     if (--*rc == 0)
         GASStringNode_ReleaseNode((Obj*)f.v23);
     GASValue_dtor((char*)f.v21);

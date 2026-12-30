@@ -96,7 +96,7 @@ namespace {
 // Struct_140164a40_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140164a40_entry {
     unsigned char _pad_0[0x10];
-    int unk10;                          // 10
+    int soundID;                          // 10  src: GUESS (medium)
     char unk14;                         // 14
     unsigned char _pad_15[0x3];
     int unk18;  // 18
@@ -114,7 +114,7 @@ namespace {
 // Struct_140164a90_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140164a90_entry {
     unsigned char _pad_0[0x10];
-    int unk10;                          // 10
+    int soundID;                          // 10  src: GUESS (medium)
     char unk14;                         // 14
     unsigned char _pad_15[0x3];
     int unk18;  // 18
@@ -125,7 +125,7 @@ namespace {
 // Struct_140164b80_extra: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140164b80_extra {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;                 // 10
+    unsigned int soundID;                 // 10  src: GUESS (medium)
     char unk14;                         // 14
     unsigned char _pad_15[0x3];
     unsigned int unk18;  // 18
@@ -257,7 +257,7 @@ void ExtraDataList::GetSound(void* out__p) {
     Struct_140164a40_out* out = (Struct_140164a40_out*)out__p;
     Struct_140164a40_entry* entry = (Struct_140164a40_entry*)self->GetExtraByType(0x4e);  // src: GUESS (medium) extra entry for type 0x4e
     if (entry) {
-        ((int*)out)[0] = entry->unk10;
+        ((int*)out)[0] = entry->soundID;
         out->unk04 = entry->unk14;
         ((int*)out)[2] = entry->unk18;
         return;
@@ -275,7 +275,7 @@ void ExtraDataList::GetCreatureAwakeSound(void* outTuple__p) {
     // outTuple layout: [0] int value, [1] byte flag (low byte), [2] int extra
     Struct_140164a90_entry* entry = (Struct_140164a90_entry*)self->GetExtraByType(0x79);  // src: GUESS (medium)
     if (entry) {
-        ((int*)outTuple)[0] = entry->unk10;
+        ((int*)outTuple)[0] = entry->soundID;
         outTuple->unk04 = entry->unk14;
         ((int*)outTuple)[2] = entry->unk18;
         return;
@@ -293,7 +293,7 @@ void ExtraDataList::GetWeaponAttackSound(unsigned* out /* src: GUESS (medium) */
     // Look up the extra entry with type 0x82; on a miss, zero the output fields.
     Struct_140164b80_extra* extra = (Struct_140164b80_extra*)self->GetExtraByType(0x82);  // src: GUESS (low)
     if (extra != 0) {
-        out[0] = extra->unk10;
+        out[0] = extra->soundID;
         ((Struct_140164b80_out*)out)->unk04 = extra->unk14;
         out[2] = extra->unk18;
         return;

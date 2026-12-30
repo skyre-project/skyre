@@ -131,7 +131,7 @@ namespace {
 // Struct_14071edf0_unk3B8Obj2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14071edf0_unk3B8Obj2 {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int flags;  // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14071edf0_unk3B8Obj2) == 0x10, "Struct_14071edf0_unk3B8Obj2 layout");
 }
@@ -141,13 +141,13 @@ struct Struct_14071edf0_soundInfo {
     void* name;                        // 00  src: GUESS (low)
     unsigned short nameLength;               // 08  src: GUESS (low)
     unsigned char _pad_A[0x6];
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
-    void* unk18;                        // 18
-    long long unk20;                    // 20
-    long long unk28;                    // 28
+    unsigned int emotionType;                 // 10  src: GUESS (low)
+    unsigned int emotionValue;                 // 14  src: GUESS (low)
+    void* voiceFile;                        // 18  src: GUESS (medium)
+    long long topic;                    // 20  src: GUESS (low)
+    long long topicInfo;                    // 28  src: GUESS (low)
     unsigned char _pad_30[0x8];
-    char unk38;  // 38
+    char hasSubtitle;  // 38  src: GUESS (low)
     unsigned char _pad_39[0x7];
 };
 static_assert(sizeof(Struct_14071edf0_soundInfo) == 0x40, "Struct_14071edf0_soundInfo layout");
@@ -729,12 +729,12 @@ void HighProcessData::StartSpeech(void* soundInfo__p, Actor* actor /* src: GUESS
     SKD_FN(14071edf0);
     Struct_14071edf0_soundInfo* soundInfo /* src: GUESS (low) (fields +0x8..+0x38 read) */ = (Struct_14071edf0_soundInfo*)soundInfo__p;
     if (soundInfo && actor) {
-        if (soundInfo->unk38)
+        if (soundInfo->hasSubtitle)
             actor->boolBits |= 0x20000000u;
         else
             actor->boolBits &= ~0x20000000u;
-        long long topicField28 = soundInfo->unk28;  // src: GUESS (low)
-        TESForm* topicField20 = (TESForm*)soundInfo->unk20;  // src: GUESS (low) [retyped topicField20 -> TESForm: GUESS (confidence: low), read off the code]
+        long long topicField28 = soundInfo->topicInfo;  // src: GUESS (low)
+        TESForm* topicField20 = (TESForm*)soundInfo->topic;  // src: GUESS (low) [retyped topicField20 -> TESForm: GUESS (confidence: low), read off the code]
         unsigned short nameLen = soundInfo->nameLength;  // src: GUESS (medium)
         unsigned long long nameLength;  // src: GUESS (medium)
         if (nameLen == 0xFFFF) {
@@ -747,11 +747,11 @@ void HighProcessData::StartSpeech(void* soundInfo__p, Actor* actor /* src: GUESS
         } else {
             nameLength = nameLen;
         }
-        this->soundDelay = actor->SpeakSoundFunction((char*)soundInfo->unk18, (int*)&this->soundHandles[0], soundInfo->unk10, soundInfo->unk14, (unsigned)nameLength, topicField20, topicField28, (char*)sndArg4, true, (char*)sndArg5, flag6, true, true);
+        this->soundDelay = actor->SpeakSoundFunction((char*)soundInfo->voiceFile, (int*)&this->soundHandles[0], soundInfo->emotionType, soundInfo->emotionValue, (unsigned)nameLength, topicField20, topicField28, (char*)sndArg4, true, (char*)sndArg5, flag6, true, true);
         this->greetingPlayer = true;  // greetingPlayer: kept a byte store (the member store schedules differently)
         Struct_1406f5f90* unk3B8Val = this->lipSynchAnimHandle;  // src: GUESS (low)
         long long unk3B8Obj, unk3B8Obj2;  // src: GUESS (low)
-        if ((unk3B8Val != 0 && ((((unk3B8Val->unk0C) & 0x70000000u) - 0x30000000u) & 0xEFFFFFFFu) == 0 && (unk3B8Obj = (long long)this->lipSynchAnimHandle) != 0 && ((Struct_14071edf0_unk3B8Obj*)unk3B8Obj)->unk28) || (unk3B8Obj2 = (long long)this->lipSynchAnimHandle) == 0 || ((((((Struct_14071edf0_unk3B8Obj2*)unk3B8Obj2)->unk0C) & 0x70000000u) - 0x10000000u) & 0xEFFFFFFFu) != 0) {
+        if ((unk3B8Val != 0 && ((((unk3B8Val->unk0C) & 0x70000000u) - 0x30000000u) & 0xEFFFFFFFu) == 0 && (unk3B8Obj = (long long)this->lipSynchAnimHandle) != 0 && ((Struct_14071edf0_unk3B8Obj*)unk3B8Obj)->unk28) || (unk3B8Obj2 = (long long)this->lipSynchAnimHandle) == 0 || ((((((Struct_14071edf0_unk3B8Obj2*)unk3B8Obj2)->flags) & 0x70000000u) - 0x10000000u) & 0xEFFFFFFFu) != 0) {
             unsigned boolBitsNew = actor->boolBits & 0xFFFFFEFFu;  // src: GUESS (medium)
             actor->boolBits = boolBitsNew;
             if (this->processGreetSayTo) {

@@ -15,7 +15,7 @@ namespace {
 // Struct_140dbde40_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dbde40_a2 {
     unsigned char _pad_0[0xF0];
-    char* unkF0;  // F0
+    char* globalContext;  // F0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dbde40_a2) == 0xF8, "Struct_140dbde40_a2 layout");
 }
@@ -25,7 +25,7 @@ namespace {
 // field names: those of GASDate at the same offsets
 struct Struct_140dbde40_a1 {
     unsigned char _pad_0[0x20];
-    Struct_140dbde40_unk20* unk20;  // 20
+    Struct_140dbde40_unk20* objectInterface;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x40];
     unsigned long long Date;           // 68
     unsigned long long Time;           // 70
@@ -41,13 +41,13 @@ static_assert(sizeof(Struct_140dbde40_a1) == 0x98, "Struct_140dbde40_a1 layout")
 extern "C" unsigned long long GASGlobalContext_GetPrototype(char* self, int key);  // 140d27de0
 
 extern "C" unsigned long long sub_140dbde40(Struct_140dbde40_a1* self, Struct_140dbde40_a2* environment) {
-    char* unkF0 = (char*)&environment->unkF0;
+    char* unkF0 = (char*)&environment->globalContext;
     self->Date = 0;
     self->Time = 0;
     self->JDate = 0;
     self->LDate = 0;
     self->LTime = 0;
     self->LJDate = 0;
-    unsigned long long prototype = GASGlobalContext_GetPrototype(environment->unkF0, 0x14);
-    return (*(unsigned long long (**)(char*, char*, unsigned long long))(self->unk20)->unk68)((char*)&self->unk20, unkF0, prototype);
+    unsigned long long prototype = GASGlobalContext_GetPrototype(environment->globalContext, 0x14);
+    return (*(unsigned long long (**)(char*, char*, unsigned long long))(self->objectInterface)->unk68)((char*)&self->objectInterface, unkF0, prototype);
 }

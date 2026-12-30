@@ -20,7 +20,7 @@ namespace {
 // Struct_140198db0_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140198db0_ref {
     unsigned char _pad_0[0x1A];
-    char unk1A;  // 1A
+    char formType;  // 1A  src: GUESS (low) (field of TESObjectREFR)
 };
 static_assert(sizeof(Struct_140198db0_ref) == 0x1B, "Struct_140198db0_ref layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_140198db0_qn: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140198db0_qn {
     unsigned char _pad_0[0x38];
-    int unk38;  // 38
+    int refHandle;  // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
     long long unk40;                    // 40
     long long unk48;                    // 48
@@ -41,8 +41,8 @@ namespace {
 // Struct_140198db0_refToRelease: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140198db0_refToRelease {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x8];  // +20
-    int unk28;  // 28
+    unsigned char handleRefObject[0x8];  // +20  src: GUESS (medium)
+    int refCount;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140198db0_refToRelease) == 0x2C, "Struct_140198db0_refToRelease layout");
 }
@@ -114,7 +114,7 @@ void QueuedCharacter::FinishLoad() {
 
         if (dbHandle != 0) {
             unsigned char cullFlag = 0;  // src: GUESS (medium) (culling flags for scene bind)
-            Character* character = (Character*)((((Struct_140198db0_ref*)ref)->unk1A == '>') ? ref : 0);  // src: GUESS (medium) (character-type ref)
+            Character* character = (Character*)((((Struct_140198db0_ref*)ref)->formType == '>') ? ref : 0);  // src: GUESS (medium) (character-type ref)
             if (character->parentCell != nullptr && ((character->parentCell->formFlags >> 0xd) & 1) != 0 &&
                 character->Get3D2() == nullptr) {
                 if (character->UpdateSkyCellSkin() != 0)
@@ -142,7 +142,7 @@ void QueuedCharacter::FinishLoad() {
                     int kv = *pk;
                     QueuedFile_ctor(qn, keyv, this);
                     qn[0] = (long long)vtbl_1417ef560;
-                    ((Struct_140198db0_qn*)qn)->unk38 = kv;
+                    ((Struct_140198db0_qn*)qn)->refHandle = kv;
                     ((Struct_140198db0_qn*)qn)->unk40 = 0;
                     ((Struct_140198db0_qn*)qn)->unk48 = 0;
                     headFile = qn;
@@ -202,9 +202,9 @@ void QueuedCharacter::FinishLoad() {
     }
 
     if (refToRelease != 0) {
-        long prev = _InterlockedExchangeAdd((long*)&refToRelease->unk28, -1);
+        long prev = _InterlockedExchangeAdd((long*)&refToRelease->refCount, -1);
         if (((prev - 1) & 0x3ff) == 0) {
-            long long base = (unsigned long long)&refToRelease->unk20[0];
+            long long base = (unsigned long long)&refToRelease->handleRefObject[0];
             ((BSHandleRefObject*)base)->DeleteThis();
         }
     }

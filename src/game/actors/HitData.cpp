@@ -21,20 +21,20 @@ namespace {
 // Struct_1407efb90_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407efb90_record {
     unsigned int ref;                 // 00  src: GUESS (medium)
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float physicalDamage;                        // 04  src: GUESS (low)
+    float otherDamage;                        // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned int pushBack;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    float unk18;  // 18
+    float staggerForce;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
-    float unk20;                        // 20
-    float unk24;                        // 24
-    float unk28;                        // 28
+    float directionX;                        // 20  src: GUESS (medium)
+    float directionY;                        // 24  src: GUESS (medium)
+    float directionZ;                        // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
-    float unk30;                        // 30
-    float unk34;                        // 34
-    float unk38;                        // 38
+    float positionX;                        // 30  src: GUESS (medium)
+    float positionY;                        // 34  src: GUESS (medium)
+    float positionZ;                        // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
     unsigned int recordFlags;  // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
@@ -45,11 +45,11 @@ extern "C" float HitData_CalculateStagger(Actor* a, Actor* b, TESObjectWEAP* c, 
 namespace {
 // Struct_1407f0330_targetData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407f0330_targetData {
-    void* unk00;                        // 00
-    float unk08;                        // 08
-    float unk0C;                        // 0C
+    void* rigidBody;                        // 00  src: GUESS (low)
+    float posX;                        // 08  src: GUESS (medium)
+    float posY;                        // 0C  src: GUESS (medium)
     float posZ;                        // 10  src: GUESS (low)
-    float unk14;                        // 14
+    float direction;                        // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407f0330_targetData) == 0x18, "Struct_1407f0330_targetData layout");
 }
@@ -87,7 +87,7 @@ void HitData::Construct() {
 unsigned HitData::InitializeHitData(void* record__p, Actor* lookupObj /* src: GUESS (low) */) {
     SKD_FN(1407efb90);
     Struct_1407efb90_record* record /* src: GUESS (medium) */ = (Struct_1407efb90_record*)record__p;
-    float sum = record->unk08 + record->unk04;  // src: GUESS (low)
+    float sum = record->otherDamage + record->physicalDamage;  // src: GUESS (low)
     if (lookupObj) {
         unsigned out;  // src: GUESS (low)
         this->target = *((Actor*)lookupObj)->GetActorHandle(&out);
@@ -97,17 +97,17 @@ unsigned HitData::InitializeHitData(void* record__p, Actor* lookupObj /* src: GU
     this->ReduceDamage(false);
     this->DetermineOutcome();
     this->sourceRef = record->ref;
-    this->hitPosition.x = record->unk30 * 69.991249f;
-    this->hitPosition.y = record->unk34 * 69.991249f;
-    this->hitPosition.z = record->unk38 * 69.991249f;
-    this->hitDirection.x = record->unk20 * 69.991249f;
-    this->hitDirection.y = record->unk24 * 69.991249f;
+    this->hitPosition.x = record->positionX * 69.991249f;
+    this->hitPosition.y = record->positionY * 69.991249f;
+    this->hitPosition.z = record->positionZ * 69.991249f;
+    this->hitDirection.x = record->directionX * 69.991249f;
+    this->hitDirection.y = record->directionY * 69.991249f;
     unsigned saved = *(unsigned int*)&this->hitDirection.y;  // src: GUESS (low)
-    this->hitDirection.z = record->unk28 * 69.991249f;
+    this->hitDirection.z = record->directionZ * 69.991249f;
     *(unsigned int*)&this->hitDirection.y = saved;
     this->hitDirection.z = this->hitDirection.z;
     *(unsigned int*)&this->pushBack = record->pushBack;
-    float value = HitData_CalculateStagger(0, lookupObj, 0, record->unk18);  // src: GUESS (low)
+    float value = HitData_CalculateStagger(0, lookupObj, 0, record->staggerForce);  // src: GUESS (low)
     this->stagger = value;
     unsigned recordFlags = record->recordFlags;  // src: GUESS (low)
     this->equipIndex = recordFlags;
@@ -146,32 +146,32 @@ void HitData::InitFromActor(TESObjectREFR* unusedArg /* src: GUESS (high) */, TE
         this->target = *((Actor*)actorRef)->GetActorHandle(&outValue);
     }
     this->totalDamage = value;
-    if (TESHavokUtilities_IsNonSelfDamagingThrownObject((char*)targetData->unk00)) {
+    if (TESHavokUtilities_IsNonSelfDamagingThrownObject((char*)targetData->rigidBody)) {
         // special-case path for targets flagged by the check above
         this->aggressor = hPlayer;
         this->totalDamage = fMagicTelekinesisDamageBase + this->totalDamage;
-        float mult = TESHavokUtilities_GetNonSelfDamagingThrownObjectSource((char*)targetData->unk00);  // src: GUESS (medium)
+        float mult = TESHavokUtilities_GetNonSelfDamagingThrownObjectSource((char*)targetData->rigidBody);  // src: GUESS (medium)
         this->totalDamage = mult * this->totalDamage;
         BGSEntryPoint_HandleEntryPoint(0x19, g_pPlayer, (char*)actorRef, (char*)&this->totalDamage);
-        TESHavokUtilities_PopTemporaryMass((char*)targetData->unk00);
-        bhkRefObject_UnregisterCollisionListener((char*)targetData->unk00);
+        TESHavokUtilities_PopTemporaryMass((char*)targetData->rigidBody);
+        bhkRefObject_UnregisterCollisionListener((char*)targetData->rigidBody);
     }
     this->physicalDamage = this->totalDamage;
     float posZ = targetData->posZ;  // src: GUESS (medium)
-    float posX = (targetData->unk08 - actorRef->data.location.x) * kFloat_0p25 + actorRef->data.location.x;  // src: GUESS (medium)
-    float posY = (targetData->unk0C - actorRef->data.location.y) * kFloat_0p25 + actorRef->data.location.y;  // src: GUESS (medium)
+    float posX = (targetData->posX - actorRef->data.location.x) * kFloat_0p25 + actorRef->data.location.x;  // src: GUESS (medium)
+    float posY = (targetData->posY - actorRef->data.location.y) * kFloat_0p25 + actorRef->data.location.y;  // src: GUESS (medium)
     this->hitPosition.z = posZ;
     this->hitPosition.x = posX;
     this->hitPosition.y = posY;
-    float* rotData = &targetData->unk14;  // src: GUESS (medium)
+    float* rotData = &targetData->direction;  // src: GUESS (medium)
     this->hitDirection.x = rotData[0];
     this->hitDirection.y = rotData[1];
     this->hitDirection.z = rotData[2];
     if (actorRef) {
         // path query from the actor toward the target position
         float hitPos[3];  // src: GUESS (medium)
-        hitPos[0] = targetData->unk08;
-        hitPos[1] = targetData->unk0C;
+        hitPos[0] = targetData->posX;
+        hitPos[1] = targetData->posY;
         hitPos[2] = targetData->posZ;
         NiNode* pathHandle = Actor_GetClosestBone(actorRef, hitPos, rotData);  // src: GUESS (low)
         this->damageLimb = Actor_GetDamageLocation((char*)actorRef, (char*)pathHandle);

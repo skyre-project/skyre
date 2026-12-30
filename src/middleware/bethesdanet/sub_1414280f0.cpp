@@ -6,7 +6,7 @@ namespace {
 // Struct_1414280f0_v6_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1414280f0_v6_2 {
     unsigned char _pad_0[0x1800];
-    void* unk1800;  // 1800
+    void* jsonValue;  // 1800  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414280f0_v6_2) == 0x1808, "Struct_1414280f0_v6_2 layout");
 }
@@ -15,9 +15,9 @@ namespace {
 // Struct_1414280f0_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414280f0_v6 {
     unsigned char _pad_0[0x20];
-    unsigned char unk20[0x1790];        // 20  src: SHAPE (embedded object: address only)
-    unsigned char unk17B0[0x50];        // 17B0  src: SHAPE (embedded object: address only)
-    unsigned char unk1800[0x8];         // 1800  src: SHAPE (embedded object: address only)
+    unsigned char document[0x1790];        // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char rootValue[0x50];        // 17B0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char jsonValue[0x8];         // 1800  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414280f0_v6) == 0x1808, "Struct_1414280f0_v6 layout");
 }
@@ -37,12 +37,12 @@ extern "C" void** sub_1414280f0(void** out /* src: GUESS (medium) */, void* obje
     unsigned long long n = (unsigned long long)json_CountValues(object, length);
     bnet_FreeLessHeap_ctor(document, 0x48 * n);
     slot = document;
-    bnet_JsonDocument_ctor(&document->unk20, object, length, &slot);
-    bnet_JsonDocument_Parse(&document->unk20);
-    void* r = JsonValue_Create(&document->unk17B0);
-    slot = &document->unk1800;
-    *(void**)&document->unk1800 = r;
-    ((void**)&((Struct_1414280f0_v6_2*)document)->unk1800)[1] = (void*)bnet_JsonValue_DeleteList_260b0;
+    bnet_JsonDocument_ctor(&document->document, object, length, &slot);
+    bnet_JsonDocument_Parse(&document->document);
+    void* r = JsonValue_Create(&document->rootValue);
+    slot = &document->jsonValue;
+    *(void**)&document->jsonValue = r;
+    ((void**)&((Struct_1414280f0_v6_2*)document)->jsonValue)[1] = (void*)bnet_JsonValue_DeleteList_260b0;
     *out = document;
     out[1] = (void*)bnet_JsonValue_DeleteDocument_26110;
     return out;

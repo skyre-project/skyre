@@ -10,7 +10,7 @@
 namespace {
 // Struct_141575ef0_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141575ef0_list {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -30,7 +30,7 @@ namespace {
 // Struct_141575ef0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141575ef0_entry {
     unsigned char _pad_0[0x128];
-    Struct_141575ef0_entry_unk128* unk128;  // 128
+    Struct_141575ef0_entry_unk128* room;  // 128  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141575ef0_entry) == 0x130, "Struct_141575ef0_entry layout");
 }
@@ -75,18 +75,18 @@ void BSLight::AddLightToRoomAndPortals(BSPortalGraphEntry* registry /* src: GUES
         node = node->next;
         Struct_141575ef0_entry* entry = (Struct_141575ef0_entry*)*slot;  // src: GUESS (medium)
         if (!entry) continue;
-        NiNode* owner = (NiNode*)entry->unk128;  // src: GUESS (medium)
+        NiNode* owner = (NiNode*)entry->room;  // src: GUESS (medium)
         if (registerNow && registry->GetVisibilityFromMap(owner)) {
-            registry->AddVisibilityToMap((BSMultiBoundRoom*)(entry->unk128), BSCompoundFrustum_Allocate());
+            registry->AddVisibilityToMap((BSMultiBoundRoom*)(entry->room), BSCompoundFrustum_Allocate());
         } else {
-            Struct_141575ef0_list* list = (Struct_141575ef0_list*)&entry->unk128->unk128;  // src: GUESS (medium)
+            Struct_141575ef0_list* list = (Struct_141575ef0_list*)&entry->room->unk128;  // src: GUESS (medium)
             unsigned found = 0xffffffffu;  // src: GUESS (medium)
             unsigned cnt = list->count;  // src: GUESS (medium)
             unsigned i = 0;  // src: GUESS (medium)
             if (cnt) {
                 while (found == 0xffffffffu) {
                     found = i;
-                    if ((((char**)list->unk00))[i] != (char*)this) found = 0xffffffffu;
+                    if ((((char**)list->entries))[i] != (char*)this) found = 0xffffffffu;
                     ++i;
                     if (i >= cnt) {
                         if (found != 0xffffffffu) break;
@@ -97,7 +97,7 @@ void BSLight::AddLightToRoomAndPortals(BSPortalGraphEntry* registry /* src: GUES
             }
         push: {
             unsigned k = Insert((char*)list);  // src: GUESS (medium)
-            (((char**)list->unk00))[k] = (char*)this;
+            (((char**)list->entries))[k] = (char*)this;
             unsigned m = Insert((char*)&this->portals);  // src: GUESS (medium)
             if (m != 0xffffffffu) ((char**)this->portals.data)[m] = (char*)entry;
         }

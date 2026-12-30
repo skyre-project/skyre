@@ -7,9 +7,9 @@ namespace {
 // Struct_1416093d0_unk68: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1416093d0_unk68 {
     unsigned char _pad_0[0xA0];
-    unsigned int unkA0;                 // A0
-    unsigned int unkA4;                 // A4
-    unsigned int unkA8;                 // A8
+    unsigned int red;                 // A0  src: GUESS (medium)
+    unsigned int green;                 // A4  src: GUESS (medium)
+    unsigned int blue;                 // A8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1416093d0_unk68) == 0xAC, "Struct_1416093d0_unk68 layout");
 }
@@ -20,7 +20,7 @@ struct Struct_1416093d0_owner {
     unsigned char _pad_0[0x98];
     int stateId;  // 98  src: GUESS (low)
     unsigned char _pad_9C[0x3C];
-    void* unkD8;  // D8
+    void* cachedText;  // D8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1416093d0_owner) == 0xE0, "Struct_1416093d0_owner layout");
 }
@@ -55,25 +55,25 @@ void UI_button2::SetActive(bool flag /* src: GUESS (low) */) {
         int stateId = this->unk94;  // src: GUESS (medium)
         this->unk60 = 0;
         if (owner->stateId != stateId) {
-            void* oldPtr = owner->unkD8;  // src: GUESS (low)
+            void* oldPtr = owner->cachedText;  // src: GUESS (low)
             if (oldPtr) GRefCountNTSImpl_Release(oldPtr);
-            owner->unkD8 = 0;
+            owner->cachedText = 0;
             owner->stateId = stateId;
         }
         if (this->unk68) SetColorFromPackedARGB(this, this->unk9C);
     } else {
         this->unk60 = 2;
         if (owner->stateId != 0x61A0A0A0) {
-            void* oldPtr = owner->unkD8;  // src: GUESS (low)
+            void* oldPtr = owner->cachedText;  // src: GUESS (low)
             if (oldPtr) GRefCountNTSImpl_Release(oldPtr);
-            owner->unkD8 = 0;
+            owner->cachedText = 0;
             owner->stateId = 0x61A0A0A0;
         }
         if (this->unk68) {
             // 0x3DCCCCCD is 0.1f stored as raw bits
-            ((Struct_1416093d0_unk68*)this->unk68)->unkA0 = 0x3DCCCCCDu;
-            ((Struct_1416093d0_unk68*)this->unk68)->unkA4 = 0x3DCCCCCDu;
-            ((Struct_1416093d0_unk68*)this->unk68)->unkA8 = 0x3DCCCCCDu;
+            ((Struct_1416093d0_unk68*)this->unk68)->red = 0x3DCCCCCDu;
+            ((Struct_1416093d0_unk68*)this->unk68)->green = 0x3DCCCCCDu;
+            ((Struct_1416093d0_unk68*)this->unk68)->blue = 0x3DCCCCCDu;
         }
     }
 }

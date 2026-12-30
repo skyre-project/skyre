@@ -24,10 +24,10 @@ namespace {
 struct Struct_1415f5fa0_target {
     Struct_1415f5fa0_unk00* unk00;  // 00
     unsigned char _pad_8[0xA0];
-    float unkA8;  // A8
+    float fontSize;  // A8  src: GUESS (low) (field of UI_Text3)
     unsigned char _pad_AC[0x2C];
     void* cached;                        // D8  src: GUESS (low)
-    char unkE0;                         // E0
+    char isUpperCase;                         // E0  src: GUESS (medium)
     unsigned char _pad_E1[0x7];
 };
 static_assert(sizeof(Struct_1415f5fa0_target) == 0xE8, "Struct_1415f5fa0_target layout");
@@ -85,11 +85,11 @@ extern "C" long long* sub_1415f5fa0(s64* out /* src: GUESS (medium) */) {
     }
     Struct_1415f5fa0_target* target = (Struct_1415f5fa0_target*)(*out);  // src: GUESS (low)
     // +0xA8 float compared against a constant; reset when it differs
-    if (target->unkA8 != kFloat_57) {
+    if (target->fontSize != kFloat_57) {
         void* cached = target->cached;  // src: GUESS (low)
         if (cached) GRefCountNTSImpl_Release(cached);
         target->cached = 0;
-        target->unkA8 = 57.0f;
+        target->fontSize = 57.0f;
     }
     UI_Text3* target2 = (UI_Text3*)(*out);  // src: GUESS (low)
     // +0xE0 byte flag: release cached handle and clear the flag

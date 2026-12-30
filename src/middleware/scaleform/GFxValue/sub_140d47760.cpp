@@ -17,7 +17,7 @@ namespace {
 // Struct_140d47760_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d47760_a1 {
     unsigned char _pad_0[0xB];
-    unsigned char unk0B;  // 0B
+    unsigned char alpha;  // 0B  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d47760_a1) == 0xC, "Struct_140d47760_a1 layout");
 }
@@ -27,7 +27,7 @@ namespace {
 struct Struct_140d47760_v {
     Struct_140d47760_unk00* unk00;  // 00
     unsigned char _pad_8[0x25D8];
-    unsigned int unk25E0;  // 25E0
+    unsigned int flags;  // 25E0  src: GUESS (medium)
     unsigned char _pad_25E4[0x4];
 };
 static_assert(sizeof(Struct_140d47760_v) == 0x25E8, "Struct_140d47760_v layout");
@@ -35,12 +35,12 @@ static_assert(sizeof(Struct_140d47760_v) == 0x25E8, "Struct_140d47760_v layout")
 extern "C" void sub_140d47760(GFxSetBackgroundColor* setBg /* src: GUESS (high) */, GFxSprite* sprite /* src: GUESS (high) */) {
     if (sprite->Level == 0) {
         Struct_140d47760_v* v = (Struct_140d47760_v*)((char* (*)(char*))sprite->vtbl->vf15)((char*)sprite);
-        if (!((v->unk25E0 >> 17) & 1)) {
+        if (!((v->flags >> 17) & 1)) {
             float f = (*(float (**)(char*))(v->unk00)->unk160)((char*)v) * 255.0f + 0.5f;
-            ((Struct_140d47760_a1*)setBg)->unk0B = (unsigned char)(int)f;
+            ((Struct_140d47760_a1*)setBg)->alpha = (unsigned char)(int)f;
             int t = setBg->Color;
             (*(void (**)(char*, int*))(v->unk00)->unk150)((char*)v, &t);
-            v->unk25E0 |= 0x20000u;
+            v->flags |= 0x20000u;
         }
     }
 }

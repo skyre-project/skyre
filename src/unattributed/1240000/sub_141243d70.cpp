@@ -24,10 +24,10 @@ static_assert(sizeof(Struct_141243d70_ctx) == 0x28, "Struct_141243d70_ctx layout
 namespace {
 // Struct_141243d70_vec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141243d70_vec {
-    float unk00;                        // 00
-    float unk04;                        // 04
+    float directionX;                        // 00  src: GUESS (medium)
+    float directionY;                        // 04  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int isClockwise;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141243d70_vec) == 0x14, "Struct_141243d70_vec layout");
 }
@@ -42,7 +42,7 @@ extern "C" long long sub_141243d70(char* rec /* src: GUESS (medium) */, Struct_1
     float angle = AngleSinCosArc_GetAngleLength(vec);  // src: GUESS (medium)
     float cosA;  // src: GUESS (medium)
     float sinA;  // src: GUESS (medium)
-    if (vec->unk10 == 0) {
+    if (vec->isClockwise == 0) {
         float scaled = angle * kFloat_0p5_copy3;  // src: GUESS (low)
         __m128 sc = sincosf_a8050(scaled);  // src: GUESS (low)
         cosA = _mm_cvtss_f32(sc);
@@ -53,15 +53,15 @@ extern "C" long long sub_141243d70(char* rec /* src: GUESS (medium) */, Struct_1
         cosA = _mm_cvtss_f32(sc);
         sinA = _mm_cvtss_f32(_mm_shuffle_ps(sc, sc, 1));
     }
-    float rx = vec->unk00 * sinA - vec->unk04 * cosA;  // src: GUESS (medium)
-    float ry = vec->unk00 * cosA + vec->unk04 * sinA;  // src: GUESS (medium)
+    float rx = vec->directionX * sinA - vec->directionY * cosA;  // src: GUESS (medium)
+    float ry = vec->directionX * cosA + vec->directionY * sinA;  // src: GUESS (medium)
     *outVec = rx;
     unsigned packed[5];  // src: GUESS (medium) packed record for sub_14120b960
     *(float*)&packed[2] = rx;
     outVec[1] = ry;
-    packed[0] = *(unsigned*)&vec->unk00;
-    packed[1] = *(unsigned*)&vec->unk04;
+    packed[0] = *(unsigned*)&vec->directionX;
+    packed[1] = *(unsigned*)&vec->directionY;
     *(float*)&packed[3] = ry;
-    packed[4] = vec->unk10;
+    packed[4] = vec->isClockwise;
     return BSPathSmootherRayCast_SimpleCheckArcAgainstNavMesh((long long)ctx, (long long)(rec + 4), (long long)packed, out);
 }

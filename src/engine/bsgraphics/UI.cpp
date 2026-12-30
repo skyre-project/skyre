@@ -662,15 +662,15 @@ namespace {
 // Struct_14116b780_handler: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14116b780_handler {
     unsigned char _pad_0[0x10];
-    char* unk10;                        // 10
+    char* loadingText;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14116b780_handler) == 0x18, "Struct_14116b780_handler layout");
 }
 namespace {
 // Struct_14116b780_newNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14116b780_newNode {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned long long chars;           // 00  src: GUESS (medium)
+    unsigned int lengthAndCapacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14116b780_newNode) == 0x10, "Struct_14116b780_newNode layout");
@@ -679,9 +679,9 @@ namespace {
 // Struct_14116b780_factoryMgr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14116b780_factoryMgr {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;                 // 0C
+    unsigned int capacity;                 // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;                        // 18
+    void* sentinel;                        // 18  src: GUESS (medium)
     unsigned char _pad_20[0x180];
     void* buckets;                       // 1A0  src: GUESS (low)
 };
@@ -690,7 +690,7 @@ static_assert(sizeof(Struct_14116b780_factoryMgr) == 0x1A8, "Struct_14116b780_fa
 namespace {
 // Struct_14116b780_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14116b780_node {
-    unsigned long long unk00;           // 00
+    unsigned long long key;           // 00  src: GUESS (medium)
     void* typeInfo;                        // 08  src: GUESS (low)
     void* next;                        // 10  src: GUESS (medium)
 };
@@ -1278,12 +1278,12 @@ void UI::DisplayLoadingText(const char* fmt /* src: GUESS (medium) */, ...) {
     // Walk the hash bucket chain for the BSUIMessageData key to find its type info.
     char* buckets = (char*)factoryMgr->buckets;  // src: GUESS (low)
     if (buckets) {
-        unsigned long long bucketIdx = (factoryMgr->unk0C - 1) & (unsigned long long)hashOut[0];  // src: GUESS (low)
+        unsigned long long bucketIdx = (factoryMgr->capacity - 1) & (unsigned long long)hashOut[0];  // src: GUESS (low)
         Struct_14116b780_node* node = (Struct_14116b780_node*)(buckets + 0x18 * bucketIdx);  // src: GUESS (low)
         if (node->next) {
-            while (node->unk00 != *typeKey) {
+            while (node->key != *typeKey) {
                 node = (Struct_14116b780_node*)node->next;
-                if ((char*)node == (char*)factoryMgr->unk18)
+                if ((char*)node == (char*)factoryMgr->sentinel)
                     goto LABEL_8;
             }
             char* typeInfo = (char*)node->typeInfo;  // src: GUESS (low)
@@ -1298,12 +1298,12 @@ LABEL_8:
     Struct_14116b780_newNode* newNode = (Struct_14116b780_newNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium)
     fixedName[2] = (char*)newNode;
     if (newNode) {
-        newNode->unk00 = 0;
-        newNode->unk08 = 0;
+        newNode->chars = 0;
+        newNode->lengthAndCapacity = 0;
     } else {
         newNode = 0;
     }
-    handler->unk10 = (char*)newNode;
+    handler->loadingText = (char*)newNode;
     BSString_vFormat(newNode, fmt, varArgs);
     g_pUIMessageQueue->AddMessage(&(*(InterfaceStrings**)&g_pInterfaceStrings)->loadingMenu, 0, (IUIMessageData*)handler);
 }

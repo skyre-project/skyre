@@ -7,8 +7,8 @@
 namespace {
 // Struct_1406638b0_lockGuard: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406638b0_lockGuard {
-    unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int ownerThread;                 // 00  src: GUESS (medium)
+    unsigned int lockCount;                 // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406638b0_lockGuard) == 0x8, "Struct_1406638b0_lockGuard layout");
 }
@@ -98,13 +98,13 @@ LABEL_27:
     owner = lockGuard;
     if (owner) {
         _mm_lfence();
-        if (owner->unk00 == GetCurrentThreadId()) {
-            if (owner->unk04 == 1) {
-                owner->unk00 = 0;
+        if (owner->ownerThread == GetCurrentThreadId()) {
+            if (owner->lockCount == 1) {
+                owner->ownerThread = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&owner->unk04, 0, 1);
+                _InterlockedCompareExchange((volatile long*)&owner->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&owner->unk04);
+                _InterlockedDecrement((volatile long*)&owner->lockCount);
             }
         }
     }

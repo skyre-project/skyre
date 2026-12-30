@@ -7,8 +7,8 @@
 namespace {
 // Struct_1414d91b0_value_el: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_1414d91b0_value_el {
-    int unk00;                          // 00
-    unsigned char unk04[0x8];           // 04
+    int type;                          // 00  src: GUESS (medium)
+    unsigned char payload[0x8];           // 04  src: GUESS (medium)
 };
 }
 
@@ -16,9 +16,9 @@ namespace {
 // Struct_1414d91b0_pendingArgs: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414d91b0_pendingArgs {
     char* entries;                        // 00  src: GUESS (low)
-    unsigned int unk08;                 // 08
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414d91b0_pendingArgs) == 0x18, "Struct_1414d91b0_pendingArgs layout");
 }
@@ -44,16 +44,16 @@ extern "C" void sub_1414d91b0(Struct_1414d8fc0* cursor /* src: GUESS (medium) */
         unsigned slot;  // src: GUESS (medium) index returned by array grow/find
         {
             AllocFunctor functor(((char*)pendingArgs));  // src: GUESS (low)
-            slot = BSTArrayBase_AddUninitialized(&pendingArgs->unk10, &functor, pendingArgs->unk08, 0xC);  // src: GUESS (low)
+            slot = BSTArrayBase_AddUninitialized(&pendingArgs->count, &functor, pendingArgs->capacity, 0xC);  // src: GUESS (low)
         }
         if (slot != 0xFFFFFFFFu) {
             char* entries = pendingArgs->entries;  // src: GUESS (medium) array data pointer
             unsigned* entry = (unsigned*)&((Struct_1414d91b0_value_el*)entries)[slot];  // src: GUESS (medium) 12-byte element
             *entry = *value;
-            unsigned long long* payload = (unsigned long long*)&((Struct_1414d91b0_value_el*)entries)[slot].unk04[0];  // src: GUESS (low) element payload
+            unsigned long long* payload = (unsigned long long*)&((Struct_1414d91b0_value_el*)entries)[slot].payload[0];  // src: GUESS (low) element payload
             *payload = 0;
             // Element tag selects how the payload is copied.
-            switch (*(volatile int*)&((Struct_1414d91b0_value_el*)entries)[slot].unk00) {
+            switch (*(volatile int*)&((Struct_1414d91b0_value_el*)entries)[slot].type) {
             case 0:
             case 3:
             case 4:

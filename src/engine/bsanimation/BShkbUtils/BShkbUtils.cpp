@@ -61,7 +61,7 @@ struct Struct_140bdf7c0_extra {
     unsigned char _pad_0[0x18];
     void* items;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
-    unsigned int unk28;  // 28
+    unsigned int lodCount;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_140bdf7c0_extra) == 0x30, "Struct_140bdf7c0_extra layout");
@@ -69,8 +69,8 @@ static_assert(sizeof(Struct_140bdf7c0_extra) == 0x30, "Struct_140bdf7c0_extra la
 namespace {
 // Struct_140bdf7c0_a4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bdf7c0_a4 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* entries;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -184,9 +184,9 @@ unsigned int BShkbUtils::SetupBoneLODArray(hkaSkeleton* skeleton /* src: GUESS (
         unsigned* pSize = (unsigned*)&lodArray->count;
         {
             ReserveFunctor fn(((char*)lodArray));
-            BSTArrayBase_SetAllocSize(pSize, &fn.vftable, lodArray->unk08, extra->unk28, 8);
+            BSTArrayBase_SetAllocSize(pSize, &fn.vftable, lodArray->capacity, extra->lodCount, 8);
         }
-        for (unsigned int i = 0; i < extra->unk28; ++i) {
+        for (unsigned int i = 0; i < extra->lodCount; ++i) {
             uint16_t found = 0;
             char* items = (char*)extra->items;
             float val = (float)(int64_t)*(uint32_t*)(items + 0x10ULL * i);
@@ -204,10 +204,10 @@ unsigned int BShkbUtils::SetupBoneLODArray(hkaSkeleton* skeleton /* src: GUESS (
                 unsigned idx;
                 {
                     PushFunctor fn(((char*)lodArray));
-                    idx = BSTArrayBase_AddUninitialized(pSize, &fn, lodArray->unk08, 8);
+                    idx = BSTArrayBase_AddUninitialized(pSize, &fn, lodArray->capacity, 8);
                 }
                 if (idx != 0xFFFFFFFF) {
-                    LodEntry* arr = (LodEntry*)lodArray->unk00;
+                    LodEntry* arr = (LodEntry*)lodArray->entries;
                     arr[idx].distSq = val * val;
                     arr[idx].index = found;
                     arr[idx].flag = (cutoff <= found);
@@ -221,9 +221,9 @@ unsigned int BShkbUtils::SetupBoneLODArray(hkaSkeleton* skeleton /* src: GUESS (
         unsigned int last = count - 1;
         if (last) {
             unsigned int hi = last;
-            LodEntry* base = (LodEntry*)lodArray->unk00;
+            LodEntry* base = (LodEntry*)lodArray->entries;
             for (;;) {
-                LodEntry* data = (LodEntry*)lodArray->unk00;
+                LodEntry* data = (LodEntry*)lodArray->entries;
                 float pivot = base->distSq;
                 while (pivot < data[hi].distSq) {
                     --hi;
@@ -240,7 +240,7 @@ unsigned int BShkbUtils::SetupBoneLODArray(hkaSkeleton* skeleton /* src: GUESS (
                 *(uint64_t*)&data[hi] = tmp;
             }
         partition_done:
-            LodEntry* data = (LodEntry*)lodArray->unk00;
+            LodEntry* data = (LodEntry*)lodArray->entries;
             uint64_t tmp = *(uint64_t*)&data[0];
             *(uint64_t*)&data[0] = *(uint64_t*)&data[hi];
             *(uint64_t*)&data[hi] = tmp;

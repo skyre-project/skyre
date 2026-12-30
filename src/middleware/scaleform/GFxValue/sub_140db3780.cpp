@@ -15,7 +15,7 @@ namespace {
 // Struct_140db3780_v19: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140db3780_v19 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db3780_v19) == 0x14, "Struct_140db3780_v19 layout");
 }
@@ -24,7 +24,7 @@ namespace {
 // Struct_140db3780_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140db3780_result {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db3780_result) == 0x14, "Struct_140db3780_result layout");
 }
@@ -33,7 +33,7 @@ namespace {
 // Struct_140db3780_v22: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140db3780_v22 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db3780_v22) == 0x14, "Struct_140db3780_v22 layout");
 }
@@ -42,7 +42,7 @@ namespace {
 // Struct_140db3780_v16: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140db3780_v16 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140db3780_v16) == 0x14, "Struct_140db3780_v16 layout");
 }
@@ -51,7 +51,7 @@ namespace {
 // Struct_140db3780_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140db3780_v9 {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long emptyString;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140db3780_v9) == 0x18, "Struct_140db3780_v9 layout");
 }
@@ -89,8 +89,8 @@ extern "C" long long sub_140db3780(GASFnCall* fnCall) {
             cleanupFlags = 2;
             Struct_140db3780_v9* unkF0 = (Struct_140db3780_v9*)fnCall->Env->StringContext_pContext;
             defaultValue[0] = 5;
-            unk10 = unkF0->unk10;
-            ++((Struct_140db3780_v19*)unk10)->unk10;
+            unk10 = unkF0->emptyString;
+            ++((Struct_140db3780_v19*)unk10)->refCount;
             value = defaultValue;
         } else {
             long long firstArgument = GASFnCall_Arg((char*)fnCall, 0);
@@ -117,9 +117,9 @@ extern "C" long long sub_140db3780(GASFnCall* fnCall) {
             resultValue->T = 5;
             resultValue->unk08 = stringNode;
             result = (Struct_140db3780_result*)stringNode;
-            ++stringNode->unk10;
+            ++stringNode->refCount;
             Struct_140db3780_v16* nodeHandle = (Struct_140db3780_v16*)stringNode;
-            if ((nodeHandle->unk10)-- == 1)
+            if ((nodeHandle->refCount)-- == 1)
                 GASStringNode_ReleaseNode((Obj*)nodeHandle);
         } else {
             GASValue* emptyResult = fnCall->Result;
@@ -129,7 +129,7 @@ extern "C" long long sub_140db3780(GASFnCall* fnCall) {
             emptyResult->T = 5;
             result = (Struct_140db3780_result*)unkF0->unk10;
             emptyResult->unk08 = result;
-            ++result->unk10;
+            ++result->refCount;
         }
         return (long long)result;
     }

@@ -8,7 +8,7 @@ namespace {
 // Struct_1401eda00_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401eda00_node {
     unsigned char _pad_0[0x10];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char name[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401eda00_node) == 0x18, "Struct_1401eda00_node layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_1401eda00_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401eda00_entry {
     unsigned char _pad_0[0x80];
-    int unk80;  // 80
+    int index;  // 80  src: GUESS (medium)
     unsigned char _pad_84[0x4];
 };
 static_assert(sizeof(Struct_1401eda00_entry) == 0x88, "Struct_1401eda00_entry layout");
@@ -29,7 +29,7 @@ static_assert(sizeof(Struct_1401eda00_entry) == 0x88, "Struct_1401eda00_entry la
 namespace {
 // Struct_1401eda00_link: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401eda00_link {
-    long long unk00;                    // 00
+    long long entry;                    // 00  src: GUESS (medium)
     long long link;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401eda00_link) == 0x10, "Struct_1401eda00_link layout");
@@ -39,7 +39,7 @@ namespace {
 // Struct_1401eda00_kids: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401eda00_kids {
     unsigned char _pad_0[0x118];
-    long long unk118;  // 118
+    long long children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
     unsigned short childCount;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
@@ -82,7 +82,7 @@ extern "C" long long sub_1401eda00(Struct_1401eda00_node* node /* src: GUESS (me
             if (childCount) {
                 u64 remaining = childCount;  // src: GUESS (medium)
                 do {
-                    ret = kids->unk118;
+                    ret = kids->children;
                     Opaque_1401eda00_child* child = (Opaque_1401eda00_child*)*(char**)((char*)ret + byteOff);  // src: GUESS (medium)
                     if (child)
                         ret = sub_1401eda00((Struct_1401eda00_node*)child, list, counter);  // src: GUESS (low)
@@ -94,18 +94,18 @@ extern "C" long long sub_1401eda00(Struct_1401eda00_node* node /* src: GUESS (me
             ret = (*(long long (**)(void*))(*(char**)node + 0x38))(node);
             if (ret) {
                 char* name;  // src: GUESS (medium)
-                BSFixedString_ctor_b1040(&name, &node->unk10);
+                BSFixedString_ctor_b1040(&name, &node->name);
                 if (name && BSFixedString_length(&name)) {
                     Struct_1401eda00_entry* entry = (Struct_1401eda00_entry*)MemoryManager_Allocate_0b9f0(0x84);  // src: GUESS (medium)
                     strcpy_s((char*)entry, 0x80, name);
-                    entry->unk80 = *counter;
-                    if (list->unk00) {
+                    entry->index = *counter;
+                    if (list->entry) {
                         if (MemoryManager_Instance_uiinitFence != 2)
                             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                         Struct_1401eda00_link* newLink = (Struct_1401eda00_link*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
                         Struct_1401eda00_link* link = newLink;  // src: GUESS (medium)
                         if (newLink) {
-                            newLink->unk00 = list->unk00;
+                            newLink->entry = list->entry;
                             newLink->link = 0;
                         } else {
                             link = nullptr;
@@ -113,7 +113,7 @@ extern "C" long long sub_1401eda00(Struct_1401eda00_node* node /* src: GUESS (me
                         link->link = list->link;
                         list->link = (long long)link;
                     }
-                    list->unk00 = (long long)entry;
+                    list->entry = (long long)entry;
                 }
                 ++*counter;
                 BSFixedString_Release(&name);  // retail 0x1401edb8f: rcx = &name (rsp+0x78)

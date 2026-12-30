@@ -13,7 +13,7 @@ namespace {
 // Struct_140d3a7d0_a2_hh: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d3a7d0_a2_hh {
     unsigned char _pad_0[0xF8];
-    unsigned char unkF8[0x8];  // F8
+    unsigned char maskStack[0x8];  // F8  src: GUESS (medium)
 };
 }
 
@@ -21,7 +21,7 @@ namespace {
 // Struct_140d3a7d0_a2_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d3a7d0_a2_h {
     unsigned char _pad_0[0xF8];
-    unsigned char unkF8[0x8];  // F8
+    unsigned char maskStack[0x8];  // F8  src: GUESS (medium)
 };
 }
 
@@ -29,7 +29,7 @@ namespace {
 // Struct_140d3a7d0_xf8: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140d3a7d0_xf8 {
     unsigned char _pad_0[0x30];
-    char* unk30;  // 30
+    char* character;  // 30  src: GUESS (low)
 };
 }
 
@@ -37,10 +37,10 @@ namespace {
 // Struct_140d3a7d0_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d3a7d0_child {
     unsigned char _pad_0[0x24];
-    int unk24;  // 24
+    int depth;  // 24  src: GUESS (medium)
     unsigned char _pad_28[0x6C];
     unsigned short maskDepth;               // 94  src: GUESS (low)
-    unsigned short unk96;               // 96
+    unsigned short flags;               // 96  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d3a7d0_child) == 0x98, "Struct_140d3a7d0_child layout");
 }
@@ -70,11 +70,11 @@ extern "C" void sub_140d3a7d0(GFxDisplayList* displayList /* src: GUESS (medium)
         return;
     do {
         Struct_140d3a7d0_child* child = (Struct_140d3a7d0_child*)((char**)displayList->DisplayObjectArray)[i];
-        if ((child->unk96 & 0x100) == 0 && child->unk24 >= -1) {
+        if ((child->flags & 0x100) == 0 && child->depth >= -1) {
             if (((unsigned char (*)(void*, int))VFN(child, 0x20))(child, 0x100) &&
                 !((unsigned char (*)(void*))VFN(child, 0x168))(child) &&
-                !((*(unsigned char*)&child->unk96 >> 1) & 1)) {
-                if (depth && child->unk24 > prevMaskDepth) {
+                !((*(unsigned char*)&child->flags >> 1) & 1)) {
+                if (depth && child->depth > prevMaskDepth) {
                     --depth;
                     GFxDisplayContext_PopMask(displayCtx);
                 }
@@ -85,7 +85,7 @@ extern "C" void sub_140d3a7d0(GFxDisplayList* displayList /* src: GUESS (medium)
                     displayCtx->MaskRenderCount = 1;
                     do {
                         if (d <= 0x40) {
-                            char* node = ((Struct_140d3a7d0_xf8*)(*ARRAY_ELEMENT(char*, ((Struct_140d3a7d0_a2_hh*)displayCtx)->unkF8, (d - 1))))->unk30;
+                            char* node = ((Struct_140d3a7d0_xf8*)(*ARRAY_ELEMENT(char*, ((Struct_140d3a7d0_a2_hh*)displayCtx)->maskStack, (d - 1))))->character;
                             Cxf maskMatrix;
                             GFxMatrix2D_SetIdentity(&maskMatrix);
                             void* sel;
@@ -97,10 +97,10 @@ extern "C" void sub_140d3a7d0(GFxDisplayList* displayList /* src: GUESS (medium)
                             }
                             *(void**)&displayCtx->pParentMatrix = sel;
                             ((void (*)(void*, int))VFN(renderer, 0x140))(renderer, 2);
-                            char* top = *ARRAY_ELEMENT(char*, ((Struct_140d3a7d0_a2_h*)displayCtx)->unkF8, (displayCtx->MaskStackIndexMax - 1));
+                            char* top = *ARRAY_ELEMENT(char*, ((Struct_140d3a7d0_a2_h*)displayCtx)->maskStack, (displayCtx->MaskStackIndexMax - 1));
                             ((void (*)(void*, void*))VFN(top, 0xe8))(top, displayCtx);
                             ((void (*)(void*))VFN(renderer, 0x148))(renderer);
-                            *ARRAY_ELEMENT(unsigned long long, ((Struct_140d3a7d0_a2_h*)displayCtx)->unkF8, (displayCtx->MaskStackIndexMax - 1)) = 0;
+                            *ARRAY_ELEMENT(unsigned long long, ((Struct_140d3a7d0_a2_h*)displayCtx)->maskStack, (displayCtx->MaskStackIndexMax - 1)) = 0;
                             d = displayCtx->MaskStackIndexMax;
                         }
                         --d;

@@ -11,7 +11,7 @@ namespace {
 // Struct_1411c8c10_refs: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1411c8c10_refs {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -19,7 +19,7 @@ namespace {
 // Struct_1411c8c10_unk10: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1411c8c10_unk10 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08
+    unsigned char refCount[0x8];  // 08  src: GUESS (medium)
 };
 }
 
@@ -27,10 +27,10 @@ namespace {
 // Struct_1411c8c10_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411c8c10_cur {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long info;                    // 08  src: GUESS (low)
+    long long infoRef;                    // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char parent[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411c8c10_cur) == 0x28, "Struct_1411c8c10_cur layout");
 }
@@ -77,7 +77,7 @@ extern "C" void sub_1411c8c10(BSPrecomputedNavmeshInfoSearch* self /* src: GUESS
             u64 remaining = refCount;  // src: GUESS (low)
             do {
                 long long ref = *refs;  // src: GUESS (medium)
-                if (ref && _InterlockedExchangeAdd((volatile long*)&((Struct_1411c8c10_refs*)ref)->unk08[0], -1) == 1) ((PolymorphicObject*)ref)->DeletingDtor(1);
+                if (ref && _InterlockedExchangeAdd((volatile long*)&((Struct_1411c8c10_refs*)ref)->refCount[0], -1) == 1) ((PolymorphicObject*)ref)->DeletingDtor(1);
                 ++refs;
                 --remaining;
             } while (remaining);
@@ -96,7 +96,7 @@ extern "C" void sub_1411c8c10(BSPrecomputedNavmeshInfoSearch* self /* src: GUESS
         Fr f(refArr);  // src: GUESS (low)
         BSTArrayBase_SetAllocSize(&refArr->size, &f, refCap, refNeed, 8);
     }
-    void** next = (void**)&cur->unk20;  // src: GUESS (medium)
+    void** next = (void**)&cur->parent;  // src: GUESS (medium)
     if ((*next)) {
         do {
             unsigned dataSlot;  // src: GUESS (low)
@@ -104,23 +104,23 @@ extern "C" void sub_1411c8c10(BSPrecomputedNavmeshInfoSearch* self /* src: GUESS
                 Ff f(dataArr);  // src: GUESS (low)
                 dataSlot = BSTArrayBase_AddUninitialized(&dataArr->size, &f, dataArr->cap, 8);
             }
-            if (dataSlot != 0xFFFFFFFFu) dataArr->data[dataSlot] = cur->unk08;
+            if (dataSlot != 0xFFFFFFFFu) dataArr->data[dataSlot] = cur->info;
             unsigned refSlot;  // src: GUESS (low)
             {
                 Ff g(refArr);  // src: GUESS (low)
                 refSlot = BSTArrayBase_AddUninitialized(&refArr->size, &g, refArr->cap, 8);
             }
             if (refSlot != 0xFFFFFFFFu) {
-                refArr->data[refSlot] = cur->unk10;
-                long long ref2 = cur->unk10;  // src: GUESS (medium)
-                if (ref2) _InterlockedIncrement((volatile long*)&((Struct_1411c8c10_unk10*)ref2)->unk08[0]);
+                refArr->data[refSlot] = cur->infoRef;
+                long long ref2 = cur->infoRef;  // src: GUESS (medium)
+                if (ref2) _InterlockedIncrement((volatile long*)&((Struct_1411c8c10_unk10*)ref2)->refCount[0]);
             }
             cur = (Struct_1411c8c10_cur*)*next;
-            next = (void**)&cur->unk20;
+            next = (void**)&cur->parent;
         } while ((char*)*next);
         revIdx = 0;
     }
-    BSTScrapArray_Push_b8a50(dataArr, &cur->unk08);
+    BSTScrapArray_Push_b8a50(dataArr, &cur->info);
     unsigned dataN = dataArr->size;  // src: GUESS (medium)
     if (dataN > 1) {
         unsigned lo = 0;  // src: GUESS (medium)

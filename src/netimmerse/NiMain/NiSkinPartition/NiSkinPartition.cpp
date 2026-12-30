@@ -44,8 +44,8 @@ struct Struct_140f090f0_partitionData {
 namespace {
 // Struct_140f06bd0_allocBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f06bd0_allocBlock {
-    unsigned long long unk00;           // 00
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned long long count;           // 00  src: GUESS (medium)
+    unsigned char items[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f06bd0_allocBlock) == 0x10, "Struct_140f06bd0_allocBlock layout");
 }
@@ -277,8 +277,8 @@ void NiSkinPartition::LoadBinary(NiStream* stream /* src: GUESS (high) */) {
         unsigned partIdx = 0;  // src: GUESS (high)
         char* partArray;  // src: GUESS (medium)
         if (allocBlock) {
-            allocBlock->unk00 = partCount64;
-            partArray = (char*)&allocBlock->unk08;
+            allocBlock->count = partCount64;
+            partArray = (char*)&allocBlock->items;
             EHVectorConstructorIterator(partArray, 0x50, partCount64, NiSkinPartition_Partition_ctor, NiSkinPartition_Partition_ReleaseBuffers);
         } else {
             partArray = nullptr;

@@ -57,7 +57,7 @@ namespace {
 // Struct_140fd39a0_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140fd39a0_p {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* texture;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fd39a0_p) == 0x30, "Struct_140fd39a0_p layout");
 }
@@ -65,7 +65,7 @@ namespace {
 // Struct_140fd39a0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fd39a0_node {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int flags;  // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fd39a0_node) == 0x10, "Struct_140fd39a0_node layout");
 }
@@ -490,7 +490,7 @@ unsigned int BSTextureDB::Demand(char* Source /* src: GUESS (high) */, volatile 
             result = 1;
             Struct_140fd39a0_node* node = (Struct_140fd39a0_node*)guard.p;  // src: GUESS (medium) (loaded node)
             if (node) {
-                unsigned int state = node->unk0C & 0x70000000u;  // src: GUESS (medium) (loader state bits)
+                unsigned int state = node->flags & 0x70000000u;  // src: GUESS (medium) (loader state bits)
                 unsigned int spins = 0;  // src: GUESS (medium) (Sleep(0) spin count)
                 int retries = 8;  // src: GUESS (medium) (manager retry budget)
                 while (state != 0) {
@@ -504,7 +504,7 @@ unsigned int BSTextureDB::Demand(char* Source /* src: GUESS (high) */, volatile 
                     }
                     if (retries == 0) {
                         BSResource_FinishJob(mgr + 0xD0, (char*)guard.p);
-                        state = node->unk0C & 0x70000000u;
+                        state = node->flags & 0x70000000u;
                     } else if (BSResource_IEntryDB_bPrimaryLoadingThreadActive) {
                         if (!((bool (*)())boot_tls888)()) {
                             if (spins < 10000) {
@@ -514,11 +514,11 @@ unsigned int BSTextureDB::Demand(char* Source /* src: GUESS (high) */, volatile 
                                 Sleep(1);
                             }
                         }
-                        state = node->unk0C & 0x70000000u;
+                        state = node->flags & 0x70000000u;
                     } else {
                         BSQueuedResourceCollection_ProcessDeferredJobs((long long*)mgr, 0, 0, 0);
                         --retries;
-                        state = node->unk0C & 0x70000000u;
+                        state = node->flags & 0x70000000u;
                     }
                 }
                 result = 1;
@@ -552,7 +552,7 @@ unsigned int BSTextureDB::Demand(char* Source /* src: GUESS (high) */, volatile 
 done_load:
     if (result == 0) {
         volatile long* cur = *refHolder;  // src: GUESS (medium) (previously held object)
-        volatile long* next = *(volatile long**)&((Struct_140fd39a0_p*)guard.p)->unk28;  // src: GUESS (medium) (node's object, +0x28)
+        volatile long* next = *(volatile long**)&((Struct_140fd39a0_p*)guard.p)->texture;  // src: GUESS (medium) (node's object, +0x28)
         if (cur != next) {
             if (next) {
                 _InterlockedIncrement(next + 2);

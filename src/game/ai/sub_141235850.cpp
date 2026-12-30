@@ -16,14 +16,14 @@ struct Opaque_141234f40_cdata;
 namespace {
 // Struct_141235850_ctrl: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141235850_ctrl {
-    void* unk00;                        // 00
+    void* movementState;                        // 00  src: GUESS (medium)
     void* pathQuery;                        // 08  src: GUESS (low)
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
+    float positionX;                        // 10  src: GUESS (medium)
+    float positionY;                        // 14  src: GUESS (medium)
+    float positionZ;                        // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    float unk20;                        // 20
-    float unk24;                        // 24
+    float angleY;                        // 20  src: GUESS (medium)
+    float angleZ;                        // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141235850_ctrl) == 0x28, "Struct_141235850_ctrl layout");
 }
@@ -116,11 +116,11 @@ extern "C" bool sub_141235850(Struct_141235850_ctrl* ctrl /* src: GUESS (medium)
     if (!((bool (*)(void*, Vec3*))((const IMovementQueryPathFollowing_vtbl*)(*(char**)obj1))->GetCurrentGoalAngle)(obj1, &pb.v3))
         return false;
 
-    float dy = pb.v3.y - ctrl->unk20;  // src: GUESS (medium) (vertical delta to target)
+    float dy = pb.v3.y - ctrl->angleY;  // src: GUESS (medium) (vertical delta to target)
     float pi = kFloat_3p141593;  // src: GUESS (medium) (angle wrap constant, pi)
     pb.v3.x = 0.0f;
     pb.v3.y = dy;
-    float dz = pb.v3.z - ctrl->unk24;  // src: GUESS (medium) (yaw delta to target)
+    float dz = pb.v3.z - ctrl->angleZ;  // src: GUESS (medium) (yaw delta to target)
     pb.v3.z = dz;
     if (dz > pi) {  // wrap yaw delta into [-pi, pi]
         pb.v3.z = fmodf(dz - kFloat_Neg3p141593, kFloat_6p283185) - pi;
@@ -151,9 +151,9 @@ extern "C" bool sub_141235850(Struct_141235850_ctrl* ctrl /* src: GUESS (medium)
     rot2.y = 0.0f;
     rot2.z = 0.0f;
 
-    float tx = (ax * mat[0] + ay * mat[1] + az * mat[2]) + ctrl->unk10;  // src: GUESS (medium) (world-space X)
-    float ty = (ax * mat[3] + ay * mat[4] + az * mat[5]) + ctrl->unk14;  // src: GUESS (medium) (world-space Y)
-    float tz = (ax * mat[6] + ay * mat[7] + az * mat[8]) + ctrl->unk18;  // src: GUESS (medium) (world-space Z)
+    float tx = (ax * mat[0] + ay * mat[1] + az * mat[2]) + ctrl->positionX;  // src: GUESS (medium) (world-space X)
+    float ty = (ax * mat[3] + ay * mat[4] + az * mat[5]) + ctrl->positionY;  // src: GUESS (medium) (world-space Y)
+    float tz = (ax * mat[6] + ay * mat[7] + az * mat[8]) + ctrl->positionZ;  // src: GUESS (medium) (world-space Z)
 
     float radius;  // src: GUESS (low) (attenuation radius out)
     void* pathQuery = ctrl->pathQuery;  // src: GUESS (medium) (target object)
@@ -165,9 +165,9 @@ extern "C" bool sub_141235850(Struct_141235850_ctrl* ctrl /* src: GUESS (medium)
         float goalDeltaY = ty - pos2.y;
         float goalDeltaZ = tz - pos2.z;
         if (radius * radius < (goalDeltaY * goalDeltaY + goalDeltaX * goalDeltaX + goalDeltaZ * goalDeltaZ)) {  // outside radius: fall back to controller origin
-            tmp1.x = ctrl->unk10;
-            tmp1.z = ctrl->unk18;
-            tmp1.y = ctrl->unk14;
+            tmp1.x = ctrl->positionX;
+            tmp1.z = ctrl->positionZ;
+            tmp1.y = ctrl->positionY;
         } else {
             tmp1.x = tx;
             tmp1.y = ty;

@@ -10,7 +10,7 @@ namespace {
 // Struct_141414380_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141414380_v6 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int useCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141414380_v6) == 0xC, "Struct_141414380_v6 layout");
 }
@@ -19,8 +19,8 @@ namespace {
 // Struct_141414380_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141414380_v7 {
     char* unk00;                        // 00
-    unsigned char unk08[0x4];           // 08  src: SHAPE (embedded object: address only)
-    int unk0C;                          // 0C
+    unsigned char useCount[0x4];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    int weakCount;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141414380_v7) == 0x10, "Struct_141414380_v7 layout");
 }
@@ -61,7 +61,7 @@ extern "C" char* sub_141414380(Struct_14134dc00* self, void** session /* src: GU
     copy[1] = 0;
     Struct_141414380_v6* sessionBlock = (Struct_141414380_v6*)session[1];
     if (sessionBlock) {
-        _InterlockedIncrement((volatile long*)&sessionBlock->unk08);
+        _InterlockedIncrement((volatile long*)&sessionBlock->useCount);
         sessionBlock = (Struct_141414380_v6*)session[1];
     }
     copy[0] = session[0];
@@ -70,9 +70,9 @@ extern "C" char* sub_141414380(Struct_14134dc00* self, void** session /* src: GU
     bnet_Request_AddMaskedResponseField(self, str_response);
     Struct_141414380_v7* releasedBlock = (Struct_141414380_v7*)session[1];
     if (releasedBlock) {
-        if (_InterlockedExchangeAdd((volatile long*)&releasedBlock->unk08, -1) == 1) {
+        if (_InterlockedExchangeAdd((volatile long*)&releasedBlock->useCount, -1) == 1) {
             (*(void (**)(void*))(releasedBlock->unk00))(releasedBlock);
-            if (_InterlockedExchangeAdd((volatile long*)&releasedBlock->unk0C, -1) == 1)
+            if (_InterlockedExchangeAdd((volatile long*)&releasedBlock->weakCount, -1) == 1)
                 (*(void (**)(void*))(releasedBlock->unk00 + 8))(releasedBlock);
         }
     }

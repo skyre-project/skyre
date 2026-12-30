@@ -32,7 +32,7 @@ struct Struct_1415c2c50_self {
     Struct_1415c2c50_imgObj* imgObj;     // 68  src: GUESS (low)
     float baseValue;                        // 70  src: GUESS (low)
     float salePrice;                        // 74  src: GUESS (low)
-    bool unk78;                         // 78
+    bool isDirty;                         // 78  src: GUESS (medium)
     bool showSale;                         // 79  src: GUESS (low)
     unsigned char _pad_7A[0x6];
 };
@@ -130,6 +130,6 @@ extern "C" void sub_1415c2c50(Struct_1415c2c50_self* self /* src: GUESS (medium)
             (*(void (**)(char*, unsigned int))(imgObj->unk00)->unk28)((char*)imgObj, showSale);
         }
 
-        self->unk78 = true;
+        self->isDirty = true;
     }
 }

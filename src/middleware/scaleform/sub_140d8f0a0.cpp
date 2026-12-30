@@ -20,7 +20,7 @@ namespace {
 // Struct_140d8f0a0_unk118: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d8f0a0_unk118 {
     unsigned char _pad_0[0x180];
-    char* unk180;  // 180
+    char* editorKit;  // 180  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d8f0a0_unk118) == 0x188, "Struct_140d8f0a0_unk118 layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_140d8f0a0_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d8f0a0_v5 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* stateBag;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d8f0a0_v5) == 0x18, "Struct_140d8f0a0_v5 layout");
 }
@@ -61,7 +61,7 @@ extern "C" void sub_140d8f0a0(GFxEditTextCharacter* self, bool forceUpdate /* sr
         if (unk118) {
             unk118->unk1C8 |= 2;
             Struct_140d8f0a0_v5* object = (Struct_140d8f0a0_v5*)((void* (*)(void*))((const GFxEditTextCharacter_vtbl*)self->__vftable)->GetMovieRoot)(self);
-            RefObj* refObj = (*(RefObj * (**)(void*, int))(object->unk10 + 0x18))(&object->unk10, 3);
+            RefObj* refObj = (*(RefObj * (**)(void*, int))(object->stateBag + 0x18))(&object->stateBag, 3);
             if (refObj && ((Struct_140d8f0a0_v6*)refObj)->unk18 != 0)
                 self->unk190 |= 1;
             else
@@ -92,7 +92,7 @@ extern "C" void sub_140d8f0a0(GFxEditTextCharacter* self, bool forceUpdate /* sr
     Struct_140d8f0a0* documentView = (Struct_140d8f0a0*)self->unk118;
     if (documentView->unk180) {
         GFxMovieRoot* movieRoot = (GFxMovieRoot*)((void* (*)(void*))((const GFxEditTextCharacter_vtbl*)self->__vftable)->GetMovieRoot)(self);
-        GFxTextEditorKit* unk180 = (GFxTextEditorKit*)((Struct_140d8f0a0_unk118*)self->unk118)->unk180;
+        GFxTextEditorKit* unk180 = (GFxTextEditorKit*)((Struct_140d8f0a0_unk118*)self->unk118)->editorKit;
         if (GFxMovieRoot_IsFocused(movieRoot, (char*)self) || ((unsigned char)(unk180->Flags >> 5) & 1)) {
             GFxTextEditorKit_Advance(unk180, (double)movieRoot->TimeElapsed / 1000.0);
             if ((unsigned char)~unk180->Flags & 1)

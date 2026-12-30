@@ -19,7 +19,7 @@ namespace {
 // Struct_14054a860_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14054a860_ref {
     char* unk00;                        // 00
-    int unk08;                          // 08
+    int refCount;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14054a860_ref) == 0x10, "Struct_14054a860_ref layout");
@@ -29,7 +29,7 @@ namespace {
 // Struct_14054a860_request: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14054a860_request {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* animGraphHolder;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14054a860_request) == 0x40, "Struct_14054a860_request layout");
 }
@@ -67,7 +67,7 @@ extern "C" unsigned long sub_14054a860(Struct_14054a860_ctx* ctx /* src: GUESS (
     Struct_14054a860_ref* ref = 0;  // src: GUESS (low) refcounted object filled by the vtable call
     void* argItems[3];  // src: GUESS (medium) argument block passed to sub_14054b580
     void** argList;  // src: GUESS (medium) pointer to argItems
-    if (((unsigned char (*)(void*, void*))((void**)request->unk38)[2])(&request->unk38, &ref)) {
+    if (((unsigned char (*)(void*, void*))((void**)request->animGraphHolder)[2])(&request->animGraphHolder, &ref)) {
         argItems[0] = &ctx->unk10;
         argItems[1] = &ctx->unk40;
         argItems[2] = request;
@@ -75,7 +75,7 @@ extern "C" unsigned long sub_14054a860(Struct_14054a860_ctx* ctx /* src: GUESS (
         sub_14054b580(ref, &argList);
     }
     // Drop the reference; release the object when the count hits zero.
-    if (ref && _InterlockedExchangeAdd((long*)&ref->unk08, -1) == 1)
+    if (ref && _InterlockedExchangeAdd((long*)&ref->refCount, -1) == 1)
         ((PolymorphicObject*)ref)->DeletingDtor(1);
     _mm_lfence();
     unsigned long currentTid = GetCurrentThreadId();  // src: GUESS (high) re-read for release check

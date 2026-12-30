@@ -6,8 +6,8 @@ struct Struct_140d5a750_a {
     long long unk00;                    // 00
     long long unk08;                    // 08
     long long unk10;                    // 10
-    unsigned char unk18[0x20];          // 18  src: SHAPE (embedded object: address only)
-    unsigned char unk38[0x18];          // 38  src: SHAPE (embedded object: address only)
+    unsigned char colorTransform[0x20];          // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char matrix[0x18];          // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     long long unk50;                    // 50
     long long unk58;                    // 58
 };
@@ -20,8 +20,8 @@ extern "C" char* sub_140d5a750(Struct_140d5a750_a* a) {
     a->unk00 = 0;
     a->unk08 = 0;
     a->unk10 = 0;
-    GRenderer_Cxform_ctor((char*)&a->unk18);
-    GFxMatrix2D_SetIdentity((char*)&a->unk38);
+    GRenderer_Cxform_ctor((char*)&a->colorTransform);
+    GFxMatrix2D_SetIdentity((char*)&a->matrix);
     a->unk58 = 0x40000;
     a->unk50 = 0;
     return (char*)a;

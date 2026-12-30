@@ -6,7 +6,7 @@ namespace {
 // Struct_140dcdaf0_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dcdaf0_v2 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* objectInterface;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dcdaf0_v2) == 0x28, "Struct_140dcdaf0_v2 layout");
 }
@@ -30,7 +30,7 @@ extern "C" bool sub_140dcdaf0(GASSharedObjectLoader* self) {
     GASSharedObjectLoader* p = self;
     GArrayData_Resize_ce290(&p->unk20, (long long)p->unk28 - 1);
     Struct_140dcdaf0_v2* lastObject = (Struct_140dcdaf0_v2*)*(char**)((char*)p->unk20 + (long long)p->unk28 * 8 - 8);
-    bool r = (*(int (**)(void*))(lastObject->unk20 + 0x10))(&lastObject->unk20) == 7;
+    bool r = (*(int (**)(void*))(lastObject->objectInterface + 0x10))(&lastObject->objectInterface) == 7;
     p->unk38 = r;
     return r;
 }

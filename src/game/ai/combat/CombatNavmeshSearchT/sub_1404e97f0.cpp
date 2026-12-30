@@ -20,8 +20,8 @@ struct Struct_1404e97f0_scan {
     float unk00;                        // 00
     float unk04;                        // 04
     unsigned char _pad_8[0x48];
-    Struct_1404e97f0_scan** unk50;      // 50 back-link to the slot that points at this node
-    Struct_1404e97f0_scan* unk58;       // 58
+    Struct_1404e97f0_scan** prevLink;      // 50 back-link to the slot that points at this node  src: GUESS (medium)
+    Struct_1404e97f0_scan* next;       // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404e97f0_scan) == 0x60, "Struct_1404e97f0_scan layout");
 }
@@ -41,11 +41,11 @@ extern "C" void sub_1404e97f0(Struct_1404e97f0_table* table /* src: GUESS (high)
     while (*link) {
         if (GetEnd_1404e97f0(*link) >= sortKey)
             break;
-        link = &(*link)->unk58;
+        link = &(*link)->next;
     }
     if (*link)
-        (*link)->unk50 = &node->unk58;
-    node->unk58 = *link;
-    node->unk50 = link;
+        (*link)->prevLink = &node->next;
+    node->next = *link;
+    node->prevLink = link;
     *link = node;
 }

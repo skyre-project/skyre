@@ -12,7 +12,7 @@ namespace {
 // Struct_140d0f0b0_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d0f0b0_v15 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d0f0b0_v15) == 0x14, "Struct_140d0f0b0_v15 layout");
 }
@@ -21,7 +21,7 @@ namespace {
 // Struct_140d0f0b0_v22: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d0f0b0_v22 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d0f0b0_v22) == 0x14, "Struct_140d0f0b0_v22 layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_140d0f0b0_v23: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d0f0b0_v23 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d0f0b0_v23) == 0x14, "Struct_140d0f0b0_v23 layout");
 }
@@ -39,7 +39,7 @@ namespace {
 // Struct_140d0f0b0_v24: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d0f0b0_v24 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d0f0b0_v24) == 0x14, "Struct_140d0f0b0_v24 layout");
 }
@@ -89,9 +89,9 @@ extern "C" void sub_140d0f0b0(GASFnCall* self /* src: GUESS (medium) */) {
             if ((pr.c & 2) == 0) {
                 Struct_140d0f0b0_v22* releasedFunction = (Struct_140d0f0b0_v22*)pr.a;
                 if (releasedFunction) {
-                    int v = releasedFunction->unk10;
+                    int v = releasedFunction->refCount;
                     if (v & 0x3ffffff) {
-                        releasedFunction->unk10 = v - 1;
+                        releasedFunction->refCount = v - 1;
                         GRefCountBaseGC_323_ReleaseInternal((char*)releasedFunction);
                     }
                 }
@@ -100,9 +100,9 @@ extern "C" void sub_140d0f0b0(GASFnCall* self /* src: GUESS (medium) */) {
             if ((pr.c & 1) == 0) {
                 Struct_140d0f0b0_v23* releasedFrame = pr.b;
                 if (releasedFrame) {
-                    int v = releasedFrame->unk10;
+                    int v = releasedFrame->refCount;
                     if (v & 0x3ffffff) {
-                        releasedFrame->unk10 = v - 1;
+                        releasedFrame->refCount = v - 1;
                         GRefCountBaseGC_323_ReleaseInternal((char*)releasedFrame);
                     }
                 }
@@ -123,11 +123,11 @@ extern "C" void sub_140d0f0b0(GASFnCall* self /* src: GUESS (medium) */) {
                 GASValue_ToStringImpl(classArgument, &classText, (long long)reloadedEnvironment, -1, 0);
                 GASEnvironment_LogScriptError((char*)self->Env, str_ErrorSecondParameterOfObject, *(const char**)className, *(const char**)classText);
                 Struct_140d0f0b0_v15* releasedText = (Struct_140d0f0b0_v15*)classText;
-                if (--releasedText->unk10 == 0) GASStringNode_ReleaseNode((Obj*)releasedText);
+                if (--releasedText->refCount == 0) GASStringNode_ReleaseNode((Obj*)releasedText);
             }
         }
         Struct_140d0f0b0_v24* nameNode = (Struct_140d0f0b0_v24*)className;
-        if (--nameNode->unk10 == 0) GASStringNode_ReleaseNode((Obj*)nameNode);
+        if (--nameNode->refCount == 0) GASStringNode_ReleaseNode((Obj*)nameNode);
     } else {
         GASEnvironment_LogScriptError((char*)environment, str_ErrorTooFewParametersForObject, nArgs);
     }

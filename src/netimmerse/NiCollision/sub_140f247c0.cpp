@@ -10,7 +10,7 @@ namespace {
 // Struct_140f247c0_objA: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f247c0_objA {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* collisionData;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f247c0_objA) == 0x48, "Struct_140f247c0_objA layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_140f247c0_ownerB: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f247c0_ownerB {
     unsigned char _pad_0[0x24];
-    unsigned char unk24[0x4];  // 24  src: SHAPE (embedded object: address only)
+    unsigned char worldVelocity[0x4];  // 24  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f247c0_ownerB) == 0x28, "Struct_140f247c0_ownerB layout");
 }
@@ -40,9 +40,9 @@ namespace {
 // Struct_140f247c0_ownerA: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f247c0_ownerA {
     unsigned char _pad_0[0x24];
-    unsigned char unk24[0x14];          // 24
-    void* unk38;                        // 38
-    void* unk40;                        // 40
+    unsigned char worldVelocity[0x14];          // 24  src: GUESS (medium)
+    void* modelBound;                        // 38  src: GUESS (medium)
+    void* worldBound;                        // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f247c0_ownerA) == 0x48, "Struct_140f247c0_ownerA layout");
 }
@@ -53,18 +53,18 @@ extern "C" bool NiBound_TestIntersect(float weight /* src: GUESS (low) */, void*
 #define CALL_25EA0(p) (((void* (*)(char*))sub_140f25ea0)(p))
 
 extern "C" char sub_140f247c0(float weight /* src: GUESS (low) */, char* objA /* src: GUESS (medium) */, char* objB /* src: GUESS (medium) */) {
-    Struct_140f247c0_ownerA* ownerA = (Struct_140f247c0_ownerA*)((Struct_140f247c0_objA*)objA)->unk40;  // src: GUESS (medium)
-    CollisionPairContext* ownerB = (CollisionPairContext*)((Struct_140f247c0_objA*)objB)->unk40;  // src: GUESS (medium)
+    Struct_140f247c0_ownerA* ownerA = (Struct_140f247c0_ownerA*)((Struct_140f247c0_objA*)objA)->collisionData;  // src: GUESS (medium)
+    CollisionPairContext* ownerB = (CollisionPairContext*)((Struct_140f247c0_objA*)objB)->collisionData;  // src: GUESS (medium)
     if (!ownerA || !ownerB)
         return 0;
     Opaque_140f247c0_linkB* linkB = (Opaque_140f247c0_linkB*)ownerB->modelBoundingVolume;  // src: GUESS (medium)
-    char* dataA = (char*)&ownerA->unk24;  // src: GUESS (low)
-    char* dataB = (char*)((Struct_140f247c0_ownerB*)ownerB)->unk24;  // src: GUESS (low)
-    if (ownerA->unk38 != nullptr) {
+    char* dataA = (char*)&ownerA->worldVelocity;  // src: GUESS (low)
+    char* dataB = (char*)((Struct_140f247c0_ownerB*)ownerB)->worldVelocity;  // src: GUESS (low)
+    if (ownerA->modelBound != nullptr) {
         if (linkB != 0)
-            return NiBoundingVolume_TestIntersect(weight, (const NiBoundingVolume*)ownerA->unk40, (const NiPoint3*)dataA,
+            return NiBoundingVolume_TestIntersect(weight, (const NiBoundingVolume*)ownerA->worldBound, (const NiPoint3*)dataA,
                                                   (const NiBoundingVolume*)ownerB->worldBoundingVolume, (const NiPoint3*)dataB);
-        Opaque_140f247c0_innerA* innerA = (Opaque_140f247c0_innerA*)ownerA->unk40;  // src: GUESS (low)
+        Opaque_140f247c0_innerA* innerA = (Opaque_140f247c0_innerA*)ownerA->worldBound;  // src: GUESS (low)
         Opaque_140f247c0_solverB* solverB = (Opaque_140f247c0_solverB*)(CALL_25EA0(objB + 0xe4));  // src: GUESS (low)
         return NiBoundingVolume_TestIntersect(weight, (const NiBoundingVolume*)innerA, (const NiPoint3*)dataA, (const NiBoundingVolume*)solverB, (const NiPoint3*)dataB);
     }

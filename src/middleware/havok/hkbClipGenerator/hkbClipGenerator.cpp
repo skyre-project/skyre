@@ -22,7 +22,7 @@ namespace {
 // Struct_140ae9d30_a5: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ae9d30_a5 {
     unsigned char _pad_0[0x88];
-    char* unk88;  // 88
+    char* triggerFilter;  // 88  src: GUESS (low)
 };
 }
 
@@ -30,11 +30,11 @@ namespace {
 // Struct_140ae9d30_base: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_140ae9d30_base {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int eventId;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* payload;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x1];
-    unsigned char unk19;  // 19
+    unsigned char isAcyclic;  // 19  src: GUESS (medium)
 };
 }
 
@@ -42,7 +42,7 @@ namespace {
 // Struct_140ae9d30_a5_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ae9d30_a5_b {
     unsigned char _pad_0[0x58];
-    char* unk58;  // 58
+    char* behaviorGraph;  // 58  src: GUESS (medium)
 };
 }
 
@@ -50,7 +50,7 @@ namespace {
 // Struct_140ae9f10_a6: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ae9f10_a6 {
     unsigned char _pad_0[0x88];
-    char* unk88;  // 88
+    char* triggerFilter;  // 88  src: GUESS (low)
 };
 }
 
@@ -58,7 +58,7 @@ namespace {
 // Struct_140ae9f10_a6_b: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140ae9f10_a6_b {
     unsigned char _pad_0[0x58];
-    char* unk58;  // 58
+    char* behaviorGraph;  // 58  src: GUESS (medium)
 };
 }
 
@@ -101,9 +101,9 @@ namespace {
 // Struct_140ae9d30_mapper: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ae9d30_mapper {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* idTable;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char idMap[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ae9d30_mapper) == 0x28, "Struct_140ae9d30_mapper layout");
 }
@@ -112,9 +112,9 @@ namespace {
 // Struct_140ae9f10_map: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ae9f10_map {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* idTable;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
+    unsigned char idMap[0x8];  // 20  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ae9f10_map) == 0x28, "Struct_140ae9f10_map layout");
 }
@@ -131,12 +131,12 @@ static_assert(sizeof(Struct_140aea1b0_v15) == 0x20, "Struct_140aea1b0_v15 layout
 namespace {
 // Struct_140ae9f10_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ae9f10_entry {
-    float unk00;  // 00
+    float localTime;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     int index;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
-    unsigned char unk18;                // 18
+    void* payload;                        // 10  src: GUESS (medium)
+    unsigned char isRelativeToEnd;                // 18  src: GUESS (medium)
     unsigned char isOff;                // 19  src: GUESS (low)
     unsigned char _pad_1A[0x6];
 };
@@ -317,7 +317,7 @@ void hkbClipGenerator::processAcyclicTriggers(float startTime /* src: GUESS (med
     if (count <= 0)
         return;
 
-    Struct_140ae9d30* maskObj = (Struct_140ae9d30*)((Struct_140ae9d30_a5*)contextPair[1])->unk88;
+    Struct_140ae9d30* maskObj = (Struct_140ae9d30*)((Struct_140ae9d30_a5*)contextPair[1])->triggerFilter;
     bool hasMask = (maskObj != nullptr);
     if (count <= 0)
         return;
@@ -325,8 +325,8 @@ void hkbClipGenerator::processAcyclicTriggers(float startTime /* src: GUESS (med
     int64_t offset = 0;
     do {
         char* base = (char*)this->triggers->triggers.data;
-        int64_t idx = *(int32_t*)&((Struct_140ae9d30_base*)((char*)base + offset))->unk08;
-        if (*(uint8_t*)&((Struct_140ae9d30_base*)((char*)base + offset))->unk19 && hasMask) {
+        int64_t idx = *(int32_t*)&((Struct_140ae9d30_base*)((char*)base + offset))->eventId;
+        if (*(uint8_t*)&((Struct_140ae9d30_base*)((char*)base + offset))->isAcyclic && hasMask) {
             uint8_t flag;
             if ((int32_t)idx < maskObj->unk48)
                 flag = ((uint32_t*)maskObj->unk40)[idx];
@@ -336,10 +336,10 @@ void hkbClipGenerator::processAcyclicTriggers(float startTime /* src: GUESS (med
             if ((flag & 1) == 0) {
                 float t = *(float*)(base + offset);
                 if (startTime <= t && endTime > t) {
-                    char* ctx = hkbBehaviorGraph_getNodeClone_ce660(((Struct_140ae9d30_a5_b*)contextPair[0])->unk58, (char*)this);
+                    char* ctx = hkbBehaviorGraph_getNodeClone_ce660(((Struct_140ae9d30_a5_b*)contextPair[0])->behaviorGraph, (char*)this);
                     Struct_140ae9d30_mapper* mapper = (Struct_140ae9d30_mapper*)queue->mapper;
-                    void* payload = ((Struct_140ae9d30_base*)((char*)base + offset))->unk10;
-                    int64_t mappedId = *(int32_t*)&((Struct_140ae9d30_base*)((char*)base + offset))->unk08;
+                    void* payload = ((Struct_140ae9d30_base*)((char*)base + offset))->payload;
+                    int64_t mappedId = *(int32_t*)&((Struct_140ae9d30_base*)((char*)base + offset))->eventId;
 
                     EventRec rec;
                     rec.payload = payload;
@@ -348,9 +348,9 @@ void hkbClipGenerator::processAcyclicTriggers(float startTime /* src: GUESS (med
                     if (mapper) {
                         if (queue->useTable) {
                             if ((int32_t)mappedId >= 0)
-                                mappedId = ((uint32_t*)mapper->unk10)[mappedId];
+                                mappedId = ((uint32_t*)mapper->idTable)[mappedId];
                         } else if ((int32_t)mappedId >= 0) {
-                            mappedId = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault((char*)&mapper->unk20, (int32_t)mappedId + 1, -1);
+                            mappedId = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault((char*)&mapper->idMap, (int32_t)mappedId + 1, -1);
                         }
                     }
                     rec.id = mappedId;
@@ -406,7 +406,7 @@ void hkbClipGenerator::processCyclicTriggersNoLoop(float startTime /* src: GUESS
         return;
 
     int64_t count = triggerArr->triggers.size;
-    Struct_140ae9d30* filter = (Struct_140ae9d30*)((Struct_140ae9f10_a6*)contextPair[1])->unk88;
+    Struct_140ae9d30* filter = (Struct_140ae9d30*)((Struct_140ae9f10_a6*)contextPair[1])->triggerFilter;
     if (count <= 0)
         return;
 
@@ -432,12 +432,12 @@ void hkbClipGenerator::processCyclicTriggersNoLoop(float startTime /* src: GUESS
             uint8_t isOff = entry->isOff;
             float t;
             if (isOff) {
-                t = entry->unk00;
+                t = entry->localTime;
             } else {
-                if (entry->unk18 != 0)
-                    t = maxTime + entry->unk00;
+                if (entry->isRelativeToEnd != 0)
+                    t = maxTime + entry->localTime;
                 else
-                    t = entry->unk00;
+                    t = entry->localTime;
                 t = (t > 0.0f) ? t : 0.0f;
                 t = (t < maxTime) ? t : maxTime;
             }
@@ -446,9 +446,9 @@ void hkbClipGenerator::processCyclicTriggersNoLoop(float startTime /* src: GUESS
             float adj = (base + t) - base;
             if (!isOff && adj >= t0) {
                 if (endInclusive ? (t1 >= adj) : (t1 > adj)) {
-                    char* ctx = hkbBehaviorGraph_getNodeClone_ce660(((Struct_140ae9f10_a6_b*)contextPair[0])->unk58, (char*)this);
+                    char* ctx = hkbBehaviorGraph_getNodeClone_ce660(((Struct_140ae9f10_a6_b*)contextPair[0])->behaviorGraph, (char*)this);
                     Struct_140ae9f10_map* map = (Struct_140ae9f10_map*)queue->map;
-                    void* payload = entry->unk10;
+                    void* payload = entry->payload;
                     int64_t id = entry->index;
 
                     QueueElem elem;
@@ -458,10 +458,10 @@ void hkbClipGenerator::processCyclicTriggersNoLoop(float startTime /* src: GUESS
                     if (map) {
                         if (queue->useDirectMap != 0) {
                             if ((int32_t)id >= 0)
-                                id = ((int32_t*)map->unk10)[id];
+                                id = ((int32_t*)map->idTable)[id];
                         } else {
                             if ((int32_t)id >= 0)
-                                id = ((int64_t (*)(void* a1, int64_t startTime, int64_t endTime))hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault)(&map->unk20, (int32_t)id + 1, -1);
+                                id = ((int64_t (*)(void* a1, int64_t startTime, int64_t endTime))hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault)(&map->idMap, (int32_t)id + 1, -1);
                         }
                     }
                     elem.id = id;

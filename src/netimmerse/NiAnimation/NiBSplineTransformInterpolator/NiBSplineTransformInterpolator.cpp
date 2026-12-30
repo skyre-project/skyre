@@ -21,15 +21,15 @@ namespace {
 // Struct_140f7b1c0_source: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f7b1c0_source {
     unsigned char _pad_0[0x30];
-    unsigned int unk30;                 // 30
-    unsigned int unk34;                 // 34
-    unsigned int unk38;                 // 38
-    float unk3C;                        // 3C
+    unsigned int translateX;                 // 30  src: GUESS (low)
+    unsigned int translateY;                 // 34  src: GUESS (low)
+    unsigned int translateZ;                 // 38  src: GUESS (low)
+    float transformValueRotateW;                        // 3C  src: GUESS (low) (field of NiBSplineTransformInterpolator)
     unsigned char _pad_40[0xC];
-    unsigned int unk4C;                 // 4C
-    unsigned int unk50;                 // 50
-    unsigned int unk54;                 // 54
-    unsigned int unk58;                 // 58
+    unsigned int transformValueScale;                 // 4C  src: GUESS (low) (field of NiBSplineTransformInterpolator)
+    unsigned int transCPHandle;                 // 50  src: GUESS (low) (field of NiBSplineTransformInterpolator)
+    unsigned int rotCPHandle;                 // 54  src: GUESS (low) (field of NiBSplineTransformInterpolator)
+    unsigned int scaleCPHandle;                 // 58  src: GUESS (low) (field of NiBSplineTransformInterpolator)
     unsigned char _pad_5C[0x4];
 };
 static_assert(sizeof(Struct_140f7b1c0_source) == 0x60, "Struct_140f7b1c0_source layout");
@@ -147,14 +147,14 @@ void* NiBSplineTransformInterpolator::CreateClone(NiCloningProcess* cloning /* s
     TagScope scope(0x3F);
     NiBSplineTransformInterpolator_140f7b1c0* clone = new NiBSplineTransformInterpolator_140f7b1c0();  // src: GUESS (high)
     NiBSplineInterpolator_CopyMembers((NiBSplineInterpolator*)source, (NiBSplineInterpolator*)clone, cloning);  // src: GUESS (low)
-    *(uint32_t*)&clone->f30 = source->unk30;
-    *(uint32_t*)&clone->f34 = source->unk34;
-    *(uint32_t*)&clone->f38 = source->unk38;
-    _mm_storeu_ps(clone->rot, _mm_loadu_ps(&source->unk3C));
-    *(uint32_t*)&clone->f4C = source->unk4C;
-    clone->f50 = source->unk50;
-    clone->f54 = source->unk54;
-    clone->f58 = source->unk58;
+    *(uint32_t*)&clone->f30 = source->translateX;
+    *(uint32_t*)&clone->f34 = source->translateY;
+    *(uint32_t*)&clone->f38 = source->translateZ;
+    _mm_storeu_ps(clone->rot, _mm_loadu_ps(&source->transformValueRotateW));
+    *(uint32_t*)&clone->f4C = source->transformValueScale;
+    clone->f50 = source->transCPHandle;
+    clone->f54 = source->rotCPHandle;
+    clone->f58 = source->scaleCPHandle;
     return clone;  // src: GUESS (low)
 }
 

@@ -20,7 +20,7 @@ namespace {
 // Struct_140ff52b0_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ff52b0_found {
     unsigned char _pad_0[0x90];
-    unsigned long long unk90;  // 90
+    unsigned long long masterParticleSystem;  // 90  src: GUESS (low) (field of BSPSysMultiTargetEmitterCtlr)
 };
 static_assert(sizeof(Struct_140ff52b0_found) == 0x98, "Struct_140ff52b0_found layout");
 }
@@ -28,8 +28,8 @@ static_assert(sizeof(Struct_140ff52b0_found) == 0x98, "Struct_140ff52b0_found la
 namespace {
 // Struct_140ff52b0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ff52b0_node {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long key;           // 00  src: GUESS (medium)
+    unsigned long long clone;           // 08  src: GUESS (medium)
     unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ff52b0_node) == 0x18, "Struct_140ff52b0_node layout");
@@ -279,12 +279,12 @@ long long BSPSysMultiTargetEmitterCtlr::ProcessClone(NiCloningProcess* kCloning 
     if (buckets) {
         node = (Struct_140ff52b0_node*)(buckets + 3ULL * (hash & (unsigned)(*(unsigned*)((unsigned long long)kCloning + 0xc) - 1)));
         if (node->next) {
-            while (node->unk00 != (unsigned long long)this) {
+            while (node->key != (unsigned long long)this) {
                 node = (Struct_140ff52b0_node*)node->next;
                 if ((unsigned long long*)node == *(unsigned long long**)((unsigned long long)kCloning + 0x18))
                     goto LABEL_7;
             }
-            found = (Struct_140ff52b0_found*)node->unk08;
+            found = (Struct_140ff52b0_found*)node->clone;
         }
     }
 LABEL_7: {
@@ -294,16 +294,16 @@ LABEL_7: {
     if (buckets2 && (slotOffset = 3LL * (hash & (unsigned)(*(unsigned*)((unsigned long long)kCloning + 0xc) - 1)),
                      node = (Struct_140ff52b0_node*)(buckets2 + 3ULL * (hash & (unsigned)(*(unsigned*)((unsigned long long)kCloning + 0xc) - 1))),
                      node->next)) {
-        while (node->unk00 != unk90Key) {
+        while (node->key != unk90Key) {
             node = (Struct_140ff52b0_node*)node->next;
             if ((unsigned long long*)node == *(unsigned long long**)((unsigned long long)kCloning + 0x18)) {
-                found->unk90 = (unsigned long long)found;
+                found->masterParticleSystem = (unsigned long long)found;
                 return slotOffset;  // src: GUESS (low)
             }
         }
-        found->unk90 = node->unk08;
+        found->masterParticleSystem = node->clone;
     } else {
-        found->unk90 = (unsigned long long)found;
+        found->masterParticleSystem = (unsigned long long)found;
     }
     return slotOffset;  // src: GUESS (low)
 }

@@ -8,8 +8,8 @@ namespace {
 // Struct_1413f2020_cur: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_1413f2020_cur {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
+    unsigned long long text;           // 18  src: GUESS (medium)
+    unsigned long long textLength;           // 20  src: GUESS (medium)
     unsigned char _pad_28[0x20];
 };
 static_assert(sizeof(Struct_1413f2020_cur) == 0x48, "Struct_1413f2020_cur layout");
@@ -20,7 +20,7 @@ namespace {
 struct Struct_1413f2020_d {
     unsigned char _pad_0[0x30];
     unsigned long long count;           // 30  src: GUESS (low)
-    char* unk38;                        // 38
+    char* elements;                        // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1413f2020_d) == 0x40, "Struct_1413f2020_d layout");
 }
@@ -51,7 +51,7 @@ extern "C" int sub_1413f2020(char* root /* src: GUESS (medium) */, char* path /*
 
     Struct_1413f2020_d* d = (Struct_1413f2020_d*)node;
     unsigned long long first = pairs[0];
-    Struct_1413f2020_cur* cur = (Struct_1413f2020_cur*)d->unk38;
+    Struct_1413f2020_cur* cur = (Struct_1413f2020_cur*)d->elements;
     unsigned long long count = d->count;
     unsigned long long cap = (first == pairs[1]) ? 6ULL : ((long long)(pairs[2] - first) >> 4);
 
@@ -64,14 +64,14 @@ extern "C" int sub_1413f2020(char* root /* src: GUESS (medium) */, char* path /*
         }
     }
 
-    char* end = d->unk38 + 0x48ULL * d->count;
+    char* end = d->elements + 0x48ULL * d->count;
     if ((char*)cur == end)
         return err;
 
     while (*(unsigned int*)cur == 3) {
         unsigned long long* last = (unsigned long long*)pairs[1];
-        unsigned long long v0 = cur->unk18;
-        unsigned long long v1 = cur->unk20;
+        unsigned long long v0 = cur->text;
+        unsigned long long v1 = cur->textLength;
         unsigned long long tmp[2];
         tmp[0] = v0;
         tmp[1] = v1;
@@ -152,7 +152,7 @@ extern "C" int sub_1413f2020(char* root /* src: GUESS (medium) */, char* path /*
     next_iter:
         d = (Struct_1413f2020_d*)node;
         ++cur;
-        if ((char*)cur == d->unk38 + 0x48ULL * d->count)
+        if ((char*)cur == d->elements + 0x48ULL * d->count)
             return err;
     }
 

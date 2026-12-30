@@ -10,7 +10,7 @@ namespace {
 // Struct_14134dc00_c: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14134dc00_c {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char refCount[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14134dc00_c) == 0x10, "Struct_14134dc00_c layout");
 }
@@ -19,8 +19,8 @@ namespace {
 // Struct_14134dc00_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14134dc00_v10 {
     Struct_14134dc00_c* unk00;          // 00
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    int refCount;                          // 08  src: GUESS (medium)
+    int weakCount;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14134dc00_v10) == 0x10, "Struct_14134dc00_v10 layout");
 }
@@ -76,7 +76,7 @@ extern "C" void* sub_14134dc00(Struct_14134dc00* self, void** sharedSession /* s
     {
         Struct_14134dc00_c* c = (Struct_14134dc00_c*)sharedSession[1];
         if (c) {
-            _InterlockedIncrement((volatile long*)c->unk08);
+            _InterlockedIncrement((volatile long*)c->refCount);
             c = (Struct_14134dc00_c*)sharedSession[1];
         }
         s1.p = sharedSession[0];
@@ -91,7 +91,7 @@ extern "C" void* sub_14134dc00(Struct_14134dc00* self, void** sharedSession /* s
     {
         Struct_14134dc00_c* c = (Struct_14134dc00_c*)sharedSession[1];
         if (c) {
-            _InterlockedIncrement((volatile long*)c->unk08);
+            _InterlockedIncrement((volatile long*)c->refCount);
             c = (Struct_14134dc00_c*)sharedSession[1];
         }
         s2.p = sharedSession[0];
@@ -103,10 +103,10 @@ extern "C" void* sub_14134dc00(Struct_14134dc00* self, void** sharedSession /* s
 
     controlBlock = (Struct_14134dc00_v10*)sharedSession[1];
     if (controlBlock) {
-        if (_InterlockedExchangeAdd((volatile long*)&controlBlock->unk08, -1) == 1) {
+        if (_InterlockedExchangeAdd((volatile long*)&controlBlock->refCount, -1) == 1) {
             (*(void (**)(void*))(controlBlock->unk00))(controlBlock);
-            if (_InterlockedExchangeAdd((volatile long*)&controlBlock->unk0C, -1) == 1)
-                (*(void (**)(void*))(controlBlock->unk00)->unk08)(controlBlock);
+            if (_InterlockedExchangeAdd((volatile long*)&controlBlock->weakCount, -1) == 1)
+                (*(void (**)(void*))(controlBlock->unk00)->refCount)(controlBlock);
         }
     }
     return self;

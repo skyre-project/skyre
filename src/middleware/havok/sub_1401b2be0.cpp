@@ -9,9 +9,9 @@
 namespace {
 // Struct_1401b2be0_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401b2be0_p {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
+    void* entries;                        // 00  src: GUESS (medium)
+    unsigned int entryCount;                 // 08  src: GUESS (medium)
+    unsigned int capacityAndFlags;                 // 0C  src: GUESS (medium)
     long long blockStart;                    // 10  src: GUESS (low)
     int count;                          // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -41,8 +41,8 @@ extern "C" __int64 sub_1401b2be0(Struct_1401b2be0_p* self /* src: GUESS (medium)
     try {
         Struct_1401b2be0_p* p = self;
         __int64 blockStart = p->blockStart;
-        if (blockStart == (long long)p->unk00)
-            p->unk08 = 0;
+        if (blockStart == (long long)p->entries)
+            p->entryCount = 0;
         int count = p->count;
         hkMemoryRouter* value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         int byteSize = (0x30 * count + 0x7F) & 0xFFFFFF80;
@@ -51,13 +51,13 @@ extern "C" __int64 sub_1401b2be0(Struct_1401b2be0_p* self /* src: GUESS (medium)
             hkLifoAllocator_slowBlockFree(value, (void*)blockStart, size);
         else
             *(long long*)&value->stack.cur = blockStart;
-        p->unk08 = 0;
-        unsigned int r = p->unk0C;
+        p->entryCount = 0;
+        unsigned int r = p->capacityAndFlags;
         __int64 result = r;
         if ((int)r >= 0)
-            result = ((__int64 (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, p->unk00, 0x30 * (r & 0x3FFFFFFF));
-        p->unk00 = 0;
-        p->unk0C = 0x80000000;
+            result = ((__int64 (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, p->entries, 0x30 * (r & 0x3FFFFFFF));
+        p->entries = 0;
+        p->capacityAndFlags = 0x80000000;
         return result;
     } catch (...) {
         throw;

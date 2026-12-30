@@ -20,7 +20,7 @@ namespace {
 // Struct_140ce7e80_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ce7e80_data {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long secondText;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ce7e80_data) == 0x18, "Struct_140ce7e80_data layout");
 }
@@ -92,13 +92,13 @@ extern "C" void sub_140ce7e80(int* out /* src: GUESS (medium) */, const char* cf
                 if (count == 2) {
                     if (firstData) first = *(const char**)arr.data;
                     *out = atoi(first);
-                    if (((Struct_140ce7e80_data*)arr.data)->unk10) defaultStr = (char*)((Struct_140ce7e80_data*)arr.data)->unk10;
+                    if (((Struct_140ce7e80_data*)arr.data)->secondText) defaultStr = (char*)((Struct_140ce7e80_data*)arr.data)->secondText;
                     BSString_Set_0d710(out + 2, defaultStr, 0);
                 } else {
                     if (firstData) first = *(const char**)arr.data;
                     *out = atoi(first);
                     char* second = str_Empty_19;  // src: GUESS (medium) second field text
-                    if (((Struct_140ce7e80_data*)arr.data)->unk10) second = (char*)((Struct_140ce7e80_data*)arr.data)->unk10;
+                    if (((Struct_140ce7e80_data*)arr.data)->secondText) second = (char*)((Struct_140ce7e80_data*)arr.data)->secondText;
                     TempStdStr str;
                     _mm_storeu_si128((__m128i*)&str.size, _mm_load_si128((const __m128i*)kInt4_0_0_f_0));
                     *(char*)&str.buf[0] = 0;

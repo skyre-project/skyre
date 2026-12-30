@@ -7,7 +7,7 @@ namespace {
 // Struct_140d11a80_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d11a80_v5 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d11a80_v5) == 0x18, "Struct_140d11a80_v5 layout");
@@ -17,8 +17,8 @@ namespace {
 // Struct_140d11a80_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d11a80_a1 {
     void* name;                        // 00  src: GUESS (low)
-    unsigned char unk08[0x1];           // 08  src: SHAPE (embedded object: address only)
-    unsigned char unk09;                // 09
+    unsigned char memberValue[0x1];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned char propertyFlags;                // 09  src: GUESS (medium)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_140d11a80_a1) == 0x10, "Struct_140d11a80_a1 layout");
@@ -32,10 +32,10 @@ extern "C" char* sub_140d11a80(Struct_140d11a80_a1* self /* src: GUESS (medium) 
     Struct_140d105d0* unk00 = object->unk00;
     ++unk00->unk10;
     Struct_140d11a80_v5* oldName = (Struct_140d11a80_v5*)self->name;
-    if ((oldName->unk10)-- == 1)
+    if ((oldName->refCount)-- == 1)
         GASStringNode_ReleaseNode((Obj*)oldName);
     self->name = unk00;
-    GASValue_assign((unsigned char*)&self->unk08, (unsigned char*)&object->unk08);
-    self->unk09 = object->unk09;
+    GASValue_assign((unsigned char*)&self->memberValue, (unsigned char*)&object->unk08);
+    self->propertyFlags = object->unk09;
     return (char*)self;
 }

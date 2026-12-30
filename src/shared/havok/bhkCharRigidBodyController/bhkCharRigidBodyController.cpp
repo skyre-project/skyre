@@ -99,19 +99,19 @@ namespace {
 // Struct_14109a720_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14109a720_a2 {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int filterInfo;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
-    unsigned long long unk20;  // 20
+    unsigned long long world;  // 20  src: GUESS (medium)
     unsigned char _pad_28[0x98];
-    unsigned int unkC0;  // C0
+    unsigned int bodyFilterInfo;  // C0  src: GUESS (low)
     unsigned char _pad_C4[0x4];
-    unsigned long long unkC8;  // C8
+    unsigned long long shape;  // C8  src: GUESS (medium)
     unsigned char _pad_D0[0x28];
     unsigned int unkF8;  // F8
     unsigned char _pad_FC[0x4];
     unsigned char unk100[0x8];  // 100
     unsigned char _pad_108[0x28];
-    unsigned char unk130[0x8];  // 130
+    unsigned char rigidBodyCinfo[0x8];  // 130  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14109a720_a2) == 0x138, "Struct_14109a720_a2 layout");
 }
@@ -1026,12 +1026,12 @@ char bhkCharRigidBodyController::Initialize(char* initData /* src: GUESS (medium
     int idx = this->currentShapeIndex;
     RefObj* raw = (idx < 2 ? NiPtr(((RefObj**)this->shapes)[idx]) : NiPtr(nullptr)).p;
 
-    ((Struct_14109a720_a2*)initData)->unkC0 = ((Struct_14109a720_a2*)initData)->unk18;
-    ((Struct_14109a720_a2*)initData)->unkC8 = raw->unk10;
+    ((Struct_14109a720_a2*)initData)->bodyFilterInfo = ((Struct_14109a720_a2*)initData)->filterInfo;
+    ((Struct_14109a720_a2*)initData)->shape = raw->unk10;
     _mm_storeu_ps((float*)&((Struct_14109a720_a2*)initData)->unk100[0], _mm_loadu_ps(&((Struct_14109a720_this*)this)->unkF0));
     ((Struct_14109a720_a2*)initData)->unkF8 = 0x42480000;
 
-    ((bhkSerializable*)&this->charRigidBody)->Init((char*)&((Struct_14109a720_a2*)initData)->unk130[0]);
+    ((bhkSerializable*)&this->charRigidBody)->Init((char*)&((Struct_14109a720_a2*)initData)->rigidBodyCinfo[0]);
 
     RigidBody* rb = new RigidBody();
     if (rb) {
@@ -1063,7 +1063,7 @@ char bhkCharRigidBodyController::Initialize(char* initData /* src: GUESS (medium
         hkpCharacterRigidBody_setListener((char*)rigidHandle, (char*)((Struct_14109a720_this*)this)->__vftable_hkpCharacterRigidBodyListener);
     }
 
-    bhkWorld* worldObj = (bhkWorld*)((Struct_14109a720_a2*)initData)->unk20;
+    bhkWorld* worldObj = (bhkWorld*)((Struct_14109a720_a2*)initData)->world;
     if (worldObj) {
         this->SetWorldImpl(worldObj);
     }

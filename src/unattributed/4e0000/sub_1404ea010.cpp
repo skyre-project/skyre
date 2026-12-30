@@ -16,8 +16,8 @@ namespace {
 // Struct_1404ea010_n: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404ea010_n {
     unsigned char _pad_0[0x50];
-    void* unk50;                        // 50
-    Struct_1404ea010_n_unk58* unk58;    // 58
+    void* prevLink;                        // 50  src: GUESS (medium)
+    Struct_1404ea010_n_unk58* next;    // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404ea010_n) == 0x60, "Struct_1404ea010_n layout");
 }
@@ -27,12 +27,12 @@ extern "C" void sub_1404ea010(CombatNavmeshSearchT* self) {
         Struct_1404ea010_n* n = (Struct_1404ea010_n*)*head;
         if (!n)
             continue;
-        if (n->unk58)
-            n->unk58->unk50 = head;
-        char* next = n->unk58 ? *(char**)(*head + 0x58) : nullptr;
+        if (n->next)
+            n->next->unk50 = head;
+        char* next = n->next ? *(char**)(*head + 0x58) : nullptr;
         *head = next;
-        n->unk50 = nullptr;
-        n->unk58 = nullptr;
+        n->prevLink = nullptr;
+        n->next = nullptr;
         *(char**)&self->lastSearchedNode = (char*)n;
         *(char**)&self->bestNodeSoFar = (char*)n;
         return;

@@ -8,7 +8,7 @@ namespace {
 // Struct_1404d3000_entry_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404d3000_entry_2 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0x8];  // 08  src: SHAPE (embedded object: address only)
+    unsigned char mappedItem[0x8];  // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404d3000_entry_2) == 0x10, "Struct_1404d3000_entry_2 layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_1404d3000_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404d3000_entry {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404d3000_entry) == 0x18, "Struct_1404d3000_entry layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_1404d3000_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404d3000_self {
     unsigned char _pad_0[0x4];
-    unsigned char unk04[0x4];  // 04  src: SHAPE (embedded object: address only)
+    unsigned char capacityAndFree[0x4];  // 04  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404d3000_self) == 0x8, "Struct_1404d3000_self layout");
 }
@@ -43,10 +43,10 @@ extern "C" void sub_1404d3000(clib::BSTScatterTableBody* self /* src: GUESS (hig
             if (remaining) {
                 do {
                     --remaining;
-                    if (entry->unk10) {
+                    if (entry->next) {
                         // release the entry's owned payload, then mark it empty
-                        ((void (*)(void*, void*))EmptyFunction_d4590)(entry, ((Struct_1404d3000_entry_2*)entry)->unk08);
-                        entry->unk10 = 0;
+                        ((void (*)(void*, void*))EmptyFunction_d4590)(entry, ((Struct_1404d3000_entry_2*)entry)->mappedItem);
+                        entry->next = 0;
                     }
                     ++entry;
                 } while (remaining);
@@ -54,11 +54,11 @@ extern "C" void sub_1404d3000(clib::BSTScatterTableBody* self /* src: GUESS (hig
             }
             // free the whole entry block back to the heap
             ScrapHeap_Deallocate((ScrapHeap*)self->allocPad, entry);
-            *(u64*)((Struct_1404d3000_self*)self)->unk04 = 0;
+            *(u64*)((Struct_1404d3000_self*)self)->capacityAndFree = 0;
             self->entries = 0;
             self->good = 0;
         } else {
-            *(u64*)((Struct_1404d3000_self*)self)->unk04 = 0;
+            *(u64*)((Struct_1404d3000_self*)self)->capacityAndFree = 0;
             self->good = 0;
         }
     } catch (...) {

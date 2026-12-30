@@ -8,9 +8,9 @@
 namespace {
 // Struct_140b73370_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b73370_out {
-    void* unk00;                        // 00
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    void* points;                        // 00  src: GUESS (medium)
+    int pointCount;                          // 08  src: GUESS (medium)
+    int capacityAndFlags;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b73370_out) == 0x10, "Struct_140b73370_out layout");
 }
@@ -20,16 +20,16 @@ extern "C" char DAT_1420bce08[];
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140b73370(hkpLinearParametricCurve* self, Struct_140b73370_out* pathPoints /* name src: FO4_PDB */) {
     Struct_140b73370_out* out = pathPoints;
-    if ((out->unk0C & 0x3FFFFFFF) < self->points.size) {
-        if (out->unk0C >= 0)
-            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(out->unk00, (unsigned int)((out->unk0C & 0x3FFFFFFF) << 4));
+    if ((out->capacityAndFlags & 0x3FFFFFFF) < self->points.size) {
+        if (out->capacityAndFlags >= 0)
+            ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(out->points, (unsigned int)((out->capacityAndFlags & 0x3FFFFFFF) << 4));
         int allocBytes = self->points.size << 4;
-        out->unk00 = ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufAlloc(&allocBytes);
-        out->unk0C = allocBytes / 16;
+        out->points = ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufAlloc(&allocBytes);
+        out->capacityAndFlags = allocBytes / 16;
     }
-    char* result = (char*)out->unk00;
+    char* result = (char*)out->points;
     long long n = self->points.size;
-    out->unk08 = n;
+    out->pointCount = n;
     if ((int)n > 0) {
         __int64 v6 = (long long)self->points.data - (__int64)result;
         do {

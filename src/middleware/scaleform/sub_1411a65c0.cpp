@@ -10,7 +10,7 @@ namespace {
 // Struct_1411a65c0_seg_h: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1411a65c0_seg_h {
     unsigned char _pad_0[0x40];
-    unsigned char unk40[0x8];  // 40
+    unsigned char pageBits[0x8];  // 40  src: GUESS (medium)
 };
 }
 
@@ -19,9 +19,9 @@ namespace {
 struct Struct_1411a65c0_blk {
     unsigned char _pad_0[0x10];
     char* seg;                        // 10  src: GUESS (low)
-    unsigned int unk18;                 // 18
+    unsigned int sizeUnits;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
-    unsigned long long unk20;  // 20
+    unsigned long long largeSize;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411a65c0_blk) == 0x28, "Struct_1411a65c0_blk layout");
 }
@@ -31,19 +31,19 @@ extern "C" long long sub_1411a65c0(unsigned long long* alloc, Struct_141194860* 
     unsigned char sh = alloc[0];
     unsigned long long last = (seg->unk30 >> sh) - 1;
     seg->unk40 &= 0xFFFFFFFCu;
-    ((unsigned*)((Struct_1411a65c0_seg_h*)seg)->unk40)[(last >> 4)] &= ~(3u << ((unsigned char)(last + last) & 0x1E));
+    ((unsigned*)((Struct_1411a65c0_seg_h*)seg)->pageBits)[(last >> 4)] &= ~(3u << ((unsigned char)(last + last) & 0x1E));
     sh = alloc[0];
     unsigned long long n = seg->unk30 >> sh;
     Struct_1411a65c0_blk* blk = (Struct_1411a65c0_blk*)seg->unk38;
     unsigned long long bytes = n << sh;
     if (n >= 0x41) {
         *(unsigned*)((char*)blk + bytes - 4) = 0x41;
-        blk->unk18 = 0x41;
+        blk->sizeUnits = 0x41;
         *(unsigned long long*)((char*)blk + bytes - 0x10) = n;
-        blk->unk20 = n;
+        blk->largeSize = n;
     } else {
         *(unsigned*)((char*)blk + bytes - 4) = n;
-        blk->unk18 = n;
+        blk->sizeUnits = n;
     }
     blk->seg = (char*)seg;
     return GHeapFreeBin_Push((char*)(alloc + 2), (char*)blk);

@@ -6,10 +6,10 @@
 namespace {
 // Struct_141285a60_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141285a60_a2 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* entries;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_141285a60_a2) == 0x18, "Struct_141285a60_a2 layout");
@@ -58,9 +58,9 @@ extern "C" void sub_141285a60(char* Source, Struct_141285a60_a2* object /* src: 
     unsigned index;
     unsigned i;
     SplitStringIntoArray(Source, str_Dot, toks.d, 0);
-    if (object->unk00) {
+    if (object->entries) {
         BSTArrayHeapAllocator_Deallocate((void**)object);
-        object->unk10 = 0;
+        object->count = 0;
     }
     index = 0;
     for (i = count.n; index < count.n; i = count.n) {
@@ -72,9 +72,9 @@ extern "C" void sub_141285a60(char* Source, Struct_141285a60_a2* object /* src: 
         void* allocatorPair[2];
         allocatorPair[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         allocatorPair[1] = object;
-        unsigned slotIndex = BSTArrayBase_AddUninitialized(&object->unk10, (IAllocatorFunctor*)allocatorPair, object->unk08, 4);
+        unsigned slotIndex = BSTArrayBase_AddUninitialized(&object->count, (IAllocatorFunctor*)allocatorPair, object->capacity, 4);
         allocatorPair[0] = BSTArrayBase_IAllocatorFunctor_vftable;
-        *(int*)((char*)object->unk00 + 4 * slotIndex) = number;
+        *(int*)((char*)object->entries + 4 * slotIndex) = number;
         ++index;
     }
     void** cursor = (void**)toks.d[0];

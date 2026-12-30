@@ -16,8 +16,8 @@ namespace {
 // Struct_14133d630_a4: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14133d630_a4 {
     unsigned char _pad_0[0x28];
-    char* unk28;                        // 28
-    long long unk30;                    // 30
+    char* begin;                        // 28  src: GUESS (medium)
+    long long end;                    // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14133d630_a4) == 0x38, "Struct_14133d630_a4 layout");
 }
@@ -86,8 +86,8 @@ extern "C" long long sub_14133d630(char filterPlatform /* src: GUESS (low) */, c
             ArrGuard& arr = arrObj.a;
             CntGuard& cnt = arrObj.c;
             if (!bNetResultFromError && catalog) {
-                char* cursor = ((Struct_14133d630_a4*)catalog)->unk28;
-                if (cursor != cursor + 0x5768 * ((((Struct_14133d630_a4*)catalog)->unk30 - (long long)cursor) / 0x5768)) {
+                char* cursor = ((Struct_14133d630_a4*)catalog)->begin;
+                if (cursor != cursor + 0x5768 * ((((Struct_14133d630_a4*)catalog)->end - (long long)cursor) / 0x5768)) {
                     long long* nameSlot = (long long*)(cursor + 0xD60);
                     for (;;) {
                         bool skip = false;
@@ -118,8 +118,8 @@ extern "C" long long sub_14133d630(char filterPlatform /* src: GUESS (low) */, c
                         }
                         cursor += 0x5768;
                         nameSlot += 0xAED;
-                        char* b = ((Struct_14133d630_a4*)catalog)->unk28;
-                        if (cursor == b + 0x5768 * ((((Struct_14133d630_a4*)catalog)->unk30 - (long long)b) / 0x5768))
+                        char* b = ((Struct_14133d630_a4*)catalog)->begin;
+                        if (cursor == b + 0x5768 * ((((Struct_14133d630_a4*)catalog)->end - (long long)b) / 0x5768))
                             break;
                     }
                 }

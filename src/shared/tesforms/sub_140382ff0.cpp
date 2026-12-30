@@ -18,9 +18,9 @@ struct Opaque_140382ff0_comparer;
 namespace {
 // Struct_140382ff0_array: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140382ff0_array {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140382ff0_array) == 0x18, "Struct_140382ff0_array layout");
@@ -35,14 +35,14 @@ extern "C" void sub_140382ff0(Struct_140382ff0_array* array /* src: GUESS (mediu
     do {
         unsigned left = lo;  // src: GUESS (medium)
         unsigned right = hi;  // src: GUESS (medium)
-        const char** pivot = (const char**)(&((unsigned long long*)array->unk00)[(uint64_t)lo]);  // src: GUESS (medium)
+        const char** pivot = (const char**)(&((unsigned long long*)array->entries)[(uint64_t)lo]);  // src: GUESS (medium)
         if (lo < hi) {
             for (;;) {
-                if (_stricmp(((const char**)array->unk00)[right], *pivot) <= 0) {
+                if (_stricmp(((const char**)array->entries)[right], *pivot) <= 0) {
                     bool found = false;  // src: GUESS (medium)
                     for (;;) {
-                        if (_stricmp(((const char**)array->unk00)[left], *pivot) > 0) {
-                            const char** data = (const char**)array->unk00;  // src: GUESS (medium)
+                        if (_stricmp(((const char**)array->entries)[left], *pivot) > 0) {
+                            const char** data = (const char**)array->entries;  // src: GUESS (medium)
                             const char* tmp = data[left];  // src: GUESS (medium)
                             data[left] = data[right];
                             data[right] = tmp;
@@ -64,14 +64,14 @@ extern "C" void sub_140382ff0(Struct_140382ff0_array* array /* src: GUESS (mediu
         }
         {
             // Pivot swap: place the pivot at its final index.
-            const char** data = (const char**)array->unk00;  // src: GUESS (medium)
+            const char** data = (const char**)array->entries;  // src: GUESS (medium)
             const char* tmp = data[lo];  // src: GUESS (medium)
             data[lo] = data[right];
             data[right] = tmp;
         }
         if (right)
             sub_140382ff0(array, comparer, lo, right - 1);
-        if (right >= array->unk10 - 1)
+        if (right >= array->count - 1)
             return;
         lo = right + 1;
     } while (lo < hi);

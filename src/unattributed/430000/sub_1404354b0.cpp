@@ -11,7 +11,7 @@ namespace {
 // Struct_1404354b0_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404354b0_holder {
     unsigned char _pad_0[0x58];
-    void* unk58;  // 58
+    void* morphData;  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404354b0_holder) == 0x60, "Struct_1404354b0_holder layout");
 }
@@ -59,7 +59,7 @@ extern "C" char sub_1404354b0(BSFaceGenModel* faceGenModel /* src: GUESS (medium
     morphFlags = 0;
     char* modelPath = (char*)model->GetModel();  // src: GUESS (medium)
     if (!sub_140427f00(modelPath, &holder, &morphKey)) {
-        char* newHandle = (char*)holder->unk58;  // src: GUESS (medium)
+        char* newHandle = (char*)holder->morphData;  // src: GUESS (medium)
         BSFaceGenModelMeshData* meshData = faceGenModel->modelMeshData;  // src: GUESS (medium)
         NiRefObject* oldHandle = (NiRefObject*)meshData->charGenMorphs;  // src: GUESS (medium)
         if ((char*)oldHandle != newHandle) {
@@ -69,7 +69,7 @@ extern "C" char sub_1404354b0(BSFaceGenModel* faceGenModel /* src: GUESS (medium
             if (oldHandle && _InterlockedExchangeAdd((volatile long*)&oldHandle->_refCount, -1) == 1)
                 oldHandle->DeleteThis();
         }
-        result = BSFaceGenMorphDataHead_ApplyDynamicMorph(holder->unk58, (void*)morphHandle, ref->unk00, weight, 1);
+        result = BSFaceGenMorphDataHead_ApplyDynamicMorph(holder->morphData, (void*)morphHandle, ref->unk00, weight, 1);
     }
     Struct_1404354b0_holder* holderRef = holder;  // src: GUESS (medium)
     if (holder) {

@@ -22,7 +22,7 @@ namespace {
 // Struct_1415a6150_morphDeltas: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415a6150_morphDeltas {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* buffer;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415a6150_morphDeltas) == 0x10, "Struct_1415a6150_morphDeltas layout");
 }
@@ -58,7 +58,7 @@ extern "C" unsigned* sub_1415a6150(Struct_1415a6150_morphDeltas* morphDeltas /* 
     const unsigned whole = vertCount & 0xFFFFFFFCu;  // src: GUESS (high) count rounded down to blocks of four
     if (whole != 0) {
         do {
-            short* d = (short*)morphDeltas->unk08;  // src: GUESS (medium) delta data pointer
+            short* d = (short*)morphDeltas->buffer;  // src: GUESS (medium) delta data pointer
             unsigned k = 0;  // src: GUESS (medium) vertex index within block
             char used;  // src: GUESS (medium) block is used
             for (;;) {
@@ -83,7 +83,7 @@ extern "C" unsigned* sub_1415a6150(Struct_1415a6150_morphDeltas* morphDeltas /* 
                             unsigned i = nBytes++;  // src: GUESS (medium) output index
                             lim = b;
                             run -= b;
-                            (((char*)runBytes->unk08))[i] = b;
+                            (((char*)runBytes->buffer))[i] = b;
                         } while (run < 0);
                     }
                 } else {
@@ -94,7 +94,7 @@ extern "C" unsigned* sub_1415a6150(Struct_1415a6150_morphDeltas* morphDeltas /* 
                         unsigned i = nBytes++;  // src: GUESS (medium) output index
                         lim = b;
                         run -= b;
-                        (((char*)runBytes->unk08))[i] = b;
+                        (((char*)runBytes->buffer))[i] = b;
                     } while (run > 0);
                 }
                 kind = used;
@@ -102,7 +102,7 @@ extern "C" unsigned* sub_1415a6150(Struct_1415a6150_morphDeltas* morphDeltas /* 
             }
             run += step;
             if (run > 0) {
-                char* base = (char*)morphDeltas->unk08;  // src: GUESS (medium) delta data base
+                char* base = (char*)morphDeltas->buffer;  // src: GUESS (medium) delta data base
                 char* dst = (char*)&((Struct_1415a6150_base_el*)base)[nKept];  // src: GUESS (medium) compaction destination
                 char* src = (char*)&((Struct_1415a6150_base_el*)base)[pos];  // src: GUESS (medium) block source
                 if (dst && src) {
@@ -124,7 +124,7 @@ extern "C" unsigned* sub_1415a6150(Struct_1415a6150_morphDeltas* morphDeltas /* 
                     unsigned i = nBytes++;  // src: GUESS (medium) output index
                     lim = b;
                     run -= b;
-                    (((char*)runBytes->unk08))[i] = b;
+                    (((char*)runBytes->buffer))[i] = b;
                 } while (run < 0);
             } else {
                 char lim = 0x7F;  // src: GUESS (medium) clamp bound for used runs
@@ -134,7 +134,7 @@ extern "C" unsigned* sub_1415a6150(Struct_1415a6150_morphDeltas* morphDeltas /* 
                     unsigned i = nBytes++;  // src: GUESS (medium) output index
                     lim = b;
                     run -= b;
-                    (((char*)runBytes->unk08))[i] = b;
+                    (((char*)runBytes->buffer))[i] = b;
                 } while (run > 0);
             }
         }
@@ -144,7 +144,7 @@ extern "C" unsigned* sub_1415a6150(Struct_1415a6150_morphDeltas* morphDeltas /* 
         *keptCount = nKept;
         return runCount;  // src: GUESS (low)
     }
-    char* base = (char*)morphDeltas->unk08;  // src: GUESS (medium) delta data base
+    char* base = (char*)morphDeltas->buffer;  // src: GUESS (medium) delta data base
     unsigned rest = vertCount - pos;  // src: GUESS (medium) tail vertices not yet processed
     char* dst = (char*)&((Struct_1415a6150_base_el*)base)[nKept];  // src: GUESS (medium) tail destination
     if (6 * rest != 0) {

@@ -17,11 +17,11 @@ namespace {
 // Struct_140cf6c80_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cf6c80_owner {
     unsigned char _pad_0[0x38];
-    unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
-    unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
-    unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
-    unsigned char unk50[0x8];           // 50  src: SHAPE (embedded object: address only)
-    unsigned char unk58[0x8];           // 58  src: SHAPE (embedded object: address only)
+    unsigned char listSentinel[0x8];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char sentinelNext[0x8];           // 40  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char sentinelFlags[0x8];           // 48  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char sentinelPrev[0x8];           // 50  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char lastPtr[0x8];           // 58  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cf6c80_owner) == 0x60, "Struct_140cf6c80_owner layout");
 }
@@ -49,16 +49,16 @@ extern "C" void sub_140cf6c80(char* self) {
         return;
     }
     Struct_140cf6c80_owner* owner = (Struct_140cf6c80_owner*)(P(self + 8));
-    if (((*(unsigned int*)&owner->unk48 >> 0x1b) & 1) == 0) {
-        *(char**)&owner->unk58 = (char*)&owner->unk38;
+    if (((*(unsigned int*)&owner->sentinelFlags >> 0x1b) & 1) == 0) {
+        *(char**)&owner->lastPtr = (char*)&owner->listSentinel;
         char* head = P(self + 8) + 0x38;
         P(P(self + 8) + 0x50) = head;
         P(P(self + 8) + 0x40) = head;
         U32(P(self + 8) + 0x48) |= 0x8000000;
         (*(Fn3*)*(void**)self)(self, P(self + 8), 0);  // 0: release (retail: r8d = 0 on both ways)
         owner = (Struct_140cf6c80_owner*)(P(self + 8));
-        while (*(char**)&owner->unk40 != (char*)&owner->unk38) {
-            char* node = *(char**)&owner->unk40;
+        while (*(char**)&owner->sentinelNext != (char*)&owner->listSentinel) {
+            char* node = *(char**)&owner->sentinelNext;
             P(P(node + 0x18) + 8) = P(node + 8);
             P(P(node + 8) + 0x18) = P(node + 0x18);
             unsigned nf = U32(node + 0x10);
@@ -71,9 +71,9 @@ extern "C" void sub_140cf6c80(char* self) {
             sub_140cf6c80(node);
             owner = (Struct_140cf6c80_owner*)(P(self + 8));
         }
-        *(unsigned int*)&owner->unk48 &= 0x77ffffff;
-        *(char**)&owner->unk40 = 0;
-        *(int*)&owner->unk50 = -1;
+        *(unsigned int*)&owner->sentinelFlags &= 0x77ffffff;
+        *(char**)&owner->sentinelNext = 0;
+        *(int*)&owner->sentinelPrev = -1;
     } else {
         (*(Fn3*)*(void**)self)(self, owner, 0);
     }

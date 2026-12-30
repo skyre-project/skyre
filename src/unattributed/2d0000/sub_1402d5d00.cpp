@@ -6,10 +6,10 @@ namespace {
 // Struct_1402d5d00_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402d5d00_self {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int bucketCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;  // +10
-    unsigned int unk18;  // 18
+    void* buckets;  // +10  src: GUESS (medium)
+    unsigned int itemCount;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1402d5d00_self) == 0x20, "Struct_1402d5d00_self layout");
@@ -18,23 +18,23 @@ static_assert(sizeof(Struct_1402d5d00_self) == 0x20, "Struct_1402d5d00_self layo
 namespace {
 // Struct_1402d5d00_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402d5d00_node {
-    void* unk00;  // 00
+    void* next;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402d5d00_node) == 0x8, "Struct_1402d5d00_node layout");
 }
 
 extern "C" void sub_1402d5d00(Struct_1402d5d00_self* self) {
-    if (self->unk08 != 0) {
+    if (self->bucketCount != 0) {
         unsigned int bucket = 0;  // src: GUESS (medium)
         do {
-            while (((void**)self->unk10)[bucket] != 0) {
-                Struct_1402d5d00_node* node = (Struct_1402d5d00_node*)((void**)self->unk10)[bucket];  // src: GUESS (medium)
-                ((void**)self->unk10)[bucket] = node->unk00;
+            while (((void**)self->buckets)[bucket] != 0) {
+                Struct_1402d5d00_node* node = (Struct_1402d5d00_node*)((void**)self->buckets)[bucket];  // src: GUESS (medium)
+                ((void**)self->buckets)[bucket] = node->next;
                 ((void (*)(void*, void*))(*(NiTMapBase_vtbl**)self)->ClearValue)(self, node);
                 ((void (*)(void*, void*))(*(NiTMapBase_vtbl**)self)->DeleteItem)(self, node);
             }
             bucket = bucket + 1;
-        } while (bucket < self->unk08);
+        } while (bucket < self->bucketCount);
     }
-    self->unk18 = 0;
+    self->itemCount = 0;
 }

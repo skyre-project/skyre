@@ -6,7 +6,7 @@ namespace {
 // Struct_1412557e0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412557e0_a1 {
     unsigned char _pad_0[0xC8];
-    void* unkC8;  // C8
+    void* platform;  // C8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412557e0_a1) == 0xD0, "Struct_1412557e0_a1 layout");
 }
@@ -15,7 +15,7 @@ namespace {
 // Struct_1412557e0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412557e0_a2 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* callback;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412557e0_a2) == 0x40, "Struct_1412557e0_a2 layout");
 }
@@ -25,7 +25,7 @@ extern "C" long long sub_1412557e0(Struct_1412557e0_a1* self /* src: GUESS (medi
     long long result = -1;
     try {
         if (((char*)self)[9]) {
-            void* unkC8 = self->unkC8;
+            void* unkC8 = self->platform;
             if (unkC8) {
                 // splitlocal_fix: retail stack record rsp+0x28..0x68 {buf (retail v9) +0x0, v10 +0x38} as ONE object (were separate locals)
                 alignas(16) unsigned char slf_buf[0x8 + 0x40];
@@ -36,18 +36,18 @@ extern "C" long long sub_1412557e0(Struct_1412557e0_a1* self /* src: GUESS (medi
                 slf_buf_t1& copy = *reinterpret_cast<slf_buf_t1*>(slf_buf + 0x8 + 0x38);
                 static_assert(sizeof(slf_buf_t1) <= 0x8, "splitlocal_fix: v10 overruns its retail slot");
                 copy = 0;
-                void* obj = object->unk38;
+                void* obj = object->callback;
                 if (obj) {
                     copy = (void*)(*(long long (**)(void*, void*))(*(char**)obj))(obj, buf);
-                    unkC8 = self->unkC8;
+                    unkC8 = self->platform;
                 }
                 result = BSPlatform_BSBethesdaPlatform_RequestFollowed_bd9c0(unkC8, buf);
             }
         }
-        void* unk38 = object->unk38;
+        void* unk38 = object->callback;
         if (unk38) {
             (*(void (**)(void*, bool))(*(char**)unk38 + 0x20))(unk38, (char*)unk38 != (char*)object);
-            object->unk38 = 0;
+            object->callback = 0;
         }
     } catch (...) {
         throw;

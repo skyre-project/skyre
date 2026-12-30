@@ -6,7 +6,7 @@ namespace {
 // Struct_140a896f0_b: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a896f0_b {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long end;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a896f0_b) == 0x10, "Struct_140a896f0_b layout");
 }
@@ -16,8 +16,8 @@ namespace {
 struct Struct_140a896f0_a2 {
     unsigned long long next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long length;           // 10  src: GUESS (medium)
+    unsigned long long capacity;           // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a896f0_a2) == 0x20, "Struct_140a896f0_a2 layout");
 }
@@ -33,11 +33,11 @@ extern "C" void* sub_140a896f0(Json__BuiltStyledStreamWriter* self /* src: GUESS
         if ((char*)self->unk20 == unk18)
             return std_vector_std_string_Emplace_reallocate_0e7e0((Vec*)b, unk18, object);
         void* result = std_string_ctor_0cbc0((unsigned long long*)unk18, (unsigned long long*)object);
-        b->unk08 += 0x20;
+        b->end += 0x20;
         return result;
     } else {
-        unsigned long long n = object->unk10;
-        if (object->unk18 >= 0x10u)
+        unsigned long long n = object->length;
+        if (object->capacity >= 0x10u)
             object = (Struct_140a896f0_a2*)object->next;
         return std_Insert_string(self->sout, object, n);
     }

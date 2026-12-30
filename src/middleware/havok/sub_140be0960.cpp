@@ -12,10 +12,10 @@ namespace {
 // Struct_140be0960_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140be0960_self {
     unsigned char _pad_0[0x40];
-    void* unk40;                        // 40
-    unsigned char unk48;                // 48
+    void* buckets;                        // 40  src: GUESS (medium)
+    unsigned char head;                // 48  src: GUESS (medium)
     unsigned char _pad_49[0x7];
-    void* unk50;                        // 50
+    void* tail;                        // 50  src: GUESS (medium)
     int unk58;                          // 58
     unsigned char _pad_5C[0x4];
 };
@@ -104,12 +104,12 @@ struct QNode {
 }
 
 extern "C" char* sub_140be0960(Struct_140be0960_self* self) {
-    QNode** head = (QNode**)(&self->unk48);
+    QNode** head = (QNode**)(&self->head);
     QNode* n = *head;
     if (!n) return 0;
     char* item = (char*)n->key;
     *head = n->next;
-    if (!*head) self->unk50 = head;
+    if (!*head) self->tail = head;
     int cnt = (*(int (**)(char*, int))(*(char**)item + 0x40))(item, self->unk58);
     HkLocalArray arr(cnt);
     Out out;
@@ -120,16 +120,16 @@ extern "C" char* sub_140be0960(Struct_140be0960_self* self) {
         void* key = out.arr->data[i].key;
         unsigned h;
         BSCRC32_CRC_8Bytes(&h, key);
-        QNode** b = (QNode**)(self->unk40) + (h & 0x1ff);
+        QNode** b = (QNode**)(self->buckets) + (h & 0x1ff);
         QNode* c;
         for (c = *b; c; c = c->chain)
             if (c->key == key) goto next;
         c = (QNode*)BSTScrapBlockPool_Record0x18_Allocate((char*)self);
         c->chain = *b;
         c->key = key;
-        (((QNode*)self->unk50))->next = c;
+        (((QNode*)self->tail))->next = c;
         *b = c;
-        self->unk50 = c;
+        self->tail = c;
     next:;
     }
     return item;

@@ -8,10 +8,10 @@ namespace {
 // Struct_1414add10_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414add10_table {
     unsigned char _pad_0[0x4];
-    int unk04;                          // 04
+    int capacity;                          // 04  src: GUESS (medium)
     int freeCount;                          // 08  src: GUESS (low)
     unsigned int freeIndex;                 // 0C  src: GUESS (medium)
-    void* unk10;                        // 10
+    void* sentinel;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
     void* buckets;  // 20  src: GUESS (low)
 };
@@ -44,7 +44,7 @@ top:
         HashMap_Resize(self);
         goto top;
     }
-    mask = table->unk04 - 1;
+    mask = table->capacity - 1;
     index = keyHash & (unsigned)mask;
     bucket = buckets + index;
     if (bucket->next) {
@@ -53,7 +53,7 @@ top:
             if (node->key == *key)
                 return false;
             node = node->next;
-        } while (node != (HNode*)table->unk10);
+        } while (node != (HNode*)table->sentinel);
 
         unsigned freeCount = table->freeCount;  // src: GUESS (low) free-slot counter
         HNode* freeSlot = 0;  // src: GUESS (low) free node found by scan
@@ -79,7 +79,7 @@ top:
 
         unsigned homeHash;  // src: GUESS (low) hash of colliding entry
         BSCRC32_CRC_8Bytes(&homeHash, bucket->key);
-        HNode* home = buckets + (homeHash & (unsigned)(table->unk04 - 1));  // src: GUESS (medium) colliding entry's home bucket
+        HNode* home = buckets + (homeHash & (unsigned)(table->capacity - 1));  // src: GUESS (medium) colliding entry's home bucket
         if (bucket == home) {
             HNode* nextNode = bucket->next;  // src: GUESS (low) saved chain link
             BSFixedString_ctor_b1040(freeSlot, key);
@@ -94,7 +94,7 @@ top:
             _mm_storeu_si128((__m128i*)freeSlot, _mm_loadu_si128((const __m128i*)bucket));
             freeSlot->next = bucket->next;
             home->next = freeSlot;
-            HNode* head = (HNode*)table->unk10;  // src: GUESS (low) saved list head
+            HNode* head = (HNode*)table->sentinel;  // src: GUESS (low) saved list head
             BSFixedString_ctor_b1040(bucket, key);
             bucket->val = *value;
             if (*value)
@@ -102,7 +102,7 @@ top:
             bucket->next = head;
         }
     } else {
-        HNode* head = (HNode*)table->unk10;  // src: GUESS (low) saved list head
+        HNode* head = (HNode*)table->sentinel;  // src: GUESS (low) saved list head
         BSFixedString_ctor_b1040(bucket, key);
         bucket->val = *value;
         if (*value)

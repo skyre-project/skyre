@@ -26,7 +26,7 @@ namespace {
 // Struct_14048c4d0_arContext: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14048c4d0_arContext {
     unsigned char _pad_0[0x21];
-    signed char unk21;  // 21
+    signed char shouldReevaluate;  // 21  src: GUESS (low)
 };
 }
 
@@ -34,7 +34,7 @@ namespace {
 // Struct_14048c4d0_ownerRef2: the fields this code uses; src: SHAPE (confidence: low, one object only because its slots are read by fixed numbers; 1 accesses, class not known)
 struct Struct_14048c4d0_ownerRef2 {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long parameterContext;  // 10  src: GUESS (low)
 };
 }
 
@@ -42,7 +42,7 @@ namespace {
 // Struct_14048c4d0_arContext_b: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14048c4d0_arContext_b {
     unsigned char _pad_0[0xF8];
-    char* unkF8;  // F8
+    char* currentProcess;  // F8  src: GUESS (medium)
 };
 }
 
@@ -59,7 +59,7 @@ namespace {
 // Struct_14048c4d0_ownerBits: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14048c4d0_ownerBits {
     unsigned char _pad_0[0xF8];
-    char* unkF8;  // F8
+    char* currentProcess;  // F8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14048c4d0_ownerBits) == 0x100, "Struct_14048c4d0_ownerBits layout");
 }
@@ -121,14 +121,14 @@ void BGSProcedureTreeRandom::Process(uint64_t** arContext /* name src: FO4_PDB *
     bool advanced = false;  // src: GUESS (medium) set once the index has moved past a candidate
     u64 ownerBits = **arContext;  // src: GUESS (low)
     u64 stepKey = (u64)stepList->childState;  // src: GUESS (low) cached key from the sequence
-    PackageProcedureNodeState* curNode = (PackageProcedureNodeState*)AIProcess_GetActorPackage(((Struct_14048c4d0_ownerBits*)ownerBits)->unkF8);  // src: GUESS (medium) node for the owner
+    PackageProcedureNodeState* curNode = (PackageProcedureNodeState*)AIProcess_GetActorPackage(((Struct_14048c4d0_ownerBits*)ownerBits)->currentProcess);  // src: GUESS (medium) node for the owner
     u64 resNodeKey = 0;  // src: GUESS (medium) key of the node after execution
     PackageProcedureNodeState* startNode = curNode;  // src: GUESS (medium) node captured before execution
     PackageProcedureNodeState* prevNode = curNode;  // src: GUESS (medium) node to compare against after execution
     u64 startKey = curNode ? (u64)curNode->package : 0;  // src: GUESS (medium) key captured before execution
 
     BGSProcedureTreeProcedure* chosen;  // src: GUESS (medium) step selected for execution
-    if (!stepKey || ((Struct_14048c4d0_arContext*)(*arContext))->unk21 != 0) {
+    if (!stepKey || ((Struct_14048c4d0_arContext*)(*arContext))->shouldReevaluate != 0) {
         ConditionEvalParams evalParams;  // src: GUESS (low) condition evaluation block
         ConditionCheckParams_ctor((char*)&evalParams);
         u64* ownerRef = *arContext;  // src: GUESS (low)
@@ -137,7 +137,7 @@ void BGSProcedureTreeRandom::Process(uint64_t** arContext /* name src: FO4_PDB *
         u64* ownerRef2 = *arContext;  // src: GUESS (low)
         chosen = nullptr;
         evalParams.unk20 = *ownerRef2;
-        evalParams.unk30 = ((Struct_14048c4d0_ownerRef2*)ownerRef2)->unk10;
+        evalParams.unk30 = ((Struct_14048c4d0_ownerRef2*)ownerRef2)->parameterContext;
         if (stepList->permutationArrayIndex < stepList->permutationA.size) {
             while (true) {
                 uint32_t idx = ((unsigned int (*)(char*))(*(const BGSProcedureTreeRandomExecState_vtbl**)((char*)stepList))->vf9)((char*)stepList);
@@ -167,7 +167,7 @@ void BGSProcedureTreeRandom::Process(uint64_t** arContext /* name src: FO4_PDB *
 
     bool needComplete = false;  // src: GUESS (medium) set when the step must be finished
     if (chosen) {
-        uint8_t flag21 = ((Struct_14048c4d0_arContext*)(*arContext))->unk21;
+        uint8_t flag21 = ((Struct_14048c4d0_arContext*)(*arContext))->shouldReevaluate;
         if (!stepKey) {
             stepKey = ((unsigned long long (*)(char*))(*(const IProcedureTreeItem_vtbl**)((char*)chosen))->CreateExecState)((char*)chosen);
             BGSProcedureTreeOneChildExecState_SetChildState((char*)stepList, stepKey, arContext);
@@ -184,7 +184,7 @@ void BGSProcedureTreeRandom::Process(uint64_t** arContext /* name src: FO4_PDB *
         callArg.unk10 = 0;
         ((void (*)(char*, StepCallArg*))(*(const IProcedureTreeItem_vtbl**)chosen)->Process)((char*)chosen, &callArg);
 
-        PackageProcedureNodeState* resNode = (PackageProcedureNodeState*)AIProcess_GetActorPackage(((Struct_14048c4d0_arContext_b*)(**arContext))->unkF8);  // src: GUESS (medium) node after execution
+        PackageProcedureNodeState* resNode = (PackageProcedureNodeState*)AIProcess_GetActorPackage(((Struct_14048c4d0_arContext_b*)(**arContext))->currentProcess);  // src: GUESS (medium) node after execution
         if (resNode)
             resNodeKey = (u64)resNode->package;
         if (resNode != prevNode || resNodeKey != startKey)
@@ -192,7 +192,7 @@ void BGSProcedureTreeRandom::Process(uint64_t** arContext /* name src: FO4_PDB *
 
         if ((uint8_t)callArg.unk10 != 0) {
             if ((this->isRepeating & 1) != 0) {
-                AIProcess_SetSandboxLocation(((Struct_14048c4d0_arContext_b*)(**arContext))->unkF8, nullptr);
+                AIProcess_SetSandboxLocation(((Struct_14048c4d0_arContext_b*)(**arContext))->currentProcess, nullptr);
                 BGSProcedureTreeOneChildExecState_SetChildState((char*)stepList, 0, arContext);
                 if (this->tryEachBeforeRepeating != 0)
                     ++stepList->permutationArrayIndex;

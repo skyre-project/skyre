@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_1403af760_unk00) == 0x2A0C, "Struct_1403af760_unk00 
 namespace {
 // Struct_1403af760_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403af760_tls {
-    Struct_1403af760_unk00* unk00;  // 00
+    Struct_1403af760_unk00* tlsBlock;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403af760_tls) == 0x8, "Struct_1403af760_tls layout");
 }
@@ -25,7 +25,7 @@ static_assert(sizeof(Struct_1403af760_tls) == 0x8, "Struct_1403af760_tls layout"
 namespace {
 // Struct_1403af760_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403af760_list {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -36,8 +36,8 @@ static_assert(sizeof(Struct_1403af760_list) == 0x18, "Struct_1403af760_list layo
 namespace {
 // Struct_1403af760_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403af760_record {
-    long long unk00;                    // 00
-    unsigned char unk08;                // 08
+    long long item;                    // 00  src: GUESS (medium)
+    unsigned char chance;                // 08  src: GUESS (medium)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_1403af760_record) == 0x10, "Struct_1403af760_record layout");
@@ -89,14 +89,14 @@ extern "C" long long sub_1403af760(char* table /* src: GUESS (medium) */, BSAnim
     if (list) {
         unsigned count = list->count;  // src: GUESS (medium) element count
         if (count) {
-            unsigned char** cur = (unsigned char**)list->unk00;  // src: GUESS (medium) element iterator
+            unsigned char** cur = (unsigned char**)list->entries;  // src: GUESS (medium) element iterator
             unsigned char** end = cur + count;  // src: GUESS (medium) end iterator
             if (cur != end) {
                 Struct_1403af760_tls* tls = (Struct_1403af760_tls*)((char**)__readgsqword(0x58) + g_tls_index);  // src: GUESS (low) TLS slot
                 while (1) {
                     Struct_1403af760_record* record = (Struct_1403af760_record*)*cur;  // src: GUESS (medium) candidate record
                     if (record) {
-                        if (ImageSpaceEffectTemporalAA_Render_guard > tls->unk00->unk2A08) {
+                        if (ImageSpaceEffectTemporalAA_Render_guard > tls->tlsBlock->unk2A08) {
                             crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
                             if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
                                 MersenneTwister_ctor(g_MersenneTwister);
@@ -104,8 +104,8 @@ extern "C" long long sub_1403af760(char* table /* src: GUESS (medium) */, BSAnim
                                 crt_Init_thread_footer(&ImageSpaceEffectTemporalAA_Render_guard);
                             }
                         }
-                        if (BSRandom_UnsignedInt(g_MersenneTwister, 0x64) < record->unk08)
-                            return record->unk00;
+                        if (BSRandom_UnsignedInt(g_MersenneTwister, 0x64) < record->chance)
+                            return record->item;
                     }
                     if (++cur == end)
                         return result;

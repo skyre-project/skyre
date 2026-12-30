@@ -13,7 +13,7 @@ namespace {
 // BSString as this function builds it; src: SHAPE (data pointer + dword, 0x10 bytes)
 struct Struct_1405835c0_string {
     char* data;                         // 00
-    unsigned int unk08;                 // 08
+    unsigned int lengthAndCapacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_0C[0x4];
 };
 static_assert(sizeof(Struct_1405835c0_string) == 0x10, "Struct_1405835c0_string layout");
@@ -109,7 +109,7 @@ extern "C" bool sub_1405835c0(Struct_1405835c0_owner* owner /* src: GUESS (mediu
     Struct_1405835c0_node* node = (Struct_1405835c0_node*)MemoryManager_Allocate_size_align_aligned(Heap(), 0x48, 0, false);
     if (node) {
         node->name.data = nullptr;
-        node->name.unk08 = 0;
+        node->name.lengthAndCapacity = 0;
         BSString_Set_0d710(&node->name, ownerName, 0);
         node->namesBegin = nullptr;
         node->namesEnd = nullptr;
@@ -147,14 +147,14 @@ extern "C" bool sub_1405835c0(Struct_1405835c0_owner* owner /* src: GUESS (mediu
 
         Struct_1405835c0_string temp;
         temp.data = nullptr;
-        temp.unk08 = 0;
+        temp.lengthAndCapacity = 0;
         BSString_Set_0d710(&temp, itemName, 0);
         Struct_1405835c0_string* slot = node->namesEnd;
         if (node->namesCap == slot) {
             std_vector_BSString_EmplaceReallocate(&node->namesBegin, slot, &temp);
         } else {
             slot->data = nullptr;
-            slot->unk08 = 0;
+            slot->lengthAndCapacity = 0;
             BSString_Set_0d710(slot, OrEmpty(temp.data), 0);
             node->namesEnd += 1;
         }

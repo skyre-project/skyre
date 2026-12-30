@@ -7,7 +7,7 @@ namespace {
 // Struct_140ab5750_t: the fields this code uses; src: SHAPE (3 accesses, class not known)
 struct Struct_140ab5750_t {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int hashMod;  // 0C  src: GUESS (medium)
 };
 }
 
@@ -21,8 +21,8 @@ struct Struct_140ab5750_t_el {
 namespace {
 // Struct_140ab5750_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ab5750_slot {
-    unsigned long long unk00;           // 00
-    void* unk08;                        // 08
+    unsigned long long hash;           // 00  src: GUESS (medium)
+    void* key;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ab5750_slot) == 0x10, "Struct_140ab5750_slot layout");
 }
@@ -31,14 +31,14 @@ extern "C" unsigned long long sub_140ab5750(char** t, const char* key) {
     unsigned long long h = 0;
     for (const char* p = key; *p; p++) h = h * 0x1f + (long long)*p;
     unsigned long long hh = h & 0x7fffffffffffffffULL;
-    unsigned long long i = (long long)((Struct_140ab5750_t*)t)->unk0C & hh;
+    unsigned long long i = (long long)((Struct_140ab5750_t*)t)->hashMod & hh;
     Struct_140ab5750_slot* slot = (Struct_140ab5750_slot*)&((Struct_140ab5750_t_el*)(*t))[i];
-    unsigned long long e = slot->unk00;
+    unsigned long long e = slot->hash;
     while (e != 0xffffffffffffffffULL) {
-        if (e == hh && hkString_strCmp(key, slot->unk08) == 0) return i;
-        i = (i + 1) & (long long)((Struct_140ab5750_t*)t)->unk0C;
+        if (e == hh && hkString_strCmp(key, slot->key) == 0) return i;
+        i = (i + 1) & (long long)((Struct_140ab5750_t*)t)->hashMod;
         slot = (Struct_140ab5750_slot*)&((Struct_140ab5750_t_el*)(*t))[i];
-        e = slot->unk00;
+        e = slot->hash;
     }
-    return (long long)(((Struct_140ab5750_t*)t)->unk0C + 1);
+    return (long long)(((Struct_140ab5750_t*)t)->hashMod + 1);
 }

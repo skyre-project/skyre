@@ -13,16 +13,16 @@ struct Opaque_140e2f6f0_extra;
 namespace {
 // Struct_140e2f6f0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e2f6f0_self {
-    long long unk00;                    // 00
-    unsigned int unk08;                 // 08
+    long long lines;                    // 00  src: GUESS (low)
+    unsigned int lineCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0xC];
-    void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* batchPackage;                        // 18  src: GUESS (low)
+    void* fontCacheManager;                        // 20  src: GUESS (low)
     unsigned char _pad_28[0x60];
-    unsigned char unk88;  // 88
+    unsigned char flags;  // 88  src: GUESS (medium)
     unsigned char _pad_89[0x37];
-    unsigned char unkC0[0x40];          // C0
-    void* unk100;                       // 100
+    unsigned char fillStyle[0x40];          // C0  src: GUESS (medium)
+    void* extraObject;                       // 100  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e2f6f0_self) == 0x108, "Struct_140e2f6f0_self layout");
 }
@@ -34,14 +34,14 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" long long sub_140e2f6f0(Struct_140e339a0* owner /* src: GUESS (medium) */) {
     Struct_140e2f6f0_self* self = (Struct_140e2f6f0_self*)owner;  // src: GUESS (medium)
-    Opaque_140e2f6f0_child* child = (Opaque_140e2f6f0_child*)self->unk20;  // src: GUESS (low)
+    Opaque_140e2f6f0_child* child = (Opaque_140e2f6f0_child*)self->fontCacheManager;  // src: GUESS (low)
     if (child)
-        GFxFontCacheManagerImpl_ReleaseBatchPackage(child, self->unk18);
-    self->unk88 |= 1;
-    Scaleform_Render_Text_LineBuffer_RemoveLines(owner, 0, self->unk08);
-    Opaque_140e2f6f0_extra* extra = (Opaque_140e2f6f0_extra*)self->unk100;  // src: GUESS (low)
+        GFxFontCacheManagerImpl_ReleaseBatchPackage(child, self->batchPackage);
+    self->flags |= 1;
+    Scaleform_Render_Text_LineBuffer_RemoveLines(owner, 0, self->lineCount);
+    Opaque_140e2f6f0_extra* extra = (Opaque_140e2f6f0_extra*)self->extraObject;  // src: GUESS (low)
     if (extra)
         GRefCountNTSImpl_Release(extra);
-    GFxFillStyle_dtor(&self->unkC0);
+    GFxFillStyle_dtor(&self->fillStyle);
     return ((long long (*)(void*, long long))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, (long long)owner->unk00);
 }

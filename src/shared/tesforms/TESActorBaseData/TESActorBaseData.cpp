@@ -38,7 +38,7 @@ namespace {
 // Struct_1401dddd0_regEntry: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1401dddd0_regEntry {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long rank;  // 08  src: GUESS (medium)
 };
 }
 
@@ -285,7 +285,7 @@ namespace {
 // Struct_1401dd510_listOwnerA: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401dd510_listOwnerA {
     unsigned char _pad_0[0x40];
-    Struct_1401dd510_unk40_el* unk40;  // 40
+    Struct_1401dd510_unk40_el* factions;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0x8];
     unsigned int countA;  // 50  src: GUESS (low)
     unsigned char _pad_54[0x4];
@@ -296,7 +296,7 @@ namespace {
 // Struct_1401dd510_listOwnerB: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401dd510_listOwnerB {
     unsigned char _pad_0[0x70];
-    Struct_1401dd510_unk40_el* unk70;  // 70
+    Struct_1401dd510_unk40_el* factions;  // 70  src: GUESS (medium)
     unsigned char _pad_78[0x8];
     unsigned int countB;  // 80  src: GUESS (low)
     unsigned char _pad_84[0x4];
@@ -309,10 +309,10 @@ struct Opaque_1401dd700_base;
 namespace {
 // Struct_1401dd700_entries: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401dd700_entries {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* entries;                        // 00  src: GUESS (medium)
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned unk10;  // 10
+    unsigned count;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401dd700_entries) == 0x18, "Struct_1401dd700_entries layout");
 }
@@ -351,7 +351,7 @@ namespace {
 // Struct_1401dddd0_key: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401dddd0_key {
     unsigned char _pad_0[0x58];
-    unsigned int unk58;  // 58
+    unsigned int factionFlags;  // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401dddd0_key) == 0x5C, "Struct_1401dddd0_key layout");
 }
@@ -359,7 +359,7 @@ namespace {
 // Struct_1401dddd0_registry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401dddd0_registry {
     unsigned char _pad_0[0x70];
-    void* unk70;  // 70
+    void* factions;  // 70  src: GUESS (medium)
     unsigned char _pad_78[0x8];
     unsigned int registryCount;  // 80  src: GUESS (low)
     unsigned char _pad_84[0x4];
@@ -370,7 +370,7 @@ namespace {
 // Struct_1401dddd0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401dddd0_self {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* factions;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0x8];
     unsigned int count;  // 50  src: GUESS (low)
     unsigned char _pad_54[0x4];
@@ -870,16 +870,16 @@ int TESActorBaseData::GetFactionReaction(void* listOwnerB__p, int* outSlot /* sr
     int bestSlot = 0;  // src: GUESS (medium)
     int worstSlot = 0;  // src: GUESS (medium)
     int minScore = 0x2710;  // src: GUESS (medium) -- 0x2710 is the "nothing found" sentinel
-    char* entryA = listOwnerA->countA ? (char*)listOwnerA->unk40 : 0;  // src: GUESS (medium)
+    char* entryA = listOwnerA->countA ? (char*)listOwnerA->factions : 0;  // src: GUESS (medium)
     for (;;) {
         unsigned countA = listOwnerA->countA;  // src: GUESS (medium)
-        char* endA = countA ? (char*)(listOwnerA->unk40)[(size_t)countA].unk00 : 0;  // src: GUESS (medium)
+        char* endA = countA ? (char*)(listOwnerA->factions)[(size_t)countA].unk00 : 0;  // src: GUESS (medium)
         if (endA == entryA)
             break;
-        char* entryB = listOwnerB->countB ? (char*)listOwnerB->unk70 : 0;  // src: GUESS (medium)
+        char* entryB = listOwnerB->countB ? (char*)listOwnerB->factions : 0;  // src: GUESS (medium)
         for (;;) {
             unsigned countB = listOwnerB->countB;  // src: GUESS (medium)
-            char* endB = countB ? (char*)(listOwnerB->unk70)[(size_t)countB].unk00 : 0;  // src: GUESS (medium)
+            char* endB = countB ? (char*)(listOwnerB->factions)[(size_t)countB].unk00 : 0;  // src: GUESS (medium)
             if (endB == entryB)
                 break;
             // skip entries flagged negative, and ones the player-reference check rules out
@@ -929,14 +929,14 @@ void TESActorBaseData::SetFactionRank(TESFaction* key /* src: GUESS (medium) */,
     bool found = false;  // set when key already present in the array // src: GUESS (high)
     Struct_1401dd700_entries* entries = (Struct_1401dd700_entries*)&((TESActorBaseData*)self)->factions.data;  // BSTArray header (data pointer at +0x40) (src: GUESS (low))
     unsigned* pSize = (unsigned*)&((TESActorBaseData*)self)->factions.size;  // element count // src: GUESS (medium)
-    Entry* it = *pSize ? (Entry*)entries->unk00 : nullptr;  // src: GUESS (low)
+    Entry* it = *pSize ? (Entry*)entries->entries : nullptr;  // src: GUESS (low)
 
-    while (!found && it != (*pSize ? (Entry*)entries->unk00 + *pSize : nullptr)) {
+    while (!found && it != (*pSize ? (Entry*)entries->entries + *pSize : nullptr)) {
         found = (it->key == (void*)key);
         if (it->key == (void*)key) {
             if (val == 0xFF) {
                 // 0xFF marks removal: compact the array over this slot
-                Opaque_1401dd700_base* base = (Opaque_1401dd700_base*)entries->unk00;  // src: GUESS (low)
+                Opaque_1401dd700_base* base = (Opaque_1401dd700_base*)entries->entries;  // src: GUESS (low)
                 int idx = it - (Entry*)base;  // index of matched slot // src: GUESS (medium)
                 unsigned sz = *pSize;  // src: GUESS (medium)
                 if (sz == 1) {
@@ -948,7 +948,7 @@ void TESActorBaseData::SetFactionRank(TESFaction* key /* src: GUESS (medium) */,
                     BSTArrayBase_MoveItems(pSize, (char*)base, idx, idx + 1, (int)sz - idx - 1, 0x10);
                     sz = --(*pSize);
                 }
-                it = sz ? (Entry*)(entries->unk00) + (unsigned)idx : nullptr;
+                it = sz ? (Entry*)(entries->entries) + (unsigned)idx : nullptr;
             } else {
                 it->val = val;
                 ++it;
@@ -961,9 +961,9 @@ void TESActorBaseData::SetFactionRank(TESFaction* key /* src: GUESS (medium) */,
     if (!found) {
         // key absent: grow the array and append a new entry
         HeapAllocFunctor allocFunctor(((char*)entries));  // src: GUESS (low)
-        unsigned idx = BSTArrayBase_AddUninitialized(&entries->unk10, (IAllocatorFunctor*)&allocFunctor, entries->unk08, 0x10);  // src: GUESS (low)
+        unsigned idx = BSTArrayBase_AddUninitialized(&entries->count, (IAllocatorFunctor*)&allocFunctor, entries->capacity, 0x10);  // src: GUESS (low)
         if (idx != 0xFFFFFFFFu) {
-            Entry* e = (Entry*)(entries->unk00) + idx;  // src: GUESS (low)
+            Entry* e = (Entry*)(entries->entries) + idx;  // src: GUESS (low)
             e->key = key;
             e->val = val;
         }
@@ -992,21 +992,21 @@ void TESActorBaseData::SetPCFactionFlags(int mode) {
     else
         return;
     unsigned count = self->count;  // src: GUESS (high) -- array element count
-    long long* entry = (count == 0) ? 0 : (long long*)self->unk40;  // src: GUESS (medium) -- current element
+    long long* entry = (count == 0) ? 0 : (long long*)self->factions;  // src: GUESS (medium) -- current element
     for (;;) {
-        long long* entryEnd = (self->count == 0) ? 0 : (long long*)&((Struct_1401dddd0_unk40_el*)self->unk40)[(unsigned long long)self->count];  // src: GUESS (medium) -- one past last element
+        long long* entryEnd = (self->count == 0) ? 0 : (long long*)&((Struct_1401dddd0_unk40_el*)self->factions)[(unsigned long long)self->count];  // src: GUESS (medium) -- one past last element
         if (entryEnd == entry) return;
         if (*entry != 0) {
             char state = -2;  // src: GUESS (medium) -- default lookup state
             Struct_1401dddd0_registry* registry = (Struct_1401dddd0_registry*)*(long long**)&g_pPlayer->data.objectReference;  // src: GUESS (medium) -- registry table
             unsigned registryCount = registry->registryCount;  // src: GUESS (medium) -- registry entry count
-            long long* regEntry = (registryCount == 0) ? 0 : (long long*)registry->unk70;  // src: GUESS (medium) -- registry scan cursor
-            long long* regEnd = (registryCount == 0) ? 0 : (long long*)&((Struct_1401dddd0_unk70_el*)registry->unk70)[(unsigned long long)registryCount];  // src: GUESS (medium) -- registry end
+            long long* regEntry = (registryCount == 0) ? 0 : (long long*)registry->factions;  // src: GUESS (medium) -- registry scan cursor
+            long long* regEnd = (registryCount == 0) ? 0 : (long long*)&((Struct_1401dddd0_unk70_el*)registry->factions)[(unsigned long long)registryCount];  // src: GUESS (medium) -- registry end
             for (; regEntry != regEnd; regEntry += 2) {
                 Struct_1401dddd0_key* key = (Struct_1401dddd0_key*)*regEntry;  // src: GUESS (medium) -- registry key
                 // first live entry with matching key (flag bit 2 clear) supplies the state
-                if (*entry == (long long)key && ((key->unk58 >> 2) & 1) == 0) {
-                    state = ((Struct_1401dddd0_regEntry*)regEntry)->unk08;
+                if (*entry == (long long)key && ((key->factionFlags >> 2) & 1) == 0) {
+                    state = ((Struct_1401dddd0_regEntry*)regEntry)->rank;
                     break;
                 }
             }

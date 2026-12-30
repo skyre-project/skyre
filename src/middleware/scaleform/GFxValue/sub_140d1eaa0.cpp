@@ -8,10 +8,10 @@ namespace {
 // Struct_140d1eaa0_b: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_140d1eaa0_b {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
-    char* unk18;                        // 18
+    long long nextIndex;                    // 10  src: GUESS (medium)
+    char* name;                        // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    char* unk28;  // 28
+    char* target;  // 28  src: GUESS (low)
 };
 }
 
@@ -19,7 +19,7 @@ namespace {
 // Struct_140d1eaa0_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d1eaa0_o {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d1eaa0_o) == 0x14, "Struct_140d1eaa0_o layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_140d1eaa0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d1eaa0_p {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long sizeMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d1eaa0_p) == 0x10, "Struct_140d1eaa0_p layout");
 }
@@ -37,7 +37,7 @@ namespace {
 // Struct_140d1eaa0_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d1eaa0_r {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d1eaa0_r) == 0x14, "Struct_140d1eaa0_r layout");
 }
@@ -52,22 +52,22 @@ extern "C" long long sub_140d1eaa0(void** tableRef /* src: GUESS (high) */) {
     long long result = (long long)p;
     if (p) {
         long long off = 0;
-        long long n = p->unk08 + 1;
+        long long n = p->sizeMask + 1;
         do {
             char* b = (char*)*tableRef;
-            if (((Struct_140d1eaa0_b*)((char*)b + off))->unk10 != -2LL) {
-                Struct_140d1eaa0_o* o = (Struct_140d1eaa0_o*)((Struct_140d1eaa0_b*)((char*)b + off))->unk28;
+            if (((Struct_140d1eaa0_b*)((char*)b + off))->nextIndex != -2LL) {
+                Struct_140d1eaa0_o* o = (Struct_140d1eaa0_o*)((Struct_140d1eaa0_b*)((char*)b + off))->target;
                 if (o) {
-                    int v = o->unk10;
+                    int v = o->refCount;
                     if (v & 0x3ffffff) {
-                        o->unk10 = v - 1;
+                        o->refCount = v - 1;
                         GRefCountBaseGC_323_ReleaseInternal((char*)o);
                     }
                 }
-                Struct_140d1eaa0_r* r = (Struct_140d1eaa0_r*)((Struct_140d1eaa0_b*)((char*)b + off))->unk18;
-                if ((r->unk10)-- == 1)
+                Struct_140d1eaa0_r* r = (Struct_140d1eaa0_r*)((Struct_140d1eaa0_b*)((char*)b + off))->name;
+                if ((r->refCount)-- == 1)
                     GASStringNode_ReleaseNode((Obj*)r);
-                ((Struct_140d1eaa0_b*)((char*)b + off))->unk10 = -2LL;
+                ((Struct_140d1eaa0_b*)((char*)b + off))->nextIndex = -2LL;
             }
             off += 0x20;
             --n;

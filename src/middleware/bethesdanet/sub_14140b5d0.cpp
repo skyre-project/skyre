@@ -9,7 +9,7 @@ struct Struct_14140b5d0_a1 {
     unsigned char _pad_0[0x8];
     unsigned int unk08;  // 08
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int number;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14140b5d0_a1) == 0x14, "Struct_14140b5d0_a1 layout");
 }
@@ -20,7 +20,7 @@ struct Struct_14140b5d0_v {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int number;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14140b5d0_v) == 0x18, "Struct_14140b5d0_v layout");
@@ -37,7 +37,7 @@ extern "C" long long* sub_14140b5d0(Struct_14140b5d0_a1* self /* src: GUESS (med
         v->unk00 = bnet_CustomData_Value_vftable;
         v->unk08 = self->unk08;
         v->unk00 = bnet_CustomData_Int32Value_vftable;
-        v->unk10 = self->unk10;
+        v->number = self->number;
         *(void**)out = v;
         ((void**)out)[1] = (void*)bnet_DeleteObject_08bf0;
         return out;

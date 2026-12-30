@@ -14,9 +14,9 @@ namespace {
 // Struct_140523ac0_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140523ac0_owner {
     unsigned char _pad_0[0x118];
-    char* unk118;  // 118
+    char* children;  // 118  src: GUESS (medium)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (medium)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_140523ac0_owner) == 0x128, "Struct_140523ac0_owner layout");
@@ -29,9 +29,9 @@ namespace {
 // Struct_140523ac0_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140523ac0_elem {
     unsigned char _pad_0[0xA0];
-    float unkA0;                        // A0
-    float unkA4;                        // A4
-    float unkA8;                        // A8
+    float worldX;                        // A0  src: GUESS (medium)
+    float worldY;                        // A4  src: GUESS (medium)
+    float worldZ;                        // A8  src: GUESS (medium)
     unsigned char _pad_AC[0x4];
 };
 static_assert(sizeof(Struct_140523ac0_elem) == 0xB0, "Struct_140523ac0_elem layout");
@@ -168,7 +168,7 @@ extern "C" void sub_140523ac0(Opaque_140523ac0_ctx* ctx /* src: GUESS (low) */, 
         SpinLockGuard guard(&g_BGSWaterAudio_data_2);
         SoundHandle sound_handle;  // src: GUESS (medium)
         size_t elem_offset = 0;  // src: GUESS (medium)
-        uint16_t elem_count = owner->unk122;  // src: GUESS (medium)
+        uint16_t elem_count = owner->childCount;  // src: GUESS (medium)
 
         unsigned int key_hash;  // src: GUESS (medium)
         BSCRC32_CRC_8Bytes(&key_hash, (unsigned long long)owner);
@@ -205,11 +205,11 @@ extern "C" void sub_140523ac0(Opaque_140523ac0_ctx* ctx /* src: GUESS (low) */, 
             size_t remaining = elem_count;  // src: GUESS (medium)
             char* target_copy = target;  // src: GUESS (medium)
             do {
-                Struct_140523ac0_elem* elem = (Struct_140523ac0_elem*)*(char**)(owner->unk118 + elem_offset);
+                Struct_140523ac0_elem* elem = (Struct_140523ac0_elem*)*(char**)(owner->children + elem_offset);
                 if (elem) {
                     BSAudioManager* mgr = (BSAudioManager*)BSAudioManager_GetSingleton_ca610();
                     mgr->GetSoundHandle(&sound_handle.id, target_copy + 0x20, 0);
-                    BSSoundHandle_SetPosition_c99c0(&sound_handle.id, elem->unkA0, elem->unkA4, elem->unkA8);
+                    BSSoundHandle_SetPosition_c99c0(&sound_handle.id, elem->worldX, elem->worldY, elem->worldZ);
                     int handle_id = sound_handle.id;  // src: GUESS (medium)
                     int val_copy = handle_id;
                     (void)val_copy;

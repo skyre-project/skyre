@@ -23,10 +23,10 @@ namespace {
 // Struct_140d192f0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d192f0_a1 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* result;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x20];
     long long envHandle;                    // 30  src: GUESS (low)
-    int unk38;                          // 38
+    int argCount;                          // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_140d192f0_a1) == 0x40, "Struct_140d192f0_a1 layout");
@@ -36,7 +36,7 @@ namespace {
 // Struct_140d192f0_o2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d192f0_o2 {
     unsigned char _pad_0[0xF0];
-    Struct_140d192f0_unkF0* unkF0;  // F0
+    Struct_140d192f0_unkF0* globalContext;  // F0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d192f0_o2) == 0xF8, "Struct_140d192f0_o2 layout");
 }
@@ -44,9 +44,9 @@ static_assert(sizeof(Struct_140d192f0_o2) == 0xF8, "Struct_140d192f0_o2 layout")
 namespace {
 // Struct_140d192f0_o: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d192f0_o {
-    void* unk00;  // 00
+    void* chars;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
     unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
@@ -72,11 +72,11 @@ extern "C" void GString_ctor_fc9d0(void* self);  // 140cfc9d0
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140d192f0(Struct_140d192f0_a1* holder /* src: GUESS (medium) */) {
     unsigned long long ck = security_cookie ^ (unsigned long long)(&ck);
-    char* destSlot = holder->unk08;
+    char* destSlot = holder->result;
     int status = 0;
     GASValue_DropRefs((GASValue*)destSlot);
     *destSlot = 0;
-    if (holder->unk38 == 1) {
+    if (holder->argCount == 1) {
         long long envHandle = holder->envHandle;
         char* argSlot = GASFnCall_Arg((long long)holder, 0);
         long long textValue = 0;
@@ -86,7 +86,7 @@ extern "C" char sub_140d192f0(Struct_140d192f0_a1* holder /* src: GUESS (medium)
         GString_ctor_fc9d0(&keyString);
         Struct_140d192f0_o* o = (Struct_140d192f0_o*)textValue;
         unsigned int cnt = o->count;
-        unsigned char* srcBytes = (unsigned char*)o->unk00;
+        unsigned char* srcBytes = (unsigned char*)o->chars;
         char* outPos = buf;
         char* lim = buf + 255;
         if (cnt) {
@@ -121,11 +121,11 @@ extern "C" char sub_140d192f0(Struct_140d192f0_a1* holder /* src: GUESS (medium)
         GString_AppendString_fdd30(&keyString, buf, -1);
         Struct_140d192f0_o2* o2 = (Struct_140d192f0_o2*)holder->envHandle;
         unsigned long long k = keyString & ~3ULL;
-        long long stringMgr = o2->unkF0->unk4F8;
+        long long stringMgr = o2->globalContext->unk4F8;
         unsigned long long r8 = *(unsigned long long*)k & 0x7FFFFFFFFFFFFFFFULL;
         GASStringNode* resultNode = (GASStringNode*)GASStringManager_CreateStringNode_0a130(stringMgr, (char*)&((GString__DataDesc*)k)->Data[0], r8);
         ++resultNode->RefCount;
-        GASValue* destVal = (GASValue*)holder->unk08;
+        GASValue* destVal = (GASValue*)holder->result;
         if (destVal->T >= 5)
             GASValue_DropRefs(destVal);
         destVal->T = 5;
@@ -138,7 +138,7 @@ extern "C" char sub_140d192f0(Struct_140d192f0_a1* holder /* src: GUESS (medium)
         if (!status)
             status = ((int (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, (void*)k);
         Struct_140d192f0_o* textOwner = (Struct_140d192f0_o*)textValue;
-        if (--textOwner->unk10 == 0)
+        if (--textOwner->refCount == 0)
             GASStringNode_ReleaseNode((Obj*)textOwner);
     }
     crt_security_check_cookie(ck ^ (unsigned long long)(&ck));

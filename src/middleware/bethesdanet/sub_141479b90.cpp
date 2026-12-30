@@ -15,11 +15,11 @@ struct Struct_141479b90_a1 {
     unsigned char queues[0x80];          // F8  src: SHAPE (embedded object: address only)
     void* async_vtbl;                       // 178
     unsigned char _pad_180[0x28];
-    void* unk1A8;                       // 1A8
-    unsigned char unk1B0[0x8];          // 1B0  src: SHAPE (embedded object: address only)
+    void* userData;                       // 1A8  src: GUESS (low)
+    unsigned char userDataDeleter[0x8];          // 1B0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* callback_object;                       // 1B8
-    unsigned char unk1C0[0x18];         // 1C0  src: SHAPE (embedded object: address only)
-    unsigned char unk1D8[0x8];          // 1D8  src: SHAPE (embedded object: address only)
+    unsigned char callbackDeleter[0x18];         // 1C0  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    unsigned char eventDeleter[0x8];          // 1D8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* event;                       // 1E0
 };
 static_assert(sizeof(Struct_141479b90_a1) == 0x1E8, "Struct_141479b90_a1 layout");
@@ -42,13 +42,13 @@ extern "C" void sub_141479b90(Struct_141479b90_a1* self /* src: GUESS (high) */)
     self->async_vtbl = DAT_141b1f4c0;
     bnet_Subscription_Detach((char*)&self->async_vtbl);
     if (self->event)
-        (*(void (**)(void*))(&self->unk1D8))(self->event);
-    if (*(void (**)(void*))(&self->unk1C0))
-        (*(void (**)(void*))(&self->unk1C0))(self->callback_object);
+        (*(void (**)(void*))(&self->eventDeleter))(self->event);
+    if (*(void (**)(void*))(&self->callbackDeleter))
+        (*(void (**)(void*))(&self->callbackDeleter))(self->callback_object);
     self->callback_object = nullptr;
-    if (*(void (**)(void*))(&self->unk1B0))
-        (*(void (**)(void*))(&self->unk1B0))(self->unk1A8);
-    self->unk1A8 = nullptr;
+    if (*(void (**)(void*))(&self->userDataDeleter))
+        (*(void (**)(void*))(&self->userDataDeleter))(self->userData);
+    self->userData = nullptr;
     self->async_vtbl = bnet_impl_Observable_AsyncOperation_vftable;
     bnet_Subscription_Detach((char*)&self->async_vtbl);
     CRT_EHVectorDestructorIterator(&self->queues, 0x40, 2, bnet_JobShard_dtor_f9f20);

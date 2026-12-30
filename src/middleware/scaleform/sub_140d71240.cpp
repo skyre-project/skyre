@@ -17,11 +17,11 @@ namespace {
 // Struct_140d71240_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d71240_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* parentFormat;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x10];
-    unsigned char unk20[0x8];  // 20
+    unsigned char formatState[0x8];  // 20  src: GUESS (low)
     unsigned char _pad_28[0x18];
-    unsigned char unk40[0x8];  // 40
+    unsigned char buffer[0x8];  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d71240_a1) == 0x48, "Struct_140d71240_a1 layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_140d71240_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d71240_owner {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* locale;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d71240_owner) == 0x28, "Struct_140d71240_owner layout");
 }
@@ -39,8 +39,8 @@ namespace {
 // Struct_140d71240_v22: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d71240_v22 {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;                 // 20
-    unsigned int unk24;                 // 24
+    unsigned int positiveSign;                 // 20  src: GUESS (medium)
+    unsigned int negativeSign;                 // 24  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d71240_v22) == 0x28, "Struct_140d71240_v22 layout");
 }
@@ -73,7 +73,7 @@ extern "C" void sub_140d71240(char* formatter /* src: GUESS (low) */) {
             if (radix - 2 <= 0xE) {
                 do {
                     char* cur = CUR;
-                    if ((char*)&((Struct_140d71240_a1*)formatter)->unk40[0] == cur)
+                    if ((char*)&((Struct_140d71240_a1*)formatter)->buffer[0] == cur)
                         break;
                     unsigned long long rem = magnitude % radix;
                     magnitude /= radix;
@@ -95,7 +95,7 @@ extern "C" void sub_140d71240(char* formatter /* src: GUESS (low) */) {
                 absMagnitude = abs((int)D(0x38));
             else
                 absMagnitude = D(0x38);
-            GLongFormatter_ULong2String((char*)&((Struct_140d71240_a1*)formatter)->unk20[0], (char*)&((Struct_140d71240_a1*)formatter)->unk40[0], absMagnitude, 1, radix);
+            GLongFormatter_ULong2String((char*)&((Struct_140d71240_a1*)formatter)->formatState[0], (char*)&((Struct_140d71240_a1*)formatter)->buffer[0], absMagnitude, 1, radix);
         }
     }
     char* cur = CUR;
@@ -127,15 +127,15 @@ extern "C" void sub_140d71240(char* formatter /* src: GUESS (low) */) {
                 cur[-1] = fill;
             }
         }
-        Struct_140d71240_owner* owner = (Struct_140d71240_owner*)((Struct_140d71240_a1*)formatter)->unk08;
+        Struct_140d71240_owner* owner = (Struct_140d71240_owner*)((Struct_140d71240_a1*)formatter)->parentFormat;
         long long neg = SQ(0x38) >> 0x3F;
         void* groupHelper;
-        if (owner && (groupHelper = owner->unk20) != 0) {
+        if (owner && (groupHelper = owner->locale) != 0) {
             Struct_140d71240_v22* helperResult = (Struct_140d71240_v22*)(*(void* (**)(void*, char*))(*(char**)groupHelper + 0x10))(groupHelper, cur);
             if ((char)neg)
-                CUR = AppendCharLeft((char*)&((Struct_140d71240_a1*)formatter)->unk40[0], CUR, helperResult->unk24);
+                CUR = AppendCharLeft((char*)&((Struct_140d71240_a1*)formatter)->buffer[0], CUR, helperResult->negativeSign);
             else if (SB(0x25) < 0)
-                CUR = AppendCharLeft((char*)&((Struct_140d71240_a1*)formatter)->unk40[0], CUR, helperResult->unk20);
+                CUR = AppendCharLeft((char*)&((Struct_140d71240_a1*)formatter)->buffer[0], CUR, helperResult->positiveSign);
         } else if (SQ(0x38) >= 0) {
             if (SB(0x25) < 0) {
                 CUR = cur - 1;

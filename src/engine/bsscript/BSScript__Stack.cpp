@@ -50,7 +50,7 @@ struct Struct_1414a04e0_unk20_el {
 namespace {
 // Struct_14149e420_blockBase_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14149e420_blockBase_el {
-    char* unk00;                        // 00
+    char* page;                        // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];          // 08
 };
 static_assert(sizeof(Struct_14149e420_blockBase_el) == 0x10, "Struct_14149e420_blockBase_el layout");
@@ -664,7 +664,7 @@ static_assert(sizeof(Struct_14149e420_v26_a_e8) == 0x8, "Struct_14149e420_v26_a_
 // Struct_14149e420_v26_a: the arrays this code reads in it (one element each, the length is not known); src: SHAPE (class not known)
 struct Struct_14149e420_v26_a {
     unsigned char _pad_0[0x8];
-    Struct_14149e420_v26_a_e8 unk08[1];  // 08
+    Struct_14149e420_v26_a_e8 pageSizes[1];  // 08  src: GUESS (low)
 };
 }
 
@@ -717,7 +717,7 @@ char BSScript__Stack::PopFrame() {
                     blockBase = (char*)&self->unk20;
                     blockArr = (char**)&self->unk20;
                 }
-                char* blockEnd = ((Struct_14149e420_blockBase_el*)blockBase)[blockIdx].unk00 + 4;  // src: GUESS (low)
+                char* blockEnd = ((Struct_14149e420_blockBase_el*)blockBase)[blockIdx].page + 4;  // src: GUESS (low)
                 unsigned nextIdx = blockIdx + 1;  // src: GUESS (low)
                 if ((char*)popped != blockEnd)
                     trimFrom = nextIdx;
@@ -736,7 +736,7 @@ char BSScript__Stack::PopFrame() {
                     char** sizeSlots = blockSlots;
                     if (mode >= 0)
                         sizeSlots = (char**)self->unk20;
-                    bytes += *(unsigned*)&((Struct_14149e420_v26_a*)sizeSlots)->unk08[slotIndex].unk00 - startOffset;
+                    bytes += *(unsigned*)&((Struct_14149e420_v26_a*)sizeSlots)->pageSizes[slotIndex].unk00 - startOffset;
                     if (mode >= 0)
                         blockSlots = (char**)self->unk20;
                     ((void (*)(void*, void*))(*(const BSScript__IMemoryPagePolicy_vtbl**)self->unk08)->DisposePage)(self->unk08, &((unsigned long long*)blockSlots)[slotIndex]);  // class: GUESS (confidence: medium) (read, not recorded)

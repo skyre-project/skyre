@@ -22,7 +22,7 @@ namespace {
 // Struct_141617af0_holderA: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141617af0_holderA {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* callback;  // 38  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141617af0_holderA) == 0x40, "Struct_141617af0_holderA layout");
 }
@@ -32,7 +32,7 @@ namespace {
 struct Struct_141617af0_queue {
     unsigned char _pad_0[0x8];
     void* queueEnd;                        // 08  src: GUESS (low)
-    void* unk10;                        // 10
+    void* capacityEnd;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141617af0_queue) == 0x18, "Struct_141617af0_queue layout");
 }
@@ -84,32 +84,32 @@ extern "C" void* sub_141617af0(char* archive /* src: GUESS (low) */, void* ancho
         typedef void* v20_ff_t;
         v20_ff_t& secondChild = v19_ff.v20;
         firstChild = 0;
-        char* a4Child = (char*)holderA->unk38;  // src: GUESS (medium)
+        char* a4Child = (char*)holderA->callback;  // src: GUESS (medium)
         if (a4Child)
             firstChild = (*(void* (**)(void*, void*))(*(char**)a4Child + 0))(a4Child, firstScratch);
         secondChild = 0;
-        char* a3Child = (char*)holderB->unk38;  // src: GUESS (medium)
+        char* a3Child = (char*)holderB->callback;  // src: GUESS (medium)
         if (a3Child)
             secondChild = (*(void* (**)(void*, void*))(*(char**)a3Child + 0))(a3Child, secondScratch);
         void* lastResult = UI_DialogYesNo_InitChildWidgets(dialog, &params, anchor, secondScratch, firstScratch);  // src: GUESS (low)
         UI_DialogYesNo* dialogItem = dialog;  // src: GUESS (medium)
         Struct_141617af0_queue* queue = (Struct_141617af0_queue*)(g_MemoryManager_Shutdown_bb9b0_pGlobalMgr + 0x90);  // src: GUESS (medium)
         Struct_141617af0_queueEnd* queueEnd = (Struct_141617af0_queueEnd*)queue->queueEnd;  // src: GUESS (medium)
-        if ((void**)queue->unk10 == (void**)queueEnd) {
+        if ((void**)queue->capacityEnd == (void**)queueEnd) {
             lastResult = std_vector_EmplaceReallocate_2f9c0(queue, queueEnd, &dialogItem);  // src: GUESS (low)
         } else {
             *(void**)queueEnd = dialogItem;
             queue->queueEnd = &queueEnd->unk08;
         }
-        char* a3Child2 = (char*)holderB->unk38;  // src: GUESS (medium)
+        char* a3Child2 = (char*)holderB->callback;  // src: GUESS (medium)
         if (a3Child2) {
             lastResult = (*(void* (**)(void*, bool))(*(char**)a3Child2 + 0x20))(a3Child2, a3Child2 != (char*)holderB);
-            holderB->unk38 = 0;
+            holderB->callback = 0;
         }
-        char* a4Child2 = (char*)holderA->unk38;  // src: GUESS (medium)
+        char* a4Child2 = (char*)holderA->callback;  // src: GUESS (medium)
         if (a4Child2) {
             lastResult = (*(void* (**)(void*, bool))(*(char**)a4Child2 + 0x20))(a4Child2, a4Child2 != (char*)holderA);
-            holderA->unk38 = 0;
+            holderA->callback = 0;
         }
         return lastResult;  // src: GUESS (low)
     } catch (...) {

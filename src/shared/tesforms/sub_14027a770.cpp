@@ -9,7 +9,7 @@ namespace {
 // Struct_14027a770_elem: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_14027a770_elem {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long next;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
 };
 static_assert(sizeof(Struct_14027a770_elem) == 0x18, "Struct_14027a770_elem layout");
@@ -22,9 +22,9 @@ namespace {
 // Struct_14027a770_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14027a770_list {
     unsigned char _pad_0[0x4];
-    int unk04;                          // 04
-    int unk08;                          // 08
-    int unk0C;                          // 0C
+    int capacity;                          // 04  src: GUESS (medium)
+    int freeCount;                          // 08  src: GUESS (medium)
+    int freeIndex;                          // 0C  src: GUESS (medium)
     unsigned char _pad_10[0x10];
     void* elems;  // 20  src: GUESS (low)
 };
@@ -38,21 +38,21 @@ extern "C" long long sub_14027a770(Struct_14027a770_list* list /* src: GUESS (lo
     s64 retVal;  // src: GUESS (low)
     char* elems = (char*)list->elems;  // src: GUESS (medium)
     if (elems) {
-        int count = list->unk04;  // src: GUESS (medium)
+        int count = list->capacity;  // src: GUESS (medium)
         if (count) {
             Struct_14027a770_elem* elem = (Struct_14027a770_elem*)(elems + 8);  // src: GUESS (medium)
             do {
                 --count;
                 // only slots holding a live handle get released
-                if (elem->unk08) {
+                if (elem->next) {
                     releaseElem(elems, (char*)elem);
-                    elem->unk08 = 0;
+                    elem->next = 0;
                     BSFixedString_Release(elem);
                 }
                 elems += 0x18;
                 ++elem;
             } while (count);
-            count = list->unk04;
+            count = list->capacity;
         }
         if (flushPool) {
             // return the array memory to the global pool and reset the list
@@ -60,15 +60,15 @@ extern "C" long long sub_14027a770(Struct_14027a770_list* list /* src: GUESS (lo
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             MemoryManager_Instance_cbuffer.Deallocate(arr, false);
-            list->unk04 = 0;
+            list->capacity = 0;
             count = 0;
             list->elems = 0;
         }
-        list->unk08 = count;
-        list->unk0C = count;
+        list->freeCount = count;
+        list->freeIndex = count;
     } else {
-        *(long long*)&list->unk04 = 0;
-        list->unk0C = 0;
+        *(long long*)&list->capacity = 0;
+        list->freeIndex = 0;
     }
     return retVal;  // src: GUESS (low)
 }

@@ -161,8 +161,8 @@ struct BSSpinLockGuard {
 namespace {
 // Struct_1409d9b80_ownerLock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409d9b80_ownerLock {
-    unsigned int unk00;                 // 00
-    unsigned char unk04[0x4];           // 04  src: SHAPE (embedded object: address only)
+    unsigned int owningThread;                 // 00  src: GUESS (medium)
+    unsigned char lockCount[0x4];           // 04  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409d9b80_ownerLock) == 0x8, "Struct_1409d9b80_ownerLock layout");
 }
@@ -262,13 +262,13 @@ namespace {
 // Struct_1409da820_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409da820_entry {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[0xC];           // 08  src: SHAPE (embedded object: address only)
-    unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
+    unsigned char sourceFormSet[0xC];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned int sourceCapacity;                 // 14  src: GUESS (medium)
+    unsigned int sourceFreeCount;                 // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x1C];
-    unsigned char unk38[0xC];           // 38  src: SHAPE (embedded object: address only)
-    unsigned int unk44;                 // 44
-    unsigned int unk48;                 // 48
+    unsigned char otherFormSet[0xC];           // 38  src: SHAPE (embedded object: address only); name src: GUESS (low)
+    unsigned int otherCapacity;                 // 44  src: GUESS (medium)
+    unsigned int otherFreeCount;                 // 48  src: GUESS (medium)
     unsigned char _pad_4C[0x4];
 };
 static_assert(sizeof(Struct_1409da820_entry) == 0x50, "Struct_1409da820_entry layout");
@@ -451,10 +451,10 @@ namespace {
 // Struct_1409debc0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409debc0_self {
     unsigned char _pad_0[0x100];
-    void* unk100;  // 100
+    void* virtualMachine;  // 100  src: GUESS (medium)
     unsigned char _pad_108[0x190];
     unsigned char unk298[0xE0];         // 298  src: SHAPE (embedded object: address only)
-    unsigned char unk378[0x8];          // 378  src: SHAPE (embedded object: address only)
+    unsigned char sceneFragments[0x8];          // 378  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409debc0_self) == 0x380, "Struct_1409debc0_self layout");
 }
@@ -464,8 +464,8 @@ namespace {
 // Struct_1409debc0_request: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409debc0_request {
     void* callback;                        // 00  src: GUESS (low)
-    unsigned int unk08;                 // 08
-    int unk0C;                          // 0C
+    unsigned int formId;                 // 08  src: GUESS (medium)
+    int subKey;                          // 0C  src: GUESS (low)
     int unk10;                          // 10
     int unk14;                          // 14
 };
@@ -1470,14 +1470,14 @@ unsigned SkyrimVM::RegisterForSingleLOSGain(long long eventKey /* src: GUESS (lo
     Struct_1409d9b80_ownerLock* ownerLock = (Struct_1409d9b80_ownerLock*)&this->queuedLOSEventCheckLock;  // src: GUESS (medium)
     BSRecursiveLock_Lock((unsigned*)ownerLock, 0);
     unsigned status = ((int (*)(SkyrimVM* self, void* eventKey, int keyA, int keyB, int a5))SkyrimVM_QueueLOSEventCheck)(this, (void*)eventKey, keyA, keyB, 0);  // src: GUESS (medium)
-    if (ownerLock && (_mm_lfence(), status = GetCurrentThreadId(), ownerLock->unk00 == status)) {
-        if (*(volatile long*)&ownerLock->unk04 == 1) {
+    if (ownerLock && (_mm_lfence(), status = GetCurrentThreadId(), ownerLock->owningThread == status)) {
+        if (*(volatile long*)&ownerLock->lockCount == 1) {
             // last recursion level: clear owner, then release
-            ownerLock->unk00 = 0;
+            ownerLock->owningThread = 0;
             _mm_mfence();
-            _InterlockedCompareExchange((volatile long*)&ownerLock->unk04, 0, 1);
+            _InterlockedCompareExchange((volatile long*)&ownerLock->lockCount, 0, 1);
         } else {
-            _InterlockedDecrement((volatile long*)&ownerLock->unk04);
+            _InterlockedDecrement((volatile long*)&ownerLock->lockCount);
         }
         return g.old;
     }
@@ -1562,11 +1562,11 @@ void SkyrimVM::RemoveInventoryEventFilter(u64 key /* src: GUESS (medium) */, TES
     if (found && entry) {
         // Remove the source ID from both sub-sets, then prune the entry if both are empty.
         unsigned idForSetA = source->formID;  // src: GUESS (low)
-        BSTScatterTable_Remove_f6290((char*)&entry->unk38, &idForSetA);
+        BSTScatterTable_Remove_f6290((char*)&entry->otherFormSet, &idForSetA);
         unsigned idForSetB = source->formID;  // src: GUESS (low)
-        BSTScatterTable_Remove_f6290((char*)&entry->unk08, &idForSetB);
-        if (entry->unk14 == entry->unk18 &&
-            entry->unk44 == entry->unk48) {
+        BSTScatterTable_Remove_f6290((char*)&entry->sourceFormSet, &idForSetB);
+        if (entry->sourceCapacity == entry->sourceFreeCount &&
+            entry->otherCapacity == entry->otherFreeCount) {
             BSTCRC32Map_Erase(filterMap, &key);
         }
     }
@@ -1676,12 +1676,12 @@ BSEventNotifyControl SkyrimVM::ProcessEvent_1409debc0(void* request__p) {
     FixedStr valueText;
 
     if ((unsigned char)sub_1409b4340(
-            (long long)&self->unk378,
-            request->unk08,
-            request->unk0C,
+            (long long)&self->sceneFragments,
+            request->formId,
+            request->subKey,
             (__int64)&nameText,
             (__int64)&valueText)) {
-        TESForm* form = TESForm_GetFormByNumericID(request->unk08);  // src: GUESS (medium)
+        TESForm* form = TESForm_GetFormByNumericID(request->formId);  // src: GUESS (medium)
         if (form) {
             bool ok;
             {
@@ -1704,12 +1704,12 @@ BSEventNotifyControl SkyrimVM::ProcessEvent_1409debc0(void* request__p) {
                         ((PolymorphicObject*)adapterRef)->DeletingDtor(1);
                 }
 
-                BSScript__IVirtualMachine* vm = (BSScript__IVirtualMachine*)self->unk100;
+                BSScript__IVirtualMachine* vm = (BSScript__IVirtualMachine*)self->virtualMachine;
                 BSScript__IObjectHandlePolicy* vmInterface = (BSScript__IObjectHandlePolicy*)vm->GetObjectHandlePolicy1();  // src: GUESS (medium)
                 Opaque_1409debc0_aliasTarget* aliasTarget = (Opaque_1409debc0_aliasTarget*)vmInterface->GetHandleForObject(form->formType, form);  // src: GUESS (low)
 
                 SingleRefAliasFunctionArguments args(
-                    request->unk10, request->unk14, self->unk100);
+                    request->unk10, request->unk14, self->virtualMachine);
                 ok = ((BSScript__IVirtualMachine*)args.vm)->DispatchMethodCall2((uint64_t)aliasTarget, &nameText, &valueText, &args, &sp.p);
             }
             if (ok)

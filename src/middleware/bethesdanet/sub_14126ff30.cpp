@@ -5,13 +5,13 @@
 namespace {
 // Struct_14126ff30_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14126ff30_a1 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* itemsBegin;                        // 00  src: GUESS (low)
+    void* itemsEnd;                        // 08  src: GUESS (low)
+    void* itemsCapacity;                        // 10  src: GUESS (low)
     unsigned char _pad_18[0x38];
-    void* unk50;                        // 50
-    void* unk58;                        // 58
-    void* unk60;                        // 60
+    void* entriesBegin;                        // 50  src: GUESS (low)
+    void* entriesEnd;                        // 58  src: GUESS (low)
+    void* entriesCapacity;                        // 60  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14126ff30_a1) == 0x68, "Struct_14126ff30_a1 layout");
 }
@@ -20,20 +20,20 @@ extern "C" void* DAT_143356370;
 extern "C" void operator_delete_sized(unsigned long long*, unsigned long long);  // 1415a743c
 
 extern "C" unsigned long long* sub_14126ff30(Struct_14126ff30_a1* self, char flags) {
-    void* v = self->unk50;
+    void* v = self->entriesBegin;
     if (v) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
             ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(v);
-        self->unk50 = 0;
-        self->unk58 = 0;
-        self->unk60 = 0;
+        self->entriesBegin = 0;
+        self->entriesEnd = 0;
+        self->entriesCapacity = 0;
     }
-    if (self->unk00) {
+    if (self->itemsBegin) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
-            ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(self->unk00);
-        self->unk00 = 0;
-        self->unk08 = 0;
-        self->unk10 = 0;
+            ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(self->itemsBegin);
+        self->itemsBegin = 0;
+        self->itemsEnd = 0;
+        self->itemsCapacity = 0;
     }
     if ((flags & 1) != 0)
         operator_delete_sized((unsigned long long*)self, 0xc0);

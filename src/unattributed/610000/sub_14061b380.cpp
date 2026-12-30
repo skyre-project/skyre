@@ -7,7 +7,7 @@ namespace {
 // Struct_14061b380_newNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14061b380_newNode {
     unsigned char _pad_0[0x40];
-    unsigned long long unk40;  // 40
+    unsigned long long nextAvail;  // 40  src: GUESS (medium)
     unsigned char _pad_48[0x20];
     unsigned int unk68;  // 68
     unsigned char _pad_6C[0x4];
@@ -19,7 +19,7 @@ namespace {
 // Struct_14061b380_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14061b380_self {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int nodeCapacity;  // 0C  src: GUESS (low)
     unsigned char _pad_10[0x8];
     void* availNodes;  // 18  // src: FO4_PDB (confidence: high) (BSTBTreePolicy<__int64,int,`anonymous namespace'::ExpiredCellMapEntry,BSTObjectArenaScrapAlloc,128,0>::pAvailNodes)
 };
@@ -38,8 +38,8 @@ extern "C" char* sub_14061b380(Struct_14061b380_self* self /* src: GUESS (medium
     }
     // Free list empty: allocate a fresh 0x80-byte node and count it.
     Struct_14061b380_newNode* newNode = (Struct_14061b380_newNode*)((char* (*)(char*, char*))AllocateFromScrapHeap)((char*)self, (char*)0x80);  // src: GUESS (medium)
-    self->unk0C += 4;
-    newNode->unk40 = 0;
+    self->nodeCapacity += 4;
+    newNode->nextAvail = 0;
     newNode->unk68 = 0;
     return (char*)newNode;  // src: GUESS (low)
 }

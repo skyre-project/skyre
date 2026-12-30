@@ -66,9 +66,9 @@ namespace {
 // Struct_140589ed0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140589ed0_arr {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140589ed0_arr) == 0x18, "Struct_140589ed0_arr layout");
 }
@@ -411,7 +411,7 @@ void MarketplaceContent::CopyFrom(void* src__p) {
         unsigned int idx;
         {
             HeapAllocFunctor fn(((char*)arr));
-            idx = BSTArrayBase_AddUninitialized((unsigned int*)&arr->unk10, &fn, arr->unk08, 0x10);
+            idx = BSTArrayBase_AddUninitialized((unsigned int*)&arr->count, &fn, arr->capacity, 0x10);
         }
         unsigned long long* dstElem = (unsigned long long*)(*(char**)arr + ((uint64_t)idx << 4));
         dstElem[0] = 0;

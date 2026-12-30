@@ -6,9 +6,9 @@ namespace {
 // Struct_1413090b0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413090b0_a1 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-    void* unk20;                        // 20
-    void* unk28;                        // 28
+    unsigned char lock[0x8];           // 18  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    void* authInfo;                        // 20  src: GUESS (medium)
+    void* deleter;                        // 28  src: GUESS (medium)
     unsigned char _pad_30[0x10];
     unsigned char unk40[0x8];  // 40  src: SHAPE (embedded object: address only)
 };
@@ -19,14 +19,14 @@ extern "C" void bnet_SharedMutex_unlock();  // 141382250
 extern "C" void sub_141387180(void*);
 
 extern "C" void sub_1413090b0(Struct_1413090b0_a1* self /* src: GUESS (medium) */, void** session /* src: GUESS (low) */) {
-    char* unk18 = (char*)&self->unk18;
+    char* unk18 = (char*)&self->lock;
     if (unk18)
         ((void (*)(void*))bnet_SharedMutex_lock)(unk18);
-    void* Ptr = self->unk28;
-    self->unk28 = session[1];
+    void* Ptr = self->deleter;
+    self->deleter = session[1];
     session[1] = Ptr;
-    void* unk20 = self->unk20;
-    self->unk20 = session[0];
+    void* unk20 = self->authInfo;
+    self->authInfo = session[0];
     session[0] = unk20;
     void (*function)(void*) = (void (*)(void*))session[1];
     if (function)

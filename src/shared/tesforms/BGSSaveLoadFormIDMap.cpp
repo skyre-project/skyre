@@ -12,17 +12,17 @@ namespace {
 // field names: those of BGSSaveLoadFormIDMap at the same offsets
 struct Struct_140614ae0_self {
     unsigned char _pad_0[0xC];
-    unsigned char unk0C[0x8];           // 0C
+    unsigned char formIdCapacity[0x8];           // 0C  src: GUESS (medium)
     unsigned int unk14;                 // 14
-    void* unk18;                        // 18
+    void* formIdSentinel;                        // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    unsigned long long unk28;  // 28
+    unsigned long long formIdEntries;  // 28  src: GUESS (medium)
     unsigned char _pad_30[0xC];
-    unsigned char unk3C[0x8];           // 3C
+    unsigned char indexCapacity[0x8];           // 3C  src: GUESS (medium)
     unsigned int unk44;                 // 44
-    void* unk48;                        // 48
+    void* indexSentinel;                        // 48  src: GUESS (medium)
     unsigned char _pad_50[0x8];
-    unsigned long long unk58;           // 58
+    unsigned long long indexEntries;           // 58  src: GUESS (medium)
     unsigned int nextIndex;                 // 60
     unsigned char _pad_64[0x4];
 };
@@ -53,7 +53,7 @@ namespace {
 // Struct_140614b70_block: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140614b70_block {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140614b70_block) == 0x10, "Struct_140614b70_block layout");
 }
@@ -127,14 +127,14 @@ char* BGSSaveLoadFormIDMap::Construct_140614ae0() {
     SKD_FN(140614ae0);
     Struct_140614ae0_self* self = (Struct_140614ae0_self*)this;
     try {
-        (*(unsigned long long*)&self->unk0C) = 0;
+        (*(unsigned long long*)&self->formIdCapacity) = 0;
         self->unk14 = 0;
-        self->unk18 = BSTScatterTableKernel_QTerminatorAddr_deadbeef_2;
-        self->unk28 = 0;
-        (*(unsigned long long*)&self->unk3C) = 0;
+        self->formIdSentinel = BSTScatterTableKernel_QTerminatorAddr_deadbeef_2;
+        self->formIdEntries = 0;
+        (*(unsigned long long*)&self->indexCapacity) = 0;
         self->unk44 = 0;
-        self->unk48 = BSTScatterTableKernel_QTerminatorAddr_deadbeef_2;
-        self->unk58 = 0;
+        self->indexSentinel = BSTScatterTableKernel_QTerminatorAddr_deadbeef_2;
+        self->indexEntries = 0;
         self->nextIndex = 0;
         // Final call with key 0; its return value is ignored.
         BGSSaveLoadFormIDMap_AddFormID((FormIdNumericIndex*)self, 0);
@@ -165,9 +165,9 @@ int BGSSaveLoadFormIDMap::Clear() {
             do {
                 --count;
                 // release each element's owned pointer at +8 if it is set
-                if (block->unk08) {
+                if (block->next) {
                     BSTScatterTable_NoOpFunctor(block, ((Struct_140614b70_block_2*)block)->unk04);
-                    block->unk08 = 0;
+                    block->next = 0;
                 }
                 ++block;
             } while (count);
@@ -187,9 +187,9 @@ int BGSSaveLoadFormIDMap::Clear() {
             do {
                 --count;
                 // release each element's owned pointer at +8 if it is set
-                if (block->unk08) {
+                if (block->next) {
                     BSTScatterTable_NoOpFunctor(block, ((Struct_140614b70_block_2*)block)->unk04);
-                    block->unk08 = 0;
+                    block->next = 0;
                 }
                 ++block;
             } while (count);

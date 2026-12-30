@@ -13,8 +13,8 @@ struct Opaque_140e099b0_refGuard;
 namespace {
 // Struct_140e099b0_entries: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e099b0_entries {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long entries;           // 00  src: GUESS (medium)
+    unsigned long long count;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e099b0_entries) == 0x10, "Struct_140e099b0_entries layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_140e099b0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e099b0_obj {
     unsigned char _pad_0[0x1E0];
-    void* unk1E0;  // 1E0
+    void* highlighter;  // 1E0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e099b0_obj) == 0x1E8, "Struct_140e099b0_obj layout");
 }
@@ -43,36 +43,36 @@ extern "C" unsigned char sub_140e099b0(Struct_140e099b0_entries* entries /* src:
     GString_ctor_fc9d0(&refGuard);
     cumulativeSize = 0;
     index = 0;
-    if (!entries->unk08) {
+    if (!entries->count) {
         result = 0;
         goto LABEL_12;
     }
     entryOffset = 0;
     while (1) {
-        obj = (Struct_140e099b0_obj*)*(char**)(entries->unk00 + entryOffset);
-        if (obj->unk1E0)
+        obj = (Struct_140e099b0_obj*)*(char**)(entries->entries + entryOffset);
+        if (obj->highlighter)
             break;
     LABEL_10:
         ++index;
         entryOffset += 0x10;
-        if (index >= entries->unk08) {
+        if (index >= entries->count) {
             result = 0;
             goto LABEL_12;
         }
     }
     if (cumulativeSize <= rangeBegin) {
-        if (rangeBegin < cumulativeSize + *(unsigned long long*)(entries->unk00 + entryOffset + 8))
+        if (rangeBegin < cumulativeSize + *(unsigned long long*)(entries->entries + entryOffset + 8))
             goto LABEL_8;
         if (cumulativeSize < rangeBegin)
             goto LABEL_9;
     }
     if (cumulativeSize >= rangeEnd) {
     LABEL_9:
-        cumulativeSize += *(unsigned long long*)(entries->unk00 + entryOffset + 8);
+        cumulativeSize += *(unsigned long long*)(entries->entries + entryOffset + 8);
         goto LABEL_10;
     }
 LABEL_8:
-    if (!GFxTextHighlighter_IsAnyCharSelected((GFxTextHighlighter*)obj->unk1E0, rangeBegin - cumulativeSize, rangeEnd - cumulativeSize))
+    if (!GFxTextHighlighter_IsAnyCharSelected((GFxTextHighlighter*)obj->highlighter, rangeBegin - cumulativeSize, rangeEnd - cumulativeSize))
         goto LABEL_9;
     result = 1;
 LABEL_12:

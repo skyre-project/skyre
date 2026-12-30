@@ -18,7 +18,7 @@ namespace {
 // Struct_141575320_dstMaterial: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141575320_dstMaterial {
     unsigned char _pad_0[0x58];
-    void* unk58;  // 58
+    void* texture;  // 58  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141575320_dstMaterial) == 0x60, "Struct_141575320_dstMaterial layout");
 }
@@ -28,7 +28,7 @@ namespace {
 struct Struct_141575320_srcRef {
     long unk00;  // 00
     unsigned char _pad_4[0x4];
-    int unk08;  // 08
+    int refCount;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141575320_srcRef) == 0xC, "Struct_141575320_srcRef layout");
 }
@@ -218,10 +218,10 @@ void BSMultiIndexTriShape::CloneAdditionalShaderProperty(NiObject* src /* src: G
             volatile Struct_141575320_srcRef* srcRef = (Struct_141575320_srcRef*)*(volatile long**)((char*)srcShader->material + 0x58);  // src: GUESS (low)
             if (srcRef) {
                 Struct_141575320_dstMaterial* dstMaterial = (Struct_141575320_dstMaterial*)*(char**)&clone->material;  // src: GUESS (low)
-                NiRefObject* oldRef = (NiRefObject*)*(volatile long**)&dstMaterial->unk58;  // src: GUESS (low)
+                NiRefObject* oldRef = (NiRefObject*)*(volatile long**)&dstMaterial->texture;  // src: GUESS (low)
                 if ((volatile long*)oldRef != &srcRef->unk00) {
-                    _InterlockedIncrement((volatile long*)&srcRef->unk08);
-                    *(volatile long**)&dstMaterial->unk58 = &srcRef->unk00;
+                    _InterlockedIncrement((volatile long*)&srcRef->refCount);
+                    *(volatile long**)&dstMaterial->texture = &srcRef->unk00;
                     if (oldRef) {
                         if (_InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)
                             oldRef->DeleteThis();

@@ -9,9 +9,9 @@ namespace {
 // Struct_140d7ee50_v: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d7ee50_v {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int refCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
+    unsigned char fileName[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
     void* fileOpener;                        // 18  src: GUESS (low)
     unsigned long long resourceSize;           // 20  src: GUESS (low)
     void* heapOwner;                        // 28  src: GUESS (low)
@@ -35,13 +35,13 @@ extern "C" unsigned long long* sub_140d7ee50(unsigned long long* object /* src: 
     v = (Struct_140d7ee50_v*)obj->vtbl->Alloc_A(obj, 0x38, 0);
     if (v) {
         *(void* volatile*)&v->unk00 = (void*)GRefCountImplCore_vftable;
-        v->unk08 = 1;
+        v->refCount = 1;
         v->unk00 = DAT_141a2e210;
-        GString_ctor_fc9d0(&v->unk10);
+        GString_ctor_fc9d0(&v->fileName);
         v->fileOpener = 0;
         v->heapOwner = 0;
         v->cacheOwner = 0;
-        BSFixedString_Set((unsigned long long*)&v->unk10, str);
+        BSFixedString_Set((unsigned long long*)&v->fileName, str);
         v->resourceSize = resourceSize;
         if (fileOpener)
             RefCountImpl_AddRef(fileOpener);

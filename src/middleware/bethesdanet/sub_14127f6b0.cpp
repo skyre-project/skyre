@@ -11,7 +11,7 @@ namespace {
 // Struct_14127f6b0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14127f6b0_a3 {
     void* unk00;                        // 00
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char captured[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14127f6b0_a3) == 0x10, "Struct_14127f6b0_a3 layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_14127f6b0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14127f6b0_v4 {
     void* unk00;                        // 00
-    unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
+    unsigned char captured[0x8];           // 08  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
 static_assert(sizeof(Struct_14127f6b0_v4) == 0x10, "Struct_14127f6b0_v4 layout");
 }
@@ -64,7 +64,7 @@ extern "C" void** sub_14127f6b0(void** self, char* captured /* src: GUESS (low) 
     void* deleter;
     if (roomSize >= 0x58) {
         object->unk00 = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne_3;
-        ::new ((char*)&object->unk08) LambdaPayload(captured);
+        ::new ((char*)&object->captured) LambdaPayload(captured);
         curObject->unk00 = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne_4;
         deleter = (void*)DestroyObject_84e50;
     } else {
@@ -76,7 +76,7 @@ extern "C" void** sub_14127f6b0(void** self, char* captured /* src: GUESS (low) 
         }
         curObject = (Struct_14127f6b0_v4*)g_bnet_ModDetails_dtor_pItem(0x58);
         curObject->unk00 = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne_3;
-        ::new ((char*)&curObject->unk08) LambdaPayload(captured);
+        ::new ((char*)&curObject->captured) LambdaPayload(captured);
         curObject->unk00 = bnet_std_detail_FunctionImpl_bnet_std_detail_attrib_Copyable_void_cdecl_bnet_CallbackParams_bnet_UniquePtr_bne_4;
         deleter = (void*)bnet_DeleteObject_7f300;
     }

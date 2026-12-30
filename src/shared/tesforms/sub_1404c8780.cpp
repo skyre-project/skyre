@@ -8,8 +8,8 @@ namespace {
 // Struct_1404c8780_rec: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404c8780_rec {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long cell;           // 08  src: GUESS (medium)
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404c8780_rec) == 0x18, "Struct_1404c8780_rec layout");
 }
@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_1404c8780_rec) == 0x18, "Struct_1404c8780_rec layout
 namespace {
 // Struct_1404c8780_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404c8780_entry {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
@@ -29,7 +29,7 @@ namespace {
 // Struct_1404c8780_form: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404c8780_form {
     unsigned char _pad_0[0x64];
-    unsigned int unk64;  // 64
+    unsigned int cellMapCapacity;  // 64  src: GUESS (medium)
     unsigned char _pad_68[0x18];
     unsigned long long recBase;  // 80  src: GUESS (low)
 };
@@ -41,7 +41,7 @@ namespace {
 struct Struct_1404c8780_out {
     unsigned long long context;           // 00  src: GUESS (low)
     unsigned long long filter;           // 08  src: GUESS (low)
-    int unk10;                          // 10
+    int status;                          // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1404c8780_out) == 0x18, "Struct_1404c8780_out layout");
@@ -63,9 +63,9 @@ struct LockScope {
 extern "C" __int64 sub_1404c8780(char* owner /* src: GUESS (medium) */, unsigned char index /* src: GUESS (medium) */, Struct_1404c8780_out* out /* src: GUESS (medium) */) {
     Struct_1404c8780_entry* entry = (Struct_1404c8780_entry*)(owner + 8 * (index + 2 * (index + 1LL)));  // src: GUESS (medium)
     unsigned count = entry->count;  // src: GUESS (medium)
-    char** cursor = count ? (char**)entry->unk00 : nullptr;  // src: GUESS (medium)
+    char** cursor = count ? (char**)entry->entries : nullptr;  // src: GUESS (medium)
     for (;;) {
-        __int64 end = count ? (long long)entry->unk00 + 8LL * (unsigned)count : 0LL;  // src: GUESS (medium)
+        __int64 end = count ? (long long)entry->entries + 8LL * (unsigned)count : 0LL;  // src: GUESS (medium)
         if ((__int64)cursor == end)
             return end;  // src: GUESS (low)
         Struct_1404c8780_form* form = (Struct_1404c8780_form*)*cursor;  // src: GUESS (medium)
@@ -87,18 +87,18 @@ extern "C" __int64 sub_1404c8780(char* owner /* src: GUESS (medium) */, unsigned
             unsigned long long recBase = form->recBase;  // src: GUESS (medium)
             unsigned long long recLimit;  // src: GUESS (medium)
             if (recBase) {
-                recEnd = recBase + 0x18ULL * form->unk64;
+                recEnd = recBase + 0x18ULL * form->cellMapCapacity;
                 unsigned char stop = 0;  // src: GUESS (low)
                 rec = form->recBase;
                 do {
                     if (rec >= recEnd)
                         break;
-                    if (((Struct_1404c8780_rec*)rec)->unk10)
+                    if (((Struct_1404c8780_rec*)rec)->next)
                         stop = 1;
                     else
                         rec += 0x18ULL;
                 } while (!stop);
-                recLimit = recBase + 0x18ULL * form->unk64;
+                recLimit = recBase + 0x18ULL * form->cellMapCapacity;
             } else {
                 recLimit = 0;
             }
@@ -106,7 +106,7 @@ extern "C" __int64 sub_1404c8780(char* owner /* src: GUESS (medium) */, unsigned
             while (rec != recLimit) {
                 if (prevStatus != 1)
                     break;
-                unsigned long long cb = ((Struct_1404c8780_rec*)rec)->unk08;  // src: GUESS (medium)
+                unsigned long long cb = ((Struct_1404c8780_rec*)rec)->cell;  // src: GUESS (medium)
                 if (matchAll || cb == filter) {
                     matchAll = true;
                     status = 1;
@@ -116,16 +116,16 @@ extern "C" __int64 sub_1404c8780(char* owner /* src: GUESS (medium) */, unsigned
                 prevStatus = status;
                 do
                     rec += 0x18ULL;
-                while (rec < recEnd && !((Struct_1404c8780_rec*)rec)->unk10);
+                while (rec < recEnd && !((Struct_1404c8780_rec*)rec)->next);
             }
         }
-        out->unk10 = status;
+        out->status = status;
         if (status == 1) {
             ++cursor;
             count = entry->count;
         } else {
             count = entry->count;
-            cursor = count ? (char**)((char*)entry->unk00 + 8 * count) : nullptr;
+            cursor = count ? (char**)((char*)entry->entries + 8 * count) : nullptr;
         }
     }
 }

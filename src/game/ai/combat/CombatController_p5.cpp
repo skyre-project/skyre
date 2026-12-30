@@ -56,7 +56,7 @@ struct Struct_1405629f0_self {
     unsigned char _pad_0[0x50];
     char* aimControllers;  // 50
     unsigned char _pad_58[0x8];
-    unsigned int unk60;  // 60
+    unsigned int aimControllerCount;  // 60  src: GUESS (medium)
     unsigned char _pad_64[0x4];
     unsigned char aimControllerLock[0x8];  // 68  src: SHAPE (embedded object: address only)
 };
@@ -66,12 +66,12 @@ namespace {
 // Struct_1405629f0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405629f0_entry {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    unsigned int unk18;                 // 18
-    unsigned int unk1C;                 // 1C
-    unsigned int unk20;                 // 20
+    void* key;                        // 10  src: GUESS (medium)
+    unsigned int aimX;                 // 18  src: GUESS (low)
+    unsigned int aimY;                 // 1C  src: GUESS (low)
+    unsigned int aimZ;                 // 20  src: GUESS (low)
     unsigned char _pad_24[0x18];
-    unsigned int unk3C;  // 3C
+    unsigned int ownerID;  // 3C  src: GUESS (low) (field of CombatAimController)
 };
 static_assert(sizeof(Struct_1405629f0_entry) == 0x40, "Struct_1405629f0_entry layout");
 }
@@ -81,10 +81,10 @@ namespace {
 // Struct_140563dc0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140563dc0_entry {
     unsigned char _pad_0[0x20];
-    float unk20;                        // 20
-    float unk24;                        // 24
+    float lastUpdateTime;                        // 20  src: GUESS (medium)
+    float updateInterval;                        // 24  src: GUESS (medium)
     unsigned char _pad_28[0x4];
-    unsigned char unk2C;  // 2C
+    unsigned char isActive;  // 2C  src: GUESS (low)
     unsigned char _pad_2D[0x3];
 };
 static_assert(sizeof(Struct_140563dc0_entry) == 0x30, "Struct_140563dc0_entry layout");
@@ -94,8 +94,8 @@ namespace {
 struct Struct_140563dc0_curEntry {
     unsigned char _pad_0[0x28];
     int bestPriority;                          // 28  src: GUESS (low)
-    unsigned char unk2C;                // 2C
-    unsigned char unk2D;                // 2D
+    unsigned char isActive;                // 2C  src: GUESS (low)
+    unsigned char isValid;                // 2D  src: GUESS (low)
     unsigned char _pad_2E[0x2];
 };
 static_assert(sizeof(Struct_140563dc0_curEntry) == 0x30, "Struct_140563dc0_curEntry layout");
@@ -104,9 +104,9 @@ namespace {
 // Struct_140563dc0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140563dc0_self {
     unsigned char _pad_0[0x80];
-    void* unk80;  // 80
+    void* areas;  // 80  src: GUESS (medium)
     unsigned char _pad_88[0x8];
-    unsigned int unk90;  // 90
+    unsigned int currentArea;  // 90  src: GUESS (low) (field of CombatController)
     unsigned char _pad_94[0x4];
     void* best;  // 98  src: GUESS (low)
 };
@@ -161,21 +161,21 @@ bool CombatController::GetAimLocation_1405629f0(void* key /* src: GUESS (medium)
     BSAutoLock_BSSpinLock_ctor(&lockState, &self->aimControllerLock);
     bool found = false;  // src: GUESS (high)
     unsigned long long index = 0;  // src: GUESS (high)
-    if (self->unk60 != 0) {
+    if (self->aimControllerCount != 0) {
         do {
             Struct_1405629f0_entry* entry = (Struct_1405629f0_entry*)((char**)self->aimControllers)[index];  // src: GUESS (high)
-            if (((~(unsigned char)(entry->unk3C >> 1)) & 1) != 0 && entry->unk10 == key) {
-                out[0] = entry->unk18;
-                out[1] = entry->unk1C;
-                out[2] = entry->unk20;
+            if (((~(unsigned char)(entry->ownerID >> 1)) & 1) != 0 && entry->key == key) {
+                out[0] = entry->aimX;
+                out[1] = entry->aimY;
+                out[2] = entry->aimZ;
                 // bit6 is cleared unless bit10 is set
-                if (((entry->unk3C >> 10) & 1) == 0) entry->unk3C &= 0xffffffbfu;
+                if (((entry->ownerID >> 10) & 1) == 0) entry->ownerID &= 0xffffffbfu;
                 found = true;
                 break;
             }
             unsigned nextIndex = (unsigned)index + 1;  // src: GUESS (high)
             index = nextIndex;
-        } while (index < self->unk60);
+        } while (index < self->aimControllerCount);
     }
     // release the recursive lock
     if (lockState) {
@@ -198,28 +198,28 @@ bool CombatController::GetAimLocation_1405629f0(void* key /* src: GUESS (medium)
 long long CombatController::UpdateAndSelectBestEntry() {
     SKD_FN(140563dc0);
     Struct_140563dc0_self* self /* src: GUESS (low) */ = (Struct_140563dc0_self*)this;
-    long long result = self->unk90;  // src: GUESS (low)
+    long long result = self->currentArea;  // src: GUESS (low)
     Struct_140563dc0_curEntry* best = 0;  // src: GUESS (medium)
     unsigned index = 0;  // src: GUESS (high)
     unsigned entryCount = result;  // src: GUESS (medium)
     while (index < entryCount) {
-        Struct_140563dc0_entry* entry = (Struct_140563dc0_entry*)((char**)self->unk80)[(size_t)index];  // src: GUESS (medium)
+        Struct_140563dc0_entry* entry = (Struct_140563dc0_entry*)((char**)self->areas)[(size_t)index];  // src: GUESS (medium)
         // entries that pass the float test and are flagged get their vfunc+0x58 dispatched
-        if ((AITimer_fTimer - entry->unk20) > entry->unk24 && entry->unk2C)
+        if ((AITimer_fTimer - entry->lastUpdateTime) > entry->updateInterval && entry->isActive)
             ((void (*)(char*, unsigned int))(*(const CombatArea_vtbl**)entry)->Update)((char*)entry, entryCount);
-        result = self->unk90;
+        result = self->currentArea;
         entryCount = result;
         ++index;
     }
     int bestPriority = 0;  // src: GUESS (medium)
     if ((unsigned)result) {
-        char** cursor = (char**)self->unk80;  // src: GUESS (medium)
+        char** cursor = (char**)self->areas;  // src: GUESS (medium)
         size_t remaining = entryCount;  // src: GUESS (medium)
         do {
             Struct_140563dc0_curEntry* curEntry = (Struct_140563dc0_curEntry*)*cursor;  // src: GUESS (medium)
             result = (long long)curEntry;
             // pick the flagged, enabled entry with the highest priority at +0x28
-            if (curEntry->unk2C && curEntry->unk2D && curEntry->bestPriority > bestPriority) {
+            if (curEntry->isActive && curEntry->isValid && curEntry->bestPriority > bestPriority) {
                 bestPriority = curEntry->bestPriority;
                 best = curEntry;
             }

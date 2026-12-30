@@ -8,9 +8,9 @@ namespace {
 // Struct_14140b010_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14140b010_a3 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int dataType;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    int unk10;  // 10
+    int parsedValue;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14140b010_a3) == 0x14, "Struct_14140b010_a3 layout");
 }
@@ -49,12 +49,12 @@ __forceinline void Fail(char* a5, void* a2, u64* a4) {
 }
 
 extern "C" void sub_14140b010(void* object /* src: GUESS (low) */, void* str /* src: GUESS (medium) */, Struct_14140b010_a3* converter /* src: GUESS (medium) */, u64* out /* src: GUESS (medium) */, char* request /* src: GUESS (medium) */) {
-    switch (converter->unk08) {
+    switch (converter->dataType) {
     case 0:
         CustomDataConverter_ReadFirstMatchingKey(object, str, converter, out, request);
         return;
     case 1: {
-        int m = converter->unk10;
+        int m = converter->parsedValue;
         if (m) {
             if (m == 1)
                 bnet_CustomDataConverter_ReadObject(object, str, converter, out, request);
@@ -68,7 +68,7 @@ extern "C" void sub_14140b010(void* object /* src: GUESS (low) */, void* str /* 
         int r = bnet_JsonNode_ReadBool(object, str, &v);
         if (r == 0x21) return;
         if (r) Fail(request, str, out);
-        *(unsigned char*)&converter->unk10 = v;
+        *(unsigned char*)&converter->parsedValue = v;
         *out = 0;
         return;
     }
@@ -80,7 +80,7 @@ extern "C" void sub_14140b010(void* object /* src: GUESS (low) */, void* str /* 
             Fail(request, str, out);
             return;
         }
-        converter->unk10 = v;
+        converter->parsedValue = v;
         *out = 0;
         return;
     }
@@ -89,17 +89,17 @@ extern "C" void sub_14140b010(void* object /* src: GUESS (low) */, void* str /* 
         int r = bnet_JsonNode_ReadInt64_e68c0(object, str, &v);
         if (r == 0x21) return;
         if (r) Fail(request, str, out);
-        converter->unk10 = v;
+        converter->parsedValue = v;
         *out = 0;
         return;
     }
     case 5:
     case 6: {
         u64 v = 0;
-        int r = (converter->unk08 == 5) ? bnet_JsonNode_ReadInt64_e68c0(object, str, &v) : bnet_JsonNode_ReadUInt64(object, str, &v);
+        int r = (converter->dataType == 5) ? bnet_JsonNode_ReadInt64_e68c0(object, str, &v) : bnet_JsonNode_ReadUInt64(object, str, &v);
         if (r == 0x21) return;
         if (r) Fail(request, str, out);
-        *(u64*)&converter->unk10 = v;
+        *(u64*)&converter->parsedValue = v;
         *out = 0;
         return;
     }
@@ -108,7 +108,7 @@ extern "C" void sub_14140b010(void* object /* src: GUESS (low) */, void* str /* 
         int r = bnet_JsonNode_ReadFloat(object, str, &v);
         if (r == 0x21) return;
         if (r) Fail(request, str, out);
-        *(double*)&converter->unk10 = v;
+        *(double*)&converter->parsedValue = v;
         *out = 0;
         return;
     }

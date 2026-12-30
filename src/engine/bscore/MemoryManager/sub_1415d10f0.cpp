@@ -7,14 +7,14 @@ namespace {
 struct Struct_1415d10f0_block {
     long long bufMain;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    long long unk10;                    // 10
+    long long length;                    // 10  src: GUESS (medium)
     long long capacity;                    // 18  src: GUESS (low)
     long long bufB;                    // 20  src: GUESS (low)
-    long long unk28;                    // 28
-    long long unk30;                    // 30
+    long long itemsEnd;                    // 28  src: GUESS (low)
+    long long itemsCapacityEnd;                    // 30  src: GUESS (low)
     long long bufA;                    // 38  src: GUESS (low)
-    long long unk40;                    // 40
-    long long unk48;                    // 48
+    long long entriesEnd;                    // 40  src: GUESS (low)
+    long long entriesCapacityEnd;                    // 48  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415d10f0_block) == 0x50, "Struct_1415d10f0_block layout");
 }
@@ -32,7 +32,7 @@ extern "C" long long sub_1415d10f0(Struct_1415d10f0_block* block /* src: GUESS (
     unsigned long long allocSize;  // src: GUESS (medium) (block size, 8-byte aligned)
     unsigned long long capacity;  // src: GUESS (medium) (capacity in slot 3)
     if (bufA) {
-        allocSize = ((unsigned long long)block->unk48 - (unsigned long long)bufA) & 0xFFFFFFFFFFFFFFF8ULL;
+        allocSize = ((unsigned long long)block->entriesCapacityEnd - (unsigned long long)bufA) & 0xFFFFFFFFFFFFFFF8ULL;
         if (allocSize >= 0x1000) {
             header = *(long long*)(bufA - 8);
             if ((unsigned long long)(bufA - header - 8) > 0x1F)
@@ -41,12 +41,12 @@ extern "C" long long sub_1415d10f0(Struct_1415d10f0_block* block /* src: GUESS (
         }
         freeResult = ((FreeFn_1415d10f0)operator_delete_sized)(bufA);
         block->bufA = 0;
-        block->unk40 = 0;
-        block->unk48 = 0;
+        block->entriesEnd = 0;
+        block->entriesCapacityEnd = 0;
     }
     bufB = block->bufB;
     if (bufB) {
-        allocSize = ((unsigned long long)block->unk30 - (unsigned long long)bufB) & 0xFFFFFFFFFFFFFFF8ULL;
+        allocSize = ((unsigned long long)block->itemsCapacityEnd - (unsigned long long)bufB) & 0xFFFFFFFFFFFFFFF8ULL;
         if (allocSize >= 0x1000) {
             header = *(long long*)(bufB - 8);
             if ((unsigned long long)(bufB - header - 8) > 0x1F)
@@ -55,8 +55,8 @@ extern "C" long long sub_1415d10f0(Struct_1415d10f0_block* block /* src: GUESS (
         }
         freeResult = ((FreeFn_1415d10f0)operator_delete_sized)(bufB);
         block->bufB = 0;
-        block->unk28 = 0;
-        block->unk30 = 0;
+        block->itemsEnd = 0;
+        block->itemsCapacityEnd = 0;
     }
     capacity = block->capacity;
     if (capacity >= 0x10) {
@@ -69,7 +69,7 @@ extern "C" long long sub_1415d10f0(Struct_1415d10f0_block* block /* src: GUESS (
         }
         freeResult = ((FreeFn_1415d10f0)operator_delete_sized)(bufMain);
     }
-    block->unk10 = 0;
+    block->length = 0;
     block->capacity = 0xF;
     *(char*)block = 0;
     return freeResult;  // src: GUESS (low)

@@ -7,9 +7,9 @@ namespace {
 struct Struct_1407a18b0_self {
     int flags;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    char* unk08;  // 08
+    char* entries;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0xF8];
-    unsigned char unk108[0x8];  // 108  src: SHAPE (embedded object: address only)
+    unsigned char count[0x8];  // 108  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407a18b0_self) == 0x110, "Struct_1407a18b0_self layout");
 }
@@ -18,16 +18,16 @@ extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* rec);  // 140ce2
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100: BSFixedString::Release
 
 extern "C" void sub_1407a18b0(Struct_1407a18b0_self* self /* src: GUESS (medium) */) {
-    unsigned* countPtr = (unsigned*)&self->unk108;  // src: GUESS (medium)
+    unsigned* countPtr = (unsigned*)&self->count;  // src: GUESS (medium)
     try {
         int flags = self->flags;  // src: GUESS (low)
-        char* elem = (char*)&self->unk08;  // src: GUESS (medium)
-        char* head = (char*)&self->unk08;  // src: GUESS (medium)
+        char* elem = (char*)&self->entries;  // src: GUESS (medium)
+        char* head = (char*)&self->entries;  // src: GUESS (medium)
         if (flags >= 0)
-            head = self->unk08;
+            head = self->entries;
         if (head) {
             if (flags >= 0)
-                elem = self->unk08;
+                elem = self->entries;
             if (*countPtr) {
                 long long remaining = *countPtr;  // src: GUESS (medium)
                 do {

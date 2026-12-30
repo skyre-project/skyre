@@ -9,7 +9,7 @@ namespace {
 // Struct_140d88ce0_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d88ce0_v6 {
     unsigned char _pad_0[0x110];
-    unsigned char unk110[0x8];  // 110  src: SHAPE (embedded object: address only)
+    unsigned char asTextField[0x8];  // 110  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d88ce0_v6) == 0x118, "Struct_140d88ce0_v6 layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_140d88ce0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d88ce0_v8 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d88ce0_v8) == 0x14, "Struct_140d88ce0_v8 layout");
 }
@@ -27,7 +27,7 @@ namespace {
 // Struct_140d88ce0_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d88ce0_v11 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* objectInterface;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d88ce0_v11) == 0x28, "Struct_140d88ce0_v11 layout");
 }
@@ -36,7 +36,7 @@ namespace {
 // Struct_140d88ce0_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d88ce0_v15 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d88ce0_v15) == 0x14, "Struct_140d88ce0_v15 layout");
 }
@@ -47,7 +47,7 @@ struct Struct_140d88ce0_v9 {
     unsigned char _pad_0[0x10];
     unsigned int refCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x1C];
-    void* unk30;  // 30
+    void* prototype;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x38];
     void* imeCompositionStringStyles;  // 70  src: GUESS (low)
 };
@@ -78,10 +78,10 @@ extern "C" int sub_140d88ce0(GASFnCall* object /* src: GUESS (low) */) {
     Struct_140d88ce0_v6* thisObject = (Struct_140d88ce0_v6*)(int64_t)object->ThisPtr;
     Struct_140d88ce0_v9* textFieldObject = 0;
     if (objectType == 4) {
-        char* unk110 = (char*)&thisObject->unk110;
+        char* unk110 = (char*)&thisObject->asTextField;
         Struct_140d88ce0_v8* prototypeOwner = (Struct_140d88ce0_v8*)*(char**)unk110;
         if (prototypeOwner) {
-            unsigned int* rc = &prototypeOwner->unk10;
+            unsigned int* rc = &prototypeOwner->refCount;
             *rc = (*rc + 1) & 0x8FFFFFFFu;
             textFieldObject = (Struct_140d88ce0_v9*)*(char**)unk110;
             goto L12;
@@ -99,8 +99,8 @@ extern "C" int sub_140d88ce0(GASFnCall* object /* src: GUESS (low) */) {
                 if (textFieldObject) {
                     char* imeCompositionStringStyles = (char*)textFieldObject->imeCompositionStringStyles;
                     if (!imeCompositionStringStyles) {
-                        Struct_140d88ce0_v11* unk30 = (Struct_140d88ce0_v11*)textFieldObject->unk30;
-                        if (unk30 && (*(int (**)(char*))(unk30->unk20 + 0x10))((char*)&unk30->unk20) == 0xD)
+                        Struct_140d88ce0_v11* unk30 = (Struct_140d88ce0_v11*)textFieldObject->prototype;
+                        if (unk30 && (*(int (**)(char*))(unk30->objectInterface + 0x10))((char*)&unk30->objectInterface) == 0xD)
                             imeCompositionStringStyles = (char*)GASTextFieldObject_GetIMECompositionStringStyles((char*)unk30);
                     }
                     if (imeCompositionStringStyles) {
@@ -112,7 +112,7 @@ extern "C" int sub_140d88ce0(GASFnCall* object /* src: GUESS (low) */) {
                         if (styleCategory < 5)
                             GASTextFieldProto_MakeStyle(object, (long long)((char*)&((GFxTextHighlightInfo*)imeCompositionStringStyles)[(long long)styleCategory]));
                         Struct_140d88ce0_v15* styleNode = (Struct_140d88ce0_v15*)styleText;
-                        if ((styleNode->unk10)-- == 1)
+                        if ((styleNode->refCount)-- == 1)
                             GASStringNode_ReleaseNode((Obj*)styleNode);
                     }
                     unsigned int refCount = textFieldObject->refCount;

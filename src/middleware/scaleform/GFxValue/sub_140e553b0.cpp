@@ -17,9 +17,9 @@ namespace {
 // Struct_140e553b0_rbx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e553b0_rbx {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
-    char* unk18;                        // 18
+    char* next;                        // 08  src: GUESS (medium)
+    unsigned char refCount[0x8];           // 10  src: SHAPE (embedded object: address only); name src: GUESS (medium)
+    char* prev;                        // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e553b0_rbx) == 0x20, "Struct_140e553b0_rbx layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_140e553b0_r14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e553b0_r14 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long count;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e553b0_r14) == 0x10, "Struct_140e553b0_r14 layout");
 }
@@ -43,12 +43,12 @@ extern "C" void sub_140e553b0(Struct_140da44f0* self, GRefCountCollector_323* po
     GASFunctionRefBase_ForEachChild_GC_159d0((char**)&self->unkA8, (char*)pool);
     Struct_140e553b0_r14* r14 = (Struct_140e553b0_r14*)self->unkC0;
     if (r14) {
-        unsigned long long n = r14->unk08;
+        unsigned long long n = r14->count;
         for (unsigned long long i = 0; i < n; ++i) {
             char** arr = *(char***)(self->unkC0);
             Struct_140e553b0_rbx* rbx = (Struct_140e553b0_rbx*)arr[i];
             if (rbx) {
-                unsigned int* rc = (unsigned int*)&rbx->unk10;
+                unsigned int* rc = (unsigned int*)&rbx->refCount;
                 --*rc;
                 if (*rc & 0x3ffffff) {
                     GRefCountBaseGC_323_ReleaseInternal((char*)rbx);
@@ -58,8 +58,8 @@ extern "C" void sub_140e553b0(Struct_140da44f0* self, GRefCountCollector_323* po
                     *rc = v;
                     if (((v >> 0x1b) & 1) == 0) {
                         GRefCountBaseGC_323* tail = pool->pLastPtr;
-                        rbx->unk18 = (char*)(Struct_140d87100*)tail->pNext->pPrev;
-                        rbx->unk08 = (char*)&pool->pLastPtr->pNext;
+                        rbx->prev = (char*)(Struct_140d87100*)tail->pNext->pPrev;
+                        rbx->next = (char*)&pool->pLastPtr->pNext;
                         ((Struct_140e553b0_unk08*)(&pool->pLastPtr->pNext))->unk10 = (char*)rbx;
                         GRefCountBaseGC_323* t2 = pool->pLastPtr;
                         *(char**)(Struct_140d87100**)&t2->pNext = (char*)rbx;

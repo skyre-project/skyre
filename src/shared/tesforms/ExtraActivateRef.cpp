@@ -42,7 +42,7 @@ struct Opaque_140182e10_nextEntry;
 namespace {
 // Struct_140182e10_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140182e10_entry {
-    long long unk00;                    // 00
+    long long refRecord;                    // 00  src: GUESS (medium)
     long long nextEntry;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140182e10_entry) == 0x10, "Struct_140182e10_entry layout");
@@ -52,8 +52,8 @@ namespace {
 struct Struct_140182e10_dst {
     long long unk00;  // 00
     unsigned char _pad_8[0x8];
-    long long unk10;                    // 10
-    long long unk18;                    // 18
+    long long headRecord;                    // 10  src: GUESS (medium)
+    long long headNext;                    // 18  src: GUESS (medium)
     char activateFlags;                 // 20  // src: FO4_PDB (confidence: medium) (ExtraActivateRef::cActivateFlags)
     unsigned char _pad_21[0x7];
 };
@@ -189,10 +189,10 @@ void ExtraActivateRef::Copy(long long* srcExtra /* src: GUESS (medium) */) {
     int lhsType = ((long long (*)(long long*))(*(const ExtraActivateRef_vtbl**)dst)->GetType)((long long*)dst);  // src: GUESS (low)
     int rhsType = ((long long (*)(long long*))(*(const BSExtraData_vtbl**)srcExtra)->GetType)(srcExtra);  // src: GUESS (low)
     if (lhsType == rhsType) {
-        ((void (*)(void*))FreeActivateList)(&dst->unk10);
+        ((void (*)(void*))FreeActivateList)(&dst->headRecord);
         Struct_140182e10_entry* entry = (Struct_140182e10_entry*)(srcExtra + 2);  // src: GUESS (medium)
-        while (entry != 0 && ((long long*)entry->nextEntry != 0 || entry->unk00 != 0)) {
-            s64* srcRec = (s64*)entry->unk00;  // src: GUESS (medium)
+        while (entry != 0 && ((long long*)entry->nextEntry != 0 || entry->refRecord != 0)) {
+            s64* srcRec = (s64*)entry->refRecord;  // src: GUESS (medium)
             Opaque_140182e10_nextEntry* nextEntry = (Opaque_140182e10_nextEntry*)entry->nextEntry;  // src: GUESS (medium)
             int* newRec = (int*)MMAlloc(8);  // src: GUESS (medium)
             if (newRec != 0) {
@@ -203,16 +203,16 @@ void ExtraActivateRef::Copy(long long* srcExtra /* src: GUESS (medium) */) {
             *(long long*)newRec = *srcRec;
             entry = (Struct_140182e10_entry*)nextEntry;
             if (newRec != 0) {
-                if (dst->unk10 != 0) {
+                if (dst->headRecord != 0) {
                     long long* node = (long long*)MMAlloc(0x10);  // src: GUESS (medium)
                     if (node != 0) {
-                        *node = dst->unk10;
+                        *node = dst->headRecord;
                         node[1] = 0;
                     }
-                    node[1] = dst->unk18;
-                    dst->unk18 = (long long)node;
+                    node[1] = dst->headNext;
+                    dst->headNext = (long long)node;
                 }
-                dst->unk10 = (long long)newRec;
+                dst->headRecord = (long long)newRec;
             }
         }
         dst->activateFlags = srcExtra[4];

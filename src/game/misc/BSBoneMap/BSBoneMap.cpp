@@ -26,7 +26,7 @@ namespace {
 struct Struct_140ff3a00_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x10];
-    unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
+    unsigned char boneNames[0x8];  // 18  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of BSBoneMap)
 };
 static_assert(sizeof(Struct_140ff3a00_self) == 0x20, "Struct_140ff3a00_self layout");
 }
@@ -55,9 +55,9 @@ struct Struct_140ff3a00_r {
     unsigned char _pad_0[0xC];
     unsigned char unk0C[0x8];           // 0C
     unsigned int unk14;                 // 14
-    void* unk18;                        // 18
+    void* endEntry;                        // 18  src: GUESS (medium)
     unsigned char _pad_20[0x8];
-    unsigned long long unk28;  // 28
+    unsigned long long entries;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ff3a00_r) == 0x30, "Struct_140ff3a00_r layout");
 }
@@ -288,11 +288,11 @@ BSBoneMap* BSBoneMap::Construct_140ff3a00(BSBoneMap* boneMap /* src: GUESS (medi
     try {
         NiExtraData_ctor_f9aa0((char*)self, BSBoneMap_TagS);
         self->unk00 = BSBoneMap_vftable;
-        Struct_140ff3a00_r* r = (Struct_140ff3a00_r*)&self->unk18;
+        Struct_140ff3a00_r* r = (Struct_140ff3a00_r*)&self->boneNames;
         (*(uint64_t*)&r->unk0C) = 0;
         r->unk14 = 0;
-        r->unk18 = BSTScatterTableKernel_QTerminatorAddr_deadbeef_18;
-        r->unk28 = 0;
+        r->endEntry = BSTScatterTableKernel_QTerminatorAddr_deadbeef_18;
+        r->entries = 0;
         void* rootArg = r;  // src: GUESS (confidence: low)
         BSVisit_TraverseScenegraphAVObjects_FillBoneMapFunctor(boneMap, &rootArg);
     } catch (...) {

@@ -13,7 +13,7 @@ namespace {
 // Struct_140d48a80_entryBase: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d48a80_entryBase {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long sizeMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d48a80_entryBase) == 0x10, "Struct_140d48a80_entryBase layout");
 }
@@ -40,8 +40,8 @@ namespace {
 // Struct_140d48a80_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d48a80_node {
     long long index;                    // 00  src: GUESS (low)
-    long long unk08;                    // 08
-    Struct_140d48a80_unk10* unk10;      // 10
+    long long hashValue;                    // 08  src: GUESS (medium)
+    Struct_140d48a80_unk10* resource;      // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d48a80_node) == 0x18, "Struct_140d48a80_node layout");
 }
@@ -64,14 +64,14 @@ extern "C" long long sub_140d48a80(CRITICAL_SECTION* table /* src: GUESS (medium
     entryBase = table->SpinCount;
     if (!entryBase)
         goto LABEL_11;
-    bucket = hashKey & ((Struct_140d48a80_entryBase*)entryBase)->unk08;
+    bucket = hashKey & ((Struct_140d48a80_entryBase*)entryBase)->sizeMask;
     prevIdx = bucket;
     slotIdx = bucket + 2 * (bucket + 1);
     isEmptySlot = *(long long*)(entryBase + 8 * slotIdx) == -2;
     node = (Struct_140d48a80_node*)&((Struct_140d48a80_entryBase_el*)entryBase)[slotIdx];
-    if (isEmptySlot || node->unk08 != bucket)
+    if (isEmptySlot || node->hashValue != bucket)
         goto LABEL_11;
-    while (node->unk08 != bucket || node->unk10->unk10 != (int)hashKey) {
+    while (node->hashValue != bucket || node->resource->unk10 != (int)hashKey) {
         prevIdx = node->index;
         if (node->index == -1)
             goto LABEL_11;

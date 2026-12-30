@@ -7,12 +7,12 @@ namespace {
 // Struct_1412d3e60_rcx_ptr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412d3e60_rcx_ptr {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long totalBytes;           // 10  src: GUESS (low)
+    unsigned long long uploadedBytes;           // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
-    unsigned long long unk28;  // 28
+    unsigned long long totalChunks;  // 28  src: GUESS (low)
     unsigned char _pad_30[0x8];
-    unsigned long long unk38;  // 38
+    unsigned long long uploadedChunks;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412d3e60_rcx_ptr) == 0x40, "Struct_1412d3e60_rcx_ptr layout");
 }
@@ -21,7 +21,7 @@ namespace {
 // Struct_1412d3e60_rcx_val: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412d3e60_rcx_val {
     unsigned char _pad_0[0x38];
-    long long unk38;  // 38
+    long long nextOffset;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412d3e60_rcx_val) == 0x40, "Struct_1412d3e60_rcx_val layout");
 }
@@ -30,9 +30,9 @@ namespace {
 // Struct_1412d3e60_rdx_ptr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412d3e60_rdx_ptr {
     unsigned char _pad_0[0x20];
-    long long unk20;  // 20
+    long long readCallback;  // 20  src: GUESS (low)
     unsigned char _pad_28[0x8];
-    long long unk30;  // 30
+    long long fileHandle;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412d3e60_rdx_ptr) == 0x38, "Struct_1412d3e60_rdx_ptr layout");
 }
@@ -41,8 +41,8 @@ namespace {
 // Struct_1412d3e60_up: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412d3e60_up {
     unsigned char _pad_0[0x90];
-    long long unk90;                    // 90
-    char unk98;                         // 98
+    long long progressBytes;                    // 90  src: GUESS (low)
+    char isCancelled;                         // 98  src: GUESS (low)
     unsigned char _pad_99[0x7];
 };
 static_assert(sizeof(Struct_1412d3e60_up) == 0xA0, "Struct_1412d3e60_up layout");
@@ -109,8 +109,8 @@ extern "C" void sub_1412d3e60(unsigned long long* uploadTask /* src: GUESS (medi
     if (req) {
         Struct_1412d3e60_up* up = (Struct_1412d3e60_up*)RTDynamicCast_a97da(req, 0, desc_14217baf8, desc_1421864c8, 0);
         if (up) {
-            up->unk90 = *(long long*)(uploadTask[0] + 0x38);
-            if (up->unk98 != 0) {
+            up->progressBytes = *(long long*)(uploadTask[0] + 0x38);
+            if (up->isCancelled != 0) {
                 BSPlatform_OnUploadStarted(uploadTask[3], 0x33, (char*)uploadTask);
                 std_shared_ptr_dtor_d1b40((__int64)chunkResult);
                 return;
@@ -119,18 +119,18 @@ extern "C" void sub_1412d3e60(unsigned long long* uploadTask /* src: GUESS (medi
     }
 
     Struct_1412d3e60_rcx_val* rcx_val = (Struct_1412d3e60_rcx_val*)chunkResult[0];
-    if (rcx_val->unk38 != 0) {
+    if (rcx_val->nextOffset != 0) {
         Struct_1412d3e60_rdx_ptr* rdx_ptr = (Struct_1412d3e60_rdx_ptr*)uploadTask[0];
-        long long r8_val = rdx_ptr->unk20;
+        long long r8_val = rdx_ptr->readCallback;
         if (r8_val != 0) {
-            sub_14133e500((long long)rcx_val, rdx_ptr->unk30, r8_val);
+            sub_14133e500((long long)rcx_val, rdx_ptr->fileHandle, r8_val);
         } else {
             BSPlatform_OnUploadStarted(uploadTask[3], 0, (char*)uploadTask);
         }
     } else {
         Struct_1412d3e60_rcx_ptr* rcx_ptr = (Struct_1412d3e60_rcx_ptr*)uploadTask[0];
-        if (rcx_ptr->unk18 >= rcx_ptr->unk10 &&
-            rcx_ptr->unk38 == rcx_ptr->unk28) {
+        if (rcx_ptr->uploadedBytes >= rcx_ptr->totalBytes &&
+            rcx_ptr->uploadedChunks == rcx_ptr->totalChunks) {
             CallbackVoid cb;
             cb.captured_a1 = uploadTask;
             cb.callable_vtbl = vtbl_141ae18e0;

@@ -27,7 +27,7 @@ namespace {
 // Struct_140522b00_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140522b00_cur {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
     int unk18;  // 18
     unsigned char _pad_1C[0x4];

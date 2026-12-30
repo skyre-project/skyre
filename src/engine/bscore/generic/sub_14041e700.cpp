@@ -8,7 +8,7 @@ namespace {
 // Struct_14041e700_form_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14041e700_form_2 {
     unsigned char _pad_0[0x1D8];
-    unsigned char unk1D8[0x8];  // 1D8  src: SHAPE (embedded object: address only)
+    unsigned char keywordForm[0x8];  // 1D8  src: SHAPE (embedded object: address only); name src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14041e700_form_2) == 0x1E0, "Struct_14041e700_form_2 layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_14041e700_form: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14041e700_form {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14041e700_form) == 0x1B, "Struct_14041e700_form layout");
 }
@@ -48,7 +48,7 @@ extern "C" float DAT_1420a1588;
 extern "C" __int64 sub_14041e700(_A0x2dbbcb74__armthCalcFunc* self /* src: GUESS (medium) */, Struct_14041e700_rec* rec /* src: GUESS (medium) */) {
     Struct_14041e700_form* form = (Struct_14041e700_form*)rec->form;  // src: GUESS (medium) record pointed to by *rec
     if (form) {
-        unsigned char kind = form->unk1A;  // src: GUESS (medium) type byte at +0x1a
+        unsigned char kind = form->formType;  // src: GUESS (medium) type byte at +0x1a
         float sum = 0.0f;  // src: GUESS (medium) accumulated value
         if (kind == 0x1a) {
             int mask = 0;  // src: GUESS (medium) bitmask of present children
@@ -58,7 +58,7 @@ extern "C" __int64 sub_14041e700(_A0x2dbbcb74__armthCalcFunc* self /* src: GUESS
             outArgs[0] = &scratch;
             outArgs[1] = &mask;
             outArgs[2] = &ptrs;
-            sub_14041e180((BGSKeywordForm*)((Struct_14041e700_form_2*)form)->unk1D8, outArgs);
+            sub_14041e180((BGSKeywordForm*)((Struct_14041e700_form_2*)form)->keywordForm, outArgs);
             if (mask) {
                 if ((mask & 1) != 0)
                     sum = *((float*)ptrs->unk00 + 2);

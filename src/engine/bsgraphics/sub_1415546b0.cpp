@@ -11,10 +11,10 @@ namespace {
 // Struct_1415546b0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415546b0_self {
     unsigned char _pad_0[0x48];
-    void* unk48;  // 48
+    void* entries;  // 48  src: GUESS (medium)
     unsigned char _pad_50[0x2];
-    unsigned short unk52;               // 52
-    unsigned short unk54;               // 54
+    unsigned short freeIndex;               // 52  src: GUESS (medium)
+    unsigned short count;               // 54  src: GUESS (medium)
     unsigned char _pad_56[0x2];
 };
 static_assert(sizeof(Struct_1415546b0_self) == 0x58, "Struct_1415546b0_self layout");
@@ -26,18 +26,18 @@ extern "C" void sub_141555130(void* a, unsigned int b);
 extern "C" void sub_1415546b0(Struct_1415546b0_self* self /* src: GUESS (high) */, unsigned int index /* src: GUESS (medium) */, Opaque_1415546b0_entry* entry /* src: GUESS (medium) */, unsigned int extraA /* src: GUESS (low) */, unsigned int extraB /* src: GUESS (low) */) {
     // +0x52 is the slot capacity/used bound, +0x54 the live-entry count
     void** arr;  // src: GUESS (medium)
-    if (index < self->unk52) {
-        arr = (void**)self->unk48;
+    if (index < self->freeIndex) {
+        arr = (void**)self->entries;
         Opaque_1415546b0_existing* existing = (Opaque_1415546b0_existing*)arr[index];  // src: GUESS (medium)
         if (entry) {
-            if (!existing) ++self->unk54;
+            if (!existing) ++self->count;
         } else if (existing) {
-            --self->unk54;
+            --self->count;
         }
     } else {
-        self->unk52 = index + 1;
-        if (entry) ++self->unk54;
-        arr = (void**)self->unk48;
+        self->freeIndex = index + 1;
+        if (entry) ++self->count;
+        arr = (void**)self->entries;
     }
     arr[index] = entry;
     if (entry) {

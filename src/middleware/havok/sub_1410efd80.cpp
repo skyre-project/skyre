@@ -10,7 +10,7 @@
 namespace {
 // Struct_1410efd80_data_el: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1410efd80_data_el {
-    unsigned char unk00[0x10];  // 00
+    unsigned char triangle[0x10];  // 00  src: GUESS (medium)
 };
 }
 
@@ -18,7 +18,7 @@ namespace {
 // Struct_1410efd80_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410efd80_a2 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* indices;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
     void* counts;                        // 20  src: GUESS (low)
     int polyCount;                          // 28  src: GUESS (low)
@@ -30,12 +30,12 @@ static_assert(sizeof(Struct_1410efd80_a2) == 0x30, "Struct_1410efd80_a2 layout")
 namespace {
 // Struct_1410efd80_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410efd80_v7 {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
-    unsigned long long unk10;           // 10
-    unsigned int unk18;                 // 18
-    unsigned int unk1C;                 // 1C
+    unsigned long long vertices;           // 00  src: GUESS (medium)
+    unsigned int vertexCount;                 // 08  src: GUESS (medium)
+    unsigned int vertexCapacity;                 // 0C  src: GUESS (medium)
+    unsigned long long triangles;           // 10  src: GUESS (medium)
+    unsigned int triangleCount;                 // 18  src: GUESS (medium)
+    unsigned int triangleCapacity;                 // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410efd80_v7) == 0x20, "Struct_1410efd80_v7 layout");
 }
@@ -62,12 +62,12 @@ extern "C" void* sub_1410efd80(Opaque_1410efd80_a1* shape /* src: GUESS (low) */
     Struct_1410efd80_v7* vertRec = (Struct_1410efd80_v7*)(char*)allocObj->blockAlloc(0x20);
     int triBase = 0;
     if (vertRec) {
-        vertRec->unk00 = 0;
-        vertRec->unk08 = 0;
-        vertRec->unk0C = 0x80000000u;
-        vertRec->unk10 = 0;
-        vertRec->unk18 = 0;
-        vertRec->unk1C = 0x80000000u;
+        vertRec->vertices = 0;
+        vertRec->vertexCount = 0;
+        vertRec->vertexCapacity = 0x80000000u;
+        vertRec->triangles = 0;
+        vertRec->triangleCount = 0;
+        vertRec->triangleCapacity = 0x80000000u;
     } else {
         vertRec = nullptr;
     }
@@ -79,7 +79,7 @@ extern "C" void* sub_1410efd80(Opaque_1410efd80_a1* shape /* src: GUESS (low) */
             uint8_t* counts = (uint8_t*)meshIn->counts;
             int64_t idxBase = triBase;
             int vertsInPoly = counts[polyIdx];
-            uint16_t* indices = (uint16_t*)meshIn->unk10;
+            uint16_t* indices = (uint16_t*)meshIn->indices;
             uint32_t firstIdx = indices[idxBase];
             int64_t triCount = vertsInPoly - 2;
             if (vertsInPoly - 2 > 0) {
@@ -88,10 +88,10 @@ extern "C" void* sub_1410efd80(Opaque_1410efd80_a1* shape /* src: GUESS (low) */
                 int64_t byteOff = idxBase * 2 + 4;
                 tri[3] = 0xFFFFFFFFu;
                 do {
-                    char* basePtr = (char*)meshIn->unk10;
+                    char* basePtr = (char*)meshIn->indices;
                     tri[1] = *(uint16_t*)(basePtr + byteOff - 2);
                     tri[2] = *(uint16_t*)(basePtr + byteOff);
-                    ArrData* arr = (ArrData*)&vertRec->unk10;
+                    ArrData* arr = (ArrData*)&vertRec->triangles;
                     if (arr->size == (arr->capAndFlags & 0x3FFFFFFF)) {
                         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, arr, 0x10);
                     }

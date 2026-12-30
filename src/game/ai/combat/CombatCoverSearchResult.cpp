@@ -33,7 +33,7 @@ namespace {
 // Struct_140816150_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140816150_owner {
     unsigned char _pad_0[0x68];
-    unsigned long long unk68;  // 68
+    unsigned long long coverSearchResult;  // 68  src: GUESS (low) (field of CombatCoverSearch)
 };
 static_assert(sizeof(Struct_140816150_owner) == 0x70, "Struct_140816150_owner layout");
 }
@@ -54,8 +54,8 @@ struct Opaque_140814810_stream;
 namespace {
 // Struct_140816150_guardState: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140816150_guardState {
-    int unk00;                          // 00
-    int unk04;                          // 04
+    int ownerThread;                          // 00  src: GUESS (medium)
+    int lockCount;                          // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140816150_guardState) == 0x8, "Struct_140816150_guardState layout");
 }
@@ -88,13 +88,13 @@ long long CombatCoverSearchResult::Destruct() {
     Struct_140816150_guardState* lockState = guard;  // src: GUESS (medium)
     if (lockState) {
         _mm_lfence();
-        if (*(volatile int*)&lockState->unk00 == (int)GetCurrentThreadId()) {
-            if (*(volatile int*)&lockState->unk04 == 1) {
-                lockState->unk00 = 0;
+        if (*(volatile int*)&lockState->ownerThread == (int)GetCurrentThreadId()) {
+            if (*(volatile int*)&lockState->lockCount == 1) {
+                lockState->ownerThread = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&lockState->unk04, 0, 1);
+                _InterlockedCompareExchange((volatile long*)&lockState->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&lockState->unk04);
+                _InterlockedDecrement((volatile long*)&lockState->lockCount);
             }
         }
     }
@@ -152,17 +152,17 @@ CombatCoverSearchResult* CombatCoverSearchResult::DeletingDtor(unsigned int flag
     *((void**)this) = CombatCoverSearchResult_vftable;
     Struct_140816150_owner* owner = (Struct_140816150_owner*)this->coverSearch;  // src: GUESS (medium)
     BSAutoLock_BSSpinLock_ctor((void**)&guardState, (volatile unsigned long*)((Struct_140814640_owner_2*)owner)->unk80);
-    owner->unk68 = 0;
+    owner->coverSearchResult = 0;
     Struct_140816150_guardState* guardRecord = guardState;  // src: GUESS (medium)
     if (guardRecord) {
         _mm_lfence();
-        if (guardRecord->unk00 == (int)GetCurrentThreadId()) {
-            if (guardRecord->unk04 == 1) {
-                guardRecord->unk00 = 0;
+        if (guardRecord->ownerThread == (int)GetCurrentThreadId()) {
+            if (guardRecord->lockCount == 1) {
+                guardRecord->ownerThread = 0;
                 _mm_mfence();
-                _InterlockedCompareExchange((volatile long*)&guardRecord->unk04, 0, 1);
+                _InterlockedCompareExchange((volatile long*)&guardRecord->lockCount, 0, 1);
             } else {
-                _InterlockedDecrement((volatile long*)&guardRecord->unk04);
+                _InterlockedDecrement((volatile long*)&guardRecord->lockCount);
             }
         }
     }

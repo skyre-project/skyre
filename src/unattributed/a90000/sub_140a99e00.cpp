@@ -17,9 +17,9 @@ namespace {
 // Struct_140a99e00_bs: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a99e00_bs {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* pendingBuffer;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    void* unk20;                        // 20
+    void* pendingOutput;                        // 20  src: GUESS (medium)
     unsigned int copyLength;                 // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
 };
@@ -64,12 +64,12 @@ extern "C" int sub_140a99e00(Struct_140a97980* self, int flush) {
             unsigned copyLen = strm->unk18;  // src: GUESS (low)
             if (bs->copyLength <= copyLen) copyLen = bs->copyLength;
             if (copyLen) {
-                memcpy(strm->unk10, bs->unk20, copyLen);
+                memcpy(strm->unk10, bs->pendingOutput, copyLen);
                 *(char**)&strm->unk10 += copyLen;
-                *(char**)&bs->unk20 += copyLen;
+                *(char**)&bs->pendingOutput += copyLen;
                 strm->unk1C += copyLen;
                 strm->unk18 -= copyLen;
-                if ((bs->copyLength -= copyLen) == 0) bs->unk20 = bs->unk10;
+                if ((bs->copyLength -= copyLen) == 0) bs->pendingOutput = bs->pendingBuffer;
             }
             if (!F_(int, (*(char**)&self->unk00), 0x18)) return 0;
         }

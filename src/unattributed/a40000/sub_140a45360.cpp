@@ -17,11 +17,11 @@ namespace {
 // Struct_140a45360_job: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a45360_job {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
+    unsigned int refCount;                 // 08  src: GUESS (medium)
+    unsigned int stackID;                 // 0C  src: GUESS (low)
+    unsigned int refHandle;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
-    void* unk18;  // 18
+    void* virtualMachine;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a45360_job) == 0x20, "Struct_140a45360_job layout");
 }
@@ -82,11 +82,11 @@ extern "C" char sub_140a45360(BSScript__Internal__VirtualMachine* owner /* src: 
     if (job) {
         // Job takes its own refs on owner and itself; released after dispatch.
         outPtr = form->GetHandle(&formIdOut);
-        job->unk08 = 0;
-        job->unk0C = argCopy;
+        job->refCount = 0;
+        job->stackID = argCopy;
         job->unk00 = SkyrimScript_DeleteFunctor_vftable;
-        job->unk10 = *outPtr;
-        job->unk18 = owner;
+        job->refHandle = *outPtr;
+        job->virtualMachine = owner;
         if (owner)
             _InterlockedIncrement((volatile long*)&owner->_refCount);
     } else {
@@ -95,12 +95,12 @@ extern "C" char sub_140a45360(BSScript__Internal__VirtualMachine* owner /* src: 
 
     jobRef = job;
     if (job)
-        _InterlockedIncrement((volatile long*)&job->unk08);
+        _InterlockedIncrement((volatile long*)&job->refCount);
 
     result = GameVM_pInstance->QueuePostRenderCall((void**)&jobRef);
 
     if (jobRef) {
-        if (_InterlockedExchangeAdd((volatile long*)&jobRef->unk08, -1) == 1)
+        if (_InterlockedExchangeAdd((volatile long*)&jobRef->refCount, -1) == 1)
             ((PolymorphicObject*)jobRef)->DeletingDtor(1);
     }
     return result;

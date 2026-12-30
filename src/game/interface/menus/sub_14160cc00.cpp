@@ -13,11 +13,11 @@ namespace {
 // Struct_14160cc00_markdown: the markdown text as this function uses it; src: SHAPE (unk<offset>)
 struct Struct_14160cc00_markdown {
     unsigned char _pad_0[0x28];
-    msvc::Vector<UI_Text*> unk28;  // 28  the elements made for the lines
+    msvc::Vector<UI_Text*> lines;  // 28  the elements made for the lines  src: GUESS (medium)
     unsigned char _pad_40[0x10];
-    int unk50;  // 50  the font size
+    int fontSize;  // 50  the font size  src: GUESS (medium)
 };
-static_assert(offsetof(Struct_14160cc00_markdown, unk50) == 0x50 && sizeof(Struct_14160cc00_markdown) == 0x58, "Struct_14160cc00_markdown layout");
+static_assert(offsetof(Struct_14160cc00_markdown, fontSize) == 0x50 && sizeof(Struct_14160cc00_markdown) == 0x58, "Struct_14160cc00_markdown layout");
 
 constexpr unsigned kNumberColor = 0xFF666666;  // src: GUESS (high) (grey)
 const char* const kDigits = "0123456789";
@@ -55,7 +55,7 @@ __forceinline void MakeEmpty(msvc::String* text) {
 }
 
 __forceinline UI_Text* LastElement(const Struct_14160cc00_markdown* markdown) {
-    return markdown->unk28.last[-1];
+    return markdown->lines.last[-1];
 }
 
 }  // namespace
@@ -107,14 +107,14 @@ extern "C" bool sub_14160cc00(Struct_14160cc00_markdown* markdown /* src: GUESS 
                         const ElementRect rect = kVec4_0_0_1_1;
                         element = UI_Text_ctor_f4e80(room, nullptr, (msvc::String*)sub_14013b7f0(&label, &number), nullptr, &rect);
                     }
-                    if (markdown->unk28.last == markdown->unk28.endOfBlock) {
-                        std_vector_void_Emplace_reallocate_3c130(&markdown->unk28, markdown->unk28.last, &element);
+                    if (markdown->lines.last == markdown->lines.endOfBlock) {
+                        std_vector_void_Emplace_reallocate_3c130(&markdown->lines, markdown->lines.last, &element);
                     } else {
-                        *markdown->unk28.last = element;
-                        ++markdown->unk28.last;
+                        *markdown->lines.last = element;
+                        ++markdown->lines.last;
                     }
                     UI_Text_SetColor(LastElement(markdown), kNumberColor);
-                    UI_Text_SetFontSize(LastElement(markdown), markdown->unk50);
+                    UI_Text_SetFontSize(LastElement(markdown), markdown->fontSize);
                     sub_1415f5170(LastElement(markdown), false);
                     std_string_erase_2e950(text, 0, dotAt + 1);
                     isItem = true;

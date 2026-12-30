@@ -11,7 +11,7 @@ namespace {
 // Struct_140d55680_old: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_140d55680_old {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long nextIndex;  // 10  src: GUESS (medium)
 };
 }
 
@@ -19,7 +19,7 @@ namespace {
 // Struct_140d55680_unk00: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d55680_unk00 {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long sizeMask;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d55680_unk00) == 0x10, "Struct_140d55680_unk00 layout");
 }
@@ -37,7 +37,7 @@ namespace {
 // Struct_140d55680_v: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d55680_v {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d55680_v) == 0x14, "Struct_140d55680_v layout");
 }
@@ -46,7 +46,7 @@ namespace {
 // Struct_140d55680_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d55680_e {
     unsigned char _pad_0[0x18];
-    Struct_140d55680_unk18* unk18;  // 18
+    Struct_140d55680_unk18* name;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d55680_e) == 0x20, "Struct_140d55680_e layout");
 }
@@ -87,16 +87,16 @@ extern "C" void* sub_140d55680(Struct_140d45060* hashOwner /* src: GUESS (medium
 
     long long i = 0;
     if (hashOwner->unk00) {
-        long long cnt = ((Struct_140d55680_unk00*)hashOwner->unk00)->unk08 + 1;
+        long long cnt = ((Struct_140d55680_unk00*)hashOwner->unk00)->sizeMask + 1;
         do {
             char* old = (char*)hashOwner->unk00;
-            if (((Struct_140d55680_old*)((char*)old + i))->unk10 != -2) {
+            if (((Struct_140d55680_old*)((char*)old + i))->nextIndex != -2) {
                 Struct_140d55680_e* e = (Struct_140d55680_e*)(old + i);
-                GHashSetBase_GHashNode_GASString_GFxMovieRoot_StickyVarNode_add((void**)&nt, pmemAddr, &e->unk18, e->unk18->unk14);
-                Obj* v = (Obj*)e->unk18;
-                if (--((Struct_140d55680_v*)v)->unk10 == 0)
+                GHashSetBase_GHashNode_GASString_GFxMovieRoot_StickyVarNode_add((void**)&nt, pmemAddr, &e->name, e->name->unk14);
+                Obj* v = (Obj*)e->name;
+                if (--((Struct_140d55680_v*)v)->refCount == 0)
                     GASStringNode_ReleaseNode(v);
-                ((Struct_140d55680_old*)((char*)old + i))->unk10 = -2;
+                ((Struct_140d55680_old*)((char*)old + i))->nextIndex = -2;
             }
             i += 0x18;
         } while (--cnt);

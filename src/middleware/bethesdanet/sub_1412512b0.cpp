@@ -5,9 +5,9 @@
 namespace {
 // Struct_1412512b0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412512b0_a1 {
-    char* unk00;  // 00
+    char* samples;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
     float unk18;                        // 18
     float unk1C;                        // 1C
@@ -25,12 +25,12 @@ __forceinline void VisitF(char* o, float f) {
 }
 extern "C" __int64 sub_1412512b0(Struct_1412512b0_a1* sampleTrail /* src: GUESS (medium) */, PathingStreamSaveGame* saveStream /* src: GUESS (medium) */) {
     VisitF((char*)saveStream, sampleTrail->unk18);
-    unsigned n = sampleTrail->unk10;
+    unsigned n = sampleTrail->count;
     ((void (*)(void*, unsigned))(*(PathingStreamSaveGame_vtbl**)(saveStream))->DoWrite_4)(saveStream, n);
     if (n) {
         ptrdiff_t off = 0;
         do {
-            char* b = sampleTrail->unk00;
+            char* b = sampleTrail->samples;
             VisitF((char*)saveStream, *(float*)(b + off));
             VisitF((char*)saveStream, *(float*)(b + off + 0x4));
             VisitF((char*)saveStream, *(float*)(b + off + 0x8));
