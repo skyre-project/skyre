@@ -168,15 +168,13 @@ int BSScript__MergedBoundScript::GetDiffType() {
 
 // sub_141498f90  name: BSScript::MergedBoundScript::GetMaxPropertyCount  // src: FO4_PDB (BSScript::MergedBoundScript::GetMaxPropertyCount, exact hash of the masked bytes, unique on both sides)
 // sub_141498f90: sum of (flags >> 3) of the two entries pointed to by a1[0] and a1[1] (a null entry counts 0).
+// body: MUDCRAB (leaves/ValueChecks.cpp)
 unsigned BSScript__MergedBoundScript::GetMaxPropertyCount() {
     SKD_FN(141498f90);
     Struct_141498f90_entries* entries /* src: GUESS (medium) */ = (Struct_141498f90_entries*)this;
-    unsigned sum = 0;  // src: GUESS (medium)
-    if (entries->unk00)
-        sum = entries->unk00->unk10 >> 3;
-    if (entries->unk08)
-        return (entries->unk08->unk10 >> 3) + sum;
-    return sum;  // src: GUESS (low)
+    unsigned first = entries->unk00 ? entries->unk00->unk10 >> 3 : 0;  // src: GUESS (medium)
+    unsigned second = entries->unk08 ? entries->unk08->unk10 >> 3 : 0;  // src: GUESS (medium)
+    return first + second;
 }
 
 // sub_141498c90  name: BSScript::MergedBoundScript::GetPropertyCount  // src: FO4_PDB (order: between 141498c70 and 141498f90; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 519, here 761)

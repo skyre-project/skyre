@@ -7,8 +7,10 @@
 namespace {
 // Struct_14024a230_table: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_14024a230_table {
-    unsigned char _pad_0[0x10];
+    long long name;  // 00
+    unsigned char _pad_8[0x8];
     int unk10;  // 10
+    unsigned char _pad_14[0xC];
 };
 }
 namespace {
@@ -24,26 +26,17 @@ extern "C" char* DAT_1431a4f98;
 
 // sub_14024a230  name: MiscStatManager::ModVal  // src: LE_MAP (matched by reading the code, confidence: high: adds an amount to the statistic with that name; LE map and FO4 have BSFixedString const&, int)
 // static
+// body: MUDCRAB (unmapped/leaves/Unk24a230_24a230.cpp)
 int MiscStatManager::ModVal_4a230(s64* key /* src: GUESS (medium) */, int delta /* src: GUESS (high) */) {
     SKD_FN(14024a230);  // src: GUESS (confidence: low) (read off the code: key -> s64*)
-    unsigned int result = 0xFFFFFFFF;  // src: GUESS (medium)
+    int result = -1;  // src: GUESS (medium)
     if (bMiscStatsInitialized) {
-        unsigned int count = g_MiscStatManager_KillSDM_BSTArrayBase;  // src: GUESS (medium)
-        unsigned int index = 0;  // src: GUESS (high)
-        if (g_MiscStatManager_KillSDM_BSTArrayBase) {
-            char* table = MiscStatsA;  // src: GUESS (medium)
-            do {
-                unsigned long long offset = (unsigned long long)index << 5;  // src: GUESS (medium)
-                if (*(long long*)(table + offset) == (long long)*key) {
-                    ((Struct_14024a230_table*)((char*)table + offset))->unk10 += delta;
-                    // Table may be reallocated by the update, so reload its state.
-                    table = MiscStatsA;
-                    count = g_MiscStatManager_KillSDM_BSTArrayBase;
-                    index = g_MiscStatManager_KillSDM_BSTArrayBase;
-                    result = ((Struct_14024a230_MiscStatsA*)((char*)MiscStatsA + offset))->unk10;
-                }
-                ++index;
-            } while (index < count);
+        for (unsigned int index /* src: GUESS (high) */ = 0; index < g_MiscStatManager_KillSDM_BSTArrayBase; ++index) {  // src: GUESS (high)
+            if (((Struct_14024a230_table*)MiscStatsA)[index].name == (long long)*key) {
+                ((Struct_14024a230_table*)MiscStatsA)[index].unk10 += delta;
+                result = ((Struct_14024a230_table*)MiscStatsA)[index].unk10;
+                index = g_MiscStatManager_KillSDM_BSTArrayBase;  // the name is found, end the search
+            }
         }
     }
     return result;

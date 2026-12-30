@@ -10,7 +10,7 @@ struct TESFile;  // classhdr: method type
 struct BaseFormComponent;  // classhdr: method type
 struct MapMarkerData {
     SKD_METHOD void* Construct();                       // sub_140190870
-    SKD_METHOD void Destruct();                         // sub_1401908c0
+    __declspec(noinline) void Destruct() throw(...);       // sub_1401908c0
     SKD_METHOD char Load(TESFile* apFile /* name src: FO4_PDB */); // sub_140190900
     SKD_METHOD void Copy(void* o__p);                   // sub_140190a00
     SKD_METHOD bool Compare(BaseFormComponent* rhs /* src: GUESS (low) */); // sub_140190a40

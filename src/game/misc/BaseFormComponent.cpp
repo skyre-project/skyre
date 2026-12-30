@@ -23,7 +23,7 @@ struct Opaque_14074ae00_second;
 // Opaque_14074ae00_lockedRef: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14074ae00_lockedRef;
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
-extern "C" long long sub_14076ac30(void* self, void* keyPtr, void* valueOut);
+extern "C" bool sub_14076ac30(void* self, void* keyPtr, void* valueOut);
 namespace {
 struct Holder {
     volatile long* p;

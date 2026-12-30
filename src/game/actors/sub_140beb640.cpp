@@ -1,5 +1,6 @@
 // name: AnimationFileManagerSingleton::HeapSiftDown  // src: GUESS (confidence: medium) (sift-down over 16-byte heap slots keyed at +0; sole named caller is ProcessCurrentAndQueue)
 // sift-down on 16-byte heap slots (dword key at +0) with errno/invalid_parameter null-slot paths
+#include <string.h>
 #include "types/_nested.h"
 #include <intrin.h>
 #include "skd_ints.h"
@@ -32,68 +33,33 @@ struct Slot16 {
 };
 }
 
+namespace {
+// one heap entry: the sort key and what it stands for
+struct HeapEntry {
+    int key;
+    int unk04;
+    void* value;
+};
+}
+
+// body: MUDCRAB (bscore/BinaryHeap9f1520.cpp)
 extern "C" unsigned int sub_140beb640(clib::BSTArray<void>* heap /* src: GUESS (low) */, unsigned int index /* src: GUESS (medium) */) {
-    unsigned int count = heap->size;  // src: GUESS (medium)
-    if (index < (count >> 1)) {
-        Slot16 saved;  // src: GUESS (medium)
-        s64 savedKey;  // src: GUESS (medium)
-        char* slot = (char*)heap->data + ((unsigned long long)index << 4);  // src: GUESS (medium)
-        if (slot) {
-            saved = *(Slot16*)slot;
-            savedKey = saved.lo;
-        } else {
-            // null slot: report EINVAL and bail into the invalid-parameter handler
-            savedKey = 0;
-            saved.lo = 0;
-            saved.hi = 0;
-            *_errno() = 0x16;
-            _invalid_parameter_noinfo();
-            count = heap->size;
-        }
-        unsigned int startIndex = index;  // src: GUESS (medium)
-        if (index < (count >> 1)) {
-            for (;;) {
-                unsigned int child = 2 * index + 1;  // src: GUESS (medium)
-                if (child < count - 1 &&
-                    *(int*)((char*)heap->data + ((unsigned long long)(2 * index + 1) << 4)) <
-                        *(int*)((char*)heap->data + ((unsigned long long)(2 * index + 2) << 4))) {
-                    child = 2 * index + 2;
-                }
-                Struct_140beb640_childSlot* childSlot = (Struct_140beb640_childSlot*)((char*)heap->data + ((unsigned long long)child << 4));  // src: GUESS (medium)
-                if (childSlot->unk00 < (int)savedKey)
-                    goto L16;
-                Struct_140beb640_holeSlot* holeSlot = (Struct_140beb640_holeSlot*)((char*)heap->data + ((unsigned long long)index << 4));  // src: GUESS (medium)
-                if (!holeSlot)
-                    goto L14;
-                if (!childSlot) {
-                    // empty child slot: clear the hole instead of copying
-                    holeSlot->unk00 = 0;
-                    holeSlot->unk08 = 0;
-                    goto L14;
-                }
-                *(Slot16*)holeSlot = *(Slot16*)childSlot;
-            L15:
-                count = heap->size;
-                index = child;
-                if (child >= (count >> 1))
-                    goto L16;
-            }
-        L14:
-            *_errno() = 0x16;
-            _invalid_parameter_noinfo();
-            goto L15;
-        L16:
-            if (index != startIndex) {
-                char* dstSlot = (char*)heap->data + ((unsigned long long)index << 4);  // src: GUESS (medium)
-                if (dstSlot) {
-                    *(Slot16*)dstSlot = saved;
-                } else {
-                    *_errno() = 0x16;
-                    _invalid_parameter_noinfo();
-                }
-            }
-            return index;  // src: GUESS (low)
-        }
+    HeapEntry* data = (HeapEntry*)heap->data;  // src: GUESS (medium)
+    if (index >= heap->size / 2)
+        return index;
+    HeapEntry item;  // src: GUESS (medium)
+    memcpy_s(&item, sizeof(item), &((HeapEntry*)heap->data)[index], sizeof(HeapEntry));
+    const unsigned int start = index;  // src: GUESS (medium)
+    while (index < heap->size / 2) {
+        unsigned int child = 2 * index + 1;  // src: GUESS (medium)
+        if (child < heap->size - 1 && ((HeapEntry*)heap->data)[child].key < ((HeapEntry*)heap->data)[child + 1].key)
+            ++child;
+        if (((HeapEntry*)heap->data)[child].key < item.key)
+            break;
+        memcpy_s(&((HeapEntry*)heap->data)[index], sizeof(HeapEntry), &((HeapEntry*)heap->data)[child], sizeof(HeapEntry));
+        index = child;
     }
-    return index;  // src: GUESS (low)
+    if (index != start)
+        memcpy_s(&((HeapEntry*)heap->data)[index], sizeof(HeapEntry), &item, sizeof(item));
+    return index;
 }

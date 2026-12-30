@@ -45,92 +45,103 @@ extern "C" void ScrapHeap_Deallocate(ScrapHeap*, void*);  // 140cdfc60
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void*, unsigned long long);  // 140ce25f0
 extern "C" __declspec(dllimport) int* __cdecl _errno(void);
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
+#include <string.h>
 namespace {
-struct Ent {
-    char b[0xa8];
+// Crc_140bdb040: the hash of one 8-byte key
+struct Crc_140bdb040 {
+    explicit Crc_140bdb040(unsigned long long key) { BSCRC32_CRC_8Bytes(&hashValue, key); }
+    unsigned hashValue;
 };
-}
-#define NEXTOF(p) (*(unsigned long long*)((char*)(p) + 0xa0))
-extern "C" void sub_140bdb040(clib::BSTScatterTableBody* table /* src: GUESS (medium) */) {
-    int oldCap = table->capacity;  // src: GUESS (medium) (old capacity at +4)
-    char* oldEntries = (char*)table->entries;  // src: GUESS (medium) (old entry array at +0x20)
-    unsigned long long newCap = (unsigned)(oldCap * 2);  // src: GUESS (medium) (doubled capacity)
-    if (oldCap == 0) newCap = 8;  // minimum capacity
-    int newCapInt = newCap;  // src: GUESS (medium) (capacity as int)
-    Struct_140bdb040_newEntries* newEntries = (Struct_140bdb040_newEntries*)ScrapHeap_Allocate((ScrapHeap*)table->allocPad, newCap * 0xa8, 8);  // src: GUESS (medium) (ScrapHeap::Allocate)
-    table->entries = newEntries;
-    table->capacity = newCapInt;
-    table->free = newCapInt;  // free count
-    table->good = newCapInt;  // free scan index
-    if (newEntries != 0 && newCapInt != 0) {
-        Struct_140bdb040_clearPtr* clearPtr = (Struct_140bdb040_clearPtr*)&newEntries->unkA0;  // src: GUESS (medium) (chain link of each new entry)
-        do {
-            *(unsigned long long*)clearPtr = 0;
-            clearPtr = (Struct_140bdb040_clearPtr*)&clearPtr->unkA8;
-            newCap = (unsigned)((int)newCap - 1);
-        } while ((unsigned)newCap != 0);
+struct Entry_140bdb040 {
+    unsigned long long key;       // 00
+    unsigned long long value[19];  // 08
+    const Entry_140bdb040* next;   // A0
+};
+struct Table_140bdb040 {
+    // a free entry, scanning down from the last one handed out
+    Entry_140bdb040* GetNewEntry(Entry_140bdb040* table) {
+        Entry_140bdb040* result = nullptr;
+        const unsigned available = freeCount;
+        if (available != 0) {
+            const unsigned mask = capacity - 1;
+            do {
+                lastFree = (lastFree - 1) & mask;
+                Entry_140bdb040* candidate = &table[lastFree];
+                if (candidate->next == nullptr)
+                    result = candidate;
+            } while (result == nullptr);
+            freeCount = available - 1;
+        }
+        return result;
     }
-    if (oldEntries == 0) return;
-    char* oldEntry = oldEntries;  // src: GUESS (medium) (cursor over old entries)
-    while (oldCap != 0) {
-        oldCap = oldCap - 1;
-        if (NEXTOF(oldEntry) != 0) {
-            unsigned hashBuf[2];  // src: GUESS (medium) (hash output of CRC32)
-            BSCRC32_CRC_8Bytes(hashBuf, *(long long*)oldEntry);
-            char* entries = (char*)table->entries;  // src: GUESS (medium) (current entry array)
-            if (entries != 0) {
-                unsigned mask = table->capacity - 1u;  // src: GUESS (medium) (capacity - 1)
-                Struct_140bdb040_slot* slot = (Struct_140bdb040_slot*)(entries + (unsigned long long)(mask & hashBuf[0]) * 0xa8);  // src: GUESS (medium) (home slot)
-                if (slot->unkA0 == 0) {
-                    *(Ent*)slot = *(Ent*)oldEntry;
-                    slot->unkA0 = (unsigned long long)table->sentinel;
-                    table->free = table->free - 1;
-                } else {
-                    Struct_140bdb040_freeSlot* freeSlot = 0;  // src: GUESS (medium) (free slot found by scanning down)
-                    if (table->free != 0) {
-                        unsigned freeIdx = table->good;  // src: GUESS (medium) (free scan index)
-                        Struct_140bdb040_freeSlot* prev = 0;  // src: GUESS (medium) (previous candidate)
-                        do {
-                            freeIdx = (freeIdx - 1) & mask;
-                            table->good = freeIdx;
-                            freeSlot = (Struct_140bdb040_freeSlot*)(entries + (unsigned long long)freeIdx * 0xa8);
-                            if (freeSlot->unkA0 != 0) freeSlot = prev;
-                            prev = freeSlot;
-                        } while (freeSlot == 0);
-                        table->free = table->free - 1;
-                    }
-                    unsigned homeHash[2];  // src: GUESS (medium) (hash of the occupant)
-                    BSCRC32_CRC_8Bytes(homeHash, slot->unk00);
-                    char* home = entries + (unsigned long long)((table->capacity - 1u) & homeHash[0]) * 0xa8;  // src: GUESS (medium) (occupant's home slot)
-                    if ((char*)slot == home) {
-                        if (freeSlot == 0) {
-                            *_errno() = 0x16;
-                            _invalid_parameter_noinfo();
+    void Grow();
+    unsigned unk00;                   // 00
+    unsigned capacity;                // 04
+    unsigned freeCount;               // 08
+    unsigned lastFree;                // 0C
+    const Entry_140bdb040* sentinel;  // 10
+    void* allocator;                  // 18
+    Entry_140bdb040* entries;         // 20
+};
+__forceinline void Table_140bdb040::Grow() {
+    const unsigned oldCap = capacity;
+    Entry_140bdb040* oldEntries = entries;
+    const unsigned newCap = oldCap != 0 ? (oldCap * 2) : 8u;
+
+    Entry_140bdb040* newEntries = (Entry_140bdb040*)ScrapHeap_Allocate((ScrapHeap*)allocator, (unsigned long long)newCap * sizeof(Entry_140bdb040), 8);
+    entries = newEntries;
+    capacity = newCap;
+    freeCount = newCap;
+    lastFree = newCap;
+    if (newEntries != nullptr) {
+        Entry_140bdb040* p = newEntries;
+        for (unsigned i = newCap; i != 0; --i, ++p)
+            p->next = nullptr;
+    }
+
+    if (oldEntries != nullptr) {
+        Entry_140bdb040* cur = oldEntries;
+        if (oldCap != 0) {
+            unsigned count = oldCap;
+            do {
+                --count;
+                if (cur->next != nullptr) {
+                    const Crc_140bdb040 keyHash(cur->key);
+                    Entry_140bdb040* table = entries;
+                    if (table != nullptr) {
+                        Entry_140bdb040* slot = &table[keyHash.hashValue & (capacity - 1)];
+                        if (slot->next == nullptr) {
+                            *slot = *cur;
+                            slot->next = sentinel;
+                            --freeCount;
                         } else {
-                            *(Ent*)freeSlot = *(Ent*)oldEntry;
+                            Entry_140bdb040* freeSlot = GetNewEntry(table);
+                            const Crc_140bdb040 slotHash(slot->key);
+                            Entry_140bdb040* other = &table[slotHash.hashValue & (capacity - 1)];
+                            if (slot == other) {
+                                memcpy_s(freeSlot, sizeof(Entry_140bdb040), cur, sizeof(Entry_140bdb040));
+                                freeSlot->next = slot->next;
+                                slot->next = freeSlot;
+                            } else {
+                                while (other->next != slot)
+                                    other = const_cast<Entry_140bdb040*>(other->next);
+                                memcpy_s(freeSlot, sizeof(Entry_140bdb040), slot, sizeof(Entry_140bdb040));
+                                other->next = freeSlot;
+                                *slot = *cur;
+                                slot->next = sentinel;
+                            }
                         }
-                        freeSlot->unkA0 = slot->unkA0;
-                        slot->unkA0 = (unsigned long long)freeSlot;
-                    } else {
-                        char* walk = (char*)NEXTOF(home);  // src: GUESS (medium) (walks chain to find predecessor)
-                        while (walk != (char*)slot) {
-                            home = walk;
-                            walk = (char*)NEXTOF(walk);
-                        }
-                        if (freeSlot == 0) {
-                            *_errno() = 0x16;
-                            _invalid_parameter_noinfo();
-                        } else {
-                            *(Ent*)freeSlot = *(Ent*)slot;
-                        }
-                        NEXTOF(home) = (unsigned long long)freeSlot;
-                        *(Ent*)slot = *(Ent*)oldEntry;
-                        slot->unkA0 = (unsigned long long)table->sentinel;
                     }
                 }
-            }
+                ++cur;
+            } while (count != 0);
         }
-        oldEntry += 0xa8;
+        ScrapHeap_Deallocate((ScrapHeap*)allocator, oldEntries);
     }
-    ScrapHeap_Deallocate((ScrapHeap*)table->allocPad, oldEntries);  // ScrapHeap::Deallocate
+}
+}
+
+// body: MUDCRAB (bsscript/Function_bdb040.cpp)
+extern "C" void sub_140bdb040(clib::BSTScatterTableBody* tbl /* src: GUESS (medium) */) {
+    ((Table_140bdb040*)tbl)->Grow();
 }

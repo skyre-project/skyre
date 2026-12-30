@@ -141,9 +141,16 @@ unsigned MovementMessageActivateDoor::GetType_141217530() {
     return cached;  // src: GUESS (low)
 }
 
+namespace {
+struct Point3 {
+    float x, y, z;
+};
+}
+
 // sub_1412175d0  name: MovementMessageActivateDoor::Init  // src: FO4_PDB (MovementMessageActivateDoor::Init, vtable sim 0.81)
 // sub_1412175d0: vtable(+0x70) gate on *(a1-8); if >0, call sub_1411d8c20 with a stack float block and raise *a4 to a2->f40.
-unsigned int MovementMessageActivateDoor::Init(Struct_1412175d0* ctx /* src: GUESS (low) */, float dt /* src: GUESS (low) */, float* outValue /* src: GUESS (medium) */) {
+// body: MUDCRAB (skyrim/ai/movement/MovementMessageActivateDoor_12175d0.cpp)
+bool MovementMessageActivateDoor::Init(Struct_1412175d0* ctx /* src: GUESS (low) */, float dt /* src: GUESS (low) */, float* outValue /* src: GUESS (medium) */) {
     SKD_FN(1412175d0);
     IPathFollowerAction* self /* src: GUESS (medium) */ = (IPathFollowerAction*)(void*)this;
     PathingDoor* obj = (PathingDoor*)((Struct_1412175d0_self*)self)[-1].unk00;  // src: GUESS (medium) [retyped obj -> PathingDoor: GUESS (confidence: medium), read off the code]
@@ -151,20 +158,14 @@ unsigned int MovementMessageActivateDoor::Init(Struct_1412175d0* ctx /* src: GUE
     if (obj) {
         speed = obj->GetApproachDistance();
     }
-    bool positive = speed > 0.0f;  // src: GUESS (medium)
-    if (!(speed > 0.0f))
-        return (unsigned int)(bool)(positive);
-    MovementAgentPathFollowerStandard* target = (MovementAgentPathFollowerStandard*)ctx->path;  // src: GUESS (medium)
-    float block[3];  // src: GUESS (low)
-    block[0] = NiPoint3_ZERO;
-    block[1] = g_HighProcessData_ctor_float;
-    block[2] = g_HighProcessData_ctor_float_2;
-    // sub_1411d8c20 is MovementAgentPathFollowerStandard::UpdateAtParam
-    BSPathingSolution_FindPointOnPath(target, dt, speed, 0, outValue, block, kFloat_1_copy10);
-    float floor = ctx->currentParameter;  // src: GUESS (medium)
-    if (floor > *outValue)
-        *outValue = floor;
-    return (unsigned int)(bool)(positive);
+    const bool positive = speed > 0.0f;  // src: GUESS (medium)
+    if (positive) {
+        Point3 origin = { NiPoint3_ZERO, g_HighProcessData_ctor_float, g_HighProcessData_ctor_float_2 };
+        BSPathingSolution_FindPointOnPath((MovementAgentPathFollowerStandard*)ctx->path, dt, speed, 0, outValue, &origin, kFloat_1_copy10);
+        if (ctx->currentParameter > *outValue)
+            *outValue = ctx->currentParameter;
+    }
+    return positive;
 }
 
 // sub_1412176b0  name: MovementMessageActivateDoor::Prepare  // src: FO4_PDB (order: between 1412175d0 and 141217a10; bytes partly alike, no other candidate close, 2 direct neighbours paired; FO4 size 359, here 396)

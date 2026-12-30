@@ -86,7 +86,7 @@ struct MoviePlayer {
     SKD_METHOD unsigned long WaitForSequenceToEnd();    // sub_1411b2650
     static SKD_METHOD unsigned long long PlaySequenceThread(void* lpThreadParameter); // sub_1411b2540
     SKD_METHOD unsigned long StartSequence(void* threadParam__p, char letterBoxed /* src: GUESS (medium) */, unsigned int flags /* src: GUESS (low) */); // sub_1411b2560
-    SKD_METHOD long long Stop();                        // sub_1411b3e80
+    __declspec(noinline) void Stop() throw(...);                        // sub_1411b3e80
     SKD_METHOD __int64 Pause();                         // sub_1411b3ef0
     SKD_METHOD void WaitForSequenceToBegin();           // sub_1411b42a0
     SKD_METHOD float CalculateScale(unsigned int divisorIfFlag /* src: GUESS (low) */, unsigned int divisorElse /* src: GUESS (low) */, bool useFirstDivisor /* src: GUESS (medium) */); // sub_1411b42e0

@@ -134,7 +134,7 @@ struct NiBlendBoolInterpolator : public NiBlendInterpolator {
     SKD_METHOD int LoadBinary_140f729d0(NiStream* stream /* src: GUESS (high) */); // sub_140f729d0
     SKD_METHOD int SaveBinary_140f72a50(NiStream* kStream /* name src: FO4_PDB */); // sub_140f72a50
     SKD_METHOD bool IsEqual(NiBlendBoolInterpolator* pkObject /* name src: FO4_PDB */); // sub_140f72ab0
-    SKD_METHOD NiBlendBoolInterpolator* Construct_140f72bc0(char initFlag /* src: GUESS (low) */, float initValue /* src: GUESS (low) */, unsigned char baseFlags /* src: GUESS (low) */); // sub_140f72bc0
+    __declspec(noinline) NiBlendBoolInterpolator* Construct_140f72bc0(char initFlag /* src: GUESS (low) */, float initValue /* src: GUESS (low) */, unsigned char baseFlags /* src: GUESS (low) */) throw(...); // sub_140f72bc0
     SKD_METHOD bool Update6(float time, NiObjectNET* target /* src: GUESS (medium) */, unsigned char* outVal /* src: GUESS (medium) */); // sub_140f72c00
     SKD_METHOD NiBlendBoolInterpolator* Construct_140f72df0(); // sub_140f72df0
     SKD_METHOD NiBlendBoolInterpolator* DeletingDtor(unsigned int deleteFlags /* src: GUESS (high) */);       // sub_140f73110

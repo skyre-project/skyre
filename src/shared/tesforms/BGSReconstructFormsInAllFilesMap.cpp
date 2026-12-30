@@ -52,37 +52,37 @@ void* BGSReconstructFormsInAllFilesMap::Construct_140612e40() {
     return self;  // src: GUESS (low)
 }
 
+extern "C" __declspec(thread) unsigned boot_tls670;  // TLS +0x670
+namespace {
+struct Entries_140612e70 {
+    Struct_140612e70_begin_el* data;  // 00
+    unsigned long long capacity;      // 08
+    unsigned int count;               // 10
+    Struct_140612e70_begin_el* begin() const { return data; }
+    Struct_140612e70_begin_el* end() const { return data + count; }
+};
+}
+
 // sub_140612e70  name: BGSReconstructFormsInAllFilesMap::ReconstructForms  // src: LE_MAP (?ReconstructForms@BGSReconstructFormsInAllFilesMap@@QAEX_N@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140612e70: sets TLS flag 0x4 at +0x670, runs sub_1401fbec0, scans 3 arrays calling sub_140612f20 until it returns non-1, then clears the flag.
-unsigned long long BGSReconstructFormsInAllFilesMap::ReconstructForms(unsigned char flags /* src: GUESS (low) */) {
+// body: MUDCRAB (skyrim_shared/saveload/Owner612e70.cpp)
+void BGSReconstructFormsInAllFilesMap::ReconstructForms(unsigned char flags /* src: GUESS (low) */) {
     SKD_FN(140612e70);
     Struct_1401fbec0* self /* src: GUESS (medium) */ = (Struct_1401fbec0*)this;
-    ModuleTlsBlock* threadBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) per-thread TLS block
-    unsigned int* tlsFlags = &threadBlock->unk670;  // src: GUESS (medium) flag word at +0x670
-    *tlsFlags |= 4u;
+    boot_tls670 |= 4u;
     BGSConstructFormsInAllFilesMap_ConstructForms(self, flags);
-    Struct_140612e70_entry* entry = (Struct_140612e70_entry*)&self->unk30;  // src: GUESS (medium) first of 3 array descriptors
-    int remaining = 3;  // src: GUESS (high) loop count
-    unsigned long long ret;  // src: GUESS (medium) last callback result
-    do {
-        ret = entry->unk10;
-        if ((unsigned int)ret) {
-            char* begin = *(char**)entry;  // src: GUESS (medium) array start
-            char* end = (char*)&((Struct_140612e70_begin_el*)begin)[(unsigned long long)(unsigned int)ret];  // src: GUESS (medium) array end
-            if (begin != end) {
-                do {
-                    ret = BGSReconstructFormsInAllFilesMap_InitReconstructedForm(begin);  // src: GUESS (low)
-                    if ((unsigned int)ret != 1)
-                        break;
-                    begin += 0x10;
-                } while (begin != end);
+    Entries_140612e70* entries = (Entries_140612e70*)&self->unk30;  // src: GUESS (medium) first of 3 array descriptors
+    for (unsigned int i = 0; i < 3; ++i) {
+        if (entries[i].count == 0) {
+            continue;
+        }
+        for (Struct_140612e70_begin_el& entry : entries[i]) {
+            if (BGSReconstructFormsInAllFilesMap_InitReconstructedForm(&entry) != 1) {
+                break;
             }
         }
-        ++entry;
-        --remaining;
-    } while (remaining);
-    *tlsFlags &= ~4u;
-    return ret;  // src: GUESS (low)
+    }
+    boot_tls670 &= ~4u;
 }
 
 // sub_140612f20  name: BGSReconstructFormsInAllFilesMap::InitReconstructedForm  // src: LE_MAP (?InitReconstructedForm@BGSReconstructFormsInAllFilesMap@@IAEXPAUConstructFormData@@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.9, gap 11.4)

@@ -7,7 +7,7 @@
 
 extern "C" void ScrapHeapAllocator_Dtor(void* self);  // 140ce3f60
 extern "C" void DeallocateFromScrapHeap(void*, void*);  // 140ce3f90
-extern "C" long long DestroyNodeTree(void* a, void* b, void* c, bool d);  // 1414c2860
+extern "C" void DestroyNodeTree(void* a, void* b, void* c, bool d);  // 1414c2860
 
 extern "C" void sub_1414c6f20(Struct_141498fc0* self /* src: GUESS (medium) */) {
     char scratch;  // src: GUESS (low) passed by address as an out-slot

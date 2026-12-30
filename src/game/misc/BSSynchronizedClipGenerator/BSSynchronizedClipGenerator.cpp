@@ -166,7 +166,7 @@ extern "C" void hkStringPtr_dtor(void* self);  // 140aa77d0
 extern "C" void hkbNode_dtor_d1a70(Obj* self);  // 140ad1a70
 extern "C" unsigned char BSSynchronizedClipGenerator_computeStartMarkMS(BSSynchronizedClipGenerator* self, char* context, long long a3);  // 140bb1300
 extern "C" int BSSynchronizedClipGenerator_generateEventMap(BSSynchronizedClipGenerator* self, char* a2);  // 140bb15e0
-extern "C" long long BSSynchronizedClipGenerator_activateClipGenerator(BSSynchronizedClipGenerator* self, BSSynchronizedClipGeneratorContext* context, hkbClipGenerator* clip);  // 140bb1980
+extern "C" void BSSynchronizedClipGenerator_activateClipGenerator(BSSynchronizedClipGenerator* self, BSSynchronizedClipGeneratorContext* context, hkbClipGenerator* clip);  // 140bb1980
 extern "C" char* hkaMirroredAnimation_createMirroredBinding(char* self, char* animationBinding, char* mirroredSkeleton);  // 140bbc840
 extern "C" __m128 DAT_141829440;
 extern "C" __m128 DAT_1419ba510;
@@ -227,7 +227,7 @@ static_assert(sizeof(Struct_140bb12e0_a3) == 0x50, "Struct_140bb12e0_a3 layout")
 }
 // Opaque_140bb1980_sentinel: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140bb1980_sentinel;
-extern "C" long long hkaAnimationControl_setAnimationBinding(hkaAnimationControl*, hkaAnimationBinding*, void*);
+extern "C" void hkaAnimationControl_setAnimationBinding(hkaAnimationControl*, hkaAnimationBinding*);
 
 // sub_140bb0630  name: BSSynchronizedClipGenerator::BSSynchronizedClipGenerator  // src: LE_MAP (??0BSSynchronizedClipGenerator@@QAE@VhkFinishLoadedObjectFlag@@@Z, matched within its source file (tools: small pool), confidence: medium: score 12.8, gap 9.0)
 // sub_140bb0630: BSSynchronizedClipGenerator-style ctor; inits fields, sub-object at +0x38, vptr fixups, returns this.
@@ -693,24 +693,19 @@ uint64_t BSSynchronizedClipGenerator::UpdateSync_140bb12e0(void* masterClip__p, 
 
 // sub_140bb1980  name: BSSynchronizedClipGenerator::activateClipGenerator  // src: LE_MAP (?activateClipGenerator@BSSynchronizedClipGenerator@@AAEXABVhkbContext@@AAVhkbClipGenerator@@@Z, matched within its source file (tools: small pool), confidence: medium: score 12.1, gap 3.1)
 // sub_140bb1980: conditional word-swap around a vtable call on a3; tail-calls sub_140bfd590 when a1->0x128 == -1.
-long long BSSynchronizedClipGenerator::activateClipGenerator(BSSynchronizedClipGeneratorContext* context /* src: GUESS (medium) */, hkbClipGenerator* clip /* src: GUESS (medium) */) {
+// body: MUDCRAB (bshavok/BSSynchronizedClipGenerator_bb1980.cpp)
+void BSSynchronizedClipGenerator::activateClipGenerator(BSSynchronizedClipGeneratorContext* context /* src: GUESS (medium) */, hkbClipGenerator* clip /* src: GUESS (medium) */) {
     SKD_FN(140bb1980);
-    short bindingIndex = this->animationBindingIndex;  // src: GUESS (low)
-    short origBindingIndex = clip->animationBindingIndex;  // src: GUESS (medium)
+    // The clip keeps its own index; the one of this generator only serves the activation.
+    const short bindingIndex = this->animationBindingIndex;  // src: GUESS (low)
+    const short clipIndex = clip->animationBindingIndex;  // src: GUESS (medium)
     if (bindingIndex != -1)
         clip->animationBindingIndex = bindingIndex;
-    long long activateResult = ((long long (*)(void*, void*))(*(const hkbClipGenerator_vtbl**)(clip))->Activate)(clip, context);  // src: GUESS (medium) // Activate(const hkbContext&): retail leaves rdx = a2 (2026-11-12)
+    ((void (*)(void*, void*))(*(const hkbClipGenerator_vtbl**)(clip))->Activate)(clip, context);  // src: GUESS (medium) // Activate(const hkbContext&): retail leaves rdx = a2 (2026-11-12)
     if (bindingIndex == -1) {
-        hkaDefaultAnimationControl* animControl = clip->animationControl;  // src: GUESS (medium)
-        if (animControl) {
-            hkaAnimationBinding* unk118Value = (hkaAnimationBinding*)this->localSyncBinding;  // src: GUESS (low) [retyped unk118Value -> hkaAnimationBinding: GUESS (confidence: medium), read off the code]
-            if (unk118Value) {
-                Opaque_140bb1980_sentinel* sentinel;  // src: GUESS (low)
-                return hkaAnimationControl_setAnimationBinding((hkaAnimationControl*)animControl, unk118Value, sentinel);
-            }
-        }
+        if (clip->animationControl && this->localSyncBinding)
+            hkaAnimationControl_setAnimationBinding((hkaAnimationControl*)clip->animationControl, (hkaAnimationBinding*)this->localSyncBinding);
     } else {
-        clip->animationBindingIndex = origBindingIndex;
+        clip->animationBindingIndex = clipIndex;
     }
-    return activateResult;  // src: GUESS (low)
 }

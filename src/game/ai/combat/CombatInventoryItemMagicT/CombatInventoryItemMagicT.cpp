@@ -385,7 +385,7 @@ extern "C" char DAT_14194ddd8[];
 struct CII_1408453d0;
 extern "C" void* CombatMagicCasterStagger_ctor(CombatMagicCaster* obj, volatile long* refCounted);  // 14084cbd0
 extern "C" char DAT_14194df78[];
-extern "C" unsigned int CombatController_IsFleeing(char* a);  // 140561300
+extern "C" bool CombatController_IsFleeing(char* a);  // 140561300
 // Deleting-dtor style wrapper: run base teardown on self, free 0x50-byte object if (flags & 1), return self.
 struct CII_140845630;
 // Allocates a 0x50-byte CombatInventoryItemMagic copy of *src via MM singleton; returns it or 0.
@@ -3144,11 +3144,10 @@ void* CombatInventoryItemMagicT::Clone_CombatInventoryItemPotion_CombatMagicCast
 
 // sub_1408457c0  name: CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterStagger>::CheckShouldEquip  // src: LE_MAP (by vtable slot, confidence: high: slot 0xf of CombatInventoryItem; the LE vtable of the class has the same number of slots and this function there; 26 of 26 other sourced functions in this slot have the name)
 // sub_1408457c0: returns sub_14082e880() && !(uint8)sub_140561300(a2)
+// body: MUDCRAB (leaves/AndNotPredicate.cpp)
 bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemPotion_CombatMagicCasterStagger(CombatController* item /* src: GUESS (low) */) {
     SKD_FN(1408457c0);
-    if (!CombatInventoryItemMagic_CheckShouldEquip())
-        return false;
-    return !(unsigned char)CombatController_IsFleeing((char*)item);
+    return CombatInventoryItemMagic_CheckShouldEquip() && !CombatController_IsFleeing((char*)item);
 }
 
 // sub_140845900  name: CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterStagger>::CreateCaster  // src: FO4_PDB (CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterStagger>::CreateCaster, vtable sim 0.60)
@@ -3185,6 +3184,7 @@ void* CombatInventoryItemMagicT::Clone_CombatInventoryItemStaff_CombatMagicCaste
 
 // sub_140845a80  name: CombatInventoryItemMagicT<CombatInventoryItemStaff,CombatMagicCasterStagger>::CheckShouldEquip  // src: LE_MAP (by vtable slot, confidence: high: slot 0xf of CombatInventoryItem; the LE vtable of the class has the same number of slots and this function there; 26 of 26 other sourced functions in this slot have the name)
 // sub_140845a80: returns sub_14082e880() && !sub_140561300(a2)
+// body: MUDCRAB (leaves/AndNotPredicate.cpp)
 bool CombatInventoryItemMagicT::CheckShouldEquip_CombatInventoryItemStaff_CombatMagicCasterStagger(CombatController* target /* src: GUESS (low) */) {
     SKD_FN(140845a80);
     return CombatInventoryItemMagic_CheckShouldEquip() && !CombatController_IsFleeing((char*)target);

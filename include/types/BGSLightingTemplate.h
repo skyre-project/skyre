@@ -87,7 +87,7 @@ struct BGSLightingTemplate : public TESForm {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
     virtual ~BGSLightingTemplate();              // slot 000
     virtual SKD_METHOD void InitializeData() override;  // slot 004  sub_1402955d0
-    virtual SKD_METHOD bool Load(TESFile* mod) override; // slot 006  sub_140295990
+    virtual __declspec(noinline) bool Load(TESFile* mod) throw(...) override; // slot 006  sub_140295990
     virtual SKD_METHOD void InitItemImpl() override;    // slot 013  sub_140295b60
 
     // flat union member was: const BGSLightingTemplate_vtbl* vtbl;         // classhdr: vtable access

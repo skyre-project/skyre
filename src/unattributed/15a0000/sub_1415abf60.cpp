@@ -1,17 +1,24 @@
 // name: PrintfToStdout  // src: GUESS (confidence: medium) (variadic wrapper passing stdout stream and options to __stdio_common_vfprintf_s)
 #include "skd_ints.h"
+#include <stdarg.h>
 // sub_1415abf60: printf-style wrapper to stdout via __stdio_common_vfprintf_s with options from sub_1401188a0
 
-// Opaque_1415abf60_stdoutFile: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1415abf60_stdoutFile;
-
 extern "C" void* crt_acrt_iob_func(unsigned int);  // 1415a9912
-extern "C" void* crt_local_stdio_printf_options();  // 1401188a0
+extern "C" unsigned __int64* crt_local_stdio_printf_options();  // 1401188a0
 extern "C" int crt_stdio_common_vfprintf_s(unsigned long long, void*, const char*, void*, char*);  // 1415b9d60
 
+#pragma optimize("s", on)  // the original built this one for size
+
+// The inline list version the wrappers sit on: the options word, then the CRT core.
+static inline int vfprintf_s_options_list(void* stream, const char* format, void* locale, char* list) {
+    return crt_stdio_common_vfprintf_s(*crt_local_stdio_printf_options(), stream, format, locale, list);
+}
+
+// body: MUDCRAB (unmapped/support/StdioPrintNarrow_15ab9a4.cpp)
 extern "C" int sub_1415abf60(char* Format, ...) {
-    char* args = (char*)&Format + sizeof(void*);  // src: GUESS (medium) va_list start after Format
-    Opaque_1415abf60_stdoutFile* stdoutFile = (Opaque_1415abf60_stdoutFile*)crt_acrt_iob_func(1);  // src: GUESS (medium) stream handle for stdout
-    u64* options = (u64*)crt_local_stdio_printf_options();  // src: GUESS (medium) options block
-    return crt_stdio_common_vfprintf_s(*options, stdoutFile, Format, nullptr, args);
+    va_list args;
+    va_start(args, Format);
+    const int result = vfprintf_s_options_list(crt_acrt_iob_func(1), Format, nullptr, args);
+    va_end(args);
+    return result;
 }

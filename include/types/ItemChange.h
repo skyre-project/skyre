@@ -15,7 +15,7 @@ struct BaseExtraList;  // classhdr: method type
 struct ItemChange {
     SKD_METHOD float GetItemCurrentCharge();            // sub_140228860
     SKD_METHOD char IsQuestObject();                    // sub_140228e90
-    SKD_METHOD char * GetDisplayFullName();             // sub_140229670
+    __declspec(noinline) char * GetDisplayFullName() throw(...);             // sub_140229670
     SKD_METHOD void SetItemOwnership(TESForm* item /* src: GUESS (medium) */); // sub_140229db0
     SKD_METHOD float GetItemBaseCharge();               // sub_1402288c0
     SKD_METHOD TESForm* GetItemOwnership();             // sub_140228900

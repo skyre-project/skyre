@@ -45,22 +45,22 @@ struct Guard {
 // sub_1415a4eb0  name: FffTriFileDataS::GetDiffMorph  // src: FO4_PDB (FffTriFileDataS::GetDiffMorph, exact hash of the masked bytes, unique on both sides)
 // sub_1415a4eb0: element address of a 0x38-byte-stride array: a1 = {T* data +0, ..., u32 size +0x10}.  a2 is unused.
 // With size == 0 retail returns idx*0x38 (no base), kept.
+// body: MUDCRAB (unmapped/leaves/Unk15a4eb0_15a4eb0.cpp)
 char* FffTriFileDataS::GetDiffMorph(void* unused /* src: GUESS (high) */, unsigned index /* src: GUESS (medium) */) {
     SKD_FN(1415a4eb0);
     Struct_140437ed0* array /* src: GUESS (medium) */ = (Struct_140437ed0*)this;
-    (void)unused;
-    if (array->unk10)
-        return (char*)((Struct_1415a4eb0_unk00_el*)array->unk00)[index].unk00;
-    return (char*)(0x38ull * index);
+    unsigned long long base = array->unk10 ? (unsigned long long)array->unk00 : 0;  // src: GUESS (medium)
+    return (char*)(base + (unsigned long long)index * 0x38ull);
 }
 
 // sub_1415a5140  name: FffTriFileDataS::GetStatMorph  // src: FO4_PDB (FffTriFileDataS::GetStatMorph, exact hash of the masked bytes, unique on both sides)
 // sub_1415a5140 -- element address of a 0x30-byte-element array: (count ? data : 0) + idx * 0x30.
+// body: MUDCRAB (unmapped/leaves/Unk15a5140_15a5140.cpp)
 char* FffTriFileDataS::GetStatMorph(void* unused, unsigned idx) {
     SKD_FN(1415a5140);
-    Struct_140437ed0* self = (Struct_140437ed0*)this;
-    if (self->unk28) return (char*)((Struct_1415a5140_unk18_el*)self->unk18)[idx].unk00;
-    return (char*)(0x30ull * idx);
+    Struct_140437ed0* array /* src: GUESS (medium) */ = (Struct_140437ed0*)this;
+    unsigned long long base = array->unk28 ? (unsigned long long)array->unk18 : 0;  // src: GUESS (medium)
+    return (char*)(base + (unsigned long long)idx * 0x30ull);
 }
 
 // sub_1415a5070  name: FffTriFileDataS::GetDMScale  // src: FO4_PDB (order: between 1415a4eb0 and 1415a5140; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 94, here 92)

@@ -183,10 +183,16 @@ static_assert(sizeof(Struct_140f080f0_slots) == 0x30, "Struct_140f080f0_slots la
 // sub_140f07490 -- NiSkinPartition::Partition default ctor (0x50-byte record, handed to the eh-vector-constructor
 // iterator by NiSkinPartition::LoadBinary): vdesc-ish qword +0x3c and the array pointers +0x08..+0x30, +0x48 zeroed,
 // dword +0x38 (nv/nt counts) zeroed; returns this. Written for the nif host (hosts2) from the retail asm.
+// body: MUDCRAB (gamebryo/nimain/Partition_f07490.cpp)
 char* NiSkinPartition__Partition::Partition() {
     SKD_FN(140f07490);
     Struct_140f07490_self* self /* src: GUESS (medium) */ = (Struct_140f07490_self*)this;
-    (*(unsigned long long*)&self->unk3C) = 0;
+    unsigned short* counts = (unsigned short*)&self->unk38;  // vertices, triangles, bones, strips, bones per vertex
+    ((unsigned char*)counts)[0xA] = 0;
+    ((unsigned char*)counts)[0xB] = 0;
+    counts[4] = 0;
+    counts[3] = 0;
+    counts[2] = 0;
     self->unk08 = 0;
     self->unk10 = 0;
     self->unk18 = 0;
@@ -194,7 +200,8 @@ char* NiSkinPartition__Partition::Partition() {
     self->unk28 = 0;
     self->unk30 = 0;
     self->unk48 = 0;
-    self->unk38 = 0;
+    counts[0] = 0;
+    counts[1] = 0;
     return (char*)self;  // src: GUESS (low)
 }
 

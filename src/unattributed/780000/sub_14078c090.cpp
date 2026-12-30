@@ -17,23 +17,37 @@ struct Struct_14078c090_q {
 };
 static_assert(sizeof(Struct_14078c090_q) == 0x4010, "Struct_14078c090_q layout");
 }
+namespace {
+// Ring_14078c090: a lock-free ring of 2048 entries; the counters are moved by other threads
+struct Ring_14078c090 {
+    // takes the oldest entry; returns null when there is none
+    void* Pop() {
+        long read = readClaim;
+        while (read != writeComplete) {
+            if (_InterlockedCompareExchange(&readClaim, read + 1, read) == read) {  // claims the slot against other readers
+                void* entry = slots[read & 0x7ff];
+                slots[read & 0x7ff] = nullptr;
+                long complete = readComplete;
+                while (!slots[readComplete & 0x7ff] && readComplete != readClaim) {
+                    if (_InterlockedCompareExchange(&readComplete, complete + 1, complete) != complete)  // only one thread passes each slot
+                        break;
+                    complete = readComplete;
+                }
+                return entry;
+            }
+            read = readClaim;
+        }
+        return nullptr;
+    }
+    void* slots[2048];            // 0000
+    volatile long readClaim;      // 4000
+    volatile long readComplete;   // 4004
+    volatile long writeComplete;  // 4008
+    volatile long writeClaim;     // 400C
+};
+}
+
+// body: MUDCRAB (bscore/LockFreeRing_78bc10.cpp)
 extern "C" void* sub_14078c090(Struct_14078c090_q* q) {
-    int readCursor = *(volatile int*)&q->unk4000;  // src: GUESS (medium)
-    if (readCursor == *(volatile int*)&q->unk4008) return 0;
-    // Claim the slot at readCursor by CAS-advancing the read cursor; retry on contention.
-    while (readCursor != _InterlockedCompareExchange((volatile long*)&q->unk4000, readCursor + 1, readCursor)) {
-        readCursor = *(volatile int*)&q->unk4000;
-        if (readCursor == *(volatile int*)&q->unk4008) return 0;
-    }
-    unsigned slot = (unsigned)readCursor & 0x7ff;  // src: GUESS (medium)
-    Opaque_14078c090_popped* popped = (Opaque_14078c090_popped*)((void**)q)[slot];  // src: GUESS (medium)
-    ((void**)q)[slot] = 0;
-    int claimCursor = *(volatile int*)&q->unk4004;  // src: GUESS (medium)
-    // Advance the claim cursor past slots already emptied by other poppers.
-    while (!((void**)q)[(unsigned)*(volatile int*)&q->unk4004 & 0x7ff]) {
-        if (*(volatile int*)&q->unk4004 == *(volatile int*)&q->unk4000) break;
-        if (claimCursor != _InterlockedCompareExchange((volatile long*)&q->unk4004, claimCursor + 1, claimCursor)) break;
-        claimCursor = *(volatile int*)&q->unk4004;
-    }
-    return popped;  // src: GUESS (low)
+    return ((Ring_14078c090*)q)->Pop();
 }

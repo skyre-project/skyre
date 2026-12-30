@@ -82,40 +82,82 @@ void BSResource__IEntryDB::Destruct_140ecd4c0() {
     } catch (...) { throw; }
 }
 
+namespace {
+// the database itself, as far as this function calls it
+struct MergingDB {
+    virtual void Slot00(); virtual void Slot01(); virtual void Slot02(); virtual void Slot03();
+    virtual void MergeLoads(unsigned int oldCount, unsigned int newCount);
+};
+// a queue of load requests of an EntryDB: a list with a spin lock and its end at hand
+struct MergeQueueList {
+    volatile long lock;  // 00
+    void* head;          // 08
+    void** tail;         // 10
+
+    void Acquire() {
+        while (_InterlockedCompareExchange(&lock, 1, 0) != 0)
+            Sleep(0);
+        _mm_mfence();
+    }
+    void Release() {
+        lock = 0;
+        _mm_mfence();
+    }
+    bool TakeAll(void*& first, void**& end) {
+        bool taken = false;
+        Acquire();
+        if (head) {
+            first = head;
+            end = tail;
+            tail = &head;
+            taken = true;
+            head = nullptr;
+        }
+        Release();
+        return taken;
+    }
+    void Append(void* first, void** end) {
+        if (first) {
+            Acquire();
+            *tail = first;
+            tail = end;
+            Release();
+        }
+    }
+};
+
+struct MergeQueueRing {  // EntryQueue: eight lists used in turn
+    MergeQueueList buckets[8];  // 00
+    volatile long current;      // C0
+
+    // moves the lists of the buckets after the current one to its end
+    void Merge(unsigned int oldCount, unsigned int newCount) {
+        if (oldCount > newCount) {
+            unsigned int left = oldCount - newCount;
+            unsigned int index = current;
+            MergeQueueList& target = buckets[index];
+            while (left) {
+                --left;
+                index = (index + 1) & 7;
+                void* first = nullptr;
+                void** end = nullptr;
+                if (buckets[index].TakeAll(first, end))
+                    target.Append(first, end);
+            }
+        }
+    }
+};
+}
+
 // sub_140ecd7c0  name: BSResource::IEntryDB::FlushLoads  // src: FO4_PDB (?FlushLoads@IEntryDB@BSResource@@QEAAIPEAUNotifyLoadDone@12@I@Z, matched within its source file (tools: small pool), confidence: medium: score 10.2, gap 4.7)
 // sub_140ecd7c0 -- flush-and-move: calls vtbl[4](self), then while (count from param2 down to
 // param3) moves one 0x18-byte ring slot's pending list onto the ready ring at index self[0xc8].
 // Each slot is guarded by a spin-lock dword at its +0 (CAS 0->1, Sleep(0) on contention).
+// body: MUDCRAB (bssystem/QueueOwner_ecd7c0.cpp)
 void BSResource__IEntryDB::FlushLoads(unsigned int count /* src: GUESS (low) */, unsigned int floor /* src: GUESS (low) */) {
     SKD_FN(140ecd7c0);
-    this->DoMergeLoadsFromTo();
-    if (floor < count) {
-        unsigned long long readyIndex = this->readyRingIndex;  // src: GUESS (medium) ready-ring index at this+0xC8
-        int remaining = count - floor;  // src: GUESS (medium) slots left to process
-        unsigned long long slotIndex = readyIndex;  // src: GUESS (medium) ring cursor, advanced per slot
-        while (remaining != 0) {
-            long long nextPending = 0;  // src: GUESS (medium) next pointer taken from the pending list
-            --remaining;
-            slotIndex = (unsigned int)((int)slotIndex + 1) & 7u;
-            Struct_140ecd7c0_slot* slot = (Struct_140ecd7c0_slot*)&((Struct_140ecd7c0_this_el*)((long long*)this))[slotIndex].unk08;  // src: GUESS (medium) 0x18-byte ring slot, lock at +0
-            spin_lock((volatile long*)slot);
-            long long pendingHead = slot->unk08;  // src: GUESS (medium) pending list head
-            long long moved = nextPending;  // src: GUESS (medium) list to splice onto the ready ring
-            if (pendingHead != 0) {
-                nextPending = slot->unk10;
-                slot->unk10 = (long long)&slot->unk08;
-                slot->unk08 = 0;
-                moved = pendingHead;
-            }
-            slot->unk00 = 0;
-            if (pendingHead != 0 && moved != 0) {
-                spin_lock((volatile long*)&((Struct_140ecd7c0_this_el*)((long long*)this))[readyIndex].unk08);
-                *(long long*)((long long*)this)[readyIndex * 3 + 3] = moved;
-                ((long long*)this)[readyIndex * 3 + 3] = nextPending;
-                *(volatile long*)&((Struct_140ecd7c0_this_el*)((long long*)this))[readyIndex].unk08 = 0;
-            }
-        }
-    }
+    ((MergingDB*)this)->MergeLoads(count, floor);
+    ((MergeQueueRing*)((char*)this + 8))->Merge(count, floor);
 }
 
 namespace {

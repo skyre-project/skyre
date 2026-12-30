@@ -182,22 +182,31 @@ void NiPSysModifierBoolCtlr::SynchronizePoseInterpolator(NiInterpolator* obj /* 
     return (void)(NiBoolInterpolator_SetPoseValue(match, bValue));
 }
 
+namespace {
+// a new NiBlendBoolInterpolator from the game heap; the block is given back if the constructor throws
+__forceinline NiBlendBoolInterpolator* NewBlend_140f72bc0(bool managerControlled, float weightThreshold, unsigned char arraySize) {
+    if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_Instance_cbuffer.OneTimeInit((int*)&MemoryManager_Instance_uiinitFence);
+    void* memory = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);
+    struct FreeOnThrow {
+        void* block;
+        ~FreeOnThrow() {
+            if (block)
+                ((void (*)(void*, unsigned long long))operator_delete_sized)(block, 0x50);
+        }
+    } guard = { memory };
+    NiBlendBoolInterpolator* object = memory ? ((NiBlendBoolInterpolator*)memory)->Construct_140f72bc0(managerControlled, weightThreshold, arraySize) : nullptr;
+    guard.block = nullptr;
+    return object;
+}
+}
+
 // sub_140fc1980  name: NiPSysModifierBoolCtlr::CreateBlendInterpolator  // src: FNV_XBOX_PDB (vtable slot 0x39 of NiPSysModifierBoolCtlr, by order between named slots)
 // sub_140fc1980: guarded MM alloc of 0x50 bytes, then forwards (ptr, byte, float, byte) to sub_140f72bc0.
-NiBlendInterpolator* NiPSysModifierBoolCtlr::CreateBlendInterpolator(uint16_t index /* src: GUESS (low) */, bool managerControlled /* src: GUESS (medium) */, bool accumulateAnimations /* src: GUESS (low) */, float weightThreshold /* src: GUESS (medium) */, unsigned char arraySize /* src: GUESS (medium) */) {
+// body: MUDCRAB (leaves/FactBfb.cpp)
+NiBlendInterpolator* NiPSysModifierBoolCtlr::CreateBlendInterpolator(uint16_t index /* src: GUESS (low) */, bool managerControlled /* src: GUESS (medium) */, bool accumulateAnimations /* src: GUESS (low) */, float weightThreshold /* src: GUESS (medium) */, unsigned char arraySize /* src: GUESS (medium) */) throw(...) {
     SKD_FN(140fc1980);
-    try {
-        // one-time init guard for the memory manager
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NiBlendBoolInterpolator* block = (NiBlendBoolInterpolator*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium)
-        if (block)
-            // construct the blend bool interpolator in the fresh block
-            return block->Construct_140f72bc0(managerControlled, weightThreshold, arraySize);
-        return nullptr;
-    } catch (...) {
-        throw;
-    }
+    return (NiBlendInterpolator*)NewBlend_140f72bc0(managerControlled, weightThreshold, arraySize);
 }
 
 // sub_140fc1a00  name: NiPSysModifierBoolCtlr::NiPSysModifierBoolCtlr  // src: FO4_PDB (NiPSysModifierBoolCtlr::NiPSysModifierBoolCtlr, grow rv6 G1+G3 (name deferred to rv8: file was claimed by another lane))

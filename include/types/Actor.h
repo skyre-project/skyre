@@ -691,7 +691,7 @@ struct Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner,
     virtual bool ComputeMotionFeedbackSpeedAndDirection(void* data, float delta, void* output); // slot 11D
     virtual SKD_METHOD unsigned int UpdateFeedbackGraphSpeedAndDirection(float* output /* src: GUESS (medium) */); // slot 11E  sub_1406b16b0
     virtual SKD_METHOD long long UpdateActor3DPosition(); // slot 11F  sub_1406b1710
-    virtual SKD_METHOD void PrecacheData();             // slot 120  sub_1406b3360
+    virtual __declspec(noinline) void PrecacheData() throw(...);             // slot 120  sub_1406b3360
     virtual SKD_METHOD void WornArmorChanged(TESObjectARMO* armor /* src: GUESS (low) */); // slot 121  sub_1406b3bf0
     virtual SKD_METHOD void ProcessTracking(float dt);  // slot 122  sub_1406b3f20
     virtual void ProcessEmotions();                     // slot 123  signature unknown
@@ -1335,11 +1335,11 @@ struct Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner,
     SKD_METHOD long long ResetMountState();             // sub_1406a70e0
     SKD_METHOD bool IsRagdollDriven();                  // sub_1406a7530
     SKD_METHOD char ApplyScaleToNamedNodes(NiObjectNET* container /* src: GUESS (low) */); // sub_1406a7660
-    SKD_METHOD float CalculateCachedRadius();           // sub_1406a7910
-    SKD_METHOD float ComputeScaledBoundExtent();        // sub_1406a79d0
-    SKD_METHOD float UpdateHeight();                    // sub_1406a7a80
+    __declspec(noinline) float CalculateCachedRadius() throw(...);           // sub_1406a7910
+    __declspec(noinline) float ComputeScaledBoundExtent() throw(...);        // sub_1406a79d0
+    __declspec(noinline) float UpdateHeight() throw(...);                    // sub_1406a7a80
     SKD_METHOD float CalculateCachedForwardLength();    // sub_1406a7b30
-    SKD_METHOD float CalculateCachedEyeLevel();         // sub_1406a7bd0
+    __declspec(noinline) float CalculateCachedEyeLevel() throw(...);         // sub_1406a7bd0
     SKD_METHOD void* UpdateRootNodeHeight();            // sub_1406a7c90
     SKD_METHOD void* SyncProcessMovementSpeed();        // sub_1406a7ce0
     SKD_METHOD void* UpdateModelScale();                // sub_1406a7d30
@@ -1569,7 +1569,7 @@ struct Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner,
     SKD_METHOD unsigned char InitiateAvoidPackage(TESObjectREFR* ctx /* src: GUESS (low) */, float timeStep /* src: GUESS (low) */); // sub_1406809a0
     SKD_METHOD unsigned int InitiateLandingPackageAtLocation(PackageLocation* pkgData /* src: GUESS (low) */, bool setFlag800 /* src: GUESS (medium) */, bool setFlag1000 /* src: GUESS (medium) */); // sub_140681110
     SKD_METHOD void InitiateWaitForDialoguePackage();   // sub_1406812a0
-    SKD_METHOD void InitiateWarnToLeavePackage(TESObjectREFR* locData /* src: GUESS (low) */, BGSPackageDataLocation* locExtra /* src: GUESS (low) */); // sub_140681420
+    __declspec(noinline) void InitiateWarnToLeavePackage(TESObjectREFR* locData /* src: GUESS (low) */, BGSPackageDataLocation* locExtra /* src: GUESS (low) */) throw(...); // sub_140681420
     SKD_METHOD void WarpActorAndFollowers(TESObjectREFR* obj, unsigned char flag1 /* src: GUESS (low) */, unsigned char flag2 /* src: GUESS (low) */, unsigned char flag3 /* src: GUESS (low) */); // sub_1406846b0
     SKD_METHOD float GetActorWidthOrRefDiameter();       // sub_140685970
     SKD_METHOD bool CanMove();                             // sub_1406878c0

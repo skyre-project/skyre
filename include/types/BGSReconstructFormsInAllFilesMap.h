@@ -8,7 +8,7 @@
 
 struct BGSReconstructFormsInAllFilesMap {
     SKD_METHOD void* Construct_140612e40();             // sub_140612e40
-    SKD_METHOD unsigned long long ReconstructForms(unsigned char flags /* src: GUESS (low) */); // sub_140612e70
+    SKD_METHOD void ReconstructForms(unsigned char flags /* src: GUESS (low) */); // sub_140612e70
     SKD_METHOD int InitReconstructedForm();             // sub_140612f20
 
     // members: what the methods of the class use; offsets from the original's code, the end of the class is not known

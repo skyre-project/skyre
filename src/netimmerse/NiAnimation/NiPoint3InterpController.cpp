@@ -109,22 +109,31 @@ void NiPoint3InterpController::SynchronizePoseInterpolator(NiInterpolator* sourc
     return (void)(NiPoint3Interpolator_SetPoseValue(resolved, &vec));
 }
 
+namespace {
+// a new NiBlendPoint3Interpolator from the game heap; the block is given back if the constructor throws
+__forceinline NiBlendPoint3Interpolator* NewBlend_140f73d60(bool managerControlled, float weightThreshold, unsigned char arraySize) {
+    if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_Instance_cbuffer.OneTimeInit((int*)&MemoryManager_Instance_uiinitFence);
+    void* memory = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+    struct FreeOnThrow {
+        void* block;
+        ~FreeOnThrow() {
+            if (block)
+                ((void (*)(void*, unsigned long long))operator_delete_sized)(block, 0x58);
+        }
+    } guard = { memory };
+    NiBlendPoint3Interpolator* object = memory ? ((NiBlendPoint3Interpolator*)memory)->Construct_140f73d60(managerControlled, weightThreshold, arraySize) : nullptr;
+    guard.block = nullptr;
+    return object;
+}
+}
+
 // sub_140f97d90  name: NiPoint3InterpController::CreateBlendInterpolator  // src: FNV_XBOX_PDB (vtable slot 0x39 of NiPoint3InterpController, by order between named slots)
 // sub_140f97d90: lazy-init MM singleton, alloc 0x58 bytes, forward to sub_140f73d60 (or return 0).
-NiBlendInterpolator* NiPoint3InterpController::CreateBlendInterpolator(uint16_t index /* src: GUESS (low) */, bool managerControlled /* src: GUESS (medium) */, bool accumulateAnimations /* src: GUESS (low) */, float weightThreshold /* src: GUESS (medium) */, unsigned char arraySize /* src: GUESS (medium) */) {
+// body: MUDCRAB (leaves/FactBfb.cpp)
+NiBlendInterpolator* NiPoint3InterpController::CreateBlendInterpolator(uint16_t index /* src: GUESS (low) */, bool managerControlled /* src: GUESS (medium) */, bool accumulateAnimations /* src: GUESS (low) */, float weightThreshold /* src: GUESS (medium) */, unsigned char arraySize /* src: GUESS (medium) */) throw(...) {
     SKD_FN(140f97d90);
-    try {
-        // Make sure the memory manager singleton is initialised before allocating.
-        if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
-        // 0x58-byte block is the NiBlendPoint3Interpolator constructed by sub_140f73d60.
-        NiBlendPoint3Interpolator* interp = (NiBlendPoint3Interpolator*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);  // src: GUESS (medium)
-        if (interp)
-            return interp->Construct_140f73d60(managerControlled, weightThreshold, arraySize);
-        return nullptr;
-    } catch (...) {
-        throw;
-    }
+    return (NiBlendInterpolator*)NewBlend_140f73d60(managerControlled, weightThreshold, arraySize);
 }
 
 // sub_140f97e10  name: NiPoint3InterpController::NiPoint3InterpController  // src: LE_MAP (??0NiPoint3InterpController@@IAE@XZ, matched by the vtables it references: NiPoint3InterpController)

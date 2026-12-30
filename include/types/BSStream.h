@@ -80,7 +80,7 @@ struct BSStream : public NiStream {
     SKD_METHOD void FreeAllObjects();                   // sub_140fd1500
     static SKD_METHOD int RegisterLoadersINI(const char* apINIFilePath /* name src: FO4_PDB */); // sub_140fd1a80
     static SKD_METHOD long long GetCreatorFunction(long long apObjectName /* name src: FO4_PDB */); // sub_140fd1cc0
-    static SKD_METHOD int InitLoaders();                // sub_140fd1d50
+    static __declspec(noinline) void InitLoaders() throw(...);                // sub_140fd1d50
     static SKD_METHOD int GetModifiedTextureFilename(char* apDstFileName /* name src: FO4_PDB */, const char* apSrcFileName /* name src: FO4_PDB */, const char* apPostfix /* name src: FO4_PDB */); // sub_140fd2630
 };
 

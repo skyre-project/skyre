@@ -140,11 +140,11 @@ struct CombatNavmeshSearchT {
     SKD_METHOD char GetNodeConnections_CombatPathingGoalPolicyRetreat(char* curNode /* src: GUESS (medium) */, uint32_t* openList /* src: GUESS (medium) */); // sub_140889c80
     SKD_METHOD __int64 GetSearchPolicy_CombatPathingGoalPolicyRetreat(int expected /* src: GUESS (medium) */); // sub_14088acc0
     SKD_METHOD char* GetSearchPolicy_CombatPathingGoalPolicyStandard(int expectedValue /* src: GUESS (medium) */); // sub_14088ad10
-    SKD_METHOD unsigned int Search_CombatPathingGoalPolicyRetreat(); // sub_14088c2d0
+    SKD_METHOD bool Search_CombatPathingGoalPolicyRetreat(); // sub_14088c2d0
     SKD_METHOD unsigned int Search_CombatPathingGoalPolicyStandard(); // sub_14088c3c0
     SKD_METHOD float* AddStartNode(unsigned long long* arStartNode__p /* name src: FO4_PDB */, float afCost /* name src: FO4_PDB */);     // sub_14088f8b0
     SKD_METHOD char* AddNode(char* target /* src: GUESS (medium) */, Struct_14088f970* record /* src: GUESS (medium) */, float* prio /* src: GUESS (medium) */, float scale /* src: GUESS (low) */);      // sub_14088f970
-    SKD_METHOD unsigned int Search_CombatPathingGoalPolicyFindAttackLocation(); // sub_14088fa70
+    SKD_METHOD bool Search_CombatPathingGoalPolicyFindAttackLocation(); // sub_14088fa70
     SKD_METHOD __int64 GetGoalPolicy_CombatPathingGoalPolicyFindAttackLocation(int expectedGoal /* src: GUESS (medium) */); // sub_14088fb60
     SKD_METHOD long long GetSearchPolicy_CombatPathingGoalPolicyFindAttackLocation(int expected /* src: GUESS (medium) */); // sub_14088fbb0
     SKD_METHOD char GetNodeConnections_CombatPathingGoalPolicyFindAttackLocation(char* curEntry /* src: GUESS (medium) */, unsigned int* openSet /* src: GUESS (medium) */); // sub_14088fc00
@@ -153,7 +153,7 @@ struct CombatNavmeshSearchT {
     SKD_METHOD CombatNavmeshSearchT* Construct_140891b80(void* initArg /* src: GUESS (low) */, long long* initArgPtr /* src: GUESS (low) */); // sub_140891b80
     SKD_METHOD float* AddStartNode_CombatPathingGoalPolicyFlankDistant(unsigned short* arStartNode /* name src: FO4_PDB */, float afCost /* name src: FO4_PDB */); // sub_140895420
     SKD_METHOD void* AddNode(unsigned short* srcRef /* src: GUESS (medium) */, Struct_140895490* src /* src: GUESS (medium) */, float* info /* src: GUESS (medium) */, float weight /* src: GUESS (low) */);        // sub_140895490
-    SKD_METHOD unsigned int Search_CombatPathingGoalPolicyFlankDistant(); // sub_140895550
+    SKD_METHOD bool Search_CombatPathingGoalPolicyFlankDistant(); // sub_140895550
     SKD_METHOD long long GetGoalPolicy_CombatPathingGoalPolicyFlankDistant(int expected /* src: GUESS (medium) */); // sub_140895640
     SKD_METHOD __int64 GetSearchPolicy_CombatPathingGoalPolicyFlankDistant(int expected /* src: GUESS (medium) */); // sub_140895690
     SKD_METHOD unsigned int IsGoalNode_CombatPathingGoalPolicyFlankDistant(float* target /* src: GUESS (low) */); // sub_140895e20
@@ -170,7 +170,7 @@ struct CombatNavmeshSearchT {
     SKD_METHOD CombatNavmeshSearchT* Construct_14089c3c0(void* owner /* src: GUESS (low) */, long long* initData /* src: GUESS (low) */); // sub_14089c3c0
     SKD_METHOD void* AddStartNode(char* arStartNode__p /* name src: FO4_PDB */, float afCost /* name src: FO4_PDB */);          // sub_1408a2640
     SKD_METHOD float* AddNode(unsigned short* srcRecord /* src: GUESS (medium) */, Struct_1408a26c0* data /* src: GUESS (low) */, float* anchor /* src: GUESS (low) */, float weight /* src: GUESS (medium) */);               // sub_1408a26c0
-    SKD_METHOD unsigned int Search_CombatPathingGoalPolicyFlee(); // sub_1408a27a0
+    SKD_METHOD bool Search_CombatPathingGoalPolicyFlee(); // sub_1408a27a0
     SKD_METHOD void* GetGoalPolicy_CombatPathingGoalPolicyFlee(int expected /* src: GUESS (low) */); // sub_1408a2890
     SKD_METHOD __int64 GetSearchPolicy_CombatPathingGoalPolicyFlee(int expected /* src: GUESS (low) */); // sub_1408a28e0
     SKD_METHOD char GetNodeConnections_CombatPathingGoalPolicyFlee(char* curNode /* src: GUESS (medium) */, uint32_t* openList /* src: GUESS (medium) */); // sub_1408a2930
@@ -204,14 +204,14 @@ struct CombatNavmeshSearchT {
     SKD_METHOD CombatNavmeshSearchT* Construct_1408c1670(void* initData /* src: GUESS (low) (passed through to base ctor) */, long long* initOut /* src: GUESS (low) (passed through to base ctor) */);           // sub_1408c1670
     SKD_METHOD void* AddStartNode_CombatPathingGoalPolicySearchWander(float* arStartNode /* name src: FO4_PDB */, float afCost /* name src: FO4_PDB */); // sub_1408ca150
     SKD_METHOD char* AddNode(Struct_1408ca200* src /* src: GUESS (medium) */, char* payload /* src: GUESS (low) */, char* entry /* src: GUESS (medium) */, float weight /* src: GUESS (low) */);               // sub_1408ca200
-    SKD_METHOD unsigned int Search_CombatPathingGoalPolicySearchWander(); // sub_1408ca300
+    SKD_METHOD bool Search_CombatPathingGoalPolicySearchWander(); // sub_1408ca300
     SKD_METHOD char* GetGoalPolicy_CombatPathingGoalPolicySearchWander(int expected /* src: GUESS (medium) */); // sub_1408ca3f0
     SKD_METHOD void* GetSearchPolicy(unsigned int expected /* src: GUESS (medium) */);               // sub_1408ca440
     SKD_METHOD unsigned int IsGoalNode(CombatNavmeshSearchCandidate* candidate /* src: GUESS (low) */);                 // sub_1408cac20
     SKD_METHOD CombatNavmeshSearchT* DeletingDtor_CombatPathingGoalPolicySearchWander(unsigned int freeSelf /* src: GUESS (medium) */); // sub_1408cad50
     SKD_METHOD long long AddStartNode(char** arStartNode /* name src: FO4_PDB */, float afCost /* name src: FO4_PDB */);       // sub_1408cada0
     SKD_METHOD void* AddNode(Struct_1408cae80* record /* src: GUESS (medium) */, char* resultSrc /* src: GUESS (low) */, float* node /* src: GUESS (low) */, float weight /* src: GUESS (low) */);               // sub_1408cae80
-    SKD_METHOD unsigned int Search_CombatPathingGoalPolicySearch(); // sub_1408cafa0
+    SKD_METHOD bool Search_CombatPathingGoalPolicySearch(); // sub_1408cafa0
     SKD_METHOD char* GetGoalPolicy_CombatPathingGoalPolicySearch(unsigned int expectedId /* src: GUESS (low) */); // sub_1408cb090
     SKD_METHOD long long GetSearchPolicy_CombatPathingGoalPolicySearch(int expectedValue /* src: GUESS (low) */); // sub_1408cb0e0
     SKD_METHOD char GetNodeConnections_CombatPathingGoalPolicySearch(char* curNode /* src: GUESS (medium) */, uint32_t* outList /* src: GUESS (low) */); // sub_1408cb130

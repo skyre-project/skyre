@@ -139,38 +139,14 @@ struct Struct_141561650_rec {
 static_assert(sizeof(Struct_141561650_rec) == 0x28, "Struct_141561650_rec layout");
 }
 
-extern "C" void BSTArrayHeapAllocator_ctor(void* p);  // 140ce0cb0
-extern "C" void BSTArrayBase_ctor(void* p);  // 140ce0970
-extern "C" void BSBatchRenderer_ClearCache(void* p, int zero);  // 14155ec70
+extern "C" void BSTArrayHeapAllocator_ctor(void* p) throw(...);  // 140ce0cb0
+extern "C" void BSTArrayBase_ctor(void* p) throw(...);  // 140ce0970
+extern "C" void BSBatchRenderer_ClearCache(void* p, int zero) throw(...);  // 14155ec70
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" char vtbl_141b49f10[];
 extern "C" char DAT_1420d90b0[];
 namespace {
-struct Node {  // 0x28 bytes
-    void* f0;
-    void* f8;
-    void* f10;
-    void* f18;
-    unsigned f20;
-    unsigned short f24;
-    unsigned char f26;
-};
 
-__forceinline Node* NewNode() {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-    Node* n = (Node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);
-    if (n) {
-        n->f8 = 0;
-        n->f10 = 0;
-        n->f18 = 0;
-        n->f26 = 0;
-        n->f0 = 0;
-        n->f24 = 0;
-    } else {
-        n = 0;
-    }
-    return n;
-}
 // ctor window of the first sub-object: unwinds through its dtor until the ctor completes
 struct SubGuard {
     void* p;
@@ -185,14 +161,6 @@ struct TagScope_14155e1c0 {
     ~TagScope_14155e1c0() { core1_tlsAllocTag = old; }
 };
 }
-#define SLOT(off) (*(Node**)((char*)renderer + (off)))
-#define NEWSLOT(off) SLOT(off) = NewNode()
-#define NEWSLOT_FLAG(off) \
-    do { \
-        Node* n_ = NewNode(); \
-        SLOT(off) = n_; \
-        n_->f26 |= 1; \
-    } while (0)
 extern "C" char DAT_141b49f10[];
 extern "C" unsigned int DAT_14369a278;
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
@@ -709,75 +677,152 @@ static_assert(sizeof(Struct_141561610_item) == 0x38, "Struct_141561610_item layo
 }
 extern "C" void BSBatchRenderer_GeometryGroup_RegisterPass(void* self, BSRenderPass* item, bool atHead);  // 14155dd70
 
+namespace {
+// one geometry group (0x28 bytes); src: SHAPE (GeometryGroup)
+struct GeometryGroup_14155e1c0 {
+    static void* operator new(size_t size) throw() {
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
+        return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, 0);
+    }
+    static void operator delete(void*) throw() {}
+    GeometryGroup_14155e1c0() : passListHead(0), passListTail(0), unk18(0), flags(0) {
+        batchRenderer = 0;
+        passCount = 0;
+    }
+    void* batchRenderer;       // 00
+    void* passListHead;        // 08
+    void* passListTail;        // 10
+    void* unk18;               // 18
+    unsigned int unk20;        // 20
+    unsigned short passCount;  // 24
+    unsigned char flags;       // 26
+};
+// the members with constructors, as BSBatchRenderer's constructor builds them; src: SHAPE (BSBatchRenderer)
+struct PassArrayAllocator_14155e1c0 {
+    PassArrayAllocator_14155e1c0() { BSTArrayHeapAllocator_ctor(this); }
+    ~PassArrayAllocator_14155e1c0() { BSTArrayHeapAllocator_dtor(this); }
+    void* data;              // 00
+    unsigned int capacity;   // 08
+};
+struct PassArrayBase_14155e1c0 {
+    PassArrayBase_14155e1c0() { BSTArrayBase_ctor(this); }
+    ~PassArrayBase_14155e1c0() { BSTArrayBase_dtor_e0ca0(this); }
+    unsigned int size;  // 00
+};
+struct PassArray_14155e1c0 : PassArrayAllocator_14155e1c0, PassArrayBase_14155e1c0 {};
+struct PassMap_14155e1c0 {
+    PassMap_14155e1c0() : capacity(0), freeCount(0), unk14(0), sentinel(g_BSBatchRenderer_ctor_data), entries(0) {}
+    ~PassMap_14155e1c0() { BSTArrayBase_ClearAndFree_61d70((clib::BSTScatterTableBody*)this); }
+    unsigned long long unk00;  // 00
+    unsigned int unk08;        // 08
+    unsigned int capacity;     // 0C
+    unsigned int freeCount;    // 10
+    unsigned int unk14;        // 14
+    void* sentinel;            // 18
+    unsigned long long unk20;  // 20
+    void* entries;             // 28
+};
+struct PassList_14155e1c0 {
+    PassList_14155e1c0() : pass(0), next(0) {}
+    ~PassList_14155e1c0() { BSSimpleList_Clear_16020(this, 0, 0, 0); }
+    unsigned int pass;  // 00
+    void* next;         // 08
+};
+struct BatchRenderer_14155e1c0 {
+    __forceinline BatchRenderer_14155e1c0(int passType) throw(...)
+        : vftable(vtbl_141b49f10), autoClearPasses(true), unk0F8(0), unk100(0) {
+        TagScope_14155e1c0 context(0x20);
+        currentFirstPass = 0;
+        BSBatchRenderer_ClearCache(this, 0);
+        switch (passType) {
+    case 99:
+        geometryGroups[0] = new GeometryGroup_14155e1c0();
+        geometryGroups[0]->flags |= 1;
+        geometryGroups[1] = new GeometryGroup_14155e1c0();
+        geometryGroups[2] = new GeometryGroup_14155e1c0();
+        geometryGroups[3] = new GeometryGroup_14155e1c0();
+        geometryGroups[4] = new GeometryGroup_14155e1c0();
+        geometryGroups[5] = new GeometryGroup_14155e1c0();
+        geometryGroups[6] = new GeometryGroup_14155e1c0();
+        geometryGroups[7] = new GeometryGroup_14155e1c0();
+        geometryGroups[8] = new GeometryGroup_14155e1c0();
+        geometryGroups[9] = new GeometryGroup_14155e1c0();
+        geometryGroups[10] = new GeometryGroup_14155e1c0();
+        geometryGroups[11] = new GeometryGroup_14155e1c0();
+        geometryGroups[12] = new GeometryGroup_14155e1c0();
+        geometryGroups[13] = new GeometryGroup_14155e1c0();
+        geometryGroups[13]->flags |= 1;
+        geometryGroups[14] = new GeometryGroup_14155e1c0();
+        geometryGroups[14]->flags |= 1;
+        geometryGroups[15] = new GeometryGroup_14155e1c0();
+        geometryGroups[15]->flags |= 1;
+        alphaGroup = new GeometryGroup_14155e1c0();
+        alphaGroup->flags |= 1;
+        break;
+    case 100:
+        geometryGroups[0] = nullptr;
+        geometryGroups[1] = nullptr;
+        geometryGroups[2] = nullptr;
+        geometryGroups[3] = nullptr;
+        geometryGroups[4] = nullptr;
+        geometryGroups[5] = nullptr;
+        geometryGroups[6] = nullptr;
+        geometryGroups[7] = nullptr;
+        geometryGroups[8] = nullptr;
+        geometryGroups[9] = nullptr;
+        geometryGroups[10] = nullptr;
+        geometryGroups[11] = nullptr;
+        geometryGroups[12] = nullptr;
+        geometryGroups[13] = nullptr;
+        geometryGroups[14] = nullptr;
+        geometryGroups[15] = nullptr;
+        alphaGroup = nullptr;
+        break;
+    case 101:
+        geometryGroups[0] = nullptr;
+        geometryGroups[1] = nullptr;
+        geometryGroups[2] = nullptr;
+        geometryGroups[3] = nullptr;
+        geometryGroups[4] = nullptr;
+        geometryGroups[5] = nullptr;
+        geometryGroups[6] = nullptr;
+        geometryGroups[7] = new GeometryGroup_14155e1c0();
+        geometryGroups[8] = new GeometryGroup_14155e1c0();
+        geometryGroups[9] = nullptr;
+        geometryGroups[10] = nullptr;
+        geometryGroups[11] = new GeometryGroup_14155e1c0();
+        geometryGroups[12] = nullptr;
+        geometryGroups[13] = nullptr;
+        geometryGroups[14] = nullptr;
+        geometryGroups[15] = nullptr;
+        alphaGroup = new GeometryGroup_14155e1c0();
+        alphaGroup->flags |= 1;
+        break;
+    }
+    }
+    void* vftable;                       // 00
+    PassArray_14155e1c0 renderPass;      // 08
+    PassMap_14155e1c0 renderPassMap;     // 20
+    unsigned long long unk50;            // 50
+    PassList_14155e1c0 passList;         // 58
+    unsigned int currentFirstPass;       // 68
+    bool autoClearPasses;                // 6C
+    GeometryGroup_14155e1c0* geometryGroups[16];  // 70
+    GeometryGroup_14155e1c0* alphaGroup;          // F0
+    void* unk0F8;                        // F8
+    void* unk100;                        // 100
+};
+}
 // sub_14155e1c0  name: BSBatchRenderer::BSBatchRenderer  // src: LE_MAP (??0BSBatchRenderer@@QAE@W4BATCHRENDERER_CREATION_MODE@BSShaderManager@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_14155e1c0: BSBatchRenderer constructor (a1 = this, a2 = pass type). Sets the vtable, constructs the two
 // sub-objects, then (alloc tag 0x20) allocates the per-pass 0x28-byte list-head nodes, depending on a2
 // (0x63 = all 17, 0x64 = none, 0x65 = only slots 0xA8/0xB0/0xC8/0xF0).
-BSBatchRenderer* BSBatchRenderer::Construct(int passType /* src: GUESS (medium) */) {
+// body: MUDCRAB (bsshader/BSBatchRenderer_155e1c0.cpp)
+BSBatchRenderer* BSBatchRenderer::Construct(int passType /* src: GUESS (medium) */) throw(...) {
     SKD_FN(14155e1c0);
-    BSBatchRenderer* renderer /* src: GUESS (high) */ = this;
-    BSBatchRenderer* self = (BSBatchRenderer*)renderer;
-    *(void**)self = vtbl_141b49f10;
-    char* sub = (char*)&self->renderPass;  // src: GUESS (medium) (first embedded sub-object, at offset 0x08)
-    SubGuard g(sub);
-    BSTArrayBase_ctor(sub + 0x10);
-    g.p = 0;
-    *(long long*)&self->renderPassMap.unk0C = 0;
-    self->renderPassMap.unk14 = 0;
-    self->renderPassMap.unk18 = g_BSBatchRenderer_ctor_data;
-    self->renderPassMapEntries = nullptr;
-    *(int*)&self->instanceRenderer = 0;
-    self->activePassIndexList.unk00 = nullptr;
-    self->autoClearPasses = true;
-    self->unk0F8 = nullptr;
-    self->unk100 = nullptr;
-    TagScope_14155e1c0 tg(0x20);
-    self->groupingAlphasCount = 0;
-    BSBatchRenderer_ClearCache(renderer, 0);
-    int kindDelta = passType - 0x63;  // src: GUESS (low)
-    if (kindDelta == 0) {
-        NEWSLOT_FLAG(0x70);
-        NEWSLOT(0x78);
-        NEWSLOT(0x80);
-        NEWSLOT(0x88);
-        NEWSLOT(0x90);
-        NEWSLOT(0x98);
-        NEWSLOT(0xA0);
-        NEWSLOT(0xA8);
-        NEWSLOT(0xB0);
-        NEWSLOT(0xB8);
-        NEWSLOT(0xC0);
-        NEWSLOT(0xC8);
-        NEWSLOT(0xD0);
-        NEWSLOT_FLAG(0xD8);
-        NEWSLOT_FLAG(0xE0);
-        NEWSLOT_FLAG(0xE8);
-        NEWSLOT_FLAG(0xF0);
-    } else {
-        int kindDelta2 = kindDelta - 1;  // src: GUESS (low)
-        if (kindDelta2 == 0) {
-            for (int off = 0x70; off <= 0xF0; off += 8) SLOT(off) = 0;
-        } else if (kindDelta2 == 1) {
-            renderer->geometryGroups[0] = nullptr;
-            renderer->geometryGroups[1] = nullptr;
-            renderer->geometryGroups[2] = nullptr;
-            renderer->geometryGroups[3] = nullptr;
-            renderer->geometryGroups[4] = nullptr;
-            renderer->geometryGroups[5] = nullptr;
-            renderer->geometryGroups[6] = nullptr;
-            NEWSLOT(0xA8);
-            NEWSLOT(0xB0);
-            renderer->geometryGroups[9] = nullptr;
-            renderer->geometryGroups[10] = nullptr;
-            NEWSLOT(0xC8);
-            renderer->geometryGroups[12] = nullptr;
-            renderer->geometryGroups[13] = nullptr;
-            renderer->geometryGroups[14] = nullptr;
-            renderer->geometryGroups[15] = nullptr;
-            NEWSLOT_FLAG(0xF0);
-        }
-    }
-    return renderer;
+    ((BatchRenderer_14155e1c0*)this)->BatchRenderer_14155e1c0::BatchRenderer_14155e1c0(passType);
+    return this;
 }
 
 // sub_14155eaf0  name: BSBatchRenderer::~BSBatchRenderer  // src: FO4_PDB (??1BSBatchRenderer@@UEAA@XZ, matched within its source file (tools: small pool), confidence: medium: score 10.5, gap 3.7)

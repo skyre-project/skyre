@@ -62,7 +62,7 @@ struct TagScope {
     ~TagScope() { *p = old; }
 };
 }
-extern "C" QueuedFile* QueuedFile_ctor(QueuedFile* task, unsigned char prio, QueuedReference*);  // 140fc7900
+extern "C" QueuedFile* QueuedFile_ctor(QueuedFile* task, int prio, QueuedReference*) throw(...);  // 140fc7900
 extern "C" IOManager* DAT_14331f570;
 extern "C" char vtbl_141a20348[];
 extern "C" char vtbl_141a20418[];
@@ -84,8 +84,8 @@ struct Task {
         return MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, (unsigned)n, 0, 0);
     }
     static void operator delete(void*) {}
-    Task(char* r, unsigned char prio) {
-        QueuedFile_ctor((QueuedFile*)this, prio, 0);
+    Task(char* r) {
+        QueuedFile_ctor((QueuedFile*)this, ((BSXAudio2GameSound*)r)->priority > 0x80 ? 4 : 0, 0);
         vptr = vtbl_141a20348;
         rec = r;
         _InterlockedIncrement(&(*(volatile long*)&AudioLoadTask_uiTaskCount));
@@ -187,22 +187,48 @@ void BSAudioManager::GetSoundHandleByNumericID(unsigned* out /* src: GUESS (medi
     out[2] = 0;
 }
 
+namespace {
+// the I/O manager's queue, as far as this function calls it
+struct TaskQueueView {
+    virtual void Slot00();
+    virtual void Slot01();
+    virtual void Slot02();
+    virtual void Slot03();
+    virtual void Slot04();
+    virtual void Slot05();
+    virtual void Slot06();
+    virtual void Slot07();
+    virtual void Slot08();
+    virtual void Slot09();
+    virtual void Slot0A();
+    virtual void Slot0B();
+    virtual void Slot0C();
+    virtual void Slot0D();
+    virtual void Slot0E();
+    virtual void Slot0F();
+    virtual void Slot10();
+    virtual void AddTask(void* task);
+};
+}
+
 // sub_140cd0c40  name: BSAudioManager::Precache  // src: LE_MAP (?Precache@BSAudioManager@@IAE_NPAVBSGameSound@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // sub_140cd0c40 - under alloc-tag scope 0x2c, queue an audio load task for a sound record that passes the
 // size/flag checks (marks it as loading, allocates a 0x40-byte AudioLoadToCacheTask and submits it); returns whether queued.
-unsigned char BSAudioManager::Precache(BSXAudio2GameSound* sound /* src: GUESS (medium) */) {
+// body: MUDCRAB (unmapped/support/AudioManager_cd0c40.cpp)
+unsigned char BSAudioManager::Precache(BSXAudio2GameSound* sound /* src: GUESS (medium) */) throw(...) {
     SKD_FN(140cd0c40);
     TagScope_140cd0c40 tag(0x2c);  // src: GUESS (low) -- alloc-tag scope guard
-    unsigned char queued = 0;  // src: GUESS (medium)
-    // skip sounds already present in the cache map (BSAudioManager::IsInCache)
-    if (pIOManager && sound && sound->audioBytes <= this->maxSizeForCachedSound && *(char*)&sound->soundType >= 0 &&
-        sound->priority <= 0x80 &&
-        !this->IsInCache((unsigned long long)sound->resourceID.fileCRC | ((unsigned long long)*(unsigned*)sound->resourceID.dirCRC << 32))) {
-        sound->soundType |= 0x40;  // mark as queued for cache load
-        Task* task = new Task((char*)sound, sound->priority > 0x80 ? 4 : 0);  // src: GUESS (medium)
-        sound->flags |= 0x1000;  // mark sound as loading
-        pIOManager->AddTask((void*)task);
-        queued = 1;
+    bool queued = false;  // src: GUESS (medium)
+    if (pIOManager && sound) {
+        const unsigned int size = sound->audioBytes;  // src: GUESS (medium)
+        if (size <= this->maxSizeForCachedSound && !(sound->soundType & 0x80) && sound->priority <= 0x80 &&
+            !this->IsInCache((unsigned long long)sound->resourceID.fileCRC | ((unsigned long long)*(unsigned*)sound->resourceID.dirCRC << 32))) {
+            sound->soundType |= 0x40;  // mark as queued for cache load
+            Task* task = new Task((char*)sound);  // src: GUESS (medium)
+            sound->flags |= 0x1000;  // mark sound as loading
+            ((TaskQueueView*)pIOManager)->AddTask(task);
+            queued = true;
+        }
     }
     return queued;  // src: GUESS (low)
 }

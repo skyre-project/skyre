@@ -845,101 +845,118 @@ done:
     return chunk + 4;
 }
 
+namespace {
+// one page of blocks and the row that holds the pages of one block size  // src: FO4_PDB (bhkThreadMemorySource::BlockPage, ::Row)
+struct Page_1410e3450 {
+    Page_1410e3450* left;       // 00
+    Page_1410e3450* right;      // 08
+    void* freeList;             // 10
+    unsigned short totalBlocks; // 18
+    unsigned short freeBlocks;  // 1A
+};
+struct Row_1410e3450 {
+    Page_1410e3450* pageList;  // 00
+    Page_1410e3450* currPage;  // 08
+    int totalFreeBlocks;       // 10
+    int unk14;                 // 14
+    int unk18;                 // 18
+    int elemSize;              // 1C
+};
+// Puts a page at the end of the ring of its row; the first page becomes the head.
+inline void AddPageToRow_1410e3450(Row_1410e3450& row, Page_1410e3450* page) {
+    if (row.pageList) {
+        page->right = row.pageList;
+        page->left = row.pageList->left;
+        row.pageList->left->right = page;
+        row.pageList->left = page;
+    } else {
+        page->right = page;
+        page->left = page;
+        row.pageList = page;
+    }
+}
+// Chains the blocks of a new page and makes it the current page of its row.
+inline void BuildFreeList_1410e3450(Row_1410e3450& row, Page_1410e3450* page, char* buffer) {
+    void* freeList = nullptr;
+    unsigned short count = 0;
+    int remaining = 0x2000;
+    while (remaining >= row.elemSize) {
+        *(void**)buffer = freeList;
+        freeList = buffer;
+        remaining -= row.elemSize;
+        buffer += row.elemSize;
+        ++count;
+    }
+    page->freeList = freeList;
+    page->freeBlocks = count;
+    page->totalBlocks = count;
+    row.currPage = page;
+    row.pageList = page;
+    row.totalFreeBlocks += count;
+}
+}
+
 // sub_1410e3450  name: bhkThreadMemorySource::BaseRowBlockAllocate  // src: FO4_PDB (bhkThreadMemorySource::BaseRowBlockAllocate, Diaphora partial match (Same nodes, edges, loops and strongly connected components, ratio 0.931), agrees with candidate rank 1)
 // Pops a node from a slab free-list (refilling via sub_1410e4350 when empty); updates counters and list links.
+// body: MUDCRAB (bshavok/bhkThreadMemorySource_10e3450.cpp)
 void* bhkThreadMemorySource::BaseRowBlockAllocate(void* slab__p, int* outNodeSize /* src: GUESS (medium) */, unsigned char flag /* src: GUESS (low) */) {
     SKD_FN(1410e3450);
-    Struct_1410e3450_slab* slab /* src: GUESS (medium) */ = (Struct_1410e3450_slab*)slab__p;
-    Struct_1410e3450_node* node;  // src: GUESS (medium)
-    Struct_1410e3450_batchBase* result;  // src: GUESS (medium)
+    Row_1410e3450* slab /* src: GUESS (medium) */ = (Row_1410e3450*)slab__p;
+    void* result /* src: GUESS (medium) */ = nullptr;
+    Page_1410e3450* node;  // src: GUESS (medium)
     if (slab->totalFreeBlocks) {
-        node = (Struct_1410e3450_node*)slab->unk08;
+        node = slab->currPage;
         if (!node) {
-            Struct_1410e3450_node* listHead = (Struct_1410e3450_node*)slab->pageList;  // src: GUESS (medium)
+            Page_1410e3450* listHead = slab->pageList;  // src: GUESS (medium)
             node = listHead;
-            Struct_1410e3450_node* cur = (Struct_1410e3450_node*)listHead->right;  // src: GUESS (medium)
-            if (cur != listHead) {
-                do {
-                    unsigned short curFree = cur->unk1A;  // src: GUESS (medium)
-                    if (!curFree) break;
-                    unsigned short bestFree = node->unk1A;  // src: GUESS (medium)
-                    if (curFree < bestFree || (curFree == bestFree && (char*)cur > (char*)node)) node = cur;
-                    cur = (Struct_1410e3450_node*)cur->right;
-                } while (cur != listHead);
+            for (Page_1410e3450* cur /* src: GUESS (medium) */ = listHead->right; cur != listHead; cur = cur->right) {
+                if (!cur->freeBlocks) break;
+                if (cur->freeBlocks < node->freeBlocks || (cur->freeBlocks == node->freeBlocks && cur > node)) node = cur;
             }
         }
     } else {
-        Struct_1410e3450_batchBase* pbuffer /* name src: FO4_PDB */ = 0;  // name was: batchBase (GUESS medium)
-        node = (Struct_1410e3450_node*)bhkThreadMemorySource_AllocBlockPage(this, (void**)&pbuffer, flag);
-        if (!node) return nullptr;
-        slab->unk18 += 0x2000;
-        Struct_1410e3450_node* oldHead = (Struct_1410e3450_node*)slab->pageList;  // src: GUESS (medium)
-        int remain = 0x2000;  // src: GUESS (medium)
-        if (oldHead) {
-            node->right = oldHead;
-            node->left = oldHead->left;
-            ((Struct_1410e3450_unk00*)oldHead->left)->right = (char*)node;
-            oldHead->left = node;  // insert before the head: head->prev = node (retail **a2 = v6; the head is set below)
-        } else {
-            node->left = node;
-            node->right = node;
+        char* pbuffer /* name src: FO4_PDB */ = nullptr;
+        node = (Page_1410e3450*)bhkThreadMemorySource_AllocBlockPage(this, (void**)&pbuffer, flag);
+        if (node) {
+            slab->unk18 += 0x2000;
+            if (slab->pageList) {
+                node->right = slab->pageList;
+                node->left = slab->pageList->left;
+                slab->pageList->left->right = node;
+                slab->pageList->left = node;  // insert before the head
+            } else {
+                node->left = node;
+                node->right = node;
+            }
+            BuildFreeList_1410e3450(*slab, node, pbuffer);
         }
-        char* prev = 0;  // src: GUESS (medium)
-        char* cursor = (char*)pbuffer;  // src: GUESS (medium)
-        unsigned short count = 0;  // src: GUESS (medium)
-        if (slab->elemSize <= 0x2000) {
-            do {
-                ((Struct_1410e3450_cursor*)cursor)->left = prev;
-                ++count;
-                int nodeSize = slab->elemSize;  // src: GUESS (medium)
-                prev = cursor;
-                remain -= nodeSize;
-                cursor += nodeSize;
-            } while (remain >= slab->elemSize);
-        }
-        node->unk10 = prev;
-        node->unk1A = count;
-        node->unk18 = count;
-        slab->totalFreeBlocks += count;
-        slab->unk08 = node;
-        slab->pageList = node;
     }
-    if (!node) return nullptr;
-
-    result = (Struct_1410e3450_batchBase*)node->unk10;
-    node->unk10 = result->unk00;
-    node->unk1A += (unsigned short)0xffff;
-    slab->totalFreeBlocks--;
-    slab->unk14++;
-    *outNodeSize = slab->elemSize;
-    if (node->unk1A) {
-        slab->unk08 = node;
-        return result;
-    } else {
-        Struct_1410e3450_cursor* next = (Struct_1410e3450_cursor*)node->right;  // src: GUESS (medium)
-        if ((char*)next == (char*)node) {
-            slab->pageList = 0;
-            slab->unk08 = 0;
+    if (node) {
+        result = node->freeList;
+        node->freeList = *(void**)result;
+        --node->freeBlocks;
+        --slab->totalFreeBlocks;
+        ++slab->unk14;
+        *outNodeSize = slab->elemSize;
+        if (node->freeBlocks == 0) {
+            Page_1410e3450* next = node->right;  // src: GUESS (medium)
+            if (next == node) {
+                slab->pageList = nullptr;
+                slab->currPage = nullptr;
+            } else {
+                if (node == slab->currPage) slab->currPage = nullptr;
+                if (node == slab->pageList) slab->pageList = next;
+                next->left = node->left;
+                node->left->right = next;
+            }
+            node->right = nullptr;
+            node->left = nullptr;
+            AddPageToRow_1410e3450(*slab, node);
         } else {
-            if ((char*)node == (char*)slab->unk08) slab->unk08 = 0;
-            if ((char*)node == (char*)slab->pageList) slab->pageList = next;
-            next->left = (char*)node->left;
-            ((Struct_1410e3450_unk00*)node->left)->right = (char*)next;
+            slab->currPage = node;
         }
-        node->right = 0;
-        node->left = 0;
-        if (slab->pageList) {
-            node->right = slab->pageList;
-            node->left = *(char**)((char*)(slab->pageList) + 0);
-            ((Struct_1410e3450_unk00_b*)(*(char**)((char*)(slab->pageList) + 0)))->right = (char*)node;
-            *(char**)((char*)(slab->pageList) + 0) = (char*)node;  // head->prev = node (retail **a2); the head itself stays
-        } else {
-            node->right = node;
-            node->left = node;
-            slab->pageList = node;
-        }
-        return result;
     }
+    return result;
 }
 
 namespace {

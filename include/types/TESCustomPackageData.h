@@ -66,7 +66,7 @@ struct TESCustomPackageData : public TESPackageData {
     SKD_METHOD const char* GetName(void* apPackData__p); // sub_14049f2b0
     SKD_METHOD unsigned char SetName(long long apPackData /* name src: FO4_PDB */, long long acName /* name src: FO4_PDB */); // sub_14049f2f0
     SKD_METHOD void* Destruct();                        // sub_14049ee70
-    SKD_METHOD void InitWarnToLeavePackageData(TESObjectREFR* src /* src: GUESS (medium) */, BGSPackageDataLocation* other /* src: GUESS (medium) */); // sub_14049f640
+    __declspec(noinline) void InitWarnToLeavePackageData(TESObjectREFR* src /* src: GUESS (medium) */, BGSPackageDataLocation* other /* src: GUESS (medium) */) throw(...); // sub_14049f640
     SKD_METHOD __int64 BuildWaitForDialogueProcedureTree(); // sub_14049f730
     SKD_METHOD long long InitWaitForDialoguePackageData(); // sub_14049f880
 };

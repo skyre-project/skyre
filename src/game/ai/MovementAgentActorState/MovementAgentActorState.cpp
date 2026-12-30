@@ -278,17 +278,18 @@ int MovementAgentActorState::UpdateCachedState() {
 
 // sub_1411ca7f0  name: MovementAgentActorState::Init  // src: FO4_PDB (MovementAgentActorState::Init, Diaphora partial match (Local affinity, ratio 0.801), agrees with candidate rank 1)
 // sub_1411ca7f0: queries two virtuals on obj, stores int at self+0x70 and 2-(flag!=0) at self+0x58, returns -flag
-unsigned int MovementAgentActorState::Init(BSPathingStreamSimpleBufferRead* obj /* src: GUESS (medium) */) {
+// body: MUDCRAB (skyrim/ai/movement/MovementAgentActorState_11ca7f0.cpp)
+void MovementAgentActorState::Init(BSPathingStreamSimpleBufferRead* obj /* src: GUESS (medium) */) {
     SKD_FN(1411ca7f0);
     int queried;  // src: GUESS (low)
-    char flag;  // src: GUESS (medium)
     ((void (*)(char*, int*))(*(BSPathingStreamSimpleBufferRead_vtbl**)(obj))->DoRead_4)((char*)obj, &queried);
     this->priority = queried;
-    flag = 1;
-    ((void (*)(char*, char*))(*(BSPathingStreamSimpleBufferRead_vtbl**)(obj))->DoRead_A)((char*)obj, &flag);
-    char negFlag = -flag;  // src: GUESS (low)
-    this->state = 2 - (flag != 0);
-    return (unsigned int)(unsigned char)(negFlag);
+    bool flag /* src: GUESS (medium) */ = true;
+    ((void (*)(char*, bool*))(*(BSPathingStreamSimpleBufferRead_vtbl**)(obj))->DoRead_A)((char*)obj, &flag);
+    if (flag)
+        this->state = 1;
+    else
+        this->state = 2;
 }
 
 // sub_1411ca920  name: MovementAgentActorState::UpdateSmallDelta  // src: FO4_PDB (order: between 1411ca7f0 and 1411cac80; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 503, here 804)

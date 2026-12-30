@@ -36,7 +36,7 @@ struct BSPathing__EdgeFoundVisitor {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Destruct_1411c4c80();               // sub_1411c4c80
     SKD_METHOD BSPathing__EdgeFoundVisitor* Destruct_1411c5360(char flags /* src: GUESS (medium) */); // sub_1411c5360
-    SKD_METHOD _A0x6854232c__FindClosestOpenEdgeFunctor* Destruct_1411c5390(bool freeSelf /* src: GUESS (medium) */); // sub_1411c5390
+    SKD_METHOD _A0x6854232c__FindClosestOpenEdgeFunctor* Destruct_1411c5390(unsigned int flags /* src: GUESS (medium) */); // sub_1411c5390
 };
 
 static_assert(sizeof(BSPathing__EdgeFoundVisitor) == 0x28, "BSPathing__EdgeFoundVisitor layout");

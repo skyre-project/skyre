@@ -16,34 +16,29 @@ static_assert(sizeof(Struct_1415be520_objRef) == 0x8, "Struct_1415be520_objRef l
 // Opaque_1415be520_out: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1415be520_out;
 
-struct BSStr {
-    void* p;
-    int n;
+extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
+extern "C" char DAT_141b58020[];
+struct NamePath_1415be520;
+extern "C" NamedObjectRecord* FindMarketplaceCollection(NamePath_1415be520 path);  // 1415becb0
+extern "C" NamedObjectRecord* GetOrCreateNamedRecord(NamePath_1415be520 path);  // 1415be800
+
+// NamePath_1415be520: a BSString copy of a record's name, passed by value
+struct NamePath_1415be520 {
+    NamePath_1415be520(const NamePath_1415be520& other) : data(nullptr), len(0) { BSString_Set_0d710(this, other.CStr(), 0); }
+    ~NamePath_1415be520();
+    const char* CStr() const { return data ? data : str_Empty_19; }
+    char* data;
+    unsigned len;
 };
 
-extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710: BSString::Set
-extern "C" long long FindMarketplaceCollection(void* s);  // 1415becb0: FindHandleByName
-extern "C" NamedObjectRecord* GetOrCreateNamedRecord(void* s);  // 1415be800: GetOrCreateNamedRecord
-extern "C" char DAT_141b58020[];
-
-extern "C" void sub_1415be520(Opaque_1415be520_out* out /* src: GUESS (low) */, Struct_1415be520_objRef* objRef /* src: GUESS (medium) */, int skip /* src: GUESS (medium) */) {
-    if (skip)
-        return;
-    NamedObjectRecord* obj = (NamedObjectRecord*)*(long long*)objRef->unk00;  // src: GUESS (medium)
-    char* name = (char*)obj->name;  // src: GUESS (medium)
-    BSStr bstr;  // src: GUESS (medium)
-    bstr.p = 0;
-    bstr.n = 0;
-    // Fall back to the default string when the field is null.
-    BSString_Set_0d710(&bstr, name ? name : str_Empty_19, 0);
-    NamedObjectRecord* result = (NamedObjectRecord*)FindMarketplaceCollection(&bstr);  // src: GUESS (medium)
-    if (!result) {
-        // Retry with the alternate lookup, reloading the field.
-        char* name2 = (char*)obj->name;  // src: GUESS (medium)
-        bstr.p = 0;
-        bstr.n = 0;
-        BSString_Set_0d710(&bstr, name2 ? name2 : str_Empty_19, 0);
-        result = GetOrCreateNamedRecord(&bstr);
+// body: MUDCRAB (skyrim/interface/CollectionInfo_15be470.cpp)
+extern "C" void sub_1415be520(Opaque_1415be520_out* ctx /* src: GUESS (low) */, Struct_1415be520_objRef* objHandle /* src: GUESS (medium) */, int reserveFlag /* src: GUESS (high) */) {
+    if (reserveFlag == 0) {
+        NamedObjectRecord* obj = *(NamedObjectRecord**)objHandle->unk00;  // src: GUESS (medium)
+        const NamePath_1415be520& name = *(const NamePath_1415be520*)&obj->name;
+        if (NamedObjectRecord* stored = FindMarketplaceCollection(name))
+            stored->operator=(obj);
+        else
+            GetOrCreateNamedRecord(name)->operator=(obj);
     }
-    result->operator=(obj);
 }

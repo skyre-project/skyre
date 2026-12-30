@@ -14,7 +14,7 @@ extern "C" PlayerCamera* DAT_1431a5478;
 extern "C" int DAT_14219e55c;
 extern "C" void ControlMap_LoadStoredControls(void* a);  // 140cefb50
 extern "C" void PlayerCamera_StopFurnitureMode(PlayerCamera* self, bool force);  // 1408f9710
-extern "C" char UIUtils_ShowCraftingMenu(TESObjectREFR* a1);  // 140992200
+extern "C" void UIUtils_ShowCraftingMenu(TESObjectREFR* a1);  // 140992200
 extern "C" void SitSleepIdleHandlerHelper_SetActorSitSleepState(AIProcess* a, Actor* b, int c, void* d, unsigned int e);  // 1407246a0
 extern "C" char DAT_141937e30[];
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c

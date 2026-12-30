@@ -12,10 +12,23 @@ struct Struct_140f0a720_self {
 };
 static_assert(sizeof(Struct_140f0a720_self) == 0x138, "Struct_140f0a720_self layout");
 }
+namespace {
+struct Entry_140f0a720 {
+    unsigned char unk00[0x34];
+    unsigned key;  // 34
+    unsigned char unk38[0x48];
+};
+}
+
+// body: MUDCRAB (gamebryo/nimain/Unkf0a720.cpp)
 extern "C" int sub_140f0a720(Struct_140f0a720_self* self, char* p) {
-    char* base = self->boneEntries;  // src: GUESS (medium) 0x80-byte records
-    if (p < base || p >= base + ((long long)self->numBones << 7))
-        return -1;
-    int i = (int)((p - base) >> 7);
-    return p == base + 0x34 + ((long long)i << 7) ? i : -1;
+    const Entry_140f0a720* entries = (const Entry_140f0a720*)self->boneEntries;
+    int index = -1;
+    const Entry_140f0a720* entry = (const Entry_140f0a720*)p;
+    if (entry >= entries && entry < entries + self->numBones) {
+        index = (int)(entry - entries);
+        if ((const unsigned*)p != &entries[index].key)
+            index = -1;
+    }
+    return index;
 }

@@ -45,8 +45,8 @@ static __forceinline void Release(int* obj /* src: GUESS (high) */) {
 }
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
-unsigned int BSBufferedStream_Read(void* strm, void* dst, long long off, long long len, long long* outRead);
-void BSFixedString_write(void* s, const char* v);
+unsigned int BSBufferedStream_Read(void* strm, void* dst, unsigned long long off, unsigned long long len, unsigned long long* outRead) throw(...);
+void BSFixedString_write(void* s, const char* v) throw(...);
 }
 namespace {
 struct TagScope {
@@ -129,49 +129,62 @@ void BSResource__ArchiveStream::CompareExchange(int** out /* src: GUESS (medium)
     Release(desired);
 }
 
-// sub_140ec6a10  name: BSResource::ArchiveStream::ReadEmbeddedName  // src: LE_MAP (?ReadEmbeddedName@ArchiveStream@BSResource@@IAE?AW4ErrorCode@2@XZ, matched within its source file (tools: small pool), confidence: medium: score 11.0, gap 5.8)
-// sub_140ec6a10 - read a length-prefixed (u8) string from a locked stream and store it into this+0x28.
-unsigned int BSResource__ArchiveStream::ReadLengthPrefixedString(long long* stream /* src: GUESS (medium) */) {
-    SKD_FN(140ec6a10);
-    if (!((Struct_140ec6a10_stream*)(*stream))->unk64) return 0;
-    char strBuf[312];  // src: GUESS (medium) destination for the string body
-    unsigned char lenByte;  // src: GUESS (high) u8 length prefix
-    long long readCount;  // src: GUESS (medium) bytes consumed by the read
-    TagScope tag(8);  // src: GUESS (low) scoped TLS tag for the read
-    lenByte = 0;
-    readCount = 1;
-    long long strm = *stream;  // src: GUESS (medium) underlying stream pointer
-    long long offset = this->currentOffset;  // src: GUESS (medium) current read position
-    volatile long* volatile lockFlag = (volatile long*)(strm + 4);  // src: GUESS (medium) stream spin-lock word
-    // spin-lock the stream
-    while (_InterlockedCompareExchange(lockFlag, 1, 0)) Sleep(0);
-    _mm_mfence();
-    unsigned int status = BSBufferedStream_Read((void*)(strm + 0x28), &lenByte, offset, 1, &readCount);  // src: GUESS (low)
-    if (lockFlag) {
-        *lockFlag = 0;
-        _mm_mfence();
-    }
-    if (!status) {
-        this->currentOffset += (unsigned int)readCount;
-        long long pos = this->currentOffset;  // src: GUESS (medium) position after length byte
-        unsigned long long len = lenByte;  // src: GUESS (medium) body length
-        readCount = lenByte;
-        long long strm2 = *stream;  // src: GUESS (medium) stream pointer for body read
-        volatile long* volatile lockFlag2 = (volatile long*)(strm2 + 4);  // src: GUESS (medium) stream spin-lock word
-        // spin-lock the stream for the body read
-        while (_InterlockedCompareExchange(lockFlag2, 1, 0)) Sleep(0);
-        _mm_mfence();
-        status = BSBufferedStream_Read((void*)(strm2 + 0x28), strBuf, pos, len, &readCount);  // src: GUESS (low)
-        if (lockFlag2) {
-            *lockFlag2 = 0;
+namespace {
+// the archive file that the streams read from, as far as this function uses it: one reader at a time
+struct ArchiveFile {
+    struct Lock {
+        volatile long* word;
+        Lock(volatile long* a_word) : word(a_word) {
+            while (_InterlockedCompareExchange(word, 1, 0)) Sleep(0);
             _mm_mfence();
         }
-        int bodyRead = readCount;  // src: GUESS (low)
-        strBuf[readCount] = 0;
-        BSFixedString_write(&this->name, strBuf);
-        this->currentOffset += bodyRead;
+        ~Lock() {
+            if (word) {
+                *word = 0;
+                _mm_mfence();
+            }
+        }
+    };
+    int unk00;
+    volatile long lock;       // 04
+    char unk08[0x20];
+    char stream[0x3C];        // 28
+    signed char enabled;      // 64
+    __forceinline unsigned int Read(void* buffer, unsigned long long position, unsigned long long size, unsigned long long& count) {
+        Lock guard(&lock);
+        return BSBufferedStream_Read(stream, buffer, position, size, &count);
     }
-    return status;  // src: GUESS (low)
+};
+struct ArchiveFileRef {
+    ArchiveFile* file;
+};
+}
+
+// sub_140ec6a10  name: BSResource::ArchiveStream::ReadEmbeddedName  // src: LE_MAP (?ReadEmbeddedName@ArchiveStream@BSResource@@IAE?AW4ErrorCode@2@XZ, matched within its source file (tools: small pool), confidence: medium: score 11.0, gap 5.8)
+// sub_140ec6a10 - read a length-prefixed (u8) string from a locked stream and store it into this+0x28.
+// body: MUDCRAB (unmapped/support/ArchiveStream_ec6a10.cpp)
+unsigned int BSResource__ArchiveStream::ReadLengthPrefixedString(long long* stream /* src: GUESS (medium) */) throw(...) {
+    SKD_FN(140ec6a10);
+    const ArchiveFileRef& handle = *(const ArchiveFileRef*)stream;  // src: GUESS (medium) underlying stream pointer
+    if (handle.file->enabled) {
+        TagScope tag(8);  // src: GUESS (low) scoped TLS tag for the read
+        unsigned char length = 0;  // src: GUESS (high) u8 length prefix
+        unsigned long long count = 1;
+        ArchiveFile* file = handle.file;
+        unsigned int status = file->Read(&length, this->currentOffset, count, count);  // src: GUESS (low)
+        if (!status) {
+            this->currentOffset += (unsigned int)count;
+            char text[260];  // src: GUESS (medium) destination for the string body
+            count = length;
+            status = handle.file->Read(text, this->currentOffset, count, count);
+            const unsigned long long size = count;
+            text[size] = 0;
+            BSFixedString_write(&this->name, text);
+            this->currentOffset += (unsigned int)size;
+        }
+        return status;
+    }
+    return 0;
 }
 
 // holds the counted name block while it is read

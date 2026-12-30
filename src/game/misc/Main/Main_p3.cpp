@@ -783,7 +783,7 @@ extern "C" void sub_141540f30(void* a, void* b, void* c, void* d);
 extern "C" void sub_14052da20(void* self);
 extern "C" void TESWaterSystem_UpdateWaterSystem(TESWaterSystem* a, void* b);  // 1405299b0
 extern "C" long long sub_141540f70(void* a, int b, int c, int d, int e, int f, int g);
-extern "C" int BSLockFreeQueue_Enqueue_22720(void* a, void* b);  // 140522720
+extern "C" void BSLockFreeQueue_Enqueue_22720(void* a, void* b);  // 140522720
 extern "C" uint8_t DAT_1420b3730;
 extern "C" ShadowSceneNode* DAT_1420d68b0;
 extern "C" uint32_t DAT_1420d69d8;

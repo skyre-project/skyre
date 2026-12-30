@@ -3,37 +3,38 @@
 #include <windows.h>
 #include "skd_ints.h"
 
-namespace {
-// Struct_14076ac30_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
-struct Struct_14076ac30_entry {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    void* unk10;                        // 10
-};
-static_assert(sizeof(Struct_14076ac30_entry) == 0x18, "Struct_14076ac30_entry layout");
-}
-
 extern "C" unsigned long long BSCRC32_CRC_8Bytes(void* out, unsigned long long key);  // 140ce25f0: hash of key (CRC32Calculator::SizeOf64)
 
-extern "C" __int64 sub_14076ac30(clib::BSTScatterTable* self /* src: GUESS (medium) */, u64* keyPtr /* src: GUESS (medium) */, u64* valueOut /* src: GUESS (medium) */) {
-    unsigned hash;  // src: GUESS (high) (filled by hash call)
-    BSCRC32_CRC_8Bytes(&hash, *keyPtr);
-    char* buckets = (char*)self->entries;  // src: GUESS (medium) (bucket array base)
-    unsigned char found = 0;  // src: GUESS (high) (returned as result)
-    if (buckets) {
-        // bucket index = hash & (bucketCount - 1)
-        Struct_14076ac30_entry* entry = &((Struct_14076ac30_entry*)buckets)[(hash & (unsigned)(self->capacity - 1))];  // src: GUESS (medium) (entry is 0x18 bytes)
-        if (entry->unk10) {
-            unsigned long long key = *keyPtr;  // src: GUESS (medium) (key being searched)
-            while (entry->unk00 != key) {
-                entry = (Struct_14076ac30_entry*)entry->unk10;
-                // reached the end sentinel: not found
-                if ((char*)entry == (char*)self->sentinel)
-                    return 0;
-            }
-            found = 1;
-            *valueOut = entry->unk08;
+// the lookup of an integer key: a slot is free while next is null, a chain ends at the sentinel
+static inline bool FindValue_14076ac30(const clib::BSTScatterTable* table, const u64* key, u64* out) {
+    struct Entry {
+        u64 key;      // 00
+        u64 value;    // 08
+        Entry* next;  // 10
+    };
+    unsigned hash;
+    BSCRC32_CRC_8Bytes(&hash, *key);
+    bool found = false;
+    const Entry* entries = (const Entry*)table->entries;
+    if (entries) {
+        const Entry* entry = &entries[hash & (table->capacity - 1)];
+        if (entry->next) {
+            const u64 wanted = *key;
+            do {
+                if (entry->key == wanted) {
+                    *out = entry->value;
+                    found = true;
+                } else {
+                    entry = entry->next;
+                }
+            } while (!found && entry != (const Entry*)table->sentinel);
         }
     }
-    return found;  // src: GUESS (low)
+    return found;
+}
+
+// Hash-map lookup: returns true and stores the value to *out if key is found.
+// body: MUDCRAB (bssystem/UIntMap1f5830.cpp)
+extern "C" bool sub_14076ac30(clib::BSTScatterTable* self, u64* keyPtr, u64* valueOut) {
+    return FindValue_14076ac30(self, keyPtr, valueOut);
 }

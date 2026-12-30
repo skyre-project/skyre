@@ -217,7 +217,7 @@ struct bhkWorld : public bhkSerializable {
     SKD_METHOD char RemovePhantom(hkpWorldObject* entity /* src: GUESS (medium) */); // sub_14104a6e0
     SKD_METHOD bool RemoveEntity_14104a860(hkpAction* entity); // sub_14104a860
     SKD_METHOD void ProcessActiveIslandSleep();         // sub_14104b490
-    static SKD_METHOD void Shutdown();                  // sub_14104bcf0
+    static __declspec(noinline) void Shutdown() throw(...);  // sub_14104bcf0
     SKD_METHOD void bhkWorld_ConvertHavokVectorToGameUnits(float* out); // sub_141049360
     SKD_METHOD void RegisterAllAgents();                // sub_14104ab30
     static SKD_METHOD bool AdjustForceAddCount(NiNode* target /* src: GUESS (medium) */, unsigned char keyA /* src: GUESS (low) */, unsigned char keyB /* src: GUESS (low) */, char skipCheck /* src: GUESS (medium) */); // sub_14104d080

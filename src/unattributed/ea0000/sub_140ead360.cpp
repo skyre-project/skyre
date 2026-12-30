@@ -2,7 +2,7 @@
 #include "skd_ints.h"
 // sub_140ead360: build "<Source>\<Destination>" into a 0x20A buffer, normalise it, copy to caller buffer.
 extern "C" unsigned char GetCurrentWorkingDirectory(char* buf, unsigned int size);  // 140ead8a0
-extern "C" unsigned long long NiPath_RemoveDotDots(char* path);  // 140ead600
+extern "C" void NiPath_RemoveDotDots(char* path);  // 140ead600
 extern "C" __declspec(dllimport) int strcpy_s(char* dst, unsigned long long size, const char* src);
 extern "C" __declspec(dllimport) int strcat_s(char* dst, unsigned long long size, const char* src);
 

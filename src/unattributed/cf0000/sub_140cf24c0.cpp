@@ -1,32 +1,49 @@
 // name: BSTArray<ControlMap::LinkedMapping,BSTArrayHeapAllocator>::~BSTArray<ControlMap::LinkedMapping,BSTArrayHeapAllocator>  // src: FO4_PDB (??1?$BSTArray@ULinkedMapping@ControlMap@@VBSTArrayHeapAllocator@@@@QEAA@XZ, best candidate within its source file (tools: small pool), confidence: low: score 19.2, 8.5 above the next one)
-// sub_140cf24c0 -- clears an array of 0x20-byte elements (each holds two sub-objects at +0x18 and +0,
-// both released with sub_140eb1100 = BSFixedString::Release), frees the storage (sub_140ce0ed0 =
-// BSTArrayBase::FreeBuffer), zeroes the count at +0x10, runs the empty sub_140ce0ca0 on it and
-// tail-calls the base cleanup sub_140ce0f30(this).
 #include "types/_nested.h"
-extern "C" void BSFixedString_Release(void* p);  // 140eb1100
-extern "C" void BSTArrayBase_dtor_e0ca0(void* p);  // 140ce0ca0
-extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0
-extern "C" void BSTArrayHeapAllocator_dtor(void* holder);  // 140ce0f30
 
-#define EHCALL(x) try { x; } catch (...) { throw; }
+extern "C" void BSTArrayBase_dtor_e0ca0(void* self) throw(...);  // 140ce0ca0
+extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder) throw(...);  // 140ce0ed0
+inline void BSTArrayHeapAllocator_Deallocate_nx(void* holder) noexcept { BSTArrayHeapAllocator_Deallocate(holder); }
+extern "C" void BSTArrayHeapAllocator_dtor(void* self) throw();  // 140ce0f30
+extern "C" void BSFixedString_Release(void* str) throw(...);  // 140eb1100
+inline void BSFixedString_Release_nx(void* str) noexcept { BSFixedString_Release(str); }
 
-extern "C" void sub_140cf24c0(clib::BSTArray<void>* holder /* src: GUESS (medium) */) {
-  unsigned* elementCount = &holder->size;  // count stored at +0x10 (src: GUESS (low))
-  char* element = (char*)holder->data;  // element array base (src: GUESS (low))
-  if (element) {
-    if (*elementCount) {
-      unsigned long long remaining = *elementCount;  // src: GUESS (medium)
-      do {
-        EHCALL(BSFixedString_Release(element + 0x18));  // src: GUESS (low)
-        EHCALL(BSFixedString_Release(element));  // src: GUESS (low)
-        element += 0x20;
-        --remaining;
-      } while (remaining);
+namespace {
+struct String_140cf24c0 {
+    ~String_140cf24c0() { BSFixedString_Release_nx(this); }
+    void* data;  // 00
+};
+// Element_140cf24c0: one 0x20-byte element with two strings
+struct Element_140cf24c0 {
+    String_140cf24c0 unk00;              // 00
+    unsigned char unk08[0x10];  // 08
+    String_140cf24c0 unk18;              // 18
+};
+struct ArrayStorage_140cf24c0 {
+    ~ArrayStorage_140cf24c0() { BSTArrayHeapAllocator_dtor(this); }
+    void* data;         // 00
+    unsigned capacity;  // 08
+};
+struct ArrayCount_140cf24c0 {
+    ~ArrayCount_140cf24c0() { BSTArrayBase_dtor_e0ca0(this); }
+    unsigned count;  // 00
+};
+struct Array_140cf24c0 : ArrayStorage_140cf24c0, ArrayCount_140cf24c0 {
+    ~Array_140cf24c0() {
+        if (data) {
+            const unsigned elements = count;
+            Element_140cf24c0* element = (Element_140cf24c0*)data;
+            for (unsigned i = 0; i < elements; ++i, ++element)
+                element->~Element_140cf24c0();
+            BSTArrayHeapAllocator_Deallocate_nx(this);
+            count = 0;
+        }
     }
-    EHCALL(BSTArrayHeapAllocator_Deallocate(holder));
-    *elementCount = 0;
-  }
-  EHCALL(BSTArrayBase_dtor_e0ca0(elementCount));  // src: GUESS (low)
-  BSTArrayHeapAllocator_dtor(holder);
+};
+}
+
+// sub_140cf24c0: the array's destructor: destroys the elements, frees the storage, then the two bases.
+// body: MUDCRAB (bscore/PairArray_58eb10.cpp)
+extern "C" void sub_140cf24c0(clib::BSTArray<void>* holder) throw(...) {
+    ((Array_140cf24c0*)holder)->~Array_140cf24c0();
 }

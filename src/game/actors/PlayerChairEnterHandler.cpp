@@ -19,7 +19,7 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void* hand
 extern "C" void SitSleepIdleHandlerHelper_SetActorSitSleepState(AIProcess* mgr, Actor* actor, int state, void* handle, unsigned int val);  // 1407246a0
 extern "C" unsigned int* AIProcess_GetOccupiedFurniture(AIProcess* self, void* out);  // 140725300
 extern "C" void PlayerCamera_StopFurnitureMode(PlayerCamera* self, bool force);  // 1408f9710
-extern "C" char UIUtils_ShowCraftingMenu(TESObjectREFR* a1);  // 140992200
+extern "C" void UIUtils_ShowCraftingMenu(TESObjectREFR* a1);  // 140992200
 extern "C" void ControlMap_SetUserEventEnabled(ControlMap* self, unsigned int mask, bool set, bool mirror);  // 140cefaa0
 extern "C" void sub_140cefb30(void* a);
 namespace {

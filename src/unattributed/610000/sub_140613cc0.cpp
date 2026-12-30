@@ -25,27 +25,38 @@ struct Struct_140613cc0_entry {
 static_assert(sizeof(Struct_140613cc0_entry) == 0x20, "Struct_140613cc0_entry layout");
 }
 extern "C" void BSCRC32_CRC_4Bytes(unsigned*, unsigned);  // 140ce2570
-namespace {
-struct V16 {
-    unsigned long long a, b;
-};
-}
-extern "C" bool sub_140613cc0(clib::BSTScatterTable* self, int* pkey, unsigned long long* out) {
-    unsigned hash;  // src: GUESS (medium) hashed key returned by sub_140ce2570
-    BSCRC32_CRC_4Bytes(&hash, *pkey);
-    bool ok = false;
-    char* entries = (char*)self->entries;  // src: GUESS (medium) bucket array base
-    if (entries != 0) {
-        Struct_140613cc0_entry* entry = &((Struct_140613cc0_entry*)entries)[(unsigned long long)(((self->capacity) - 1) & hash)];  // src: GUESS (medium) first entry in bucket
-        if (entry->unk18 != nullptr) {
-            // walk the chain until the key matches or we loop back to the sentinel
-            while (entry->unk00 != *pkey) {
-                entry = entry->unk18;
-                if ((char*)entry == (char*)self->sentinel) return false;
-            }
-            *(V16*)out = *(V16*)((Struct_140613cc0_entry_2*)entry)->unk08;
-            ok = true;
+// the lookup of an integer key: a slot is free while next is null, a chain ends at the sentinel
+static inline bool FindValue_140613cc0(const clib::BSTScatterTable* table, const int* key, unsigned long long* out) {
+    struct Value {
+        unsigned long long first, second;
+    };
+    struct Entry {
+        int key;      // 00
+        Value value;  // 08
+        Entry* next;  // 18
+    };
+    unsigned hash;
+    BSCRC32_CRC_4Bytes(&hash, *key);
+    bool found = false;
+    const Entry* entries = (const Entry*)table->entries;
+    if (entries) {
+        const Entry* entry = &entries[hash & (table->capacity - 1)];
+        if (entry->next) {
+            const int wanted = *key;
+            do {
+                if (entry->key == wanted) {
+                    *(Value*)out = entry->value;
+                    found = true;
+                } else {
+                    entry = entry->next;
+                }
+            } while (!found && entry != (const Entry*)table->sentinel);
         }
     }
-    return ok;
+    return found;
+}
+
+// body: MUDCRAB (bssystem/UIntPairMap613cc0.cpp)
+extern "C" bool sub_140613cc0(clib::BSTScatterTable* self, int* pkey, unsigned long long* out) {
+    return FindValue_140613cc0(self, pkey, out);
 }

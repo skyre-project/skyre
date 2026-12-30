@@ -1,28 +1,48 @@
 // name: ReleaseReferencedArray  // src: GUESS (confidence: low) (loops over array calling hkReferencedObject::RemoveReference on each non-null slot, then resets coun)
-// Releases each non-null pointer slot in the array at a1[0] (count at +0x10), resets it, then runs teardown helpers.
 #include "types/_nested.h"
-struct RefObj;
-extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770: hkReferencedObject::RemoveReference
-extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
-extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder);  // 140ce0ed0: BSTArrayBase::FreeBuffer
-extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 
-extern "C" void sub_1405513f0(clib::BSTArray<void>* refArray /* src: GUESS (low) */) {
-    void** slot = (void**)refArray->data;  // src: GUESS (medium) first element of the pointer array
-    unsigned* count = &refArray->size;  // src: GUESS (medium) element count at +0x10
-    if (slot) {
-        if (*count) {
-            unsigned long long remaining = *count;  // src: GUESS (medium) loop counter
-            do {
-                if (*slot)
-                    hkReferencedObject_RemoveReference((RefObj*)*slot);
-                *slot++ = 0;
-                --remaining;
-            } while (remaining);
-        }
-        BSTArrayHeapAllocator_Deallocate(refArray);
-        *count = 0;
+extern "C" void BSTArrayBase_dtor_e0ca0(void* self) throw(...);  // 140ce0ca0
+extern "C" void BSTArrayHeapAllocator_Deallocate(void* holder) throw(...);  // 140ce0ed0
+inline void BSTArrayHeapAllocator_Deallocate_nx(void* holder) noexcept { BSTArrayHeapAllocator_Deallocate(holder); }
+extern "C" void BSTArrayHeapAllocator_dtor(void* self) throw();  // 140ce0f30
+extern "C" void hkReferencedObject_RemoveReference(void* obj) throw(...);  // 140aa2770
+inline void hkReferencedObject_RemoveReference_nx(void* obj) noexcept { hkReferencedObject_RemoveReference(obj); }
+
+namespace {
+// Element_1405513f0: an owned Havok reference
+struct Element_1405513f0 {
+    ~Element_1405513f0() {
+        if (object)
+            hkReferencedObject_RemoveReference_nx(object);
+        object = nullptr;
     }
-    BSTArrayBase_dtor_e0ca0(count);
-    BSTArrayHeapAllocator_dtor(refArray);
+    void* object;  // 00
+};
+struct ArrayStorage_1405513f0 {
+    ~ArrayStorage_1405513f0() { BSTArrayHeapAllocator_dtor(this); }
+    void* data;         // 00
+    unsigned capacity;  // 08
+};
+struct ArrayCount_1405513f0 {
+    ~ArrayCount_1405513f0() { BSTArrayBase_dtor_e0ca0(this); }
+    unsigned count;  // 00
+};
+struct Array_1405513f0 : ArrayStorage_1405513f0, ArrayCount_1405513f0 {
+    ~Array_1405513f0() {
+        if (data) {
+            const unsigned elements = count;
+            Element_1405513f0* element = (Element_1405513f0*)data;
+            for (unsigned i = 0; i < elements; ++i, ++element)
+                element->~Element_1405513f0();
+            BSTArrayHeapAllocator_Deallocate_nx(this);
+            count = 0;
+        }
+    }
+};
+}
+
+// sub_1405513f0: the array's destructor: destroys the elements, frees the storage, then the two bases.
+// body: MUDCRAB (bscore/HavokPtr2d1050.cpp)
+extern "C" void sub_1405513f0(clib::BSTArray<void>* refArray) throw(...) {
+    ((Array_1405513f0*)refArray)->~Array_1405513f0();
 }

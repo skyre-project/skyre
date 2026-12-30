@@ -37,21 +37,25 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 // 6-bit opcode width to the bit total (+8), records the operand count (+0x10) and resets the operand cursor (+0x14).
 // Jump opcodes 0x14..0x16 bump the fixup count (+0xc) and drop their last operand from the plain count; the
 // var-arg call opcodes 0x17..0x19 add 9 bits for the operand-count field. Always returns 1 (continue).
+// body: MUDCRAB (bsscript/CountInstructionInfo_14dbac0.cpp)
 int BSScript__UnlinkedTypes___A0xe61fef15__CountInstructionInfo::sub_1414dbac0(int opcode /* src: GUESS (medium) */, unsigned count /* src: GUESS (medium) */) {
     SKD_FN(1414dbac0);
     BSScript__UnlinkedTypes___A0xe61fef15__CountInstructionInfo* self /* src: GUESS (high) */ = this;
-    unsigned bits = self->numInstructionBits + 6;  // src: GUESS (medium) -- running bit total
+    self->numInstructionBits += 6;  // src: GUESS (medium) -- running bit total
     self->numOutputArgs = count;
-    self->numInstructionBits = bits;
     self->curArg = 0;
-    if (opcode >= 0x14) {
-        if (opcode <= 0x16) {
-            ++(((Struct_1414dbac0_self*)self)->unk0C);
-            self->numOutputArgs = count - 1;
-        } else if (opcode <= 0x19) {
-            self->numInstructionBits = bits + 9;
-            return 1;
-        }
+    switch (opcode) {
+    case 0x14:
+    case 0x15:
+    case 0x16:
+        ++(((Struct_1414dbac0_self*)self)->unk0C);
+        self->numOutputArgs = count - 1;
+        break;
+    case 0x17:
+    case 0x18:
+    case 0x19:
+        self->numInstructionBits += 9;
+        break;
     }
     return 1;
 }

@@ -2509,8 +2509,8 @@ struct Struct_1407550d0_result {
 };
 static_assert(sizeof(Struct_1407550d0_result) == 0xB0, "Struct_1407550d0_result layout");
 }
-extern "C" void BSReadWriteLock_LockForRead(unsigned* lock);  // 140ce3250
-extern "C" void BSReadWriteLock_UnlockForRead(long long* p);  // 140ce3510
+extern "C" void BSReadWriteLock_LockForRead(unsigned* lock) throw(...);  // 140ce3250
+extern "C" void BSReadWriteLock_UnlockForRead(long long* p) throw(...);  // 140ce3510
 extern "C" bool BaseExtraList_HasExtra(BaseExtraList* self, unsigned idx);  // 1401573e0
 struct BGSDefaultObjectManager;
 struct BGSLocation;
@@ -3026,7 +3026,7 @@ struct ActorRefGuard {
 }
 extern "C" char* TESRace_GetBodyPartData(char* a);  // 1403e6250
 extern "C" bool TESRace_IsBeastRace(TESRace* self);  // 1403e8a20
-extern "C" FixedStrings* FixedStrings_GetSingleton();  // 1401544f0
+extern "C" FixedStrings* FixedStrings_GetSingleton() throw(...);  // 1401544f0
 extern "C" void sub_1407284e0(char* a);
 extern "C" unsigned char BSShaderProperty_SetFlagRecurse(void** obj, unsigned idx, unsigned char set, unsigned char strict);  // 1414e81f0
 extern "C" void AIProcess_StoreDamageNodes(AIProcess* owner, BSFadeNode* refr, BGSBodyPartData* source);  // 1407272c0
@@ -4906,10 +4906,10 @@ extern "C" bool ContainsKey_37040(void* a, void* b);  // 140737040
 extern "C" void BSTEventSource_Event_SendEvent_beb50(void* a, int* b);  // 1406beb50
 extern "C" void* sub_1403c62f0(void* a, void* b);
 extern "C" void* DAT_1432309c8;
-extern "C" float Actor_CalculateCachedForwardLength(Actor* self);  // 1406a7b30
-extern "C" float Actor_CalculateCachedDPS(char* self);  // 1406cc570
-extern "C" char* sub_140704c30(char* a);
-extern "C" char* AIProcess_QKnowledgeArray(char* a);  // 140704c50
+extern "C" float Actor_CalculateCachedForwardLength(Actor* self) throw(...);  // 1406a7b30
+extern "C" float Actor_CalculateCachedDPS(char* self) throw(...);  // 1406cc570
+extern "C" char* sub_140704c30(char* a) throw(...);
+extern "C" char* AIProcess_QKnowledgeArray(char* a) throw(...);  // 140704c50
 namespace {
 struct ReadLockGuard_1406b3360 {
     unsigned* lock;
@@ -4946,11 +4946,12 @@ struct ExtraRefraction {  // extra data of type 0x47
     float refraction;  // 10
 };
 
-// What the actor wears at one place of the body; a copy that the caller has to delete.
-__forceinline InventoryEntryData* FindEntryWornAt(Actor* actor, int place) {
-    InventoryChanges* const inventory = (InventoryChanges*)ExtraDataList_GetInventoryChanges((BaseExtraList*)&actor->extraList);
-    return (InventoryEntryData*)InventoryChanges_GetWornItem(inventory, place, 0, 0, 0);
-}
+// a copy of an inventory entry that the caller has to delete
+struct OwnedWornEntry {
+    ~OwnedWornEntry() { InventoryEntryData_dtor((Owner_14068acb0*)this); }
+    static void operator delete(void* block) { ((void (*)(void*, size_t))operator_delete_sized)(block, sizeof(InventoryEntryData)); }
+    char unk00[0x18];
+};
 
 __forceinline void Unequip(Actor* actor, TESBoundObject* object, ExtraDataList* extraData) {
     const int kCount = 1;
@@ -4963,7 +4964,7 @@ __forceinline void RemoveParts(const BipedAnimPointer* body, const TESForm* worn
     for (int i = 0; i < kNumArmorPlaces; ++i) {
         BipedAnim* const anim = body->object;
         if (anim->objects[i].item == worn && wornPlaces->FillsBipedSlot(i))
-            BipedAnim_RemovePart_184d0((char*)anim, anim->objects[i].part);
+            BipedAnim_RemovePart_184d0((char*)body->object, anim->objects[i].part);
     }
 }
 }
@@ -5962,6 +5963,7 @@ bool Actor::HasOutfitItems(TESForm* obj /* src: GUESS (medium) */) {
 // resource at +0x60, looks it up (sub_1401a2200 / sub_140196600 / sub_140196070 /
 // sub_1401a3b50 / sub_140195c90) and, for kind 4, sets the +0xf8 link via
 // sub_140724600.
+// body: MUDCRAB (unmapped/support/Actor_2e8070.cpp)
 void Actor::AddWornOutfit(TESForm* form /* src: GUESS (high) */, char flag /* src: GUESS (medium) */) {
     SKD_FN(1402e8070);
     if (form == nullptr)
@@ -5970,11 +5972,9 @@ void Actor::AddWornOutfit(TESForm* form /* src: GUESS (high) */, char flag /* sr
     InventoryChanges* nodeSet = this->MakeInventoryChanges();  // src: GUESS (medium)
     int formIdKey = form->formID;  // src: GUESS (medium)
     ActorOutfitItemNode* bucket = (ActorOutfitItemNode*)nodeSet->entryList;  // src: GUESS (low)
-    Actor* target = 0;  // src: GUESS (medium)
-    if ((char)this->formType == '>')
-        target = this;
-    bool forwarded = false;  // src: GUESS (medium)
     bool wantResource = false;  // src: GUESS (medium)
+    Actor* target = (char)this->formType == '>' ? this : 0;  // src: GUESS (medium)
+    bool forwarded = false;  // src: GUESS (medium)
     if (flag != 0 && target != 0)
         wantResource = true;
 
@@ -6001,14 +6001,15 @@ void Actor::AddWornOutfit(TESForm* form /* src: GUESS (high) */, char flag /* sr
         bucket = bucket->next;
     }
 
-    if (wantResource && (work = this->parentCell) != 0 &&
-        TES_IsCellLoaded((long long)g_tes, work, 0)) {
+    TESObjectCELL* cell;
+    if (wantResource && (cell = this->parentCell) != 0 &&
+        TES_IsCellLoaded((long long)g_tes, cell, 0)) {
         if (ModelLoader_IsReferenceQueued(ModelLoader_pInstance, (long long)target))
             ModelLoader_CancelReference(ModelLoader_pInstance, (long long)target);
-        unsigned int resourceId = g_tes->GetCellPriority(work, 0);  // src: GUESS (medium)
-        ModelLoader_QueueReference((Struct_140195980*)ModelLoader_pInstance, target, resourceId, 0);
+        Struct_140195980* loader = (Struct_140195980*)ModelLoader_pInstance;  // src: GUESS (medium)
+        ModelLoader_QueueReference(loader, target, g_tes->GetCellPriority(cell, 0), 0);
         // kind 4 resource also links the child at +0xf8 when something was forwarded
-        if (forwarded && work->cellState == 4 && target->currentProcess != nullptr)
+        if (forwarded && cell->cellState == 4 && target->currentProcess != nullptr)
             AIProcess_Set3DUpdateFlag((long long)target->currentProcess, 1);
     }
 }
@@ -13809,10 +13810,60 @@ unsigned Actor::ProcessEvent(BSAnimationGraphEvent* event /* src: GUESS (low) */
     return ret;  // src: GUESS (low)
 }
 
+namespace {
+// the animation graph, as far as this function calls it: graph variables by name
+struct GraphView {
+    virtual void Slot00(); virtual void Slot01(); virtual void Slot02(); virtual void Slot03();
+    virtual void Slot04(); virtual void Slot05(); virtual void Slot06(); virtual void Slot07();
+    virtual void Slot08(); virtual void Slot09(); virtual void Slot0A(); virtual void Slot0B();
+    virtual void Slot0C(); virtual void Slot0D(); virtual void Slot0E(); virtual void Slot0F();
+    virtual bool GetFloat(const void* name, float& out);
+    virtual void Slot11();
+    virtual bool GetBool(const void* name, bool& out);
+};
+struct ActorValuesView {
+    virtual void Slot00();
+    virtual float GetValue(unsigned int index);
+};
+struct CachedValuesGuard {
+    unsigned* lock;
+    CachedValuesGuard(unsigned* a_lock) : lock(a_lock) { BSReadWriteLock_LockForRead(lock); }
+    ~CachedValuesGuard() {
+        if (lock) {
+            BSReadWriteLock_UnlockForRead((long long*)lock);
+        }
+    }
+};
+}
+// keep one freshly computed value and mark it as known
+struct ProcessCacheView {
+    float unk00[6];
+    float walk;  // 18
+    float run;
+    float jog;
+    float fastWalk;
+    float unk28;
+    unsigned int known;  // 2C
+};
+struct ProcessView {
+    char unk00[0x50];
+    ProcessCacheView* cache;
+};
 // sub_1406b3360  name: Actor::PrecacheData  // src: COMMONLIB (vtable slot 0x120: virtual void PrecacheData())
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_1406b3360: Actor/Character state reset and process/effect cleanup
-void Actor::PrecacheData() {
+static __forceinline void RememberValue(AIProcess* owner, float ProcessCacheView::*field, float value, unsigned int bit) {
+    ProcessView* process = (ProcessView*)owner;
+    if (process) {
+        if (process->cache) {
+            process->cache->*field = value;
+            process->cache->known |= bit;
+        }
+    }
+}
+
+// body: MUDCRAB (unmapped/support/Actor_6b3360.cpp)
+void Actor::PrecacheData() throw(...) {
     SKD_FN(1406b3360);
     if (this->currentProcess) {
         this->CalculateCachedRadius();
@@ -13822,45 +13873,14 @@ void Actor::PrecacheData() {
         Actor_CalculateCachedDPS((char*)this);
         this->CalculateCachedEyeLevel();
 
-        float walkSpeed = this->GetWalkSpeed();  // src: GUESS (medium)
-        AIProcess* walkProcess = this->currentProcess;
-        if (walkProcess) {
-            ActorKnowledge* walkCache = (ActorKnowledge*)walkProcess->cachedValues;
-            if (walkCache) {
-                *(float*)&walkCache->factionFightReaction = walkSpeed;
-                *(uint32_t*)((char*)walkProcess->cachedValues + 0x2C) |= 0x1000u;
-            }
-        }
-
-        float fastWalkSpeed = this->GetFastWalkSpeed();  // src: GUESS (medium)
-        AIProcess* fastProcess = this->currentProcess;
-        if (fastProcess) {
-            CachedValues* fastCache = fastProcess->cachedValues;
-            if (fastCache) {
-                fastCache->cachedFastWalkSpeed = fastWalkSpeed;
-                *(uint32_t*)((char*)fastProcess->cachedValues + 0x2C) |= 0x400u;
-            }
-        }
-
-        float jogSpeed = this->GetJogSpeed();  // src: GUESS (medium)
-        AIProcess* jogProcess = this->currentProcess;
-        if (jogProcess) {
-            CachedValues* jogCache = jogProcess->cachedValues;
-            if (jogCache) {
-                jogCache->cachedJogSpeed = jogSpeed;
-                *(uint32_t*)((char*)jogProcess->cachedValues + 0x2C) |= 0x800u;
-            }
-        }
-
-        float runSpeed = this->GetRunSpeed();  // src: GUESS (medium)
-        AIProcess* runProcess = this->currentProcess;
-        if (runProcess) {
-            CachedValues* runCache = runProcess->cachedValues;
-            if (runCache) {
-                runCache->cachedRunSpeed = runSpeed;
-                *(uint32_t*)((char*)runProcess->cachedValues + 0x2C) |= 0x2000u;
-            }
-        }
+        const float walkSpeed = this->GetWalkSpeed();  // src: GUESS (medium)
+        RememberValue(this->currentProcess, &ProcessCacheView::walk, walkSpeed, 0x1000u);
+        const float fastWalkSpeed = this->GetFastWalkSpeed();  // src: GUESS (medium)
+        RememberValue(this->currentProcess, &ProcessCacheView::fastWalk, fastWalkSpeed, 0x400u);
+        const float jogSpeed = this->GetJogSpeed();  // src: GUESS (medium)
+        RememberValue(this->currentProcess, &ProcessCacheView::jog, jogSpeed, 0x800u);
+        const float runSpeed = this->GetRunSpeed();  // src: GUESS (medium)
+        RememberValue(this->currentProcess, &ProcessCacheView::run, runSpeed, 0x2000u);
 
         this->CalculateCachedOwnerIsNPC();
         this->CalculateCachedOwnerIsUndead();
@@ -13870,53 +13890,52 @@ void Actor::PrecacheData() {
     this->GetFireNode();
 
     AIProcess* proc = this->currentProcess;
-    if (proc && !proc->processLevel) {
-        for (uint32_t i = 0; i < 0xA4; ++i) {
-            char* sub_b8 = (char*)&static_cast<ActorValueOwner&>(*this);
-            (*(void (**)(char*, uint32_t))(*(char**)sub_b8 + 0x8))(sub_b8, i);
+    if (!proc || proc->processLevel) {
+        return;
+    }
+    for (uint32_t i = 0; i < 0xA4; ++i) {
+        ((ActorValuesView*)&static_cast<ActorValueOwner&>(*this))->GetValue(i);
+    }
+
+    GraphView* graph = (GraphView*)&static_cast<IAnimationGraphManagerHolder&>(*this);
+    {
+        bool flag = false;
+        const auto* names = (Struct_1406b3360_s1*)FixedStrings_GetSingleton();
+        graph->GetBool(names->unk2B8, flag);
+    }
+    {
+        float value = 0.0f;
+        const auto* names = (Struct_1406b3360_s2*)FixedStrings_GetSingleton();
+        graph->GetFloat(names->unk548, value);
+    }
+    this->GetHeading(0);
+    {
+        float conditionalValue = 0.0f;
+        bool enabled = false;
+        const auto* names = (Struct_1406b3360_s3*)FixedStrings_GetSingleton();
+        graph->GetBool(names->unk5B0, enabled);
+        if (enabled) {
+            const auto* names = (Struct_1406b3360_s4*)FixedStrings_GetSingleton();
+            graph->GetFloat(names->unk550, conditionalValue);
         }
+    }
+    {
+        float value = 0.0f;
+        const auto* names = (Struct_1406b3360_s5*)FixedStrings_GetSingleton();
+        graph->GetFloat(names->unk538, value);
+    }
 
-        Actor* sub_38 = (Actor*)&(*(void**)&static_cast<IAnimationGraphManagerHolder&>(*this));
-
-        bool bVal1 = false;
-        NiObjectNET* animReset = (NiObjectNET*)FixedStrings_GetSingleton();
-        ((void (*)(char*, char*, bool*))(*(Actor_vtbl**)sub_38)->Revert)((char*)sub_38, (char*)((Struct_1406b3360_s1*)animReset)->unk2B8, &bVal1);
-
-        int iVal1 = 0;
-        NiObjectNET* animInit = (NiObjectNET*)FixedStrings_GetSingleton();
-        ((void (*)(char*, char*, int*))(*(Actor_vtbl**)sub_38)->InitLoadGame)((char*)sub_38, (char*)((Struct_1406b3360_s2*)animInit)->unk548, &iVal1);
-
-        this->GetHeading(0);
-
-        int iVal2 = 0;
-        bool bVal2 = false;
-        NiObjectNET* animRevert = (NiObjectNET*)FixedStrings_GetSingleton();
-        ((void (*)(char*, char*, bool*))(*(Actor_vtbl**)sub_38)->Revert)((char*)sub_38, (char*)((Struct_1406b3360_s3*)animRevert)->unk5B0, &bVal2);
-        if (bVal2) {
-            NiObjectNET* animInitLate = (NiObjectNET*)FixedStrings_GetSingleton();
-            ((void (*)(char*, char*, int*))(*(Actor_vtbl**)sub_38)->InitLoadGame)((char*)sub_38, (char*)((Struct_1406b3360_s4*)animInitLate)->unk550, &iVal2);
-        }
-
-        int iVal3 = 0;
-        NiObjectNET* animInitFinal = (NiObjectNET*)FixedStrings_GetSingleton();
-        ((void (*)(char*, char*, int*))(*(Actor_vtbl**)sub_38)->InitLoadGame)((char*)sub_38, (char*)((Struct_1406b3360_s5*)animInitFinal)->unk538, &iVal3);
-
-        AIProcess* proc2 = this->currentProcess;
-        if (proc2->high) {
-            ReadLockGuard_1406b3360 guard((unsigned*)sub_140704c30((char*)proc2));
-            Struct_1406b3360_list* list = (Struct_1406b3360_list*)AIProcess_QKnowledgeArray((char*)proc2);
-            uint32_t count = list->unk10;
-            if (count) {
-                Struct_1406b3360_cur* cur = list->unk00;
-                char* end = (char*)cur + 0x10ULL * count;
-                if ((char*)cur != end) {
-                    do {
-                        ActorKnowledge* item = (ActorKnowledge*)cur->unk08;
-                        if (item->factionFightReaction == 4) {
-                            item->CalculateFightReaction();
-                        }
-                        ++cur;
-                    } while ((char*)cur != end);
+    AIProcess* proc2 = this->currentProcess;
+    if (proc2->high) {
+        CachedValuesGuard guard((unsigned*)sub_140704c30((char*)proc2));
+        Struct_1406b3360_list* list = (Struct_1406b3360_list*)AIProcess_QKnowledgeArray((char*)proc2);
+        if (list->unk10) {
+            Struct_1406b3360_cur* cur = list->unk00;
+            Struct_1406b3360_cur* const end = (Struct_1406b3360_cur*)((char*)cur + 0x10ULL * list->unk10);
+            for (; cur != end; ++cur) {
+                ActorKnowledge* item = (ActorKnowledge*)cur->unk08;
+                if (item->factionFightReaction == 4) {
+                    item->CalculateFightReaction();
                 }
             }
         }
@@ -13927,44 +13946,51 @@ void Actor::PrecacheData() {
 // Puts an item on: first takes off what is worn in the same places of the body, then marks the item as worn and lets the actor react.
 // Returns false, with nothing put on, when one of those places holds something that may not be taken off.
 // locals: src: GUESS (confidence: high) (named from their use)
+// body: MUDCRAB (unmapped/support/Actor_6b3650.cpp)
 bool Actor::AddWornItem(TESBoundObject* item, int count /* src: GUESS (medium) */, void** extraList /* src: GUESS (low) */,
     unsigned char arg5 /* src: GUESS (low) */, char arg6 /* src: GUESS (low) */, unsigned char arg7 /* src: GUESS (low) */) {
     SKD_FN(1406b3650);
     const BipedAnimPointer* const body = (const BipedAnimPointer*)this->GetBiped1(false);
     BGSBipedObjectForm* const places = item->GetBipedModel();
+    bool isBlocked = false;
     InventoryChanges* const inventory = this->MakeInventoryChanges();
 
     if (places && body->object) {
         const TESObjectARMO* const skin = (const TESObjectARMO*)TESNPC_GetSkin(this->data.objectReference);
-        const BGSBipedObjectForm* const skinPlaces = skin;
-        bool isBlocked = false;
         for (int place = 0; place < kNumArmorPlaces; ++place) {
             if (!places->FillsBipedSlot(place)) continue;
             for (int i = 0; i < kNumArmorPlaces; ++i) {
                 TESForm* const worn = body->object->objects[i].item;
                 BGSBipedObjectForm* const wornPlaces = (BGSBipedObjectForm*)RTDynamicCast_a97da(worn, 0, desc_1420db9f8, desc_1420dfb70, 0);
-                if (!wornPlaces || wornPlaces == skinPlaces || !wornPlaces->FillsBipedSlot(place) || worn->formType == FormType::kRace) continue;
+                if (!wornPlaces || wornPlaces == (const BGSBipedObjectForm*)skin || !wornPlaces->FillsBipedSlot(place) || worn->formType == FormType::kRace) continue;
 
-                InventoryEntryData* const entry = FindEntryWornAt(this, place);  // ours to delete
-                if (entry && entry->extraLists && entry->extraLists->item && ExtraDataList_GetCanNotWear((char*)entry->extraLists->item)) isBlocked = true;
+                InventoryEntryData* const entry = (InventoryEntryData*)((InventoryChanges*)ExtraDataList_GetInventoryChanges((BaseExtraList*)&this->extraList))->GetWornItem(place, 0, 0, 0);  // what is worn at this place of the body, a copy we have to delete
+                ExtraDataList* wornData = nullptr;
+                if (entry && entry->extraLists && entry->extraLists->item) {
+                    if (ExtraDataList_GetCanNotWear((char*)entry->extraLists->item)) isBlocked = true;
+                    wornData = entry->extraLists->item;
+                }
                 if (!isBlocked && entry) {
-                    if (!ActorEquipManager_IsSlotCurrentlyBeingReplaced(ActorEquipManager_pInstance, entry->object)) Unequip(this, entry->object, entry->extraLists ? entry->extraLists->item : nullptr);
+                    if (!ActorEquipManager_IsSlotCurrentlyBeingReplaced(ActorEquipManager_pInstance, entry->object)) Unequip(this, entry->object, wornData);
                     RemoveParts(body, worn, wornPlaces);
                     }
-                if (entry) {
-                    InventoryEntryData_dtor((Owner_14068acb0*)entry);
-                    ((void (*)(void*, size_t))operator_delete_sized)(entry, sizeof(InventoryEntryData));
-                }
+                delete (OwnedWornEntry*)entry;
             }
         }
         if (isBlocked) return false;
     }
 
-    if (this->currentProcess && item->formType == FormType::kAmmo) {
-        const InventoryEntryData* const oldAmmo = AIProcess_GetBothHands(this->currentProcess);
-        if (oldAmmo && oldAmmo->object != item) Unequip(this, oldAmmo->object, oldAmmo->extraLists->item);
-    } else if (this->currentProcess && item->formType == FormType::kProjectile) {
-        this->ReloadWeapon(item);
+    if (this->currentProcess) {
+        switch (item->formType) {
+        case FormType::kProjectile:
+            this->ReloadWeapon(item);
+            break;
+        case FormType::kAmmo: {
+            const InventoryEntryData* const oldAmmo = AIProcess_GetBothHands(this->currentProcess);
+            if (oldAmmo && oldAmmo->object != item) Unequip(this, oldAmmo->object, oldAmmo->extraLists->item);
+            break;
+        }
+        }
     }
 
     InventoryChanges_AddWorn(inventory, (char*)item, count, this, extraList, arg7, arg5, arg6);
@@ -13975,8 +14001,7 @@ bool Actor::AddWornItem(TESBoundObject* item, int count /* src: GUESS (medium) *
         if (enchantment) enchantment->Preload();
     }
     if (Actor_IsRefractive(this)) {
-        const ExtraRefraction* const extra = (const ExtraRefraction*)BaseExtraList_GetExtraByType_0x47((char*)&this->extraList);
-        this->SetRefraction(true, extra->refraction);  // the new item is part of an actor that is partly invisible
+        this->SetRefraction(true, ((const ExtraRefraction*)BaseExtraList_GetExtraByType_0x47((char*)&this->extraList))->refraction);  // the new item is part of an actor that is partly invisible
     }
     return true;
 }

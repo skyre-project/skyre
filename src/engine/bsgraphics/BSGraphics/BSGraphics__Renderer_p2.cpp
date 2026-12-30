@@ -877,7 +877,7 @@ void BSGraphics__Renderer::CreateDepthStencilStates() {
                 break;
             }
             void* device = ((Struct_14102b120_DAT_143330188*)BSGraphics_pData)->unk38;  // src: GUESS (medium) (ID3D11Device* from renderer +0x38)
-            ((long (*)(void*, DepthStencilDesc*, void**))(*(ID3D11Device_vtbl**)device)->CreateDepthStencilState)(device, &desc, &g_BSGraphics_ReleaseStateObjects_data[depthMode * 0x28 + stencilMode]);
+            ((long (*)(void*, DepthStencilDesc*, void**))(*(ID3D11Device_vtbl**)device)->CreateDepthStencilState)(device, &desc, &g_BSGraphics_ReleaseStateObjects_data[(unsigned long long)depthMode * 0x28 + stencilMode]);
         }
     }
 }

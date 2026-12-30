@@ -8,22 +8,39 @@ extern "C" float atan2f_a996c(float, float);  // 1415a996c
 extern "C" float DAT_1417ed6a0;
 extern "C" char DAT_141b5c730[];
 
-extern "C" float sub_14123f8c0(float* mat /* src: GUESS (medium) */, float scale /* src: GUESS (medium) */) {
-    // 2x2 product of the matrix entries, giving the (y, x) pair for atan2
-    float y = mat[0] * mat[3] - mat[1] * mat[2];  // src: GUESS (medium)
-    float x = mat[0] * mat[2] + mat[1] * mat[3];  // src: GUESS (medium)
-    float r = atan2f_a996c(y, x);  // src: GUESS (medium)
-    // flag at +0x10 selects the variant that reflects the angle
-    if (*((int*)mat + 4) != 0) {
-        if (r < 0.0f) {
-            // flip the sign bit to get the magnitude
-            float n = _mm_cvtss_f32(_mm_xor_ps(_mm_set_ss(r), *(__m128*)kMask_AllS_copy3));  // src: GUESS (low)
-            return n * scale;
-        }
-        return (kFloat_6p283185 - r) * scale;
+namespace {
+// an arc given by the cosines and sines of its two ends; src: SHAPE (AngleSinCosArc)
+struct AngleSinCos_14123f8c0 {
+    float fCos;
+    float fSin;
+    AngleSinCos_14123f8c0 operator-(const AngleSinCos_14123f8c0& other) const {
+        AngleSinCos_14123f8c0 difference;
+        difference.fCos = other.fCos * fCos + other.fSin * fSin;
+        difference.fSin = other.fCos * fSin - other.fSin * fCos;
+        return difference;
     }
-    // wrap negative angles into [0, 2pi)
-    if (r < 0.0f)
-        return (r + kFloat_6p283185) * scale;
-    return r * scale;
+};
+struct AngleSinCosArc_14123f8c0 {
+    AngleSinCos_14123f8c0 start;  // 00
+    AngleSinCos_14123f8c0 end;    // 08
+    int dir;                      // 10
+    // from the start to the end in the arc's direction, never negative
+    __forceinline float GetAngleLength() const {
+        AngleSinCos_14123f8c0 difference = end - start;
+        float angle = atan2f_a996c(difference.fSin, difference.fCos);
+        if (dir == 0) {
+            if (angle < 0.0f)
+                angle += kFloat_6p283185;
+        } else if (angle < 0.0f) {
+            angle = -angle;
+        } else {
+            angle = kFloat_6p283185 - angle;
+        }
+        return angle;
+    }
+};
+}
+// body: MUDCRAB (skyrim_shared/pathfinding/AngleSinCosArc_123f8c0.cpp)
+extern "C" float sub_14123f8c0(float* mat /* src: GUESS (medium) */, float scale /* src: GUESS (medium) */) {
+    return ((const AngleSinCosArc_14123f8c0*)mat)->GetAngleLength() * scale;
 }

@@ -36,50 +36,70 @@ static_assert(sizeof(Struct_140513ca0_slot) == 0x18, "Struct_140513ca0_slot layo
 }
 
 // Spin-locked slot handoff loop over a 3-qword-stride table at a1+0x130 (a2 > a3 path).
-extern "C" void sub_140513ca0(Struct_140513ca0_self* self /* src: GUESS (low) */, unsigned int from /* src: GUESS (low) */, unsigned int to /* src: GUESS (low) */) {
-    if (from > to) {
-        char* slotBase = (char*)&self->unk130;  // src: GUESS (medium) table base
-        unsigned int headIndex = self->unk1F0;  // src: GUESS (medium) ring head index
-        u64 headIndexX3 = 3ULL * headIndex;  // src: GUESS (medium) byte offset of head entry, fixed before loop
-        unsigned int remaining = from - to;  // src: GUESS (medium) number of handoffs left
-        if (from != to) {
-            do {
-                --remaining;
-                unsigned char handedOff = 0;  // src: GUESS (medium) set when a node was detached
-                unsigned long long detachedHead = 0;  // src: GUESS (medium) detached list head
-                unsigned long long detachedTail = 0;  // src: GUESS (medium) detached list tail
-                headIndex = (headIndex + 1) & 7;
-                Struct_140513ca0_slot* slot = ARRAY_ELEMENT(Struct_140513ca0_slot, slotBase, headIndex);  // src: GUESS (medium) slot with lock, list head and tail
-                // Spin until the slot lock is acquired.
-                if (_InterlockedCompareExchange((volatile long*)slot, 1, 0)) {
-                    do
-                        Sleep(0);
-                    while (_InterlockedCompareExchange((volatile long*)slot, 1, 0));
-                }
-                u64 slotIndexX3 = headIndexX3;  // src: GUESS (low) snapshot of head index for the target slot
-                _mm_mfence();
-                unsigned long long* sentinel = &slot->unk08;  // src: GUESS (medium) self-link sentinel
-                if (slot->unk08) {
-                    detachedTail = (unsigned long long)slot->unk10;
-                    detachedHead = slot->unk08;
-                    slot->unk10 = sentinel;
-                    handedOff = 1;
-                    *sentinel = 0;
-                }
-                // Release the slot lock.
-                *(volatile unsigned int*)&slot->unk00 = 0;
-                _mm_mfence();
-                if (handedOff && detachedHead) {
-                    // Acquire the target slot and append the detached nodes to it.
-                    while (_InterlockedCompareExchange((volatile long*)&((Struct_140513ca0_slotBase*)(&((unsigned long long*)slotBase)[slotIndexX3]))->unk00, 1, 0))
-                        Sleep(0);
-                    _mm_mfence();
-                    **(unsigned long long**)&((Struct_140513ca0_slotBase*)(&((unsigned long long*)slotBase)[slotIndexX3]))->unk10 = detachedHead;
-                    *(unsigned long long*)&((Struct_140513ca0_slotBase*)(&((unsigned long long*)slotBase)[slotIndexX3]))->unk10 = detachedTail;
-                    *(volatile unsigned int*)&((Struct_140513ca0_slotBase*)(&((unsigned long long*)slotBase)[slotIndexX3]))->unk00 = 0;
-                    _mm_mfence();
-                }
-            } while (remaining);
+extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
+namespace {
+// a queue of load requests of an EntryDB: a list with a spin lock and its end at hand
+struct MergeQueueList {
+    volatile long lock;  // 00
+    void* head;          // 08
+    void** tail;         // 10
+
+    void Acquire() {
+        while (_InterlockedCompareExchange(&lock, 1, 0) != 0)
+            Sleep(0);
+        _mm_mfence();
+    }
+    void Release() {
+        lock = 0;
+        _mm_mfence();
+    }
+    bool TakeAll(void*& first, void**& end) {
+        bool taken = false;
+        Acquire();
+        if (head) {
+            first = head;
+            end = tail;
+            tail = &head;
+            taken = true;
+            head = nullptr;
+        }
+        Release();
+        return taken;
+    }
+    void Append(void* first, void** end) {
+        if (first) {
+            Acquire();
+            *tail = first;
+            tail = end;
+            Release();
         }
     }
+};
+
+struct MergeQueueRing {  // EntryQueue: eight lists used in turn
+    MergeQueueList buckets[8];  // 00
+    volatile long current;      // C0
+
+    // moves the lists of the buckets after the current one to its end
+    void Merge(unsigned int oldCount, unsigned int newCount) {
+        if (oldCount > newCount) {
+            unsigned int left = oldCount - newCount;
+            unsigned int index = current;
+            MergeQueueList& target = buckets[index];
+            while (left) {
+                --left;
+                index = (index + 1) & 7;
+                void* first = nullptr;
+                void** end = nullptr;
+                if (buckets[index].TakeAll(first, end))
+                    target.Append(first, end);
+            }
+        }
+    }
+};
+}
+
+// body: MUDCRAB (bssystem/EntryDB_246130.cpp)
+extern "C" void sub_140513ca0(Struct_140513ca0_self* self /* src: GUESS (low) */, unsigned int from /* src: GUESS (low) */, unsigned int to /* src: GUESS (low) */) {
+    ((MergeQueueRing*)((char*)self + 0x130))->Merge(from, to);
 }

@@ -76,7 +76,7 @@ struct MovementAgentActorState : public MovementPlannerAgent, public IMovementSe
     SKD_METHOD long long RegisterWithController(MovementControllerAI* controller /* src: GUESS (medium) */); // sub_1411ca720
     SKD_METHOD void ReleaseMovementController();        // sub_1411ca770
     SKD_METHOD int UpdateCachedState();                 // sub_1411ca7c0
-    SKD_METHOD unsigned int Init(BSPathingStreamSimpleBufferRead* obj /* src: GUESS (medium) */);            // sub_1411ca7f0
+    SKD_METHOD void Init(BSPathingStreamSimpleBufferRead* obj /* src: GUESS (medium) */);            // sub_1411ca7f0
     SKD_METHOD void UpdateSmallDelta(void* unused /* src: GUESS (high) */, Struct_1411ca920* out /* src: GUESS (medium) */);  // sub_1411ca920
     SKD_METHOD void SetFaceTarget(int* arNewFaceTargetC /* name src: FO4_PDB */, float afMaxRotationSpeedMultC /* name src: FO4_PDB */, float afNormalizedRotationAccelerationC /* name src: FO4_PDB */);   // sub_1411cac80
     SKD_METHOD char* GetLockedSubobject();              // sub_1411cad40

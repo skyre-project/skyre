@@ -15,26 +15,27 @@ static_assert(sizeof(Struct_140fd2a70_node) == 0x18, "Struct_140fd2a70_node layo
 extern "C" int BSCRC32_GenerateCRC_e2240(void* out, const char* s, int mode);  // 140ce2240
 
 // sub_140fd2a70  name: BSStream::GetObjectReference  // src: FO4_PDB (BSStream::GetObjectReference, grow rv6 G1)
+// body: MUDCRAB (bssystem/BSStream_fd2a70.cpp)
 NiObject* BSStream::FindObjectByName(char* name /* src: GUESS (medium) */) {
     SKD_FN(140fd2a70);
     Struct_140fd2050* refMap = this->objectRefMap;  // src: GUESS (medium) (map at BSStream+0x620)
-    NiObject* result = 0;  // src: GUESS (high) (returned unchanged on the miss paths)
-    if (refMap) {
-        if (name) {
-            unsigned hash;  // src: GUESS (medium) (hash of the key string)
-            BSCRC32_GenerateCRC_e2240(&hash, name, 0);
-            // map layout: bucket array at +0x28, bucket count at +0xc, end sentinel at +0x18
-            char* buckets = (char*)refMap->unk28;  // src: GUESS (medium) (bucket array)
-            if (buckets) {
-                Struct_140fd2a70_node* node = (Struct_140fd2a70_node*)(buckets + 0x18ULL * (hash & (refMap->unk0C - 1)));  // src: GUESS (medium) (chain node)
-                if (node->unk10) {
-                    while ((char*)node->unk08 != name) {
+    NiObject* result /* src: GUESS (high) (returned unchanged on the miss paths) */ = nullptr;
+    if (refMap && name) {
+        unsigned hash;  // src: GUESS (medium) (hash of the key string)
+        BSCRC32_GenerateCRC_e2240(&hash, name, 0);
+        char* buckets = (char*)refMap->unk28;  // src: GUESS (medium) (bucket array)
+        if (buckets) {
+            Struct_140fd2a70_node* node = (Struct_140fd2a70_node*)(buckets + 0x18ULL * (hash & (refMap->unk0C - 1)));  // src: GUESS (medium) (chain node)
+            if (node->unk10) {
+                bool found = false;
+                do {
+                    if ((char*)node->unk08 == name) {
+                        result = (NiObject*)node->unk00;
+                        found = true;
+                    } else {
                         node = (Struct_140fd2a70_node*)node->unk10;
-                        if ((long long*)node == (long long*)refMap->unk18)
-                            return nullptr;
                     }
-                    return (NiObject*)(node->unk00);  // src: GUESS (low)
-                }
+                } while (!found && (long long*)node != (long long*)refMap->unk18);
             }
         }
     }

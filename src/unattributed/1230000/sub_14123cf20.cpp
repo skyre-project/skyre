@@ -2,6 +2,7 @@
 // sub_14123cf20: fill n consecutive 0x60-byte elements of the array at arr (data pointer at arr+8), starting at index
 // idx, with the field-wise copy of the record at src. Padding bytes of the record are not copied (retail copies
 // field by field), so the destination keeps whatever it held there.
+#include <new>
 #include "types/Struct_14123d430.h"
 
 namespace {
@@ -70,26 +71,39 @@ struct Struct_14123cf20_srcBytes {
 };
 static_assert(sizeof(Struct_14123cf20_srcBytes) == 0x60, "Struct_14123cf20_srcBytes layout");
 }
+namespace {
+// one path segment as it is copied: a position and two endpoints; src: SHAPE
+struct MeshTriangle_14123cf20 {
+    MeshTriangle_14123cf20(const MeshTriangle_14123cf20& s) : mesh(s.mesh), triangle(s.triangle) {}
+    void* mesh;               // 00
+    unsigned short triangle;  // 08
+};
+struct TriangleReference_14123cf20 {
+    MeshTriangle_14123cf20 location;  // 00
+    unsigned int edge;                // 10
+};
+struct PathPosition_14123cf20 {
+    PathPosition_14123cf20(const PathPosition_14123cf20& s) : x(s.x), y(s.y), z(s.z) {}
+    float x;  // 00
+    float y;  // 04
+    float z;  // 08
+};
+struct PathEndpoint_14123cf20 {
+    TriangleReference_14123cf20 triangle;  // 00
+    PathPosition_14123cf20 point;          // 18
+};
+struct PathSegment_14123cf20 {
+    PathPosition_14123cf20 position;  // 00
+    unsigned int index;               // 0C
+    PathEndpoint_14123cf20 start;     // 10
+    PathEndpoint_14123cf20 end;       // 38
+};
+}
+// body: MUDCRAB (skyrim_shared/pathfinding/FreeFunction_123cf20.cpp)
 extern "C" void sub_14123cf20(Struct_14123d430* array /* src: GUESS (medium) */, unsigned index /* src: GUESS (medium) */,
                               unsigned count /* src: GUESS (medium) */, Struct_14123cf20_srcBytes* src /* src: GUESS (high) */) {
-    Struct_14123cf20_srcBytes* srcBytes = src;  // src: GUESS (low)
-    Struct_14123cf20_dstBytes* dstBytes = (Struct_14123cf20_dstBytes*)((Struct_14123cf20_unk08_el*)array->unk08)[index].unk00;  // element data pointer at array+8 (src: GUESS (low))
-    for (unsigned i = 0; i < count; ++i, ++dstBytes) {
-        dstBytes->unk00 = srcBytes->unk00;
-        dstBytes->unk04 = srcBytes->unk04;
-        dstBytes->unk08 = srcBytes->unk08;
-        dstBytes->unk0C = srcBytes->unk0C;
-        dstBytes->unk10 = srcBytes->unk10;
-        dstBytes->unk18 = srcBytes->unk18;
-        dstBytes->unk20 = srcBytes->unk20;
-        dstBytes->unk28 = srcBytes->unk28;
-        dstBytes->unk2C = srcBytes->unk2C;
-        dstBytes->unk30 = srcBytes->unk30;
-        dstBytes->unk38 = srcBytes->unk38;
-        dstBytes->unk40 = srcBytes->unk40;
-        dstBytes->unk48 = srcBytes->unk48;
-        dstBytes->unk50 = srcBytes->unk50;
-        dstBytes->unk54 = srcBytes->unk54;
-        dstBytes->unk58 = srcBytes->unk58;
+    PathSegment_14123cf20* dest = (PathSegment_14123cf20*)array->unk08 + index;
+    for (unsigned i = 0; i < count; ++i, ++dest) {
+        new (dest) PathSegment_14123cf20(*(const PathSegment_14123cf20*)src);
     }
 }

@@ -1,17 +1,24 @@
 // name: _wprintf_p_l  // src: GUESS (confidence: medium) (variadic wide-char wrapper forwarding to stdout stream with options word, matching the CRT printf_p_)
 #include "skd_ints.h"
+#include <stdarg.h>
 // sub_1415aa350: __acrt wide printf_p_l wrapper (stdout, forwards varargs to __stdio_common_vfwprintf_p)
 
-// Opaque_1415aa350_stdout_stream: an object the code only passes on; src: SHAPE (class not known)
-struct Opaque_1415aa350_stdout_stream;
-
 extern "C" void* crt_acrt_iob_func(unsigned int);  // 1415a9912
-extern "C" void* crt_local_stdio_printf_options();  // 1401188a0
-extern "C" int crt_stdio_common_vfwprintf_p_b9d42(unsigned long long, void*, const wchar_t*, void*, char*);  // 1415b9d42
+extern "C" unsigned __int64* crt_local_stdio_printf_options();  // 1401188a0
+extern "C" int crt_stdio_common_vfwprintf_p_b9d42(unsigned long long options, void* stream, const wchar_t* format, void* locale, char* list);  // 1415b9d42
 
+#pragma optimize("s", on)  // the original built this one for size
+
+// The inline list version the wrappers sit on: the options word, then the CRT core.
+static inline int vfwprintf_options_list(void* stream, const wchar_t* format, void* locale, char* list) {
+    return crt_stdio_common_vfwprintf_p_b9d42(*crt_local_stdio_printf_options(), stream, format, locale, list);
+}
+
+// body: MUDCRAB (unmapped/support/StdioPrintWide_15a9ca8.cpp)
 extern "C" int sub_1415aa350(const wchar_t* Format /* src: GUESS (high) */, void* Locale /* src: GUESS (medium) */, ...) {
-    char* arg_list = (char*)&Locale + sizeof(Locale);  // src: GUESS (medium) va_list start after Locale
-    Opaque_1415aa350_stdout_stream* stdout_stream = (Opaque_1415aa350_stdout_stream*)crt_acrt_iob_func(1u);  // src: GUESS (medium) index 1 = stdout
-    u64* options = (u64*)crt_local_stdio_printf_options();  // src: GUESS (medium) printf options word
-    return crt_stdio_common_vfwprintf_p_b9d42(*options, stdout_stream, Format, Locale, arg_list);
+    va_list args;
+    va_start(args, Locale);
+    const int result = vfwprintf_options_list(crt_acrt_iob_func(1), Format, Locale, args);  // 1 = stdout
+    va_end(args);
+    return result;
 }

@@ -74,21 +74,31 @@ void NiBoolInterpController::SynchronizePoseInterpolator(NiInterpolator* obj /* 
     return (void)(NiBoolInterpolator_SetPoseValue(target, bValue));
 }
 
+namespace {
+// a new NiBlendBoolInterpolator from the game heap; the block is given back if the constructor throws
+__forceinline NiBlendBoolInterpolator* NewBlend_140f72bc0(bool managerControlled, float weightThreshold, unsigned char arraySize) {
+    if (*(int*)&MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_Instance_cbuffer.OneTimeInit((int*)&MemoryManager_Instance_uiinitFence);
+    void* memory = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, false);
+    struct FreeOnThrow {
+        void* block;
+        ~FreeOnThrow() {
+            if (block)
+                ((void (*)(void*, unsigned long long))operator_delete_sized)(block, 0x50);
+        }
+    } guard = { memory };
+    NiBlendBoolInterpolator* object = memory ? ((NiBlendBoolInterpolator*)memory)->Construct_140f72bc0(managerControlled, weightThreshold, arraySize) : nullptr;
+    guard.block = nullptr;
+    return object;
+}
+}
+
 // sub_140f988d0  name: NiBoolInterpController::CreateBlendInterpolator  // src: FNV_XBOX_PDB (vtable slot 0x39 of NiBoolInterpController, by order between named slots)
 // sub_140f988d0: lazy-init MM singleton, allocate 0x50 bytes, forward to sub_140f72bc0 (else return 0).
-NiBlendInterpolator* NiBoolInterpController::CreateBlendInterpolator(uint16_t index /* src: GUESS (low) */, bool managerControlled /* src: GUESS (medium) */, bool accumulateAnimations /* src: GUESS (low) */, float weightThreshold /* src: GUESS (medium) */, unsigned char arraySize /* src: GUESS (low) */) {
+// body: MUDCRAB (leaves/FactBfb.cpp)
+NiBlendInterpolator* NiBoolInterpController::CreateBlendInterpolator(uint16_t index /* src: GUESS (low) */, bool managerControlled /* src: GUESS (medium) */, bool accumulateAnimations /* src: GUESS (low) */, float weightThreshold /* src: GUESS (medium) */, unsigned char arraySize /* src: GUESS (low) */) throw(...) {
     SKD_FN(140f988d0);
-    try {
-        // one-time init of the memory manager singleton
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        NiBlendBoolInterpolator* blend = (NiBlendBoolInterpolator*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium)
-        if (blend)
-            return blend->Construct_140f72bc0(managerControlled, weightThreshold, arraySize);
-        return nullptr;
-    } catch (...) {
-        throw;
-    }
+    return (NiBlendInterpolator*)NewBlend_140f72bc0(managerControlled, weightThreshold, arraySize);
 }
 
 // sub_140f98950  name: NiBoolInterpController::NiBoolInterpController  // src: LE_MAP (??0NiBoolInterpController@@IAE@XZ, matched by the vtables it references: NiBoolInterpController)

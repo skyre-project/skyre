@@ -58,7 +58,7 @@ struct BSResource__ArchiveStream : public BSResource__Stream {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void* DestroyBody();                     // sub_140ec6700
     SKD_METHOD void CompareExchange(int** out /* src: GUESS (medium) */); // sub_140ec6830
-    SKD_METHOD unsigned int ReadLengthPrefixedString(long long* stream /* src: GUESS (medium) */); // sub_140ec6a10
+    __declspec(noinline) unsigned int ReadLengthPrefixedString(long long* stream /* src: GUESS (medium) */) throw(...); // sub_140ec6a10
     __declspec(noinline) unsigned ReadName();                     // sub_140ec6c60
     SKD_METHOD unsigned Read(void* dst /* src: GUESS (medium) */, size_t n /* src: GUESS (medium) */, unsigned* outRead /* src: GUESS (medium) */); // sub_140ec6cf0
     SKD_METHOD int Seek(ptrdiff_t offset /* src: GUESS (high) */, int origin /* src: GUESS (high) */, long long* newPos /* src: GUESS (high) */); // sub_140ec6db0

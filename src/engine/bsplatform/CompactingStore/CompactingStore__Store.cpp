@@ -797,39 +797,36 @@ int CompactingStore__Store::GetHeapStats(void* a2__p, char walkBlocks /* src: GU
 // sub_140ce5c10 -- pool reclaim pass: when not yet run (+0x294==0) and more than one bucket (+0x290), walk 0x42 chained
 // slots with sub_140ce6c70, then iterate the resulting cursor through sub_140ce6670/64a0/69f0 until it is exhausted or
 // a block of at least `want` bytes is found; returns that block size (0 if none) and bumps the pass counter.
+// body: MUDCRAB (bscore/CompactingStore_ce5c10.cpp)
 unsigned long long CompactingStore__Store::RequestCompact(u64 want) {
     SKD_FN(140ce5c10);
     Struct_140ce4c40* self = (Struct_140ce4c40*)this;
     u64 foundSize = 0;  // src: GUESS (medium)
-    if (self->compacted == 0 && self->numFreeBlocks > 1) {
+    if ((unsigned int)self->compacted < 1 && self->numFreeBlocks > 1) {
         unsigned long long accum = (unsigned long long)self->lastBlock;  // src: GUESS (low)
-        s64 slotsLeft = 0x42;  // src: GUESS (high)
         char* slotPtr = (char*)((Struct_140ce5c10_self*)self)->unk38;  // src: GUESS (high)
-        do {
+        for (s64 i = 0; i < 0x42; ++i, slotPtr += 8) {
             accum = CompactingStore_Store_MergeBlockList(self, slotPtr, accum);
-            slotPtr += 8;
-            slotsLeft -= 1;
-        } while (slotsLeft != 0);
-        long long cursor = CompactingStore_Store_MergeBlockList(self, &self->currentFree, accum);  // src: GUESS (medium)
-        if (cursor != (long long)self->lastBlock) {
+        }
+        long long merged = CompactingStore_Store_MergeBlockList(self, &self->currentFree, accum);  // src: GUESS (medium)
+        if (merged != (long long)self->lastBlock) {
+            long long cursor = merged;  // src: GUESS (medium)
             unsigned long long status = CompactingStore_Store_PushFree(self, &cursor, true);  // src: GUESS (medium)
             do {
-                if ((*(int*)&CompactingStore_uiWantFree) == 0) {
-                    if (status != 0) {
+                if ((*(int*)&CompactingStore_uiWantFree) != 0) {
+                    status = 0;
+                } else if (status != 0) {
                         if ((status & 1) == 0) {
                             unsigned long long blockSize = CompactingStore_Store_MergeFrom(self, (void*)cursor);  // src: GUESS (medium)
-                            if (blockSize < want) {
-                                status = CompactingStore_Store_PushFree(self, &cursor, true);
-                            } else {
+                            if (blockSize >= want) {
                                 status = 0;
                                 foundSize = blockSize;
+                            } else {
+                                status = CompactingStore_Store_PushFree(self, &cursor, true);
                             }
                         } else {
                             status = CompactingStore_Store_UpdateFree(self, &cursor);
                         }
-                    }
-                } else {
-                    status = 0;
                 }
             } while (cursor != 0 && status != 0);
         }

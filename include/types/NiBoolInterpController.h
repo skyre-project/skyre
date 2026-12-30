@@ -118,7 +118,7 @@ struct NiBoolInterpController : public NiSingleInterpController {
     virtual bool IsEqual(NiObject* pkObject /* name src: FO4_PDB */) override; // slot 01C  retail: sub_140f987b0
     virtual SKD_METHOD NiInterpolator* CreatePoseInterpolator(uint16_t index) override; // slot 037  sub_140f987c0
     virtual SKD_METHOD void SynchronizePoseInterpolator(NiInterpolator* obj /* src: GUESS (medium) */, uint16_t index) override; // slot 038  sub_140f98840
-    virtual SKD_METHOD NiBlendInterpolator* CreateBlendInterpolator(uint16_t index /* src: GUESS (low) */, bool managerControlled /* src: GUESS (medium) */, bool accumulateAnimations /* src: GUESS (low) */, float weightThreshold /* src: GUESS (medium) */, unsigned char arraySize /* src: GUESS (low) */) override; // slot 039  sub_140f988d0
+    virtual __declspec(noinline) NiBlendInterpolator* CreateBlendInterpolator(uint16_t index /* src: GUESS (low) */, bool managerControlled /* src: GUESS (medium) */, bool accumulateAnimations /* src: GUESS (low) */, float weightThreshold /* src: GUESS (medium) */, unsigned char arraySize /* src: GUESS (low) */) throw(...) override; // slot 039  sub_140f988d0
     virtual bool InterpolatorIsCorrectType(NiInterpolator* interpolator, uint16_t index) override; // slot 03B  retail: sub_140f98980
     virtual void GetTargetBoolValue();                  // slot 03D  signature unknown
 

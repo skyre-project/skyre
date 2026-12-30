@@ -8,9 +8,9 @@ namespace {
 // Struct_1415c3260_src: the four dwords this function reads; src: SHAPE (class not known)
 struct Struct_1415c3260_src {
     unsigned int unk0;                  // 00
-    unsigned int unk4;                  // 04
-    unsigned int unk8;                  // 08
-    unsigned int unkC;                  // 0C
+    float unk4;                         // 04
+    float unk8;                         // 08
+    float unkC;                         // 0C
 };
 static_assert(sizeof(Struct_1415c3260_src) == 0x10, "Struct_1415c3260_src layout");
 
@@ -18,19 +18,22 @@ static_assert(sizeof(Struct_1415c3260_src) == 0x10, "Struct_1415c3260_src layout
 struct Struct_1415c3260_dst {
     unsigned char _pad_0[0xC];
     unsigned int unkC;                  // 0C
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
+    float unk10;                        // 10
+    float unk14;                        // 14
+    float unk18;                        // 18
 };
 static_assert(sizeof(Struct_1415c3260_dst) == 0x1C, "Struct_1415c3260_dst layout");
 }
 
-extern "C" std::uint64_t sub_1415c3260(Struct_1415c3260_dst* dst /* src: GUESS (high) */,
-                                       const Struct_1415c3260_src* src /* src: GUESS (high) */) {
-    const unsigned int first = src->unk0;
-    dst->unk10 = src->unk4;
-    dst->unk14 = src->unk8;
-    dst->unk18 = src->unkC;
-    dst->unkC = first;
-    return first;
+// body: MUDCRAB (skyrim/interface/Likes_15c3260.cpp)
+extern "C" void sub_1415c3260(Struct_1415c3260_dst* dst /* src: GUESS (high) */,
+                              const Struct_1415c3260_src* src /* src: GUESS (high) */) {
+    const float z = src->unkC;
+    const float y = src->unk8;
+    const float x = src->unk4;
+    const unsigned int tag = src->unk0;
+    dst->unkC = tag;
+    dst->unk10 = x;
+    dst->unk14 = y;
+    dst->unk18 = z;
 }

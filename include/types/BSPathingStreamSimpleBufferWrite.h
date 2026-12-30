@@ -69,7 +69,7 @@ struct BSPathingStreamSimpleBufferWrite : public BSPathingStreamWrite {
     SKD_METHOD bool DoWrite_1411eb940(char value /* src: GUESS (high) */); // sub_1411eb940
     SKD_METHOD bool DoWrite_1411eb9a0(unsigned short value /* src: GUESS (high) */); // sub_1411eb9a0
     SKD_METHOD bool DoWrite_1411eb9d0(int value /* src: GUESS (high) */); // sub_1411eb9d0
-    SKD_METHOD unsigned int DoWrite_1411eba00(int32_t val /* src: GUESS (high) value to write */); // sub_1411eba00
+    SKD_METHOD bool DoWrite_1411eba00(int32_t val /* src: GUESS (high) value to write */); // sub_1411eba00
     SKD_METHOD bool DoWrite_1411eba30(long long value); // sub_1411eba30
     SKD_METHOD bool DoWrite_1411eba60(unsigned long long value); // sub_1411eba60
     SKD_METHOD bool DoWrite_1411eba90(float value);     // sub_1411eba90

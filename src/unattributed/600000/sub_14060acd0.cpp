@@ -25,6 +25,8 @@ static_assert(sizeof(Struct_14060acd0_out) == 0x20, "Struct_14060acd0_out layout
 }
 extern "C" void std_string_Reallocate(void*, unsigned long long);  // 14013d230
 extern "C" void std_string_append_14530(void*, const void*, unsigned long long);  // 140114530
+// The game's own string functions on purpose: the callers give the memory back to the game's heap. A plain std::string gives the
+// same machine code here, but its memory would come from the compiler library's heap.
 extern "C" void* sub_14060acd0(Struct_14060acd0_out* out /* src: GUESS (high) */, Struct_14060acd0_lhsStr* lhsStr /* src: GUESS (high) */, const char* rhsCStr /* src: GUESS (high) */) {
     out->unk10 = 0;  // SSO size = 0
     out->unk18 = 0xf;  // SSO capacity = 15

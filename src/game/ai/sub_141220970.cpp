@@ -14,9 +14,7 @@ extern "C" __int64 BSTScatterTable_Insert_20a50(void*, char*, __int64, char*);  
 
 // Forwards a copy of the flag byte and an extra argument to sub_141220a50.
 extern "C" __int64 sub_141220970(char flag /* src: GUESS (low) */, __int64 arg /* src: GUESS (low) */) {
-    char flagCopy;  // src: GUESS (medium)
     char scratch;  // src: GUESS (medium)
-    flagCopy = flag;
     Struct_141220970_receiver* receiver = (Struct_141220970_receiver*)QRegisteredArbiterTypesMap();  // src: GUESS (low)
-    return BSTScatterTable_Insert_20a50(&receiver->unk08, &flagCopy, arg, &scratch);
+    return BSTScatterTable_Insert_20a50(&receiver->unk08, &flag, arg, &scratch);
 }

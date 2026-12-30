@@ -204,7 +204,7 @@ extern "C" char* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" void BGSConstructFormsInAllFilesMap_Clear(char* self);  // 1401fb720
 extern "C" void BGSConstructFormsInAllFilesMap_AddForm(char* self, char* form, int a3);  // 1401fb790
 extern "C" bool BGSChangeFlags_ReduceToForcedChanges(int* self, char* form);  // 140612d50
-extern "C" unsigned long long BGSReconstructFormsInAllFilesMap_ReconstructForms(void* self, unsigned char a2);  // 140612e70
+extern "C" void BGSReconstructFormsInAllFilesMap_ReconstructForms(void* self, unsigned char a2);  // 140612e70
 extern "C" void* BGSSaveLoadChangesMap_ctor(void* self);  // 140613000
 extern "C" long long BGSSaveLoadChangesMap_dtor(char* self);  // 140613050
 extern "C" void BGSSaveLoadChangesMap_AddChangeFlags(char* self, int key, unsigned flags);  // 140613570

@@ -658,34 +658,39 @@ bhkQuadOrientationController* bhkQuadOrientationController::DeletingDtor(unsigne
 }
 
 // sub_1410ca620  name: bhkQuadOrientationController::ComputeTiltUsingSupport  // src: LE_MAP (?ComputeTiltUsingSupport@bhkQuadOrientationController@@AAEMAAVbhkCharacterController@@HHMM@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
+// body: MUDCRAB (bshavok/bhkQuadOrientationController_10ca620.cpp)
 float bhkQuadOrientationController::ComputeTiltUsingSupport(bhkCharRigidBodyController* ctx /* src: GUESS (low) */, int idxA /* src: GUESS (medium) */, int idxB /* src: GUESS (medium) */, float baseAngle /* src: GUESS (low) */, float blendWeight /* src: GUESS (low) */) {
     SKD_FN(1410ca620);
+    float angle = baseAngle;
     float clampedAngle = 0.0f;  // src: GUESS (medium)
-    float angleA = ((float*)((Struct_1410ca620_this_h*)this)->unk50)[(long long)idxA];  // src: GUESS (medium)
-    float angleB = ((float*)((Struct_1410ca620_this_h*)this)->unk50)[(long long)idxB];  // src: GUESS (medium)
+    float angleA = ((float*)((Struct_1410ca620_this_h*)this)->unk50)[idxA];  // src: GUESS (medium)
+    float angleB = ((float*)((Struct_1410ca620_this_h*)this)->unk50)[idxB];  // src: GUESS (medium)
     __m128 tmp;  // src: GUESS (medium)
     // Sentinel value means the angle must be recomputed from the helper.
-    if (angleA == kFloat_1p175494em38) {
+    if (angleA == 1.175494351e-38f) {  // FLT_MIN: not known yet
         bhkQuadOrientationController_FindSupportPoint(this, ctx, idxA, &tmp);
         angleA = _mm_cvtss_f32(_mm_shuffle_ps(tmp, tmp, 0xAA));
     }
-    if (angleB == kFloat_1p175494em38) {
+    if (angleB == 1.175494351e-38f) {  // FLT_MIN: not known yet
         bhkQuadOrientationController_FindSupportPoint(this, ctx, idxB, &tmp);
         angleB = _mm_cvtss_f32(_mm_shuffle_ps(tmp, tmp, 0xAA));
     }
-    float angleDelta = angleB - angleA;  // src: GUESS (medium)
+    const float angleDelta = angleB - angleA;  // src: GUESS (medium)
     // ctx fields at +0x290/+0x294 are not yet named in the header.
-    float range = ctx->height - (ctx->radius + ctx->radius);  // src: GUESS (medium)
+    const float range = ctx->height - ctx->radius * 2.0f;  // src: GUESS (medium)
     if (angleDelta != 0.0f && range != 0.0f) {
-        float ratio = atanf_a9936(angleDelta / range);  // src: GUESS (medium)
-        clampedAngle = bhkCharacterController_fMaxSlopeDefaultS * kFloat_0p01745329;
-        if (ratio <= bhkCharacterController_fMaxSlopeDefaultS * kFloat_0p01745329) {
-            float lowerBound = bhkCharacterController_fMaxSlopeDefaultS * kFloat_Neg0p01745329;  // src: GUESS (low)
-            clampedAngle = lowerBound > ratio ? lowerBound : ratio;
+        clampedAngle = atanf_a9936(angleDelta / range);  // src: GUESS (medium)
+        const float degrees = bhkCharacterController_fMaxSlopeDefaultS;
+        const float maxTilt = degrees * 0.01745329238474369f;
+        const float minTilt = -degrees * 0.01745329238474369f;  // src: GUESS (low)
+        if (clampedAngle > maxTilt) {
+            clampedAngle = maxTilt;
+        } else if (clampedAngle < minTilt) {
+            clampedAngle = minTilt;
         }
     }
-    float diff = clampedAngle - baseAngle;  // src: GUESS (medium)
-    if (diff == 0.0f)
-        return baseAngle;  // src: GUESS (low)
-    return diff * blendWeight + baseAngle;
+    const float diff = clampedAngle - angle;  // src: GUESS (medium)
+    if (diff != 0.0f)
+        angle += diff * blendWeight;
+    return angle;
 }

@@ -407,7 +407,7 @@ extern "C" unsigned int DAT_14369a278;
 namespace {
 struct TlsRestore {
     int* p;
-    int old;
+    unsigned old;
     ~TlsRestore() { *p = old; }
 };
 }
@@ -804,12 +804,12 @@ extern "C" void* DAT_143338b08;
 extern "C" void* DAT_143336e28;
 extern "C" void* DAT_14326fb78;
 extern "C" bhkCollisionFilter* DAT_1421a3e00;
-extern "C" void SetGlobal_bfb40(unsigned long long flags /* src: GUESS (low) */);  // 140abfb40
-extern "C" void bhkCharacterController_ShutdownStatics();  // 1410637e0
-extern "C" void ReleaseGlobalRefObject_63840();  // 141063840
-extern "C" void EmptyFunction_82440();  // 141082440
-extern "C" void sub_1410a1b10(SettingT* obj /* src: GUESS (low) */);
-extern "C" long long hkBaseSystem_quit(void* obj /* src: GUESS (low) */);  // 140ab3a90
+extern "C" void SetGlobal_bfb40(unsigned long long flags /* src: GUESS (low) */) throw(...);  // 140abfb40
+extern "C" void bhkCharacterController_ShutdownStatics() throw(...);  // 1410637e0
+extern "C" void ReleaseGlobalRefObject_63840() throw(...);  // 141063840
+extern "C" void EmptyFunction_82440() throw(...);  // 141082440
+extern "C" void sub_1410a1b10(SettingT* obj /* src: GUESS (low) */) throw(...);
+extern "C" long long hkBaseSystem_quit() throw(...);  // 140ab3a90
 // 140ab3a90
 namespace {
 struct TagScope_14104bcf0 {
@@ -1790,42 +1790,47 @@ void bhkWorld::ProcessActiveIslandSleep() {
         ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(islandArray, (unsigned int)(8 * capacity));
 }
 
+namespace {
+// sets the memory context of this thread and puts the old one back; src: SHAPE (AutoMemContext)
+struct AutoMemContext_14104bcf0 {
+    explicit AutoMemContext_14104bcf0(unsigned context) : old(core1_tlsAllocTag) { core1_tlsAllocTag = context; }
+    ~AutoMemContext_14104bcf0() { core1_tlsAllocTag = old; }
+    unsigned old;
+};
+}
+
 // sub_14104bcf0  name: bhkWorld::Shutdown  // src: GUESS (confidence: medium) (releases several global singletons via vcalls and null-outs, under a TLS tag, in teardown order)
 // sub_14104bcf0: shutdown sequence under TLS tag 0x768 (0x38 -> 0x30 -> restore), releases global objects.
 // static
-void bhkWorld::Shutdown() {
+// body: MUDCRAB (bshavok/HavokShutdown104bcf0.cpp)
+void bhkWorld::Shutdown() throw(...) {
     SKD_FN(14104bcf0);
-    Struct_14104bcf0_tls* tls = (Struct_14104bcf0_tls*)*((char**)__readgsqword(0x58) + (*(unsigned*)&g_tls_index));  // src: GUESS (medium) (per-thread block from TLS index)
-    TagScope_14104bcf0 tag((unsigned*)&tls->unk768, 0x38);
-    void* globalObj = g_bhkWorld_Shutdown_ptr;  // src: GUESS (low) (released with vcall slot 2 before tag change)
-    if (globalObj) {
-        ((void (*)(void*, int))(*(const hkMemorySystem_vtbl**)globalObj)->mainQuit)(globalObj, 1);  // class: GUESS (confidence: medium) (read, not recorded)
+    AutoMemContext_14104bcf0 tag(0x38);
+    if (g_bhkWorld_Shutdown_ptr) {
+        ((void (*)(void*, int))(*(const hkMemorySystem_vtbl**)g_bhkWorld_Shutdown_ptr)->mainQuit)(g_bhkWorld_Shutdown_ptr, 1);  // class: GUESS (confidence: medium) (read, not recorded)
     }
-    tls->unk768 = 0x30;
+    // the rest counts as another kind of memory use
+    core1_tlsAllocTag = 0x30;
     bhkCharacterController_ShutdownStatics();
     ReleaseGlobalRefObject_63840();
     bhkWorld_pFilter = 0;
     EmptyFunction_82440();
-    bhkBipedOrientationController* sysObj = (bhkBipedOrientationController*)g_pbhkBipedOrientationController;  // src: GUESS (low) (released via vcall slot 0)
-    if (sysObj) {
-        ((void (*)(void*, int))(*(bhkBipedOrientationController_vtbl**)(sysObj))->vf0)(sysObj, 0);
+    if (g_pbhkBipedOrientationController) {
+        ((void (*)(void*, int))(*(bhkBipedOrientationController_vtbl**)g_pbhkBipedOrientationController)->vf0)(g_pbhkBipedOrientationController, 0);
         g_pbhkBipedOrientationController = 0;
     }
-    SettingT* mgrObj = (SettingT*)bhkMultithreadedSystem_pInstance;  // src: GUESS (low) (released via sub_1410a1b10)
-    if (mgrObj) {
+    if (bhkMultithreadedSystem_pInstance) {
         // sub_1410a1b10 is SettingT::Shutdown
-        sub_1410a1b10(mgrObj);
+        sub_1410a1b10((SettingT*)bhkMultithreadedSystem_pInstance);
         bhkMultithreadedSystem_pInstance = 0;
     }
-    bhkCollisionFilter* cacheObj = bhkCollisionFilter_pInstance;  // src: GUESS (low) (released via vcall slot 0)
-    if (cacheObj) {
-        ((void (*)(void*, int))(*(bhkCollisionFilter_vtbl**)(cacheObj))->__vecDelDtor)(cacheObj, 0);
+    if (bhkCollisionFilter_pInstance) {
+        ((void (*)(void*, int))(*(bhkCollisionFilter_vtbl**)bhkCollisionFilter_pInstance)->__vecDelDtor)(bhkCollisionFilter_pInstance, 0);
         bhkCollisionFilter_pInstance = 0;
     }
-    hkBaseSystem_quit(cacheObj);
-    bhkMemorySystem* poolObj = (bhkMemorySystem*)(*(void**)&g_pbhkMemorySystem);  // src: GUESS (low) (vcall slot 2 with arg 3, then slot 0 release)
-    ((void (*)(void*, int))(*(bhkMemorySystem_vtbl**)(poolObj))->mainQuit)(poolObj, 3);
-    ((void (*)(void*, int))(*(bhkMemorySystem_vtbl**)(poolObj))->__vecDelDtor)(poolObj, 0);
+    hkBaseSystem_quit();
+    ((void (*)(void*, int))(*(bhkMemorySystem_vtbl**)(*(void**)&g_pbhkMemorySystem))->mainQuit)(*(void**)&g_pbhkMemorySystem, 3);
+    ((void (*)(void*, int))(*(bhkMemorySystem_vtbl**)(*(void**)&g_pbhkMemorySystem))->__vecDelDtor)(*(void**)&g_pbhkMemorySystem, 0);
     (*(void**)&g_pbhkMemorySystem) = 0;
     SetGlobal_bfb40(0);
 }

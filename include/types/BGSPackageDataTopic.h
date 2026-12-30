@@ -57,7 +57,7 @@ struct BGSPackageDataTopic : public BGSNamedPackageData {
     // ---- class methods (classhdr.py) ----
     SKD_METHOD BGSPackageDataTopic* Copy(BGSPackageDataTopic* apSource /* name src: FO4_PDB */);    // sub_140454400
     SKD_METHOD bool Compare(BGSPackageDataTopic* apCompare /* name src: FO4_PDB */);            // sub_140454450
-    SKD_METHOD unsigned int Validate();                 // sub_140454500
+    SKD_METHOD bool Validate();                 // sub_140454500
     SKD_METHOD void LoadPackage(TESFile* file /* src: GUESS (medium) */);    // sub_140454550
     SKD_METHOD BGSPackageDataTopic* DeletingDtor(unsigned int freeFlag /* src: GUESS (medium) */);       // sub_140454920
     static SKD_METHOD void InitSDM();                       // sub_1404546e0

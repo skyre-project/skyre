@@ -202,17 +202,27 @@ void** VariableIntArrayImplementation::Destruct_140c5db10() {
     return (void**)hkDataRefCounted_vftable;
 }
 
+namespace {
+struct Pair140c5f820 {
+    unsigned int value;
+    unsigned int unk04;
+};
+}
+
 // sub_140c5f820  name: VariableIntArrayImplementation::asInt  // src: LE_MAP (?asInt@VariableIntArrayImplementation@@UBEHH@Z, matched by vtable slot 0x11 of VariableIntArrayImplementation)
+// body: MUDCRAB (leaves/FieldQueries.cpp)
 unsigned int VariableIntArrayImplementation::asInt_140c5f820(int idx /* src: GUESS (medium) */) {
     SKD_FN(140c5f820);
     StructArrayImplementation* self /* src: GUESS (high) */ = (StructArrayImplementation*)this;
     // +0x10 holds the tag; the header types it as a pointer, but it is read as an int here
-    int tag = *(int*)&self->memberDataData;  // src: GUESS (medium)
-    if (tag == 0)
-        return *(unsigned int*)(*(char**)&self->memberDataSize + 4LL * idx);
-    if (tag == 1)
-        return *(unsigned int*)(*(char**)&self->size + 8LL * idx);
-    return 0;
+    switch (*(int*)&self->memberDataData) {
+    case 0:
+        return (*(unsigned int**)&self->memberDataSize)[idx];
+    case 1:
+        return (*(Pair140c5f820**)&self->size)[idx].value;
+    default:
+        return 0;
+    }
 }
 
 // sub_140c60c70  name: VariableIntArrayImplementation::getIntType  // src: LE_MAP (by vtable slot, confidence: high: slot 0x25 of VariableIntArrayImplementation; the LE vtable of the class has the same number of slots and this function there)

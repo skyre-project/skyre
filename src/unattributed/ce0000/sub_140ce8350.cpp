@@ -24,27 +24,34 @@ static_assert(sizeof(Struct_140ce8350_self) == 0x40, "Struct_140ce8350_self layo
 }
 extern "C" float DAT_1432755e0;
 extern "C" float DAT_1432755e4;
+
+static inline long long ReadCounter_140ce8350() {
+    LARGE_INTEGER counter;
+    counter.QuadPart = 0;
+    QueryPerformanceCounter(&counter);
+    return counter.QuadPart;
+}
+
+// body: MUDCRAB (bscore/BSTimer_ce8350.cpp)
 extern "C" void sub_140ce8350(Struct_140ce8350_self* self, int interval) {
-    LARGE_INTEGER qpc;  // src: GUESS (medium) QueryPerformance scratch value
     if (g_fTimerTicksPerMs == 0.0f) {
-        QueryPerformanceFrequency(&qpc);
-        g_fTimerTicksPerMs = (float)qpc.QuadPart * 0.001f;
+        LARGE_INTEGER frequency;
+        QueryPerformanceFrequency(&frequency);
+        g_fTimerTicksPerMs = (float)frequency.QuadPart * 0.001f;
         g_fTimerTicksPerUs = g_fTimerTicksPerMs * 0.001f;
     }
-    qpc.QuadPart = 0;
-    QueryPerformanceCounter(&qpc);
-    self->unk08 = qpc.QuadPart;
+
+    self->unk08 = ReadCounter_140ce8350();
     self->unk34 = 0;
     self->unk10 = 0;
     self->unk18 = 0;
     self->unk20 = 0;
-    if (interval) {
-        self->unk28 = interval;
-    } else {
-        qpc.QuadPart = 0;
-        QueryPerformanceCounter(&qpc);
+
+    if (interval == 0) {
         // elapsed ms since the start counter stored at +0x08
-        self->unk28 = (int)(long long)((double)(qpc.QuadPart - self->unk08) / (double)g_fTimerTicksPerMs);
+        self->unk28 = (unsigned)((double)(ReadCounter_140ce8350() - self->unk08) / g_fTimerTicksPerMs);
+    } else {
+        self->unk28 = interval;
     }
     self->unk3A = 0;
 }

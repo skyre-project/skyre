@@ -91,24 +91,24 @@ extern "C" char* DAT_1431a5690;
 
 // sub_140992200  name: UIUtils::ShowCraftingMenu  // src: LE_MAP (?ShowCraftingMenu@UIUtils@@YAXPAVTESObjectREFR@@@Z, matched within its source file (tools: small pool), confidence: medium: score 10.6, gap 6.6)
 // static
-char UIUtils::ShowCraftingMenu(TESObjectREFR* self) {
+// static
+// body: MUDCRAB (skyrim_shared/refs/TESObjectREFR_992200.cpp)
+void UIUtils::ShowCraftingMenu(TESObjectREFR* self) {
     SKD_FN(140992200);
+    int priority;
     if (self) {
-        char ret = TESObjectREFR_IsFurniture_ffa40(self);  // src: GUESS (low)
-        if (ret) {
-            // state byte at +0xE0 of the sub-object behind data.objectReference
-            unsigned char objectState = ((Struct_140992200_objectReference*)self->data.objectReference)->unkE0;  // src: GUESS (medium)
-            ret = objectState - 1;
-            if ((unsigned char)(objectState - 1) <= 4u || objectState == 7) {
-                return ((char (*)(char*, void*, int, void*))UIMessageQueue_AddMessage)(
-                    (char*)g_pUIMessageQueue, &g_pInterfaceStrings->craftingMenu, 1, nullptr);
-            }
-        }
-        return ret;  // src: GUESS (low)
+        if (!TESObjectREFR_IsFurniture_ffa40(self))  // src: GUESS (low)
+            return;
+        // state byte at +0xE0 of the sub-object behind data.objectReference
+        const unsigned char objectState = ((Struct_140992200_objectReference*)self->data.objectReference)->unkE0;  // src: GUESS (medium)
+        if ((unsigned char)(objectState - 1) > 4 && objectState != 7)
+            return;
+        priority = 1;
     } else {
-        return ((char (*)(char*, void*, int, void*))UIMessageQueue_AddMessage)(
-            (char*)g_pUIMessageQueue, &g_pInterfaceStrings->craftingMenu, 3, nullptr);
+        priority = 3;
     }
+    ((void (*)(char*, void*, int, void*))UIMessageQueue_AddMessage)(
+        (char*)g_pUIMessageQueue, &g_pInterfaceStrings->craftingMenu, priority, nullptr);
 }
 
 // sub_1409920a0  name: UIUtils::PlayMenuSound  // src: FO4_PDB (?PlayMenuSound@UIUtils@@YAXPEBD@Z, matched within its source file (tools: small pool), confidence: high: second source: both programs; CommonLib: PlaySound)

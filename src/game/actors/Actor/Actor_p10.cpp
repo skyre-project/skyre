@@ -1253,27 +1253,22 @@ float Actor::ComputeOffsetForFollowers() {
 // sub_140685290  name: Actor::ComputeOffsetForFollowers  // src: LE_MAP (?ComputeOffsetForFollowers@Actor@@QAEMABV?$BSScrapArray@PAVActor@@@@M@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
 // locals: src: GUESS (confidence: medium) (named from their use)
 // sub_140685290 -- sum over the item list at a2 (+8 array of ptrs, count +0x18) of (item->+0xc0 vtbl[9]() * 2 + pad), minus the first item's value plus self's value.
+// body: MUDCRAB (skyrim_shared/actors/Character_685290.cpp)
 float Actor::ComputeOffsetForFollowers(void* itemList__p, float pad /* src: GUESS (medium) */) {
     SKD_FN(140685290);
     Struct_140685290_itemList* itemList /* src: GUESS (low) */ = (Struct_140685290_itemList*)itemList__p;
     float sum = 0.0f;  // src: GUESS (medium)
-    if (itemList->unk18 == 0) return 0.0f;
-    unsigned i = 0;  // src: GUESS (medium)
     if (itemList->unk18 != 0) {
-        do {
-            // item sub-object at +0xc0 of each list entry
+        for (unsigned i /* src: GUESS (medium) */ = 0; i < (unsigned int)itemList->unk18; ++i) {
             ActorState* it = (ActorState*)(((char**)itemList->unk08)[(unsigned long long)i] + 0xc0);  // src: GUESS (medium) [retyped it -> ActorState: GUESS (confidence: medium), read off the code]
-            float v = ((float (*)(void*))(*(ActorState_vtbl**)it)->DoGetMovementRadius)(it);  // src: GUESS (medium)
-            i++;
-            sum += v * 2.0f + pad;
-        } while (i < (unsigned int)itemList->unk18);
+            sum += ((float (*)(void*))(*(ActorState_vtbl**)it)->DoGetMovementRadius)(it) * 2.0f + pad;
+        }
+        ActorState* first = (ActorState*)(*(char**)itemList->unk08 + 0xc0);  // src: GUESS (medium) [retyped first -> ActorState: GUESS (confidence: medium), read off the code]
+        sum -= ((float (*)(void*))(*(ActorState_vtbl**)first)->DoGetMovementRadius)(first);
+        ActorState* me = &static_cast<ActorState&>(*this);  // src: GUESS (medium) [retyped me -> ActorState: GUESS (confidence: medium), read off the code]
+        sum += ((float (*)(void*))(*(ActorState_vtbl**)me)->DoGetMovementRadius)(me);
     }
-    ActorState* first = (ActorState*)(*(char**)itemList->unk08 + 0xc0);  // src: GUESS (medium) [retyped first -> ActorState: GUESS (confidence: medium), read off the code]
-    float firstRadius = ((float (*)(void*))(*(ActorState_vtbl**)first)->DoGetMovementRadius)(first);  // src: GUESS (medium)
-    ActorState* me = &static_cast<ActorState&>(*this);  // src: GUESS (medium) [retyped me -> ActorState: GUESS (confidence: medium), read off the code]
-    sum -= firstRadius;
-    float ownRadius = ((float (*)(void*))(*(ActorState_vtbl**)me)->DoGetMovementRadius)(me);  // src: GUESS (medium)
-    return sum + ownRadius;
+    return sum;
 }
 
 // sub_140685930  name: Actor::GetFlightRadius  // src: FO4_PDB (Actor::GetFlightRadius, loose hash (mnemonics + operand kinds), unique on both sides)

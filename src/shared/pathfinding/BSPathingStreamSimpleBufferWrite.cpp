@@ -198,19 +198,28 @@ bool BSPathingStreamSimpleBufferWrite::DoWrite_1411eb9d0(int value /* src: GUESS
     return hasRoom;
 }
 
+namespace {
+struct StreamView_1411eba00 {
+    void* vftable;          // 00
+    char* start;            // 08
+    char* cursor;           // 10
+    unsigned int capacity;  // 18
+    bool HasRoom(unsigned long long bytes) const { return cursor <= start + capacity - bytes; }
+};
+}
+
 // sub_1411eba00  name: BSPathingStreamSimpleBufferWrite::DoWrite  // src: FO4_PDB (BSPathingStreamSimpleBufferWrite::DoWrite, grow rv6 G2)
 // sub_1411eba00: writes a 32-bit value to a bounded stream buffer and advances the write cursor
-unsigned int BSPathingStreamSimpleBufferWrite::DoWrite_1411eba00(int32_t val /* src: GUESS (high) value to write */) {
+// body: MUDCRAB (leaves/RecordUpdates.cpp)
+bool BSPathingStreamSimpleBufferWrite::DoWrite_1411eba00(int32_t val /* src: GUESS (high) value to write */) {
     SKD_FN(1411eba00);
-    StreamBuf* self = (StreamBuf*)this;
-    Opaque_1411eba00_limit* limit = (Opaque_1411eba00_limit*)(self->base + (uint64_t)self->size - 4);  // src: GUESS (medium) last 4-byte slot that fits in the buffer
-    int32_t* cursor = self->cursor;  // src: GUESS (high) write position read from the buffer
-    bool fits = (uintptr_t)cursor <= (uintptr_t)limit;  // src: GUESS (medium) bounds check before writing
+    StreamView_1411eba00* view = (StreamView_1411eba00*)this;
+    const bool fits = view->HasRoom(sizeof(int));
     if (fits) {
-        *cursor = val;
-        self->cursor = self->cursor + 1;
+        *(int*)view->cursor = val;
+        view->cursor += sizeof(int);
     }
-    return (unsigned int)(bool)(fits);
+    return fits;
 }
 
 // sub_1411eba30  name: BSPathingStreamSimpleBufferWrite::DoWrite  // src: FO4_PDB (?DoWrite@BSPathingStreamSimpleBufferWrite@@EEAA_N_J@Z, matching code)
@@ -243,17 +252,27 @@ bool BSPathingStreamSimpleBufferWrite::DoWrite_1411eba60(unsigned long long valu
     return fits;
 }
 
+namespace {
+struct StreamView_1411eba90 {
+    void* vftable;          // 00
+    char* start;            // 08
+    char* cursor;           // 10
+    unsigned int capacity;  // 18
+    bool HasRoom(unsigned long long bytes) const { return cursor <= start + capacity - bytes; }
+};
+}
+
 // sub_1411eba90  name: BSPathingStreamSimpleBufferWrite::DoWrite  // src: FO4_PDB (?DoWrite@BSPathingStreamSimpleBufferWrite@@EEAA_NM@Z, matching code)
 // sub_1411eba90: writes a float at the write position if it still fits in the buffer and moves on; false when it does not fit.
 // Virtual (slot 1 of BSPathingStreamSimpleBufferWrite, vtable 14192fac8); runs when pathing data (paths, navmesh requests) is written to a buffer stream.
+// body: MUDCRAB (skyrim_shared/pathfinding/BSPathingStreamSimpleBufferWrite_11eba90.cpp)
 bool BSPathingStreamSimpleBufferWrite::DoWrite_1411eba90(float value) {
     SKD_FN(1411eba90);
-    char* position = (char*)this->pointer;
-    char* last = (char*)this->buffer + (unsigned long long)this->bufferSize - sizeof(value);
-    bool fits = position <= last;
+    StreamView_1411eba90* view = (StreamView_1411eba90*)this;
+    const bool fits = view->HasRoom(sizeof(float));
     if (fits) {
-        *(float*)position = value;
-        this->pointer = position + sizeof(value);
+        *(float*)view->cursor = value;
+        view->cursor += sizeof(float);
     }
     return fits;
 }

@@ -8,10 +8,17 @@
 // Opaque_1415ab61c_Locale: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1415ab61c_Locale;
 
-extern "C" void* crt_local_stdio_scanf_options();  // 1402d6b10
+extern "C" unsigned __int64* crt_local_stdio_scanf_options();  // 1402d6b10
 extern "C" int crt_stdio_common_vswscanf(unsigned long long options, wchar_t* buffer, unsigned long long count, wchar_t* format, void* locale, void* arglist);  // 1415a9bca
 
+#pragma optimize("s", on)  // the original built this one for size
+
+// The inline list version the wrappers sit on: the options word, then the CRT core.
+static inline int vswscanf_options1_list(wchar_t* text, unsigned long long count, wchar_t* format, void* locale, void* list) {
+    return crt_stdio_common_vswscanf(*crt_local_stdio_scanf_options() | 1, text, count, format, locale, list);
+}
+
+// body: MUDCRAB (unmapped/support/StdioScanWideText_15ab61c.cpp)
 extern "C" int sub_1415ab61c(wchar_t* Buffer /* src: GUESS (high) */, wchar_t* Format /* src: GUESS (high) */, Opaque_1415ab61c_Locale* Locale /* src: GUESS (high) */, va_list ArgList /* src: GUESS (high) */) {
-    u64* optionsPtr = (u64*)crt_local_stdio_scanf_options();  // src: GUESS (medium) (dereferenced and OR-ed with 1)
-    return crt_stdio_common_vswscanf(*optionsPtr | 1ULL, Buffer, -1, Format, Locale, ArgList);
+    return vswscanf_options1_list(Buffer, -1, Format, Locale, ArgList);
 }

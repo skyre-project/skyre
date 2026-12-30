@@ -11,21 +11,14 @@ inline bool IsNonFinite(float f) {
 }
 }
 
+// body: MUDCRAB (bshavok/Bounds1101660.cpp)
 extern "C" unsigned char* sub_141101660(float* ranges /* src: GUESS (medium) */, unsigned char* result /* src: GUESS (medium) */) {
-    int i = 0;  // src: GUESS (high) (loop counter, exits at 3)
-    do {
-        float lo = ranges[0];  // src: GUESS (medium) (min of the pair)
-        if (IsNonFinite(lo)) break;
-        float hi = ranges[4];  // src: GUESS (medium) (max of the pair)
-        if (IsNonFinite(hi)) break;
-        if (lo > hi) break;
-        ++i;
-        ++ranges;
-        if (i >= 3) {
-            *result = 1;
+    for (int i = 0; i < 3; ++i) {  // min at +0, max at +0x10
+        if (IsNonFinite(ranges[i]) || IsNonFinite(ranges[i + 4]) || ranges[i] > ranges[i + 4]) {
+            *result = 0;
             return result;
         }
-    } while (true);
-    *result = 0;
+    }
+    *result = 1;
     return result;
 }

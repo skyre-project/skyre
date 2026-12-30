@@ -472,45 +472,57 @@ BSXAudio2DataSrc* BSXAudio2DataSrc::DeletingDtor(unsigned int deleteFlags /* src
 }
 
 // sub_140cdc2e0  name: BSXAudio2DataSrc::StartReadFromStream  // src: LE_MAP (?StartReadFromStream@BSXAudio2DataSrc@@QAE_NAAUStreamPacket@1@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
-bool BSXAudio2DataSrc::StartReadFromStream(uint32_t* outInfo /* src: GUESS (low) */) {
+extern "C" __declspec(thread) unsigned int tls_alloc_tag;  // which part of the game allocates memory on this thread
+
+namespace {
+struct ReadTag {
+    unsigned int saved;
+    ReadTag(unsigned int tag) : saved(tls_alloc_tag) { tls_alloc_tag = tag; }
+    ~ReadTag() { tls_alloc_tag = saved; }
+};
+// the stream a sound is read from, as far as this function calls it
+struct SoundStreamView {
+    virtual void Slot00();
+    virtual void Slot01();
+    virtual void Slot02();
+    virtual void Slot03();
+    virtual void Slot04();
+    virtual void Slot05();
+    virtual void Slot06();
+    virtual int Read(void* memory, unsigned long long size, unsigned long long offset);
+    virtual void Slot08();
+    virtual void Slot09();
+    virtual int Prepare(unsigned long long& result, unsigned int flags);
+
+    unsigned int size;  // 08
+    unsigned int unk0C;
+    unsigned int busy : 1;  // 10
+    unsigned int unk14;
+    int margin;  // 18
+};
+}
+
+// body: MUDCRAB (bsaudio/SoundBuffer_cdc2e0.cpp)
+bool BSXAudio2DataSrc::StartReadFromStream(uint32_t* outInfo /* src: GUESS (low) */) throw(...) {
     SKD_FN(140cdc2e0);
     BSXAudio2GameSound* self = (BSXAudio2GameSound*)this;
-    unsigned* tlsSlot = &core1_tlsAllocTag;  // src: GUESS (medium) TLS alloc tag slot
-    OuterTagScope outerGuard(tlsSlot, 0x2Du);  // src: GUESS (medium) scopes tag for whole function
+    ReadTag tag(0x2D);
+    const unsigned long long offset = (uint32_t)(self->durationMilliseconds + outInfo[1]);  // src: GUESS (medium) offset into sound
+    const unsigned int room = outInfo[0x4044] - 2 * ((SoundStreamView*)self->requests.unk08)->margin;  // src: GUESS (medium) raw available bytes
+    unsigned long long count = room;  // src: GUESS (medium)
+    count -= count % ((Struct_140cdc2e0_this*)self)->unk2C;
+    if (offset + count > ((SoundStreamView*)self->requests.unk08)->size)
+        count = ((SoundStreamView*)self->requests.unk08)->size - offset;
+    outInfo[0] = (uint32_t)count;
 
-    uint64_t totalOffset = (uint32_t)(self->durationMilliseconds + outInfo[1]);  // src: GUESS (medium) offset into sound
-    Struct_140cdc2e0_inner* inner = (Struct_140cdc2e0_inner*)self->requests.unk08;  // src: GUESS (low) stream/allocator object
-    uint64_t avail = (uint32_t)(outInfo[0x4044] - 2 * inner->unk18);  // src: GUESS (medium) raw available bytes
-    uint64_t align = ((Struct_140cdc2e0_this*)self)->unk2C;  // src: GUESS (medium) block alignment
-    avail -= avail % align;
-
-    uint64_t limit = inner->unk08;  // src: GUESS (low) capacity bound
-    size_t count = limit - totalOffset;  // src: GUESS (medium) remaining capacity
-    if (avail + totalOffset <= limit) {
-        count = avail;
-    }
-    outInfo[0] = count;
-
-    char dummy;  // src: GUESS (low) out-buffer placeholder
+    unsigned long long prepared;  // src: GUESS (low)
     int err;  // src: GUESS (medium) HRESULT-style status
     {
-        InnerTagScope innerGuard(tlsSlot, 0x2Du);  // src: GUESS (medium) inner tag override
-        char* obj = (char*)self->requests.unk08;  // src: GUESS (medium) same object as inner
-        err = (*(int (**)(char*, char*, uint64_t))(*(char**)obj + 0x50))(obj, &dummy, 0);
-        *tlsSlot = innerGuard.old;
+        ReadTag inner(0x2D);
+        err = ((SoundStreamView*)self->requests.unk08)->Prepare(prepared, 0);
     }
-
-    if (err == 0) {
-        Struct_140cdc2e0_obj* obj = (Struct_140cdc2e0_obj*)self->requests.unk08;  // src: GUESS (medium) stream object
-        if ((obj->unk10 & 1) == 0) {
-            int err2 = (*(int (**)(char*, uint32_t*, uint64_t, uint32_t))(*(char**)obj + 0x38))(
-                (char*)obj, outInfo + 0x4042, count, totalOffset);  // src: GUESS (low) status
-            if (err2 == 0) {
-                return true;
-            }
-        }
-    }
-    return false;
+    return err == 0 && !((SoundStreamView*)self->requests.unk08)->busy &&
+           ((SoundStreamView*)self->requests.unk08)->Read(outInfo + 0x4042, count, (uint32_t)offset) == 0;
 }
 
 // sub_140cdbd80  name: BSXAudio2DataSrc::DoFinishAsyncOpen  // src: FO4_PDB (order: between 140cdbb60 and 140cdc280; position, no other candidate close, 1 direct neighbour paired; FO4 size 452, here 614)

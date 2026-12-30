@@ -7,31 +7,32 @@
 extern "C" unsigned DAT_14369a278;
 extern "C" unsigned DAT_1431eeab4;
 extern "C" void* DAT_1431eeb80;
-extern "C" unsigned int BSResource_RemoveEntryByKey(unsigned int id, void* out);  // 140ece880
-extern "C" char BSResource_DrainDeferredQueue_083f0(void* obj, char drain);  // 1405083f0
+extern "C" unsigned int BSResource_RemoveEntryByKey(unsigned int id, void* out) throw(...);  // 140ece880
+extern "C" char BSResource_DrainDeferredQueue_083f0(void* obj, char drain) throw(...);  // 1405083f0
+
+extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // module TLS +0x768
 
 namespace {
-struct TagScope {
-    unsigned* slot;
-    unsigned old;
-    __forceinline ~TagScope() { *slot = old; }
+// AllocTagScope_140504cc0: sets the thread's allocation tag and puts the old one back at the end of the scope
+struct AllocTagScope_140504cc0 {
+    explicit AllocTagScope_140504cc0(unsigned tag) : saved(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
+    ~AllocTagScope_140504cc0() { core1_tlsAllocTag = saved; }
+    unsigned saved;
+};
+// the released object: slot 0 is its destructor
+struct Registry_140504cc0 {
+    virtual ~Registry_140504cc0() throw(...);
 };
 }
 
-extern "C" void sub_140504cc0() {
-    TagScope tagScope;  // src: GUESS (medium)
-    char outBuf[8];  // src: GUESS (medium)
-    unsigned tlsIndex = g_tls_index;  // src: GUESS (medium)
-    ModuleTlsBlock* threadBase = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[tlsIndex];  // src: GUESS (medium)
-    tagScope.slot = &threadBase->allocTag;
-    tagScope.old = *tagScope.slot;
-    *tagScope.slot = 0x58;
-    BSResource_RemoveEntryByKey(g_InitGlobalRegistry_int, outBuf);
+// body: MUDCRAB (skyrim_shared/world/FreeFunction_504cc0.cpp)
+extern "C" void sub_140504cc0() throw(...) {
+    AllocTagScope_140504cc0 context(0x58);
+    void* registered;
+    BSResource_RemoveEntryByKey(g_InitGlobalRegistry_int, &registered);
     BSResource_DrainDeferredQueue_083f0(BSResource_EntryDB_BGSBtoDB_DB_pInstance, 1);
-    char* globalObj = (char*)BSResource_EntryDB_BGSBtoDB_DB_pInstance;  // src: GUESS (medium)
-    if (globalObj) {
-        // release the global object through its slot-0 virtual method
-        ((PolymorphicObject*)globalObj)->DeletingDtor(0);
+    if (BSResource_EntryDB_BGSBtoDB_DB_pInstance) {
+        ((Registry_140504cc0*)BSResource_EntryDB_BGSBtoDB_DB_pInstance)->~Registry_140504cc0();
         BSResource_EntryDB_BGSBtoDB_DB_pInstance = 0;
     }
 }
