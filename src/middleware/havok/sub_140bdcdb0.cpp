@@ -16,7 +16,7 @@ extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void sub_141789060();
 
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char DAT_1420b02f0[];
 extern "C" char DAT_1431e0de8[];
 extern "C" unsigned long long DAT_1431e0dec;
@@ -102,7 +102,7 @@ PARSE_DONE:
     void* created = nullptr;
     {
         FixedStrGuard fs(ctx.prefix);
-        if (CreateFactoryInstanceFromRecord_guard > boot_tls2a08) {
+        if (CreateFactoryInstanceFromRecord_guard > _Init_thread_epoch) {
             crt_Init_thread_header(&CreateFactoryInstanceFromRecord_guard);
             if (CreateFactoryInstanceFromRecord_guard == -1) {
                 memset(CreateFactoryInstanceFromRecord_static_data_2, 0, 0x320);

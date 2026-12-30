@@ -48,13 +48,13 @@ typedef unsigned long long u64;
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name) throw(...);  // 140cdd7e0
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
 namespace {
 struct TagScope {
     unsigned old;
-    TagScope(unsigned v) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    TagScope(unsigned v) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 // module TLS +0x768
@@ -62,10 +62,10 @@ namespace {
 struct TagScope_1410b1540 {
     int old;
     TagScope_1410b1540() {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = 0x35;
+        old = tls_memContext;
+        tls_memContext = 0x35;
     }
-    ~TagScope_1410b1540() { core1_tlsAllocTag = old; }
+    ~TagScope_1410b1540() { tls_memContext = old; }
 };
 }
 extern "C" void* bhkShape_LoadBinary(void* self, NiStream* stream);  // 141082cf0
@@ -87,11 +87,11 @@ namespace {
 
 struct TagScope_1410b12c0 {
     unsigned old;
-    __forceinline TagScope_1410b12c0(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1410b12c0(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1410b12c0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -138,11 +138,11 @@ extern "C" RefObj* hkpPlaneShape_ctor(void* mem, const __m128* plane, const __m1
 namespace {
 struct TagScope_1410b15f0 {
     unsigned old;
-    __forceinline TagScope_1410b15f0(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1410b15f0(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1410b15f0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 

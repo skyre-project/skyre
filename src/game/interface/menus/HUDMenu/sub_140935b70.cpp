@@ -7,7 +7,7 @@
 #include "types/InterfaceStrings.h"
 #include "global_names.h"  // global names
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" UIMessageQueue* DAT_1421a05c0;
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
 
@@ -15,7 +15,7 @@ namespace {
 struct TagScope {
     unsigned* slot;
     unsigned old;
-    __forceinline TagScope(unsigned tag) : slot(&core1_tlsAllocTag), old(*slot) { *slot = tag; }
+    __forceinline TagScope(unsigned tag) : slot(&tls_memContext), old(*slot) { *slot = tag; }
     __forceinline ~TagScope() { *slot = old; }
 };
 }

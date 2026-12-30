@@ -84,7 +84,7 @@ struct Struct_140fe37a0_group {
 };
 static_assert(sizeof(Struct_140fe37a0_group) == 0x48, "Struct_140fe37a0_group layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141a6d408[];
@@ -101,7 +101,7 @@ namespace {
 struct TagScope {
     unsigned* slot;
     unsigned old;
-    __forceinline TagScope(unsigned tag) : slot(&core1_tlsAllocTag), old(*slot) {
+    __forceinline TagScope(unsigned tag) : slot(&tls_memContext), old(*slot) {
         *slot = tag;
     }
     __forceinline ~TagScope() {

@@ -64,13 +64,13 @@ extern "C" void* vtbl_1419a5b18[];
 extern "C" void* vtbl_1419a5bd8[];
 extern "C" void* vtbl_1419a5c98[];
 extern "C" void* vtbl_1419a0c98[];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
 struct TagScope {
     unsigned* slot;
     unsigned old;
-    TagScope(unsigned v) : slot(&core1_tlsAllocTag), old(core1_tlsAllocTag) { *slot = v; }
+    TagScope(unsigned v) : slot(&tls_memContext), old(tls_memContext) { *slot = v; }
     ~TagScope() { *slot = old; }
 };
 struct Slot {
@@ -94,12 +94,12 @@ extern "C" unsigned sub_140a3a5b0(void** owner /* src: GUESS (medium) */) {
         BSScript_NF_util_NativeFunctionBase_ctor(applyFn, "Apply", "ImageSpaceModifier", false, 1);
         applyFn->vtbl = vtbl_1419a5b18;
         applyFn->callback = (void*)Papyrus_ImageSpaceModifier_Apply;
-        unsigned savedTagApply = core1_tlsAllocTag;  // src: GUESS (high)
-        core1_tlsAllocTag = 0x14;
+        unsigned savedTagApply = tls_memContext;  // src: GUESS (high)
+        tls_memContext = 0x14;
         applyFn->unk28 = 0;
         SetType(s, 4);
         applyFn->paramTypes->unk08 = s.q;
-        core1_tlsAllocTag = savedTagApply;
+        tls_memContext = savedTagApply;
     } else {
         applyFn = 0;
     }
@@ -112,12 +112,12 @@ extern "C" unsigned sub_140a3a5b0(void** owner /* src: GUESS (medium) */) {
         BSScript_NF_util_NativeFunctionBase_ctor(applyCrossFadeFn, "ApplyCrossFade", "ImageSpaceModifier", false, 1);
         applyCrossFadeFn->vtbl = vtbl_1419a5b18;
         applyCrossFadeFn->callback = (void*)Papyrus_ImageSpaceModifier_ApplyCrossFade;
-        unsigned savedTagCrossFade = core1_tlsAllocTag;  // src: GUESS (high)
-        core1_tlsAllocTag = 0x14;
+        unsigned savedTagCrossFade = tls_memContext;  // src: GUESS (high)
+        tls_memContext = 0x14;
         applyCrossFadeFn->unk28 = 0;
         SetType(s, 4);
         applyCrossFadeFn->paramTypes->unk08 = s.q;
-        core1_tlsAllocTag = savedTagCrossFade;
+        tls_memContext = savedTagCrossFade;
     } else {
         applyCrossFadeFn = 0;
     }
@@ -130,8 +130,8 @@ extern "C" unsigned sub_140a3a5b0(void** owner /* src: GUESS (medium) */) {
         BSScript_NF_util_NativeFunctionBase_ctor(popToFn, "PopTo", "ImageSpaceModifier", false, 2);
         popToFn->vtbl = vtbl_1419a5bd8;
         popToFn->callback = (void*)Papyrus_ImageSpaceModifier_PopTo;
-        unsigned savedTagPopTo = core1_tlsAllocTag;  // src: GUESS (high)
-        core1_tlsAllocTag = 0x14;
+        unsigned savedTagPopTo = tls_memContext;  // src: GUESS (high)
+        tls_memContext = 0x14;
         popToFn->unk28 = 0;
         BSScript__IVirtualMachine* obj = (BSScript__IVirtualMachine*)(*owner);
         BSScript__ObjectTypeInfo* out = 0;
@@ -154,7 +154,7 @@ extern "C" unsigned sub_140a3a5b0(void** owner /* src: GUESS (medium) */) {
         popToFn->paramTypes->unk08 = r.q;
         SetType(s, 4);
         popToFn->paramTypes->unk18 = s.q;
-        core1_tlsAllocTag = savedTagPopTo;
+        tls_memContext = savedTagPopTo;
     } else {
         popToFn = 0;
     }
@@ -167,9 +167,9 @@ extern "C" unsigned sub_140a3a5b0(void** owner /* src: GUESS (medium) */) {
         BSScript_NF_util_NativeFunctionBase_ctor(removeFn, "Remove", "ImageSpaceModifier", false, 0);
         removeFn->vtbl = vtbl_1419a5c98;
         removeFn->callback = (void*)sub_140a3a580;
-        unsigned savedTagRemove = core1_tlsAllocTag;  // src: GUESS (high)
+        unsigned savedTagRemove = tls_memContext;  // src: GUESS (high)
         removeFn->unk28 = 0;
-        core1_tlsAllocTag = savedTagRemove;
+        tls_memContext = savedTagRemove;
     } else {
         removeFn = 0;
     }
@@ -182,12 +182,12 @@ extern "C" unsigned sub_140a3a5b0(void** owner /* src: GUESS (medium) */) {
         BSScript_NF_util_NativeFunctionBase_ctor(removeCrossFadeFn, "RemoveCrossFade", "ImageSpaceModifier", true, 1);
         removeCrossFadeFn->vtbl = vtbl_1419a0c98;
         removeCrossFadeFn->callback = (void*)Papyrus_ImageSpaceModifier_RemoveCrossFade;
-        unsigned savedTagRemoveCrossFade = core1_tlsAllocTag;  // src: GUESS (high)
-        core1_tlsAllocTag = 0x14;
+        unsigned savedTagRemoveCrossFade = tls_memContext;  // src: GUESS (high)
+        tls_memContext = 0x14;
         removeCrossFadeFn->unk28 = 0;
         SetType(s, 4);
         removeCrossFadeFn->paramTypes->unk08 = s.q;
-        core1_tlsAllocTag = savedTagRemoveCrossFade;
+        tls_memContext = savedTagRemoveCrossFade;
     } else {
         removeCrossFadeFn = 0;
     }

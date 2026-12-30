@@ -15,7 +15,7 @@ struct IAllocatorFunctor {
     void* alloc;
 };
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417efb40[];
 extern "C" bool BSTHashMap_u32_NavMeshInfo_insert_or_assign(Map* m, const unsigned* key, const unsigned long long* value);  // 1404c7250
@@ -113,7 +113,7 @@ struct LockGuard {
 // sub_1404c45c0: remaps keys in two scatter tables on a1 (+0x88 and +0xB8) via visitor a2
 void NavMeshInfoMap::RemapKeys(char* visitor /* src: GUESS (medium) */) {
     SKD_FN(1404c45c0);
-    unsigned* tlsPtr = &core1_tlsAllocTag;  // src: GUESS (medium)
+    unsigned* tlsPtr = &tls_memContext;  // src: GUESS (medium)
     unsigned oldTag = *tlsPtr;  // src: GUESS (medium)
     *tlsPtr = 0x4D;
 

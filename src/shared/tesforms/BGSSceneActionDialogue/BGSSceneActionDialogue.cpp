@@ -98,7 +98,7 @@ extern "C" int DAT_14219f1dc;
 extern "C" unsigned DAT_143230774;
 extern "C" char* DAT_143230778;
 extern "C" float DAT_143275608;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 struct RefGuard {
     char* p;
@@ -304,7 +304,7 @@ void BGSSceneActionDialogue::StartAction(BGSScene* apParentScene /* name src: FO
                 if (this->Loops()) {
                     float loopMax = this->loopingMax;  // src: GUESS (medium)
                     float loopMin = this->loopingMin;  // src: GUESS (medium)
-                    if (ImageSpaceEffectTemporalAA_Render_guard > boot_tls2a08) {
+                    if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
                         crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
                         if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
                             MersenneTwister_ctor(g_MersenneTwister);

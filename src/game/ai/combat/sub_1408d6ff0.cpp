@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" int DAT_143255820;
 extern "C" int DAT_14325581c;
 extern "C" int DAT_143255828;
@@ -22,7 +22,7 @@ extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 
 extern "C" unsigned sub_1408d6ff0(void) {
     try {
-        int* epoch = &boot_tls2a08;  // src: GUESS (medium) TLS init epoch used for once-init gating
+        int* epoch = &_Init_thread_epoch;  // src: GUESS (medium) TLS init epoch used for once-init gating
         if (CombatPathT_GetObjectType_d6ff0_guard_2 > *epoch) {
             crt_Init_thread_header(&CombatPathT_GetObjectType_d6ff0_guard_2);
             if (CombatPathT_GetObjectType_d6ff0_guard_2 == -1) {

@@ -65,7 +65,7 @@ struct Struct_140fafe20_match {
 };
 static_assert(sizeof(Struct_140fafe20_match) == 0x18, "Struct_140fafe20_match layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 #include <stdint.h>
@@ -102,7 +102,7 @@ struct TagScope_140fafd10 {
 void** NiPSysFieldMagnitudeCtlr::CreateClone(NiCloningProcess* extra /* src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(140fafbe0);
     // tag the TLS slot while allocating so the allocator knows the caller's context
-    TagScope g(&core1_tlsAllocTag, 0x42);  // src: GUESS (low)
+    TagScope g(&tls_memContext, 0x42);  // src: GUESS (low)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     void** allocated = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60ULL, 0, false);  // src: GUESS (medium)

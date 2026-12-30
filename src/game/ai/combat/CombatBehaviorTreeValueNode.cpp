@@ -18,7 +18,7 @@ extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" void BSFixedString_Release_On_a1fd0();  // 1417a1fd0
 extern "C" const char* crt_std_type_info_name(void* a, void* b);  // 1415a9810
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" int DAT_143254bd0;
 extern "C" char DAT_143254bc8[];
 extern "C" char DAT_142136fc0[];
@@ -60,7 +60,7 @@ CombatBehaviorTreeValueNode* CombatBehaviorTreeValueNode::DeletingDtor_UInt(unsi
 char* CombatBehaviorTreeValueNode::GetType_UInt() {
     SKD_FN(14087d3b0);
     // One-time init guard for the static name string (runs once per process).
-    if (CombatBehaviorTreeValueNode_unsigned_int_GetType_guard > boot_tls2a08) {
+    if (CombatBehaviorTreeValueNode_unsigned_int_GetType_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&CombatBehaviorTreeValueNode_unsigned_int_GetType_guard);
         if (CombatBehaviorTreeValueNode_unsigned_int_GetType_guard == -1) {
             *(uint64_t*)CombatBehaviorTreeValueNode_unsigned_int_GetType_static_data = 0;

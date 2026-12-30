@@ -72,7 +72,7 @@ extern "C" float DAT_14331c460;
 extern "C" void __cdecl EHVectorConstructorIterator(void* ptr, unsigned long long size, unsigned long long count, void(__cdecl* ctor)(void*), void(__cdecl* dtor)(void*));  // 1415a7fc4
 extern "C" void __cdecl sub_140403010(void* p);
 extern "C" long long NiPointer_dtor_03190(void** refSlot);  // 140403190
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void** bhkWorldObject_ctor(void** self);  // 141047aa0
 extern "C" void bhkAabbPhantom_Init(long long* self, unsigned* desc);  // 1410838a0
@@ -141,7 +141,7 @@ struct LoadedAreaBoundObj : NiRefObjectBase {
 
     __forceinline ~LoadedAreaBoundObj() noexcept {
         vftable = vtbl_141867458;
-        unsigned* tagPtr = &core1_tlsAllocTag;
+        unsigned* tagPtr = &tls_memContext;
         unsigned oldTag = *tagPtr;
         *tagPtr = 0x34;
         for (int i = 0; i < 6; ++i) {
@@ -187,7 +187,7 @@ struct LoadedAreaBound_1404000a0 : NiRefObjectBase_1404000a0 {
 
     ~LoadedAreaBound_1404000a0() noexcept {
         this->vtbl = vtbl_141867458;
-        unsigned* tlsTagPtr = &core1_tlsAllocTag;  // src: GUESS (medium) TLS slot holding the current tag
+        unsigned* tlsTagPtr = &tls_memContext;  // src: GUESS (medium) TLS slot holding the current tag
         unsigned savedTag = *tlsTagPtr;  // src: GUESS (medium) tag to restore on exit
         *tlsTagPtr = 0x34;
         for (int i = 0; i < 6; ++i) {
@@ -368,8 +368,8 @@ LoadedAreaBound* LoadedAreaBound::Construct(float extra0 /* src: GUESS (low) */,
 // either update the existing bhkAabbPhantom in the slot (same world as refr) or create a fresh one and attach it.
 unsigned LoadedAreaBound::sub_140400e30(TESObjectCELL* refr /* src: GUESS (medium) */, float* queryBox /* src: GUESS (medium) */) {
     SKD_FN(140400e30);
-    unsigned oldTag = core1_tlsAllocTag;
-    core1_tlsAllocTag = 0x34;
+    unsigned oldTag = tls_memContext;
+    tls_memContext = 0x34;
     bhkWorld* world = refr->GetbhkWorld();  // src: GUESS (medium)
     volatile long** faceSlot = (volatile long**)&this->boundaryPhantoms;  // src: GUESS (medium)
     for (unsigned face = 0; face < 6; ++face, ++faceSlot) {
@@ -490,7 +490,7 @@ unsigned LoadedAreaBound::sub_140400e30(TESObjectCELL* refr /* src: GUESS (mediu
             ((void (*)(void*, void*, unsigned))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(
                 hkContainerHeapAllocator_s_alloc, info.arrData, 8 * (info.arrCap & 0x3fffffff));
     }
-    core1_tlsAllocTag = oldTag;
+    tls_memContext = oldTag;
     return oldTag;
 }
 

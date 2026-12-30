@@ -32,12 +32,12 @@ extern "C" unsigned int DAT_14325a844;
 extern "C" char DAT_1420bce08[];
 
 namespace {
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // module TLS +0x768
+extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
 
 struct TagScope {
     unsigned int* slot;
     unsigned int old;
-    TagScope(unsigned int v) : slot(&core1_tlsAllocTag), old(*slot) { *slot = v; }
+    TagScope(unsigned int v) : slot(&tls_memContext), old(*slot) { *slot = v; }
     ~TagScope() { *slot = old; }
 };
 

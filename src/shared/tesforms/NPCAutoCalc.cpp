@@ -32,8 +32,8 @@ struct Struct_1403c9480_r {
 };
 static_assert(sizeof(Struct_1403c9480_r) == 0x18, "Struct_1403c9480_r layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
-extern "C" __declspec(thread) char* boot_tls668;
+extern "C" __declspec(thread) unsigned tls_memContext;
+extern "C" __declspec(thread) char* tls_npcAutoCalcStorage;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 struct MemoryManager;
@@ -43,8 +43,8 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 namespace {
 struct TagScope {
     unsigned old;
-    TagScope(unsigned t) : old(core1_tlsAllocTag) { core1_tlsAllocTag = t; }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    TagScope(unsigned t) : old(tls_memContext) { tls_memContext = t; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 
@@ -56,7 +56,7 @@ struct TagScope {
 // static
 char* NPCAutoCalc::GetAVWeightPairPool() {
     SKD_FN(1403c9480);
-    if (!boot_tls668) {
+    if (!tls_npcAutoCalcStorage) {
         TagScope ts(0x68);
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -71,15 +71,15 @@ char* NPCAutoCalc::GetAVWeightPairPool() {
                 r->unk10 = 0;
             }
         }
-        boot_tls668 = blk;
+        tls_npcAutoCalcStorage = blk;
         long long head = NPCAutoCalc_pThreadLocalStorage;
         s64 prev;
         do {
             prev = head;
-            *(long long*)boot_tls668 = head;
-            head = _InterlockedCompareExchange64(&NPCAutoCalc_pThreadLocalStorage, (long long)boot_tls668, head);
+            *(long long*)tls_npcAutoCalcStorage = head;
+            head = _InterlockedCompareExchange64(&NPCAutoCalc_pThreadLocalStorage, (long long)tls_npcAutoCalcStorage, head);
         } while (head != prev);
     }
-    Struct_1403c9480_b* b = (Struct_1403c9480_b*)boot_tls668;
+    Struct_1403c9480_b* b = (Struct_1403c9480_b*)tls_npcAutoCalcStorage;
     return b ? (char*)&b->pairPool : 0;
 }

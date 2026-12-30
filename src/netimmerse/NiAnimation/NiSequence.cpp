@@ -34,7 +34,7 @@ extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" __int64 ReleaseGlobalRefCountedObject_b20e0();  // 1417b20e0
 extern "C" void* DAT_14331ef60;
 extern "C" int DAT_14331ef68;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 struct RefObj {
     Struct_140f86ec0_vtbl* vtbl;
@@ -263,7 +263,7 @@ void NiSequence::LinkObject(NiStream* s) {
 
     unsigned int i = 0;  // src: GUESS (high) (loop index over controllers)
     if (count) {
-        int* tlsEpoch = &boot_tls2a08;  // src: GUESS (low) (thread-local epoch used for one-time init check)
+        int* tlsEpoch = &_Init_thread_epoch;  // src: GUESS (low) (thread-local epoch used for one-time init check)
         size_t offset = 0;  // src: GUESS (medium) (byte offset of slot, 8 per entry)
         do {
             NiPtr ctrl((RefObj*)NiStream_GetObjectFromLinkID(s));  // src: GUESS (medium) (controller reference for this entry)

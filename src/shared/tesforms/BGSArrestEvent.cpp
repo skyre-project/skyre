@@ -15,7 +15,7 @@ struct BGSStoryEventManager;
 struct Opaque_14052fe10_recordArg;
 struct IAllocatorFunctor;
 namespace {
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // module TLS +0x768
+extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
 
 // Restores the previous TLS tag when the function returns.
 struct TagScope {
@@ -76,9 +76,9 @@ long long BGSArrestEvent::CreateMembers(s64 result /* src: GUESS (low) */, void*
     SKD_FN(140530f60);
     Opaque_14052fe10_recordArg* ctx /* src: GUESS (low) */ = (Opaque_14052fe10_recordArg*)ctx__p;
     TagScope tagScope;  // src: GUESS (medium)
-    tagScope.p = &core1_tlsAllocTag;
-    tagScope.old = core1_tlsAllocTag;
-    core1_tlsAllocTag = 0x59;
+    tagScope.p = &tls_memContext;
+    tagScope.old = tls_memContext;
+    tls_memContext = 0x59;
 
     FunctorTmp allocFunctor;  // src: GUESS (medium)
     allocFunctor.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;

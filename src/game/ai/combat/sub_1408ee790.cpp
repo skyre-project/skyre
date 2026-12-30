@@ -44,7 +44,7 @@ extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" void dtor_14178ddd0(void);
 extern "C" void dtor_14178dd40(void);
-extern "C" __declspec(thread) int boot_tls2a08;  // _Init_thread_epoch
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 extern "C" char DAT_1431edf88[];
 extern "C" char DAT_1431ee5e8[];
@@ -67,7 +67,7 @@ extern "C" u64* sub_1408ee790(u64* slots /* src: GUESS (high) */) {
     try {
         keyHash = CombatPathT::GetGenericRequestHash();
         slots[0] = (u64)AutoRegisterFactory_BSTSmartPointerPathingFactoryManager_BSPathingRequest_64_vftable_4;
-        int* tlsEpoch = &boot_tls2a08;  // src: GUESS (medium)
+        int* tlsEpoch = &_Init_thread_epoch;  // src: GUESS (medium)
         if (AutoRegisterCombatPathingRequestGeneric_ctor_ee790_guard > *tlsEpoch) {
             crt_Init_thread_header(&AutoRegisterCombatPathingRequestGeneric_ctor_ee790_guard);
             if (AutoRegisterCombatPathingRequestGeneric_ctor_ee790_guard == -1) {

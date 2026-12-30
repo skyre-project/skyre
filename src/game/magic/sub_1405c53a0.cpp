@@ -11,7 +11,7 @@
 
 #include <stdint.h>
 #include "global_names.h"
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // +0x768  // global names
+extern "C" __declspec(thread) unsigned tls_memContext;  // +0x768  // global names
 struct MemoryManager;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned) throw(...);  // 140cde250
 
@@ -33,8 +33,8 @@ namespace {
 // the memory tag of the thread for the scope
 struct CureMemTagScope {
     unsigned int old;
-    CureMemTagScope(unsigned int tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    ~CureMemTagScope() { core1_tlsAllocTag = old; }
+    CureMemTagScope(unsigned int tag) : old(tls_memContext) { tls_memContext = tag; }
+    ~CureMemTagScope() { tls_memContext = old; }
 };
 // the object being built: its memory comes from the game's heap
 struct CureEffectPart {

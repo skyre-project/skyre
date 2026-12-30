@@ -306,7 +306,7 @@ void** bhkCharacterProxy::Destruct() {
     return this->bhkSerializable::Destruct();
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // +0x768
+extern "C" __declspec(thread) unsigned tls_memContext;  // +0x768
 namespace {
 // the clone's block as `new` takes it, and what the constructor sets
 struct CloneNode_1410de660 {
@@ -327,8 +327,8 @@ struct CloneNode_1410de660 {
 };
 struct CloneTag_1410de660 {
     unsigned old;
-    CloneTag_1410de660(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    ~CloneTag_1410de660() { core1_tlsAllocTag = old; }
+    CloneTag_1410de660(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    ~CloneTag_1410de660() { tls_memContext = old; }
 };
 }
 

@@ -500,9 +500,9 @@ extern "C" unsigned PlayerCharacter_GetOwnerFactionFriendshipValue(PlayerCharact
 extern "C" char* DAT_1431a5728;
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" long long DAT_1431df300;
-extern "C" __declspec(thread) unsigned char game7_tls5d8;
-extern "C" __declspec(thread) unsigned char game7_tls5e9;
-extern "C" __declspec(thread) unsigned game7_tls670;
+extern "C" __declspec(thread) unsigned char tls_saveLoad;
+extern "C" __declspec(thread) unsigned char tls_loadingTempData;
+extern "C" __declspec(thread) unsigned tls_threadSpecificFlags;
 extern "C" unsigned DAT_142078250;
 extern "C" unsigned DAT_1420787c0;
 extern "C" void* DAT_1421a3670;
@@ -529,10 +529,10 @@ namespace {
 struct TagScope_1402c5490 {
     unsigned old;
     TagScope_1402c5490(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_1402c5490() { core1_tlsAllocTag = old; }
+    ~TagScope_1402c5490() { tls_memContext = old; }
 };
 struct NavArr {
     char d[0x18];
@@ -647,11 +647,11 @@ namespace {
 struct TagScope_1402bed50 {
     unsigned old;
     __forceinline TagScope_1402bed50(unsigned tag) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1402bed50() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }
@@ -698,15 +698,15 @@ static_assert(sizeof(Struct_1402c1230_list) == 0x128, "Struct_1402c1230_list lay
 }
 extern "C" int crt_strcmp(const char* a, const char* b);  // 1415a990c
 extern "C" char DAT_141824680[];
-extern "C" __declspec(thread) unsigned g_tls_tag_768;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope_1402c1230 {
     unsigned old;
     explicit TagScope_1402c1230(unsigned v) {
-        old = g_tls_tag_768;
-        g_tls_tag_768 = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_1402c1230() { g_tls_tag_768 = old; }
+    ~TagScope_1402c1230() { tls_memContext = old; }
 };
 }
 extern "C" TESFile* TESFile_GetThreadSafeParent(void* a);  // 1401ce8b0
@@ -902,14 +902,13 @@ struct Entry_1402d6c90 {
 };
 }
 namespace {
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 struct TagScope_1402da1f0 {
     unsigned old;
     TagScope_1402da1f0(unsigned t) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = t;
+        old = tls_memContext;
+        tls_memContext = t;
     }
-    ~TagScope_1402da1f0() { core1_tlsAllocTag = old; }
+    ~TagScope_1402da1f0() { tls_memContext = old; }
 };
 }
 namespace {
@@ -1624,7 +1623,7 @@ bool TESObjectCELL::LoadTempDataFromFile(TESFile* file) {
     if (file->SeekNextForm(1, 0))
         cur = hdr;
     pLastLoadedCell = this;
-    game7_tls5d8 = 1;
+    tls_saveLoad = 1;
     if (cur) {
         if (*cur == g_TESObjectCELL_CreateGroupData_int && cur[3] == 9) {
             cur = 0;
@@ -1633,9 +1632,9 @@ bool TESObjectCELL::LoadTempDataFromFile(TESFile* file) {
         }
     }
     sub_1407815b0(ProcessLists_pInstance, true);
-    game7_tls5e9 = 1;
-    bool wasClear = (game7_tls670 & 1) == 0;
-    game7_tls670 |= 1;
+    tls_loadingTempData = 1;
+    bool wasClear = (tls_threadSpecificFlags & 1) == 0;
+    tls_threadSpecificFlags |= 1;
     this->cellState = 2;
     unsigned char ok = 1;
     if (cur) {
@@ -1684,11 +1683,11 @@ bool TESObjectCELL::LoadTempDataFromFile(TESFile* file) {
         } while (*hdr != g_TESObjectCELL_CreateGroupData_int || hdr[3] != 9 || hdr[2] != this->formID ||
                  file->SeekNextForm(1, 0));
     }
-    game7_tls5e9 = 0;
+    tls_loadingTempData = 0;
     BGSSaveLoadGame_SetThreadAllowChanges(pSaveLoadGame, wasClear);
     sub_1407815b0(ProcessLists_pInstance, false);
     pLastLoadedCell = 0;
-    game7_tls5d8 = 0;
+    tls_saveLoad = 0;
     return ok;
 }
 

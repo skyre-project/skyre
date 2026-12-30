@@ -41,7 +41,7 @@ struct Struct_14116e2d0_node {
 };
 static_assert(sizeof(Struct_14116e2d0_node) == 0x18, "Struct_14116e2d0_node layout");
 }
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -121,7 +121,7 @@ extern "C" long long sub_14116e2d0(Struct_14116e2d0_self* self /* src: GUESS (me
         if (slotCount) {
             do {
                 char* entry = 0;  // src: GUESS (medium)
-                if (MenuManager_FindOrCreateMenuRecord_guard > boot_tls2a08) {
+                if (MenuManager_FindOrCreateMenuRecord_guard > _Init_thread_epoch) {
                     crt_Init_thread_header(&MenuManager_FindOrCreateMenuRecord_guard);
                     if (MenuManager_FindOrCreateMenuRecord_guard == -1) {
                         crt_memset(MenuManager_FindOrCreateMenuRecord_static_data_2, 0, 0x1A0);

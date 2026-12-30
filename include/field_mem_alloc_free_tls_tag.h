@@ -12,7 +12,7 @@ extern "C" void  MemoryManager_Deallocate_de6a0(void*, void*, int);  // 140cde6a
 // raw field access at a byte offset (retail layouts are reconstructed from the disassembly)
 #define F_(T, p, off) (*(T*)((char*)(p) + (off)))
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // +0x768 (canonical shared name)
+extern "C" __declspec(thread) unsigned tls_memContext;  // +0x768
 
 namespace {
 static __forceinline void* MMAlloc(unsigned long long size) {

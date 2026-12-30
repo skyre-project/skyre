@@ -6,7 +6,7 @@
 // Opaque_140874f60_p: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140874f60_p;
 
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char* DAT_143254c70;
 extern "C" int DAT_143254c78;
 

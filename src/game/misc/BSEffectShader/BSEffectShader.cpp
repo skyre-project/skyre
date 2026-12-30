@@ -302,8 +302,8 @@ struct MembraneMaterial {  // src: SHAPE (what a membrane has in place of BSEffe
     NiSourceTexture* normalTexture;  // 58  src: GUESS (medium)
 };
 }
-extern "C" __declspec(thread) float boot_tls9f8;
-extern "C" __declspec(thread) float boot_tls9fc;
+extern "C" __declspec(thread) float tls_effectShaderFarPlane;
+extern "C" __declspec(thread) float tls_effectShaderNearPlane;
 namespace {
 struct Mapped {
     void* pData;
@@ -436,8 +436,8 @@ unsigned int BSEffectShader::SetupTechnique_141556840(unsigned int techniqueId /
         Float4* const cameraData = TechniqueConstant(pixelShader, kCameraDataEffect);
         cameraData->y = nearPlane;
         cameraData->z = farPlane - nearPlane;
-        boot_tls9fc = nearPlane;  // SetPerGeometryConstants needs both
-        boot_tls9f8 = farPlane;
+        tls_effectShaderNearPlane = nearPlane;  // SetPerGeometryConstants needs both
+        tls_effectShaderFarPlane = farPlane;
         *TechniqueConstant(pixelShader, kVPOSOffset) = {1.0f / (float)g_BSGraphics_ApplyImageSpacePostPass_int, 1.0f / (float)g_BSGraphics_ApplyImageSpacePostPass_int_2, 0.0f, 0.0f};
 
         const int kDepthTexture = 3;
@@ -517,7 +517,7 @@ void BSEffectShader::SetupMaterial(const BSEffectShaderMaterial* material /* src
     Float4* const lightingInfluence = MaterialConstant(pixelShader, kLightingInfluence);
     lightingInfluence->x = material->lightingInfluence * (1.0f / 255.0f);
     if (technique & effecttech::kSoft) {
-        lightingInfluence->y = boot_tls9f8 * boot_tls9fc / material->softFalloffDepth;
+        lightingInfluence->y = tls_effectShaderFarPlane * tls_effectShaderNearPlane / material->softFalloffDepth;
         MaterialConstant(vertexShader, kSoftMaterialVSParams)->x = material->softFalloffDepth;
     }
     if (technique & effecttech::kFalloff) {

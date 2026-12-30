@@ -80,7 +80,7 @@ struct Variant {
 };
 }
 extern "C" char* DAT_1432590b0;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
 extern "C" char TESQuest_SetStage(char* self, unsigned short stageID);  // 1403d0dc0
 extern "C" bool GameScript_QuestCallbackMgr_WaitForQuestStage(char* self, unsigned int key, unsigned int a3, unsigned int a4, void* a5);  // 1409c6480
@@ -139,11 +139,11 @@ struct RefPtr {
 struct TagScope {
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 

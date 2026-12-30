@@ -107,15 +107,15 @@ extern "C" char* hkpMouseSpringAction_ctor_99a40(char* a, void* b, void* c, floa
 extern "C" void hkpMouseSpringAction_SetMaxRelativeForce(char* a, float b);  // 140b99e10
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 namespace {
-extern "C" __declspec(thread) unsigned g_tlsTag768;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 struct TagScope_14109f550 {
     unsigned old;
     explicit TagScope_14109f550(unsigned v) {
-        old = g_tlsTag768;
-        g_tlsTag768 = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_14109f550() { g_tlsTag768 = old; }
+    ~TagScope_14109f550() { tls_memContext = old; }
 };
 }
 extern "C" long long bhkUnaryAction_LoadBinary(bhkUnaryAction* self, NiStream* stream);  // 141090a30
@@ -123,12 +123,11 @@ extern "C" long long bhkUnaryAction_SaveBinary(bhkUnaryAction* self /* src: GUES
 struct MemoryManager;
 extern "C" bhkRefObject* bhkRefObject_ctor(bhkRefObject* self);  // 141082510
 namespace {
-extern "C" __declspec(thread) unsigned cellaudit_tls768;  // module TLS +0x768: the allocation-tag word
 
 struct TagScope_14109f1a0 {
     unsigned* slot;
     unsigned old;
-    TagScope_14109f1a0() : slot(&cellaudit_tls768), old(cellaudit_tls768) { *slot = 0x31; }
+    TagScope_14109f1a0() : slot(&tls_memContext), old(tls_memContext) { *slot = 0x31; }
     ~TagScope_14109f1a0() { *slot = old; }
 };
 }
@@ -215,13 +214,12 @@ long long bhkMouseSpringAction::CreateCinfo(bool* isSerializableNull /* src: GUE
     return (long long)this->serializable;
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 namespace {
 // sets the thread's allocation tag for a scope
 struct AllocTagScope14109f4a0 {
     unsigned int previous;
-    AllocTagScope14109f4a0(unsigned int tag) { previous = core1_tlsAllocTag; core1_tlsAllocTag = tag; }
-    ~AllocTagScope14109f4a0() { core1_tlsAllocTag = previous; }
+    AllocTagScope14109f4a0(unsigned int tag) { previous = tls_memContext; tls_memContext = tag; }
+    ~AllocTagScope14109f4a0() { tls_memContext = previous; }
 };
 }
 

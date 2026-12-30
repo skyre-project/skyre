@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" int DAT_143254b0c;
 extern "C" unsigned DAT_143254b08;
 extern "C" char DAT_141954428[];

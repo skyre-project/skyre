@@ -311,7 +311,7 @@ extern "C" uint64_t DAT_1431e0400;
 extern "C" uint64_t DAT_1431e0408;
 extern "C" char* DAT_14219e540;
 extern "C" int DAT_14219e548;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 
 struct RefObj {
@@ -530,7 +530,7 @@ extern "C" int BSModelDB_Request(const char* name, void* a, void* b, unsigned c)
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417e16e8[];
 extern "C" void* DAT_14219dee8;
-extern "C" __declspec(thread) unsigned boot_tls5d4;
+extern "C" __declspec(thread) unsigned tls_textureReadLevel;
 struct IAllocatorFunctor {
     void* vptr;
     void* allocator;
@@ -933,7 +933,7 @@ static_assert(sizeof(Struct_1403e7d10_nodeOut) == 0x8, "Struct_1403e7d10_nodeOut
 }
 struct NPC;
 struct ScrapArray;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" const char* DAT_1418beda0;
 extern "C" TESDataHandler* DAT_14219ded8;
 extern "C" void* DAT_14219e5e0;
@@ -984,7 +984,7 @@ struct TagGuard {
     unsigned* slot;
     unsigned oldVal;
     __forceinline TagGuard(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         oldVal = *slot;
         *slot = tag;
     }
@@ -1342,7 +1342,7 @@ void TESRace::InitializeData() {
     char** strSlot = (char**)(&this->bipedObjectNameA[0]);  // src: GUESS (medium) (walks bipedObjectNameA)
     u64 strCount = 0x20;  // src: GUESS (medium) (kEditorTotal biped object names)
     do {
-        if (PathFollowerStatePlayIdle_LoadGame_guard > boot_tls2a08) {
+        if (PathFollowerStatePlayIdle_LoadGame_guard > _Init_thread_epoch) {
             crt_Init_thread_header(&PathFollowerStatePlayIdle_LoadGame_guard);
             if (PathFollowerStatePlayIdle_LoadGame_guard == -1) {
                 InitGuard ig{nullptr};  // src: GUESS (low) (scope guard for the one-time init)

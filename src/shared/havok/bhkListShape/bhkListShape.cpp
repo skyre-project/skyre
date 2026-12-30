@@ -263,13 +263,13 @@ extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self
 extern "C" void bhkListShape_BuildChildArrays(bhkRefObject* self, void* node);  // 1410b5490
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
 namespace {
 struct TagScope_1410b4c20 {
     unsigned int* slot;
     unsigned int old;
-    explicit TagScope_1410b4c20(unsigned int v) : slot(&core1_tlsAllocTag), old(core1_tlsAllocTag) { *slot = v; }
+    explicit TagScope_1410b4c20(unsigned int v) : slot(&tls_memContext), old(tls_memContext) { *slot = v; }
     ~TagScope_1410b4c20() { *slot = old; }
 };
 }
@@ -293,7 +293,7 @@ struct TagScope_1410b4e40 {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope_1410b4e40(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }
@@ -335,7 +335,7 @@ struct TagScope_1410b49d0 {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope_1410b49d0(unsigned v) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = v;
     }
@@ -688,8 +688,8 @@ long long bhkListShape::CreateCinfo(bool* wasNull /* src: GUESS (high) */) {
 // vtable +0x20, frees the object through the MemoryManager heap (sub_140cdfc60) and clears this+0x18.
 void bhkListShape::KillCinfo(char freeArrays /* src: GUESS (medium) */) {
     SKD_FN(1410b4d10);
-    unsigned oldTag = core1_tlsAllocTag;  // src: GUESS (high)
-    core1_tlsAllocTag = 0x35;
+    unsigned oldTag = tls_memContext;  // src: GUESS (high)
+    tls_memContext = 0x35;
     if (freeArrays) {
         bhkSerializable* serializable = this->serializable;
         if (serializable) {
@@ -712,7 +712,7 @@ void bhkListShape::KillCinfo(char freeArrays /* src: GUESS (medium) */) {
             this->serializable = nullptr;
         }
     }
-    core1_tlsAllocTag = oldTag;
+    tls_memContext = oldTag;
 }
 
 // sub_1410b4e40  name: bhkListShape::Init  // src: LE_MAP (by vtable slot, confidence: high: slot 0x2e of bhkSerializable; 6 of 6 other sourced functions in this slot have the name)
@@ -1013,10 +1013,10 @@ namespace {
 struct AllocTag1410b5730 {
     unsigned old;
     AllocTag1410b5730(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~AllocTag1410b5730() { core1_tlsAllocTag = old; }
+    ~AllocTag1410b5730() { tls_memContext = old; }
 };
 }
 namespace {

@@ -36,15 +36,15 @@ struct OutRec {
 }
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void crt_global_delete(void* block, int size);  // 141177a80
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope {
     unsigned old;
     TagScope() {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = 0x46;
+        old = tls_memContext;
+        tls_memContext = 0x46;
     }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 

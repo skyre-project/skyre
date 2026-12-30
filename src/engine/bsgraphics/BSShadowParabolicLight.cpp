@@ -275,7 +275,7 @@ extern "C" char vtbl_141b4f0f0[];
 extern "C" unsigned int DAT_1434869c0;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 
 __forceinline void* mm_alloc(size_t sz) {
@@ -344,7 +344,7 @@ struct ParabolicLight : BaseLight {
     __forceinline ParabolicLight(unsigned char extraMaps /* src: GUESS (medium) */) {
         this->vptr = vtbl_141b4f0f0;
         // save the TLS allocation tag and set it for the shadow-map allocations below
-        unsigned* tlsTagSlot = &core1_tlsAllocTag;  // src: GUESS (medium)
+        unsigned* tlsTagSlot = &tls_memContext;  // src: GUESS (medium)
         unsigned oldTag = *tlsTagSlot;  // src: GUESS (medium)
         *tlsTagSlot = 0x1d;
 

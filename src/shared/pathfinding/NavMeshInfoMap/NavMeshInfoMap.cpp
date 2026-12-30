@@ -152,7 +152,7 @@ extern "C" void NavMeshInfoMap_FreeEntries(void* self);  // 1404c7760
 extern "C" void NavMeshInfoMap_Clear_c76a0(void* self);  // 1404c76a0
 extern "C" void sub_1404c8380(NavMeshInfoMap* self);
 extern "C" char* BSNavmeshInfoMap_dtor_ef900(char* a);  // 1411ef900
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" char DAT_1420b31d8[];
@@ -180,8 +180,8 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 namespace {
 struct TagScope {
     unsigned old;
-    TagScope(unsigned t) : old(core1_tlsAllocTag) { core1_tlsAllocTag = t; }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    TagScope(unsigned t) : old(tls_memContext) { tls_memContext = t; }
+    ~TagScope() { tls_memContext = old; }
 };
 
 // Reader object handed to the pathing loaders: {vtbl, begin, cursor, stream}.
@@ -246,8 +246,8 @@ extern "C" unsigned TESForm_SetInitialized(char* self, char flag);  // 1401e60b0
 namespace {
 struct TagScope_1404c4160 {
     unsigned old;
-    TagScope_1404c4160(unsigned t) : old(core1_tlsAllocTag) { core1_tlsAllocTag = t; }
-    ~TagScope_1404c4160() { core1_tlsAllocTag = old; }
+    TagScope_1404c4160(unsigned t) : old(tls_memContext) { tls_memContext = t; }
+    ~TagScope_1404c4160() { tls_memContext = old; }
 };
 
 // BSScrapArray: ScrapHeap +0, data +8, capacity +0x10, size +0x18 (retail grows array+0x18; the count was a
@@ -427,10 +427,10 @@ namespace {
 struct TagScope_1404c5630 {
     unsigned saved;
     explicit TagScope_1404c5630(unsigned v) {
-        saved = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        saved = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_1404c5630() { core1_tlsAllocTag = saved; }
+    ~TagScope_1404c5630() { tls_memContext = saved; }
 };
 struct Locker_1404c5630 {
     char* l;

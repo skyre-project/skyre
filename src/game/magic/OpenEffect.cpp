@@ -23,15 +23,15 @@ struct MemoryManager;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 // 140cde250
 namespace {
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // module TLS +0x768
+extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
 
 struct TagScope {
     unsigned old;
     TagScope() {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = 0x5F;
+        old = tls_memContext;
+        tls_memContext = 0x5F;
     }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 

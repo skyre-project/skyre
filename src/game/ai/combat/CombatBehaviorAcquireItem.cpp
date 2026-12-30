@@ -31,7 +31,7 @@ struct Struct_140877130_pathObj {
 };
 static_assert(sizeof(Struct_140877130_pathObj) == 0x108, "Struct_140877130_pathObj layout");
 }
-extern "C" __declspec(thread) void* tls_6a0;
+extern "C" __declspec(thread) void* tls_currentThread;
 extern "C" float DAT_1420a4030;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void* handle, void* out);  // 14017ed00
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
@@ -255,7 +255,7 @@ extern "C" void CombatBehaviorContextAcquireWeapon_SaveGame(CombatTargetSaveReco
 void CombatBehaviorAcquireItem::Enter() {
     SKD_FN(140877130);
     CombatBehaviorAcquireItem* pathState /* src: GUESS (low) */ = this;
-    CombatBehaviorThreadLocalData* threadCtx = (CombatBehaviorThreadLocalData*)tls_6a0;  // src: GUESS (medium) (TLS context pointer)
+    CombatBehaviorThreadLocalData* threadCtx = (CombatBehaviorThreadLocalData*)tls_currentThread;  // src: GUESS (medium) (TLS context pointer)
     Struct_140877130* combatState = (Struct_140877130*)((Struct_140877130_unk158*)threadCtx->unk158)->combatController;  // src: GUESS (low) (sub-context of thread ctx)
 
     Actor* actor;  // src: GUESS (medium) (actor being driven) [retyped actor -> Actor: GUESS (confidence: medium), read off the code]
@@ -310,7 +310,7 @@ void CombatBehaviorAcquireItem::Enter() {
         pathObj->flags |= 0x20u;
         CombatPath_Start(pathState->path);  // src: GUESS (high) (CombatPath::Start)
     } else {
-        Struct_140882010* combatCtx = (Struct_140882010*)tls_6a0;  // src: GUESS (medium) (TLS context reloaded for the no-target path)
+        Struct_140882010* combatCtx = (Struct_140882010*)tls_currentThread;  // src: GUESS (medium) (TLS context reloaded for the no-target path)
         CombatBehaviorThread_SetStatus(combatCtx, (char*)1);
         CombatBehaviorThread_Ascend(combatCtx);  // src: GUESS (high) (CombatBehaviorThread::Ascend)
     }

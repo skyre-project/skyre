@@ -445,7 +445,7 @@ extern "C" void BSReadWriteLock_LockForRead(unsigned* lock);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
 extern "C" unsigned DAT_1431df4d0[];
 extern "C" TES* DAT_1432303b8;
-extern "C" __declspec(thread) char nav_tls5d8;
+extern "C" __declspec(thread) char tls_saveLoad;
 namespace {
 
 struct ReadLockGuard {
@@ -1141,7 +1141,7 @@ void NavMeshObstacleManager::CheckTasks() {
                     }
                 }
 
-                if (found && (((found->formFlags >> 3) & 1) != 0 || nav_tls5d8 != 0)) {
+                if (found && (((found->formFlags >> 3) & 1) != 0 || tls_saveLoad != 0)) {
                     TESObjectCELL* arr = (TESObjectCELL*)TESObjectCELL_GetNavMeshArray((char*)found);
                     if (arr) {
                         unsigned int idx = 0;

@@ -70,7 +70,7 @@ extern "C" char vtbl_141a452a8[];
 extern "C" char vtbl_141a43b90[];
 extern "C" char vtbl_141a43bc0[];
 extern "C" char vtbl_141a452c0[];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
 namespace {
 struct Obj {
@@ -107,10 +107,10 @@ struct Obj {
 struct TagScope {
     unsigned old;  // src: GUESS (medium) previous allocation tag
     __forceinline TagScope(unsigned v /* src: GUESS (medium) new allocation tag */) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+    __forceinline ~TagScope() { tls_memContext = old; }
 };
 }
 extern "C" int BSSystemFile_DoReadAsync(void*, void*, unsigned, long long, void*);  // 140ec0790

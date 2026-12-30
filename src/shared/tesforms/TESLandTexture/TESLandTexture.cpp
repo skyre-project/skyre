@@ -58,14 +58,14 @@ typedef uint64_t u64;
 typedef void (*DelFn)(void*, void*);
 #include "skd_ints.h"
 #include "global_names.h"  // global names
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void ClearSinglyLinkedList_b74e0(u64* list, void* del, Opaque_1402b74e0_arg* arg);
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope() { tls_memContext = old; }
 };
 struct ListNode {
     u64 item;
@@ -109,7 +109,7 @@ struct TESLandTexture_1402b73e0 : Base {
     Node list;
     ~TESLandTexture_1402b73e0() noexcept {
         vftbl = vtbl_1418211b0;
-        unsigned* tag = &core1_tlsAllocTag;
+        unsigned* tag = &tls_memContext;
         unsigned old = *tag;
         *tag = 0x65;
         for (Node* i = list.next; i; list.next = i) {

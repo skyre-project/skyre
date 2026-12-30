@@ -17,13 +17,13 @@ extern "C" NiAccumulator* NiAccumulator_ctor(NiAccumulator* self /* src: GUESS (
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_141a501a8[];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag /* src: GUESS (medium) */) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+    __forceinline TagScope(unsigned tag /* src: GUESS (medium) */) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope() { tls_memContext = old; }
 };
 
 struct NiBackToFrontAccumulator {

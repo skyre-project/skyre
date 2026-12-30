@@ -52,10 +52,10 @@ namespace {
 struct TagScope {
     unsigned old;
     TagScope(unsigned v /* src: GUESS (medium) new tag value */) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 extern "C" unsigned BSResource_ArchiveStream_ReadEmbeddedName(BSResource__ArchiveStream*, void*) throw(...);  // 140ec6a10

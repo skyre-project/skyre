@@ -237,10 +237,10 @@ namespace {
 struct TagScope_141048b60 {
     unsigned old;
     TagScope_141048b60(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_141048b60() { core1_tlsAllocTag = old; }
+    ~TagScope_141048b60() { tls_memContext = old; }
 };
 struct Fn {
     void* vp;
@@ -513,10 +513,10 @@ __forceinline void* vcall(void* obj /* src: GUESS (medium) */) { return (*(VFn*)
 struct TagScope_14104eca0 {
     unsigned old;
     __forceinline TagScope_14104eca0(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    __forceinline ~TagScope_14104eca0() { core1_tlsAllocTag = old; }
+    __forceinline ~TagScope_14104eca0() { tls_memContext = old; }
 };
 
 struct CellLockGuard {
@@ -649,7 +649,7 @@ namespace {
 struct TagScope_14104a040 {
     unsigned* slot;
     unsigned old;
-    __forceinline TagScope_14104a040(unsigned tag) : slot(&core1_tlsAllocTag), old(*slot) {
+    __forceinline TagScope_14104a040(unsigned tag) : slot(&tls_memContext), old(*slot) {
         *slot = tag;
     }
     __forceinline ~TagScope_14104a040() {
@@ -721,11 +721,11 @@ namespace {
 
 struct TagScope_14104a860 {
     unsigned old;
-    __forceinline TagScope_14104a860(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_14104a860(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_14104a860() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -869,8 +869,8 @@ bhkWorld* bhkWorld::Construct(char* worldCinfo /* src: GUESS (medium) */) {
 void bhkWorld::Destruct() {
     SKD_FN(141048e80);
     (*(void**)this) = vtbl_141a7cda8;
-    unsigned oldTag = core1_tlsAllocTag;  // src: GUESS (medium)
-    core1_tlsAllocTag = 0x30;
+    unsigned oldTag = tls_memContext;  // src: GUESS (medium)
+    tls_memContext = 0x30;
     --bhkWorld_iCount;
 
     hkReferencedObject* refObj = this->referencedObject;  // src: GUESS (medium)
@@ -911,7 +911,7 @@ void bhkWorld::Destruct() {
         BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)&this->updatingActions);
         this->updatingActions.size = 0;
     }
-    core1_tlsAllocTag = oldTag;
+    tls_memContext = oldTag;
 
     hkpWorldCinfo_dtor_d1c30(&this->worldCinfo);
     hkpConstraintListener_dtor_50f70(&this->constraintProjector);
@@ -1793,8 +1793,8 @@ void bhkWorld::ProcessActiveIslandSleep() {
 namespace {
 // sets the memory context of this thread and puts the old one back; src: SHAPE (AutoMemContext)
 struct AutoMemContext_14104bcf0 {
-    explicit AutoMemContext_14104bcf0(unsigned context) : old(core1_tlsAllocTag) { core1_tlsAllocTag = context; }
-    ~AutoMemContext_14104bcf0() { core1_tlsAllocTag = old; }
+    explicit AutoMemContext_14104bcf0(unsigned context) : old(tls_memContext) { tls_memContext = context; }
+    ~AutoMemContext_14104bcf0() { tls_memContext = old; }
     unsigned old;
 };
 }
@@ -1810,7 +1810,7 @@ void bhkWorld::Shutdown() throw(...) {
         ((void (*)(void*, int))(*(const hkMemorySystem_vtbl**)g_bhkWorld_Shutdown_ptr)->mainQuit)(g_bhkWorld_Shutdown_ptr, 1);  // class: GUESS (confidence: medium) (read, not recorded)
     }
     // the rest counts as another kind of memory use
-    core1_tlsAllocTag = 0x30;
+    tls_memContext = 0x30;
     bhkCharacterController_ShutdownStatics();
     ReleaseGlobalRefObject_63840();
     bhkWorld_pFilter = 0;

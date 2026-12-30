@@ -7,7 +7,7 @@
 #include "types/hkMemoryAllocator.h"
 #include "types/bhkCharControllerShape.h"
 #include "global_names.h"  // global names
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" void hkArrayUtil_reserve(void* alloc, void* arr, int count, int elemSize);  // 140aa36f0
 extern "C" int hkArrayUtil_reserveMore(void* alloc, void* arr, int elemSize);  // 140aa3780
@@ -43,8 +43,8 @@ inline void pushVec(HkVecArray& a, const float* v) {
 extern "C" bhkCharControllerShape* sub_14106a370(float* topPos /* src: GUESS (medium) */, float* basePos /* src: GUESS (medium) */,
                                                  float radiusArg /* src: GUESS (medium) */, float heightOffset /* src: GUESS (medium) */,
                                                  char shiftFlag /* src: GUESS (medium) */) {
-    unsigned oldTag = core1_tlsAllocTag;  // src: GUESS (medium)
-    core1_tlsAllocTag = 0x32;
+    unsigned oldTag = tls_memContext;  // src: GUESS (medium)
+    tls_memContext = 0x32;
     const float scale = *(const float*)kFloat_0p0142875;  // src: GUESS (medium)
     float radius = radiusArg * scale;  // src: GUESS (medium)
     if (shiftFlag) {
@@ -95,6 +95,6 @@ extern "C" bhkCharControllerShape* sub_14106a370(float* topPos /* src: GUESS (me
     cloud.size = 0;
     if (cloud.capAndFlags >= 0)
         ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(cloud.data, (unsigned)(0x10 * (cloud.capAndFlags & 0x3fffffff)));
-    core1_tlsAllocTag = oldTag;
+    tls_memContext = oldTag;
     return result;
 }

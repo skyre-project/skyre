@@ -260,13 +260,13 @@ struct ExtraActivateRefChildren : MMObj {
     static void* operator new(size_t) { return MMAlloc(0x28); }
 };
 extern "C" char DAT_1417ea718[];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char DAT_1417e9fd8[];
 namespace {
 struct TagScope_140173170 {
     unsigned old;
-    TagScope_140173170() : old(core1_tlsAllocTag) { core1_tlsAllocTag = 0x61; }
-    ~TagScope_140173170() { core1_tlsAllocTag = old; }
+    TagScope_140173170() : old(tls_memContext) { tls_memContext = 0x61; }
+    ~TagScope_140173170() { tls_memContext = old; }
 };
 struct LockGuard_140173170 {
     char* p;

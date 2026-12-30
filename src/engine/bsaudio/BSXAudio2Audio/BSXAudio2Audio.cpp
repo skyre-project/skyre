@@ -216,12 +216,12 @@ extern "C" void* DAT_1420cc310;
 extern "C" char DAT_141a204c8[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 namespace {
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // module TLS +0x768
+extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
 
 struct TagScope {
     unsigned* slot;
     unsigned old;
-    TagScope(unsigned v) : slot(&core1_tlsAllocTag), old(*slot) { *slot = v; }
+    TagScope(unsigned v) : slot(&tls_memContext), old(*slot) { *slot = v; }
     ~TagScope() { *slot = old; }
 };
 }

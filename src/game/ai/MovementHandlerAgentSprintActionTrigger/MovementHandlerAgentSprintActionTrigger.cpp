@@ -169,7 +169,7 @@ extern "C" char vtbl_1418058c0[];
 extern "C" char vtbl_1418058f8[];
 extern "C" char DAT_14219d180[];
 extern "C" int DAT_14219deb8;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 struct ActionInput_1407a61e0 {
     void* vftable;
     char pad[0x20];
@@ -457,7 +457,7 @@ __int64 MovementHandlerAgentSprintActionTrigger::LoadGame(PathingStreamLoadGame*
 void MovementHandlerAgentSprintActionTrigger::DoSprintAction(bool sprinting /* src: GUESS (medium) */) {
     SKD_FN(1407a61e0);
     unsigned char idx = (unsigned char)sprinting ^ 1;  // src: GUESS (medium)
-    if (Papyrus_ObjectReference_Say_guard > boot_tls2a08) {
+    if (Papyrus_ObjectReference_Say_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
         if (Papyrus_ObjectReference_Say_guard == -1) {
             BGSDefaultObjectManager_ctor((void**)g_BGSDefaultObjectManager);
@@ -503,7 +503,7 @@ void* MovementHandlerAgentSprintActionTrigger::GetAgentType_1407a5b20() {
     SKD_FN(1407a5b20);
     try {
         // Fast path: guard already completed for this thread's epoch.
-        if (MovementHandlerAgentSprintActionTrigger_GetAgentType_a5b20_guard <= boot_tls2a08)
+        if (MovementHandlerAgentSprintActionTrigger_GetAgentType_a5b20_guard <= _Init_thread_epoch)
             return MovementHandlerAgentSprintActionTrigger_GetAgentType_a5b20_static_data;
         ((void (*)(void* guard))crt_Init_thread_header)(&MovementHandlerAgentSprintActionTrigger_GetAgentType_a5b20_guard);
         if (MovementHandlerAgentSprintActionTrigger_GetAgentType_a5b20_guard != -1)

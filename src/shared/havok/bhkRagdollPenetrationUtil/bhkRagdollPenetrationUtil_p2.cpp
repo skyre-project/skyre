@@ -805,8 +805,8 @@ void** bhkRagdollPenetrationUtil::Destruct() {
 // returns whether any live nodes remain.
 bool bhkRagdollPenetrationUtil::Initialize(BSFadeNode* apRoot /* name src: FO4_PDB */, unsigned aiGroup /* name src: FO4_PDB */) {
     SKD_FN(14105e8f0);
-    unsigned saved = core1_tlsAllocTag;  // src: GUESS (high) -- restored on exit
-    core1_tlsAllocTag = 0x36;
+    unsigned saved = tls_memContext;  // src: GUESS (high) -- restored on exit
+    tls_memContext = 0x36;
     this->group = aiGroup;
 
     ScrapArr sa_1c0 = {};
@@ -1086,7 +1086,7 @@ bool bhkRagdollPenetrationUtil::Initialize(BSFadeNode* apRoot /* name src: FO4_P
         local_1a8[0] = 0;
     }
     BSTArrayBase_dtor_e0ca0(local_1a8);
-    core1_tlsAllocTag = saved;
+    tls_memContext = saved;
     return systemCount != 0;
 }
 

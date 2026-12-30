@@ -105,8 +105,8 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 namespace {
 struct TagScope_1405336e0 {
     unsigned old;  // src: GUESS (high) (saved tag restored on scope exit)
-    __forceinline TagScope_1405336e0() : old(core1_tlsAllocTag) { core1_tlsAllocTag = 0x6F; }
-    __forceinline ~TagScope_1405336e0() { core1_tlsAllocTag = old; }
+    __forceinline TagScope_1405336e0() : old(tls_memContext) { tls_memContext = 0x6F; }
+    __forceinline ~TagScope_1405336e0() { tls_memContext = old; }
 };
 }
 extern "C" char DAT_1432043a8[];

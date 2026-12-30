@@ -57,13 +57,13 @@ extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_14199a8e0[];
 extern "C" void* vtbl_14199a9a0[];
 extern "C" void* vtbl_14199aa60[];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
 struct TagScope {
     unsigned* slot;
     unsigned old;
-    TagScope(unsigned v) : slot(&core1_tlsAllocTag), old(core1_tlsAllocTag) { *slot = v; }
+    TagScope(unsigned v) : slot(&tls_memContext), old(tls_memContext) { *slot = v; }
     ~TagScope() { *slot = old; }
 };
 #define HOOK(v) ((void (*)(void*, void*))(*(const BSScript__IVirtualMachine_vtbl**)*owner)->BindNativeMethod)(*owner, (v))  // class: RECORDED (receiver seen in the original game)
@@ -82,9 +82,9 @@ extern "C" void sub_140a16d00(void** owner /* src: GUESS (medium) */) {
         BSScript_NF_util_NativeFunctionBase_ctor(clearAlias, "Clear", "LocationAlias", false, 0);
         clearAlias->_refCount = vtbl_14199a8e0;
         clearAlias->callback = (void*)Papyrus_LocationAlias_Clear;
-        unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (low)
+        unsigned savedTag = tls_memContext;  // src: GUESS (low)
         clearAlias->returnType = 0;
-        core1_tlsAllocTag = savedTag;
+        tls_memContext = savedTag;
     } else {
         clearAlias = 0;
     }
@@ -98,10 +98,10 @@ extern "C" void sub_140a16d00(void** owner /* src: GUESS (medium) */) {
         BSScript_NF_util_NativeFunctionBase_ctor(getAlias, "GetLocation", "LocationAlias", false, 0);
         getAlias->_refCount = vtbl_14199a9a0;
         getAlias->callback = (void*)Papyrus_LocationAlias_GetLocation;
-        unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (low)
-        core1_tlsAllocTag = 0x14;
+        unsigned savedTag = tls_memContext;  // src: GUESS (low)
+        tls_memContext = 0x14;
         getAlias->returnType = *BSScript_TypeTraits_BGSLocation_QTypeInfo((void**)&resultBuf, *owner);
-        core1_tlsAllocTag = savedTag;
+        tls_memContext = savedTag;
     } else {
         getAlias = 0;
     }
@@ -115,12 +115,12 @@ extern "C" void sub_140a16d00(void** owner /* src: GUESS (medium) */) {
         BSScript_NF_util_NativeFunctionBase_ctor(forceAlias, "ForceLocationTo", "LocationAlias", false, 1);
         forceAlias->_refCount = vtbl_14199aa60;
         forceAlias->callback = (void*)LocationAlias_ForceLocationTo;
-        unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (low)
-        core1_tlsAllocTag = 0x14;
+        unsigned savedTag = tls_memContext;  // src: GUESS (low)
+        tls_memContext = 0x14;
         forceAlias->returnType = 0;
         Struct_140a16d00_inner* inner = (Struct_140a16d00_inner*)forceAlias->paramTable;  // src: GUESS (low)
         inner->typeInfo = *BSScript_TypeTraits_BGSLocation_QTypeInfo((void**)&resultBuf, *owner);
-        core1_tlsAllocTag = savedTag;
+        tls_memContext = savedTag;
     } else {
         forceAlias = 0;
     }

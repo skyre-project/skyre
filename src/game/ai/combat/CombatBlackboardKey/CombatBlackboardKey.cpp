@@ -45,8 +45,8 @@ extern "C" long long DAT_14325437c;
 extern "C" int DAT_143254384;
 extern "C" void* DAT_143254388;
 extern "C" long long DAT_143254398;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) unsigned tls_memContext;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
@@ -56,8 +56,8 @@ extern "C" long long CombatBlackboardKey_ctor_108f0(char* self, CombatBlackboard
 namespace {
 struct TagScope {
     unsigned old;
-    TagScope(unsigned v) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    TagScope(unsigned v) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 extern "C" char DAT_141954090[];
@@ -71,8 +71,8 @@ extern "C" char DAT_14195ddf0[];
 namespace {
 struct TagScope_1408a6360 {
     unsigned old;
-    TagScope_1408a6360(unsigned v /* src: GUESS (low) */) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    ~TagScope_1408a6360() { core1_tlsAllocTag = old; }
+    TagScope_1408a6360(unsigned v /* src: GUESS (low) */) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope_1408a6360() { tls_memContext = old; }
 };
 }
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, unsigned n, unsigned elementSize, unsigned flags);  // 140639f00
@@ -108,7 +108,7 @@ CombatBlackboardKey* CombatBlackboardKey::Construct_14084c6c0(Opaque_14084c6c0_n
     (*(void**)this) = CombatBlackboardKey_AITimer_vftable;
     BSFixedString_ctor_b0f90((char**)(this + 1), (const char*)name);  // src: GUESS (low)
     TagScope tag(0x74);
-    if (CombatBlackboardKey_ctor_f3270_guard > boot_tls2a08) {
+    if (CombatBlackboardKey_ctor_f3270_guard > _Init_thread_epoch) {
         crt_Init_thread_header((int*)&CombatBlackboardKey_ctor_f3270_guard);
         if (CombatBlackboardKey_ctor_f3270_guard == -1) {
             CombatBlackboardKey_ctor_f3270_static_qword = 0;
@@ -148,7 +148,7 @@ CombatBlackboardKey* CombatBlackboardKey::Construct_140857c60(Opaque_140857c60_n
     BSFixedString_ctor_b0f90((char**)(this + 1), (const char*)name);  // src: GUESS (low)
     TagScope tag(0x74);
     // one-time init of the shared registry table, guarded by DAT_1432543a0
-    if (CombatBlackboardKey_ctor_f3270_guard > boot_tls2a08) {
+    if (CombatBlackboardKey_ctor_f3270_guard > _Init_thread_epoch) {
         crt_Init_thread_header((int*)&CombatBlackboardKey_ctor_f3270_guard);
         if (CombatBlackboardKey_ctor_f3270_guard == -1) {
             CombatBlackboardKey_ctor_f3270_static_qword = 0;
@@ -208,7 +208,7 @@ CombatBlackboardKey* CombatBlackboardKey::Construct_AITimer(Opaque_1408a6360_nam
     *((void**)this) = CombatBlackboardKey_BSTTuple_TESObjectREFR_Ptr_AITimeStamp_vftable;
     BSFixedString_ctor_b0f90((char**)(this + 1), (const char*)name_src);  // src: GUESS (low)
     TagScope_1408a6360 tag(0x74);  // src: GUESS (low)
-    if (CombatBlackboardKey_ctor_f3270_guard > boot_tls2a08) {
+    if (CombatBlackboardKey_ctor_f3270_guard > _Init_thread_epoch) {
         crt_Init_thread_header((int*)&CombatBlackboardKey_ctor_f3270_guard);
         if (CombatBlackboardKey_ctor_f3270_guard == -1) {
             CombatBlackboardKey_ctor_f3270_static_qword = 0;
@@ -258,7 +258,7 @@ CombatBlackboardKey* CombatBlackboardKey::Construct_1408f3270(Opaque_1408f3270_n
     (*(void**)this) = CombatBlackboardKey_float_vftable;
     BSFixedString_ctor_b0f90((char**)(this + 1), (const char*)name);  // src: GUESS (low)
     TagScope tag(0x74);  // src: GUESS (low)
-    if (CombatBlackboardKey_ctor_f3270_guard > boot_tls2a08) {
+    if (CombatBlackboardKey_ctor_f3270_guard > _Init_thread_epoch) {
         crt_Init_thread_header((int*)&CombatBlackboardKey_ctor_f3270_guard);
         if (CombatBlackboardKey_ctor_f3270_guard == -1) {
             CombatBlackboardKey_ctor_f3270_static_qword = 0;

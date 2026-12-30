@@ -30,7 +30,7 @@ void* PackageLocation_ctor_a33a0(void* mem, void* v);
 
 extern int DAT_14369ac98;
 extern MemoryManager DAT_14369a810;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 }
 namespace {
 
@@ -53,8 +53,8 @@ constexpr unsigned Chunk(const char (&letters)[5]) {
 
 struct MemoryTag {
     unsigned old;
-    __forceinline explicit MemoryTag(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~MemoryTag() { core1_tlsAllocTag = old; }
+    __forceinline explicit MemoryTag(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~MemoryTag() { tls_memContext = old; }
 };
 __forceinline void* Allocate(size_t size) {
     if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);

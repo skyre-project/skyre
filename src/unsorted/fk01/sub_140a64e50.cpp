@@ -35,7 +35,7 @@ extern "C" void BSScript_Variant_AtExit(void);  // 1417ad9c0
 extern "C" unsigned long long DAT_143259160;
 extern "C" unsigned long long DAT_143259168;
 extern "C" int DAT_143259170;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 namespace {
 
@@ -118,7 +118,7 @@ extern "C" unsigned int sub_140a64e50(NativeFunction2* boundFunction /* src: GUE
         ok = false;
     }
 
-    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > boot_tls2a08) {
+    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > _Init_thread_epoch) {
         InitGuard guard(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
         if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
             BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant = 0;

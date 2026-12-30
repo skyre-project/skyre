@@ -301,7 +301,7 @@ struct Guard {
 }
 extern "C" char DAT_143351138[];
 extern "C" int DAT_143351140;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" void dtor_1417b76f0(void);
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);  // 140eb0f90
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
@@ -717,7 +717,7 @@ bool MovementPlannerAgentNavmeshBounds::CheckPathAgainstPolygon(float* pos /* sr
 void* MovementPlannerAgentNavmeshBounds::GetName() {
     SKD_FN(14122d670);
     try {
-        if (MovementPlannerAgentNavmeshBounds_GetName_guard <= boot_tls2a08)
+        if (MovementPlannerAgentNavmeshBounds_GetName_guard <= _Init_thread_epoch)
             return MovementPlannerAgentNavmeshBounds_GetName_static_data;
         crt_Init_thread_header(&MovementPlannerAgentNavmeshBounds_GetName_guard);
         if (MovementPlannerAgentNavmeshBounds_GetName_guard != -1)

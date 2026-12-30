@@ -44,7 +44,7 @@ extern "C" int DAT_143337978;
 
 extern "C" char DAT_14369a810[];
 extern "C" int DAT_14369ac98;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
 
@@ -172,7 +172,7 @@ extern "C" void sub_1403ff650(Struct_1403ff650_a1* self /* src: GUESS (medium) *
     self->layer = layer;
     CInfo cinfo(layer);
 
-    unsigned* tlsSlot = &core1_tlsAllocTag;
+    unsigned* tlsSlot = &tls_memContext;
     unsigned oldTag = *tlsSlot;
     *tlsSlot = 0x35;
 

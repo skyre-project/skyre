@@ -33,12 +33,12 @@ extern "C" char DAT_141a59378[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiExtraDataController_CopyMembers(void* self, void* p, void* arg);  // 140f96db0
 namespace {
-extern "C" __declspec(thread) unsigned tls_tag_768;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 struct TagScope {
     unsigned old;
-    TagScope(unsigned v /* src: GUESS (low) */) : old(tls_tag_768) { tls_tag_768 = v; }
-    ~TagScope() { tls_tag_768 = old; }
+    TagScope(unsigned v /* src: GUESS (low) */) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100

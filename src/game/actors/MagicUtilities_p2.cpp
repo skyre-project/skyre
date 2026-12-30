@@ -50,7 +50,7 @@ struct Ref {
 #pragma pack(push, 1)
 #pragma pack(pop)
 namespace {
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 }
 #pragma comment(linker, "/alternatename:sub_1406797a0_ret=Actor_GetLevel")
 

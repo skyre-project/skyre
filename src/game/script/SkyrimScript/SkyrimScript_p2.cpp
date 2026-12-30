@@ -281,15 +281,15 @@ bool SkyrimScript::LoadKeyedPointerArray(BSMemStorage* stream /* src: GUESS (med
 // static
 void SkyrimScript::CloseLog() {
     SKD_FN(140a21250);
-    const unsigned int outerTag = core1_tlsAllocTag;
-    core1_tlsAllocTag = 0x19;
+    const unsigned int outerTag = tls_memContext;
+    tls_memContext = 0x19;
     spinlock::Lock(&g_Papyrus_Debug_DumpAliasData_data);
     if (ScriptLog* log = g_pScriptLog) {
         SkyrimScript_Log_Close(log);
         operator_delete_sized(log, 0x58);
     }
     spinlock::Unlock(&g_Papyrus_Debug_DumpAliasData_data);
-    core1_tlsAllocTag = outerTag;
+    tls_memContext = outerTag;
 }
 
 // sub_140a412e0  name: SkyrimScript::BindTESObjectLIGHToScript  // src: GUESS (confidence: medium) (not in the LE map; the natives of that script class; follows its ...TypeToScript in the exe)

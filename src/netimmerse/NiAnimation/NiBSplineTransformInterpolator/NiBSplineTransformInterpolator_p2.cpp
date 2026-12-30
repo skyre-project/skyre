@@ -22,17 +22,17 @@ extern "C" NiBSplineInterpolator* NiBSplineInterpolator_ctor(NiBSplineInterpolat
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141a58a80[];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 #define F(T, o) (*(T*)(d + (o)))
 namespace {
 // Saves the current alloc tag and restores it when the scope exits.
 struct TagScope {
     unsigned old;
     TagScope(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    ~TagScope() { tls_memContext = old; }
 };
 // Raw 0x60-byte NiBSplineTransformInterpolator storage; fields are written by offset.
 struct Obj {
@@ -61,10 +61,10 @@ namespace {
 struct TagScope_140f7bd60 {
     unsigned old;
     TagScope_140f7bd60(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_140f7bd60() { core1_tlsAllocTag = old; }
+    ~TagScope_140f7bd60() { tls_memContext = old; }
 };
 struct Obj_140f7bd60 {
     union {

@@ -229,7 +229,7 @@ extern char vtbl_1417efb40[];
 extern char vtbl_1417e1408[];
 extern char DAT_143259160[];
 extern int DAT_143259170;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 }
 namespace {
 
@@ -274,7 +274,7 @@ struct Struct_1414de9a0_a1 {
 };
 static_assert(sizeof(Struct_1414de9a0_a1) == 0x78, "Struct_1414de9a0_a1 layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 struct IAllocatorFunctor;
 extern "C" void BSTArrayBase_SetAllocSize(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned n, unsigned elem);
 extern "C" long long BSScript_LinkerProcessor_LoadAndLinkClass(void* self, void* name, long long root);
@@ -792,7 +792,7 @@ unsigned long long BSScript__LinkerProcessor::ConvertInitialValues(BSScript__Unl
                                         variableName, (const char*)scriptUnlinkedTypesObject->className.data);
                     BSScript_ErrorLogger_PostError_99d90((char*)this->errorHandler, Buffer, 2);
                     succeeded = 0;
-                    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > boot_tls2a08) {
+                    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > _Init_thread_epoch) {
                         crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
                         if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
                             ((Struct_1414df610_DAT_143259160*)BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant)->variantType = 0;
@@ -881,7 +881,7 @@ unsigned int BSScript__LinkerProcessor::Process_1414de9a0(const char** className
     BSScript__LinkerProcessor* const self = (BSScript__LinkerProcessor*)((char*)this);
     char Buffer[0x400];
     unsigned char result;  // src: GUESS (medium)
-    unsigned* allocTagSlot = &core1_tlsAllocTag;  // src: GUESS (low)
+    unsigned* allocTagSlot = &tls_memContext;  // src: GUESS (low)
     unsigned prevAllocTag = *allocTagSlot;  // src: GUESS (medium)
     *allocTagSlot = 0x17;
     if (!self->loader) {
@@ -1275,7 +1275,7 @@ unsigned char BSScript__LinkerProcessor::ConvertState(Struct_1414dff80* classInf
 
     if ((u64*)cur != endPtr) {
         long long* classNamePtr = (long long*)&classInfo->className;
-        int* tlsEpoch = &boot_tls2a08;
+        int* tlsEpoch = &_Init_thread_epoch;
         while (1) {
             const char* fnName = nullptr;
             void* emptyStr = InputEvent_QUserEvent_7eed0();

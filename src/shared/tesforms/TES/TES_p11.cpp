@@ -65,7 +65,7 @@ extern "C" void TESModelDB_TESQueuedHandles_AddRequest(void*, void*, void*);  //
 extern "C" void QueuedFile_QueueMe(void*);  // 140fc7a60
 extern "C" extern char vtbl_1417f41d0[];
 extern "C" extern TESDataHandler* DAT_14219ded8;
-extern "C" __declspec(thread) unsigned h10_tls5d4;
+extern "C" __declspec(thread) unsigned tls_textureReadLevel;
 // module TLS dword at +0x5d4
 struct QColl {
     void* vt;
@@ -191,7 +191,7 @@ void TES::PreloadAddonNodes() {
         if (oldHandle && _InterlockedExchangeAdd(&oldHandle->rc, -1) == 1)
             ((PolymorphicObject*)oldHandle)->DeletingDtor(1);
     }
-    unsigned tlsValue = h10_tls5d4;  // src: GUESS (low) (module TLS dword read once before the loop)
+    unsigned tlsValue = tls_textureReadLevel;  // src: GUESS (low) (module TLS dword read once before the loop)
     QColl coll;  // src: GUESS (medium) (collection passed to the request helper)
     coll.owner = (RefObj*)this->preloadedAddonNodes;
     coll.vt = vtbl_1417f41d0;

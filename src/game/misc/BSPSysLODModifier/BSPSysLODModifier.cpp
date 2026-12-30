@@ -14,7 +14,7 @@
 #include "types/NiParticleSystem.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141b4dfb0[];
@@ -24,8 +24,8 @@ namespace {
 
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope() { tls_memContext = old; }
 };
 
 struct BSPSysLODModifier_14157dd20 {
@@ -72,15 +72,14 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 struct MemoryManager;
 // 140cde250
 namespace {
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // module TLS +0x768
 
 struct TagScope_14157e110 {
     unsigned old;  // src: GUESS (medium)
     TagScope_14157e110(unsigned v /* src: GUESS (medium) */) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_14157e110() { core1_tlsAllocTag = old; }
+    ~TagScope_14157e110() { tls_memContext = old; }
 };
 }
 

@@ -9,7 +9,7 @@ extern "C" void BSFixedString_Release_On_a1ea0();  // 1417a1ea0
 
 extern "C" char* DAT_143254cb8;
 extern "C" int DAT_143254cc0;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 namespace {
 struct InitAbortGuard {

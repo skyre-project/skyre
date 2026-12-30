@@ -75,13 +75,13 @@ extern "C" void TESForm_AddCompileIndex(unsigned* hdr, TESFile* ctx);  // 1401e6
 extern "C" void BSTHashMap_u32_u64_Insert(void* a, void* b, void* c, void* d);  // 1403228d0
 extern "C" char DAT_14207e298[];
 namespace {
-extern "C" __declspec(thread) unsigned g_tlsTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 struct TagScope_1403225d0 {
     unsigned* slot;
     unsigned old;
     TagScope_1403225d0(unsigned v) {
-        slot = &g_tlsTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = v;
     }

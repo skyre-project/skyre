@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_1411f3a00_mutex) == 0x8, "Struct_1411f3a00_mutex lay
 // Opaque_140659a50_arg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140659a50_arg;
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
 extern "C" unsigned int PathManagerImpl_RequestPause(void* self);  // 1411f60b0
 extern "C" void PathManagerImpl_Update(void* self, void* pool);  // 1411f59b0
@@ -25,8 +25,8 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
 
 extern "C" void sub_1411f3a00(Struct_1411f2e50* objRef /* src: GUESS (medium) */) {
-    unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (high) (saved and restored around the body)
-    core1_tlsAllocTag = 0x4e;
+    unsigned savedTag = tls_memContext;  // src: GUESS (high) (saved and restored around the body)
+    tls_memContext = 0x4e;
     Struct_1411f3000* obj = objRef->impl;  // src: GUESS (medium) (object pointer loaded from the parameter)
     Struct_1411f3a00_mutex* mutex = (Struct_1411f3a00_mutex*)&(*(uint32_t*)&obj->lock);  // src: GUESS (medium) (lock lives at +0x40)
     BSRecursiveLock_Lock(mutex, 0);  // BSRecursiveLock::Lock
@@ -54,9 +54,9 @@ extern "C" void sub_1411f3a00(Struct_1411f2e50* objRef /* src: GUESS (medium) */
             } else {
                 _InterlockedDecrement((volatile long*)&mutex->lockCount);
             }
-            core1_tlsAllocTag = savedTag;
+            tls_memContext = savedTag;
             return;
         }
     }
-    core1_tlsAllocTag = savedTag;
+    tls_memContext = savedTag;
 }

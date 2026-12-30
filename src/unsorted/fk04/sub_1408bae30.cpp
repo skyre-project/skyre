@@ -60,7 +60,7 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* hand
 extern "C" void CombatBehaviorThread_Ascend(void* a);  // 140872fa0
 extern "C" void CombatBehaviorContextMelee_FinishedAttack(void* self);  // 1408b8b40
 
-extern "C" __declspec(thread) char* tls_slot_6a0;
+extern "C" __declspec(thread) char* tls_currentThread;
 
 namespace {
 
@@ -93,7 +93,7 @@ struct CmdPair {
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_1408bae30() {
-    Struct_1408bae30_tlsPtr* tlsPtr = (Struct_1408bae30_tlsPtr*)&tls_slot_6a0;
+    Struct_1408bae30_tlsPtr* tlsPtr = (Struct_1408bae30_tlsPtr*)&tls_currentThread;
     Struct_1408bae30_v1* state = (Struct_1408bae30_v1*)((Struct_1408bae30_unk158*)tlsPtr->thread->unk158)->context;
     Opaque_1408bae30_v2* target = nullptr;
 

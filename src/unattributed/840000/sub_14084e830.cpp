@@ -1,7 +1,7 @@
 // name: CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterReanimate>::GetObjectType  // src: LE_MAP (?GetObjectType@?$CombatInventoryItemMagicT@VCombatInventoryItemPotion@@VCombatMagicCasterReanimate@@@@UBEIXZ, matched by vtable slot 0x2 of ?$CombatInventoryItemMagicT@VCombatInventoryItemPotion@@VCombatMagicCasterReanimate@@)
 // Magic-static accessor: combined 32-bit type key = hash("CombatInventoryItemMagicT") ^ sub_1408505f0 ^ sub_140850bf0.
 #include "global_names.h"  // global names
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" int DAT_1432546c0;
 extern "C" unsigned DAT_1432546bc;
 

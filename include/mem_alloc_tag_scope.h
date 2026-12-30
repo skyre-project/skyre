@@ -6,7 +6,7 @@ struct MemoryManager; extern "C" MemoryManager DAT_14369a810;
 extern "C" int  DAT_14369ac98;
 extern "C" void  MemoryManager_OneTimeInit(void*, void*);  // 140cde810: MM singleton lazy init
 extern "C" void* MemoryManager_Allocate_size_align_aligned(void*, unsigned long long, int, int);  // 140cde250: MM::Allocate(size, align, aligned)
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;             // module-TLS +0x768
+extern "C" __declspec(thread) unsigned tls_memContext;             // module-TLS +0x768
 
 namespace {
 static __forceinline void* MMAlloc(unsigned long long size) {
@@ -15,7 +15,7 @@ static __forceinline void* MMAlloc(unsigned long long size) {
 }
 struct TagScope {
   unsigned old;
-  TagScope(unsigned v) { old = core1_tlsAllocTag; core1_tlsAllocTag = v; }
-  ~TagScope() { core1_tlsAllocTag = old; }
+  TagScope(unsigned v) { old = tls_memContext; tls_memContext = v; }
+  ~TagScope() { tls_memContext = old; }
 };
 }

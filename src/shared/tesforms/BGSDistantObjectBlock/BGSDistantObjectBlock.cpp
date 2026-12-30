@@ -34,8 +34,8 @@ static_assert(sizeof(Struct_140505220_newNode) == 0xC, "Struct_140505220_newNode
 // Opaque_140505220_terrainNode: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140505220_terrainNode;
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) unsigned tls_memContext;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
@@ -61,11 +61,11 @@ extern "C" char DAT_1431eeaf0[];
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) noexcept : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) noexcept : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() noexcept {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }
@@ -75,8 +75,8 @@ extern "C" void NiAVObject_Update(NiAVObject* self, NiUpdateData* data);  // 140
 namespace {
 struct TagScope_140505710 {
     unsigned old;
-    TagScope_140505710(unsigned v) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    ~TagScope_140505710() { core1_tlsAllocTag = old; }
+    TagScope_140505710(unsigned v) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope_140505710() { tls_memContext = old; }
 };
 }
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
@@ -117,11 +117,11 @@ namespace {
 
 struct TagScope_140505970 {
     unsigned old;
-    __forceinline TagScope_140505970(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_140505970(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_140505970() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -148,7 +148,7 @@ struct AlphaProp {
 };
 
 __forceinline void InitStaticStr(int* guard, char** strOut, const char* lit, void (*dtor)(void)) {
-    if (*guard > boot_tls2a08) {
+    if (*guard > _Init_thread_epoch) {
         crt_Init_thread_header(guard);
         if (*guard == -1) {
             BSFixedString_ctor_b0f90(strOut, lit);
@@ -172,8 +172,8 @@ BGSDistantObjectBlock* BGSDistantObjectBlock::Ctor(Opaque_140505220_terrainNode*
     this->node = nullptr;
     *(unsigned short*)&this->doneLoading = 0;
     *(unsigned char*)&this->prepared = 0;
-    unsigned prevTag = core1_tlsAllocTag;  // src: GUESS (medium) (saved and restored around the ctor)
-    core1_tlsAllocTag = 0x58;
+    unsigned prevTag = tls_memContext;  // src: GUESS (medium) (saved and restored around the ctor)
+    tls_memContext = 0x58;
     NiObject* topObj = (NiObject*)*(char**)arLoadedStream->topObjects.data;  // src: GUESS (medium) (first top object of the stream)
     if (topObj->AsNode()) {
         Struct_140505220_newNode* newNode = (Struct_140505220_newNode*)*(char**)arLoadedStream->topObjects.data;  // src: GUESS (medium) (node being referenced)
@@ -188,17 +188,17 @@ BGSDistantObjectBlock* BGSDistantObjectBlock::Ctor(Opaque_140505220_terrainNode*
         NiNode* node = this->node;  // src: GUESS (medium) (node the ctor queries)
         if (node->AsMultiBoundNode()) {
             if (this->node) {
-                unsigned innerPrevTag = core1_tlsAllocTag;  // src: GUESS (low) (tag saved for notify)
-                core1_tlsAllocTag = 0x58;
+                unsigned innerPrevTag = tls_memContext;  // src: GUESS (low) (tag saved for notify)
+                tls_memContext = 0x58;
                 if (BGSTerrainManager_spLODObjectRoot)
                     ((NiNode*)BGSTerrainManager_spLODObjectRoot)->DetachChild2(this->node);
-                core1_tlsAllocTag = innerPrevTag;
+                tls_memContext = innerPrevTag;
             }
             *(unsigned char*)&this->attached = 0;
         }
     }
     if (!g_BGSDistantObjectBlock_ptr) {
-        if (BGSDistantObjectBlock_Ctor_guard > boot_tls2a08) {
+        if (BGSDistantObjectBlock_Ctor_guard > _Init_thread_epoch) {
             crt_Init_thread_header(&BGSDistantObjectBlock_Ctor_guard);
             if (BGSDistantObjectBlock_Ctor_guard == -1) {
                 BSFixedString_ctor_b0f90((char**)g_strSnowLODMaterial, "SnowLODMaterial");
@@ -213,7 +213,7 @@ BGSDistantObjectBlock* BGSDistantObjectBlock::Ctor(Opaque_140505220_terrainNode*
         g_BGSDistantObjectBlock_ptr = cur;
     }
     if (!g_BGSDistantObjectBlock_ptr_2) {
-        if (BGSDistantObjectBlock_Ctor_guard_2 > boot_tls2a08) {
+        if (BGSDistantObjectBlock_Ctor_guard_2 > _Init_thread_epoch) {
             crt_Init_thread_header(&BGSDistantObjectBlock_Ctor_guard_2);
             if (BGSDistantObjectBlock_Ctor_guard_2 == -1) {
                 BSFixedString_ctor_b0f90((char**)g_strSnowLODMaterialHD, "SnowLODMaterialHD");
@@ -229,7 +229,7 @@ BGSDistantObjectBlock* BGSDistantObjectBlock::Ctor(Opaque_140505220_terrainNode*
     }
     void* ashMat = g_BGSDistantObjectBlock_ptr_3;  // src: GUESS (medium) (AshLODMaterial)
     if (!g_BGSDistantObjectBlock_ptr_3) {
-        if (BGSDistantObjectBlock_Ctor_guard_3 > boot_tls2a08) {
+        if (BGSDistantObjectBlock_Ctor_guard_3 > _Init_thread_epoch) {
             crt_Init_thread_header(&BGSDistantObjectBlock_Ctor_guard_3);
             if (BGSDistantObjectBlock_Ctor_guard_3 == -1) {
                 BSFixedString_ctor_b0f90((char**)g_strAshLODMaterial, "AshLODMaterial");
@@ -245,7 +245,7 @@ BGSDistantObjectBlock* BGSDistantObjectBlock::Ctor(Opaque_140505220_terrainNode*
     }
     void* ashMatHD = g_BGSDistantObjectBlock_ptr_4;  // src: GUESS (medium) (AshLODMaterialHD)
     if (!g_BGSDistantObjectBlock_ptr_4) {
-        if (BGSDistantObjectBlock_Ctor_guard_4 > boot_tls2a08) {
+        if (BGSDistantObjectBlock_Ctor_guard_4 > _Init_thread_epoch) {
             crt_Init_thread_header(&BGSDistantObjectBlock_Ctor_guard_4);
             if (BGSDistantObjectBlock_Ctor_guard_4 == -1) {
                 BSFixedString_ctor_b0f90((char**)g_strAshLODMaterialHD, "AshLODMaterialHD");
@@ -264,7 +264,7 @@ BGSDistantObjectBlock* BGSDistantObjectBlock::Ctor(Opaque_140505220_terrainNode*
         g_BGSDistantObjectBlock_ptr_3 = g_BGSDistantObjectBlock_ptr;
         g_BGSDistantObjectBlock_ptr_4 = g_BGSDistantObjectBlock_ptr_2;
     }
-    core1_tlsAllocTag = prevTag;
+    tls_memContext = prevTag;
     return this;
 }
 
@@ -272,8 +272,8 @@ namespace {
 // restores the TLS allocation tag of the scope when the call in it has returned or thrown
 struct TagScope_1405055f0 {
     unsigned old;
-    explicit TagScope_1405055f0(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    ~TagScope_1405055f0() { core1_tlsAllocTag = old; }
+    explicit TagScope_1405055f0(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    ~TagScope_1405055f0() { tls_memContext = old; }
 };
 }
 

@@ -13,16 +13,16 @@ static_assert(sizeof(Struct_1407e3800_self) == 0x20, "Struct_1407e3800_self layo
 }
 
 extern "C" void sub_1407e39d0(void* array /* src: GUESS (medium) */, unsigned int index /* src: GUESS (medium) */) throw(...);
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
 struct TagScope {
     unsigned old;  // src: GUESS (medium)
-    __forceinline TagScope(unsigned tag /* src: GUESS (medium) */) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag /* src: GUESS (medium) */) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }  // namespace

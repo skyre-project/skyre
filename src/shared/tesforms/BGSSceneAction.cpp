@@ -15,7 +15,7 @@
 #include "global_names.h"  // global names
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" char DAT_141859580[];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" char vtbl_1418596d0[];
@@ -181,7 +181,7 @@ BGSSceneAction* BGSSceneAction::DeletingDtor(unsigned int flags /* src: GUESS (h
 // static
 BGSSceneAction* BGSSceneAction::CreateAction(int actionType /* src: GUESS (high) */) {
     SKD_FN(1403aabb0);
-    unsigned* tlsTag = &core1_tlsAllocTag;  // src: GUESS (medium)
+    unsigned* tlsTag = &tls_memContext;  // src: GUESS (medium)
     unsigned savedTag = *tlsTag;  // src: GUESS (medium)
     *tlsTag = 0x6E;
     BGSSceneActionTimer* result = 0;  // src: GUESS (medium)

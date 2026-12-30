@@ -405,11 +405,11 @@ extern "C" void NiAVObject_UpdateTreeRecursive_d67d0(NiObject* obj);  // 1402d67
 namespace {
 struct TagScope_1402d67d0 {
     unsigned old;
-    __forceinline TagScope_1402d67d0(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1402d67d0(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1402d67d0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -467,7 +467,7 @@ struct TagScope_14105c060 {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope_14105c060(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }

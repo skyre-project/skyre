@@ -10,12 +10,12 @@
 extern "C" UIMessageQueue* DAT_1421a05c0;
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
 namespace {
-extern "C" __declspec(thread) unsigned cellaudit_tls768;  // module TLS +0x768: the allocation-tag word
+extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768: the allocation-tag word
 
 struct TagScope {
     unsigned saved;
-    explicit TagScope(unsigned v) : saved(cellaudit_tls768) { cellaudit_tls768 = v; }
-    ~TagScope() { cellaudit_tls768 = saved; }
+    explicit TagScope(unsigned v) : saved(tls_memContext) { tls_memContext = v; }
+    ~TagScope() { tls_memContext = saved; }
 };
 }
 namespace {

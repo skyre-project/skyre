@@ -254,7 +254,6 @@ extern "C" void BSPathingLocation_dtor_b6ab0(void* p);  // 1411b6ab0
 extern "C" float DAT_1420a15b8;
 extern "C" float DAT_1420a1e28;
 extern "C" float DAT_1420a1e58;
-extern "C" __declspec(thread) char* tls_6a0_tls6a0;
 namespace {
 
 struct RefPair {
@@ -345,7 +344,7 @@ void CombatBehaviorCircle::Update() {
 
     int moveState = ((Struct_1408850a0_ctx*)this)->path->unk14;  // src: GUESS (medium)
     if (moveState == 5) {
-        char* tlsObj = tls_6a0_tls6a0;  // src: GUESS (medium)
+        char* tlsObj = tls_currentThread;  // src: GUESS (medium)
         ((void (*)(char* a, char* b))CombatBehaviorThread_SetStatus)(tlsObj, (char*)1);
         ((void (*)(char* a))CombatBehaviorThread_Ascend)(tlsObj);
         return;
@@ -353,13 +352,13 @@ void CombatBehaviorCircle::Update() {
 
     // States 1..3 only; otherwise bail out (or target-changed check).
     if ((unsigned int)(moveState - 1) > 2 || CombatBehavior_CheckTargetChanged()) {
-        ((void (*)(char* a))CombatBehaviorThread_Ascend)(tls_6a0_tls6a0);
+        ((void (*)(char* a))CombatBehaviorThread_Ascend)(tls_currentThread);
         return;
     }
 
     float elapsed = AITimer_fTimer - ((Struct_1408850a0_ctx*)this)->lastCheckTime;  // src: GUESS (medium)
     if (elapsed > ((Struct_1408850a0_ctx*)this)->checkInterval) {
-        Struct_1408850a0_tlsObj* tlsObj = (Struct_1408850a0_tlsObj*)tls_6a0_tls6a0;  // src: GUESS (medium)
+        Struct_1408850a0_tlsObj* tlsObj = (Struct_1408850a0_tlsObj*)tls_currentThread;  // src: GUESS (medium)
         Struct_1408850a0_sub* sub = (Struct_1408850a0_sub*)((Struct_1408850a0_unk158*)tlsObj->behaviorContext)->combatController;  // src: GUESS (low)
 
         RefPair pair1;
@@ -379,7 +378,7 @@ void CombatBehaviorCircle::Update() {
         if (primaryId != 0) {
             BSPointerHandleManagerInterface_GetSmartPointer_676c0(&pair1.h, &primaryGuard.ref);
             primaryRef = (TESObjectREFR*)primaryGuard.ref;
-            tlsObj = (Struct_1408850a0_tlsObj*)tls_6a0_tls6a0;
+            tlsObj = (Struct_1408850a0_tlsObj*)tls_currentThread;
         }
         primaryGuard.ptr = (char*)primaryRef;
 
@@ -406,15 +405,15 @@ void CombatBehaviorCircle::Update() {
 
         // Distance between the two resolved refs, compared against a per-config reach.
         float goalDist = CombatNavmeshSearchT_Distance((char*)primaryRef, secondaryRef, fCombatAnticipateTime);  // src: GUESS (medium)
-        Struct_1408850a0_cfg* cfg = (Struct_1408850a0_cfg*)((Struct_1408850a0_x20*)(((Struct_1408850a0_unk158_c*)(((Struct_1408850a0_tlsObj*)tls_6a0_tls6a0)->behaviorContext))->combatController))->unk10;  // src: GUESS (low)
+        Struct_1408850a0_cfg* cfg = (Struct_1408850a0_cfg*)((Struct_1408850a0_x20*)(((Struct_1408850a0_unk158_c*)(((Struct_1408850a0_tlsObj*)tls_currentThread)->behaviorContext))->combatController))->unk10;  // src: GUESS (low)
         float reachScale = cfg->reachScale;  // src: GUESS (low)
         if (goalDist > fCombatCircleDistanceMax + cfg->distanceMargin) {
             CombatPath_Stop((long long*)((Struct_1408850a0_ctx*)this)->path);
-            ((void (*)(char* a))CombatBehaviorThread_Ascend)(tls_6a0_tls6a0);
+            ((void (*)(char* a))CombatBehaviorThread_Ascend)(tls_currentThread);
         } else {
             TempPoint pt;
             if ((uint8_t)CombatPath_GetPathDestination(((Struct_1408850a0_ctx*)this)->path, &pt)) {
-                Struct_1408c85a0* sub3 = (Struct_1408c85a0*)((Struct_1408850a0_unk158_b*)(((Struct_1408850a0_tlsObj*)tls_6a0_tls6a0)->behaviorContext))->combatController;  // src: GUESS (low)
+                Struct_1408c85a0* sub3 = (Struct_1408c85a0*)((Struct_1408850a0_unk158_b*)(((Struct_1408850a0_tlsObj*)tls_currentThread)->behaviorContext))->combatController;  // src: GUESS (low)
                 RefPair pair3;
                 Struct_1408850a0_p3* pointRef;
                 unsigned pointId;
@@ -444,7 +443,7 @@ void CombatBehaviorCircle::Update() {
                 float dx = pointRef->positionX - pt.x;  // src: GUESS (medium)
                 if (dx * dx + dy * dy + dz * dz < threshold * threshold) {
                     CombatPath_Stop((long long*)((Struct_1408850a0_ctx*)this)->path);
-                    ((void (*)(char* a))CombatBehaviorThread_Ascend)(tls_6a0_tls6a0);
+                    ((void (*)(char* a))CombatBehaviorThread_Ascend)(tls_currentThread);
                 }
             }
         }

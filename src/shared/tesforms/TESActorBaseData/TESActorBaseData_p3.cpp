@@ -106,7 +106,7 @@ struct TagScope_1401dc840 {
     ~TagScope_1401dc840() { *p = old; }
 };
 }
-extern "C" __declspec(thread) unsigned bsa43_tlsFlags670;
+extern "C" __declspec(thread) unsigned tls_threadSpecificFlags;
 extern "C" BGSSaveLoadGame* DAT_143223e18;
 extern "C" char vtbl_1417efb40[];
 extern "C" char vtbl_1417e1408[];
@@ -295,7 +295,7 @@ void TESActorBaseData::CalcTemplateForRef(void** ref, bool keepState) {
         ((TESObjectREFR*)ref)->SetDelete(true);  // class: GUESS (confidence: low) (read, not recorded)
         return;
     }
-    if ((!pSaveLoadGame || !((unsigned char)(bsa43_tlsFlags670 >> 2) & 1)) && CallSlot<void*>(&TESObjectREFR_vtbl::Get3D2, ref)) {  // class: GUESS (confidence: medium) (read, not recorded)
+    if ((!pSaveLoadGame || !((unsigned char)(tls_threadSpecificFlags >> 2) & 1)) && CallSlot<void*>(&TESObjectREFR_vtbl::Get3D2, ref)) {  // class: GUESS (confidence: medium) (read, not recorded)
         char* actor = ((Struct_1401dcba0_ref_v*)ref)->formType == '>' ? (char*)ref : 0;
         if (actor && ((Struct_1401dcba0_ref_v*)ref)->currentProcess) CallSlot<void*>(&Actor_vtbl::MovetoLow, ref);  // class: GUESS (confidence: medium) (read, not recorded)
         RefLock* lk = (RefLock*)((Struct_1401dcba0_ref*)ref)->referenceLock;
@@ -326,16 +326,16 @@ unlocked:
     TESForm* npc;
     {
         TagScope tag2(0x67);
-        unsigned char old = *(unsigned char*)&bsa43_tlsFlags670;
-        bsa43_tlsFlags670 |= 1;  // temporary NPC is created with flag bit 0 set
+        unsigned char old = *(unsigned char*)&tls_threadSpecificFlags;
+        tls_threadSpecificFlags |= 1;  // temporary NPC is created with flag bit 0 set
         npc = (TESForm*)TESDataHandler_CreateFormOfType(baseForm->formType);
         npc->Copy(baseForm);
         void** tpl = &((Struct_1401dcba0_npc*)npc)->actorBaseData;
         ((TESActorBaseData*)tpl)->CopyFromTemplateForms((void*)calcedNpc);
         if (!(~old & 1))
-            bsa43_tlsFlags670 |= 1;
+            tls_threadSpecificFlags |= 1;
         else
-            bsa43_tlsFlags670 &= 0xfffffffe;
+            tls_threadSpecificFlags &= 0xfffffffe;
     }
     TESObjectREFR_SetLeveledCreature(ref, baseForm, calcedNpc);  // src: GUESS (low)
     ((TESObjectREFR*)ref)->SetObjectReference((TESBoundObject*)npc);  // class: RECORDED (receiver seen in the original game)

@@ -34,7 +34,7 @@ extern "C" void BSFixedString_Release_On_c0650();  // 1417c0650
 extern "C" void* DAT_1433d38e8;
 extern "C" uint64_t DAT_1433d38f0;
 extern "C" int DAT_1433d38f8;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 namespace {
 
@@ -125,7 +125,7 @@ extern "C" bool sub_1414a1660(TypeObj** lhs /* src: GUESS (medium) */, TypeObj**
                 if (idx1 < (unsigned int)lhsObj->endIdx) {
                     lhsEntry = (void**)(lhsObj->entries + ((uint64_t)idx1 << 4));
                 } else {
-                    if (BSScript_Internal_StackIndexMap_GetIndex_guard > boot_tls2a08) {
+                    if (BSScript_Internal_StackIndexMap_GetIndex_guard > _Init_thread_epoch) {
                         crt_Init_thread_header(&BSScript_Internal_StackIndexMap_GetIndex_guard);
                         if (BSScript_Internal_StackIndexMap_GetIndex_guard == -1) {
                             BSFixedString_ctor_b1040(&BSScript_Internal_StackIndexMap_GetIndex_static_BSFixedString, (void* const*)InputEvent_QUserEvent_7eed0());
@@ -144,7 +144,7 @@ extern "C" bool sub_1414a1660(TypeObj** lhs /* src: GUESS (medium) */, TypeObj**
                 if (idx2 < (unsigned int)rhsObj->endIdx) {
                     rhsEntry = (void**)(rhsObj->entries + ((uint64_t)idx2 << 4));
                 } else {
-                    if (BSScript_Internal_StackIndexMap_GetIndex_guard > boot_tls2a08) {
+                    if (BSScript_Internal_StackIndexMap_GetIndex_guard > _Init_thread_epoch) {
                         crt_Init_thread_header(&BSScript_Internal_StackIndexMap_GetIndex_guard);
                         if (BSScript_Internal_StackIndexMap_GetIndex_guard == -1) {
                             BSFixedString_ctor_b1040(&BSScript_Internal_StackIndexMap_GetIndex_static_BSFixedString, (void* const*)InputEvent_QUserEvent_7eed0());

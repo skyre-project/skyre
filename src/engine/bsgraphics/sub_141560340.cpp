@@ -22,7 +22,7 @@ extern "C" void* DAT_1436939e0;
 extern "C" int DAT_1420d696c;
 extern "C" unsigned char DAT_143336405;
 extern "C" char DAT_143331f40[];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" void sub_141578e10();
 extern "C" long long BSShader_SetupGeometry(void* pass, BSShader* owner, unsigned char a3, unsigned int flags);  // 141562270
@@ -139,12 +139,12 @@ extern "C" long long  // Draws one pass: selects its shader if the last pass use
         if (BSRenderPass_GetAlphaProperty(pass)) sub_141578930(shader, BSRenderPass_GetAlphaProperty(pass), pass->shaderProperty);
         BSBatchRenderer_Draw(pass);
     } else {
-        const unsigned savedTag = core1_tlsAllocTag;
-        core1_tlsAllocTag = 0x1A;
+        const unsigned savedTag = tls_memContext;
+        tls_memContext = 0x1A;
         BSShader_SetupGeometry(pass, shader, usesAlphaTest || g_ToggleEarlyZ_Execute_flag, renderFlags);
         BSBatchRenderer_Draw(pass);
         const long long result = RestoreGeometry(pass, renderFlags);
-        core1_tlsAllocTag = savedTag;
+        tls_memContext = savedTag;
         return result;
     }
     return RestoreGeometry(pass, renderFlags);

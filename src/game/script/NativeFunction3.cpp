@@ -37,7 +37,7 @@ struct Struct_140a0c100_handle {
 static_assert(sizeof(Struct_140a0c100_handle) == 0x10, "Struct_140a0c100_handle layout");
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141996728[];
 extern "C" void* BSScript_NF_util_NativeFunctionBase_ctor(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np);  // 1414aa0f0
 extern "C" long long* BSScript_TypeTraits_TESForm_QTypeInfo(void* outRef, BSScript__IVirtualMachine* a2);  // 140a13140
@@ -57,7 +57,7 @@ NativeFunction3* NativeFunction3::Construct(long long name /* src: GUESS (medium
     } catch (...) { throw; }
     *(char**)self = vtbl_141996728;
     self_->unk50 = stored;
-    unsigned* tlsTag = &core1_tlsAllocTag;  // src: GUESS (medium)
+    unsigned* tlsTag = &tls_memContext;  // src: GUESS (medium)
     unsigned savedTag = *tlsTag;  // src: GUESS (medium)
     *tlsTag = 0x14;
     self_->unk28 = 0;
@@ -88,7 +88,7 @@ NativeFunction3* NativeFunction3::Construct_TESFaction(long long funcName /* src
     } catch (...) { throw; }
     self->vtbl = vtbl_1419a48f0;
     self->stub = owner;
-    unsigned* tlsTag = &core1_tlsAllocTag;  // src: GUESS (medium)
+    unsigned* tlsTag = &tls_memContext;  // src: GUESS (medium)
     unsigned savedTag = *tlsTag;  // src: GUESS (medium)
     *tlsTag = 0x14;
     self->_retType = 0;

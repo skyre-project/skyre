@@ -72,7 +72,7 @@ struct Struct_14030e510_item {
 static_assert(sizeof(Struct_14030e510_item) == 0x38, "Struct_14030e510_item layout");
 }
 
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 extern "C" const char* DAT_14207b9c8;
 extern "C" TESDataHandler* DAT_14219ded8;  // class: TESDataHandler (te: singleton (methods retail calls on it))
@@ -106,7 +106,7 @@ struct Point2D {
 }
 
 extern "C" char** sub_14030e510(TESWorldSpace* self /* src: GUESS (low) */, float* pos /* src: GUESS (medium) */, Point2D pt) {
-    if (TESWorldSpace_GetMapNameForLocation_guard > boot_tls2a08) {
+    if (TESWorldSpace_GetMapNameForLocation_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&TESWorldSpace_GetMapNameForLocation_guard);
         if (TESWorldSpace_GetMapNameForLocation_guard == -1) {
             try {

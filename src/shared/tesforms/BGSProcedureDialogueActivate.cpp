@@ -110,7 +110,7 @@ extern "C" float DAT_141820e34;
 extern "C" float DAT_1417e2820;
 extern "C" unsigned DAT_1420b3a70;
 extern "C" void* DAT_143230778;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct RefGuard {
     char* p;
@@ -132,11 +132,11 @@ struct RefGuard {
 struct TagScope {
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }

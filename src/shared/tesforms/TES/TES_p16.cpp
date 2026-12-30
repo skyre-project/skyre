@@ -107,7 +107,7 @@ unsigned* BSCRC32_CRC_4Bytes(unsigned*, unsigned);
 extern char DAT_1431df4d0[];
 extern unsigned DAT_142079eb0, DAT_142077768;
 }
-extern "C" __declspec(thread) char h10_tlsFlag5d8;
+extern "C" __declspec(thread) char tls_saveLoad;
 // module TLS byte at +0x5d8
 struct TableLock {
     void* l;
@@ -240,7 +240,7 @@ bool TES::AllCellsInGridLoaded(TESWorldSpace* world, int cx, int cy) {
                                 }
                             }
                             if (cell == 0) return false;
-                            if (((((Struct_1401aa880_cell*)cell)->formFlags >> 3) & 1) == 0 && h10_tlsFlag5d8 == 0) cell = 0;
+                            if (((((Struct_1401aa880_cell*)cell)->formFlags >> 3) & 1) == 0 && tls_saveLoad == 0) cell = 0;
                             if (cell == 0) return false;
                         }
                         if (g_TES_index == 0) return false;

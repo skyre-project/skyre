@@ -66,8 +66,8 @@ namespace {
 namespace {
 struct TagScope_140169500 {
     unsigned old;  // src: GUESS (medium)
-    __forceinline TagScope_140169500(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope_140169500() { core1_tlsAllocTag = old; }
+    __forceinline TagScope_140169500(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope_140169500() { tls_memContext = old; }
 };
 
 struct LockScope {

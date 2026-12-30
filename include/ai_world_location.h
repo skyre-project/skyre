@@ -14,7 +14,7 @@ extern "C" void TESForm_KeyedHandlerMap_AtExit();            // 14178af70: the d
 extern "C" char DAT_1431e77a8[];                             // the map, a function-local static
 extern "C" int DAT_1431e7948;                                // its guard
 extern "C" char DAT_1420b0f08[];                             // the mark for the end of a chain
-extern "C" __declspec(thread) int boot_tls2a08;              // _Init_thread_epoch
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 namespace ai_location {
 
@@ -39,7 +39,7 @@ static_assert(sizeof(CreatorMap) == 0x1A0, "creator map layout");
 
 __forceinline CreatorMap& Creators() {
     CreatorMap& map = *(CreatorMap*)DAT_1431e77a8;
-    if (DAT_1431e7948 > boot_tls2a08) {
+    if (DAT_1431e7948 > _Init_thread_epoch) {
         crt_Init_thread_header(&DAT_1431e7948);
         if (DAT_1431e7948 == -1) {
             memset(&map, 0, sizeof(map));

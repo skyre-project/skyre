@@ -120,7 +120,7 @@ static_assert(sizeof(Struct_140ee50f0_scrap) == 0x20, "Struct_140ee50f0_scrap la
 }
 extern "C" char vtbl_1417efb40[];
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void*, void*, unsigned int, unsigned int);  // 140ce0a20
-extern "C" __declspec(thread) char* bsr34_tls9c0;
+extern "C" __declspec(thread) char* tls_linkIDs;
 // module TLS +0x9c0
 namespace {
 typedef int (*ReadFn)(void*, void*, int, int*, int);
@@ -130,22 +130,22 @@ struct Functor {
 };
 }
 namespace {
-// Struct_140ee5390_bsr34_tls9c0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140ee5390_bsr34_tls9c0 {
+// Struct_140ee5390_linkIDs: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140ee5390_linkIDs {
     unsigned char _pad_0[0x8];
     void* linkIds;  // 08  src: GUESS (medium)
 };
-static_assert(sizeof(Struct_140ee5390_bsr34_tls9c0) == 0x10, "Struct_140ee5390_bsr34_tls9c0 layout");
+static_assert(sizeof(Struct_140ee5390_linkIDs) == 0x10, "Struct_140ee5390_linkIDs layout");
 }
 namespace {
-// Struct_140ee53f0_bsr34_tls9b8: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140ee53f0_bsr34_tls9b8 {
+// Struct_140ee53f0_linkIDBlocks: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140ee53f0_linkIDBlocks {
     unsigned char _pad_0[0x8];
     char* linkIdCounts;  // 08  src: GUESS (low)
 };
-static_assert(sizeof(Struct_140ee53f0_bsr34_tls9b8) == 0x10, "Struct_140ee53f0_bsr34_tls9b8 layout");
+static_assert(sizeof(Struct_140ee53f0_linkIDBlocks) == 0x10, "Struct_140ee53f0_linkIDBlocks layout");
 }
-extern "C" extern "C" __declspec(thread) char* bsr34_tls9b8;  // module TLS +0x9b8
+extern "C" extern "C" __declspec(thread) char* tls_linkIDBlocks;  // module TLS +0x9b8
 namespace {
 // Struct_140ee5430_scrap_3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ee5430_scrap_3 {
@@ -555,7 +555,7 @@ void NiStream::ReadLinkID() noexcept {
     uint32_t value;  // src: GUESS (medium)
     int bytesRead = ((ReadFn)stream->_readFn)(stream, &value, 4, &size, 1);  // src: GUESS (medium)
     *(int*)&stream->_absoluteCurrentPos += bytesRead;
-    Struct_140ee50f0* scrap = (Struct_140ee50f0*)bsr34_tls9c0;  // module TLS scrap block, src: GUESS (medium)
+    Struct_140ee50f0* scrap = (Struct_140ee50f0*)tls_linkIDs;  // module TLS scrap block, src: GUESS (medium)
     Functor functor;  // src: GUESS (medium)
     functor.vtbl = vtbl_1417efb40;
     functor.owner = scrap;
@@ -586,7 +586,7 @@ void* NiStream::GetObjectFromLinkID() {
     NiStreamData* s = (NiStreamData*)this;
     unsigned cursor = s->linkCursor;  // src: GUESS (high) read before advancing
     s->linkCursor = cursor + 1;
-    unsigned* linkIds = (unsigned int*)((Struct_140ee5390_bsr34_tls9c0*)bsr34_tls9c0)->linkIds;  // src: GUESS (medium) id list from TLS
+    unsigned* linkIds = (unsigned int*)((Struct_140ee5390_linkIDs*)tls_linkIDs)->linkIds;  // src: GUESS (medium) id list from TLS
     unsigned linkId = linkIds[cursor];  // src: GUESS (medium) id at cursor
     if (linkId == 0xFFFFFFFF) return 0;  // -1 marks end of links
     return s->objs.data[linkId];
@@ -599,7 +599,7 @@ unsigned NiStream::GetNumberOfLinkIDs() {
     SKD_FN(140ee53f0);
     unsigned idx = this->linkBlockIndex;  // src: GUESS (high) (cursor value before post-increment)
     this->linkBlockIndex = idx + 1;
-    return ((unsigned*)((Struct_140ee53f0_bsr34_tls9b8*)bsr34_tls9b8)->linkIdCounts)[idx];
+    return ((unsigned*)((Struct_140ee53f0_linkIDBlocks*)tls_linkIDBlocks)->linkIdCounts)[idx];
 }
 
 // sub_140ee5430  name: NiStream::SetNumberOfLinkIDs  // src: FO4_PDB (order: between 140ee5390 and 140ee57a0; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 114, here 117)

@@ -95,16 +95,16 @@ struct TagGuard {
 extern "C" long long NiAnimationKey_GuaranteeKeyAtStartAndEnd(long long, int, void*, void*, float, float);
 struct NiObject;
 extern "C" char vtbl_141a560e8[];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 // Scopes the thread-local allocation tag to 0x3f for the duration of the factory call.
 struct TagScope {
     unsigned old;
     TagScope(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    ~TagScope() { tls_memContext = old; }
 };
 // Raw 0x40-byte block; field offsets follow the NiTransformData layout (vtbl at 00, key arrays at 18-38).
 struct Obj {

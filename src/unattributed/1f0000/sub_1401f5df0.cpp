@@ -16,8 +16,8 @@ struct Struct_1401f5df0_multiTech {
 static_assert(sizeof(Struct_1401f5df0_multiTech) == 0x40, "Struct_1401f5df0_multiTech layout");
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // module TLS +0x768
-extern "C" __declspec(thread) int bootC_tls2a08;  // module TLS +0x2a08: _Init_thread_epoch
+extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
+extern "C" __declspec(thread) int _Init_thread_epoch;  // module TLS +0x2a08: _Init_thread_epoch
 
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c: _Init_thread_header
 extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac: _Init_thread_footer
@@ -62,17 +62,17 @@ namespace {
 struct TagScope {
     unsigned saved;  // src: GUESS (medium) previous TLS alloc tag, restored on scope exit
     __forceinline TagScope(unsigned tag /* src: GUESS (high) */) {
-        saved = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        saved = tls_memContext;
+        tls_memContext = tag;
     }
-    __forceinline ~TagScope() { core1_tlsAllocTag = saved; }
+    __forceinline ~TagScope() { tls_memContext = saved; }
 };
 
 static __forceinline void InitKey(int* guard /* src: GUESS (high) */,
                                   void* key /* src: GUESS (high) */,
                                   const char* name /* src: GUESS (high) */,
                                   void (*dtor)() /* src: GUESS (high) */) {
-    if (*guard > bootC_tls2a08) {
+    if (*guard > _Init_thread_epoch) {
         crt_Init_thread_header(guard);
         if (*guard == -1) {
             BSFixedString_ctor_b0f90(key, name);
@@ -86,7 +86,7 @@ static __forceinline void InitVptr(int* guard /* src: GUESS (high) */,
                                    void** obj /* src: GUESS (high) */,
                                    char* vt /* src: GUESS (high) */,
                                    void (*dtor)() /* src: GUESS (high) */) {
-    if (*guard > bootC_tls2a08) {
+    if (*guard > _Init_thread_epoch) {
         crt_Init_thread_header(guard);
         if (*guard == -1) {
             *obj = vt;
@@ -112,7 +112,7 @@ extern "C" void sub_1401f5df0(void) {
     InitKey(&engine_guard_4, g_strNamedNode, "NamedNode", AtExit_BSFixedString_41730);
     BSAttachTechniques_Register(g_strNamedNode, (BSAttachTechniques__BSAttachTechnique*)&g_BGSNamedNodeAttach);
 
-    if (engine_guard_5 > bootC_tls2a08) {
+    if (engine_guard_5 > _Init_thread_epoch) {
         crt_Init_thread_header(&engine_guard_5);
         if (engine_guard_5 == -1) {
             // Inline construction of BGSMultiTechniqueAttach: vptr, zeroed fields, self-pointing list head.

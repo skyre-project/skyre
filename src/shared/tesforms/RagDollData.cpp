@@ -199,15 +199,15 @@ extern "C" void ForceNoSyncRecursive(void* node, void* out);  // 14024c340
 extern "C" void BSFadeNode_SetFirstChildLocalRotation(NiObject* obj, void* arg);  // 14024c450
 extern "C" float DAT_14331c458[3];
 extern "C" char DAT_1420ced98[];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope {
     unsigned old;
     __forceinline TagScope(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+    __forceinline ~TagScope() { tls_memContext = old; }
 };
 struct LockGuard {
     volatile long* p;

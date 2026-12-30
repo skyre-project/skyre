@@ -10,14 +10,14 @@ extern "C" bool BSTScatterTable_InsertOrAssign_9c3a0(void*, const void*, const v
 extern "C" char DAT_1431a5738[];
 extern "C" char DAT_14207b720[];
 namespace {
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 struct TagScope {
     unsigned old;
     TagScope(unsigned t) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = t;
+        old = tls_memContext;
+        tls_memContext = t;
     }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    ~TagScope() { tls_memContext = old; }
 };
 struct GlobalLock {
     void* l;

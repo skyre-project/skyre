@@ -35,7 +35,7 @@ struct Struct_1402067f0_tableBase {
 };
 static_assert(sizeof(Struct_1402067f0_tableBase) == 0x28, "Struct_1402067f0_tableBase layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 struct IAllocatorFunctor;
 extern "C" {
 void BSReadWriteLock_ctor(void* p);
@@ -244,7 +244,7 @@ Struct_140206b80* BGSGrassManager::Construct() {
         BSTArrayBase_InitialReserve(&self->attachQueueCount, (IAllocatorFunctor*)&allocFunctor, 0x40, 8);  // src: GUESS (low)
     }
     self->grassNode = 0;
-    unsigned* tlsSlot = &core1_tlsAllocTag;  // src: GUESS (medium)
+    unsigned* tlsSlot = &tls_memContext;  // src: GUESS (medium)
     unsigned savedTag = *tlsSlot;  // src: GUESS (high)
     *tlsSlot = 0x22;
     bool useFlag = false;  // src: GUESS (low)
@@ -308,8 +308,8 @@ Struct_140206b80* BGSGrassManager::Construct() {
 unsigned BGSGrassManager::ProcessAttachQueue() {
     SKD_FN(140208b00);
     Struct_140206b80* self = (Struct_140206b80*)this;
-    unsigned saved = core1_tlsAllocTag;  // src: GUESS (high) previous alloc tag, restored on exit
-    core1_tlsAllocTag = 0x22;
+    unsigned saved = tls_memContext;  // src: GUESS (high) previous alloc tag, restored on exit
+    tls_memContext = 0x22;
     volatile long* spinLock = (volatile long*)&self->attachQueueLock;  // src: GUESS (medium) lock at this+0x40
     while (_InterlockedCompareExchange(spinLock, 1, 0))
         Sleep(0);
@@ -339,7 +339,7 @@ unsigned BGSGrassManager::ProcessAttachQueue() {
         *spinLock = 0;
         _mm_mfence();
     }
-    core1_tlsAllocTag = saved;
+    tls_memContext = saved;
     return saved;
 }
 
@@ -354,8 +354,8 @@ unsigned BGSGrassManager::ProcessAttachQueue() {
 unsigned BGSGrassManager::AddCellGrass(TESObjectCELL* arCell /* name src: FO4_PDB */, void* abCancel__p) {
     SKD_FN(140206d40);
     Struct_140206d40_a3* abCancel /* name src: FO4_PDB */ = (Struct_140206d40_a3*)abCancel__p;
-    unsigned saved = core1_tlsAllocTag;
-    core1_tlsAllocTag = 0x22;
+    unsigned saved = tls_memContext;
+    tls_memContext = 0x22;
     if (!abCancel->isCancelled) {
         Opaque_140206d40_g1* createGuard = 0;
         BSAutoLock_BSSpinLock_ctor((void**)&createGuard, (volatile unsigned long*)&arCell->grassCreateLock);
@@ -651,6 +651,6 @@ unsigned BGSGrassManager::AddCellGrass(TESObjectCELL* arCell /* name src: FO4_PD
         }
         unlockGuard(createGuard);
     }
-    core1_tlsAllocTag = saved;
+    tls_memContext = saved;
     return saved;
 }

@@ -11,7 +11,7 @@
 extern "C" long long bhkNiCollisionObject_CloneBodyReference_Thunk_5cd50(void*, void*, void*);  // 14105cd50
 extern "C" void bhkBlendCollisionObject_ForceUpdateWorldData(bhkNiCollisionObject* self);  // 14108d570
 extern "C" void sub_14108d610(bhkBlendCollisionObject* self);
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 struct MemoryManager;
 extern "C" int DAT_14369ac98;
@@ -21,10 +21,10 @@ namespace {
 struct TagScope {
     unsigned old;
     __forceinline TagScope(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+    __forceinline ~TagScope() { tls_memContext = old; }
 };
 }
 extern "C" char vtbl_141a85198[];

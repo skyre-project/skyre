@@ -3,7 +3,7 @@
 #include "types/NiRefObject.h"
 #include <intrin.h>
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // module TLS +0x768
+extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
 
 namespace {
 inline void Release(char* obj) {
@@ -26,8 +26,8 @@ struct Ptr {
 };
 struct TagScope {
     unsigned saved;
-    TagScope(unsigned t) : saved(core1_tlsAllocTag) { core1_tlsAllocTag = t; }
-    ~TagScope() { core1_tlsAllocTag = saved; }
+    TagScope(unsigned t) : saved(tls_memContext) { tls_memContext = t; }
+    ~TagScope() { tls_memContext = saved; }
 };
 struct Pair {
     Ptr a;

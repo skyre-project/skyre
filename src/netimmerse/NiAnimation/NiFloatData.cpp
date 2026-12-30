@@ -42,7 +42,7 @@ struct MemoryManager;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 struct Opaque_140f60d90_a2;
 // sub_140f60df0: forwards this+0x10/0x20 and two floats to sub_140f606c0, then stores the 64-bit result back to this+0x18
 namespace {
@@ -194,7 +194,7 @@ void NiFloatData::Destruct() {
 // static
 NiFloatData* NiFloatData::CreateObject() {
     SKD_FN(140f60be0);
-    unsigned* tlsSlot = &core1_tlsAllocTag;  // src: GUESS (medium)
+    unsigned* tlsSlot = &tls_memContext;  // src: GUESS (medium)
     unsigned savedTag = *tlsSlot;  // src: GUESS (medium)
     *tlsSlot = 0x3D;
     NiFloatData* floatData = 0;  // src: GUESS (medium)

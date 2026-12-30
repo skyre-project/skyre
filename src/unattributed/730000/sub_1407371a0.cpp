@@ -6,7 +6,7 @@
 #include "global_names.h"  // global names
 #include "array_element.h"
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" unsigned DAT_14369a278;
 extern "C" TESDataHandler* DAT_14219ded8;
@@ -22,7 +22,7 @@ struct TagScope {
 }
 
 extern "C" long long sub_1407371a0() {
-    unsigned* tagSlot = &core1_tlsAllocTag;  // src: GUESS (medium)
+    unsigned* tagSlot = &tls_memContext;  // src: GUESS (medium)
     TagScope tagScope(tagSlot, 0x2b);  // sets tag 0x2b, restored on return (src: GUESS (low))
     TESDataHandler* owner = g_pTESDataHandler;  // src: GUESS (medium)
     unsigned entryCount = owner->formArrays[110].size;  // src: GUESS (medium)

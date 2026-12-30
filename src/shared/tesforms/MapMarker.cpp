@@ -47,7 +47,7 @@ extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417e1430[];
 extern "C" char vtbl_1417e16e8[];
 extern "C" __int64 DAT_1420ad2f8;
-extern "C" __declspec(thread) unsigned int core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned int tls_memContext;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(void* handle, void* out);  // 14017ebe0
 extern "C" TESFullName* MapMarkerData_ctor(TESFullName* self);  // 140190870
 extern "C" void MapMarkerData_dtor(void* self);  // 1401908c0
@@ -196,7 +196,7 @@ void MapMarker::AddPlayerLocationMarker(void* arr__p, const float* pos /* src: G
             FullName* placedName = (FullName*)TESFullName_ctor_95970(tmpBuf, &markerCopy);  // src: GUESS (low)
             Entry* e = &arr->data[idx];  // src: GUESS (medium)
             // tag allocations made during the copy below, then restore the previous tag
-            unsigned int* tlsSlot = &core1_tlsAllocTag;  // src: GUESS (low)
+            unsigned int* tlsSlot = &tls_memContext;  // src: GUESS (low)
             e->handle = handle;
             BGSLocalizedString_ctor(&e->unk10);
             e->unk18 = 3;

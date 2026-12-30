@@ -12,7 +12,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" char DAT_141a64b20[];
-extern "C" __declspec(thread) unsigned tls_tag_768;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope {
     unsigned* slot;
@@ -27,7 +27,7 @@ struct TagScope {
 // static
 NiPSysModifierFloatCtlr* NiPSysGravityStrengthCtlr::Create() {
     SKD_FN(140fb1320);
-    TagScope g(&tls_tag_768, 0x42);
+    TagScope g(&tls_memContext, 0x42);
     NiPSysGravityStrengthCtlr* result;  // src: GUESS (high)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);

@@ -32,8 +32,8 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* 
 extern "C" void CombatBehaviorThread_Ascend(char* a);  // 140872fa0
 extern "C" void CombatBehaviorThread_SetStatus(char* a, char* b);  // 1408732d0
 namespace {
-// Struct_1408b5a10_ctx_tls6a0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408b5a10_ctx_tls6a0 {
+// Struct_1408b5a10_currentThread: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1408b5a10_currentThread {
     unsigned char _pad_0[0x128];
     unsigned char currentNodeRef[0x30];         // 128  src: SHAPE (embedded object: address only); name src: GUESS (low)
     char* controller;                       // 158  src: GUESS (low)
@@ -57,7 +57,7 @@ extern "C" void CombatBehaviorThread_Descend(char* a, char* b);  // 140872ff0
 extern "C" unsigned char CombatBehaviorThread_GetAscendingUpdate(char* a);  // 140873070
 extern "C" bool CombatBehaviorContextMagic_CheckDualCastSpells(char* a);  // 1408b4d00
 extern "C" float DAT_1420a2ab8;
-extern "C" __declspec(thread) char* ctx_tls6a0;
+extern "C" __declspec(thread) char* tls_currentThread;
 namespace {
 struct RefGuard_1408b5a10 {
     char* p;
@@ -104,22 +104,22 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 // static
 void CombatBehaviorPrepareDualCast::Update() {
     SKD_FN(1408b5a10);
-    if (CombatBehaviorThread_GetAscendingUpdate(ctx_tls6a0)) {
-        CombatBehaviorThread_Ascend(ctx_tls6a0);
+    if (CombatBehaviorThread_GetAscendingUpdate(tls_currentThread)) {
+        CombatBehaviorThread_Ascend(tls_currentThread);
         return;
     }
 
-    Pair128 actorPair = *(Pair128*)((Struct_1408b5a10_ctx_tls6a0*)ctx_tls6a0)->currentNodeRef;  // src: GUESS (low)
+    Pair128 actorPair = *(Pair128*)((Struct_1408b5a10_currentThread*)tls_currentThread)->currentNodeRef;  // src: GUESS (low)
     CombatBehaviorTreeNode* actorRef = (CombatBehaviorTreeNode*)(actorPair.base ? (*actorPair.base + actorPair.offset) : nullptr);  // src: GUESS (low)
 
     if (!CombatBehaviorContextMagic_CheckDualCastSpells((char*)actorRef)) {
-        Opaque_1408b5a10_combatCtx* combatCtx = (Opaque_1408b5a10_combatCtx*)ctx_tls6a0;  // src: GUESS (medium)
+        Opaque_1408b5a10_combatCtx* combatCtx = (Opaque_1408b5a10_combatCtx*)tls_currentThread;  // src: GUESS (medium)
         CombatBehaviorThread_SetStatus((char*)combatCtx, (char*)1);
         CombatBehaviorThread_Ascend((char*)combatCtx);
         return;
     }
 
-    Struct_1408b5a10_dialogueState* dialogueState = (Struct_1408b5a10_dialogueState*)*(char**)(((Struct_1408b5a10_ctx_tls6a0*)ctx_tls6a0)->controller + 0x20);  // src: GUESS (low)
+    Struct_1408b5a10_dialogueState* dialogueState = (Struct_1408b5a10_dialogueState*)*(char**)(((Struct_1408b5a10_currentThread*)tls_currentThread)->controller + 0x20);  // src: GUESS (low)
     Actor* speakerRef;  // src: GUESS (medium) [retyped speakerRef -> Actor: GUESS (confidence: medium), read off the code]
     unsigned speakerHandle;  // src: GUESS (medium)
     if (dialogueState->useActorPointers != 0) {
@@ -156,7 +156,7 @@ void CombatBehaviorPrepareDualCast::Update() {
         }
     } else {
         if (sub_1406cbc60(speakerRef, 1)) {
-            CombatBehaviorThread_Descend(ctx_tls6a0, nullptr);
+            CombatBehaviorThread_Descend(tls_currentThread, nullptr);
         }
     }
 }

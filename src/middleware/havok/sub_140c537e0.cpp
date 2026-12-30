@@ -11,11 +11,11 @@ extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" int DAT_143272f88[];  // magic-static guard (+0), float scale at DAT_143272f84
 extern "C" float DAT_143272f84[];
 extern "C" float DAT_141b5be28;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 extern "C" __int64 sub_140c537e0(unsigned char* packed /* src: GUESS (medium) */, float* quaternionOut /* src: GUESS (medium) */) {
     int* guard = DAT_143272f88;
-    if (*guard > boot_tls2a08) {
+    if (*guard > _Init_thread_epoch) {
         crt_Init_thread_header(guard);
         if (*guard == -1) {
             unsigned int bits = 0x39B51B97u;  // retail constant at 0x141a162c8

@@ -238,10 +238,10 @@ namespace {
 struct TagScope_140ee1330 {
     unsigned old;
     __forceinline TagScope_140ee1330(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    __forceinline ~TagScope_140ee1330() { core1_tlsAllocTag = old; }
+    __forceinline ~TagScope_140ee1330() { tls_memContext = old; }
 };
 struct Node {
     char d[0x128];

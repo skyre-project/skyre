@@ -57,7 +57,7 @@ extern "C" void* QueuedFile_dtor_c79a0(QueuedFile* self);  // 140fc79a0
 extern "C" char* DAT_1432045f0;
 extern "C" char* DAT_1420c5a40;
 extern "C" void (*DAT_142079500)();
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" bool BSResource_EntryCache_FindOrCreateEntry(void* self, void* id, void* out, bool create);  // 140bc80a0
 extern "C" void BSResource_EntryQueue_Push_c8620(void* base, void* node, unsigned int selector);  // 140bc8620
 extern "C" unsigned int BSResource_EntryDB_BShkbHkxDB_DBTraits_RequestEntry(void* mgr, const char* name, void* req, void* last, int prio, const void* data);  // 140bc8d50
@@ -70,8 +70,8 @@ extern "C" void BSResource_DecRefAndRelease(void* p);  // 140bc8780
 namespace {
 struct TagScope {
     unsigned old;
-    TagScope(unsigned v) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    TagScope(unsigned v) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope() { tls_memContext = old; }
 };
 // the callee's 'data' block: {qword 0, flag, flag, 0}
 struct ReqData {

@@ -13,12 +13,12 @@
 extern "C" void* GameSettingCollection_GetSingleton();  // 1401499e0
 
 // Thread-local allocation-tag slot (retail TLS block offset +0x768).
-extern "C" __declspec(thread) unsigned g_tlsTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 struct TagScope {
     unsigned old;
-    TagScope() { old = g_tlsTag; g_tlsTag = 0x66; }
-    ~TagScope() { g_tlsTag = old; }
+    TagScope() { old = tls_memContext; tls_memContext = 0x66; }
+    ~TagScope() { tls_memContext = old; }
 };
 
 typedef void (*RegFn)(void*, void*);

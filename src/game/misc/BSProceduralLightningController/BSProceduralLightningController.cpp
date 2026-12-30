@@ -213,7 +213,7 @@ struct SelfGuard {
     __forceinline ~SelfGuard() { _ReadWriteBarrier(); }
 };
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" float DAT_141a53190;
 extern "C" char DAT_142079518[];
 extern "C" char DAT_142079514[];
@@ -581,8 +581,8 @@ namespace lightning {
 
 struct MemoryTag {
     const unsigned old;
-    __forceinline explicit MemoryTag(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~MemoryTag() { core1_tlsAllocTag = old; }
+    __forceinline explicit MemoryTag(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~MemoryTag() { tls_memContext = old; }
 };
 
 // The members after the event source; src: FO4_PDB (the names: BSProceduralLightningController, BSProceduralGeometry::Lightning)

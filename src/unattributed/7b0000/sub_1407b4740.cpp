@@ -3,7 +3,7 @@
 // pairs + two trailing fields, atexit dtor), returns the block address.
 #include <new>
 #include "global_names.h"  // global names
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 extern "C" int DAT_143250548;
 extern "C" char DAT_1432504f0[];
@@ -40,7 +40,7 @@ struct Pair {
 }
 
 extern "C" long long* sub_1407b4740(void) {
-    if (SpellAttack_QEventSource_guard <= boot_tls2a08)
+    if (SpellAttack_QEventSource_guard <= _Init_thread_epoch)
         return (long long*)SpellAttack_QEventSource_static_data;
     crt_Init_thread_header(&SpellAttack_QEventSource_guard);
     if (SpellAttack_QEventSource_guard != -1)

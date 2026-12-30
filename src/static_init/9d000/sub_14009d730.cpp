@@ -11,12 +11,12 @@ void dtor_141796400();
 int atexit(void (*)()) throw(...);
 }
 
-extern "C" __declspec(thread) unsigned tls_alloc_tag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 struct TagScope {
     unsigned old;
-    TagScope(unsigned v) { unsigned* p = &tls_alloc_tag; old = *p; *p = v; }
-    ~TagScope() { tls_alloc_tag = old; }
+    TagScope(unsigned v) { unsigned* p = &tls_memContext; old = *p; *p = v; }
+    ~TagScope() { tls_memContext = old; }
 };
 
 extern "C" void sub_14009d730() throw(...) {

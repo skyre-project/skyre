@@ -47,7 +47,7 @@ struct Struct_140f9d470_cloning {
 };
 static_assert(sizeof(Struct_140f9d470_cloning) == 0x30, "Struct_140f9d470_cloning layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
@@ -56,8 +56,8 @@ namespace {
 // Sets the TLS alloc tag for the clone's allocation and restores it on exit.
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope() { tls_memContext = old; }
 };
 
 struct CloneObj {
@@ -101,7 +101,6 @@ extern "C" float DAT_1420ced4c;
 extern "C" float DAT_1420ced50;
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
-extern "C" __declspec(thread) unsigned g_tls_tag_768;
 namespace {
 struct TagScope_140f9c680 {
     volatile unsigned* slot;
@@ -537,7 +536,7 @@ NiPSysGravityModifier* NiPSysGravityModifier::DeletingDtor(unsigned int deleteFl
 // static
 NiPSysGravityModifier* NiPSysGravityModifier::CreateObject() {
     SKD_FN(140f9c680);
-    TagScope_140f9c680 tag(&g_tls_tag_768, 0x42);
+    TagScope_140f9c680 tag(&tls_memContext, 0x42);
     if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
     NiPSysGravityModifier* obj = (NiPSysGravityModifier*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x60, 0, false);  // src: GUESS (medium)

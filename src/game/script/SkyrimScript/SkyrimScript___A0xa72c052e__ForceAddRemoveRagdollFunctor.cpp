@@ -62,7 +62,7 @@ static_assert(sizeof(Struct_140a43b40_stream) == 0x18, "Struct_140a43b40_stream 
 
 // Opaque_140a43770_src: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a43770_src;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
 extern "C" unsigned long long RagdollSystemUtils_RemoveRagdollFromWorldFunctor_call(char* flag, long long** pobj);  // 140555f80
@@ -100,11 +100,11 @@ struct GraphMgrPtr {
 struct TagScope {
     unsigned oldTag;  // src: GUESS (medium) (saved TLS alloc tag)
     __forceinline TagScope(unsigned tag) {
-        oldTag = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        oldTag = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = oldTag;
+        tls_memContext = oldTag;
     }
 };
 

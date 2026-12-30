@@ -519,7 +519,7 @@ struct Struct_1403c8c00_entry {
 static_assert(sizeof(Struct_1403c8c00_entry) == 0x18, "Struct_1403c8c00_entry layout");
 }
 
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" int DAT_14219e558;
 extern "C" char DAT_14219e550[];
 extern "C" char DAT_141b58020[];
@@ -893,7 +893,7 @@ extern "C" BGSSaveLoadGame* DAT_143223e18;
 extern "C" void* DAT_1431a42f8;
 extern "C" char DAT_14209c9c0;
 extern "C" int DAT_14207b1b0[];
-extern "C" __declspec(thread) unsigned boot_tls670;
+extern "C" __declspec(thread) unsigned tls_threadSpecificFlags;
 extern "C" void Actor_UpdateMagic(char* self, float param_2);  // 1406d7850
 extern "C" void sub_140237be0(char* owner);
 extern "C" bool AIProcess_SetCurrentAmmo(AIProcess* self, InventoryEntryData* rec);  // 140720cd0
@@ -1082,7 +1082,7 @@ __forceinline int bump(TESNPC* self, int type /* src: GUESS (high) */, int amt /
 // the 0x10-byte object at +0x1c8, byte defaults 5 at +0x190..+0x1a1, zeroes, sub_1403c5850((TESNPC*)self), then copies the
 // magic-static empty BSFixedString DAT_14219e550 (guard DAT_14219e558, atexit dtor sub_14173dc30) into +0x208 and
 // frees the 0x5c-byte block at +0x258 unless it is the shared default DAT_14209c9d0.
-// (Promoted from a draft that did not compile; TLS epoch read via boot_tls2a08 instead of raw TLS indexing.)
+// (Promoted from a draft that did not compile; TLS epoch read via _Init_thread_epoch instead of raw TLS indexing.)
 void TESNPC::InitializeData() {
     SKD_FN(1403bbd80);
     this->height = 1.0f;
@@ -1116,7 +1116,7 @@ void TESNPC::InitializeData() {
     this->sleepOutfit = nullptr;
     this->defaultPackList = nullptr;
     this->crimeFaction = nullptr;
-    if (TESNPC_InitializeData_guard > boot_tls2a08) {
+    if (TESNPC_InitializeData_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&TESNPC_InitializeData_guard);
         if (TESNPC_InitializeData_guard == -1) {
             try {
@@ -2179,8 +2179,8 @@ void TESNPC::InitDefaultWorn(Actor* ref /* src: GUESS (high) */, Opaque_1403c444
         refActor = ref;
     u8 tlsWasClear = 1;  // src: GUESS (low)
     if (!noTlsFlag) {
-        tlsWasClear = ~(u8)boot_tls670 & 1;
-        boot_tls670 |= 1u;
+        tlsWasClear = ~(u8)tls_threadSpecificFlags & 1;
+        tls_threadSpecificFlags |= 1u;
     }
     if (refActor) {
         TESObjectWEAP* equipped = refActor->GetCurrentWeapon(0);  // src: GUESS (low)
@@ -2394,9 +2394,9 @@ void TESNPC::InitDefaultWorn(Actor* ref /* src: GUESS (high) */, Opaque_1403c444
 epilogue:
     if (!noTlsFlag) {
         if (tlsWasClear)
-            boot_tls670 &= ~1u;
+            tls_threadSpecificFlags &= ~1u;
         else
-            boot_tls670 |= 1u;
+            tls_threadSpecificFlags |= 1u;
     }
 }
 

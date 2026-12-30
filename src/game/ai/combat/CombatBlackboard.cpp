@@ -97,7 +97,7 @@ extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" __int64 DestroyCombatBlackboardKeyTables();  // 1417a12e0
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char DAT_1420b96e4[];
 extern "C" char DAT_1420b96e8[];
 extern "C" unsigned long long DAT_14325434c;
@@ -216,7 +216,7 @@ void CombatBlackboard::LoadGame(BGSLoadGameBuffer* loadBuf /* src: GUESS (medium
     CombatBlackboard* outBuf /* src: GUESS (medium) */ = this;
     unsigned int count = loadBuf->ReadVarCount();  // src: GUESS (high) (entry count read from input)
     if (count) {
-        int* epoch = &boot_tls2a08;  // src: GUESS (medium) (thread-local generation counter)
+        int* epoch = &_Init_thread_epoch;  // src: GUESS (medium) (thread-local generation counter)
         unsigned long long rem = count;  // src: GUESS (medium) (entries remaining)
         do {
             ScopedKey key;

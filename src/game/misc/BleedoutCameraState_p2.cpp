@@ -85,7 +85,7 @@ extern "C" float DAT_1420ced98[9];
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 }
 // 140ef9110
@@ -133,7 +133,7 @@ void BleedoutCameraState::Update() {
     if (this->show3rdPersonModel) {
         PlayerCharacter_Show1stPerson((char*)g_pPlayer, 0);
         PlayerCharacter* playerObj = g_pPlayer;  // src: GUESS (low)
-        if (StatsMenu_InitSkills_guard > boot_tls2a08) {
+        if (StatsMenu_InitSkills_guard > _Init_thread_epoch) {
             crt_Init_thread_header(&StatsMenu_InitSkills_guard);
             if (StatsMenu_InitSkills_guard == -1) {
                 FixedStrings_ctor(g_FixedStrings);

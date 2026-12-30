@@ -1,7 +1,7 @@
 // name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorCastConcentrationSpell>::GetType  // src: LE_MAP (?GetType@?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorCastConcentrationSpell@@@@UBEABVBSFixedString@@XZ, matched by vtable slot 0x9 of ?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorCastConcentrationSpell@@ +2 more)
 // sub_1408b70e0: static-local BSFixedString("CombatBehaviorTreeNodeObject") getter
 #include "global_names.h"  // global names
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char* DAT_1432554b8;
 extern "C" int DAT_1432554c0;
 

@@ -10,7 +10,7 @@ extern "C" float ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
 extern "C" float DAT_14182480c;
 extern "C" char str_141836db0[];
 extern "C" void* DAT_1431dfb70;
-extern "C" __declspec(thread) char tls_flag_600;
+extern "C" __declspec(thread) char tls_systemOutput;
 
 extern "C" bool sub_140330460(TESObjectREFR* ref /* src: GUESS (medium) */, unsigned int axis /* src: GUESS (high) */, Opaque_140330460_unused* unused /* src: GUESS (high) */, double* outValue /* src: GUESS (high) */) {
     (void)unused;
@@ -39,7 +39,7 @@ extern "C" bool sub_140330460(TESObjectREFR* ref /* src: GUESS (medium) */, unsi
 
 log_part:
     // Log only when the debug console flag is set in TLS.
-    if (tls_flag_600)
+    if (tls_systemOutput)
         ConsoleLog_PrintLine(g_pConsoleLog, str_GetAngleCF, axis, *outValue);  // ConsoleLog::PrintLine
     return true;
 }

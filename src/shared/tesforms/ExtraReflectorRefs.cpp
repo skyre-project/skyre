@@ -92,14 +92,13 @@ struct Struct_140183940_self {
 static_assert(sizeof(Struct_140183940_self) == 0x24, "Struct_140183940_self layout");
 }
 namespace {
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // module TLS +0x768
 struct TagScope_140183940 {
     unsigned old;
     TagScope_140183940() {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = 0x61;
+        old = tls_memContext;
+        tls_memContext = 0x61;
     }
-    ~TagScope_140183940() { core1_tlsAllocTag = old; }
+    ~TagScope_140183940() { tls_memContext = old; }
 };
 }
 
@@ -219,13 +218,13 @@ void ExtraReflectorRefs::Copy(long long* srcArr /* src: GUESS (medium) */) {
         long long* dstData = (long long*)dst + 2;  // src: GUESS (medium)
         {
             // Temporarily retag allocations to 0x61 while the old buffer is freed.
-            unsigned savedTag = h5_tlsAllocTag;  // src: GUESS (medium)
-            h5_tlsAllocTag = 0x61;
+            unsigned savedTag = tls_memContext;  // src: GUESS (medium)
+            tls_memContext = 0x61;
             if (*dstData != 0) {
                 BSTArrayHeapAllocator_Deallocate(dstData);
                 dst->refCount = 0;
             }
-            h5_tlsAllocTag = savedTag;
+            tls_memContext = savedTag;
         }
         // Reserve room for the existing count plus the incoming count.
         unsigned newCap = (int)srcArr[4] + (int)((long long*)dst)[4];  // src: GUESS (medium)

@@ -65,7 +65,7 @@ struct Struct_140fa77f0_map {
 };
 static_assert(sizeof(Struct_140fa77f0_map) == 0x30, "Struct_140fa77f0_map layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141a61d98[];
@@ -79,11 +79,11 @@ namespace {
 // sets the allocation tag for the duration of the clone and restores it on exit
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 

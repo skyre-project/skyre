@@ -27,7 +27,7 @@ struct Struct_140f16660_dst {
 };
 static_assert(sizeof(Struct_140f16660_dst) == 0x30, "Struct_140f16660_dst layout");
 }
-extern "C" __declspec(thread) unsigned int core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned int tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_141a4e950[];
@@ -39,11 +39,11 @@ namespace {
 
 struct TagScope {
     unsigned int prev;
-    __forceinline TagScope(unsigned int tag) : prev(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned int tag) : prev(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = prev;
+        tls_memContext = prev;
     }
 };
 

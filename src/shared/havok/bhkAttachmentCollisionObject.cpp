@@ -7,7 +7,7 @@
 #include "types/NiNode.h"
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141a826d0[];
@@ -19,7 +19,7 @@ struct TagScope {
     unsigned* slot;  // src: GUESS (medium)
     unsigned old;  // src: GUESS (medium)
     __forceinline TagScope(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }

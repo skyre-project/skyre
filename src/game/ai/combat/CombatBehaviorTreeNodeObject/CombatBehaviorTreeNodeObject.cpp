@@ -468,7 +468,7 @@ extern "C" long long CombatBehaviorBash_Enter(unsigned long long);  // 1408806e0
 extern "C" void* CombatBehaviorBlock_Enter(void* p);  // 140880070
 extern "C" void* CombatBehaviorThread_EvaluateTargetRange(void* p);  // 14087fad0
 extern "C" int ConditionalChildSelector_SelectChild(char* state /* src: GUESS (medium) */, char* childList /* src: GUESS (medium) */, int notFound /* src: GUESS (medium) */);  // 140870110
-extern "C" __declspec(thread) char* ptr_tls6a0;
+extern "C" __declspec(thread) char* tls_currentThread;
 namespace {
 struct Reserve {
     char* buf;  // src: GUESS (medium) buffer pointer written by the reserve
@@ -1093,7 +1093,7 @@ void CombatBehaviorTreeNodeObject::Enter_ConditionalChildSelector(char* apThread
     Reserve reserveOut;  // src: GUESS (medium) out record of the 1-byte reserve
     ByteBuffer_ReserveAdvance((void**)apThread, (Struct_14055f110*)&reserveOut, 1);
     char* state = *(char**)apThread + ((Struct_14055f420_apThread*)apThread)->stackPos;  // src: GUESS (medium) this state slot in the tree buffer
-    Struct_1408893a0_tlsCtx* tlsCtx = (Struct_1408893a0_tlsCtx*)&ptr_tls6a0;  // src: GUESS (medium) thread context pointer
+    Struct_1408893a0_tlsCtx* tlsCtx = (Struct_1408893a0_tlsCtx*)&tls_currentThread;  // src: GUESS (medium) thread context pointer
     int childIndex = ConditionalChildSelector_SelectChild(state + 1, ((Struct_1408893a0_unk00*)tlsCtx->currentThread)->currentNode, -1);  // src: GUESS (medium) child lookup result
     if (childIndex != -1) {
         ((void (*)(char* ctx /* src: GUESS (medium) */, unsigned index /* src: GUESS (medium) */))CombatBehaviorThread_Descend)((char*)tlsCtx->currentThread, childIndex);

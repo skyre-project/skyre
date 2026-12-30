@@ -19,7 +19,7 @@ extern "C" void BSCRC32_CRC_4Bytes(u32*, u32);  // 140ce2570
 extern "C" char DAT_1431df4d0[];
 extern "C" float DAT_1417ed6a8;
 extern "C" float DAT_141b5be28;
-extern "C" __declspec(thread) unsigned char bsa2_tlsFlag5d8;
+extern "C" __declspec(thread) unsigned char tls_saveLoad;
 // module-TLS +0x5d8 (shared name)
 namespace {
 struct ReadGuard {
@@ -92,7 +92,7 @@ void TESWorldSpace::EnumReferencesCloseToPoint(float* pos /* src: GUESS (high) *
         visitCount = 0;
         for (int i = 0; i < side; ++i, ++cellX) {
             cell = (TESObjectCELL*)Lookup((char*)this, (u32)((short)cellX << 16) | (u16)cellY);
-            if (cell && (Bit(cell->formFlags, 3) || bsa2_tlsFlag5d8) &&
+            if (cell && (Bit(cell->formFlags, 3) || tls_saveLoad) &&
                 (radius == fltMax || TESObjectCELL_GetDistanceFromPoint(cell, pos) < radius) && (radius2 == fltMax || TESObjectCELL_GetDistanceFromPoint(cell, pos2) < radius2)) {
                 ++visitCount;
                 if (!cell->EnumReferencesCloseToPoint(pos, radius, pos2, radius2, visitor, userData)) return;
@@ -100,7 +100,7 @@ void TESWorldSpace::EnumReferencesCloseToPoint(float* pos /* src: GUESS (high) *
         }
         for (int i = 0; i < side; ++i, ++cellY) {
             cell = (TESObjectCELL*)Lookup((char*)this, (u16)cellY | (u32)((short)cellX << 16));
-            if (cell && (Bit(cell->formFlags, 3) || bsa2_tlsFlag5d8) &&
+            if (cell && (Bit(cell->formFlags, 3) || tls_saveLoad) &&
                 (radius == fltMax || TESObjectCELL_GetDistanceFromPoint(cell, pos) < radius) && (radius2 == fltMax || TESObjectCELL_GetDistanceFromPoint(cell, pos2) < radius2)) {
                 ++visitCount;
                 if (!cell->EnumReferencesCloseToPoint(pos, radius, pos2, radius2, visitor, userData)) return;
@@ -108,7 +108,7 @@ void TESWorldSpace::EnumReferencesCloseToPoint(float* pos /* src: GUESS (high) *
         }
         for (int i = 0; i < side; ++i, --cellX) {
             cell = (TESObjectCELL*)Lookup((char*)this, (u32)((short)cellX << 16) | (u16)cellY);
-            if (cell && (Bit(cell->formFlags, 3) || bsa2_tlsFlag5d8) &&
+            if (cell && (Bit(cell->formFlags, 3) || tls_saveLoad) &&
                 (radius == fltMax || TESObjectCELL_GetDistanceFromPoint(cell, pos) < radius) && (radius2 == fltMax || TESObjectCELL_GetDistanceFromPoint(cell, pos2) < radius2)) {
                 ++visitCount;
                 if (!cell->EnumReferencesCloseToPoint(pos, radius, pos2, radius2, visitor, userData)) return;
@@ -116,7 +116,7 @@ void TESWorldSpace::EnumReferencesCloseToPoint(float* pos /* src: GUESS (high) *
         }
         for (int i = 0; i < side; ++i, --cellY) {
             cell = (TESObjectCELL*)Lookup((char*)this, (u16)cellY | (u32)((short)cellX << 16));
-            if (cell && (Bit(cell->formFlags, 3) || bsa2_tlsFlag5d8) &&
+            if (cell && (Bit(cell->formFlags, 3) || tls_saveLoad) &&
                 (radius == fltMax || TESObjectCELL_GetDistanceFromPoint(cell, pos) < radius) && (radius2 == fltMax || TESObjectCELL_GetDistanceFromPoint(cell, pos2) < radius2)) {
                 ++visitCount;
                 if (!cell->EnumReferencesCloseToPoint(pos, radius, pos2, radius2, visitor, userData)) return;

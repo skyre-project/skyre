@@ -304,7 +304,7 @@ struct InitGuard {
 };
 
 __forceinline char** GetEmptyKey() {
-    if (PathFollowerStatePlayIdle_LoadGame_guard > boot_tls2a08) {
+    if (PathFollowerStatePlayIdle_LoadGame_guard > _Init_thread_epoch) {
         ((void (*)(void* guard))crt_Init_thread_header)(&PathFollowerStatePlayIdle_LoadGame_guard);
         if (PathFollowerStatePlayIdle_LoadGame_guard == -1) {
             InitGuard ig{&PathFollowerStatePlayIdle_LoadGame_guard};

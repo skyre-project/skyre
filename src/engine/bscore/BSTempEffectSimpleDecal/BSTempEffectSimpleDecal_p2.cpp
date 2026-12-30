@@ -63,7 +63,7 @@ static_assert(sizeof(Struct_1404b10e0_vBase) == 0x10, "Struct_1404b10e0_vBase la
 typedef uint64_t u64;
 struct MemoryManager;
 struct ScrapHeap;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char DAT_14331c6a8[];
 extern "C" float DAT_14331c458[];
 extern "C" MemoryManager DAT_14369a810;
@@ -76,11 +76,11 @@ extern "C" void* BSTriShape_Create(int triangleCount, const void* indices, unsig
 namespace {
 struct TagScope {
     unsigned prev;
-    __forceinline TagScope(unsigned tag) : prev(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : prev(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = prev;
+        tls_memContext = prev;
     }
 };
 

@@ -146,7 +146,7 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void** holder);  // 140ce0f30
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
 extern "C" NiNode* DAT_143203520;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" void* DAT_1431f4e08;
@@ -160,11 +160,11 @@ namespace {
 
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -254,11 +254,11 @@ namespace {
 struct TagScope_14050c100 {
     unsigned int old;
     __forceinline TagScope_14050c100(unsigned int tag) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_14050c100() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -362,11 +362,11 @@ struct IAllocatorFunctor {
 struct TagScope_14050b8b0 {
     unsigned old;
     __forceinline TagScope_14050b8b0() {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = 0x57;
+        old = tls_memContext;
+        tls_memContext = 0x57;
     }
     __forceinline ~TagScope_14050b8b0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -463,12 +463,11 @@ struct Struct_14050bfa0_entry {
 static_assert(sizeof(Struct_14050bfa0_entry) == 0x28, "Struct_14050bfa0_entry layout");
 }
 namespace {
-extern "C" __declspec(thread) unsigned cellaudit_tls768;  // module TLS +0x768: the allocation-tag word
 
 struct TagScope_14050bfa0 {
     unsigned* slot;
     unsigned old;
-    TagScope_14050bfa0(unsigned v) : slot(&cellaudit_tls768), old(*slot) { *slot = v; }
+    TagScope_14050bfa0(unsigned v) : slot(&tls_memContext), old(*slot) { *slot = v; }
     ~TagScope_14050bfa0() { *slot = old; }
 };
 
@@ -501,8 +500,8 @@ extern "C" BSTriShape* BSTriShape_Create(int triangleCount, const void* indices,
 namespace {
 struct TagScope_14050c410 {
     unsigned old;
-    __forceinline TagScope_14050c410(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope_14050c410() { core1_tlsAllocTag = old; }
+    __forceinline TagScope_14050c410(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope_14050c410() { tls_memContext = old; }
 };
 }
 namespace {
@@ -700,8 +699,8 @@ BGSDistantTreeBlock* BGSDistantTreeBlock::Construct(Opaque_14050abd0_node* node 
 // ref and sized-delete it; then free the list and clear the map at +0x1c..+0x2c.
 void BGSDistantTreeBlock::ClearTrees() {
     SKD_FN(14050b050);
-    unsigned oldTag = core1_tlsAllocTag;  // src: GUESS (high) saved TLS alloc tag, restored at exit
-    core1_tlsAllocTag = 0x57;
+    unsigned oldTag = tls_memContext;  // src: GUESS (high) saved TLS alloc tag, restored at exit
+    tls_memContext = 0x57;
     unsigned i = 0;  // src: GUESS (medium) loop index over treeGroups
     if (this->treeGroups.size) {
         do {
@@ -771,7 +770,7 @@ void BGSDistantTreeBlock::ClearTrees() {
     }
     this->instanceMap.free = n;
     this->instanceMap.good = n;
-    core1_tlsAllocTag = oldTag;
+    tls_memContext = oldTag;
 }
 
 // sub_14050b2b0  name: BGSDistantTreeBlock::Attach  // src: COMMONLIB (CommonLibSSE-po3)
@@ -1267,8 +1266,8 @@ void BGSDistantTreeBlock::AddTree(unsigned recordKey /* src: GUESS (medium) */, 
     unsigned key = recordKey;  // src: GUESS (medium)
     if (recordKey >= g_BGSDistantTreeBlock_BSTArrayBase || !NiPointer_NiTexture_BGSDistantTreeBlock_spAtlasTexture)
         return;
-    unsigned oldTag = core1_tlsAllocTag;  // src: GUESS (low)
-    core1_tlsAllocTag = 0x57;
+    unsigned oldTag = tls_memContext;  // src: GUESS (low)
+    tls_memContext = 0x57;
     unsigned h;  // src: GUESS (low)
     BSCRC32_CRC_4Bytes(&h, recordKey);
     Struct_14050acd0_node* node = 0;  // src: GUESS (medium)
@@ -1329,7 +1328,7 @@ void BGSDistantTreeBlock::AddTree(unsigned recordKey /* src: GUESS (medium) */, 
     elem->flags &= 0xf8;
     unsigned lowKey = elem->instanceId & 0xffffff;  // src: GUESS (medium)
     BSTScatterTable_InsertOrUpdate_0ca30((char*)SCATTER_BODY(&this->instanceMap), &lowKey, &elemVar, &key);
-    core1_tlsAllocTag = oldTag;
+    tls_memContext = oldTag;
 }
 
 // sub_14050b550  name: BGSDistantTreeBlock::CompressInstance  // src: FO4_PDB (order: between 14050b2b0 and 14050bc00; bytes alike, no other candidate close, 1 direct neighbour paired; FO4 size 108, here 141)

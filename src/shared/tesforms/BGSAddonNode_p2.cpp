@@ -18,7 +18,7 @@ struct Struct_14025b810_a0 {
 struct TESFile;
 struct TESForm;
 struct TESModel;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void TESForm_LoadForm(TESForm* a, TESFile* b);  // 1401e6900
 extern "C" void TESModel_LoadModelChunk(TESModel* self, TESFile* rec);  // 1401eade0
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(void* out, unsigned long long size, unsigned long long align);  // 140cddf40
@@ -27,11 +27,11 @@ namespace {
 
 struct TagScope {
     unsigned old;
-    __forceinline explicit TagScope(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline explicit TagScope(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 

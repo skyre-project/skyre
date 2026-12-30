@@ -113,13 +113,13 @@ struct SyncRef {
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 // Opaque_1403051d0_opts: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1403051d0_opts;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope {
     unsigned* slot;  // src: GUESS (medium)
     unsigned old;  // src: GUESS (medium)
     __forceinline TagScope(unsigned tag) {
-        unsigned* tlsSlot = &core1_tlsAllocTag;  // src: GUESS (medium)
+        unsigned* tlsSlot = &tls_memContext;  // src: GUESS (medium)
         slot = tlsSlot;
         old = *tlsSlot;
         *tlsSlot = tag;
@@ -145,7 +145,7 @@ struct TagScope_140305550 {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope_140305550(unsigned tag) {
-        unsigned* p = &core1_tlsAllocTag;
+        unsigned* p = &tls_memContext;
         slot = p;
         old = *p;
         *p = tag;

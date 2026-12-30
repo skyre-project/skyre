@@ -73,15 +73,15 @@ struct TagScope {
 }
 extern "C" __int64 bhkShape_CopyMembers(bhkShape*, bhkShape*, __int64);  // 141082e70
 typedef uint64_t u64;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" float DAT_1419ba670[4];
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" hkReferencedObject* bhkConvexShape_GetCinfo(bhkRefObject* obj /* src: GUESS (low) */, float* out /* src: GUESS (low) */);  // 141083d00
 namespace {
 struct TagScope_1410893f0 {
     unsigned old;
-    __forceinline TagScope_1410893f0(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope_1410893f0() { core1_tlsAllocTag = old; }
+    __forceinline TagScope_1410893f0(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope_1410893f0() { tls_memContext = old; }
 };
 
 struct Desc32 {

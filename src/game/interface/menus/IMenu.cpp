@@ -111,10 +111,10 @@ namespace {
 struct TagScope_14116f2a0 {
     unsigned old;
     TagScope_14116f2a0(unsigned tag) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
-    ~TagScope_14116f2a0() { core1_tlsAllocTag = old; }
+    ~TagScope_14116f2a0() { tls_memContext = old; }
 };
 }
 

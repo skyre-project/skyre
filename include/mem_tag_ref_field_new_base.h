@@ -9,12 +9,12 @@ typedef unsigned int   u32;
 typedef unsigned long long u64;
 typedef long long i64;
 
-extern "C" __declspec(thread) unsigned h10_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 struct TagScope {
     unsigned saved;
-    explicit TagScope(unsigned v) { saved = h10_tlsAllocTag; h10_tlsAllocTag = v; }
-    ~TagScope() { h10_tlsAllocTag = saved; }
+    explicit TagScope(unsigned v) { saved = tls_memContext; tls_memContext = v; }
+    ~TagScope() { tls_memContext = saved; }
 };
 
 struct MemoryManager; extern "C" MemoryManager DAT_14369a810;

@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include <new>
 #include "global_names.h"  // global names
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" int DAT_1421a3d38;
 extern "C" char DAT_1421a3ce0[];
 extern "C" char DAT_1421a3cf8[];
@@ -42,7 +42,7 @@ extern "C" void BSTEventSource_Event_SendEvent_eef20(void*, void*);
 // static
 void* TESHarvestedEvent::GetEventSource() {
     SKD_FN(1401ef160);
-    if (TESHarvestedEvent_GetEventSource_guard > boot_tls2a08) {
+    if (TESHarvestedEvent_GetEventSource_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&TESHarvestedEvent_GetEventSource_guard);
         if (TESHarvestedEvent_GetEventSource_guard == -1) {
             new ((void*)TESHarvestedEvent_GetEventSource_static_data) Pair();

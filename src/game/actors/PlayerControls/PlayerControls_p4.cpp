@@ -222,8 +222,8 @@ extern "C" char vtbl_141935568[];
 namespace {
 struct TagScope_1407b0920 {
     unsigned old;
-    __forceinline TagScope_1407b0920(unsigned v) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    __forceinline ~TagScope_1407b0920() { core1_tlsAllocTag = old; }
+    __forceinline TagScope_1407b0920(unsigned v) : old(tls_memContext) { tls_memContext = v; }
+    __forceinline ~TagScope_1407b0920() { tls_memContext = old; }
 };
 
 struct MMBase {

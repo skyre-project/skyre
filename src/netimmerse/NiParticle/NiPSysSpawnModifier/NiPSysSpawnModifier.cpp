@@ -20,7 +20,7 @@ struct Struct_140fb9820_owner {
 };
 static_assert(sizeof(Struct_140fb9820_owner) == 0x160, "Struct_140fb9820_owner layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141a66c20[];
@@ -30,11 +30,11 @@ namespace {
 // Tags allocations made while the clone is being built.
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -84,10 +84,10 @@ namespace {
 struct TagScope_140fb9670 {
     unsigned old;
     TagScope_140fb9670() {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = 0x42;
+        old = tls_memContext;
+        tls_memContext = 0x42;
     }
-    ~TagScope_140fb9670() { core1_tlsAllocTag = old; }
+    ~TagScope_140fb9670() { tls_memContext = old; }
 };
 }
 

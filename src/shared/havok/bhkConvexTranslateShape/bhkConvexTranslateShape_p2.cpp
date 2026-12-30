@@ -32,13 +32,13 @@ struct TagScope {
     ~TagScope() { *slot = old; }
 };
 }
-extern "C" __declspec(thread) unsigned cellaudit_tls768;
+extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768: the allocation-tag word
 namespace {
 struct TagScope_1410ae000 {
     unsigned old;
-    explicit TagScope_1410ae000(unsigned v) : old(cellaudit_tls768) { cellaudit_tls768 = v; }
-    ~TagScope_1410ae000() { cellaudit_tls768 = old; }
+    explicit TagScope_1410ae000(unsigned v) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope_1410ae000() { tls_memContext = old; }
 };
 }
 

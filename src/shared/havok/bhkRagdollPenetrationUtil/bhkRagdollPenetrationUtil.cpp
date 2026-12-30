@@ -36,7 +36,7 @@ struct Struct_141060190_entry {
 };
 static_assert(sizeof(Struct_141060190_entry) == 0x28, "Struct_141060190_entry layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141a7ebe8[];
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
@@ -130,14 +130,14 @@ bhkRagdollPenetrationUtil* bhkRagdollPenetrationUtil::Construct() {
     this->detectionTimerTargetTime = 0;
     this->initAttempts = 0;
     this->attemptToInitializeNextUpdate = 0;
-    unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (medium) alloc tag saved across the free
-    core1_tlsAllocTag = 0x36;
+    unsigned savedTag = tls_memContext;  // src: GUESS (medium) alloc tag saved across the free
+    tls_memContext = 0x36;
     if (holder10->buffer) {
         BSTArrayHeapAllocator_Deallocate((void**)holder10);
         holder10->count = 0;
     }
     this->detectionTimerTargetTime = 0;
-    core1_tlsAllocTag = savedTag;
+    tls_memContext = savedTag;
     return this;  // src: GUESS (low)
 }
 

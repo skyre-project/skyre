@@ -71,7 +71,7 @@ struct IAllocatorFunctor {
     void* vftable;
     void* array;
 };
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417e16e8[];
@@ -94,7 +94,7 @@ struct TagScope {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope(unsigned tag) noexcept {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }

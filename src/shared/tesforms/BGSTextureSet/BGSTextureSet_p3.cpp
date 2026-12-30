@@ -56,9 +56,9 @@ extern "C" void BSFixedString_write(void* slot, void* v);  // 140eb1120
 namespace {
 struct TagScope_14032d680 {
     unsigned old;
-    TagScope_14032d680() { old = core1_tlsAllocTag; }
+    TagScope_14032d680() { old = tls_memContext; }
 
-    ~TagScope_14032d680() { core1_tlsAllocTag = old; }
+    ~TagScope_14032d680() { tls_memContext = old; }
 };
 }
 extern "C" void NiObject_ctor(void*);  // 140edcbc0
@@ -78,10 +78,10 @@ namespace {
 struct TagScope_14032d720 {
     unsigned old;
     TagScope_14032d720(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_14032d720() { core1_tlsAllocTag = old; }
+    ~TagScope_14032d720() { tls_memContext = old; }
 };
 struct Base {
     Base() { NiObject_ctor(this); }
@@ -101,7 +101,7 @@ struct TexSet : Base {
 };
 }
 extern "C" char DAT_1417fafa0[];
-extern "C" __declspec(thread) int bsa52_tls5d4;
+extern "C" __declspec(thread) int tls_textureReadLevel;
 extern "C" void* BSTextureDB_QueuedHandles_ctor(void*, unsigned, QueuedFile*);  // 140fd6790
 extern "C" void BSTextureDB_QueuedHandles_AddRequest_d6850(void*, void*, int, bool, int, bool);  // 140fd6850
 extern "C" void QueuedFile_QueueMe(void*);  // 140fc7a60
@@ -109,7 +109,7 @@ namespace {
 struct TagScopeP {
     unsigned* slot;  // src: GUESS (medium)
     unsigned old;  // src: GUESS (medium)
-    __forceinline TagScopeP(unsigned tagValue /* src: GUESS (high) */) : slot(&core1_tlsAllocTag) {
+    __forceinline TagScopeP(unsigned tagValue /* src: GUESS (high) */) : slot(&tls_memContext) {
         old = *slot;
         *slot = tagValue;
     }
@@ -155,11 +155,11 @@ struct TagScope_14032dc60 {
 namespace {
 struct TagScope_14032d5d0 {
     unsigned old;
-    __forceinline TagScope_14032d5d0(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_14032d5d0(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_14032d5d0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }
@@ -183,11 +183,11 @@ extern "C" void* TESTexture_SetTextureName(TESTexture* self, const char* a2) thr
 namespace {
 struct TagScope_14032da00 {
     unsigned old;
-    __forceinline TagScope_14032da00(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_14032da00(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_14032da00() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }
@@ -207,7 +207,7 @@ void BGSTextureSet::SetBGSTextureFilename(int slotIndex /* src: GUESS (high) */,
     SKD_FN(14032d680);
     TagScope_14032d680 tag;
     if (slotIndex < 8) {
-        core1_tlsAllocTag = 0x65;
+        tls_memContext = 0x65;
         BSFixedString_write((char*)&((Struct_14032d680_textureName_el*)(&this->textures[0].textureName))[(long long)slotIndex], value);
     }
 }
@@ -252,7 +252,7 @@ void BGSTextureSet::QueueTextureSet(unsigned id /* src: GUESS (medium) */, Queue
     unsigned* e = (unsigned*)&this->textureFileIDs[0];  // src: GUESS (medium) -- cursor over the 8 entries
     for (unsigned i = 0; i < 8; ++i, e += 3) {  // src: GUESS (high)
         if (*e) {
-            int tls = bsa52_tls5d4;  // src: GUESS (medium) -- thread-local value passed to populate
+            int tls = tls_textureReadLevel;  // src: GUESS (medium) -- thread-local value passed to populate
             if (!h.ref) {
                 // Lazily initialise the subsystem before the first allocation.
                 if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);

@@ -15,7 +15,7 @@ struct Opaque_1404292a0_initArg;
 // Opaque_1404292a0_result: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1404292a0_result;
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" void* vtbl_1418bdef8[];
 extern "C" __m128i DAT_141b5c0d0;
@@ -40,7 +40,7 @@ namespace {
 struct TagScope {
     unsigned* slot;
     unsigned old;
-    __forceinline TagScope(unsigned tag) : slot(&core1_tlsAllocTag), old(*slot) {
+    __forceinline TagScope(unsigned tag) : slot(&tls_memContext), old(*slot) {
         *slot = tag;
     }
     __forceinline ~TagScope() {

@@ -32,7 +32,7 @@ struct TagScope {
 }
 extern "C" char vtbl_141a82a78[];
 struct NiAVObject;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char bhkWorld_RemoveObjects(NiAVObject* self, unsigned char b, unsigned char force);  // 14104ca70
 extern "C" void bhkBlendCollisionObject_dtor_8cdb0(void* a);  // 14108cdb0
 namespace {
@@ -40,7 +40,7 @@ struct TagScope_14107fb20 {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope_14107fb20(unsigned tag) {
-        unsigned* p = &core1_tlsAllocTag;
+        unsigned* p = &tls_memContext;
         slot = p;
         old = *p;
         *p = tag;
@@ -66,7 +66,7 @@ struct WeaponObject_141080ce0 : Base {
 
     __forceinline ~WeaponObject_141080ce0() {
         *reinterpret_cast<void**>(this) = vtbl_141a82a78;
-        unsigned int* slot = &core1_tlsAllocTag;
+        unsigned int* slot = &tls_memContext;
         unsigned int old = *slot;
         // Temporarily set the TLS tag while the held object is released.
         *slot = 0x45;
@@ -99,7 +99,7 @@ struct Obj;
 extern "C" char DAT_143337678[];
 extern "C" char* DAT_1433377e0;
 extern "C" int DAT_1433377e8;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" NiNode* BSUtilities_GetObjectByName(void* obj, void* key, bool fallback);  // 140fddac0
 extern "C" void WeaponObject_Constrain(unsigned char isAttached, int collisionGroup, void* node, void* above, char isKeyframed);  // 1410800b0
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
@@ -324,7 +324,7 @@ void WeaponObject::UpdateConstraints(unsigned char mode /* src: GUESS (low) */, 
     }
 
     // one-time lazy init of the "Backpack" name, guarded by a TLS-compared counter
-    if (WeaponObject_UpdateConstraints_guard > boot_tls2a08) {
+    if (WeaponObject_UpdateConstraints_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&WeaponObject_UpdateConstraints_guard);
         if (WeaponObject_UpdateConstraints_guard == -1) {
             InitGuard guard{&WeaponObject_UpdateConstraints_guard};  // src: GUESS (low)

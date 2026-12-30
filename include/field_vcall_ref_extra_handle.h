@@ -12,14 +12,14 @@ extern "C" char* BaseExtraList_GetExtraByType(void* list, int id);  // 14017e840
 extern "C" void  BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void* id, void* outPtr);  // 14017ed00: handle lookup -> ref-counted ptr
 
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // TLS +0x768 (canonical shared name)
+extern "C" __declspec(thread) unsigned tls_memContext;  // TLS +0x768
 
 namespace {
 static __forceinline bool Bit_(unsigned v, int n) { return ((v >> n) & 1) != 0; }
 struct TagScope {
   unsigned old;
-  explicit TagScope(unsigned v) { old = core1_tlsAllocTag; core1_tlsAllocTag = v; }
-  ~TagScope() { core1_tlsAllocTag = old; }
+  explicit TagScope(unsigned v) { old = tls_memContext; tls_memContext = v; }
+  ~TagScope() { tls_memContext = old; }
 };
 // intrusive release of a secondary-base refcounted object: rc at obj+0x28 (masked 0x3ff), last ref ->
 // (*(obj+0x20))->vfunc[1](obj+0x20)

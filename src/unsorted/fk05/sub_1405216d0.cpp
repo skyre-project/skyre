@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" __m128 DAT_141829440;
 extern "C" float DAT_1420b3498;
@@ -31,11 +31,11 @@ extern "C" BSTriShape* BSTriShape_Create(
 namespace {
 struct TagScope {
     unsigned prev;
-    __forceinline TagScope(unsigned tag) : prev(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : prev(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = prev;
+        tls_memContext = prev;
     }
 };
 }  // namespace

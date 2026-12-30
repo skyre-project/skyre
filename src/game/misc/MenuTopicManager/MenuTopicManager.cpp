@@ -314,7 +314,7 @@ extern "C" char DAT_1418fea58[];
 extern "C" char* DAT_1431df408;
 extern "C" unsigned int DAT_14219e55c;
 extern "C" char* DAT_14219e5c0;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
 #include "skd_ints.h"
 #include "global_names.h"  // global names
@@ -326,7 +326,7 @@ namespace {
 struct TagScope {
     unsigned* p;
     unsigned v;
-    TagScope() : p(&core1_tlsAllocTag) {
+    TagScope() : p(&tls_memContext) {
         v = *p;
         *p = 0x75;
     }
@@ -353,8 +353,8 @@ extern "C" char DAT_143211af9;
 namespace {
 struct TagScope_1405ee910 {
     unsigned old;
-    explicit TagScope_1405ee910(unsigned v) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    ~TagScope_1405ee910() { core1_tlsAllocTag = old; }
+    explicit TagScope_1405ee910(unsigned v) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope_1405ee910() { tls_memContext = old; }
 };
 struct CsGuard {
     CRITICAL_SECTION* cs;
@@ -424,11 +424,11 @@ namespace {
 
 struct TagScope_1405eee10 {
     unsigned old;
-    __forceinline TagScope_1405eee10(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1405eee10(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1405eee10() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 

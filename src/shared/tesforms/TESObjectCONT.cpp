@@ -96,14 +96,14 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" char* DAT_1431a5608;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 
 struct TagScope {
     unsigned* p;
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        p = &core1_tlsAllocTag;
+        p = &tls_memContext;
         old = *p;
         *p = tag;
     }

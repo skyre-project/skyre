@@ -1,7 +1,7 @@
 // name: StrafingController::GetSingleton  // src: GUESS (confidence: medium) (guard-init string "Strafing Controller")
 // Thread-safe magic-static accessor for the "Strafing Controller" string-like singleton at DAT_143351108.
 #include "global_names.h"  // global names
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" int DAT_143351110;
 extern "C" char DAT_143351108[];
 
@@ -13,7 +13,7 @@ extern "C" void BSFixedString_Release_On_b7610(void);  // 1417b7610
 
 extern "C" void* sub_14122cac0(void) {
     try {
-        if (StrafingController_GetSingleton_guard <= boot_tls2a08)
+        if (StrafingController_GetSingleton_guard <= _Init_thread_epoch)
             return StrafingController_GetSingleton_static_data;
         crt_Init_thread_header(&StrafingController_GetSingleton_guard);
         if (StrafingController_GetSingleton_guard != -1)

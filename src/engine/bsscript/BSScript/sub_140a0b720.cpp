@@ -12,7 +12,7 @@ struct Struct_140a0b720_owner {
 };
 static_assert(sizeof(Struct_140a0b720_owner) == 0x10, "Struct_140a0b720_owner layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141995fa8[];
 extern "C" void* BSScript_NF_util_NativeFunctionBase_ctor(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np);  // 1414aa0f0
 extern "C" long long* BSScript_TypeTraits_BGSPerk_QTypeInfo(void* out, BSScript__IVirtualMachine* a2);  // 140a12f00
@@ -23,7 +23,7 @@ extern "C" Struct_140a0b720* sub_140a0b720(Struct_140a0b720* self /* src: GUESS 
     } catch (...) { throw; }
     *(char**)self = vtbl_141995fa8;
     self->unk50 = value;
-    unsigned* tlsTag = &core1_tlsAllocTag;  // src: GUESS (medium) TLS allocation tag, saved and restored
+    unsigned* tlsTag = &tls_memContext;  // src: GUESS (medium) TLS allocation tag, saved and restored
     unsigned savedTag = *tlsTag;  // src: GUESS (medium) previous tag value
     *tlsTag = 0x14;
     self->unk28 = 0;

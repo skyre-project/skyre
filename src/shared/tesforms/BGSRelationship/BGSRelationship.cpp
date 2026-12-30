@@ -59,12 +59,12 @@ extern "C" void BGSSaveGameBuffer_SaveDataEndian(char* buf, const void* src, uns
 extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a97da
 extern "C" char DAT_1420e8e38[];
 extern "C" char DAT_1420db9f8[];
-extern "C" __declspec(thread) unsigned tls_tag_768;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope_1403a4fc0 {
     unsigned* slot;
     unsigned old;
-    TagScope_1403a4fc0() : slot(&tls_tag_768), old(*slot) { *slot = 0x65; }
+    TagScope_1403a4fc0() : slot(&tls_memContext), old(*slot) { *slot = 0x65; }
     ~TagScope_1403a4fc0() { *slot = old; }
 };
 }
@@ -76,7 +76,7 @@ struct TagScope_1403a5140 {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope_1403a5140(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }
@@ -170,8 +170,8 @@ extern "C" char* DAT_14209a588;
 namespace {
 struct TagScope_1403a4c00 {
     unsigned old;
-    TagScope_1403a4c00(unsigned v) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    ~TagScope_1403a4c00() { core1_tlsAllocTag = old; }
+    TagScope_1403a4c00(unsigned v) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope_1403a4c00() { tls_memContext = old; }
 };
 }
 namespace {

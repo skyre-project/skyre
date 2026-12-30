@@ -3,7 +3,7 @@
 #include "global_names.h"  // global names
 extern "C" char* DAT_143254db8;
 extern "C" int DAT_143254dc0;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str) throw(...);  // 140eb0f90
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930

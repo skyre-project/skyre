@@ -22,7 +22,7 @@ extern "C" void TESForm_ClearData();  // 1401e36b0
 extern "C" void TESForm_LoadForm(TESForm* a, TESFile* b);  // 1401e6900
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(void* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(void* pp);  // 140cddfd0
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
 namespace {
 struct TagScope {
@@ -73,8 +73,8 @@ void BGSMenuIcon::Destruct() {
 // sub_1403231b0: tag-dispatch loop over record sub-items with a TLS tag scope guard (EH-framed).
 bool BGSMenuIcon::Load(TESFile* mod) {
     SKD_FN(1403231b0);
-    TagScope guard(&core1_tlsAllocTag);  // src: GUESS (medium)
-    unsigned* tlsTag = &core1_tlsAllocTag;  // src: GUESS (medium)
+    TagScope guard(&tls_memContext);  // src: GUESS (medium)
+    unsigned* tlsTag = &tls_memContext;  // src: GUESS (medium)
     unsigned savedTag;  // src: GUESS (medium)
     Opaque_1403231b0_buf* buf;  // src: GUESS (medium)
     char ok;  // src: GUESS (high)

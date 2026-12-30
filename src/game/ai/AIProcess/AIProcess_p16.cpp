@@ -117,10 +117,10 @@ namespace {
 struct TagScope_1406ee580 {
     unsigned old;
     __forceinline TagScope_1406ee580(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    __forceinline ~TagScope_1406ee580() { core1_tlsAllocTag = old; }
+    __forceinline ~TagScope_1406ee580() { tls_memContext = old; }
 };
 struct RefPtr_1406ee580 {
     char* p;

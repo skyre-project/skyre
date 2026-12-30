@@ -1062,16 +1062,16 @@ __forceinline uint32_t findPtr(PtrArr* a, void* v) {
     return idx;
 }
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
 namespace {
 struct TagScope_140973750 {
     unsigned old;
     TagScope_140973750() {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = 0x46;
+        old = tls_memContext;
+        tls_memContext = 0x46;
     }
-    ~TagScope_140973750() { core1_tlsAllocTag = old; }
+    ~TagScope_140973750() { tls_memContext = old; }
 };
 }
 struct ControlMap;

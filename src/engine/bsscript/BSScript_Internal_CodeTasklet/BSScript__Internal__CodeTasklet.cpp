@@ -236,8 +236,8 @@ struct OW {
     uint64_t b;
 };
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) unsigned tls_memContext;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char vtbl_1417e16e8[];
 extern "C" unsigned long long DAT_143259160;
 extern "C" unsigned long long DAT_143259168;
@@ -297,11 +297,11 @@ namespace {
 struct TagScope {
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -1185,7 +1185,7 @@ void BSScript__Internal__CodeTasklet::RunOpcodes() {
             }
         } else {
         end_of_code:
-            if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > boot_tls2a08) {
+            if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > _Init_thread_epoch) {
                 crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
                 if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
                     BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant = 0;
@@ -1391,7 +1391,7 @@ unsigned char BSScript__Internal__CodeTasklet::GetFunctionCallInfo_cf440(unsigne
     if (result) {
         if (advanceCursor)
             BSScript_ByteCode_Argument_SkipBitStream((__int64*)&cursor, widthA, widthB);
-        unsigned* tlsTag = &core1_tlsAllocTag;  // src: GUESS (high) alloc tag slot
+        unsigned* tlsTag = &tls_memContext;  // src: GUESS (high) alloc tag slot
         unsigned savedTag = *tlsTag;  // src: GUESS (high) tag to restore
         *tlsTag = 0x17;  // element alloc tag
         BSScript_ByteCode_Argument_GetStringLiteral(&head, outName);

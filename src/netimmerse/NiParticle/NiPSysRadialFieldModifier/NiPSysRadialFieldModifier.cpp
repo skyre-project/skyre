@@ -45,7 +45,7 @@ struct Struct_140fb7e10_cloning {
 };
 static_assert(sizeof(Struct_140fb7e10_cloning) == 0x30, "Struct_140fb7e10_cloning layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141a66630[];
@@ -54,11 +54,11 @@ extern "C" void* NiPSysFieldModifier_ctor_c12a0(void* self);  // 140fc12a0
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -94,10 +94,10 @@ namespace {
 struct TagScope_140fb78a0 {
     unsigned old;
     TagScope_140fb78a0(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_140fb78a0() { core1_tlsAllocTag = old; }
+    ~TagScope_140fb78a0() { tls_memContext = old; }
 };
 struct Obj {
     char d[0x58];

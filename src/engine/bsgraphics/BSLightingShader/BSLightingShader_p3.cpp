@@ -42,7 +42,7 @@ extern unsigned int* DAT_143436438;
 extern unsigned int DAT_143436448;
 extern volatile long DAT_143436450;
 
-extern "C" __declspec(thread) char tls_9ec;
+extern "C" __declspec(thread) char tls_queueShaderLoads;
 
 int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);
 unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);
@@ -190,7 +190,7 @@ void BSLightingShader::FlushShaderLoads() {
         g_BSLightingShader_FlushShaderLoads_BSTArrayBase = n;
     }
 
-    tls_9ec = 0;
+    tls_queueShaderLoads = 0;
 }
 
 // sub_14154c370  name: BSLightingShader::TechniqueSetupConstantHighDetailRange  // src: FO4_PDB (?TechniqueSetupConstantHighDetailRange@BSLightingShader@@KAXPEAVConstantGroup@BSGraphics@@@Z, best candidate within its source file (tools: small pool), confidence: low: score 7.5, 4.3 above the next one)

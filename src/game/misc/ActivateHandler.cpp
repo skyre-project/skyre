@@ -33,7 +33,7 @@ extern "C" char* DAT_1421a05c0;
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" long long DAT_143250768;
 extern "C" int DAT_143250770;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 struct RefGuard {
     char* p;
@@ -97,7 +97,7 @@ void ActivateHandler::ProcessButton(ButtonEvent* buttonEvent /* src: GUESS (medi
 
 after_ref:
     if (0.0f == buttonEvent->value && 0.0f <= buttonEvent->heldDownSecs) {
-        if (ActivateHandler_ProcessButton_guard > boot_tls2a08) {
+        if (ActivateHandler_ProcessButton_guard > _Init_thread_epoch) {
             crt_Init_thread_header(&ActivateHandler_ProcessButton_guard);
             if (ActivateHandler_ProcessButton_guard == -1) {
                 ActivateHandler_ProcessButton_static_data = 0;

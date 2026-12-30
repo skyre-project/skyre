@@ -347,7 +347,7 @@ struct BGSLocation_1402980f0 : BaseTESForm, BaseTESFullName, BaseBGSKeywordForm 
     }
 };
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" char DAT_14207b6f0[];
@@ -492,7 +492,7 @@ struct TagScope {
     unsigned int* ptr;
     unsigned int oldVal;
     __forceinline TagScope(unsigned int tag) {
-        unsigned int* p = &core1_tlsAllocTag;
+        unsigned int* p = &tls_memContext;
         ptr = p;
         oldVal = *p;
         *p = tag;
@@ -543,11 +543,11 @@ extern "C" bool BSTArrayHeapAllocator_Reallocate(void** arr, unsigned want, unsi
 namespace {
 struct TagScope_14029b960 {
     unsigned old;
-    __forceinline TagScope_14029b960(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_14029b960(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_14029b960() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -606,11 +606,11 @@ namespace {
 struct TagScope_14029a750 {
     unsigned old;
     __forceinline TagScope_14029a750(unsigned tag) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_14029a750() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -797,11 +797,11 @@ extern "C" char* DAT_14207b740;
 namespace {
 struct TagScope_14029b780 {
     unsigned old;
-    __forceinline TagScope_14029b780(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_14029b780(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_14029b780() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -820,11 +820,11 @@ extern "C" void TESForm_Revert(TESForm*);  // 1401e5850
 namespace {
 struct TagScope_14029bb50 {
     unsigned old;
-    __forceinline TagScope_14029bb50(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_14029bb50(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_14029bb50() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -866,7 +866,7 @@ char* BGSLocation::Construct() {
 // 0x18-byte records at +0x70) and ACUN/LCUN/RCUN (array of 0x18-byte records at +0x88).
 bool BGSLocation::Load(TESFile* mod) {
     SKD_FN(1402984e0);
-    unsigned* tagp = &core1_tlsAllocTag;
+    unsigned* tagp = &tls_memContext;
     unsigned savedTag = *tagp;
     *tagp = 0x6B;
     char result;
@@ -918,7 +918,7 @@ bool BGSLocation::Load(TESFile* mod) {
             TESFullName_LoadFullNameChunk(this ? (char*)&static_cast<TESFullName&>(*this) : 0, (char*)mod);
             break;
         case 0x44494445: {  // EDID
-            unsigned* p = &core1_tlsAllocTag;
+            unsigned* p = &tls_memContext;
             unsigned prevTag = *p;
             *p = 0x65;
             unsigned long long buf;
@@ -2006,7 +2006,7 @@ void BGSLocation::SetRefMetaData(int key /* src: GUESS (medium) */, long long va
 // static
 void BGSLocation::SetPluginLocData(unsigned* key /* src: GUESS (medium) */, int flag /* src: GUESS (medium) */) {
     SKD_FN(14029b390);
-    unsigned* tagSlot = &core1_tlsAllocTag;  // src: GUESS (medium)
+    unsigned* tagSlot = &tls_memContext;  // src: GUESS (medium)
     unsigned savedTag = *tagSlot;  // src: GUESS (medium)
     *tagSlot = 0x6b;
     int flagCopy = flag;  // src: GUESS (low)

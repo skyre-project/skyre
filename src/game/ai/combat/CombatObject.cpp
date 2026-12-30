@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_140854fa0_tlsSlot) == 0x8, "Struct_140854fa0_tlsSlot
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer*, const void*, unsigned int, int, int);  // 140639f00
 extern "C" CombatTargetSelectorStandard* BSTScatterTable_Lookup_55450(void*, unsigned int);  // 140855450
 extern "C" int CombatObjectSaveLoadManager_SetObject(void*, unsigned int, void*);  // 140855790
-extern "C" __declspec(thread) void* tls_slot_698;
+extern "C" __declspec(thread) void* tls_combatObjectSaveLoadManager;
 extern "C" long long BSTSmartPointer_release_55420(void* ref);  // 140855420
 // 140855420: smart-pointer release (retail unwind action for this local)
 namespace {
@@ -58,7 +58,7 @@ void CombatObject::Save(BGSSaveGameBuffer* self /* src: GUESS (medium) */, void*
     unsigned refKey = (unsigned)(unsigned long long)obj;  // src: GUESS (medium)
     NullRef ref;  // dead RAII local: gives the -2 EH frame and the dead [home+0x18]=0 store
     if (obj) {
-        Struct_140854fa0_tlsSlot* tlsSlot = (Struct_140854fa0_tlsSlot*)&tls_slot_698;  // src: GUESS (medium)
+        Struct_140854fa0_tlsSlot* tlsSlot = (Struct_140854fa0_tlsSlot*)&tls_combatObjectSaveLoadManager;  // src: GUESS (medium)
         if (!BSTScatterTable_Lookup_55450(tlsSlot->saveLoadManager, refKey)) {  // retail: edx = low32(obj) (rdx untouched)
             refKey |= 1;
             BGSSaveGameBuffer_SaveDataEndian(self, &refKey, 4, 4, 0);

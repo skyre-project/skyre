@@ -464,8 +464,8 @@ namespace high_process_data {
 
 struct TagScope_14071c490 {
     unsigned int old;
-    __forceinline explicit TagScope_14071c490(unsigned int tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope_14071c490() { core1_tlsAllocTag = old; }
+    __forceinline explicit TagScope_14071c490(unsigned int tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope_14071c490() { tls_memContext = old; }
 };
 
 __forceinline void StopSound(clib::BSSoundHandle& sound) {

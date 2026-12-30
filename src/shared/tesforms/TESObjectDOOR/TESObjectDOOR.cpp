@@ -321,11 +321,11 @@ namespace {
 struct TagScope_140284c20 {
     unsigned old;
     __forceinline TagScope_140284c20(unsigned tag) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_140284c20() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -419,7 +419,7 @@ struct Form2828f0 {
         *(void**)((char*)this + 0x78) = off_141818580;
         *(void**)((char*)this + 0x88) = off_1418185a8;
 
-        unsigned* tagPtr = &core1_tlsAllocTag;  // src: GUESS (medium)
+        unsigned* tagPtr = &tls_memContext;  // src: GUESS (medium)
         unsigned oldTag = *tagPtr;  // src: GUESS (medium)
         *tagPtr = 0x65;
         if (arrB8.data) {
@@ -568,7 +568,7 @@ extern "C" void AtExit_SharedRandomGenerator();  // 14173f640
 extern "C" void* vtbl_1417efb40;
 extern "C" unsigned int DAT_14219e810[];
 extern "C" int DAT_14219f1dc;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 
 struct ArrayBase {
@@ -619,7 +619,7 @@ struct VisitedScrapArray {
 };
 
 __forceinline unsigned int NextRandomIndex(unsigned int mod) {
-    if (ImageSpaceEffectTemporalAA_Render_guard > boot_tls2a08) {
+    if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
         if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
             MersenneTwister_ctor(g_MersenneTwister);
@@ -691,13 +691,13 @@ __forceinline uint32_t FindInArray(const PtrArray* a, void* const& val) {
 // clears its element count at +0xC8.
 void TESObjectDOOR::ClearData() {
     SKD_FN(140282a60);
-    unsigned saved = core1_tlsAllocTag;  // src: GUESS (medium) (restored at end, previous allocation tag)
-    core1_tlsAllocTag = 0x65;
+    unsigned saved = tls_memContext;  // src: GUESS (medium) (restored at end, previous allocation tag)
+    tls_memContext = 0x65;
     if (this->randomTeleports.data) {
         BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)&this->randomTeleports);
         this->randomTeleports.size = 0;
     }
-    core1_tlsAllocTag = saved;
+    tls_memContext = saved;
 }
 
 // sub_140282ae0  name: TESObjectDOOR::Load  // src: COMMONLIB (vtable slot 0x6: bool Load(TESFile* a_mod) override)
@@ -708,7 +708,7 @@ void TESObjectDOOR::ClearData() {
 // SNAM (+0x98) and TNAM (append dword to the BSTArray of qwords at +0xb8). Returns true when loaded.
 bool TESObjectDOOR::Load(TESFile* mod) {
     SKD_FN(140282ae0);
-    unsigned* tagSlot = &core1_tlsAllocTag;  // src: GUESS (medium) global alloc-tag slot
+    unsigned* tagSlot = &tls_memContext;  // src: GUESS (medium) global alloc-tag slot
     unsigned prevTag = *tagSlot;  // src: GUESS (medium) saved alloc tag, restored on exit
     *tagSlot = 0x65;
     bool ok;  // src: GUESS (high) return value

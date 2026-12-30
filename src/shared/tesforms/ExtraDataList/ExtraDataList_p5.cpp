@@ -126,10 +126,10 @@ namespace {
 struct TagScope_140173db0 {
     unsigned old;
     TagScope_140173db0() {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = 0x61;
+        old = tls_memContext;
+        tls_memContext = 0x61;
     }
-    ~TagScope_140173db0() { core1_tlsAllocTag = old; }
+    ~TagScope_140173db0() { tls_memContext = old; }
 };
 struct LockGuard_140173db0 {
     char* p;

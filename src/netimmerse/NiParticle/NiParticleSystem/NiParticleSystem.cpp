@@ -115,7 +115,7 @@ static_assert(sizeof(Struct_140f99390_otherNode) == 0x18, "Struct_140f99390_othe
 }
 extern "C" void NiParticles_IsEqual();  // 140f05370
 extern "C" NiParticleSystem* NiParticleSystem_ctor(NiParticleSystem* p);  // 140f99cb0
-extern "C" __declspec(thread) unsigned g_tls_tag_768;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope {
     unsigned* slot;
@@ -350,15 +350,14 @@ extern "C" long long NiParticleSystem_ClearNodeList(void*);  // 140f9a0b0
 extern "C" void NiParticles_dtor_05520(void*);  // 140f05520
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 struct NiParticleSystem;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 namespace {
 struct TagScope_140f99ff0 {
     unsigned old;
     TagScope_140f99ff0(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_140f99ff0() { core1_tlsAllocTag = old; }
+    ~TagScope_140f99ff0() { tls_memContext = old; }
 };
 struct Obj {
     union {
@@ -557,7 +556,7 @@ char NiParticleSystem::IsEqual(NiObject* pkObject /* name src: FO4_PDB */) {
 // static
 NiParticleSystem* NiParticleSystem::CreateObject() {
     SKD_FN(140f99460);
-    TagScope tag(&g_tls_tag_768, 0x42);
+    TagScope tag(&tls_memContext, 0x42);
     if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
     // Raw allocation from MM; the object is constructed in place below.

@@ -135,7 +135,7 @@ extern "C" PlayerCharacter* DAT_143230778;
 extern "C" char DAT_1431dfd00[];
 extern "C" int DAT_1431dfd68;
 extern "C" unsigned DAT_1420b3acc;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(void* handle, void* out);  // 14017ebe0
 extern "C" long long BGSCrimeGoldEvent_ctor(void* out, TESObjectREFR* ref, TESObjectREFR* actor, TESForm* a4, int a5, int a6);  // 140530d70
 extern "C" BGSStoryEventManager* BGSStoryEventManager_ctor_32f90(void* queue);  // 140532f90
@@ -480,7 +480,7 @@ unsigned char Crime::ShouldCrimeBeRemoved() {
         BSPointerHandleManagerInterface_GetSmartPointer(&record->victimHandle, &ref);
         char event[80];  // src: GUESS (medium)
         BGSCrimeGoldEvent_ctor(event, ref, actor, (TESForm*)record->crimeFaction, record->crimeGold, record->crimeType);
-        if (Papyrus_Actor_SetRelationshipRank_guard > boot_tls2a08) {
+        if (Papyrus_Actor_SetRelationshipRank_guard > _Init_thread_epoch) {
             crt_Init_thread_header(&Papyrus_Actor_SetRelationshipRank_guard);
             if (Papyrus_Actor_SetRelationshipRank_guard == -1) {
                 BGSStoryEventManager_ctor_32f90(g_BGSStoryEventManager);

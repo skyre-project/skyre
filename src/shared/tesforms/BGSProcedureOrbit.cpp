@@ -168,13 +168,13 @@ extern "C" float DAT_1420b1898;
 extern "C" float DAT_1420b18b0;
 extern "C" char* DAT_1431e7768;
 extern "C" char DAT_143350988[];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 
 struct MemoryTag {
     unsigned old;
-    __forceinline explicit MemoryTag(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~MemoryTag() { core1_tlsAllocTag = old; }
+    __forceinline explicit MemoryTag(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~MemoryTag() { tls_memContext = old; }
 };
 
 struct RequestObject {  // a BSPathingRequest or a movement controller: counted at +8
@@ -377,7 +377,7 @@ struct TagScope {
     unsigned old;
 
     __forceinline TagScope(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }

@@ -24,13 +24,13 @@ struct MemoryManager;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 // 140cde250
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // module TLS +0x768
+extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
 namespace {
 // marks the thread-local allocation tag for a scope
 struct TagScope {
     unsigned old;
-    TagScope(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 

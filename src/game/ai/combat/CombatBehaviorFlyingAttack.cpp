@@ -32,12 +32,12 @@ struct Struct_1408ac6e0_vt {
 static_assert(sizeof(Struct_1408ac6e0_vt) == 0x10, "Struct_1408ac6e0_vt layout");
 }
 namespace {
-// Struct_1408ac6e0_combat_tls6a0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408ac6e0_combat_tls6a0 {
+// Struct_1408ac6e0_currentThread: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1408ac6e0_currentThread {
     unsigned char _pad_0[0x158];
     char* controller;  // 158  src: GUESS (medium)
 };
-static_assert(sizeof(Struct_1408ac6e0_combat_tls6a0) == 0x160, "Struct_1408ac6e0_combat_tls6a0 layout");
+static_assert(sizeof(Struct_1408ac6e0_currentThread) == 0x160, "Struct_1408ac6e0_currentThread layout");
 }
 namespace {
 // Struct_1408ac6e0_vt_2: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -59,7 +59,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" float DAT_14324430c;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" __declspec(thread) char* combat_tls6a0;
+extern "C" __declspec(thread) char* tls_currentThread;
 namespace {
 
 struct RefObj {
@@ -230,7 +230,6 @@ static_assert(sizeof(Struct_1408ac9f0_target) == 0x60, "Struct_1408ac9f0_target 
 }
 extern "C" void CombatPath_Update(char* s);  // 1408d8da0
 extern "C" float DAT_1420a29f8;
-extern "C" __declspec(thread) char* tls_6a0;
 // the running combat behaviour thread
 namespace {
 
@@ -288,7 +287,7 @@ extern "C" void CombatObject_Save(BGSSaveGameBuffer* stream, void* obj);  // 140
 void CombatBehaviorFlyingAttack::Enter() {
     SKD_FN(1408ac6e0);
     CombatBehaviorFlyingAttack* ctrl /* src: GUESS (medium) controller object being initialised */ = this;
-    Struct_140898650* ctx = (Struct_140898650*)combat_tls6a0;  // src: GUESS (medium) TLS combat context
+    Struct_140898650* ctx = (Struct_140898650*)tls_currentThread;  // src: GUESS (medium) TLS combat context
     CombatBehaviorContext* sub = (CombatBehaviorContext*)((Struct_1408ac6e0_unk158*)ctx->activeBehavior)->context;  // src: GUESS (low) combat subsystem
 
     HandlePair firstPair;
@@ -305,7 +304,7 @@ void CombatBehaviorFlyingAttack::Enter() {
     if (firstPair.h) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&firstPair.h, &firstGuard.p);
         firstActor = firstGuard.p;
-        ctx = (Struct_140898650*)combat_tls6a0;
+        ctx = (Struct_140898650*)tls_currentThread;
     }
     firstGuard.v = firstActor;
 
@@ -350,7 +349,7 @@ void CombatBehaviorFlyingAttack::Enter() {
 
         CombatPath_Start((long long*)ctrl->path);
 
-        RefObj* selectorObj = (RefObj*)new Helper28(*(void**)(((Struct_1408ac6e0_combat_tls6a0*)combat_tls6a0)->controller + 0x20), (char*)secondActor, 3);  // src: GUESS (low) combat helper
+        RefObj* selectorObj = (RefObj*)new Helper28(*(void**)(((Struct_1408ac6e0_currentThread*)tls_currentThread)->controller + 0x20), (char*)secondActor, 3);  // src: GUESS (low) combat helper
         SetSmartPtr((RefObj**)&ctrl->targetSelector, selectorObj);
 
         RefObj* cur1 = (RefObj*)ctrl->targetSelector;  // src: GUESS (low) current helper object
@@ -364,7 +363,7 @@ void CombatBehaviorFlyingAttack::Enter() {
     }
 
     if (!ctrl->path) {
-        Struct_140898650* c = (Struct_140898650*)combat_tls6a0;  // src: GUESS (medium) TLS combat context
+        Struct_140898650* c = (Struct_140898650*)tls_currentThread;  // src: GUESS (medium) TLS combat context
         CombatBehaviorThread_SetStatus((char*)c, (char*)1);
         CombatBehaviorThread_Ascend((char*)c);
     }
@@ -397,12 +396,12 @@ void CombatBehaviorFlyingAttack::Update() {
         Struct_1408ac9f0_p1* pathState = (*(Struct_1408ac9f0_p1**)&self->path);
         int state = pathState->state;
         if (state == 5) {
-            char* mgr = tls_6a0;
+            char* mgr = tls_currentThread;
             CombatBehaviorThread_SetStatus(mgr, (char*)1);
             CombatBehaviorThread_Ascend(mgr);
         } else if ((unsigned)(state - 1) <= 2) {
             if (AITimer_fTimer - self->checkTargetTimerStartTime > (*(float*)&self->checkTargetTimerTargetTime)) {
-                Struct_1408ac9f0_mgr* mgr = (Struct_1408ac9f0_mgr*)tls_6a0;
+                Struct_1408ac9f0_mgr* mgr = (Struct_1408ac9f0_mgr*)tls_currentThread;
                 Struct_1408ac9f0_sub* sub = (Struct_1408ac9f0_sub*)((Struct_1408ac9f0_unk158*)mgr->behaviorController)->combatController;
                 RefKey key;
                 if (sub->cacheCount) {
@@ -439,7 +438,7 @@ void CombatBehaviorFlyingAttack::Update() {
             }
         }
     } else {
-        Struct_1408ac9f0_mgr* mgr = (Struct_1408ac9f0_mgr*)tls_6a0;
+        Struct_1408ac9f0_mgr* mgr = (Struct_1408ac9f0_mgr*)tls_currentThread;
         Struct_1408ac9f0_sub* sub = (Struct_1408ac9f0_sub*)((Struct_1408ac9f0_unk158*)mgr->behaviorController)->combatController;
         RefKey key;
         if (sub->cacheCount) {

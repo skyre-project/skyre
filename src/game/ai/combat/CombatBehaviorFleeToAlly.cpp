@@ -13,12 +13,12 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 namespace {
-// Struct_14089f240_ptr_tls6a0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14089f240_ptr_tls6a0 {
+// Struct_14089f240_currentThread: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14089f240_currentThread {
     unsigned char _pad_0[0x158];
     char* behaviorController;  // 158  src: GUESS (medium)
 };
-static_assert(sizeof(Struct_14089f240_ptr_tls6a0) == 0x160, "Struct_14089f240_ptr_tls6a0 layout");
+static_assert(sizeof(Struct_14089f240_currentThread) == 0x160, "Struct_14089f240_currentThread layout");
 }
 namespace {
 // Struct_14089f240_slot: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -62,7 +62,7 @@ struct Struct_14089f240_entry {
 };
 static_assert(sizeof(Struct_14089f240_entry) == 0x20, "Struct_14089f240_entry layout");
 }
-extern "C" __declspec(thread) char* ptr_tls6a0;
+extern "C" __declspec(thread) char* tls_currentThread;
 extern "C" char DAT_1431a5730[];
 extern "C" char DAT_143254a78[];
 extern "C" char DAT_1420a34f0[];
@@ -127,7 +127,7 @@ struct Pos {  // sub_1402f0b70 output (position + cell)
 void CombatBehaviorFleeToAlly::Enter() {
     SKD_FN(14089f240);
     s64* nodeData /* src: GUESS (high) */ = (s64*)this;
-    CombatThreadContext* combatCtl = (CombatThreadContext*)*(char**)(((Struct_14089f240_ptr_tls6a0*)ptr_tls6a0)->behaviorController + 0x20);  // src: GUESS (medium)
+    CombatThreadContext* combatCtl = (CombatThreadContext*)*(char**)(((Struct_14089f240_currentThread*)tls_currentThread)->behaviorController + 0x20);  // src: GUESS (medium)
     char* attacker;  // src: GUESS (high)
     unsigned attackerHandle;  // src: GUESS (medium)
     if (combatCtl->useActorPointers) {
@@ -142,7 +142,7 @@ void CombatBehaviorFleeToAlly::Enter() {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&attackerHandle, &attackerRef);
         attacker = attackerRef;
     }
-    combatCtl = (CombatThreadContext*)*(char**)(((Struct_14089f240_ptr_tls6a0*)ptr_tls6a0)->behaviorController + 0x20);
+    combatCtl = (CombatThreadContext*)*(char**)(((Struct_14089f240_currentThread*)tls_currentThread)->behaviorController + 0x20);
     Actor* target;  // src: GUESS (high) [retyped target -> Actor: GUESS (confidence: medium), read off the code]
     unsigned targetHandle;  // src: GUESS (medium)
     if (combatCtl->useActorPointers) {
@@ -200,7 +200,7 @@ void CombatBehaviorFleeToAlly::Enter() {
                     if (distSq >= minSq * minSq && !(distSq > maxSq * maxSq)) {
                         float targetDistSq = BGSWorldLocation_GetDistanceSquared(&targetPos.x, &actorPos.x);  // src: GUESS (medium)
                         if (!(BGSWorldLocation_GetDistanceSquared(&targetPos.x, &attackerPos.x) > targetDistSq) &&
-                            CombatController_CheckMovement(*(char**)(((Struct_14089f240_ptr_tls6a0*)ptr_tls6a0)->behaviorController + 0x20), &actorPos, 0.0f) &&
+                            CombatController_CheckMovement(*(char**)(((Struct_14089f240_currentThread*)tls_currentThread)->behaviorController + 0x20), &actorPos, 0.0f) &&
                             (actor->IsHostileToActorWithThreshold(target, 0xff) || CombatManager_GetWanttoHelpGroup(*(void**)pCombatManager, actor, attacker)) &&
                             !actor->IsHostileToActorWithThreshold((Actor*)attacker, 0xff)) {
                             float boundPad = *(float*)fCombatFleeAllyRadius;  // src: GUESS (medium)
@@ -251,7 +251,7 @@ void CombatBehaviorFleeToAlly::Enter() {
         BSTArrayBase_dtor_e0ca0(&list.size);
     }
     if (!*nodeData) {
-        Struct_140882580* tlsCtx = (Struct_140882580*)ptr_tls6a0;  // src: GUESS (medium)
+        Struct_140882580* tlsCtx = (Struct_140882580*)tls_currentThread;  // src: GUESS (medium)
         CombatBehaviorThread_SetStatus((char*)tlsCtx, true);
         CombatBehaviorThread_Ascend((char*)tlsCtx);
     }

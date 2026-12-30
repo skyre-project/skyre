@@ -55,7 +55,7 @@ extern "C" void* DAT_1431e0120;
 extern "C" int DAT_1431e0128;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 namespace {
 
@@ -128,7 +128,7 @@ found_stream:
     if (stream && ((bool (*)(void*))stream->vftbl[1])(stream)) {
         Console_CreateConsoleMenu();
         InterfaceStrings* strings = g_pInterfaceStrings;
-        if (MenuManager_FindOrCreateMenuRecord_guard > boot_tls2a08) {
+        if (MenuManager_FindOrCreateMenuRecord_guard > _Init_thread_epoch) {
             crt_Init_thread_header(&MenuManager_FindOrCreateMenuRecord_guard);
             if (MenuManager_FindOrCreateMenuRecord_guard == -1) {
                 memset(MenuManager_FindOrCreateMenuRecord_static_data_2, 0, 0x1a0);

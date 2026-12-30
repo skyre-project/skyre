@@ -15,8 +15,8 @@ struct BSScript__ErrorLogger;
 struct BSStringPool__Entry;
 extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb11e0
 extern "C" void** BSScript_GetEmptyParamInfo();  // 1414aa440
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) unsigned tls_memContext;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
 extern "C" void BSScript_ErrorLogger_PostError_99d90(BSScript__ErrorLogger* self, void* a, unsigned int kind);  // 141499d90
@@ -59,13 +59,13 @@ long long BSScript__Internal__NativeFunctionStub::GetParamInfo(unsigned int inde
 // Returns 0.
 long long BSScript__Internal__NativeFunctionStub::Execute(unsigned long long* outSlot /* src: GUESS (low) */, char* target /* src: GUESS (low) */) {
     SKD_FN(1414acd70);
-    unsigned prevTag = core1_tlsAllocTag;  // src: GUESS (medium)
-    core1_tlsAllocTag = 0x14;
+    unsigned prevTag = tls_memContext;  // src: GUESS (medium)
+    tls_memContext = 0x14;
     char msg[1024];  // src: GUESS (high)
     crt_sprintf_s_18990(msg, 0x400, "error: Unbound native function \"%s\" called", (const char*)(*(void**)&this->name));
     BSScript_ErrorLogger_PostError_99d90((BSScript__ErrorLogger*)target, msg, 2);
     // Lazy init of the magic static Variant, guarded by DAT_143259170.
-    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > boot_tls2a08) {
+    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
         if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
             BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant = 0;
@@ -75,7 +75,7 @@ long long BSScript__Internal__NativeFunctionStub::Execute(unsigned long long* ou
         }
     }
     BSScript_Variable_Assign((unsigned long long*)(*outSlot + 0x70), &BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant);
-    core1_tlsAllocTag = prevTag;
+    tls_memContext = prevTag;
     return 0;
 }
 
@@ -85,7 +85,7 @@ long long BSScript__Internal__NativeFunctionStub::Execute(unsigned long long* ou
 void* BSScript__Internal__NativeFunctionStub::GetSourceFilename() {
     SKD_FN(1414ace80);
     int* guard = (int*)(g_BSScript_Internal_NativeFunctionStub_GetSourceFilename_data + 8);
-    if (*guard > boot_tls2a08) {
+    if (*guard > _Init_thread_epoch) {
         crt_Init_thread_header(guard);
         if (*guard == -1) {
             BSFixedString_ctor_b0f90(g_BSScript_Internal_NativeFunctionStub_GetSourceFilename_data, "native");

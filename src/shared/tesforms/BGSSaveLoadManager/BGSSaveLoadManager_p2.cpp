@@ -191,7 +191,7 @@ extern "C" unsigned char SaveCharacterID_Equal(char* a, char* b);  // 140632c40
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" char* BSFixedString_MoveAssign(char* a, char* b);  // 140eb1250
 extern "C" uint32_t DAT_1420b5530;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 
 struct FixedStr {
@@ -588,7 +588,7 @@ void BGSSaveLoadManager::RefreshSaveFileStates(Opaque_140623590_context* a2__p /
                 rec->saveIndex = val + 1;
 
             if (this->lastFileNameLength == 0) {
-                unsigned* tagSlot = &core1_tlsAllocTag;  // src: GUESS (medium) thread tag save/restore
+                unsigned* tagSlot = &tls_memContext;  // src: GUESS (medium) thread tag save/restore
                 unsigned oldTag = *tagSlot;  // src: GUESS (medium)
                 *tagSlot = 0x5B;
                 BSString_Assign_9ebc0(this->lastFileFullName, str, 0);

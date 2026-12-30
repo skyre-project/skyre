@@ -518,7 +518,7 @@ struct DummyEH {
     __forceinline ~DummyEH() {}
 };
 }
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char DAT_143255318[];
 extern "C" void BSFixedString_Release_On_a23e0(void);  // 1417a23e0
 namespace {
@@ -1359,7 +1359,7 @@ void* CombatBehaviorTreeCreateContextNodeBase::GetType() {
     SKD_FN(1408a7f40);
     // guard word of the function-local static; thread-local epoch gates init
     int* guard = (int*)(g_CombatBehaviorTreeCreateContextNode_GetType_a7f40_data + 8);  // src: GUESS (medium)
-    if (*guard > boot_tls2a08) {
+    if (*guard > _Init_thread_epoch) {
         crt_Init_thread_header(guard);
         if (*guard == -1) {
             BSFixedString_ctor_b0f90((char**)g_CombatBehaviorTreeCreateContextNode_GetType_a7f40_data, "CombatBehaviorTreeCreateContextNode");
@@ -1486,7 +1486,7 @@ void CombatBehaviorTreeCreateContextNodeBase::Exit_CombatBehaviorContextMagic(Co
 void* CombatBehaviorTreeCreateContextNodeBase::GetType_1408b7050() {
     SKD_FN(1408b7050);
     int* guard = (int*)(g_CombatBehaviorTreeCreateContextNode_GetType_b7050_data + 8);  // src: GUESS (high) magic-static init guard
-    if (*guard > boot_tls2a08) {
+    if (*guard > _Init_thread_epoch) {
         crt_Init_thread_header(guard);
         if (*guard == -1) {
             BSFixedString_ctor_b0f90((char**)g_CombatBehaviorTreeCreateContextNode_GetType_b7050_data, "CombatBehaviorTreeCreateContextNode");
@@ -1843,7 +1843,7 @@ long long CombatBehaviorTreeCreateContextNodeBase::Exit(long long* thread /* src
 void* CombatBehaviorTreeCreateContextNodeBase::GetType_1408d2000() {
     SKD_FN(1408d2000);
     int* guard = (int*)(g_CombatBehaviorTreeCreateContextNode_GetType_d2000_data + 8);  // src: GUESS (high) (static init guard word)
-    if (*guard > boot_tls2a08) {
+    if (*guard > _Init_thread_epoch) {
         crt_Init_thread_header(guard);
         if (*guard == -1) {
             BSFixedString_ctor_b0f90((char**)g_CombatBehaviorTreeCreateContextNode_GetType_d2000_data, "CombatBehaviorTreeCreateContextNode");

@@ -10,7 +10,7 @@ struct Opaque_1414d9690_firstValue;
 struct Opaque_1414d9690_secondValue;
 
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 // BSFixedString::operator=
 extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb11e0
@@ -18,11 +18,11 @@ extern "C" void* BSFixedString_assign_b11e0(void* self, void* other);  // 140eb1
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }  // namespace

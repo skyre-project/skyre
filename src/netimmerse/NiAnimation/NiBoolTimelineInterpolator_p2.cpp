@@ -29,15 +29,15 @@ struct TagScope {
 };
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct AllocTag140f764e0 {
     unsigned old;
     AllocTag140f764e0(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~AllocTag140f764e0() { core1_tlsAllocTag = old; }
+    ~AllocTag140f764e0() { tls_memContext = old; }
 };
 }
 namespace {

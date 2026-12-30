@@ -15,7 +15,7 @@ struct Struct_1415612a0_freeList {
 static_assert(sizeof(Struct_1415612a0_freeList) == 0x8, "Struct_1415612a0_freeList layout");
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 
@@ -26,7 +26,7 @@ namespace {
 struct TagScope {
     unsigned* slot;
     unsigned old;
-    __forceinline TagScope(unsigned tag) : slot(&core1_tlsAllocTag), old(*slot) {
+    __forceinline TagScope(unsigned tag) : slot(&tls_memContext), old(*slot) {
         *slot = tag;
     }
     __forceinline ~TagScope() {

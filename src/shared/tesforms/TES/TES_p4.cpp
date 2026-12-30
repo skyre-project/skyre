@@ -260,7 +260,7 @@ struct ResPtr {
     }
 };
 }
-extern "C" extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" extern char DAT_14219f204;
 extern "C" extern int DAT_14219f240;
 extern "C" extern void* DAT_14219f208;
@@ -285,11 +285,11 @@ namespace {
 struct TagScope_1401a8ce0 {
     unsigned int old;
     __forceinline TagScope_1401a8ce0(unsigned int tag) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1401a8ce0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }
@@ -1513,7 +1513,7 @@ void TES::SetupTemporaryParticleCache() {
         TagScope_1401a8ce0 tag(0x5F);
         TES_SetupTemporaryParticleCache_bdoOnce = 1;
         ResPtr result;  // src: GUESS (medium)
-        if (TES_SetupTemporaryParticleCache_guard > boot_tls2a08) {
+        if (TES_SetupTemporaryParticleCache_guard > _Init_thread_epoch) {
             crt_Init_thread_header(&TES_SetupTemporaryParticleCache_guard);
             if (TES_SetupTemporaryParticleCache_guard == -1) {
                 TES_SetupTemporaryParticleCache_static_data = sDismemberParticleDefault;
@@ -1592,7 +1592,7 @@ void TES::SetNavMeshInfoMap(void* newValue__p) {
     Opaque_1401a9350_newValue* newValue /* src: GUESS (medium) */ = (Opaque_1401a9350_newValue*)newValue__p;
     if (this->navMeshInfoMap) {
         // Set the TLS tag around the old object's release, then restore it.
-        unsigned* tlsTag = &core1_tlsAllocTag;  // src: GUESS (medium)
+        unsigned* tlsTag = &tls_memContext;  // src: GUESS (medium)
         unsigned savedTag = *tlsTag;  // src: GUESS (medium)
         *tlsTag = 0x4d;
         NavMeshInfoMap* oldObj = this->navMeshInfoMap;  // src: GUESS (medium)

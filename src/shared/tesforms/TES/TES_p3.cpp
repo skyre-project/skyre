@@ -115,7 +115,7 @@ void TES::Destruct_14019f8d0() {
     FLD<void*>(self, 0) = vtbl_1417f3ea0;
     FLD<void*>(self, 0x60) = vtbl_1417f3eb0;
     FLD<void*>(self, 0x68) = vtbl_1417f3ec8;
-    unsigned* tls = &h10_tlsAllocTag;
+    unsigned* tls = &tls_memContext;
     unsigned saved = *tls;
     *tls = 0x59;
     if (((ProcessLists*)ProcessLists_pInstance)->runMovement != 0) ProcessLists_ToggleMovement(ProcessLists_pInstance);

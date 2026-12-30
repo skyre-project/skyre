@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_14059f130_item) == 0x48, "Struct_14059f130_item layo
 extern "C" void SynchronizedQueue_TextureCreator_createTask_dtor(void* p, unsigned int f);  // 14059dbc0
 // same address as the call above; the original passes only `this` here, so the one-argument view of the symbol is used
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
@@ -169,8 +169,8 @@ __forceinline void PushItem(char* self /* src: GUESS (high) (owner object, same 
                             char* item /* src: GUESS (high) (payload to enqueue) */) {
     SpinLockGuard guard((volatile unsigned long*)(self + 0xDC));  // src: GUESS (high) (RAII lock over the queue)
     HazardCtx* ctx = (HazardCtx*)SynchronizedQueue_GetThreadInterface_9e280(self + 0xA8);  // src: GUESS (high) (hazard context lookup)
-    unsigned int oldTag = core1_tlsAllocTag;  // src: GUESS (high) (saved TLS alloc tag, restored at end)
-    core1_tlsAllocTag = 4;
+    unsigned int oldTag = tls_memContext;  // src: GUESS (high) (saved TLS alloc tag, restored at end)
+    tls_memContext = 4;
     unsigned int spins = 0;  // src: GUESS (high) (retry counter before Sleep(1))
     QNode* volatile tailSnap = nullptr;  // src: GUESS (high) (snapshot of queue tail)
     QNode* node = new QNode();  // src: GUESS (high) (node to link in)
@@ -211,7 +211,7 @@ __forceinline void PushItem(char* self /* src: GUESS (high) (owner object, same 
     _mm_mfence();
     *ctx->hp0 = nullptr;
     *ctx->hp1 = nullptr;
-    core1_tlsAllocTag = oldTag;
+    tls_memContext = oldTag;
 }
 
 }

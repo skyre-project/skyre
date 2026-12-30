@@ -51,15 +51,15 @@ struct TagScope {
 };
 }
 typedef unsigned long long u64;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141864f48[];
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
 extern "C" void bhkConstraint_GetCinfo(bhkRefObject* refObj /* src: GUESS (medium) */, char* cinfo /* src: GUESS (medium) */);  // 141092320
 namespace {
 struct TagScope_1410b7370 {
     unsigned old;
-    __forceinline TagScope_1410b7370(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope_1410b7370() { core1_tlsAllocTag = old; }
+    __forceinline TagScope_1410b7370(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope_1410b7370() { tls_memContext = old; }
 };
 }
 // module TLS +0x768
@@ -68,7 +68,7 @@ struct TagScope_1410b7460 {
     unsigned* slot;
     unsigned old;
     explicit TagScope_1410b7460(unsigned v) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = v;
     }

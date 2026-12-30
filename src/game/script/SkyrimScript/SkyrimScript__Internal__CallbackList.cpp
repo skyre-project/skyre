@@ -172,7 +172,7 @@ struct Variant {
     unsigned long long b;
 };
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 #include "types/_nested.h"
 #include "global_names.h"  // global names
 struct BSStringPool__Entry;
@@ -351,8 +351,8 @@ __forceinline void release_obj(volatile long* o) {  // src: GUESS (low) (refcoun
 // table at self+0x68 notifying sub_1409e1160 for each occupied slot and releasing the string it holds.
 unsigned SkyrimScript__Internal__CallbackList::Flush() {
     SKD_FN(1409adbb0);
-    unsigned prevAllocTag = core1_tlsAllocTag;  // src: GUESS (medium) saved tag, restored at exit
-    core1_tlsAllocTag = 0x14;
+    unsigned prevAllocTag = tls_memContext;  // src: GUESS (medium) saved tag, restored at exit
+    tls_memContext = 0x14;
     unsigned index;  // src: GUESS (medium)
     for (index = 0; index < this->pendingLatentReturns.size; ++index) {
         Struct_1409adbb0_entry* entry = (Struct_1409adbb0_entry*)((char**)this->pendingLatentReturns.data)[(unsigned long long)index];  // src: GUESS (medium) pending entry
@@ -409,7 +409,7 @@ unsigned SkyrimScript__Internal__CallbackList::Flush() {
             ++cursor;
         while ((char*)cursor < cursorEnd && !cursor->next);
     }
-    core1_tlsAllocTag = prevAllocTag;
+    tls_memContext = prevAllocTag;
     return prevAllocTag;  // src: GUESS (low)
 }
 

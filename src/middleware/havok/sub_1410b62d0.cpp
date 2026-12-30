@@ -54,7 +54,7 @@ struct Struct_1410b62d0_a2 {
 static_assert(sizeof(Struct_1410b62d0_a2) == 0x40, "Struct_1410b62d0_a2 layout");
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" DWORD DAT_14325a844;
 extern "C" void* DAT_1420bce08;
 extern "C" float DAT_141b5be28;
@@ -75,11 +75,11 @@ namespace {
 struct TagScope {
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 

@@ -435,7 +435,7 @@ extern "C" float DAT_1420a0e50;
 extern "C" float DAT_1420a0e68;
 extern "C" void* DAT_1431df270;
 extern "C" char* DAT_143230778;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 
 struct HandleRef {
@@ -468,7 +468,7 @@ struct TagScope {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        unsigned* p = &core1_tlsAllocTag;
+        unsigned* p = &tls_memContext;
         slot = p;
         old = *p;
         *p = tag;
@@ -529,7 +529,7 @@ extern "C" void dtor_14173c080(void);
 extern "C" char DAT_14219d180[];
 extern "C" int DAT_14219deb8;
 extern "C" void* DAT_1431df300;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 
 struct RefObj {

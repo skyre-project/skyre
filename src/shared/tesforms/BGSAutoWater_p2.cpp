@@ -77,7 +77,7 @@ struct Struct_1405220c0_lodNode {
 };
 static_assert(sizeof(Struct_1405220c0_lodNode) == 0x130, "Struct_1405220c0_lodNode layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* DAT_143242650;
 extern "C" char DAT_14331c458[];
 extern "C" MemoryManager DAT_14369a810;
@@ -98,11 +98,11 @@ namespace {
 
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 

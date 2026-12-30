@@ -28,7 +28,7 @@ static_assert(sizeof(Struct_140369370_obj) == 0x38, "Struct_140369370_obj layout
 // Opaque_140369370_outRef: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140369370_outRef;
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" float DAT_1417e2820;
 extern "C" long long DAT_1432303b8;
@@ -40,11 +40,11 @@ extern "C" bool Script_ParseParameters(char* params, char* data, unsigned* off, 
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }

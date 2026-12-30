@@ -11,7 +11,7 @@ struct PlayerCharacter;
 extern "C" char DAT_1431df300[];  // player ref
 extern "C" PlayerCharacter* DAT_143230778;  // ProcessLists singleton (ptr)
 extern "C" char DAT_1431dfb70[];  // console manager (ptr)
-extern "C" __declspec(thread) char h1_tls600;  // "executing console script" flag
+extern "C" __declspec(thread) char tls_systemOutput;  // "executing console script" flag
 
 extern "C" bool PlayerCharacter_HasLOSToTarget(PlayerCharacter* mgr, TESObjectREFR* target, void* outFlag);  // 14074bbe0
 extern "C" void* TESObjectREFR_GetBaseFullName(void* ref);  // 1402f0b30
@@ -43,7 +43,7 @@ extern "C" bool sub_140330ca0(TESObjectREFR* self /* src: GUESS (high) */, TESOb
     }
 
     // Echo the result to the console only while a console script is running.
-    if (h1_tls600) {
+    if (tls_systemOutput) {
         ConsoleLog* console = (ConsoleLog*)(*(void**)g_pConsoleLog);  // src: GUESS (medium)
         const char* targetName = (const char*)TESObjectREFR_GetBaseFullName(targetRef);  // src: GUESS (medium)
         const char* subjectName = (const char*)TESObjectREFR_GetBaseFullName(subject);  // src: GUESS (medium)

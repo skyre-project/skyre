@@ -29,7 +29,7 @@ struct BSScript__Stack;
 // Opaque_1414b98f0_ctlSlot: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1414b98f0_ctlSlot;
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4d80
 extern "C" void BSScript_Stack_Dtor(BSScript__Stack* self);  // 14149e350
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c
@@ -38,8 +38,8 @@ extern "C" unsigned int sub_1414c8c10(void* self, void* arg);
 namespace {
 struct TagScope {
     unsigned saved;
-    TagScope() : saved(core1_tlsAllocTag) { core1_tlsAllocTag = 0x14; }
-    ~TagScope() { core1_tlsAllocTag = saved; }
+    TagScope() : saved(tls_memContext) { tls_memContext = 0x14; }
+    ~TagScope() { tls_memContext = saved; }
 };
 
 // Owner-held spin/recursive lock at a1+0x200: {+0 owner tid, +4 recursion count}.

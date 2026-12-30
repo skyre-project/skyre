@@ -2,7 +2,7 @@
 // sub_1408cfdd0: thread-safe static initializer for "CombatBehaviorTreeNodeObject" BSFixedString
 #include "global_names.h"  // global names
 
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char* DAT_143255780;
 extern "C" int DAT_143255788;
 

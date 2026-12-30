@@ -6,7 +6,7 @@
 #include "global_names.h"  // global names
 struct BSShaderAccumulator;
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // module TLS +0x768
+extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
 
 extern "C" BSSceneGraph* DAT_1434362e8;  // class: BSSceneGraph (te: heap scan)
 extern "C" BSShaderAccumulator* DAT_143436230;
@@ -16,8 +16,8 @@ namespace {
 // sets the TLS allocation tag for a scope and restores the saved tag on exit
 struct TagScope_14153a640 {
     unsigned old;  // src: GUESS (medium) (saved previous TLS tag value)
-    TagScope_14153a640() : old(core1_tlsAllocTag) { core1_tlsAllocTag = 0x21; }
-    ~TagScope_14153a640() { core1_tlsAllocTag = old; }
+    TagScope_14153a640() : old(tls_memContext) { tls_memContext = 0x21; }
+    ~TagScope_14153a640() { tls_memContext = old; }
 };
 }
 

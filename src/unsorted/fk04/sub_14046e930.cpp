@@ -1,7 +1,7 @@
 // name: BGSPackageDataTypeCheck<IPackageDataAIWorldLocationHandle,BGSPackageDataRef>::GetTypeName  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of IPackageDataTypeCheck; the LE vtable of the class has the same number of slots and this function there; 1 of 1 other sourced functions in this slot have the name)
 // Thread-safe static initializer for BSFixedString "Location" (DAT_1431ec6e8).
 #include "global_names.h"  // global names
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char* DAT_1431ec6e8;
 extern "C" int DAT_1431ec6f0;
 

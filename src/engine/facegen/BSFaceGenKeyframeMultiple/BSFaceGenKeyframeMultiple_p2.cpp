@@ -3,14 +3,14 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with BSFaceGenKeyframeMultiple.cpp.
 #include "types/BSFaceGenKeyframeMultiple.h"
 #include <stdint.h>
-extern "C" __declspec(thread) unsigned int core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned int tls_memContext;
 namespace {
 
 struct TagScope {
     unsigned int* slot;
     unsigned int old;
     __forceinline TagScope(unsigned int tag) {
-        unsigned int* p = &core1_tlsAllocTag;
+        unsigned int* p = &tls_memContext;
         slot = p;
         old = *p;
         *p = tag;

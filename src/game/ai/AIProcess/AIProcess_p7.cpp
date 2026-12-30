@@ -454,7 +454,7 @@ struct TagScope {
     unsigned* p;
     unsigned old;
     TagScope(unsigned v) {
-        p = &core1_tlsAllocTag;
+        p = &tls_memContext;
         old = *p;
         *p = v;
     }

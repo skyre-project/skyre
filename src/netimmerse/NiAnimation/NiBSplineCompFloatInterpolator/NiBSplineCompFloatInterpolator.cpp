@@ -14,7 +14,7 @@
 #include "skd_ints.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141a57da0[];
@@ -25,11 +25,11 @@ namespace {
 // Saves the allocation tag and restores it on scope exit.
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -61,11 +61,10 @@ extern "C" void NiBSplineData_GetCompactedValueDegree3(void*, float, void*, int,
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
 namespace {
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // module TLS +0x768
 struct TagScope_140f78e50 {
     unsigned old;
-    explicit TagScope_140f78e50(unsigned v) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    ~TagScope_140f78e50() { core1_tlsAllocTag = old; }
+    explicit TagScope_140f78e50(unsigned v) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope_140f78e50() { tls_memContext = old; }
 };
 }
 

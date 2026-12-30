@@ -7,7 +7,7 @@
 
 extern "C" void operator_delete_sized(void* p, uint64_t size) noexcept;  // 1415a743c
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" void* vtbl_141a83ef0[];
 extern "C" void* vtbl_1417fffb8[];
@@ -37,7 +37,7 @@ struct hkPackedNiTriStripsDataObj : NiRefObjectBase {
 
     __forceinline ~hkPackedNiTriStripsDataObj() noexcept {
         vftable = vtbl_141a83ef0;
-        unsigned* slot = &core1_tlsAllocTag;
+        unsigned* slot = &tls_memContext;
         unsigned old = *slot;
         *slot = 0x35;
         if (f20) {

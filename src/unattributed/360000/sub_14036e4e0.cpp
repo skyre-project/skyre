@@ -13,7 +13,7 @@ extern "C" float DAT_1420cef38;
 extern "C" float DAT_1420cef3c;
 extern "C" float DAT_141b5bf6c;
 extern "C" char str_141840660[];
-extern "C" __declspec(thread) char tls_flag_tls600;
+extern "C" __declspec(thread) char tls_systemOutput;
 
 extern "C" void TES_ShowLandBorders(char* a, char* b, char* c);  // 1401a4c20
 extern "C" const char* GetLandBorderModeName(int mode);  // 1401a4c80
@@ -42,7 +42,7 @@ extern "C" bool sub_14036e4e0() {
         TES_ShowLandBorders((char*)mgr, (char*)(uintptr_t)(uint32_t)borderMode, (char*)(uintptr_t)color);
     }
 
-    if (tls_flag_tls600 != 0) {
+    if (tls_systemOutput != 0) {
         ConsoleLog* console = (ConsoleLog*)g_pConsoleLog;  // src: GUESS (medium) (console object passed to logger)
         const char* borderModeName = GetLandBorderModeName(borderMode);  // src: GUESS (medium) (name string for mode)
         console->PrintLine(str_BordersS, borderModeName);

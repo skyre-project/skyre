@@ -75,7 +75,7 @@ struct TagScope {
     unsigned* p;
     unsigned old;
     TagScope(unsigned v) {
-        p = &core1_tlsAllocTag;
+        p = &tls_memContext;
         old = *p;
         *p = v;
     }
@@ -120,7 +120,7 @@ bool AIProcess::LoadAnimationAndSetupCallbackOrPlayIdle(Actor* auxPtr /* src: GU
     bool accepted = false;  // src: GUESS (medium)
     if (this->high) {
         // Tag scope 0x3a covers the whole submission path; restored on every exit.
-        unsigned* tagSlot = &core1_tlsAllocTag;  // src: GUESS (high)
+        unsigned* tagSlot = &tls_memContext;  // src: GUESS (high)
         unsigned savedTag = *tagSlot;  // src: GUESS (high)
         *tagSlot = 0x3a;
         if (!g_pAnimationFileManagerSingleton) {

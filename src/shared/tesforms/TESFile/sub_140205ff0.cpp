@@ -81,8 +81,8 @@ extern "C" char* DAT_1421a3678;
 extern "C" long long DAT_14219ded8;
 extern "C" ProcessLists* DAT_14219e570;
 
-extern "C" __declspec(thread) unsigned boot_tls670;
-extern "C" __declspec(thread) char boot_tls5d8;
+extern "C" __declspec(thread) unsigned tls_threadSpecificFlags;
+extern "C" __declspec(thread) char tls_saveLoad;
 
 namespace {
 typedef void (*VFn)(void*);
@@ -128,8 +128,8 @@ extern "C" char sub_140205ff0(u32* key /* src: GUESS (medium) */, Struct_140205f
             file = cand;
         }
     }
-    boot_tls670 |= 1u;
-    boot_tls5d8 = 1;
+    tls_threadSpecificFlags |= 1u;
+    tls_saveLoad = 1;
     if (file) {
         if (TESDataHandler_ConstructObject(g_pTESDataHandler, file, 0, 0, 1)) {
             TESForm* reloadedForm = TESForm_GetFormByNumericID(key[0]);
@@ -165,9 +165,9 @@ extern "C" char sub_140205ff0(u32* key /* src: GUESS (medium) */, Struct_140205f
             form2->currentProcess = 0;
         }
     }
-    boot_tls670 &= ~1u;
+    tls_threadSpecificFlags &= ~1u;
     pLastLoadedCell = 0;
     pLastLoadedWorld = 0;
-    boot_tls5d8 = 0;
+    tls_saveLoad = 0;
     return 0;
 }

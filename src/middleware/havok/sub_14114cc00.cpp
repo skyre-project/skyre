@@ -35,7 +35,7 @@ extern "C" __m128 DAT_1419eb2f0;
 extern "C" __m128i DAT_1419ba670;
 extern "C" __m128 DAT_14333ae30;
 extern "C" int DAT_14333ae40;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 namespace {
 struct Node {
@@ -78,7 +78,7 @@ extern "C" void sub_14114cc00(Struct_14114cc00_self* self, int group, const __m1
                 ctx.hit = false;
                 ctx.val78 = 0;
 
-                if (hkgpMeshBase_Edge_null_guard > boot_tls2a08) {
+                if (hkgpMeshBase_Edge_null_guard > _Init_thread_epoch) {
                     crt_Init_thread_header(&hkgpMeshBase_Edge_null_guard);
                     if (hkgpMeshBase_Edge_null_guard == -1) {
                         *(uint64_t*)&hkgpMeshBase_Edge_null_e = 0;

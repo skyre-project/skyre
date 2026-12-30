@@ -30,7 +30,7 @@ struct Struct_140fa5670_node {
 };
 static_assert(sizeof(Struct_140fa5670_node) == 0x18, "Struct_140fa5670_node layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 #include <stdint.h>
 #include "global_names.h"  // global names
@@ -40,8 +40,8 @@ namespace {
 
 struct TagScope {
     unsigned old;  // src: GUESS (medium)
-    __forceinline TagScope(unsigned tag /* src: GUESS (medium) */) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+    __forceinline TagScope(unsigned tag /* src: GUESS (medium) */) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope() { tls_memContext = old; }
 };
 
 struct CloneObj {
@@ -85,10 +85,10 @@ namespace {
 struct TagGuard {
     unsigned old;
     TagGuard() {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = 0x42;
+        old = tls_memContext;
+        tls_memContext = 0x42;
     }
-    ~TagGuard() { core1_tlsAllocTag = old; }
+    ~TagGuard() { tls_memContext = old; }
 };
 }
 

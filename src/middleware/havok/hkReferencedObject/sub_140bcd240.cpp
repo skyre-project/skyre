@@ -210,7 +210,7 @@ struct Struct_140bcd240_arr {
 static_assert(sizeof(Struct_140bcd240_arr) == 0x14, "Struct_140bcd240_arr layout");
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned int DAT_14325a844;  // hkMemoryRouter TLS slot
 extern "C" char DAT_141b58020[];  // ""
 extern "C" char DAT_1420bce08[];  // hkContainerHeapAllocator::s_alloc
@@ -727,8 +727,8 @@ __forceinline void BuildRig(char* a1, LoadInfo& info) {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_140bcd240(BShkbAnimationGraph* self /* src: GUESS (medium) */, const char* path /* src: GUESS (medium) */, bool fullLoad /* src: GUESS (medium) */) {
     bool result = false;
-    unsigned savedTag = core1_tlsAllocTag;
-    core1_tlsAllocTag = 0x3A;
+    unsigned savedTag = tls_memContext;
+    tls_memContext = 0x3A;
     {
         ScrapGuard scrap;
         PathStrGuard dir;
@@ -870,6 +870,6 @@ extern "C" bool sub_140bcd240(BShkbAnimationGraph* self /* src: GUESS (medium) *
             self->behaviorGraph = 0;
         }
     }
-    core1_tlsAllocTag = savedTag;
+    tls_memContext = savedTag;
     return result;
 }

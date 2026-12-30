@@ -61,7 +61,7 @@ extern "C" void* DAT_143350fe0;
 extern "C" int DAT_143350fe8;
 extern "C" void* DAT_143350ff0;
 extern "C" int DAT_143350ff8;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" MovementArbiter* MovementArbiter_ctor_207f0(void* base /* src: GUESS (low) */);  // 1412207f0
 extern "C" char* BSTArrayHeapAllocator_ctor(char* elem /* src: GUESS (low) */);  // 140ce0cb0
 extern "C" char* BSTArrayBase_ctor(char* self);  // 140ce0970
@@ -115,7 +115,7 @@ struct Arbiter : BaseArb {
         new (&arr) ArrMember();
         f60 = 0;
         f68 = 0;
-        if (MovementHandlerArbiter_ctor_guard_2 > boot_tls2a08) {
+        if (MovementHandlerArbiter_ctor_guard_2 > _Init_thread_epoch) {
             crt_Init_thread_header(&MovementHandlerArbiter_ctor_guard_2);
             if (MovementHandlerArbiter_ctor_guard_2 == -1) {
                 g_MovementAgentNullTracker_MovementAgentNullTracker_IMovementHandlerAgent_MovementHandlerUpda = vtbl_141ac6c20;
@@ -124,7 +124,7 @@ struct Arbiter : BaseArb {
             }
         }
         f70 = &g_MovementAgentNullTracker_MovementAgentNullTracker_IMovementHandlerAgent_MovementHandlerUpda;
-        if (MovementHandlerArbiter_ctor_guard > boot_tls2a08) {
+        if (MovementHandlerArbiter_ctor_guard > _Init_thread_epoch) {
             crt_Init_thread_header(&MovementHandlerArbiter_ctor_guard);
             if (MovementHandlerArbiter_ctor_guard == -1) {
                 g_MovementAgentNullTracker_MovementAgentNullTracker_IMovementHandlerAgent_MovementHandlerOutp = vtbl_141ac6c50;

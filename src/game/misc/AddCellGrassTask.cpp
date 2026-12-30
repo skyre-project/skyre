@@ -47,7 +47,7 @@ void AddCellGrassTask::CreateGrassLoadTaskForCell() {
     TaskPtr task;  // src: GUESS (medium)
     ExtraDataList_GetAddGrassTask(&self->extraList, &task.p);
     if (task.p == 0) {
-        unsigned* tls = &h10_tlsAllocTag;  // src: GUESS (medium)
+        unsigned* tls = &tls_memContext;  // src: GUESS (medium)
         unsigned saved = *tls;  // src: GUESS (medium)
         *tls = 0x22;
         QueuedFile* t = (QueuedFile*)MMAlloc(0x50);  // src: GUESS (medium)

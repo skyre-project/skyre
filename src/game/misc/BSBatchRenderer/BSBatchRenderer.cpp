@@ -157,8 +157,8 @@ struct SubGuard {
 };
 struct TagScope_14155e1c0 {
     unsigned old;
-    TagScope_14155e1c0(unsigned v) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    ~TagScope_14155e1c0() { core1_tlsAllocTag = old; }
+    TagScope_14155e1c0(unsigned v) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope_14155e1c0() { tls_memContext = old; }
 };
 }
 extern "C" char DAT_141b49f10[];
@@ -194,11 +194,11 @@ struct Rec {
 namespace {
 struct TagScope_14155eec0 {
     unsigned int old;
-    __forceinline TagScope_14155eec0(unsigned int tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_14155eec0(unsigned int tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_14155eec0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }
@@ -263,8 +263,8 @@ extern "C" bool FindNextNonNullSlot(char* self, unsigned int row, int* slotIndex
 namespace {
 struct TlsRestore {
     unsigned int saved;
-    TlsRestore() : saved(core1_tlsAllocTag) {}
-    ~TlsRestore() { core1_tlsAllocTag = saved; }
+    TlsRestore() : saved(tls_memContext) {}
+    ~TlsRestore() { tls_memContext = saved; }
 };
 }
 extern "C" char sub_14155fc90(char* self, unsigned* keyPtr, void* a3, void* a4);
@@ -325,11 +325,11 @@ struct SpinLockGuard {
 struct TagScope_141560d10 {
     unsigned int oldTag;
     __forceinline TagScope_141560d10(unsigned int tag) {
-        oldTag = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        oldTag = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_141560d10() {
-        core1_tlsAllocTag = oldTag;
+        tls_memContext = oldTag;
     }
 };
 
@@ -378,8 +378,8 @@ extern "C" volatile long DAT_1436939d0;
 namespace {
 struct TagScope_141561650 {
     unsigned old;
-    TagScope_141561650() : old(core1_tlsAllocTag) { core1_tlsAllocTag = 0x20; }
-    ~TagScope_141561650() { core1_tlsAllocTag = old; }
+    TagScope_141561650() : old(tls_memContext) { tls_memContext = 0x20; }
+    ~TagScope_141561650() { tls_memContext = old; }
 };
 }
 extern "C" void BSBatchRenderer_GeometryGroup_Render(char* self, unsigned mask);  // 14155df50
@@ -878,7 +878,7 @@ void BSBatchRenderer::Destruct() {
 // clear the block count at +0x58.
 void BSBatchRenderer::ClearCache() {
     SKD_FN(14155ec70);
-    unsigned* allocTag = &core1_tlsAllocTag;  // src: GUESS (medium) thread-local alloc tag slot
+    unsigned* allocTag = &tls_memContext;  // src: GUESS (medium) thread-local alloc tag slot
     unsigned savedTag = *allocTag;  // src: GUESS (medium) tag value to restore on exit
     *allocTag = 0x20;
     u32 index = 0;  // src: GUESS (low) current slot index
@@ -1208,7 +1208,7 @@ char BSBatchRenderer::GetNextActivePassIndex(unsigned int* outKey /* src: GUESS 
             *(void**)&((Struct_14155fd40_freed*)freed)->next = nullptr;
             {
                 TlsRestore restore;
-                core1_tlsAllocTag = 0x20;
+                tls_memContext = 0x20;
                 void* lockRef;  // src: GUESS (medium)
                 BSAutoLock_BSSpinLock_ctor(&lockRef, g_BSBatchRenderer_RegisterPassCommon_data);
                 *(void**)&((Struct_14155fd40_freed*)freed)->next = g_BSBatchRenderer_GeometryGroup_Render_data;
@@ -1417,14 +1417,14 @@ char* BSBatchRenderer::StartGroupingAlphas(float* plane /* src: GUESS (medium) *
     TagScope_141561650 scope;  // src: GUESS (low)
     if (basis) {
         char* rec = (char*)&((Struct_g_BSBatchRenderer_GetNextAlphaDepth_pStackEntry_el*)g_BSBatchRenderer_GetNextAlphaDepth_pStackEntry)[(unsigned long long)(unsigned)_InterlockedExchangeAdd(&g_BSBatchRenderer_int, 1)];  // src: GUESS (high)
-        unsigned prevTag = core1_tlsAllocTag;  // src: GUESS (medium)
-        core1_tlsAllocTag = 0x20;
+        unsigned prevTag = tls_memContext;  // src: GUESS (medium)
+        tls_memContext = 0x20;
         ((Struct_141561650_rec*)rec)->unk08 = 0;
         ((Struct_141561650_rec*)rec)->unk10 = 0;
         if (*(char**)rec)
             BSBatchRenderer_ClearCache(*(char**)rec, 0);
         ((Struct_141561650_rec*)rec)->unk24 = 0;
-        core1_tlsAllocTag = prevTag;
+        tls_memContext = prevTag;
         float dist = (((NiAVObject*)basis)->world.rotate.entry[1][0] * plane[1] + ((NiAVObject*)basis)->world.rotate.entry[0][0] * plane[0]) + ((NiAVObject*)basis)->world.rotate.entry[2][0] * plane[2];  // src: GUESS (medium)
         if (subtractPlaneW)
             dist = dist - plane[3];
@@ -1767,12 +1767,12 @@ void BSBatchRenderer::RegisterPassGeometryGroup(void* item__p, int index, bool a
 // sub_141561780 -- with alloc tag 0x20 active, if a2 != 0 decrement the (clamped at 0) int at +0x68.
 void BSBatchRenderer::DecrementAllocCounter_0x68(s64 decrement /* src: GUESS (medium) */) {
     SKD_FN(141561780);
-    unsigned saved = core1_tlsAllocTag;  // src: GUESS (high) -- previous tag, restored at exit
-    core1_tlsAllocTag = 0x20;
+    unsigned saved = tls_memContext;  // src: GUESS (high) -- previous tag, restored at exit
+    tls_memContext = 0x20;
     if (decrement) {
         int count = this->groupingAlphasCount - 1;  // src: GUESS (low) -- counter at +0x68
         if (count < 0) count = 0;  // clamp at zero
         this->groupingAlphasCount = count;
     }
-    core1_tlsAllocTag = saved;
+    tls_memContext = saved;
 }

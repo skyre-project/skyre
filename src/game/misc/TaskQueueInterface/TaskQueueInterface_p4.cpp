@@ -279,8 +279,8 @@ struct Struct_140669920_m {
 };
 static_assert(sizeof(Struct_140669920_m) == 0x20, "Struct_140669920_m layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) unsigned tls_memContext;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 extern "C" ShadowSceneNode* DAT_1420d68b0;
 extern "C" ProcessLists* DAT_14219e570;
@@ -570,8 +570,8 @@ struct Rec {
 // static
 unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
     SKD_FN(140669920);
-    unsigned saved = core1_tlsAllocTag;
-    core1_tlsAllocTag = 0x59;
+    unsigned saved = tls_memContext;
+    tls_memContext = 0x59;
     switch (*(int*)a1) {
     case 2: {
         Vec3 v = {a1->lifetime, (*(float*)&a1->cell), a1->age};
@@ -816,7 +816,7 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
         }
         if (src) {
             unsigned long long* key = ((unsigned long long* (*)(char*))VF(src, SlotOf(IAIWorldLocation, QType)))(src);  // class: GUESS (confidence: medium) (read, not recorded)
-            if (*(int*)AIProcess_ProcessLand_High_guard > boot_tls2a08) {
+            if (*(int*)AIProcess_ProcessLand_High_guard > _Init_thread_epoch) {
                 crt_Init_thread_header((int*)AIProcess_ProcessLand_High_guard);
                 if (*(int*)AIProcess_ProcessLand_High_guard == -1) {
                     memset(AIProcess_ProcessLand_High_static_data_2, 0, 0x1a0);
@@ -1430,12 +1430,12 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
     case 0x40: {
         char* sky = *(char**)g_pSky;
         if (!sky) {
-            core1_tlsAllocTag = 0x5d;
+            tls_memContext = 0x5d;
             HeapInit();
             void* mem = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x2c8, 0, false);
             sky = mem ? Sky_ctor(mem) : 0;
             *(char**)g_pSky = sky;
-            core1_tlsAllocTag = 0x59;
+            tls_memContext = 0x59;
         }
         Sky_ForceWeather(sky, (*(char**)&a1->_refCount), (*(unsigned char*)&a1->lifetime) != 0);
         break;
@@ -1552,8 +1552,8 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
                 char* holder = (char*)&((Struct_140669920_ref*)ref)->refCount[16];
                 if (((bool (*)(char*, char**))VF(holder, SlotOf(IAnimationGraphManagerHolder, GetAnimationGraphManagerImpl)))(holder, &graph)) {  // class: GUESS (confidence: medium) (read, not recorded)
                     Struct_140669920_g* g = (Struct_140669920_g*)graph;
-                    unsigned tag = core1_tlsAllocTag;
-                    core1_tlsAllocTag = 0x3a;
+                    unsigned tag = tls_memContext;
+                    tls_memContext = 0x3a;
                     char* guard;
                     BSAutoLock_BSSpinLock_ctor(&guard, (char*)((Struct_140669920_g_2*)g)->lock);
                     unsigned rc = 1;
@@ -1565,7 +1565,7 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
                     }
                     if (guard)
                         SpinUnlock(guard);
-                    core1_tlsAllocTag = tag;
+                    tls_memContext = tag;
                 }
                 if (graph)
                     DtorRelease(graph);
@@ -1585,8 +1585,8 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
         char* holder = (char*)&((Struct_140669920_ref*)ref)->refCount[16];
         if (((bool (*)(char*, char**))VF(holder, SlotOf(IAnimationGraphManagerHolder, GetAnimationGraphManagerImpl)))(holder, &graph)) {  // class: GUESS (confidence: medium) (read, not recorded)
             Struct_140669920_g* g = (Struct_140669920_g*)graph;
-            unsigned tag = core1_tlsAllocTag;
-            core1_tlsAllocTag = 0x3a;
+            unsigned tag = tls_memContext;
+            tls_memContext = 0x3a;
             char* guard;
             BSAutoLock_BSSpinLock_ctor(&guard, (char*)((Struct_140669920_g_2*)g)->lock);
             unsigned rc = 1;
@@ -1598,7 +1598,7 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
             }
             if (guard)
                 SpinUnlock(guard);
-            core1_tlsAllocTag = tag;
+            tls_memContext = tag;
         }
         if (graph)
             DtorRelease(graph);
@@ -1816,7 +1816,7 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
     default:
         break;
     }
-    core1_tlsAllocTag = saved;
+    tls_memContext = saved;
     return saved;
 }
 

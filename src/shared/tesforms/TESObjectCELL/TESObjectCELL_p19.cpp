@@ -174,8 +174,8 @@ __forceinline void relNi1(long long* p) {
 // nothing matched. All temporaries are intrusively released; the scrap map is destroyed before return.
 void TESObjectCELL::TestObjectAgainstMultibounds(TESObjectREFR* targetRef /* src: GUESS (low) */, char allowAsync /* src: GUESS (low) */, char forceRecheck /* src: GUESS (low) */) {
     SKD_FN(1402ca230);
-    unsigned saved = core1_tlsAllocTag;
-    core1_tlsAllocTag = 0x6a;
+    unsigned saved = tls_memContext;
+    tls_memContext = 0x6a;
 
     NiAVObject* targetObject;
     if (targetRef == 0 ||
@@ -496,5 +496,5 @@ void TESObjectCELL::TestObjectAgainstMultibounds(TESObjectREFR* targetRef /* src
     }
 
 end:
-    core1_tlsAllocTag = saved;
+    tls_memContext = saved;
 }

@@ -159,13 +159,13 @@ bhkSerializable* bhkGenericConstraint::GetOrCreateCinfo(bool* wasNull /* src: GU
     return this->serializable;
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 // sets the thread's allocation tag for a scope
 struct AllocTagScope1410c3a70 {
     unsigned int previous;
-    explicit AllocTagScope1410c3a70(unsigned int tag) : previous(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    ~AllocTagScope1410c3a70() { core1_tlsAllocTag = previous; }
+    explicit AllocTagScope1410c3a70(unsigned int tag) : previous(tls_memContext) { tls_memContext = tag; }
+    ~AllocTagScope1410c3a70() { tls_memContext = previous; }
 };
 // the polymorphic block that starts 8 bytes before the stored pointer
 struct ScrapElemTail1410c3a70 {

@@ -111,12 +111,12 @@ struct Struct_1410477d0_hdr {
 static_assert(sizeof(Struct_1410477d0_hdr) == 0x28, "Struct_1410477d0_hdr layout");
 }
 extern "C" void NiStream_ReadLinkID(char* self) noexcept;  // 140ee50f0
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope {
     unsigned* ptr;
     unsigned old;
-    __forceinline TagScope(unsigned tag) : ptr(&core1_tlsAllocTag), old(*ptr) {
+    __forceinline TagScope(unsigned tag) : ptr(&tls_memContext), old(*ptr) {
         *ptr = tag;
     }
     __forceinline ~TagScope() {
@@ -187,11 +187,11 @@ extern "C" unsigned long long ByteSwapDWordArray(void* buffer, int byteCount, vo
 namespace {
 struct TagScope_141047980 {
     unsigned old;
-    __forceinline TagScope_141047980(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_141047980(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_141047980() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }
@@ -259,12 +259,11 @@ static_assert(sizeof(Struct_141047be0_state) == 0x28, "Struct_141047be0_state la
 extern "C" long long bhkSerializable_CopyMembers(bhkSerializable*, bhkSerializable*, void*);  // 141082860
 // 141082860
 namespace {
-extern "C" __declspec(thread) unsigned g_tlsTag;  // src: GUESS (low)
 
 struct TagScope_141047be0 {
     unsigned old;  // src: GUESS (low)
-    explicit TagScope_141047be0(unsigned v /* src: GUESS (low) */) : old(g_tlsTag) { g_tlsTag = v; }
-    ~TagScope_141047be0() { g_tlsTag = old; }
+    explicit TagScope_141047be0(unsigned v /* src: GUESS (low) */) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope_141047be0() { tls_memContext = old; }
 };
 }
 namespace {
@@ -506,8 +505,8 @@ bhkWorldObject* bhkWorldObject::DeletingDtor(unsigned int flags /* src: GUESS (m
 // end pointer recomputed from the size each step. Reached through sub_14105c290 after loading the pawelos4 save.
 void bhkWorldObject::UpdateConstraints(char add /* src: GUESS (low) */) {
     SKD_FN(14105a190);
-    unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (medium)  -- restored at exit
-    core1_tlsAllocTag = 0x33;
+    unsigned savedTag = tls_memContext;  // src: GUESS (medium)  -- restored at exit
+    tls_memContext = 0x33;
     if ((((char*)this)[0x20] >> 2) & 1) {
         ahkpWorld* owner = (ahkpWorld*)this->bhkWorldObject::GetWorld1();  // src: GUESS (medium)
         long long world = owner ? (long long)owner->userData : 0;  // src: GUESS (medium)
@@ -544,7 +543,7 @@ void bhkWorldObject::UpdateConstraints(char add /* src: GUESS (low) */) {
             *(unsigned short*)&this->world &= 0xfffb;
         }
     }
-    core1_tlsAllocTag = savedTag;
+    tls_memContext = savedTag;
 }
 
 // sub_141047980  name: bhkWorldObject::SaveBinary  // src: COMMONLIB (vtable slot 0x1b: void SaveBinary(NiStream& a_stream) override)
@@ -584,8 +583,8 @@ void bhkWorldObject::SaveBinary(NiStream* stream) {
 unsigned long long bhkWorldObject::GetCollisionFilterInfo(HavokCachedTransform* out /* src: GUESS (medium) */) {
     SKD_FN(1410484b0);
     bhkRefObject* self /* src: GUESS (high) */ = (bhkRefObject*)this;
-    unsigned saved = core1_tlsAllocTag;  // src: GUESS (medium) saved TLS alloc tag
-    core1_tlsAllocTag = 0x30;
+    unsigned saved = tls_memContext;  // src: GUESS (medium) saved TLS alloc tag
+    tls_memContext = 0x30;
     long long obj = (long long)self->referencedObject;  // src: GUESS (medium) referenced object address
     Struct_1410484b0_entry* entry = (Struct_1410484b0_entry*)(obj ? (char*)&((hkpWorldObject*)obj)->collidable.shape : (char*)0);  // src: GUESS (medium) entry inside referenced object
     if (entry) {
@@ -597,11 +596,11 @@ unsigned long long bhkWorldObject::GetCollisionFilterInfo(HavokCachedTransform* 
     unsigned long long result = obj;  // src: GUESS (low) return value
     if (!obj || obj == -0x20LL) {
         out->collisionFilter = 0;
-        core1_tlsAllocTag = saved;
+        tls_memContext = saved;
     } else {
         result = ((Struct_1410484b0_obj*)obj)->collisionFilterInfo;
         out->collisionFilter = result;
-        core1_tlsAllocTag = saved;
+        tls_memContext = saved;
     }
     return result;
 }

@@ -42,14 +42,14 @@ static_assert(sizeof(Struct_14064e780_garbageCollection) == 0xB8, "Struct_14064e
 extern "C" void BSRecursiveLock_Lock(void*, unsigned int);  // 1401b4d80
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void*, void*, unsigned int, unsigned int);  // 140ce0a20
 extern "C" char vtbl_1417e16e8[];
-extern "C" __declspec(thread) unsigned char bsa39_tlsFlag678;
+extern "C" __declspec(thread) unsigned char tls_collectGarbage;
 
 // sub_14064e660  name: GarbageCollector::QueueRefForDeferredRelease  // src: GUESS (confidence: low) (locks owner, conditionally appends a ref-counted pointer to owner's BSTArray, then unlocks)
 void GarbageCollector::QueueRefForDeferredRelease(char** refSlot /* src: GUESS (medium) */) {
     SKD_FN(14064e660);
     TagScope tag(0x59);  // src: GUESS (low) allocation tag scope
     BSRecursiveLock_Lock(this->garbageCollection, 0);
-    if (bsa39_tlsFlag678 != 0) {
+    if (tls_collectGarbage != 0) {
         char* bstArray = (char*)((Struct_14064e660_garbageCollection*)this->garbageCollection)->queuedRefs;  // src: GUESS (medium) BSTArray at +0x98
         AllocFunctor functor(bstArray);  // src: GUESS (medium)
         *(void**)&functor = vtbl_1417e16e8;
@@ -70,7 +70,7 @@ void GarbageCollector::QueueDeferredRelease_14064e780(char** pp /* src: GUESS (m
     SKD_FN(14064e780);
     TagScope tag(0x59);  // src: GUESS (low) RAII scope for alloc tag 0x59
     BSRecursiveLock_Lock(this->garbageCollection, 0);
-    if (bsa39_tlsFlag678 != 0) {
+    if (tls_collectGarbage != 0) {
         char* arr = (char*)((Struct_14064e780_garbageCollection*)this->garbageCollection)->releaseQueue;  // src: GUESS (medium) owner's BSTArray block
         AllocFunctor functor(arr);  // src: GUESS (low) allocator wrapper
         *(void**)&functor = vtbl_1417e16e8;

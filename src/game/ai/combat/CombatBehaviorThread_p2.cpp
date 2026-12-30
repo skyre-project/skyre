@@ -341,7 +341,7 @@ extern "C" bool Actor_IsAttackReady(void* self);  // 1406cbab0
 extern "C" bool CombatState_CheckTargetEngaged(void* self);  // 140856750
 extern "C" bool CombatProjectileAimController_CheckRange(char* a);  // 14080ba70
 extern "C" unsigned char CombatAnimation_ConstructAndExecute_0e4c0(char* self, int formIndex);  // 14080e4c0
-extern "C" __declspec(thread) char* tls_6a0;
+extern "C" __declspec(thread) char* tls_currentThread;
 namespace {
 struct HandleSlot {
     unsigned int handle;
@@ -609,7 +609,7 @@ unsigned short* CombatBehaviorThread::SaveGame(BGSSaveGameBuffer* buf /* src: GU
 // static
 void CombatBehaviorThread::TryExecuteCombatAnimation() {
     SKD_FN(14055dfa0);
-    Struct_14055dfa0_tlsActorSlot* tlsActorSlot = (Struct_14055dfa0_tlsActorSlot*)&tls_6a0;  // src: GUESS (medium)
+    Struct_14055dfa0_tlsActorSlot* tlsActorSlot = (Struct_14055dfa0_tlsActorSlot*)&tls_currentThread;  // src: GUESS (medium)
     Struct_14055dfa0_actor* actor = tlsActorSlot->behaviorThread;  // src: GUESS (medium)
     Struct_14055dfa0_actorState* actorState = (actor->behaviorContext)->unk20;  // src: GUESS (low)
 

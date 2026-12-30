@@ -144,8 +144,8 @@ extern "C" char DAT_14209fe48[];
 extern "C" char DAT_14209fe58[];
 extern "C" char DAT_1420a0de8[];
 extern "C" char vtbl_1418cc528[];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) unsigned tls_memContext;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" bool Actor_IsInSittingSleepingState(Actor* self, char force);  // 140679460
 extern "C" void Actor_GetCurrentPathingRequest(Actor* self, char** out);  // 1406a5bc0
@@ -277,10 +277,10 @@ struct V3 {
 struct TagScope {
     unsigned old;
     __forceinline TagScope(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+    __forceinline ~TagScope() { tls_memContext = old; }
 };
 
 }
@@ -900,7 +900,7 @@ void BGSProcedureFollowExecState::ProcessHigh(Struct_1404797c0* ctx, char forceF
                 }
                 actor->dialogueItemTarget = h;
                 if (ev || AIProcess_GetGreetingFlag((char*)proc)) {
-                    if (*(int*)ImageSpaceEffectTemporalAA_Render_guard > boot_tls2a08) {
+                    if (*(int*)ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
                         crt_Init_thread_header((int*)ImageSpaceEffectTemporalAA_Render_guard);
                         if (*(int*)ImageSpaceEffectTemporalAA_Render_guard == -1) {
                             MersenneTwister_ctor(g_MersenneTwister);

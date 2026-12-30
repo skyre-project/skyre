@@ -21,8 +21,8 @@ static_assert(sizeof(Struct_140343ee0_logSink) == 0x8, "Struct_140343ee0_logSink
 }
 
 // Extra per-thread slots living in the same .tls block as the allocation tag.
-extern "C" __declspec(thread) char h1_tls600;  // "executing console script" flag
-extern "C" __declspec(thread) void* h1_tls608;  // current Script*
+extern "C" __declspec(thread) char tls_systemOutput;  // "executing console script" flag
+extern "C" __declspec(thread) void* tls_lastRefSearchScript;  // current Script*
 
 extern "C" char DAT_14183ad68[];  // Script::vftable
 
@@ -96,7 +96,7 @@ struct Script {
                 operator_delete_sized(n, 0x10);
             }
         }
-        if (h1_tls608 == this) h1_tls608 = 0;
+        if (tls_lastRefSearchScript == this) tls_lastRefSearchScript = 0;
         while (!sub_140346b80(&l1)) {
             void* it = l1.item;
             if (it) {
@@ -165,7 +165,7 @@ extern "C" void sub_140343ee0(NiBinaryStream* file, ScriptCompiler* ctx, void* r
             sc.f30 = 0;
             sc.buf40 = 0;
             sc.text = 0;
-            h1_tls600 = 0;
+            tls_systemOutput = 0;
             sc.f58 = 0;
             sc.f48 = 0;
             sc.f50 = 0;
@@ -180,9 +180,9 @@ extern "C" void sub_140343ee0(NiBinaryStream* file, ScriptCompiler* ctx, void* r
             {
                 TagScope scope(0x14);
                 if (ScriptCompiler_CompilePartialScript(ctx, &sc, ref.p, 1, 0) && (int)sc.f28 != 0) {
-                    h1_tls600 = 1;
+                    tls_systemOutput = 1;
                     Script_Run(&sc, (TESObjectREFR*)ref.p, 0, 0, true);
-                    h1_tls600 = 0;
+                    tls_systemOutput = 0;
                 }
             }
         }

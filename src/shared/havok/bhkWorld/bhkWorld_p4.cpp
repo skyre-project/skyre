@@ -160,15 +160,15 @@ void BSReadWriteLock_UnlockForWrite(void*);
 void hkpWorld_addAction(void*, void*);
 void hkReferencedObject_RemoveReference(void*);
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope {
     unsigned old;
     __forceinline TagScope(unsigned v) {  // src: GUESS (medium) alloc tag value
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+    __forceinline ~TagScope() { tls_memContext = old; }
 };
 struct WorldLock_14104ee70 {
     char* cell;

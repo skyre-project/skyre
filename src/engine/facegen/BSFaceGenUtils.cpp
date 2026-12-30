@@ -1016,8 +1016,8 @@ char BSFaceGenUtils::GenerateFaceTintTexture(Struct_14043c530* sourceEntries /* 
     }
 
     unsigned filledCount = 0;  // src: GUESS (medium)
-    unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (medium)
-    core1_tlsAllocTag = 0x21;
+    unsigned savedTag = tls_memContext;  // src: GUESS (medium)
+    tls_memContext = 0x21;
     Opaque_14043c530_oldBufA* oldBufA = (Opaque_14043c530_oldBufA*)tintSlot->bufA;  // src: GUESS (low)
     EnsureMM();
     MemoryManager_Instance_cbuffer.Deallocate(oldBufA, false);
@@ -1027,7 +1027,7 @@ char BSFaceGenUtils::GenerateFaceTintTexture(Struct_14043c530* sourceEntries /* 
     EnsureMM();
     tintSlot->bufB = ((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x100, 0, false);
     tintSlot->bufferCapacity = 0x10;
-    core1_tlsAllocTag = savedTag;
+    tls_memContext = savedTag;
 
     for (unsigned i = 0; i < sourceEntries->unk10; ++i) {
         volatile long* texRef = 0;  // src: GUESS (medium)

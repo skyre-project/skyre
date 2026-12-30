@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_1405339b0_data_el) == 0x38, "Struct_1405339b0_data_e
 }
 extern "C" char DAT_1431dfd00[];
 extern "C" int DAT_1431dfd68;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" int crt_atexit(void (*func)());  // 1415a7930
@@ -31,10 +31,10 @@ namespace {
 struct TagScope {
     unsigned old;
     TagScope(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    ~TagScope() { tls_memContext = old; }
 };
 struct Functor {
     const void* vt;
@@ -51,7 +51,7 @@ struct Functor {
 // static
 void* BGSStoryEventManager::func() {
     SKD_FN(14036dc90);
-    if (Papyrus_Actor_SetRelationshipRank_guard > boot_tls2a08) {
+    if (Papyrus_Actor_SetRelationshipRank_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&Papyrus_Actor_SetRelationshipRank_guard);
         if (Papyrus_Actor_SetRelationshipRank_guard == -1) {
             BGSStoryEventManager_ctor_32f90(g_BGSStoryEventManager);

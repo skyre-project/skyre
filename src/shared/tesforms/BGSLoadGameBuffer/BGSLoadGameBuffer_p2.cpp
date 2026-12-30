@@ -34,11 +34,11 @@ extern "C" unsigned long long* BGSSaveLoadScrapBuffer_AllocateBuffer(char* owner
 namespace {
 struct TagScope {
     unsigned int old;
-    __forceinline TagScope(unsigned int tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned int tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }
@@ -52,7 +52,7 @@ struct TagScope_140637b30 {
     unsigned* p;  // src: GUESS (low) (pointer to the global alloc tag)
     unsigned old;  // src: GUESS (low) (previous tag value, restored on exit)
     TagScope_140637b30(unsigned v /* src: GUESS (low) (new tag value) */) {
-        p = &core1_tlsAllocTag;
+        p = &tls_memContext;
         old = *p;
         *p = v;
     }
@@ -201,7 +201,7 @@ void BGSLoadGameBuffer::LoadStringA_140637c30(void* out /* src: GUESS (high) */)
     this->bufferPosition = cursor + 2;
     char strBuf[0x400];  // src: GUESS (high)
     if (strLen != 0) {
-        unsigned* allocTag = &core1_tlsAllocTag;  // src: GUESS (medium)
+        unsigned* allocTag = &tls_memContext;  // src: GUESS (medium)
         unsigned savedTag = *allocTag;  // src: GUESS (medium)
         *allocTag = 0x5b;
         unsigned copyLen = strLen;  // src: GUESS (medium)

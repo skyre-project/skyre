@@ -85,13 +85,13 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 struct MemoryManager;
 struct NiPSysModifierFloatCtlr;
 namespace {
-extern "C" __declspec(thread) unsigned g_allocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 struct TagScope_140fb0110 {
     unsigned* slot;
     unsigned old;
     TagScope_140fb0110() {
-        slot = &g_allocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = 0x42;
     }

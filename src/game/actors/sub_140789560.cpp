@@ -10,11 +10,11 @@ extern "C" void sub_14179d890();
 
 extern "C" CRITICAL_SECTION DAT_14324ea30;
 extern "C" int DAT_14324ea58;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 extern "C" CRITICAL_SECTION* sub_140789560() {
     // Fast path: the guard is only re-checked under the lock while it is still unset (-1).
-    if (ActorRelativeToPlayer_Add_guard > boot_tls2a08) {
+    if (ActorRelativeToPlayer_Add_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&ActorRelativeToPlayer_Add_guard);
         if (ActorRelativeToPlayer_Add_guard == -1) {
             InitializeCriticalSection(&GetActorCriticalSection_static_pCRITICAL_SECTION);

@@ -87,7 +87,7 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void clib_BSTArray_void_Clear(clib::BSTArray<void>* self);  // 1410c23b0
 extern "C" void NiExtraData_dtor_f9b00(NiExtraData* self);  // 140ef9b00
 extern "C" char vtbl_141a91ba0[];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct RefObj {
     void** vt;
@@ -116,7 +116,7 @@ struct ExtraData : BasePart {
     ArrPart arr;
     __forceinline ~ExtraData() {
         vt = vtbl_141a91ba0;
-        unsigned* tlsSlot = &core1_tlsAllocTag;  // src: GUESS (medium)
+        unsigned* tlsSlot = &tls_memContext;  // src: GUESS (medium)
         unsigned savedTag = *tlsSlot;  // src: GUESS (medium)
         *tlsSlot = 0x3e;
         RefObj** cursor = arr.data;  // src: GUESS (medium)

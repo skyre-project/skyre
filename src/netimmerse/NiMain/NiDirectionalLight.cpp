@@ -11,7 +11,7 @@
 struct MemoryManager;
 struct NiLight;
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_141a4af98[];
@@ -20,11 +20,11 @@ extern "C" NiLight* NiLight_ctor(NiLight* self);  // 140eed140
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -130,7 +130,7 @@ unsigned int NiDirectionalLight::CopyMembers_140f04400(void* dst, NiCloningProce
 // static
 NiLight* NiDirectionalLight::CreateObject() {
     SKD_FN(140f044a0);
-    TagScope_140f044a0 g(&core1_tlsAllocTag, 0x3d);
+    TagScope_140f044a0 g(&tls_memContext, 0x3d);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     NiDirectionalLight* light = (NiDirectionalLight*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x158, 0, 0);  // src: GUESS (medium)

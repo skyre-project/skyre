@@ -22,7 +22,7 @@ struct Struct_140f16370_pObject {
 };
 static_assert(sizeof(Struct_140f16370_pObject) == 0x168, "Struct_140f16370_pObject layout");
 }
-extern "C" __declspec(thread) unsigned int core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned int tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_141a4e6d8[];
@@ -33,11 +33,11 @@ namespace {
 
 struct TagScope {
     unsigned int prev;
-    __forceinline TagScope(unsigned int tag) : prev(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned int tag) : prev(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = prev;
+        tls_memContext = prev;
     }
 };
 
@@ -196,7 +196,7 @@ NiSpotLight* NiSpotLight::DeletingDtor(unsigned int flags /* src: GUESS (medium)
 // static
 NiSpotLight* NiSpotLight::Create() {
     SKD_FN(140f163e0);
-    TagScope_140f163e0 g(&core1_tlsAllocTag, 0x3d);  // src: GUESS (medium) (RAII restore of the alloc tag)
+    TagScope_140f163e0 g(&tls_memContext, 0x3d);  // src: GUESS (medium) (RAII restore of the alloc tag)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     NiSpotLight* light = (NiSpotLight*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x168, 0, 0);  // src: GUESS (medium) (newly allocated light)

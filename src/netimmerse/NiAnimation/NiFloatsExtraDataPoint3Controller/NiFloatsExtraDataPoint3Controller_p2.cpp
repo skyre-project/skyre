@@ -35,14 +35,14 @@ unsigned int NiFloatsExtraDataPoint3Controller::CopyMembers(NiFloatsExtraDataPoi
     return value;  // src: GUESS (low)
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 #include "game_heap_new.h"
 namespace {
 // sets the thread's allocation tag for a scope
 struct AllocTagScope140f7d570 {
     unsigned int previous;
-    explicit AllocTagScope140f7d570(unsigned int tag) : previous(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    ~AllocTagScope140f7d570() { core1_tlsAllocTag = previous; }
+    explicit AllocTagScope140f7d570(unsigned int tag) : previous(tls_memContext) { tls_memContext = tag; }
+    ~AllocTagScope140f7d570() { tls_memContext = previous; }
 };
 struct New140f7d570 : GameHeapObject {
     char bytes[0x70];

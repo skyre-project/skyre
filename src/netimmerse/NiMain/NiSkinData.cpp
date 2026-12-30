@@ -208,7 +208,7 @@ extern "C" void* NiRTTI_ctor(void* rtti, const char* name, void* parent);
 extern "C" char DAT_14331da20[];
 extern "C" char DAT_14331c470[];
 extern "C" char str_141a4b770[];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 struct MemoryManager;
 struct NiObject;
 extern "C" char vtbl_141a4c3f0[];
@@ -220,10 +220,10 @@ namespace {
 struct TagScope {
     unsigned old;
     TagScope(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    ~TagScope() { tls_memContext = old; }
 };
 struct Obj {
     void* vt;                           // +0x00

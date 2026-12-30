@@ -89,7 +89,7 @@ struct Struct_141207840_nextRec {
 };
 static_assert(sizeof(Struct_141207840_nextRec) == 0x30, "Struct_141207840_nextRec layout");
 }
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char DAT_1420d41f8[];
 extern "C" char DAT_1420d40c0[];
 extern "C" char DAT_1431ec8d8[];
@@ -192,7 +192,7 @@ struct Obj16 {
 __forceinline void* PassLogger(char* self) {
     if (((BSPathBuilder*)self)->request)
         return BSPathingRequest_GetSingleton();
-    if (*(int*)BSPathBuilder_GetNullPathTracker_guard > boot_tls2a08) {
+    if (*(int*)BSPathBuilder_GetNullPathTracker_guard > _Init_thread_epoch) {
         crt_Init_thread_header((int*)BSPathBuilder_GetNullPathTracker_guard);
         if (*(int*)BSPathBuilder_GetNullPathTracker_guard == -1) {
             *(char**)g_NullPathBuilderTracker = NullPathBuilderTracker_vftable;

@@ -96,10 +96,10 @@ namespace {
 struct AllocTag14031fd40 {
     unsigned old;
     AllocTag14031fd40(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~AllocTag14031fd40() { core1_tlsAllocTag = old; }
+    ~AllocTag14031fd40() { tls_memContext = old; }
 };
 struct ListBuffer14031fd40 {
     void* data;
@@ -496,7 +496,7 @@ struct SlotTagScope {  // the alloc-tag guard through a pointer to the TLS slot
     unsigned* slot;
     unsigned old;
     __forceinline SlotTagScope(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }

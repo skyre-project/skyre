@@ -50,7 +50,7 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void sub_1409bbec0(SkyrimScript__ObjectBindPolicy* self, char* a2);
 extern "C" void BSTScatterTable_Clear_bf770(char* self, void** unused, bool freeMem);  // 1409bf770
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned int DAT_14369a278;
 namespace {
 struct Scope {
@@ -66,9 +66,9 @@ struct Scope {
 // and finally clears the table via sub_1409bf770(a1 + 0x68, ., true).
 unsigned SkyrimScript__ObjectBindPolicy::ClearAllCallbacks() {
     SKD_FN(1409bc0c0);
-    unsigned origTag = core1_tlsAllocTag;  // src: GUESS (medium)
+    unsigned origTag = tls_memContext;  // src: GUESS (medium)
     unsigned restoreTag = origTag;  // src: GUESS (medium)
-    core1_tlsAllocTag = 0x16;
+    tls_memContext = 0x16;
     Opaque_1409bc0c0_guard* guard = 0;  // src: GUESS (medium)
     BSAutoLock_BSSpinLock_ctor((void**)&guard, (volatile unsigned long*)&this->lock);
     this->initializesImmediately = 1;
@@ -136,11 +136,11 @@ unsigned SkyrimScript__ObjectBindPolicy::ClearAllCallbacks() {
             } else {
                 _InterlockedDecrement((volatile long*)&guardLock[1]);
             }
-            core1_tlsAllocTag = restoreTag;
+            tls_memContext = restoreTag;
             return restoreTag;  // src: GUESS (low)
         }
     }
-    core1_tlsAllocTag = origTag;
+    tls_memContext = origTag;
     return origTag;  // src: GUESS (low)
 }
 

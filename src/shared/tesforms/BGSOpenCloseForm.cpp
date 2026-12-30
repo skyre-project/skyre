@@ -32,7 +32,7 @@ struct Struct_1401d9eb0_linkState {
 static_assert(sizeof(Struct_1401d9eb0_linkState) == 0x20, "Struct_1401d9eb0_linkState layout");
 }
 
-extern "C" __declspec(thread) void* bsa15_tlsPtr5f8;
+extern "C" __declspec(thread) void* tls_backgroundLoadingRef;
 extern "C" char TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
 extern "C" void TaskQueueInterface_QueueSetOpenState(void* g, void* self, char a, char b);  // 140668b90
 extern "C" void TESObjectREFR_ClearAction(TESObjectREFR* self, int a);  // 1402e7ac0
@@ -76,7 +76,7 @@ bool BGSOpenCloseForm::SetOpenState(char openFlag /* src: GUESS (medium) */, cha
         return false;
     }
     char useTaskQueue = TaskQueueInterface_ShouldUseTaskQueue();  // src: COMMONLIB (ShouldUseTaskQueue name); sub_1406e49e0 -- defer to main thread
-    if (useTaskQueue != 0 && self != bsa15_tlsPtr5f8) {
+    if (useTaskQueue != 0 && self != tls_backgroundLoadingRef) {
         TaskQueueInterface_QueueSetOpenState(TaskQueueInterface_pInstance, self, openFlag, notifyFlag);
         return true;
     }

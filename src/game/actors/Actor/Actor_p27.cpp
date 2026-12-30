@@ -34,15 +34,15 @@ extern "C" bool AIProcess_SetGreetingTimer(void*, float);  // 1406f6fc0
 extern "C" bool Actor_CanMove(void*);  // 1406878c0
 extern "C" void Actor_StopMoving(void*, float);  // 1406a6050
 extern "C" void AIProcess_CreateFollownoEscort(void*, void*, bool, int);  // 1406f3370
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope {
     unsigned old;
     TagScope(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 

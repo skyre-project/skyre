@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_140321950_form) == 0x90, "Struct_140321950_form layo
 extern "C" void* vtbl_1418324f0[];
 extern "C" void* vtbl_1418326d0[];
 extern "C" void* vtbl_141832710[];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
@@ -97,7 +97,7 @@ struct BGSMaterialObject_1403210b0 : BaseTESForm, BaseTESModel, BaseBSMaterialOb
         BaseTESModel::vtbl = vtbl_1418326d0;
         BaseBSMaterialObject::vtbl = vtbl_141832710;
 
-        unsigned* slot = &core1_tlsAllocTag;
+        unsigned* slot = &tls_memContext;
         unsigned old = *slot;
         *slot = 0x65;
 
@@ -164,10 +164,10 @@ namespace {
 struct TagScope {
     unsigned old;
     TagScope(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    ~TagScope() { tls_memContext = old; }
 };
 struct RC {
     void** vtbl;
@@ -218,7 +218,7 @@ struct TagScope_140321560 {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope_140321560(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }
@@ -267,7 +267,7 @@ void BGSMaterialObject::Destruct() {
 // vtable runs when it reaches zero), free the array and zero its count.
 void BGSMaterialObject::ClearData() {
     SKD_FN(140321200);
-    unsigned* tag = &core1_tlsAllocTag;  // src: GUESS (high) thread-local alloc tag slot
+    unsigned* tag = &tls_memContext;  // src: GUESS (high) thread-local alloc tag slot
     unsigned saved = *tag;  // src: GUESS (medium) previous tag, restored at exit
     *tag = 0x65;
     BSTArray_Clear(&this->fileData, true);
@@ -299,7 +299,7 @@ void BGSMaterialObject::ClearData() {
 // +0xA0; the temporary holder is then released, retail frees a null block here). Finally sub_1401e60b0(self, 1).
 bool BGSMaterialObject::Load(TESFile* mod /* src: GUESS (high) */) {
     SKD_FN(1403212d0);
-    unsigned* tagp = &core1_tlsAllocTag;  // src: GUESS (medium)
+    unsigned* tagp = &tls_memContext;  // src: GUESS (medium)
     unsigned saved = *tagp;  // src: GUESS (medium)
     *tagp = 0x65;
     TESForm_LoadForm((char*)this, (char*)mod);

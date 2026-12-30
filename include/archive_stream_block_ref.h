@@ -10,7 +10,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(void*, unsigned long 
 extern "C" void  BSResource_ArchiveStream_dtor_ca520(void*, unsigned);  // 140eca520: ref-counted block scalar deleting dtor
 extern "C" void  BSTSmartPointer_CompareExchange_c6830(void*, void*);  // 140ec6830: snapshot the shared block at this+0x18 into *out
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
 static __forceinline void* MMAlloc(unsigned long long size) {

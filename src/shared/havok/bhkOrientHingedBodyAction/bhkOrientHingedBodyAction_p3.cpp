@@ -20,18 +20,18 @@ struct Struct_1410c0620_serialData {
 static_assert(sizeof(Struct_1410c0620_serialData) == 0x38, "Struct_1410c0620_serialData layout");
 }
 struct RefObj;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" DWORD DAT_14325a844;
 extern "C" void* hkOrientHingedBodyAction_ctor(void* self, void* a2, const void* hingeAxis, const void* hingePoint, int a5, int a6, void* flag);  // 1410ee090
 extern "C" void hkReferencedObject_RemoveReference(hkReferencedObject* obj);  // 140aa2770
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 

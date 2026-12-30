@@ -67,7 +67,7 @@ extern "C" void TESCondition_ClearAllConditionItems(void* p);  // 1404a6d90
 extern "C" unsigned int TESDataHandler_GetClearingData(char* a);  // 1401c2280
 extern "C" char BGSStoryManagerBranchNode_RemoveChild(BGSStoryManagerBranchNode* a, void* b, int c);  // 1405357a0
 extern "C" char* DAT_14219ded8;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" long long TESFile_ReadUInt32_46260(TESFile* file, unsigned* out);  // 140146260
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
 extern "C" char TESCondition_LoadCompact(void** self, TESFile* file);  // 1404a6980
@@ -76,11 +76,11 @@ extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 

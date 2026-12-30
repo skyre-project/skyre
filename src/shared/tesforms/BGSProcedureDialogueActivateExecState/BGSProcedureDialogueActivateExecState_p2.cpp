@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_140462f70_owner) == 0x10, "Struct_140462f70_owner la
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_8ff80(void* handle, void* out);  // 14018ff80
 extern "C" BGSAIWorldLocationRefRadius* BGSAIWorldLocationRefRadius_Allocate(void* a1, float a2);  // 140448940
 extern "C" float DAT_141820e34;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 
 struct HandlePtr {
@@ -46,7 +46,7 @@ struct TagScope {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }

@@ -20,12 +20,12 @@ static_assert(sizeof(Struct_1408b7290_module) == 0x130, "Struct_1408b7290_module
 }
 
 namespace {
-// Struct_14087d4f0_tls_obj_6a0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14087d4f0_tls_obj_6a0 {
+// Struct_14087d4f0_currentThread: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14087d4f0_currentThread {
     unsigned char _pad_0[0x128];
     unsigned char currentNodeRef[0x8];  // 128  src: SHAPE (embedded object: address only); name src: GUESS (low)
 };
-static_assert(sizeof(Struct_14087d4f0_tls_obj_6a0) == 0x130, "Struct_14087d4f0_tls_obj_6a0 layout");
+static_assert(sizeof(Struct_14087d4f0_currentThread) == 0x130, "Struct_14087d4f0_currentThread layout");
 }
 
 namespace {
@@ -160,7 +160,7 @@ struct Ref {
     unsigned pad;
 };
 }
-extern "C" __declspec(thread) char* tls_obj_6a0;
+extern "C" __declspec(thread) char* tls_currentThread;
 extern "C" unsigned int DAT_14369a278;
 namespace {
 struct Pair16 {
@@ -169,7 +169,6 @@ struct Pair16 {
 };
 typedef unsigned char (*Fn30)(unsigned long long);
 }
-extern "C" __declspec(thread) char* combat_tls6a0;
 namespace {
 struct Pair128 {
     char** base;
@@ -184,12 +183,12 @@ extern "C" void* CombatBehaviorController_GetCurrentCombatState(void* self /* sr
 extern "C" void* CombatBehaviorController_GetCurrentCombatInventory();  // 14086eb80
 extern "C" void* CombatBehaviorController_GetCurrentCombatController(void);  // 14086ec00
 namespace {
-// Struct_1408c6170_ptr_tls6a0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408c6170_ptr_tls6a0 {
+// Struct_1408c6170_currentThread: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1408c6170_currentThread {
     unsigned char _pad_0[0x128];
     unsigned char currentContextPtr[0x8];  // 128  src: SHAPE (embedded object: address only); name src: GUESS (low) (field of CombatBehaviorThread)
 };
-static_assert(sizeof(Struct_1408c6170_ptr_tls6a0) == 0x130, "Struct_1408c6170_ptr_tls6a0 layout");
+static_assert(sizeof(Struct_1408c6170_currentThread) == 0x130, "Struct_1408c6170_currentThread layout");
 }
 namespace {
 // Struct_1408c6170_self: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -199,7 +198,6 @@ struct Struct_1408c6170_self {
 };
 static_assert(sizeof(Struct_1408c6170_self) == 0x38, "Struct_1408c6170_self layout");
 }
-extern "C" __declspec(thread) void* ptr_tls6a0;
 namespace {
 struct BufferSlice {
     char** base;
@@ -244,7 +242,7 @@ CombatBehaviorTreeValueNodeT* CombatBehaviorTreeValueNodeT::DeletingDtor_UInt_TY
 void* CombatBehaviorTreeValueNodeT::ResolveTLSRefAndInvoke() {
     SKD_FN(14087d4f0);
     typedef void* (*Fn)(void*);
-    Ref rec = *(Ref*)((Struct_14087d4f0_tls_obj_6a0*)tls_obj_6a0)->currentNodeRef;  // src: GUESS (medium)
+    Ref rec = *(Ref*)((Struct_14087d4f0_currentThread*)tls_currentThread)->currentNodeRef;  // src: GUESS (medium)
     if (rec.base)
         return (*(Fn*)((Struct_14087d4f0_this*)this)->valueFunction)(*rec.base + rec.offset);
     return (*(Fn*)((Struct_14087d4f0_this*)this)->valueFunction)(0);
@@ -257,7 +255,7 @@ unsigned int CombatBehaviorTreeValueNodeT::GetValue_UInt_CombatBehaviorEquipCont
     unsigned int result = 0;  // src: GUESS (medium)
     char* threadLocal = (char*)__readgsqword(0x58);  // src: GUESS (medium)
     Struct_14087d550_tlsBlock* tlsBlock = (Struct_14087d550_tlsBlock*)((char**)threadLocal)[(unsigned long long)g_tls_index];  // src: GUESS (medium)
-    Struct_14087d4f0_tls_obj_6a0* btContext = (Struct_14087d4f0_tls_obj_6a0*)tlsBlock->currentThread;  // TLS slot +0x6a0 holds a POINTER (the current behavior-tree context)  // src: GUESS (medium)
+    Struct_14087d4f0_currentThread* btContext = (Struct_14087d4f0_currentThread*)tlsBlock->currentThread;  // TLS slot +0x6a0 holds a POINTER (the current behavior-tree context)  // src: GUESS (medium)
     Pair16 argPair = *(Pair16*)btContext->currentNodeRef;  // src: GUESS (low)
     if (argPair.a) {
         unsigned int argHi = argPair.b;  // src: GUESS (low)
@@ -305,7 +303,7 @@ CombatBehaviorTreeValueNodeT* CombatBehaviorTreeValueNodeT::DeletingDtor_float(u
 unsigned int CombatBehaviorTreeValueNodeT::GetValue_UInt_CombatBehaviorContextCloseMovement() {
     SKD_FN(14088b6b0);
     // Resolve the TLS slot at +0x128 into a base pointer plus offset.
-    Pair128 handle = *(Pair128*)((Struct_14087d4f0_tls_obj_6a0*)combat_tls6a0)->currentNodeRef;  // src: GUESS (medium)
+    Pair128 handle = *(Pair128*)((Struct_14087d4f0_currentThread*)tls_currentThread)->currentNodeRef;  // src: GUESS (medium)
     char* arg = handle.base ? (*handle.base + handle.offset) : nullptr;  // src: GUESS (medium)
     return (*(FunctionPointer<bool(char*)>*)((Struct_14087d4f0_this*)this)->valueFunction)(arg);
 }
@@ -624,7 +622,7 @@ unsigned int CombatBehaviorTreeValueNodeT::EvaluateOnCurrentAttacker() {
 // Reconstructs sub_1408c6170: invokes callback at a1+0x30 with TLS buffer pointer at +0x6a0 -> +0x128
 unsigned int CombatBehaviorTreeValueNodeT::GetValue_1408c6170() {
     SKD_FN(1408c6170);
-    BufferSlice slice = *(BufferSlice*)((Struct_1408c6170_ptr_tls6a0*)ptr_tls6a0)->currentContextPtr;
+    BufferSlice slice = *(BufferSlice*)((Struct_1408c6170_currentThread*)tls_currentThread)->currentContextPtr;
     typedef bool (*Fn)(const void*);
     Fn* fn = (Fn*)((Struct_1408c6170_self*)this)->memberFunction;
     if (slice.base) {

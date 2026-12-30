@@ -65,7 +65,7 @@ extern "C" void TESRegion_ClearEntryList(void* p);  // 140250e80
 extern "C" void* TESRegionPointList_dtor(TESRegionDataNode* nodeList);  // 1402599f0
 extern "C" void* TESRegion_DestroyDataList(void** node, int flags);  // 14024fbc0
 extern "C" void operator_delete_sized();  // 1415a743c
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" TESDataHandler* DAT_14219ded8;  // class: TESDataHandler (te: singleton (methods retail calls on it))
 extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 14010b9f0
 extern "C" unsigned int TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
@@ -81,11 +81,11 @@ namespace {
 
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 

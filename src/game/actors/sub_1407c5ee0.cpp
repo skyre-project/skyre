@@ -22,10 +22,10 @@ namespace {
 struct TagScope {
     unsigned saved;
     TagScope() {
-        saved = core1_tlsAllocTag;
-        core1_tlsAllocTag = 0x73;
+        saved = tls_memContext;
+        tls_memContext = 0x73;
     }
-    ~TagScope() { core1_tlsAllocTag = saved; }
+    ~TagScope() { tls_memContext = saved; }
 };
 struct RefG8 {
     long long* p;

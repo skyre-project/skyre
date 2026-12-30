@@ -197,10 +197,10 @@ namespace {
 struct TagScope_1402c1400 {
     unsigned old;
     __forceinline TagScope_1402c1400(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    __forceinline ~TagScope_1402c1400() { core1_tlsAllocTag = old; }
+    __forceinline ~TagScope_1402c1400() { tls_memContext = old; }
 };
 // holds the address of a local ref slot; releases whatever the slot holds at scope exit
 struct RefGuard {
@@ -230,8 +230,8 @@ extern "C" unsigned char DAT_14207b988;
 namespace {
 struct TagScope_1402c1f60 {
     unsigned old;
-    __forceinline TagScope_1402c1f60(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope_1402c1f60() { core1_tlsAllocTag = old; }
+    __forceinline TagScope_1402c1f60(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope_1402c1f60() { tls_memContext = old; }
 };
 __forceinline void unlockRecursive(volatile long* lk) {
     _mm_lfence();
@@ -271,7 +271,7 @@ extern long long DAT_1431df300;
 extern GarbageCollector* DAT_14219e5d0;
 __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 }
-extern "C" __declspec(thread) unsigned host1_tls670;
+extern "C" __declspec(thread) unsigned tls_threadSpecificFlags;
 namespace {
 #define F_(T, p, off) (*(T*)((char*)(p) + (off)))
 
@@ -279,7 +279,7 @@ struct TagHold {  // held-pointer tag scope (retail keeps &tag in a callee-saved
     unsigned* slot;
     unsigned old;
     __forceinline TagHold(unsigned v) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = v;
     }
@@ -411,11 +411,11 @@ typedef uint64_t u64;
 namespace {
 struct TagScope_1402c32e0 {
     unsigned old;
-    __forceinline TagScope_1402c32e0(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1402c32e0(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1402c32e0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }
@@ -512,10 +512,10 @@ namespace {
 struct TagScope_1402d9a90 {
     unsigned old;
     TagScope_1402d9a90(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_1402d9a90() { core1_tlsAllocTag = old; }
+    ~TagScope_1402d9a90() { tls_memContext = old; }
 };
 }
 namespace {
@@ -639,11 +639,11 @@ namespace {
 
 struct TagScope_1402c4690 {
     unsigned old;
-    __forceinline TagScope_1402c4690(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1402c4690(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1402c4690() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -829,7 +829,7 @@ void TESObjectCELL::ClearReference3D() {
 // inline. Finally optionally calls sub_1402be9d0, sets byte +0x44 = 7 and calls sub_1402c1330(self, 0).
 unsigned TESObjectCELL::AttachModels(char flag /* src: GUESS (medium) */) {
     SKD_FN(1402c1f60);
-    unsigned prevTag = core1_tlsAllocTag;  // src: GUESS (high) (saved TLS tag, restored on return)
+    unsigned prevTag = tls_memContext;  // src: GUESS (high) (saved TLS tag, restored on return)
     TagScope_1402c1f60 guard(0x67);
     NiNode* owner = this->Load3D();  // src: GUESS (low) (object returned by sub_1402bd4b0)
     if (TES_IsCellLoaded((long long)g_tes, this, 0)) {
@@ -951,8 +951,8 @@ unsigned TESObjectCELL::UnLoadAllTempData() {
     }
     Struct_1402c5890_recursiveLock* recursiveLock = (Struct_1402c5890_recursiveLock*)&this->spinLock;  // src: GUESS (medium)
     BSRecursiveLock_Lock((unsigned*)recursiveLock, 0);
-    bool wasTlsBitSet = (host1_tls670 & 1) == 0;  // src: GUESS (medium)
-    host1_tls670 |= 1;
+    bool wasTlsBitSet = (tls_threadSpecificFlags & 1) == 0;  // src: GUESS (medium)
+    tls_threadSpecificFlags |= 1;
     this->RemoveObstaclesAndDoors();
     {
         ScopeGuard sg;  // src: GUESS (low)
@@ -972,9 +972,9 @@ unsigned TESObjectCELL::UnLoadAllTempData() {
         }
     }
     if (wasTlsBitSet)
-        host1_tls670 &= ~1u;
+        tls_threadSpecificFlags &= ~1u;
     else
-        host1_tls670 |= 1;
+        tls_threadSpecificFlags |= 1;
     _mm_lfence();
     if (recursiveLock->ownerThread == GetCurrentThreadId()) {
         if (recursiveLock->lockCount == 1) {

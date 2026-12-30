@@ -56,7 +56,7 @@ extern "C" char DAT_1417e16e8[];
 extern "C" char DAT_14180d480[];
 extern "C" void BSTArray_dtor(clib::BSTArray<void>* array);  // 140262f20
 extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_1417e1408;
@@ -86,7 +86,7 @@ struct TagScope {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }
@@ -125,11 +125,11 @@ struct AllocFunc {
 namespace {
 struct TagScope_140262e30 {
     unsigned old;
-    __forceinline TagScope_140262e30(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_140262e30(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_140262e30() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }

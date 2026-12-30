@@ -36,11 +36,11 @@ struct TagScope {
 };
 }
 namespace {
-extern "C" __declspec(thread) unsigned g_tlsTag768;
+extern "C" __declspec(thread) unsigned tls_memContext;
 struct TagScope_1410c1540 {
     unsigned old;
-    TagScope_1410c1540(unsigned v) : old(g_tlsTag768) { g_tlsTag768 = v; }
-    ~TagScope_1410c1540() { g_tlsTag768 = old; }
+    TagScope_1410c1540(unsigned v) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope_1410c1540() { tls_memContext = old; }
 };
 }
 extern "C" char DAT_14331c4a8[];

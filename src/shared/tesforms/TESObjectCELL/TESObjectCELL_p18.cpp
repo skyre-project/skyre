@@ -71,14 +71,14 @@ struct Opaque_1402d9b30_resolved;
 extern "C" bool tArray_RemoveFirstInt(void* arr, int* key);  // 1402dc220
 extern "C" void BSSimpleList_delete_dc830(void*, int);  // 1402dc830
 namespace {
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 struct TagScope {
     unsigned old;
     TagScope(unsigned t /* src: GUESS (high) (new alloc tag value) */) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = t;
+        old = tls_memContext;
+        tls_memContext = t;
     }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    ~TagScope() { tls_memContext = old; }
 };
 struct Node {
     int key;
@@ -86,7 +86,6 @@ struct Node {
     Node* next;
 };
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, Struct_14017be10* out);  // 14017ebe0
 extern "C" char* TESObjectREFR_GetEmittanceSource(char* a);  // 140301ff0
 extern "C" void Sky_AddSkyStaticReference(char* self, unsigned* idp);  // 140418f10
@@ -102,7 +101,7 @@ inline void** vt(char* map) { return *(void***)map; }
 struct TagScope_1402d94b0 {
     unsigned* p;
     unsigned old;
-    TagScope_1402d94b0(unsigned v) : p(&core1_tlsAllocTag), old(*p) { *p = v; }
+    TagScope_1402d94b0(unsigned v) : p(&tls_memContext), old(*p) { *p = v; }
     ~TagScope_1402d94b0() { *p = old; }
 };
 struct RefPtr {
@@ -119,10 +118,10 @@ namespace {
 struct TagScope_1402d97c0 {
     unsigned old;
     TagScope_1402d97c0(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_1402d97c0() { core1_tlsAllocTag = old; }
+    ~TagScope_1402d97c0() { tls_memContext = old; }
 };
 struct RefG {
     char* p;
@@ -169,20 +168,20 @@ namespace {
 struct TagScope_1402d9b30 {
     unsigned old;
     TagScope_1402d9b30(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_1402d9b30() { core1_tlsAllocTag = old; }
+    ~TagScope_1402d9b30() { tls_memContext = old; }
 };
 }
 namespace {
 struct TagScope_1402d9dd0 {
     unsigned old;
     TagScope_1402d9dd0(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_1402d9dd0() { core1_tlsAllocTag = old; }
+    ~TagScope_1402d9dd0() { tls_memContext = old; }
 };
 struct RefG_1402d9dd0 {
     char* p;

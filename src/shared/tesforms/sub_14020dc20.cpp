@@ -8,7 +8,7 @@ struct LocalizedStringTable;
 // Opaque_14020dc20_empty: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14020dc20_empty;
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" char DAT_142079578[];
 extern "C" const char* DAT_142079530;
@@ -30,7 +30,7 @@ struct FixedStr {
 }
 
 extern "C" void sub_14020dc20(char** out /* src: GUESS (medium) */, const char* src /* src: GUESS (medium) */, int id /* src: GUESS (low) */) {
-    unsigned* tagPtr = &core1_tlsAllocTag;  // src: GUESS (medium)
+    unsigned* tagPtr = &tls_memContext;  // src: GUESS (medium)
     unsigned oldTag = *tagPtr;  // src: GUESS (medium)
     *tagPtr = 0x64;
 

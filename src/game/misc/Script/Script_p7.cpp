@@ -76,7 +76,7 @@ struct Opaque_140334340_args;
 extern "C" char* MersenneTwister_ctor(void* a);  // 140ce4400
 extern "C" unsigned int BSRandom_UnsignedInt(void* rng, unsigned int n);  // 140ce44e0
 extern "C" void AtExit_SharedRandomGenerator();  // 14173f640
-extern "C" __declspec(thread) char tls_flag_600;
+extern "C" __declspec(thread) char tls_systemOutput;
 extern "C" int DAT_14219f1dc;
 extern "C" unsigned DAT_14219e810[];
 struct Actor;
@@ -200,7 +200,6 @@ extern "C" float Actor_GetVATSTargetVisible(void* a, void*, float);  // 1406a07c
 struct Opaque_140339e10_unusedArg3;
 // Opaque_140339e90_unusedArg: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140339e90_unusedArg;
-extern "C" __declspec(thread) char flag_tls600;
 struct Script;
 struct TESForm;
 struct Node;
@@ -220,10 +219,10 @@ extern "C" bool Script_ParseParameters(void* params, char* data, unsigned* off, 
                                        void* script, long long ctx, ...);
 typedef char (*OpFn)(void* params, char* data, long long a4, long long a5, void* script,
                      long long ctx, double* out, unsigned* off);
-extern "C" __declspec(thread) uint64_t tls_slot_tls608;
-extern "C" __declspec(thread) uint32_t tls_slot_tls610;
-extern "C" __declspec(thread) uint64_t tls_slot_tls618;
-extern "C" __declspec(thread) uint64_t tls_slot_tls628;
+extern "C" __declspec(thread) uint64_t tls_lastRefSearchScript;
+extern "C" __declspec(thread) uint32_t tls_lastRefSearchIndex;
+extern "C" __declspec(thread) uint64_t tls_lastRefObject;
+extern "C" __declspec(thread) uint64_t tls_lastScriptLocals;
 // sub_14034ceb0: picks a form id from one of two form records, then compares it with a cached id. On a match it returns the cached
 // slot as a double and clears the slot; otherwise it returns -1.0. Returns false only when no form record is available.
 namespace {
@@ -263,7 +262,6 @@ extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140
 extern "C" void operator_delete_sized(void* p, unsigned long long size) noexcept;  // 1415a743c
 extern "C" char* DAT_1421a05c0;
 extern "C" InterfaceStrings* DAT_1421a05c8;
-extern "C" __declspec(thread) char tls_byte_600;
 extern "C" unsigned int _tls_index;
 struct ScrapArray {
     void* unk00;
@@ -464,7 +462,6 @@ extern "C" void* RTDynamicCast_a97da(void* ptr, long vfDelta, void* srcType, voi
 extern "C" char DAT_141b58020[];
 extern "C" char desc_1420de278[];
 extern "C" char desc_1420df628[];
-extern "C" __declspec(thread) bool console_tls600;
 namespace {
 struct SoundHandle {
     unsigned int id;
@@ -885,7 +882,7 @@ char Script::GetRandomPercentConditionFunction(TESObjectREFR* self /* src: GUESS
     (void)refr;
     (void)args;
     // one-time init of the static RNG guard (thread-safe statics)
-    if (ImageSpaceEffectTemporalAA_Render_guard > boot_tls2a08) {
+    if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
         try {
             ((void (*)(void* guard))crt_Init_thread_header)(&ImageSpaceEffectTemporalAA_Render_guard);
             if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
@@ -900,7 +897,7 @@ char Script::GetRandomPercentConditionFunction(TESObjectREFR* self /* src: GUESS
     unsigned rollResult = BSRandom_UnsignedInt(g_MersenneTwister, 100);  // src: GUESS (medium)
     double percent = (double)(int64_t)rollResult;  // src: GUESS (medium)
     *outPercent = percent;
-    if (tls_flag_600) {
+    if (tls_systemOutput) {
         ((float (*)(void* a, void* b, ...))ConsoleLog_PrintLine)((*(void**)&g_pConsoleLog), "GetRandomPercent >> %0.2f", percent);
     }
     return 1;
@@ -1296,7 +1293,7 @@ char Script::GetVATSRightAreaFreeConditionFunction(TESObjectREFR* self /* src: G
         }
     }
     // debug log gated by a per-thread flag
-    if (tls_byte_600)
+    if (tls_systemOutput)
         ((void (*)(void* a, void* b, ...))ConsoleLog_PrintLine)((*(void**)&g_pConsoleLog), "VATSRightAreaFree >> %.2f", freeValue);
     return 1;
 }
@@ -1318,7 +1315,7 @@ char Script::GetVATSLeftAreaFreeConditionFunction(TESObjectREFR* self /* src: GU
         }
     }
     // debug log gated by a per-thread flag
-    if (tls_byte_600)
+    if (tls_systemOutput)
         ((void (*)(void* a, void* b, ...))ConsoleLog_PrintLine)((*(void**)&g_pConsoleLog), "VATSLeftAreaFree >> %.2f", areaFree);
     return 1;
 }
@@ -1339,7 +1336,7 @@ char Script::GetVATSRightTargetVisibleConditionFunction(TESObjectREFR* self /* s
             *outDistance = distance;
         }
     }
-    if (tls_byte_600)
+    if (tls_systemOutput)
         ((void (*)(void* a, void* b, ...))ConsoleLog_PrintLine)((*(void**)&g_pConsoleLog), "VATSRightTargetVisible >> %.2f", distance);
     return 1;
 }
@@ -1361,7 +1358,7 @@ char Script::GetVATSBackTargetVisibleConditionFunction(TESObjectREFR* self /* sr
         }
     }
     // debug log gated by per-thread flag at +0x600
-    if (tls_byte_600)
+    if (tls_systemOutput)
         ((void (*)(void* a, void* b, ...))ConsoleLog_PrintLine)((*(void**)&g_pConsoleLog), "VATSBackTargetVisible >> %.2f", visibility);
     return 1;
 }
@@ -1400,7 +1397,7 @@ void Script::InitializeData() {
     memset(&self->header, 0, sizeof(self->header));
     (*(unsigned long long*)&self->data) = 0;
     (*(unsigned long long*)&self->text) = 0;
-    tls_byte_600 = 0;
+    tls_systemOutput = 0;
     (*(unsigned long long*)&self->parentQuest) = 0;
     (*(unsigned long long*)&self->profilerTimer) = 0;
     (*(unsigned int*)&self->questScriptGetSecondsBuffer) = 0;
@@ -1457,10 +1454,10 @@ __int64 Script::RunScriptEffectUpdate(TESObjectREFR* payload /* src: GUESS (low)
 char Script::RunPartialScript(int partialMode /* src: GUESS (medium) */, TESForm* form, long long a4) {
     SKD_FN(140343e70);
     if (partialMode == 1) {
-        flag_tls600 = 1;
+        tls_systemOutput = 1;
     }
     Script_Run(this, form, a4, 0, 1);
-    flag_tls600 = 0;
+    tls_systemOutput = 0;
     return 1;
 }
 
@@ -1572,10 +1569,10 @@ call_operand: {
 // static
 void Script::ClearOptimizations() {
     SKD_FN(140346440);
-    tls_slot_tls608 = 0;
-    tls_slot_tls628 = 0;
-    tls_slot_tls610 = 0xFFFFFFFFu;
-    tls_slot_tls618 = 0;
+    tls_lastRefSearchScript = 0;
+    tls_lastScriptLocals = 0;
+    tls_lastRefSearchIndex = 0xFFFFFFFFu;
+    tls_lastRefObject = 0;
 }
 
 // sub_14034ceb0  name: Script::GetButtonPressedFunction  // src: FO4_PDB (?GetButtonPressedFunction@Script@@SA_NPEBUSCRIPT_PARAMETER@@PEBDPEAVTESObjectREFR@@2PEAV1@PEAVScriptLocals@@AEAMAEAI@Z, best candidate within its source file (tools: small pool), confidence: medium: score 8.5, 8.5 above the next one)
@@ -2038,7 +2035,7 @@ char Script::GetIsMovingFunction(SCRIPT_PARAMETER* self /* src: GUESS (low) */, 
     SKD_FN(140361190);
     IsMoving_Condition((Actor*)target, 0, 0, speed);
     // debug print gated by the per-thread flag at +0x600
-    if (tls_byte_600)
+    if (tls_systemOutput)
         ((void (*)(void* a, void* b, ...))ConsoleLog_PrintLine)((*(void**)&g_pConsoleLog), "IsMoving >> %0.0f", *speed);
     return 1;
 }
@@ -2051,7 +2048,7 @@ char Script::GetIsTurningFunction(SCRIPT_PARAMETER* self /* src: GUESS (low) */,
     SKD_FN(140361200);
     IsTurning_Condition(target, 0, 0, outValue);
     // debug flag: thread-local byte at TLS offset 0x600
-    if (tls_byte_600) {
+    if (tls_systemOutput) {
         ((void (*)(void* a, void* b, ...))ConsoleLog_PrintLine)((*(void**)&g_pConsoleLog), "IsTurning >> %0.0f", *outValue);
     }
     return 1;
@@ -2143,7 +2140,7 @@ bool Script::ToggleAiDetection() {
         if (process->high)
             ForgetDetection(process);
     }
-    if (flag_tls600)
+    if (tls_systemOutput)
         g_pConsoleLog->PrintLine("AI Detection is  %s", (*(ProcessLists**)&ProcessLists_pInstance)->runDetection ? "On" : "Off");
     return true;
 }
@@ -2235,7 +2232,7 @@ bool Script::SpeakSoundFunction(SCRIPT_PARAMETER* apParameters /* name src: FO4_
     AIProcess_SetGreetingFlag(actor->currentProcess, (char*)1);
     AIProcess_SetSoundDelay((char*)actor->currentProcess, duration);
 
-    if (console_tls600)
+    if (tls_systemOutput)
         ((float (*)(void* a, void* b, ...))ConsoleLog_PrintLine)((*(void**)&g_pConsoleLog), "The NPC will speak the sound now.");
 
     return true;

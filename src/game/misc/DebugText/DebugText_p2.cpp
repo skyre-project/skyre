@@ -173,7 +173,7 @@ struct IAllocatorFunctor {
     void* vtbl;
     void* data;
 };
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_1417e16e8[];
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
@@ -191,7 +191,7 @@ struct TagScope {
     unsigned* slot;
     unsigned oldVal;
     __forceinline TagScope(unsigned tag) {
-        unsigned* p = &core1_tlsAllocTag;
+        unsigned* p = &tls_memContext;
         slot = p;
         oldVal = *p;
         *p = tag;
@@ -301,12 +301,11 @@ struct BSStr_1411795a0;
 struct MemoryManager;
 extern "C" void* DAT_14333c570;
 namespace {
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // module TLS +0x768
 
 struct TagScope_1411784f0 {
     unsigned* slot;
     unsigned old;
-    TagScope_1411784f0() : slot(&core1_tlsAllocTag) {
+    TagScope_1411784f0() : slot(&tls_memContext) {
         old = *slot;
         *slot = 6;
     }

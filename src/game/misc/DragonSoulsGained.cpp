@@ -5,7 +5,7 @@
 #include "global_names.h"  // global names
 #include "types/BSTEventSource.h"
 #include "types/MiscStatIncrementer.h"
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" int DAT_14369a278;
 extern "C" int DAT_143243c88;
 extern "C" char DAT_143243c30[];
@@ -36,7 +36,7 @@ extern "C" long long BSTEventSource_RemoveListener_c7950(void* self, Opaque_1406
 char* DragonSoulsGained::GetEventSource() {
     SKD_FN(1406c7680);
     try {
-        if (DragonSoulsGained_GetEventSource_guard <= boot_tls2a08)
+        if (DragonSoulsGained_GetEventSource_guard <= _Init_thread_epoch)
             return DragonSoulsGained_GetEventSource_static_data;
         crt_Init_thread_header(&DragonSoulsGained_GetEventSource_guard);
         if (DragonSoulsGained_GetEventSource_guard != -1)

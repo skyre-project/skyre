@@ -102,29 +102,28 @@ struct Obj {
 struct MemoryManager;
 // 140cde250
 namespace {
-extern "C" __declspec(thread) unsigned cellaudit_tls768;  // module TLS +0x768: the allocation-tag word
+extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768: the allocation-tag word
 
 struct TagScope {
     unsigned old;
     explicit TagScope(unsigned v) {
-        old = cellaudit_tls768;
-        cellaudit_tls768 = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope() { cellaudit_tls768 = old; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 struct NiPSysModifier;
 extern "C" NiPSysModifier* NiPSysModifier_ctor_a12b0(NiPSysModifier*);  // 140fa12b0
 extern "C" char vtbl_141a62008[];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 namespace {
 struct TagScope_140fa8d80 {
     unsigned old;
     TagScope_140fa8d80(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_140fa8d80() { core1_tlsAllocTag = old; }
+    ~TagScope_140fa8d80() { tls_memContext = old; }
 };
 struct Obj_140fa8d80 {
     char d[0x40];

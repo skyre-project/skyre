@@ -9,7 +9,7 @@ extern "C" void  MemoryManager_OneTimeInit(void*, void*);  // 140cde810: MM sing
 extern "C" void* MemoryManager_Allocate_size_align_aligned(void*, unsigned long long, int, int);  // 140cde250: MM::Allocate(size, align, aligned)
 extern "C" void  operator_delete_sized(void*, unsigned int);  // 1415a743c: sized free
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // TLS +0x768 allocation tag
+extern "C" __declspec(thread) unsigned tls_memContext;  // TLS +0x768 allocation tag
 
 namespace {
 static __forceinline void* MMAlloc(unsigned long long size) {
@@ -18,7 +18,7 @@ static __forceinline void* MMAlloc(unsigned long long size) {
 }
 struct TagScope {
   unsigned old;
-  TagScope(unsigned t) { old = core1_tlsAllocTag; core1_tlsAllocTag = t; }
-  ~TagScope() { core1_tlsAllocTag = old; }
+  TagScope(unsigned t) { old = tls_memContext; tls_memContext = t; }
+  ~TagScope() { tls_memContext = old; }
 };
 }

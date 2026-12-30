@@ -147,17 +147,17 @@ struct Transform {
 };
 
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 struct MemoryManager;
 // 140cde250
 namespace {
 struct TagScope {
     unsigned old;
     TagScope(unsigned tag /* src: GUESS (medium) */) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    ~TagScope() { tls_memContext = old; }
 };
 static __forceinline void* MMAlloc(unsigned long long size /* src: GUESS (medium) */) {
     if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));

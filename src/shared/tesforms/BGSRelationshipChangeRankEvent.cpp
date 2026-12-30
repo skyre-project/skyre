@@ -33,7 +33,7 @@ extern "C" signed char DAT_1418e5f80[];
 extern "C" signed char DAT_1418e5f84[];
 extern "C" signed char DAT_1418e5f94[];
 extern "C" signed char DAT_1418e5fa8[];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
 namespace {
 struct Fn {
@@ -43,7 +43,7 @@ struct Fn {
 struct TagScope {
     unsigned* slot;
     unsigned old;
-    TagScope(unsigned v) : slot(&core1_tlsAllocTag), old(*slot) { *slot = v; }
+    TagScope(unsigned v) : slot(&tls_memContext), old(*slot) { *slot = v; }
     ~TagScope() { *slot = old; }
 };
 }

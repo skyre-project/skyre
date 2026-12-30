@@ -346,7 +346,7 @@ struct Struct_141578590_wrapper {
 static_assert(sizeof(Struct_141578590_wrapper) == 0x18, "Struct_141578590_wrapper layout");
 }
 extern "C" void* BSLight_UpdateGeometryForShadowLight_Recurse(Struct_141578590_list* list, Struct_141578590_node* node);
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct Node {
     Node* next;
@@ -864,7 +864,7 @@ float BSLight::ComputeLuminance(const float* point /* src: GUESS (medium) */) {
 void BSLight::AddAffectedGeometry() {
     SKD_FN(141577100);
     // Save the TLS alloc tag and switch it to 0x1F for the duration of the list update.
-    unsigned* tlsTag = &core1_tlsAllocTag; // src: GUESS (medium)
+    unsigned* tlsTag = &tls_memContext; // src: GUESS (medium)
     unsigned prevTag = *tlsTag; // src: GUESS (high)
     *tlsTag = 0x1F;
 

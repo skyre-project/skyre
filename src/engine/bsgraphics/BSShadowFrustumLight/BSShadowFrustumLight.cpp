@@ -103,7 +103,7 @@ extern "C" void BSShadowLight_SetShadowMapCount(char* self, unsigned n);  // 141
 extern "C" char vtbl_141b4efe0[];
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 
 static __forceinline void* MMAlloc(size_t sz) {
@@ -152,7 +152,7 @@ struct ShadowFrustumLight : BaseLight {
     __forceinline ShadowFrustumLight(float fov /* src: GUESS (medium) */, float falloff /* src: GUESS (low) */,
                                      float nearDist /* src: GUESS (medium) */, float farDist /* src: GUESS (medium) */) {
         *(void**)this = vtbl_141b4efe0;
-        unsigned* tagPtr = &core1_tlsAllocTag;
+        unsigned* tagPtr = &tls_memContext;
         unsigned oldTag = *tagPtr;
         *tagPtr = 0x1D;
 

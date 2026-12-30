@@ -7,7 +7,7 @@ extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" int DAT_143255964;
 extern "C" unsigned DAT_143255960;
 extern "C" char DAT_1419691d8[];
-extern "C" __declspec(thread) int boot_tls2a08;  // module TLS +0x2a08
+extern "C" __declspec(thread) int _Init_thread_epoch;  // module TLS +0x2a08
 
 extern "C" unsigned sub_1408f0b30() throw(...) {
     static unsigned id = BSCRC32_Hash(str_CombatPathRequestWeightedMultiGoal);

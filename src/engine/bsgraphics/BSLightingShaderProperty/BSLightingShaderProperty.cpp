@@ -144,15 +144,15 @@ extern "C" BSLightingShaderProperty* BSLightingShaderProperty_ctor(char* self); 
 extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -223,10 +223,10 @@ namespace {
 struct TagScope_141518d70 {
     unsigned old;
     __forceinline TagScope_141518d70(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    __forceinline ~TagScope_141518d70() { core1_tlsAllocTag = old; }
+    __forceinline ~TagScope_141518d70() { tls_memContext = old; }
 };
 }
 extern "C" char DAT_141b3e868[];
@@ -264,11 +264,11 @@ extern "C" unsigned int DAT_1433d3db0;
 namespace {
 struct TagScope_14151bcb0 {
     unsigned old;
-    __forceinline TagScope_14151bcb0(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_14151bcb0(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_14151bcb0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }
@@ -332,20 +332,19 @@ namespace {
 struct TagScope_1415187c0 {
     unsigned old;
     TagScope_1415187c0(unsigned t) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = t;
+        old = tls_memContext;
+        tls_memContext = t;
     }
-    ~TagScope_1415187c0() { core1_tlsAllocTag = old; }
+    ~TagScope_1415187c0() { tls_memContext = old; }
 };
 }
-extern "C" __declspec(thread) unsigned cellaudit_tls768;
 // module TLS +0x768: the allocation-tag word
 namespace {
 struct TagScope_14151d260 {
     unsigned* slot;
     unsigned old;
     explicit TagScope_14151d260(unsigned v) {
-        slot = &cellaudit_tls768;
+        slot = &tls_memContext;
         old = *slot;
         *slot = v;
     }
@@ -783,9 +782,9 @@ enum PassGroup : uint8_t {
 };
 
 struct AllocationTagScope {
-    unsigned int old = core1_tlsAllocTag;
-    __forceinline AllocationTagScope() { core1_tlsAllocTag = kAllocationTag; }
-    __forceinline ~AllocationTagScope() { core1_tlsAllocTag = old; }
+    unsigned int old = tls_memContext;
+    __forceinline AllocationTagScope() { tls_memContext = kAllocationTag; }
+    __forceinline ~AllocationTagScope() { tls_memContext = old; }
 };
 
 // BSFadeNode::meshLODLevels and fadeStateFlags

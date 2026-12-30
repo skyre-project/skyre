@@ -22,7 +22,7 @@ extern "C" void* DAT_143338718;
 extern "C" int DAT_143337afc;
 extern "C" int DAT_143337b00;
 extern "C" int DAT_143337b04;
-extern "C" __declspec(thread) unsigned int cellaudit_tls768;  // TLS slot at offset 0x768
+extern "C" __declspec(thread) unsigned int tls_memContext;  // TLS slot at offset 0x768
 
 extern "C" void sub_140ceb3b0(void* tlsObj /* src: GUESS (low) */) throw(...);
 extern "C" void EmptyFunction_95d50(void*, void*);  // 141095d50 (noexcept: entry release callback cannot throw)
@@ -33,8 +33,8 @@ namespace {
 // sets the thread's allocation tag for a scope; the destructor restores the previous tag
 struct AllocTagScope141095aa0 {
     unsigned int saved;  // src: GUESS (medium) (previous tag value)
-    explicit AllocTagScope141095aa0(unsigned int tag) : saved(cellaudit_tls768) { cellaudit_tls768 = tag; }
-    ~AllocTagScope141095aa0() { cellaudit_tls768 = saved; }
+    explicit AllocTagScope141095aa0(unsigned int tag) : saved(tls_memContext) { tls_memContext = tag; }
+    ~AllocTagScope141095aa0() { tls_memContext = saved; }
 };
 }
 

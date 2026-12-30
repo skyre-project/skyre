@@ -22,8 +22,8 @@ extern "C" int BSResource_EnsureTrailingBackslash(void* path, int size);  // 140
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* s);  // 140eb0f90
 extern "C" BSResource__CacheDrive* BSResource_CacheDrive_ctor_d7ec0(void* self, int priority, char flag, unsigned char mode);  // 140ed7ec0
 extern "C" void QueueData_dtor(void*);  // 14019aa10
-extern "C" __declspec(thread) char boot_tls8b0;
-#define bsr29_tlsExePath (&boot_tls8b0)
+extern "C" __declspec(thread) char tls_exePath;
+#define bsr29_tlsExePath (&tls_exePath)
 namespace {
 struct PathPart {
     char buf[264];

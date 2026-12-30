@@ -21,7 +21,7 @@ struct PathSmoother;
 extern "C" BSNavmeshInfoMap* DAT_1431ecc58;  // BSNavmeshInfoMap::GetSingleton()
 extern "C" PathSmoother* DAT_1431ec8d8;  // src: GUESS (confidence: medium) (as in pathfinding/sub_1404f2d70.cpp)
 extern "C" clib::BSReadWriteLock DAT_1431df4d0;  // src: GUESS (confidence: medium) (guards the cell maps of the worldspaces)
-extern "C" __declspec(thread) char boot_tls5d8;  // src: GUESS (confidence: low) (this thread may use cells that are not set up yet)
+extern "C" __declspec(thread) char tls_saveLoad;  // src: GUESS (confidence: low) (this thread may use cells that are not set up yet)
 
 namespace {
 // The record the navmesh info map keeps for a navmesh: here only the ids of the navmeshes next to it.
@@ -144,7 +144,7 @@ __forceinline TESObjectCELL* CellAt(TESWorldSpace* world, int x, int y) {
         }
     }
     BSReadWriteLock_UnlockForRead(&CellMapLock);
-    if (cell && !(cell->formFlags & kInitialized) && !boot_tls5d8)
+    if (cell && !(cell->formFlags & kInitialized) && !tls_saveLoad)
         cell = nullptr;
     return cell;
 }

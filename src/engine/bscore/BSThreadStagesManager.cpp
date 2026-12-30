@@ -33,7 +33,7 @@ struct Struct_140ec1d80_slot {
 static_assert(sizeof(Struct_140ec1d80_slot) == 0x8, "Struct_140ec1d80_slot layout");
 }
 extern "C" void* DAT_143220a98;
-extern "C" __declspec(thread) unsigned int unk_tls880;
+extern "C" __declspec(thread) unsigned int tls_threadStageIndex;
 namespace {
 // Struct_140ec1d30_DAT_143220a98: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ec1d30_DAT_143220a98 {
@@ -103,7 +103,7 @@ bool BSThreadStagesManager::TestThreadStage(unsigned int slotIndex /* src: GUESS
 // static
 unsigned BSThreadStagesManager::QLocalStageIndex() {
     SKD_FN(140ec1e40);
-    return unk_tls880;
+    return tls_threadStageIndex;
 }
 
 // sub_140ec1d30  name: BSThreadStagesManager::SetThreadStage  // src: FO4_PDB (order: between 140ec1cc0 and 140ec1d80; position, no other candidate close, 1 direct neighbour paired; FO4 size 59, here 66)
@@ -127,5 +127,5 @@ int BSThreadStagesManager::SetThreadStage(unsigned idx /* src: GUESS (high) */) 
 // static
 void BSThreadStagesManager::SetLocalStageIndex(unsigned int val) {
     SKD_FN(140ec1e10);
-    unk_tls880 = val;
+    tls_threadStageIndex = val;
 }

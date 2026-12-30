@@ -3,7 +3,7 @@
 #include "types/ActorKill.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" int DAT_14369a278;
 extern "C" int DAT_143243088;
 extern "C" char DAT_143243030[];
@@ -27,7 +27,7 @@ extern "C" void sub_141798960(void);
 char* ActorKill::GetEventSource() {
     SKD_FN(1406c0bd0);
     try {
-        if (ActorKill_GetEventSource_guard <= boot_tls2a08)
+        if (ActorKill_GetEventSource_guard <= _Init_thread_epoch)
             return ActorKill_GetEventSource_static_data;
         crt_Init_thread_header(&ActorKill_GetEventSource_guard);
         if (ActorKill_GetEventSource_guard != -1)

@@ -39,7 +39,7 @@ struct Opaque_140a62980_ctx;
 #include "global_names.h"  // global names
 struct BSScript__IVirtualMachine;
 struct MemoryManager;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* BSScript_NF_util_NativeFunctionBase_ctor(void* self, const char* name, const char* cls, unsigned char isStatic, unsigned int np);  // 1414aa0f0
 extern "C" void BSScript_ObjectTypeInfo_dtor(BSScript__ObjectTypeInfo* p);  // 141491e00
@@ -67,7 +67,7 @@ extern "C" void Papyrus_Sound_SetInstanceVolume(BSScript__Internal__VirtualMachi
 
 extern "C" long long sub_140a62a00(void** registrar /* src: GUESS (medium) (vtable call at +0xC0 registers natives) */) {
     // Save the TLS tag and set our own for the duration of the registration.
-    unsigned* tlsTag = &core1_tlsAllocTag;  // src: GUESS (medium)
+    unsigned* tlsTag = &tls_memContext;  // src: GUESS (medium)
     unsigned savedTag = *tlsTag;  // src: GUESS (medium)
     *tlsTag = 0x19;
     if (!GameScript_SoundCallbackMgr_pInstance)

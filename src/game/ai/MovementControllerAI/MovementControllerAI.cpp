@@ -241,7 +241,7 @@ extern "C" char DAT_141ac4220[];
 extern "C" char DAT_141ac43e0[];
 extern "C" char* DAT_143350a48;
 extern "C" int DAT_143350a50;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char* BSTArrayBase_ctor(char* self);  // 140ce0970
 extern "C" unsigned int* BSReadWriteLock_ctor(unsigned int* p);  // 140ce3230
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
@@ -646,7 +646,7 @@ namespace {
 __forceinline u64 create(u64 id, char* guard, char* map, char* capQ, char* d4, char* sentinelQ, char* sentinel,
                          char* entriesQ, void (*dtor)()) {
     u64 obj = 0;
-    if (*(int*)guard > boot_tls2a08) {
+    if (*(int*)guard > _Init_thread_epoch) {
         ((void (*)(void* guard))crt_Init_thread_header)(guard);
         if (*(int*)guard == -1) {
             memset(map, 0, 0x320);
@@ -839,7 +839,7 @@ MovementControllerAI* MovementControllerAI::Construct(int value /* src: GUESS (l
         BSTArrayBase_ctor((char*)&this->interfacesSize.size);
         BSReadWriteLock_ctor((unsigned int*)&this->interfacesLock);
         this->myID = value;
-        if (MovementControllerAI_ctor_guard > boot_tls2a08) {
+        if (MovementControllerAI_ctor_guard > _Init_thread_epoch) {
             crt_Init_thread_header(&MovementControllerAI_ctor_guard);
             if (MovementControllerAI_ctor_guard == -1) {
                 g_MovementControllerNullDataTracker = MovementControllerNullDataTracker_vftable;

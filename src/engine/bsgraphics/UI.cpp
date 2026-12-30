@@ -139,7 +139,7 @@ extern "C" void sub_141172cf0(void* counters);
 extern "C" void operator_delete_sized(void* object, unsigned long long size);  // 1415a743c
 extern "C" void dtor_1417b5270();
 extern "C" void dtor_1417b5620();
-extern "C" __declspec(thread) unsigned int core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned int tls_memContext;
 extern "C" UIMessageQueue* DAT_1421a05c0;
 extern "C" const InterfaceStrings* DAT_1421a05c8;
 extern "C" ControlMap* DAT_1431a5690;
@@ -155,8 +155,8 @@ namespace {
 
 struct AllocationTag {
     unsigned int previous;
-    explicit __forceinline AllocationTag(unsigned int tag) : previous(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~AllocationTag() { core1_tlsAllocTag = previous; }
+    explicit __forceinline AllocationTag(unsigned int tag) : previous(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~AllocationTag() { tls_memContext = previous; }
 };
 
 struct MenuPointer {  // GPtr<IMenu>
@@ -518,8 +518,8 @@ struct LockHold {
 };
 struct TagScope {
   unsigned old;
-  TagScope() : old(core1_tlsAllocTag) { core1_tlsAllocTag = 0x46; }
-  ~TagScope() { core1_tlsAllocTag = old; }
+  TagScope() : old(tls_memContext) { tls_memContext = 0x46; }
+  ~TagScope() { tls_memContext = old; }
 };
 struct ScrapFunctor {
   void* vt;
@@ -573,11 +573,11 @@ namespace {
 struct TagScope_14116ac80 {
     unsigned old;
     __forceinline TagScope_14116ac80(unsigned tag) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_14116ac80() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 

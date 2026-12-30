@@ -14,7 +14,7 @@
 
 // Opaque_140fe3940_planeResult: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140fe3940_planeResult;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" char DAT_141b4fcb0[];
@@ -24,7 +24,7 @@ struct TagScope {
     unsigned int* slot;
     unsigned int old;
     __forceinline TagScope(unsigned int tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }
@@ -117,7 +117,7 @@ BSLODMultiIndexTriShape* BSLODMultiIndexTriShape::Construct_14158a6c0() {
 void* BSLODMultiIndexTriShape::OnVisible(NiCullingProcess* cullingProcess /* src: GUESS (medium) */, unsigned alphaGroupIndex /* src: GUESS (medium) */) {
     SKD_FN(14158a7f0);
     // Tag the TLS slot for the duration of the probes; restored by TagScope_14158a7f0's destructor.
-    TagScope_14158a7f0 tagScope(&core1_tlsAllocTag, 0x43);  // src: GUESS (medium)
+    TagScope_14158a7f0 tagScope(&tls_memContext, 0x43);  // src: GUESS (medium)
     BSFadeNode* shaderData = this->shaderProperty->fadeNode;  // src: GUESS (medium)
     unsigned baseFlags = (unsigned char)(char)shaderData->meshLODLevels & 0xF;  // src: GUESS (low)
     unsigned flagsOr80 = baseFlags | 0x80;  // src: GUESS (low)

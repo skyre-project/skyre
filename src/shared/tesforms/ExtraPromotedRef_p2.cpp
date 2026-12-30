@@ -27,8 +27,8 @@ struct AllocFunctor {
 // self: BSTArray<void*> {data +0x10, size +0x20}. Returns true when found.
 bool ExtraPromotedRef::BSTArray_Contains(TESForm* item /* src: GUESS (medium) */) {
     SKD_FN(140188c70);
-    unsigned prevTag = h8_tlsAllocTag;  // src: GUESS (medium) saved TLS tag, restored on exit
-    h8_tlsAllocTag = 0x61;
+    unsigned prevTag = tls_memContext;  // src: GUESS (medium) saved TLS tag, restored on exit
+    tls_memContext = 0x61;
     GlobalSpinLock();
 
     unsigned matchIndex = 0xffffffff;  // src: GUESS (high) -1 means no match
@@ -47,7 +47,7 @@ bool ExtraPromotedRef::BSTArray_Contains(TESForm* item /* src: GUESS (medium) */
     bool contains = matchIndex != 0xffffffff;  // src: GUESS (high) result of the search
 
     GlobalSpinUnlock();
-    h8_tlsAllocTag = prevTag;
+    tls_memContext = prevTag;
     return contains;  // src: GUESS (low)
 }
 

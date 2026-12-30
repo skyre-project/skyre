@@ -18,18 +18,18 @@ struct Struct_1410de290_self {
 static_assert(sizeof(Struct_1410de290_self) == 0x50, "Struct_1410de290_self layout");
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void hkpEntity_removeEntityListener(char* s, void* key);  // 140b4aca0
 extern "C" void hkpPhantom_removePhantomListener(void* item, void* key);  // 140b6f620
 
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }

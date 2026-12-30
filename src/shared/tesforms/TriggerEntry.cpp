@@ -53,7 +53,7 @@ extern "C" int DAT_14219deb8;
 extern "C" __int64 DAT_1431df300;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace trigger_update {
 
 struct ReferencePointer {
@@ -203,7 +203,7 @@ __forceinline bool AddAllInside(TriggerEntry* entry, hkpPhantom* phantom, Refere
 
 // The object that BGSDefaultObjectManager holds under this number
 __forceinline BGSKeyword* TriggerKeyword() {
-    if (Papyrus_ObjectReference_Say_guard > boot_tls2a08) {
+    if (Papyrus_ObjectReference_Say_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
         if (Papyrus_ObjectReference_Say_guard == -1) {
             BGSDefaultObjectManager_ctor(&g_BGSDefaultObjectManager);

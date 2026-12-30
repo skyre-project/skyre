@@ -14,7 +14,7 @@ extern "C" long long DAT_143245118;
 extern "C" char DAT_143245120;
 extern "C" volatile int DAT_143245128;
 
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 extern "C" char* BSTArrayBase_ctor(void* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a);  // 140ce0cb0
@@ -25,7 +25,7 @@ extern "C" void DestroyEventSource(void);  // 14179b720
 
 extern "C" Struct_140772620* sub_14076f060() {
     try {
-        if (ActorStatics_GetInstance_guard > boot_tls2a08) {
+        if (ActorStatics_GetInstance_guard > _Init_thread_epoch) {
             crt_Init_thread_header((void*)&ActorStatics_GetInstance_guard);
             if (ActorStatics_GetInstance_guard == -1) {
                 BSTArrayHeapAllocator_ctor(ActorStatics_GetInstance_static_data);

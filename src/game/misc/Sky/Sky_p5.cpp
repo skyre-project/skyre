@@ -76,7 +76,7 @@ extern "C" Node* NiNode_Ctor(Node* self, unsigned short n);  // 140ee1940
 extern "C" NiObjectNET* NiObjectNET_ctor(void** self);  // 140eeb940
 extern "C" void NiRefObject_DeleteThis(void*** a);  // 140eebf20
 extern "C" void* BSMultiBoundNode_ctor_f2c90(long long* self);  // 140ff2c90
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* vtbl_1417ff478[];
 extern "C" unsigned char DAT_14209e840;
 extern "C" float DAT_1420d8fc0;
@@ -92,7 +92,7 @@ struct TagScope {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        unsigned* p = &core1_tlsAllocTag;
+        unsigned* p = &tls_memContext;
         slot = p;
         old = *p;
         *p = tag;

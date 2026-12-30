@@ -209,7 +209,7 @@ extern "C" int DAT_14333ae40;
 extern "C" __m128 DAT_14333ae30;
 extern "C" void* vtbl_141a98dd0[];
 extern "C" void* vtbl_141a98db8[];
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 extern "C" int hkgpMesh_countParts(hkgpMesh* self);
 extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int elemSize);  // 140aa36f0
@@ -389,7 +389,7 @@ extern "C" int sub_141140bb0(hkgpMesh* mesh /* src: GUESS (low) */, ArrData* set
                     qctx.f40 = 0x7F7FFFEE;
                     qctx.hit = 0;
                     qctx.f48 = 0;
-                    if (hkgpMeshBase_Edge_null_guard > boot_tls2a08) {
+                    if (hkgpMeshBase_Edge_null_guard > _Init_thread_epoch) {
                         crt_Init_thread_header(&hkgpMeshBase_Edge_null_guard);
                         if (hkgpMeshBase_Edge_null_guard == -1) {
                             *(unsigned long long*)&hkgpMeshBase_Edge_null_e = 0;
@@ -410,7 +410,7 @@ extern "C" int sub_141140bb0(hkgpMesh* mesh /* src: GUESS (low) */, ArrData* set
                     qctx.f40 = 0x7F7FFFEE;
                     qctx.hit = 0;
                     qctx.f48 = 0;
-                    if (hkgpMeshBase_Edge_null_guard > boot_tls2a08) {
+                    if (hkgpMeshBase_Edge_null_guard > _Init_thread_epoch) {
                         crt_Init_thread_header(&hkgpMeshBase_Edge_null_guard);
                         if (hkgpMeshBase_Edge_null_guard == -1) {
                             *(unsigned long long*)&hkgpMeshBase_Edge_null_e = 0;
@@ -437,7 +437,7 @@ extern "C" int sub_141140bb0(hkgpMesh* mesh /* src: GUESS (low) */, ArrData* set
                     qctx.m0 = kVec4_Zero_copy2;
                     qctx.m1 = kVec4_Zero_copy2;
                     qctx.m2 = kVec4_Zero_copy2;
-                    if (hkgpMeshBase_Edge_null_guard > boot_tls2a08) {
+                    if (hkgpMeshBase_Edge_null_guard > _Init_thread_epoch) {
                         crt_Init_thread_header(&hkgpMeshBase_Edge_null_guard);
                         if (hkgpMeshBase_Edge_null_guard == -1) {
                             *(unsigned long long*)&hkgpMeshBase_Edge_null_e = 0;

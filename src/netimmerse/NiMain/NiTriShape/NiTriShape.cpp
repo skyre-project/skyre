@@ -12,12 +12,12 @@
 #include <intrin.h>
 #include <stddef.h>
 namespace {
-extern "C" __declspec(thread) unsigned g_tlsTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 struct TagScope {
     unsigned* slot;
     unsigned old;
-    explicit TagScope(unsigned v) : slot(&g_tlsTag), old(g_tlsTag) { *slot = v; }
+    explicit TagScope(unsigned v) : slot(&tls_memContext), old(tls_memContext) { *slot = v; }
     ~TagScope() { *slot = old; }
 };
 }

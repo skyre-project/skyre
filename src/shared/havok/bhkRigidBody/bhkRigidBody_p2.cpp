@@ -273,10 +273,10 @@ namespace {
 struct TagScope_141056e80 {
     unsigned old;
     TagScope_141056e80() {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = 0x33;
+        old = tls_memContext;
+        tls_memContext = 0x33;
     }
-    ~TagScope_141056e80() { core1_tlsAllocTag = old; }
+    ~TagScope_141056e80() { tls_memContext = old; }
 };
 __forceinline bool bit(unsigned v, int n) { return ((unsigned char)(v >> n) & 1) != 0; }
 }
@@ -293,11 +293,11 @@ extern "C" float bhkRigidBody_GetMaxAngularVelocity(bhkRefObject* self);  // 141
 namespace {
 struct TagScope_141057090 {
     unsigned old;
-    __forceinline TagScope_141057090(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_141057090(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_141057090() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -350,8 +350,8 @@ extern "C" void hkReferencedObject_RemoveReference(void* obj);  // 140aa2770
 namespace {
 struct TagScope_1410572a0 {
     unsigned saved;
-    TagScope_1410572a0() : saved(core1_tlsAllocTag) { core1_tlsAllocTag = 0x33; }
-    ~TagScope_1410572a0() { core1_tlsAllocTag = saved; }
+    TagScope_1410572a0() : saved(tls_memContext) { tls_memContext = 0x33; }
+    ~TagScope_1410572a0() { tls_memContext = saved; }
 };
 }
 extern "C" char DAT_1420bce08[];
@@ -374,7 +374,7 @@ struct TagScope_141058d70 {
     unsigned* p;  // src: GUESS (medium)
     unsigned old;  // src: GUESS (medium)
     TagScope_141058d70(unsigned v) {
-        p = &core1_tlsAllocTag;
+        p = &tls_memContext;
         old = *p;
         *p = v;
     }

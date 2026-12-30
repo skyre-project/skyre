@@ -13,12 +13,12 @@ struct Struct_141091250_parent {
 static_assert(sizeof(Struct_141091250_parent) == 0x10, "Struct_141091250_parent layout");
 }
 extern "C" void hkReferencedObject_RemoveReference(hkReferencedObject*);
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope {
     unsigned saved;
-    TagScope(unsigned t) : saved(core1_tlsAllocTag) { core1_tlsAllocTag = t; }
-    ~TagScope() { core1_tlsAllocTag = saved; }
+    TagScope(unsigned t) : saved(tls_memContext) { tls_memContext = t; }
+    ~TagScope() { tls_memContext = saved; }
 };
 }
 

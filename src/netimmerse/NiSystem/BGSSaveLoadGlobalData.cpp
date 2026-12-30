@@ -265,7 +265,7 @@ struct BSParticleSystemManager;
 struct Main;
 struct PlayerControls;
 struct LNode;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" float DAT_141b5be28;
 extern "C" char* DAT_1421a05d0;
 extern "C" char* DAT_1431a5000;
@@ -314,11 +314,11 @@ namespace {
 struct TagScope {
     unsigned oldTag;
     __forceinline TagScope(unsigned tag) {
-        oldTag = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        oldTag = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = oldTag;
+        tls_memContext = oldTag;
     }
 };
 

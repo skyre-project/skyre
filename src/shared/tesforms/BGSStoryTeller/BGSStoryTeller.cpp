@@ -77,8 +77,8 @@ struct ScrapArray {
     unsigned int size;
 };
 }
-extern "C" __declspec(thread) unsigned int core1_tlsAllocTag;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) unsigned int tls_memContext;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" void* vtbl_1417e1408[];
 extern "C" void* vtbl_1417e16e8[];
 extern "C" void* vtbl_1417efb40[];
@@ -120,11 +120,11 @@ namespace {
 struct TagScope {
     unsigned int old;
     __forceinline TagScope(unsigned int tag) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -280,7 +280,7 @@ struct TagScope_14053b7b0 {
     unsigned old1;
     unsigned old2;
     __forceinline TagScope_14053b7b0(unsigned tag) {
-        unsigned* p = &core1_tlsAllocTag;
+        unsigned* p = &tls_memContext;
         slot = p;
         unsigned v = *p;
         old1 = v;
@@ -424,11 +424,11 @@ namespace {
 
 struct TagScope_14053ab80 {
     unsigned old;
-    __forceinline TagScope_14053ab80(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_14053ab80(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_14053ab80() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -515,11 +515,11 @@ struct ScatterEntry {
 namespace {
 struct TagScope_14053baf0 {
     unsigned old;
-    __forceinline TagScope_14053baf0(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_14053baf0(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_14053baf0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -584,8 +584,8 @@ extern "C" long long MenuTopicManager_AddDialogueBranchesOfQuest(void* container
 namespace {
 struct TagScope_14053bfc0 {
     unsigned old;
-    __forceinline TagScope_14053bfc0(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope_14053bfc0() { core1_tlsAllocTag = old; }
+    __forceinline TagScope_14053bfc0(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope_14053bfc0() { tls_memContext = old; }
 };
 
 struct ParamPair {
@@ -734,7 +734,7 @@ __forceinline void Announce(const Event& event, bool isAnyStarted) {
     Msg68 message;
     message.a = event.id;
     message.b = isAnyStarted;
-    if (BookMenu_InitBook_guard > boot_tls2a08) {
+    if (BookMenu_InitBook_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&BookMenu_InitBook_guard);
         if (BookMenu_InitBook_guard == -1) {
             ScriptEventSourceHolder_ctor(g_ScriptEventSourceHolder);
@@ -899,7 +899,7 @@ __forceinline bool IsWaitingOnStage(BGSStoryTeller* teller, unsigned int questID
 }
 
 __forceinline void EnsureEventSources() {  // ScriptEventSourceHolder::GetSingleton
-    if (BookMenu_InitBook_guard > boot_tls2a08) {
+    if (BookMenu_InitBook_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&BookMenu_InitBook_guard);
         if (BookMenu_InitBook_guard == -1) {
             ScriptEventSourceHolder_ctor(g_ScriptEventSourceHolder);

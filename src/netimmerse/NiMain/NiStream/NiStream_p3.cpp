@@ -11,8 +11,8 @@
 extern "C" long long crt_NiMalloc(long long id);  // 140eac790
 extern "C" extern CRITICAL_SECTION DAT_14331c580;  // protects the object tables of all streams
 extern "C" extern char DAT_14331d9b0[];  // NiSkinPartition's type record
-extern "C" extern __declspec(thread) char* bsr34_tls9c0;  // scratch memory for the link IDs and for the new objects,
-extern "C" extern __declspec(thread) char* bsr28_tlsScrapHeap9b8;  // while this thread loads a stream
+extern "C" extern __declspec(thread) char* tls_linkIDs;  // scratch memory for the link IDs and for the new objects,
+extern "C" extern __declspec(thread) char* tls_linkIDBlocks;  // while this thread loads a stream
 extern "C" extern char vtbl_1417efb40[];  // BSTArrayAllocatorFunctor<BSScrapArrayAllocator>
 extern "C" extern char vtbl_1417e1408[];  // BSTArrayBase::IAllocatorFunctor
 extern "C" void BSTArrayBase_ctor(void* arrayBase);  // BSTArrayBase::BSTArrayBase
@@ -224,7 +224,7 @@ bool NiStream::LoadStream_140ee6190() {
     NiStreamData* stream = (NiStreamData*)this;
     ScrapArray linkIDs;
     ScrapArray newObjects;
-    bsr34_tls9c0 = (char*)&linkIDs;
-    bsr28_tlsScrapHeap9b8 = (char*)&newObjects;
+    tls_linkIDs = (char*)&linkIDs;
+    tls_linkIDBlocks = (char*)&newObjects;
     return LoadAll(stream);
 }

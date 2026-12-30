@@ -337,7 +337,7 @@ extern "C" char* DAT_143256070;
 extern "C" unsigned int DAT_143256080;
 extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1417e1408[];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct Str {  // BSString
     char* data;  // src: GUESS (medium)
@@ -445,7 +445,7 @@ struct Struct_14090a680_v6 {
 };
 static_assert(sizeof(Struct_14090a680_v6) == 0x2C, "Struct_14090a680_v6 layout");
 }
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char DAT_1431dff88[];
 extern "C" unsigned long long DAT_1431dff8c;
 extern "C" unsigned int DAT_1431dff94;
@@ -462,11 +462,11 @@ namespace {
 
 struct TagScope_14090a680 {
     unsigned old;
-    __forceinline TagScope_14090a680(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_14090a680(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_14090a680() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -1105,7 +1105,7 @@ void Console::ExecuteCommand_140909f90(const char* line /* src: GUESS (high) */,
     SKD_FN(140909f90);
     Opaque_140909f90_a2* a2 = (Opaque_140909f90_a2*)a2__p;
     Struct_140909f90_a3* a3 = (Struct_140909f90_a3*)a3__p;
-    unsigned* tag = &core1_tlsAllocTag;  // src: GUESS (medium)
+    unsigned* tag = &tls_memContext;  // src: GUESS (medium)
     unsigned saved = *tag;  // src: GUESS (medium)
     *tag = 0x46;
     if (!g_MainInitializeAfterDataLoad_flag)
@@ -1302,7 +1302,7 @@ void Console::SetTargetREFR(unsigned int* refHandle /* src: GUESS (medium) */) {
     InterfaceStrings* interfaceStrings = g_pInterfaceStrings;  // src: GUESS (confidence: high)
     Struct_14090a680_v6* consoleMessage = nullptr;
 
-    if (MenuManager_FindOrCreateMenuRecord_guard > boot_tls2a08) {
+    if (MenuManager_FindOrCreateMenuRecord_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&MenuManager_FindOrCreateMenuRecord_guard);
         if (MenuManager_FindOrCreateMenuRecord_guard == -1) {
             memset(MenuManager_FindOrCreateMenuRecord_static_data_2, 0, 0x1A0);

@@ -17,7 +17,7 @@ extern "C" void crt_Init_thread_abort(void* guard);  // 1415a7c7c: _Init_thread_
 
 extern "C" char DAT_143275580[];
 extern "C" int DAT_1432755d8;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 namespace {
 
@@ -62,7 +62,7 @@ struct Guard {
 }  // namespace
 
 extern "C" void* sub_140ce1dc0() {
-    if (GetSingleton_Lazy_guard > boot_tls2a08) {
+    if (GetSingleton_Lazy_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&GetSingleton_Lazy_guard);
         if (GetSingleton_Lazy_guard == -1) {
             Guard g{true};

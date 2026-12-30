@@ -256,10 +256,10 @@ namespace {
 struct TagScope {
     unsigned old;  // src: GUESS (high) saved alloc tag, restored on scope exit
     TagScope(unsigned tagValue /* src: GUESS (medium) */) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tagValue;
+        old = tls_memContext;
+        tls_memContext = tagValue;
     }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 extern "C" void* DAT_1431e0db0;
@@ -533,11 +533,11 @@ extern "C" unsigned char DAT_14343635f;
 namespace {
 struct TagScope_140411ec0 {
     unsigned old;
-    __forceinline TagScope_140411ec0(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_140411ec0(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_140411ec0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -688,7 +688,7 @@ extern "C" long long NiColor_Clamp(float* p);  // 140ef2e80
 extern "C" PlayerRegionState* DAT_1421a36f0;
 extern "C" float DAT_1431e0d98;
 extern "C" float DAT_1431e0d9c;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char DAT_1417e16e8[];
 extern "C" char DAT_1417e1408[];
 extern "C" char DAT_14219d180[];
@@ -952,12 +952,12 @@ void Sky::PerformWeatherStateOp(int stateOp /* src: GUESS (medium) */) {
         Sky_PerformWeatherStateOp_holdBuffer = 0;
         unsigned long long copySize = ((Struct_140410900_stream*)stream)->bufferSize;  // src: GUESS (medium)
         Sky_PerformWeatherStateOp_uibufferSize = copySize;
-        unsigned savedTlsTag = core1_tlsAllocTag;  // src: GUESS (medium)
-        core1_tlsAllocTag = 0x5b;
+        unsigned savedTlsTag = tls_memContext;  // src: GUESS (medium)
+        tls_memContext = 0x5b;
         mm_ensure();
         Opaque_140410900_newCopy* newCopy = (Opaque_140410900_newCopy*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, copySize, 0, false);  // src: GUESS (medium)
         Sky_PerformWeatherStateOp_holdBuffer = newCopy;
-        core1_tlsAllocTag = savedTlsTag;
+        tls_memContext = savedTlsTag;
         crt_memcpy_s_0c240(newCopy, copySize, snapshot, copySize);
         BGSSaveGameBuffer_dtor((void**)stream);
     } else if (stateOp == 1) {
@@ -977,14 +977,14 @@ void Sky::PerformWeatherStateOp(int stateOp /* src: GUESS (medium) */) {
                     *(void**)((Struct_140410900_stream*)stream)->heap = 0;
                 }
                 ((Struct_140410900_stream*)stream)->capacity = copySize;
-                unsigned savedTlsTag = core1_tlsAllocTag;  // src: GUESS (medium)
-                core1_tlsAllocTag = 0x5b;
+                unsigned savedTlsTag = tls_memContext;  // src: GUESS (medium)
+                tls_memContext = 0x5b;
                 mm_ensure();
                 ScrapHeap* heapPtr = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium)
                 *(void**)((Struct_140410900_stream*)stream)->heap = heapPtr;
                 dest = heapPtr->Allocate(copySize, 8);
                 ((Struct_140410900_stream*)stream)->buffer = dest;
-                core1_tlsAllocTag = savedTlsTag;
+                tls_memContext = savedTlsTag;
             }
             crt_memcpy_s_0c240(dest, copySize, retained, copySize);
             ((Struct_140410900_stream*)stream)->dataSize = copySize;
@@ -2367,7 +2367,7 @@ void Sky::PreloadWorldMapSkyTextures() {
     if ((int)self->storedWorldMapCloudTextures.size != 0)
         return;
 
-    if (Papyrus_ObjectReference_Say_guard > boot_tls2a08) {
+    if (Papyrus_ObjectReference_Say_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
         if (Papyrus_ObjectReference_Say_guard == -1) {
             BGSDefaultObjectManager_ctor((void**)g_BGSDefaultObjectManager);

@@ -214,12 +214,11 @@ extern "C" void PlayerCharacter_SetLastOneHandItem(PlayerCharacter* self, int id
 extern "C" void ActorEquipManager_RestoreLastOneHandItem(Struct_1406de5c0*, void*, SpellItem*, void*);  // 1406dd7b0
 extern "C" long long Actor_ClearProcessFlag8(void*);  // 1406c9110
 extern "C" char str_14191e218[];
-extern "C" __declspec(thread) unsigned long long bsa72_tls680;
+extern "C" __declspec(thread) unsigned long long tls_slotCurrentlyBeingReplaced;
 struct BGSEquipType;
 struct TESForm;
 // Opaque_1406dd5b0_ctx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406dd5b0_ctx;
-extern "C" __declspec(thread) void* bsa40_tls680;
 struct Actor;
 struct BGSEquipSlot;
 struct SpellItem;
@@ -818,7 +817,7 @@ long long ActorEquipManager::FinishEquipItem(Actor* actor /* src: GUESS (medium)
         if (process) AIProcess_ClearEquippedItem(process, item, slotForm);
         if (BGSEquipSlot_IsHandedSlot(slotForm)) {
             Actor_StoreReplacedItemType(actor, slotForm);
-            if (!bsa72_tls680) {
+            if (!tls_slotCurrentlyBeingReplaced) {
                 unsigned actorFlags = actor->actorState2.weaponState;  // src: GUESS (low)
                 bool playAnim = (actorFlags & 0xe0u) >= 0x60 || (actorFlags & 0xe0) == 0x40;  // src: GUESS (low)
                 actor->OnItemEquipped(playAnim);
@@ -836,7 +835,7 @@ long long ActorEquipManager::FinishEquipItem(Actor* actor /* src: GUESS (medium)
         } else if (((bool (*)(void*, void*))BGSEquipSlot_CheckForSlotConflict)(outSlot->slotForm, ((void* (*)())BGSEquipSlot_GetVoiceSlot)())) {
             actor->SetSelectedPower(0);
         }
-        if (!bsa72_tls680 && ((char*)actor) == TESObjectREFR_pPlayerRefr) UIUtils_PlayMenuSound_920a0(str_UIMagicUnselect);
+        if (!tls_slotCurrentlyBeingReplaced && ((char*)actor) == TESObjectREFR_pPlayerRefr) UIUtils_PlayMenuSound_920a0(str_UIMagicUnselect);
     }
     if (ctx->isReequipAllowed && refreshHands) {
         SpellItem* leftEntry = (SpellItem*)PlayerCharacter_GetLastOneHandItem(g_pPlayer, 0);  // src: GUESS (low)
@@ -859,7 +858,7 @@ bool ActorEquipManager::IsSlotCurrentlyBeingReplaced(TESBoundObject* refr /* src
         item = (BGSEquipSlot*)((BGSEquipType*)handle)->GetEquipSlot();  // vtable slot 4 on handle; class: GUESS (confidence: medium) (read, not recorded)
     else
         item = 0;  // src: GUESS (low)
-    BGSEquipSlot* manager = (BGSEquipSlot*)bsa40_tls680;  // src: GUESS (medium)
+    BGSEquipSlot* manager = (BGSEquipSlot*)tls_slotCurrentlyBeingReplaced;  // src: GUESS (medium)
     if (manager && manager->CheckForSlotConflict(item)) return true;  // src: GUESS (low)
     return false;
 }

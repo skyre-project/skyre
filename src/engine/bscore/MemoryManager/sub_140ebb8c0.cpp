@@ -5,7 +5,7 @@
 #include "types/MemoryManager.h"
 #include <windows.h>
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" MemoryManager DAT_14369a810;  // MemoryManager
 #include <stdint.h>
@@ -29,7 +29,7 @@ struct TagScope {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope(unsigned v) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = v;
     }

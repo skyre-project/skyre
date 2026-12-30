@@ -112,7 +112,7 @@ extern "C" void BSFixedString_Release_On_3dc30(void);  // 14173dc30
 extern "C" int DAT_14219e558;
 extern "C" char DAT_14219e550[];
 extern "C" char DAT_141b58020[];
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" void* RTDynamicCast_a97da(void*, long, void*, void*, int);  // 1415a97da
 extern "C" int DAT_14369a278;
 extern "C" char DAT_1420db9a8[];
@@ -195,9 +195,9 @@ extern "C" bool BGSLocalizedString_GetEquals(void* self, void* target);  // 1402
 void TESFullName::InitializeDataComponent() {
     SKD_FN(1401e81f0);
     // allocation tag is overridden for the call and restored before returning
-    unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (high)
-    core1_tlsAllocTag = 0x65;
-    if (TESNPC_InitializeData_guard > boot_tls2a08) {
+    unsigned savedTag = tls_memContext;  // src: GUESS (high)
+    tls_memContext = 0x65;
+    if (TESNPC_InitializeData_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&TESNPC_InitializeData_guard);
         if (TESNPC_InitializeData_guard == -1) {
             // one-time init of the default name string, guarded by DAT_14219e558
@@ -208,7 +208,7 @@ void TESFullName::InitializeDataComponent() {
         }
     }
     Opaque_1401e81f0_result* result = (Opaque_1401e81f0_result*)BSFixedString_assign_b11e0((char**)&this->fullName, (char**)g_BGSLocalizedString);  // src: GUESS (medium)
-    core1_tlsAllocTag = savedTag;
+    tls_memContext = savedTag;
     return;
 }
 
@@ -331,7 +331,7 @@ TESFullName* TESFullName::Construct(TESFullName* other /* src: GUESS (high) */) 
 // Sets TLS tag 0x65 around sub_14020d150(a1+8, a2) and restores the previous tag.
 __int64 TESFullName::LoadWithAllocTag(__int64 arg /* src: GUESS (low) */) {
     SKD_FN(140190aa0);
-    TagScope_140190aa0 g(&core1_tlsAllocTag, 0x65);  // tag held only for the duration of the call
+    TagScope_140190aa0 g(&tls_memContext, 0x65);  // tag held only for the duration of the call
     return ((__int64 (*)(void* a, __int64 b))UpdateTaggedString)(&(*(TESFile**)&this->fullName.data), arg);  // passes the address of the +0x08 field
 }
 

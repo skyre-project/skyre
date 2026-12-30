@@ -47,16 +47,16 @@ using ni_blend::Quaternion;
 namespace {
 const unsigned char kManagerControlled = 1;  // src: GUESS (medium) (with this flag every item brings its own time)
 }
-extern "C" __declspec(thread) unsigned cellaudit_tls768;
+extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768: the allocation-tag word
 namespace {
 struct TagScope_140f74ce0 {
     unsigned old;
     TagScope_140f74ce0() {
-        old = cellaudit_tls768;
-        cellaudit_tls768 = 0x3F;
+        old = tls_memContext;
+        tls_memContext = 0x3F;
     }
-    ~TagScope_140f74ce0() { cellaudit_tls768 = old; }
+    ~TagScope_140f74ce0() { tls_memContext = old; }
 };
 }
 

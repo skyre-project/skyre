@@ -124,7 +124,7 @@ extern "C" void CombatPath_Update(void* s);  // 1408d8da0
 extern "C" bool CombatBehavior_CheckTargetChanged(void* a);  // 14086d700
 extern "C" unsigned int DAT_14369a278;
 namespace {
-__forceinline char* tls6a0() {
+__forceinline char* CurrentBehaviorThread() {
     unsigned long long tls = __readgsqword(0x58);  // src: GUESS (high) thread environment block base
     unsigned int idx = g_tls_index;  // src: GUESS (high) TLS slot index
     char* blk = *(char**)(tls + (unsigned long long)idx * 8);  // src: GUESS (medium) per-thread block
@@ -172,17 +172,17 @@ void CombatBehaviorFlankDistant::Update() {
     CombatPath_Update(handle->path);
     int state = handle->path->unk14;  // src: GUESS (medium) state at +0x14
     if (state == 5) {
-        Opaque_140898fb0_thread* thread = (Opaque_140898fb0_thread*)tls6a0();  // src: GUESS (medium) per-thread combat thread
+        Opaque_140898fb0_thread* thread = (Opaque_140898fb0_thread*)CurrentBehaviorThread();  // src: GUESS (medium) per-thread combat thread
         ((void (*)(void* a, void* b))CombatBehaviorThread_SetStatus)(thread, (char*)1);
         CombatBehaviorThread_Ascend(thread);
         return;
     }
     if ((unsigned int)(state - 1) > 2) {
-        CombatBehaviorThread_Ascend(tls6a0());
+        CombatBehaviorThread_Ascend(CurrentBehaviorThread());
         return;
     }
     if (CombatBehavior_CheckTargetChanged(handle)) {
-        CombatBehaviorThread_Ascend(tls6a0());
+        CombatBehaviorThread_Ascend(CurrentBehaviorThread());
         return;
     }
     return;

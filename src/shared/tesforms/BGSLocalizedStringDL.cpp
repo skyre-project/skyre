@@ -9,16 +9,16 @@
 #include "global_names.h"  // global names
 #include "types/TESForm.h"
 extern "C" bool TESFile_QDelocalized(void* a);  // 1401ce650
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope {
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }
@@ -38,11 +38,11 @@ namespace {
 struct TagScope_14020d760 {
     unsigned old;
     __forceinline TagScope_14020d760(unsigned tag) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_14020d760() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 

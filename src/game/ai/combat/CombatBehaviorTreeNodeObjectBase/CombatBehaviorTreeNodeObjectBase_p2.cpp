@@ -29,7 +29,7 @@ extern "C" void CombatBehaviorThread_Ascend(void* thread /* src: GUESS (medium) 
 extern "C" void CombatBehaviorThread_SetStatus(void* thread /* src: GUESS (medium) */, bool flag /* src: GUESS (low) */);  // 1408732d0
 extern "C" void CombatPath_Update(void* obj /* src: GUESS (medium) */);  // 1408d8da0
 extern "C" char DAT_14369a278[];
-extern "C" __declspec(thread) Opaque_1408d0970_threadSlot* combat_tls6a0;  // TLS slot holding the thread object
+extern "C" __declspec(thread) Opaque_1408d0970_threadSlot* tls_currentThread;  // TLS slot holding the thread object
 
 // sub_1408d0970  name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorSearchWander>::Update  // src: LE_MAP (by vtable slot, confidence: high: slot 0x4 of CombatBehaviorTreeNode; 40 of 40 other functions with a known name in this slot have it; the LE vtable of the class too)
 // body: MUDCRAB (unmapped/support/Function_8d0970.cpp)
@@ -39,12 +39,12 @@ void CombatBehaviorTreeNodeObjectBase::Update_CombatBehaviorSearchWander(CombatB
     CombatPath_Update(entry->path);
     unsigned int typeId = entry->path->unk14;  // src: GUESS (high)
     if (typeId == 5) {
-        Opaque_1408d0970_threadSlot* threadSlot = combat_tls6a0;
+        Opaque_1408d0970_threadSlot* threadSlot = tls_currentThread;
         CombatBehaviorThread_SetStatus(threadSlot, true);
         CombatBehaviorThread_Ascend(threadSlot);
         return;
     }
     if ((unsigned int)(typeId - 1) > 2) {
-        CombatBehaviorThread_Ascend(combat_tls6a0);
+        CombatBehaviorThread_Ascend(tls_currentThread);
     }
 }

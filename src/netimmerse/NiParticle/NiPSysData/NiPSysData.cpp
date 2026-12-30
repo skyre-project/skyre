@@ -40,7 +40,7 @@ struct Struct_140faadf0_rotationAxes_el {
 static_assert(sizeof(Struct_140faadf0_rotationAxes_el) == 0xC, "Struct_140faadf0_rotationAxes_el layout");
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_141a628d8[];
@@ -49,11 +49,11 @@ extern "C" NiParticlesData* NiParticlesData_ctor(void* self);  // 140f145f0
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -98,13 +98,12 @@ extern "C" const uint16_t DAT_141a62788;
 struct MemoryManager;
 // 140cde250
 namespace {
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // module TLS +0x768
 
 struct TagScope_140fab1b0 {
     unsigned* slot;
     unsigned old;
     explicit TagScope_140fab1b0(unsigned v) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = v;
     }

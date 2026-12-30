@@ -21,11 +21,11 @@ __forceinline void MMFree(void* p) {
 
 // ---- core7 additions ----
 // Module-TLS alloc-tag word (retail secrel +0x768); defined selectany so every core7 TU shares one slot.
-extern "C" __declspec(thread) unsigned core7_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope7 {
     unsigned saved;
-    __forceinline explicit TagScope7(unsigned v) { saved = core7_tlsAllocTag; core7_tlsAllocTag = v; }
-    __forceinline ~TagScope7() { core7_tlsAllocTag = saved; }
+    __forceinline explicit TagScope7(unsigned v) { saved = tls_memContext; tls_memContext = v; }
+    __forceinline ~TagScope7() { tls_memContext = saved; }
 };
 }

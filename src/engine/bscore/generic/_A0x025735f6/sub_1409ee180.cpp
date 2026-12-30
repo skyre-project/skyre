@@ -1,7 +1,7 @@
 // name: `anonymous namespace'::ContainerChangedEventArguments::operator()  // src: LE_MAP (by vtable slot, confidence: high: slot 0x1 of BSScript::IFunctionArguments; 5 of 5 other functions with a known name in this slot have it; the LE vtable of the class too)
 // sub_1409ee180: with the alloc tag set to 0x14, size the script array to 2 and store two Variants built from a1.
 #include "types/_A0x025735f6__ContainerChangedEventArguments.h"
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
 struct Arr {
@@ -13,8 +13,8 @@ struct Variant {
 };
 struct TagScope {
     unsigned old;
-    TagScope(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    ~TagScope() { tls_memContext = old; }
 };
 }  // namespace
 

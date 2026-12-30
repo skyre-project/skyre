@@ -4,11 +4,11 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 namespace {
-extern "C" __declspec(thread) unsigned g_tlsTag768;
+extern "C" __declspec(thread) unsigned tls_memContext;
 struct TagScope {
     unsigned* slot;
     unsigned old;
-    explicit TagScope(unsigned v) : slot(&g_tlsTag768), old(*slot) { *slot = v; }
+    explicit TagScope(unsigned v) : slot(&tls_memContext), old(*slot) { *slot = v; }
     ~TagScope() { *slot = old; }
 };
 }

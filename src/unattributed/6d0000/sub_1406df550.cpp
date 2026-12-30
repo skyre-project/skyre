@@ -41,7 +41,7 @@ extern "C" long long Actor_ClearProcessFlag8(void*);  // 1406c9110
 extern "C" char* DAT_1431df300;
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" char str_14191e218[];
-extern "C" __declspec(thread) unsigned long long bsa72_tls680;  // module TLS +0x680
+extern "C" __declspec(thread) unsigned long long tls_slotCurrentlyBeingReplaced;  // module TLS +0x680
 extern "C" long long sub_1406df550(Struct_1406de5c0* equipCtx /* src: GUESS (medium) */, Actor* actor /* src: GUESS (high) */, TESShout* item /* src: GUESS (medium) */, Struct_1406df550_outHand* outHand /* src: GUESS (low) */) {
     if (((char*)actor) == TESObjectREFR_pPlayerRefr && actor->actorState1.lifeState >= 0x10000000u && (unsigned char)((char)item->formType - 0x29) <= 1u) actor->StopAttack();
     BGSEquipType* ownerRef = BGSEquipType_GetFormAsEquipType(item);  // src: GUESS (low)
@@ -64,7 +64,7 @@ extern "C" long long sub_1406df550(Struct_1406de5c0* equipCtx /* src: GUESS (med
         if (process) AIProcess_ClearEquippedItem(process, (TESBoundObject*)item, resolvedItem);
         if (BGSEquipSlot_IsHandedSlot(resolvedItem)) {
             Actor_StoreReplacedItemType(actor, resolvedItem);
-            if (!bsa72_tls680) {
+            if (!tls_slotCurrentlyBeingReplaced) {
                 unsigned rawFlags = actor->actorState2.weaponState;  // src: GUESS (low)
                 bool firstPerson = (rawFlags & 0xe0u) >= 0x60 || (rawFlags & 0xe0) == 0x40;  // src: GUESS (medium)
                 actor->OnItemEquipped(firstPerson);
@@ -76,7 +76,7 @@ extern "C" long long sub_1406df550(Struct_1406de5c0* equipCtx /* src: GUESS (med
     }
     if (actor) {
         actor->SetSelectedPower(0);
-        if (!bsa72_tls680 && ((char*)actor) == TESObjectREFR_pPlayerRefr) UIUtils_PlayMenuSound_920a0(str_UIMagicUnselect);
+        if (!tls_slotCurrentlyBeingReplaced && ((char*)actor) == TESObjectREFR_pPlayerRefr) UIUtils_PlayMenuSound_920a0(str_UIMagicUnselect);
     }
     if (equipCtx->isReequipAllowed && refreshHands) {
         SpellItem* handA = (SpellItem*)PlayerCharacter_GetLastOneHandItem(g_pPlayer, 0);  // src: GUESS (low)

@@ -66,14 +66,14 @@ struct RefObj {
 };
 }
 namespace {
-// Struct_14088cde0_unk_tls6a0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14088cde0_unk_tls6a0 {
+// Struct_14088cde0_currentThread: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14088cde0_currentThread {
     unsigned char _pad_0[0x158];
     char* controller;  // 158  src: GUESS (low) (field of CombatBehaviorThread)
 };
-static_assert(sizeof(Struct_14088cde0_unk_tls6a0) == 0x160, "Struct_14088cde0_unk_tls6a0 layout");
+static_assert(sizeof(Struct_14088cde0_currentThread) == 0x160, "Struct_14088cde0_currentThread layout");
 }
-extern "C" __declspec(thread) char* unk_tls6a0;
+extern "C" __declspec(thread) char* tls_currentThread;
 namespace {
 struct Struct_14088ce20_owner;
 struct Struct_14088ce20_subsys;
@@ -125,12 +125,12 @@ extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuff
 // hand a non-null entry to the node object +0x8 (vfunc 0x50); 0 when there is no object or no entry.
 // Written 2026-11-12 from the retail binary (was a PHASE1 stub returning 0).
 namespace {
-// Struct_14088ce80_unk_tls6a0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_14088ce80_unk_tls6a0 {
+// Struct_14088ce80_currentThread: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_14088ce80_currentThread {
     unsigned char _pad_0[0x158];
     char* controller;  // 158  src: GUESS (low)
 };
-static_assert(sizeof(Struct_14088ce80_unk_tls6a0) == 0x160, "Struct_14088ce80_unk_tls6a0 layout");
+static_assert(sizeof(Struct_14088ce80_currentThread) == 0x160, "Struct_14088ce80_currentThread layout");
 }
 // Opaque_14088ce80_entry: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14088ce80_entry;
@@ -189,7 +189,7 @@ char CombatBehaviorEquipContext::CheckEquipmentChanged() {
 bool CombatBehaviorEquipContext::CanEquipItem() {
     SKD_FN(14088cde0);
     CombatBehaviorEquipContext* node /* src: GUESS (high) */ = this;
-    CombatInventory* obj = (CombatInventory*)*(void***)(*(char**)(((Struct_14088cde0_unk_tls6a0*)unk_tls6a0)->controller + 0x20) + 0x10);  // src: GUESS (medium) combat-context target object
+    CombatInventory* obj = (CombatInventory*)*(void***)(*(char**)(((Struct_14088cde0_currentThread*)tls_currentThread)->controller + 0x20) + 0x10);  // src: GUESS (medium) combat-context target object
     return ((bool (*)(CombatInventory* actor /* src: GUESS (medium) Actor::HasNoBlockingEntriesInRange target */, int range /* src: GUESS (low) */, CombatInventoryItem* param /* src: GUESS (low) */))CombatInventory_CanEquip)(obj, node->slot, (CombatInventoryItem*)node->item);
 }
 
@@ -248,7 +248,7 @@ int CombatBehaviorEquipContext::GetEquipmentType() {
     char* obj = (char*)node->item;  // src: GUESS (medium) (node object, vfunc 0x50 target)
     if (!obj) return 0;
     unsigned idx = node->slot;  // src: GUESS (medium) (entry index at +0x0)
-    Struct_14088ce80_entries* entries = (Struct_14088ce80_entries*)*(char**)(*(char**)(*(char**)(((Struct_14088ce80_unk_tls6a0*)unk_tls6a0)->controller + 0x20) + 0x10) + 0xe0);  // src: GUESS (low) (entry array of combat context)
+    Struct_14088ce80_entries* entries = (Struct_14088ce80_entries*)*(char**)(*(char**)(*(char**)(((Struct_14088ce80_currentThread*)tls_currentThread)->controller + 0x20) + 0x10) + 0xe0);  // src: GUESS (low) (entry array of combat context)
     if (idx >= entries->itemCount) return 0;
     Opaque_14088ce80_entry* entry = (Opaque_14088ce80_entry*)((void**)entries->items)[idx];  // src: GUESS (medium) (entry looked up by index)
     if (!entry) return 0;

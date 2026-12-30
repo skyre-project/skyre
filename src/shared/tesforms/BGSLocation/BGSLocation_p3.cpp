@@ -110,8 +110,8 @@ extern "C" char DAT_1417e1408[];
 namespace {
 struct TagScope_140299ca0 {
     unsigned old;
-    __forceinline TagScope_140299ca0() : old(core1_tlsAllocTag) { core1_tlsAllocTag = 0x6b; }
-    __forceinline ~TagScope_140299ca0() { core1_tlsAllocTag = old; }
+    __forceinline TagScope_140299ca0() : old(tls_memContext) { tls_memContext = 0x6b; }
+    __forceinline ~TagScope_140299ca0() { tls_memContext = old; }
 };
 struct AllocFunctor {  // retail's {BSTArrayAllocatorFunctor vtable, array}
     void* vt;
@@ -128,8 +128,8 @@ extern "C" volatile long DAT_14331f568;
 namespace {
 struct TagScope_14029a0d0 {
     unsigned old;
-    __forceinline TagScope_14029a0d0() : old(core1_tlsAllocTag) { core1_tlsAllocTag = 0x6b; }
-    __forceinline ~TagScope_14029a0d0() { core1_tlsAllocTag = old; }
+    __forceinline TagScope_14029a0d0() : old(tls_memContext) { tls_memContext = 0x6b; }
+    __forceinline ~TagScope_14029a0d0() { tls_memContext = old; }
 };
 }
 extern "C" void BSTaskManager_CancelTask(void*, IOTask*, int);  // 140fc2e10
@@ -139,11 +139,11 @@ extern "C" char BGSLocation_FinishLoadingLocation_9bd10(void* src, void* dst);  
 namespace {
 struct TagScope_14029a380 {
     unsigned old;
-    __forceinline TagScope_14029a380(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_14029a380(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_14029a380() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }

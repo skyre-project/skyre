@@ -518,16 +518,16 @@ extern "C" char sub_140234b90(void** p1);
 extern "C" void* TESForm_GetDescription(TESBoundObject* p);  // 1401d8a50
 extern "C" long long ExtraDataList_HasKeyWordOnAlias(void* p, BGSKeyword* a);  // 140172c50
 extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(unsigned int id);  // 140154440
-extern "C" __declspec(thread) unsigned cellaudit_tls768;
+extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768: the allocation-tag word
 namespace {
 struct TagScope_1402e7200 {
     unsigned old;
     explicit TagScope_1402e7200(unsigned v) {
-        old = cellaudit_tls768;
-        cellaudit_tls768 = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_1402e7200() { cellaudit_tls768 = old; }
+    ~TagScope_1402e7200() { tls_memContext = old; }
 };
 }
 extern "C" BGSLocation* ExtraDataList_GetLocation(void* self);  // 14016a1f0
@@ -544,10 +544,10 @@ namespace {
 struct TagScope_1402e7400 {
     unsigned saved;
     TagScope_1402e7400() {
-        saved = core1_tlsAllocTag;
-        core1_tlsAllocTag = 0x16;
+        saved = tls_memContext;
+        tls_memContext = 0x16;
     }
-    ~TagScope_1402e7400() { core1_tlsAllocTag = saved; }
+    ~TagScope_1402e7400() { tls_memContext = saved; }
 };
 // Drops one reference; the last release (low 10 bits reach zero) calls the object's release slot.
 __forceinline void RelRef(long long refObj /* src: GUESS (medium) */) {
@@ -622,7 +622,7 @@ extern "C" void BSReadWriteLock_LockForRead(unsigned* lock);  // 140ce3250
 extern "C" void BSReadWriteLock_UnlockForRead(void* p);  // 140ce3510
 extern "C" void* vtbl_1417efb40[];
 extern "C" unsigned DAT_1431df4d0;
-extern "C" __declspec(thread) char tls_5d8;
+extern "C" __declspec(thread) char tls_saveLoad;
 namespace {
 
 __forceinline float FloorToFloat(float x) {
@@ -894,7 +894,7 @@ extern "C" float DAT_1420a1fa8;
 extern "C" float DAT_1420a2008;
 extern "C" int DAT_14219f1dc;
 extern "C" unsigned DAT_14219e810[];
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 // sub_140164510  name: TESObjectREFR::GetLinkedObjectOfType  // src: GUESS (confidence: low) (looks up id 0x21, follows +0x10 pointer, returns it only if type byte at +0x1A is 0x2B)
 void* TESObjectREFR::GetLinkedObjectOfType() {
@@ -1740,7 +1740,7 @@ void TESObjectREFR::FindOverlappedCells(clib::BSScrapArray<void>* outList /* src
                         }
                     }
 
-                    if (foundCell && (((foundCell->formFlags >> 3) & 1) != 0 || tls_5d8 != 0)) {
+                    if (foundCell && (((foundCell->formFlags >> 3) & 1) != 0 || tls_saveLoad != 0)) {
                         ScrapAllocFunctor fn(((char*)outList));
                         unsigned idx = BSTArrayBase_AddUninitialized(
                             &outList->size,
@@ -2230,7 +2230,7 @@ float TESObjectREFR::GetRandomizedBoundThreshold() {
     Actor* self = (Actor*)this;
     float hi = fCombatStrafeDistanceMax;
     float lo = fCombatStrafeDistanceMin;
-    if (ImageSpaceEffectTemporalAA_Render_guard > boot_tls2a08) {
+    if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
         ((void (*)(void* guard))crt_Init_thread_header)(&ImageSpaceEffectTemporalAA_Render_guard);
         if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
             try {

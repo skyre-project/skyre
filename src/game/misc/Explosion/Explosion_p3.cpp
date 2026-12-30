@@ -34,7 +34,7 @@ struct Struct_1407e53d0_sub {
 };
 static_assert(sizeof(Struct_1407e53d0_sub) == 0x18, "Struct_1407e53d0_sub layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char desc_1420db9f8[];
 extern "C" char desc_1420df648[];
 extern "C" MemoryManager DAT_14369a810;
@@ -51,7 +51,7 @@ struct TagScope {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        unsigned* p = &core1_tlsAllocTag;
+        unsigned* p = &tls_memContext;
         slot = p;
         old = *p;
         *p = tag;

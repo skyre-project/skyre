@@ -245,7 +245,7 @@ extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" __m128 sincosf_a8050(float x);  // 1415a8050
 extern "C" void dtor_14173f640();
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" float DAT_1417fde58;
 extern "C" float DAT_141b5be64;
 extern "C" float DAT_1420ced48;
@@ -484,7 +484,7 @@ bool PathBuilderFlee::BuildFleePathNoNavMesh(void** req /* src: GUESS (low) */, 
         tmp.x = startPoint->x;
         tmp.y = startPoint->y;
         tmp.z = startPoint->z;
-        if (ImageSpaceEffectTemporalAA_Render_guard > boot_tls2a08) {
+        if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
             crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
             if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
                 MersenneTwister_ctor(g_MersenneTwister);

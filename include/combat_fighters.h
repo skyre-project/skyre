@@ -7,7 +7,7 @@
 #include "ref_release.h"
 #include "types/TESObjectREFR.h"
 
-extern "C" __declspec(thread) void* combat_tls6a0;  // the CombatBehaviorThread that runs on this thread
+extern "C" __declspec(thread) char* tls_currentThread;  // the CombatBehaviorThread that runs on this thread
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" void CombatBehaviorThread_SetStatus(void* thread, int status);  // 1408732d0
 extern "C" void CombatBehaviorThread_Ascend(void* thread);  // 140872fa0
@@ -46,7 +46,7 @@ struct CombatThreadData {           // src: GUESS (confidence: medium) (what the
 };
 
 __forceinline Controller* CurrentController() {
-    return ((CombatThreadData*)combat_tls6a0)->behaviorController->combatController;
+    return ((CombatThreadData*)tls_currentThread)->behaviorController->combatController;
 }
 
 // One of the two fighters: looked up by the handle, unless the controller has the pointer at hand.
@@ -85,7 +85,7 @@ struct RefPointer {
 // The node has nothing to do, so its parent goes on.
 __forceinline void GiveUp() {
     const int kFailed = 1;  // src: GUESS (confidence: medium)
-    void* const thread = combat_tls6a0;
+    void* const thread = tls_currentThread;
     CombatBehaviorThread_SetStatus(thread, kFailed);
     CombatBehaviorThread_Ascend(thread);
 }

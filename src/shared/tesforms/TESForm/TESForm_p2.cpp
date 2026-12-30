@@ -309,10 +309,10 @@ __forceinline bool bit(unsigned v, int n) { return (v >> n) & 1; }
 struct TagScope_1401e5d60 {
     unsigned old;
     __forceinline TagScope_1401e5d60(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    __forceinline ~TagScope_1401e5d60() { core1_tlsAllocTag = old; }
+    __forceinline ~TagScope_1401e5d60() { tls_memContext = old; }
 };
 struct WriteGuard {
     void* l;
@@ -875,11 +875,11 @@ void TESForm::SetFormID(int newFormID /* src: GUESS (high) */, char updateFile /
 TESForm* TESForm::DeletingDtor(int flags /* src: GUESS (medium) */) {
     SKD_FN(1401e7910);
     (*(void**)this) = vtbl_1417f9f80;
-    unsigned savedTlsTag = core1_tlsAllocTag;  // src: GUESS (medium)
-    core1_tlsAllocTag = 0x65;
+    unsigned savedTlsTag = tls_memContext;  // src: GUESS (medium)
+    tls_memContext = 0x65;
     this->RemoveFromDataStructures(true);  // src: GUESS (low)
     if (--g_TESForm_int == 0) {
-        core1_tlsAllocTag = 0x65;
+        tls_memContext = 0x65;
         Struct_1401e7910_sharedBuf* sharedBuf = (Struct_1401e7910_sharedBuf*)(*(void**)&TESForm_pAllForms);  // src: GUESS (low)
         if (sharedBuf) {
             BSTHashMap_unsigned_int_TESForm_dtor(sharedBuf->formMap);
@@ -915,7 +915,7 @@ TESForm* TESForm::DeletingDtor(int flags /* src: GUESS (medium) */) {
             TESForm_pAllFormsByEditorID = 0;
         }
     }
-    core1_tlsAllocTag = savedTlsTag;
+    tls_memContext = savedTlsTag;
     (*(void**)this) = BaseFormComponent_vftable;
     if (flags & 1)
         operator_delete_sized(this, 0x20);  // src: GUESS (low)
@@ -2190,14 +2190,14 @@ bool TESForm::SetDelete_1401e6070(bool set) {
 // tag 0x59, restoring the previous tag. Returns the previous tag.
 unsigned TESForm::SetAltered_1401e60d0(bool set) {
     SKD_FN(1401e60d0);
-    unsigned old = core1_tlsAllocTag;
-    core1_tlsAllocTag = 0x59;
+    unsigned old = tls_memContext;
+    tls_memContext = 0x59;
     unsigned f = this->formFlags;
     unsigned v = f & 0xFFFFFFFDu;
     if (set)
         v = f | 2;
     this->formFlags = v;
-    core1_tlsAllocTag = old;
+    tls_memContext = old;
     return old;
 }
 

@@ -48,15 +48,15 @@ struct NiBSplineInterpolator;
 extern "C" void* NiBSplineInterpolator_dtor(NiBSplineInterpolator* self);
 extern "C" void operator_delete_sized(void* block, unsigned long long size);
 extern "C" char vtbl_141a58030[];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope_140f79790 {
     unsigned old;
     TagScope_140f79790(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_140f79790() { core1_tlsAllocTag = old; }
+    ~TagScope_140f79790() { tls_memContext = old; }
 };
 struct Obj {
     union {

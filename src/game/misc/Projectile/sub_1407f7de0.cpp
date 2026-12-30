@@ -34,7 +34,7 @@ extern "C" GarbageCollector* DAT_14219e5d0;
 extern "C" char* DAT_1432529a8;
 extern "C" void* DAT_1432529b0;
 extern "C" unsigned int DAT_1432529c0;
-extern "C" __declspec(thread) unsigned int core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned int tls_memContext;
 
 namespace {
 
@@ -55,8 +55,8 @@ static_assert(offsetof(Manager, limited) == 0x20 && offsetof(Manager, wobbles) =
 
 struct MemoryTag {
     unsigned old;
-    __forceinline explicit MemoryTag(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~MemoryTag() { core1_tlsAllocTag = old; }
+    __forceinline explicit MemoryTag(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~MemoryTag() { tls_memContext = old; }
 };
 struct JobAdder {
     char unk00[16];

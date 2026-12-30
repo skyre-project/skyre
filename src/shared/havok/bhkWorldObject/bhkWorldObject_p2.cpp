@@ -51,15 +51,15 @@ extern "C" void bhkWorld_LockForWrite(void*);  // 14104fce0
 extern "C" void bhkWorld_UnlockForWrite(void*);  // 14104fd00
 extern "C" void bhkWorld_UpdateCollisionFilter(bhkSerializable*, bhkRefObject*);  // 14104fb60
 namespace {
-extern "C" __declspec(thread) unsigned g_tlsTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 struct TagScope_141048570 {
     unsigned saved;
     TagScope_141048570() {
-        saved = g_tlsTag;
-        g_tlsTag = 0x35;
+        saved = tls_memContext;
+        tls_memContext = 0x35;
     }
-    ~TagScope_141048570() { g_tlsTag = saved; }
+    ~TagScope_141048570() { tls_memContext = saved; }
 };
 }
 

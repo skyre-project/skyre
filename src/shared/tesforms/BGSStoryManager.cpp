@@ -27,7 +27,7 @@ struct Struct_140533f40_self {
 };
 static_assert(sizeof(Struct_140533f40_self) == 0x28, "Struct_140533f40_self layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" char* BSTArrayBase_ctor(void* a /* src: GUESS (low) */);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(void* a /* src: GUESS (low) */);  // 140ce0cb0
@@ -52,7 +52,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 // base vtbl_1418e7528 -> vtbl_1418e7568, two empty scatter tables with sentinels DAT_1420b3b3c / DAT_1420b3b38)
 // into +0x48. Returns a1.
 // Was a skipped trap stub on the boot path: DAT_1421a3700 stayed null and sub_1401b72e0's final store
-// `*(DAT_1421a3700 + 0x10) = form` faulted (class 12). Promoted from drafts/shared/tesforms (raw TLS -> core1_tlsAllocTag,
+// `*(DAT_1421a3700 + 0x10) = form` faulted (class 12). Promoted from drafts/shared/tesforms (raw TLS -> tls_memContext,
 // vtables as vtbl_).
 BGSStoryManager* BGSStoryManager::BGSStoryEventManager_140533f40() {
     SKD_FN(140533f40);
@@ -69,8 +69,8 @@ BGSStoryManager* BGSStoryManager::BGSStoryEventManager_140533f40() {
     this->nextQueryID = 1;
     this->log = nullptr;
 
-    unsigned oldTag = core1_tlsAllocTag;  // src: GUESS (high)
-    core1_tlsAllocTag = 0x5a;
+    unsigned oldTag = tls_memContext;  // src: GUESS (high)
+    tls_memContext = 0x5a;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     BGSStoryManagerQuestFinder* finder = (BGSStoryManagerQuestFinder*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xc0, 0, false);  // src: GUESS (medium)
@@ -99,7 +99,7 @@ BGSStoryManager* BGSStoryManager::BGSStoryEventManager_140533f40() {
         finder = 0;
     }
     this->visitor = finder;
-    core1_tlsAllocTag = oldTag;
+    tls_memContext = oldTag;
     return (BGSStoryManager*)self;  // src: GUESS (low)
 }
 

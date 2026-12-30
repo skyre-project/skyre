@@ -86,7 +86,7 @@ namespace {
 struct TagScope_14030b7a0 {
     unsigned* p;
     unsigned old;
-    __forceinline TagScope_14030b7a0(unsigned tag) : p(&core1_tlsAllocTag), old(*p) {
+    __forceinline TagScope_14030b7a0(unsigned tag) : p(&tls_memContext), old(*p) {
         *p = tag;
     }
     __forceinline ~TagScope_14030b7a0() {
@@ -127,7 +127,7 @@ struct TagScope_14030c6e0 {
     unsigned* ptr;
     unsigned old;
     __forceinline TagScope_14030c6e0(unsigned tag) {
-        ptr = &core1_tlsAllocTag;
+        ptr = &tls_memContext;
         old = *ptr;
         *ptr = tag;
     }
@@ -196,10 +196,10 @@ namespace {
 struct TagScope_140311640 {
     unsigned old;
     TagScope_140311640(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_140311640() { core1_tlsAllocTag = old; }
+    ~TagScope_140311640() { tls_memContext = old; }
 };
 }
 extern "C" char vtbl_1418243e0[];
@@ -309,7 +309,7 @@ struct TagScope_14030d450 {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope_14030d450(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }
@@ -702,7 +702,7 @@ void TESWorldSpace::FreeLoadedWorldData() {
 //   new second node.
 void TESWorldSpace::AddMultiBoundRef(TESObjectREFR* ref /* src: GUESS (high) */) {
     SKD_FN(14030efb0);
-    unsigned* allocTag /* src: GUESS (medium) */ = &core1_tlsAllocTag;
+    unsigned* allocTag /* src: GUESS (medium) */ = &tls_memContext;
     unsigned prevAllocTag /* src: GUESS (medium) */ = *allocTag;
     *allocTag = 0x6b;
     if (ref && ((void*)ref->data.objectReference == pBoundMarker || (void*)ref->data.objectReference == pRoomMarker)) {
@@ -844,7 +844,7 @@ TESObjectCELL* TESWorldSpace::GetSkyCell() {
 BSPortalGraph* TESWorldSpace::CreatePortalGraph() {
     SKD_FN(14030f620);
     // The allocation tag is switched to 0x1A during init and restored before return.
-    unsigned int* tls = &core1_tlsAllocTag;  // src: GUESS (medium)
+    unsigned int* tls = &tls_memContext;  // src: GUESS (medium)
     unsigned int old_tag = *tls;  // src: GUESS (medium)
     *tls = 0x1A;
 

@@ -75,7 +75,7 @@ extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void AtExit_FixedStrings();  // 14173cf60
 extern "C" void DestroyDefaultObjectManagerAtExit();  // 14173c080
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" int DAT_14219e520;
 extern "C" char DAT_14219df30[];
 extern "C" int DAT_14219deb8;
@@ -266,7 +266,7 @@ void ReanimateEffect::Start() {
         actor = (Actor*)target.p;
 
         if (hasGraph) {
-            if (StatsMenu_InitSkills_guard > boot_tls2a08) {
+            if (StatsMenu_InitSkills_guard > _Init_thread_epoch) {
                 crt_Init_thread_header(&StatsMenu_InitSkills_guard);
                 if (StatsMenu_InitSkills_guard == -1) {
                     FixedStrings_ctor(g_FixedStrings);
@@ -275,7 +275,7 @@ void ReanimateEffect::Start() {
                 }
             }
             holder->SetGraphVariableInt(g_FixedStrings + 0x590, 0);  // retail lea rdx,[0x14219e4c0]
-            if (Papyrus_ObjectReference_Say_guard > boot_tls2a08) {
+            if (Papyrus_ObjectReference_Say_guard > _Init_thread_epoch) {
                 crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
                 if (Papyrus_ObjectReference_Say_guard == -1) {
                     BGSDefaultObjectManager_ctor((void**)g_BGSDefaultObjectManager);

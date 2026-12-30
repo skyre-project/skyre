@@ -70,7 +70,7 @@ extern "C" void* SkyObject_ctor(void* self);  // 14041a150
 extern "C" void* SkyObject_dtor_1a180(void* self);  // 14041a180
 extern "C" void QueuedHelmet_DoOnCollectionFinished(void* pp);  // 140192b90
 extern "C" void* vtbl_1418687e0[];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 
 struct RefObj {
@@ -113,11 +113,11 @@ struct BSString {
 struct TagScope {
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -453,8 +453,8 @@ unsigned int Moon::Init_14040d930(NiNode* root) {
 // rebuilds the two moon-shadow rotation rows (obj self[1] +0x48/+0x58) and the per-light fade colours.
 unsigned int Moon::Update_14040e0f0(Sky* sky /* src: GUESS (high) */) {
     SKD_FN(14040e0f0);
-    unsigned int savedTag = core1_tlsAllocTag;
-    core1_tlsAllocTag = 0x5d;
+    unsigned int savedTag = tls_memContext;
+    tls_memContext = 0x5d;
     SkyObject_Update((char*)this, (char*)sky);
 
     float last = this->lastPosUpdate;
@@ -601,7 +601,7 @@ unsigned int Moon::Update_14040e0f0(Sky* sky /* src: GUESS (high) */) {
         setFade((char*)this->shadowMesh, (char*)&sky->skyColor[0].red, shadowFade);
     }
 done:
-    core1_tlsAllocTag = savedTag;
+    tls_memContext = savedTag;
     return savedTag;
 }
 

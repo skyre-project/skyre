@@ -325,7 +325,7 @@ extern "C" char TES_CanAttach3D(long long, long long*);  // 1401a5c50
 extern "C" NiNode* TESObjectREFR_Get3D2(long long*);  // 1402ebce0
 extern "C" void NiPointer_NiAVObject_assign(long long*, long long);  // 14019b940
 extern "C" long long DAT_1432303b8;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned char TESObjectREFR_GetVisibleDistant(char* a);  // 1402e49c0
 namespace {
 struct RefGuard_1401938b0 {
@@ -344,15 +344,15 @@ struct RefGuard_1401938b0 {
 struct TagScope_1401938b0 {
     unsigned old;
     __forceinline TagScope_1401938b0(unsigned tag /* src: GUESS (high) */) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1401938b0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }
-extern "C" __declspec(thread) unsigned boot_tls5d4;
+extern "C" __declspec(thread) unsigned tls_textureReadLevel;
 extern "C" void TESModel_QueueChildData(long long*, QueuedReference*, unsigned);  // 1401eb580
 extern "C" long long GetModelForBoundObject(TESBoundObject*, long long);  // 14019ce40
 extern "C" unsigned TES_GetLODMult(void*);  // 1401aa120
@@ -688,7 +688,7 @@ void QueuedReference::QueueModels(Opaque_1401939e0_unusedArg2* unusedArg2 /* src
         if (loadedObj != 0) {
             char* readyFlag = (char*)((TESModelTextureSwap*)loadedObj)->GetModel();  // src: GUESS (medium) [retyped vcall TESModelTextureSwap: GUESS (confidence: medium), read off the code]
             if (*readyFlag != 0) {
-                unsigned tlsFlags = boot_tls5d4;  // src: GUESS (low)
+                unsigned tlsFlags = tls_textureReadLevel;  // src: GUESS (low)
                 TESModel_QueueChildData(loadedObj, this, tlsFlags);
                 TESModel* loadRequest = (TESModel*)GetModelForBoundObject(model3D, (long long)resolvedRef);  // src: GUESS (low)
 

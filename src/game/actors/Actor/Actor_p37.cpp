@@ -91,11 +91,11 @@ extern "C" PackageProcedureNodeState* AIProcess_GetActorPackage(AIProcess* a);  
 namespace {
 struct TagScope_14067ff40 {
     unsigned int oldTag;
-    __forceinline TagScope_14067ff40(unsigned int tag) : oldTag(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_14067ff40(unsigned int tag) : oldTag(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_14067ff40() {
-        core1_tlsAllocTag = oldTag;
+        tls_memContext = oldTag;
     }
 };
 }
@@ -123,11 +123,11 @@ namespace {
 struct TagScope_1406804d0 {
     unsigned old;
     __forceinline TagScope_1406804d0(unsigned tag) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1406804d0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -179,7 +179,7 @@ namespace {
 struct TagScope_140680b40 {
     unsigned* slot;
     unsigned old;
-    __forceinline TagScope_140680b40(unsigned tag) : slot(&core1_tlsAllocTag), old(*slot) {
+    __forceinline TagScope_140680b40(unsigned tag) : slot(&tls_memContext), old(*slot) {
         *slot = tag;
     }
     __forceinline ~TagScope_140680b40() {

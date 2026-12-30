@@ -10,12 +10,12 @@ extern "C" void* SettingT_INISettingCollection_InitCollection(void);  // 14019d7
 extern "C" char DAT_1420bcd30[];
 extern "C" void dtor_1417b01a0(void);
 
-extern "C" __declspec(thread) unsigned m51d_tls_tag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 struct TagScope {
   unsigned old;
-  TagScope(unsigned v) { old = m51d_tls_tag; m51d_tls_tag = v; }
-  ~TagScope() { m51d_tls_tag = old; }
+  TagScope(unsigned v) { old = tls_memContext; tls_memContext = v; }
+  ~TagScope() { tls_memContext = old; }
 };
 
 #pragma optimize("s", on)  // this source file of the original was built for size

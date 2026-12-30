@@ -15,7 +15,7 @@ struct Struct_140f134f0_vtbl {
 static_assert(sizeof(Struct_140f134f0_vtbl) == 0x10, "Struct_140f134f0_vtbl layout");
 }
 
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 extern "C" void* DAT_14331db28;
 extern "C" int DAT_14331db30;
@@ -45,7 +45,7 @@ struct NiTArray {
 
 extern "C" void sub_140f134f0(NiTArray* self /* src: GUESS (high) */, unsigned int index /* src: GUESS (medium) */, RefObj** val /* src: GUESS (medium) */) {
     // one-time guarded init of the shared sentinel slot
-    if (NiTArray_NiPointer_SetAt_guard > boot_tls2a08) {
+    if (NiTArray_NiPointer_SetAt_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&NiTArray_NiPointer_SetAt_guard);
         if (NiTArray_NiPointer_SetAt_guard == -1) {
             NiTArray_NiPointer_SetAt_static_pNiRefObject = nullptr;

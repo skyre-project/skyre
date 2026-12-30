@@ -545,7 +545,7 @@ long _InterlockedCompareExchange(long volatile*, long, long);
 long _InterlockedDecrement(long volatile*);
 }
 #pragma intrinsic(_mm_lfence, _mm_sfence, _mm_mfence, _InterlockedCompareExchange, _InterlockedDecrement)
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" __declspec(dllimport) int* _errno(void);
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo(void);
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
@@ -1255,7 +1255,7 @@ extern "C" TESDataHandler* DAT_14219ded8;
 extern "C" int DAT_14219e5a0[];
 extern "C" int DAT_14219e5b4;
 extern "C" unsigned DAT_1431df4d0;
-extern "C" __declspec(thread) char cell_tls5d8;
+extern "C" __declspec(thread) char tls_saveLoad;
 namespace {
 struct ReadLockGuard {
     unsigned* lock;
@@ -1466,7 +1466,7 @@ long long PlayerCharacter::RefreshAfterCellChange() {
     SKD_FN(1406e5db0);
     // Per-thread block; tag bits live at +0x688.
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    unsigned tlsBits = tlsBlock->unk688;  // src: GUESS (medium)
+    unsigned tlsBits = tlsBlock->taskQueueThreadBit;  // src: GUESS (medium)
     long casValue;  // src: GUESS (low)
     unsigned char bitSetFlagA;  // src: GUESS (low)
     unsigned char bitSetFlagB;  // src: GUESS (low)
@@ -1475,31 +1475,31 @@ long long PlayerCharacter::RefreshAfterCellChange() {
 
     if (!tlsBits) {
         tlsBits = 1u << _InterlockedIncrement(&g_JobListManager_data);
-        tlsBlock->unk688 = tlsBits;
+        tlsBlock->taskQueueThreadBit = tlsBits;
     }
     casValue = g_JobListManager_index;
     bitSetFlagB = (g_JobListManager_index & tlsBits) != 0;
     if (tlsBits)
         goto cas1;
     tlsBits = 1u << _InterlockedIncrement(&g_JobListManager_data);
-    tlsBlock->unk688 = tlsBits;
+    tlsBlock->taskQueueThreadBit = tlsBits;
     do {
         casValue = g_JobListManager_index;
     cas1:;
     } while (_InterlockedCompareExchange(&g_JobListManager_index, casValue | tlsBits, casValue) != casValue);
 
     tagA = JobListManager_GetJobList((char*)9);
-    tlsBits2 = tlsBlock->unk688;
+    tlsBits2 = tlsBlock->taskQueueThreadBit;
     if (!tlsBits2) {
         tlsBits2 = 1u << _InterlockedIncrement(&g_JobListManager_data);
-        tlsBlock->unk688 = tlsBits2;
+        tlsBlock->taskQueueThreadBit = tlsBits2;
     }
     casValue = g_JobListManager_index;
     bitSetFlagA = (g_JobListManager_index & tlsBits2) != 0;
     if (tlsBits2)
         goto cas2;
     tlsBits2 = 1u << _InterlockedIncrement(&g_JobListManager_data);
-    tlsBlock->unk688 = tlsBits2;
+    tlsBlock->taskQueueThreadBit = tlsBits2;
     do {
         casValue = g_JobListManager_index;
     cas2:;
@@ -2271,13 +2271,13 @@ __int64 PlayerCharacter::RemoveQuestObjectives(__int64 key /* src: GUESS (medium
 // The scatter-table layout is {+4 cap, +8 free, +0xC cursor, +0x10 sentinel, +0x20 entries of 0x18 {key, value, next}}.
 unsigned PlayerCharacter::RefreshQuestTargets() {
     SKD_FN(14074afa0);
-    unsigned oldTag = core1_tlsAllocTag;
-    core1_tlsAllocTag = 0x69;
+    unsigned oldTag = tls_memContext;
+    tls_memContext = 0x69;
     Opaque_14074afa0_guard* guard = 0;
     ((void** (*)(void** guard, volatile unsigned long* lock))BSAutoLock_BSSpinLock_ctor)((void**)&guard, (volatile unsigned long*)&this->questTargetsLock);
 
     // magic-static creation of the global set
-    if (PlayerCharacter_RefreshQuestTargets_guard > boot_tls2a08) {
+    if (PlayerCharacter_RefreshQuestTargets_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&PlayerCharacter_RefreshQuestTargets_guard);
         if (PlayerCharacter_RefreshQuestTargets_guard == -1) {
             unsigned n = 0x100;
@@ -2512,7 +2512,7 @@ unsigned PlayerCharacter::RefreshQuestTargets() {
             }
         }
     }
-    core1_tlsAllocTag = oldTag;
+    tls_memContext = oldTag;
     return oldTag;
 }
 
@@ -3335,7 +3335,7 @@ void PlayerCharacter::PositionPlayerExterior(float* inPos /* src: GUESS (low) */
 
     BGSLocation* landOrWater = nullptr;
     if (cell) {
-        if (((cell->formFlags >> 3) & 1) == 0 && !cell_tls5d8)
+        if (((cell->formFlags >> 3) & 1) == 0 && !tls_saveLoad)
             cell = nullptr;
         if (cell)
             landOrWater = cell->GetLocation();
@@ -3388,7 +3388,7 @@ void PlayerCharacter::PositionPlayerExterior(float* inPos /* src: GUESS (low) */
             }
         }
 
-        if (PlayerCharacter_PositionPlayerExterior_guard > boot_tls2a08) {
+        if (PlayerCharacter_PositionPlayerExterior_guard > _Init_thread_epoch) {
             crt_Init_thread_header(&PlayerCharacter_PositionPlayerExterior_guard);
             if (PlayerCharacter_PositionPlayerExterior_guard == -1) {
                 MemoryLevelManager_ctor(PlayerCharacter_PositionPlayerExterior_static_data);
@@ -3661,7 +3661,7 @@ long long PlayerCharacter::SetFlyingMountPatrolLocation(char flag /* src: GUESS 
 // static
 void* PlayerCharacter::GetEventSource() {
     SKD_FN(14076f420);
-    if (PlayerCharacter_GetSwingTrackerStatics_guard > boot_tls2a08) {
+    if (PlayerCharacter_GetSwingTrackerStatics_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&PlayerCharacter_GetSwingTrackerStatics_guard);
         if (PlayerCharacter_GetSwingTrackerStatics_guard == -1) {
             Struct_14076f420_statics* statics = (Struct_14076f420_statics*)PlayerCharacter_GetSwingTrackerStatics_static_data;  // src: GUESS (medium) base of the static block

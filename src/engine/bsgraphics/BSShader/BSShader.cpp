@@ -218,8 +218,8 @@ long long BSShader::SetupBoneMatrices(NiSkinInstance* skinInstance /* src: GUESS
     TagScope tag(((char*)tls));  // src: GUESS (medium)
     long long result = 0x2A00;  // src: GUESS (low)
     // skip when this instance is already cached for the thread and the geometry has a nonzero count
-    if (tls->unk2A00 != ((void*)skinInstance) && geometry && ((Struct_141578c80_geometry*)geometry)->unk3C) {
-        tls->unk2A00 = skinInstance;
+    if (tls->lastSkinInstance != ((void*)skinInstance) && geometry && ((Struct_141578c80_geometry*)geometry)->unk3C) {
+        tls->lastSkinInstance = skinInstance;
         BSSkin_Instance_UpdateBoneMatrices(skinInstance, extra);
         Opaque_141578c80_boneMatrices* boneMatrices = (Opaque_141578c80_boneMatrices*)skinInstance->boneMatrices;
         Opaque_141578c80_prevBoneMatrices* prevBoneMatrices = (Opaque_141578c80_prevBoneMatrices*)skinInstance->prevBoneMatrices;

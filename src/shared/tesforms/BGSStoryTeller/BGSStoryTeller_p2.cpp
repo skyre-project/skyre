@@ -16,7 +16,7 @@ struct Struct_14053a2a0_entry {
 };
 static_assert(sizeof(Struct_14053a2a0_entry) == 0x21, "Struct_14053a2a0_entry layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* BGSStoryEventManager_func() throw(...);  // 14036dc90
 extern "C" char* BGSStoryEventManager_GetEventData(BGSStoryEventManager* mgr, void* id) throw(...);  // 1405331e0
 extern "C" unsigned int BSTArray_BGSStoryEvent_BSTArrayHeapAllocator_Add(void* array, void* a2) throw(...);  // 14053d230
@@ -24,10 +24,10 @@ namespace {
 struct TagScope {
     unsigned old;
     explicit TagScope(unsigned tagValue /* src: GUESS (medium) */) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tagValue;
+        old = tls_memContext;
+        tls_memContext = tagValue;
     }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 extern "C" long long BGSStoryTeller_UpdateRunningQuests(BGSStoryTeller* self, long long unk);  // 14053ad40

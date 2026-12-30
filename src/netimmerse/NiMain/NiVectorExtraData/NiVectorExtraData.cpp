@@ -14,18 +14,18 @@
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" void NiExtraData_CopyMembers(char* src, char* dst, NiCloningProcess* aw3);  // 140ef9840
 extern "C" void* NiExtraData_ctor_f9a70(void** self);  // 140ef9a70
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141a4f670[];
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -222,7 +222,7 @@ bool NiVectorExtraData::IsEqual_140f1a1d0(const float* other /* src: GUESS (high
 // static
 NiVectorExtraData* NiVectorExtraData::Create_140f1a210() {
     SKD_FN(140f1a210);
-    TagScope_140f1a210 g(&core1_tlsAllocTag, 0x3e);  // src: GUESS (low) (RAII restore of alloc tag)
+    TagScope_140f1a210 g(&tls_memContext, 0x3e);  // src: GUESS (low) (RAII restore of alloc tag)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // MemoryManager::GetThreadScrapHeap allocates the raw 0x28-byte block

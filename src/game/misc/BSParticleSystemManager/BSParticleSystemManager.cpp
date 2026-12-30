@@ -363,7 +363,7 @@ struct Struct_140fef9d0_entry {
 static_assert(sizeof(Struct_140fef9d0_entry) == 0x30, "Struct_140fef9d0_entry layout");
 }
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* vtbl_1417e16e8[];
 struct IAllocatorFunctor_140fef9d0 {
     void** vftable;
@@ -392,8 +392,8 @@ struct SpinGuard {
 
 struct TagGuard {
     unsigned old;
-    __forceinline TagGuard(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagGuard() { core1_tlsAllocTag = old; }
+    __forceinline TagGuard(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagGuard() { tls_memContext = old; }
 };
 
 struct InnerReadGuard {

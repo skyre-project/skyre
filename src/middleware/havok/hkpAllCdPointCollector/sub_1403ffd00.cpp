@@ -8,7 +8,7 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" void hkpAllCdPointCollector_dtor_ffbe0(bhkCharacterPointCollector* self);  // 1403ffbe0
 extern "C" void crt_global_delete();  // 141177a80
@@ -20,7 +20,7 @@ namespace {
 struct TagScope {
     unsigned* slot;
     unsigned old;
-    explicit TagScope(unsigned v) : slot(&core1_tlsAllocTag) {
+    explicit TagScope(unsigned v) : slot(&tls_memContext) {
         old = *slot;
         *slot = v;
     }

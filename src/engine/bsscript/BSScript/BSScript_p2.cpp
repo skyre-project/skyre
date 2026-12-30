@@ -6,8 +6,8 @@
 #include "skd_ints.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) unsigned tls_memContext;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" volatile int DAT_1433d38a8;
 extern "C" long long DAT_1433d38a0;
 extern "C" const char* DAT_1420d64e8;
@@ -22,10 +22,10 @@ namespace {
 struct TagScope {
     unsigned old;
     __forceinline TagScope(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+    __forceinline ~TagScope() { tls_memContext = old; }
 };
 struct Str {
     char* p;
@@ -53,7 +53,7 @@ void BSScript::FormatError_14149b120(char* message /* src: GUESS (medium) */, in
     size_t capacity = cap;  // src: GUESS (medium)
     s64 srcLen = -1;  // src: GUESS (medium) message length, -1 start for pre-increment scan
     char scratch[1024];  // src: GUESS (medium) truncation buffer
-    if (BSScript_FormatError_9b120_guard > boot_tls2a08) {
+    if (BSScript_FormatError_9b120_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&BSScript_FormatError_9b120_guard);
         if (BSScript_FormatError_9b120_guard == -1) {
             const char* fmt = g_pszSS;

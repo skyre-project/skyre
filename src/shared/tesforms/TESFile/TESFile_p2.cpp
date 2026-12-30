@@ -18,16 +18,16 @@ extern "C" TESDataHandler* DAT_14219ded8;
 extern "C" const int DAT_141a41408;
 extern "C" const int DAT_141a41400;
 extern "C" char DAT_14332dedb;
-extern "C" __declspec(thread) unsigned char bsa2_tlsFlag5d8;
+extern "C" __declspec(thread) unsigned char tls_saveLoad;
 // module-TLS +0x5d8
 namespace {
 struct TagScope {
     unsigned old;  // src: GUESS (medium)
     TagScope(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    ~TagScope() { tls_memContext = old; }
 };
 typedef void (*SeekFn)(void* s, int pos, int origin);
 }
@@ -58,7 +58,7 @@ char TESFile::CloseTES(char force /* src: GUESS (medium) */) {
     TagScope tag(8);  // src: GUESS (low)
     Struct_1401cac40* node = this->grouplist;  // src: GUESS (medium)
     while (node != 0) {
-        if (bsa2_tlsFlag5d8 != 0) {
+        if (tls_saveLoad != 0) {
             if (node != 0) {
                 void** h = (void**)this->file;  // src: GUESS (medium)
                 if (h != 0) {

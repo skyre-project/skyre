@@ -241,7 +241,7 @@ __forceinline void drain(char* obj /* src: GUESS (medium) */,
 }
 }
 struct BSStr;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserve);  // 14010d710
 extern "C" void TESFile_GetChunkData(char* a, char* b);  // 1401cdf30
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
@@ -257,11 +257,11 @@ namespace {
 
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 

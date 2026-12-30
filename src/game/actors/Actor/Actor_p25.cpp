@@ -756,8 +756,8 @@ extern "C" void AIProcess_SetActionHeadtrackTarget(AIProcess* a, Actor* b);  // 
 namespace {
 struct TagScope_140681560 {
     unsigned old;
-    __forceinline TagScope_140681560(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope_140681560() { core1_tlsAllocTag = old; }
+    __forceinline TagScope_140681560(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope_140681560() { tls_memContext = old; }
 };
 }
 namespace {
@@ -1378,7 +1378,7 @@ namespace {
 struct ActionInput_1406a92a0;
 struct Obj_1406a92a0;
 }
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char* DAT_1432432f8;
 extern "C" int DAT_143243300;
 extern "C" char* DAT_143243308;
@@ -1736,7 +1736,7 @@ struct TagScope_1406d4650 {
     unsigned* ptr;
     unsigned old;
     __forceinline TagScope_1406d4650(unsigned tag) {
-        ptr = &core1_tlsAllocTag;
+        ptr = &tls_memContext;
         old = *ptr;
         *ptr = tag;
     }
@@ -2392,8 +2392,8 @@ L1e7:
             graphSpeed = graphSpeed * this->GetScale();
             AIProcess_SetMiddleHigh_CurrentMovementSpeed(this->currentProcess, graphSpeed);
         }
-        unsigned saved = core1_tlsAllocTag;
-        core1_tlsAllocTag = 0x50;
+        unsigned saved = tls_memContext;
+        tls_memContext = 0x50;
         {
             char* g = (char*)this->movementController;
             ((void (*)(char*, float, float*))(*(const MovementControllerNPC_vtbl**)g)->UpdateSmallDelta)(g, dt, C);  // class: GUESS (confidence: low) (read, not recorded)
@@ -2408,7 +2408,7 @@ L1e7:
             D[1] = g_HighProcessData_ctor_float;
             D[2] = g_HighProcessData_ctor_float_2;
         }
-        core1_tlsAllocTag = saved;
+        tls_memContext = saved;
         AIProcess_SetMiddleHigh_CurrentMovementSpeed(this->currentProcess, C[3]);
         sub_1407233f0(this->currentProcess, C[2]);
         if (Actor_IsBeingRidden(this) ||
@@ -3614,7 +3614,7 @@ void* Actor::MessageMapKillSDM() {
 // sub_1406a92a0: processes cyclic freeze / cross-blend / action data for an actor state transition
 int Actor::OnFreezeDirection(MovementMessageFreezeDirection* arFreezeDirectionMessage /* name src: FO4_PDB */) {
     SKD_FN(1406a92a0);
-    int* epoch = &boot_tls2a08;  // src: GUESS (medium) thread-local generation counter
+    int* epoch = &_Init_thread_epoch;  // src: GUESS (medium) thread-local generation counter
     if (Actor_OnFreezeDirection_guard > *epoch) {
         StaticStrGuard guard(&Actor_OnFreezeDirection_guard);  // src: GUESS (medium) one-shot init guard
         if (Actor_OnFreezeDirection_guard == -1) {
@@ -3865,7 +3865,7 @@ bool Actor::RemoveSpell(MagicItem* spell /* src: GUESS (medium) */) {
         CombatController_SetInventoryDirty(subObj, (char*)1);
 
     if (((unsigned int (*)(char*))(*(const MagicItem_vtbl**)(spell))->GetSpellType)((char*)spell) == 2) {
-        unsigned* tlsSlot = &core1_tlsAllocTag;
+        unsigned* tlsSlot = &tls_memContext;
         ListNode* prev = nullptr;
         unsigned oldTag = *tlsSlot;
         *tlsSlot = 0x5F;

@@ -77,16 +77,16 @@ extern "C" void* vtbl_1417e16e8;
 extern "C" void* vtbl_1417e1408;
 extern "C" unsigned DAT_14219e810[];
 extern "C" int DAT_14219f1dc;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 struct TagScope_140327a40 {
     unsigned old;
     __forceinline TagScope_140327a40(unsigned tag) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_140327a40() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -258,7 +258,7 @@ unsigned int BGSMusicType::DoPrepare_140327a40() {
                 if (lastIdx != 0) {
                     uintptr_t byteOffset = 4ULL * lastIdx;  // src: GUESS (medium) byte offset of lastIdx
                     do {
-                        if (ImageSpaceEffectTemporalAA_Render_guard > boot_tls2a08) {
+                        if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
                             crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
                             if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
                                 MersenneTwister_ctor((char*)g_MersenneTwister);

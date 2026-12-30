@@ -70,16 +70,16 @@ extern "C" char DAT_143301880[];
 extern "C" char DAT_143301884[];
 extern "C" void EmptyFunction_bdea0();  // 140ebdea0
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void* sizePtr, void* functor, unsigned int capacity, unsigned int elemSize);  // 140ce0a20
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
 namespace {
 struct TagScope {
     unsigned old;
     __forceinline TagScope(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+    __forceinline ~TagScope() { tls_memContext = old; }
 };
 struct Functor {
     void* vt;
@@ -457,7 +457,7 @@ void BSJobs__JobListLocal::Kick(void* sibling__p, char wait /* src: GUESS (mediu
     if (!self->unkCC) wait = 1;
     self->statusFlags &= ~2u;
     if (self->jobCount) {
-        unsigned* tlsSlot = &core1_tlsAllocTag;  // src: GUESS (high)
+        unsigned* tlsSlot = &tls_memContext;  // src: GUESS (high)
         unsigned savedTag = *tlsSlot;  // src: GUESS (high)
         *tlsSlot = 0x59;
         if (!((self->statusFlags >> 3) & 1)) {

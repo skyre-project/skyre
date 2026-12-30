@@ -3,7 +3,7 @@
 #include <intrin.h>
 
 // Per-thread allocation tag word (retail TLS secrel 0x768) -- declare only.
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 // MemoryManager singleton (lazy once-init) + Allocate(this, size, align, aligned).
 struct MemoryManager; extern "C" MemoryManager DAT_14369a810;
@@ -21,8 +21,8 @@ static __forceinline void* G4_MMAlloc(unsigned long long size) {
 namespace g4 {
 struct TagScope {
     unsigned saved;
-    explicit TagScope(unsigned v) { saved = core1_tlsAllocTag; core1_tlsAllocTag = v; }
-    ~TagScope() { core1_tlsAllocTag = saved; }
+    explicit TagScope(unsigned v) { saved = tls_memContext; tls_memContext = v; }
+    ~TagScope() { tls_memContext = saved; }
 };
 }
 

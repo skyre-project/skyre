@@ -93,7 +93,7 @@ struct Struct_14055e200_ctx2 {
 static_assert(sizeof(Struct_14055e200_ctx2) == 0xE0, "Struct_14055e200_ctx2 layout");
 }
 
-extern "C" __declspec(thread) char* tls_6a0;
+extern "C" __declspec(thread) char* tls_currentThread;
 
 extern "C" float DAT_1420a1bd0;
 extern "C" float DAT_1420a1be8;
@@ -135,7 +135,7 @@ struct RefGuard {
 };
 
 __forceinline char* get_ctx() {
-    Struct_14055e200_get_ctx_base* base = (Struct_14055e200_get_ctx_base*)tls_6a0;
+    Struct_14055e200_get_ctx_base* base = (Struct_14055e200_get_ctx_base*)tls_currentThread;
     Struct_14055e200_get_ctx_p1* p1 = (Struct_14055e200_get_ctx_p1*)base->unk158;
     return p1->unk20;
 }
@@ -168,7 +168,7 @@ extern "C" void sub_14055e200(float* timers /* src: GUESS (low) */) {
 
     uint32_t combatState = target->packedState >> 28;  // src: GUESS (medium)
     if (combatState == 0 || combatState == 0xD) {
-        CombatBehaviorThread_Ascend(tls_6a0);
+        CombatBehaviorThread_Ascend(tls_currentThread);
         return;
     }
 

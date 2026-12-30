@@ -20,16 +20,16 @@ extern "C" char DAT_1417f6b84[];  // ".ESP"
 extern "C" char DAT_1417f6b8c[];  // ".ESM"
 extern "C" char DAT_1417f6b94[];  // ".ESL"
 extern "C" char DAT_1419144e8[];  // "%sdata/%s.ini"
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
 struct TagScope {
     unsigned saved;
     TagScope() {
-        saved = core1_tlsAllocTag;
-        core1_tlsAllocTag = 0x66;
+        saved = tls_memContext;
+        tls_memContext = 0x66;
     }
-    ~TagScope() { core1_tlsAllocTag = saved; }
+    ~TagScope() { tls_memContext = saved; }
 };
 
 struct Settings {

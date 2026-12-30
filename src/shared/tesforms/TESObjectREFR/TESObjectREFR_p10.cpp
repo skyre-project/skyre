@@ -209,8 +209,8 @@ extern "C" float ExtraDataList_GetCurrentCharge(void* p);  // 140164950
 extern "C" void* DAT_1431df250;
 extern "C" void* DAT_1431df258;
 extern "C" void* DAT_143242650;
-extern "C" __declspec(thread) void* bsa16_tls5f0;
-extern "C" __declspec(thread) void* bsa16_tls5f8;
+extern "C" __declspec(thread) void* tls_backgroundLoading3D;
+extern "C" __declspec(thread) void* tls_backgroundLoadingRef;
 namespace {
 // Struct_1402ebb20_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402ebb20_holder {
@@ -272,16 +272,16 @@ struct Struct_1402ec7b0_shape {
 };
 static_assert(sizeof(Struct_1402ec7b0_shape) == 0x18, "Struct_1402ec7b0_shape layout");
 }
-extern "C" __declspec(thread) unsigned cellaudit_tls768;
+extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768: the allocation-tag word
 namespace {
 struct TagScope_1402ec7b0 {
     unsigned old;
     explicit TagScope_1402ec7b0(unsigned v) {
-        old = cellaudit_tls768;
-        cellaudit_tls768 = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_1402ec7b0() { cellaudit_tls768 = old; }
+    ~TagScope_1402ec7b0() { tls_memContext = old; }
 };
 }
 extern "C" void NiAVObject_Update(NiAVObject* o, void* v);  // 140ee0930
@@ -386,10 +386,10 @@ namespace {
 struct TagScope_1402ed6a0 {
     unsigned old;
     explicit TagScope_1402ed6a0(unsigned v) {
-        old = cellaudit_tls768;
-        cellaudit_tls768 = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_1402ed6a0() { cellaudit_tls768 = old; }
+    ~TagScope_1402ed6a0() { tls_memContext = old; }
 };
 }
 extern "C" void* hkpBoxShape_ctor(hkpBoxShape* mem, float* halfExt, float radius);  // 140b36fe0
@@ -820,8 +820,8 @@ void TESObjectREFR::Set3DSimple(BSFadeNode* target /* src: GUESS (medium) */) {
             ExtraDataList_SetPortal(&this->extraList, 0);
     }
     NiAVObject* owner;  // src: GUESS (medium)
-    if (((char*)this) == (char*)bsa16_tls5f8) {
-        owner = (NiAVObject*)bsa16_tls5f0;
+    if (((char*)this) == (char*)tls_backgroundLoadingRef) {
+        owner = (NiAVObject*)tls_backgroundLoading3D;
     } else {
         LOADED_REF_DATA* loaded = this->loadedData;  // src: GUESS (medium)
         if (loaded == nullptr) goto skip;
@@ -1147,8 +1147,8 @@ const float kHavokScale = 0.0142874997f;  // Havok's units in one of the game's
 
 struct MemoryTag {
     unsigned old;
-    __forceinline explicit MemoryTag(unsigned tag) : old(cellaudit_tls768) { cellaudit_tls768 = tag; }
-    __forceinline ~MemoryTag() { cellaudit_tls768 = old; }
+    __forceinline explicit MemoryTag(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~MemoryTag() { tls_memContext = old; }
 };
 __forceinline void* AllocateObject(unsigned size) {
     if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -1387,7 +1387,7 @@ void TESObjectREFR::BuildAcousticSpaceRigidBody() {
         BSXFlags* helperObj = (BSXFlags*)(helper ? (char*)helper->Construct_140fd2ec0() : nullptr);  // src: GUESS (low)
         *(unsigned int*)&helperObj->value |= 2u;
         NiObjectNET_AddExtraData_ead40(this->Get3D2(), helperObj);
-        cellaudit_tls768 = 0x45;
+        tls_memContext = 0x45;
         bhkCollisionObject* collObj = (bhkCollisionObject*)mmAlloc_1402ed6a0(0x28);  // src: GUESS (low)
         if (collObj) {
             collObj->Construct_14106ae10((NiNode*)this->Get3D2());

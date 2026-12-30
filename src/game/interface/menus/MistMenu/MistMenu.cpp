@@ -403,7 +403,7 @@ struct Struct_140965400_self {
 };
 static_assert(sizeof(Struct_140965400_self) == 0xF8, "Struct_140965400_self layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
 namespace {
 // Scoped TLS allocation tag: restores the previous tag on exit.
@@ -411,7 +411,7 @@ struct TagScope {
     unsigned old;
     unsigned* slot;
     explicit TagScope(unsigned v) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = v;
     }

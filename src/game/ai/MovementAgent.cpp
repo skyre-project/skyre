@@ -13,7 +13,7 @@ extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" int DAT_143350a60;
 extern "C" void* DAT_143350a58;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 // sub_14079beb0: constructs two sub-objects at this+0x0 and this+0x50, sets the global back-pointer, and links them.
 namespace {
@@ -71,7 +71,7 @@ MovementAgent* MovementAgent::Construct() {
     this->_refCount = 0;
     *(void**)this = MovementAgent_vftable;
     // Thread-safe magic static: first caller runs the initialiser and registers the atexit dtor.
-    if (MovementArbiter_ctor_207f0_guard > boot_tls2a08) {
+    if (MovementArbiter_ctor_207f0_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&MovementArbiter_ctor_207f0_guard);
         if (MovementArbiter_ctor_207f0_guard == -1) {
             g_NullMovementState = NullMovementState_vftable;

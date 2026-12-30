@@ -32,12 +32,12 @@ struct Struct_1408854b0_unk158 {
 static_assert(sizeof(Struct_1408854b0_unk158) == 0x28, "Struct_1408854b0_unk158 layout");
 }
 namespace {
-// Struct_1408854b0_combat_tls6a0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408854b0_combat_tls6a0 {
+// Struct_1408854b0_currentThread: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1408854b0_currentThread {
     unsigned char _pad_0[0x158];
     char* controller;  // 158  src: GUESS (medium)
 };
-static_assert(sizeof(Struct_1408854b0_combat_tls6a0) == 0x160, "Struct_1408854b0_combat_tls6a0 layout");
+static_assert(sizeof(Struct_1408854b0_currentThread) == 0x160, "Struct_1408854b0_currentThread layout");
 }
 namespace {
 // Struct_1408854b0_subObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -48,7 +48,7 @@ struct Struct_1408854b0_subObj {
 };
 static_assert(sizeof(Struct_1408854b0_subObj) == 0x1A8, "Struct_1408854b0_subObj layout");
 }
-extern "C" __declspec(thread) char* combat_tls6a0;
+extern "C" __declspec(thread) char* tls_currentThread;
 extern "C" float DAT_14183f3c4;
 extern "C" float DAT_1418e0cd4;
 extern "C" float DAT_1419675c0;
@@ -164,7 +164,6 @@ struct Struct_140885810_self {
 };
 static_assert(sizeof(Struct_140885810_self) == 0x10, "Struct_140885810_self layout");
 }
-extern "C" __declspec(thread) void* tls_6a0;
 extern "C" bool CombatUtilities_IsActorMovingToward(float* self, float* a2);  // 14086a950
 extern "C" bool CombatBehavior_CheckTargetChanged();  // 14086d700
 extern "C" void CombatPath_Update(char* s);  // 1408d8da0
@@ -216,7 +215,7 @@ extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuff
 void CombatBehaviorBackoff::Enter() {
     SKD_FN(1408854b0);
     clib::BSTArray<void>* pathOut /* src: GUESS (low) */ = (clib::BSTArray<void>*)this;
-    Struct_140898650* tlsCtx = (Struct_140898650*)combat_tls6a0;  // src: GUESS (medium)
+    Struct_140898650* tlsCtx = (Struct_140898650*)tls_currentThread;  // src: GUESS (medium)
     CombatBehaviorContext* combatState = (CombatBehaviorContext*)((Struct_1408854b0_unk158*)tlsCtx->activeBehavior)->context;  // src: GUESS (medium)
 
     // Pick the first actor: a direct pointer when flagged, otherwise a handle to resolve.
@@ -240,7 +239,7 @@ void CombatBehaviorBackoff::Enter() {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handlePair1.handle, &out1);
         guard1.ref = out1;
         actor1 = (Actor*)out1;
-        tlsCtx = (Struct_140898650*)combat_tls6a0;
+        tlsCtx = (Struct_140898650*)tls_currentThread;
     }
     guard1.cached = (char*)actor1;
 
@@ -275,7 +274,7 @@ void CombatBehaviorBackoff::Enter() {
     if (!CombatNavmeshSearchT_IsTargetBehindDirection((float*)actor2, &actor1->data.location.x) &&
         !actor1->IsMovementAnimationDriven() &&
         actor1->IsPointInViewCone(&actor2->data.location.x, kFloat_1p047198)) {
-        Struct_140898650* curCtx = (Struct_140898650*)combat_tls6a0;  // src: GUESS (medium)
+        Struct_140898650* curCtx = (Struct_140898650*)tls_currentThread;  // src: GUESS (medium)
         Struct_1408854b0_subObj* subObj = (Struct_1408854b0_subObj*)*(char**)&((CombatBehaviorContext*)(((Struct_1408854b0_unk158*)curCtx->activeBehavior)->context))->unk10;  // src: GUESS (medium)
         float dist = subObj->dist;  // src: GUESS (medium)
 
@@ -309,7 +308,7 @@ void CombatBehaviorBackoff::Enter() {
             targetPos.z = delta.z * scale + startZ;
 
             float radius = CombatPath_CalculateSpeed_d9bb0((char*)actor1, 1, 1);  // src: GUESS (low)
-            CombatController* navState = (CombatController*)(((Struct_1408854b0_unk158_b*)(((Struct_1408854b0_combat_tls6a0*)combat_tls6a0)->controller))->combatController);  // src: GUESS (medium)
+            CombatController* navState = (CombatController*)(((Struct_1408854b0_unk158_b*)(((Struct_1408854b0_currentThread*)tls_currentThread)->controller))->combatController);  // src: GUESS (medium)
             if (CombatController_CheckStraightPath(navState, &targetPos.x, radius, kFloat_64)) {
                 CombatPathT* path = (CombatPathT*)CombatPathUtilities_CreateStraightPath(actor1, (int*)&targetPos.x, kFloat_Neg1_copy2, 1);  // src: GUESS (medium)
                 BSTSmartPointer_CombatPath_Set((volatile long**)pathOut, (volatile long*)path);
@@ -322,7 +321,7 @@ void CombatBehaviorBackoff::Enter() {
 
     // No path was created: reset the combat state.
     if (pathOut->data == nullptr) {
-        Struct_140898650* endCtx = (Struct_140898650*)combat_tls6a0;  // src: GUESS (medium)
+        Struct_140898650* endCtx = (Struct_140898650*)tls_currentThread;  // src: GUESS (medium)
         CombatBehaviorThread_SetStatus((char*)endCtx, (char*)1);
         CombatBehaviorThread_Ascend((char*)endCtx);
     }
@@ -337,18 +336,18 @@ void CombatBehaviorBackoff::Update() {
     CombatPath_Update((char*)self->path);
     int procState = self->path->unk14;  // src: GUESS (medium)
     if (procState == 5) {
-        char* threadCtx = (char*)tls_6a0;  // src: GUESS (medium)
+        char* threadCtx = (char*)tls_currentThread;  // src: GUESS (medium)
         CombatBehaviorThread_SetStatus(threadCtx, (char*)1);
         CombatBehaviorThread_Ascend(threadCtx);
         return;
     }
     // States 1..3 keep running; otherwise the thread ascends.
     if ((unsigned)(procState - 1) > 2 || CombatBehavior_CheckTargetChanged()) {
-        CombatBehaviorThread_Ascend((char*)tls_6a0);
+        CombatBehaviorThread_Ascend((char*)tls_currentThread);
         return;
     }
     if ((AITimer_fTimer - self->checkStartTime) > self->checkDuration) {
-        Struct_140885810_threadCtx* threadCtx = (Struct_140885810_threadCtx*)tls_6a0;  // src: GUESS (medium)
+        Struct_140885810_threadCtx* threadCtx = (Struct_140885810_threadCtx*)tls_currentThread;  // src: GUESS (medium)
         Struct_140885810_innerCtx* innerCtx = (Struct_140885810_innerCtx*)((Struct_140885810_unk158*)threadCtx->behaviorController)->combatController;  // src: GUESS (medium)
 
         TESObjectREFR* actor1;  // src: GUESS (medium) [retyped actor1 -> TESObjectREFR: GUESS (confidence: medium), read off the code]
@@ -370,7 +369,7 @@ void CombatBehaviorBackoff::Update() {
             BSPointerHandleManagerInterface_GetSmartPointer_676c0(&actorPair.handle, &ref1.ref.p);
             actor1 = (TESObjectREFR*)ref1.ref.p;
             ref1.ptr = (char*)actor1;
-            threadCtx = (Struct_140885810_threadCtx*)tls_6a0;
+            threadCtx = (Struct_140885810_threadCtx*)tls_currentThread;
         } else {
             ref1.ptr = (char*)actor1;
         }
@@ -402,7 +401,7 @@ void CombatBehaviorBackoff::Update() {
         // Distance check between the two cached actors; on success, notify and ascend.
         if (CombatUtilities_IsActorMovingToward((float*)actor1, &actor2->locationX)) {
             CombatPath_Stop((long long*)self->path);
-            CombatBehaviorThread_Ascend((char*)tls_6a0);
+            CombatBehaviorThread_Ascend((char*)tls_currentThread);
         }
 
         // Re-arm the timer.

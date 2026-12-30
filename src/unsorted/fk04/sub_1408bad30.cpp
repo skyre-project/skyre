@@ -53,7 +53,7 @@ struct Struct_1408bad30_v1 {
 static_assert(sizeof(Struct_1408bad30_v1) == 0xD8, "Struct_1408bad30_v1 layout");
 }
 
-extern "C" __declspec(thread) char* tls_slot_tls6a0;
+extern "C" __declspec(thread) char* tls_currentThread;
 
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
 extern "C" void CombatBehaviorThread_Ascend(void* a);  // 140872fa0
@@ -89,7 +89,7 @@ struct Data128 {
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_1408bad30() {
-    Struct_1408bad30_rsi* rsi = (Struct_1408bad30_rsi*)&tls_slot_tls6a0;
+    Struct_1408bad30_rsi* rsi = (Struct_1408bad30_rsi*)&tls_currentThread;
     Struct_1408bad30_v1* state = (Struct_1408bad30_v1*)((Struct_1408bad30_unk158*)rsi->thread->unk158)->context;
 
     Struct_1408bad30_ptr* ptr = nullptr;

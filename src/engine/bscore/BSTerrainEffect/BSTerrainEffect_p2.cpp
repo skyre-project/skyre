@@ -18,7 +18,7 @@ struct TESObjectREFR;
 
 // Opaque_1404b7a60_cellObj: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1404b7a60_cellObj;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char* DAT_14219e540;
 extern "C" int DAT_14219e548;
 extern "C" char DAT_141b58020[];
@@ -83,7 +83,7 @@ void BSTerrainEffect::SaveGame(BGSSaveGameBuffer* buf) {
         name = (char**)&obj->name;
     } else {
         name = &PathFollowerStatePlayIdle_LoadGame_static_BSFixedString;
-        if (PathFollowerStatePlayIdle_LoadGame_guard > boot_tls2a08) {
+        if (PathFollowerStatePlayIdle_LoadGame_guard > _Init_thread_epoch) {
             crt_Init_thread_header(&PathFollowerStatePlayIdle_LoadGame_guard);
             if (PathFollowerStatePlayIdle_LoadGame_guard == -1) {
                 BSFixedString_ctor_b0f90(&PathFollowerStatePlayIdle_LoadGame_static_BSFixedString, str_Empty_19);

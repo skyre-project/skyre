@@ -189,7 +189,7 @@ extern "C" BGSDefaultObjectManager* BGSDefaultObjectManager_ctor(void*);  // 140
 extern "C" void DestroyDefaultObjectManagerAtExit();  // 14173c080
 extern "C" char DAT_14219d180[];
 extern "C" int DAT_14219deb8;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" int crt_atexit(void (*func)());  // 1415a7930
@@ -608,7 +608,7 @@ bool VATS::DoVATSRangedKillCamera(Actor* target /* src: GUESS (medium) */, Actor
     if (raceData) {
         if ((unsigned)((int)raceData->data.raceSize - 2) <= 1) return true;
     }
-    if (Papyrus_ObjectReference_Say_guard > boot_tls2a08) {
+    if (Papyrus_ObjectReference_Say_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
         if (Papyrus_ObjectReference_Say_guard == -1) {
             BGSDefaultObjectManager_ctor(g_BGSDefaultObjectManager);

@@ -42,7 +42,7 @@ extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void ReleaseGlobalRefObject_b2430();  // 1417b2430
 extern "C" void* DAT_14332e1d8;
 extern "C" int DAT_14332e1e0;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" void NiTObjectArray_SetAtGrow(char* self /* src: GUESS (low) */, unsigned int idx /* src: GUESS (low) */, void* ref /* src: GUESS (low) */);  // 140fe1f50
 extern "C" __int64 DAT_14332e1d0;
 namespace {
@@ -71,7 +71,7 @@ void BSPSysArrayEmitter::CopyMembers(Struct_140fe0b60* dst__p, __int64 ctx /* sr
             byteOff -= 8;
             __int64 srcBase = (long long)this->objectsBase;  // src: GUESS (medium) (source array base)
             --count;
-            if (NiTObjectArray_SetAtGrow_guard > boot_tls2a08) {
+            if (NiTObjectArray_SetAtGrow_guard > _Init_thread_epoch) {
                 crt_Init_thread_header(&NiTObjectArray_SetAtGrow_guard);
                 if (NiTObjectArray_SetAtGrow_guard == -1) {
                     NiTObjectArray_SetAtGrow_static_pNiRefObject = nullptr;

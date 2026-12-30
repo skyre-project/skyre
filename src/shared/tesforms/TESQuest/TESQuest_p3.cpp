@@ -463,8 +463,8 @@ extern "C" char DAT_1417e16e8[];
 namespace {
 struct TagScope_1403d0220 {
     unsigned old;
-    TagScope_1403d0220(unsigned t) : old(core1_tlsAllocTag) { core1_tlsAllocTag = t; }
-    ~TagScope_1403d0220() { core1_tlsAllocTag = old; }
+    TagScope_1403d0220(unsigned t) : old(tls_memContext) { tls_memContext = t; }
+    ~TagScope_1403d0220() { tls_memContext = old; }
 };
 struct ArrFunctor {
     void* vt;
@@ -971,10 +971,10 @@ namespace {
 struct TagScope_1403d7b90 {
     unsigned old;
     __forceinline TagScope_1403d7b90(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    __forceinline ~TagScope_1403d7b90() { core1_tlsAllocTag = old; }
+    __forceinline ~TagScope_1403d7b90() { tls_memContext = old; }
 };
 
 // BSScrapArray storage: {?, handle/data, count}; header = BSTArrayBase { u32 size }
@@ -2472,15 +2472,15 @@ unsigned char TESQuest::FillAliases(unsigned long long eventRec /* src: GUESS (l
             if (r) {
                 this->ReserveAliasedForms(true);
                 if (this->startEventData) {
-                    unsigned old = core1_tlsAllocTag;
-                    core1_tlsAllocTag = 0x5a;
+                    unsigned old = tls_memContext;
+                    tls_memContext = 0x5a;
                     if (MemoryManager_Instance_uiinitFence != 2)
                         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                     QuestAliasLoadContext* q = (QuestAliasLoadContext*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, 0);
                     long long res = 0;
                     if (q) res = BGSStoryEvent_ctor_32790(q, this->startEventData);
                     *(long long*)&this->startEventData = res;
-                    core1_tlsAllocTag = old;
+                    tls_memContext = old;
                 }
                 this->AddChange(0x10000000);
                 ClearConditionsCache();

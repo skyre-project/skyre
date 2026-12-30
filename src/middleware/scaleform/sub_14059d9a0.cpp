@@ -21,14 +21,14 @@ extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(char* mm, unsigned long long size, unsigned align, bool aligned);  // 140cde250
 
 namespace {
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // module TLS +0x768
+extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
 struct TagScope {
     unsigned old;
     TagScope() {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = 4;
+        old = tls_memContext;
+        tls_memContext = 4;
     }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 

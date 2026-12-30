@@ -62,7 +62,7 @@ struct TagScope {
 };
 }
 extern "C" void bhkUnaryAction_dtor_90bb0(bhkUnaryAction* self) throw(...);  // 141090bb0
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_141865328;
@@ -75,7 +75,7 @@ namespace {
 struct TagScope_1410c0310 {
     unsigned* slot;
     unsigned old;
-    __forceinline TagScope_1410c0310(unsigned tag) : slot(&core1_tlsAllocTag), old(*slot) {
+    __forceinline TagScope_1410c0310(unsigned tag) : slot(&tls_memContext), old(*slot) {
         *slot = tag;
     }
     __forceinline ~TagScope_1410c0310() {
@@ -109,15 +109,14 @@ struct OrientHingedBodyAction {
 }
 typedef unsigned long long u64;
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
-extern "C" __declspec(thread) unsigned g_allocTag;
 namespace {
 struct TagScope_1410c0570 {
     unsigned old;  // src: GUESS (medium)
     __forceinline TagScope_1410c0570() {
-        old = g_allocTag;
-        g_allocTag = 0x31;
+        old = tls_memContext;
+        tls_memContext = 0x31;
     }
-    __forceinline ~TagScope_1410c0570() { g_allocTag = old; }
+    __forceinline ~TagScope_1410c0570() { tls_memContext = old; }
 };
 }
 extern "C" __int64 bhkUnaryAction_LoadBinary(bhkUnaryAction* self, NiStream* stream);  // 141090a30

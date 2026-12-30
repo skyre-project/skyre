@@ -32,7 +32,7 @@ struct Struct_140be7a70_entry {
 };
 static_assert(sizeof(Struct_140be7a70_entry) == 0x10, "Struct_140be7a70_entry layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" long long* BSTArray_T_ctor(void* self, void* src);  // 140bea660
 extern "C" long long BSTArray_CtorWithCapacity(void* self, unsigned int n);  // 140bead90
 extern "C" bool BSAnimationSetRequest_DemandSet(void* self);  // 140bea050
@@ -45,7 +45,7 @@ struct TagScope {
     unsigned* ptr;
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        ptr = &core1_tlsAllocTag;
+        ptr = &tls_memContext;
         old = *ptr;
         *ptr = tag;
     }
@@ -135,14 +135,13 @@ struct ScopedLock {
         }
     }
 };
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 struct TagScope_140be7a70 {
     unsigned old;  // src: GUESS (medium)
     TagScope_140be7a70(unsigned t) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = t;
+        old = tls_memContext;
+        tls_memContext = t;
     }  // src: GUESS (medium)
-    ~TagScope_140be7a70() { core1_tlsAllocTag = old; }
+    ~TagScope_140be7a70() { tls_memContext = old; }
 };
 }
 

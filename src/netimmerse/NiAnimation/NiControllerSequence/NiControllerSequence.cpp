@@ -436,7 +436,7 @@ extern "C" char DAT_14331d800[];
 extern "C" char DAT_141a52718[];
 extern "C" char DAT_14331ec58[];
 extern "C" unsigned short DAT_141a5318c;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" void BSFixedString_Release_On_b20d0(void);  // 1417b20d0
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" unsigned int sub_140f00370(char* a);
@@ -1063,7 +1063,7 @@ __forceinline bool IsTransform(const Tag& tag) { return tag.controllerType[2] ==
 __forceinline bool IsTread(const Tag& tag) {
     if (!tag.controllerType)
         return false;
-    if (NiControllerSequence_IDTag_IsTreadController_guard > boot_tls2a08) {  // the name is static
+    if (NiControllerSequence_IDTag_IsTreadController_guard > _Init_thread_epoch) {  // the name is static
         crt_Init_thread_header(&NiControllerSequence_IDTag_IsTreadController_guard);
         if (NiControllerSequence_IDTag_IsTreadController_guard == -1) {
             BSFixedString_ctor_b0f90((char**)&NiControllerSequence_IDTag_IsTreadController_pc, "BSTreadTransfController");

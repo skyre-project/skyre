@@ -6,7 +6,7 @@
 #include <intrin.h>
 #include <stdint.h>
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199fa0
 extern "C" void EmptyFunction_b1840(void* a1, void* a2);  // 1409b1840
@@ -44,7 +44,7 @@ struct TagScope {
     unsigned int* ptr;
     unsigned int old;
     __forceinline TagScope(unsigned int tag) {
-        ptr = &core1_tlsAllocTag;
+        ptr = &tls_memContext;
         old = *ptr;
         *ptr = tag;
     }

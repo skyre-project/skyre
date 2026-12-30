@@ -48,7 +48,7 @@ extern "C" void BSScript_Variable_FromObject_908f0(void* self, void* src, void* 
 extern "C" void BSScript_ObjectTypeInfo_dtor(BSScript__ObjectTypeInfo* self);  // 141491e00
 extern "C" void operator_delete_sized(void* p, unsigned long long size) noexcept;  // 1415a743c
 
-extern "C" __declspec(thread) unsigned int core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned int tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 
@@ -58,7 +58,7 @@ struct TagScope {
     unsigned int* slot;
     unsigned int oldVal;
     __forceinline TagScope(unsigned int tag) noexcept {
-        unsigned int* p = &core1_tlsAllocTag;
+        unsigned int* p = &tls_memContext;
         slot = p;
         oldVal = *p;
         *p = tag;

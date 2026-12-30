@@ -5,7 +5,7 @@
 #include "global_names.h"  // global names
 struct LocalizedStringTable;
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" char DAT_142079548[];
 extern "C" const char* DAT_142079528;
@@ -31,7 +31,7 @@ extern "C" void sub_14020d920(unsigned* countPtr /* src: GUESS (medium) */,
                               void** outBuf /* src: GUESS (medium) */,
                               unsigned flags /* src: GUESS (low) */) {
     // Force a fixed tag while this lookup runs; restored at the end.
-    unsigned* tagPtr = &core1_tlsAllocTag;  // src: GUESS (medium)
+    unsigned* tagPtr = &tls_memContext;  // src: GUESS (medium)
     unsigned oldTag = *tagPtr;  // src: GUESS (medium)
     *tagPtr = 0x64;
 

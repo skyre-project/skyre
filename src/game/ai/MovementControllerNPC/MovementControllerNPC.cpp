@@ -385,7 +385,7 @@ struct Ent {
     ~Ent() {}
 };
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char DAT_143350a10[];
 extern "C" char DAT_143350a30[];
 extern "C" char DAT_14324f0b8[];
@@ -397,8 +397,8 @@ extern "C" void MovementControllerAI_Init();  // 141213170
 namespace {
 struct TagScope {
     unsigned old;  // src: GUESS (medium)
-    __forceinline TagScope(unsigned tag /* src: GUESS (medium) */) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+    __forceinline TagScope(unsigned tag /* src: GUESS (medium) */) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope() { tls_memContext = old; }
 };
 
 struct LockGuard {
@@ -439,7 +439,7 @@ extern "C" void* DAT_1431e0b30;
 extern "C" float DAT_14331c458;
 extern "C" float DAT_14331c45c;
 extern "C" float DAT_14331c460;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" TESForm* BGSDefaultObjectManager_GetDefaultObject(int index);  // 140154440
 extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
 extern "C" char* TESIdleManager_GetIdleToPlay_b91d0(char* self, char* ref, void* a3, BGSKeyword* recordIn);  // 1403b91d0
@@ -689,12 +689,11 @@ extern "C" long long DAT_143242338;
 extern "C" long long DAT_143242340;
 extern "C" char DAT_143350F88[];
 namespace {
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // module TLS +0x768
 struct TagScope_140796550 {
     unsigned* slot;
     unsigned old;
     TagScope_140796550() {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = 0x50;
     }
@@ -721,22 +720,22 @@ namespace {
 struct TagScope796940 {
     unsigned old;
     TagScope796940(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
     ~TagScope796940() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }
 namespace {
 struct TagScope_1407969f0 {
     unsigned old;
-    __forceinline TagScope_1407969f0(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1407969f0(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1407969f0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }
@@ -744,22 +743,22 @@ extern "C" uintptr_t DAT_143242380;
 namespace {
 struct TagScope_140796ad0 {
     unsigned old;
-    __forceinline TagScope_140796ad0(unsigned tag /* src: GUESS (medium) */) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_140796ad0(unsigned tag /* src: GUESS (medium) */) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_140796ad0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }
 namespace {
 struct TagScope_140796b50 {
     unsigned old;
-    __forceinline TagScope_140796b50(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_140796b50(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_140796b50() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }
@@ -785,7 +784,7 @@ struct TagScope_1407972f0 {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope_1407972f0(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }
@@ -1273,7 +1272,7 @@ unsigned int MovementControllerNPC::SelectIdle(unsigned int* selector /* src: GU
                         elem->unk38 = 0;
                         elem->unk40 = 0;
                         void** strPtr = (void**)((uint64_t*)elem + 11);
-                        if (PathFollowerStatePlayIdle_LoadGame_guard > boot_tls2a08) {
+                        if (PathFollowerStatePlayIdle_LoadGame_guard > _Init_thread_epoch) {
                             crt_Init_thread_header(&PathFollowerStatePlayIdle_LoadGame_guard);
                             if (PathFollowerStatePlayIdle_LoadGame_guard == -1) {
                                 BSFixedString_ctor_b0f90((char**)&PathFollowerStatePlayIdle_LoadGame_static_BSFixedString, str_Empty_19);

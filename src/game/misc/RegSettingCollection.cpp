@@ -26,14 +26,14 @@ extern "C" int Setting_DataSize(Setting* self);  // 140fc2530
 extern "C" int Setting_DataType(const void* name);  // 140fc25d0
 extern "C" __declspec(dllimport) int strcpy_s(char*, size_t, const char*);
 extern "C" Setting* Setting_assign(void* self, const char* value);  // 140fc2390
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned DAT_14369a278;
 namespace {
 struct TagScope {
     unsigned* slot;
     unsigned old;
     TagScope() {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = 0x66;
     }

@@ -60,8 +60,8 @@ extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void AtExit_BSFixedString_41290();  // 141741290
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) unsigned tls_memContext;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 struct Variant;
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" void BSScript_FormatError_9ab10(long long a1, const char* a2, int a3, char* a4, unsigned BufferCount);  // 14149ab10
@@ -217,8 +217,8 @@ unsigned int BSScript__NF_util__NativeFunctionBase::GetVarName(unsigned int auiI
 // Returns the rc (4 = error before dispatch, 0 = ok, 2 = latent path).
 unsigned BSScript__NF_util__NativeFunctionBase::Call(long long* stackRef /* src: GUESS (high) */, SkyrimScript__Logger* errOut /* src: GUESS (medium) */, char* vm /* src: GUESS (medium) */) {
     SKD_FN(1414a9c10);
-    unsigned saved = core1_tlsAllocTag;  // src: GUESS (medium)  previous alloc tag, restored on exit
-    core1_tlsAllocTag = 0x14;
+    unsigned saved = tls_memContext;  // src: GUESS (medium)  previous alloc tag, restored on exit
+    tls_memContext = 0x14;
     unsigned rc = 4;  // src: GUESS (high)  return code, see header comment
     char serrorStr[1024] /* name src: FO4_PDB */;  // name was: buf (GUESS medium)  formatted message
     char out[1072];  // src: GUESS (medium)  message wrapper passed to sub_14149ab10
@@ -226,7 +226,7 @@ unsigned BSScript__NF_util__NativeFunctionBase::Call(long long* stackRef /* src:
         crt_sprintf_s_18990(serrorStr, 0x400, "Cannot call native function %s because the stack is NULL", (const char*)this->_name.data);
         BSScript_FormatError_9ab10(*stackRef, serrorStr, 2, out, 0x400);
         BSScript_ErrorLogger_PostError_99d90(errOut, out, 2);
-        core1_tlsAllocTag = saved;
+        tls_memContext = saved;
         return rc;  // src: GUESS (low)
     }
     unsigned long long resultVar[2] = {0, 0};  // src: GUESS (high)  result Variant
@@ -268,7 +268,7 @@ unsigned BSScript__NF_util__NativeFunctionBase::Call(long long* stackRef /* src:
                 crt_sprintf_s_18990(serrorStr, 0x400, fmt, (const char*)this->_name.data);
                 BSScript_FormatError_9ab10(*stackRef, serrorStr, rc, out, 0x400);  // src: GUESS (low)
                 BSScript_ErrorLogger_PostError_99d90(errOut, out, rc);  // src: GUESS (low)
-                if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > boot_tls2a08) {
+                if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > _Init_thread_epoch) {
                     crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
                     if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
                         BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant = 0;
@@ -283,7 +283,7 @@ unsigned BSScript__NF_util__NativeFunctionBase::Call(long long* stackRef /* src:
     }
     BSScript_Variable_Cleanup((Variant*)argVar);
     BSScript_Variable_Cleanup((Variant*)resultVar);
-    core1_tlsAllocTag = saved;
+    tls_memContext = saved;
     return rc;  // src: GUESS (low)
 }
 

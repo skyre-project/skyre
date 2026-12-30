@@ -96,11 +96,11 @@ extern "C" UserEvents* DAT_1432048d0;  // class: UserEvents (qw1: typed_globals.
 extern "C" UIMessageQueue* DAT_1421a05c0;
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
 namespace {
-extern "C" __declspec(thread) unsigned tls_tag_768;
+extern "C" __declspec(thread) unsigned tls_memContext;
 struct TagScope {
     unsigned old;
-    TagScope() : old(tls_tag_768) { tls_tag_768 = 0x46; }
-    ~TagScope() { tls_tag_768 = old; }
+    TagScope() : old(tls_memContext) { tls_memContext = 0x46; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 namespace {
@@ -207,15 +207,14 @@ struct VObj;
 extern "C" unsigned int sub_1403b2ae0(char* a);
 extern "C" bool GFxValue_ObjectInterface_GetMember(void* ctx, void* obj, const void* x, void* var, bool flag);  // 140cf5a40
 extern "C" __int64 TrainingMenu_UpdateSkillMeter(TrainingMenu* a, int b, int c);  // 140986030
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 namespace {
 struct TagScope_1409863b0 {
     unsigned old;
     TagScope_1409863b0(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_1409863b0() { core1_tlsAllocTag = old; }
+    ~TagScope_1409863b0() { tls_memContext = old; }
 };
 }
 

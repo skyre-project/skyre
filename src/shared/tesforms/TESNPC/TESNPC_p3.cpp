@@ -596,8 +596,8 @@ extern "C" float DAT_1420a8f78;
 namespace {
 struct TagScope_1403c66f0 {
     unsigned old;
-    __forceinline explicit TagScope_1403c66f0(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope_1403c66f0() { core1_tlsAllocTag = old; }
+    __forceinline explicit TagScope_1403c66f0(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope_1403c66f0() { tls_memContext = old; }
 };
 
 // stat-list node: {u32 id; u32 value; node* prev; node* next}, kept sorted by value (insert before the first
@@ -702,11 +702,11 @@ extern "C" char BSTArray_CopyTo(const void* src, void* dst) throw(...);  // 1401
 namespace {
 struct TagScope_1401ddfe0 {
     unsigned old;
-    __forceinline TagScope_1401ddfe0(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1401ddfe0(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1401ddfe0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }
@@ -2262,7 +2262,7 @@ void TESNPC::CopyTemplateArray(const char* rhs /* src: GUESS (medium) */) {
     if (arr->entries) {
         arr->unk10 = 0;
     }
-    core1_tlsAllocTag = 0x65;
+    tls_memContext = 0x65;
     BSTArray_CopyTo((char*)&((TESActorBaseData*)rhs)->factions.data, arr);
 }
 

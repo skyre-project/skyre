@@ -25,11 +25,11 @@ extern "C" long long sub_140506700(char* list, void** a2);
 namespace {
 struct TagScope_1405057e0 {
     unsigned old;
-    __forceinline TagScope_1405057e0(unsigned tag) noexcept : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1405057e0(unsigned tag) noexcept : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1405057e0() noexcept {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }

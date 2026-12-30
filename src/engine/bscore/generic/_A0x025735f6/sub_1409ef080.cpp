@@ -21,12 +21,12 @@ extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
 extern "C" void* BSScript_Internal_VirtualMachine_FindBoundObject_e9e50(void* dst, void* a, void* b);  // 1409e9e50
 
 namespace {
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // module TLS +0x768
+extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
 
 struct TagScope {
     unsigned* p;
     unsigned old;
-    TagScope() : p(&core1_tlsAllocTag), old(core1_tlsAllocTag) { *p = 0x14; }
+    TagScope() : p(&tls_memContext), old(tls_memContext) { *p = 0x14; }
     ~TagScope() { *p = old; }
 };
 

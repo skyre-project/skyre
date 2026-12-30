@@ -12,7 +12,7 @@ struct Actor;
 struct Opaque_14033c3f0_a2;
 struct Opaque_14033c3f0_a3;
 
-extern "C" __declspec(thread) char h1_tls600;  // "executing console script" flag
+extern "C" __declspec(thread) char tls_systemOutput;  // "executing console script" flag
 extern "C" void* DAT_1431dfb70;
 extern "C" unsigned char Actor_GetInjured(Actor* actor);  // 140673c80
 extern "C" void* TESObjectREFR_GetBaseFullName(void* form);  // 1402f0b30
@@ -30,7 +30,7 @@ extern "C" bool sub_14033c3f0(TESObjectREFR* self /* src: GUESS (high) */, Opaqu
         return true;
     if (Actor_GetInjured(actor))
         *result = 1.0;
-    if (h1_tls600) {
+    if (tls_systemOutput) {
         double magnitude = *result;  // src: GUESS (medium) (|result| used for the verdict)
         ConsoleLog* console = (ConsoleLog*)g_pConsoleLog;  // src: GUESS (medium) (console output target)
         if (magnitude < 0.0) magnitude = -magnitude;

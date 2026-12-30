@@ -19,10 +19,10 @@ namespace {
 struct TagScope {
     unsigned saved;  // src: GUESS (medium)
     TagScope() {
-        saved = core1_tlsAllocTag;
-        core1_tlsAllocTag = 0x4e;
+        saved = tls_memContext;
+        tls_memContext = 0x4e;
     }
-    ~TagScope() { core1_tlsAllocTag = saved; }
+    ~TagScope() { tls_memContext = saved; }
 };
 }
 

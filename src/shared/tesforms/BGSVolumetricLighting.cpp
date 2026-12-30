@@ -22,15 +22,15 @@ extern "C" unsigned int TESForm_SetInitialized(char* a, char* b);  // 1401e60b0
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
 extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(unsigned long long* out, unsigned long long size, unsigned long long align);  // 140cddf40
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 140cddfd0
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope {
     unsigned prev;
-    __forceinline TagScope(unsigned tag) : prev(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : prev(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = prev;
+        tls_memContext = prev;
     }
 };
 
@@ -55,8 +55,8 @@ __forceinline void ReadDwordField(TESFile* file /* src: GUESS (medium) */, char*
 namespace {
 struct TagScope_140263c80 {
     unsigned old;
-    __forceinline explicit TagScope_140263c80(unsigned v) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    __forceinline ~TagScope_140263c80() { core1_tlsAllocTag = old; }
+    __forceinline explicit TagScope_140263c80(unsigned v) : old(tls_memContext) { tls_memContext = v; }
+    __forceinline ~TagScope_140263c80() { tls_memContext = old; }
 };
 }
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c

@@ -141,7 +141,7 @@ extern int DAT_14369ac98;
 extern MemoryManager DAT_14369a810;
 extern char vtbl_1417e16e8[];
 extern char vtbl_1417e1408[];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 }
 namespace {
 
@@ -507,15 +507,15 @@ bool TESWeather::Load(TESFile* mod) {
                 } else if (subrecordType == 0x44414D56) {  // VMAD
                     this->LoadVMData(mod);
                 } else if (subrecordType == 0x44494445) {  // EDID
-                    unsigned saved = core1_tlsAllocTag;
-                    core1_tlsAllocTag = 0x65;
+                    unsigned saved = tls_memContext;
+                    tls_memContext = 0x65;
                     unsigned long long editorIdStorage;  // src: GUESS (medium) EDID buffer storage
                     MemoryManager_AutoScrapBuffer_ctor(&editorIdStorage, mod->actualChunkSize, 8);
                     char* editorIdBuf = (char*)editorIdStorage;  // src: GUESS (medium) EDID text buffer
                     mod->ReadData(editorIdBuf, 0x200);
                     this->SetFormEditorID(editorIdBuf);
                     MemoryManager_AutoScrapBuffer_dtor(&editorIdStorage);
-                    core1_tlsAllocTag = saved;
+                    tls_memContext = saved;
                 } else if (subrecordType == 0x444E424F) {  // OBND
                     this->LoadObjectBound(mod);
                 } else if (subrecordType == 0x4C444F4D) {  // MODL

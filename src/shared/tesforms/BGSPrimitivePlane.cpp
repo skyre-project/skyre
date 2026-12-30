@@ -14,7 +14,7 @@
 #include <math.h>
 #include "global_names.h"  // global names
 struct MemoryManager;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" void* BSOcclusionPlane_ctor_e8640(void* obj, void* rtti, float* pair, void* xmm, long long state);  // 140fe8640
 extern "C" MemoryManager DAT_14369a810;
@@ -27,7 +27,7 @@ struct TagScope {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope(unsigned tag /* src: GUESS (medium) */) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }
@@ -80,8 +80,8 @@ bool BGSPrimitivePlane::IsInside(float* aPoint /* name src: FO4_PDB */) {
 // sub_1402130a0: save TLS tag word, lazy-init singleton, allocate 0x118 and call sub_140fe8640 with the pos pair.
 void* BGSPrimitivePlane::CreateRenderObject() {
     SKD_FN(1402130a0);
-    unsigned savedTlsTag = core1_tlsAllocTag;  // src: GUESS (high) -- restored before return
-    core1_tlsAllocTag = 0x1f;
+    unsigned savedTlsTag = tls_memContext;  // src: GUESS (high) -- restored before return
+    tls_memContext = 0x1f;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     BSOcclusionPlane* obj = (BSOcclusionPlane*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x118, 0, 0);  // src: GUESS (medium) -- 0x118-byte allocation
@@ -93,7 +93,7 @@ void* BGSPrimitivePlane::CreateRenderObject() {
         posPair[1] = pairSecond;
         obj = (BSOcclusionPlane*)BSOcclusionPlane_ctor_e8640(obj, NiPoint3_ZERO, posPair, NiMatrix3_IDENTITY, -2);
     }
-    core1_tlsAllocTag = savedTlsTag;
+    tls_memContext = savedTlsTag;
     return obj;
 }
 

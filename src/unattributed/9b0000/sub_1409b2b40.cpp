@@ -67,7 +67,7 @@ struct Struct_1409b2b40_old2 {
 static_assert(sizeof(Struct_1409b2b40_old2) == 0x18, "Struct_1409b2b40_old2 layout");
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
@@ -246,7 +246,7 @@ extern "C" void sub_1409b2b40(
     unsigned keyC /* src: GUESS (medium) */,
     void* const* srcA /* src: GUESS (medium) */,
     void* const* srcB /* src: GUESS (medium) */) {
-    unsigned* tlsSlot = &core1_tlsAllocTag;  // src: GUESS (medium) saved TLS alloc tag
+    unsigned* tlsSlot = &tls_memContext;  // src: GUESS (medium) saved TLS alloc tag
     unsigned oldTag1 = *tlsSlot;  // src: GUESS (medium) previous tag, restored on exit
     *tlsSlot = 0x18;
 

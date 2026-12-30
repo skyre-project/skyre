@@ -15,12 +15,12 @@ struct Struct_1408d0fa0_unk158 {
 }
 
 namespace {
-// Struct_1408d0fa0_tls_6a0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408d0fa0_tls_6a0 {
+// Struct_1408d0fa0_currentThread: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1408d0fa0_currentThread {
     unsigned char _pad_0[0x158];
     char* threadContext;  // 158  src: GUESS (low)
 };
-static_assert(sizeof(Struct_1408d0fa0_tls_6a0) == 0x160, "Struct_1408d0fa0_tls_6a0 layout");
+static_assert(sizeof(Struct_1408d0fa0_currentThread) == 0x160, "Struct_1408d0fa0_currentThread layout");
 }
 
 namespace {
@@ -41,7 +41,7 @@ struct Struct_1408d0fa0_actor {
 static_assert(sizeof(Struct_1408d0fa0_actor) == 0x18, "Struct_1408d0fa0_actor layout");
 }
 
-extern "C" __declspec(thread) char* tls_6a0;
+extern "C" __declspec(thread) char* tls_currentThread;
 extern "C" float DAT_141b5be28;
 
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
@@ -70,7 +70,7 @@ struct RefGuard {
 }  // namespace
 
 extern "C" float sub_1408d0fa0(Struct_1408d0fa0_actor* actor /* src: GUESS (low) */) {
-    Struct_140877130* ctx = (Struct_140877130*)((Struct_1408d0fa0_unk158*)(((Struct_1408d0fa0_tls_6a0*)tls_6a0)->threadContext))->combatController;  // src: GUESS (medium) TLS context object
+    Struct_140877130* ctx = (Struct_140877130*)((Struct_1408d0fa0_unk158*)(((Struct_1408d0fa0_currentThread*)tls_currentThread)->threadContext))->combatController;  // src: GUESS (medium) TLS context object
     Struct_1408d0fa0_target* target;  // src: GUESS (medium) object whose flags are tested
     unsigned int formHandle;  // src: GUESS (medium) handle taken from ctx
     // Use the direct pointer when set, otherwise fall back to the handle

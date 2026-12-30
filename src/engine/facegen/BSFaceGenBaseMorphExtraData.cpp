@@ -44,10 +44,10 @@ namespace {
 struct TagScope {
     unsigned old;
     TagScope(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    ~TagScope() { tls_memContext = old; }
 };
 struct BaseObj {
     __forceinline BaseObj(void* d) { NiExtraData_ctor_f9aa0(this, d); }
@@ -64,7 +64,7 @@ struct Morph : BaseObj {
                         char* extra /* src: GUESS (medium) caller's extra vertex array */) : BaseObj(desc_1431e76a8) {
         BSFaceGenBaseMorphExtraData* morph = (BSFaceGenBaseMorphExtraData*)this;  // src: GUESS (medium) alias of this for field access
         *(void**)morph = vtbl_1418c02a0;
-        unsigned* slot = &core1_tlsAllocTag;  // src: GUESS (medium) alloc-tag slot
+        unsigned* slot = &tls_memContext;  // src: GUESS (medium) alloc-tag slot
         unsigned old = *slot;  // src: GUESS (medium) saved tag
         *slot = 0x54;
         BSDynamicTriShape* morphData = (BSDynamicTriShape*)((NiObject*)form)->AsDynamicTriShape();  // src: GUESS (medium) morph-data block from vfunc 0x60, a dynamic tri shape (passed to LockDynamicData); class: GUESS (confidence: medium) (read, not recorded)

@@ -11,7 +11,7 @@ struct Struct_1410cf490_wrapper {
 static_assert(sizeof(Struct_1410cf490_wrapper) == 0x10, "Struct_1410cf490_wrapper layout");
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* bhkConstraintManager_GetInfo(int cinfoType);  // 1410cf960
 extern "C" void hkReferencedObject_AddReference(char* obj);  // 140aa26b0
 
@@ -20,7 +20,7 @@ struct TagScope {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }

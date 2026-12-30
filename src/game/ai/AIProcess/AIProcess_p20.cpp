@@ -172,7 +172,7 @@ inline void action_release(char* p) {
     }
 }
 }
-extern "C" __declspec(thread) unsigned long long boot_tls658;
+extern "C" __declspec(thread) unsigned long long tls_crimeVictim;
 extern "C" char DAT_1420a0650[];
 extern "C" char DAT_1418121c8[];
 extern "C" char DAT_143275608[];
@@ -342,8 +342,8 @@ void AIProcess::UpdateDetection(Actor* skipRef /* src: GUESS (medium) */) {
 //   Runs under alloc tag 0x75.
 unsigned char AIProcess::ProcessGreet_High(Actor* actor /* src: GUESS (high) */, TESTopic* package /* src: GUESS (medium) */, TESTopicInfo* targetData /* src: GUESS (low) */, int unusedArg /* src: GUESS (low) */, char stateByte /* src: GUESS (low) */, char forceFlag /* src: GUESS (low) */, char clearState /* src: GUESS (medium) */) {
     SKD_FN(14070a780);
-    unsigned savedTlsTag = core1_tlsAllocTag;  // src: GUESS (medium)
-    core1_tlsAllocTag = 0x75;
+    unsigned savedTlsTag = tls_memContext;  // src: GUESS (medium)
+    tls_memContext = 0x75;
     this->high->unequippedArmorToSwim = stateByte;
     unsigned char result = 1;  // src: GUESS (high)
     if (clearState) this->high->isDoingSayTo = 1;
@@ -467,7 +467,7 @@ unsigned char AIProcess::ProcessGreet_High(Actor* actor /* src: GUESS (high) */,
         if (((_InterlockedExchangeAdd((volatile long*)&refCountBase->_refCount, -1) - 1) & 0x3ff) == 0)
             refCountBase->DeleteThis();
     }
-    core1_tlsAllocTag = savedTlsTag;
+    tls_memContext = savedTlsTag;
     return result;
 }
 
@@ -567,11 +567,11 @@ __forceinline void Attack(AIProcess* process, Actor* guard, Actor* intruder, War
 __forceinline void SayWarning(AIProcess* process, Actor* guard) {
     const unsigned kUnk60 = 0x60, kDialogueType = 3, kWarning = 0x31;  // the kind of the text; src: GUESS (medium)
     if (!process->high) return;
-    boot_tls658 = (unsigned long long)TESObjectCELL_GetOwner((char*)g_pPlayer->parentCell);  // for the conditions of the texts
+    tls_crimeVictim = (unsigned long long)TESObjectCELL_GetOwner((char*)g_pPlayer->parentCell);  // for the conditions of the texts
     process->high->pickNewIdle = 1;
     process->SetupSpecialIdle(guard, kUnk60, 0, 1, 0, 0);
     AIProcess_ProcessGreet_f45c0(process, guard, kDialogueType, kWarning, (long long)g_pPlayer, 0, 0, 1, 1, 0);
-    boot_tls658 = 0;
+    tls_crimeVictim = 0;
 }
 
 __forceinline int AllowedWarnings(AIProcess* process) {

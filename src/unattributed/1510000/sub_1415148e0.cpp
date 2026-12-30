@@ -24,7 +24,7 @@ extern "C" char* DAT_1420d6ba8;
 extern "C" unsigned int DAT_1420d6bb0;
 extern "C" unsigned char DAT_1420d6bb4;
 extern "C" int DAT_1433d49d0;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 namespace {
 struct StreamHolder {
@@ -54,7 +54,7 @@ extern "C" void sub_1415148e0(clib::BSTScatterTable* table /* src: GUESS (low) *
     strcat_s(dest, 0x80, "shaders\\");
 
     // One-time init of the shader table, guarded by the TLS-based once flag.
-    if (BSShaderCache_WriteEntryKeys_guard > boot_tls2a08) {
+    if (BSShaderCache_WriteEntryKeys_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&BSShaderCache_WriteEntryKeys_guard);
         if (BSShaderCache_WriteEntryKeys_guard == -1) {
             BSFixedString_ctor_b0f90(&BSShaderCache_WriteEntryKeys_static_BSFixedString, dest);

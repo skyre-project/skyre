@@ -1,12 +1,12 @@
 // mem_tag_scope_alloc_free.h -- shared helpers for bsa19 reconstructions (anonymous namespace).
 #pragma once
 #include <intrin.h>
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // module TLS +0x768 (canonical shared name)
+extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
 namespace {
 struct TagScope {
   unsigned old;
-  __forceinline TagScope(unsigned v) { old = core1_tlsAllocTag; core1_tlsAllocTag = v; }
-  __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+  __forceinline TagScope(unsigned v) { old = tls_memContext; tls_memContext = v; }
+  __forceinline ~TagScope() { tls_memContext = old; }
 };
 }
 struct MemoryManager; extern "C" MemoryManager DAT_14369a810;

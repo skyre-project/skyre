@@ -266,15 +266,15 @@ struct Struct_14016bbf0_payload {
 static_assert(sizeof(Struct_14016bbf0_payload) == 0x38, "Struct_14016bbf0_payload layout");
 }
 extern "C" void ExtraDataList_Add(void* self, void* node);  // 14017e0e0
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope_14016bbf0 {
     unsigned old;
     TagScope_14016bbf0(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_14016bbf0() { core1_tlsAllocTag = old; }
+    ~TagScope_14016bbf0() { tls_memContext = old; }
 };
 struct AutoLock {
     void* p;
@@ -303,8 +303,8 @@ extern "C" void operator_delete_sized(__int64 aw1);  // 1415a743c
 namespace {
 struct TagScope_14016d630 {
     unsigned old;
-    __forceinline TagScope_14016d630(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope_14016d630() { core1_tlsAllocTag = old; }
+    __forceinline TagScope_14016d630(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope_14016d630() { tls_memContext = old; }
 };
 
 struct Node {
@@ -339,10 +339,10 @@ extern "C" void BSSimpleList_delete_7bfd0(long long, int);  // 14017bfd0
 struct TagScope68 {
     unsigned saved;
     TagScope68() {
-        saved = h5_tlsAllocTag;
-        h5_tlsAllocTag = 0x68;
+        saved = tls_memContext;
+        tls_memContext = 0x68;
     }
-    ~TagScope68() { h5_tlsAllocTag = saved; }
+    ~TagScope68() { tls_memContext = saved; }
 };
 extern "C" char DAT_14219e538[];
 // Opaque_140170390_h: an object the code only passes on; src: SHAPE (class not known)
@@ -425,10 +425,10 @@ extern "C" void BSFixedString_write(void*, char*);  // 140eb1120
 struct TagScope65 {
     unsigned saved;
     TagScope65() {
-        saved = h5_tlsAllocTag;
-        h5_tlsAllocTag = 0x65;
+        saved = tls_memContext;
+        tls_memContext = 0x65;
     }
-    ~TagScope65() { h5_tlsAllocTag = saved; }
+    ~TagScope65() { tls_memContext = saved; }
 };
 namespace {
 // Struct_1401738f0_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix

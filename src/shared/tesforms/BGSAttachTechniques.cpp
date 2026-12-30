@@ -25,13 +25,13 @@ struct Struct_1401f6170_attachedInfo {
 static_assert(sizeof(Struct_1401f6170_attachedInfo) == 0x128, "Struct_1401f6170_attachedInfo layout");
 }
 // the thread's current memory tag; the variable sits at TLS offset 0x768
-extern "C" __declspec(thread) unsigned int g_tlsAllocTag;
+extern "C" __declspec(thread) unsigned int tls_memContext;
 namespace {
 // sets the thread's memory tag for a scope and restores the saved tag on exit
 struct TagScope1401f6170 {
     unsigned int savedTag;
-    explicit TagScope1401f6170(unsigned int tag) : savedTag(g_tlsAllocTag) { g_tlsAllocTag = tag; }
-    ~TagScope1401f6170() { g_tlsAllocTag = savedTag; }
+    explicit TagScope1401f6170(unsigned int tag) : savedTag(tls_memContext) { tls_memContext = tag; }
+    ~TagScope1401f6170() { tls_memContext = savedTag; }
 };
 }
 typedef long long (*VFq)(void*);

@@ -77,7 +77,7 @@ extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" void AtExit_SharedRandomGenerator();  // 14173f640
 
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 extern "C" float DAT_14181fe50;
 extern "C" float DAT_14185f4d4;
@@ -172,7 +172,7 @@ extern "C" unsigned int sub_141543e90(Struct_141543d00* self /* src: GUESS (medi
     float scaleY = one / frustumHeight;  // src: GUESS (low)
     scaleY += scaleY;
 
-    if (ImageSpaceEffectTemporalAA_Render_guard > boot_tls2a08) {
+    if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
         if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
             MersenneTwister_ctor(g_MersenneTwister);

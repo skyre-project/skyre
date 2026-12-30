@@ -295,15 +295,15 @@ extern "C" char DAT_14331f1a0[];
 extern "C" void NiSingleInterpController_TargetIsRequiredType(char* a);  // 140f63140
 extern "C" void crt_NiFree(char* a);  // 140eaca30
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 struct MemoryManager;
 struct NiPSysModifierCtlr;
 // 140fa0cf0
 namespace {
 struct TagScope_140f9a970 {
     unsigned old;
-    TagScope_140f9a970(unsigned v) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    ~TagScope_140f9a970() { core1_tlsAllocTag = old; }
+    TagScope_140f9a970(unsigned v) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope_140f9a970() { tls_memContext = old; }
 };
 }
 // sub_140f9b770: returns DAT_1420cf3f8 for index 0, DAT_1420cf400 for index 1, or nullptr.
@@ -336,8 +336,8 @@ struct RefObj {
 namespace {
 struct TagScope_140f9bf90 {
     unsigned old;
-    TagScope_140f9bf90(unsigned v) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    ~TagScope_140f9bf90() { core1_tlsAllocTag = old; }
+    TagScope_140f9bf90(unsigned v) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope_140f9bf90() { tls_memContext = old; }
 };
 }
 

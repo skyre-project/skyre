@@ -23,7 +23,7 @@ struct Struct_Arr_data_2 {
 extern "C" void BSScript_RefCountedRelease(void* payload);  // 1409c00e0
 extern "C" void BSFixedString_Release(void* payload);  // 140eb1100
 extern "C" void BSScript_Object_ReleaseHeld(void* payload);  // 140383b70
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct Variant {
     unsigned long long tag;  // low dword = type, bit 0 distinguishes pointer-tagged forms
@@ -108,8 +108,8 @@ struct ObjRef {
 void BSScript__Variable::Cleanup() {
     SKD_FN(141491a00);
     Variant* variant /* src: GUESS (high) */ = (Variant*)this;
-    unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (medium)
-    core1_tlsAllocTag = 0x14;
+    unsigned savedTag = tls_memContext;  // src: GUESS (medium)
+    tls_memContext = 0x14;
     unsigned typeWord = (unsigned)variant->tag;  // src: GUESS (high)
     if (typeWord - 0xb < 5 || (typeWord >= 0x10 && (variant->tag & 1))) {
         BSScript_RefCountedRelease(&variant->data);
@@ -122,7 +122,7 @@ void BSScript__Variable::Cleanup() {
         }
     }
     variant->data = 0;
-    core1_tlsAllocTag = savedTag;
+    tls_memContext = savedTag;
 }
 
 // sub_141491b00  name: BSScript::Variable::Assign  // src: LE_MAP (?Assign@Variable@BSScript@@AAEXABV12@@Z, LE matcher callgraph_seq candidate, its LE name = the FO4 name (exact key); FO4 side agrees: FO4 candidate rank 1)

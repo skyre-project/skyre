@@ -71,17 +71,17 @@ extern "C" BGSSaveFormBuffer* BGSSaveFormBuffer_ctor(BGSSaveGameBuffer* self);  
 extern "C" void BGSSaveFormBuffer_SetHeader(char* self, unsigned a, unsigned b, unsigned c, unsigned char d);  // 1406397e0
 extern "C" void BGSSaveGameBuffer_dtor(BGSSaveGameBuffer* self);  // 140639920
 extern "C" char* sub_14063aee0(void* recordOut, BGSSaveFormBuffer* srcRecord);
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 __forceinline bool Bit(unsigned v, int n) { return ((v >> n) & 1) != 0; }
 
 struct TagScope {
     unsigned old;
     __forceinline TagScope(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+    __forceinline ~TagScope() { tls_memContext = old; }
 };
 struct SaveBuffer {
     char raw[0x30];
@@ -400,7 +400,7 @@ struct Struct_140616e00_src {
 static_assert(sizeof(Struct_140616e00_src) == 0x18, "Struct_140616e00_src layout");
 }
 extern "C" void BGSSaveLoadChangesMap_GetChangeFlags(void*, void*, unsigned int);  // 140613330
-extern "C" __declspec(thread) uint8_t state_tls670;
+extern "C" __declspec(thread) uint8_t tls_threadSpecificFlags;
 namespace {
 __forceinline bool not_bit0(uint8_t v) {
     return (~v & 1) != 0;
@@ -1015,7 +1015,7 @@ void* BGSSaveLoadGame::GetChangeFlags(void* out__p, void* src__p) {
 bool BGSSaveLoadGame::ShouldRemoveChanges(const uint32_t* form /* src: GUESS (medium) */) {
     SKD_FN(140616e30);
     const BGSSaveLoadGame* saveLoadManagerState = (const BGSSaveLoadGame*)this;
-    if (not_bit0(state_tls670) && not_bit0(*(const uint8_t*)&saveLoadManagerState->globalFlags) && !bit14(form[4])) {
+    if (not_bit0(tls_threadSpecificFlags) && not_bit0(*(const uint8_t*)&saveLoadManagerState->globalFlags) && !bit14(form[4])) {
         return true;
     }
     return false;

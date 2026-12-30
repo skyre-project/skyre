@@ -88,7 +88,7 @@ extern "C" void hkpWorld_addEntityBatch(hkpWorld* w, long long* ents, int n, int
 extern "C" void hkpWorld_findInitialContactPoints(hkpWorld* self, void* p2, void* p3);  // 140b57f70
 extern "C" bool IsDynamicMotionType(int* pVal);  // 14105a590
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned int DAT_14325a844;
 extern "C" void** DAT_1420bce08;
 extern "C" unsigned char DAT_1420d17f8;
@@ -102,7 +102,7 @@ struct TagScope {
     unsigned int* slot;
     unsigned int old;
     __forceinline TagScope(unsigned int tag) {
-        unsigned int* p = &core1_tlsAllocTag;
+        unsigned int* p = &tls_memContext;
         slot = p;
         old = *p;
         *p = tag;

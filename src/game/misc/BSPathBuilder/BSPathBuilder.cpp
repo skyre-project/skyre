@@ -254,7 +254,7 @@ extern "C" char DAT_141ac2978[];
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self, const char* name);  // 140cdd7e0
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* DAT_1431eccb8;
 extern "C" unsigned char DAT_1420d4230;
 extern "C" unsigned char DAT_143350a18;
@@ -272,7 +272,7 @@ struct TagScope {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        unsigned* p = &core1_tlsAllocTag;
+        unsigned* p = &tls_memContext;
         slot = p;
         old = *p;
         *p = tag;
@@ -380,7 +380,7 @@ extern "C" char DAT_1417e1408[];
 extern "C" char DAT_141abd2d8[];
 extern "C" void* DAT_143350938;
 extern "C" int DAT_143350940;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char* BSTArrayBase_ctor(char* self);  // 140ce0970
 extern "C" char BSTArrayBase_InitialReserve(void*, void*** obj, unsigned int n, unsigned int a);  // 140ce09f0
 extern "C" long long* BSPathingRequest_GetSingleton(void);  // 1411cc020
@@ -402,7 +402,7 @@ struct AllocFunctor {
 };
 
 inline long long* GetTracker() {
-    if (BSPathBuilder_GetNullPathTracker_guard > boot_tls2a08) {
+    if (BSPathBuilder_GetNullPathTracker_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&BSPathBuilder_GetNullPathTracker_guard);
         if (BSPathBuilder_GetNullPathTracker_guard == -1) {
             g_NullPathBuilderTracker = NullPathBuilderTracker_vftable;

@@ -30,13 +30,13 @@ struct Obj;
 extern "C" void BGSEntryPoint_HandleEntryPoint(int id_, Obj* obj, ...);  // 14038cff0
 extern "C" Actor* MagicTarget_GetTargetAsActor(Obj* p);  // 1405d26e0
 extern "C" void ActiveEffect_AdjustForPerks(Obj* self, Obj* a, Obj* b);  // 1405baed0
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScopePtr {
     unsigned* slot;
     unsigned old;
     __forceinline TagScopePtr(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }

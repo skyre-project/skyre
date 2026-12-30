@@ -83,7 +83,7 @@ struct RefObj;
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void* hkpCapsuleShape_ctor_3b6e0(void* obj, void* a, void* b, float radius);  // 140b3b6e0
 extern "C" unsigned int DAT_14325a844;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* bhkConvexShape_LoadBinary(bhkConvexShape* self, BSStream* stream);  // 141083c10
 extern "C" char DAT_141867590[];
 extern "C" void operator_delete_sized(void* block, unsigned int size) throw(...);  // 1415a743c
@@ -182,8 +182,8 @@ namespace {
 // sets the thread's allocation tag for a scope
 struct AllocTagScope1410886e0 {
     unsigned int previous;
-    AllocTagScope1410886e0(unsigned int tag) { previous = core1_tlsAllocTag; core1_tlsAllocTag = tag; }
-    ~AllocTagScope1410886e0() { core1_tlsAllocTag = previous; }
+    AllocTagScope1410886e0(unsigned int tag) { previous = tls_memContext; tls_memContext = tag; }
+    ~AllocTagScope1410886e0() { tls_memContext = previous; }
 };
 }
 
@@ -221,15 +221,15 @@ long long bhkCapsuleShape::Init(float* capsuleDesc /* src: GUESS (medium) */) {
     ptA[3] = capsuleDesc[7];
     float radius = capsuleDesc[1];  // src: GUESS (high) read from desc+0x4
 
-    unsigned oldTag = core1_tlsAllocTag;  // src: GUESS (medium) saved to restore after alloc
-    core1_tlsAllocTag = 0x35;
+    unsigned oldTag = tls_memContext;  // src: GUESS (medium) saved to restore after alloc
+    tls_memContext = 0x35;
     void** router = *(void***)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);  // src: GUESS (medium) allocator router
     hkpCapsuleShape* mem = (hkpCapsuleShape*)(char*)((hkMemoryAllocator*)router)->blockAlloc(0x50);  // src: GUESS (medium) raw block for hkpCapsuleShape; class: RECORDED (receiver seen in the original game)
     mem->memSizeAndFlags = 0x50;
     void* shape = hkpCapsuleShape_ctor_3b6e0(mem, ptA, ptB, radius);  // src: GUESS (medium) constructed capsule
     this->SetReferencedObject((hkReferencedObject*)shape);  // vtbl 025 SetReferencedObject
     hkReferencedObject_RemoveReference((RefObj*)shape);
-    core1_tlsAllocTag = oldTag;
+    tls_memContext = oldTag;
     return ((long long (*)(void*, void*))(*(const bhkCapsuleShape_vtbl**)this)->PostInit)(this, capsuleDesc);  // vtbl 031, unnamed slot
 }
 

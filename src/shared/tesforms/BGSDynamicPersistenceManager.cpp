@@ -78,14 +78,14 @@ static_assert(sizeof(Struct_140204ba0_dst) == 0x10, "Struct_140204ba0_dst layout
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer(void*, void*);  // 14017ebe0
 extern "C" unsigned _tls_index;
 namespace {
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 struct TagScope {
     unsigned old;  // src: GUESS (medium) (saved previous alloc tag)
     TagScope(unsigned t /* src: GUESS (medium) */) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = t;
+        old = tls_memContext;
+        tls_memContext = t;
     }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    ~TagScope() { tls_memContext = old; }
 };
 struct KeyRef {
     char* p;  // src: GUESS (low) (refcounted object pointer, release via vtbl slot 1)

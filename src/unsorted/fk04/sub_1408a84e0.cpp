@@ -1,7 +1,7 @@
 // name: CombatBehaviorTreeNodeObjectBase<CombatBehaviorFleeToCover>::GetType  // src: LE_MAP (?GetType@?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorFleeToCover@@@@UBEABVBSFixedString@@XZ, matched by vtable slot 0x9 of ?$CombatBehaviorTreeNodeObjectBase@VCombatBehaviorFleeToCover@@ +1 more)
 // sub_1408a84e0: thread-safe static BSFixedString("CombatBehaviorTreeNodeObject") getter
 #include "global_names.h"  // global names
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char* DAT_1432552d8;
 extern "C" int DAT_1432552e0;
 
@@ -23,7 +23,7 @@ struct InitThreadGuard {
 }  // namespace
 
 extern "C" char** sub_1408a84e0() {
-    if (CombatBehaviorTreeNodeObjectBase_GetType_a84e0_guard > boot_tls2a08) {
+    if (CombatBehaviorTreeNodeObjectBase_GetType_a84e0_guard > _Init_thread_epoch) {
         InitThreadGuard guard;
         if (CombatBehaviorTreeNodeObjectBase_GetType_a84e0_guard == -1) {
             BSFixedString_ctor_b0f90(&CombatBehaviorTreeNodeObjectBase_GetType_a84e0_static_data, "CombatBehaviorTreeNodeObject");

@@ -24,12 +24,12 @@ extern "C" void sub_1402925b0(char* a1, int gridX, int gridY);
 extern "C" TES* DAT_1432303b8;
 extern "C" int DAT_14207b628;
 extern "C" int DAT_142079eb0;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag /* src: GUESS (high) alloc tag to install */) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+    __forceinline TagScope(unsigned tag /* src: GUESS (high) alloc tag to install */) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope() { tls_memContext = old; }
 };
 }
 typedef long long (*fn_t)(void*, int, void*);
@@ -56,11 +56,11 @@ namespace {
 
 struct TagScope_140311120 {
     unsigned old;
-    __forceinline TagScope_140311120(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_140311120(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_140311120() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -100,11 +100,11 @@ namespace {
 
 struct TagScope_1403130e0 {
     unsigned old;
-    __forceinline TagScope_1403130e0(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1403130e0(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1403130e0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 

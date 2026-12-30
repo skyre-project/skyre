@@ -16,13 +16,13 @@ extern "C" int DAT_1420bac44;
 extern "C" int DAT_1420bac48;
 extern "C" int DAT_1420bac4c;
 
-extern "C" __declspec(thread) unsigned int tls_alloc_tag;  // which part of the game allocates memory on this thread
+extern "C" __declspec(thread) unsigned int tls_memContext;  // which part of the game allocates memory on this thread
 
 namespace {
 struct TagScope {
     unsigned int saved;
-    TagScope(unsigned int tag) : saved(tls_alloc_tag) { tls_alloc_tag = tag; }
-    ~TagScope() { tls_alloc_tag = saved; }
+    TagScope(unsigned int tag) : saved(tls_memContext) { tls_memContext = tag; }
+    ~TagScope() { tls_memContext = saved; }
 };
 }
 

@@ -129,8 +129,8 @@ struct GarbageCollector;
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
-extern "C" __declspec(thread) unsigned bsa30_tls670;
-extern "C" __declspec(thread) unsigned bsa30_tls674;
+extern "C" __declspec(thread) unsigned tls_threadSpecificFlags;
+extern "C" __declspec(thread) unsigned tls_outOfMemPasses;
 extern "C" Main* DAT_143230530;
 extern "C" TES* DAT_1432303b8;
 extern "C" GarbageCollector* DAT_14219e5d0;
@@ -574,7 +574,7 @@ int MemoryManager::ProcessMemoryProblemImpl(IMemoryStoreBase* unusedArg /* src: 
     }
     switch (stepState) {
     case 0:
-        bsa30_tls674 = 0;
+        tls_outOfMemPasses = 0;
         if (isMainThread) TES_CleanUpUnusedTextures(g_tes, 0);
         break;
     case 1:
@@ -585,8 +585,8 @@ int MemoryManager::ProcessMemoryProblemImpl(IMemoryStoreBase* unusedArg /* src: 
         break;
     case 5:
         if (isMainThread) {
-            unsigned char oldTlsBit = bsa30_tls670;  // src: GUESS (low)
-            bsa30_tls670 &= 0xfffffffeu;
+            unsigned char oldTlsBit = tls_threadSpecificFlags;  // src: GUESS (low)
+            tls_threadSpecificFlags &= 0xfffffffeu;
             SetCurrentThreadFlag(g_pGarbageCollector, 0);
             if (TES_ClearOldestBufferedCell(g_tes) == 0)
                 g_tes->PurgeBufferedCells();
@@ -708,7 +708,7 @@ int MemoryManager::ProcessMemoryProblemImpl(IMemoryStoreBase* unusedArg /* src: 
         MemoryManager_CleanCompactingStore(memMgr, 0);
         if (!isMainThread) {
             ((Struct_14063b4b0*)this)->unk464 = 5;
-            unsigned* tls674Ptr = &bsa30_tls674;  // src: GUESS (medium)
+            unsigned* tls674Ptr = &tls_outOfMemPasses;  // src: GUESS (medium)
             if (*tls674Ptr < 5000) {
                 Sleep(1);
                 *tls674Ptr = *tls674Ptr + 1;
@@ -857,7 +857,7 @@ void* MemoryManager::Allocate(size_t size /* src: GUESS (medium) */, unsigned al
     SKD_FN(140cde250);
     void* zeroSizeSentinel = (*(void**)&IsZeroAlloc_pZeroAddress);  // src: GUESS (medium)
     IMemoryHeap_140cde250* defaultHeap = (IMemoryHeap_140cde250*)((MemoryManager*)this)->heapsByContext[2];  // src: GUESS (medium)
-    int threadSlot = core1_tlsAllocTag;  // src: GUESS (medium)
+    int threadSlot = tls_memContext;  // src: GUESS (medium)
     IMemoryHeap_140cde250* threadHeap = ((IMemoryHeap_140cde250**)(((unsigned char*)&((MemoryManager*)this)->heapsByContext)))[(long long)threadSlot];  // src: GUESS (medium)
     if (g_MemoryManager_Allocate_size_align_aligned_flag != 0 || defaultHeap == 0) {
         if (aligned)
@@ -871,7 +871,7 @@ void* MemoryManager::Allocate(size_t size /* src: GUESS (medium) */, unsigned al
     char useCrtFallback = 0;  // src: GUESS (medium)
     unsigned oomState = 0;  // src: GUESS (medium)
     IMemoryHeap_140cde250* chosenHeap = threadHeap ? threadHeap : defaultHeap;  // src: GUESS (medium)
-    core1_tlsAllocFlag = 0;
+    tls_allowSizeRestrictedHeapUse = 0;
     for (;;) {
         void* result = 0;  // src: GUESS (medium)
         // mm+0x449 is MemoryManager::allowPoolUse

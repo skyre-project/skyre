@@ -241,7 +241,7 @@ extern "C" char DAT_1431df300[];
 extern "C" char DAT_143223e18[];
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" char DAT_143242650[];
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 
 // NiPointer<NiAVObject>: refcount at +8, DeleteThis at vtable slot 1
@@ -521,7 +521,7 @@ struct Struct_1407f3080_list {
 };
 static_assert(sizeof(Struct_1407f3080_list) == 0x38, "Struct_1407f3080_list layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" int DAT_143252974;
 extern "C" float DAT_143252970;
 extern "C" char DAT_1420a4ad0[];
@@ -678,7 +678,7 @@ void MissileProjectile::ProcessStick() {
             TESAmmo* ammoRecord = this->ammoSource;  // src: GUESS (low)
             if (ammoRecord && ((~(ammoRecord->data_110.flags >> 1)) & 1) != 0) {
                 BGSKeywordForm* form = &static_cast<BGSKeywordForm&>(*ammoRecord);  // src: GUESS (low)
-                if (*(int*)Papyrus_ObjectReference_Say_guard > boot_tls2a08) {
+                if (*(int*)Papyrus_ObjectReference_Say_guard > _Init_thread_epoch) {
                     crt_Init_thread_header((int*)Papyrus_ObjectReference_Say_guard);
                     if (*(int*)Papyrus_ObjectReference_Say_guard == -1) {
                         BGSDefaultObjectManager_ctor(g_BGSDefaultObjectManager);
@@ -696,7 +696,7 @@ void MissileProjectile::ProcessStick() {
                     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&shooterHandle, &shooter);
                     if (shooter && shooter == *(char**)TESObjectREFR_pPlayerRefr)
                         BGSEntryPoint_HandleEntryPoint(0x15, g_pPlayer, &chance);
-                    if (*(int*)ImageSpaceEffectTemporalAA_Render_guard > boot_tls2a08) {
+                    if (*(int*)ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
                         crt_Init_thread_header((int*)ImageSpaceEffectTemporalAA_Render_guard);
                         if (*(int*)ImageSpaceEffectTemporalAA_Render_guard == -1) {
                             MersenneTwister_ctor(g_MersenneTwister);
@@ -916,7 +916,7 @@ unsigned long long MissileProjectile::Initialize3D() {
 // dynamic: position/transform refresh, collision layer of the shooter, impulse from its velocity * 0.5 * mass.
 void MissileProjectile::ProcessImpale() {
     SKD_FN(1407f3080);
-    if (MissileProjectile_ProcessImpale_guard > boot_tls2a08) {
+    if (MissileProjectile_ProcessImpale_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&MissileProjectile_ProcessImpale_guard);
         if (MissileProjectile_ProcessImpale_guard == -1) {
             MissileProjectile_ProcessImpale_static_float = ((Struct_1407f3080_DAT_1420a4ad0*)Setting_fCombatMissileImpaleDepth)->impaleDepth;
@@ -1117,8 +1117,8 @@ void MissileProjectile::ProcessImpale() {
                     bhkNiCollisionObject* tc = (bhkNiCollisionObject*)((char* (*)(void* obj))NiAVObject_GetCollisionObject)(target);
                     bhkRefObject* body = (bhkRefObject*)(tc ? ((char* (*)(char* collisionObject))bhkCollisionObject_func)((char*)tc) : 0);
                     if (tc && body && ((char*)body) != (char*)mine) {
-                        unsigned oldTag = core1_tlsAllocTag;
-                        core1_tlsAllocTag = 0x32;
+                        unsigned oldTag = tls_memContext;
+                        tls_memContext = 0x32;
                         struct {
                             void* vt;  // rbp+0x50
                             void* data;  // +0x58
@@ -1287,7 +1287,7 @@ void MissileProjectile::ProcessImpale() {
                             Release(shooter);
                         ci.vt = vtbl_141864f48;
                         hkConstraintCinfo_SetData(&ci, 0);
-                        core1_tlsAllocTag = oldTag;
+                        tls_memContext = oldTag;
                     }
                 }
             }

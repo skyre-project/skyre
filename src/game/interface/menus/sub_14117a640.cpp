@@ -25,7 +25,7 @@ static_assert(sizeof(Struct_14117a640_self) == 0x30, "Struct_14117a640_self layo
 extern "C" void UIMessageQueue_AddScaleformEvent(void* sink /* src: GUESS (medium) */, void* event /* src: GUESS (medium) */);  // 14116eca0
 extern "C" char* BSInputEventPool_AddMouseEvent(char* self, int a, int b, float c, float d, float e, int f);  // 141172c40
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
 extern "C" char* DAT_143210e30;
 
@@ -33,11 +33,11 @@ namespace {
 
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag /* src: GUESS (medium) */) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag /* src: GUESS (medium) */) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 

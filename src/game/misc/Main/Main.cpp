@@ -505,7 +505,7 @@ extern "C" void TaskQueueInterface_Instantiate(void* a, void* b);  // 1406697c0
 extern "C" void SetThreadName_aed40(unsigned id, const char* name);  // 140eaed40
 extern "C" char* BSWin32GamerProfile_GetSingleton();  // 140cfac80
 extern "C" void BSTEventSource_BSGamerProfileEvent_RegisterSink(void* a, void* b);  // 1405b9800
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct FS {
     void* p;
@@ -633,11 +633,11 @@ namespace {
 
 struct TagScope {
     unsigned int old;
-    __forceinline TagScope(unsigned int tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned int tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -920,11 +920,11 @@ namespace {
 
 struct TagScope_140658870 {
     unsigned old;
-    __forceinline TagScope_140658870(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_140658870(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_140658870() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -1104,8 +1104,8 @@ Main* Main::Construct(long long hwnd /* src: GUESS (medium) */, long long hInsta
     *(short*)&this->onIdle = 0;
     *(char*)&this->freezeTime = 0;
     g_fCameraFOV = 0.0f;
-    unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (low)
-    core1_tlsAllocTag = 0x20;
+    unsigned savedTag = tls_memContext;  // src: GUESS (low)
+    tls_memContext = 0x20;
 
     RefSwap(g_pBSShaderAccumulator_3, NewObj180(0x63));
     RefSwap(g_pBSShaderAccumulator_2, NewObj180(0x63));
@@ -1187,7 +1187,7 @@ Main* Main::Construct(long long hwnd /* src: GUESS (medium) */, long long hInsta
         }
         g_pHeapHolder_2 = r;
     }
-    core1_tlsAllocTag = savedTag;
+    tls_memContext = savedTag;
 
     TaskQueueInterface_Instantiate(taskQueue, secondaryTaskQueue);
     if (ReleaseSemaphore(this->taskQueue.semaphore.handle, 1, 0)) _InterlockedIncrement((volatile long*)&this->taskQueue.semaphore.size);
@@ -1199,8 +1199,8 @@ Main* Main::Construct(long long hwnd /* src: GUESS (medium) */, long long hInsta
     this->threadHandle = 0;
     SetThreadName_aed40(threadId, "Main");
 
-    unsigned tag2 = core1_tlsAllocTag;
-    core1_tlsAllocTag = 0x46;
+    unsigned tag2 = tls_memContext;
+    tls_memContext = 0x46;
     BSDirectInputManager* t = g_pBSDirectInputManager;
     if (!t) {
         g_Main_ctor_qword_4 = 0;
@@ -1218,7 +1218,7 @@ Main* Main::Construct(long long hwnd /* src: GUESS (medium) */, long long hInsta
     Console_InitModifierKeyCodes();
     if (!g_pMenuControls) g_pMenuControls = (long long)g_MenuControls.Construct();
     if (!PlayerControls_pInstance) PlayerControls_pInstance = (long long)g_PlayerControls.Ctor();
-    core1_tlsAllocTag = tag2;
+    tls_memContext = tag2;
 
     BSTEventSource* eventSource = (BSTEventSource*)g_Main_ctor_pBSTEventSource;  // src: GUESS (confidence: medium)
     if (!eventSource) {
@@ -1264,8 +1264,8 @@ Main* Main::Construct(long long hwnd /* src: GUESS (medium) */, long long hInsta
         g_pBGSAnimSoundStateManager = (long long)g_BGSAnimSoundStateManager;
     }
 
-    unsigned tag3 = core1_tlsAllocTag;
-    core1_tlsAllocTag = 0x2b;
+    unsigned tag3 = tls_memContext;
+    tls_memContext = 0x2b;
     {
         Cfg cfg;
         BSFixedString_ctor_b1040(&cfg, InputEvent_QUserEvent_7eed0());
@@ -1312,7 +1312,7 @@ Main* Main::Construct(long long hwnd /* src: GUESS (medium) */, long long hInsta
     }
     sub_1406632b0((char*)BGSPlayerMusicChanger::GetSingleton() + 0x10, musicManager);
     BSAudioManager_InitAudioPlatform();
-    core1_tlsAllocTag = tag3;
+    tls_memContext = tag3;
     ::BSTEventSource_BSGamerProfileEvent_RegisterSink(BSWin32GamerProfile_GetSingleton() + 8, &(*(void**)&static_cast<BSTEventSinkT<BSGamerProfileEvent>&>(*this)));
     return this;
 }
@@ -1379,11 +1379,11 @@ unsigned int Main::Init(Opaque_140655580_a2* sceneRoot /* src: GUESS (medium) */
         *(void**)&BGSStoryTeller_pInstance = BGSStoryTeller_ctor(g_BGSStoryTeller);
     }
 
-    unsigned int old3 = core1_tlsAllocTag;
-    core1_tlsAllocTag = 0x6B;
+    unsigned int old3 = tls_memContext;
+    tls_memContext = 0x6B;
     void* listHandle = nullptr;  // src: GUESS (low)
     NiAVObject_Update((void**)sceneRoot, &listHandle);
-    core1_tlsAllocTag = old3;
+    tls_memContext = old3;
 
     bool found = false;
     char* arr[10];
@@ -1452,7 +1452,7 @@ unsigned int Main::Init(Opaque_140655580_a2* sceneRoot /* src: GUESS (medium) */
             g_Main_float_4 = 0.0f;
         }
     }
-    core1_tlsAllocTag = old3;
+    tls_memContext = old3;
     return retCode;  // src: GUESS (low)
 }
 
@@ -2341,12 +2341,12 @@ long long Main::OnIdle_UpdateProcessLists(void* unused__p) {
 void Main::OnIdle_UpdatePathingAndNavMesh(void* arg__p) {
     SKD_FN(140659a50);
     Opaque_140659a50_arg* arg /* src: GUESS (low) */ = (Opaque_140659a50_arg*)arg__p;
-    unsigned old = core1_tlsAllocTag;  // src: GUESS (high) (saved tag, restored at end)
-    core1_tlsAllocTag = 0x4E;
+    unsigned old = tls_memContext;  // src: GUESS (high) (saved tag, restored at end)
+    tls_memContext = 0x4E;
     // freezeTime (+0x16) gates the dispatch; when clear, dispatch the call
     if (!this->freezeTime)
         ((void (*)(void* a1, void* a2))BSPathManager_Update)(((Struct_140650a90 * (*)()) BSPathManager_GetSingleton)(), arg);
-    core1_tlsAllocTag = old;
+    tls_memContext = old;
 }
 
 // sub_14065c0f0  name: Main::InitSky  // src: FO4_PDB (order: between 14065c000 and 14065c310; position, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 528, here 525)
@@ -2354,7 +2354,7 @@ void Main::OnIdle_UpdatePathingAndNavMesh(void* arg__p) {
 // static
 unsigned Main::InitSky() {
     SKD_FN(14065c0f0);
-    TagScope_14065c0f0 scope(&core1_tlsAllocTag, 0x5D);  // src: GUESS (high) (RAII tag restore)
+    TagScope_14065c0f0 scope(&tls_memContext, 0x5D);  // src: GUESS (high) (RAII tag restore)
 
     (*(Sky**)&Main_pSky)->Initialize((Opaque_140411970_rootOverride__p*)Main_spSkyRoot, (NiFogProperty*)Main_spFog);
     {

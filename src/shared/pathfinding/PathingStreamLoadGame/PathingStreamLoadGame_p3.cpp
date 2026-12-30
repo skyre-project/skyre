@@ -6,7 +6,7 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 struct MovementControllerAI;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" int DAT_1432504e8;
 extern "C" char DAT_14324fec8[];
 extern "C" uint64_t DAT_14324fecc;
@@ -47,7 +47,7 @@ bool PathingStreamLoadGame::sub_1407acda0(volatile long** outRef /* src: GUESS (
     if (lookupKey != 0) {
         volatile long* newObj = nullptr;  // src: GUESS (medium)
         // One-time guarded initialisation of the factory table.
-        if (ResolveFactoryObjectRef_guard > boot_tls2a08) {
+        if (ResolveFactoryObjectRef_guard > _Init_thread_epoch) {
             crt_Init_thread_header(&ResolveFactoryObjectRef_guard);
             if (ResolveFactoryObjectRef_guard == -1) {
                 memset(ResolveFactoryObjectRef_static_data_2, 0, 0x620);

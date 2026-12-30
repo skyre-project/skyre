@@ -68,7 +68,7 @@ extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long lo
 extern "C" volatile signed __int32** NiTArray_NiPointer_NiTMallocInterface_RemoveAt(char* table, volatile signed __int32** out, unsigned int index);  // 140fe1e70
 extern "C" void NiTArray_NiPointer_NiTMallocInterface_Compact(char* self);  // 140fe1c80
 extern "C" void dtor_1417b2430();
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 
 struct RefObj {
@@ -275,7 +275,7 @@ void BSPSysArrayEmitter::ProcessClone(NiCloningProcess* arCloneData /* name src:
                             ++matched;
                             RefObj keepAlive(raw);  // src: GUESS (low)
 
-                            if (NiTObjectArray_SetAtGrow_guard > boot_tls2a08) {
+                            if (NiTObjectArray_SetAtGrow_guard > _Init_thread_epoch) {
                                 crt_Init_thread_header(&NiTObjectArray_SetAtGrow_guard);
                                 if (NiTObjectArray_SetAtGrow_guard == -1) {
                                     (*(volatile signed __int32**)&NiTObjectArray_SetAtGrow_static_pNiRefObject) = 0;

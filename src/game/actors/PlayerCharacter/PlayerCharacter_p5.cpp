@@ -1393,7 +1393,7 @@ extern "C" void AtExit_SharedRandomGenerator();  // 14173f640
 extern "C" int DAT_14219f1dc;
 extern "C" unsigned DAT_14219e810[];
 extern "C" char DAT_1420ad650[];
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" void ProcessLists_MoveActorsToJailMarker(void*, void*, void*, int);  // 140781620
 extern "C" char* TESObjectREFR_GetTeleport(char* a);  // 140301090
 extern "C" void sub_140772a10(char* a);
@@ -2606,8 +2606,8 @@ bool PlayerCharacter::GetDropPoint(const int16_t* boundObject /* src: GUESS (med
         }
 
         if (canTestPhantom) {
-            unsigned savedTag = core1_tlsAllocTag;
-            core1_tlsAllocTag = 0x35;
+            unsigned savedTag = tls_memContext;
+            tls_memContext = 0x35;
 
             if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -2719,7 +2719,7 @@ bool PlayerCharacter::GetDropPoint(const int16_t* boundObject /* src: GUESS (med
                     hkContainerHeapAllocator_s_alloc, cinfo.propData, freeBytes);
             }
 
-            core1_tlsAllocTag = savedTag;
+            tls_memContext = savedTag;
         }
 
         hitCollector.vftable = vtbl_1417fde48;
@@ -2763,8 +2763,8 @@ bool PlayerCharacter::GetDropPoint(const int16_t* boundObject /* src: GUESS (med
 // result is only spilled to temporaries; the anchor written is DAT_1419ba670), so it is not reproduced.
 bhkMouseSpringAction* PlayerCharacter::CreateMouseSpring(char* ref /* src: GUESS (medium) */, int grabType /* src: GUESS (high) */, float distance /* src: GUESS (high) */, bool forceGrab /* src: GUESS (medium) */) {
     SKD_FN(140752630);
-    unsigned savedTag = core1_tlsAllocTag;
-    core1_tlsAllocTag = 0x31;
+    unsigned savedTag = tls_memContext;
+    tls_memContext = 0x31;
 
     bhkMouseSpringAction* action = nullptr;  // hkRefPtr-style local, released on the way out  // src: GUESS (high)
     bhkSerializable* ret = nullptr;  // src: GUESS (high)
@@ -3161,7 +3161,7 @@ set_flag:
 done:
     if (action && _InterlockedExchangeAdd((volatile long*)&action->_refCount, -1) == 1)
         ((NiRefObject*)action)->DeleteThis();
-    core1_tlsAllocTag = savedTag;
+    tls_memContext = savedTag;
     return (bhkMouseSpringAction*)ret;
 }
 
@@ -4085,7 +4085,7 @@ bool PlayerCharacter::AttemptPickpocket(TESObjectREFR* targetRef /* src: GUESS (
     float thiefSkill = ActorValueOwner_GetClampedActorValue(&static_cast<ActorValueOwner&>(*this), 0xd);  // src: GUESS (medium)
     int chance = AiFormulas_ComputePickpocketSuccess(thiefSkill, targetSkill, value, weight, player, target, detected, item);  // src: GUESS (high)
 
-    if (ImageSpaceEffectTemporalAA_Render_guard > boot_tls2a08) {
+    if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
         if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
             MersenneTwister_ctor((char*)g_MersenneTwister);
@@ -4995,7 +4995,7 @@ __forceinline void UpdateChase() {
 
 // The settings do not change while the game runs, so these two are static.
 __forceinline bool DependsOnHealth() {
-    if (PlayerCharacter_UpdateTimers_guard > boot_tls2a08) {
+    if (PlayerCharacter_UpdateTimers_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&PlayerCharacter_UpdateTimers_guard);
         if (PlayerCharacter_UpdateTimers_guard == -1) {
             PlayerCharacter_UpdateTimers_static_flag = fPlayerHealthHeartbeatSlow != fPlayerHealthHeartbeatFast && fLowHealthIModStrengthMax_Display != fLowHealthIModStrengthMin_Display;
@@ -5005,7 +5005,7 @@ __forceinline bool DependsOnHealth() {
     return PlayerCharacter_UpdateTimers_static_flag != 0;
 }
 __forceinline float StrengthPerHealth(bool dependsOnHealth) {
-    if (PlayerCharacter_UpdateTimers_guard_2 > boot_tls2a08) {
+    if (PlayerCharacter_UpdateTimers_guard_2 > _Init_thread_epoch) {
         crt_Init_thread_header(&PlayerCharacter_UpdateTimers_guard_2);
         if (PlayerCharacter_UpdateTimers_guard_2 == -1) {
             PlayerCharacter_UpdateTimers_static_float = dependsOnHealth

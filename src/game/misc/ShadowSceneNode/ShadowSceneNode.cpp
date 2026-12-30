@@ -284,10 +284,10 @@ namespace {
 struct TagScope_14150c810 {
     unsigned old;
     __forceinline TagScope_14150c810(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    __forceinline ~TagScope_14150c810() { core1_tlsAllocTag = old; }
+    __forceinline ~TagScope_14150c810() { tls_memContext = old; }
 };
 struct RecLockGuard {
     unsigned* l;
@@ -400,10 +400,10 @@ namespace {
 struct TagScope_141510940 {
     unsigned old;
     __forceinline TagScope_141510940(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    __forceinline ~TagScope_141510940() { core1_tlsAllocTag = old; }
+    __forceinline ~TagScope_141510940() { tls_memContext = old; }
 };
 }
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
@@ -682,8 +682,8 @@ constexpr unsigned kNoIndex = 0xFFFFFFFF;
 
 struct PortalTagScope {
     unsigned old;
-    __forceinline PortalTagScope() : old(core1_tlsAllocTag) { core1_tlsAllocTag = kTag; }
-    __forceinline ~PortalTagScope() { core1_tlsAllocTag = old; }
+    __forceinline PortalTagScope() : old(tls_memContext) { tls_memContext = kTag; }
+    __forceinline ~PortalTagScope() { tls_memContext = old; }
 };
 
 // BSScrapArray<BSMultiBoundRoom*>
@@ -950,7 +950,7 @@ unsigned* ShadowSceneNode::UpdateRoomAndPortalVisibility(BSMultiBoundRoom* start
     walk.Start(viewPlanes);
     while (rooms.size)
         walk.Visit(rooms.TakeFirst());
-    return &core1_tlsAllocTag;
+    return &tls_memContext;
 }
 
 // sub_141510940  name: ShadowSceneNode::BuildSharedCompoundFrustum  // src: COMMONLIB (CommonLibSSE-po3)

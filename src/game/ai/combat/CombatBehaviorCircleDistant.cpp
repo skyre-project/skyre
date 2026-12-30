@@ -34,12 +34,12 @@ struct Struct_140885af0_unk158 {
 static_assert(sizeof(Struct_140885af0_unk158) == 0x28, "Struct_140885af0_unk158 layout");
 }
 namespace {
-// Struct_140885af0_ptr_tls6a0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140885af0_ptr_tls6a0 {
+// Struct_140885af0_currentThread: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140885af0_currentThread {
     unsigned char _pad_0[0x158];
     char* controller;  // 158  src: GUESS (medium)
 };
-static_assert(sizeof(Struct_140885af0_ptr_tls6a0) == 0x160, "Struct_140885af0_ptr_tls6a0 layout");
+static_assert(sizeof(Struct_140885af0_currentThread) == 0x160, "Struct_140885af0_currentThread layout");
 }
 namespace {
 // Struct_140885af0_newReq: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -68,7 +68,7 @@ extern "C" float DAT_1419675c0;
 extern "C" float DAT_141b5be14;
 extern "C" __m128 DAT_141b5c730;
 extern "C" float DAT_1420a1e70;
-extern "C" __declspec(thread) char* ptr_tls6a0;
+extern "C" __declspec(thread) char* tls_currentThread;
 namespace {
 
 struct HandlePair {
@@ -114,7 +114,7 @@ extern "C" bool CombatBehavior_CheckTargetChanged(void* a);
 extern "C" unsigned int DAT_14369a278;
 namespace {
 // Resolves the current thread's behavior-thread object from TLS slot +0x6a0.
-__forceinline char* tls_6a0() {
+__forceinline char* CurrentBehaviorThread() {
     char* base = *(char**)(__readgsqword(0x58) + (uint64_t)g_tls_index * 8);
     return *(char**)(base + 0x6a0);
 }
@@ -125,7 +125,7 @@ __forceinline char* tls_6a0() {
 void CombatBehaviorCircleDistant::Enter() {
     SKD_FN(140885af0);
     CombatBehaviorCircleDistant* outReq /* src: GUESS (medium) */ = this;
-    Struct_140882580* tlsBlock = (Struct_140882580*)ptr_tls6a0;  // src: GUESS (medium)
+    Struct_140882580* tlsBlock = (Struct_140882580*)tls_currentThread;  // src: GUESS (medium)
     CombatThreadContext* ctx = (CombatThreadContext*)((Struct_140885af0_unk158*)tlsBlock->combatThread)->context;  // src: GUESS (medium)
     unsigned int attempt = 0;  // src: GUESS (high)
 
@@ -147,7 +147,7 @@ void CombatBehaviorCircleDistant::Enter() {
     if (handle1) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handlePair1.handle, &guard1.ref);
         actor = (Actor*)guard1.ref;
-        tlsBlock = (Struct_140882580*)ptr_tls6a0;
+        tlsBlock = (Struct_140882580*)tls_currentThread;
     }
     guard1.ptr = (char*)actor;
 
@@ -201,7 +201,7 @@ void CombatBehaviorCircleDistant::Enter() {
                 float radius = actor->GetBoundRadius();  // src: GUESS (medium)
                 radius = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(radius), _mm_set_ss(fCombatCircleMinMovementDistance)));
 
-                CombatController* navCtx = (CombatController*)(((Struct_140885af0_unk158_b*)(((Struct_140885af0_ptr_tls6a0*)ptr_tls6a0)->controller))->combatController);  // src: GUESS (medium)
+                CombatController* navCtx = (CombatController*)(((Struct_140885af0_unk158_b*)(((Struct_140885af0_currentThread*)tls_currentThread)->controller))->combatController);  // src: GUESS (medium)
                 flipDir ^= 1;
                 float fParam = CombatPath_CalculateSpeed_d9bb0((char*)actor, 1, (int)flipDir + 2);  // src: GUESS (low)
                 if (CombatController_CheckStraightPath(navCtx, candPos, fParam, radius)) {
@@ -227,7 +227,7 @@ void CombatBehaviorCircleDistant::Enter() {
     }
 
     if (!outReq->path) {
-        Struct_140882580* tlsP = (Struct_140882580*)ptr_tls6a0;  // src: GUESS (medium)
+        Struct_140882580* tlsP = (Struct_140882580*)tls_currentThread;  // src: GUESS (medium)
         CombatBehaviorThread_SetStatus((char*)tlsP, (char*)1);
         CombatBehaviorThread_Ascend((char*)tlsP);
     }
@@ -242,20 +242,20 @@ char CombatBehaviorCircleDistant::Update() {
     int actionState = ctx->path->unk14;  // src: GUESS (medium)
     if (actionState == 5) {
         // State 5: hand off to the behavior thread, then ascend.
-        Opaque_140885e80_behaviorThread* behaviorThread = (Opaque_140885e80_behaviorThread*)tls_6a0();  // src: GUESS (medium)
+        Opaque_140885e80_behaviorThread* behaviorThread = (Opaque_140885e80_behaviorThread*)CurrentBehaviorThread();  // src: GUESS (medium)
         ((void (*)(void* a, void* b))CombatBehaviorThread_SetStatus)(behaviorThread, (char*)1);
         ((void (*)(void* a))CombatBehaviorThread_Ascend)(behaviorThread);
         return 0;
     }
     if ((unsigned)(actionState - 1) > 2) {
         // States outside 1..3 only ascend.
-        ((void (*)(void* a))CombatBehaviorThread_Ascend)(tls_6a0());
+        ((void (*)(void* a))CombatBehaviorThread_Ascend)(CurrentBehaviorThread());
         return 0;
     }
     // States 1..3: ascend only if the target changed.
     char targetChanged = CombatBehavior_CheckTargetChanged(ctx);  // src: GUESS (medium)
     if (targetChanged) {
-        ((void (*)(void* a))CombatBehaviorThread_Ascend)(tls_6a0());
+        ((void (*)(void* a))CombatBehaviorThread_Ascend)(CurrentBehaviorThread());
         return 0;
     }
     return targetChanged;  // src: GUESS (low)

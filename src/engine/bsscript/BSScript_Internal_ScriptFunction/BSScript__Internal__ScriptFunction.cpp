@@ -173,7 +173,7 @@ extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void dtor_141741290(void);
 extern "C" void* DAT_1421a3cb0;
 extern "C" int DAT_1421a3cb8;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char DAT_141b2e990[];
 extern "C" char DAT_141b26c08[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
@@ -298,7 +298,7 @@ unsigned int BSScript__Internal__ScriptFunction::GetVariableEntry(unsigned int i
         else
             src = (char**)((void** (*)())BSScript_GetEmptyParamInfo)();
     } else {
-        if (BSFixedString_QEmptyString_guard > boot_tls2a08) {
+        if (BSFixedString_QEmptyString_guard > _Init_thread_epoch) {
             crt_Init_thread_header(&BSFixedString_QEmptyString_guard);
             if (BSFixedString_QEmptyString_guard == -1) {
                 Opaque_1414e5600_def* def = (Opaque_1414e5600_def*)InputEvent_QUserEvent_7eed0();  // src: GUESS (medium)

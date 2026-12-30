@@ -7,16 +7,16 @@ extern "C" void dtor_1417c4840(void);
 extern "C" char DAT_1420d8a40[];
 
 namespace {
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;   // module TLS +0x768
+extern "C" __declspec(thread) unsigned tls_memContext;   // module TLS +0x768
 
 struct TagScope {
     unsigned old;
     TagScope(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
     ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }

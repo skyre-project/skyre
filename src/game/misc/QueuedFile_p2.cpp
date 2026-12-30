@@ -28,6 +28,6 @@ QueuedFile* QueuedFile::Construct_140fc7900(unsigned char priority /* src: GUESS
     // only the low 4 bytes of the 8-byte field are written here
     *(unsigned*)&this->additionalParents = 0;
     this->SetParent(arg);
-    this->context = core1_tlsAllocTag;
+    this->context = tls_memContext;
     return this;
 }

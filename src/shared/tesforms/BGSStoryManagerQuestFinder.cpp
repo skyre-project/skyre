@@ -473,7 +473,7 @@ unsigned int BGSStoryManagerQuestFinder::VisitBranchNode(BGSStoryManagerEventNod
             do {
                 if (validCount == 0)
                     break;
-                if (ImageSpaceEffectTemporalAA_Render_guard > boot_tls2a08) {
+                if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
                     InitGuard guard;
                     crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
                     if (ImageSpaceEffectTemporalAA_Render_guard == -1) {

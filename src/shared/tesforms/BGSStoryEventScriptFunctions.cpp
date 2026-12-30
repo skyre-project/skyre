@@ -18,7 +18,7 @@ struct Struct_140533db0_entry {
 };
 static_assert(sizeof(Struct_140533db0_entry) == 0x8, "Struct_140533db0_entry layout");
 }
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" int DAT_1431dfd68;
 extern "C" char DAT_1431dfd00[];
 extern "C" void AtExit_BGSStoryEventManager(void);
@@ -42,7 +42,7 @@ int BGSStoryEventScriptFunctions::GetEventData(void* entry__p, int kind /* src: 
     Struct_140533db0_entry* entry /* src: GUESS (low) */ = (Struct_140533db0_entry*)entry__p;
     if (!entry || kind >= 5) return 0;
     unsigned key = entry->eventKey;  // src: GUESS (medium)
-    if (Papyrus_Actor_SetRelationshipRank_guard > boot_tls2a08) {
+    if (Papyrus_Actor_SetRelationshipRank_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&Papyrus_Actor_SetRelationshipRank_guard);
         if (Papyrus_Actor_SetRelationshipRank_guard == -1) {
             BGSStoryEventManager_ctor_32f90(g_BGSStoryEventManager);

@@ -289,7 +289,7 @@ struct Struct_140409fd0_o2 {
     long long collidable;  // 50  src: GUESS (medium)
 };
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char DAT_14219e55c[];
 extern "C" char DAT_14331c458[];
 extern "C" char DAT_143230778[];
@@ -528,8 +528,8 @@ __forceinline void release_ref(Struct_14040b1e0_release_ref_obj* obj) {
 void ViewCaster::UpdatePickRef(bhkWorld* world, float* origin, float* dir) {
     SKD_FN(140409fd0);
     CrosshairPickData* self = (CrosshairPickData*)this;
-    unsigned savedTag = core1_tlsAllocTag;
-    core1_tlsAllocTag = 0x34;
+    unsigned savedTag = tls_memContext;
+    tls_memContext = 0x34;
 
     self->targetCollider = nullptr;
     self->target = InvalidHandle();
@@ -983,7 +983,7 @@ void ViewCaster::UpdatePickRef(bhkWorld* world, float* origin, float* dir) {
                 ReleaseNi((char*)target);
         }
     }
-    core1_tlsAllocTag = savedTag;
+    tls_memContext = savedTag;
 }
 
 // sub_14040b1e0  name: ViewCaster::IsActivatable  // src: LE_MAP (?IsActivatable@ViewCaster@@IBE_NPBVTESObjectREFR@@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.2, gap 11.2)

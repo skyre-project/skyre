@@ -510,7 +510,7 @@ struct TagScope_140236360 {
     unsigned* p;
     unsigned old;
     __forceinline TagScope_140236360(unsigned tag) {
-        p = &core1_tlsAllocTag;
+        p = &tls_memContext;
         old = *p;
         *p = tag;
     }
@@ -635,8 +635,8 @@ extern "C" void* TESObjectREFR_AddBoundObjectItem(char* target /* src: GUESS (lo
 namespace {
 struct TagScope_14023bee0 {
     unsigned old;
-    TagScope_14023bee0() : old(core1_tlsAllocTag) { core1_tlsAllocTag = 0x62; }
-    ~TagScope_14023bee0() { core1_tlsAllocTag = old; }
+    TagScope_14023bee0() : old(tls_memContext) { tls_memContext = 0x62; }
+    ~TagScope_14023bee0() { tls_memContext = old; }
 };
 }
 

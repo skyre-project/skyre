@@ -6,7 +6,7 @@
 #include "global_names.h"  // global names
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // module TLS +0x768
+extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
 namespace {
 struct TagScope {
     unsigned* slot;
@@ -17,7 +17,7 @@ struct TagScope {
 }
 // Tags the TLS allocation scope for the duration of the call, then restores it.
 extern "C" void sub_140513610(Struct_1405127b0* block /* src: GUESS (low) */) {
-    TagScope ts(&core1_tlsAllocTag, 0xC);
+    TagScope ts(&tls_memContext, 0xC);
     // Lazy one-time init of the memory manager before first use.
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);

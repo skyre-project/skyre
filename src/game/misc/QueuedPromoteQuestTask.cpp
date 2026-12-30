@@ -157,7 +157,7 @@ static_assert(sizeof(Struct_1403df6e0_tlsSlot) == 0x18, "Struct_1403df6e0_tlsSlo
 }
 extern "C" void sub_1403de3e0(void* p);
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_1417e16e8[];
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
@@ -169,8 +169,8 @@ extern "C" char* BSTArray_unsigned_int_ctor_ddb70(char* dst, char* srcArr);  // 
 namespace {
 struct TagScope {
     unsigned old;
-    TagScope(unsigned v) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    TagScope(unsigned v) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope() { tls_memContext = old; }
 };
 struct Functor {
     void* vt;
@@ -355,7 +355,7 @@ char QueuedPromoteQuestTask::GetDescription(char* dest /* src: GUESS (high) */, 
 int* QueuedPromoteQuestTask::Run_1403e0a50() {
     SKD_FN(1403e0a50);
     QueuedPromoteQuestReferencesTask* self = (QueuedPromoteQuestReferencesTask*)this;
-    unsigned* slot = &core1_tlsAllocTag;  // src: GUESS (medium) (TLS alloc tag slot)
+    unsigned* slot = &tls_memContext;  // src: GUESS (medium) (TLS alloc tag slot)
     unsigned saved = *slot;  // src: GUESS (medium) (previous tag, restored at end)
     *slot = 0x67;
     unsigned i = 0;  // src: GUESS (high) (record loop index)

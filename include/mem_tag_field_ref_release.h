@@ -13,12 +13,12 @@ struct MemoryManager; extern "C" MemoryManager DAT_14369a810;
 extern "C" int  DAT_14369ac98;
 extern "C" void  MemoryManager_OneTimeInit(void*, void*);  // 140cde810
 extern "C" void* MemoryManager_Allocate_size_align_aligned(void*, unsigned long long, int, int);  // 140cde250
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // +0x768
+extern "C" __declspec(thread) unsigned tls_memContext;  // +0x768
 
 namespace {
 struct TagScope {
   unsigned* p; unsigned old;
-  __forceinline TagScope(unsigned v) { p = &core1_tlsAllocTag; old = *p; *p = v; }
+  __forceinline TagScope(unsigned v) { p = &tls_memContext; old = *p; *p = v; }
   __forceinline ~TagScope() { *p = old; }
 };
 static __forceinline void RelRef(void* obj) {

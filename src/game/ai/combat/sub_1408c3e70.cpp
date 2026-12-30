@@ -30,7 +30,7 @@ extern "C" float CombatNavmeshSearchT_Distance(TESObjectREFR* first, void* secon
 extern "C" void sub_1408f36d0(void* actor, void* outMin, void* outMax);
 
 extern "C" float DAT_1420a15b8;
-extern "C" __declspec(thread) char* ptr_tls6a0;
+extern "C" __declspec(thread) char* tls_currentThread;
 
 namespace {
 
@@ -98,8 +98,8 @@ __forceinline HandleOrPtr GetSlot1(Struct_1408c3e70_GetSlot0_tls* tls) {
 // address is taken -- a callback / function-pointer table entry: the indirect caller may test eax). The value in al is unchanged.
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_1408c3e70() {
-    RefPair firstRef(GetSlot0((Struct_1408c3e70_GetSlot0_tls*)ptr_tls6a0));  // src: GUESS (low) first actor from slot 0
-    RefPair secondRef(GetSlot1((Struct_1408c3e70_GetSlot0_tls*)ptr_tls6a0));  // src: GUESS (low) second actor from slot 1
+    RefPair firstRef(GetSlot0((Struct_1408c3e70_GetSlot0_tls*)tls_currentThread));  // src: GUESS (low) first actor from slot 0
+    RefPair secondRef(GetSlot1((Struct_1408c3e70_GetSlot0_tls*)tls_currentThread));  // src: GUESS (low) second actor from slot 1
 
     float minVal = 0.0f;  // src: GUESS (medium) lower angle bound
     float maxVal = 0.0f;  // src: GUESS (medium) upper angle bound

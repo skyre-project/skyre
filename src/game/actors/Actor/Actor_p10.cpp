@@ -516,8 +516,6 @@ extern "C" char* DAT_1431e0180;
 extern "C" char Actor_CanMove(Actor*);  // 1406878c0
 extern "C" int AIProcess_GetAnimAction(AIProcess*);  // 1406f6470
 extern "C" float DAT_141b5be28;
-namespace {
-}
 extern "C" unsigned char TESObjectREFR_IsAnOwner(TESObjectREFR* p, void* actor, int a, int b);  // 140300cf0
 extern "C" void InventoryChanges_RemoveAllItems(InventoryChanges* a, void* b, void* c, unsigned char d, unsigned int e, int f, unsigned long long g);  // 140239e60
 extern "C" void REFR_LOCK_SetLocked(REFR_LOCK* p, int flag);  // 140180d30
@@ -611,7 +609,7 @@ struct TagScope_140690780 {
     unsigned int* slot;
     unsigned int old;
     __forceinline TagScope_140690780(unsigned int tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }
@@ -698,7 +696,7 @@ namespace {
 struct TagScope_140691220 {
     unsigned* slot;
     unsigned old;
-    __forceinline TagScope_140691220(unsigned tag) : slot(&core1_tlsAllocTag), old(*slot) {
+    __forceinline TagScope_140691220(unsigned tag) : slot(&tls_memContext), old(*slot) {
         *slot = tag;
     }
     __forceinline ~TagScope_140691220() {
@@ -850,7 +848,7 @@ extern "C" char DAT_14219e158[];
 extern "C" char DAT_1420b6e80[];
 extern "C" char* DAT_1421a3e00;
 extern "C" char* DAT_143242650;
-extern "C" __declspec(thread) unsigned boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" char* FixedStrings_ctor(char* self);  // 140224be0
 extern "C" void crt_atexit(void (*fn)());  // 1415a7930
@@ -2314,7 +2312,7 @@ void Actor::FixupPositionAfter3DLoad() {
     if (this->currentProcess) aiProcess = ((bhkCharacterController * (*)(AIProcess * a1)) AIProcess_GetCharController)(this->currentProcess);
     long long linkedRefHandle = 0;  // src: GUESS (low)
     if (lookupRec && aiProcess) {
-        if (*(int*)StatsMenu_InitSkills_guard > (int)boot_tls2a08) {
+        if (*(int*)StatsMenu_InitSkills_guard > (int)_Init_thread_epoch) {
             crt_Init_thread_header((int*)StatsMenu_InitSkills_guard);
             if (*(int*)StatsMenu_InitSkills_guard == -1) {
                 FixedStrings_ctor(g_FixedStrings);

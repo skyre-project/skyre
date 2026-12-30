@@ -110,7 +110,7 @@ struct UpdateData {  // NiUpdateData
     unsigned flags;
 };
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" const char vtbl_1417f63b0[];  // Projectile::LaunchData
 extern "C" const char vtbl_1417ea3d8[];  // ExtraPrimitive
 extern "C" const clib::NiPoint3 DAT_14331c458;
@@ -165,8 +165,8 @@ namespace {
 
 struct TagScope {
     unsigned old;
-    __forceinline explicit TagScope(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+    __forceinline explicit TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope() { tls_memContext = old; }
 };
 
 // Where the object is to go: an interior cell or a world space

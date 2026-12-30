@@ -48,13 +48,13 @@ extern void** DAT_1431eeb80;
 extern void** DAT_1431f4e38;
 extern NiNode* DAT_143203520;
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagHold {
     unsigned* slot;
     unsigned old;
     __forceinline TagHold(unsigned v) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = v;
     }

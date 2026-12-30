@@ -13,7 +13,7 @@ extern "C" int DAT_14331f420;  // its guard
 
 namespace {
 __forceinline NiRefObject*& EmptySlotOfThisType() {
-    if (NiTObjectArray_NiPointer_AddFirstEmpty_guard > boot_tls2a08) {
+    if (NiTObjectArray_NiPointer_AddFirstEmpty_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&NiTObjectArray_NiPointer_AddFirstEmpty_guard);
         if (NiTObjectArray_NiPointer_AddFirstEmpty_guard == -1) {
             g_pNiRefObject_3 = nullptr;

@@ -125,7 +125,7 @@ extern "C" char vtbl_14195a878[];
 extern "C" float DAT_1420a2338;
 extern "C" float DAT_1420a2368;
 extern "C" volatile long DAT_14331c620;
-extern "C" __declspec(thread) char* combat_tls6a0;
+extern "C" __declspec(thread) char* tls_currentThread;
 namespace {
 
 struct HandlePair {
@@ -193,7 +193,7 @@ struct SpeedController : NiRefBase {
 
     __forceinline SpeedController(float t) {
         float dur = fCombatFlankingStalkRange;
-        Struct_140898650_SpeedController_tls* tls = (Struct_140898650_SpeedController_tls*)combat_tls6a0;
+        Struct_140898650_SpeedController_tls* tls = (Struct_140898650_SpeedController_tls*)tls_currentThread;
         char* ctx = ((Struct_140898650_unk158_b*)tls->unk158)->unk20;
         uint32_t h = ((Struct_140898650_ctx_b*)ctx)->unk2C;
         vftable = vtbl_14195a878;
@@ -285,7 +285,7 @@ __int64 CombatBehaviorStalk::Enter() {
 void CombatBehaviorStalk::Update() {
     SKD_FN(140898650);
     volatile long** ctrlSlot /* src: GUESS (medium) */ = (volatile long**)this;
-    Struct_140898650* tlsA = (Struct_140898650*)combat_tls6a0;  // src: GUESS (medium)
+    Struct_140898650* tlsA = (Struct_140898650*)tls_currentThread;  // src: GUESS (medium)
     CombatBehaviorContext* rootCtx = (CombatBehaviorContext*)*reinterpret_cast<char**>((char*)((Struct_140898650_unk158*)tlsA->activeBehavior)->threadContext);  // src: GUESS (medium)
 
     HandlePair pairA;  // src: GUESS (medium)
@@ -305,11 +305,11 @@ void CombatBehaviorStalk::Update() {
     float elapsed = (*(float*)&AITimer_fTimer) - reinterpret_cast<float*>(ctrlSlot)[2];  // src: GUESS (low)
     if (skip || elapsed > fCombatFlankingStalkTimeMax ||
         (elapsed > reinterpret_cast<float*>(ctrlSlot)[3] && (!stateBits || (stateBits - 4u) <= 1u))) {
-        CombatBehaviorThread_Ascend(combat_tls6a0);
+        CombatBehaviorThread_Ascend(tls_currentThread);
         return;
     }
 
-    CombatBehaviorContext* ctx = (CombatBehaviorContext*)((Struct_140898650_controller*)(*reinterpret_cast<char**>(&((CombatBehaviorThread*)combat_tls6a0)->controller)))->threadContext;
+    CombatBehaviorContext* ctx = (CombatBehaviorContext*)((Struct_140898650_controller*)(*reinterpret_cast<char**>(&((CombatBehaviorThread*)tls_currentThread)->controller)))->threadContext;
     Struct_140898650_data* data = (Struct_140898650_data*)ctx->unk10;
     float curTime = data->time;
 

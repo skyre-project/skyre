@@ -52,7 +52,7 @@ extern "C" void TaskQueueInterface_QueueAddRagdollToWorld(char* self, char* ref)
 extern "C" void* Actor_GetCharController(char* a);  // 140675310
 extern "C" bool TaskQueueInterface_ShouldUseTaskQueue();  // 1406e49e0
 extern "C" char* DAT_143242650;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 
 struct RefTarget {
@@ -74,7 +74,7 @@ struct TagScope {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }

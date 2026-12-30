@@ -68,12 +68,12 @@ extern "C" char BSScript_Stack_PopFrame(void*);  // 14149e420
 extern "C" void BSScript_Stack_DecRefAndFree(void*);  // 1414a1f00
 extern "C" void BSScript_Variable_Cleanup(void*);  // 141491a00
 extern "C" void BSScript_Stack_ClearEntries(void*);  // 1414a1290
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope {
     unsigned saved;
-    TagScope(unsigned t) : saved(core1_tlsAllocTag) { core1_tlsAllocTag = t; }
-    ~TagScope() { core1_tlsAllocTag = saved; }
+    TagScope(unsigned t) : saved(tls_memContext) { tls_memContext = t; }
+    ~TagScope() { tls_memContext = saved; }
 };
 struct Shared {
     void** vtbl;
@@ -136,8 +136,8 @@ extern "C" void BSTSmallArray_PopBack(void* self);  // 1414a2000
 namespace {
 struct TagScope_14149e420 {
     unsigned saved;
-    TagScope_14149e420() : saved(core1_tlsAllocTag) { core1_tlsAllocTag = 0x14; }
-    ~TagScope_14149e420() { core1_tlsAllocTag = saved; }
+    TagScope_14149e420() : saved(tls_memContext) { tls_memContext = 0x14; }
+    ~TagScope_14149e420() { tls_memContext = saved; }
 };
 }
 struct BSScript__StackFrame;
@@ -398,7 +398,7 @@ struct TagScope_14149f7c0 {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope_14149f7c0(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }

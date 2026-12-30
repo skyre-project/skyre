@@ -120,14 +120,14 @@ extern "C" float DAT_141b5be00;
 extern "C" void* DAT_1420bce00;
 extern "C" PlayerCharacter* DAT_143230778;
 extern "C" char DAT_143337678[];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 
 struct TagScope {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }

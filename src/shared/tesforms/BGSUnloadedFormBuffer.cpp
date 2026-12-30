@@ -127,7 +127,7 @@ struct Struct_14063ad10_p;
 typedef uint64_t u64;
 struct MemoryManager;
 struct ScrapHeap;
-extern "C" __declspec(thread) unsigned int core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned int tls_memContext;
 extern "C" void crt_memcpy_s_0c240(void* dst, unsigned long long dstSize, const void* src, unsigned long long count);
 // 140cdd7e0
 namespace {
@@ -135,11 +135,11 @@ namespace {
 struct TagScope {
     unsigned int old;
     __forceinline TagScope(unsigned int tag) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 

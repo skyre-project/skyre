@@ -91,7 +91,7 @@ struct Struct_140ff6550_self {
 };
 static_assert(sizeof(Struct_140ff6550_self) == 0x178, "Struct_140ff6550_self layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_141a70f88[];
@@ -101,11 +101,11 @@ extern "C" BSTriShape* BSTriShape_ctor_f2250(BSTriShape* self);  // 140ef2250
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -164,11 +164,11 @@ extern "C" void* BSGeometry_OnVisible(char* self, NiCullingProcess* process, int
 namespace {
 struct TagScope_140ff6990 {
     unsigned old;
-    __forceinline TagScope_140ff6990(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_140ff6990(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_140ff6990() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }
@@ -179,10 +179,10 @@ namespace {
 struct TagScope_140ff6a40 {
     unsigned old;  // src: GUESS (high) (saved previous TLS allocation tag)
     TagScope_140ff6a40(unsigned t) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = t;
+        old = tls_memContext;
+        tls_memContext = t;
     }  // src: GUESS (high) (allocation tag value)
-    ~TagScope_140ff6a40() { core1_tlsAllocTag = old; }
+    ~TagScope_140ff6a40() { tls_memContext = old; }
 };
 struct SubIndex {
     char d[0x178];

@@ -50,7 +50,7 @@ struct Struct_140fb2220_entry {
 };
 static_assert(sizeof(Struct_140fb2220_entry) == 0x18, "Struct_140fb2220_entry layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 #include <stdint.h>
@@ -94,7 +94,7 @@ struct TagScope_140fb2110 {
 // sub_140fb1fe0: TLS-tagged allocate+construct NiPSysInitialRotAngleCtlr (0x60 bytes), call helper, restore tag.
 NiObject* NiPSysInitialRotAngleVarCtlr::CreateClone(void* cloning /* src: GUESS (low) */) {
     SKD_FN(140fb1fe0);
-    TagScope g(&core1_tlsAllocTag, 0x42);
+    TagScope g(&tls_memContext, 0x42);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     NiPSysModifierFloatCtlr* mem = (NiPSysModifierFloatCtlr*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60ULL, 0, false);  // src: GUESS (medium) [retyped mem -> NiPSysModifierFloatCtlr: GUESS (confidence: medium), read off the code]

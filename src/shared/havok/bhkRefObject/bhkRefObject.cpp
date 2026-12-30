@@ -339,13 +339,13 @@ extern "C" char DAT_1417fffb8[];
 extern "C" volatile long DAT_14331c620;
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 namespace {
-extern "C" __declspec(thread) unsigned g_tlsTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 // Sets the TLS tag for the lifetime of the scope, restores it on exit.
 struct TagScope_141082690 {
     unsigned* slot;
     unsigned old;
-    explicit TagScope_141082690(unsigned v) : slot(&g_tlsTag), old(g_tlsTag) { *slot = v; }
+    explicit TagScope_141082690(unsigned v) : slot(&tls_memContext), old(tls_memContext) { *slot = v; }
     ~TagScope_141082690() { *slot = old; }
 };
 }
@@ -357,7 +357,7 @@ namespace {
 struct TagScope_141092320 {
     unsigned* slot;
     unsigned old;
-    explicit TagScope_141092320(unsigned v) : slot(&core1_tlsAllocTag), old(core1_tlsAllocTag) { *slot = v; }
+    explicit TagScope_141092320(unsigned v) : slot(&tls_memContext), old(tls_memContext) { *slot = v; }
     ~TagScope_141092320() { *slot = old; }
 };
 }

@@ -390,8 +390,8 @@ extern "C" ProcessLists* DAT_14219e570;
 namespace {
 struct AllocTagScope {
     unsigned saved;
-    __forceinline explicit AllocTagScope(unsigned tag) : saved(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~AllocTagScope() { core1_tlsAllocTag = saved; }
+    __forceinline explicit AllocTagScope(unsigned tag) : saved(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~AllocTagScope() { tls_memContext = saved; }
 };
 
 __forceinline void* Allocate(size_t bytes) {

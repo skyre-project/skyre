@@ -18,7 +18,7 @@ struct Struct_14055a530_list {
 static_assert(sizeof(Struct_14055a530_list) == 0x18, "Struct_14055a530_list layout");
 }
 
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char vtbl_1417efb40[];
 extern "C" char vtbl_1417e1408[];
 extern "C" char DAT_14219e810[];
@@ -92,7 +92,7 @@ extern "C" unsigned sub_14055a530(unsigned* outPick /* src: GUESS (high) */,
     unsigned char ok = 0;  // src: GUESS (medium)
     if (found) {
         unsigned total = idxArr[0];  // src: GUESS (medium)
-        if (ImageSpaceEffectTemporalAA_Render_guard > boot_tls2a08) {
+        if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
             crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
             if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
                 MersenneTwister_ctor(g_MersenneTwister);

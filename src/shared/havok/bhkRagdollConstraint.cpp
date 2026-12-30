@@ -165,7 +165,7 @@ __int64 bhkRagdollConstraint::GetOrCreateCinfo(bool* outWasNull /* src: GUESS (m
     return (long long)this->serializable;
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct ScrapElem1410b9b00 {
     virtual ~ScrapElem1410b9b00() noexcept(false);
@@ -173,10 +173,10 @@ struct ScrapElem1410b9b00 {
 struct AllocTag1410b9b00 {
     unsigned old;
     AllocTag1410b9b00(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~AllocTag1410b9b00() { core1_tlsAllocTag = old; }
+    ~AllocTag1410b9b00() { tls_memContext = old; }
 };
 }
 
@@ -222,15 +222,14 @@ bhkRagdollConstraint* bhkRagdollConstraint::Create_1410b9840() {
     return (bhkRagdollConstraint*)constraint;  // src: GUESS (low)
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 namespace {
 struct AllocTag1410b9bc0 {
     unsigned old;
     AllocTag1410b9bc0(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~AllocTag1410b9bc0() { core1_tlsAllocTag = old; }
+    ~AllocTag1410b9bc0() { tls_memContext = old; }
 };
 }
 namespace {

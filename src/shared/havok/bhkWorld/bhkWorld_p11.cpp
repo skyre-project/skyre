@@ -88,15 +88,15 @@ extern "C" void bhkWorld_RemoveBatchedEntities(bhkWorld* self);  // 14104e210
 extern "C" void bhkWorld_RemoveBatchedConstraints(bhkWorld* a);  // 14104e8e0
 extern "C" void TaskSlots_Teardown(bhkWorld* a);  // 14104e760
 extern "C" void hkReferencedObject_RemoveReference(void* o);  // 140aa2770
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope {
     unsigned old;
     explicit TagScope(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    ~TagScope() { tls_memContext = old; }
 };
 struct Guard {
     void* lk;
@@ -120,10 +120,10 @@ namespace {
 struct TagScope_14104e3f0 {
     unsigned old;
     TagScope_14104e3f0(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_14104e3f0() { core1_tlsAllocTag = old; }
+    ~TagScope_14104e3f0() { tls_memContext = old; }
 };
 struct LockGuard {
     char* w;

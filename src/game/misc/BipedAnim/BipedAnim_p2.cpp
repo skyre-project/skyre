@@ -1176,7 +1176,7 @@ struct Struct_14021e080_MakeGraph_form {
 static_assert(sizeof(Struct_14021e080_MakeGraph_form) == 0x40, "Struct_14021e080_MakeGraph_form layout");
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141802f70[];
 extern "C" char vtbl_141803070[];
 extern "C" long long DAT_14332e2b0;
@@ -1196,8 +1196,8 @@ struct Text {  // BSFixedString
 };
 struct MemoryTag {
     unsigned old;
-    __forceinline explicit MemoryTag(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~MemoryTag() { core1_tlsAllocTag = old; }
+    __forceinline explicit MemoryTag(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~MemoryTag() { tls_memContext = old; }
 };
 
 struct Counted {  // what all of these begin with

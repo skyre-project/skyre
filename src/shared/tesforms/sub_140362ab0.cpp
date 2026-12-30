@@ -144,7 +144,7 @@ extern "C" unsigned int DAT_14219e810[];
 extern "C" int DAT_14219f1dc;
 extern "C" unsigned int DAT_1421a4280[];
 extern "C" char* DAT_1432303b8;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 namespace {
 
@@ -267,7 +267,7 @@ extern "C" unsigned int* sub_140362ab0(unsigned int* outRef /* src: GUESS (mediu
     pts[1] = pos[1];
     pts[2] = pos[2];
 
-    if (ImageSpaceEffectTemporalAA_Render_guard > boot_tls2a08) {
+    if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
         if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
             MersenneTwister_ctor((char*)g_MersenneTwister);

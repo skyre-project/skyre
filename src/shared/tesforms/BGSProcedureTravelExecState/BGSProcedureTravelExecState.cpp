@@ -164,7 +164,7 @@ struct BSStringPool__Entry;
 extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" unsigned long long BGSPackageDataList_GetByUID(char* p, unsigned char b);  // 14044bcd0
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" float DAT_14209fe00;
 extern "C" float DAT_14209fe18;
 extern "C" void* DAT_1431a42f8;
@@ -240,7 +240,7 @@ struct TagScope {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }

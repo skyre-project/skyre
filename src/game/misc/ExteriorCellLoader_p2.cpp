@@ -68,7 +68,7 @@ struct Struct_1402a2210_busyFlag {
 };
 static_assert(sizeof(Struct_1402a2210_busyFlag) == 0x8, "Struct_1402a2210_busyFlag layout");
 }
-extern "C" __declspec(thread) char boot_tls5e8;
+extern "C" __declspec(thread) char tls_exteriorCellIteration;
 extern "C" unsigned int IOManager_WaitForTask(IOManager* a, void* b);
 namespace {
 struct Pair {
@@ -182,7 +182,7 @@ void ExteriorCellLoader::RefreshGridRefs() {
     else
         entriesEnd = 0;  // src: GUESS (low)
     entryRef = 0;
-    Struct_1402a2210_busyFlag* busyFlag = (Struct_1402a2210_busyFlag*)&boot_tls5e8;  // src: GUESS (medium) TLS busy flag
+    Struct_1402a2210_busyFlag* busyFlag = (Struct_1402a2210_busyFlag*)&tls_exteriorCellIteration;  // src: GUESS (medium) TLS busy flag
     busyFlag->isBusy = 1;  // mark this thread busy for the duration of the walk
     while (iter.cur != entriesEnd) {
         if (iter.cur) {

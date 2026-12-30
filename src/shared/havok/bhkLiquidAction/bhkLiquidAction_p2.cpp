@@ -29,7 +29,7 @@ static_assert(sizeof(Struct_1410bebc0_block) == 0x20, "Struct_1410bebc0_block la
 struct Opaque_1410bebc0_memBlock;
 struct RefObj;
 struct QW;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned int DAT_14325a844;
 extern "C" NiCollisionObject* bhkNiCollisionObject_Getbhk(char* self);  // 1403fca90
 extern "C" void hkReferencedObject_RemoveReference(hkReferencedObject* obj);  // 140aa2770
@@ -38,8 +38,8 @@ extern "C" void* hkLiquidAction_ctor(void* self, void* aw2, void* aw3);  // 1410
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope() { tls_memContext = old; }
 };
 
 struct TlsObj50 {
@@ -59,7 +59,7 @@ struct TlsObj50 {
 // sub_1410bebc0: apply 0x20-byte block to object, construct 0x50-byte node and dispatch vfunc +0x188
 uint64_t bhkLiquidAction::ApplyBlock(char* block /* src: GUESS (medium) */) {
     SKD_FN(1410bebc0);
-    TagScope tag(0x31);  // src: GUESS (low) RAII guard that restores core1_tlsAllocTag on return
+    TagScope tag(0x31);  // src: GUESS (low) RAII guard that restores tls_memContext on return
     this->initialStickForce = ((Struct_1410bebc0_block*)block)->initialStickForce;
     this->stickStrength = ((Struct_1410bebc0_block*)block)->stickStrength;
     this->neighborDistance = ((Struct_1410bebc0_block*)block)->neighborDistance;

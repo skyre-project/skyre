@@ -4,13 +4,13 @@
 #include "slots.h"
 extern "C" int atexit(void (*)());
 
-extern "C" __declspec(thread) unsigned m47d_tls_tag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 // scope guard: save the tag, set a new value, restore on exit (gives the retail -2 EH frame)
 struct TagScope {
     unsigned old;
-    explicit TagScope(unsigned v) { old = m47d_tls_tag; m47d_tls_tag = v; }
-    ~TagScope() { m47d_tls_tag = old; }
+    explicit TagScope(unsigned v) { old = tls_memContext; tls_memContext = v; }
+    ~TagScope() { tls_memContext = old; }
 };
 
 // Registry-style singleton: first vtable slot after the dtor-ish slot 0 is Register(obj).

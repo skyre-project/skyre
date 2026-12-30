@@ -37,7 +37,7 @@ struct MemoryManager;
 struct NiTimeController;
 // Opaque_140fb81d0_cloneCtx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140fb81d0_cloneCtx;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_141a66800[];
@@ -48,11 +48,11 @@ namespace {
 
 struct TagScope {
     unsigned old;  // src: GUESS (medium) saved allocation tag
-    __forceinline TagScope(unsigned tag /* src: GUESS (high) */) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag /* src: GUESS (high) */) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -81,8 +81,8 @@ struct NiPSysResetOnLoopCtlr_140fb81d0 {
 namespace {
 struct TagScope_140fb8310 {
     unsigned old;
-    TagScope_140fb8310(unsigned v) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    ~TagScope_140fb8310() { core1_tlsAllocTag = old; }
+    TagScope_140fb8310(unsigned v) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope_140fb8310() { tls_memContext = old; }
 };
 }
 

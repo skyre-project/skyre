@@ -1054,8 +1054,8 @@ unsigned BGSGrassManager::CreateGrass(void* a2__p) {
     SKD_FN(140209020);
     Struct_140206b80* manager = (Struct_140206b80*)this;
     Struct_140209020_a2* settings = (Struct_140209020_a2*)a2__p;
-    unsigned saved = core1_tlsAllocTag;
-    core1_tlsAllocTag = 0x22;
+    unsigned saved = tls_memContext;
+    tls_memContext = 0x22;
     Struct_140209020_X* X = (Struct_140209020_X*)settings->grassForm;
     float* table = (float*)settings->table;
     TESObjectLAND* ctx = (TESObjectLAND*)settings->land;
@@ -1290,7 +1290,7 @@ unsigned BGSGrassManager::CreateGrass(void* a2__p) {
         } while (j < N);
     }
     unsigned result = outCount / NUM_FLOATS_PER_INSTANCE;
-    core1_tlsAllocTag = saved;
+    tls_memContext = saved;
     return result;
 }
 

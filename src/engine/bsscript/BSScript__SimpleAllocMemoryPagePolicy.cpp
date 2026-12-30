@@ -44,7 +44,7 @@ struct LockWord {
     volatile long count;  // src: GUESS (medium) -- recursion depth
 };
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 namespace {
@@ -190,7 +190,7 @@ unsigned int BSScript__SimpleAllocMemoryPagePolicy::AllocatePage_1414a3d60(void*
 // sub_1414a3e50: locked free of a sized block via MemoryManager
 void BSScript__SimpleAllocMemoryPagePolicy::Deallocate(unsigned** blockPtr /* src: GUESS (medium) */) {
     SKD_FN(1414a3e50);
-    unsigned* tagSlot = &core1_tlsAllocTag;  // src: GUESS (medium)
+    unsigned* tagSlot = &tls_memContext;  // src: GUESS (medium)
     unsigned oldTag = *tagSlot;  // src: GUESS (medium)
     *tagSlot = 0x14;
     if (*blockPtr) {

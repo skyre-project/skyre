@@ -47,7 +47,7 @@ extern "C" int DAT_143337858;
 extern "C" int DAT_1433378c8;
 extern "C" int DAT_1433378e0;
 extern "C" int DAT_143338890;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
 struct HkArr {
@@ -74,8 +74,8 @@ __forceinline void freeData(void* data, unsigned cap) {
 }
 
 extern "C" bhkCharControllerShape* sub_1410c8f60(clib::BSTArray<void>* source /* src: GUESS (high) */) {
-    unsigned oldTag = core1_tlsAllocTag;
-    core1_tlsAllocTag = 0x36;
+    unsigned oldTag = tls_memContext;
+    tls_memContext = 0x36;
 
     void** result = 0;  // src: GUESS (medium) returned wrapper, or null
     Locals L;
@@ -107,8 +107,8 @@ extern "C" bhkCharControllerShape* sub_1410c8f60(clib::BSTArray<void>* source /*
             ++g_bhkConvexVerticesShape_count;
             *(void**)wrapper = vtbl_141a92a38;
 
-            unsigned savedTag = core1_tlsAllocTag;
-            core1_tlsAllocTag = 0x36;
+            unsigned savedTag = tls_memContext;
+            tls_memContext = 0x36;
             StridedVerts sv;
             sv.count = L.arr1.size;
             sv.stride = 0x10;
@@ -121,7 +121,7 @@ extern "C" bhkCharControllerShape* sub_1410c8f60(clib::BSTArray<void>* source /*
             wrapper->SetReferencedObject((hkReferencedObject*)charShape);
             hkReferencedObject_RemoveReference((hkReferencedObject*)charShape);
             wrapper->PostInit((char*)&L);
-            core1_tlsAllocTag = savedTag;
+            tls_memContext = savedTag;
             ++g_bhkConvexVerticesShape_count;
             result = (void**)wrapper;
         }
@@ -136,6 +136,6 @@ extern "C" bhkCharControllerShape* sub_1410c8f60(clib::BSTArray<void>* source /*
     if ((int)L.arr1.cap >= 0)
         freeData(L.arr1.data, L.arr1.cap);
 
-    core1_tlsAllocTag = oldTag;
+    tls_memContext = oldTag;
     return (bhkCharControllerShape*)result;
 }

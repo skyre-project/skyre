@@ -77,15 +77,15 @@ extern "C" ScrapHeap* MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager* self
 extern "C" void bhkConvexShape_GetCinfo(bhkRefObject* self, void* rec);  // 141083d00
 extern "C" float DAT_1433378e4;
 namespace {
-extern "C" __declspec(thread) unsigned g_tlsTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 struct TagScope_141089b80 {
     unsigned old;
     explicit TagScope_141089b80(unsigned v) {
-        old = g_tlsTag;
-        g_tlsTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_141089b80() { g_tlsTag = old; }
+    ~TagScope_141089b80() { tls_memContext = old; }
 };
 }
 typedef unsigned long long u64;
@@ -97,15 +97,14 @@ struct TagScope_141089c60 {
     ~TagScope_141089c60() { *slot = old; }
 };
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" unsigned long DAT_14325a844;
 extern "C" void* hkpSphereShape_ctor(hkpSphereShape* mem, float radius);  // 140b3a8f0
 extern "C" void hkReferencedObject_RemoveReference(void* refObject);  // 140aa2770
 namespace {
 struct TagScope_141089d10 {
     unsigned saved;
-    explicit TagScope_141089d10(unsigned t) : saved(core1_tlsAllocTag) { core1_tlsAllocTag = t; }
-    ~TagScope_141089d10() { core1_tlsAllocTag = saved; }
+    explicit TagScope_141089d10(unsigned t) : saved(tls_memContext) { tls_memContext = t; }
+    ~TagScope_141089d10() { tls_memContext = saved; }
 };
 }
 extern "C" char DAT_141826ec8[];

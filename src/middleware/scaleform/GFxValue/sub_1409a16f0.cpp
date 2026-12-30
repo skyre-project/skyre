@@ -52,7 +52,7 @@ struct ScrapArray;
 struct VObj;
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" void* vtbl_1417e1408[];
 extern "C" void* vtbl_1417efb40[];
@@ -121,7 +121,7 @@ struct TagScope {
     unsigned int old_val;
     unsigned int saved_val;
     __forceinline TagScope(unsigned int tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old_val = *slot;
         saved_val = old_val;
         *slot = tag;

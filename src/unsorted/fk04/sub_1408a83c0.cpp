@@ -13,7 +13,7 @@ extern "C" void _Init_thread_abort(int* guard);
 
 extern "C" char* DAT_1432552e8;
 extern "C" int DAT_1432552f0;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 namespace {
 struct InitGuard {

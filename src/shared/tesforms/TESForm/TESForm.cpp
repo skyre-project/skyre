@@ -997,16 +997,16 @@ void BSTHashMap_Insert_e73b0(void* map, void* key, void* item, void* out);
 void BSReadWriteLock_LockForWrite(void* lock);
 void BSReadWriteLock_UnlockForWrite(void* lock);
 }
-extern "C" __declspec(thread) unsigned core4_tlsAllocTag;
-extern "C" __declspec(thread) unsigned char core4_tlsFlag5db;
+extern "C" __declspec(thread) unsigned tls_memContext;
+extern "C" __declspec(thread) unsigned char tls_constructingObject;
 namespace {
 struct TagScope {
     unsigned saved;
     explicit TagScope(unsigned v) {
-        saved = core4_tlsAllocTag;
-        core4_tlsAllocTag = v;
+        saved = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope() { core4_tlsAllocTag = saved; }
+    ~TagScope() { tls_memContext = saved; }
 };
 struct LockGuard {
     void* lock;
@@ -1019,8 +1019,8 @@ extern "C" char BGSSaveLoadGame_AddChange(char* self, int* a2, unsigned flags, c
 namespace {
 struct TagScope_1401e5b30 {
     unsigned old;
-    TagScope_1401e5b30(unsigned t) : old(core1_tlsAllocTag) { core1_tlsAllocTag = t; }
-    ~TagScope_1401e5b30() { core1_tlsAllocTag = old; }
+    TagScope_1401e5b30(unsigned t) : old(tls_memContext) { tls_memContext = t; }
+    ~TagScope_1401e5b30() { tls_memContext = old; }
 };
 }
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
@@ -1043,16 +1043,15 @@ void operator_delete_sized(void* block, unsigned int size);  // sized delete
 void BSScript_IHandleReaderWriter_dtor(void* reader);  // ~DataFileHandleReaderWriter body
 void BSMemStorage_dtor(void* storage);  // ~BSMemStorage
 }
-extern "C" __declspec(thread) unsigned core5_tlsAllocTag;
 // retail module TLS +0x768
 namespace {
 struct TagScope_1401e6640 {
     unsigned saved;
     explicit TagScope_1401e6640(unsigned v) {
-        saved = core5_tlsAllocTag;
-        core5_tlsAllocTag = v;
+        saved = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_1401e6640() { core5_tlsAllocTag = saved; }
+    ~TagScope_1401e6640() { tls_memContext = saved; }
 };
 struct RefPtr {  // intrusive ref (count at +8, virtual deleting dtor slot 0)
     char* p;
@@ -1272,7 +1271,7 @@ extern "C" float ConsoleLog_PrintLine(ConsoleLog* self, void* b, ...);  // 14090
 extern "C" float DAT_1417f423c;
 extern "C" char str_141836d78[];
 extern "C" void* DAT_1431dfb70;
-extern "C" __declspec(thread) char tls_flag_600;
+extern "C" __declspec(thread) char tls_systemOutput;
 extern "C" char DAT_141836d28[];
 extern "C" double DAT_141b5be38;
 extern "C" const char DAT_141836e78[];
@@ -1308,7 +1307,6 @@ extern "C" char DAT_141837798[];
 extern "C" char DAT_141837820[];
 extern "C" char DAT_141837840[];
 extern "C" double DAT_141839e98;
-extern "C" __declspec(thread) char tls_byte_600;
 extern "C" unsigned int _tls_index;
 extern "C" unsigned long long Actor_GetCurrentPackage_a15c0(char* a);  // 1406a15c0
 namespace {
@@ -1324,7 +1322,6 @@ extern "C" char DAT_141836ef0[];
 extern "C" float DAT_141837920[];
 extern "C" float DAT_141837930[];
 extern "C" int* DAT_1420b7dc0[];
-extern "C" __declspec(thread) char tls_flag_tls600;
 struct LNode;
 extern "C" unsigned long long TESObjectREFR_GetInventoryChanges(char* a);  // 14022b2c0
 extern "C" BaseExtraList* InventoryChanges_WearingObject(LNode** list, TESBoundObject* key, unsigned char flagA, unsigned char flagB);  // 140234260
@@ -1587,7 +1584,7 @@ long long* TESForm::Construct() {
     *(long long*)&this->formFlags = 8;
     this->inGameFormFlags = 0;
 
-    if (g_pTESDataHandler != 0 && ((Struct_1401e3020_DAT_14219ded8*)g_pTESDataHandler)->loadingFiles == 0 && core4_tlsFlag5db == 0) {
+    if (g_pTESDataHandler != 0 && ((Struct_1401e3020_DAT_14219ded8*)g_pTESDataHandler)->loadingFiles == 0 && tls_constructingObject == 0) {
         this->formID = TESDataHandler_GetNextID(g_pTESDataHandler);
         TESFile* owner = (TESFile*)((Struct_1401e3020_DAT_14219ded8*)g_pTESDataHandler)->activeFile;
         if (owner != nullptr) {

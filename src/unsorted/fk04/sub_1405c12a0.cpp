@@ -16,7 +16,7 @@ extern "C" void AtExit_BSFixedString_41290();  // 141741290
 
 extern "C" void* DAT_1421a3cb0;
 extern "C" int DAT_1421a3cb8;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 extern "C" void* sub_1405c12a0(ActorMagicCaster* self) {
     int v = self->castingSource;
@@ -28,7 +28,7 @@ extern "C" void* sub_1405c12a0(ActorMagicCaster* self) {
     case 2:
         return &FixedStrings_GetSingleton()->voice_SpellFire_Event;
     default:
-        if (BSFixedString_QEmptyString_guard > boot_tls2a08) {
+        if (BSFixedString_QEmptyString_guard > _Init_thread_epoch) {
             crt_Init_thread_header(&BSFixedString_QEmptyString_guard);
             if (BSFixedString_QEmptyString_guard == -1) {
                 try {

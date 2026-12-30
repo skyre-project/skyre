@@ -177,7 +177,7 @@ struct Struct_1403a8540_actorA {
 };
 static_assert(sizeof(Struct_1403a8540_actorA) == 0x288, "Struct_1403a8540_actorA layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" long long* TESForm_ctor(long long* self);  // 1401e3020
 extern "C" char* TESCondition_ctor(char* a);  // 1404a67f0
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
@@ -331,7 +331,7 @@ extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void dtor_14174a530();
 extern "C" char DAT_1431dfd00[];
 extern "C" int DAT_1431dfd68;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 struct ListenerList;
 }
@@ -745,7 +745,7 @@ char* BGSScene::Construct() {
     layout->f98 = 0;
     TESCondition_ctor((char*)&layout->fa8);
     _ReadWriteBarrier();
-    unsigned* tagSlot = &core1_tlsAllocTag;  // src: GUESS (low)
+    unsigned* tagSlot = &tls_memContext;  // src: GUESS (low)
     unsigned savedTag = *tagSlot;  // src: GUESS (low)
     *((uint8_t*)layout + 0x1A) = 0x7A;
     layout->fa0 = 0;
@@ -842,7 +842,7 @@ unsigned int BGSScene::Load_1403a68d0(TESFile* mod /* src: COMMONLIB (vtable Loa
             break;
         }
         case 0x4D414E48: {  // HNAM
-            unsigned* p = &core1_tlsAllocTag;
+            unsigned* p = &tls_memContext;
             unsigned saved = *p;
             *p = 0x6E;
             TESCondition* o = (TESCondition*)mmAlloc(0x18);
@@ -912,7 +912,7 @@ unsigned int BGSScene::Load_1403a68d0(TESFile* mod /* src: COMMONLIB (vtable Loa
             ((TESForm*)this)->LoadVMData(mod);
             break;
         case 0x44494445: {  // EDID
-            unsigned* p = &core1_tlsAllocTag;
+            unsigned* p = &tls_memContext;
             unsigned saved = *p;
             *p = 0x65;
             unsigned long long buf;
@@ -949,7 +949,7 @@ void BGSScene::InitItemImpl() {
         this->parentQuest = parentForm;
         parentForm->AddScene(this);
 
-        if (Papyrus_Actor_SetRelationshipRank_guard > boot_tls2a08) {
+        if (Papyrus_Actor_SetRelationshipRank_guard > _Init_thread_epoch) {
             crt_Init_thread_header(&Papyrus_Actor_SetRelationshipRank_guard);
             if (Papyrus_Actor_SetRelationshipRank_guard == -1) {
                 try {

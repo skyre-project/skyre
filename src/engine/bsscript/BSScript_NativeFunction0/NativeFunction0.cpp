@@ -178,7 +178,7 @@ struct VarGuard_1409fe290 {
 extern "C" char DAT_141997328[];
 extern "C" char DAT_141996a28[];
 extern "C" char DAT_141997568[];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141996428[];
 extern "C" char DAT_141996368[];
 extern "C" void sub_1415a743c_a(void* self, int size);
@@ -681,7 +681,7 @@ NativeFunction0* NativeFunction0::Construct_140a0b450(long long name /* src: GUE
     ((BSScript__NF_util__NativeFunctionBase*)this)->NativeFunctionBase_1414aa0f0((const char*)name, (const char*)cls, 0, 0);
     (*(void**)this) = vtbl_141996428;
     this->stub = handler;
-    unsigned int* tlsTag = &core1_tlsAllocTag;  // src: GUESS (low)
+    unsigned int* tlsTag = &tls_memContext;  // src: GUESS (low)
     unsigned int savedTag = *tlsTag;  // src: GUESS (low)
     *(unsigned long long*)&this->_retType = 0;
     *tlsTag = savedTag;
@@ -2911,8 +2911,8 @@ namespace {
 // keeps the thread's allocation tag over a scope
 struct AllocTagKeep {
     unsigned int saved;
-    AllocTagKeep() : saved(core1_tlsAllocTag) {}
-    ~AllocTagKeep() { core1_tlsAllocTag = saved; }
+    AllocTagKeep() : saved(tls_memContext) {}
+    ~AllocTagKeep() { tls_memContext = saved; }
 };
 // the script type word of a return value: cleared, then the type set
 struct ReturnTypeWord {
@@ -2994,7 +2994,7 @@ NativeFunction0* NativeFunction0::Construct_140a53dd0(long long name /* src: GUE
     *(void**)this = vtbl_1419ac4c0;
     // +0x50 lies past the end of the header struct, so it stays a raw offset
     this->stub = owner;
-    unsigned int* tlsTag = &core1_tlsAllocTag;  // src: GUESS (medium)
+    unsigned int* tlsTag = &tls_memContext;  // src: GUESS (medium)
     unsigned int savedTag = *tlsTag;  // src: GUESS (medium)
     *(unsigned long long*)&this->_retType = 0;
     // restore the TLS alloc tag after zeroing the +0x28 field

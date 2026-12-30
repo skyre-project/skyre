@@ -35,7 +35,7 @@ static_assert(sizeof(Struct_1402351b0_co) == 0x10, "Struct_1402351b0_co layout")
 
 // Opaque_1402351b0_first: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1402351b0_first;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;  // MemoryManager
 extern "C" int DAT_14369ac98;  // MemoryManager init state
 
@@ -69,8 +69,8 @@ static __forceinline bool KindOk(char* o /* src: GUESS (medium) */, unsigned cha
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" Entry* sub_1402351b0(InventoryChanges* self, unsigned char bolt /* src: GUESS (medium) */) {
-    unsigned oldTag = core1_tlsAllocTag;  // src: GUESS (medium) (saved TLS alloc tag)
-    core1_tlsAllocTag = 0x62;
+    unsigned oldTag = tls_memContext;  // src: GUESS (medium) (saved TLS alloc tag)
+    tls_memContext = 0x62;
     float best = 3.402823466e+38f;  // FLT_MAX  // src: GUESS (high) (lowest +0x11c seen so far)
     TESBoundObject* found = 0;  // src: GUESS (high) (chosen AMMO object) [retyped found -> TESBoundObject: GUESS (confidence: medium), read off the code]
     {
@@ -217,6 +217,6 @@ extern "C" Entry* sub_1402351b0(InventoryChanges* self, unsigned char bolt /* sr
             c = -c;
         out->delta = c;
     }
-    core1_tlsAllocTag = oldTag;
+    tls_memContext = oldTag;
     return out;
 }

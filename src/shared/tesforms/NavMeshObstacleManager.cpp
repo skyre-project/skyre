@@ -331,15 +331,15 @@ extern "C" bool TESObjectDOOR_TestFlagsBit4(void*);  // 1402831c0
 extern "C" void NavMeshObstacleManager_RemoveObstacleForReference(void*, void*);  // 1404c9730
 extern "C" void BSTArray_int_Remove(void*, void*);  // 14032a9d0
 extern "C" void AddUnique_TESObjectREFR_ptr64_BSTArrayHeapAllocator(void*, void*);  // 1404d15e0
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope {
     unsigned old;
     __forceinline TagScope(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+    __forceinline ~TagScope() { tls_memContext = old; }
 };
 struct LockGuard {
     void* l;
@@ -391,11 +391,11 @@ extern "C" void BSPathManager_RequestPause(__int64* self);  // 1411f39b0
 namespace {
 struct TagScope_1404c9e50 {
     unsigned old;
-    __forceinline TagScope_1404c9e50(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1404c9e50(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1404c9e50() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -414,11 +414,11 @@ namespace {
 
 struct TagScope_1404ca020 {
     unsigned old;  // src: GUESS (medium) saved TLS alloc tag
-    __forceinline TagScope_1404ca020(unsigned tag /* src: GUESS (high) */) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1404ca020(unsigned tag /* src: GUESS (high) */) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1404ca020() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -490,11 +490,11 @@ extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunc
 namespace {
 struct TagScope_1404ca890 {
     unsigned old;
-    __forceinline TagScope_1404ca890(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1404ca890(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1404ca890() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -544,11 +544,11 @@ struct Entry {
 
 struct TagScope_1404caab0 {
     unsigned old;
-    __forceinline TagScope_1404caab0(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1404caab0(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1404caab0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -580,8 +580,8 @@ struct AllocFunctor {
 };
 struct TagScope_1404cabe0 {
     unsigned old;
-    __forceinline TagScope_1404cabe0(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope_1404cabe0() { core1_tlsAllocTag = old; }
+    __forceinline TagScope_1404cabe0(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope_1404cabe0() { tls_memContext = old; }
 };
 }
 namespace {
@@ -2677,7 +2677,7 @@ void NavMeshObstacleManager::ClearAllObstacles() {
     // Lock released on scope exit via the destructor.
     Unlock unlock = {((char*)UpdateLock)};  // src: GUESS (low)
     ((void (*)(volatile unsigned long* lock))BSReadWriteLock_LockForWrite)((volatile unsigned long*)((char*)UpdateLock));
-    int* tlsTag = (int*)&core1_tlsAllocTag;  // src: GUESS (medium)
+    int* tlsTag = (int*)&tls_memContext;  // src: GUESS (medium)
     int savedTag = *tlsTag;  // src: GUESS (medium)
     *tlsTag = 0x4f;
     char outBuf;  // src: GUESS (low)
@@ -2749,8 +2749,8 @@ void NavMeshObstacleManager::RemoveObstacleForReference(TESObjectREFR* keyRef /*
     SKD_FN(1404c9730);
     TESObjectREFR* keyRefPtr = keyRef;  // src: GUESS (medium)
     BSReadWriteLock_LockForWrite(((char*)UpdateLock));
-    unsigned savedTlsTag = core1_tlsAllocTag;  // src: GUESS (high)
-    core1_tlsAllocTag = 0x4f;
+    unsigned savedTlsTag = tls_memContext;  // src: GUESS (high)
+    tls_memContext = 0x4f;
 
     RemoveFirstEqualFast(&this->queuedRefsToAdds, &keyRefPtr);
     int typeKey = keyRef->formID;  // src: GUESS (high)
@@ -2821,7 +2821,7 @@ void NavMeshObstacleManager::RemoveObstacleForReference(TESObjectREFR* keyRef /*
         }
     }
 
-    core1_tlsAllocTag = savedTlsTag;
+    tls_memContext = savedTlsTag;
     BSReadWriteLock_UnlockForWrite(((char*)UpdateLock));
 }
 

@@ -88,7 +88,7 @@ static_assert(sizeof(Struct_1406676f0_probe_node) == 0x10, "Struct_1406676f0_pro
 }
 // Opaque_1406676f0_t: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1406676f0_t;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char DAT_1420b64b0;
 extern "C" char DAT_1420b64f8[];
 extern "C" char DAT_1420b6528[];
@@ -544,10 +544,10 @@ void TaskQueueInterface::QueueWeaponFire(TESObjectWEAP* data /* src: GUESS (low)
 // DAT_1420b6528), insert it into the set selected by useAltSet via sub_14066c970. Returns the previous alloc tag.
 unsigned TaskQueueInterface::QueueCellTransformChildTask(NiAVObject* queuedNode /* src: GUESS (medium) */, char useAltSet /* src: GUESS (medium) */) {
     SKD_FN(1406676f0);
-    unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (medium)
-    core1_tlsAllocTag = 0x59;
+    unsigned savedTag = tls_memContext;  // src: GUESS (medium)
+    tls_memContext = 0x59;
     if (bTaskletCellTransformsUpdate_General) {
-        if (TaskQueueInterface_QueueCellTransformChildTask_guard > boot_tls2a08) {
+        if (TaskQueueInterface_QueueCellTransformChildTask_guard > _Init_thread_epoch) {
             crt_Init_thread_header(&TaskQueueInterface_QueueCellTransformChildTask_guard);
             if (TaskQueueInterface_QueueCellTransformChildTask_guard == -1) {
                 BSFixedString_ctor_b0f90(&g_strDynamicNode_2, "DynamicNode");
@@ -616,7 +616,7 @@ unsigned TaskQueueInterface::QueueCellTransformChildTask(NiAVObject* queuedNode 
             }
         }
     }
-    core1_tlsAllocTag = savedTag;
+    tls_memContext = savedTag;
     return savedTag;
 }
 

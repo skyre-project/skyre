@@ -8,14 +8,14 @@ extern "C" unsigned CombatInventoryItemMagic_GetClassType(void);  // 140850570
 extern "C" unsigned CombatMagicCasterStagger_GetObjectType_50d70(void);  // 140850d70
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" int DAT_143254598;
 extern "C" unsigned DAT_143254594;
 extern "C" char DAT_14194fc50[];
 
 extern "C" unsigned sub_14084e170(void) {
     try {
-        if (CombatInventoryItemMagicT_GetObjectType_4e170_guard > boot_tls2a08) {
+        if (CombatInventoryItemMagicT_GetObjectType_4e170_guard > _Init_thread_epoch) {
             crt_Init_thread_header(&CombatInventoryItemMagicT_GetObjectType_4e170_guard);
             if (CombatInventoryItemMagicT_GetObjectType_4e170_guard == -1) {
                 unsigned nameHash = BSCRC32_Hash(str_CombatInventoryItemMagicT);  // src: GUESS (medium) hash of the type-name string

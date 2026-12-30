@@ -103,7 +103,7 @@ struct Struct_14108a770_strips {
 };
 static_assert(sizeof(Struct_14108a770_strips) == 0x40, "Struct_14108a770_strips layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" float DAT_141a838f0;
 extern "C" unsigned int* bhkShape_LoadBinary(unsigned int* self, NiStream* stream);  // 141082cf0
 extern "C" unsigned NiStream_ReadMultipleLinkIDs(NiStream* self);  // 140ee51a0
@@ -112,11 +112,11 @@ extern "C" char NiTLargeObjectArray_SetSize(char* self, unsigned int newCount); 
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -157,7 +157,7 @@ struct TagScope_14108a770 {
     unsigned int* slot;
     unsigned int old;
     __forceinline TagScope_14108a770(unsigned int tag) {
-        unsigned int* p = &core1_tlsAllocTag;
+        unsigned int* p = &tls_memContext;
         slot = p;
         old = *p;
         *p = tag;
@@ -213,7 +213,7 @@ struct TagScope_14108ac10 {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope_14108ac10(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }

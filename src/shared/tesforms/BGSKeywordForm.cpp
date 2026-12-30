@@ -27,7 +27,7 @@ extern "C" void* RTDynamicCast_a97da(void* p, long long k, void* from, void* to,
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char DAT_1420db9a8[];
 extern "C" char DAT_1420dbac8[];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 extern "C" bool BGSDefaultObjectManager_IsDefaultObject(void* a, BGSKeyword* b, unsigned int c);  // 14041e5a0
 extern "C" long long sub_14041e3c0(void* a, long long b);
@@ -45,7 +45,7 @@ struct TagScope {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }
@@ -157,8 +157,8 @@ bool BGSKeywordForm::HasKeyword(BGSKeyword* keyword /* src: GUESS (medium) */) {
 // clears a1->+8 and the count at a1->+0x10. Returns 0.
 long long BGSKeywordForm::ClearKeywords() {
     SKD_FN(1401d8d90);
-    unsigned savedAllocTag = core1_tlsAllocTag;  // src: GUESS (high) saved and restored around the free
-    core1_tlsAllocTag = 0x65;
+    unsigned savedAllocTag = tls_memContext;  // src: GUESS (high) saved and restored around the free
+    tls_memContext = 0x65;
     BGSKeyword** keywords = this->keywords;
     if (keywords) {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -167,7 +167,7 @@ long long BGSKeywordForm::ClearKeywords() {
         this->keywords = nullptr;
     }
     this->numKeywords = 0;
-    core1_tlsAllocTag = savedAllocTag;
+    tls_memContext = savedAllocTag;
     return 0;
 }
 

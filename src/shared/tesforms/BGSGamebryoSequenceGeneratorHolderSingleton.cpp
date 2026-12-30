@@ -38,7 +38,7 @@ static_assert(sizeof(Struct_14054c830_generator) == 0x6E, "Struct_14054c830_gene
 // Opaque_14054c830_context: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14054c830_context;
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned long long BShkbAnimationGraph_GetRootNode(char* a);  // 140bd02e0
 extern "C" char** BSFixedString_ctor_b0f90(char** out, const char* str);  // 140eb0f90
 extern "C" void** BSFixedString_ctor_b1040(void** dst, void* const* src);  // 140eb1040
@@ -50,11 +50,11 @@ extern "C" float DAT_141b5be28;
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 

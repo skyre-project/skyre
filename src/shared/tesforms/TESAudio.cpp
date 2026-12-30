@@ -309,10 +309,10 @@ namespace {
 struct TagScope_1405e8720 {
     unsigned old;
     TagScope_1405e8720(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_1405e8720() { core1_tlsAllocTag = old; }
+    ~TagScope_1405e8720() { tls_memContext = old; }
 };
 }
 namespace {
@@ -460,11 +460,11 @@ struct ScatterEntry {
 
 struct TagGuard {
     unsigned int old;
-    __forceinline TagGuard() : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = 0x2C;
+    __forceinline TagGuard() : old(tls_memContext) {
+        tls_memContext = 0x2C;
     }
     __forceinline ~TagGuard() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 

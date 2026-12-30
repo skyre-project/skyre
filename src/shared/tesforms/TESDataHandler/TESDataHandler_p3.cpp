@@ -171,17 +171,15 @@ __forceinline void ReportCellName(TESFile* file, const CellNameCallback& report)
 typedef unsigned long long undefined8;
 typedef long long longlong;
 extern "C" void TESDataHandler_UnloadCell_bbc80(undefined8 param_1, TESObjectCELL* cell, undefined8 param_3, undefined8 param_4);  // 1401bbc80
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
-extern "C" __declspec(thread) char flag_tls5d8;
 namespace {
 struct TagScope_1401bbbb0 {
     unsigned old;
     __forceinline TagScope_1401bbbb0(unsigned tag) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1401bbbb0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }
@@ -191,7 +189,6 @@ extern "C" char* DAT_1432303b8;
 extern "C" void* DAT_1431df238;
 extern "C" void* DAT_1431df288;
 extern "C" char str_141b58020[];
-extern "C" __declspec(thread) bool unk_tls5d8;
 namespace {
 __forceinline long long* LookupCell(TESDataHandler* self /* src: GUESS (medium) */, float x /* src: GUESS (medium) */, float y /* src: GUESS (medium) */, char* world /* src: GUESS (medium) */) {
     float ix = (float)(int)x;  // src: GUESS (low)
@@ -209,7 +206,7 @@ __forceinline long long* LookupCell(TESDataHandler* self /* src: GUESS (medium) 
 
     long long* cell = (long long*)TESForm_LookupFormByID(world, cx, cy);  // src: GUESS (medium)
     if (!cell) {
-        if (unk_tls5d8)
+        if (tls_saveLoad)
             return nullptr;
         cell = self->NewCell((Opaque_1401bab60_form*)str_141b58020, cx, cy, (TESWorldSpace*)world);
     }
@@ -407,7 +404,7 @@ void TESDataHandler::UnloadCell(int16_t cellX /* src: GUESS (medium) */, int16_t
     TESObjectCELL* cell = nullptr;  // src: GUESS (medium)
     if (worldspace) {
         cell = (TESObjectCELL*)worldspace->LookupFormByID(x, y);
-        if (!cell && !flag_tls5d8) {
+        if (!cell && !tls_saveLoad) {
             cell = (TESObjectCELL*)this->NewCell((Opaque_1401bab60_form*)&(*(char*)&str_Empty_19), x, y, worldspace);
         }
     }
@@ -442,7 +439,7 @@ bool TESDataHandler::PlaceReferenceInCell(TESObjectREFR* ref /* src: GUESS (medi
     if (world) {
         cell = (Struct_1401bcf40_cell*)world->LookupFormByID(cx, cy);
         if (!cell) {
-            if (!unk_tls5d8) {
+            if (!tls_saveLoad) {
                 cell = (Struct_1401bcf40_cell*)this->NewCell((Opaque_1401bab60_form*)str_141b58020, cx, cy, world);
             }
         }

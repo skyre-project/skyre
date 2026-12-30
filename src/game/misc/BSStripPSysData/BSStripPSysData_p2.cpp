@@ -85,7 +85,7 @@ struct Strip {  // StripData
 static_assert(sizeof(Strip) == 0x28, "retail layout");
 
 }  // namespace strip_update
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 struct MemoryManager;
@@ -95,8 +95,8 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 namespace {
 struct TagScope {
     unsigned old;  // src: GUESS (medium)
-    TagScope(unsigned v /* src: GUESS (medium) */) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    TagScope(unsigned v /* src: GUESS (medium) */) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 

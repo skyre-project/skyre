@@ -75,16 +75,16 @@ __forceinline void release_ref(char* obj /* src: GUESS (medium) */) {
         ((NiRefObject*)&((Struct_release_ref_a0_9*)obj)->unk20[0])->DeleteThis();
 }
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope_1401987a0 {
     unsigned old;  // src: GUESS (medium) -- saved previous TLS tag
     __forceinline TagScope_1401987a0(unsigned tag /* src: GUESS (medium) */) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1401987a0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 

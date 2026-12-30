@@ -523,8 +523,8 @@ void BSPortalGraph::ListAppendItem(void* item /* src: GUESS (high) */) {
 // (data +0x58, capacity +0x60, size +0x68) unless already present; alloc tag 0x1a during the operation.
 unsigned long long BSPortalGraph::AddAlwaysRenderChild(NiNode* obj /* src: GUESS (medium) */) {
     SKD_FN(140fda750);
-    unsigned saved = core1_tlsAllocTag;  // src: GUESS (high) previous alloc tag, restored on exit
-    core1_tlsAllocTag = 0x1a;
+    unsigned saved = tls_memContext;  // src: GUESS (high) previous alloc tag, restored on exit
+    tls_memContext = 0x1a;
     u64 ret = 0;  // src: GUESS (medium) return value, holds slot index on the add path
     if (obj) {
         char found = 0;  // src: GUESS (high) set when obj is already in the array
@@ -542,7 +542,7 @@ unsigned long long BSPortalGraph::AddAlwaysRenderChild(NiNode* obj /* src: GUESS
                 i = i + 1;
             } while (i < this->alwaysRenderChildren.size);
             if (found) {
-                core1_tlsAllocTag = saved;
+                tls_memContext = saved;
                 return saved;
             }
         }
@@ -555,11 +555,11 @@ unsigned long long BSPortalGraph::AddAlwaysRenderChild(NiNode* obj /* src: GUESS
         if (slot != 0xFFFFFFFFu) {
             (*(char***)arr)[slot] = (char*)obj;
             _InterlockedIncrement((volatile long*)&obj->_refCount);  // array takes a reference
-            core1_tlsAllocTag = saved;
+            tls_memContext = saved;
             return saved;
         }
     }
-    core1_tlsAllocTag = saved;
+    tls_memContext = saved;
     return ret;  // src: GUESS (low)
 }
 
@@ -597,7 +597,7 @@ unsigned long BSPortalGraph::ProcessQueue() {
     volatile long** pendAddIt = 0;  // src: GUESS (medium) (iterator over pending-add list)
     if (this->attachAlwaysRenderQueue.size)
         pendAddIt = (volatile long**)this->attachAlwaysRenderQueue.data;
-    unsigned* slot = &core1_tlsAllocTag;  // src: GUESS (medium) (TLS tag slot)
+    unsigned* slot = &tls_memContext;  // src: GUESS (medium) (TLS tag slot)
     unsigned long long pendAddCount;  // src: GUESS (low)
     for (;;) {
         pendAddCount = this->attachAlwaysRenderQueue.size;

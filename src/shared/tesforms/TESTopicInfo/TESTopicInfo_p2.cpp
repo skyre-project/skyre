@@ -49,7 +49,7 @@ extern "C" long long DAT_14209ded0;
 extern "C" unsigned DAT_14209deb4;
 extern "C" long long DAT_14209dec0;
 extern "C" int DAT_14209deb8;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char* DAT_1431e0a30;
 extern "C" char* DAT_1431e0a38;
 extern "C" MemoryManager DAT_14369a810;
@@ -72,7 +72,7 @@ namespace {
 struct TagScope {
     unsigned* slot;
     unsigned old;
-    __forceinline TagScope(unsigned tag) : slot(&core1_tlsAllocTag), old(*slot) {
+    __forceinline TagScope(unsigned tag) : slot(&tls_memContext), old(*slot) {
         *slot = tag;
     }
     __forceinline ~TagScope() {

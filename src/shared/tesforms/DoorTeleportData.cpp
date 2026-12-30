@@ -128,7 +128,7 @@ struct Struct_RefGuard_p {
     unsigned char unk28[0x8];  // 28
 };
 }
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" void* BGSLocalizedString_ctor_0d060(void* out, const char* name);  // 14020d060
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
@@ -354,7 +354,7 @@ void* DoorTeleportData::GetTeleportCellMapName() {
         return foundRef->GetMapNameForLocation();
     // Miss path: fall back to the static default object, constructed once under a guard.
     void* defaultObj = g_BGSLocalizedString;  // src: GUESS (medium)
-    if (TESNPC_InitializeData_guard > boot_tls2a08) {
+    if (TESNPC_InitializeData_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&TESNPC_InitializeData_guard);
         if (TESNPC_InitializeData_guard == -1) {
             BGSLocalizedString_ctor_0d060(g_BGSLocalizedString, str_Empty_19);

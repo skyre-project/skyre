@@ -10,13 +10,13 @@ extern "C" void* DAT_1431eeb80;
 extern "C" unsigned int BSResource_RemoveEntryByKey(unsigned int id, void* out) throw(...);  // 140ece880
 extern "C" char BSResource_DrainDeferredQueue_083f0(void* obj, char drain) throw(...);  // 1405083f0
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // module TLS +0x768
+extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
 
 namespace {
 // AllocTagScope_140504cc0: sets the thread's allocation tag and puts the old one back at the end of the scope
 struct AllocTagScope_140504cc0 {
-    explicit AllocTagScope_140504cc0(unsigned tag) : saved(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    ~AllocTagScope_140504cc0() { core1_tlsAllocTag = saved; }
+    explicit AllocTagScope_140504cc0(unsigned tag) : saved(tls_memContext) { tls_memContext = tag; }
+    ~AllocTagScope_140504cc0() { tls_memContext = saved; }
     unsigned saved;
 };
 // the released object: slot 0 is its destructor

@@ -44,7 +44,7 @@ struct Struct_140fbf040_oldObj {
 };
 static_assert(sizeof(Struct_140fbf040_oldObj) == 0xC, "Struct_140fbf040_oldObj layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
@@ -52,8 +52,8 @@ extern "C" BSPSysRecycleBoundModifier* BSPSysRecycleBoundModifier_ctor(void* sel
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope() { tls_memContext = old; }
 };
 
 struct Obj50 {
@@ -98,7 +98,6 @@ __forceinline char* lookup_fbf830(char* map /* src: GUESS (medium) */, unsigned 
 }
 }
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" __declspec(thread) unsigned g_tls_tag_768;
 struct MemoryManager;
 // 140cde250
 namespace {
@@ -352,7 +351,7 @@ unsigned int BSPSysRecycleBoundModifier::CopyMembers_140fbefa0(BSPSysRecycleBoun
 // static
 BSPSysRecycleBoundModifier* BSPSysRecycleBoundModifier::CreateObject() {
     SKD_FN(140fbf1d0);
-    TagScope_140fbf1d0 tag(&g_tls_tag_768, 0x42);
+    TagScope_140fbf1d0 tag(&tls_memContext, 0x42);
     if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
     // 0x50-byte block is sized for BSPSysRecycleBoundModifier

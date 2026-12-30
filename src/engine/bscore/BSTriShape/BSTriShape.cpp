@@ -53,7 +53,7 @@ struct Struct_140ef1e50_pair {
 };
 static_assert(sizeof(Struct_140ef1e50_pair) == 0x10, "Struct_140ef1e50_pair layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" void* DAT_14331d7c0;
@@ -65,11 +65,11 @@ namespace {
 
 struct TagScope {
     unsigned old;  // src: GUESS (low)
-    __forceinline TagScope(unsigned tag /* src: GUESS (medium) */) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag /* src: GUESS (medium) */) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 

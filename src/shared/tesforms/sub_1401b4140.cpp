@@ -84,7 +84,7 @@ extern "C" int sub_1401b4140(const CellTest* test, TESWorldSpace* world) {
     for (short x = firstX; x < endX; x = x + step) {
         for (short y = firstY; y < endY; y = y + step) {
             TESObjectCELL* cell = FindCell(world, (unsigned int)x << 16 | (unsigned short)y);
-            if (cell && !(cell->formFlags & kInitialized) && !h11_tlsFlag5d8)
+            if (cell && !(cell->formFlags & kInitialized) && !tls_saveLoad)
                 cell = nullptr;  // still being loaded by another thread
             if (!cell)
                 cell = TESWorldSpace_LoadCell(world, x, y);

@@ -224,8 +224,8 @@ struct IAllocatorFunctor {
 };
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) unsigned tls_memContext;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 extern "C" void* vtbl_1417e16e8[];
 extern "C" void* vtbl_1417ff478[];
@@ -277,11 +277,11 @@ extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -468,7 +468,7 @@ found_entry:
             BSResource_FileID_ctor_d3d40((char*)&resId.base, (char*)(uintptr_t)pathParts[0], (char*)(uintptr_t)pathParts[1]);
             resId.extra = globalVal;
 
-            if (BGSGrassManager_LoadGrassType_guard > boot_tls2a08) {
+            if (BGSGrassManager_LoadGrassType_guard > _Init_thread_epoch) {
                 crt_Init_thread_header(&BGSGrassManager_LoadGrassType_guard);
                 if (BGSGrassManager_LoadGrassType_guard == -1) {
                     BGSGrassManager_LoadGrassType_static_pDesc = 0;

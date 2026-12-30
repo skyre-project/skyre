@@ -44,11 +44,11 @@ extern "C" long DAT_14331c620;
 extern "C" void NiObjectNET_PrependController(NiObjectNET* self, NiTimeController* newController);  // 140eeb2d0
 extern "C" void NiTimeController_StartAnimations(NiNode* self);  // 140ef84e0
 extern "C" float crt_fmodf(float, float);  // 1415a988e
-extern "C" __declspec(thread) int boot_tls9cc;
-extern "C" __declspec(thread) float boot_tls9d0;
-extern "C" __declspec(thread) float boot_tls9d4;
-extern "C" __declspec(thread) float boot_tls9d8;
-extern "C" __declspec(thread) float boot_tls9dc;
+extern "C" __declspec(thread) int tls_lastCycle;
+extern "C" __declspec(thread) float tls_lastHi;
+extern "C" __declspec(thread) float tls_lastLo;
+extern "C" __declspec(thread) float tls_lastTime;
+extern "C" __declspec(thread) float tls_lastScaled;
 extern "C" long long NiObject_ProcessClone(NiObject* obj /* src: GUESS (medium) */, long long cloning /* src: GUESS (medium) */);  // 140edca00
 extern "C" char DAT_141a49ab0[];
 extern "C" char DAT_1417fffb8[];
@@ -419,13 +419,13 @@ float NiTimeController::ComputeScaledTime(float time) {
 
     float scaled = sum + phase;
     int cycle = (controllerFlags >> 1) & 3;
-    if (end == boot_tls9d0 && loKeyTime == boot_tls9d4 && scaled == boot_tls9d8 && boot_tls9cc == cycle)
-        return boot_tls9dc;
+    if (end == tls_lastHi && loKeyTime == tls_lastLo && scaled == tls_lastTime && tls_lastCycle == cycle)
+        return tls_lastScaled;
     float begin = loKeyTime;
-    boot_tls9cc = cycle;
-    boot_tls9d4 = begin;
-    boot_tls9d0 = end;
-    boot_tls9d8 = scaled;
+    tls_lastCycle = cycle;
+    tls_lastLo = begin;
+    tls_lastHi = end;
+    tls_lastTime = scaled;
 
     if (end != kNoTime && begin != FLT_MAX) {
         if (cycle == kLoop)
@@ -438,7 +438,7 @@ float NiTimeController::ComputeScaledTime(float time) {
         result = begin > scaled ? begin : scaled;
     if (controllerFlags & kPlaysBackwards)
         result = end - (result - begin);
-    boot_tls9dc = result;
+    tls_lastScaled = result;
     return result;
 }
 

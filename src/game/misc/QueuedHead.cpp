@@ -92,14 +92,14 @@ static_assert(sizeof(Struct_140198150_handleObj) == 0x48, "Struct_140198150_hand
 }
 extern "C" QueuedFile* QueuedFile_ctor(QueuedFile* self, unsigned char prio, QueuedReference* arg);  // 140fc7900
 extern "C" char DAT_1417ef560[];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer(unsigned* handle, char** out);  // 14017ebe0
 extern "C" long long TESNPC_InitHead(char* self, void** pp, void* arg);  // 1403c3b70
 namespace {
 struct TagScope {
     unsigned old;
-    TagScope(unsigned v) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    TagScope(unsigned v) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope() { tls_memContext = old; }
 };
 struct RefGuard {
     char* p;
@@ -141,11 +141,11 @@ namespace {
 struct TagScope_140198080 {
     unsigned old;
     __forceinline TagScope_140198080(unsigned tag) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_140198080() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }

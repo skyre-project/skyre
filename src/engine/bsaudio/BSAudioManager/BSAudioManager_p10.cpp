@@ -7,7 +7,7 @@
 #include "types/BSXAudio2Audio.h"
 #include <intrin.h>
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" volatile long DAT_143273960;
@@ -41,7 +41,7 @@ struct Node {
 struct TagScope {
     unsigned* p;
     unsigned old;
-    __forceinline TagScope() : p(&core1_tlsAllocTag), old(core1_tlsAllocTag) { core1_tlsAllocTag = 0x2c; }
+    __forceinline TagScope() : p(&tls_memContext), old(tls_memContext) { tls_memContext = 0x2c; }
     __forceinline ~TagScope() { *p = old; }
 };
 

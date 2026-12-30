@@ -157,7 +157,7 @@ struct Struct_1402b4f70_ws {
 };
 static_assert(sizeof(Struct_1402b4f70_ws) == 0x8, "Struct_1402b4f70_ws layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char DAT_1431dee90[];
 extern "C" char DAT_1431dee98[];
 extern "C" char DAT_1431deec0[];
@@ -249,8 +249,8 @@ extern "C" char NiBound_TestIntersect(float t, long long a2, void* a3, void* a4,
 // Reconstructed from the retail asm (SkyrimSE 1.7.104.0).
 BSTriShape* TESObjectLAND::CreateGeometry(unsigned block) {
     SKD_FN(1402b4f70);
-    unsigned savedTag = core1_tlsAllocTag;
-    core1_tlsAllocTag = 0x6c;
+    unsigned savedTag = tls_memContext;
+    tls_memContext = 0x6c;
 
     if (*(void**)pRendererIndexBuffer == 0)
         *(void**)pRendererIndexBuffer = CreateIndexBuffer(BSGraphics_gRenderer, 0x600, *(void**)pDefTriListBLOCK);
@@ -472,7 +472,7 @@ BSTriShape* TESObjectLAND::CreateGeometry(unsigned block) {
     NiObjectNET_SetName((char*)shape, BSFixedString_ctor_b0f90(&name, text));
     BSFixedString_Release(&name);
     MemoryManager_AutoScrapBuffer_dtor(holder);
-    core1_tlsAllocTag = savedTag;
+    tls_memContext = savedTag;
     return shape;
 }
 

@@ -49,17 +49,17 @@ struct Struct_1410932b0_v5 {
 };
 static_assert(sizeof(Struct_1410932b0_v5) == 0x438, "Struct_1410932b0_v5 layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" bool bhkWorld_RemoveEntity(bhkWorld* self, void* entity);
 // 14104a860
 namespace {
 struct TagScope_1410932b0 {
     unsigned old;
-    __forceinline TagScope_1410932b0(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1410932b0(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1410932b0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }

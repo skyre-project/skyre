@@ -335,8 +335,8 @@ struct Opaque_14092b7f0_posBuf;
 namespace {
 struct Provider_14092b7f0;
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) unsigned tls_memContext;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" float DAT_1420bab98;
 extern "C" float DAT_1420babb0;
 extern "C" void* DAT_14219d180;
@@ -358,11 +358,11 @@ namespace {
 
 struct TagScope_14092b7f0 {
     unsigned old;
-    __forceinline TagScope_14092b7f0(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_14092b7f0(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_14092b7f0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -408,7 +408,7 @@ struct Provider_14092b7f0 {
 };
 
 __forceinline void EnsureSingletonInit() {
-    if (Papyrus_ObjectReference_Say_guard > boot_tls2a08) {
+    if (Papyrus_ObjectReference_Say_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
         if (Papyrus_ObjectReference_Say_guard == -1) {
             BGSDefaultObjectManager_ctor(&g_BGSDefaultObjectManager);

@@ -34,7 +34,7 @@ struct Struct_1410dd570_slot {
 };
 static_assert(sizeof(Struct_1410dd570_slot) == 0x40, "Struct_1410dd570_slot layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141a96750[];
 extern "C" void** DAT_1420bce08;
 extern "C" float DAT_1420d2ef0;
@@ -50,8 +50,8 @@ struct IAllocatorFunctor {
 
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope() { tls_memContext = old; }
 };
 
 struct Node {

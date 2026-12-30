@@ -17,7 +17,7 @@ extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" void sub_14178dd40(void);
 extern "C" void sub_14178ddd0(void);
 extern "C" void sub_1417a1240(void);
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char DAT_1431edf88[];
 extern "C" int DAT_1431ee5a8;
 extern "C" char DAT_1431ee5e8[];
@@ -58,7 +58,7 @@ AutoRegisterCombatPathingRequestGeneric* AutoRegisterCombatPathingRequestGeneric
         u64 outBuf;  // src: GUESS (low)
         reqId = CombatPathingRequestGeneric_GetType_d7130((CombatPathingRequestGeneric*)this);
         *((void**)this) = AutoRegisterFactory_BSTSmartPointerPathingFactoryManager_BSPathingRequest_64_vftable_3;
-        int* tls = &boot_tls2a08;  // src: GUESS (low)
+        int* tls = &_Init_thread_epoch;  // src: GUESS (low)
         INIT_MAP(AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_data_2, AutoRegisterCombatPathingRequestGeneric_ctor_ee790_guard, 0x620, AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_data, sub_14178dd40, 0x618)
         objAddr = (u64)this;
         BSTScatterTable_int_InsertOrAssign(AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_data_2, &reqId, &objAddr, &outBuf);

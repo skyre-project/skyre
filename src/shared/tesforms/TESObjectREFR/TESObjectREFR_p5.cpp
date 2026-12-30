@@ -428,8 +428,8 @@ extern "C" void ExtraDataList_RemoveExtra(char* self, void* a, bool b);  // 1401
 namespace {
 struct TagScope_14016b900 {
     unsigned old;
-    __forceinline TagScope_14016b900(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope_14016b900() { core1_tlsAllocTag = old; }
+    __forceinline TagScope_14016b900(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope_14016b900() { tls_memContext = old; }
 };
 }
 extern "C" char DAT_1417ea558[];
@@ -438,8 +438,8 @@ extern "C" void BSTArray_unsigned_int_Add(long long, int*);  // 14017e070
 namespace {
 struct TagScope_14016cf10 {
     unsigned old;
-    __forceinline TagScope_14016cf10(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope_14016cf10() { core1_tlsAllocTag = old; }
+    __forceinline TagScope_14016cf10(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope_14016cf10() { tls_memContext = old; }
 };
 }
 namespace {
@@ -493,7 +493,7 @@ extern "C" unsigned DAT_14369a278;
 extern "C" void NiTMapBase_SetAt(long long* self, int* key, int val);  // 1401d70d0
 extern "C" TES* DAT_1432303b8;
 extern "C" char* DAT_143254a78;
-extern "C" __declspec(thread) unsigned boot_tls670;
+extern "C" __declspec(thread) unsigned tls_threadSpecificFlags;
 extern "C" float ExtraDataList_GetObjectHealth(void* list);  // 140170dc0
 extern "C" void ExtraDataList_RemoveObjectHealth(char* a);  // 140170f00
 extern "C" void TESForm_SetDestroyed(TESObjectREFR* self, bool enable);  // 1401e6520
@@ -524,10 +524,10 @@ namespace {
 struct TagScope_14022b060 {
     unsigned old;
     __forceinline TagScope_14022b060(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    __forceinline ~TagScope_14022b060() { core1_tlsAllocTag = old; }
+    __forceinline ~TagScope_14022b060() { tls_memContext = old; }
 };
 static __forceinline char* AsActor(char* f) { return f[0x1a] == 0x3e ? f : 0; }
 
@@ -716,8 +716,8 @@ struct ScrapVec {
 };
 
 }
-extern "C" __declspec(thread) char* game8_tls5f0;
-extern "C" __declspec(thread) char* game8_tls5f8;
+extern "C" __declspec(thread) char* tls_backgroundLoading3D;
+extern "C" __declspec(thread) char* tls_backgroundLoadingRef;
 extern "C" char IAnimationGraphManagerHolder_HasAnimationGraphManager(void* p);  // 140552eb0
 extern "C" __declspec(dllimport) int __cdecl _stricmp(const char*, const char*);
 extern "C" BSDismemberSkinInstance* NiDynamicCast(void* a, BSDismemberSkinInstance* b);  // 1402163f0
@@ -823,13 +823,13 @@ extern "C" void BSFixedString_Release_On_3dc30();  // 14173dc30
 extern "C" char DAT_141b58020[];
 extern "C" long long DAT_14219e550;
 extern "C" int DAT_14219e558;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 struct TagScope_1402e64f0 {
     unsigned* p;
     unsigned old;
     __forceinline TagScope_1402e64f0(unsigned tag) {
-        p = &core1_tlsAllocTag;
+        p = &tls_memContext;
         old = *p;
         *p = tag;
     }
@@ -1683,8 +1683,8 @@ void TESObjectREFR::ResetAnimation() {
     if (IAnimationGraphManagerHolder_HasAnimationGraphManager(&static_cast<IAnimationGraphManagerHolder&>(*this)))
         return;
     NiAVObject* parent = nullptr;  // src: GUESS (medium)
-    if (((char*)this) == game8_tls5f8)
-        parent = (NiAVObject*)game8_tls5f0;
+    if (((char*)this) == tls_backgroundLoadingRef)
+        parent = (NiAVObject*)tls_backgroundLoading3D;
     else if (this->loadedData)
         parent = (NiAVObject*)(*(char**)&this->loadedData->data3D);
     char refreshed = 0;  // src: GUESS (medium)
@@ -1723,8 +1723,8 @@ void TESObjectREFR::ResetAnimation() {
         }
     }
     NiAVObject* parent2 = nullptr;  // src: GUESS (medium)
-    if (((char*)this) == game8_tls5f8) {
-        parent2 = (NiAVObject*)game8_tls5f0;
+    if (((char*)this) == tls_backgroundLoadingRef) {
+        parent2 = (NiAVObject*)tls_backgroundLoading3D;
     } else {
         LOADED_REF_DATA* loaded = this->loadedData;  // src: GUESS (medium)
         if (!loaded)
@@ -2041,7 +2041,7 @@ void* TESObjectREFR::GetMapNameForLocation() {
 default_label:
     // static fallback string storage; guard is initialised once under the TLS lock
     Opaque_140191910_defaultObj* fallback = (Opaque_140191910_defaultObj*)&g_BGSLocalizedString;  // src: GUESS (medium)
-    if (TESNPC_InitializeData_guard > boot_tls2a08) {
+    if (TESNPC_InitializeData_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&TESNPC_InitializeData_guard);
         if (TESNPC_InitializeData_guard == -1) {
             BGSLocalizedString_ctor_0d060(&g_BGSLocalizedString, str_Empty_19);

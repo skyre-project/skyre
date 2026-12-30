@@ -16,7 +16,7 @@ struct ScopedBuf {
 struct PoolNode { u64 item; u64 next; };   // 00, 08; src: SHAPE
 extern "C" void FN(i64* self) {
     if ((int)self[3] != 0) {
-        unsigned* tls = &h10_tlsAllocTag;
+        unsigned* tls = &tls_memContext;
         unsigned saved = *tls;
         do {
             *tls = 4;

@@ -40,14 +40,14 @@ extern "C" void NiFloatInterpController_CopyMembers(void* self, void* dst, void*
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" char DAT_141b4d5f0[];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
 namespace {
 // RAII guard: sets the TLS alloc tag and restores it on scope exit
 struct TagScope {  // src: GUESS (medium)
     unsigned old;  // src: GUESS (medium)
-    TagScope(unsigned tag /* src: GUESS (high) */) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    TagScope(unsigned tag /* src: GUESS (high) */) : old(tls_memContext) { tls_memContext = tag; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 extern "C" void NiFloatInterpController_LoadBinary(char*, char*);  // 140f97ee0
@@ -70,12 +70,11 @@ extern "C" char DAT_1433d4dc0[];
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
 namespace {
-extern "C" __declspec(thread) unsigned cellaudit_tls768;  // module TLS +0x768: the allocation-tag word
 
 struct TagScope_14157bdf0 {
     unsigned* slot;
     unsigned old;
-    explicit TagScope_14157bdf0(unsigned v) : slot(&cellaudit_tls768), old(*slot) { *slot = v; }
+    explicit TagScope_14157bdf0(unsigned v) : slot(&tls_memContext), old(*slot) { *slot = v; }
     ~TagScope_14157bdf0() { *slot = old; }
 };
 }

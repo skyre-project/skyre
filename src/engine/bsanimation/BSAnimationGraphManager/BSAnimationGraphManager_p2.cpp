@@ -93,16 +93,16 @@ static_assert(sizeof(Struct_1405510d0_elem) == 0x10, "Struct_1405510d0_elem layo
 extern "C" int AnimationSetDataSingleton_AppendGraphAnimations(long long ctx, long long elem);  // 140544ab0
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long ms);
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 __forceinline bool cas(volatile long* p /* src: GUESS (medium) */, long nv /* src: GUESS (medium) */, long cmp /* src: GUESS (medium) */) { return _InterlockedCompareExchange(p, nv, cmp) == cmp; }
 struct TagScope {
     unsigned old;  // src: GUESS (high)
     TagScope(unsigned v /* src: GUESS (high) */) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
@@ -115,7 +115,7 @@ struct TagScope_14054b7b0 {
     unsigned* ptr;
     unsigned old;
     __forceinline TagScope_14054b7b0(unsigned tag) {
-        ptr = &core1_tlsAllocTag;
+        ptr = &tls_memContext;
         old = *ptr;
         *ptr = tag;
     }
@@ -183,7 +183,7 @@ struct TagScope_1405510d0 {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope_1405510d0(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }

@@ -75,7 +75,7 @@ extern "C" int BSQueuedResourceCollection_ProcessDeferredJobs(long long* self, l
 extern "C" bool ReturnFalse_cdbb0();  // 140ecdbb0
 extern "C" unsigned sub_140fd4870(char* table, long long a2, char* entry, long long* mostRecent, long long a5);
 extern "C" char DAT_14331b50c;
-extern "C" __declspec(thread) void* boot_tls888;
+extern "C" __declspec(thread) void* tls_onWaitHandleCB;
 // module TLS +0x888: a function pointer
 namespace {
 
@@ -180,7 +180,7 @@ struct RcObj {
     volatile long rc;
 };
 extern "C" void BSResource_EntryDB_BSTextureDB_DBTraits_FlushReleases(void*, bool);  // 140fd83c0
-extern "C" __declspec(thread) unsigned char bootO_tls9e5;
+extern "C" __declspec(thread) unsigned char tls_textureDBForceRelease;
 extern "C" char DAT_141a6b228[];
 extern "C" char* crt_strstr_a97e6(const char* s, const char* needle);  // 1415a97e6
 // Opaque_140fd6650_resolved: an object the code only passes on; src: SHAPE (class not known)
@@ -276,10 +276,10 @@ void SlotDtor(void*) {}
 struct TagScope {
     unsigned saved;
     __forceinline TagScope(unsigned tag) {
-        saved = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        saved = tls_memContext;
+        tls_memContext = tag;
     }
-    __forceinline ~TagScope() { core1_tlsAllocTag = saved; }
+    __forceinline ~TagScope() { tls_memContext = saved; }
 };
 
 struct EntryDBBase {  // 0xd0
@@ -506,7 +506,7 @@ unsigned int BSTextureDB::Demand(char* Source /* src: GUESS (high) */, volatile 
                         BSResource_FinishJob(mgr + 0xD0, (char*)guard.p);
                         state = node->flags & 0x70000000u;
                     } else if (BSResource_IEntryDB_bPrimaryLoadingThreadActive) {
-                        if (!((bool (*)())boot_tls888)()) {
+                        if (!((bool (*)())tls_onWaitHandleCB)()) {
                             if (spins < 10000) {
                                 ++spins;
                                 Sleep(0);
@@ -808,10 +808,10 @@ char BSTextureDB::GetTexture_140fd6550(void* unused__p, void* slot__p) {
 // static
 void BSTextureDB::CacheClear(unsigned char tlsValue /* src: GUESS (medium) */) {
     SKD_FN(140fd65b0);
-    unsigned char savedTls = bootO_tls9e5;  // src: GUESS (high) previous TLS byte, restored after the call
-    bootO_tls9e5 = tlsValue;
+    unsigned char savedTls = tls_textureDBForceRelease;  // src: GUESS (high) previous TLS byte, restored after the call
+    tls_textureDBForceRelease = tlsValue;
     BSResource_EntryDB_BSTextureDB_DBTraits_FlushReleases((*(void**)&g_BSTSingletonSDMBase_QInstancePtr_pinstanceS), true);
-    bootO_tls9e5 = savedTls;
+    tls_textureDBForceRelease = savedTls;
 }
 
 // sub_140fd6620  name: BSTextureDB::IsNameCubeMap  // src: FO4_PDB (BSTextureDB::IsNameCubeMap, Diaphora partial match (Nodes, edges, complexity and mnemonics with small differences, ratio 0.865), agrees with candidate rank 1)

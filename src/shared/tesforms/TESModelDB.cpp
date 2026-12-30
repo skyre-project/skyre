@@ -86,7 +86,7 @@ bool TESModelDB::ExistsIn(const char* apNameText /* name src: FO4_PDB */) {
 long long TESModelDB::InitSDM() {
     SKD_FN(1401d1670);
     // Tag the TLS slot for this init path; the scope restores it on exit.
-    TagScope tag(&core1_tlsAllocTag, 0xD);
+    TagScope tag(&tls_memContext, 0xD);
     if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
     char* alloc = (char*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 8ULL, 0u, false);  // src: GUESS (medium) 8-byte object from the memory manager

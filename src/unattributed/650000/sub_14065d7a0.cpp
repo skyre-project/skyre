@@ -25,15 +25,15 @@ namespace {
 struct EventSource;
 
 }  // compile_fix: to global scope
-extern "C" __declspec(thread) unsigned int core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned int tls_memContext;
 namespace {
 struct TagScope {
     unsigned int prev;
-    __forceinline TagScope(unsigned int tag) : prev(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned int tag) : prev(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = prev;
+        tls_memContext = prev;
     }
 };
 }

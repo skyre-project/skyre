@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include "global_names.h"  // global names
 
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 extern "C" char* DAT_143254bd8;
 extern "C" int DAT_143254be0;
@@ -30,7 +30,7 @@ struct TempStr {
 }
 
 extern "C" void* sub_14088b4b0() {
-    if (CombatBehaviorTreeValueNode_float_GetType_guard > boot_tls2a08) {
+    if (CombatBehaviorTreeValueNode_float_GetType_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&CombatBehaviorTreeValueNode_float_GetType_guard);
         if (CombatBehaviorTreeValueNode_float_GetType_guard == -1) {
             CombatBehaviorTreeValueNode_float_GetType_static_data = 0;

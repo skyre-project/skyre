@@ -36,7 +36,7 @@ struct Stream {
     void* vftable;
     uint64_t pad[197];
 };
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" void* DAT_14331d7c0;
@@ -54,7 +54,7 @@ struct TagScope {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }
@@ -167,10 +167,10 @@ namespace {
 struct TagScope_140ece070 {
     unsigned old;
     TagScope_140ece070(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_140ece070() { core1_tlsAllocTag = old; }
+    ~TagScope_140ece070() { tls_memContext = old; }
 };
 struct NullStream {
     static void* operator new(size_t n) {
@@ -206,10 +206,10 @@ namespace {
 struct TagScope_140edb770 {  // src: GUESS (medium) (RAII swap of the thread-local alloc tag)
     unsigned old;  // src: GUESS (low) (saved previous tag)
     TagScope_140edb770(unsigned v /* src: GUESS (low) (new alloc tag value) */) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_140edb770() { core1_tlsAllocTag = old; }
+    ~TagScope_140edb770() { tls_memContext = old; }
 };
 }
 

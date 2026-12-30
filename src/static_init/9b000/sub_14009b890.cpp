@@ -11,7 +11,7 @@ extern "C" void Setting_bDisableAssertQueuing_MESSAGES_AtExit();  // 141794e30
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_1420b6278[];
 
-extern "C" __declspec(thread) unsigned cellaudit_tls768;   // module TLS +0x768: the allocation-tag word
+extern "C" __declspec(thread) unsigned tls_memContext;   // module TLS +0x768: the allocation-tag word
 
 namespace {
 struct TagScope {

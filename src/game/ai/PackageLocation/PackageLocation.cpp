@@ -150,7 +150,7 @@ struct TagScope_1404a44f0 {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope_1404a44f0(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }
@@ -478,8 +478,8 @@ void PackageLocation::Copy(PackageLocation* src /* src: GUESS (high) */, char fo
 //   The amount is only read when ((kind+1) & 0xfd) != 0.
 void* PackageLocation::AllocateLocation(Struct_1404a3f00* context /* src: GUESS (medium) */) {
     SKD_FN(1404a3f00);
-    unsigned oldTag = core1_tlsAllocTag;  // src: GUESS (medium)
-    core1_tlsAllocTag = 0x73;
+    unsigned oldTag = tls_memContext;  // src: GUESS (medium)
+    tls_memContext = 0x73;
     BGSAIWorldLocationPointRadius* r = 0;  // src: GUESS (medium)
     char kind = this->locType;  // src: GUESS (high)
 
@@ -576,7 +576,7 @@ void* PackageLocation::AllocateLocation(Struct_1404a3f00* context /* src: GUESS 
         break;
     }
 
-    core1_tlsAllocTag = oldTag;
+    tls_memContext = oldTag;
     return r;
 }
 

@@ -9,7 +9,7 @@ namespace ni {
 
 // The empty pointer that marks a free slot; retail makes it at the first use, one for each type of array.
 __forceinline NiRefObject* EmptySlot(int& guard, NiRefObject*& empty, void (*destructor)()) {
-    if (guard > boot_tls2a08) {
+    if (guard > _Init_thread_epoch) {
         crt_Init_thread_header(&guard);
         if (guard == -1) {
             empty = nullptr;

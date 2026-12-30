@@ -154,7 +154,7 @@ extern "C" char DAT_141839e64[];
 extern "C" char DAT_1432303b8[];
 extern "C" Pathing* DAT_1431df208;
 extern "C" char DAT_1431e7768[];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 inline float F(unsigned u) {
     union {
@@ -496,8 +496,8 @@ char BGSProcedureWanderExecState::ProcessHigh(char*** actorHandle /* src: GUESS 
                     float h = actor->GetBoundRadius();
                     float x = h * F(0x3fa00000);
                     float arg = x + x;
-                    unsigned saved = core1_tlsAllocTag;
-                    core1_tlsAllocTag = 0x4e;
+                    unsigned saved = tls_memContext;
+                    tls_memContext = 0x4e;
                     MakeEffect(((char*)this));
                     BSPathingRequest* pathHolder = (BSPathingRequest*)*(char**)&this->pathRequest;
                     AddRef((char*)pathHolder);
@@ -546,7 +546,7 @@ char BGSProcedureWanderExecState::ProcessHigh(char*** actorHandle /* src: GUESS 
                         this->delayTimer = tv;
                     }
                     r = saved;
-                    core1_tlsAllocTag = saved;
+                    tls_memContext = saved;
                     return r;
                 } else if (pathRequest) {
                     *(char**)&this->pathRequest = nullptr;
@@ -593,8 +593,8 @@ char BGSProcedureWanderExecState::ProcessHigh(char*** actorHandle /* src: GUESS 
     } else {
         r = BGSProcedureBase_MountOrDismountHorse((char**)actorHandle, flag);
         if (!r) {
-            unsigned saved = core1_tlsAllocTag;
-            core1_tlsAllocTag = 0x4e;
+            unsigned saved = tls_memContext;
+            tls_memContext = 0x4e;
             MakeEffect(((char*)this));
             BSPathingRequest* effectRequest = (BSPathingRequest*)*(char**)&this->pathRequest;
             AddRef((char*)effectRequest);
@@ -617,7 +617,7 @@ char BGSProcedureWanderExecState::ProcessHigh(char*** actorHandle /* src: GUESS 
             if (goalOk)
                 *(float*)&this->delayTimer = AiFormulas_ComputeTimeTillNextWander(Actor_GetActorBaseEnergyLevel(actor));
             r = saved;
-            core1_tlsAllocTag = saved;
+            tls_memContext = saved;
         }
     }
     return r;
@@ -643,7 +643,7 @@ void BGSProcedureWanderExecState::ProcessLow(char*** actorSlot /* src: GUESS (lo
     }
 
     // Temporarily set the TLS alloc tag for this section, restored at the end.
-    unsigned* tlsSlot = &core1_tlsAllocTag;  // src: GUESS (medium) (TLS alloc tag slot)
+    unsigned* tlsSlot = &tls_memContext;  // src: GUESS (medium) (TLS alloc tag slot)
     unsigned oldTag = *tlsSlot;  // src: GUESS (medium) (saved tag, restored at end)
     *tlsSlot = 0x4E;
 

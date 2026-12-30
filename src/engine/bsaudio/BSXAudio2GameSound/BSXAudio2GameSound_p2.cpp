@@ -122,7 +122,7 @@ struct XAudio2BufferWma {
 };
 #pragma pack(pop)
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct OuterTagScope {
     unsigned* slot;
@@ -134,7 +134,7 @@ struct OuterTagScope {
 struct InnerTagScope {
     unsigned old;
     __forceinline InnerTagScope(unsigned* s, unsigned tag) : old(*s) { *s = tag; }
-    __forceinline ~InnerTagScope() { core1_tlsAllocTag = old; }
+    __forceinline ~InnerTagScope() { tls_memContext = old; }
 };
 }
 extern "C" char DAT_141b5be28[];

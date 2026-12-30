@@ -36,7 +36,7 @@ struct Struct_1410c2fa0_elem {
 };
 static_assert(sizeof(Struct_1410c2fa0_elem) == 0x18, "Struct_1410c2fa0_elem layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_141a91df8[];
 extern "C" char vtbl_1417fffb8[];
 extern "C" volatile long DAT_14331c620;
@@ -62,7 +62,7 @@ struct TagScope {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }

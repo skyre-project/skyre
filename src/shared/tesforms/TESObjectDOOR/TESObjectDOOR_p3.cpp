@@ -15,7 +15,7 @@ struct Struct_140284b20_form {
 };
 static_assert(sizeof(Struct_140284b20_form) == 0x41, "Struct_140284b20_form layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 struct IAllocatorFunctor {
     void* vtbl;
     void* alloc;
@@ -27,7 +27,7 @@ struct TagScope {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }
@@ -49,11 +49,11 @@ namespace {
 struct TagScope_140284ce0 {
     unsigned old;
     __forceinline TagScope_140284ce0(unsigned tag) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_140284ce0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 

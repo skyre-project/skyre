@@ -5,7 +5,7 @@
 #include <intrin.h>
 #include <new>
 #define F_(T, p, off) (*(T*)((char*)(p) + (off)))
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // +0x768 (canonical shared name)
+extern "C" __declspec(thread) unsigned tls_memContext;  // +0x768
 namespace {
 // intrusive ref guard: count at +0x28, dtor via vtable slot 1 of the sub-object at +0x20
 struct RefG {

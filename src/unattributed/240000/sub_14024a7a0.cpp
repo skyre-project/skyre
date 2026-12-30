@@ -43,7 +43,7 @@ extern "C" char vtbl_1417e1408[];
 extern "C" char* DAT_1431a4f98;
 extern "C" unsigned int DAT_1431a4fa8;
 extern "C" unsigned int DAT_1431a4fa0;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
 struct Rec {
@@ -80,8 +80,8 @@ extern "C" bool sub_14024a7a0(int id /* src: GUESS (medium) */, clib::BSFixedStr
         }
     }
 
-    unsigned oldTag = core1_tlsAllocTag;  // src: GUESS (medium)
-    core1_tlsAllocTag = 0x5a;
+    unsigned oldTag = tls_memContext;  // src: GUESS (medium)
+    tls_memContext = 0x5a;
     Rec r;  // src: GUESS (medium)
     r.key = 0;
     r.key2 = 0;
@@ -122,6 +122,6 @@ extern "C" bool sub_14024a7a0(int id /* src: GUESS (medium) */, clib::BSFixedStr
     }
     BSFixedString_Release(&r.key2);
     BSFixedString_Release(&r.key);
-    core1_tlsAllocTag = oldTag;
+    tls_memContext = oldTag;
     return found == 0;
 }

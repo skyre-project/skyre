@@ -76,7 +76,7 @@ struct Struct_1404c5d80_e {
 };
 static_assert(sizeof(Struct_1404c5d80_e) == 0x18, "Struct_1404c5d80_e layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* vtbl_1417efb40[];
 extern "C" void* vtbl_1417e1408[];
 extern "C" char DAT_1431ecc58[];
@@ -173,8 +173,8 @@ static __forceinline unsigned LinkedId(char* info, unsigned short i) {
 void NavMeshInfoMap::CheckMap() {
     SKD_FN(1404c5d80);
     unsigned flags = 0;  // retail rbp+0x2d0: live NiPointer temporaries
-    unsigned oldTag = core1_tlsAllocTag;
-    core1_tlsAllocTag = 0x4d;
+    unsigned oldTag = tls_memContext;
+    tls_memContext = 0x4d;
     ScrapArr dead;
     Init(&dead, 0x20);
     Struct_1404c5d80_it* it = 0;
@@ -429,8 +429,8 @@ void NavMeshInfoMap::CheckMap() {
     }
     for (unsigned k = 0; k < dead.size; ++k) {
         unsigned key = *(unsigned*)dead.data[k];
-        unsigned t = core1_tlsAllocTag;
-        core1_tlsAllocTag = 0x4d;
+        unsigned t = tls_memContext;
+        tls_memContext = 0x4d;
         char* lock = (char*)&this->mapLock;
         BSReadWriteLock_LockForWrite((volatile unsigned long*)lock);
         unsigned hash;
@@ -457,7 +457,7 @@ void NavMeshInfoMap::CheckMap() {
         }
         if (lock)
             BSReadWriteLock_UnlockForWrite(lock);
-        core1_tlsAllocTag = t;
+        tls_memContext = t;
         char* d = (char*)dead.data[k];
         if (d) {
             sub_1404c28a0(d);
@@ -465,5 +465,5 @@ void NavMeshInfoMap::CheckMap() {
         }
     }
     Done(&dead);
-    core1_tlsAllocTag = oldTag;
+    tls_memContext = oldTag;
 }

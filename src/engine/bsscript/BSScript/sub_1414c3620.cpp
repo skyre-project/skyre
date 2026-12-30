@@ -38,7 +38,7 @@ struct Struct_1414c3620_ctx {
 static_assert(sizeof(Struct_1414c3620_ctx) == 0x20, "Struct_1414c3620_ctx layout");
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" int crt_sprintf_s_18990(char* dst, unsigned long long cap, const char* fmt, ...);  // 140118990
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
@@ -81,11 +81,11 @@ struct TypeInfoPtr {
 
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }

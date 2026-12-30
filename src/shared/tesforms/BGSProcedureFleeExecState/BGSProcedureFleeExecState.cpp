@@ -381,7 +381,7 @@ struct Array32 {
     uint32_t size;
 };
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 struct MemoryManager;
@@ -532,11 +532,11 @@ struct RefGuard_14046c5d0 {
 struct TagScope {
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -1282,7 +1282,7 @@ void BGSProcedureFleeExecState::RemoveAvoidedRef(const uint32_t* value /* src: G
 unsigned* BGSProcedureFleeExecState::CreateAvoidNodeArray() {
     SKD_FN(14046bdc0);
     BGSProcedureFleeExecState* owner /* src: GUESS (medium) */ = this;
-    unsigned* tag = &core1_tlsAllocTag;  // src: GUESS (high)
+    unsigned* tag = &tls_memContext;  // src: GUESS (high)
     unsigned saved = *tag;  // src: GUESS (high)
     *tag = 0x73;
     if (MemoryManager_Instance_uiinitFence != 2)

@@ -37,7 +37,7 @@ extern "C" char DAT_1432442f0[];
 extern "C" int DAT_1432442f8;
 extern "C" char vtbl_1418058f8[];
 extern "C" char vtbl_1418058c0[];
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 extern "C" TESForm* BGSDefaultObjectManager_func();  // 1401c8530
 extern "C" ActionInput* ActionInput_ctor(ActionInput* self, int a2, void* refA, BGSKeyword* a4, void* refB);  // 1401f3a20
@@ -108,7 +108,7 @@ extern "C" unsigned char sub_1407366d0(AIProcess* actionCtx /* src: GUESS (mediu
     unsigned char runResult = TESActionData_Process(&actionObj);  // src: GUESS (medium)
 
     // Lazily build the idle-name statics (magic statics guard pattern).
-    if (PlayFurnitureAnimation_guard > boot_tls2a08) {
+    if (PlayFurnitureAnimation_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&PlayFurnitureAnimation_guard);
         if (PlayFurnitureAnimation_guard == -1) {
             BSFixedString_ctor_b0f90(g_stridleChairGetUp, "idleChairGetUp");
@@ -116,7 +116,7 @@ extern "C" unsigned char sub_1407366d0(AIProcess* actionCtx /* src: GUESS (mediu
             crt_Init_thread_footer(&PlayFurnitureAnimation_guard);
         }
     }
-    if (PlayFurnitureAnimation_guard_2 > boot_tls2a08) {
+    if (PlayFurnitureAnimation_guard_2 > _Init_thread_epoch) {
         crt_Init_thread_header(&PlayFurnitureAnimation_guard_2);
         if (PlayFurnitureAnimation_guard_2 == -1) {
             BSFixedString_ctor_b0f90(g_stridleBedGetUp, "idleBedGetUp");
@@ -124,7 +124,7 @@ extern "C" unsigned char sub_1407366d0(AIProcess* actionCtx /* src: GUESS (mediu
             crt_Init_thread_footer(&PlayFurnitureAnimation_guard_2);
         }
     }
-    if (PlayFurnitureAnimation_guard_3 > boot_tls2a08) {
+    if (PlayFurnitureAnimation_guard_3 > _Init_thread_epoch) {
         crt_Init_thread_header(&PlayFurnitureAnimation_guard_3);
         if (PlayFurnitureAnimation_guard_3 == -1) {
             BSFixedString_ctor_b0f90(g_stridleSleepGetUp, "idleSleepGetUp");

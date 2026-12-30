@@ -100,12 +100,12 @@ struct Struct_1411b42e0_vtable {
 static_assert(sizeof(Struct_1411b42e0_vtable) == 0x58, "Struct_1411b42e0_vtable layout");
 }
 extern "C" char Movie_Update(MoviePlaybackEntry* obj, void* a2, char forceContinue, int skipBlit);  // 1411b2050
-extern "C" __declspec(thread) unsigned tls_tag_768;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope_1411b3e10 {
     unsigned* slot;
     unsigned old;
-    TagScope_1411b3e10() : slot(&tls_tag_768), old(tls_tag_768) { *slot = 0x49; }
+    TagScope_1411b3e10() : slot(&tls_memContext), old(tls_memContext) { *slot = 0x49; }
     ~TagScope_1411b3e10() { *slot = old; }
 };
 }

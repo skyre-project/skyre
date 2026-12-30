@@ -22,13 +22,13 @@ extern "C" char DAT_1418f6b88[];
 namespace {
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 #include "game_heap_new.h"
 namespace {
 struct AllocTagScope {
     unsigned old;
-    AllocTagScope(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    ~AllocTagScope() { core1_tlsAllocTag = old; }
+    AllocTagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    ~AllocTagScope() { tls_memContext = old; }
 };
 // the storage of a new CureEffect and how it is built
 struct NewCureEffect : GameHeapObject {

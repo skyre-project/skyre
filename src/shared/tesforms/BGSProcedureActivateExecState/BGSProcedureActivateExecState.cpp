@@ -286,7 +286,7 @@ struct FactoryEntry {
 };
 
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char DAT_14219e55c[];
 extern "C" char DAT_141b5be80[];
 extern "C" char DAT_1418121c8[];
@@ -448,8 +448,8 @@ extern "C" unsigned DAT_1421a4280[];
 namespace {
 struct TagScope {
     unsigned old;
-    TagScope(unsigned v) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    TagScope(unsigned v) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope() { tls_memContext = old; }
 };
 
 // Releases a refcounted object: decrement at +0x28, destroy via vtbl slot 1 at +0x20 when it hits a 0x3FF-masked zero.
@@ -755,8 +755,8 @@ void BGSProcedureActivateExecState::ProcessHigh(char** ctx) {
             if (far68) this->locationIsExactForFurniture = AIProcess_CalculateFurnitureEntryPointandAnimation((char*)proc, (char*)actor);
             if (this->locationIsExactForFurniture) {
                 refAssign(f.cur, f.target);
-                unsigned saved = core1_tlsAllocTag;
-                core1_tlsAllocTag = 0x73;
+                unsigned saved = tls_memContext;
+                tls_memContext = 0x73;
                 IAIWorldLocation_Destroy(*(char**)&this->location);
                 unsigned m = actor->actorState1.lifeState & 0x1c0000;
                 float rad = (m == 0 || m == 0x140000) ? gf(fAIMarkerDestinationRadius) : gf(fAIMarkerDestinationRadius) * radiusScale;
@@ -765,20 +765,20 @@ void BGSProcedureActivateExecState::ProcessHigh(char** ctx) {
                 float s = AIProcess_GetFurnitureEntryAngle((char*)proc);
                 char* loc = TESObjectREFR_GetWorldSpace((char*)t);
                 *(char**)&this->location = BGSAIWorldLocationPointRadius_Create_48ee0(AIProcess_GetFurnitureEntryPosition((char*)proc), targetCell, loc, rad, s);
-                core1_tlsAllocTag = saved;
+                tls_memContext = saved;
             } else {
-                unsigned saved = core1_tlsAllocTag;
-                core1_tlsAllocTag = 0x73;
+                unsigned saved = tls_memContext;
+                tls_memContext = 0x73;
                 IAIWorldLocation_Destroy(*(char**)&this->location);
                 unsigned m = actor->actorState1.lifeState & 0x1c0000;
                 float rad = (m == 0 || m == 0x140000) ? gf(fAIMarkerDestinationRadius) : gf(fAIMarkerDestinationRadius) * radiusScale;
                 *(char**)&this->location = BGSAIWorldLocationRefRadius_Allocate(&f.target, rad);
                 if (busy || cleared) {
                     Actor_InitiateMovementBlockedPackage((char*)actor);
-                    core1_tlsAllocTag = saved;
+                    tls_memContext = saved;
                     goto L_799;
                 }
-                core1_tlsAllocTag = saved;
+                tls_memContext = saved;
             }
             // L_5a6
             if (Actor_DoesFly((char*)actor) && TESObjectREFR_IsFurniture_ffa60(f.cur)) {
@@ -789,8 +789,8 @@ void BGSProcedureActivateExecState::ProcessHigh(char** ctx) {
                 goto L_799;
             }
             {
-                unsigned saved = core1_tlsAllocTag;
-                core1_tlsAllocTag = 0x4e;
+                unsigned saved = tls_memContext;
+                tls_memContext = 0x4e;
                 PathingRequest* mem = (PathingRequest*)MemoryManager_Allocate_0b9f0(0x100);
                 char* req = 0;
                 if (mem) req = (char*)mem->Construct_1404e3260();
@@ -815,7 +815,7 @@ void BGSProcedureActivateExecState::ProcessHigh(char** ctx) {
                     requestData->angleTolerance = ang * kDeg;
                 }
                 ((Struct_14045f920_x20*)(*(char**)&this->request))->flags &= 0xfffe;
-                core1_tlsAllocTag = saved;
+                tls_memContext = saved;
                 Actor_SetPathfindingGoal_a56b0(actor, (char*)&this->request);
             }
         }
@@ -899,8 +899,8 @@ L_8ab:
             unsigned char r = AIProcess_CalculateFurnitureEntryPointandAnimation((char*)proc, (char*)actor);
             this->locationIsExactForFurniture = r;
             if (r) {
-                unsigned saved = core1_tlsAllocTag;
-                core1_tlsAllocTag = 0x73;
+                unsigned saved = tls_memContext;
+                tls_memContext = 0x73;
                 IAIWorldLocation_Destroy(*(char**)&this->location);
                 unsigned m = actor->actorState1.lifeState & 0x1c0000;
                 float rad = (m == 0 || m == 0x140000) ? gf(fAIMarkerDestinationRadius) : gf(fAIMarkerDestinationRadius) * radiusScale;
@@ -909,7 +909,7 @@ L_8ab:
                 float s = AIProcess_GetFurnitureEntryAngle((char*)proc);
                 char* loc = TESObjectREFR_GetWorldSpace((char*)targetData);
                 *(char**)&this->location = BGSAIWorldLocationPointRadius_Create_48ee0(AIProcess_GetFurnitureEntryPosition((char*)proc), targetCell, loc, rad, s);
-                core1_tlsAllocTag = saved;
+                tls_memContext = saved;
             }
         }
         if (Actor_DoesFly((char*)actor) && TESObjectREFR_IsFurniture_ffa60(f.target)) {
@@ -920,8 +920,8 @@ L_8ab:
             goto L_13e3;
         }
         {
-            unsigned saved = core1_tlsAllocTag;
-            core1_tlsAllocTag = 0x4e;
+            unsigned saved = tls_memContext;
+            tls_memContext = 0x4e;
             PathingRequest* mem = (PathingRequest*)MemoryManager_Allocate_0b9f0(0x100);
             char* req = 0;
             if (mem) req = (char*)mem->Construct_1404e3260();
@@ -947,7 +947,7 @@ L_8ab:
             char* n = *(char**)&this->request;
             ((Struct_14045f920_n*)n)->flags = (((Struct_14045f920_n*)n)->flags & 0xfd) | 1;
             Actor_SetPathfindingGoal_a56b0(actor, (char*)&this->request);
-            core1_tlsAllocTag = saved;
+            tls_memContext = saved;
         }
         goto L_100f;
     }
@@ -957,8 +957,8 @@ L_8ab:
         if (t) tA = (Struct_14045f920_tA*)((((TESObjectREFR*)t)->formType == 0x3e) ? t : 0);
         if (tA && (tA->actorStateFlags & 0x3c000) == 0xc000) {
             if (proc->GetCurrentFurnitureMarkerID_1407253c0() != 0xffffffffu) {
-                unsigned saved = core1_tlsAllocTag;
-                core1_tlsAllocTag = 0x4e;
+                unsigned saved = tls_memContext;
+                tls_memContext = 0x4e;
                 void* mem = MemoryManager_Allocate_0b9f0(0x100);
                 char* req = mem ? PathingRequest_ctor_e3260(mem) : 0;
                 BSTSmartPointer_assign_sub((char*)&this->request, req);
@@ -976,9 +976,9 @@ L_8ab:
                 requestData->goalAngle = v;
                 requestData->angleTolerance = ang * kDeg;
                 ((Struct_14045f920_x20*)(*(char**)&this->request))->flags &= 0xfffe;
-                core1_tlsAllocTag = saved;
+                tls_memContext = saved;
                 bool ok = Actor_SetPathfindingGoal_a56b0(actor, (char*)&this->request);
-                core1_tlsAllocTag = saved;
+                tls_memContext = saved;
                 if (!ok) goto L_13e3;
                 goto L_100f;
             }
@@ -1024,8 +1024,8 @@ L_8ab:
             goto L_100f;
         }
         {
-            unsigned saved = core1_tlsAllocTag;
-            core1_tlsAllocTag = 0x4e;
+            unsigned saved = tls_memContext;
+            tls_memContext = 0x4e;
             void* mem = MemoryManager_Allocate_0b9f0(0x100);
             char* req = mem ? PathingRequest_ctor_e3260(mem) : 0;
             char* slot = (char*)&this->request;
@@ -1038,9 +1038,9 @@ L_8ab:
             char* n = *(char**)slot;
             ((Struct_14045f920_n*)n)->flags = (((Struct_14045f920_n*)n)->flags & 0xfd) | 1;
             ((Struct_14045f920_slot*)(*(char**)slot))->flags &= 0xfffe;
-            core1_tlsAllocTag = saved;
+            tls_memContext = saved;
             bool ok = Actor_SetPathfindingGoal_a56b0(actor, slot);
-            core1_tlsAllocTag = saved;
+            tls_memContext = saved;
             if (!ok) goto L_13e3;
             Actor_GetCurrentPathingRequest(actor, slot);
             goto L_100f;

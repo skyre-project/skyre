@@ -528,7 +528,7 @@ struct ProcessLists;
 namespace {
 struct IAllocatorFunctor;
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" ProcessLists* DAT_14219e570;
 extern "C" float DAT_14219e5f0;
 extern "C" char DAT_1421a3e10[];
@@ -553,8 +553,8 @@ const unsigned kPlaced = 7;  // BSTempEffectSimpleDecal::state; src: GUESS (medi
 
 struct MemoryTag {
     unsigned old;
-    __forceinline explicit MemoryTag(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~MemoryTag() { core1_tlsAllocTag = old; }
+    __forceinline explicit MemoryTag(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~MemoryTag() { tls_memContext = old; }
 };
 
 struct IAllocatorFunctor {

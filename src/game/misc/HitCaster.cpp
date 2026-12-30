@@ -13,7 +13,7 @@ static_assert(sizeof(Struct_1403ff300_mgr) == 0x50, "Struct_1403ff300_mgr layout
 }
 extern "C" void* hkpAllCdPointCollector_ctor_ff530(char* self, float radius, unsigned int filterInfo);
 extern "C" void* bhkCharacterPointCollector_Allocate(unsigned long long size);
-extern "C" __declspec(thread) unsigned int core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned int tls_memContext;
 extern "C" float DAT_14209e2f0;
 extern "C" float DAT_14209e308;
 extern "C" char* DAT_1421a3e00;
@@ -22,11 +22,11 @@ extern "C" void* DAT_1431e0b40;
 namespace {
 struct TagScope {
     unsigned int old;
-    __forceinline TagScope(unsigned int tag /* src: GUESS (high) */) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned int tag /* src: GUESS (high) */) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }

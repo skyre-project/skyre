@@ -13,18 +13,18 @@ struct Struct_141080bc0_self {
 static_assert(sizeof(Struct_141080bc0_self) == 0x18, "Struct_141080bc0_self layout");
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 // Known as Havok_DispatchObjectEvent; the two flags are passed through as 1, 1 here.
 extern "C" char bhkWorld_RemoveObjects(NiAVObject* target /* src: GUESS (medium) */, unsigned char flagA /* src: GUESS (low) */, unsigned char force /* src: GUESS (medium) */) throw(...);  // 14104ca70
 
 namespace {
 struct TagScope {
     unsigned old;  // src: GUESS (high) (saved previous TLS tag, restored in dtor)
-    __forceinline TagScope(unsigned tag /* src: GUESS (high) */) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag /* src: GUESS (high) */) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }

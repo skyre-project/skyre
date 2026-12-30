@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_141562db0_owner) == 0x10, "Struct_141562db0_owner la
 
 typedef uint64_t u64;
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char DAT_143331f40[];
 
 extern "C" u64* BSGraphics_Renderer_CreatePixelShaderFromStream(char* self, char* a2);  // 14100ffe0
@@ -30,7 +30,7 @@ struct TagScope {
     unsigned* ptr;
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        ptr = &core1_tlsAllocTag;
+        ptr = &tls_memContext;
         old = *ptr;
         *ptr = tag;
     }

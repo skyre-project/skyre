@@ -8,7 +8,7 @@
 #include <stdint.h>
 struct QueuedPromoteReferencesTask;
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void QueuedPromoteReferencesTask_Finish(QueuedPromoteReferencesTask* a);  // 140204320
 extern "C" char BGSLocation_FinishLoadingLocation_9bd10(void* self, void* dst);  // 14029bd10
 namespace {
@@ -20,11 +20,11 @@ struct RefObj {
 struct TagScope {
     unsigned int old;
     __forceinline TagScope(unsigned int tag /* src: GUESS (high) */) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }
@@ -33,11 +33,11 @@ namespace {
 struct TagScope_14029dff0 {
     unsigned int old;
     __forceinline TagScope_14029dff0(unsigned int tag) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_14029dff0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }

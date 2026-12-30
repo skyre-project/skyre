@@ -675,7 +675,7 @@ struct BGSRefAlias_14039f0c0 : BGSBaseAlias {
 };
 
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" char DAT_14209a380[];
@@ -1064,8 +1064,8 @@ bool BGSRefAlias::Load(TESFile* mod) {
         case 0x54434F43u:
         case 0x44454F43u:
         case 0x4F544E43u: {
-            unsigned oldTag = core1_tlsAllocTag;
-            core1_tlsAllocTag = 0x65;
+            unsigned oldTag = tls_memContext;
+            tls_memContext = 0x65;
             unsigned subTag = mod->GetCurrentSubRecordType();
             if (subTag == 0x44454F43u) {
                 if (BGSRefAlias_Load_plastloaded) {
@@ -1098,7 +1098,7 @@ bool BGSRefAlias::Load(TESFile* mod) {
                     }
                 }
             }
-            core1_tlsAllocTag = oldTag;
+            tls_memContext = oldTag;
             break;
         }
         case 0x4D414E4Fu:  // ONAM

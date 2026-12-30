@@ -128,8 +128,8 @@ struct IAllocatorFunctor;
 namespace {
 struct TagScope_1411e4c50 {
     unsigned old;
-    TagScope_1411e4c50() : old(core1_tlsAllocTag) { core1_tlsAllocTag = 0x4C; }
-    ~TagScope_1411e4c50() { core1_tlsAllocTag = old; }
+    TagScope_1411e4c50() : old(tls_memContext) { tls_memContext = 0x4C; }
+    ~TagScope_1411e4c50() { tls_memContext = old; }
 };
 struct Functor {
     void* vt;
@@ -158,11 +158,11 @@ namespace {
 struct TagScope_1411e4de0 {
     unsigned old;
     __forceinline TagScope_1411e4de0(unsigned tag) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1411e4de0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 

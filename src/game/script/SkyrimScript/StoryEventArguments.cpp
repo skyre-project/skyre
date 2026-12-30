@@ -102,7 +102,7 @@ struct Variant {
     unsigned long long type;
     unsigned long long val;
 };
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned long long ActorValueList_GetActorValueEditorName(char* a);  // 1404430e0
 struct BSScript__IVirtualMachine;
 struct BSScript__Internal__VirtualMachine;
@@ -120,7 +120,7 @@ struct TagScope {
     unsigned* p;
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        p = &core1_tlsAllocTag;
+        p = &tls_memContext;
         old = *p;
         *p = tag;
     }
@@ -162,7 +162,7 @@ struct TagScope_1409d2df0 {
     unsigned* p;
     unsigned old;
     __forceinline TagScope_1409d2df0(unsigned tag /* src: GUESS (low) */) {
-        p = &core1_tlsAllocTag;
+        p = &tls_memContext;
         old = *p;
         *p = tag;
     }
@@ -231,11 +231,11 @@ struct Variant_1409d2fd0 {
 
 struct TagScope_1409d2fd0 {
     unsigned old;
-    __forceinline TagScope_1409d2fd0(unsigned v) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = v;
+    __forceinline TagScope_1409d2fd0(unsigned v) : old(tls_memContext) {
+        tls_memContext = v;
     }
     __forceinline ~TagScope_1409d2fd0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }
@@ -271,11 +271,11 @@ struct Variant_1409d3160 {
 
 struct TagScope_1409d3160 {
     unsigned old;
-    __forceinline TagScope_1409d3160(unsigned v) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = v;
+    __forceinline TagScope_1409d3160(unsigned v) : old(tls_memContext) {
+        tls_memContext = v;
     }
     __forceinline ~TagScope_1409d3160() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }
@@ -302,11 +302,11 @@ struct Variant_1409d3340 {
 
 struct TagScope_1409d3340 {
     unsigned old;
-    __forceinline TagScope_1409d3340(unsigned v) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = v;
+    __forceinline TagScope_1409d3340(unsigned v) : old(tls_memContext) {
+        tls_memContext = v;
     }
     __forceinline ~TagScope_1409d3340() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }
@@ -333,11 +333,11 @@ struct Variant_1409d34a0 {
 
 struct TagScope_1409d34a0 {
     unsigned old;
-    __forceinline TagScope_1409d34a0(unsigned v) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = v;
+    __forceinline TagScope_1409d34a0(unsigned v) : old(tls_memContext) {
+        tls_memContext = v;
     }
     __forceinline ~TagScope_1409d34a0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }
@@ -350,8 +350,8 @@ struct Arr_1409d3600 {
 namespace {
 struct TagScope_1409d3600 {
     unsigned old;
-    __forceinline TagScope_1409d3600(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope_1409d3600() { core1_tlsAllocTag = old; }
+    __forceinline TagScope_1409d3600(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope_1409d3600() { tls_memContext = old; }
 };
 }
 namespace {
@@ -364,8 +364,8 @@ struct Variant_1409d3730;
 namespace {
 struct TagScope_1409d3730 {
     unsigned old;
-    __forceinline TagScope_1409d3730(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope_1409d3730() { core1_tlsAllocTag = old; }
+    __forceinline TagScope_1409d3730(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope_1409d3730() { tls_memContext = old; }
 };
 
 struct Variant_1409d3730 {
@@ -396,8 +396,8 @@ struct Variant_1409d38f0;
 namespace {
 struct TagScope_1409d38f0 {
     unsigned old;
-    __forceinline TagScope_1409d38f0(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope_1409d38f0() { core1_tlsAllocTag = old; }
+    __forceinline TagScope_1409d38f0(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope_1409d38f0() { tls_memContext = old; }
 };
 
 struct Variant_1409d38f0 {
@@ -429,8 +429,8 @@ struct Variant_1409d3a80;
 namespace {
 struct TagScope_1409d3a80 {
     unsigned old;
-    __forceinline TagScope_1409d3a80(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope_1409d3a80() { core1_tlsAllocTag = old; }
+    __forceinline TagScope_1409d3a80(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope_1409d3a80() { tls_memContext = old; }
 };
 
 struct Variant_1409d3a80 {
@@ -458,8 +458,8 @@ struct Variant_1409d3be0 {
 namespace {
 struct TagScope_1409d3be0 {
     unsigned old;
-    __forceinline TagScope_1409d3be0(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope_1409d3be0() { core1_tlsAllocTag = old; }
+    __forceinline TagScope_1409d3be0(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope_1409d3be0() { tls_memContext = old; }
 };
 struct VarGuard {
     Variant_1409d3be0 v;
@@ -485,8 +485,8 @@ struct Variant_1409d3d70 {
 namespace {
 struct TagScope_1409d3d70 {
     unsigned old;
-    __forceinline TagScope_1409d3d70(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope_1409d3d70() { core1_tlsAllocTag = old; }
+    __forceinline TagScope_1409d3d70(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope_1409d3d70() { tls_memContext = old; }
 };
 struct VarGuard_1409d3d70 {
     Variant_1409d3d70 v;
@@ -518,8 +518,8 @@ struct Variant_1409d4270 {
 namespace {
 struct TagScope_1409d4270 {
     unsigned old;
-    __forceinline TagScope_1409d4270(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope_1409d4270() { core1_tlsAllocTag = old; }
+    __forceinline TagScope_1409d4270(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope_1409d4270() { tls_memContext = old; }
 };
 struct VarGuard_1409d4270 {
     Variant_1409d4270 v;
@@ -541,8 +541,8 @@ struct Arr_1409d4400 {
 namespace {
 struct TagScope_1409d4400 {
     unsigned old;
-    __forceinline TagScope_1409d4400(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope_1409d4400() { core1_tlsAllocTag = old; }
+    __forceinline TagScope_1409d4400(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope_1409d4400() { tls_memContext = old; }
 };
 }
 namespace {
@@ -556,8 +556,8 @@ struct Variant_1409d4530;
 namespace {
 struct TagScope_1409d4530 {
     unsigned old;
-    __forceinline TagScope_1409d4530(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope_1409d4530() { core1_tlsAllocTag = old; }
+    __forceinline TagScope_1409d4530(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope_1409d4530() { tls_memContext = old; }
 };
 
 struct Variant_1409d4530 {
@@ -581,8 +581,8 @@ struct Variant_1409d4690;
 namespace {
 struct TagScope_1409d4690 {
     unsigned old;
-    __forceinline TagScope_1409d4690(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope_1409d4690() { core1_tlsAllocTag = old; }
+    __forceinline TagScope_1409d4690(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope_1409d4690() { tls_memContext = old; }
 };
 
 struct Variant_1409d4690 {
@@ -615,8 +615,8 @@ struct Variant_1409d4840;
 namespace {
 struct TagScope_1409d4840 {
     unsigned old;
-    __forceinline TagScope_1409d4840(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope_1409d4840() { core1_tlsAllocTag = old; }
+    __forceinline TagScope_1409d4840(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope_1409d4840() { tls_memContext = old; }
 };
 
 struct Variant_1409d4840 {
@@ -640,8 +640,8 @@ struct Variant_1409d4b60;
 namespace {
 struct TagScope_1409d4b60 {
     unsigned old;
-    __forceinline TagScope_1409d4b60(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope_1409d4b60() { core1_tlsAllocTag = old; }
+    __forceinline TagScope_1409d4b60(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope_1409d4b60() { tls_memContext = old; }
 };
 
 struct Variant_1409d4b60 {
@@ -666,11 +666,11 @@ namespace {
 struct TagScope_1409d4cc0 {
     unsigned int oldTag;
     __forceinline TagScope_1409d4cc0(unsigned int tag) {
-        oldTag = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        oldTag = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1409d4cc0() {
-        core1_tlsAllocTag = oldTag;
+        tls_memContext = oldTag;
     }
 };
 

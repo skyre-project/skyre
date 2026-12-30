@@ -27,7 +27,7 @@ struct Variant {
 };
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" TESForm* TESForm_GetFormByNumericID(unsigned int key);  // 1401e5860
 extern "C" bool BSTArray_T_SetSize(void* a, unsigned int n);  // 1409d5630
 extern "C" long long* BSScript_TypeTraits_TESForm_CreateVarFromValue(void* out, TESBoundObject* handle, BSScript__Internal__VirtualMachine* vm);  // 1409e9ba0
@@ -37,11 +37,11 @@ extern "C" void BSScript_Variable_Assign(void* dst, void* src);  // 141491b00
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -56,7 +56,7 @@ struct ScopedVariant : Variant {
 }
 
 extern "C" bool sub_1409ef300(_A0x025735f6__SpellCastArguments* self /* src: GUESS (low) */, Arr* out /* src: GUESS (low) */) {
-    unsigned* tls = &core1_tlsAllocTag;  // src: GUESS (medium) TLS alloc tag slot
+    unsigned* tls = &tls_memContext;  // src: GUESS (medium) TLS alloc tag slot
     TagScope scope(0x14);  // src: GUESS (medium) saves and restores the TLS tag
     TESForm* form = nullptr;  // src: GUESS (medium) looked up by key, validated by type
     unsigned key = ((Struct_1409ef300_unk08*)self->unk08)->formID;  // src: GUESS (medium) lookup key read from ctx

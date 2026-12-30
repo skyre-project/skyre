@@ -231,7 +231,7 @@ unsigned* BSCRC32_CRC_4Bytes(unsigned*, unsigned);
 extern char DAT_1431df4d0[];
 extern char* DAT_1432303b8;
 }
-extern "C" __declspec(thread) char h10_tlsFlag5d8;
+extern "C" __declspec(thread) char tls_saveLoad;
 // module TLS byte at +0x5d8
 // scoped lock on the world cell table
 struct TableLock {
@@ -373,7 +373,7 @@ TES* TES::Construct(void* apPathname /* name src: FO4_PDB */, NiNode* apRoot /* 
     self->navMeshInfoMap = 0;
     self->loadedAreaBound = 0;
 
-    unsigned* tls = &h10_tlsAllocTag;
+    unsigned* tls = &tls_memContext;
     unsigned savedOuter = *tls;
     *tls = 0x59;
     sub_140ec7d80(&static_cast<BSTEventSinkT<BSResource__ArchiveStreamOpenedEvent>&>(*self));
@@ -763,7 +763,7 @@ probe:
                             }
                         }
                         if (found != 0 &&
-                            (((found->formFlags >> 3) & 1) != 0 || h10_tlsFlag5d8 != 0) &&
+                            (((found->formFlags >> 3) & 1) != 0 || tls_saveLoad != 0) &&
                             (char*)found != cell && found->GetWaterHeight((const float*)pos, &neighborHeight) != 0)
                             return neighborHeight;
                         ys = (unsigned short)((short)ys + 1);
@@ -876,7 +876,7 @@ TES* TES::DeletingDtor(unsigned int flag) {
 u64 TES::ShowLoadingMenu(BGSLocation* arg, unsigned char messageFlags /* src: GUESS (low) */, char flag4) {
     SKD_FN(1401a6540);
     char freeze = (char)this;
-    unsigned* tagSlot;  // src: GUESS (medium) thread-local tag slot (h10_tlsAllocTag)
+    unsigned* tagSlot;  // src: GUESS (medium) thread-local tag slot (tls_memContext)
     unsigned savedTag;  // src: GUESS (medium) previous tag value, restored after the call
     if (freeze != 0) {
         if (TES_bLoadingMenuDisabled != 0) return 0;
@@ -893,7 +893,7 @@ u64 TES::ShowLoadingMenu(BGSLocation* arg, unsigned char messageFlags /* src: GU
         sub_14055a300();
         Rumble_DisableRumble();
         SubtitleManager_KillSubtitles(SubtitleManager_pInstance);
-        tagSlot = &h10_tlsAllocTag;
+        tagSlot = &tls_memContext;
         savedTag = *tagSlot;
         *tagSlot = 0x46;
         UI_CloseAllMenus(UI_pInstance);
@@ -918,7 +918,7 @@ u64 TES::ShowLoadingMenu(BGSLocation* arg, unsigned char messageFlags /* src: GU
             TESObjectCELL_SkipVisibleDistantFadeForLoadedCells();
     }
     BGSTerrainManager_bLoadScreen = 0;
-    tagSlot = &h10_tlsAllocTag;
+    tagSlot = &tls_memContext;
     savedTag = *tagSlot;
     *tagSlot = 0x46;
     UIMessageQueue_AddMessage(g_pUIMessageQueue, (char*)&((InterfaceStrings*)g_pInterfaceStrings)->loadingMenu, 3, 0);

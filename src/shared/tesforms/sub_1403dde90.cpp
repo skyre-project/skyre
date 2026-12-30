@@ -39,7 +39,7 @@ struct Struct_1403dde90_self {
 static_assert(sizeof(Struct_1403dde90_self) == 0x28, "Struct_1403dde90_self layout");
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char* DAT_1431e0778;
 extern "C" void* DAT_1431df268;
 extern "C" MemoryManager DAT_14369a810;
@@ -83,7 +83,7 @@ extern "C" void* sub_1403dde90(Struct_1403dde90_self* self /* src: GUESS (medium
     self->quest = field4Init;
 
     RefPtr localGuard;
-    unsigned* tlsSlot = &core1_tlsAllocTag;
+    unsigned* tlsSlot = &tls_memContext;
     unsigned oldTag = *tlsSlot;
     *tlsSlot = 0x5A;
 

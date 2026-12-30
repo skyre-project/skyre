@@ -34,7 +34,7 @@ extern "C" char DAT_141812d98[];
 extern "C" void BGSModelMaterialSwap_dtor(void** self);  // 1401ecd30
 extern "C" void TESLeveledList_dtor_e8810(void** self);  // 1401e8810
 extern "C" void TESBoundObject_dtor_79110(void** a);  // 140279110
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char* DAT_1431a5480;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
@@ -54,11 +54,11 @@ namespace {
 
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 

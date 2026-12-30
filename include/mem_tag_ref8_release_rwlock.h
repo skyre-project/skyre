@@ -11,7 +11,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(void*, unsigned long 
 extern "C" void BSReadWriteLock_LockForWrite(void*);  // 140ce32d0
 extern "C" void BSReadWriteLock_UnlockForWrite(void*);  // 140ce3520
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // module TLS +0x768 (canonical shared name)
+extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
 
 namespace {
 static __forceinline void* MMAlloc(unsigned long long size) {
@@ -20,8 +20,8 @@ static __forceinline void* MMAlloc(unsigned long long size) {
 }
 struct TagScope {
   unsigned old;
-  __forceinline TagScope(unsigned v) { old = core1_tlsAllocTag; core1_tlsAllocTag = v; }
-  __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+  __forceinline TagScope(unsigned v) { old = tls_memContext; tls_memContext = v; }
+  __forceinline ~TagScope() { tls_memContext = old; }
 };
 // NiRefObject-style refcount (rc at +8): add / release (last ref -> vtable slot 1)
 static __forceinline void AddRef8(void* p) { _InterlockedIncrement(&((CountedObject*)p)->refCount); }

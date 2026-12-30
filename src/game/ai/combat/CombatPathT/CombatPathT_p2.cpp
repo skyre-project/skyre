@@ -24,7 +24,7 @@ extern "C" int BSCRC32_GenerateCRC_e2240(unsigned* out, const char* s, int mode)
 extern "C" int DAT_143255910;
 extern "C" int DAT_14325590c;
 extern "C" unsigned DAT_14369a278;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" int DAT_143254fc4;
 extern "C" int DAT_143254fc8;
 extern "C" int DAT_143254fd4;
@@ -292,12 +292,12 @@ int CombatPathT::GetMultiGoalPathingRequest() {
 int CombatPathT::GetTypeHash() {
     SKD_FN(1408efbe0);
     // Outer guard: initialises DAT_143254fc4 once.
-    if (CombatPathT_GetTypeHash_guard > boot_tls2a08) {
+    if (CombatPathT_GetTypeHash_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&CombatPathT_GetTypeHash_guard);
         if (CombatPathT_GetTypeHash_guard == -1) {
             try {
                 // Inner guard: initialises the nested hash value DAT_143254fd4 once.
-                if (CombatPathT_GetTypeHash_guard_2 > boot_tls2a08) {
+                if (CombatPathT_GetTypeHash_guard_2 > _Init_thread_epoch) {
                     crt_Init_thread_header(&CombatPathT_GetTypeHash_guard_2);
                     if (CombatPathT_GetTypeHash_guard_2 == -1) {
                         unsigned classNameHash = BSCRC32_Hash(str_CombatPathRequestHover);  // src: GUESS (medium)

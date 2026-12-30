@@ -218,11 +218,11 @@ namespace {
 
 struct TagScope_140399070 {
     unsigned prev;
-    __forceinline TagScope_140399070(unsigned tag) : prev(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_140399070(unsigned tag) : prev(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_140399070() {
-        core1_tlsAllocTag = prev;
+        tls_memContext = prev;
     }
 };
 
@@ -278,8 +278,8 @@ extern "C" char vtbl_1417e16e8[];
 namespace {
 struct TagScope_140399740 {
     unsigned saved;
-    TagScope_140399740(unsigned t) : saved(core1_tlsAllocTag) { core1_tlsAllocTag = t; }
-    ~TagScope_140399740() { core1_tlsAllocTag = saved; }
+    TagScope_140399740(unsigned t) : saved(tls_memContext) { tls_memContext = t; }
+    ~TagScope_140399740() { tls_memContext = saved; }
 };
 struct Entry {
     void* form;
@@ -603,8 +603,8 @@ after_resize2:
 unsigned long long BGSQuestInstanceText::AddAlias(BGSBaseAlias* entry /* src: GUESS (medium) */, TESQuest* arg /* src: GUESS (medium) */) {
     SKD_FN(140399680);
     Struct_140398e80* list /* src: GUESS (medium) */ = (Struct_140398e80*)this;
-    unsigned old = core1_tlsAllocTag;  // src: GUESS (medium)
-    core1_tlsAllocTag = 0x6f;
+    unsigned old = tls_memContext;  // src: GUESS (medium)
+    tls_memContext = 0x6f;
     unsigned lo = entry->aliasID;  // src: GUESS (high)
     // helper is TESQuest::GetAliasedBaseFormID
     unsigned hi = BGSQuestInstanceText_GetFullNameFormIDForAlias(entry, arg);  // src: GUESS (medium)
@@ -622,7 +622,7 @@ unsigned long long BGSQuestInstanceText::AddAlias(BGSBaseAlias* entry /* src: GU
             result = v;
         }
     }
-    core1_tlsAllocTag = old;
+    tls_memContext = old;
     return result;
 }
 

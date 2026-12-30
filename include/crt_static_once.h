@@ -5,10 +5,10 @@
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c: _Init_thread_header: takes the lock, sets the guard to -1 for the first thread
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac: _Init_thread_footer: publishes the new epoch
 extern "C" int crt_atexit(void (*function)(void));  // 1415a7930: atexit
-extern "C" __declspec(thread) int boot_tls2a08;         // _Init_thread_epoch
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 template <class Initialise> __forceinline void InitStaticOnce(int* guard, Initialise initialise) {
-    if (*guard > boot_tls2a08) {
+    if (*guard > _Init_thread_epoch) {
         crt_Init_thread_header(guard);
         if (*guard == -1) {
             initialise();

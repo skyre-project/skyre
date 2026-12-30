@@ -19,12 +19,12 @@ static_assert(sizeof(Struct_1403f9a30_node) == 0x10, "Struct_1403f9a30_node layo
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" __declspec(thread) unsigned tls_tag_768;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope {
     unsigned old;
-    TagScope() : old(tls_tag_768) { tls_tag_768 = 0x33; }
-    ~TagScope() { tls_tag_768 = old; }
+    TagScope() : old(tls_memContext) { tls_memContext = 0x33; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 extern "C" void* sub_1403f9a30(_A0x57720bd5__bhkTiltPreventAction* self /* src: GUESS (medium) */, bool* wasNull /* src: GUESS (high) */) {

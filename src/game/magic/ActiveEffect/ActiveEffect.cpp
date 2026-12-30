@@ -242,7 +242,7 @@ extern "C" char DAT_1420ab898[];
 #define g_ActiveEffect_EvaluateConditions_bb470_float (((Struct_1405bb470_DAT_143211400_DAT_1432113f8*)g_FixedString_Frame_Duration_Init_92260_BSFixedString)->unk08)
 #define fActiveEffectConditionUpdateInterval (((Struct_1405bb470_DAT_143211400_DAT_1432113f8*)Setting_fActiveEffectConditionUpdateInterval)->unk08)
 extern "C" char DAT_1418f5c80[];
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 struct RefRelease {
     char* p;
@@ -1002,7 +1002,7 @@ void ActiveEffect::EvaluateConditions_1405bb470(float delta /* src: GUESS (mediu
     }
 
     // refresh the lazily computed scale factor once per tick
-    if (ActiveEffect_EvaluateConditions_bb470_guard > boot_tls2a08) {
+    if (ActiveEffect_EvaluateConditions_bb470_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&ActiveEffect_EvaluateConditions_bb470_guard);
         if (ActiveEffect_EvaluateConditions_bb470_guard == -1) {
             float v = 1.0f;  // src: GUESS (low)

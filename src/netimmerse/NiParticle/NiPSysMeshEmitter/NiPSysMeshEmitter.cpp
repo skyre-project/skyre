@@ -79,17 +79,17 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" char* NiPSysMeshEmitter_ctor_b3780(void* self);  // 140fb3780
 extern "C" unsigned int NiPSysEmitter_CopyMembers(char* src, char* dst, __int64 aw3);  // 140f9fdc0
 extern "C" long long NiTArray_NiPointer_NiTNewInterface_SetSize_b51c0(NiTObjectArray* self, unsigned int newCount);  // 140fb51c0
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 namespace {
 struct TagScope {
     unsigned prev;
-    __forceinline TagScope(unsigned tag) : prev(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : prev(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = prev;
+        tls_memContext = prev;
     }
 };
 
@@ -116,7 +116,7 @@ extern "C" void crt_Init_thread_header(int* guard /* src: GUESS (medium) */);  /
 extern "C" void crt_Init_thread_footer(int* guard /* src: GUESS (medium) */);  // 1415a7cac
 extern "C" int crt_atexit(void (*fn)(void));  // 1415a7930
 extern "C" void ReleaseStaticRefCountedObject_b2170();  // 1417b2170
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" int DAT_14331f420;
 extern "C" char* DAT_14331f418;
 namespace {
@@ -249,7 +249,7 @@ void NiPSysMeshEmitter::LinkObject(BSStream* stream /* src: GUESS (medium) */) {
                 unsigned pos = size;  // src: GUESS (medium)
                 if (pos >= arr->_capacity)
                     NiTObjectArray_SetSize_b5360((char*)arr, (unsigned)arr->_growthSize + pos);
-                if (NiTObjectArray_NiPointer_AddFirstEmpty_guard > boot_tls2a08) {
+                if (NiTObjectArray_NiPointer_AddFirstEmpty_guard > _Init_thread_epoch) {
                     crt_Init_thread_header(&NiTObjectArray_NiPointer_AddFirstEmpty_guard);
                     if (NiTObjectArray_NiPointer_AddFirstEmpty_guard == -1) {
                         g_pNiRefObject_3 = 0;

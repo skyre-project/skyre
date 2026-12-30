@@ -863,10 +863,10 @@ namespace {
 struct TagScope_1406f4820 {
     unsigned old;
     __forceinline TagScope_1406f4820(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    __forceinline ~TagScope_1406f4820() { core1_tlsAllocTag = old; }
+    __forceinline ~TagScope_1406f4820() { tls_memContext = old; }
 };
 struct Functor {
     void* vtbl;
@@ -1010,11 +1010,11 @@ namespace {
 
 struct TagScope_1406fc0d0 {
     unsigned old;
-    __forceinline TagScope_1406fc0d0(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1406fc0d0(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1406fc0d0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 

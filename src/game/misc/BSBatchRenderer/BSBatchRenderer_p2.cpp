@@ -22,15 +22,15 @@ struct Struct_14155ee00_entry {
 static_assert(sizeof(Struct_14155ee00_entry) == 0x10, "Struct_14155ee00_entry layout");
 }
 extern "C" void EmptyFunction_62020(void*, void*);  // 141562020
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope {
     unsigned old;
     TagScope() {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = 0x20;
+        old = tls_memContext;
+        tls_memContext = 0x20;
     }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 namespace {
@@ -60,11 +60,11 @@ static_assert(sizeof(Struct_14155efa0_renderPass) == 0x38, "Struct_14155efa0_ren
 namespace {
 struct TagScope_14155efa0 {
     unsigned int old;
-    __forceinline TagScope_14155efa0(unsigned int tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_14155efa0(unsigned int tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_14155efa0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }

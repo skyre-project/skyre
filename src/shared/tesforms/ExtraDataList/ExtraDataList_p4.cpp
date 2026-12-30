@@ -130,10 +130,10 @@ namespace {
 struct TagScope_1401696d0 {
     unsigned old;
     TagScope_1401696d0(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_1401696d0() { core1_tlsAllocTag = old; }
+    ~TagScope_1401696d0() { tls_memContext = old; }
 };
 struct AutoLock {
     void* p;
@@ -145,12 +145,12 @@ struct AutoLock {
 }
 extern "C" char DAT_1417ea578[];
 namespace {
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
 struct TagScope_140169940 {
     unsigned* slot;
     unsigned old;
-    explicit TagScope_140169940(unsigned v) : slot(&core1_tlsAllocTag) {
+    explicit TagScope_140169940(unsigned v) : slot(&tls_memContext) {
         old = *slot;
         *slot = v;
     }
@@ -189,10 +189,10 @@ namespace {
 struct TagScope_14016df80 {
     unsigned old;  // src: GUESS (medium)
     TagScope_14016df80(unsigned v /* src: GUESS (medium) */) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_14016df80() { core1_tlsAllocTag = old; }
+    ~TagScope_14016df80() { tls_memContext = old; }
 };
 struct AutoLock_14016df80 {
     void* p;  // src: GUESS (medium)
@@ -206,8 +206,8 @@ extern "C" void* ExtraPatrolRefInUseData_ctor(void* self, Actor* arg);  // 14018
 namespace {
 struct TagScope_14016e140 {
     unsigned old;
-    __forceinline TagScope_14016e140(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope_14016e140() { core1_tlsAllocTag = old; }
+    __forceinline TagScope_14016e140(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope_14016e140() { tls_memContext = old; }
 };
 struct LockScope {
     char* lock;
@@ -233,10 +233,10 @@ namespace {
 struct TagScope_14016e2d0 {
     unsigned old;
     TagScope_14016e2d0(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_14016e2d0() { core1_tlsAllocTag = old; }
+    ~TagScope_14016e2d0() { tls_memContext = old; }
 };
 struct AutoLock_14016e2d0 {
     void* p;
@@ -267,10 +267,10 @@ struct AutoLock_14016e9f0 {
 struct TagScope_14016f200 {
     unsigned savedTag;  // src: GUESS (medium) (value restored on scope exit)
     TagScope_14016f200(unsigned v) {
-        savedTag = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        savedTag = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_14016f200() { core1_tlsAllocTag = savedTag; }
+    ~TagScope_14016f200() { tls_memContext = savedTag; }
 };
 struct AutoLock_14016f200 {
     void* lockPtr;  // src: GUESS (medium) (the list lock that was acquired)
@@ -292,8 +292,8 @@ struct TagScope_1401701c0 {
 namespace {
 struct TagScope_140170f10 {
     unsigned old;
-    TagScope_140170f10() : old(core1_tlsAllocTag) { core1_tlsAllocTag = 0x61; }
-    ~TagScope_140170f10() { core1_tlsAllocTag = old; }
+    TagScope_140170f10() : old(tls_memContext) { tls_memContext = 0x61; }
+    ~TagScope_140170f10() { tls_memContext = old; }
 };
 struct LockGuard_140170f10 {
     char* l;
@@ -304,8 +304,8 @@ struct LockGuard_140170f10 {
 };
 struct TagScope_140171180 {
     unsigned old;
-    __forceinline TagScope_140171180(unsigned tag /* src: GUESS (high) */) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope_140171180() { core1_tlsAllocTag = old; }
+    __forceinline TagScope_140171180(unsigned tag /* src: GUESS (high) */) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope_140171180() { tls_memContext = old; }
 };
 struct LockScope_140171180 {
     char* lock;

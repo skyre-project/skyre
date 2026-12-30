@@ -11,7 +11,7 @@
 #include "global_names.h"  // global names
 struct BSShaderAccumulator;
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" unsigned int DAT_1420cfc00;
 extern "C" unsigned int DAT_1420cfcb0;
@@ -40,11 +40,11 @@ namespace {
 
 struct TagScope {
     unsigned int old;
-    __forceinline TagScope(unsigned int tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned int tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 

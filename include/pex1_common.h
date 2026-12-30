@@ -5,7 +5,7 @@
 #include <emmintrin.h>
 
 // allocation-tag word at TLS block +0x768 (canonical shared name, declare only)
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 // magic-static epoch word at TLS block +0x2A08
 extern "C" __declspec(thread) int _Init_thread_epoch;   // CRT thread-static epoch (retail TLS +0x2a08)
 
@@ -31,7 +31,7 @@ struct TagScope {
     unsigned* slot;
     unsigned old;
     TagScope(unsigned v) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = v;
     }
@@ -42,10 +42,10 @@ struct TagScope {
 struct TagScopeV {
     unsigned old;
     TagScopeV(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScopeV() { core1_tlsAllocTag = old; }
+    ~TagScopeV() { tls_memContext = old; }
 };
 
 // BSFixedString handle owners

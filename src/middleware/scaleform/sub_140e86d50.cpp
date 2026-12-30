@@ -31,7 +31,7 @@ extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void sub_1417b18b0(void);
 extern "C" char DAT_1420ce930[];
 extern "C" int DAT_14327690c;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 extern "C" unsigned long long* sub_140e86d50(GFxVertexArray* self /* src: GUESS (medium) */, Struct_140e86d50_a2* opsOut /* src: GUESS (medium) */) {
     unsigned int vertexCount = ((unsigned int*)self)[0];
@@ -39,7 +39,7 @@ extern "C" unsigned long long* sub_140e86d50(GFxVertexArray* self /* src: GUESS 
         GFxVertexArray_Reserve(self, vertexCount + 0x10, 0);
         vertexCount = ((unsigned int*)self)[0];
         if (((unsigned int*)self)[1] <= ((unsigned int*)self)[0]) {
-            if (GFxVertexArray_GetVertexOps_guard > boot_tls2a08) {
+            if (GFxVertexArray_GetVertexOps_guard > _Init_thread_epoch) {
                 crt_Init_thread_header(&GFxVertexArray_GetVertexOps_guard);
                 if (GFxVertexArray_GetVertexOps_guard == -1) {
                     crt_atexit(sub_1417b18b0);

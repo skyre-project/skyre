@@ -20,7 +20,7 @@ extern "C" unsigned int* AIProcess_GetOccupiedFurniture(AIProcess* self, void* o
 extern "C" float ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
 
 extern "C" void* DAT_1431dfb70;
-extern "C" __declspec(thread) char tls_byte_600;
+extern "C" __declspec(thread) char tls_systemOutput;
 
 namespace {
 struct RefGuard {
@@ -49,7 +49,7 @@ extern "C" bool sub_140331dd0(TESObjectREFR* reference, char* furniture /* src: 
         *result = 1.0;
     }
 
-    if (tls_byte_600) {
+    if (tls_systemOutput) {
         ConsoleLog_PrintLine(g_pConsoleLog, "IsCurrentFurnitureRef>> %0.2f", *result);
     }
     return true;

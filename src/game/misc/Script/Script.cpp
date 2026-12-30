@@ -58,7 +58,7 @@ static_assert(sizeof(Struct_140343d00_tlsBlock) == 0x770, "Struct_140343d00_tlsB
 
 // Opaque_140342ac0_v2: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140342ac0_v2;
-extern "C" __declspec(thread) char boot_tls600;
+extern "C" __declspec(thread) char tls_systemOutput;
 extern "C" char DAT_14183ad68[];
 extern "C" unsigned int DAT_14369a278;
 extern "C" MemoryManager DAT_14369a810;
@@ -114,7 +114,7 @@ long long Script::Construct() {
     *(unsigned int*)&self->header.isQuestScript = 0;
     self->data = 0;
     self->text = 0;
-    boot_tls600 = 0;
+    tls_systemOutput = 0;
     self->parentQuest = 0;
     *(long long*)&self->profilerTimer = 0;
     *(unsigned int*)&self->questScriptGetSecondsBuffer = 0;

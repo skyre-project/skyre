@@ -129,7 +129,7 @@ struct TagScope_140be8630 {
     __forceinline ~TagScope_140be8630() { *slot = old; }
 };
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct SpinLockGuard {
     unsigned* lock;
@@ -154,11 +154,11 @@ struct SpinLockGuard {
 
 struct TagScope_140be87d0 {
     unsigned old;
-    __forceinline TagScope_140be87d0(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_140be87d0(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_140be87d0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -174,11 +174,11 @@ extern "C" void BSResource_EntryQueue_Push_c8620(char* base, long long node, uns
 namespace {
 struct TagScope_140be8940 {
     unsigned old;
-    __forceinline TagScope_140be8940(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_140be8940(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_140be8940() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -235,11 +235,11 @@ struct RefItemGuard {
 namespace {
 struct TagScope_140be8b30 {
     unsigned old;
-    __forceinline TagScope_140be8b30(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_140be8b30(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_140be8b30() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 

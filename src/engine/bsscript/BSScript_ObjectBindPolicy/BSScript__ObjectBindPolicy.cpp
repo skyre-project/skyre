@@ -165,16 +165,16 @@ struct TempVal {
     }
 };
 }
-extern "C" __declspec(thread) unsigned core9_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
 namespace {
 struct TagScope_141489b40 {
     unsigned saved;
     explicit TagScope_141489b40(unsigned v) {
-        saved = core9_tlsAllocTag;
-        core9_tlsAllocTag = v;
+        saved = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_141489b40() { core9_tlsAllocTag = saved; }
+    ~TagScope_141489b40() { tls_memContext = saved; }
 };
 }
 extern "C" char vtbl_1417efb40[];
@@ -243,7 +243,7 @@ struct TagScope_141488570 {
     unsigned int* slot;
     unsigned int old;
     __forceinline TagScope_141488570(unsigned int tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }
@@ -392,7 +392,7 @@ struct TagScope_141488da0 {
     unsigned int* ptr;
     unsigned int old;
     __forceinline TagScope_141488da0() {
-        ptr = &core1_tlsAllocTag;
+        ptr = &tls_memContext;
         old = *ptr;
         *ptr = 0x18;
     }
@@ -407,16 +407,15 @@ struct structEntryVal {
     int* data;
 };
 }
-extern "C" __declspec(thread) unsigned cellaudit_tls768;
 // module TLS +0x768: the allocation-tag word
 namespace {
 struct TagScope_141489c10 {
     unsigned old;
     TagScope_141489c10() {
-        old = cellaudit_tls768;
-        cellaudit_tls768 = 0x18;
+        old = tls_memContext;
+        tls_memContext = 0x18;
     }
-    ~TagScope_141489c10() { cellaudit_tls768 = old; }
+    ~TagScope_141489c10() { tls_memContext = old; }
 };
 }
 // 14148d460
@@ -604,11 +603,11 @@ struct Functor_141489580 {
 struct TagScope_141489580 {
     unsigned old;
     __forceinline TagScope_141489580(unsigned tag) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_141489580() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }
@@ -633,11 +632,11 @@ static_assert(sizeof(Struct_1414897b0_self) == 0x50, "Struct_1414897b0_self layo
 namespace {
 struct TagScope_1414897b0 {
     unsigned old;  // src: GUESS (medium)
-    __forceinline TagScope_1414897b0(unsigned tag /* src: GUESS (medium) */) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1414897b0(unsigned tag /* src: GUESS (medium) */) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1414897b0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -683,8 +682,8 @@ struct Entry_1414897b0 {
 void BSScript__ObjectBindPolicy::sub_1409bbfc0(void* dst /* src: GUESS (low) */, void* src /* src: GUESS (low) */) {
     SKD_FN(1409bbfc0);
     SkyrimScript__ObjectBindPolicy* self /* src: GUESS (low) */ = (SkyrimScript__ObjectBindPolicy*)this;
-    unsigned oldTag = core1_tlsAllocTag;  // src: GUESS (medium)
-    core1_tlsAllocTag = 0x18;
+    unsigned oldTag = tls_memContext;  // src: GUESS (medium)
+    tls_memContext = 0x18;
     PairArray arr;  // src: GUESS (medium)
     arr.heap = 0;
     arr.data = 0;
@@ -706,7 +705,7 @@ void BSScript__ObjectBindPolicy::sub_1409bbfc0(void* dst /* src: GUESS (low) */,
         arr.count = 0;
     }
     BSTArrayBase_dtor_e0ca0(&arr.count);
-    core1_tlsAllocTag = oldTag;
+    tls_memContext = oldTag;
 }
 
 // sub_1409f0a60  name: BSScript::ObjectBindPolicy::~ObjectBindPolicy  // src: GUESS (confidence: medium) (calls Teardown, then frees 0x50 bytes when flag bit 0 is set)
@@ -724,8 +723,8 @@ extern "C" void EmptyFunction_c1390(void* entry, void* variable);  // 1409c1390
 namespace {
 struct AllocTagScope {
     unsigned old;
-    AllocTagScope(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    ~AllocTagScope() { core1_tlsAllocTag = old; }
+    AllocTagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    ~AllocTagScope() { tls_memContext = old; }
 };
 // the two halves of a property entry, released member by member
 struct BindName {
@@ -808,7 +807,7 @@ void BSScript__ObjectBindPolicy::RemoveAttachedScript(unsigned long long key /* 
     if (key != cur) {
         ((void (*)(char*, unsigned long long))(*(BSScript__ObjectBindPolicy_vtbl**)(self))->ClearBoundInfoImpl)((char*)this, key);
 
-        unsigned* tagPtr = &core1_tlsAllocTag;  // src: GUESS (medium)
+        unsigned* tagPtr = &tls_memContext;  // src: GUESS (medium)
         unsigned oldTag = *tagPtr;  // src: GUESS (medium)
         *tagPtr = 0x18;
 
@@ -1199,8 +1198,8 @@ bool BSScript__ObjectBindPolicy::ReadString(BSMemStorage* self, uint64_t* outStr
         ((void* (*)(void* self, void* other))BSFixedString_assign_b11e0)(outString, emptyStr);
         return headerOk;  // src: GUESS (low)
     }
-    unsigned savedTlsTag = core1_tlsAllocTag;  // src: GUESS (medium)
-    core1_tlsAllocTag = 0x18;
+    unsigned savedTlsTag = tls_memContext;  // src: GUESS (medium)
+    tls_memContext = 0x18;
     if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
     ScrapHeap* mgr = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
     char* buffer = (char*)mgr->Allocate((u64)length + 1, 8);  // src: GUESS (medium)
@@ -1210,7 +1209,7 @@ bool BSScript__ObjectBindPolicy::ReadString(BSMemStorage* self, uint64_t* outStr
     if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
     ScrapHeap* mgr2 = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (low)
     mgr2->Deallocate((u64)buffer);
-    core1_tlsAllocTag = savedTlsTag;
+    tls_memContext = savedTlsTag;
     return readOk;  // src: GUESS (low)
 }
 

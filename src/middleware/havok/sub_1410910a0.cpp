@@ -9,7 +9,7 @@ struct RefObj;
 extern "C" void hkConstraintCinfo_SetData(void* a, char* b);  // 141091250
 extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // module TLS +0x768
+extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
 
 namespace {
 struct TagScope {
@@ -22,7 +22,7 @@ struct TagScope {
 
 struct Opaque_1410910a0_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" void sub_1410910a0(Opaque_1410910a0_a1* object /* src: GUESS (low) */, char* newChild /* src: GUESS (medium) */) {
-    TagScope g(&core1_tlsAllocTag, 0x32);
+    TagScope g(&tls_memContext, 0x32);
     hkConstraintCinfo_SetData(object, newChild);
     hkReferencedObject_RemoveReference((RefObj*)newChild);
 }

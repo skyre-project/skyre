@@ -451,7 +451,7 @@ TESTopicInfo* TESTopic::GetMatchingInfo(Actor* actor /* src: GUESS (medium) (for
     return callResult;  // src: GUESS (low)
 }
 
-extern "C" __declspec(thread) int boot_tls2a08;  // _Init_thread_epoch
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 namespace {
 
@@ -492,7 +492,7 @@ __forceinline bool WasSaidLately(const TESTopicInfo* info) {
 
 __forceinline unsigned RandomBelow(unsigned count) {
     if (count <= 1) return 0;
-    if (boot_tls2a08 < ImageSpaceEffectTemporalAA_Render_guard) {  // made at the first use
+    if (_Init_thread_epoch < ImageSpaceEffectTemporalAA_Render_guard) {  // made at the first use
         _Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
         if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
             MersenneTwister_ctor(g_MersenneTwister);

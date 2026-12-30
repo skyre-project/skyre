@@ -10,19 +10,19 @@ struct QueuedActor;
 struct QueuedCharacter;
 extern "C" char vtbl_1417ef848[];
 extern "C" char vtbl_1417ef920[];
-extern "C" __declspec(thread) void* tls_5f0_tls5f0;
-extern "C" __declspec(thread) void* tls_5f8_tls5f8;
+extern "C" __declspec(thread) void* tls_backgroundLoading3D;
+extern "C" __declspec(thread) void* tls_backgroundLoadingRef;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void* handle, void* out);  // 14017ed00
 extern "C" void QueuedCharacter_AttachHeadParts(QueuedCharacter* self, void* param_2, void* param_3, void* param_4);  // 140198c30
 namespace {
 struct TagScope_140198ac0 {
     unsigned old;
     __forceinline TagScope_140198ac0(unsigned tag /* src: GUESS (medium) */) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_140198ac0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -43,11 +43,11 @@ namespace {
 struct TagScope_140198bd0 {
     unsigned old;
     __forceinline TagScope_140198bd0(unsigned tag) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_140198bd0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }
@@ -83,11 +83,11 @@ unsigned int QueuedCharacter::ProcessDeferredLoad() {
         ref.p = out;
         BSFadeNode* ctx = this->cloned3D;  // src: GUESS (medium) node bound to TLS +0x5f0
         char* obj = out;  // src: GUESS (medium) object bound to TLS +0x5f8
-        tls_5f8_tls5f8 = obj;
-        tls_5f0_tls5f0 = ctx;
+        tls_backgroundLoadingRef = obj;
+        tls_backgroundLoading3D = ctx;
         QueuedCharacter_AttachHeadParts(this, nullptr, nullptr, nullptr);
-        tls_5f8_tls5f8 = nullptr;
-        tls_5f0_tls5f0 = nullptr;
+        tls_backgroundLoadingRef = nullptr;
+        tls_backgroundLoading3D = nullptr;
     }
     return (unsigned int)(unsigned char)(res);
 }

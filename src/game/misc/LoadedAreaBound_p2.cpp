@@ -111,7 +111,7 @@ struct Struct_140400180_phantom {
 };
 static_assert(sizeof(Struct_140400180_phantom) == 0x120, "Struct_140400180_phantom layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char DAT_1417f423c[];
 extern "C" char DAT_1419ba670[];
 extern "C" char DAT_14209e308[];
@@ -262,14 +262,14 @@ __forceinline void ClearTable(Table* t) {
 void LoadedAreaBound::Update(TESObjectCELL* world, GridCellArray* hint /* src: GUESS (low) */) {
     SKD_FN(140400180);
     // Save the caller's allocator tag and set this routine's tag for the duration.
-    unsigned prevTag = core1_tlsAllocTag;  // src: GUESS (medium)
-    core1_tlsAllocTag = 0x6a;
+    unsigned prevTag = tls_memContext;  // src: GUESS (medium)
+    tls_memContext = 0x6a;
 
     if (((char*)world) != (char*)this->currentCell) {
         if (world) {
             __m128 v[2];
             if (!LoadedAreaBound_ComputeWorldBounds(this, world, hint, v)) {
-                core1_tlsAllocTag = prevTag;
+                tls_memContext = prevTag;
                 return;
             }
             float scale = *(float*)kFloat_69p99125;  // src: GUESS (medium)
@@ -298,7 +298,7 @@ void LoadedAreaBound::Update(TESObjectCELL* world, GridCellArray* hint /* src: G
             }
         }
         ClearTable((Table*)&this->unk50);
-        core1_tlsAllocTag = prevTag;
+        tls_memContext = prevTag;
         return;
     }
 
@@ -474,5 +474,5 @@ void LoadedAreaBound::Update(TESObjectCELL* world, GridCellArray* hint /* src: G
         }
     }
     BSTScatterTable_clear_030f0(&local.t);
-    core1_tlsAllocTag = prevTag;
+    tls_memContext = prevTag;
 }

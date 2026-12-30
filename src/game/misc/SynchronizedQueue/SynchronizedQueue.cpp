@@ -82,12 +82,12 @@ extern "C" void SynchronizedQueue_Reset_9e1a0(void* self, bool flag);  // 14019e
 extern "C" char DAT_1417eef50[];
 extern "C" void sub_14019e400(char* self, bool b);
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope_14019c630 {
     unsigned* slot;
     unsigned old;
-    __forceinline TagScope_14019c630(unsigned tag) : slot(&core1_tlsAllocTag), old(*slot) {
+    __forceinline TagScope_14019c630(unsigned tag) : slot(&tls_memContext), old(*slot) {
         *slot = tag;
     }
     __forceinline ~TagScope_14019c630() {
@@ -129,8 +129,8 @@ struct Node {
 namespace {
 struct TagScope_14019c710 {
     unsigned old;
-    TagScope_14019c710(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    ~TagScope_14019c710() { core1_tlsAllocTag = old; }
+    TagScope_14019c710(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    ~TagScope_14019c710() { tls_memContext = old; }
 };
 }
 extern "C" void SynchronizedQueue_TextureCreator_createTask_dtor(InterfacedClass*, unsigned int);  // 14059dbc0

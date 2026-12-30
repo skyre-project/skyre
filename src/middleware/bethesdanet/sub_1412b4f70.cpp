@@ -30,7 +30,7 @@ struct Struct_1412b4f70_node {
 static_assert(sizeof(Struct_1412b4f70_node) == 0x18, "Struct_1412b4f70_node layout");
 }
 
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned long long key);  // 140ce2570
 extern "C" char ErrorTextTable_SetText_b71d0(char* self, int* code, unsigned long long* text);  // 1412b71d0
@@ -56,7 +56,7 @@ struct Entry {
 }
 
 extern "C" const char* sub_1412b4f70(int key /* src: GUESS (medium) */) {
-    int epoch = boot_tls2a08;
+    int epoch = _Init_thread_epoch;
     Entry* table = (Entry*)DAT_143351730;
 
     if (BSPlatform_GetErrorName_table_guard > epoch) {
@@ -394,7 +394,7 @@ extern "C" const char* sub_1412b4f70(int key /* src: GUESS (medium) */) {
         }
     }
 
-    if (BSPlatform_GetErrorName_map_guard > boot_tls2a08) {
+    if (BSPlatform_GetErrorName_map_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&BSPlatform_GetErrorName_map_guard);
         if (BSPlatform_GetErrorName_map_guard == -1) {
             memset(BSPlatform_GetErrorName_map, 0, 0x1820);

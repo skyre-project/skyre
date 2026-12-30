@@ -39,7 +39,7 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" unsigned DAT_1420d9130;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 __forceinline void EnsureMM() {
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -140,8 +140,8 @@ void* ImageSpaceEffectRadialBlur::Setup(char* src__p /* src: GUESS (low) */) {
             obj = 0;
         int countA = obj->countA;  // src: GUESS (low)
         int countB = obj->unk148 - 1;  // src: GUESS (low)
-        unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (medium)
-        core1_tlsAllocTag = 0x21;
+        unsigned savedTag = tls_memContext;  // src: GUESS (medium)
+        tls_memContext = 0x21;
         Opaque_14150b630_oldVertexGroup* oldBuf30 = (Opaque_14150b630_oldVertexGroup*)pass->vertexConstantGroup;  // src: GUESS (low)
         EnsureMM();
         MemoryManager_Instance_cbuffer.Deallocate(oldBuf30, 0);
@@ -160,7 +160,7 @@ void* ImageSpaceEffectRadialBlur::Setup(char* src__p /* src: GUESS (low) */) {
             pass->pixelConstantGroup = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, sz, 0, 0);
             pass->pixelConstantGroupSize = countA;
         }
-        core1_tlsAllocTag = savedTag;
+        tls_memContext = savedTag;
         char* subObj = (char*)&obj->unk90;  // src: GUESS (low)
         if (!obj)
             subObj = 0;

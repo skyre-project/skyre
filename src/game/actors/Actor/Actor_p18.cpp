@@ -139,11 +139,11 @@ namespace {
 struct TagScope_1406801d0 {
     unsigned oldTag;
     __forceinline TagScope_1406801d0(unsigned tag) {
-        oldTag = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        oldTag = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1406801d0() {
-        core1_tlsAllocTag = oldTag;
+        tls_memContext = oldTag;
     }
 };
 
@@ -188,12 +188,12 @@ extern "C" void TESObjectREFR_SetTargeted(TESForm* p, bool b);  // 1402e4920
 extern "C" void AIProcess_SetAvoidWaitTimer(char* a, float b);  // 1406f44a0
 extern "C" float DAT_141b5be28;
 namespace {
-extern "C" __declspec(thread) unsigned cellaudit_tls768;  // module TLS +0x768: the allocation-tag word
+extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768: the allocation-tag word
 
 struct TagScope_1406809a0 {
     unsigned old;
-    explicit TagScope_1406809a0(unsigned v) : old(cellaudit_tls768) { cellaudit_tls768 = v; }
-    ~TagScope_1406809a0() { cellaudit_tls768 = old; }
+    explicit TagScope_1406809a0(unsigned v) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope_1406809a0() { tls_memContext = old; }
 };
 }
 namespace {
@@ -242,7 +242,7 @@ struct TagScope_1406812a0 {
     unsigned* ptr;
     unsigned old;
     __forceinline TagScope_1406812a0(unsigned tag) {
-        ptr = &core1_tlsAllocTag;
+        ptr = &tls_memContext;
         old = *ptr;
         *ptr = tag;
     }
@@ -258,11 +258,11 @@ extern "C" void Actor_StopMoving(long long self, float delta, void* p3, void* p4
 namespace {
 struct TagScope_140681420 {
     unsigned old;
-    __forceinline TagScope_140681420(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_140681420(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_140681420() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 

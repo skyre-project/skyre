@@ -50,7 +50,7 @@ extern "C" bool ScatterTable_Insert_bb160(void* self, const uint64_t* key, const
 extern "C" void BSTHashMap_unsigned_int64_bool_dtor(char* self);  // 1409bb380
 extern "C" char DAT_1420bca00[];
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct Local {
     unsigned pad0;
@@ -89,8 +89,8 @@ inline void ReleaseGuard(void* g) {
 unsigned SkyrimScript__HandlePolicy::DrainPendingTable() {
     SKD_FN(1409ba4a0);
     SkyrimScript__HandlePolicy* const self_ = this;
-    unsigned savedTag = core1_tlsAllocTag;
-    core1_tlsAllocTag = 0x14;
+    unsigned savedTag = tls_memContext;
+    tls_memContext = 0x14;
     Opaque_1409ba4a0_guardA* guardA = 0;
     BSAutoLock_BSSpinLock_ctor((void**)&guardA, (volatile unsigned long*)&this->handleLock);
     Local L;
@@ -180,6 +180,6 @@ unsigned SkyrimScript__HandlePolicy::DrainPendingTable() {
         ReleaseGuard(guardB);
     }
     BSTHashMap_unsigned_int64_bool_dtor((char*)&L);
-    core1_tlsAllocTag = savedTag;
+    tls_memContext = savedTag;
     return savedTag;
 }

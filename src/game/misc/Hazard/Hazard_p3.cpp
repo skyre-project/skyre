@@ -52,15 +52,15 @@ extern "C" void BSUtilities_GetRotationZToVectorTranspose(void*, void*);  // 140
 extern "C" void UnitCross_6f9e0(void*, void*, ...);  // 14056f9e0
 extern "C" void sub_1402eedb0(void*, void*);
 extern "C" void Hazard_Manager_Add(void*, void*);  // 1407ed000
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope {
     unsigned old;
     __forceinline TagScope(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+    __forceinline ~TagScope() { tls_memContext = old; }
 };
 struct RefPtr {
     char* p;

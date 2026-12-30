@@ -9,16 +9,16 @@ extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: CO
 extern "C" __int64 SendUIMessage_6eaa0(void* self, unsigned int zero, void* a) throw(...);  // 14116eaa0
 
 namespace {
-extern "C" __declspec(thread) unsigned cellaudit_tls768;  // module TLS +0x768: the allocation-tag word
+extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768: the allocation-tag word
 
 struct TagScope {
     unsigned old;
     explicit TagScope(unsigned v) {
-        old = cellaudit_tls768;
-        cellaudit_tls768 = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
     ~TagScope() {
-        cellaudit_tls768 = old;
+        tls_memContext = old;
     }
 };
 }

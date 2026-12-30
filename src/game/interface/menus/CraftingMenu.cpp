@@ -618,13 +618,13 @@ void CraftingMenu::QuitMenu() {
     }
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 // the thread's memory tag for the length of the scope
 struct MemoryTag_921c80 {
     const unsigned previous;
-    explicit MemoryTag_921c80(unsigned tag) : previous(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    ~MemoryTag_921c80() { core1_tlsAllocTag = previous; }
+    explicit MemoryTag_921c80(unsigned tag) : previous(tls_memContext) { tls_memContext = tag; }
+    ~MemoryTag_921c80() { tls_memContext = previous; }
 };
 // the menu as built by Create
 struct MenuBase_921c80 {

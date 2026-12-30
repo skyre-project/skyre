@@ -72,7 +72,7 @@ extern "C" long long TESCondition_InitItem(void** self, TESForm* apOwner);  // 1
 extern "C" void* RTDynamicCast_a97da(void* obj, long off, void* from, void* to, int flags);  // 1415a97da
 extern "C" char desc_1420dc168[];
 extern "C" char desc_1420db9f8[];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" char vtbl_1417e16e8[];
@@ -266,7 +266,7 @@ bool BGSPerk::Load(TESFile* mod) {
             this->LoadVMData(mod);
             break;
         case 0x44494445: {  // EDID
-            unsigned* savedTagSlot = &core1_tlsAllocTag;  // src: GUESS (medium)
+            unsigned* savedTagSlot = &tls_memContext;  // src: GUESS (medium)
             unsigned saved = *savedTagSlot;
             *savedTagSlot = 0x65;
             unsigned long long buf;

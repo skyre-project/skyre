@@ -232,7 +232,7 @@ extern "C" int DAT_14219deb8;
 extern "C" char DAT_14219d180[];
 extern "C" char DAT_14219dd57;
 extern "C" void* DAT_14219d258;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" void* BGSEquipType_GetEquipSlotForForm(char* form);  // 1401d7470
 extern "C" void* CombatInventory_CreateMagicInventoryItem(char* self, int kind, char* form, MagicItem* data);  // 140828180
 extern "C" bool CombatInventory_AddItem_269a0(char* self, void* item, void* slot);  // 1408269a0
@@ -795,7 +795,7 @@ bool CombatInventory::AddItem_140826ba0(char* form /* src: GUESS (high) */) {
         }
         return true;
     case 0x2e: {
-        if (Papyrus_ObjectReference_Say_guard > boot_tls2a08) {
+        if (Papyrus_ObjectReference_Say_guard > _Init_thread_epoch) {
             crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
             if (Papyrus_ObjectReference_Say_guard == -1) {
                 BGSDefaultObjectManager_ctor(g_BGSDefaultObjectManager);

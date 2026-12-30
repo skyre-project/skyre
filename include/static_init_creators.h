@@ -9,7 +9,7 @@
 extern "C" unsigned int _tls_index;
 extern "C" int crt_atexit(void (*)());  // 1415a7930: atexit
 extern "C" void BSCRC32_GenerateCRC_e2240(int* id, const char* name, int flag);  // 140ce2240
-extern "C" __declspec(thread) int boot_tls2a08;   // CRT _Init_thread_epoch
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c: _Init_thread_header
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac: _Init_thread_footer
 
@@ -30,7 +30,7 @@ struct CreatorTable {                   // the table and its lock; src: SHAPE
   extern "C" void DTOR();  extern "C" const char VT[];                    \
   extern "C" char TBL[];  extern "C" int GUARD;                           \
   inline void* GETTER() {                                                 \
-    if (GUARD > boot_tls2a08) {                                           \
+    if (GUARD > _Init_thread_epoch) {                                           \
       crt_Init_thread_header(&GUARD);                                              \
       if (GUARD == -1) {                                                  \
         memset(TBL, 0, 0xe0);                                             \

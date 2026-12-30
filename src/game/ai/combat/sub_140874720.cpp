@@ -28,23 +28,22 @@ static_assert(sizeof(Struct_140874720_self) == 0x30, "Struct_140874720_self layo
 extern "C" bool CombatBehaviorTree_ValidateTree(void*) throw(...);  // 140874030
 
 namespace {
-extern "C" __declspec(thread) unsigned g_tlsTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 struct TagScope {
     unsigned* slot;
     unsigned old;
-    TagScope() : slot(&g_tlsTag), old(*slot) { *slot = 0x74; }
+    TagScope() : slot(&tls_memContext), old(*slot) { *slot = 0x74; }
     ~TagScope() { *slot = old; }
 };
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // +0x768
 
 namespace {
 struct TreeScope_874720 {
     unsigned int old;
-    TreeScope_874720() : old(core1_tlsAllocTag) { core1_tlsAllocTag = 0x74; }
-    ~TreeScope_874720() { core1_tlsAllocTag = old; }
+    TreeScope_874720() : old(tls_memContext) { tls_memContext = 0x74; }
+    ~TreeScope_874720() { tls_memContext = old; }
 };
 struct TreeEntry_874720 {
     void* key;                  // 00

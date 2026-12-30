@@ -59,7 +59,7 @@ struct Struct_141053a40_it {
 static_assert(sizeof(Struct_141053a40_it) == 0x20, "Struct_141053a40_it layout");
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char DAT_1420bce08[];  // hkContainerHeapAllocator
 extern "C" void** MemoryManager_GetThreadScrapHeap_e3f00(void** out);  // 140ce3f00
 extern "C" void ScrapHeapAllocator_Dtor(void* a);  // 140ce3f60
@@ -72,8 +72,8 @@ extern "C" void* hkpShapeShrinker_shrinkByConvexRadius(void* shape, void* doneSh
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope() { tls_memContext = old; }
 };
 
 struct HkArr {  // hkArray<16-byte record>

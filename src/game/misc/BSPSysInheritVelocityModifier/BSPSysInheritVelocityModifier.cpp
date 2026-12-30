@@ -55,7 +55,7 @@ struct Struct_140fc0140_node {
 };
 static_assert(sizeof(Struct_140fc0140_node) == 0x18, "Struct_140fc0140_node layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
@@ -63,8 +63,8 @@ extern "C" BSPSysInheritVelocityModifier* BSPSysInheritVelocityModifier_ctor(voi
 namespace {
 struct TagScope {
     unsigned old;  // src: GUESS (high) saved allocation tag
-    __forceinline TagScope(unsigned tag /* src: GUESS (high) */) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+    __forceinline TagScope(unsigned tag /* src: GUESS (high) */) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope() { tls_memContext = old; }
 };
 
 struct Obj60 {
@@ -104,10 +104,10 @@ namespace {
 struct TagScope_140fbfe20 {
     unsigned old;
     TagScope_140fbfe20(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_140fbfe20() { core1_tlsAllocTag = old; }
+    ~TagScope_140fbfe20() { tls_memContext = old; }
 };
 struct Obj {
     char d[0x60];
@@ -123,10 +123,10 @@ namespace {
 struct TagScope_140fc0220 {
     unsigned old;
     TagScope_140fc0220(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_140fc0220() { core1_tlsAllocTag = old; }
+    ~TagScope_140fc0220() { tls_memContext = old; }
 };
 struct Obj_140fc0220 {
     char d[0x60];

@@ -1378,12 +1378,12 @@ static __forceinline float ProcHour(Struct_1402e01b0_ProcHour_a* a) {
     return p ? p->unk48 : -1.0f;
 }
 }
-extern "C" __declspec(thread) unsigned g_tls_tag_768;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope_14067c1a0 {
     unsigned* slot;
     unsigned old;
-    explicit TagScope_14067c1a0(unsigned v) : slot(&g_tls_tag_768), old(g_tls_tag_768) { *slot = v; }
+    explicit TagScope_14067c1a0(unsigned v) : slot(&tls_memContext), old(tls_memContext) { *slot = v; }
     ~TagScope_14067c1a0() { *slot = old; }
 };
 }
@@ -1771,8 +1771,8 @@ namespace {
 
 struct TagScope_14069e1e0 {
     unsigned old;
-    __forceinline TagScope_14069e1e0(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope_14069e1e0() { core1_tlsAllocTag = old; }
+    __forceinline TagScope_14069e1e0(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope_14069e1e0() { tls_memContext = old; }
 };
 
 // 0x2f19999a (rdata 0x14191c7a0): random [0,2^32) -> [0,0.6)
@@ -2161,10 +2161,10 @@ namespace {
 struct TagScope_1406a6250 {
     unsigned saved;
     TagScope_1406a6250() {
-        saved = core1_tlsAllocTag;
-        core1_tlsAllocTag = 0x4e;
+        saved = tls_memContext;
+        tls_memContext = 0x4e;
     }
-    ~TagScope_1406a6250() { core1_tlsAllocTag = saved; }
+    ~TagScope_1406a6250() { tls_memContext = saved; }
 };
 struct RefG {
     char* p;
@@ -2180,10 +2180,10 @@ namespace {
 struct TagScope_1406a6330 {
     unsigned old;
     TagScope_1406a6330(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_1406a6330() { core1_tlsAllocTag = old; }
+    ~TagScope_1406a6330() { tls_memContext = old; }
 };
 struct Rec_1406a6330 {
     char b[48];
@@ -2209,10 +2209,10 @@ namespace {
 struct TagScope_1406a6750 {
     unsigned old;
     __forceinline TagScope_1406a6750(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    __forceinline ~TagScope_1406a6750() { core1_tlsAllocTag = old; }
+    __forceinline ~TagScope_1406a6750() { tls_memContext = old; }
 };
 struct Struct_Actor_p7_weights {
     unsigned char _pad_0[0x120];
@@ -2296,11 +2296,11 @@ extern "C" float NiPoint3_GetZAngleFromVector(float* v);  // 140edbdc0
 namespace {
 struct TagScope_1406a8620 {
     unsigned old;
-    __forceinline TagScope_1406a8620(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1406a8620(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1406a8620() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -2489,10 +2489,10 @@ __forceinline bool bit_1406ac260(unsigned v, int n) { return (v >> n) & 1; }
 struct TagScope_1406ac260 {
     unsigned old;
     __forceinline TagScope_1406ac260(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    __forceinline ~TagScope_1406ac260() { core1_tlsAllocTag = old; }
+    __forceinline ~TagScope_1406ac260() { tls_memContext = old; }
 };
 struct RefPtr_1406ac260 {
     char* p;
@@ -2741,7 +2741,6 @@ struct ScrapArray16 : ScrapArray_1406ad3f0 {
 }
 struct Biped;
 extern "C" void AIProcess_Set3DUpdateFlag(char* a, char* b);  // 140724600
-extern "C" __declspec(thread) int boot_tls2a08;
 extern "C" char DAT_143243280[];
 extern "C" int DAT_143243288;
 extern "C" char DAT_143243290[];
@@ -3113,11 +3112,11 @@ extern "C" long long BSTEventSource_SoulsTrapped_Event_UnregisterSink(void* p, v
 namespace {
 struct TagScope_1406d4fa0 {
     unsigned old;
-    __forceinline TagScope_1406d4fa0(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1406d4fa0(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1406d4fa0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -7125,7 +7124,7 @@ char Actor::SetWantCasting(char hand /* src: GUESS (medium) */, unsigned char va
     SKD_FN(1406aeca0);
     unsigned bit = (1u << hand) & 7;  // src: GUESS (medium) (hand bit mask: Left=1, Right=2, Voice=4)
     if (bit) {
-        int* threadEpoch = &boot_tls2a08;  // src: GUESS (low) (thread-local init generation)
+        int* threadEpoch = &_Init_thread_epoch;  // src: GUESS (low) (thread-local init generation)
         if (Actor_SetWantCasting_guard > *threadEpoch) {
             InitGuard g{nullptr};  // src: GUESS (low) (scope guard resetting the init flag)
             crt_Init_thread_header(&Actor_SetWantCasting_guard);
@@ -8685,8 +8684,8 @@ unsigned* Actor::GetInteractionHandle(unsigned* out /* src: GUESS (medium) */, O
 void Actor::ClearMagicCasters() {
     SKD_FN(1406d4c80);
     void** slot = (void**)&this->magicCasters[0];  // src: GUESS (medium) (first of four handler slots)
-    unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (medium) (restored at the end)
-    core1_tlsAllocTag = 0x5F;  // tag active while the handlers are freed
+    unsigned savedTag = tls_memContext;  // src: GUESS (medium) (restored at the end)
+    tls_memContext = 0x5F;  // tag active while the handlers are freed
     s64 remaining = 4;  // src: GUESS (high) (loop counter over four slots)
     do {
         if (*slot) {
@@ -8696,7 +8695,7 @@ void Actor::ClearMagicCasters() {
         ++slot;
         --remaining;
     } while (remaining);
-    core1_tlsAllocTag = savedTag;
+    tls_memContext = savedTag;
 }
 
 // sub_1406d4fa0  name: Actor::AddCastPowerEntry  // src: GUESS (confidence: medium) (called by AddCastPower; appends a key/float node to the actor list at +0x188 if the key is absent)

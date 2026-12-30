@@ -85,7 +85,7 @@ struct Struct_140a16150_StoryEventAndWait_v15 {
 static_assert(sizeof(Struct_140a16150_StoryEventAndWait_v15) == 0x30, "Struct_140a16150_StoryEventAndWait_v15 layout");
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_14199a4a0[];  // NativeFunction5<BGSKeyword,void,BGSLocation*,TESObjectREFR*,TESObjectREFR*,uint,uint>
 extern "C" char vtbl_14199a560[];  // NativeFunction5<BGSKeyword,bool,...> (base, replaced below)
 extern "C" char vtbl_14199a620[];  // NativeLatentFunction5<BGSKeyword,bool,...>
@@ -108,7 +108,7 @@ extern "C" void Papyrus_Keyword_SendStoryEventAndWait();  // 140a16010
 namespace {
 struct TagScope {
     unsigned old;
-    ~TagScope() { core1_tlsAllocTag = old; }
+    ~TagScope() { tls_memContext = old; }
 };
 
 __forceinline unsigned long long Var(unsigned ty) {
@@ -136,8 +136,8 @@ struct StoryEvent : NFBase {
         *(const void**)d = vtbl_14199a4a0;
         ((Struct_140a16150_StoryEvent_d*)d)->unk50 = (void*)Papyrus_Keyword_SendStoryEvent;
         TagScope inner;
-        inner.old = core1_tlsAllocTag;
-        core1_tlsAllocTag = 0x14;
+        inner.old = tls_memContext;
+        tls_memContext = 0x14;
         ((Struct_140a16150_StoryEvent_d*)d)->unk28 = 0;
         Struct_140a16150_StoryEventAndWait_v13* v7 = (Struct_140a16150_StoryEventAndWait_v13*)((Struct_140a16150_StoryEvent_d*)d)->unk30;
         v7->unk08 = *BSScript_TypeTraits_BGSLocation_QTypeInfo(&slot1Tmp, (void*)*vm);
@@ -159,8 +159,8 @@ struct StoryEventAndWait : NFBase {
         ((Struct_140a16150_StoryEventAndWait_d*)d)->unk50 = (void*)Papyrus_Keyword_SendStoryEventAndWait;
         {
             TagScope inner;
-            inner.old = core1_tlsAllocTag;
-            core1_tlsAllocTag = 0x14;
+            inner.old = tls_memContext;
+            tls_memContext = 0x14;
             ((Struct_140a16150_StoryEventAndWait_d*)d)->unk28 = Var(5);
             Struct_140a16150_StoryEventAndWait_v13* v13 = (Struct_140a16150_StoryEventAndWait_v13*)((Struct_140a16150_StoryEventAndWait_d*)d)->unk30;
             v13->unk08 = *BSScript_TypeTraits_BGSLocation_QTypeInfo(&slot1Tmp, (void*)*vm);
@@ -185,8 +185,8 @@ extern "C" void sub_140a16150(void** vm /* src: GUESS (medium) */) {
     s64 outA;  // src: GUESS (low)
     long long outB[3];  // src: GUESS (low)
     TagScope outer;
-    outer.old = core1_tlsAllocTag;
-    core1_tlsAllocTag = 0x19;
+    outer.old = tls_memContext;
+    tls_memContext = 0x19;
     StoryEvent* storyEventFunc = new StoryEvent(((unsigned long long*)vm), &outA, outB);
     ((BSScript__IVirtualMachine*)(*vm))->BindNativeMethod((void*)storyEventFunc);
     StoryEventAndWait* storyEventWaitFunc = new StoryEventAndWait(((unsigned long long*)vm), &outA, outB);

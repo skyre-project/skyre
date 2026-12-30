@@ -503,7 +503,7 @@ extern "C" void* NiStream_GetObjectFromLinkID(NiStream* s);  // 140ee5390
 extern "C" unsigned NiStream_GetNumberOfLinkIDs(NiStream* self);  // 140ee53f0
 extern "C" void hkpRigidBody_setMass(char* a);  // 140b4cdd0
 extern "C" bool bhkWorldObject_RegisterStreamables(bhkWorldObject* self, NiStream* stream);  // 141047920
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void BSTArray_dtor_f7e70(void* self);  // 1402f7e70
 extern "C" void BSTArrayHeapAllocator_Deallocate(clib::BSTArray<void>* arrayHolder);  // 140ce0ed0
 extern "C" void* bhkEntity_dtor_82fd0(bhkEntity* a1);  // 141082fd0
@@ -511,10 +511,10 @@ extern "C" void bhkEntity_Kill(bhkEntity* a1);  // 1410830c0
 struct TagScope33 {
     unsigned old;
     TagScope33() {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = 0x33;
+        old = tls_memContext;
+        tls_memContext = 0x33;
     }
-    ~TagScope33() { core1_tlsAllocTag = old; }
+    ~TagScope33() { tls_memContext = old; }
 };
 struct RefObj {
     void** vtbl;
@@ -714,7 +714,7 @@ struct TagScope {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }
@@ -784,7 +784,7 @@ namespace {
 struct TagScope_141056de0 {
     unsigned* slot;  // src: GUESS (medium)
     unsigned old;  // src: GUESS (medium)
-    TagScope_141056de0() : slot(&core1_tlsAllocTag), old(*slot) { *slot = 0x33; }
+    TagScope_141056de0() : slot(&tls_memContext), old(*slot) { *slot = 0x33; }
     ~TagScope_141056de0() { *slot = old; }
 };
 }
@@ -802,10 +802,10 @@ namespace {
 struct TagScope_14105a3e0 {
     unsigned old;
     TagScope_14105a3e0(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_14105a3e0() { core1_tlsAllocTag = old; }
+    ~TagScope_14105a3e0() { tls_memContext = old; }
 };
 }
 
@@ -1268,8 +1268,8 @@ void bhkRigidBody::CloneNodeHierarchy(char* dstNode /* src: GUESS (medium) */, c
 // sub_141059330((bhkRigidBody*)self, world). Finally stores world into rec+0x38 when rec is non-null.
 unsigned int bhkRigidBody::MoveToWorld_1410583d0(bhkWorld* world /* src: GUESS (high) */) {
     SKD_FN(1410583d0);
-    unsigned oldTag = core1_tlsAllocTag;  // src: GUESS (medium) saved TLS tag, restored on exit
-    core1_tlsAllocTag = 0x33;
+    unsigned oldTag = tls_memContext;  // src: GUESS (medium) saved TLS tag, restored on exit
+    tls_memContext = 0x33;
     u64 slot;  // src: GUESS (low) out-slot for sub_141047d80
     bhkNiCollisionObject* entry = (bhkNiCollisionObject*)*(char**)hkpWorldObject_GetProperty_47d80(&slot, (char*)this->referencedObject, 2);  // src: GUESS (medium)
     Struct_1410583d0_rec* rec = 0;  // src: GUESS (medium) record from entry's vfunc +0x98
@@ -1308,7 +1308,7 @@ unsigned int bhkRigidBody::MoveToWorld_1410583d0(bhkWorld* world /* src: GUESS (
         if (rec)
             rec->world = world;
     }
-    core1_tlsAllocTag = oldTag;
+    tls_memContext = oldTag;
     return (unsigned int)(unsigned char)(moved);
 }
 
@@ -1334,8 +1334,8 @@ unsigned int bhkRigidBody::ForceAdd(bhkWorld* obj /* src: GUESS (low) (object st
 // pointer array (data +0x28, count +0x38), then returns sub_1410831e0((bhkEntity*)this).
 char bhkRigidBody::RemoveFromCurrentWorld_141058610() {
     SKD_FN(141058610);
-    unsigned oldTag = core1_tlsAllocTag;  // src: GUESS (medium) saved alloc tag
-    core1_tlsAllocTag = 0x33;
+    unsigned oldTag = tls_memContext;  // src: GUESS (medium) saved alloc tag
+    tls_memContext = 0x33;
     ((Struct_141058610_this*)this)->unk22 = 0;  // no header member at +0x22
     for (unsigned i = 0; i < this->constraints.size; ++i) {  // src: GUESS (high) loop index
         bhkEntity* entity = (bhkEntity*)this->constraints.items[i];  // src: GUESS (medium) element is a bhkEntity
@@ -1343,7 +1343,7 @@ char bhkRigidBody::RemoveFromCurrentWorld_141058610() {
         entity->RemoveFromCurrentWorld();
     }
     char worldResult = this->RemoveFromCurrentWorld_1410831e0();  // src: GUESS (low) return of base removal
-    core1_tlsAllocTag = oldTag;
+    tls_memContext = oldTag;
     return worldResult;  // src: GUESS (low)
 }
 

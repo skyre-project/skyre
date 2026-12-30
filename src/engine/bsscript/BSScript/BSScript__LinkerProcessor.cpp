@@ -56,7 +56,7 @@ struct Struct_1414de410_newRecord {
 };
 static_assert(sizeof(Struct_1414de410_newRecord) == 0x38, "Struct_1414de410_newRecord layout");
 }
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" int DAT_1433d3ba0, DAT_1433d3bb0, DAT_1433d3bc0, DAT_1433d3bd0, DAT_1433d3be0;
 extern "C" long long DAT_1433d3b98, DAT_1433d3ba8, DAT_1433d3bb8, DAT_1433d3bc8, DAT_1433d3bd8;
 extern "C" void BSFixedString_ctor_b0f90(void* self, const char* str);  // 140eb0f90
@@ -89,7 +89,7 @@ struct FixStr {
     ~FixStr() { BSFixedString_Release((clib::BSFixedString*)this); }
 };
 #define STATIC_NAME(GUARD, SLOT, TEXT, DTOR) \
-    if ((GUARD) > boot_tls2a08) { \
+    if ((GUARD) > _Init_thread_epoch) { \
         crt_Init_thread_header(&(GUARD)); \
         if ((GUARD) == -1) { \
             BSFixedString_ctor_b0f90(&(SLOT), TEXT); \

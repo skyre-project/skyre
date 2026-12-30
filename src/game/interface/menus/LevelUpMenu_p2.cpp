@@ -246,7 +246,7 @@ struct Struct_14094af20_mgrRoot {
 static_assert(sizeof(Struct_14094af20_mgrRoot) == 0x28, "Struct_14094af20_mgrRoot layout");
 }
 struct BSMusicManager;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" BSScaleformManager* DAT_14369b060;
 extern "C" char DAT_1419788b0[];
@@ -264,15 +264,15 @@ extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" bool BSInputManager_QUsingGamepad(void* self);  // 140cf97b0
 extern "C" void GFxMovieView_Invoke(void* self, const char* name, void* def);  // 140d00200
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope {
     unsigned old;
     TagScope() {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = 0x46;
+        old = tls_memContext;
+        tls_memContext = 0x46;
     }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 
@@ -315,7 +315,7 @@ IMenu* LevelUpMenu::Construct_14094af20() {
         *(char**)menu = LevelUpMenu_vftable;
         ((char*)menu)[0x30] = 0;
         BSScaleformManager_pInstance->LoadMovie(menu, &menu->uiMovie, "LevelUpMenu", 2, 0.0f);
-        if (Papyrus_ObjectReference_Say_guard > boot_tls2a08) {
+        if (Papyrus_ObjectReference_Say_guard > _Init_thread_epoch) {
             crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
             if (Papyrus_ObjectReference_Say_guard == -1) {
                 BGSDefaultObjectManager_ctor(g_BGSDefaultObjectManager);

@@ -6,7 +6,7 @@ extern "C" int DAT_1432551b0;
 extern "C" int DAT_1432551ac;
 extern "C" int DAT_1432551bc;
 extern "C" int DAT_1432551c0;
-extern "C" __declspec(thread) int boot_tls2a08;  // _Init_thread_epoch
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char DAT_141954448[];
 extern "C" char DAT_1419549a8[];
 

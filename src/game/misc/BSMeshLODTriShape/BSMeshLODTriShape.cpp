@@ -16,7 +16,7 @@
 #include "skd_ints.h"
 #include "global_names.h"  // global names
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" void* vtbl_141b4b4b8[];
@@ -26,8 +26,8 @@ extern "C" BSTriShape* BSTriShape_ctor_f2250(void* base /* src: GUESS (medium) *
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope() { tls_memContext = old; }
 };
 
 struct BSMeshLODTriShape_14156f970 {
@@ -51,26 +51,24 @@ extern "C" char BSGeometry_OnVisible(BSGeometry* self, NiCullingProcess* process
 extern "C" int BSMeshLODTriShape_GetNumPrimitivesAtLodMode(BSMeshLODTriShape* self, unsigned int countOrSlot);  // 14156fe50
 extern "C" char NiSkinPartition_GetLevelActive(void* obj, unsigned int hi, unsigned int lo);  // 140f085b0
 namespace {
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // module TLS +0x768
 struct TagScope_14156fee0 {
     unsigned old;
     TagScope_14156fee0() {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = 0x43;
+        old = tls_memContext;
+        tls_memContext = 0x43;
     }
-    ~TagScope_14156fee0() { core1_tlsAllocTag = old; }
+    ~TagScope_14156fee0() { tls_memContext = old; }
 };
 }
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct BSTriShape;
 struct MemoryManager;
 namespace {
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // module TLS +0x768
 
 struct TagScope_14156fbd0 {
     int* slot;
     int old;
-    __forceinline TagScope_14156fbd0(int v) : slot((int*)&core1_tlsAllocTag) {
+    __forceinline TagScope_14156fbd0(int v) : slot((int*)&tls_memContext) {
         old = *slot;
         *slot = v;
     }

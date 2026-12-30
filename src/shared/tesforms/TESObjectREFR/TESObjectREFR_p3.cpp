@@ -1739,8 +1739,8 @@ char TESObjectREFR::UpdateAnimation(float dt /* src: GUESS (high) */) {
 
     this->UpdateAnimation_RootDelays();
 
-    unsigned old = core1_tlsAllocTag;  // src: GUESS (medium) saved alloc-tag to restore
-    core1_tlsAllocTag = 0x3a;
+    unsigned old = tls_memContext;  // src: GUESS (medium) saved alloc-tag to restore
+    tls_memContext = 0x3a;
 
     unsigned char pkt[0x30];  // src: GUESS (medium) update packet
     ((Struct_1402fd930_pkt*)pkt)->deltaTime = dt;
@@ -1771,7 +1771,7 @@ char TESObjectREFR::UpdateAnimation(float dt /* src: GUESS (high) */) {
             ++i;
         } while (i < 0x2a);
     }
-    core1_tlsAllocTag = old;
+    tls_memContext = old;
     return res;
 }
 

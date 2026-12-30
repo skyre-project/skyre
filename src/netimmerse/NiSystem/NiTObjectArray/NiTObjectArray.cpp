@@ -122,7 +122,7 @@ void crt_Init_thread_footer(int* guard);  // _Init_thread_footer
 // retail's thread-safe static null sentinel (shared with sub_140ee3540): object DAT_14331c4d8, guard DAT_14331c4e0
 extern char DAT_14331c4d8[];
 extern int DAT_14331c4e0;
-extern "C" __declspec(thread) int boot_tls2a08;  // CRT _Init_thread_epoch
+extern "C" __declspec(thread) int _Init_thread_epoch;
 }
 namespace {
 // null sentinel (retail: a function-local static of a smart-pointer type, always null), laid over DAT_14331c4d8
@@ -531,7 +531,7 @@ void NiTObjectArray::SetAt(unsigned idx /* src: GUESS (high) */, void* value__p)
     SKD_FN(140ee3840);
     NiTObjectArray* arr /* src: GUESS (high) */ = this;
     Obj** value /* src: GUESS (high) */ = (Obj**)value__p;
-    if (NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt_guard > boot_tls2a08) {
+    if (NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt_guard);
         if (NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt_guard == -1) {
             *(Obj**)NiTArray_NiPointer_NiAVObject_NiTNewInterface_NiPointer_NiAVObject_SetAt_tcmp = 0;
@@ -907,7 +907,7 @@ unsigned int NiTObjectArray::AddFirstEmpty(void* elem__p) {
             NiTObjectArray_SetSize_368a0(self, (unsigned)idx + self->_growthSize);
 
         // One-time guarded initialisation of the shared sentinel pointer.
-        if (NiTObjectArray_AddFirstEmpty_guard > boot_tls2a08) {
+        if (NiTObjectArray_AddFirstEmpty_guard > _Init_thread_epoch) {
             crt_Init_thread_header(&NiTObjectArray_AddFirstEmpty_guard);
             if (NiTObjectArray_AddFirstEmpty_guard == -1) {
                 NiTObjectArray_AddFirstEmpty_static_pRefObj = 0;

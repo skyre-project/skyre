@@ -14,14 +14,14 @@ extern "C" void* DAT_1431dfb70;
 extern "C" unsigned int DAT_14369a278;
 extern "C" char DAT_14183e900[];
 
-extern "C" __declspec(thread) char h1_tls600;  // "executing console script" flag
+extern "C" __declspec(thread) char tls_systemOutput;  // "executing console script" flag
 
 // body: MUDCRAB (unmapped/support/FreeFunction_35fc80.cpp)
 extern "C" char sub_14035fc80(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCRIPT_FUNCTION__ScriptData* a2 /* src: GUESS (low) */, TESObjectREFR* node /* src: GUESS (medium) */, TESObjectREFR* a4 /* src: GUESS (low) */, Script* a5 /* src: GUESS (low) */, ScriptLocals* a6 /* src: GUESS (low) */, double* out /* src: GUESS (high) */) {
     // helper computes the radius into *out
     sub_140338750(node, 0, 0, out);
     // per-thread data block; byte at +0x600 is a debug flag
-    if (h1_tls600)
+    if (tls_systemOutput)
         ConsoleLog_PrintLine(g_pConsoleLog, str_IsActorF, *out);
     return 1;
 }

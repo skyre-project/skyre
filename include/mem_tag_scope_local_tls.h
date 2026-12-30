@@ -3,13 +3,13 @@
 #include <intrin.h>
 
 // Per-thread allocation-tag dword (module .tls secrel 0x768 in retail).
-extern "C" __declspec(thread) unsigned core2_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
 struct TagScope {
     unsigned saved;
-    explicit TagScope(unsigned v) { saved = core2_tlsAllocTag; core2_tlsAllocTag = v; }
-    ~TagScope() { core2_tlsAllocTag = saved; }
+    explicit TagScope(unsigned v) { saved = tls_memContext; tls_memContext = v; }
+    ~TagScope() { tls_memContext = saved; }
 };
 }
 

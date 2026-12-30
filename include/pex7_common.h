@@ -2,7 +2,7 @@
 #pragma once
 #include <stddef.h>
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;   // module TLS +0x768
+extern "C" __declspec(thread) unsigned tls_memContext;   // module TLS +0x768
 
 extern "C" {
 void* InputEvent_QUserEvent_7eed0();                                  // BSFixedString* Empty()
@@ -35,7 +35,7 @@ namespace {
 struct TagScope {
   unsigned* slot;
   unsigned old;
-  __forceinline TagScope(unsigned v) { slot = &core1_tlsAllocTag; old = *slot; *slot = v; }
+  __forceinline TagScope(unsigned v) { slot = &tls_memContext; old = *slot; *slot = v; }
   __forceinline ~TagScope() { *slot = old; }
 };
 }

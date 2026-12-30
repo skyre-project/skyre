@@ -17,12 +17,12 @@ extern "C" char DAT_143243f88[];
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" char DAT_141b58020[];
-extern "C" __declspec(thread) unsigned tls_tag_768;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope {
     unsigned old;  // src: GUESS (medium) saved previous TLS tag
-    TagScope(unsigned tagValue /* src: GUESS (medium) */) : old(tls_tag_768) { tls_tag_768 = tagValue; }
-    ~TagScope() { tls_tag_768 = old; }
+    TagScope(unsigned tagValue /* src: GUESS (medium) */) : old(tls_memContext) { tls_memContext = tagValue; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 

@@ -24,16 +24,16 @@ extern "C" unsigned long long* MemoryManager_AutoScrapBuffer_ctor(void* out, uns
 extern "C" void MemoryManager_AutoScrapBuffer_dtor(void* pp);  // 140cddfd0
 extern "C" const char* BGSLocalizedStringDL_ReadLString(void* self, TESFile* f, void* p, unsigned int n);  // 14020d760
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // module TLS +0x768
+extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
 
 namespace {
 struct TagScope {
     unsigned old;
     TagScope() {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = 0x65;
+        old = tls_memContext;
+        tls_memContext = 0x65;
     }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 

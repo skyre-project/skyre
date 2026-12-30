@@ -48,17 +48,17 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" void operator_delete_sized(void* block, unsigned long long size);
 extern "C" bool RegisterAnimationCallbackSink(void* self, unsigned int a2, void* slot);
 extern "C" long long SkyrimScript_Internal_AnimationCallbacks_AddLatent(SkyrimScript__Internal__AnimationCallbacks* self, void* p, void* out);
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
 namespace {
 // Temporarily sets the TLS alloc tag and restores it on scope exit.
 struct TagScope {
     unsigned old;
     explicit TagScope(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 

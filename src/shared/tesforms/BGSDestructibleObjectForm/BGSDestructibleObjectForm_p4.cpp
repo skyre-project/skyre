@@ -310,7 +310,7 @@ struct Struct_1401d61a0_DAT_143254a78 {
 struct TES;
 extern "C" TES* DAT_1432303b8;
 extern "C" char* DAT_143254a78;
-extern "C" __declspec(thread) unsigned boot_tls670;
+extern "C" __declspec(thread) unsigned tls_threadSpecificFlags;
 extern "C" void ExtraDataList_RemoveObjectHealth(char* a);  // 140170f00
 extern "C" void TESForm_SetDestroyed(TESObjectREFR* self, bool enable);  // 1401e6520
 extern "C" unsigned long long ExtraDataList_GetModelSwap(void* self);  // 14016fbd0
@@ -659,13 +659,13 @@ void BGSDestructibleObjectForm::ClearDestruction(TESObjectREFR* self) {
     if (ExtraDataList_GetModelSwap(&self->extraList)) {
         ExtraDataList_RemoveModelSwap((char*)&self->extraList);
         if (Vcall380((char*)self)) {
-            unsigned char prevFlag = boot_tls670;  // src: GUESS (medium) (saved thread flag, restored below)
-            boot_tls670 |= 1;
+            unsigned char prevFlag = tls_threadSpecificFlags;  // src: GUESS (medium) (saved thread flag, restored below)
+            tls_threadSpecificFlags |= 1;
             TESObjectREFR_TrySet3D(self, 0, true);
             if (prevFlag & 1)
-                boot_tls670 |= 1;
+                tls_threadSpecificFlags |= 1;
             else
-                boot_tls670 &= ~1u;
+                tls_threadSpecificFlags &= ~1u;
             g_tes->AttachModel(self, self->parentCell, 0, 0, 0);
             if (Vcall380((char*)self)) {
                 BSFadeNode* manager = (BSFadeNode*)Vcall380((char*)self);  // src: GUESS (low) (object returned by slot 0x380)

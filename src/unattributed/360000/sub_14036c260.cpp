@@ -23,7 +23,7 @@ extern "C" char str_14183f188[];
 extern "C" char str_14183f1b8[];
 extern "C" void* DAT_142078218[];
 extern "C" void* DAT_1431dfb70;
-extern "C" __declspec(thread) char console_tls600;
+extern "C" __declspec(thread) char tls_systemOutput;
 
 extern "C" bool sub_14036c260(SCRIPT_PARAMETER* apParameters /* name src: FO4_PDB */, SCRIPT_FUNCTION__ScriptData* data, TESObjectREFR* apRefObject /* name src: FO4_PDB */, TESObjectREFR* apContainer /* name src: FO4_PDB */, Script* apScript /* name src: FO4_PDB */, ScriptLocals* apScriptLocals /* name src: FO4_PDB */, double* result, unsigned* auiOffset /* name src: FO4_PDB */) {
     TESForm* plevlistform /* name src: FO4_PDB */ = nullptr;  // name was: listForm (GUESS medium) base form that owns the leveled list
@@ -41,16 +41,16 @@ extern "C" bool sub_14036c260(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
             // vtbl slot 7: whether the list accepts this type index
             if (((bool (*)(void*, unsigned int))(*(TESLeveledList_vtbl**)(leveledList))->GetCanContainFormsOfType)(leveledList, formToAdd[0x1a])) {
                 TESLeveledList_AddScriptAddedLeveledObject(leveledList, plevlistform, level, count, (TESForm*)formToAdd);
-                if (console_tls600) {
+                if (tls_systemOutput) {
                     ConsoleLog_PrintLine(g_pConsoleLog, str_FormAdded);
                 }
-            } else if (console_tls600) {
+            } else if (tls_systemOutput) {
                 ConsoleLog* console = (ConsoleLog*)g_pConsoleLog;  // src: GUESS (high) console output target
                 void* typeName = g_pszNONE[(size_t)formToAdd[0x1a] * 3];  // src: GUESS (medium) type name for the rejection message
                 void* formName = ((void* (*)(void*))(*(TESForm_vtbl**)plevlistform)->GetFormEditorID)(plevlistform);  // src: GUESS (medium) display name of listForm
                 ConsoleLog_PrintLine(console, str_LeveledListSCannotHoldFormsOfTypeS, formName, typeName);
             }
-        } else if (console_tls600) {
+        } else if (tls_systemOutput) {
             ConsoleLog* console = (ConsoleLog*)g_pConsoleLog;  // src: GUESS (high) console output target
             void* formName = ((void* (*)(void*))(*(TESForm_vtbl**)plevlistform)->GetFormEditorID)(plevlistform);  // src: GUESS (medium) display name of listForm
             console->PrintLine(str_FormSIsNotALeveledList, formName);

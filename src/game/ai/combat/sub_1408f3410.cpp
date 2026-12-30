@@ -25,7 +25,7 @@ extern "C" float DAT_1420a1ba0;
 extern "C" float DAT_1420a1bb8;
 extern "C" unsigned DAT_14219e810[];
 extern "C" int DAT_14219f1dc;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 extern "C" float sub_1408f3410(Actor* self /* src: GUESS (low) */, Actor* other /* src: GUESS (low) */) {
     float scale = CombatAIFormulas_CalcModifiedOffensiveMult(self);  // src: GUESS (low)
@@ -39,7 +39,7 @@ extern "C" float sub_1408f3410(Actor* self /* src: GUESS (low) */, Actor* other 
     float lowBound = fCombatRangedAttackHoldTimeAbsoluteMin;  // src: GUESS (low)
     try {
         // lazy init of the magic-static RNG state
-        if (ImageSpaceEffectTemporalAA_Render_guard > boot_tls2a08) {
+        if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
             crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
             if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
                 MersenneTwister_ctor(g_MersenneTwister);

@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 #include "types/BSTEventSource.h"
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" int DAT_14369a278;
 extern "C" int DAT_143256288;
 extern "C" char DAT_143256230[];
@@ -35,7 +35,7 @@ extern "C" long long BSTEventSource_RemoveSink_15db0(void* self, Opaque_14090fc0
 char* ItemsPickpocketed::GetEventSource() {
     SKD_FN(140915710);
     try {
-        if (ItemsPickpocketed_GetEventSource_guard <= boot_tls2a08)
+        if (ItemsPickpocketed_GetEventSource_guard <= _Init_thread_epoch)
             return ItemsPickpocketed_GetEventSource_static_data;
         crt_Init_thread_header(&ItemsPickpocketed_GetEventSource_guard);
         if (ItemsPickpocketed_GetEventSource_guard != -1)

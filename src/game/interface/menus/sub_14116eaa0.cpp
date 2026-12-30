@@ -7,7 +7,7 @@
 #include "global_names.h"  // global names
 struct IUIMessageData;
 
-extern "C" __declspec(thread) unsigned int core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned int tls_memContext;
 extern "C" UIMessageQueue* DAT_1421a05c0;
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
 
@@ -18,8 +18,8 @@ extern "C" void* BSFixedString_assign_b11e0(void* self, void* other) throw(...);
 namespace {
 struct TagScope {
     unsigned int old;
-    __forceinline explicit TagScope(unsigned int tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+    __forceinline explicit TagScope(unsigned int tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope() { tls_memContext = old; }
 };
 }  // namespace
 

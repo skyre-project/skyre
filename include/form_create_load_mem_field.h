@@ -4,14 +4,14 @@
 #include <stddef.h>
 
 // Per-thread allocation-tag dword (retail .tls +0x768); declaration only.
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
 // Scope guard: save the tag, set a new one, restore on exit (gives the -2 EH frame).
 struct TagScope {
     unsigned saved;
-    __forceinline explicit TagScope(unsigned v) { saved = core1_tlsAllocTag; core1_tlsAllocTag = v; }
-    __forceinline ~TagScope() { core1_tlsAllocTag = saved; }
+    __forceinline explicit TagScope(unsigned v) { saved = tls_memContext; tls_memContext = v; }
+    __forceinline ~TagScope() { tls_memContext = saved; }
 };
 }
 

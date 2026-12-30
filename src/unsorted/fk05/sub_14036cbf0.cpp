@@ -33,7 +33,7 @@ static_assert(sizeof(Struct_14036cbf0_a2) == 0x8, "Struct_14036cbf0_a2 layout");
 
 struct BShkbAnimationGraph;
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_14183ece0[];
 extern "C" uint64_t DAT_14326fb50;
 
@@ -51,7 +51,7 @@ struct TagScope {
     unsigned* slot;
     unsigned prev;
     __forceinline TagScope(unsigned tag) {
-        unsigned* p = &core1_tlsAllocTag;
+        unsigned* p = &tls_memContext;
         slot = p;
         prev = *p;
         *p = tag;

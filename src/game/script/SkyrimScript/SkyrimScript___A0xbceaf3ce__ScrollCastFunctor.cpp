@@ -29,7 +29,7 @@ extern "C" float DAT_141b5be28;
 extern "C" unsigned long long DAT_143259160;
 extern "C" unsigned long long DAT_143259168;
 extern "C" int DAT_143259170;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 struct HandleGuard {
     char* p;  // src: GUESS (medium)
@@ -100,7 +100,7 @@ unsigned long long* SkyrimScript___A0xbceaf3ce__ScrollCastFunctor::Cast(unsigned
         ((BSScript__IVirtualMachine*)logger)->PostErrorToLogger_2("Cannot cast a None scroll", this->stackID, 2);
     }
 
-    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > boot_tls2a08) {
+    if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
         if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
             BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant = 0;

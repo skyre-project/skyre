@@ -138,7 +138,7 @@ extern "C" char DAT_1431e0400[];
 extern "C" char DAT_1431e0408[];
 extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1417e1408[];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void TESForm_LoadForm(char* self, char* rec);  // 1401e6900
 extern "C" bool TESFile_ReadData(char* rec, void* dst, unsigned n);  // 1401cdd10
 extern "C" void TESFile_GetChunkData(char* rec, void* dst);  // 1401cdf30
@@ -337,15 +337,15 @@ bool TESRace::Load(TESFile* apFile /* name src: FO4_PDB */) {
                 }
                 break;
             case 0x44494445: {  // 'EDID'
-                unsigned oldTag = core1_tlsAllocTag;  // src: GUESS (medium)
-                core1_tlsAllocTag = 0x65;
+                unsigned oldTag = tls_memContext;  // src: GUESS (medium)
+                tls_memContext = 0x65;
                 unsigned long long buf;  // src: GUESS (medium)
                 MemoryManager_AutoScrapBuffer_ctor(&buf, apFile->actualChunkSize, 8);
                 char* p = (char*)buf;  // src: GUESS (medium)
                 apFile->ReadData(p, 0x200);
                 this->SetFormEditorID(p);
                 MemoryManager_AutoScrapBuffer_dtor(&buf);
-                core1_tlsAllocTag = oldTag;
+                tls_memContext = oldTag;
                 break;
             }
             case 0x46525052:  // 'RPRF'
@@ -670,10 +670,10 @@ bool TESRace::Load(TESFile* apFile /* name src: FO4_PDB */) {
                     MemoryManager_AutoScrapBuffer_ctor(&buf, n, 8);
                     char* p = (char*)buf;  // src: GUESS (medium)
                     TESFile_GetChunkData((char*)apFile, p);
-                    unsigned oldTag = core1_tlsAllocTag;  // src: GUESS (medium)
-                    core1_tlsAllocTag = 0x65;
+                    unsigned oldTag = tls_memContext;  // src: GUESS (medium)
+                    tls_memContext = 0x65;
                     BSFixedString_write(&tint->texturePath, p);
-                    core1_tlsAllocTag = oldTag;
+                    tls_memContext = oldTag;
                     MemoryManager_AutoScrapBuffer_dtor(&buf);
                 }
                 break;

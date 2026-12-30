@@ -18,16 +18,16 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" char vtbl_1417e16e8[];
 extern "C" void BSRecursiveLock_Lock(void*, unsigned int);  // 1401b4d80
 extern "C" unsigned int BSTArrayBase_AddUninitialized(void*, void*, unsigned int, unsigned int);  // 140ce0a20
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" long _tls_index;
 namespace {
 struct TagScope {
     unsigned old;  // src: GUESS (medium)
     TagScope(unsigned v) {  // src: GUESS (medium)
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 

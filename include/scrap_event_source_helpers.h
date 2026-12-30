@@ -148,15 +148,15 @@ extern "C" char desc_1420de160[];   // TESObjectCELL
 extern "C" char desc_1420de310[];   // TESTopicInfo
 extern "C" char desc_1420df600[];   // BGSAddonNode
 
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace h11 { namespace {
 
 // Allocation-tag scope guard: the retail TLS word at module-TLS +0x768 modelled as a real
 // thread-local so the compiler caches its slot address exactly as the original does.
-extern "C" __declspec(thread) unsigned tlsAllocTag;
 struct TagScope {
     unsigned saved;
-    explicit TagScope(unsigned v) { saved = tlsAllocTag; tlsAllocTag = v; }
-    ~TagScope() { tlsAllocTag = saved; }
+    explicit TagScope(unsigned v) { saved = tls_memContext; tls_memContext = v; }
+    ~TagScope() { tls_memContext = saved; }
 };
 
 static inline void* FormCast(void* p, void* toDesc) { return rt_dyncast(p, 0, desc_1420db9f8, toDesc, 0); }
@@ -173,7 +173,7 @@ static inline int FloorI(float v) {
 } }
 
 // Module-TLS flag byte at +0x5d8 (checked by the cell-creation paths).
-extern "C" __declspec(thread) unsigned char h11_tlsFlag5d8;
+extern "C" __declspec(thread) unsigned char tls_saveLoad;
 
 extern "C" void MemoryManager_Deallocate_de6a0(void* mm, void* p, int a);  // 140cde6a0: MM::Deallocate
 namespace h11 { namespace {

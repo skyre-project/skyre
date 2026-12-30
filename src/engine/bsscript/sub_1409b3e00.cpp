@@ -28,7 +28,7 @@ struct Struct_1409b3e00_bucketBase {
 static_assert(sizeof(Struct_1409b3e00_bucketBase) == 0x78, "Struct_1409b3e00_bucketBase layout");
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 
@@ -57,7 +57,7 @@ struct TagScope {
     unsigned int* ptr;
     unsigned int old;
     __forceinline TagScope(unsigned int tag) {
-        ptr = &core1_tlsAllocTag;
+        ptr = &tls_memContext;
         old = *ptr;
         *ptr = tag;
     }

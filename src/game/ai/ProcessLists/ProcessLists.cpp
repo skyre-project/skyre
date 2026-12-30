@@ -399,7 +399,7 @@ struct TagScope_140783130 {
     unsigned* ptr;
     unsigned old;
     __forceinline TagScope_140783130(unsigned tag) {
-        ptr = &core1_tlsAllocTag;
+        ptr = &tls_memContext;
         old = *ptr;
         *ptr = tag;
     }
@@ -916,11 +916,11 @@ struct SpinLockGuard {
 struct TagScope_1407882b0 {
     unsigned old;  // src: GUESS (medium) previous allocation tag
     __forceinline TagScope_1407882b0(unsigned tag) {  // src: GUESS (medium) allocation tag for this scope
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1407882b0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -955,11 +955,11 @@ struct SpinLockGuard_140788450 {
 struct TagScope_140788450 {
     unsigned old;
     __forceinline TagScope_140788450(unsigned tag) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_140788450() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -996,11 +996,11 @@ struct LockGuard_140788650 {
 struct TagScope_140788650 {
     unsigned old;
     __forceinline TagScope_140788650(unsigned tag) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_140788650() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 

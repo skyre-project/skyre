@@ -90,8 +90,8 @@ extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void BSFixedString_Release_On_8e2d0();  // 14178e2d0
 extern "C" void BSFixedString_Release_On_8e2e0();  // 14178e2e0
 extern "C" void BSFixedString_Release_On_8e2f0();  // 14178e2f0
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) unsigned tls_memContext;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" unsigned int DAT_1431fd090;
 extern "C" char* DAT_1431fd0b8;
 extern "C" int DAT_1431fd0c0;
@@ -137,11 +137,11 @@ struct SmartPtr {
 struct TagScope {
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -197,15 +197,14 @@ struct TagScope_1405111e0 {
 }
 extern "C" NiNode* DAT_143203538;
 namespace {
-extern "C" __declspec(thread) unsigned g_tlsTag768;
 
 struct TagScope_140511400 {
     unsigned old;
     explicit TagScope_140511400(unsigned v) {
-        old = g_tlsTag768;
-        g_tlsTag768 = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_140511400() { g_tlsTag768 = old; }
+    ~TagScope_140511400() { tls_memContext = old; }
 };
 }
 extern "C" MemoryManager DAT_14369a810;
@@ -256,7 +255,7 @@ BGSTerrainChunk* BGSTerrainChunk::Construct(Opaque_140510d90_ownerPtr* ownerPtr 
 
     RefObj* srcNode = *(RefObj**)niStream->topObjects.data;
 
-    if (BGSTerrainChunk_ctor_guard > boot_tls2a08) {
+    if (BGSTerrainChunk_ctor_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&BGSTerrainChunk_ctor_guard);
         if (BGSTerrainChunk_ctor_guard == -1) {
             BSFixedString_ctor_b0f90(&g_strchunk, "chunk");
@@ -265,7 +264,7 @@ BGSTerrainChunk* BGSTerrainChunk::Construct(Opaque_140510d90_ownerPtr* ownerPtr 
         }
     }
 
-    if (BGSTerrainChunk_ctor_guard_2 > boot_tls2a08) {
+    if (BGSTerrainChunk_ctor_guard_2 > _Init_thread_epoch) {
         crt_Init_thread_header(&BGSTerrainChunk_ctor_guard_2);
         if (BGSTerrainChunk_ctor_guard_2 == -1) {
             BSFixedString_ctor_b0f90(&g_strland, "land");
@@ -274,7 +273,7 @@ BGSTerrainChunk* BGSTerrainChunk::Construct(Opaque_140510d90_ownerPtr* ownerPtr 
         }
     }
 
-    if (BGSTerrainChunk_ctor_guard_3 > boot_tls2a08) {
+    if (BGSTerrainChunk_ctor_guard_3 > _Init_thread_epoch) {
         crt_Init_thread_header(&BGSTerrainChunk_ctor_guard_3);
         if (BGSTerrainChunk_ctor_guard_3 == -1) {
             BSFixedString_ctor_b0f90(&g_strwater, "water");
@@ -449,8 +448,8 @@ long long BGSTerrainChunk::Detach() {
 // Returns the previous alloc tag.
 unsigned int BGSTerrainChunk::Prepare() {
     SKD_FN(140511960);
-    unsigned prevTag = core1_tlsAllocTag;  // src: GUESS (medium) saved alloc tag, restored on exit
-    core1_tlsAllocTag = 0x56;
+    unsigned prevTag = tls_memContext;  // src: GUESS (medium) saved alloc tag, restored on exit
+    tls_memContext = 0x56;
     if (!*(unsigned char*)&this->prepared) {
         bool needsArray = true;  // src: GUESS (high) cleared when there is no array object
         BSGeometry* mesh = this->landMesh;  // src: GUESS (low)
@@ -488,7 +487,7 @@ unsigned int BGSTerrainChunk::Prepare() {
             if (!this->waterNode)
                 needsArray = false;
         } else if (!this->waterNode) {
-            core1_tlsAllocTag = prevTag;
+            tls_memContext = prevTag;
             return prevTag;  // src: GUESS (low)
         }
         if (needsArray) {
@@ -520,7 +519,7 @@ unsigned int BGSTerrainChunk::Prepare() {
         }
         *(unsigned char*)&this->prepared = 1;
     }
-    core1_tlsAllocTag = prevTag;
+    tls_memContext = prevTag;
     return prevTag;  // src: GUESS (low)
 }
 

@@ -23,7 +23,7 @@ struct Struct_1410deb70_self {
 };
 static_assert(sizeof(Struct_1410deb70_self) == 0x28, "Struct_1410deb70_self layout");
 }
-extern "C" __declspec(thread) unsigned int core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned int tls_memContext;
 extern "C" void hkpEntity_removeEntityListener(hkpEntity* s, hkpEntityListener* key);
 extern "C" void* hkpPhantom_removePhantomListener(hkpPhantom* s, void* key);
 extern "C" void bhkWorld_LockForWrite(void* a);
@@ -52,7 +52,7 @@ struct TagScope {
     unsigned int* slot;  // src: GUESS (medium) thread-local tag slot
     unsigned int old;  // src: GUESS (medium) saved tag value
     __forceinline TagScope(unsigned int tag /* src: GUESS (medium) */) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }

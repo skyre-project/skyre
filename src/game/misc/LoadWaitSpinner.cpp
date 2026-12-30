@@ -107,15 +107,15 @@ static_assert(sizeof(Struct_1405b8d40_self) == 0x60, "Struct_1405b8d40_self layo
 }
 extern "C" char DAT_1418f4e60[];
 extern "C" char DAT_1420b47e0[];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope {
     unsigned old;
     TagScope() {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = 0x46;
+        old = tls_memContext;
+        tls_memContext = 0x46;
     }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 

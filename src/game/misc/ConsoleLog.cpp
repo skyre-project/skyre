@@ -57,8 +57,8 @@ static_assert(sizeof(Struct_14090f1e0_node) == 0x18, "Struct_14090f1e0_node layo
 extern "C" float ConsoleLog_Print(void* a, void* b, va_list ap);  // 14090f1e0
 extern "C" __declspec(dllimport) int __stdio_common_vsprintf(unsigned __int64 options, char* buf, size_t size,
                                                              const char* fmt, void* locale, char* va);
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) unsigned tls_memContext;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
@@ -112,13 +112,13 @@ float ConsoleLog::PrintLine(void* b, ...) {
 // total fits in 0xFFFE, grows the line string (sub_14010d710) and appends the buffer plus "\n" (sub_1401497e0).
 int ConsoleLog::Print(const char* fmt /* src: GUESS (high) */, char* ap /* src: GUESS (medium) */) {
     SKD_FN(14090f1e0);
-    unsigned saved = core1_tlsAllocTag;  // src: GUESS (high)
-    core1_tlsAllocTag = 0x46;
+    unsigned saved = tls_memContext;  // src: GUESS (high)
+    tls_memContext = 0x46;
     const char* dflt = "";  // src: GUESS (medium)
     if (this->buffer.size == 0) {
         InterfaceStrings* logCtx = g_pInterfaceStrings;  // src: GUESS (medium)
         char* category = 0;  // src: GUESS (medium)
-        if (MenuManager_FindOrCreateMenuRecord_guard > boot_tls2a08) {
+        if (MenuManager_FindOrCreateMenuRecord_guard > _Init_thread_epoch) {
             crt_Init_thread_header(&MenuManager_FindOrCreateMenuRecord_guard);
             if (MenuManager_FindOrCreateMenuRecord_guard == -1) {
                 memset(MenuManager_FindOrCreateMenuRecord_static_data_2, 0, 0x1A0);
@@ -168,7 +168,7 @@ int ConsoleLog::Print(const char* fmt /* src: GUESS (high) */, char* ap /* src: 
             if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             Struct_14090f1e0_entry* entry = (Struct_14090f1e0_entry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)
             if (entry) {
-                if (PathFollowerStatePlayIdle_LoadGame_guard > boot_tls2a08) {
+                if (PathFollowerStatePlayIdle_LoadGame_guard > _Init_thread_epoch) {
                     crt_Init_thread_header(&PathFollowerStatePlayIdle_LoadGame_guard);
                     if (PathFollowerStatePlayIdle_LoadGame_guard == -1) {
                         BSFixedString_ctor_b0f90(&PathFollowerStatePlayIdle_LoadGame_static_BSFixedString, dflt);
@@ -227,6 +227,6 @@ int ConsoleLog::Print(const char* fmt /* src: GUESS (high) */, char* ap /* src: 
             ret = (int)(long long)BSString_Append_497e0(lineStr, "\n");
         }
     }
-    core1_tlsAllocTag = saved;
+    tls_memContext = saved;
     return ret;
 }

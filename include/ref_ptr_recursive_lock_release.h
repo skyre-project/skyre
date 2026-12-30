@@ -10,13 +10,13 @@
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 extern "C" void BSRecursiveLock_Lock(void* lock, int);  // 1401b4d80: recursive spin lock acquire
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // +0x768 (canonical shared name)
+extern "C" __declspec(thread) unsigned tls_memContext;  // +0x768
 
 namespace {
 struct TagScope {
   unsigned old;
-  __forceinline TagScope(unsigned v) { old = core1_tlsAllocTag; core1_tlsAllocTag = v; }
-  __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+  __forceinline TagScope(unsigned v) { old = tls_memContext; tls_memContext = v; }
+  __forceinline ~TagScope() { tls_memContext = old; }
 };
 // recursive owner/count lock: {unsigned owner; long count;}; inline release
 struct RLockRel {

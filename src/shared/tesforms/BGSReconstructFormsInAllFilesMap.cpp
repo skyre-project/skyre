@@ -52,7 +52,7 @@ void* BGSReconstructFormsInAllFilesMap::Construct_140612e40() {
     return self;  // src: GUESS (low)
 }
 
-extern "C" __declspec(thread) unsigned boot_tls670;  // TLS +0x670
+extern "C" __declspec(thread) unsigned tls_threadSpecificFlags;  // TLS +0x670
 namespace {
 struct Entries_140612e70 {
     Struct_140612e70_begin_el* data;  // 00
@@ -69,7 +69,7 @@ struct Entries_140612e70 {
 void BGSReconstructFormsInAllFilesMap::ReconstructForms(unsigned char flags /* src: GUESS (low) */) {
     SKD_FN(140612e70);
     Struct_1401fbec0* self /* src: GUESS (medium) */ = (Struct_1401fbec0*)this;
-    boot_tls670 |= 4u;
+    tls_threadSpecificFlags |= 4u;
     BGSConstructFormsInAllFilesMap_ConstructForms(self, flags);
     Entries_140612e70* entries = (Entries_140612e70*)&self->unk30;  // src: GUESS (medium) first of 3 array descriptors
     for (unsigned int i = 0; i < 3; ++i) {
@@ -82,7 +82,7 @@ void BGSReconstructFormsInAllFilesMap::ReconstructForms(unsigned char flags /* s
             }
         }
     }
-    boot_tls670 &= ~4u;
+    tls_threadSpecificFlags &= ~4u;
 }
 
 // sub_140612f20  name: BGSReconstructFormsInAllFilesMap::InitReconstructedForm  // src: LE_MAP (?InitReconstructedForm@BGSReconstructFormsInAllFilesMap@@IAEXPAUConstructFormData@@@Z, matched within its source file (tools: small pool), confidence: medium: score 11.9, gap 11.4)

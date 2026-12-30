@@ -563,7 +563,7 @@ static_assert(sizeof(Struct_14042c0e0_outSlot) == 0x30, "Struct_14042c0e0_outSlo
 }
 // Opaque_14042c0e0_resourceMgr: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_14042c0e0_resourceMgr;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" __m128i DAT_141b5c0d0;
 extern "C" const char DAT_1418bea10[];
 extern "C" long long* std_string_assign_0d1b0(void* self, const void* src, unsigned long long n);  // 14010d1b0
@@ -575,11 +575,11 @@ namespace {
 
 struct TagScope_14042c0e0 {
     unsigned old;
-    __forceinline TagScope_14042c0e0(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_14042c0e0(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_14042c0e0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -904,7 +904,7 @@ extern "C" unsigned int BSResource_FinishJob(void* a1, void* a2);  // 140508860
 extern "C" void BSQueuedResourceCollection_ProcessDeferredJobs(char* a1, int a2);  // 140ecd910
 extern "C" char* DAT_1431a4fb0;
 extern "C" char DAT_14331b50c;
-extern "C" __declspec(thread) void* boot_tls888;
+extern "C" __declspec(thread) void* tls_onWaitHandleCB;
 namespace {
 // Struct_14050e830_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14050e830_owner {
@@ -1552,7 +1552,7 @@ extern "C" unsigned DAT_14219e810[];
 extern "C" int DAT_14219f1dc;
 extern "C" void* DAT_1433016c8;
 extern "C" char* DAT_1433017e8;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 
 struct ArchiveDirEntry {
@@ -2778,7 +2778,7 @@ long long BSResource::WaitForStreamReady(void* streamRef__p, char noBusyWait /* 
             --helperRounds;
             stateBits = streamRef->stream->unk0C & 0x70000000u;
         }
-        if (((unsigned char (*)())boot_tls888)()) {
+        if (((unsigned char (*)())tls_onWaitHandleCB)()) {
             stateBits = streamRef->stream->unk0C & 0x70000000u;
             continue;
         }
@@ -3627,7 +3627,7 @@ check_found:
             EnterCriticalSection((LPCRITICAL_SECTION)(foundArchive.p + 0x1E0));
             fileCount = foundEntry->count;
         }
-        if (ImageSpaceEffectTemporalAA_Render_guard > boot_tls2a08) {
+        if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
             crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
             if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
                 MersenneTwister_ctor(g_MersenneTwister);

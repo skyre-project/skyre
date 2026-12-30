@@ -16,7 +16,7 @@ extern "C" char DAT_1418c6bb8[];
 extern "C" char DAT_1418c6910[];
 extern "C" int DAT_14219f1dc;
 extern "C" char DAT_14219e810[];
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" unsigned BSRandom_UnsignedInt(unsigned* rng, unsigned n);  // 140ce44e0
 extern "C" char* MersenneTwister_ctor(char* a);  // 140ce4400
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
@@ -67,7 +67,7 @@ void BGSProcedureTreeRandomExecState::CreateNewPermutation() {
 
     uint32_t last = count - 1;  // src: GUESS (medium) last index for swap pass
     if (last != 0) {
-        int* epoch = &boot_tls2a08;  // src: GUESS (low) thread-local guard state
+        int* epoch = &_Init_thread_epoch;  // src: GUESS (low) thread-local guard state
         uint64_t off = (uint64_t)last * 4;  // src: GUESS (medium) byte offset of last element
         do {
             if (ImageSpaceEffectTemporalAA_Render_guard > *epoch) {

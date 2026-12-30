@@ -11,7 +11,7 @@ extern "C" double DAT_141829418;
 extern "C" char str_141837e10[];
 extern "C" char str_141837e20[];
 extern "C" void* DAT_1431dfb70;
-extern "C" __declspec(thread) char tls_flag_600;
+extern "C" __declspec(thread) char tls_systemOutput;
 
 extern "C" bool sub_140337ab0(TESObjectREFR* self /* src: GUESS (medium) */, void* unusedArg1 /* src: GUESS (high) */, void* unusedArg2 /* src: GUESS (high) */, double* isRunningResult /* src: GUESS (medium) */) {
     (void)unusedArg1;
@@ -25,7 +25,7 @@ extern "C" bool sub_140337ab0(TESObjectREFR* self /* src: GUESS (medium) */, voi
     if (actor->IsRunning())
         *isRunningResult = 1.0;
 
-    if (tls_flag_600) {
+    if (tls_systemOutput) {
         double absResult = fabs(*isRunningResult);  // src: GUESS (medium)
         ConsoleLog* console = (ConsoleLog*)g_pConsoleLog;  // src: GUESS (low)
         const char* formName;  // src: GUESS (medium)

@@ -62,7 +62,7 @@ extern "C" void* DAT_14219d848;
 extern "C" unsigned char DAT_14219de15;
 extern "C" int DAT_14219deb8;
 extern "C" void* DAT_14219d180;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 namespace {
 
@@ -220,7 +220,7 @@ extern "C" void sub_140999d20(Struct_140999d20_a1* descriptionHost /* src: GUESS
         if (entry->type18 == 0 && refPtr) {
             BGSLocation* obj = ((TESObjectREFR*)refPtr)->GetCurrentLocation();
             if (obj) {
-                if (Papyrus_ObjectReference_Say_guard > boot_tls2a08) {
+                if (Papyrus_ObjectReference_Say_guard > _Init_thread_epoch) {
                     crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
                     if (Papyrus_ObjectReference_Say_guard == -1) {
                         BGSDefaultObjectManager_ctor(&g_BGSDefaultObjectManager);

@@ -128,7 +128,7 @@ extern "C" void* sub_1414dc790(void* container, unsigned int index);
 extern "C" bool BSScript_UnlinkedTypes_Function_SetArgumentCount(char* f, unsigned n);  // 1414dce80
 extern "C" bool UnlinkedTypes_Function_SetLocalCount(char* f, unsigned n);  // 1414dcf00
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
 
@@ -152,11 +152,11 @@ struct FixedStr {
 struct TagScope {
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 

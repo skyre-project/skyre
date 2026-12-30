@@ -15,7 +15,7 @@ extern "C" NiPSysModifierFloatCtlr* NiPSysModifierFloatCtlr_ctor(NiPSysModifierF
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" char DAT_141a646d0[];
-extern "C" __declspec(thread) unsigned cellaudit_tls768;
+extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768: the allocation-tag word
 namespace {
 struct TagScope {
@@ -31,7 +31,7 @@ struct TagScope {
 // static
 NiPSysFieldMaxDistanceCtlr* NiPSysFieldMaxDistanceCtlr::Create() {
     SKD_FN(140fb02f0);
-    TagScope tag(&cellaudit_tls768, 0x42);
+    TagScope tag(&tls_memContext, 0x42);
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     void** ctlr = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0, false);  // src: GUESS (medium)

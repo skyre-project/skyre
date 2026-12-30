@@ -43,12 +43,12 @@ extern "C" SpatialQuadNode* BGSTerrainManager_AllotChildNodes(BGSTerrainManager*
 extern "C" SpatialQuadNode* BGSTerrainNode_ctor(SpatialQuadNode* self, Struct_1405175a0* owner, SpatialQuadNode* parent, uint16_t x, uint16_t y, unsigned int size);
 extern "C" unsigned BSTArrayBase_AddUninitialized(unsigned* size, IAllocatorFunctor* alloc, unsigned cap, unsigned arg);  // 140ce0a20
 extern "C" char vtbl_1417e16e8[];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope() { tls_memContext = old; }
 };
 
 struct HeapAllocFunctor {

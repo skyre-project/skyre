@@ -44,7 +44,7 @@ struct Struct_140629280_entryArray {
 };
 static_assert(sizeof(Struct_140629280_entryArray) == 0x18, "Struct_140629280_entryArray layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" __declspec(dllimport) int strcpy_s(char* dst, unsigned long long n, const char* src);
 #include <stdint.h>
@@ -85,8 +85,8 @@ extern "C" Struct_140629280* sub_140629280(BGSSaveLoadManager* mgr /* src: GUESS
                                            BSSaveDataSystemUtility__Entry* saveInfo /* src: GUESS (high) */,
                                            Struct_140629280_entryArray* entryArray /* src: GUESS (medium) */,
                                            int entryFlags /* src: GUESS (low) */) {
-    unsigned savedTag = core1_tlsAllocTag;
-    core1_tlsAllocTag = 0x5B;
+    unsigned savedTag = tls_memContext;
+    tls_memContext = 0x5B;
     Struct_140629280* entry = 0;  // src: GUESS (high)
 
     char name[0x104];  // src: GUESS (medium)
@@ -123,15 +123,15 @@ extern "C" Struct_140629280* sub_140629280(BGSSaveLoadManager* mgr /* src: GUESS
                     ((Struct_140629280_buf*)buf)->scrapHeap = 0;
                 }
                 ((Struct_140629280_buf*)buf)->capacity = blobSize;
-                unsigned inner = core1_tlsAllocTag;  // src: GUESS (high)
-                core1_tlsAllocTag = 0x5B;
+                unsigned inner = tls_memContext;  // src: GUESS (high)
+                tls_memContext = 0x5B;
                 if (MemoryManager_Instance_uiinitFence != 2)
                     MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                 ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium)
                 ((Struct_140629280_buf*)buf)->scrapHeap = heap;
                 data = heap->Allocate(blobSize, 8);
                 ((Struct_140629280_buf*)buf)->buffer = data;
-                core1_tlsAllocTag = inner;
+                tls_memContext = inner;
             }
             crt_memcpy_s_0c240(data, blobSize, blob, blobSize);
             ((Struct_140629280_buf*)buf)->size = blobSize;
@@ -194,6 +194,6 @@ extern "C" Struct_140629280* sub_140629280(BGSSaveLoadManager* mgr /* src: GUESS
         }
         ++*(int*)&mgr->saveCount;
     }
-    core1_tlsAllocTag = savedTag;
+    tls_memContext = savedTag;
     return entry;
 }

@@ -3,13 +3,13 @@
 // Part 2: methods whose helper headers / declarations cannot share a translation unit with TESModelLODList.cpp.
 #include "types/TESModelLODList.h"
 #include "skd_ints.h"
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" long long BSTArrayHeapAllocator_Deallocate(void* holder /* src: GUESS (low) array holder pointer */);  // 140ce0ed0
 namespace {
 struct TagScope {
     unsigned old;  // src: GUESS (medium) saved alloc tag
-    explicit TagScope(unsigned v /* src: GUESS (medium) new alloc tag */) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    explicit TagScope(unsigned v /* src: GUESS (medium) new alloc tag */) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 

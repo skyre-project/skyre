@@ -58,7 +58,7 @@ struct Struct_14067da60_owner {
 static_assert(sizeof(Struct_14067da60_owner) == 0xA8, "Struct_14067da60_owner layout");
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" NiNode* TESObjectREFR_Get3D2(TESObjectREFR* self);  // 1402ebce0
 extern "C" bhkCharacterController* AIProcess_GetCharController(AIProcess* p);  // 140722110
@@ -74,8 +74,8 @@ extern "C" long long DAT_14326fb50;
 namespace {
 struct TagScope {
     unsigned old;
-    TagScope(unsigned v) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    TagScope(unsigned v) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope() { tls_memContext = old; }
 };
 struct Lock {
     unsigned* lk;

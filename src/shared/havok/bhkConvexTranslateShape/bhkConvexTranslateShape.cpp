@@ -209,16 +209,16 @@ struct TlsTagSave {
     ~TlsTagSave() { *slot = old; }
 };
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
 namespace {
 struct TagScope_1410adb30 {
     int old;
     TagScope_1410adb30() {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = 0x35;
+        old = tls_memContext;
+        tls_memContext = 0x35;
     }
-    ~TagScope_1410adb30() { core1_tlsAllocTag = old; }
+    ~TagScope_1410adb30() { tls_memContext = old; }
 };
 }
 namespace {
@@ -242,11 +242,11 @@ struct RefObj_1410adbe0 {
 
 struct TagScope_1410adbe0 {
     unsigned old;
-    __forceinline TagScope_1410adbe0(unsigned tag /* src: GUESS (medium) */) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1410adbe0(unsigned tag /* src: GUESS (medium) */) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1410adbe0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 

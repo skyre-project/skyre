@@ -86,7 +86,7 @@ namespace {
 struct TagScope_1405466d0 {
     unsigned* slot;
     unsigned old;
-    __forceinline TagScope_1405466d0(unsigned tag) : slot(&core1_tlsAllocTag), old(*slot) {
+    __forceinline TagScope_1405466d0(unsigned tag) : slot(&tls_memContext), old(*slot) {
         *slot = tag;
     }
     __forceinline ~TagScope_1405466d0() {

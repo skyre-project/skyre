@@ -1708,7 +1708,7 @@ struct TagScope_1401da760 {
   unsigned* slot;
   unsigned old;
   TagScope_1401da760(unsigned v) {
-    slot = &core1_tlsAllocTag;
+    slot = &tls_memContext;
     old = *slot;
     *slot = v;
   }
@@ -1726,8 +1726,8 @@ extern "C" void ExtraDataList_SetOrCreateTyped(long long, void*);  // 140161520
 namespace {
 struct TagScope_14022b2e0 {
     unsigned old;
-    __forceinline TagScope_14022b2e0(unsigned v) { old = core1_tlsAllocTag; core1_tlsAllocTag = v; }
-    __forceinline ~TagScope_14022b2e0() { core1_tlsAllocTag = old; }
+    __forceinline TagScope_14022b2e0(unsigned v) { old = tls_memContext; tls_memContext = v; }
+    __forceinline ~TagScope_14022b2e0() { tls_memContext = old; }
 };
 }
 extern "C" TESForm* ExtraDataList_GetOwner(TESObjectREFR* self);  // 140164570
@@ -1737,11 +1737,11 @@ extern "C" char* sub_1403002f0(char* a);
 extern "C" void sub_1402e7560(char* a);
 extern "C" long long TESWorldSpace_GetParentWorld(long long p, int a);  // 14030e050
 extern "C" void* DAT_143223e18;
-extern "C" __declspec(thread) unsigned int tls_dword_670;
+extern "C" __declspec(thread) unsigned int tls_threadSpecificFlags;
 namespace {
 __forceinline bool HasTlsBit2()
 {
-    return (unsigned char)(tls_dword_670 >> 2) & 1;
+    return (unsigned char)(tls_threadSpecificFlags >> 2) & 1;
 }
 }
 extern "C" {
@@ -1777,7 +1777,6 @@ __forceinline char* takeExtra(char* holder /* src: GUESS (high) */, unsigned typ
 }
 extern "C" char desc_1420db9f8[];
 extern "C" char desc_1420dba80[];
-extern "C" __declspec(thread) unsigned game7_tls670;
 extern "C" void* DAT_14219ded8;
 extern "C" void TESForm_SetInitialized(void* form, int arg);  // 1401e60b0
 extern "C" void TESForm_LoadForm(void* form, void* file);  // 1401e6900
@@ -1798,8 +1797,8 @@ extern "C" void MemoryManager_AutoScrapBuffer_dtor(char** p);  // 140cddfd0
 namespace {
 struct TagScope_1402de330 {
     unsigned old;
-    TagScope_1402de330(unsigned v) { old = core1_tlsAllocTag; core1_tlsAllocTag = v; }
-    ~TagScope_1402de330() { core1_tlsAllocTag = old; }
+    TagScope_1402de330(unsigned v) { old = tls_memContext; tls_memContext = v; }
+    ~TagScope_1402de330() { tls_memContext = old; }
 };
 struct AutoLock {
     void* l;
@@ -1904,7 +1903,7 @@ namespace {
 struct TagScope_1402e3780 {
     unsigned* slot;
     unsigned old;
-    TagScope_1402e3780(unsigned tag) : slot(&core1_tlsAllocTag), old(core1_tlsAllocTag) { *slot = tag; }
+    TagScope_1402e3780(unsigned tag) : slot(&tls_memContext), old(tls_memContext) { *slot = tag; }
     ~TagScope_1402e3780() { *slot = old; }
 };
 }
@@ -2081,8 +2080,8 @@ static __forceinline bool IsKind(char* o /* src: GUESS (medium) */, const char* 
   }
   return false;
 }
-extern "C" __declspec(thread) char* game8_tls5f0;
-extern "C" __declspec(thread) char* game8_tls5f8;
+extern "C" __declspec(thread) char* tls_backgroundLoading3D;
+extern "C" __declspec(thread) char* tls_backgroundLoadingRef;
 extern "C" long long TES_IncrementPlaceableWaterCount(void* mgr);  // 1401aa2d0
 extern "C" void BSShaderUtil_SetMaterialAlpha(void* o, float f, int z);  // 141514840
 extern "C" void TESObjectREFR_Set3DSimple(void* ref, void* owner);  // 1402eb8f0
@@ -2142,8 +2141,8 @@ __forceinline void RelOwner(char* p) {  // plain refcount at +8, dtor slot 1
     ((NiRefObject*)p)->DeleteThis();
 }
 __forceinline char* OwnerOf(char* a1) {
-  if (a1 == game8_tls5f8)
-    return game8_tls5f0;
+  if (a1 == tls_backgroundLoadingRef)
+    return tls_backgroundLoading3D;
   LOADED_REF_DATA* t = (LOADED_REF_DATA*)((TESObjectREFR*)a1)->loadedData;
   return (char*)t ? (char*)t->data3D : nullptr;
 }
@@ -2172,7 +2171,7 @@ extern "C" long long sub_140fda2d0(void* a, void* b);
 extern "C" void* DAT_14219e5c8;
 extern "C" void* DAT_1431df248;
 extern "C" void* DAT_1431df258;
-extern "C" __declspec(thread) unsigned cellaudit_tls768;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void ModelLoader_CancelReference(void* mgr, TESObjectREFR* ref);  // 140196070
 extern "C" int Actor_GetCurrentProcessType(void* ref);  // 140675520
 extern "C" void sub_140727b00(char* a, char* b);
@@ -2325,8 +2324,6 @@ extern "C" void SetGlobal_e9770(unsigned char a);  // 1405e9770
 extern "C" void TaskQueueInterface_QueueNodeRemoveAllChildren(void* disp, NiNode* obj);  // 140667b10
 extern "C" NiNode* AIProcess_GetWeaponBone_21400(char* self, long long* p);  // 140721400
 extern "C" long long AIProcess_GetRightHandMagicNode(char* self, char** pp);  // 140721640
-extern "C" __declspec(thread) void* tls_5f0;
-extern "C" __declspec(thread) void* tls_5f8;
 namespace {
 
 struct RefObj {
@@ -2576,7 +2573,7 @@ extern "C" void AtExit_BSFixedString_41290();  // 141741290
 extern "C" void* DAT_1421a3cb0;
 extern "C" int DAT_1421a3cb8;
 extern "C" void* DAT_1421a3d68;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 
 struct FixedStr {
@@ -3419,7 +3416,7 @@ bool TESObjectREFR::Load(TESFile* mod) {
             char* f = TESForm_GetFormByNumericID(nameId);            // src: GUESS (medium) looked-up base form
             Opaque_1402de330_base* base = (Opaque_1402de330_base*)RTDynamicCast_a97da(f, 0, desc_1420db9f8, desc_1420dba80, 0);   // src: GUESS (medium) dynamic_cast to TESBoundObject
             TESBoundObject* cur = this->data.objectReference;   // src: GUESS (medium) currently set base
-            if (!cur || (game7_tls670 & 4) == 0 || !TESDataHandler_IsFormIDCreated(g_pTESDataHandler, cur->formID)) {
+            if (!cur || (tls_threadSpecificFlags & 4) == 0 || !TESDataHandler_IsFormIDCreated(g_pTESDataHandler, cur->formID)) {
                 *(void**)&this->data.objectReference = base;
                 if (!base)
                     noBase = true;
@@ -4102,8 +4099,8 @@ bool TESObjectREFR::IsDecalRef() {
 // locals: src: GUESS (confidence: medium) (named from their use)
 void TESObjectREFR::ApplyDecal() {
     SKD_FN(1402e40c0);
-    unsigned savedTlsTag = core1_tlsAllocTag;  // src: GUESS (medium)
-    core1_tlsAllocTag = 0x23;
+    unsigned savedTlsTag = tls_memContext;  // src: GUESS (medium)
+    tls_memContext = 0x23;
 
     Struct_1402e40c0_baseForm* baseForm = (Struct_1402e40c0_baseForm*)this->data.objectReference;  // src: GUESS (medium)
     if (baseForm) {
@@ -4286,7 +4283,7 @@ void TESObjectREFR::ApplyDecal() {
             BSTArrayHeapAllocator_dtor(hitRefs);
         }
     }
-    core1_tlsAllocTag = savedTlsTag;
+    tls_memContext = savedTlsTag;
 }
 
 // sub_1402e4790  name: TESObjectREFR::GetOnLocalMap  // src: COMMONLIB (vtable slot 0x1f: bool GetOnLocalMap() const override)
@@ -5195,8 +5192,8 @@ NiAVObject* TESObjectREFR::Load3D(char publish /* src: GUESS (medium) */) {
       }
       // LABEL_40
       if (publish) {
-        game8_tls5f8 = (char*)this;
-        game8_tls5f0 = (char*)node;
+        tls_backgroundLoadingRef = (char*)this;
+        tls_backgroundLoading3D = (char*)node;
         if (node) {
           Inc((char*)node);
           node = (Struct_1402e9ee0_node*)nodeHeld;
@@ -5386,8 +5383,8 @@ LABEL_143:
       BSSoundHandle_SetObjectToFollow(&soundHandle, node);
   }
   if (publish) {
-    game8_tls5f8 = nullptr;
-    game8_tls5f0 = nullptr;
+    tls_backgroundLoadingRef = nullptr;
+    tls_backgroundLoading3D = nullptr;
   }
   Struct_1402e9ee0_v63* alphaExtra = (Struct_1402e9ee0_v63*)BaseExtraList_GetExtraByType(&this->extraList, 0x9a);
   if (alphaExtra)
@@ -5666,8 +5663,8 @@ struct NodePointer {  // NiPointer<bhkWorldObject>
 
 // A thread can give one reference another 3D for a while.
 __forceinline NiAVObject* CurrentNode(TESObjectREFR* ref) {
-    if ((char*)ref == game8_tls5f8)
-        return (NiAVObject*)game8_tls5f0;
+    if ((char*)ref == tls_backgroundLoadingRef)
+        return (NiAVObject*)tls_backgroundLoading3D;
     return ref->loadedData ? ref->loadedData->data3D : nullptr;
 }
 
@@ -5756,8 +5753,8 @@ __forceinline void RemoveLight(TESObjectREFR* ref) {
 
 // Tells the listeners of the active animation graph that it goes away.
 __forceinline void SendGraphDeleting(BSAnimationGraphManager* manager, TESObjectREFR* ref) {
-    const unsigned int oldTag = cellaudit_tls768;
-    cellaudit_tls768 = kGraphEventTag;
+    const unsigned int oldTag = tls_memContext;
+    tls_memContext = kGraphEventTag;
     {
         spinlock::ScopedUnlock guard = {nullptr};
         BSAutoLock_BSSpinLock_ctor((void**)&guard.lock, &manager->updateLock);
@@ -5780,7 +5777,7 @@ __forceinline void SendGraphDeleting(BSAnimationGraphManager* manager, TESObject
             }
         }
     }
-    cellaudit_tls768 = oldTag;
+    tls_memContext = oldTag;
 }
 
 __forceinline void DropAnimationGraphs(TESObjectREFR* ref) {
@@ -6013,8 +6010,8 @@ void TESObjectREFR::InitHavokForPlaceableWater() {
     NiNode* waterNode;
     unsigned tagSave;
     if (isBoxPhantom) {
-      tagSave = cellaudit_tls768;
-      cellaudit_tls768 = 0x35;
+      tagSave = tls_memContext;
+      tls_memContext = 0x35;
       NiNode* cellNode = TESObjectCELL_Get3D(cell);
       waterNode = nullptr;
       if (cellNode && cellNode->children.size > 2)
@@ -6120,8 +6117,8 @@ void TESObjectREFR::InitHavokForPlaceableWater() {
           }
         }
         sub_140526720(waterShape, actionArray);
-        unsigned savedTag = cellaudit_tls768;
-        cellaudit_tls768 = 0x45;
+        unsigned savedTag = tls_memContext;
+        tls_memContext = 0x45;
         bhkNiCollisionObject* collisionWrap = nullptr;
         void* rawCollision = MemoryManager_Allocate_0b9f0(0x28);
         if (rawCollision) {
@@ -6131,10 +6128,10 @@ void TESObjectREFR::InitHavokForPlaceableWater() {
         }
         *(unsigned short*)&collisionWrap->flags &= 0xff7f;
         collisionWrap->SetBody((bhkSimpleShapePhantom*)body);
-        cellaudit_tls768 = savedTag;
+        tls_memContext = savedTag;
         FreeArr((int*)&((Struct_1402ebd20_c*)c)->entryCount, (int*)&((Struct_1402ebd20_c*)c)->capacity, (void*)((Struct_1402ebd20_c*)c)->entries);
       }
-      cellaudit_tls768 = tagSave;
+      tls_memContext = tagSave;
     } else {
       NiObject* rootChild = (NiObject*)((Struct_1402ebd20_Get3D2*)(this->Get3D2()))->rootChild;
       Struct_1402ebd20_v44* collisionView;
@@ -6153,8 +6150,8 @@ void TESObjectREFR::InitHavokForPlaceableWater() {
         goto LABEL_80;
       {
         NiNode* rootNode = TESObjectREFR_Get3D2(this);
-        unsigned outerTag = cellaudit_tls768;
-        cellaudit_tls768 = 0x35;
+        unsigned outerTag = tls_memContext;
+        tls_memContext = 0x35;
         Struct_1402ebd20_v50* placeableWater = (Struct_1402ebd20_v50*)hkAlloc(0x70);
         placeableWater->refCount = 0x1ffff;
         placeableWater->unk10 = 0;
@@ -6211,8 +6208,8 @@ void TESObjectREFR::InitHavokForPlaceableWater() {
         _mm_store_ps((float*)&((Struct_1402ebd20_cinfo*)cinfo)->rotation[0], _mm_load_ps((float*)rotationBits));
         *(unsigned*)cinfo = 0x2000b;
         ((Struct_1402ebd20_cinfo*)cinfo)->collisionFilterInfo = 0x2000b;
-        unsigned previousTag = cellaudit_tls768;
-        cellaudit_tls768 = 0x33;
+        unsigned previousTag = tls_memContext;
+        tls_memContext = 0x33;
         Struct_1402ebd20_v62* rigidBody = (Struct_1402ebd20_v62*)MemoryManager_Allocate_0b9f0(0x40);
         if (rigidBody)
           rigidBody = (Struct_1402ebd20_v62*)bhkRigidBody_ctor_f7c40(rigidBody, cinfo);
@@ -6221,10 +6218,10 @@ void TESObjectREFR::InitHavokForPlaceableWater() {
           body = (bhkSerializable*)rigidBody;
         }
         placeableWater->rigidBody = rigidBody;
-        cellaudit_tls768 = previousTag;
+        tls_memContext = previousTag;
         hkReferencedObject_RemoveReference(shape);
-        unsigned entryTag = cellaudit_tls768;
-        cellaudit_tls768 = 0x45;
+        unsigned entryTag = tls_memContext;
+        tls_memContext = 0x45;
         bhkNiCollisionObject* waterCollision = nullptr;
         void* rawCollision = MemoryManager_Allocate_0b9f0(0x28);
         if (rawCollision) {
@@ -6237,22 +6234,22 @@ void TESObjectREFR::InitHavokForPlaceableWater() {
         else
           *(unsigned short*)&waterCollision->flags &= 0xff7f;
         waterCollision->SetBody((bhkSimpleShapePhantom*)body);
-        cellaudit_tls768 = entryTag;
+        tls_memContext = entryTag;
         FreeArr((int*)&((Struct_1402ebd20_cinfo*)cinfo)->entryCount[0], (int*)&((Struct_1402ebd20_cinfo*)cinfo)->capacity[0], ((Struct_1402ebd20_cinfo*)cinfo)->entries);
         hkReferencedObject_RemoveReference(placeableWater);
-        cellaudit_tls768 = outerTag;
+        tls_memContext = outerTag;
         waterNode = rootNode;
       }
     }
     if (body) {
       Struct_1402ebd20_v66* xFlags = (Struct_1402ebd20_v66*)waterNode->GetExtraData((long long*)BSXFlags_TagS);
       if (!xFlags) {
-        unsigned priorTag = cellaudit_tls768;
-        cellaudit_tls768 = 0x3e;
+        unsigned priorTag = tls_memContext;
+        tls_memContext = 0x3e;
         void* m = MemoryManager_Allocate_0b9f0(0x20);
         xFlags = (Struct_1402ebd20_v66*)(m ? (char*)BSXFlags_ctor_d2ec0(m) : nullptr);
         NiObjectNET_AddExtraData_ead40(waterNode, xFlags);
-        cellaudit_tls768 = priorTag;
+        tls_memContext = priorTag;
       }
       xFlags->flags |= 2u;
       this->GetOrCreateHavokLink((bhkWorldObject*)body, waterNode);
@@ -6453,8 +6450,8 @@ void TESObjectREFR::SetLimbRemoved(unsigned value /* src: GUESS (low) */, unsign
 void TESObjectREFR::RemoveAmmo() {
     SKD_FN(1402f0030);
     LOADED_REF_DATA* sceneNode = nullptr; // src: GUESS (medium)
-    if (((char*)this) == (char*)tls_5f8) {
-        sceneNode = (LOADED_REF_DATA*)tls_5f0;
+    if (((char*)this) == (char*)tls_backgroundLoadingRef) {
+        sceneNode = (LOADED_REF_DATA*)tls_backgroundLoading3D;
     } else {
         TESObjectREFR* loadedData = (TESObjectREFR*)this->loadedData;
         if (!loadedData)
@@ -6523,8 +6520,8 @@ void TESObjectREFR::RemoveAmmo() {
         }
 
         char* node2 /* src: GUESS (low) */ = nullptr;
-        if (((char*)this) == (char*)tls_5f8) {
-            node2 = (char*)tls_5f0;
+        if (((char*)this) == (char*)tls_backgroundLoadingRef) {
+            node2 = (char*)tls_backgroundLoading3D;
         } else {
             TESObjectREFR* loadedData2 = (TESObjectREFR*)this->loadedData;  // src: GUESS (low)
             if (loadedData2)
@@ -7999,7 +7996,7 @@ long long TESObjectREFR::ProcessEvent(BSAnimationGraphEvent* event /* src: GUESS
         char* src = (char*)event->holder;
         unsigned int val = src ? *TESObjectREFR_GetHandle_f60c0((TESObjectREFR*)src, &refHandle) : (BSUntypedPointerHandle_16_10_hNull);  // src: GUESS (low)
         void* sink = g_pBGSAnimSoundStateManager;  // src: GUESS (medium)
-        if (BSFixedString_QEmptyString_guard > boot_tls2a08) {
+        if (BSFixedString_QEmptyString_guard > _Init_thread_epoch) {
             crt_Init_thread_header(&BSFixedString_QEmptyString_guard);
             if (BSFixedString_QEmptyString_guard == -1) {
                 BSFixedString_ctor_b1040(&BSFixedString_QEmptyString_empty, reinterpret_cast<void* const*>(InputEvent_QUserEvent_7eed0()));

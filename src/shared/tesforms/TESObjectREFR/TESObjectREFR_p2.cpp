@@ -556,17 +556,17 @@ struct MemoryManager;
 extern "C" char RagDollData_UpdateReferenceFromData(void* a, void* b);  // 14024b620
 extern "C" void ExtraDataList_SetRagDollDataFromCopy(ExtraDataList* self, Struct_14024b340* src);  // 140162140
 extern "C" void* ExtraDataList_GetRagDollData(void* self);  // 140164e80
-extern "C" __declspec(thread) unsigned cellaudit_tls768;
-extern "C" __declspec(thread) char* game8_tls5f0;
-extern "C" __declspec(thread) char* game8_tls5f8;
+extern "C" __declspec(thread) unsigned tls_memContext;
+extern "C" __declspec(thread) char* tls_backgroundLoading3D;
+extern "C" __declspec(thread) char* tls_backgroundLoadingRef;
 namespace {
 struct TagScope_1402e6af0 {
     unsigned old;
     explicit TagScope_1402e6af0(unsigned v) {
-        old = cellaudit_tls768;
-        cellaudit_tls768 = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_1402e6af0() { cellaudit_tls768 = old; }
+    ~TagScope_1402e6af0() { tls_memContext = old; }
 };
 // 12-byte sound handle {id, flag, state}
 struct Handle {
@@ -598,8 +598,6 @@ void BipedAnim_AttachBipedWeapon(void*, void*, bool);
 void BipedAnim_dtor(void*);
 void operator_delete_sized(void* block, unsigned int size);
 }
-extern "C" __declspec(thread) char* bsa44_tls5f0;
-extern "C" __declspec(thread) char* bsa44_tls5f8;
 namespace {
 struct Biped {
     volatile long rc;
@@ -1485,8 +1483,8 @@ char TESObjectREFR::UpdateInDialogue(char* record__p /* src: GUESS (high) */) {
             handle1.h.state = 0;
             BSAudioManager_GetSoundHandleByNumericID(BSAudioManager_GetSingleton_ca610(), &handle1, formId, 0x10);
             NiAVObject* ownerTls;  // src: GUESS (medium) TLS-cached owner
-            if ((char*)this == game8_tls5f8)
-                ownerTls = (NiAVObject*)game8_tls5f0;
+            if ((char*)this == tls_backgroundLoadingRef)
+                ownerTls = (NiAVObject*)tls_backgroundLoading3D;
             else {
                 LOADED_REF_DATA* loaded = this->loadedData;  // src: GUESS (low) loaded data block
                 ownerTls = (NiAVObject*)(loaded ? (char*)loaded->data3D : nullptr);
@@ -1496,8 +1494,8 @@ char TESObjectREFR::UpdateInDialogue(char* record__p /* src: GUESS (high) */) {
             if (ownerTls) {
                 BSSoundHandle_SetPosition_c99c0(&handle1, this->data.location.x, this->data.location.y, this->data.location.z);
                 NiNode* owner2 = nullptr;  // src: GUESS (medium) owner for the handle binding [retyped owner2 -> NiNode: GUESS (confidence: medium), read off the code]
-                if ((char*)this == game8_tls5f8)
-                    owner2 = (NiNode*)game8_tls5f0;
+                if ((char*)this == tls_backgroundLoadingRef)
+                    owner2 = (NiNode*)tls_backgroundLoading3D;
                 else {
                     LOADED_REF_DATA* loaded2 = this->loadedData;  // src: GUESS (low) loaded data block
                     if (loaded2)
@@ -1607,8 +1605,8 @@ unsigned int TESObjectREFR::GetInventoryItemCount(char globalSlot /* src: GUESS 
 void TESObjectREFR::AttachWeapon(TESObjectWEAP* weapon /* src: GUESS (medium) */, bool flag /* src: GUESS (low) */) {
     SKD_FN(1402ef830);
     NiAVObject* root;  // src: GUESS (medium)
-    if (((char*)this) == bsa44_tls5f8) {
-        root = (NiAVObject*)bsa44_tls5f0;
+    if (((char*)this) == tls_backgroundLoadingRef) {
+        root = (NiAVObject*)tls_backgroundLoading3D;
     } else {
         LOADED_REF_DATA* ld = this->loadedData;
         if (!ld) return;

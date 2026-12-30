@@ -20,13 +20,13 @@ extern "C" void GridArray_Init(void* obj);  // 140226c40
 extern "C" void TESObjectCELL_InitStatics(void* obj);  // 1402cc620
 extern "C" TESObjectLAND* TESObjectCELL_GetLand_bcbf0(TESObjectCELL* self);  // 1402bcbf0
 extern "C" void TESObjectCELL_SetupCellHfCollision(void* p);  // 1402be9d0
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 
 struct TagScope {
     unsigned* p;
     unsigned old;
-    explicit TagScope(unsigned v) : p(&core1_tlsAllocTag), old(*p) { *p = v; }
+    explicit TagScope(unsigned v) : p(&tls_memContext), old(*p) { *p = v; }
     ~TagScope() { *p = old; }
 };
 }

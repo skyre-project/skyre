@@ -314,7 +314,7 @@ struct Struct_1401960c0_ref {
 };
 static_assert(sizeof(Struct_1401960c0_ref) == 0x68, "Struct_1401960c0_ref layout");
 }
-extern "C" __declspec(thread) unsigned boot_tls5d4;
+extern "C" __declspec(thread) unsigned tls_textureReadLevel;
 extern "C" unsigned int sub_1402c9700(TESObjectCELL*);
 extern "C" void* MemoryManager_GetThreadScrapHeap_e3f00(void*);  // 140ce3f00
 extern "C" void* AllocateFromScrapHeap(void*, int);  // 140ce3f70
@@ -697,7 +697,7 @@ long long ModelLoader::Construct_1401952c0() {
     BSReadWriteLock_ctor((unsigned long long)&manager->unk98[0]);  // src: GUESS (low)
     BSReadWriteLock_ctor((unsigned long long)&manager->unkA0[0]);  // src: GUESS (low)
 
-    unsigned* tlsTagPtr = &h9_tlsAllocTag;  // src: GUESS (medium)
+    unsigned* tlsTagPtr = &tls_memContext;  // src: GUESS (medium)
     unsigned savedTag = *tlsTagPtr;  // src: GUESS (medium)
     *tlsTagPtr = 0x59;
 
@@ -883,7 +883,7 @@ void ModelLoader::QueueReference(TESObjectREFR* ref /* src: GUESS (medium) */, u
     }
 
     if (!found) {
-        unsigned* tlsTag = &h9_tlsAllocTag;  // src: GUESS (medium)
+        unsigned* tlsTag = &tls_memContext;  // src: GUESS (medium)
         unsigned savedTag = *tlsTag;  // src: GUESS (medium)
         *tlsTag = 0x67;
         char obSlots[8];  // src: GUESS (low)
@@ -1142,7 +1142,7 @@ void ModelLoader::CancelReferencesForCell(TESObjectCELL* cell /* src: GUESS (med
     if (curChunk != 0 && curChunk + 0x180 <= writePtr && ((u64*)((Struct_1401960c0_curChunk*)curChunk)->next) != 0)
         rdEnd = (u64*)((Struct_1401960c0_curChunk*)curChunk)->next;
 
-    Struct_1401960c0_reentryGuard* reentryGuard = (Struct_1401960c0_reentryGuard*)((unsigned char*)&boot_tls5d4 - 4);  // src: GUESS (medium) TLS +0x5d0
+    Struct_1401960c0_reentryGuard* reentryGuard = (Struct_1401960c0_reentryGuard*)((unsigned char*)&tls_textureReadLevel - 4);  // src: GUESS (medium) TLS +0x5d0
     reentryGuard->isReentryAllowed = 0;
     u64* rdChunk = chunkHead;  // src: GUESS (medium) chunk the dispatch cursor is in
     while (rdPtr != rdEnd) {
@@ -1647,7 +1647,7 @@ void ModelLoader::GetOrCreateCollection(s64* srcRef /* src: GUESS (low) */, Queu
         }
 
         if (!hit) {
-            unsigned* tlsTag = &h9_tlsAllocTag;  // src: GUESS (medium)
+            unsigned* tlsTag = &tls_memContext;  // src: GUESS (medium)
             unsigned savedTag = *tlsTag;  // src: GUESS (medium)
             *tlsTag = 0x68;
             Struct_140195980_newColl* newColl = (Struct_140195980_newColl*)MMAlloc(0x5b8);  // src: GUESS (medium)

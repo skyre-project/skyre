@@ -737,7 +737,7 @@ void TESDataHandler::CreateBarterContainer(TESObjectREFR* ref /* src: GUESS (med
     SKD_FN(1401c22f0);
     TagScope tag(0x62);
     if (FLD<void*>(this, 0xdb8) == 0) {
-        tlsAllocTag = 0x65;
+        tls_memContext = 0x65;
         InventoryChanges* mem = (InventoryChanges*)MMAlloc(0x20);  // src: GUESS (medium)
         long long tracker = 0;  // src: GUESS (medium)
         if (mem != 0) tracker = (long long)mem->Ctor(0);
@@ -745,7 +745,7 @@ void TESDataHandler::CreateBarterContainer(TESObjectREFR* ref /* src: GUESS (med
     } else if (FLD<void*>(this, 0xdb8) != 0) {
         InventoryChanges_ClearAllChangeItems(FLD<void*>(this, 0xdb8));
     }
-    tlsAllocTag = 0x62;
+    tls_memContext = 0x62;
     InventoryChanges_CreateCopyofList(ExtraDataList_GetInventoryChanges(&ref->extraList), FLD<void*>(this, 0xdb8), ref, 0);
 
     // formType byte at 0x1A; '>' (0x3E) is the actor form type

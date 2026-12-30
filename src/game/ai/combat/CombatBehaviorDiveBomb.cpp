@@ -17,12 +17,12 @@
 #include "types/CombatProjectileAimController.h"
 #include <windows.h>
 namespace {
-// Struct_1408a9550_tls_6a0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408a9550_tls_6a0 {
+// Struct_1408a9550_currentThread: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1408a9550_currentThread {
     unsigned char _pad_0[0x158];
     char* controller;  // 158  src: GUESS (low)
 };
-static_assert(sizeof(Struct_1408a9550_tls_6a0) == 0x160, "Struct_1408a9550_tls_6a0 layout");
+static_assert(sizeof(Struct_1408a9550_currentThread) == 0x160, "Struct_1408a9550_currentThread layout");
 }
 namespace {
 // Struct_1408a9550_newCtrl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -65,7 +65,7 @@ extern "C" float DAT_1420ced70;
 extern "C" volatile long DAT_14331c620;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" __declspec(thread) char* tls_6a0;
+extern "C" __declspec(thread) char* tls_currentThread;
 namespace {
 
 struct HandleObj {
@@ -149,7 +149,7 @@ void CombatBehaviorDiveBomb::Enter() {
     SKD_FN(1408a9550);
     CombatBehaviorDiveBomb* ctrlSlot /* src: GUESS (medium) */ = this;
     // first actor pair comes from the per-thread combat context
-    Struct_140877130* actorCtx1 = (Struct_140877130*)*(char**)(((Struct_1408a9550_tls_6a0*)tls_6a0)->controller + 0x20);  // src: GUESS (medium)
+    Struct_140877130* actorCtx1 = (Struct_140877130*)*(char**)(((Struct_1408a9550_currentThread*)tls_currentThread)->controller + 0x20);  // src: GUESS (medium)
     Actor* targetActor;  // src: GUESS (low)
     unsigned handle1;  // src: GUESS (high)
     if (actorCtx1->cacheCount) {
@@ -172,7 +172,7 @@ void CombatBehaviorDiveBomb::Enter() {
     guard1.p2 = (char*)targetActor;
 
     // second actor pair, same resolution path
-    Struct_140877130* actorCtx2 = (Struct_140877130*)*(char**)(((Struct_1408a9550_tls_6a0*)tls_6a0)->controller + 0x20);  // src: GUESS (medium)
+    Struct_140877130* actorCtx2 = (Struct_140877130*)*(char**)(((Struct_1408a9550_currentThread*)tls_currentThread)->controller + 0x20);  // src: GUESS (medium)
     TESObjectREFR* selfActor;  // src: GUESS (low) [retyped selfActor -> TESObjectREFR: GUESS (confidence: medium), read off the code]
     unsigned handle2;  // src: GUESS (high)
     if (actorCtx2->cacheCount) {
@@ -224,7 +224,7 @@ void CombatBehaviorDiveBomb::Enter() {
     float crossLeft = ny * g_BSCubeMapCamera_SetFace_float_8;
     float crossRight = nz * g_BSCubeMapCamera_SetFace_float_7;
 
-    Struct_1408a9550_subCtx* subCtx = (Struct_1408a9550_subCtx*)*(char**)(*(char**)(((Struct_1408a9550_tls_6a0*)tls_6a0)->controller + 0x20) + 0x10);  // src: GUESS (medium)
+    Struct_1408a9550_subCtx* subCtx = (Struct_1408a9550_subCtx*)*(char**)(*(char**)(((Struct_1408a9550_currentThread*)tls_currentThread)->controller + 0x20) + 0x10);  // src: GUESS (medium)
     float speedBase = subCtx->speedBase;  // src: GUESS (low)
     float speedScaled = fCombatDiveBombOffsetPercent * speedBase;  // src: GUESS (low)
 
@@ -255,7 +255,7 @@ void CombatBehaviorDiveBomb::Enter() {
     }
 
     // attach the speed controller to the held trajectory
-    DiveBombCtrl* diveCtrl = new DiveBombCtrl(*(unsigned*)(*(char**)(((Struct_1408a9550_tls_6a0*)tls_6a0)->controller + 0x20) + 0x2C));  // src: GUESS (medium)
+    DiveBombCtrl* diveCtrl = new DiveBombCtrl(*(unsigned*)(*(char**)(((Struct_1408a9550_currentThread*)tls_currentThread)->controller + 0x20) + 0x2C));  // src: GUESS (medium)
     NiPointerAssign_d9500((long long*)ctrlSlot->path, diveCtrl);
     CombatPath_Start((long long*)ctrlSlot->path);
 }

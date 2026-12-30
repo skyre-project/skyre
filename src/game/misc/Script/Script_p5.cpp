@@ -140,7 +140,7 @@ extern "C" float ConsoleLog_PrintLine(ConsoleLog* self, void* b, ...);  // 14090
 extern "C" float DAT_1417f423c;
 extern "C" char str_141836d78[];
 extern "C" void* DAT_1431dfb70;
-extern "C" __declspec(thread) char tls_flag_600;
+extern "C" __declspec(thread) char tls_systemOutput;
 extern "C" unsigned DAT_14369a278;
 extern "C" char DAT_141836d28[];
 namespace {
@@ -291,7 +291,6 @@ struct Struct_1403358a0_pkg {
 extern "C" float DAT_141837920[];
 extern "C" float DAT_141837930[];
 extern "C" int* DAT_1420b7dc0[];
-extern "C" __declspec(thread) char tls_flag_tls600;
 namespace {
 // Struct_140335d70_baseRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140335d70_baseRef {
@@ -583,7 +582,7 @@ bool Script::GetVelocityConditionFunction(TESForm* self_140330120, char axis /* 
     }
 done:
     // logs the value only when console echo is enabled
-    if (tls_flag_600)
+    if (tls_systemOutput)
         ConsoleLog_PrintLine((ConsoleLog*)g_pConsoleLog, str_GetVelocityCF, (int)axis, *outValue);
     return true;
 }
@@ -903,7 +902,6 @@ char Script::GetInFactionConditionFunction(TESForm* self_1403339f0, TESFaction* 
     return 1;
 }
 
-extern "C" __declspec(thread) char api1_tls600;  // "executing console script" flag (TLS +0x600)
 static __forceinline bool IsWeaponDrawn(Actor* actor) { return (actor->actorState2.weaponState & 0xe0) >= 0x60; }  // src: GUESS (low) name
 static __forceinline bool IsWeaponDrawing(Actor* actor) { return (unsigned char)(actor->actorState2.weaponState & 0xe0) == 0x40; }  // src: GUESS (low) name
 
@@ -922,7 +920,7 @@ bool Script::IsWeaponMagicOutConditionFunction(TESForm* self_140334930, void* un
         *outBits = isOut;
     }
     // Debug log gated on the per-thread debug flag
-    if (api1_tls600)
+    if (tls_systemOutput)
         ((ConsoleLog*)g_pConsoleLog)->PrintLine("Is Weapon/Magic Out >> %0.2f", isOut);
     return true;
 }
@@ -1083,7 +1081,7 @@ char Script::IsWaitingConditionFunction(TESForm* self, void* arg2__p, void* arg3
     if (actor && Actor_IsWaiting((long long)actor))
         *result = 1.0;
     // per-thread flag: console script running
-    if (tls_flag_600)
+    if (tls_systemOutput)
         ((ConsoleLog*)g_pConsoleLog)->PrintLine(str_IsWaitingF, *result);
     return 1;
 }
@@ -1146,7 +1144,7 @@ char Script::IsTalkingConditionFunction(TESForm* self, void* unused2__p, void* u
     if (actor && Actor_IsTalking(actor))
         *outValue = 1.0;
     // per-thread flag: console script running
-    if (tls_flag_600)
+    if (tls_systemOutput)
         ((ConsoleLog*)g_pConsoleLog)->PrintLine(str_TalkingF, *outValue);
     return 1;
 }
@@ -1262,7 +1260,7 @@ bool Script::GetCurrentAIProcedureConditionFunction(TESForm* self, void* a2, voi
         }
     }
     // Debug trace of the resolved procedure value, gated by a TLS flag
-    if (tls_flag_tls600)
+    if (tls_systemOutput)
         ((ConsoleLog*)g_pConsoleLog)->PrintLine("Procedure >> %0.2f", *outValue);  // src: GUESS (low)
     return true;
 }
@@ -1549,7 +1547,7 @@ char Script::GetGhostConditionFunction(TESForm* self_1403374d0, void* unusedArg2
     if (actor && Actor_IsGhost((char*)actor))
         *out = 1.0;
     // per-thread flag: console script running
-    if (tls_flag_600)
+    if (tls_systemOutput)
         ((ConsoleLog*)g_pConsoleLog)->PrintLine(str_GetGhostF, *out);
     return 1;
 }
@@ -1571,7 +1569,7 @@ bool Script::IsSneakingConditionFunction(TESForm* self, void* unusedA /* src: GU
         *outScore = 1.0;
     }
 
-    if (tls_flag_600) {
+    if (tls_systemOutput) {
         double absValue = fabs(*outScore);  // src: GUESS (medium)
         ConsoleLog* console = (ConsoleLog*)g_pConsoleLog;  // src: GUESS (medium)
         const char* name;  // src: GUESS (medium)
@@ -1698,7 +1696,7 @@ bool Script::IsInCombatConditionFunction(TESForm* self_140337f00, void* checkNot
         }
     }
 
-    if (tls_flag_600) {
+    if (tls_systemOutput) {
         double absValue = fabs(*result);  // src: GUESS (low)
         ConsoleLog* console = (ConsoleLog*)g_pConsoleLog;  // src: GUESS (medium) (global console object used for logging)
         long long displayName;  // src: GUESS (medium) (returned by GetDisplayFullName)
@@ -2130,7 +2128,7 @@ char Script::IsFleeingConditionFunction(TESForm* self_14033eee0, long long arg2 
     if (actor && Actor_IsFleeing((char*)actor))
         *outValue = 1.0;
     // per-thread flag: console script running
-    if (tls_flag_600)
+    if (tls_systemOutput)
         ((ConsoleLog*)g_pConsoleLog)->PrintLine(str_IsFleeingF, *outValue);
     return 1;
 }
@@ -2256,7 +2254,7 @@ bool Script::GetAllowWorldInteractionsConditionFunction(TESForm* self_14033f9d0,
             *outValue = val;
         }
     }
-    if (tls_flag_600) {
+    if (tls_systemOutput) {
         ((ConsoleLog*)g_pConsoleLog)->PrintLine(str_AllowWorldInteractionsF, val);
     }
     return true;

@@ -13,10 +13,10 @@ extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 
-extern "C" __declspec(thread) int g_tls_guard_2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 extern "C" BSMsgDialogSystemUtility* sub_14159daf0() {
-    if (GetStaticInstance_guard <= g_tls_guard_2a08)
+    if (GetStaticInstance_guard <= _Init_thread_epoch)
         return (BSMsgDialogSystemUtility*)g_BSMsgDialogSystemUtility;
     crt_Init_thread_header(&GetStaticInstance_guard);
     if (GetStaticInstance_guard != -1)

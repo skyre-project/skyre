@@ -42,7 +42,7 @@ extern "C" char desc_1420df628[];
 extern "C" char* DAT_14219dec8;
 extern "C" void* DAT_1431dfb70;
 extern "C" char str_14183f240[];
-extern "C" __declspec(thread) char tls_flag_600;
+extern "C" __declspec(thread) char tls_systemOutput;
 
 namespace {
 __forceinline unsigned long long GetAVName(unsigned int av) {
@@ -66,7 +66,7 @@ extern "C" bool sub_14034e5e0(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
             (avValue == (float)(int64_t)avValue && avValue < (float)*(int32_t*)&avInfo->enumValueCount)) {
             ActorValueOwner* avOwner = (ActorValueOwner*)&actor->actorValueOwner;  // src: GUESS (medium)
             avOwner->SetActorValue((unsigned int)avIdx, avValue);
-        } else if (tls_flag_600) {
+        } else if (tls_systemOutput) {
             ConsoleLog* log = (ConsoleLog*)g_pConsoleLog;  // src: GUESS (low)
             double valD = avValue;  // src: GUESS (low)
             unsigned long long name = GetAVName(avIdx);  // src: GUESS (medium)

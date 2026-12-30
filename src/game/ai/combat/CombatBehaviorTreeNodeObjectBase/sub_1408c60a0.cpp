@@ -13,7 +13,7 @@ extern "C" void BSFixedString_Release_On_a2820();  // 1417a2820
 
 extern "C" char* DAT_143255678;
 #define GUARD (*(int*)((char*)&g_CombatBehaviorTreeNodeObjectBase_CombatBehaviorStrafe_GetType_data + 8))  // retail 0x143255680
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 namespace {
 struct InitGuard {

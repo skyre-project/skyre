@@ -82,7 +82,7 @@ extern "C" char vtbl_1418c5de0[];
 extern "C" char vtbl_1418c5e50[];
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" char* PackageTarget_ctor(char* obj /* src: GUESS (low) */);  // 1404a5820
 extern "C" void* PatrolActorPackageData_ctor(void* mem /* src: GUESS (low) */);  // 1407bc0f0
@@ -117,7 +117,7 @@ struct TagScope {
     unsigned* slot;  // src: GUESS (medium)
     unsigned old;  // src: GUESS (medium)
     __forceinline TagScope(unsigned tag /* src: GUESS (medium) */) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }

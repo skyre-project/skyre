@@ -44,7 +44,7 @@ extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" void AtExitDestroy_BSFixedStringCS_Static(void);  // 14173dc40
 
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" const char DAT_141b58020[];
 extern "C" void* DAT_14219e540;
 extern "C" int DAT_14219e548;
@@ -104,7 +104,7 @@ struct ScrapArrayGuard {
 
 extern "C" Obj* sub_1407d9dc0(Struct_1407d9dc0_a1* object /* src: GUESS (low) */, int* eventId /* src: GUESS (low) */, Struct_1407d9dc0* animationSet /* src: GUESS (medium) */, int requestFlags /* src: GUESS (low) */, int requestMode /* src: GUESS (low) */, IAnimationSetCallbackFunctor* animationSetCallbackFunctor, Opaque_1407d9dc0_a7* requestContext /* src: GUESS (low) */, bool forceReload /* src: GUESS (low) */) {
     Obj* result = nullptr;
-    if (PathFollowerStatePlayIdle_LoadGame_guard > boot_tls2a08) {
+    if (PathFollowerStatePlayIdle_LoadGame_guard > _Init_thread_epoch) {
         StaticStrInit init;
     }
     FixedStrGuard eventStr(&PathFollowerStatePlayIdle_LoadGame_static_BSFixedString);

@@ -13,32 +13,32 @@ struct QueuedCharacter;
 extern "C" unsigned DAT_143230774;
 extern "C" char DAT_1417ef960[];
 extern "C" char DAT_1417efa38[];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope {
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }
-extern "C" __declspec(thread) void* tls_5f0_tls5f0;
-extern "C" __declspec(thread) void* tls_5f8_tls5f8;
+extern "C" __declspec(thread) void* tls_backgroundLoading3D;
+extern "C" __declspec(thread) void* tls_backgroundLoadingRef;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_7ed00(void* handle, void* out);  // 14017ed00
 extern "C" void QueuedCharacter_AttachHeadParts(QueuedCharacter* self, void* param_2, void* param_3, void* param_4);  // 140198c30
 namespace {
 struct TagScope_1401992e0 {
     unsigned old;
     __forceinline TagScope_1401992e0(unsigned tag) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1401992e0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -92,13 +92,13 @@ unsigned int QueuedPlayer::UpdateQueuedRef() {
         char* out = nullptr;  // src: GUESS (medium) out-param of sub_14017ed00
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, &out);
         ref.p = out;
-        BSFadeNode* ctx = this->cloned3D;  // src: GUESS (medium) value published to tls_5f0
-        char* obj = out;  // src: GUESS (medium) object published to tls_5f8
-        tls_5f8_tls5f8 = obj;
-        tls_5f0_tls5f0 = ctx;
+        BSFadeNode* ctx = this->cloned3D;  // src: GUESS (medium) value published to tls_backgroundLoading3D
+        char* obj = out;  // src: GUESS (medium) object published to tls_backgroundLoadingRef
+        tls_backgroundLoadingRef = obj;
+        tls_backgroundLoading3D = ctx;
         QueuedCharacter_AttachHeadParts(this, nullptr, nullptr, nullptr);
-        tls_5f8_tls5f8 = nullptr;
-        tls_5f0_tls5f0 = nullptr;
+        tls_backgroundLoadingRef = nullptr;
+        tls_backgroundLoading3D = nullptr;
     }
     return (unsigned int)(unsigned char)(res);
 }

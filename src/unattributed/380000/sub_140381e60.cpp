@@ -31,7 +31,7 @@ extern "C" void AtExit_EventSourceHolder();  // 14173f650
 extern "C" char DAT_14219f250[];
 extern "C" char DAT_1421a04e0[];
 extern "C" int DAT_1421a0590;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 extern "C" bool sub_140381e60(SCRIPT_PARAMETER* params /* src: GUESS (medium) */,  // first arg passed to ParseParameters
                               char* data /* src: GUESS (medium) */,  // second arg passed to ParseParameters
@@ -51,7 +51,7 @@ extern "C" bool sub_140381e60(SCRIPT_PARAMETER* params /* src: GUESS (medium) */
             return false;
 
         // Lazy one-time init of the event table guarded by DAT_1421a0590.
-        if (BookMenu_InitBook_guard > boot_tls2a08) {
+        if (BookMenu_InitBook_guard > _Init_thread_epoch) {
             crt_Init_thread_header(&BookMenu_InitBook_guard);
             if (BookMenu_InitBook_guard == -1) {
                 ScriptEventSourceHolder_ctor(g_ScriptEventSourceHolder);

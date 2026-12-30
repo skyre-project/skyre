@@ -166,12 +166,12 @@ extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int el
 extern "C" void* crt_memcpy(void* dst, const void* src, size_t n);  // 1415a97ec
 extern "C" char DAT_1420bce08[];
 namespace {
-extern "C" __declspec(thread) unsigned g_tlsTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 struct TagScope_1402aa210 {
     unsigned* p;
     unsigned old;
-    TagScope_1402aa210(unsigned v) : p(&g_tlsTag), old(*p) { *p = v; }
+    TagScope_1402aa210(unsigned v) : p(&tls_memContext), old(*p) { *p = v; }
     ~TagScope_1402aa210() { *p = old; }
 };
 }
@@ -246,7 +246,6 @@ struct LandData {
 static_assert(__builtin_offsetof(LandData, baseTex) == 0x4890 && __builtin_offsetof(LandData, addTex) == 0x48b0,
               "retail: cmp r15,[rdx+r12*8+0x4890]; lea rbp,[rcx+0x48b0]");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 extern "C" int DAT_14207b8c8;
 extern "C" int DAT_14207b8e0;
 extern "C" int DAT_14207b8f8;
@@ -267,17 +266,17 @@ extern "C" void NiAVObject_Update(char* self, void* arg);  // 140ee0930
 extern "C" int TESObjectCELL_GetDataX(void*);  // 1402bc620
 extern "C" int TESObjectCELL_GetDataY(void*);  // 1402bc640
 extern "C" TESWorldSpace* TESWorldSpace_GetParentWorld(void*, int);  // 14030e050
-extern "C" __declspec(thread) char tls_5d9;
-extern "C" __declspec(thread) char tls_5da;
+extern "C" __declspec(thread) char tls_hotLoading;
+extern "C" __declspec(thread) char tls_landscapeHotLoaded;
 extern "C" LandTextureLayerData* TESObjectLAND_GetPooledLoadedData() throw(...);  // 1402b4820
 namespace {
 struct TagScope_1402b2a80 {
     unsigned old;
-    __forceinline TagScope_1402b2a80(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1402b2a80(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1402b2a80() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }
@@ -529,7 +528,7 @@ struct RefObj {
 struct TagScope_1402b3740 {
     unsigned* slot;
     unsigned old;
-    __forceinline TagScope_1402b3740(unsigned tag) : slot(&core1_tlsAllocTag), old(*slot) {
+    __forceinline TagScope_1402b3740(unsigned tag) : slot(&tls_memContext), old(*slot) {
         *slot = tag;
     }
     __forceinline ~TagScope_1402b3740() {
@@ -1077,8 +1076,8 @@ __forceinline void SetShader(LoadedGround* ground, bool isOnTop) {
 unsigned TESObjectLAND::DrawLandBorder(int mode, unsigned color) {
     SKD_FN(1402ac260);
     const unsigned kLandTag = 0x6C;
-    const unsigned old = core1_tlsAllocTag;
-    core1_tlsAllocTag = kLandTag;
+    const unsigned old = tls_memContext;
+    tls_memContext = kLandTag;
     NiNode* const cellNode = this->loadedData ? (NiNode*)TESObjectCELL_Get3D(this->parentCell) : nullptr;
     if (cellNode) {
         if (Ground(this)->rim) {
@@ -1097,7 +1096,7 @@ unsigned TESObjectLAND::DrawLandBorder(int mode, unsigned color) {
             NiAVObject_Update((char*)Ground(this)->rim, &update);
         }
     }
-    core1_tlsAllocTag = old;
+    tls_memContext = old;
     return old;
 }
 
@@ -1206,9 +1205,9 @@ char TESObjectLAND::CreateLandscape() {
     SKD_FN(1402b2a80);
     TagScope_1402b2a80 scope(0x6Cu);
     if (this->loadedData) {
-        if (tls_5d9) {
+        if (tls_hotLoading) {
             this->UnLoadVertices();
-            tls_5da = 1;
+            tls_landscapeHotLoaded = 1;
         } else {
             return 0;
         }
@@ -1386,7 +1385,7 @@ LandTextureLayerData* TESObjectLAND::GetPooledLoadedData() {
         return result;
 
     // allocate with the allocation tag temporarily set, then restore it
-    unsigned* tlsSlot = &core1_tlsAllocTag;
+    unsigned* tlsSlot = &tls_memContext;
     unsigned oldTag = *tlsSlot;
     *tlsSlot = 0x6C;
 

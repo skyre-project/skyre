@@ -176,7 +176,7 @@ extern "C" char vtbl_1417e1408[];
 extern "C" unsigned DAT_1431df4d0[];
 extern "C" void* DAT_1431ec8d8;
 extern "C" char* DAT_1431ecc58;
-extern "C" __declspec(thread) char boot_tls5d8;
+extern "C" __declspec(thread) char tls_saveLoad;
 
 namespace {
 struct AllocFunctor {
@@ -285,7 +285,7 @@ extern "C" bool sub_1404dbef0(float* pos /* src: GUESS (medium) */, float halfEx
                                 }
                             }
                         }
-                        if (val && !((val->formFlags >> 3) & 1) && boot_tls5d8 == 0)
+                        if (val && !((val->formFlags >> 3) & 1) && tls_saveLoad == 0)
                             val = 0;
                         AllocFunctor f;
                         f.vtbl = vtbl_1417efb40;

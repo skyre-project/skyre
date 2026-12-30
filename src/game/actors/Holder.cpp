@@ -4,7 +4,7 @@
 #include "types/NiRefObject.h"
 #include <intrin.h>
 #include "global_names.h"  // global names
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* DAT_1431e0b70;
 namespace {
 struct RefObj {
@@ -42,7 +42,7 @@ struct Holder_140409f20 : SingletonBase {
     RefMember ref28;
 
     __forceinline ~Holder_140409f20() {
-        unsigned* slot = &core1_tlsAllocTag;
+        unsigned* slot = &tls_memContext;
         unsigned old = *slot;
         *slot = 0x34;
         ref28.Clear();

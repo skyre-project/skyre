@@ -22,8 +22,8 @@ extern "C" void BSPathingLocation_dtor_b6ab0(void* self);
 namespace {
 struct TagScope_1411bda50 {
     unsigned old;  // src: GUESS (high) saved tag value
-    __forceinline TagScope_1411bda50() : old(core1_tlsAllocTag) { core1_tlsAllocTag = 0x4B; }
-    __forceinline ~TagScope_1411bda50() { core1_tlsAllocTag = old; }
+    __forceinline TagScope_1411bda50() : old(tls_memContext) { tls_memContext = 0x4B; }
+    __forceinline ~TagScope_1411bda50() { tls_memContext = old; }
 };
 }
 namespace {

@@ -12,7 +12,7 @@ extern "C" char vtbl_1417df548[];
 extern "C" char vtbl_1417f7ee8[];
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct BaseFormComponent {
     void* vtbl;
@@ -29,7 +29,7 @@ struct BGSIdleCollection_1401d7620 : BaseFormComponent {
 
     __forceinline ~BGSIdleCollection_1401d7620() {
         vtbl = vtbl_1417f7ee8;
-        unsigned* tagPtr = &core1_tlsAllocTag;
+        unsigned* tagPtr = &tls_memContext;
         unsigned oldTag = *tagPtr;
         *tagPtr = 0x65;
         void* idleArray = idles;  // src: GUESS (high)
@@ -60,7 +60,7 @@ struct TagScope {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }

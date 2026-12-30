@@ -46,15 +46,15 @@ extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memory
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" char* DAT_1432303b8;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope {
     unsigned old;
     __forceinline TagScope(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+    __forceinline ~TagScope() { tls_memContext = old; }
 };
 __forceinline void* mmAlloc(unsigned long long sz) {
     if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -92,10 +92,10 @@ namespace {
 struct TagScope_1402a6bc0 {
     unsigned old;
     explicit TagScope_1402a6bc0(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_1402a6bc0() { core1_tlsAllocTag = old; }
+    ~TagScope_1402a6bc0() { tls_memContext = old; }
 };
 }
 extern "C" void FreeBlockAndNull(void** pp);  // 14010d6a0
@@ -136,8 +136,8 @@ __forceinline void AssignRef(RefObj** slot, RefObj* rhs) {
 
 struct TagScope_1402a7bc0 {
     unsigned old;
-    __forceinline TagScope_1402a7bc0(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope_1402a7bc0() { core1_tlsAllocTag = old; }
+    __forceinline TagScope_1402a7bc0(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope_1402a7bc0() { tls_memContext = old; }
 };
 
 struct ScrapBuf {

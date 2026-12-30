@@ -5,12 +5,12 @@
 #include "skd_ints.h"
 
 namespace {
-// Struct_140870530_ptr_tls6a0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_140870530_ptr_tls6a0 {
+// Struct_140870530_currentThread: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_140870530_currentThread {
     unsigned char _pad_0[0x150];
     unsigned int flags;  // 150  src: GUESS (low) (field of CombatBehaviorThread)
 };
-static_assert(sizeof(Struct_140870530_ptr_tls6a0) == 0x154, "Struct_140870530_ptr_tls6a0 layout");
+static_assert(sizeof(Struct_140870530_currentThread) == 0x154, "Struct_140870530_currentThread layout");
 }
 
 extern "C" void CombatBehaviorThread_dtor(void* node /* src: GUESS (medium) */);  // 140872c20
@@ -19,7 +19,7 @@ extern "C" void CombatBehaviorThread_Abort(void* self);  // 140873160
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 extern "C" void operator_delete_sized(void* p, unsigned long long size);  // 1415a743c: sized delete
 
-extern "C" __declspec(thread) char* ptr_tls6a0;
+extern "C" __declspec(thread) char* tls_currentThread;
 
 namespace {
 struct ObjArray {
@@ -77,7 +77,7 @@ extern "C" void sub_140870530(ObjArray* arr /* src: GUESS (medium) */) {
 
     if (!count) {
         // empty after pruning: notify the thread state
-        CombatBehaviorThread_Ascend(ptr_tls6a0);
+        CombatBehaviorThread_Ascend(tls_currentThread);
         return;
     }
 
@@ -88,6 +88,6 @@ extern "C" void sub_140870530(ObjArray* arr /* src: GUESS (medium) */) {
         for (s64 i = lastIdx; i >= 0; --i) {
             CombatBehaviorThread_Abort(arr->data[i]);
         }
-        ((Struct_140870530_ptr_tls6a0*)ptr_tls6a0)->flags |= 1u;
+        ((Struct_140870530_currentThread*)tls_currentThread)->flags |= 1u;
     }
 }

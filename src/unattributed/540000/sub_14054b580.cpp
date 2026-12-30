@@ -56,7 +56,7 @@ struct Struct_14054b580_self {
 static_assert(sizeof(Struct_14054b580_self) == 0xA8, "Struct_14054b580_self layout");
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" void** BSAutoLock_BSSpinLock_ctor(void** guard, volatile unsigned long* lock);  // 140199fa0
 extern "C" void* BShkbAnimationGraph_GetClassID();  // 140bd2ff0
@@ -73,7 +73,7 @@ struct TagScope {
     unsigned* ptr;
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        ptr = &core1_tlsAllocTag;
+        ptr = &tls_memContext;
         old = *ptr;
         *ptr = tag;
     }

@@ -45,7 +45,7 @@ struct Struct_140f659c0_newRef {
 };
 static_assert(sizeof(Struct_140f659c0_newRef) == 0xC, "Struct_140f659c0_newRef layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
@@ -57,8 +57,8 @@ extern "C" float DAT_1420cf2c8[];
 namespace {
 struct TagScope {
     unsigned old;
-    explicit TagScope(unsigned v) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    explicit TagScope(unsigned v) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 extern "C" void NiStream_ReadLinkID(char* self) noexcept;  // 140ee50f0
@@ -111,8 +111,8 @@ struct MemoryManager;
 namespace {
 struct TagScope_140f64e20 {
     unsigned old;
-    TagScope_140f64e20(unsigned v) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    ~TagScope_140f64e20() { core1_tlsAllocTag = old; }
+    TagScope_140f64e20(unsigned v) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope_140f64e20() { tls_memContext = old; }
 };
 }
 extern "C" char DAT_141a54250[];

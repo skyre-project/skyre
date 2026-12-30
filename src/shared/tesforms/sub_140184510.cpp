@@ -34,8 +34,8 @@ extern "C" void sub_140184510(Struct_140184510_dst* dst /* src: GUESS (medium) *
     if (dstType == srcType) {
         Struct_140184510_cur* head = (Struct_140184510_cur*)((long long*)dst + 2);  // src: GUESS (medium)
         {
-            unsigned saved = h5_tlsAllocTag;  // src: GUESS (medium)
-            h5_tlsAllocTag = 0x61;
+            unsigned saved = tls_memContext;  // src: GUESS (medium)
+            tls_memContext = 0x61;
             long long nxt = dst->nxt;  // src: GUESS (medium)
             while (nxt != 0) {
                 long long* np = (long long*)(nxt + 8);  // src: GUESS (medium)
@@ -49,14 +49,14 @@ extern "C" void sub_140184510(Struct_140184510_dst* dst /* src: GUESS (medium) *
                 dst->nxt = nxt;
             }
             head->storedItem = 0;
-            h5_tlsAllocTag = saved;
+            tls_memContext = saved;
         }
         for (Struct_140184510_cur* p = (Struct_140184510_cur*)(src + 2);  // src: GUESS (medium)
              p != 0 && (p->next != 0 || p->storedItem != 0);
              p = (Struct_140184510_cur*)p->next) {
             s64 v = p->storedItem;  // src: GUESS (medium)
-            unsigned saved = h5_tlsAllocTag;  // src: GUESS (medium)
-            h5_tlsAllocTag = 0x61;
+            unsigned saved = tls_memContext;  // src: GUESS (medium)
+            tls_memContext = 0x61;
             bool dup = false;  // src: GUESS (medium)
             for (Struct_140184510_cur* q = head; q != 0; q = (Struct_140184510_cur*)q->next) {  // src: GUESS (medium)
                 if (q->storedItem == v) {
@@ -76,7 +76,7 @@ extern "C" void sub_140184510(Struct_140184510_dst* dst /* src: GUESS (medium) *
                 }
                 head->storedItem = v;
             }
-            h5_tlsAllocTag = saved;
+            tls_memContext = saved;
         }
     }
 }

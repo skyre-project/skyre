@@ -123,14 +123,14 @@ extern "C" char DAT_141b32938[];
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" void operator_delete_sized(char*, unsigned long long);  // 1415a743c
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned int BSGraphics_State_FlushDeferredState(char keepOnly400);
 // 141010de0
 namespace {
 struct TagScope {
     unsigned old;
-    TagScope() : old(core1_tlsAllocTag) { core1_tlsAllocTag = 0x21; }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    TagScope() : old(tls_memContext) { tls_memContext = 0x21; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 // Sets NiTArray<bool> vtable at +0x90, releases +0x98 via sub_140eaca30, then tail-calls sub_141553a30.

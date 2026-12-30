@@ -69,7 +69,7 @@ struct WorldLockGuard {
 };
 }
 struct bhkNiCollisionObject;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 struct MemoryManager;
@@ -81,11 +81,11 @@ namespace {
 
 struct TagScope {
     unsigned prev;
-    __forceinline TagScope(unsigned tag) : prev(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : prev(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = prev;
+        tls_memContext = prev;
     }
 };
 
@@ -110,12 +110,11 @@ struct Obj {
 extern "C" char DAT_141828518[];
 // 140cde250
 namespace {
-extern "C" __declspec(thread) unsigned cellaudit_tls768;  // module TLS +0x768: the allocation-tag word
 
 struct TagScope_1410852a0 {
     unsigned* p;
     unsigned old;
-    explicit TagScope_1410852a0(unsigned v) : p(&cellaudit_tls768), old(*p) { *p = v; }
+    explicit TagScope_1410852a0(unsigned v) : p(&tls_memContext), old(*p) { *p = v; }
     ~TagScope_1410852a0() { *p = old; }
 };
 }

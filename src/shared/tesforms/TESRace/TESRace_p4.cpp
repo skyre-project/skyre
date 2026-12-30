@@ -161,7 +161,7 @@ extern "C" int BSModelDB_Request(const char* name, void* a, void* b, unsigned c)
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417e16e8[];
 extern "C" void* DAT_14219dee8;
-extern "C" __declspec(thread) unsigned boot_tls5d4;
+extern "C" __declspec(thread) unsigned tls_textureReadLevel;
 struct IAllocatorFunctor_1403e7490 {
     void* vptr;
     void* allocator;
@@ -372,7 +372,7 @@ void TESRace::PreloadDecapitateArmor() {
                 if (item->UseModel(this)) {
                     TESModel* subObj = item->GetBipedTESModel(i);  // src: GUESS (medium) sub-object
                     if (subObj) {
-                        TESModel_QueueChildData(subObj, 0, boot_tls5d4);
+                        TESModel_QueueChildData(subObj, 0, tls_textureReadLevel);
                     }
                 }
             }
@@ -390,7 +390,7 @@ void TESRace::PreloadDecapitateArmor() {
                 if (item->UseModel(this)) {
                     TESModel* subObj = item->GetBipedTESModel(i);  // src: GUESS (medium) sub-object
                     if (subObj) {
-                        TESModel_QueueChildData(subObj, 0, boot_tls5d4);
+                        TESModel_QueueChildData(subObj, 0, tls_textureReadLevel);
                         const char* name = subObj->GetModel();  // src: GUESS (high) model name from vfunc +0x20
                         u64 len = 0;  // src: GUESS (high) string length
                         while (name[len] != 0) len++;

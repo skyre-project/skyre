@@ -20,16 +20,16 @@ extern "C" void BSTArrayBase_MoveItems(void* sizeField, void* data, int idx, int
 extern "C" unsigned char BSTArrayBase_SetAllocSize(void* sizeField, void* functor, unsigned int cap, unsigned int req, int elemSize);  // 140ce0c10
 extern "C" char DAT_1417e16e8[];
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
 struct TagScope {
     unsigned old;
     TagScope(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    ~TagScope() { tls_memContext = old; }
 };
 struct Arr {
     void** data;

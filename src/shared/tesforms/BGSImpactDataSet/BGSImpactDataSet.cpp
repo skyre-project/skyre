@@ -59,13 +59,13 @@ extern "C" char DAT_141831938[];
 extern "C" char DAT_141831b18[];
 extern "C" char DAT_14207e260[];
 extern "C" void EmptyFunction_1f740();  // 14031f740
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
 namespace {
 struct TagScope {
     unsigned saved;
-    TagScope() : saved(core1_tlsAllocTag) { core1_tlsAllocTag = 0x65; }
-    ~TagScope() { core1_tlsAllocTag = saved; }
+    TagScope() : saved(tls_memContext) { tls_memContext = 0x65; }
+    ~TagScope() { tls_memContext = saved; }
 };
 }
 extern "C" unsigned DAT_14369a278;
@@ -88,8 +88,8 @@ extern "C" char* DAT_14219ded8;
 namespace {
 struct TagScope_14031e5f0 {
     unsigned old;
-    __forceinline explicit TagScope_14031e5f0(unsigned v) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    __forceinline ~TagScope_14031e5f0() { core1_tlsAllocTag = old; }
+    __forceinline explicit TagScope_14031e5f0(unsigned v) : old(tls_memContext) { tls_memContext = v; }
+    __forceinline ~TagScope_14031e5f0() { tls_memContext = old; }
 };
 }
 extern "C" void BSCRC32_CRC_8Bytes(unsigned* out, unsigned long long key);  // 140ce25f0

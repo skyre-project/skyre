@@ -20,16 +20,16 @@ extern "C" char* BSTArrayBase_ctor(void* sub /* src: GUESS (low) (sub-object at 
 extern "C" char BSTArrayBase_InitialReserve(void* /*unused*/, void* objs /* src: GUESS (medium) (object pointer array) */, unsigned int count /* src: GUESS (medium) (array length, passed as 3) */, unsigned int flags /* src: GUESS (low) (passed as 0x10) */);  // 140ce09f0
 extern "C" char* BSTArrayHeapAllocator_ctor(void* sub /* src: GUESS (low) (sub-object at +0x30) */);  // 140ce0cb0
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
 struct TlsTagScope {
     unsigned old;  // src: GUESS (medium) (saved previous TLS tag)
     TlsTagScope() {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = 0x46;
+        old = tls_memContext;
+        tls_memContext = 0x46;
     }
-    ~TlsTagScope() { core1_tlsAllocTag = old; }
+    ~TlsTagScope() { tls_memContext = old; }
 };
 }
 

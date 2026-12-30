@@ -4,7 +4,7 @@
 
 // Opaque_1409bf110_dataA: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1409bf110_dataA;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" unsigned char sub_1409c13a0(BSMemStorage* a1, Opaque_1409bf110_dataA* a2);
 
@@ -13,7 +13,7 @@ struct TagScope {
     unsigned* p;
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        unsigned* s = &core1_tlsAllocTag;
+        unsigned* s = &tls_memContext;
         p = s;
         old = *s;
         *s = tag;

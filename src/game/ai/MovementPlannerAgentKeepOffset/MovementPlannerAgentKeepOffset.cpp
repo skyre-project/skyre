@@ -70,7 +70,7 @@ static_assert(sizeof(Struct_1407a8610_a1_2) == 0x28, "Struct_1407a8610_a1_2 layo
 }
 namespace {
 }
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" int DAT_14324fe58;
 extern "C" char DAT_14324fe50[];
 extern "C" void BSFixedString_ctor_b0f90(void* self, const char* str);  // 140eb0f90
@@ -233,7 +233,7 @@ void* MovementPlannerAgentKeepOffset::GetAgentType_1407a8690() {
     SKD_FN(1407a8690);
     try {
         // Fast path: guard already initialised for this thread.
-        if (MovementPlannerAgentKeepOffset_GetAgentType_a8690_guard <= boot_tls2a08)
+        if (MovementPlannerAgentKeepOffset_GetAgentType_a8690_guard <= _Init_thread_epoch)
             return MovementPlannerAgentKeepOffset_GetAgentType_a8690_static_data;
         crt_Init_thread_header(&MovementPlannerAgentKeepOffset_GetAgentType_a8690_guard);
         if (MovementPlannerAgentKeepOffset_GetAgentType_a8690_guard != -1)

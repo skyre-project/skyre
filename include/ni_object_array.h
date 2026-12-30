@@ -11,7 +11,7 @@ extern "C" void ReleaseGlobalRefObject_b1d80();  // 1417b1d80: the destructor of
 extern "C" void NiTArray_NiPointer_NiTNewInterface_SetSize(void* array, unsigned capacity);  // 1402d6180: NiTObjectArray::SetSize
 extern "C" NiRefObject* DAT_14331c4d8;                // the empty pointer that marks a free slot, a function-local static
 extern "C" int DAT_14331c4e0;                         // its guard
-extern "C" __declspec(thread) int boot_tls2a08;       // _Init_thread_epoch
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 namespace ni {
 
@@ -59,7 +59,7 @@ static_assert(sizeof(ObjectArray<NiRefObject>) == 0x18, "ObjectArray layout");
 
 static __forceinline NiRefObject* EmptySlot()
 {
-    if (DAT_14331c4e0 > boot_tls2a08) {
+    if (DAT_14331c4e0 > _Init_thread_epoch) {
         crt_Init_thread_header(&DAT_14331c4e0);
         if (DAT_14331c4e0 == -1) {
             DAT_14331c4d8 = nullptr;

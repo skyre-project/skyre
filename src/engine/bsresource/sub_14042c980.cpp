@@ -55,7 +55,7 @@ extern "C" void* LoadFaceGenNode(void* a1, const char* path, void* a3);  // 1404
 extern "C" void BSResource_EntryDB_BSFaceGenDB_FG_DBTraits_Release(void* node);  // 14042f150
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo_noreturn(void);
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
 
@@ -239,7 +239,7 @@ extern "C" uint64_t sub_14042c980(Struct_14042c980_pool* pool /* src: GUESS (med
         }
 
         {
-            unsigned* tagPtr = &core1_tlsAllocTag;  // src: GUESS (medium) TLS tag slot
+            unsigned* tagPtr = &tls_memContext;  // src: GUESS (medium) TLS tag slot
             unsigned oldTag = *tagPtr;  // src: GUESS (medium) saved tag restored below
             *tagPtr = 0x53;
             {

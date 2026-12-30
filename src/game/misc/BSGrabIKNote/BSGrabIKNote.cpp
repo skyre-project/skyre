@@ -40,13 +40,13 @@ extern "C" void NiRefObject_dtor_8a7f0(NiRefObject* self);  // 140f8a7f0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
 struct MemoryManager;
 struct NiObject;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
 namespace {
 struct TagScope {
     unsigned old;  // src: GUESS (medium)
-    TagScope(unsigned newTag /* src: GUESS (high) */) : old(core1_tlsAllocTag) { core1_tlsAllocTag = newTag; }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    TagScope(unsigned newTag /* src: GUESS (high) */) : old(tls_memContext) { tls_memContext = newTag; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 

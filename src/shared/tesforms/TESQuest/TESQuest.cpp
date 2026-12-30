@@ -486,7 +486,7 @@ static_assert(sizeof(Struct_1403d9200_e) == 0x18, "Struct_1403d9200_e layout");
 
 extern "C" BGSStoryTeller* DAT_1421a36e8;
 struct IAllocatorFunctor;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" char DAT_1417e16e8[];
@@ -577,10 +577,10 @@ namespace {
 struct TagScope {
     unsigned old;
     TagScope(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    ~TagScope() { tls_memContext = old; }
 };
 
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>: {vptr, array*}
@@ -1033,11 +1033,11 @@ char* TESQuest::BuildCollector(int mode /* src: GUESS (medium) */) {
         for (; it != end; ++it) {
             char* p = *it;  // src: GUESS (medium)
             if (p && ((((BGSBaseAlias*)p)->flags >> 8) & 1)) {
-                unsigned old = core1_tlsAllocTag;  // src: GUESS (medium) saved alloc tag
-                core1_tlsAllocTag = 0x6f;
+                unsigned old = tls_memContext;  // src: GUESS (medium) saved alloc tag
+                tls_memContext = 0x6f;
                 if (!obj) obj = make_collector(mode);
                 BGSQuestInstanceText_AddAlias(obj, p, this);
-                core1_tlsAllocTag = old;
+                tls_memContext = old;
             }
         }
     }
@@ -1050,10 +1050,10 @@ char* TESQuest::BuildCollector(int mode /* src: GUESS (medium) */) {
             for (; it != end; ++it) {
                 Struct_140399350_p* p = (Struct_140399350_p*)*it;  // src: GUESS (medium)
                 if (!p) continue;
-                unsigned old = core1_tlsAllocTag;  // src: GUESS (medium) saved alloc tag
-                core1_tlsAllocTag = 0x6f;
+                unsigned old = tls_memContext;  // src: GUESS (medium) saved alloc tag
+                tls_memContext = 0x6f;
                 if (!obj) obj = make_collector(mode);
-                core1_tlsAllocTag = 0x6f;
+                tls_memContext = 0x6f;
                 Entry e;  // src: GUESS (medium) {p, float} entry
                 e.p = p;
                 e.f = p->globalValue;
@@ -1064,7 +1064,7 @@ char* TESQuest::BuildCollector(int mode /* src: GUESS (medium) */) {
                 unsigned idx = BSTArrayBase_AddUninitialized((unsigned*)&arr->count, &f, arr->capacity, 0x10);  // src: GUESS (medium)
                 if (idx != 0xffffffffu)
                     ((Entry*)(*(char**)arr))[(unsigned long long)idx] = e;
-                core1_tlsAllocTag = old;
+                tls_memContext = old;
             }
         }
     }
@@ -1543,8 +1543,8 @@ namespace {
 
 struct MemoryTag {
     unsigned old;
-    __forceinline explicit MemoryTag(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~MemoryTag() { core1_tlsAllocTag = old; }
+    __forceinline explicit MemoryTag(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~MemoryTag() { tls_memContext = old; }
 };
 const unsigned short kEnabled = 1 << 0, kStartsEnabled = 1 << 4;  // src: COMMONLIB (QuestFlag)
 const unsigned short kAliasesDiffer = 1 << 12;  // src: GUESS (medium)
@@ -2305,10 +2305,10 @@ unsigned TESQuest::FinishedLoadingQuestReferences() {
     SKD_FN(1403d9200);
     TESQuest* holder = this;
     TESQuest* const self_ = holder;  // src: GUESS (medium) (quest owning the pending map)
-    unsigned oldTag = core1_tlsAllocTag;  // src: GUESS (high) (saved alloc tag, restored on exit)
-    core1_tlsAllocTag = 0x6f;
+    unsigned oldTag = tls_memContext;  // src: GUESS (high) (saved alloc tag, restored on exit)
+    tls_memContext = 0x6f;
     if (!self_->promoteTask) {
-        core1_tlsAllocTag = oldTag;
+        tls_memContext = oldTag;
         return oldTag;
     }
 
@@ -2632,7 +2632,7 @@ unsigned TESQuest::FinishedLoadingQuestReferences() {
     ScrapHeapAllocator_Dtor(q.pool);
     BSReadWriteLock_UnlockForWrite(lockp);
     ((void (*)(void* p1))BGSDynamicPersistenceManager_RefPromoteAutoLock_dtor)(guard);
-    core1_tlsAllocTag = oldTag;
+    tls_memContext = oldTag;
     return oldTag;
 }
 

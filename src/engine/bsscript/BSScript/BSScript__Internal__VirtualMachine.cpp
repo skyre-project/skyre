@@ -410,7 +410,7 @@ struct RelGuard {
 };
 }
 extern "C" unsigned char BSScript_Internal_VirtualMachine_GetMethod(BSScript__Internal__VirtualMachine* self, volatile long** srcSlot, void* ctxA, void** ctxB, volatile long** globalSlot, void** outFlag);  // 1414b9750
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void BSRecursiveLock_Lock(unsigned* lock, unsigned spins);  // 1401b4d80
 extern "C" unsigned sub_1414c8c10(char* array, char* srcElem);
 namespace {
@@ -559,11 +559,11 @@ struct FramePtr {
 struct TagScope {
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -619,7 +619,7 @@ struct TagScope_1414ba380 {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope_1414ba380(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }
@@ -742,7 +742,7 @@ namespace {
 struct TagScope_1414bae50 {
     unsigned* p;
     unsigned old;
-    __forceinline TagScope_1414bae50(unsigned v) : p(&core1_tlsAllocTag), old(core1_tlsAllocTag) { *p = v; }
+    __forceinline TagScope_1414bae50(unsigned v) : p(&tls_memContext), old(tls_memContext) { *p = v; }
     __forceinline ~TagScope_1414bae50() { *p = old; }
 };
 struct Handle {
@@ -768,11 +768,11 @@ namespace {
 
 struct TagScope_1414bb630 {
     unsigned old;
-    __forceinline TagScope_1414bb630(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1414bb630(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1414bb630() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -833,8 +833,8 @@ extern "C" bool sub_1414bc9d0(BSScript__Internal__VirtualMachine* self, char* ou
 namespace {
 struct TagScope_1414bb8b0 {
     unsigned old;
-    TagScope_1414bb8b0() : old(core1_tlsAllocTag) { core1_tlsAllocTag = 0x14; }
-    ~TagScope_1414bb8b0() { core1_tlsAllocTag = old; }
+    TagScope_1414bb8b0() : old(tls_memContext) { tls_memContext = 0x14; }
+    ~TagScope_1414bb8b0() { tls_memContext = old; }
 };
 
 __forceinline void releaseRef(volatile long* p) {
@@ -862,8 +862,8 @@ extern "C" void BSScript_RefCountedRelease(char* slot);  // 1409c00e0
 namespace {
 struct TagScope_1414bbf00 {
     unsigned old;
-    TagScope_1414bbf00() : old(core1_tlsAllocTag) { core1_tlsAllocTag = 0x16; }
-    ~TagScope_1414bbf00() { core1_tlsAllocTag = old; }
+    TagScope_1414bbf00() : old(tls_memContext) { tls_memContext = 0x16; }
+    ~TagScope_1414bbf00() { tls_memContext = old; }
 };
 }
 extern "C" void BSScript_Object_ReleaseHeld(void** holder);  // 140383b70
@@ -871,8 +871,8 @@ extern "C" bool sub_1414bc380(void** slot);
 namespace {
 struct TagScope_1414bc120 {
     unsigned old;  // src: GUESS (medium)
-    TagScope_1414bc120() : old(core1_tlsAllocTag) { core1_tlsAllocTag = 0x16; }
-    ~TagScope_1414bc120() { core1_tlsAllocTag = old; }
+    TagScope_1414bc120() : old(tls_memContext) { tls_memContext = 0x16; }
+    ~TagScope_1414bc120() { tls_memContext = old; }
 };
 }
 extern "C" char BSTHashMap_GetAt_ca0d0(clib::BSTScatterTable* self, void* a, volatile long** b);  // 1414ca0d0
@@ -914,8 +914,8 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);  // 140ce0ed0
 namespace {
 struct TagScope_1414bc9d0 {
     unsigned old;
-    TagScope_1414bc9d0() : old(core1_tlsAllocTag) { core1_tlsAllocTag = 0x14; }
-    ~TagScope_1414bc9d0() { core1_tlsAllocTag = old; }
+    TagScope_1414bc9d0() : old(tls_memContext) { tls_memContext = 0x14; }
+    ~TagScope_1414bc9d0() { tls_memContext = old; }
 };
 }
 namespace {
@@ -1134,8 +1134,8 @@ extern "C" long long BSScript_Internal_FunctionMessage_dtor(char* elem);  // 141
 namespace {
 struct TagScope_1414bd970 {
     unsigned old;
-    TagScope_1414bd970() : old(core1_tlsAllocTag) { core1_tlsAllocTag = 0x14; }
-    ~TagScope_1414bd970() { core1_tlsAllocTag = old; }
+    TagScope_1414bd970() : old(tls_memContext) { tls_memContext = 0x14; }
+    ~TagScope_1414bd970() { tls_memContext = old; }
 };
 }
 extern "C" char BSTHashMap_GetAt_ca280(clib::BSTScatterTable* self, void* key, long long* out);  // 1414ca280
@@ -1204,7 +1204,7 @@ struct TagScope_1414bdbe0 {
     unsigned* ptr;
     unsigned old;
     __forceinline TagScope_1414bdbe0(unsigned tag) {
-        unsigned* p = &core1_tlsAllocTag;
+        unsigned* p = &tls_memContext;
         ptr = p;
         old = *p;
         *p = tag;
@@ -1436,7 +1436,7 @@ struct TagScope_1414c0eb0 {
     unsigned* p;
     unsigned old;
     __forceinline TagScope_1414c0eb0(unsigned tag) {
-        p = &core1_tlsAllocTag;
+        p = &tls_memContext;
         old = *p;
         *p = tag;
     }
@@ -1618,7 +1618,7 @@ bool BSScript__Internal__VirtualMachine::DispatchOrQueueCommand(Struct_14149c7d0
     }
 
     // Tag the thread for the duration of the locked section
-    unsigned* tlsPtr = &core1_tlsAllocTag;  // src: GUESS (medium)
+    unsigned* tlsPtr = &tls_memContext;  // src: GUESS (medium)
     unsigned oldTag = *tlsPtr;  // src: GUESS (medium)
     *tlsPtr = 0x14;
 
@@ -2146,8 +2146,8 @@ void BSScript__Internal__VirtualMachine::UpdateStacks(float budgetScale /* src: 
             Struct_1414bb8b0_sched* sched = (Struct_1414bb8b0_sched*)cur->top;
             if (sched) {
                 Struct_1414bb8b0_pp* pp = (Struct_1414bb8b0_pp*)BSScript_Variable_AsObjectReference(&sched->self);
-                unsigned saved = core1_tlsAllocTag;
-                core1_tlsAllocTag = 0x15;
+                unsigned saved = tls_memContext;
+                tls_memContext = 0x15;
                 bool thaw = true;
                 if (pp->scriptObject)
                     thaw = BSScript_Object_TryLockForRunning((char*)pp->scriptObject, (long long)cur) != 0;
@@ -2162,7 +2162,7 @@ void BSScript__Internal__VirtualMachine::UpdateStacks(float budgetScale /* src: 
                         ((BSScript__ErrorLogger*)*(char**)&this->errorLogger)->RecordError(buf, 2);
                     }
                 }
-                core1_tlsAllocTag = saved;
+                tls_memContext = saved;
             }
             volatile long* nxt = (volatile long*)cur->nextStack;
             volatile long* old = *(volatile long**)&this->frozenStacks;
@@ -2673,7 +2673,7 @@ void BSScript__Internal__VirtualMachine::SendOnInitEvent(ScriptBoundObjectRef** 
         scriptObj.p &&
         !((BSScript__IFunction*)scriptObj.p)->GetIsEmpty()) {
         // Tag slot is thread-local; saved and restored around the dispatch
-        unsigned int* tlsSlot = &core1_tlsAllocTag;
+        unsigned int* tlsSlot = &tls_memContext;
         unsigned int oldTag = *tlsSlot;
         *tlsSlot = 0x14;
 
@@ -2927,7 +2927,7 @@ bool BSScript__Internal__VirtualMachine::DispatchPropertyCall(bool isGetter /* s
 unsigned char BSScript__Internal__VirtualMachine::LoadObjectTable(BSMemStorage* stream /* src: GUESS (medium) */, BSScript__IHandleReaderWriter* resolver /* src: GUESS (low) */, unsigned int* count /* src: GUESS (high) */, unsigned char* okFlag /* src: GUESS (medium) */) {
     SKD_FN(1414be790);
     DummyEH eh_guard;
-    unsigned* tlsSlot = &core1_tlsAllocTag;
+    unsigned* tlsSlot = &tls_memContext;
     unsigned oldTag = *tlsSlot;
     *tlsSlot = 0x16;
 
@@ -3598,7 +3598,7 @@ unsigned char BSScript__Internal__VirtualMachine::LoadAllStacks(BSMemStorage* sa
     self_->allRunningStacks.good = newFree;
 
     // Loader runs under a fixed TLS tag; restored at the end.
-    unsigned int* tlsSlot = &core1_tlsAllocTag;
+    unsigned int* tlsSlot = &tls_memContext;
     unsigned int oldTag = *tlsSlot;
     *tlsSlot = 0x14;
 

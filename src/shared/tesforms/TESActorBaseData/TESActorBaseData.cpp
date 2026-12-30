@@ -164,7 +164,7 @@ struct TagScope_1401ddaf0 {
     unsigned old1;
     unsigned old2;
     __forceinline TagScope_1401ddaf0(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         unsigned v = *slot;
         old1 = v;
         old2 = v;
@@ -211,17 +211,17 @@ extern "C" char DAT_1417df548[];
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSTArrayHeapAllocator_dtor(void* self);  // 140ce0f30
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" __declspec(thread) unsigned form_tls670;
+extern "C" __declspec(thread) unsigned tls_threadSpecificFlags;
 extern "C" TESForm* TESDataHandler_CreateFormOfType(unsigned char idx);  // 1401c20f0
 // 1401c20f0
 namespace {
 struct TagScope_1401dcf40 {
     unsigned old;
-    __forceinline TagScope_1401dcf40(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1401dcf40(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1401dcf40() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }
@@ -322,7 +322,7 @@ struct TagScope_1401dd700 {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope_1401dd700(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }
@@ -395,11 +395,11 @@ static_assert(sizeof(Struct_1401ddf90_self) == 0x58, "Struct_1401ddf90_self layo
 namespace {
 struct TagScope_1401ddf90 {
     unsigned old;
-    __forceinline TagScope_1401ddf90(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1401ddf90(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1401ddf90() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }
@@ -777,7 +777,7 @@ TESForm* TESActorBaseData::CreateTemplateActorBase(TESNPC* self, TESNPC* baseTem
     SKD_FN(1401dcf40);
     TagScope_1401dcf40 tagScope(0x67);
 
-    unsigned* flagPtr = &form_tls670;
+    unsigned* flagPtr = &tls_threadSpecificFlags;
     unsigned char oldInv = ~*(unsigned char*)flagPtr;
     *flagPtr |= 1u;
 

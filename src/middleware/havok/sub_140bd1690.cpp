@@ -72,7 +72,7 @@ struct Struct_140bd1690_self {
 static_assert(sizeof(Struct_140bd1690_self) == 0x248, "Struct_140bd1690_self layout");
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" char DAT_14369a810[];  // MemoryManager
 extern "C" char DAT_14369ac98[];  // its init-once flag
@@ -221,8 +221,8 @@ extern "C" char sub_140bd1690(BShkbAnimationGraph* self, AnimationStreamLoadGame
 #define R(o) ((char*)((Struct_140bd1690_fr*)fr)->unk100 + (o))
     PTR(R(0x3b0)) = (char*)self;  // home slot of rcx, passed by address below
 
-    u32 savedTag = core1_tlsAllocTag;
-    core1_tlsAllocTag = 0x3a;
+    u32 savedTag = tls_memContext;
+    tls_memContext = 0x3a;
     U8((char*)((Struct_140bd1690_self*)self)->isLoading) = 1;
 
     // ---- table 1 (rbp+0x118): string -> {string, 3 dwords}
@@ -650,7 +650,7 @@ extern "C" char sub_140bd1690(BShkbAnimationGraph* self, AnimationStreamLoadGame
     BSTScrapHashMap_BSFixedString_BSTTuple_float_bool_dtor(R(0x328));
     BSTScrapHashMap_Entry0x28_dtor_d82b0(R(0x118));
 
-    core1_tlsAllocTag = savedTag;
+    tls_memContext = savedTag;
     return 1;
 #undef SP
 #undef R

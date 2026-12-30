@@ -34,7 +34,7 @@ static_assert(sizeof(Struct_140f76670_target) == 0x18, "Struct_140f76670_target 
 }
 extern "C" void NiObject_LoadBinary();  // 140edc790
 extern "C" void NiObject_SaveBinary();  // 140edc7d0
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141a57508[];
@@ -45,8 +45,8 @@ namespace {
 
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope() { tls_memContext = old; }
 };
 
 struct NiBSplineBasisData_140f76860 {
@@ -92,10 +92,10 @@ namespace {
 struct TagScope_140f76790 {
     unsigned old;
     TagScope_140f76790(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_140f76790() { core1_tlsAllocTag = old; }
+    ~TagScope_140f76790() { tls_memContext = old; }
 };
 struct Obj {
     char d[0x30];
@@ -119,10 +119,10 @@ namespace {
 struct TagScope_140f76a30 {
     unsigned old;
     TagScope_140f76a30(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_140f76a30() { core1_tlsAllocTag = old; }
+    ~TagScope_140f76a30() { tls_memContext = old; }
 };
 // 0x30-byte object: vtable at +0x00, fields at +0x10, +0x24, +0x28, +0x2c.
 struct Obj_140f76a30 {

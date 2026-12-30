@@ -489,7 +489,7 @@ struct Struct_1406f31a0_idList {
 };
 static_assert(sizeof(Struct_1406f31a0_idList) == 0x418, "Struct_1406f31a0_idList layout");
 }
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" void ActionInput_dtor_f3900(ActionInput* self);  // 1401f3900
 extern "C" void* ActionOutput_ctor(void* self);  // 14023fea0
 extern "C" BGSDefaultObjectManager* BGSDefaultObjectManager_ctor(void* self);  // 14031b830
@@ -659,11 +659,11 @@ namespace {
 struct TagScope_1406fc830 {
     unsigned old;
     __forceinline TagScope_1406fc830(unsigned tag) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1406fc830() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -1805,8 +1805,8 @@ void AIProcess::ProcessGuardStartTravelToLocation(Actor* actor /* src: GUESS (hi
     float radius = _mm_cvtss_f32(rad);  // src: GUESS (medium)
 
     if (tgt) {
-        unsigned oldTag = core1_tlsAllocTag;  // src: GUESS (medium)
-        core1_tlsAllocTag = 0x4e;
+        unsigned oldTag = tls_memContext;  // src: GUESS (medium)
+        tls_memContext = 0x4e;
         char* req = newRequest();  // src: GUESS (medium)
         if (req) _InterlockedIncrement((volatile long*)&((Struct_1406eee60_a2*)req)->refCount[0]);
         char* slot = req;  // src: GUESS (medium)
@@ -1816,10 +1816,10 @@ void AIProcess::ProcessGuardStartTravelToLocation(Actor* actor /* src: GUESS (hi
         actor->BuildRequest(&slot, &tgt->data.location.x, targetExtra, targetWorld, radius, 0);
         relRef(slot);
         finishRequest((char*)actor, (char*)outReq, req, 0);
-        core1_tlsAllocTag = oldTag;
+        tls_memContext = oldTag;
     } else if (helperB || helperA) {
-        unsigned oldTag = core1_tlsAllocTag;  // src: GUESS (medium)
-        core1_tlsAllocTag = 0x4e;
+        unsigned oldTag = tls_memContext;  // src: GUESS (medium)
+        tls_memContext = 0x4e;
         char* req = newRequest();  // src: GUESS (medium)
         if (req) _InterlockedIncrement((volatile long*)&((Struct_1406eee60_a2*)req)->refCount[0]);
         char* slot = req;  // src: GUESS (medium)
@@ -1827,7 +1827,7 @@ void AIProcess::ProcessGuardStartTravelToLocation(Actor* actor /* src: GUESS (hi
         actor->BuildRequest(&slot, targetPos, helperB, (TESForm*)helperA, radius, 0);
         relRef(slot);
         finishRequest((char*)actor, (char*)outReq, req, 0);
-        core1_tlsAllocTag = oldTag;
+        tls_memContext = oldTag;
     }
 }
 
@@ -2131,7 +2131,7 @@ void AIProcess::RunQueuedAnimationActionAndAdjustments(Actor* actor /* src: GUES
             if (idList->capacityFlags >= 0)
                 ids = (char*)idList->actionIDs;
             long long actionId = ((int*)ids)[idx]; // src: GUESS (medium)
-            if (Papyrus_ObjectReference_Say_guard > boot_tls2a08) {
+            if (Papyrus_ObjectReference_Say_guard > _Init_thread_epoch) {
                 crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
                 if (Papyrus_ObjectReference_Say_guard == -1) {
                     BGSDefaultObjectManager_ctor(g_BGSDefaultObjectManager);

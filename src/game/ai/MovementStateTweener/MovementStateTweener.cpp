@@ -141,7 +141,7 @@ extern "C" char DAT_14191b448[];
 extern "C" void IMovementInterface_dtor_15fa0(void** a);  // 141215fa0
 extern "C" void MovementAgent_dtor_200c0(void** a);  // 1412200c0
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" int DAT_1433511a8;
 extern "C" char DAT_1433511a0[];
 extern "C" void BSFixedString_ctor_b0f90(void* self, const char* str);
@@ -448,7 +448,7 @@ void MovementStateTweener::DoGetIdleThresholds_141233cd0() {
 void* MovementStateTweener::GetUntweenedStateName() {
     SKD_FN(141233270);
     try {
-        if (MovementStateTweener_GetUntweenedStateName_guard <= boot_tls2a08)
+        if (MovementStateTweener_GetUntweenedStateName_guard <= _Init_thread_epoch)
             return MovementStateTweener_GetUntweenedStateName_static_data;
         crt_Init_thread_header(&MovementStateTweener_GetUntweenedStateName_guard);
         if (MovementStateTweener_GetUntweenedStateName_guard != -1)

@@ -22,7 +22,7 @@ struct Struct_140f77e20_clone {
 };
 static_assert(sizeof(Struct_140f77e20_clone) == 0x34, "Struct_140f77e20_clone layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141a57880[];
@@ -32,11 +32,11 @@ extern "C" void* NiBSplineInterpolator_ctor(void* self, void* a2, void* a3);  //
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -74,8 +74,8 @@ struct MemoryManager;
 namespace {
 struct TagScope_140f780d0 {
     unsigned old;
-    TagScope_140f780d0(unsigned tag /* src: GUESS (medium) */) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    ~TagScope_140f780d0() { core1_tlsAllocTag = old; }
+    TagScope_140f780d0(unsigned tag /* src: GUESS (medium) */) : old(tls_memContext) { tls_memContext = tag; }
+    ~TagScope_140f780d0() { tls_memContext = old; }
 };
 }
 // sub_140f78350: the number of values per control point of a channel: 4 (a colour) for channel 0, which is the only one.

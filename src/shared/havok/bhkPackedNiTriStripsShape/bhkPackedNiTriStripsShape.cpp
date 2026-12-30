@@ -169,28 +169,27 @@ struct TagScope_14108c260 {
     ~TagScope_14108c260() { *slot = old; }
 };
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned);  // 140cde250
 namespace {
 struct TagScope_14108c400 {
     unsigned old;
-    __forceinline TagScope_14108c400(unsigned tag /* src: GUESS (medium) */) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_14108c400(unsigned tag /* src: GUESS (medium) */) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_14108c400() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }
 // sub_14108c500: sets TLS tag 0x35 (RAII restore), releases a1->+0x18 shared ref, calls heap helpers, clears the slot.
 typedef unsigned long long u64;
 namespace {
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // module TLS +0x768
 struct TagScope_14108c500 {
     unsigned* slot;
     unsigned old;
     TagScope_14108c500(unsigned v) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = v;
     }
@@ -214,11 +213,11 @@ namespace {
 
 struct TagScope_14108bfb0 {
     unsigned old;
-    __forceinline TagScope_14108bfb0(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_14108bfb0(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_14108bfb0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 

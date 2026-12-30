@@ -8,11 +8,11 @@ extern "C" void Setting_fLightingOutputColourClampPostLit_General_AtExit(void); 
 extern "C" char DAT_1420d8cf8[];
 
 namespace {
-extern "C" __declspec(thread) unsigned g_tlsTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 struct TagScope {
     unsigned saved;
-    TagScope() : saved(g_tlsTag) { g_tlsTag = 0x66; }
-    ~TagScope() { g_tlsTag = saved; }
+    TagScope() : saved(tls_memContext) { tls_memContext = 0x66; }
+    ~TagScope() { tls_memContext = saved; }
 };
 }
 

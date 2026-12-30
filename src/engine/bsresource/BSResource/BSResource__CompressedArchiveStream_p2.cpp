@@ -27,10 +27,10 @@ namespace {
 struct TagScope {
     unsigned old;  // src: GUESS (medium) saved allocation tag
     TagScope(unsigned v /* src: GUESS (medium) */) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    ~TagScope() { tls_memContext = old; }
 };
 struct CStream {
     char raw[0x40];  // src: GUESS (medium) flattened object storage

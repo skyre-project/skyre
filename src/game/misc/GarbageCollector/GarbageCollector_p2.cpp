@@ -114,15 +114,15 @@ struct Functor {
     Functor(void* a) : vtbl(vtbl_1417e16e8), arr(a) {}
 };
 }
-extern "C" __declspec(thread) unsigned char core1_tlsFlag678;
+extern "C" __declspec(thread) unsigned char tls_collectGarbage;
 namespace {
 struct TagScope_14064e290 {
     unsigned old;
     explicit TagScope_14064e290(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_14064e290() { core1_tlsAllocTag = old; }
+    ~TagScope_14064e290() { tls_memContext = old; }
 };
 struct Functor_14064e290 {
     void* vt;
@@ -322,7 +322,7 @@ void GarbageCollector::QueueDeferredRelease(long long* pendingItem /* src: GUESS
     SKD_FN(14064e290);
     TagScope_14064e290 tag(0x59);  // src: GUESS (medium) -- scope guard for the alloc tag
     BSRecursiveLock_Lock((unsigned*)this->garbageCollection, 0);
-    if (core1_tlsFlag678) {
+    if (tls_collectGarbage) {
         Struct_14064e290_dedupArr* dedupArr = (Struct_14064e290_dedupArr*)((Struct_14064e290_garbageCollection*)this->garbageCollection)->queuedUniqueObjects;  // src: GUESS (medium) -- de-duplicated pointer array
         unsigned matchIdx = 0xFFFFFFFFu;  // src: GUESS (medium) -- index of an equal entry, or -1
         unsigned count = dedupArr->count;  // src: GUESS (medium) -- element count
@@ -575,8 +575,8 @@ struct Lock {
 // While this is set, what is deleted doesn't come back here. src: GUESS (medium)
 struct DeleteAtOnce {
     unsigned char old;
-    __forceinline DeleteAtOnce() : old(core1_tlsFlag678) { core1_tlsFlag678 = 0; }
-    __forceinline ~DeleteAtOnce() { core1_tlsFlag678 = old; }
+    __forceinline DeleteAtOnce() : old(tls_collectGarbage) { tls_collectGarbage = 0; }
+    __forceinline ~DeleteAtOnce() { tls_collectGarbage = old; }
 };
 
 // First all of them are taken out of the game's data: one may point at another.

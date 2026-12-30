@@ -22,7 +22,7 @@ extern "C" void BSFixedString_Release_On_c06b0();  // 1417c06b0
 extern "C" void BSFixedString_Release_On_c06c0();  // 1417c06c0
 extern "C" void BSFixedString_Release_On_c06d0();  // 1417c06d0
 extern "C" void BSFixedString_Release_On_c06f0();  // 1417c06f0
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char* DAT_1433d3900;
 extern "C" int DAT_1433d3908;
 extern "C" char* DAT_1433d3910;
@@ -63,7 +63,7 @@ extern "C" void BSScript_UnlinkedTypes_Function_ConvertTypeFunctor_dtor_d9810(vo
 // sub_1414a0d80: resolves a BSScript type name into a TypeInfo descriptor
 unsigned int BSScript___A0x5199d9ee__VMTypeResolveFunctor::ResolveTypeName(const char** typeName /* src: GUESS (high) */, uint64_t* outType /* src: GUESS (high) */) {
     SKD_FN(1414a0d80);
-    int* tlsEpoch = &boot_tls2a08;  // src: GUESS (medium)
+    int* tlsEpoch = &_Init_thread_epoch;  // src: GUESS (medium)
     if (BSScript_VMTypeResolveFunctor_call_guard > *tlsEpoch) {
         crt_Init_thread_header(&BSScript_VMTypeResolveFunctor_call_guard);
         if (BSScript_VMTypeResolveFunctor_call_guard == -1) {

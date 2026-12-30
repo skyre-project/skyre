@@ -41,7 +41,7 @@ extern "C" unsigned int DAT_14324f424;
 extern "C" void* DAT_14324f428;
 extern "C" unsigned long long DAT_14324f730;
 extern "C" int DAT_14324f738;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 namespace {
 
@@ -115,7 +115,7 @@ extern "C" void sub_140799760(Struct_140799760_resolver* resolver /* src: GUESS 
             SmartPtr ref;  // src: GUESS (medium) resolved ref-counted object
             if (!MovementControllerAI_GetMovementAgent(resolver->controller, &key, &ref.p)) {
                 RefObj* resolved = nullptr;  // src: GUESS (low) object created on lookup miss
-                if (MovementControllerAI_LoadSet_guard_2 > boot_tls2a08) {
+                if (MovementControllerAI_LoadSet_guard_2 > _Init_thread_epoch) {
                     crt_Init_thread_header(&MovementControllerAI_LoadSet_guard_2);
                     if (MovementControllerAI_LoadSet_guard_2 == -1) {
                         memset(MovementControllerAI_LoadSet_static_data_4, 0, 0x320);

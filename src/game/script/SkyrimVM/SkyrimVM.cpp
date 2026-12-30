@@ -1273,15 +1273,15 @@ extern "C" char vtbl_14198c2e0[];
 extern "C" char vtbl_14198cae0[];
 extern "C" char vtbl_141991560[];
 extern "C" char vtbl_14198cf18[];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }
@@ -1377,7 +1377,7 @@ extern "C" char* DAT_1432593d8;
 extern "C" char* DAT_1432593e8;
 #define SkyrimVM_Update_guard (((Struct_SkyrimVM_Update_guard_g_strOnUpdate*)(&g_strOnUpdate))->unk08)
 #define SkyrimVM_Update_guard_2 (((Struct_SkyrimVM_Update_guard_2_g_strOnUpdateGameTime*)(&g_strOnUpdateGameTime))->unk08)
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 // recursive spin lock {owner tid, count}, inlined by retail
 __forceinline void SpinLock(volatile long* l) {
@@ -1444,7 +1444,7 @@ struct TagScope_1409da280 {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope_1409da280(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }
@@ -1489,8 +1489,8 @@ struct HashEntry {
 namespace {
 struct TagScope_1409dad40 {
     unsigned old;
-    TagScope_1409dad40(unsigned v) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    ~TagScope_1409dad40() { core1_tlsAllocTag = old; }
+    TagScope_1409dad40(unsigned v) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope_1409dad40() { tls_memContext = old; }
 };
 struct Lock {
     unsigned* lk;
@@ -1521,11 +1521,11 @@ namespace {
 struct TagScope_1409db090 {
     unsigned old;
     __forceinline TagScope_1409db090(unsigned tag) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1409db090() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -1587,11 +1587,11 @@ extern "C" int DAT_143259410;
 namespace {
 struct TagScope_1409db370 {
     unsigned old;
-    __forceinline TagScope_1409db370(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1409db370(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1409db370() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -1617,11 +1617,11 @@ extern "C" char* DAT_143259438;
 namespace {
 struct TagScope_1409db6c0 {
     unsigned old;
-    __forceinline TagScope_1409db6c0(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1409db6c0(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1409db6c0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -1641,8 +1641,8 @@ extern "C" int DAT_143259450;
 namespace {
 struct TagScope_1409db950 {
     unsigned old;
-    __forceinline TagScope_1409db950(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope_1409db950() { core1_tlsAllocTag = old; }
+    __forceinline TagScope_1409db950(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope_1409db950() { tls_memContext = old; }
 };
 struct CombatStateArgs {  // retail rsp+0x38: vtable, target actor, state, vm
     void* vftable;
@@ -1704,11 +1704,11 @@ namespace {
 struct TagScope_1409dc1f0 {
     unsigned old;
     __forceinline TagScope_1409dc1f0(unsigned tag) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1409dc1f0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -1730,11 +1730,11 @@ extern "C" int DAT_1432594e0;
 namespace {
 struct TagScope_1409dc350 {
     unsigned old;
-    __forceinline TagScope_1409dc350(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1409dc350(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1409dc350() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -1761,11 +1761,11 @@ extern "C" void* vtbl_141991bd0[];
 namespace {
 struct TagScope_1409dce00 {
     unsigned old;
-    __forceinline TagScope_1409dce00(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1409dce00(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1409dce00() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -1785,11 +1785,11 @@ extern "C" int DAT_1432595c0;
 namespace {
 struct TagScope_1409dd110 {
     unsigned old;
-    __forceinline TagScope_1409dd110(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1409dd110(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1409dd110() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -1808,11 +1808,11 @@ extern "C" int DAT_1432595d0;
 namespace {
 struct TagScope_1409dd260 {
     unsigned old;
-    __forceinline TagScope_1409dd260(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1409dd260(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1409dd260() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -1834,11 +1834,11 @@ extern "C" int DAT_1432595e0;
 namespace {
 struct TagScope_1409dd3c0 {
     unsigned old;
-    __forceinline TagScope_1409dd3c0(unsigned tag /* src: GUESS (medium) (TLS tag value 0x14) */) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1409dd3c0(unsigned tag /* src: GUESS (medium) (TLS tag value 0x14) */) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1409dd3c0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -1868,8 +1868,8 @@ extern "C" int DAT_143259620;
 namespace {
 struct TagScope_1409dd6e0 {
     unsigned old;
-    __forceinline TagScope_1409dd6e0(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope_1409dd6e0() { core1_tlsAllocTag = old; }
+    __forceinline TagScope_1409dd6e0(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope_1409dd6e0() { tls_memContext = old; }
 };
 
 struct ZeroFunctionArguments_1409dd6e0 {
@@ -1922,11 +1922,11 @@ struct FixedStr {
 
 struct TagScope_1409de150 {
     unsigned old;
-    __forceinline TagScope_1409de150(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1409de150(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1409de150() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -2039,11 +2039,11 @@ struct SleepStartEventFunctor {
 struct TagScope_1409df260 {
     unsigned old;
     __forceinline explicit TagScope_1409df260(unsigned tag) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1409df260() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -2060,8 +2060,8 @@ extern "C" void BSFixedString_Release_On_ae0b0();  // 1417ae0b0
 namespace {
 struct TagScope_1409df670 {
     unsigned old;  // src: GUESS (medium)
-    __forceinline TagScope_1409df670(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope_1409df670() { core1_tlsAllocTag = old; }
+    __forceinline TagScope_1409df670(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope_1409df670() { tls_memContext = old; }
 };
 
 struct SpellCastArguments {
@@ -2101,7 +2101,7 @@ struct TagScope_1409df7d0 {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope_1409df7d0(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }
@@ -2207,11 +2207,11 @@ extern "C" int DAT_143259560;
 namespace {
 struct TagScope_1409e0e80 {
     unsigned old;
-    __forceinline TagScope_1409e0e80(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1409e0e80(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1409e0e80() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -2234,11 +2234,11 @@ extern "C" void BSFixedString_Release_On_adfb0();  // 1417adfb0
 namespace {
 struct TagScope_1409e0ff0 {
     unsigned old;
-    __forceinline TagScope_1409e0ff0(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1409e0ff0(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1409e0ff0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -2264,10 +2264,10 @@ typedef long long (*Vf1)(void*, int, void*);
 struct TagScope_1409e3580 {
     unsigned old;
     __forceinline TagScope_1409e3580(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    __forceinline ~TagScope_1409e3580() { core1_tlsAllocTag = old; }
+    __forceinline ~TagScope_1409e3580() { tls_memContext = old; }
 };
 struct Functor {
     void* vtbl;
@@ -2310,7 +2310,7 @@ struct TagScope_1409e3fb0 {
     unsigned* ptr;
     unsigned old;
     __forceinline TagScope_1409e3fb0(unsigned tag) {
-        ptr = &core1_tlsAllocTag;
+        ptr = &tls_memContext;
         old = *ptr;
         *ptr = tag;
     }
@@ -2450,7 +2450,7 @@ struct TagScope_1409e5840 {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope_1409e5840(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }
@@ -2951,7 +2951,7 @@ void SkyrimVM::Destruct() {
     (*(clib::BSTArray<void*>*)&(*(void**)&static_cast<BSTEventSinkT<BSScript__StatsEvent>&>(*this))).data = vtbl_141991ab0;
 
     // Raise the TLS allocation tag for the teardown, restored before the final releases.
-    unsigned* tlsSlot = &core1_tlsAllocTag;  // src: GUESS (medium)
+    unsigned* tlsSlot = &tls_memContext;  // src: GUESS (medium)
     unsigned oldTag = *tlsSlot;  // src: GUESS (medium)
     *tlsSlot = 0x14;
 
@@ -3232,8 +3232,8 @@ struct InlineLock {  // the same; the compiler put the function in here
 
 struct AllocationTag {
     const unsigned old;
-    __forceinline explicit AllocationTag(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~AllocationTag() { core1_tlsAllocTag = old; }
+    __forceinline explicit AllocationTag(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~AllocationTag() { tls_memContext = old; }
 };
 
 struct Statistics {  // for the listeners
@@ -3408,7 +3408,7 @@ __forceinline bool TakeDueGameTimeUpdate(SkyrimVM* vm, unsigned int now, UpdateP
 
 // Names of events: static
 __forceinline void* OnUpdate() {
-    if (SkyrimVM_Update_guard > boot_tls2a08) {
+    if (SkyrimVM_Update_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&SkyrimVM_Update_guard);
         if (SkyrimVM_Update_guard == -1) {
             BSFixedString_ctor_b0f90(&g_strOnUpdate, "OnUpdate");
@@ -3419,7 +3419,7 @@ __forceinline void* OnUpdate() {
     return &g_strOnUpdate;
 }
 __forceinline void* OnUpdateGameTime() {
-    if (SkyrimVM_Update_guard_2 > boot_tls2a08) {
+    if (SkyrimVM_Update_guard_2 > _Init_thread_epoch) {
         crt_Init_thread_header(&SkyrimVM_Update_guard_2);
         if (SkyrimVM_Update_guard_2 == -1) {
             BSFixedString_ctor_b0f90(&g_strOnUpdateGameTime, "OnUpdateGameTime");
@@ -3623,7 +3623,7 @@ unsigned int SkyrimVM::QueueRenderSafeCall(void** functor /* src: GUESS (medium)
 // sub_1409db090: dispatches the OnActivate script event.
 long long SkyrimVM::ProcessEvent(TESActivateEvent* eventArgs /* src: GUESS (low) */) {
     SKD_FN(1409db090);
-    if (SkyrimVM_ProcessEvent_db090_guard > boot_tls2a08) {
+    if (SkyrimVM_ProcessEvent_db090_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&SkyrimVM_ProcessEvent_db090_guard);
         if (SkyrimVM_ProcessEvent_db090_guard == -1) {
             BSFixedString_ctor_b0f90(&g_strOnActivate, "OnActivate");
@@ -3692,7 +3692,7 @@ long long SkyrimVM::ProcessEvent(TESActiveEffectApplyRemoveEvent* event /* src: 
 long long SkyrimVM::ProcessEvent(TESActorLocationChangeEvent* eventArgs /* src: GUESS (medium) */) {
     SKD_FN(1409db370);
     char* vmBase /* src: GUESS (low) */ = (char*)this;
-    if (SkyrimVM_ProcessEvent_db370_guard > boot_tls2a08) {
+    if (SkyrimVM_ProcessEvent_db370_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&SkyrimVM_ProcessEvent_db370_guard);
         if (SkyrimVM_ProcessEvent_db370_guard == -1) {
             BSFixedString_ctor_b0f90(&g_strOnLocationChange, "OnLocationChange");
@@ -3722,7 +3722,7 @@ long long SkyrimVM::ProcessEvent(TESActorLocationChangeEvent* eventArgs /* src: 
 long long SkyrimVM::ProcessEvent(TESCellAttachDetachEvent* params /* src: GUESS (medium) */) {
     SKD_FN(1409db6c0);
     Struct_1409db6c0_self* self /* src: GUESS (medium) */ = (Struct_1409db6c0_self*)this;
-    if (SkyrimVM_ProcessEvent_db6c0_guard > boot_tls2a08) {
+    if (SkyrimVM_ProcessEvent_db6c0_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&SkyrimVM_ProcessEvent_db6c0_guard);
         if (SkyrimVM_ProcessEvent_db6c0_guard == -1) {
             BSFixedString_ctor_b0f90(&g_SkyrimVM_ProcessEvent_db6c0_data, "OnCellAttach");
@@ -3731,7 +3731,7 @@ long long SkyrimVM::ProcessEvent(TESCellAttachDetachEvent* params /* src: GUESS 
         }
     }
     char** name = &g_SkyrimVM_ProcessEvent_db6c0_data_2;  // src: GUESS (medium) event name, defaults to OnCellDetach
-    if (SkyrimVM_ProcessEvent_db6c0_guard_2 > boot_tls2a08) {
+    if (SkyrimVM_ProcessEvent_db6c0_guard_2 > _Init_thread_epoch) {
         crt_Init_thread_header(&SkyrimVM_ProcessEvent_db6c0_guard_2);
         if (SkyrimVM_ProcessEvent_db6c0_guard_2 == -1) {
             BSFixedString_ctor_b0f90(&g_SkyrimVM_ProcessEvent_db6c0_data_2, "OnCellDetach");
@@ -3803,7 +3803,7 @@ __int64 SkyrimVM::ProcessEvent(TESCellFullyLoadedEvent* ownerRef /* src: GUESS (
 long long SkyrimVM::ProcessEvent(TESCombatEvent* event /* src: GUESS (high) */) {
     SKD_FN(1409db950);
     SkyrimVM* sink /* src: GUESS (medium) */ = this;
-    if (SkyrimVM_ProcessEvent_db950_guard > boot_tls2a08) {
+    if (SkyrimVM_ProcessEvent_db950_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&SkyrimVM_ProcessEvent_db950_guard);
         if (SkyrimVM_ProcessEvent_db950_guard == -1) {
             BSFixedString_ctor_b0f90(&g_strOnCombatStateChanged, "OnCombatStateChanged");
@@ -3871,7 +3871,7 @@ long long SkyrimVM::ProcessEvent(TESContainerChangedEvent* changeRecord /* src: 
     TESForm* sourceForm = TESForm_GetFormByNumericID(changeRecord->baseObj);  // src: GUESS (low)
 
     ContainerChangedEventArguments changed(((char*)addedItemRef), (char*)removedItemRef, ((Struct_1409dbac0_owner*)owner)->virtualMachine);
-    if (SkyrimVM_ProcessEvent_dbac0_guard > boot_tls2a08) {
+    if (SkyrimVM_ProcessEvent_dbac0_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&SkyrimVM_ProcessEvent_dbac0_guard);
         if (SkyrimVM_ProcessEvent_dbac0_guard == -1) {
             BSFixedString_ctor_b0f90(&g_strOnContainerChanged, "OnContainerChanged");
@@ -3898,7 +3898,7 @@ long long SkyrimVM::ProcessEvent(TESContainerChangedEvent* changeRecord /* src: 
     filter.f18 = owner - 0x48;
     Struct_1409dbac0_base* base = (Struct_1409dbac0_base*)(owner - 0x48);
     if (removedItemRef) {
-        if (SkyrimVM_ProcessEvent_dbac0_guard_2 > boot_tls2a08) {
+        if (SkyrimVM_ProcessEvent_dbac0_guard_2 > _Init_thread_epoch) {
             crt_Init_thread_header(&SkyrimVM_ProcessEvent_dbac0_guard_2);
             if (SkyrimVM_ProcessEvent_dbac0_guard_2 == -1) {
                 BSFixedString_ctor_b0f90(&g_strOnItemRemoved, "OnItemRemoved");
@@ -3915,7 +3915,7 @@ long long SkyrimVM::ProcessEvent(TESContainerChangedEvent* changeRecord /* src: 
         SkyrimVM_RelayEvent((SkyrimVM*)(owner - 0x48), (void*)eventHandle, &g_strOnItemRemoved, &args, &filter);
     }
     if (addedItemRef) {
-        if (SkyrimVM_ProcessEvent_dbac0_guard_3 > boot_tls2a08) {
+        if (SkyrimVM_ProcessEvent_dbac0_guard_3 > _Init_thread_epoch) {
             crt_Init_thread_header(&SkyrimVM_ProcessEvent_dbac0_guard_3);
             if (SkyrimVM_ProcessEvent_dbac0_guard_3 == -1) {
                 BSFixedString_ctor_b0f90(&g_strOnItemAdded, "OnItemAdded");
@@ -3940,7 +3940,7 @@ long long SkyrimVM::ProcessEvent(TESContainerChangedEvent* changeRecord /* src: 
 long long SkyrimVM::SendDestructionStageChangedEvent(void** event /* src: GUESS (medium) */) {
     SKD_FN(1409dc1f0);
     char* self /* src: GUESS (low) */ = (char*)this;
-    if (SkyrimVM_ProcessEvent_dc1f0_guard > boot_tls2a08) {
+    if (SkyrimVM_ProcessEvent_dc1f0_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&SkyrimVM_ProcessEvent_dc1f0_guard);
         if (SkyrimVM_ProcessEvent_dc1f0_guard == -1) {
             BSFixedString_ctor_b0f90(&g_strOnDestructionStageChanged, "OnDestructionStageChanged");
@@ -3972,7 +3972,7 @@ long long SkyrimVM::SendDestructionStageChangedEvent(void** event /* src: GUESS 
 long long SkyrimVM::ProcessEvent(TESEnterBleedoutEvent* eventTarget /* src: GUESS (medium) */) {
     SKD_FN(1409dc350);
     char* sinkBase /* src: GUESS (low) */ = (char*)this;
-    if (SkyrimVM_ProcessEvent_dc350_guard > boot_tls2a08) {
+    if (SkyrimVM_ProcessEvent_dc350_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&SkyrimVM_ProcessEvent_dc350_guard);
         if (SkyrimVM_ProcessEvent_dc350_guard == -1) {
             BSFixedString_ctor_b0f90(&g_strOnEnterBleedout, "OnEnterBleedout");
@@ -4020,7 +4020,7 @@ int SkyrimVM::ProcessEvent(TESGrabReleaseEvent* ev /* src: GUESS (high) */, BSTE
     SKD_FN(1409dcc60);
     char* sink /* src: GUESS (high) */ = (char*)this;
     (void)source;
-    int* epoch = &boot_tls2a08;  // src: GUESS (medium) thread-local epoch used for static init
+    int* epoch = &_Init_thread_epoch;  // src: GUESS (medium) thread-local epoch used for static init
     if (SkyrimVM_ProcessEvent_dcc60_guard > *epoch) {
         crt_Init_thread_header(&SkyrimVM_ProcessEvent_dcc60_guard);
         if (SkyrimVM_ProcessEvent_dcc60_guard == -1) {
@@ -4058,7 +4058,7 @@ int SkyrimVM::ProcessEvent(TESHitEvent* event /* src: GUESS (medium) */) {
     SKD_FN(1409dce00);
     Struct_1409dce00_self* self /* src: GUESS (medium) */ = (Struct_1409dce00_self*)this;
     // one-time registration of the "OnHit" event name (guarded by DAT_1432595a0)
-    if (SkyrimVM_ProcessEvent_dce00_guard > boot_tls2a08) {
+    if (SkyrimVM_ProcessEvent_dce00_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&SkyrimVM_ProcessEvent_dce00_guard);
         if (SkyrimVM_ProcessEvent_dce00_guard == -1) {
             BSFixedString_ctor_b0f90(&g_strOnHit, "OnHit");
@@ -4108,7 +4108,7 @@ long long SkyrimVM::ProcessEvent(TESInitScriptEvent* event /* src: GUESS (low) *
 long long SkyrimVM::ProcessEvent(TESLockChangedEvent* targetRef /* src: GUESS (medium) */) {
     SKD_FN(1409dd110);
     Struct_1409dd110_self* self /* src: GUESS (low) */ = (Struct_1409dd110_self*)this;
-    if (SkyrimVM_ProcessEvent_dd110_guard > boot_tls2a08) {
+    if (SkyrimVM_ProcessEvent_dd110_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&SkyrimVM_ProcessEvent_dd110_guard);
         if (SkyrimVM_ProcessEvent_dd110_guard == -1) {
             BSFixedString_ctor_b0f90(&g_strOnLockStateChanged, "OnLockStateChanged");
@@ -4137,7 +4137,7 @@ long long SkyrimVM::ProcessEvent(TESLockChangedEvent* targetRef /* src: GUESS (m
 long long SkyrimVM::ProcessEvent(TESMagicEffectApplyEvent* objSlot /* src: GUESS (low) */) {
     SKD_FN(1409dd260);
     char* ctx /* src: GUESS (low) */ = (char*)this;
-    if (SkyrimVM_ProcessEvent_dd260_guard > boot_tls2a08) {
+    if (SkyrimVM_ProcessEvent_dd260_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&SkyrimVM_ProcessEvent_dd260_guard);
         if (SkyrimVM_ProcessEvent_dd260_guard == -1) {
             BSFixedString_ctor_b0f90(&g_strOnMagicEffectApply, "OnMagicEffectApply");
@@ -4169,7 +4169,7 @@ long long SkyrimVM::ProcessEvent(TESMagicEffectApplyEvent* objSlot /* src: GUESS
 long long SkyrimVM::SendWardHitEvent(void** event /* src: GUESS (medium) (event args, *event is the hit form) */) {
     SKD_FN(1409dd3c0);
     char* vmBase /* src: GUESS (low) (ward/owner object, has +0xB0 base) */ = (char*)this;
-    if (SkyrimVM_ProcessEvent_dd3c0_guard > boot_tls2a08) {
+    if (SkyrimVM_ProcessEvent_dd3c0_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&SkyrimVM_ProcessEvent_dd3c0_guard);
         if (SkyrimVM_ProcessEvent_dd3c0_guard == -1) {
             BSFixedString_ctor_b0f90(&g_strOnWardHit, "OnWardHit");
@@ -4241,7 +4241,7 @@ int SkyrimVM::ProcessEvent(TESObjectLoadedEvent* eventInfo /* src: GUESS (low) *
     SKD_FN(1409dd6e0);
     char* sink /* src: GUESS (low) */ = (char*)this;
     // one-time lazy registration of the OnLoad / OnUnload event names
-    if (SkyrimVM_ProcessEvent_dd6e0_guard > boot_tls2a08) {
+    if (SkyrimVM_ProcessEvent_dd6e0_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&SkyrimVM_ProcessEvent_dd6e0_guard);
         if (SkyrimVM_ProcessEvent_dd6e0_guard == -1) {
             BSFixedString_ctor_b0f90(&g_strOnLoad, "OnLoad");
@@ -4249,7 +4249,7 @@ int SkyrimVM::ProcessEvent(TESObjectLoadedEvent* eventInfo /* src: GUESS (low) *
             crt_Init_thread_footer(&SkyrimVM_ProcessEvent_dd6e0_guard);
         }
     }
-    if (SkyrimVM_ProcessEvent_dd6e0_guard_2 > boot_tls2a08) {
+    if (SkyrimVM_ProcessEvent_dd6e0_guard_2 > _Init_thread_epoch) {
         crt_Init_thread_header(&SkyrimVM_ProcessEvent_dd6e0_guard_2);
         if (SkyrimVM_ProcessEvent_dd6e0_guard_2 == -1) {
             BSFixedString_ctor_b0f90(&g_strOnUnload, "OnUnload");
@@ -4283,7 +4283,7 @@ int SkyrimVM::ProcessEvent(TESObjectLoadedEvent* eventInfo /* src: GUESS (low) *
 long long SkyrimVM::ProcessEvent(char** params /* src: GUESS (medium) */) {
     SKD_FN(1409dd8e0);
     Struct_1409dd8e0_self* self /* src: GUESS (medium) */ = (Struct_1409dd8e0_self*)this;
-    if (SkyrimVM_ProcessEvent_dd8e0_guard > boot_tls2a08) {
+    if (SkyrimVM_ProcessEvent_dd8e0_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&SkyrimVM_ProcessEvent_dd8e0_guard);
         if (SkyrimVM_ProcessEvent_dd8e0_guard == -1) {
             BSFixedString_ctor_b0f90(&g_strOnTranslationFailed, "OnTranslationFailed");
@@ -4291,7 +4291,7 @@ long long SkyrimVM::ProcessEvent(char** params /* src: GUESS (medium) */) {
             crt_Init_thread_footer(&SkyrimVM_ProcessEvent_dd8e0_guard);
         }
     }
-    if (SkyrimVM_ProcessEvent_dd8e0_guard_2 > boot_tls2a08) {
+    if (SkyrimVM_ProcessEvent_dd8e0_guard_2 > _Init_thread_epoch) {
         crt_Init_thread_header(&SkyrimVM_ProcessEvent_dd8e0_guard_2);
         if (SkyrimVM_ProcessEvent_dd8e0_guard_2 == -1) {
             BSFixedString_ctor_b0f90(&g_strOnTranslationComplete, "OnTranslationComplete");
@@ -4299,7 +4299,7 @@ long long SkyrimVM::ProcessEvent(char** params /* src: GUESS (medium) */) {
             crt_Init_thread_footer(&SkyrimVM_ProcessEvent_dd8e0_guard_2);
         }
     }
-    if (SkyrimVM_ProcessEvent_dd8e0_guard_3 > boot_tls2a08) {
+    if (SkyrimVM_ProcessEvent_dd8e0_guard_3 > _Init_thread_epoch) {
         crt_Init_thread_header(&SkyrimVM_ProcessEvent_dd8e0_guard_3);
         if (SkyrimVM_ProcessEvent_dd8e0_guard_3 == -1) {
             BSFixedString_ctor_b0f90(&g_strOnTranslationAlmostComplete, "OnTranslationAlmostComplete");
@@ -4584,7 +4584,7 @@ __int64 SkyrimVM::ProcessEvent(const float* eventData /* src: GUESS (medium) */)
     if (cur != sentinel) {
         do {
             uint64_t handle = cur->key;  // src: GUESS (medium)
-            if (SkyrimVM_SleepStartEventFunctor_call_e7880_guard > boot_tls2a08) {
+            if (SkyrimVM_SleepStartEventFunctor_call_e7880_guard > _Init_thread_epoch) {
                 crt_Init_thread_header(&SkyrimVM_SleepStartEventFunctor_call_e7880_guard);
                 if (SkyrimVM_SleepStartEventFunctor_call_e7880_guard == -1) {
                     BSFixedString_ctor_b0f90(&g_strOnSleepStart, "OnSleepStart");
@@ -4612,7 +4612,7 @@ __int64 SkyrimVM::ProcessEvent(const float* eventData /* src: GUESS (medium) */)
 uint64_t SkyrimVM::ProcessEvent(TESSpellCastEvent* formSlot /* src: GUESS (medium) */) {
     SKD_FN(1409df670);
     char* ctx /* src: GUESS (low) */ = (char*)this;
-    if (SkyrimVM_ProcessEvent_df670_guard > boot_tls2a08) {
+    if (SkyrimVM_ProcessEvent_df670_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&SkyrimVM_ProcessEvent_df670_guard);
         if (SkyrimVM_ProcessEvent_df670_guard == -1) {
             BSFixedString_ctor_b0f90(&g_strOnSpellCast, "OnSpellCast");
@@ -4693,8 +4693,8 @@ __int64 SkyrimVM::ProcessEvent(TESTopicInfoEvent* args__p /* src: GUESS (medium)
 long long SkyrimVM::ProcessEvent(TESTrackedStatsEvent* event /* src: GUESS (medium) */) {
     SKD_FN(1409dfa40);
     Struct_1409dfa40_self* self /* src: GUESS (high) */ = (Struct_1409dfa40_self*)this;
-    unsigned oldTag = core1_tlsAllocTag;  // src: GUESS (high) saved TLS alloc tag
-    core1_tlsAllocTag = 0x14;
+    unsigned oldTag = tls_memContext;  // src: GUESS (high) saved TLS alloc tag
+    tls_memContext = 0x14;
     Struct_1409dfa40_lock* lock = (Struct_1409dfa40_lock*)&self->lock;  // src: GUESS (high) recursive lock
     BSRecursiveLock_Lock((unsigned*)lock, 0);
 
@@ -4726,7 +4726,7 @@ long long SkyrimVM::ProcessEvent(TESTrackedStatsEvent* event /* src: GUESS (medi
         Opaque_1409dfa40_limit* limit = (Opaque_1409dfa40_limit*)base[self->capacity].unk00;  // src: GUESS (high) table end
         do {
             Opaque_1409dfa40_key* key = (Opaque_1409dfa40_key*)*cur;  // src: GUESS (medium) registered key
-            if (SkyrimVM_ProcessEvent_dfa40_guard > boot_tls2a08) {
+            if (SkyrimVM_ProcessEvent_dfa40_guard > _Init_thread_epoch) {
                 crt_Init_thread_header(&SkyrimVM_ProcessEvent_dfa40_guard);
                 if (SkyrimVM_ProcessEvent_dfa40_guard == -1) {
                     BSFixedString_ctor_b0f90((char**)g_strOnTrackedStatsEvent, str_OnTrackedStatsEvent);
@@ -4734,11 +4734,11 @@ long long SkyrimVM::ProcessEvent(TESTrackedStatsEvent* event /* src: GUESS (medi
                     crt_Init_thread_footer(&SkyrimVM_ProcessEvent_dfa40_guard);
                 }
             }
-            unsigned saved = core1_tlsAllocTag;  // src: GUESS (high) per-dispatch saved tag
-            core1_tlsAllocTag = 0x14;
+            unsigned saved = tls_memContext;  // src: GUESS (high) per-dispatch saved tag
+            tls_memContext = 0x14;
             BSScript__IVirtualMachine* vm = (BSScript__IVirtualMachine*)obj.owner;  // src: GUESS (medium) VM object for dispatch
             vm->SendEvent((uint64_t)key, g_strOnTrackedStatsEvent, &obj);
-            core1_tlsAllocTag = saved;
+            tls_memContext = saved;
             do {
                 cur += 2;
             } while ((unsigned long long)cur < (unsigned long long)limit && !((Struct_1409dfa40_cur*)cur)->next);
@@ -4756,7 +4756,7 @@ long long SkyrimVM::ProcessEvent(TESTrackedStatsEvent* event /* src: GUESS (medi
             _InterlockedDecrement((volatile long*)&lock->lockCount);
         }
     }
-    core1_tlsAllocTag = oldTag;
+    tls_memContext = oldTag;
     return 0;
 }
 
@@ -4850,7 +4850,7 @@ long long SkyrimVM::ProcessEvent(BSScript__StatsEvent* ctx /* src: GUESS (low) *
 long long SkyrimVM::ProcessEvent(TESPlayerBowShotEvent* shotData /* src: GUESS (low) */) {
     SKD_FN(1409e0e80);
     char* handler /* src: GUESS (low) */ = (char*)this;
-    if (SkyrimVM_ProcessEvent_e0e80_guard > boot_tls2a08) {
+    if (SkyrimVM_ProcessEvent_e0e80_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&SkyrimVM_ProcessEvent_e0e80_guard);
         if (SkyrimVM_ProcessEvent_e0e80_guard == -1) {
             BSFixedString_ctor_b0f90(&g_strOnPlayerBowShot, "OnPlayerBowShot");
@@ -4880,7 +4880,7 @@ long long SkyrimVM::ProcessEvent(TESPlayerBowShotEvent* shotData /* src: GUESS (
 int SkyrimVM::ProcessEvent(TESFastTravelEndEvent* value /* src: GUESS (medium) */) {
     SKD_FN(1409e0ff0);
     Struct_1409e0ff0_self* self /* src: GUESS (low) */ = (Struct_1409e0ff0_self*)this;
-    if (SkyrimVM_ProcessEvent_e0ff0_guard > boot_tls2a08) {
+    if (SkyrimVM_ProcessEvent_e0ff0_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&SkyrimVM_ProcessEvent_e0ff0_guard);
         if (SkyrimVM_ProcessEvent_e0ff0_guard == -1) {
             BSFixedString_ctor_b0f90(&g_strOnPlayerFastTravelEnd, "OnPlayerFastTravelEnd");

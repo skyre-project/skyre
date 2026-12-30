@@ -20,7 +20,7 @@ extern "C" void BSReadWriteLock_UnlockForWrite(void* lock);  // 140ce3520
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" __declspec(thread) int core1_tlsAllocTag;
+extern "C" __declspec(thread) int tls_memContext;
 // module TLS +0x768
 namespace {
 struct TagScope {
@@ -41,7 +41,7 @@ struct UnlockGuard {
 // Reconstructed sub_14015f920: TLS-tagged lookup/insert of a slot at self+0x18 under a lock.
 ExtraLock* ExtraDataList::SetLockPtr(REFR_LOCK* target /* src: GUESS (medium) (stored in ExtraLock::lock) */) {
     SKD_FN(14015f920);
-    TagScope tag(&core1_tlsAllocTag, 0x61);  // src: GUESS (low) RAII tag set for this scope
+    TagScope tag(&tls_memContext, 0x61);  // src: GUESS (low) RAII tag set for this scope
     UnlockGuard ug{(char*)&this->_lock};  // src: GUESS (medium) releases _lock on every exit
     BSReadWriteLock_LockForWrite(&this->_lock);
     ExtraLock* r = (ExtraLock*)BaseExtraList_GetExtraByType(this, 0x2A);  // src: GUESS (low)

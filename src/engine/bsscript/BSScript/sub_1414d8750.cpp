@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_1414d8750_ent) == 0x20, "Struct_1414d8750_ent layout
 // N name (identifier converted to a string Value), L label, u unsigned literal, '*' variadic: a u32 count Value that is
 // read but not stored). Arguments are appended to the instruction cursor (sub_1414d91b0); sub_1414d8fc0 commits it.
 // Problems are reported through the ErrorLogger (sev 2/3) and clear the result. TLS alloc tag is 0x17 for the duration.
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" {
 extern unsigned DAT_1433d3978[];
 extern char DAT_141b24ee0[];
@@ -66,7 +66,7 @@ struct Val {
 struct TagScope {
     unsigned* slot;
     unsigned old;
-    __forceinline TagScope() : slot(&core1_tlsAllocTag), old(core1_tlsAllocTag) { *slot = 0x17; }
+    __forceinline TagScope() : slot(&tls_memContext), old(tls_memContext) { *slot = 0x17; }
     __forceinline ~TagScope() { *slot = old; }
 };
 struct FS {

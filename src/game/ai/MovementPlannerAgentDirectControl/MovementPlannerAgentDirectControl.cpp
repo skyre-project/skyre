@@ -14,7 +14,7 @@ extern "C" float DAT_14331c460;
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 extern "C" char DAT_14324fe18[];
 extern "C" int DAT_14324fe20;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" void dtor_14179df20(void);
 extern "C" void* BSFixedString_ctor_b0f90(void* out, const char* str);
 extern "C" int crt_atexit(void (*func)(void));
@@ -108,7 +108,7 @@ void MovementPlannerAgentDirectControl::RegisterWithController_1407a7890(unsigne
 void* MovementPlannerAgentDirectControl::GetAgentType_1407a78d0() {
     SKD_FN(1407a78d0);
     try {
-        if (MovementPlannerAgentDirectControl_GetAgentType_a78d0_guard <= boot_tls2a08)
+        if (MovementPlannerAgentDirectControl_GetAgentType_a78d0_guard <= _Init_thread_epoch)
             return MovementPlannerAgentDirectControl_GetAgentType_a78d0_static_data;
         crt_Init_thread_header(&MovementPlannerAgentDirectControl_GetAgentType_a78d0_guard);
         if (MovementPlannerAgentDirectControl_GetAgentType_a78d0_guard != -1)

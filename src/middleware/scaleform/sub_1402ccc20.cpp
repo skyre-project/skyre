@@ -3,7 +3,7 @@
 // Opaque_1402ccc20_target: an object the code only passes on; src: SHAPE (class not known)
 #include "global_names.h"  // global names
 struct Opaque_1402ccc20_target;
-extern "C" __declspec(thread) unsigned int core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned int tls_memContext;
 extern "C" const float DAT_1417fde5c;
 extern "C" void** DAT_1421a0598;
 extern "C" void sub_141082100(void* obj, float* vec4);
@@ -11,11 +11,11 @@ extern "C" void sub_141082100(void* obj, float* vec4);
 namespace {
 struct TagScope {
     unsigned int old;
-    __forceinline TagScope(unsigned int tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned int tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }

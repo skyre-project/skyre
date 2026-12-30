@@ -85,7 +85,7 @@ extern "C" PlayerCharacter* DAT_143230778;  // class: PlayerCharacter (te: singl
 extern "C" char* DAT_1431a5478;
 extern "C" int DAT_14219e520;
 extern "C" char DAT_14219df30[];
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 inline void ReleaseRef(char* p) {
     if ((_InterlockedDecrement((volatile long*)&((Struct_ReleaseRef_a0_8*)p)->unk28[0]) & 0x3ff) == 0) {
@@ -136,7 +136,7 @@ void BSDirectAtModifierInterface::GetTargetInfoImpl(void** actorRef /* src: GUES
         char* cmpTarget = 0;  // src: GUESS (medium)
         if (smartRef->formType == 0x3e) cmpTarget = (char*)smartRef;
         if (cmpTarget && cmpTarget != (char*)target) {
-            if (StatsMenu_InitSkills_guard > boot_tls2a08) {
+            if (StatsMenu_InitSkills_guard > _Init_thread_epoch) {
                 crt_Init_thread_header(&StatsMenu_InitSkills_guard);
                 if (StatsMenu_InitSkills_guard == -1) {
                     FixedStrings_ctor(g_FixedStrings);

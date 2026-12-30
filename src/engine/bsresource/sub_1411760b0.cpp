@@ -36,7 +36,7 @@ struct Opaque_1411760b0_src;
 
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" void sub_1411768e0(void* a1, void* cacheSlot, long long path, long long cfg, unsigned** out);
 extern "C" void* ScaleformFile_GetDefaultFile();  // 141177190
@@ -154,7 +154,7 @@ extern "C" unsigned long long sub_1411760b0(Struct_1411760b0_mgr* mgr /* src: GU
         unsigned* resourceStream = provider;
         if (!flag)
             ((VCall)((const BSResource__Stream_vtbl*)(VT(resourceStream)))->DoGetName)(resourceStream, &resourceName);  // class: GUESS (confidence: medium) (read, not recorded)
-        unsigned* tlsTag = &core1_tlsAllocTag;  // src: GUESS (medium)
+        unsigned* tlsTag = &tls_memContext;  // src: GUESS (medium)
         unsigned savedTag = *tlsTag;  // src: GUESS (medium)
         *tlsTag = 0x47;
         unsigned* buffer = (unsigned*)ScaleformFile_GetDefaultFile();

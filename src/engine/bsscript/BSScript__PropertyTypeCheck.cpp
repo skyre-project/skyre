@@ -47,17 +47,17 @@ extern "C" void* vtbl_141b26c08[];
 extern "C" void* vtbl_141b2d150[];
 extern "C" char* DAT_1433d3b68;
 extern "C" int DAT_1433d3b70;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) unsigned tls_memContext;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -153,7 +153,7 @@ __int64 BSScript__PropertyTypeCheck::sub_1414e3890(const char** propName /* src:
         }
 
         if ((uint32_t)(propFlags - 2) <= 1) {
-            if (BSScript_PropertyTypeCheck_call_guard > boot_tls2a08) {
+            if (BSScript_PropertyTypeCheck_call_guard > _Init_thread_epoch) {
                 crt_Init_thread_header(&BSScript_PropertyTypeCheck_call_guard);
                 if (BSScript_PropertyTypeCheck_call_guard == -1) {
                     BSFixedString_ctor_b0f90(&g_strarg1, "arg1");

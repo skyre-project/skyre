@@ -10,12 +10,12 @@ extern "C" void dtor_1417c2a70(void);
 extern "C" char DAT_1420d7000[];
 
 namespace {
-extern "C" __declspec(thread) unsigned g_tlsTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 struct TagScope {
     unsigned* p;
     unsigned old;
-    TagScope(unsigned v) : p(&g_tlsTag), old(g_tlsTag) { g_tlsTag = v; }
+    TagScope(unsigned v) : p(&tls_memContext), old(tls_memContext) { tls_memContext = v; }
     ~TagScope() { *p = old; }
 };
 }

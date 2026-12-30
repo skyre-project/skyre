@@ -20,12 +20,12 @@
 #include "types/BGSLoadGameBuffer.h"
 #include "types/CombatProjectileAimController.h"
 namespace {
-// Struct_1408a9a40_ptr_tls6a0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408a9a40_ptr_tls6a0 {
+// Struct_1408a9a40_currentThread: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1408a9a40_currentThread {
     unsigned char _pad_0[0x158];
     char* behaviorController;  // 158  src: GUESS (medium)
 };
-static_assert(sizeof(Struct_1408a9a40_ptr_tls6a0) == 0x160, "Struct_1408a9a40_ptr_tls6a0 layout");
+static_assert(sizeof(Struct_1408a9a40_currentThread) == 0x160, "Struct_1408a9a40_currentThread layout");
 }
 namespace {
 // Struct_1408a9a40_unk10: the part of an object this function uses; src: SHAPE (a view, class not known)
@@ -55,7 +55,7 @@ static_assert(sizeof(Struct_1408a9a40_data) == 0x18, "Struct_1408a9a40_data layo
 struct Pathing;
 // Opaque_1408a9a40_rng: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_1408a9a40_rng;
-extern "C" __declspec(thread) char* ptr_tls6a0;
+extern "C" __declspec(thread) char* tls_currentThread;
 extern "C" unsigned DAT_14325533c;
 extern "C" char DAT_1420a15b8[];
 extern "C" char DAT_1420a2878[];
@@ -239,7 +239,7 @@ extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuff
 long long CombatBehaviorHover::Enter() {
     SKD_FN(1408a9a40);
     CombatBehaviorHover* slots = this;
-    CombatThreadContext* sel = (CombatThreadContext*)*(char**)(((Struct_1408a9a40_ptr_tls6a0*)ptr_tls6a0)->behaviorController + 0x20);
+    CombatThreadContext* sel = (CombatThreadContext*)*(char**)(((Struct_1408a9a40_currentThread*)tls_currentThread)->behaviorController + 0x20);
     HandleRef actorHolder;
     Character* actor;  // src: GUESS (confidence: medium) (read off the code: actor -> Character)
     if (sel->useActorPointers) {
@@ -255,7 +255,7 @@ long long CombatBehaviorHover::Enter() {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&actorHolder.handle, (char**)&actorRef);
         actor = actorRef;
     }
-    sel = (CombatThreadContext*)*(char**)(((Struct_1408a9a40_ptr_tls6a0*)ptr_tls6a0)->behaviorController + 0x20);
+    sel = (CombatThreadContext*)*(char**)(((Struct_1408a9a40_currentThread*)tls_currentThread)->behaviorController + 0x20);
     HandleRef targetHolder;
     TESObjectREFR* target;
     if (sel->useActorPointers) {
@@ -277,7 +277,7 @@ long long CombatBehaviorHover::Enter() {
     goals.cap = 0;
     BSTArrayBase_ctor((char*)&goals.size);
     if (unsigned_int_CombatBehaviorTrackedFlightAction_CombatBehaviorHover_uiActiveCount <= 1) {
-        Struct_14088d9d0* s = (Struct_14088d9d0*)*(char**)(((Struct_1408a9a40_ptr_tls6a0*)ptr_tls6a0)->behaviorController + 0x20);
+        Struct_14088d9d0* s = (Struct_14088d9d0*)*(char**)(((Struct_1408a9a40_currentThread*)tls_currentThread)->behaviorController + 0x20);
         float dist = ((Struct_1408a9a40_unk10*)s->unk10)->optimalRange;
         float A[3] = {0.0f, 0.0f, 0.0f};
         float B[3] = {0.0f, 0.0f, 0.0f};
@@ -381,7 +381,7 @@ long long CombatBehaviorHover::Enter() {
                         d->f44 = e.f44;
                         d->f48 = e.f48;
                     }
-                    s = (Struct_14088d9d0*)*(char**)(((Struct_1408a9a40_ptr_tls6a0*)ptr_tls6a0)->behaviorController + 0x20);
+                    s = (Struct_14088d9d0*)*(char**)(((Struct_1408a9a40_currentThread*)tls_currentThread)->behaviorController + 0x20);
                 }
                 BSPathingLocation_dtor_b6ab0(&e.loc);
                 ++i;
@@ -397,7 +397,7 @@ long long CombatBehaviorHover::Enter() {
         if (p) p = (CombatDisableActionController*)p->Construct(actor);
         NiAssign(&*(char**)&slots->disableActionController, (char*)p);
     } else {
-        Struct_140882580* c = (Struct_140882580*)ptr_tls6a0;
+        Struct_140882580* c = (Struct_140882580*)tls_currentThread;
         CombatBehaviorThread_SetStatus((char*)c, true);
         CombatBehaviorThread_Ascend((char*)c);
     }

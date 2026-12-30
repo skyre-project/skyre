@@ -125,10 +125,10 @@ struct Struct_140342340_active {
 };
 static_assert(sizeof(Struct_140342340_active) == 0x20, "Struct_140342340_active layout");
 }
-extern "C" __declspec(thread) void* tls_slot_tls608;
-extern "C" __declspec(thread) uint32_t tls_slot_tls610;
-extern "C" __declspec(thread) void* tls_slot_tls618;
-extern "C" __declspec(thread) void* tls_slot_tls628;
+extern "C" __declspec(thread) void* tls_lastRefSearchScript;
+extern "C" __declspec(thread) uint32_t tls_lastRefSearchIndex;
+extern "C" __declspec(thread) void* tls_lastRefObject;
+extern "C" __declspec(thread) void* tls_lastScriptLocals;
 namespace {
 struct Entry {
     uint32_t id;
@@ -223,9 +223,9 @@ struct Struct_140342990_self {
 static_assert(sizeof(Struct_140342990_self) == 0x28, "Struct_140342990_self layout");
 }
 extern "C" void* Script_CreateLocalList(Script* self);
-extern "C" __declspec(thread) void* tls_638;
-extern "C" __declspec(thread) unsigned int tls_614;
-extern "C" __declspec(thread) void* tls_630;
+extern "C" __declspec(thread) void* tls_lastVarSearchScriptLocals;
+extern "C" __declspec(thread) unsigned int tls_lastVarSearchID;
+extern "C" __declspec(thread) void* tls_lastVar;
 namespace {
 struct Item {
     uint64_t pad0;
@@ -341,8 +341,8 @@ double ScriptLocals::GetVariable(int key /* src: GUESS (medium) */) {
     SKD_FN(1403423d0);  // src: GUESS (confidence: medium) (read off the code: this -> ScriptLocals)
     double* node = 0;  // src: GUESS (medium) cached/found list node
     // Use the per-thread cache when it matches this object and key.
-    if (tls_638 == this && tls_614 == key)
-        node = (double*)tls_630;
+    if (tls_lastVarSearchScriptLocals == this && tls_lastVarSearchID == key)
+        node = (double*)tls_lastVar;
     if (!node) {
         for (Struct_1403423d0_cur* cur = (Struct_1403423d0_cur*)this->localList;  // src: GUESS (medium) list head
              cur && !cur->IsEmpty(); cur = cur->unk08) {
@@ -352,9 +352,9 @@ double ScriptLocals::GetVariable(int key /* src: GUESS (medium) */) {
             }
         }
     }
-    tls_638 = this;
-    tls_614 = key;
-    tls_630 = node;
+    tls_lastVarSearchScriptLocals = this;
+    tls_lastVarSearchID = key;
+    tls_lastVar = node;
     if (node)
         return node[1];  // src: GUESS (low)
     return 0.0;
@@ -522,13 +522,13 @@ void ScriptLocals::SetVariable(uint32_t variableId /* src: GUESS (medium) */, do
         cur = cur->next;
         if (item->id == variableId) {
             item->value = amount;
-            if (tls_slot_tls628 == locals) {
-                Struct_140342340_active* active = (Struct_140342340_active*)tls_slot_tls618;
+            if (tls_lastScriptLocals == locals) {
+                Struct_140342340_active* active = (Struct_140342340_active*)tls_lastRefObject;
                 if (active && active->variableID == variableId) {
-                    tls_slot_tls628 = nullptr;
-                    tls_slot_tls618 = nullptr;
-                    tls_slot_tls608 = nullptr;
-                    tls_slot_tls610 = 0xFFFFFFFF;
+                    tls_lastScriptLocals = nullptr;
+                    tls_lastRefObject = nullptr;
+                    tls_lastRefSearchScript = nullptr;
+                    tls_lastRefSearchIndex = 0xFFFFFFFF;
                 }
             }
             return;
@@ -681,9 +681,9 @@ void* ScriptLocals::Revert() {
 // static
 void ScriptLocals::ClearOptimizations() {
     SKD_FN(140342a00);
-    tls_638 = nullptr;
-    tls_614 = 0xFFFFFFFFu;
-    tls_630 = nullptr;
+    tls_lastVarSearchScriptLocals = nullptr;
+    tls_lastVarSearchID = 0xFFFFFFFFu;
+    tls_lastVar = nullptr;
 }
 
 // sub_140341a60  name: ScriptLocals::ClearActionFlags  // src: FO4_PDB (order: between 1403419f0 and 140341a90; bytes alike, no other candidate close, 2 direct neighbours paired; FO4 size 38, here 37)

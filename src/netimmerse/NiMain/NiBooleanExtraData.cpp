@@ -21,7 +21,7 @@ extern "C" void NiExtraData_CopyMembers(NiExtraData* src, NiExtraData* dst, NiCl
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141a4ce38[];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" void* NiRTTI_ctor(void* rtti, const char* name, void* parent);
 extern "C" char DAT_14331da78[];
@@ -32,10 +32,10 @@ namespace {
 struct TagScope {
     unsigned old;
     TagScope(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    ~TagScope() { tls_memContext = old; }
 };
 struct Obj {
     void* vt;
@@ -69,8 +69,8 @@ struct TagScope_140f10040 {
 // sub_140f0fd60: NiBooleanExtraData clone factory: under alloc tag 0x3e allocate 0x20 bytes, construct, copy base state from src via its clone helper, copy the member.
 NiObject* NiBooleanExtraData::CreateClone(void* cloning /* src: GUESS (medium) */) {
     SKD_FN(140f0fd60);
-    unsigned oldTag = core1_tlsAllocTag;  // this: GUESS (medium) saved allocation tag
-    core1_tlsAllocTag = 0x3e;
+    unsigned oldTag = tls_memContext;  // this: GUESS (medium) saved allocation tag
+    tls_memContext = 0x3e;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     char* clone = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // this: GUESS (high) new object being built
@@ -83,7 +83,7 @@ NiObject* NiBooleanExtraData::CreateClone(void* cloning /* src: GUESS (medium) *
     }
     NiExtraData_CopyMembers(this, (NiExtraData*)clone, (NiCloningProcess*)cloning);  // this: GUESS (low)
     *(char*)&((NiBooleanExtraData*)clone)->data = this->data;
-    core1_tlsAllocTag = oldTag;
+    tls_memContext = oldTag;
     return (NiObject*)(clone);  // this: GUESS (low)
 }
 

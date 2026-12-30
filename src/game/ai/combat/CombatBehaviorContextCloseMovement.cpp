@@ -62,7 +62,7 @@ static_assert(sizeof(Struct_140882580_unk158) == 0x28, "Struct_140882580_unk158 
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
 extern "C" bool CombatTargetLocation_CheckAngle(char* self, float* from, float* to, float scale);  // 140858be0
 extern "C" float DAT_1420a2410;
-extern "C" __declspec(thread) char* ptr_tls6a0;
+extern "C" __declspec(thread) char* tls_currentThread;
 namespace {
 
 struct HandleEntry {
@@ -134,7 +134,6 @@ struct RefPair {
 };
 
 }
-extern "C" __declspec(thread) char* unk_tls6a0;
 extern "C" float DAT_1420a1f48;
 extern "C" bool CombatInventory_CanChangeEquipment(void* self);  // 140825400
 namespace {
@@ -195,7 +194,7 @@ unsigned int CombatBehaviorContextCloseMovement::CheckOutOfRange() {
     if (!owner->targetLocation)
         return (unsigned int)(bool)(true);
 
-    Struct_140882580* tlsObj = (Struct_140882580*)ptr_tls6a0;
+    Struct_140882580* tlsObj = (Struct_140882580*)tls_currentThread;
     CombatThreadContext* ctx1 = (CombatThreadContext*)((Struct_140882580_unk158*)tlsObj->combatThread)->combatController;  // src: GUESS (low)
 
     HandleEntry firstEntry;
@@ -213,7 +212,7 @@ unsigned int CombatBehaviorContextCloseMovement::CheckOutOfRange() {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&firstEntry.handle, &firstGuard.ref);
         firstEntry.ptr = firstGuard.ref;
         firstGuard.ptr = firstGuard.ref;
-        tlsObj = (Struct_140882580*)ptr_tls6a0;
+        tlsObj = (Struct_140882580*)tls_currentThread;
     } else {
         firstGuard.ptr = firstEntry.ptr;
     }
@@ -252,7 +251,7 @@ bool CombatBehaviorContextCloseMovement::CheckShouldStop(float maxDist /* src: G
     bool found = false;  // src: GUESS (high)
     volatile long** targetRc = (volatile long**)&self->targetLocation;  // src: GUESS (medium) // refcounted target at +8
     if (*targetRc) {
-        Struct_140882580* tlsData = (Struct_140882580*)ptr_tls6a0;  // src: GUESS (medium) // TLS base pointer
+        Struct_140882580* tlsData = (Struct_140882580*)tls_currentThread;  // src: GUESS (medium) // TLS base pointer
         CombatThreadContext* ctx1 = (CombatThreadContext*)((Struct_140882730_unk158*)tlsData->combatThread)->combatController;  // src: GUESS (low) // context object from TLS chain
 
         HandlePair firstPair;  // src: GUESS (medium) // first handle/pointer pair from ctx1
@@ -267,7 +266,7 @@ bool CombatBehaviorContextCloseMovement::CheckShouldStop(float maxDist /* src: G
         RefPair g1_holder{firstPair};  // src: GUESS (medium) // holds resolved ref for firstPair
         Actor* ptr1 = (Actor*)(g1_holder.ptr);  // src: GUESS (medium) // resolved first actor
 
-        tlsData = (Struct_140882580*)ptr_tls6a0;
+        tlsData = (Struct_140882580*)tls_currentThread;
         CombatThreadContext* ctx2 = (CombatThreadContext*)((Struct_140882730_unk158*)tlsData->combatThread)->combatController;  // src: GUESS (low) // context object from TLS chain
 
         HandlePair secondPair;  // src: GUESS (medium) // second handle/pointer pair from ctx2
@@ -297,7 +296,7 @@ bool CombatBehaviorContextCloseMovement::CheckShouldStop(float maxDist /* src: G
 unsigned int CombatBehaviorContextCloseMovement::CheckShouldFallbackToRanged() {
     SKD_FN(140882920);
     bool res = false;
-    Struct_14087fad0* p = (Struct_14087fad0*)unk_tls6a0;
+    Struct_14087fad0* p = (Struct_14087fad0*)tls_currentThread;
     p = p->unk158;
     p = p->unk20;
     p = p->unk10;

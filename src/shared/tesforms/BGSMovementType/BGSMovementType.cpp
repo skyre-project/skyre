@@ -46,8 +46,8 @@ extern "C" char BSTScatterTable_BSFixedString_8_byte_value_insert_or_assign_9398
 namespace {
 struct TagScope_140393700 {
     unsigned old;
-    TagScope_140393700(unsigned t) : old(core1_tlsAllocTag) { core1_tlsAllocTag = t; }
-    ~TagScope_140393700() { core1_tlsAllocTag = old; }
+    TagScope_140393700(unsigned t) : old(tls_memContext) { tls_memContext = t; }
+    ~TagScope_140393700() { tls_memContext = old; }
 };
 }
 

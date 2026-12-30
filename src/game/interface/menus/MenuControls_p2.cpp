@@ -89,7 +89,7 @@ struct Elem {
     unsigned char f;
 };
 }
-extern "C" __declspec(thread) unsigned int core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned int tls_memContext;
 extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" bool sub_140cf9700(char* self, int slotIndex, unsigned int a3, void* a4);
 extern "C" void* KeyEventQueue_AddEntry(void* self, unsigned int eventType, unsigned int keyCode, unsigned int pressed, unsigned int wideChar, unsigned char modifiers);  // 141172b70
@@ -107,11 +107,11 @@ extern "C" float DAT_1432583cc;
 namespace {
 struct TagScope {
     unsigned int old;
-    __forceinline TagScope(unsigned int tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned int tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -152,8 +152,8 @@ extern "C" void MenuControls_RegisterHandler(MenuControls* owner, void* handler)
 namespace {
 struct TagScope_140960440 {
     unsigned old;
-    TagScope_140960440(unsigned v) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    ~TagScope_140960440() { core1_tlsAllocTag = old; }
+    TagScope_140960440(unsigned v) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope_140960440() { tls_memContext = old; }
 };
 
 __forceinline void* MMAlloc(unsigned long long size) {

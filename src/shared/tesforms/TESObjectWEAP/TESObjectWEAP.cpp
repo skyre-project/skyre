@@ -194,7 +194,7 @@ __forceinline void initStats(char* aArg) {
     a->criticalData.flags = 1;
 }
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* InputEvent_QUserEvent_7eed0();  // 14017eed0
 extern "C" char** BSFixedString_assign_b11e0(char** self, char** other);  // 140eb11e0
 extern "C" char vtbl_1417efb40[];
@@ -351,8 +351,8 @@ __forceinline void RdF(Holder& h, char* end, float& out) {
 
 struct TagScope {
     unsigned saved;
-    __forceinline TagScope() : saved(core1_tlsAllocTag) { core1_tlsAllocTag = 0x65; }
-    __forceinline ~TagScope() { core1_tlsAllocTag = saved; }
+    __forceinline TagScope() : saved(tls_memContext) { tls_memContext = 0x65; }
+    __forceinline ~TagScope() { tls_memContext = saved; }
 };
 
 struct TempBuf {  // sub_140cddf40 / sub_140cddfd0 scratch block
@@ -459,8 +459,8 @@ extern "C" void OBJ_WEAP_SetupBowData(long long* self, float* a2);  // 140288df0
 namespace {
 struct TagScope_14028b6c0 {
     unsigned old;
-    __forceinline TagScope_14028b6c0(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope_14028b6c0() { core1_tlsAllocTag = old; }
+    __forceinline TagScope_14028b6c0(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope_14028b6c0() { tls_memContext = old; }
 };
 
 struct Obj1B8 {
@@ -496,19 +496,19 @@ struct Arg {
 namespace {
 struct TagScope_14028bb50 {
     unsigned old;
-    __forceinline TagScope_14028bb50(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope_14028bb50() { core1_tlsAllocTag = old; }
+    __forceinline TagScope_14028bb50(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope_14028bb50() { tls_memContext = old; }
 };
 }
 struct TESObjectWEAP;
 namespace {
 struct TagScope_14028bcb0 {
     unsigned old;
-    __forceinline TagScope_14028bcb0(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_14028bcb0(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_14028bcb0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }
@@ -641,10 +641,10 @@ TESObjectWEAP* TESObjectWEAP::Construct() {
 // sub_1402895c0: reset actor-state block at a1 (+0x168..+0x1b2), release +0x1b8, alloc 0x14 into +0xe8.
 void TESObjectWEAP::InitializeData() {
     SKD_FN(1402895c0);
-    unsigned savedTlsTag = core1_tlsAllocTag;  // src: GUESS (low)
-    core1_tlsAllocTag = 0x65;
+    unsigned savedTlsTag = tls_memContext;  // src: GUESS (low)
+    tls_memContext = 0x65;
     operator_delete_sized(this->weaponData.rangedData, 0x1c);
-    core1_tlsAllocTag = savedTlsTag;
+    tls_memContext = savedTlsTag;
     this->weaponData.rangedData = 0;
     *(void**)&this->weaponData.speed = 0;
     this->weaponData.minRange = 500.0f;
@@ -658,8 +658,8 @@ void TESObjectWEAP::InitializeData() {
     this->criticalData.effect = nullptr;
     this->criticalData.damage = 0;
     this->criticalData.flags = 1;
-    unsigned savedTlsTagEnd = core1_tlsAllocTag;  // src: GUESS (low)
-    core1_tlsAllocTag = 0x65;
+    unsigned savedTlsTagEnd = tls_memContext;  // src: GUESS (low)
+    tls_memContext = 0x65;
     TESModel* scopeArt = (TESModel*)(this->scopeArt);
     if (scopeArt) {
         scopeArt->Destruct();
@@ -679,7 +679,7 @@ void TESObjectWEAP::InitializeData() {
     this->soundLevel = 1;
     TESForm* allocated = BGSDefaultObjectManager_GetDefaultObject(0x14);  // src: GUESS (medium) (result stored into equipSlot)
     *(void**)&this->equipSlot = allocated;
-    core1_tlsAllocTag = savedTlsTagEnd;
+    tls_memContext = savedTlsTagEnd;
     return (void)(((void*)allocated));  // src: GUESS (low)
 }
 
@@ -689,8 +689,8 @@ void TESObjectWEAP::InitializeData() {
 void TESObjectWEAP::ClearData() {
     SKD_FN(140289750);
     if (this->scopeArt) {
-        unsigned prevTag = core1_tlsAllocTag;  // src: GUESS (high) saved allocation tag, restored at end
-        core1_tlsAllocTag = 0x65;
+        unsigned prevTag = tls_memContext;  // src: GUESS (high) saved allocation tag, restored at end
+        tls_memContext = 0x65;
         BaseFormComponent* artPtr = (BaseFormComponent*)this->scopeArt;  // src: GUESS (medium) object loaded before the virtual call
         artPtr->ClearDataComponent();
         TESModel* artPtrReload = (TESModel*)(this->scopeArt);  // src: GUESS (medium) re-read in case the vcall changed it
@@ -699,7 +699,7 @@ void TESObjectWEAP::ClearData() {
             operator_delete_sized(artPtrReload, 0x30);
         }
         this->scopeArt = 0;
-        core1_tlsAllocTag = prevTag;
+        tls_memContext = prevTag;
     }
     return (void)(BSFixedString_assign_b11e0((char**)&this->embeddedNode, (char**)InputEvent_QUserEvent_7eed0()));
 }

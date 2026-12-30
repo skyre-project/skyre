@@ -229,8 +229,8 @@ struct Ref : Form {
     Form* base;
 };
 }
-extern "C" __declspec(thread) char* game8_tls5f0;
-extern "C" __declspec(thread) char* game8_tls5f8;
+extern "C" __declspec(thread) char* tls_backgroundLoading3D;
+extern "C" __declspec(thread) char* tls_backgroundLoadingRef;
 struct TES;
 extern "C" char DAT_1420b6148;
 extern "C" char DAT_1420b6130;
@@ -935,8 +935,8 @@ bool TESObjectREFR::Is3DHighPriority() {
 // follows ref+0x68 (extra/handle block) to its +0x68 member.
 NiNode* TESObjectREFR::Get3D2_1402ebce0() {
     SKD_FN(1402ebce0);
-    if (((char*)this) == game8_tls5f8)
-        return (NiNode*)game8_tls5f0;
+    if (((char*)this) == tls_backgroundLoadingRef)
+        return (NiNode*)tls_backgroundLoading3D;
     LOADED_REF_DATA* loaded = this->loadedData;  // src: GUESS (low)
     if (loaded)
         return (NiNode*)((*(char**)&loaded->data3D));

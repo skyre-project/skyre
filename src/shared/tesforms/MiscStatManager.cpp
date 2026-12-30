@@ -149,7 +149,7 @@ void MiscStatManager::SaveGame(BGSSaveGameBuffer* self) {
 // static
 void MiscStatManager::KillSDM() {
     SKD_FN(14024a0f0);
-    TagScope g(&core1_tlsAllocTag);
+    TagScope g(&tls_memContext);
     Opaque_14024a0f0_entries* entries = (Opaque_14024a0f0_entries*)MiscStatsA;  // src: GUESS (medium) holder array base
     if (entries) {
         unsigned remaining = g_MiscStatManager_KillSDM_BSTArrayBase;  // src: GUESS (medium) entry count

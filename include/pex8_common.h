@@ -10,12 +10,12 @@ extern "C" void  MemoryManager_OneTimeInit(void*, void*);  // 140cde810: MemoryM
 extern "C" void* MemoryManager_GetThreadScrapHeap_dd7e0(void*, int);  // 140cdd7e0: MemoryManager: get heap
 struct MemoryManager; extern "C" MemoryManager DAT_14369a810;
 extern "C" int   DAT_14369ac98;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;   // module TLS +0x768
+extern "C" __declspec(thread) unsigned tls_memContext;   // module TLS +0x768
 namespace {
 struct TagScope {
   unsigned old;
-  __forceinline TagScope(unsigned v) { old = core1_tlsAllocTag; core1_tlsAllocTag = v; }
-  __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+  __forceinline TagScope(unsigned v) { old = tls_memContext; tls_memContext = v; }
+  __forceinline ~TagScope() { tls_memContext = old; }
 };
 static __forceinline void* MMHeap() {
   if (DAT_14369ac98 != 2) MemoryManager_OneTimeInit(&DAT_14369a810, &DAT_14369ac98);

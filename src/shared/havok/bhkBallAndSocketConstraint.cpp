@@ -83,16 +83,16 @@ struct TagScope_1410b5e10 {
     __forceinline ~TagScope_1410b5e10() { *slot = old; }
 };
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 // 140cde250: MemoryManager::GetThreadScrapHeap
 namespace {
 struct TagScope_1410b61a0 {
     unsigned old;
     __forceinline TagScope_1410b61a0(unsigned tagId /* src: GUESS (medium) */) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tagId;
+        old = tls_memContext;
+        tls_memContext = tagId;
     }
-    __forceinline ~TagScope_1410b61a0() { core1_tlsAllocTag = old; }
+    __forceinline ~TagScope_1410b61a0() { tls_memContext = old; }
 };
 }
 extern "C" char vtbl_141864f78[];
@@ -178,8 +178,8 @@ namespace {
 // sets the thread's allocation tag for a scope
 struct AllocTagScope1410b60d0 {
     unsigned int previous;
-    explicit AllocTagScope1410b60d0(unsigned int tag) : previous(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    ~AllocTagScope1410b60d0() { core1_tlsAllocTag = previous; }
+    explicit AllocTagScope1410b60d0(unsigned int tag) : previous(tls_memContext) { tls_memContext = tag; }
+    ~AllocTagScope1410b60d0() { tls_memContext = previous; }
 };
 // the polymorphic block that starts 8 bytes before the stored pointer
 struct ScrapElemTail1410b60d0 {
@@ -239,8 +239,8 @@ namespace {
 // sets the thread's allocation tag for a scope
 struct AllocTagScope1410b61a0 {
     unsigned int previous;
-    explicit AllocTagScope1410b61a0(unsigned int tag) : previous(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    ~AllocTagScope1410b61a0() { core1_tlsAllocTag = previous; }
+    explicit AllocTagScope1410b61a0(unsigned int tag) : previous(tls_memContext) { tls_memContext = tag; }
+    ~AllocTagScope1410b61a0() { tls_memContext = previous; }
 };
 struct New1410b61a0 : GameHeapObject {
     char bytes[0x20];

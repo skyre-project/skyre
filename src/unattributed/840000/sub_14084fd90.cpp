@@ -8,7 +8,7 @@ extern "C" unsigned CombatInventoryItemStaff_GetClassType(void);  // 140850770
 extern "C" unsigned CombatMagicCasterBoundItem_GetObjectType_50870(void);  // 140850870
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" int DAT_1432544c0;
 extern "C" unsigned DAT_1432544bc;
 extern "C" char DAT_14194fc50[];
@@ -16,7 +16,7 @@ extern "C" char DAT_14194fc50[];
 extern "C" unsigned sub_14084fd90(void) {
     try {
         // Guard value above the thread's TLS marker means the init has not run yet.
-        if (CombatInventoryItemMagicT_GetObjectType_4fd90_guard > boot_tls2a08) {
+        if (CombatInventoryItemMagicT_GetObjectType_4fd90_guard > _Init_thread_epoch) {
             crt_Init_thread_header(&CombatInventoryItemMagicT_GetObjectType_4fd90_guard);
             if (CombatInventoryItemMagicT_GetObjectType_4fd90_guard == -1) {
                 unsigned nameHash = BSCRC32_Hash(str_CombatInventoryItemMagicT);  // src: GUESS (medium)

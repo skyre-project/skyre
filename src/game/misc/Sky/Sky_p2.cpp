@@ -253,12 +253,11 @@ extern "C" void* RTDynamicCast_a97da(void* inptr, long vfDelta, void* srcType, v
 extern "C" char DAT_1420e4a58[];
 extern "C" char DAT_1420db9f8[];
 namespace {
-extern "C" __declspec(thread) unsigned cellaudit_tls768;  // module TLS +0x768: the allocation-tag word
 struct TagScope_140414f00 {
     unsigned* slot;
     unsigned old;
     TagScope_140414f00(unsigned v) {
-        slot = &cellaudit_tls768;
+        slot = &tls_memContext;
         old = *slot;
         *slot = v;
     }
@@ -1363,8 +1362,8 @@ void Sky::UnloadAllTextures() {
 //   * finally point the +0x78 object at the sky name (sub_14041aa00).
 void Sky::ReloadAllTextures() {
     SKD_FN(1404173f0);
-    unsigned oldTag = core1_tlsAllocTag;  // src: GUESS (high)
-    core1_tlsAllocTag = 0x5d;
+    unsigned oldTag = tls_memContext;  // src: GUESS (high)
+    tls_memContext = 0x5d;
 
     if (this->clouds && !((pSaveLoadGame->globalFlags >> 1) & 1)) {
         TESWeather* x = this->lastWeather;  // src: GUESS (low)
@@ -1424,7 +1423,7 @@ void Sky::ReloadAllTextures() {
         char* r = (char*)sub->GetModel();  // src: GUESS (medium)
         Stars_LoadGeometry(this->stars, r);
     }
-    core1_tlsAllocTag = oldTag;
+    tls_memContext = oldTag;
 }
 
 // sub_1404178d0  name: Sky::ActivateWeatherSounds  // src: LE_MAP (?ActivateWeatherSounds@Sky@@QAEXPBVTESWeather@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)

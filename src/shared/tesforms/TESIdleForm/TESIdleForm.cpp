@@ -117,7 +117,7 @@ static __forceinline long long map_lookup_(char* map /* src: GUESS (medium) */, 
     if (!value) value = key;
     return value;  // src: GUESS (low)
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void TESForm_LoadData(char* form, TESFile* rec, char* dst, unsigned short dstMax);  // 1401e37d0
 extern "C" void TESForm_LoadForm(char* a, char* b);  // 1401e6900
 extern "C" void TESIdleManager_AddLoadedIdle(char* self, char* form);  // 1403b8480
@@ -134,7 +134,7 @@ struct TagScope {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        unsigned* p = &core1_tlsAllocTag;
+        unsigned* p = &tls_memContext;
         slot = p;
         old = *p;
         *p = tag;

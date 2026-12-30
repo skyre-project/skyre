@@ -34,12 +34,12 @@ struct Struct_1410b53c0_entry {
 static_assert(sizeof(Struct_1410b53c0_entry) == 0x18, "Struct_1410b53c0_entry layout");
 }
 namespace {
-extern "C" __declspec(thread) unsigned g_tlsTag768;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 struct TagScope {
     unsigned old;
-    TagScope(unsigned v) : old(g_tlsTag768) { g_tlsTag768 = v; }
-    ~TagScope() { g_tlsTag768 = old; }
+    TagScope(unsigned v) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 

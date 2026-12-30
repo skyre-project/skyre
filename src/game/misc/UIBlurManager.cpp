@@ -18,7 +18,7 @@ extern "C" void* DAT_14219d180;
 extern "C" void* DAT_14219d6f0;
 extern "C" char DAT_14219ddea;
 extern "C" int DAT_14219deb8;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char DAT_1419844a0[];
 extern "C" char DAT_1418fd688[];
 extern "C" UIBlurManager* DAT_143230018;
@@ -31,7 +31,7 @@ BSEventNotifyControl UIBlurManager::ProcessEvent() {
     SKD_FN(14098c9c0);
     UIBlurManager* const self_ = this;
     try {
-        if (Papyrus_ObjectReference_Say_guard > boot_tls2a08) {
+        if (Papyrus_ObjectReference_Say_guard > _Init_thread_epoch) {
             crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
             if (Papyrus_ObjectReference_Say_guard == -1) {
                 BGSDefaultObjectManager_ctor(&g_BGSDefaultObjectManager);

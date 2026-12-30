@@ -6,13 +6,13 @@
 #include "global_names.h"  // global names
 typedef uint64_t u64;
 extern "C" unsigned long long* BSFixedString_write(void* self, const char* str);  // 140eb1120
-extern "C" __declspec(thread) unsigned g_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope {
     unsigned* slot;
     unsigned old;
     explicit TagScope(unsigned v) {
-        slot = &g_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = v;
     }

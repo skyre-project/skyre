@@ -132,7 +132,7 @@ bool BGSEncounterZone::Load(TESFile* mod) {
                 this->LoadVMData(mod);
                 break;
             case 0x44494445: {  // EDID
-                unsigned* allocTagSlot = &core1_tlsAllocTag;  // src: GUESS (medium) (thread-local alloc tag slot)
+                unsigned* allocTagSlot = &tls_memContext;  // src: GUESS (medium) (thread-local alloc tag slot)
                 unsigned savedAllocTag = *allocTagSlot;  // src: GUESS (medium) (restored after the read)
                 *allocTagSlot = 0x65;
                 {

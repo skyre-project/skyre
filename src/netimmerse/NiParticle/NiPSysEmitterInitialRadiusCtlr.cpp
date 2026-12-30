@@ -65,7 +65,7 @@ struct Struct_140fae620_entry {
 };
 static_assert(sizeof(Struct_140fae620_entry) == 0x18, "Struct_140fae620_entry layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 #include <stdint.h>
@@ -114,7 +114,7 @@ struct TagScope_140fae6e0 {
 // sub_140fae3e0: TLS-tagged allocate+construct NiPSysInitialRotAngleCtlr (0x60 bytes), call helper, restore tag.
 void** NiPSysEmitterInitialRadiusCtlr::CreateClone(NiCloningProcess* cloning /* src: FO4_PDB */ /* src: GUESS (low) */) {
     SKD_FN(140fae3e0);
-    TagScope g(&core1_tlsAllocTag, 0x42);  // restores the TLS alloc tag when the scope exits
+    TagScope g(&tls_memContext, 0x42);  // restores the TLS alloc tag when the scope exits
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     void** block = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60ULL, 0, false);  // src: GUESS (medium) raw 0x60-byte allocation

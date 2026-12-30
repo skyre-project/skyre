@@ -7,7 +7,7 @@
 #include "global_names.h"  // global names
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1419063c0[];
@@ -113,8 +113,8 @@ long long MainLoop::SetupJobs() {
     SKD_FN(14060d740);
     long long jobHolder;  // src: GUESS (medium) (out-param holder for sub_14060ef30)
     long long result = 0;  // src: GUESS (medium) (return value, last dynamic job's old-object result)
-    unsigned oldTag = core1_tlsAllocTag;  // src: GUESS (medium) (saved TLS tag, restored at end)
-    core1_tlsAllocTag = 0x59;
+    unsigned oldTag = tls_memContext;  // src: GUESS (medium) (saved TLS tag, restored at end)
+    tls_memContext = 0x59;
     BSThreadStagesManager_SetLocalStageIndex(1);
     CreateEventSet(BSTSingletonSDMBase_QInstancePtr_pinstanceS_2, 0, 0x1a);
     CreateEventSet(BSTSingletonSDMBase_QInstancePtr_pinstanceS_2, 1, 0xa);
@@ -362,6 +362,6 @@ long long MainLoop::SetupJobs() {
             result = operator_delete_sized(oldJob, 0x18);
         }
     }
-    core1_tlsAllocTag = oldTag;
+    tls_memContext = oldTag;
     return result;
 }

@@ -68,11 +68,11 @@ void ExtraDataList::RemoveKeyedEntry(Opaque_140165140_key* key /* src: GUESS (me
         Entry16* e = (Entry16*)n->item;  // src: GUESS (medium)
         if (!e) return;
         if (e->key == key) {
-            unsigned saved = h4_tlsAllocTag;  // src: GUESS (medium)
-            h4_tlsAllocTag = 0x68;
+            unsigned saved = tls_memContext;  // src: GUESS (medium)
+            tls_memContext = 0x68;
             SListRemove(x->list, e);
             delete e;
-            h4_tlsAllocTag = saved;
+            tls_memContext = saved;
             return;
         }
     }

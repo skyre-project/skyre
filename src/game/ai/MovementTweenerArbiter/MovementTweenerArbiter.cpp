@@ -212,7 +212,7 @@ extern "C" float DAT_14331c460;
 extern "C" void* DAT_143351188;
 extern "C" int DAT_143351190;
 extern "C" unsigned int _tls_index;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char DAT_143350a38[];
 extern "C" char DAT_143351160[];
 struct Struct_141232870;
@@ -313,7 +313,7 @@ MovementTweenerArbiter* MovementTweenerArbiter::Construct() {
     this->registerInterface = nullptr;
 
     // one-time guarded init of the static slot, registered with atexit
-    if (MovementTweenerArbiter_ctor_guard > boot_tls2a08) {
+    if (MovementTweenerArbiter_ctor_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&MovementTweenerArbiter_ctor_guard);
         if (MovementTweenerArbiter_ctor_guard == -1) {
             g_MovementAgentNullTracker_IMovementTweenerAgent_MovementTweenerAgentOutputData = vtbl_141ac99b0;

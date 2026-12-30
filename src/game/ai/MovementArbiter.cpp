@@ -14,7 +14,7 @@ extern "C" char DAT_141ac4278[];
 extern "C" void IMovementInterface_dtor_b6a50();  // 1417b6a50
 extern "C" int DAT_143350a60;
 extern "C" void* DAT_143350a58;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void crt_Init_thread_footer(void* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
@@ -144,7 +144,7 @@ MovementArbiter* MovementArbiter::Construct() {
     this->_refCount = 0;
     (*(void**)(this)) = MovementArbiter_vftable;
     // Guard is initialised once per epoch; the first thread to see -1 builds the static.
-    if (MovementArbiter_ctor_207f0_guard > boot_tls2a08) {
+    if (MovementArbiter_ctor_207f0_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&MovementArbiter_ctor_207f0_guard);
         if (MovementArbiter_ctor_207f0_guard == -1) {
             g_NullMovementState = NullMovementState_vftable;

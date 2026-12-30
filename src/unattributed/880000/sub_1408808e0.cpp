@@ -54,7 +54,7 @@ static_assert(sizeof(Struct_1408808e0_ctx) == 0xD8, "Struct_1408808e0_ctx layout
 
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(void* handle, void* out);  // 1402676c0
 extern "C" void CombatBehaviorThread_Ascend(void* actor /* src: GUESS (low) */);  // 140872fa0
-extern "C" __declspec(thread) char* tls_6a0;
+extern "C" __declspec(thread) char* tls_currentThread;
 
 namespace {
 struct HandlePair {
@@ -91,7 +91,7 @@ struct DualPtr {
 }  // namespace
 
 extern "C" void sub_1408808e0() {
-    Struct_1408808e0_tlsSlot* tlsSlot = (Struct_1408808e0_tlsSlot*)&tls_6a0;  // src: GUESS (medium)
+    Struct_1408808e0_tlsSlot* tlsSlot = (Struct_1408808e0_tlsSlot*)&tls_currentThread;  // src: GUESS (medium)
     // TLS slot holds the current context; +0x158 -> +0x20 is the actor context
     Struct_1408808e0_ctx* ctx = (Struct_1408808e0_ctx*)((Struct_1408808e0_unk158*)tlsSlot->currentThread->unk158)->actorContext;  // src: GUESS (medium)
     HandlePair hp;  // src: GUESS (medium)

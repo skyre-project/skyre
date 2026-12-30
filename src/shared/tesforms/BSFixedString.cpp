@@ -35,7 +35,6 @@ extern "C" void crt_atexit(void (*func)(void));
 extern "C" void crt_Init_thread_footer(void* guard);
 extern "C" void crt_Init_thread_header(void* guard);
 extern "C" void AtExitDestroy_BSFixedStringCS_Static(void);
-extern "C" __declspec(thread) int boot_tls2a08;
 
 // sub_140eb1040  name: BSFixedString::BSFixedString  // src: FO4_PDB (order: between 140eb0ed0 and 140eb1120; same size, bytes alike, no other candidate close; FO4 size 63, here 63)
 // sub_140eb1040 -- BSFixedString copy constructor: copy the pooled-string pointer and add a
@@ -156,7 +155,7 @@ char** BSFixedString::Construct_14034c4c0(const char* str /* src: GUESS (high) *
     ((void* (*)(void* out, const char* str))BSFixedString_ctor_b0f90)(out, str);
     if (!str) {
         // Lazily build the shared default string on first use (thread-safe guard).
-        if ((*(int*)&PathFollowerStatePlayIdle_LoadGame_guard) > boot_tls2a08) {
+        if ((*(int*)&PathFollowerStatePlayIdle_LoadGame_guard) > _Init_thread_epoch) {
             crt_Init_thread_header(&(*(int*)&PathFollowerStatePlayIdle_LoadGame_guard));
             if ((*(int*)&PathFollowerStatePlayIdle_LoadGame_guard) == -1) {
                 ((void* (*)(void* out, const char* str))BSFixedString_ctor_b0f90)(((char*)PathFollowerStatePlayIdle_LoadGame_static_BSFixedString), ((char*)str_Empty_19));
@@ -176,7 +175,7 @@ char** BSFixedString::Construct_14034c4c0(const char* str /* src: GUESS (high) *
 void* BSFixedString::QEmptyString() {
     SKD_FN(140cdb420);
     try {
-        if (PathFollowerStatePlayIdle_LoadGame_guard <= boot_tls2a08)
+        if (PathFollowerStatePlayIdle_LoadGame_guard <= _Init_thread_epoch)
             return PathFollowerStatePlayIdle_LoadGame_static_BSFixedString;
         ((void (*)(int* guard))crt_Init_thread_header)(&PathFollowerStatePlayIdle_LoadGame_guard);
         if (PathFollowerStatePlayIdle_LoadGame_guard != -1)

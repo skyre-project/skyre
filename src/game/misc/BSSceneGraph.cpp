@@ -51,7 +51,7 @@ extern "C" char DAT_141a70878[];
 extern "C" void NiNode_dtor_e19d0(NiNode* self);  // 140ee19d0
 extern "C" void crt_NiFree(char* a);  // 140eaca30
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void NiCamera_SetViewFrustum(char* self, const char* src);  // 140eefae0
@@ -193,7 +193,7 @@ void BSSceneGraph::SetViewDistanceBasedOnFrameRate(float frameRate /* src: COMMO
     if (!bAutoViewDistance_Display)
         return;
     try {
-        if (BSSceneGraph_SetViewDistanceBasedOnFrameRate_guard > boot_tls2a08) {
+        if (BSSceneGraph_SetViewDistanceBasedOnFrameRate_guard > _Init_thread_epoch) {
             crt_Init_thread_header(&BSSceneGraph_SetViewDistanceBasedOnFrameRate_guard);
             if (BSSceneGraph_SetViewDistanceBasedOnFrameRate_guard == -1) {
                 BSSceneGraph_SetViewDistanceBasedOnFrameRate_static_float = this->GetFarDistance();

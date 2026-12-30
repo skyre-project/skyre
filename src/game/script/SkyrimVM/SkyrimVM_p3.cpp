@@ -187,7 +187,7 @@ extern "C" unsigned long long BSCRC32_CRC_8Bytes(unsigned* out, unsigned long lo
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
 extern "C" __declspec(dllimport) int* __cdecl _errno(void);
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct SpinLockGuard_1409d8b30 {
     unsigned* lock;
@@ -213,11 +213,11 @@ struct SpinLockGuard_1409d8b30 {
 struct TagScope {
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -258,11 +258,11 @@ struct RefObj {
 struct TagScope_1409d9120 {
     unsigned old;
     __forceinline TagScope_1409d9120(unsigned tag) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1409d9120() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -346,11 +346,11 @@ namespace {
 struct TagScope_1409d95b0 {
     unsigned old;
     __forceinline TagScope_1409d95b0(unsigned tag /* src: GUESS (medium) */) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1409d95b0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -388,8 +388,8 @@ extern "C" unsigned SkyrimVM_GetCurrentVMDaysPassed(SkyrimVM* self);  // 1409e37
 namespace {
 struct TagScope_1409d96a0 {
     unsigned saved;
-    TagScope_1409d96a0() : saved(core1_tlsAllocTag) { core1_tlsAllocTag = 0x14; }
-    ~TagScope_1409d96a0() { core1_tlsAllocTag = saved; }
+    TagScope_1409d96a0() : saved(tls_memContext) { tls_memContext = 0x14; }
+    ~TagScope_1409d96a0() { tls_memContext = saved; }
 };
 
 struct LockGuard {
@@ -445,7 +445,7 @@ struct TagScope_1409d9fa0 {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope_1409d9fa0(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }
@@ -530,7 +530,7 @@ struct TagScope_1409da150 {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope_1409da150(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }
@@ -605,11 +605,11 @@ struct SpinLockGuard_1409da3a0 {
 struct TagScope_1409da3a0 {
     unsigned old;
     __forceinline TagScope_1409da3a0(unsigned tag /* src: GUESS (low) */) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1409da3a0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }
@@ -708,7 +708,7 @@ __forceinline void Notify(char* owner /* src: GUESS (medium) */, void* key /* sr
 
 __forceinline void ProcessBucketSet(char* owner /* src: GUESS (medium) */, void* key /* src: GUESS (medium) */,
                                     unsigned lockOff, unsigned setOff, unsigned tblOff, unsigned cntOff, unsigned endOff) {
-    unsigned* tag = &core1_tlsAllocTag;  // src: GUESS (high) (TLS allocation tag)
+    unsigned* tag = &tls_memContext;  // src: GUESS (high) (TLS allocation tag)
     void* sinkArg = key;  // src: GUESS (medium) (pointer passed by address to set remove)
     AutoLock lk(owner + lockOff);
     int hash;  // src: GUESS (medium) (hash of key)
@@ -758,16 +758,16 @@ extern "C" void dtor_1417ae130();
 extern "C" char vtbl_141991bb8[];
 extern "C" char* DAT_143259748;
 extern "C" int DAT_143259750;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 
 struct TagScope_1409e12d0 {
     unsigned old;
-    __forceinline TagScope_1409e12d0(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1409e12d0(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1409e12d0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -832,11 +832,11 @@ extern "C" void BSFixedString_Release_On_adcd0();  // 1417adcd0
 namespace {
 struct TagScope_1409e1560 {
     unsigned old;
-    __forceinline TagScope_1409e1560(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1409e1560(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1409e1560() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -892,11 +892,11 @@ extern "C" void BSFixedString_Release_On_adce0();  // 1417adce0
 namespace {
 struct TagScope_1409e1720 {
     unsigned old;
-    __forceinline TagScope_1409e1720(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1409e1720(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1409e1720() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -1026,7 +1026,7 @@ struct TagScope_1409e21e0 {
     unsigned int* slot;
     unsigned int old;
     __forceinline TagScope_1409e21e0(unsigned int tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }
@@ -1979,7 +1979,7 @@ unsigned long SkyrimVM::ReleaseRecursiveLock_1409da960(unsigned long long key /*
 // one set at +0x8958), notifying the listener at +0x338 where needed, under allocation-tag 0x14.
 unsigned SkyrimVM::UnregisterObjectHandle(void* key /* src: GUESS (medium) */) {
     SKD_FN(1409da9f0);
-    unsigned* tag = &core1_tlsAllocTag;  // src: GUESS (high) (TLS allocation tag)
+    unsigned* tag = &tls_memContext;  // src: GUESS (high) (TLS allocation tag)
     unsigned saved = *tag;  // src: GUESS (high) (previous tag, restored below)
     *tag = 0x14;
     {
@@ -2144,7 +2144,7 @@ void SkyrimVM::SendAnimationEventUnregisteredEvent(uint64_t handle /* src: GUESS
     if (form) {
         TESObjectREFR* ref = form->AsReference2();
         if (ref) {
-            if (SkyrimVM_SendAnimationEventUnregisteredEvent_guard > boot_tls2a08) {
+            if (SkyrimVM_SendAnimationEventUnregisteredEvent_guard > _Init_thread_epoch) {
                 InitGuard ig(&SkyrimVM_SendAnimationEventUnregisteredEvent_guard);
                 if (SkyrimVM_SendAnimationEventUnregisteredEvent_guard == -1) {
                     BSFixedString_ctor_b0f90(&g_strOnAnimationEventUnregistered, "OnAnimationEventUnregistered");
@@ -2223,7 +2223,7 @@ Struct_1409c33f0* SkyrimVM::GetProfiler() {
 // sub_1409e1560: dispatches OnVampireFeed Papyrus event with SingleActorArgument
 void SkyrimVM::SendVampireFeedEvent(BGSScene* form /* src: GUESS (medium) */, char* actor /* src: GUESS (medium) */) {
     SKD_FN(1409e1560);
-    if (SkyrimVM_SendVampireFeedEvent_guard > boot_tls2a08) {
+    if (SkyrimVM_SendVampireFeedEvent_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&SkyrimVM_SendVampireFeedEvent_guard);
         if (SkyrimVM_SendVampireFeedEvent_guard == -1) {
             BSFixedString_ctor_b0f90(&g_strOnVampireFeed, "OnVampireFeed");
@@ -2252,7 +2252,7 @@ void SkyrimVM::SendVampireFeedEvent(BGSScene* form /* src: GUESS (medium) */, ch
 void SkyrimVM::DispatchVampirismStateChanged(void* form__p, bool isVampire /* src: GUESS (low) */) {
     SKD_FN(1409e1720);
     Struct_1409e1720_form* form /* src: GUESS (medium) */ = (Struct_1409e1720_form*)form__p;
-    if (SkyrimVM_DispatchVampirismStateChanged_guard > boot_tls2a08) {
+    if (SkyrimVM_DispatchVampirismStateChanged_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&SkyrimVM_DispatchVampirismStateChanged_guard);
         if (SkyrimVM_DispatchVampirismStateChanged_guard == -1) {
             BSFixedString_ctor_b0f90(&g_strOnVampirismStateChanged, "OnVampirismStateChanged");

@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include "global_names.h"  // global names
 
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 extern "C" int DAT_14369a278;
 extern "C" int DAT_143244dc8;
@@ -26,7 +26,7 @@ extern "C" void sub_14179b360(void);
 extern "C" char* sub_14076ebb0(void) {
     try {
         // fast path: guard already past this thread's epoch, object is ready
-        if (PlayerCharacter_GetPickupStaticData_guard <= boot_tls2a08)
+        if (PlayerCharacter_GetPickupStaticData_guard <= _Init_thread_epoch)
             return PlayerCharacter_GetPickupStaticData_static_data;
         // slow path: acquire the init guard, then run one-time setup
         crt_Init_thread_header(&PlayerCharacter_GetPickupStaticData_guard);

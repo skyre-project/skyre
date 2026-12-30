@@ -129,11 +129,11 @@ struct Vec3 {
 namespace {
 struct TagScope_1411bd0e0 {
     unsigned prev;
-    __forceinline TagScope_1411bd0e0(unsigned tag) : prev(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1411bd0e0(unsigned tag) : prev(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1411bd0e0() {
-        core1_tlsAllocTag = prev;
+        tls_memContext = prev;
     }
 };
 }
@@ -236,7 +236,7 @@ struct TagScope_1411ba150 {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope_1411ba150(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }

@@ -9,7 +9,7 @@
 #include "global_names.h"  // global names
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern "C" unsigned long DAT_14325a844;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* hkpWheelConstraintData_ctor(void* memory);
 extern "C" void hkConstraintCinfo_CloneData(void* cinfo, hkpConstraintData* data, NiCloningProcess* cloning);
 // 1410910a0: hkConstraintCinfo: finish the clone  // src: GUESS (confidence: medium)
@@ -26,8 +26,8 @@ struct WheelConstraintCinfo {
 // AllocTagScope: sets the memory allocation tag of the thread for its lifetime (restored also when an exception passes)
 struct AllocTagScope {
     unsigned int saved;
-    explicit AllocTagScope(unsigned int tag) : saved(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    ~AllocTagScope() { core1_tlsAllocTag = saved; }
+    explicit AllocTagScope(unsigned int tag) : saved(tls_memContext) { tls_memContext = tag; }
+    ~AllocTagScope() { tls_memContext = saved; }
 };
 
 __m128 Load(const clib::hkVector4f& v) { return _mm_loadu_ps(&v.x); }

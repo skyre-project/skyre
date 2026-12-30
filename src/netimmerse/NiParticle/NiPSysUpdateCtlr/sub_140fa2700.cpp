@@ -14,7 +14,7 @@ extern "C" char DAT_141a60c80[];
 extern "C" void* MemoryManager_Allocate_size_align_aligned(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned);  // 140cde250
 
 namespace {
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // module TLS +0x768
+extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
 
 struct TagScope {
     unsigned* slot;
@@ -26,7 +26,7 @@ struct TagScope {
 
 extern "C" NiPSysUpdateCtlr* sub_140fa2700() {
     // Allocation is tagged with 0x42 for the duration of the call.
-    TagScope tag(&core1_tlsAllocTag, 0x42);  // src: GUESS (medium)
+    TagScope tag(&tls_memContext, 0x42);  // src: GUESS (medium)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     NiPSysUpdateCtlr* mem = (NiPSysUpdateCtlr*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x48, 0, false);  // src: GUESS (medium)

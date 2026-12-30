@@ -262,7 +262,7 @@ extern "C" void AtExit_EventSourceHolder();  // 14173f650
 extern "C" char DAT_14219f250[];
 extern "C" char DAT_1421a0068[];
 extern "C" int DAT_1421a0590;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 struct RefGuard {
     char* p;
@@ -594,7 +594,7 @@ void ActorMagicCaster::SpellCast(bool abSuccess /* name src: FO4_PDB */, uint32_
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handle, &handleRef.p);
 
     int spellFormId = spellItem->formID;  // src: GUESS (medium)
-    if (BookMenu_InitBook_guard > boot_tls2a08) {
+    if (BookMenu_InitBook_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&BookMenu_InitBook_guard);
         if (BookMenu_InitBook_guard == -1) {
             ScriptEventSourceHolder_ctor((Table*)g_ScriptEventSourceHolder);

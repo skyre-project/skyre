@@ -118,11 +118,11 @@ struct Val {
 namespace {
 struct TagScope_1406136a0 {
     unsigned old;  // src: GUESS (medium)
-    __forceinline TagScope_1406136a0(unsigned tag /* src: GUESS (medium) */) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1406136a0(unsigned tag /* src: GUESS (medium) */) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1406136a0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 

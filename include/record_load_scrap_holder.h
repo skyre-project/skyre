@@ -2,7 +2,7 @@
 // TU gets its own copy). Retail routines are plain extern "C" sub_<va> symbols.
 #pragma once
 #include <intrin.h>
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" unsigned TESFile_GetCurrentSubRecordType(void* file);  // 1401cdc10: current subrecord tag
 extern "C" bool TESFile_NextChunk(void* file);  // 1401cdc60: advance to next subrecord
 extern "C" void TESFile_ReadData(void* file, void* dst, unsigned n);  // 1401cdd10: read n bytes of the subrecord

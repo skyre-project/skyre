@@ -168,7 +168,7 @@ extern "C" float DAT_1420ced8c;
 extern "C" float DAT_1420ced90;
 extern "C" char* DAT_1431e7768;
 extern "C" char DAT_143350988[];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 
 struct Vec3 {
@@ -228,7 +228,7 @@ struct TagScope {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }
@@ -297,11 +297,11 @@ struct SmartPtr {
 struct TagScope_1404751f0 {
     unsigned old;
     __forceinline TagScope_1404751f0(unsigned tag) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = tag;
+        old = tls_memContext;
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1404751f0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 

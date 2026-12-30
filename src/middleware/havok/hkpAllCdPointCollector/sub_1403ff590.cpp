@@ -2,7 +2,7 @@
 // sub_1403ff590: releases smart pointer at +0x220 under TLS alloc tag 0x34 and chains to base dtor sub_1403ffbe0.
 #include <intrin.h>
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void** hkpAllCdPointCollector_dtor_ffbe0(char* self);  // 1403ffbe0
 
 namespace {
@@ -15,7 +15,7 @@ struct TagScope {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }

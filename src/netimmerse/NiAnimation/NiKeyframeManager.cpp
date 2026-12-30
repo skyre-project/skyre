@@ -71,7 +71,7 @@ struct Struct_140f7d930_map {
 };
 static_assert(sizeof(Struct_140f7d930_map) == 0x28, "Struct_140f7d930_map layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" char DAT_141a59870[];
@@ -84,8 +84,8 @@ extern "C" void* crt_memset(void* dst, int val, unsigned long long n);
 namespace {
 struct TagScope {
     unsigned old;
-    TagScope(unsigned v) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    TagScope(unsigned v) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 // Opaque_140f7dc40_slots: an object the code only passes on; src: SHAPE (class not known)
@@ -108,8 +108,8 @@ static_assert(sizeof(Struct_140f7dc40_table) == 0x28, "Struct_140f7dc40_table la
 namespace {
 struct TagScope_140f7dc40 {
     unsigned old;  // src: GUESS (medium) saved previous alloc tag
-    TagScope_140f7dc40(unsigned v /* src: GUESS (medium) new alloc tag */) : old(core1_tlsAllocTag) { core1_tlsAllocTag = v; }
-    ~TagScope_140f7dc40() { core1_tlsAllocTag = old; }
+    TagScope_140f7dc40(unsigned v /* src: GUESS (medium) new alloc tag */) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope_140f7dc40() { tls_memContext = old; }
 };
 }
 

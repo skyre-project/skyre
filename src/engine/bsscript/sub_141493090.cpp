@@ -27,15 +27,15 @@ struct Struct_141493090_node {
 };
 static_assert(sizeof(Struct_141493090_node) == 0x38, "Struct_141493090_node layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" __declspec(dllimport) int _stricmp(const char* a, const char* b);
 
 extern "C" unsigned sub_141493090(Struct_141492010* node /* src: GUESS (medium) */, const char** name /* src: GUESS (medium) */) {
-    unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (medium)
-    core1_tlsAllocTag = 0x14;
+    unsigned savedTag = tls_memContext;  // src: GUESS (medium)
+    tls_memContext = 0x14;
     unsigned result = 0xFFFFFFFFu;  // src: GUESS (medium)
     if (!node) {
-        core1_tlsAllocTag = savedTag;
+        tls_memContext = savedTag;
         return 0xFFFFFFFFu;
     }
     do {
@@ -80,6 +80,6 @@ extern "C" unsigned sub_141493090(Struct_141492010* node /* src: GUESS (medium) 
         }
         node = (Struct_141492010*)node->parentType;
     } while (node);
-    core1_tlsAllocTag = savedTag;
+    tls_memContext = savedTag;
     return result;
 }

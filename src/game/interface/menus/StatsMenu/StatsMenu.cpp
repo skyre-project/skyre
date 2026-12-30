@@ -489,7 +489,7 @@ extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" int crt_atexit(void (*func)(void));  // 1415a7930
 extern "C" void AtExit_SharedRandomGenerator(void);  // 14173f640
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char vtbl_1417e1408[];
 extern "C" char vtbl_1417e16e8[];
 extern "C" char vtbl_1419803c0[];
@@ -645,7 +645,7 @@ __forceinline void updateScene(char* self) {
         if (g && !g->unk30) {
             IAnimationGraphManagerHolder_SetAnimationGraphTargets_53cb0(n, g);
             IAnimationGraphManagerHolder_UpdateAnimationGraphManager_53f00(n, 0.0f);
-            if (ImageSpaceEffectTemporalAA_Render_guard > boot_tls2a08) {
+            if (ImageSpaceEffectTemporalAA_Render_guard > _Init_thread_epoch) {
                 crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);
                 if (ImageSpaceEffectTemporalAA_Render_guard == -1) {
                     MersenneTwister_ctor(g_MersenneTwister);
@@ -2392,7 +2392,7 @@ void StatsMenu::InitSkills() {
 
         FxResponseArgs1 resp;
         const char* defStr = sLanguage_General;  // src: GUESS (low)
-        if (StatsMenu_InitSkills_guard > boot_tls2a08) {
+        if (StatsMenu_InitSkills_guard > _Init_thread_epoch) {
             crt_Init_thread_header(&StatsMenu_InitSkills_guard);
             if (StatsMenu_InitSkills_guard == -1) {
                 FixedStrings_ctor(g_FixedStrings);

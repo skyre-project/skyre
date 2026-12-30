@@ -77,7 +77,7 @@ struct Struct_140883b10_proc {
 static_assert(sizeof(Struct_140883b10_proc) == 0xE0, "Struct_140883b10_proc layout");
 }
 extern "C" unsigned _tls_index;
-extern "C" __declspec(thread) char* tls_6a0;
+extern "C" __declspec(thread) char* tls_currentThread;
 extern "C" float DAT_1418e0cd4;
 extern "C" float DAT_14191c7b8;
 extern "C" float DAT_1419675c0;

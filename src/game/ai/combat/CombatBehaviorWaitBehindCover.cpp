@@ -49,12 +49,12 @@ struct Struct_1408d42a0_tlsBlock {
 static_assert(sizeof(Struct_1408d42a0_tlsBlock) == 0x160, "Struct_1408d42a0_tlsBlock layout");
 }
 namespace {
-// Struct_1408d42a0_unk_tls6a0: the part of an object this function uses; src: SHAPE (a view, class not known)
-struct Struct_1408d42a0_unk_tls6a0 {
+// Struct_1408d42a0_currentThread: the part of an object this function uses; src: SHAPE (a view, class not known)
+struct Struct_1408d42a0_currentThread {
     unsigned char _pad_0[0x158];
     char* behaviorContext;  // 158  src: GUESS (low)
 };
-static_assert(sizeof(Struct_1408d42a0_unk_tls6a0) == 0x160, "Struct_1408d42a0_unk_tls6a0 layout");
+static_assert(sizeof(Struct_1408d42a0_currentThread) == 0x160, "Struct_1408d42a0_currentThread layout");
 }
 namespace {
 // Struct_1408d42a0_slotPtr_unk00: a record only this function uses, as far as it is known; src: SHAPE (pointee of Struct_1408d42a0_slotPtr::unk00; class not known)
@@ -104,7 +104,7 @@ extern "C" float DAT_1420a2698;
 extern "C" float DAT_14324430c;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" __declspec(thread) char* unk_tls6a0;
+extern "C" __declspec(thread) char* tls_currentThread;
 namespace {
 
 struct HandlePair {
@@ -183,7 +183,7 @@ extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuff
 void CombatBehaviorWaitBehindCover::Enter() {
     SKD_FN(1408d42a0);
     CombatBehaviorWaitBehindCover* outRef /* src: GUESS (low) */ = this;
-    Struct_1408d42a0_tlsBlock* tlsBlock = (Struct_1408d42a0_tlsBlock*)unk_tls6a0;  // src: GUESS (medium)
+    Struct_1408d42a0_tlsBlock* tlsBlock = (Struct_1408d42a0_tlsBlock*)tls_currentThread;  // src: GUESS (medium)
     Struct_14087fad0* aiState = (Struct_14087fad0*)((Struct_1408d42a0_unk158*)tlsBlock->behaviorContext)->combatController;  // src: GUESS (low)
     HandlePair hp;  // src: GUESS (medium)
     if (aiState->cacheCount) {
@@ -200,7 +200,7 @@ void CombatBehaviorWaitBehindCover::Enter() {
     if (hp.handle) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&hp.handle, &guard.p);
         ptr = (Actor*)guard.p;
-        tlsBlock = (Struct_1408d42a0_tlsBlock*)unk_tls6a0;
+        tlsBlock = (Struct_1408d42a0_tlsBlock*)tls_currentThread;
     }
 
     Struct_1408d42a0_slotPtr* slotPtr;  // src: GUESS (medium)
@@ -230,7 +230,7 @@ void CombatBehaviorWaitBehindCover::Enter() {
         pos[1] -= dy;
         pos[2] -= dz;
 
-        char* newObj = (char*)new AllocObj(((Struct_1408d42a0_unk158_b*)(((Struct_1408d42a0_unk_tls6a0*)unk_tls6a0)->behaviorContext))->combatController, 3);  // src: GUESS (medium)
+        char* newObj = (char*)new AllocObj(((Struct_1408d42a0_unk158_b*)(((Struct_1408d42a0_currentThread*)tls_currentThread)->behaviorContext))->combatController, 3);  // src: GUESS (medium)
         NiRefObject* oldObj = (NiRefObject*)outRef->aimController;  // src: GUESS (medium)
         if (((char*)oldObj) != newObj) {
             if (newObj)
@@ -259,7 +259,7 @@ void CombatBehaviorWaitBehindCover::Enter() {
     outRef->waitTimer.startTime = AITimer_fTimer;
     outRef->waitTimer.targetTime = f;
     if (*(char*)&slotPtr->coverLocation->unk94 & 1) {
-        CombatController_ForceStance(*(char**)&((Struct_1408d42a0_unk158_b*)(((Struct_1408d42a0_unk_tls6a0*)unk_tls6a0)->behaviorContext))->combatController, 1);
+        CombatController_ForceStance(*(char**)&((Struct_1408d42a0_unk158_b*)(((Struct_1408d42a0_currentThread*)tls_currentThread)->behaviorContext))->combatController, 1);
     }
 }
 

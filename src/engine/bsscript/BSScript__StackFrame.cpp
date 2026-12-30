@@ -67,7 +67,7 @@ struct Struct_14149c7d0_DAT_143259160 {
 };
 static_assert(sizeof(Struct_14149c7d0_DAT_143259160) == 0x10, "Struct_14149c7d0_DAT_143259160 layout");
 }
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char DAT_143259160[];
 extern "C" int DAT_143259170;
 extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
@@ -287,7 +287,7 @@ struct Q {
     void* p;
 };
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void* vtbl_141b24730[];
 extern "C" void* vtbl_1420d6588[];
 extern "C" void* DAT_1433d38c8;
@@ -324,7 +324,7 @@ struct TagScope {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }
@@ -398,8 +398,8 @@ extern "C" void* BSScript_GetNoneVariable(void);  // 1409f1e30
 namespace {
 struct TagScope_1414a1bf0 {
     unsigned old;  // src: GUESS (medium) (saved alloc tag, restored on scope exit)
-    TagScope_1414a1bf0() : old(core1_tlsAllocTag) { core1_tlsAllocTag = 0x14; }
-    ~TagScope_1414a1bf0() { core1_tlsAllocTag = old; }
+    TagScope_1414a1bf0() : old(tls_memContext) { tls_memContext = 0x14; }
+    ~TagScope_1414a1bf0() { tls_memContext = old; }
 };
 
 __forceinline unsigned long long* tabBase_1414a1bf0(char* ownerArg /* src: GUESS (medium) */) {
@@ -456,7 +456,7 @@ BSScript__StackFrame* BSScript__StackFrame::StackFrame(Struct_14149c7d0* owner /
     unsigned i = 0;  // src: GUESS (medium) slot index
     if (count) {
         do {
-            if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > boot_tls2a08) {
+            if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > _Init_thread_epoch) {
                 crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
                 if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
                     *(unsigned long long*)(BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant) = 0;
@@ -1023,7 +1023,7 @@ after_type:
             }
         }
 
-        if (BSScript_StackFrame_LoadFrame_guard > boot_tls2a08) {
+        if (BSScript_StackFrame_LoadFrame_guard > _Init_thread_epoch) {
             ((void (*)(int* guard))crt_Init_thread_header)(&BSScript_StackFrame_LoadFrame_guard);
             if (BSScript_StackFrame_LoadFrame_guard == -1) {
                 BSFixedString_ctor_b0f90(&g_strSavegame, "<savegame>");
@@ -1373,7 +1373,7 @@ void BSScript__StackFrame::Clear() {
     unsigned i = 0;  // src: GUESS (high) (slot loop index)
     if (rec->size) {
         do {
-            if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > boot_tls2a08) {
+            if (BSScript_LinkerProcessor_ConvertObjectVariables_guard > _Init_thread_epoch) {
                 crt_Init_thread_header(&BSScript_LinkerProcessor_ConvertObjectVariables_guard);
                 if (BSScript_LinkerProcessor_ConvertObjectVariables_guard == -1) {
                     *(unsigned long long*)(BSScript_LinkerProcessor_ConvertObjectVariables_static_pVariant) = 0;

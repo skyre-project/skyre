@@ -62,7 +62,7 @@ struct Struct_1410b8620_rtti {
 static_assert(sizeof(Struct_1410b8620_rtti) == 0x10, "Struct_1410b8620_rtti layout");
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 extern "C" void* vtbl_141864f48[];
 extern "C" void* vtbl_141864f78[];
@@ -97,7 +97,7 @@ struct TagScope {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        unsigned* p = &core1_tlsAllocTag;
+        unsigned* p = &tls_memContext;
         slot = p;
         old = *p;
         *p = tag;

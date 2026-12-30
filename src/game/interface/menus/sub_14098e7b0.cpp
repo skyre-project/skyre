@@ -25,7 +25,7 @@ struct Struct_14098e7b0_obj {
 static_assert(sizeof(Struct_14098e7b0_obj) == 0x14, "Struct_14098e7b0_obj layout");
 }
 struct UIMessageQueue;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" InterfaceStrings* DAT_1421a05c8;  // class: InterfaceStrings (src: COMMONLIB InterfaceStrings::Singleton; layout checked against the original constructor)
 extern "C" UIMessageQueue* DAT_1421a05c0;
 
@@ -42,7 +42,7 @@ struct TagScope {  // src: GUESS (medium)
 }
 
 extern "C" void sub_14098e7b0(Struct_140a670e0* source /* src: GUESS (low) */, unsigned char flag /* src: GUESS (medium) */) {
-    TagScope tag(&core1_tlsAllocTag, 0x46);  // src: GUESS (medium)
+    TagScope tag(&tls_memContext, 0x46);  // src: GUESS (medium)
     Struct_14098e7b0_obj* obj = (Struct_14098e7b0_obj*)BSTCreateFactoryManager_BSFixedString_IUIMessageData_16_Create(&g_pInterfaceStrings->kinectStateData);  // src: GUESS (medium)
     obj->messageType = (flag ^ 1) + 9;
     BSFixedString_assign_b11e0(((Struct_14098e7b0_obj_2*)obj)->stateName, source);

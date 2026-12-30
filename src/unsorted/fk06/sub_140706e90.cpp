@@ -72,7 +72,7 @@ enum Outcome {
 
 }  // namespace
 
-extern "C" __declspec(thread) unsigned int core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned int tls_memContext;
 extern "C" int* DAT_1420b7dc0[];  // for each package type the list of its procedures
 extern "C" int DAT_14209fdd0;  // how many may be on their way to the player
 extern "C" char* DAT_1421a05d0;  // the calendar
@@ -124,8 +124,8 @@ namespace {
 // What the thread allocates during the scope is counted under this tag.
 struct AllocationTag {
     unsigned int previous;
-    __forceinline explicit AllocationTag(unsigned int tag) : previous(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~AllocationTag() { core1_tlsAllocTag = previous; }
+    __forceinline explicit AllocationTag(unsigned int tag) : previous(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~AllocationTag() { tls_memContext = previous; }
 };
 
 __forceinline unsigned int SitSleepStateOf(const Actor* actor) { return actor->actorState1.lifeState >> 14 & 0xF; }

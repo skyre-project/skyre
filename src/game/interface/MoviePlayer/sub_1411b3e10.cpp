@@ -5,13 +5,13 @@
 
 extern "C" char Movie_Update(MoviePlaybackEntry* obj, void* a2, char forceContinue, int skipBlit);  // 1411b2050
 
-extern "C" __declspec(thread) unsigned tls_tag_768;
+extern "C" __declspec(thread) unsigned tls_memContext;
 
 namespace {
 struct TagScope {
     unsigned* slot;
     unsigned old;
-    TagScope() : slot(&tls_tag_768), old(tls_tag_768) { *slot = 0x49; }
+    TagScope() : slot(&tls_memContext), old(tls_memContext) { *slot = 0x49; }
     ~TagScope() { *slot = old; }
 };
 }

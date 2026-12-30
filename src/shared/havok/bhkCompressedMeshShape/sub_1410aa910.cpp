@@ -15,15 +15,15 @@ struct ArrData {
 };
 }
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void hkArrayUtil_reserve(void* alloc, void* d, int count, int elemSize);  // 140aa36f0
 extern "C" char DAT_1420bce08[];
 
 typedef int (*StreamRead)(void* s, void* dst, int n, int* elemSize, int flag);
 
 extern "C" int sub_1410aa910(NiStream* self /* src: GUESS (high) */, ArrData* array /* src: GUESS (high) */) {
-    unsigned oldTag = core1_tlsAllocTag;  // src: GUESS (medium) saved TLS tag, restored on exit
-    core1_tlsAllocTag = 0x2f;
+    unsigned oldTag = tls_memContext;  // src: GUESS (medium) saved TLS tag, restored on exit
+    tls_memContext = 0x2f;
     array->n = 0;
     int cap = array->cap;  // src: GUESS (medium) current capacity word, high bit = unowned
     if (cap >= 0) {
@@ -52,6 +52,6 @@ extern "C" int sub_1410aa910(NiStream* self /* src: GUESS (high) */, ArrData* ar
         elemSize = 1;
         *(int*)&s->_absoluteCurrentPos += (((StreamRead)s->_readFn))(s, array->p, count, &elemSize, 1);
     }
-    core1_tlsAllocTag = oldTag;
+    tls_memContext = oldTag;
     return count + 4;
 }

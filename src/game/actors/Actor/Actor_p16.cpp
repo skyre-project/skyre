@@ -527,7 +527,7 @@ struct Opaque_1407d9cd0_actionTarget;
 extern "C" char DAT_141b58020[];
 extern "C" char DAT_14219e540[];
 extern "C" int DAT_14219e548;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" void crt_Init_thread_header(int* guard);  // 1415a7d0c
 extern "C" void crt_Init_thread_footer(int* guard);  // 1415a7cac
 extern "C" int crt_atexit(void (*func)());  // 1415a7930
@@ -1465,7 +1465,7 @@ char Actor::SetProcessValue(unsigned* valueRef /* src: GUESS (low) */, char with
 bool Actor::CanSendInteractionStopEvent(void* actionTarget__p, Struct_140547a50* dispatchArg /* src: GUESS (low) */) {
     SKD_FN(1407d9cd0);
     Opaque_1407d9cd0_actionTarget* actionTarget /* src: GUESS (low) */ = (Opaque_1407d9cd0_actionTarget*)actionTarget__p;
-    if (PathFollowerStatePlayIdle_LoadGame_guard > boot_tls2a08) {
+    if (PathFollowerStatePlayIdle_LoadGame_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&PathFollowerStatePlayIdle_LoadGame_guard);
         if (PathFollowerStatePlayIdle_LoadGame_guard == -1) {
             ((void (*)(void*, void*))BSFixedString_ctor_b0f90)(PathFollowerStatePlayIdle_LoadGame_static_BSFixedString, str_Empty_19);

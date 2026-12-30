@@ -46,7 +46,7 @@ struct TagScope_140fc68c0 {
     unsigned* slot;
     unsigned old;
     explicit TagScope_140fc68c0(unsigned v) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = v;
     }

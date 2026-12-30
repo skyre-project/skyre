@@ -13,7 +13,7 @@ extern "C" long long DAT_1432507f8;
 extern "C" char DAT_143250800;
 extern "C" volatile int DAT_143250808;
 
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 extern "C" char* BSTArrayBase_ctor(char* a);  // 140ce0970
 extern "C" char* BSTArrayHeapAllocator_ctor(char* a);  // 140ce0cb0
@@ -24,7 +24,7 @@ extern "C" void sub_14179fc30(void);
 
 extern "C" void* sub_1407c35d0() {
     try {
-        if (GetAIStaticData_guard > boot_tls2a08) {
+        if (GetAIStaticData_guard > _Init_thread_epoch) {
             crt_Init_thread_header(&GetAIStaticData_guard);
             if (GetAIStaticData_guard == -1) {
                 BSTArrayHeapAllocator_ctor(GetAIStaticData_static_data);

@@ -4,7 +4,7 @@
 #include <intrin.h>
 
 // Module TLS +0x768: the allocation-tag word.
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 // CRT thread-safe-static epoch (module TLS +0x2a08 in retail).
 extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" void _Init_thread_header(int*);
@@ -23,13 +23,13 @@ namespace {
 struct TagScopeP {
     unsigned* p;
     unsigned old;
-    __forceinline TagScopeP(unsigned v) { p = &core1_tlsAllocTag; old = *p; *p = v; }
+    __forceinline TagScopeP(unsigned v) { p = &tls_memContext; old = *p; *p = v; }
     __forceinline ~TagScopeP() { *p = old; }
 };
 // alloc-tag scope, value form
 struct TagScopeV {
     unsigned old;
-    __forceinline TagScopeV(unsigned v) { old = core1_tlsAllocTag; core1_tlsAllocTag = v; }
-    __forceinline ~TagScopeV() { core1_tlsAllocTag = old; }
+    __forceinline TagScopeV(unsigned v) { old = tls_memContext; tls_memContext = v; }
+    __forceinline ~TagScopeV() { tls_memContext = old; }
 };
 }

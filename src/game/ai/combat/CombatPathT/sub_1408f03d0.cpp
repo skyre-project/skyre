@@ -4,7 +4,7 @@
 #include "global_names.h"  // global names
 extern "C" unsigned DAT_143255a18;
 extern "C" int DAT_143255a1c;
-extern "C" __declspec(thread) int boot_tls2a08;  // _Init_thread_epoch
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" char DAT_141954448[];
 extern "C" unsigned BSCRC32_Hash(const char* s) throw(...);  // 140854f50
 extern "C" unsigned CombatPathRequestStandard_GetHash(void) throw(...);  // 1408f0ab0

@@ -403,10 +403,10 @@ extern "C" void BSSimpleList_delete_7bfd0(long long, int);  // 14017bfd0
 struct TagScope68 {
     unsigned saved;
     TagScope68() {
-        saved = h5_tlsAllocTag;
-        h5_tlsAllocTag = 0x68;
+        saved = tls_memContext;
+        tls_memContext = 0x68;
     }
-    ~TagScope68() { h5_tlsAllocTag = saved; }
+    ~TagScope68() { tls_memContext = saved; }
 };
 extern "C" char DAT_14219e538[];
 extern "C" long long* ExtraDataList_SetStartingPositionPtr(long long, TESObjectREFR*);  // 14015f5a0

@@ -58,7 +58,7 @@ extern "C" void BaseFormComponent_dtor_f3720(void** a);  // 1401f3720
 struct BSStringPool__Entry;
 extern "C" void TESObject_dtor_76980(void** a);  // 140276980
 extern "C" void BSFixedString_Release(clib::BSFixedString* str);  // 140eb1100
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" void BGSDestructibleObjectForm_LoadChunk(char* self, TESFile* rec);  // 1401d2790
 extern "C" unsigned* BGSKeywordForm_Load(char* self, TESFile* s);  // 1401d87b0
 extern "C" void BGSMessageIcon_LoadMessageIcon(char* a, __int64 aw2);  // 1401d9240
@@ -76,11 +76,11 @@ extern "C" void MemoryManager_AutoScrapBuffer_dtor(unsigned long long* pp);  // 
 namespace {
 struct TagScope {
     unsigned old;
-    __forceinline TagScope(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -121,7 +121,7 @@ extern "C" char DAT_14219e048[];
 extern "C" int DAT_14219e520;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 
 struct BSString {
@@ -405,7 +405,7 @@ NiAVObject* TESAmmo::Clone3D(TESObjectREFR* ref, bool arg3) {
         }
         if (arrowIdx < iMaxArrowsInQuiver) {
             if (arrowIdx == 1) {
-                if (StatsMenu_InitSkills_guard > boot_tls2a08) {
+                if (StatsMenu_InitSkills_guard > _Init_thread_epoch) {
                     InitGuard ig(&StatsMenu_InitSkills_guard);
                     if (StatsMenu_InitSkills_guard == -1) {
                         FixedStrings_ctor(g_FixedStrings);

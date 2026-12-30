@@ -18,7 +18,7 @@ bool TESFile_ReadChunkHeader_cf2e0(void* self);                       // ReadSub
 void TESFile_SeekRaw(void* self, unsigned off, int whence);  // raw seek
 unsigned TESFile_ReadRaw(void* self, void* dst, unsigned n); // raw read
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // module TLS +0x768
+extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
 namespace {
 static __forceinline void* esm1_alloc(unsigned long long n) {
   if (DAT_14369ac98 != 2) MemoryManager_OneTimeInit(&DAT_14369a810, &DAT_14369ac98);
@@ -30,7 +30,7 @@ static __forceinline void esm1_free(void* p) {
 }
 struct TagScope {
   unsigned old;
-  __forceinline TagScope(unsigned v) { old = core1_tlsAllocTag; core1_tlsAllocTag = v; }
-  __forceinline ~TagScope() { core1_tlsAllocTag = old; }
+  __forceinline TagScope(unsigned v) { old = tls_memContext; tls_memContext = v; }
+  __forceinline ~TagScope() { tls_memContext = old; }
 };
 }

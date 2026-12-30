@@ -37,7 +37,7 @@ struct Opaque_140a30790_unused;
 // Opaque_140a30740_unused: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140a30740_unused;
 
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_1419a2720[];  // NativeFunction1<StaticFunctionTag,float,float>
 extern "C" char vtbl_1419a27e0[];  // NativeFunction1<StaticFunctionTag,int,float>
 extern "C" char vtbl_1419a28a0[];  // NativeFunction2<StaticFunctionTag,float,float,float>
@@ -66,7 +66,7 @@ extern "C" float Papyrus_Math_tan(BSScript__Internal__VirtualMachine* a1, unsign
 namespace {
 struct TagScope {
     unsigned old;  // src: GUESS (medium) (saved TLS alloc tag)
-    ~TagScope() { core1_tlsAllocTag = old; }
+    ~TagScope() { tls_memContext = old; }
 };
 
 __forceinline unsigned long long Var(unsigned ty /* src: GUESS (medium) */) {
@@ -89,12 +89,12 @@ struct NF {
         BSScript_NF_util_NativeFunctionBase_ctor(this, name, "Math", 1, np);
         *(const void**)d = vt;
         ((Struct_140a30a20_NF_d*)d)->unk50 = fn;
-        unsigned old = core1_tlsAllocTag;  // src: GUESS (medium) (saved TLS tag)
-        core1_tlsAllocTag = 0x14;
+        unsigned old = tls_memContext;  // src: GUESS (medium) (saved TLS tag)
+        tls_memContext = 0x14;
         ((Struct_140a30a20_NF_d*)d)->unk28 = Var(ret);
         ((Struct_NF_unk30_2*)(((Struct_140a30a20_NF_d*)d)->unk30))->unk08 = Var(p1);
         if (p2) *(unsigned long long*)(((Struct_140a30a20_NF_d*)d)->unk30 + 0x18) = Var(p2);
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }
@@ -111,8 +111,8 @@ typedef void (*FlagFn)(void*, const char*, const char*, unsigned char);
 
 extern "C" void sub_140a30a20(unsigned long long* vm /* src: GUESS (medium) */) {
     TagScope outer;  // src: GUESS (medium) (restores the TLS tag on exit)
-    outer.old = core1_tlsAllocTag;
-    core1_tlsAllocTag = 0x14;
+    outer.old = tls_memContext;
+    tls_memContext = 0x14;
     REG("abs", Papyrus_Math_abs, vtbl_1419a2720, 1, 4, 4, 0)
     REG("acos", Papyrus_Math_acos, vtbl_1419a2720, 1, 4, 4, 0)
     REG("asin", Papyrus_Math_asin, vtbl_1419a2720, 1, 4, 4, 0)

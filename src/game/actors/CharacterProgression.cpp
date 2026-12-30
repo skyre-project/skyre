@@ -62,7 +62,7 @@ extern "C" const char* DAT_1420acdd0;
 extern "C" unsigned int DAT_1420b3a9c;
 extern "C" char DAT_1431dfd00[];
 extern "C" int DAT_1431dfd68;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 struct InitGuard {
     int* g;
@@ -170,7 +170,7 @@ void CharacterProgression::UseSkill(unsigned int skillId /* src: GUESS (high) */
         char eventData[8];  // src: GUESS (low) story event payload
         sub_140530970(eventData, (char*)(uintptr_t)skillId);
 
-        if (Papyrus_Actor_SetRelationshipRank_guard > boot_tls2a08) {
+        if (Papyrus_Actor_SetRelationshipRank_guard > _Init_thread_epoch) {
             InitGuard guard;
             crt_Init_thread_header(&Papyrus_Actor_SetRelationshipRank_guard);
             guard.g = &Papyrus_Actor_SetRelationshipRank_guard;

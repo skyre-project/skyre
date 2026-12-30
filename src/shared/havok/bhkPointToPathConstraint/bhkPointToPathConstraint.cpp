@@ -57,13 +57,13 @@ struct TagScope_141103cd0 {
     ~TagScope_141103cd0() { *p = old; }
 };
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 // module TLS +0x768
 namespace {
 struct TagScope_141103dc0 {
     unsigned* slot;
     unsigned old;
-    explicit TagScope_141103dc0(unsigned v) : slot(&core1_tlsAllocTag), old(*slot) { *slot = v; }
+    explicit TagScope_141103dc0(unsigned v) : slot(&tls_memContext), old(*slot) { *slot = v; }
     ~TagScope_141103dc0() { *slot = old; }
 };
 }

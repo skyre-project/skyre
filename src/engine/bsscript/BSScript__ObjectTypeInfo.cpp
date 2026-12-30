@@ -194,7 +194,7 @@ struct TagScope_141492e00 {
     unsigned* ptr;
     unsigned old;
     __forceinline TagScope_141492e00(unsigned tag) {
-        ptr = &core1_tlsAllocTag;
+        ptr = &tls_memContext;
         old = *ptr;
         *ptr = tag;
     }
@@ -800,8 +800,8 @@ bool BSScript__ObjectTypeInfo::GetNameForVariable(char** out /* src: GUESS (low)
 long long BSScript__ObjectTypeInfo::ConstructObjectMemberVars(unsigned long long* outArray /* src: GUESS (medium) */) {
     SKD_FN(141492ef0);
     BSScript__ObjectTypeInfo* table /* src: GUESS (medium) */ = this;
-    unsigned saved = core1_tlsAllocTag;  // src: GUESS (medium)
-    core1_tlsAllocTag = 0x16;
+    unsigned saved = tls_memContext;  // src: GUESS (medium)
+    tls_memContext = 0x16;
     Struct_141492ef0_node* node = (Struct_141492ef0_node*)table;  // src: GUESS (medium)
     unsigned long long* out = outArray;  // src: GUESS (medium)
     unsigned long long* outCursor = outArray;  // src: GUESS (medium)
@@ -839,7 +839,7 @@ long long BSScript__ObjectTypeInfo::ConstructObjectMemberVars(unsigned long long
         }
         node = (Struct_141492ef0_node*)node->next;
     } while (node);
-    core1_tlsAllocTag = saved;
+    tls_memContext = saved;
     return result;
 }
 

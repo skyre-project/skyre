@@ -67,12 +67,12 @@ struct TagScope_14015f490 {
     ~TagScope_14015f490() { *p = old; }
 };
 }
-extern "C" __declspec(thread) unsigned int tls_tag_768;
+extern "C" __declspec(thread) unsigned int tls_memContext;
 namespace {
 struct TagScope_14015f5a0 {
     int* slot;
     int old;
-    TagScope_14015f5a0() : slot((int*)&tls_tag_768), old(*(int*)&tls_tag_768) { *slot = 0x61; }
+    TagScope_14015f5a0() : slot((int*)&tls_memContext), old(*(int*)&tls_memContext) { *slot = 0x61; }
     ~TagScope_14015f5a0() { *slot = old; }
 };
 }
@@ -118,11 +118,10 @@ struct LockGuard {
 extern "C" void* ExtraDataList_Add(char* self, BSExtraData* arg);  // 14017e0e0
 extern "C" char DAT_1417e9cf8[];
 namespace {
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // module TLS +0x768
 struct TagScope_140161b30 {
     unsigned* slot;
     unsigned old;
-    TagScope_140161b30(unsigned v) : slot(&core1_tlsAllocTag), old(*slot) { *slot = v; }
+    TagScope_140161b30(unsigned v) : slot(&tls_memContext), old(*slot) { *slot = v; }
     ~TagScope_140161b30() { *slot = old; }
 };
 }
@@ -131,10 +130,10 @@ namespace {
 struct TagScope_1401622d0 {
     unsigned old;
     TagScope_1401622d0(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_1401622d0() { core1_tlsAllocTag = old; }
+    ~TagScope_1401622d0() { tls_memContext = old; }
 };
 struct AutoLock_1401622d0 {
     void* p;
@@ -172,7 +171,7 @@ struct TagScope_140163110 {
     unsigned int* ptr;  // src: GUESS (low)
     unsigned int old;  // src: GUESS (low)
     __forceinline TagScope_140163110(unsigned int tag) {
-        ptr = &core1_tlsAllocTag;
+        ptr = &tls_memContext;
         old = *ptr;
         *ptr = tag;
     }
@@ -187,10 +186,10 @@ namespace {
 struct TagScope_140163cf0 {
     unsigned old;  // src: GUESS (medium) saved previous alloc tag
     TagScope_140163cf0(unsigned v /* src: GUESS (medium) */) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope_140163cf0() { core1_tlsAllocTag = old; }
+    ~TagScope_140163cf0() { tls_memContext = old; }
 };
 struct AutoLock_140163cf0 {
     void* p;  // src: GUESS (medium) held lock pointer

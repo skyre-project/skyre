@@ -35,7 +35,7 @@ struct Struct_140196d50_prev {
 static_assert(sizeof(Struct_140196d50_prev) == 0x18, "Struct_140196d50_prev layout");
 }
 
-extern "C" __declspec(thread) unsigned char boot_tls5d1;
+extern "C" __declspec(thread) unsigned char tls_removeReferencesFromMap;
 
 extern "C" void BSReadWriteLock_LockForWrite(void*);  // 140ce32d0: BSReadWriteLock::LockForWrite
 extern "C" void BSReadWriteLock_UnlockForWrite(void*);  // 140ce3520: BSReadWriteLock::UnlockForWrite
@@ -44,7 +44,7 @@ extern "C" int* _errno(void);
 extern "C" void _invalid_parameter_noinfo(void);
 
 extern "C" void sub_140196d50(Struct_140195980* self /* src: GUESS (medium) */, int* key /* src: GUESS (medium) */) {
-    if ((char)boot_tls5d1 == 0)
+    if ((char)tls_removeReferencesFromMap == 0)
         return;
 
     long long lock = (long long)self + 0xa0;  // src: GUESS (high)

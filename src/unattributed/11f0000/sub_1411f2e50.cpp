@@ -76,11 +76,11 @@ extern "C" char BSTaskletManager_CreateTaskGroup(BSTaskletManager* self, void* o
 extern "C" unsigned char BSTaskletManager_OpenTaskGroup(BSTaskletManager* a, void* b);  // 140ec3a30
 
 namespace {
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;  // module TLS +0x768
+extern "C" __declspec(thread) unsigned tls_memContext;  // module TLS +0x768
 struct TagScope {
     unsigned* slot;  // src: GUESS (low)
     unsigned old;  // src: GUESS (low)
-    explicit TagScope(unsigned v) : slot(&core1_tlsAllocTag), old(*slot) { *slot = v; }
+    explicit TagScope(unsigned v) : slot(&tls_memContext), old(*slot) { *slot = v; }
     ~TagScope() { *slot = old; }
 };
 }

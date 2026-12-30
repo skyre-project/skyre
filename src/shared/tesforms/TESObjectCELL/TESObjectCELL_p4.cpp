@@ -262,7 +262,7 @@ struct TagScope_1402c8fe0 {
     unsigned* p;
     unsigned old;
     __forceinline TagScope_1402c8fe0(unsigned tag) {
-        p = &core1_tlsAllocTag;
+        p = &tls_memContext;
         old = *p;
         *p = tag;
     }
@@ -298,10 +298,10 @@ namespace {
 struct TagScope_1402cc340 {
     unsigned old;
     __forceinline TagScope_1402cc340(unsigned v) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    __forceinline ~TagScope_1402cc340() { core1_tlsAllocTag = old; }
+    __forceinline ~TagScope_1402cc340() { tls_memContext = old; }
 };
 struct Lock {
     volatile unsigned owner;
@@ -670,8 +670,8 @@ struct Struct_1402d77d0_lVar11_a {
 // locals: src: GUESS (confidence: medium) (named from their use)
 void TESObjectCELL::AttachReference3D(TESObjectREFR* placedRef /* src: GUESS (medium) */) {
     SKD_FN(1402d77d0);
-    unsigned saved = core1_tlsAllocTag;
-    core1_tlsAllocTag = 0x6a;
+    unsigned saved = tls_memContext;
+    tls_memContext = 0x6a;
     NiNode* attachPoint = 0;
     unsigned char local_res20 = 0;
     long long lVar11, lVar12;
@@ -965,8 +965,8 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* placedRef /* src: GUESS (me
             if ((((Struct_TESNPC_faceNPC*)placedRef->data.objectReference)->unkEC & 0x1c8) != 0) {
                 char npcRefHandle[4];
                 long long u = (long long)placedRef->GetHandle((unsigned*)npcRefHandle);
-                unsigned s = core1_tlsAllocTag;
-                core1_tlsAllocTag = 0x6a;
+                unsigned s = tls_memContext;
+                tls_memContext = 0x6a;
                 long long* npcRef = 0;
                 BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)u, (Struct_14017be10*)&npcRef);
                 long long* shapeSource = npcRef;
@@ -977,7 +977,7 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* placedRef /* src: GUESS (me
                         BSTArray_unsigned_int_Add((long long)this->loadedData + 0x58, u);
                 }
                 if (shapeSource != 0) RelRef5(shapeSource);
-                core1_tlsAllocTag = s;
+                tls_memContext = s;
             }
         }
     }
@@ -994,8 +994,8 @@ afterDispatch:
             waterHandle = BSUntypedPointerHandle_16_10_hNull;
         else
             CreateRefHandle(&waterHandle, (long long*)placedRef);
-        unsigned s = core1_tlsAllocTag;
-        core1_tlsAllocTag = 0x6a;
+        unsigned s = tls_memContext;
+        tls_memContext = 0x6a;
         lVar11 = (long long)this->loadedData;
         if (lVar11 != 0 && waterHandle != 0) {
             if (((Struct_1402d77d0_lVar11*)lVar11)->waterHandle != 0) {
@@ -1010,7 +1010,7 @@ afterDispatch:
             }
             ((Struct_1402d77d0_lVar11*)lVar11)->waterHandle = waterHandle;
         }
-        core1_tlsAllocTag = s;
+        tls_memContext = s;
         if (TES_IsCellLoaded(g_tes, this, 1) != 0) placedRef->AddWaterRefToWaterSystem();
     }
 
@@ -1072,8 +1072,8 @@ afterShadow:
     if (TESObjectREFR_IsDecalRef((long long*)placedRef) != 0 && TESForm_IsCreated((long long*)placedRef) == 0) {
         char decalRefHandle[8];
         long long u = (long long)placedRef->GetHandle((unsigned*)decalRefHandle);
-        unsigned s = core1_tlsAllocTag;
-        core1_tlsAllocTag = 0x6a;
+        unsigned s = tls_memContext;
+        tls_memContext = 0x6a;
         Struct_1402d77d0_dn* decalRef = 0;
         BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)u, (Struct_14017be10*)&decalRef);
         Struct_1402d77d0_dn* decalRoot = decalRef;
@@ -1082,12 +1082,12 @@ afterShadow:
             BSTArray_unsigned_int_Add((long long)this->loadedData + 0x130, u);
         }
         if (decalRoot != 0) RelRef5((long long*)decalRoot);
-        core1_tlsAllocTag = s;
+        tls_memContext = s;
         ((Struct_TESObjectCELL_loadedData*)this->loadedData)->decalsQueued = 1;
     }
 
 end:
-    core1_tlsAllocTag = saved;
+    tls_memContext = saved;
 }
 
 // sub_1402c2e60  name: TESObjectCELL::EnumReferencesCloseToPoint  // src: LE_MAP (?EnumReferencesCloseToPoint@TESObjectCELL@@QAE_NABVNiPoint3@@M0MP6A_NPAVTESObjectREFR@@J@ZJ@Z, LE matcher callgraph_seq candidate, its LE name = the FO4 name (folded key); FO4 side agrees: FO4 candidate rank 1)

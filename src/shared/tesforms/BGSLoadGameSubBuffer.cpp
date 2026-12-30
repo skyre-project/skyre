@@ -124,10 +124,10 @@ namespace {
 struct TagScope {
     unsigned saved;
     TagScope() {
-        saved = core1_tlsAllocTag;
-        core1_tlsAllocTag = 0x5b;
+        saved = tls_memContext;
+        tls_memContext = 0x5b;
     }
-    ~TagScope() { core1_tlsAllocTag = saved; }
+    ~TagScope() { tls_memContext = saved; }
 };
 }
 namespace {
@@ -147,11 +147,11 @@ static_assert(sizeof(Struct_140638800_src) == 0x28, "Struct_140638800_src layout
 namespace {
 struct TagScope_140638800 {
     unsigned old;
-    __forceinline TagScope_140638800(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_140638800(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_140638800() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }
@@ -346,12 +346,12 @@ void BGSLoadGameSubBuffer::CreateLoadFormData(BGSLoadFormBuffer* recordPtr /* sr
     (void)len;
     if (hdrOut[0] != 0) {
         len = hdrOut[0];
-        unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (high)
-        core1_tlsAllocTag = 0x5b;
+        unsigned savedTag = tls_memContext;  // src: GUESS (high)
+        tls_memContext = 0x5b;
         if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);
         buf = heap->Allocate(payloadSize, 8);
-        core1_tlsAllocTag = savedTag;
+        tls_memContext = savedTag;
     }
     struct {
         void* p;

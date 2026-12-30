@@ -44,7 +44,7 @@ extern "C" void dtor_14173c080();
 
 extern "C" char DAT_14219d180[];
 extern "C" int DAT_14219deb8;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 
 namespace {
 struct InitGuard {
@@ -59,7 +59,7 @@ struct InitGuard {
 extern "C" void sub_14092bd10(int index /* src: GUESS (medium) */, unsigned short* keyPtr /* src: GUESS (low) */, unsigned short* flagsPtr /* src: GUESS (low) */) {
     int64_t slot = index;  // src: GUESS (medium)
     TESForm* table = (TESForm*)g_BGSDefaultObjectManager;  // src: GUESS (medium) singleton table
-    if (Papyrus_ObjectReference_Say_guard > boot_tls2a08) {
+    if (Papyrus_ObjectReference_Say_guard > _Init_thread_epoch) {
         // one-time init guarded by the singleton's init flag
         InitGuard guard(&Papyrus_ObjectReference_Say_guard);
         if (Papyrus_ObjectReference_Say_guard == -1) {

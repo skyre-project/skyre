@@ -146,7 +146,7 @@ struct Struct_1410ed450_target {
 static_assert(sizeof(Struct_1410ed450_target) == 0x28, "Struct_1410ed450_target layout");
 }
 extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a743c
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char DAT_1420bce08[];
 extern "C" unsigned NiStream_GetNumberOfLinkIDs(NiStream* stream);  // 140ee53f0
 extern "C" void* NiStream_GetObjectFromLinkID(char* stream);  // 140ee5390
@@ -156,7 +156,7 @@ struct TagScope {
     unsigned int* slot;
     unsigned int old;
     __forceinline TagScope(unsigned int tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }
@@ -182,22 +182,22 @@ extern "C" void bhkWorld_Add_49ef0(char* self, char* obj);  // 141049ef0
 namespace {
 struct TagScope_1410ed2c0 {
     unsigned old;
-    __forceinline TagScope_1410ed2c0(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1410ed2c0(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1410ed2c0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }
 namespace {
 struct TagScope_1410ed3a0 {
     unsigned old;
-    __forceinline TagScope_1410ed3a0(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1410ed3a0(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1410ed3a0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 }
@@ -214,7 +214,7 @@ struct TagScope_1410ed450 {
     unsigned int* ptr;
     unsigned int oldVal;
     __forceinline TagScope_1410ed450(unsigned int tag) {
-        ptr = &core1_tlsAllocTag;
+        ptr = &tls_memContext;
         oldVal = *ptr;
         *ptr = tag;
     }
@@ -366,8 +366,8 @@ namespace {
 // holds the thread's allocation tag for the length of a scope; restores the previous tag on return
 struct AllocTagScope1410eceb0 {
     unsigned int previous;
-    explicit AllocTagScope1410eceb0(unsigned int tag) : previous(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    ~AllocTagScope1410eceb0() { core1_tlsAllocTag = previous; }
+    explicit AllocTagScope1410eceb0(unsigned int tag) : previous(tls_memContext) { tls_memContext = tag; }
+    ~AllocTagScope1410eceb0() { tls_memContext = previous; }
 };
 }
 

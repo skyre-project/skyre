@@ -42,7 +42,7 @@ extern "C" char DAT_1419769d8[];
 extern "C" char str_14196f4b0[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void crt_global_delete(void* block, int size);  // 141177a80
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" void* BGSDefaultObjectManager_ctor(void** self);
 extern "C" void InsertSortedInt(long long* a, int* key);
 extern "C" void UIMessageQueue_PostMessage(void* a, unsigned int b, void* c);
@@ -78,15 +78,15 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void** holder);
 extern "C" BSScaleformManager* DAT_14369b060;
 extern "C" char DAT_141981550[];
 extern "C" char DAT_1418f4e60[];
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope {
     unsigned old;
     explicit TagScope(unsigned v /* src: GUESS (high) (new tag value stored into TLS) */) {
-        old = core1_tlsAllocTag;
-        core1_tlsAllocTag = v;
+        old = tls_memContext;
+        tls_memContext = v;
     }
-    ~TagScope() { core1_tlsAllocTag = old; }
+    ~TagScope() { tls_memContext = old; }
 };
 }
 
@@ -194,7 +194,7 @@ done_search:
     int res = hit ? found : -1;  // src: GUESS (medium)
     if (res == -1 && bShowTutorials_Interface != 0) {
         TESForm* base = (TESForm*)g_BGSDefaultObjectManager;  // src: GUESS (medium)
-        if (Papyrus_ObjectReference_Say_guard > boot_tls2a08) {
+        if (Papyrus_ObjectReference_Say_guard > _Init_thread_epoch) {
             crt_Init_thread_header(&Papyrus_ObjectReference_Say_guard);
             if (Papyrus_ObjectReference_Say_guard == -1) {
                 try {

@@ -5,7 +5,7 @@
 #include "global_names.h"  // global names
 #include "types/MiscStatIncrementer.h"
 #include "types/BSTEventSource.h"
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" int DAT_14369a278;
 extern "C" int DAT_143256228;
 extern "C" char DAT_1432561d0[];
@@ -32,7 +32,7 @@ extern "C" long long BSTEventSource_RemoveListener_15c20(long long self, long lo
 char* ChestsLooted::GetEventSource() {
     SKD_FN(140915620);
     try {
-        if (ChestsLooted_GetEventSource_guard <= boot_tls2a08)
+        if (ChestsLooted_GetEventSource_guard <= _Init_thread_epoch)
             return ChestsLooted_GetEventSource_static_data;
         crt_Init_thread_header(&ChestsLooted_GetEventSource_guard);
         if (ChestsLooted_GetEventSource_guard != -1)

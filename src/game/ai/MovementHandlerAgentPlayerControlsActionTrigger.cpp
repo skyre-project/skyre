@@ -21,7 +21,7 @@ extern "C" unsigned int PlayerControls_RegisterActor(PlayerControls* handler /* 
 extern "C" PlayerControls* DAT_1431a5698;
 extern "C" unsigned int DAT_14219e55c;
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 extern "C" int DAT_14324fdb8;
 extern "C" char DAT_14324fdb0[];
 extern "C" void BSFixedString_ctor_b0f90(void* self, const char* str);
@@ -94,7 +94,7 @@ MovementHandlerAgentPlayerControlsActionTrigger* MovementHandlerAgentPlayerContr
 void* MovementHandlerAgentPlayerControlsActionTrigger::GetAgentType_1407a56f0() {
     SKD_FN(1407a56f0);
     try {
-        if (MovementHandlerAgentPlayerControlsActionTrigger_GetAgentType_a56f0_guard <= boot_tls2a08)
+        if (MovementHandlerAgentPlayerControlsActionTrigger_GetAgentType_a56f0_guard <= _Init_thread_epoch)
             return MovementHandlerAgentPlayerControlsActionTrigger_GetAgentType_a56f0_static_data;
         crt_Init_thread_header(&MovementHandlerAgentPlayerControlsActionTrigger_GetAgentType_a56f0_guard);
         if (MovementHandlerAgentPlayerControlsActionTrigger_GetAgentType_a56f0_guard != -1)

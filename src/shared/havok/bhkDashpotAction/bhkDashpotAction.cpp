@@ -37,7 +37,7 @@ static_assert(sizeof(Struct_1410bd440_record) == 0x48, "Struct_1410bd440_record 
 extern "C" char DAT_141a90900[];
 extern "C" int DAT_143338a58;
 extern "C" __int64 bhkBinaryAction_dtor_eda80(bhkBinaryAction* p) throw(...);  // 1410eda80
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 extern "C" char vtbl_141865328[];
@@ -54,7 +54,7 @@ struct TagScope {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }
@@ -149,11 +149,11 @@ namespace {
 
 struct TagScope_1410bd5b0 {
     unsigned old;
-    __forceinline TagScope_1410bd5b0(unsigned tag) : old(core1_tlsAllocTag) {
-        core1_tlsAllocTag = tag;
+    __forceinline TagScope_1410bd5b0(unsigned tag) : old(tls_memContext) {
+        tls_memContext = tag;
     }
     __forceinline ~TagScope_1410bd5b0() {
-        core1_tlsAllocTag = old;
+        tls_memContext = old;
     }
 };
 
@@ -186,11 +186,10 @@ struct MemoryManager;
 extern "C" char DAT_141865328[];
 extern "C" char DAT_141a90450[];
 namespace {
-extern "C" __declspec(thread) unsigned g_tlsTag768;
 struct TagScope_1410bd1d0 {
     unsigned old;
-    TagScope_1410bd1d0(unsigned v) : old(g_tlsTag768) { g_tlsTag768 = v; }
-    ~TagScope_1410bd1d0() { g_tlsTag768 = old; }
+    TagScope_1410bd1d0(unsigned v) : old(tls_memContext) { tls_memContext = v; }
+    ~TagScope_1410bd1d0() { tls_memContext = old; }
 };
 }
 namespace {
@@ -441,8 +440,8 @@ namespace {
 // sets the thread's allocation tag for a scope
 struct AllocTagScope1410bd910 {
     unsigned int previous;
-    explicit AllocTagScope1410bd910(unsigned int tag) : previous(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    ~AllocTagScope1410bd910() { core1_tlsAllocTag = previous; }
+    explicit AllocTagScope1410bd910(unsigned int tag) : previous(tls_memContext) { tls_memContext = tag; }
+    ~AllocTagScope1410bd910() { tls_memContext = previous; }
 };
 struct New1410bd910 : GameHeapObject {
     char bytes[0x20];

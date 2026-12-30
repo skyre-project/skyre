@@ -246,7 +246,7 @@ struct Struct_1401d36e0_dd2 {
 };
 static_assert(sizeof(Struct_1401d36e0_dd2) == 0x10, "Struct_1401d36e0_dd2 layout");
 }
-extern "C" __declspec(thread) unsigned bsa43_tlsFlags670;
+extern "C" __declspec(thread) unsigned tls_threadSpecificFlags;
 extern "C" unsigned long long BGSDestructibleObjectForm_GetMaxHealth(TESForm* self, char* obj);  // 1401d3690
 extern "C" float ExtraDataList_GetObjectHealth(void* list);  // 140170dc0
 extern "C" void ExtraDataList_SetObjectHealth(void* list, float v);  // 140170df0
@@ -433,7 +433,7 @@ void* TESForm::Destruct() {
         this->RemoveFromDataStructures(1);
         g_TESForm_int = g_TESForm_int + -1;
         if (g_TESForm_int == 0) {
-            core7_tlsAllocTag = 0x65;
+            tls_memContext = 0x65;
             long long singletonA = TESForm_pAllForms;  // src: GUESS (medium)
             if (singletonA != 0) {
                 BSTHashMap_unsigned_int_TESForm_dtor((void*)(singletonA + 8));

@@ -85,7 +85,7 @@ struct TESDataHandler;
 
 // Opaque_140619cd0_saveCtx: an object the code only passes on; src: SHAPE (class not known)
 struct Opaque_140619cd0_saveCtx;
-extern "C" __declspec(thread) unsigned char boot_tls670;
+extern "C" __declspec(thread) unsigned char tls_threadSpecificFlags;
 extern "C" unsigned char BGSSaveLoadChangesMap_RemoveChangeFlags(char* p, unsigned v, int a3 /* src: GUESS (low) */);  // 140613900
 namespace {
 // Struct_140619cd0_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
@@ -198,7 +198,7 @@ struct Struct_140615690_old {
 };
 static_assert(sizeof(Struct_140615690_old) == 0x30, "Struct_140615690_old layout");
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 extern "C" char vtbl_1417f63c0[];
 extern "C" char* TESForm_GetFormByNumericID(unsigned key);  // 1401e5860
 extern "C" void BGSConstructFormsInAllFilesMap_Clear(char* self);  // 1401fb720
@@ -219,7 +219,7 @@ struct TagScope {
     unsigned* slot;
     unsigned old;
     __forceinline TagScope(unsigned tag) {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = tag;
     }
@@ -934,7 +934,7 @@ inline unsigned FormId(char* s) {
 // tail-forward (this+0x330, arg+0x14, a3 passed through in r8) to sub_140613900
 unsigned char BGSSaveLoadGame::RemoveChange(TESForm* form /* src: GUESS (high) */, int extra /* src: GUESS (low) */) {
     SKD_FN(140616e80);
-    if (!(~boot_tls670 & 1)) return 0;
+    if (!(~tls_threadSpecificFlags & 1)) return 0;
     if (!(~*(uint8_t*)&this->globalFlags & 1)) return 0;
     if ((form->formFlags >> 14) & 1) return 0;
     return BGSSaveLoadChangesMap_RemoveChangeFlags((char*)this->changesMap, form->formID, extra);
@@ -2114,8 +2114,8 @@ unsigned* BGSSaveLoadGame::SaveGame(void* stream__p) {
     Struct_140618260_out* stream /* src: GUESS (medium) */ = (Struct_140618260_out*)stream__p;
     BGSSaveLoadGame* mgr = saveMgr;
     Struct_140618260_out_2* out = (Struct_140618260_out_2*)stream;
-    unsigned prevTag = core1_tlsAllocTag;  // saved and restored around the save (src: GUESS (low))
-    core1_tlsAllocTag = 0x5B;
+    unsigned prevTag = tls_memContext;  // saved and restored around the save (src: GUESS (low))
+    tls_memContext = 0x5B;
     saveMgr->globalFlags |= 4;
 
     const char* saveName = str_Empty_19;  // src: GUESS (medium)
@@ -2314,6 +2314,6 @@ unsigned* BGSSaveLoadGame::SaveGame(void* stream__p) {
     }
     BSTArrayBase_dtor_e0ca0(&formArr.size);
     BGSSaveGameBuffer_dtor((char*)ctx);
-    core1_tlsAllocTag = prevTag;
-    return &core1_tlsAllocTag;
+    tls_memContext = prevTag;
+    return &tls_memContext;
 }

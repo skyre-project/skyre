@@ -15,7 +15,7 @@ extern "C" bool Script_ParseParameters(void* params, const char* data, void* off
 extern "C" float ConsoleLog_PrintLine(void* a, void* b, ...);  // 14090f1b0
 
 extern "C" void* DAT_1431dfb70;
-extern "C" __declspec(thread) char console_tls600;
+extern "C" __declspec(thread) char tls_systemOutput;
 
 extern "C" char sub_140369a90(SCRIPT_PARAMETER* scriptparameter, SCRIPT_FUNCTION__ScriptData* scriptfunctionScriptData, TESObjectREFR* reference, TESObjectREFR* a4, Script* script, ScriptLocals* scriptLocals, double* output /* src: GUESS (medium) */, unsigned* offset /* src: GUESS (medium) */) {
     char buf[260];
@@ -23,7 +23,7 @@ extern "C" char sub_140369a90(SCRIPT_PARAMETER* scriptparameter, SCRIPT_FUNCTION
     if (Script_ParseParameters(scriptparameter, (char*)scriptfunctionScriptData, offset, reference, a4, script, scriptLocals, buf)) {
         if (reference)
             res = GetGraphVariableInt_Condition(reference, buf, 0, output);
-        if (console_tls600)
+        if (tls_systemOutput)
             ConsoleLog_PrintLine(g_pConsoleLog, "GetGraphVariableInt >> %0.2f", *output);
         return res;
     }

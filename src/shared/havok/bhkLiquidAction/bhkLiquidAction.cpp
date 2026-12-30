@@ -190,7 +190,7 @@ extern "C" void* DAT_1420d2538;
 extern "C" int DAT_143338a70;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
-extern "C" __declspec(thread) unsigned int core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned int tls_memContext;
 namespace {
 
 struct ListNode {
@@ -222,7 +222,7 @@ struct LiquidAction : BaseAction {
 
     __forceinline void DtorBody() {
         vftable = vtbl_141a90c20;
-        unsigned int* tlsSlot = &core1_tlsAllocTag;
+        unsigned int* tlsSlot = &tls_memContext;
         unsigned int oldTag = *tlsSlot;
         *tlsSlot = 0x31;
 
@@ -386,8 +386,8 @@ extern "C" long long bhkUnaryAction_CopyCinfo(bhkRefObject* obj /* src: GUESS (m
 namespace {
 struct TagScope_1410be9e0 {
     unsigned old;
-    __forceinline TagScope_1410be9e0(unsigned tag) : old(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    __forceinline ~TagScope_1410be9e0() { core1_tlsAllocTag = old; }
+    __forceinline TagScope_1410be9e0(unsigned tag) : old(tls_memContext) { tls_memContext = tag; }
+    __forceinline ~TagScope_1410be9e0() { tls_memContext = old; }
 };
 
 struct Block20 {
@@ -411,15 +411,14 @@ struct Block20 {
 };
 }
 typedef unsigned long long u64;
-extern "C" __declspec(thread) unsigned g_allocTag;
 namespace {
 struct TagScope_1410beb10 {
     unsigned old;
     __forceinline TagScope_1410beb10() {
-        old = g_allocTag;
-        g_allocTag = 0x31;
+        old = tls_memContext;
+        tls_memContext = 0x31;
     }
-    __forceinline ~TagScope_1410beb10() { g_allocTag = old; }
+    __forceinline ~TagScope_1410beb10() { tls_memContext = old; }
 };
 }
 extern "C" void* bhkUnaryAction_LoadBinary(bhkUnaryAction* self /* src: GUESS (high) */, NiStream* ctx /* src: GUESS (medium) */);  // 141090a30
@@ -704,8 +703,8 @@ namespace {
 // sets the thread's allocation tag for a scope
 struct AllocTagScope1410beb10 {
     unsigned int previous;
-    explicit AllocTagScope1410beb10(unsigned int tag) : previous(core1_tlsAllocTag) { core1_tlsAllocTag = tag; }
-    ~AllocTagScope1410beb10() { core1_tlsAllocTag = previous; }
+    explicit AllocTagScope1410beb10(unsigned int tag) : previous(tls_memContext) { tls_memContext = tag; }
+    ~AllocTagScope1410beb10() { tls_memContext = previous; }
 };
 }
 

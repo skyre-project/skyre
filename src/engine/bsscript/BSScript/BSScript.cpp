@@ -100,8 +100,8 @@ extern "C" unsigned long long DAT_1433d3870;
 extern "C" int DAT_1433d3878;
 extern "C" unsigned long long DAT_1433d3880;
 extern "C" int DAT_1433d3888;
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
-extern "C" __declspec(thread) int boot_tls2a08;
+extern "C" __declspec(thread) unsigned tls_memContext;
+extern "C" __declspec(thread) int _Init_thread_epoch;
 namespace {
 __forceinline unsigned long long slen(const char* s) {
     unsigned long long i = ~0ull;
@@ -176,7 +176,7 @@ struct TagScope_14149aef0 {
     unsigned* slot;
     unsigned old;
     TagScope_14149aef0() {
-        slot = &core1_tlsAllocTag;
+        slot = &tls_memContext;
         old = *slot;
         *slot = 0x14;
     }
@@ -417,14 +417,14 @@ unsigned char BSScript::CreateVirtualMachine(void* refHolder__p, s64* outA /* sr
 // static
 void BSScript::FormatError(Struct_14149e920* apStack /* name src: FO4_PDB */, const char* asText /* name src: FO4_PDB */, int aeSeverity /* name src: FO4_PDB */, char* apOut /* name src: FO4_PDB */, unsigned auiStringSize /* name src: FO4_PDB */) {
     SKD_FN(14149ab10);
-    if (BSScript_FormatError_9ab10_guard > boot_tls2a08) {
+    if (BSScript_FormatError_9ab10_guard > _Init_thread_epoch) {
         crt_Init_thread_header(&BSScript_FormatError_9ab10_guard);
         if (BSScript_FormatError_9ab10_guard == -1) {
             BSScript_FormatError_9ab10_static_qword = slen(g_BSScript_FormatError_9ab10_ptr);
             crt_Init_thread_footer(&BSScript_FormatError_9ab10_guard);
         }
     }
-    if (BSScript_FormatError_9ab10_guard_2 > boot_tls2a08) {
+    if (BSScript_FormatError_9ab10_guard_2 > _Init_thread_epoch) {
         crt_Init_thread_header(&BSScript_FormatError_9ab10_guard_2);
         if (BSScript_FormatError_9ab10_guard_2 == -1) {
             g_BSScript_FormatError_9ab10_qword = slen(g_BSScript_FormatError_9ab10_ptr_2);
@@ -434,7 +434,7 @@ void BSScript::FormatError(Struct_14149e920* apStack /* name src: FO4_PDB */, co
     if (!apOut)
         return;
 
-    TagGuard tag(&core1_tlsAllocTag, 0x14);  // src: GUESS (low) temporary TLS tag while formatting
+    TagGuard tag(&tls_memContext, 0x14);  // src: GUESS (low) temporary TLS tag while formatting
     FixedStr sevStr;  // src: GUESS (medium) severity label buffer
     BSScript_ErrorLogger_SeverityAsString(aeSeverity, &sevStr.data);
 
@@ -505,7 +505,7 @@ void BSScript::FormatError(Struct_14149e920* apStack /* name src: FO4_PDB */, co
 void BSScript::FormatError_14149aef0(const char* part1 /* src: GUESS (low) */, const char* part2 /* src: GUESS (low) */, const char* part3 /* src: GUESS (low) */, const char* message /* src: GUESS (medium) */, int severity /* src: GUESS (medium) */, char* Buffer /* src: GUESS (high) */, unsigned int BufferCount /* src: GUESS (high) */) {
     SKD_FN(14149aef0);
     // One-time lazy init of the cached length of the format prefix.
-    if (BSScript_FormatError_9aef0_guard > boot_tls2a08) {
+    if (BSScript_FormatError_9aef0_guard > _Init_thread_epoch) {
         ((void (*)(int* guard))crt_Init_thread_header)(&BSScript_FormatError_9aef0_guard);
         if (BSScript_FormatError_9aef0_guard == -1) {
             BSScript_FormatError_9aef0_static_qword = strlen(off_1420D64E0);

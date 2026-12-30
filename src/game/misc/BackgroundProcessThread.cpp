@@ -127,7 +127,7 @@ unsigned long long BackgroundProcessThread::ThreadProc_140194e00() {
     if ((char)this->exit == 1)
         return 0;
 
-    unsigned* tagp = &h9_tlsAllocTag;
+    unsigned* tagp = &tls_memContext;
     unsigned saved = *tagp;
 
     do {
@@ -200,10 +200,10 @@ namespace {
 // the module's allocation tag for the length of a scope; the destructor puts the previous tag back
 struct AllocTagScope14019be90 {
     unsigned int saved;
-    explicit AllocTagScope14019be90(unsigned int value) : saved(h9_tlsAllocTag) {
-        h9_tlsAllocTag = value;
+    explicit AllocTagScope14019be90(unsigned int value) : saved(tls_memContext) {
+        tls_memContext = value;
     }
-    ~AllocTagScope14019be90() noexcept { h9_tlsAllocTag = saved; }
+    ~AllocTagScope14019be90() noexcept { tls_memContext = saved; }
 };
 }
 

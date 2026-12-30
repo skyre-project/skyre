@@ -41,11 +41,11 @@ void dtor_1417a1e50();
 int crt_atexit(void (*)());
 extern unsigned int _tls_index;
 }
-extern "C" __declspec(thread) unsigned int tls_tag_768;
+extern "C" __declspec(thread) unsigned int tls_memContext;
 struct TagScope {
   unsigned int saved;
-  TagScope() : saved(tls_tag_768) { tls_tag_768 = 0x74; }
-  ~TagScope() { tls_tag_768 = saved; }
+  TagScope() : saved(tls_memContext) { tls_memContext = 0x74; }
+  ~TagScope() { tls_memContext = saved; }
 };
 extern "C" void sub_1400aee60() {
   try { BSFixedString_ctor_b0f90(DAT_1420b9e88, str_AcquireWeaponTimer); } catch (...) { throw; }

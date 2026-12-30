@@ -170,12 +170,12 @@ struct Loc {
     unsigned d;
 };
 }
-extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
+extern "C" __declspec(thread) unsigned tls_memContext;
 namespace {
 struct TagScope {
     unsigned* slot;
     unsigned saved;
-    explicit TagScope(unsigned v) : slot(&core1_tlsAllocTag), saved(*slot) { *slot = v; }
+    explicit TagScope(unsigned v) : slot(&tls_memContext), saved(*slot) { *slot = v; }
     ~TagScope() { *slot = saved; }
 };
 }
