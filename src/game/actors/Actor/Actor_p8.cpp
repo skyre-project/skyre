@@ -1051,7 +1051,7 @@ long long Actor::ConstructorInitialize(bool registerActor /* src: GUESS (medium)
     this->intimidateBribeDayStamp = 0x7FFFFFFF;
     this->speakingEmotionValue = 50;
     this->underWaterTimer = 0.0f;
-    this->unk27B &= ~5;
+    this->raceSwitchFlags &= ~5;
     this->boolFlags &= ~8u;
     if (this->currentProcess && this->currentProcess->processLevel <= 1) sub_140728730((char*)this->currentProcess);
     return Actor_EndDeferredKill((char*)this, 0);

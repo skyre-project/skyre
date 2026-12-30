@@ -122,10 +122,10 @@ extern "C" GFxGlyphNode* sub_140e9fc80(GFxGlyphSlotQueue* self, unsigned int gly
     *(char**)&unk0C->nextInBand = (char*)((Struct_140e9fc80_v9_2*)band)->slotListHead;
     ((Struct_140e9fc80_unk20*)band->lastSlot)->nextInBand = (char*)unk0C;
     band->lastSlot = unk0C;
-    char* unk90 = (char*)p->unk90;
+    char* unk90 = (char*)p->activeSlotsTail;
     *(char**)&unk0C->prevActive = (char*)&p->ActiveSlots;
     *(char**)&unk0C->nextActive = unk90;
-    ((Struct_140e9fc80_unk90*)p->unk90)->prevActive = (char*)unk0C;
-    p->unk90 = unk0C;
+    ((Struct_140e9fc80_unk90*)p->activeSlotsTail)->prevActive = (char*)unk0C;
+    p->activeSlotsTail = unk0C;
     return (GFxGlyphNode*)GFxGlyphSlotQueue_packGlyph_a0f60(p, glyphWidth, slot, unk0C);
 }

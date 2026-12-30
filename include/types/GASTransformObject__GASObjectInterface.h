@@ -40,8 +40,8 @@ struct GASTransformObject__GASObjectInterface {
     const GASTransformObject__GASObjectInterface_vtbl* vtbl;
     };
     unsigned char _pad_8[0x40];
-    void* unk48;                              // 48
-    void* unk50;                              // 50
+    void* movieRoot;                          // 48  // src: GUESS (confidence: medium) (root passed to resolve the character handle)
+    void* characterHandle;                    // 50  // src: GUESS (confidence: medium) (handle resolved to the character whose bounds are read)
     void* unk58;                              // 58
     void* unk60;                              // 60
     void* unk68;                              // 68
@@ -49,8 +49,8 @@ struct GASTransformObject__GASObjectInterface {
 
 static_assert(sizeof(GASTransformObject__GASObjectInterface) == 0x70, "GASTransformObject__GASObjectInterface layout");
 static_assert(offsetof(GASTransformObject__GASObjectInterface, __vftable) == 0x00, "GASTransformObject__GASObjectInterface layout");
-static_assert(offsetof(GASTransformObject__GASObjectInterface, unk48) == 0x48, "GASTransformObject__GASObjectInterface layout");
-static_assert(offsetof(GASTransformObject__GASObjectInterface, unk50) == 0x50, "GASTransformObject__GASObjectInterface layout");
+static_assert(offsetof(GASTransformObject__GASObjectInterface, movieRoot) == 0x48, "GASTransformObject__GASObjectInterface layout");
+static_assert(offsetof(GASTransformObject__GASObjectInterface, characterHandle) == 0x50, "GASTransformObject__GASObjectInterface layout");
 static_assert(offsetof(GASTransformObject__GASObjectInterface, unk58) == 0x58, "GASTransformObject__GASObjectInterface layout");
 static_assert(offsetof(GASTransformObject__GASObjectInterface, unk60) == 0x60, "GASTransformObject__GASObjectInterface layout");
 static_assert(offsetof(GASTransformObject__GASObjectInterface, unk68) == 0x68, "GASTransformObject__GASObjectInterface layout");

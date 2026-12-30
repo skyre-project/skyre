@@ -153,27 +153,27 @@ extern "C" void sub_140ba83a0(hkpMountedBallGun* gun /* src: GUESS (medium) */, 
     hkpWorld_addEntity((long long)worldPtr, (long long*)body, 1);
 
     Struct_140ba70a0* q = (Struct_140ba70a0*)gun->addedBodies;
-    int cap = q->unk08;
-    if (q->unk14 >= cap) {
+    int cap = q->capacity;
+    if (q->count >= cap) {
         int newCap = cap ? (cap * 2) : 8;
         hkQueue_hkpRigidBody_setCapacity((long long*)q, newCap);
     }
-    if (q->unk10 == q->unk08) {
-        q->unk10 = 0;
+    if (q->tail == q->capacity) {
+        q->tail = 0;
     }
-    ((char**)q->unk00)[(q->unk10)++] = (char*)body;
-    ++q->unk14;
+    ((char**)q->entries)[(q->tail)++] = (char*)body;
+    ++q->count;
 
     Struct_140ba70a0* q2 = (Struct_140ba70a0*)gun->addedBodies;
-    if (q2->unk14 > gun->maxBulletsInWorld) {
-        int head = q2->unk0C;
-        Struct_140ba83a0_oldBody* oldBody = (Struct_140ba83a0_oldBody*)((char**)q2->unk00)[head];
+    if (q2->count > gun->maxBulletsInWorld) {
+        int head = q2->head;
+        Struct_140ba83a0_oldBody* oldBody = (Struct_140ba83a0_oldBody*)((char**)q2->entries)[head];
         int nextHead = head + 1;
-        if (nextHead == q2->unk08) {
+        if (nextHead == q2->capacity) {
             nextHead = 0;
         }
-        --q2->unk14;
-        q2->unk0C = nextHead;
+        --q2->count;
+        q2->head = nextHead;
 
         for (int64_t i = gun->listeners.size - 1; i >= 0; --i) {
             uintptr_t obj = ((uintptr_t*)gun->listeners.data)[i];

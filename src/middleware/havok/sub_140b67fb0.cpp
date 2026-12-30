@@ -46,12 +46,12 @@ extern "C" void sub_140b67fb0(hkpEntity* entity) {
     Struct_140b4abb0* extendedListeners = (Struct_140b4abb0*)*(long long*)&self_->extendedListeners;
     if (extendedListeners == 0)
         return;
-    int lastIndex = (int)extendedListeners->unk18 - 1;
+    int lastIndex = (int)extendedListeners->entityListenerCount - 1;
     if (lastIndex < 0)
         return;
     long long remaining = lastIndex;
     do {
-        if (((long long*)extendedListeners->unk10)[remaining] != 0) {
+        if (((long long*)extendedListeners->entityListeners)[remaining] != 0) {
             Struct_140b67fb0_tls* tls = (Struct_140b67fb0_tls*)TlsGetValue(hkMonitorStream_m_instance);
             void** pp = &((Struct_140b67fb0_tls_2*)tls)->writeCursor;
             Struct_140b67fb0_puVar2* monitorEntry = (Struct_140b67fb0_puVar2*)*pp;
@@ -60,7 +60,7 @@ extern "C" void sub_140b67fb0(hkpEntity* entity) {
                 monitorEntry->timestamp = __rdtsc();
                 *pp = (unsigned long long*)monitorEntry + 2;
             }
-            long long* listener = ((long long**)extendedListeners->unk10)[remaining];
+            long long* listener = ((long long**)extendedListeners->entityListeners)[remaining];
             ((void (*)(void*, long long))((void**)*(void**)listener)[1])(listener, (long long)entity);
 
             tls = (Struct_140b67fb0_tls*)TlsGetValue(hkMonitorStream_m_instance);

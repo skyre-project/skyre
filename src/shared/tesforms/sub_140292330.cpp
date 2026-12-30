@@ -50,8 +50,8 @@ struct AllocFn {
 // cell-radius from the current cell, then (up to a limit unless `all`) processes each through sub_140292990.
 extern "C" unsigned long sub_140292330(Struct_140291f50* self, char all) {
     Opaque_140292330_lockOut* lockOut;  // src: GUESS (medium)
-    BSAutoLock_BSSpinLock_ctor(&lockOut, &self->unk90[0]);
-    u32 wantCount = (u32)self->unkD4 - (u32)self->unkD8;  // src: GUESS (medium)
+    BSAutoLock_BSSpinLock_ctor(&lockOut, &self->lock[0]);
+    u32 wantCount = (u32)self->gridTableCapacity - (u32)self->gridTableFreeCount;  // src: GUESS (medium)
     Scrap scrap = {};  // src: GUESS (high)
     u32(&scrapSize)[2] = scrap.size;  // src: GUESS (medium)
     BSTArrayBase_ctor(scrapSize);
@@ -60,10 +60,10 @@ extern "C" unsigned long sub_140292330(Struct_140291f50* self, char all) {
     allocFirst.vt = BSTArrayBase_IAllocatorFunctor_vftable;
     int* entry = nullptr;  // src: GUESS (medium)
     u64 entriesEnd = 0;  // src: GUESS (medium)
-    Opaque_140292330_entries* entries = (Opaque_140292330_entries*)*(char**)&self->unkF0;  // src: GUESS (medium)
+    Opaque_140292330_entries* entries = (Opaque_140292330_entries*)*(char**)&self->gridTableEntries;  // src: GUESS (medium)
     int* entriesLast;  // src: GUESS (medium)
     if (entries) {
-        entriesEnd = (unsigned long long)&((Struct_140292330_entries_el*)entries)[(u32)self->unkD4];
+        entriesEnd = (unsigned long long)&((Struct_140292330_entries_el*)entries)[(u32)self->gridTableCapacity];
         char found = 0;
         entry = (int*)entries;
         do {
@@ -73,7 +73,7 @@ extern "C" unsigned long sub_140292330(Struct_140291f50* self, char all) {
             else
                 entry += 6;
         } while (!found);
-        entriesLast = (int*)&((Struct_140292330_entries_el*)entries)[(u32)self->unkD4];
+        entriesLast = (int*)&((Struct_140292330_entries_el*)entries)[(u32)self->gridTableCapacity];
     } else {
         entriesLast = nullptr;
     }

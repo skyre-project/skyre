@@ -95,40 +95,40 @@ extern "C" char sub_14118c140(GVClass_141ab7728* self /* src: GUESS (medium) */,
     GRenderTargetD3D1x_ReleaseTargets(self);
     if (object)
         _InterlockedExchangeAdd((volatile long*)&object->refCount, 1);
-    Struct_14118c140_v8* unk38 = (Struct_14118c140_v8*)self->unk38;
+    Struct_14118c140_v8* unk38 = (Struct_14118c140_v8*)self->renderTexture;
     if (unk38 && _InterlockedExchangeAdd((volatile long*)&unk38->refCount, -1) == 1)
         (*(void (**)(void*, int))(unk38->unk00))(unk38, 1);
-    self->unk38 = object;
+    self->renderTexture = object;
     self->unk60 = object->width;
     self->unk64 = object->height;
     {
-        char* obj = ((Struct_14118c140_unk48*)self->unk48)->device;
+        char* obj = ((Struct_14118c140_unk48*)self->renderer)->device;
         if ((*(int (**)(void*, void*, int, void*))(*(char**)obj + 0x48))(
-                obj, object->texture, 0, &self->unk50) < 0)
+                obj, object->texture, 0, &self->renderTargetView) < 0)
             return 0;
     }
     if (primaryTarget) {
         _InterlockedExchangeAdd((volatile long*)&primaryTarget->refCount, 1);
-        Struct_14118c140_v9* unk40 = (Struct_14118c140_v9*)self->unk40;
+        Struct_14118c140_v9* unk40 = (Struct_14118c140_v9*)self->depthStencilTexture;
         if (unk40 && _InterlockedExchangeAdd((volatile long*)&unk40->refCount, -1) == 1)
             (*(void (**)(void*, int))(unk40->unk00))(unk40, 1);
-        self->unk40 = primaryTarget;
+        self->depthStencilTexture = primaryTarget;
     } else if (fallbackTarget) {
         _InterlockedExchangeAdd((volatile long*)&fallbackTarget->refCount, 1);
-        Struct_14118c140_v10* unk40 = (Struct_14118c140_v10*)self->unk40;
+        Struct_14118c140_v10* unk40 = (Struct_14118c140_v10*)self->depthStencilTexture;
         if (unk40 && _InterlockedExchangeAdd((volatile long*)&unk40->refCount, -1) == 1)
             (*(void (**)(void*, int))(unk40->unk00))(unk40, 1);
-        self->unk40 = fallbackTarget;
+        self->depthStencilTexture = fallbackTarget;
     }
-    Struct_14118c140_v11* targetTexture = (Struct_14118c140_v11*)self->unk40;
+    Struct_14118c140_v11* targetTexture = (Struct_14118c140_v11*)self->depthStencilTexture;
     if (targetTexture) {
         long long destination[3];
         memset(destination, 0, 0x18);
         *(int*)&destination[0] = targetTexture->format;
         *((int*)&destination[0] + 1) = 3;
-        char* obj = ((Struct_14118c140_unk48*)self->unk48)->device;
+        char* obj = ((Struct_14118c140_unk48*)self->renderer)->device;
         if ((*(int (**)(void*, void*, long long*, void*))(*(char**)obj + 0x50))(
-                obj, targetTexture->texture, destination, &self->unk58) < 0)
+                obj, targetTexture->texture, destination, &self->depthStencilView) < 0)
             return 0;
     }
     GTexture_CallHandlers(self, 0);

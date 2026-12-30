@@ -22,17 +22,17 @@ void* GFxTextHighlighterPosIterator::Construct_140e75ee0(void* ptr0__p, void* pt
     Struct_140e75ee0* const self_ = (Struct_140e75ee0*)record;
     GFxTextHighlighterPosIterator* base = record;  // src: GUESS (low) base pointer for field offsets
     base->pManager = ptr0;
-    *(void**)&self_->unk08 = ptr1;
-    *(void**)&self_->unk10 = ptr2;
+    *(void**)&self_->currentPos = ptr1;
+    *(void**)&self_->endPos = ptr2;
     // clear the zeroed fields, set the -1 sentinels at +0x18 and +0x28
     self_->unk20 = 0;
-    self_->unk30 = 0;
-    self_->unk38 = 0;
+    self_->descStartPos = 0;
+    self_->descLength = 0;
     self_->unk40 = 0;
     self_->unk18 = -1;
     self_->unk28 = -1;
-    self_->unk48 = 0;
-    self_->unk50 = 0;
+    self_->textColor = 0;
+    self_->highlightFlags = 0;
     Scaleform_Render_Text_HighlighterPosIterator_InitCurDesc(self_);  // src: GUESS (low) finishes setup on the record
     return record;  // src: GUESS (low) returns the initialised record
 }

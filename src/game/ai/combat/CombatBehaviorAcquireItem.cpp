@@ -260,11 +260,11 @@ void CombatBehaviorAcquireItem::Enter() {
 
     Actor* actor;  // src: GUESS (medium) (actor being driven) [retyped actor -> Actor: GUESS (confidence: medium), read off the code]
     unsigned handle;  // src: GUESS (medium) (actor handle)
-    if (combatState->unkC8 != 0) {
-        actor = (Actor*)combatState->unkD0;
+    if (combatState->cacheCount != 0) {
+        actor = (Actor*)combatState->cachedAttacker;
         handle = 0;
     } else {
-        handle = combatState->unk28;
+        handle = combatState->attackerHandle;
         actor = nullptr;
     }
 

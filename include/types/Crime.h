@@ -20,7 +20,7 @@ struct Crime {
     unsigned char _pad_11[0x7];
     void* objectStolen;                 // 18  src: GUESS (confidence: low) (named from its use)
     unsigned char unk20[0x8];           // 20  src: SHAPE (its address only)
-    void* unk28;                        // 28
+    void* witnessHandles;               // 28  // src: GUESS (confidence: medium) (array of handles of actors who know about the crime)
     unsigned char _pad_30[0x8];
     unsigned int unk38;                 // 38
     unsigned char _pad_3C[0x4];
@@ -35,7 +35,7 @@ struct Crime {
     char unk68;                         // 68
     unsigned char _pad_69[0x1];
     unsigned short unk6A;               // 6A
-    unsigned int unk6C;                 // 6C
+    unsigned int witnessLock;           // 6C  // src: GUESS (confidence: medium) (taken around every access to the knowing actors)
     SKD_METHOD Struct_1407b6cb0* Construct_1407b6cb0(); // sub_1407b6cb0
     SKD_METHOD unsigned* Construct_1407b6d60(unsigned id /* src: GUESS (medium) record id */, unsigned* criminalHandle /* src: GUESS (low) first identity source */, unsigned* victimHandle /* src: GUESS (low) second identity source */, TESObjectWEAP* stolenObject /* src: GUESS (low) stored pointer */, unsigned crimeKind /* src: GUESS (low) stored dword */, void* ownerRecord /* src: GUESS (low) stored pointer */); // sub_1407b6d60
     SKD_METHOD bool DoesActorKnowaboutCrime(int* key /* src: GUESS (high) */); // sub_1407b7180

@@ -26,8 +26,8 @@ struct FlagRestore {
 }
 
 extern "C" PoolNode* sub_140cd4fa0(Struct_140cd50a0* self /* src: GUESS (medium) */) {
-    char savedFlag = self->unk04;  // src: GUESS (medium)
-    self->unk04 = 0;
+    char savedFlag = self->canAllocate;  // src: GUESS (medium)
+    self->canAllocate = 0;
     FlagRestore g = {(char*)self, savedFlag};
     Struct_140cd4fa0_node* node = (Struct_140cd4fa0_node*)SoundMessageStack_Pop(self);  // src: GUESS (medium)
     char* current = (char*)node;  // src: GUESS (medium)

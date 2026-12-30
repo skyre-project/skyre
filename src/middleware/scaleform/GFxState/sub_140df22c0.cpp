@@ -32,7 +32,7 @@ extern "C" long long sub_140df22c0(GFxMeshCache* self, GFxCachedMeshSet* cachedM
     cachedMeshSet->pPrevInBag->pNextInBag = cachedMeshSet->pNextInBag;
     cachedMeshSet->pNextInBag->pPrevInBag = cachedMeshSet->pPrevInBag;
     if ((*(int32_t*)&ownerBag->NumMeshSets)-- == 1 && (char*)ownerBag != (char*)(void*)self->pSafetyBag) {
-        EnterCriticalSection((LPCRITICAL_SECTION)&self->unkB8);
+        EnterCriticalSection((LPCRITICAL_SECTION)&self->lock);
         GFxShapeBase* ownerShape = ownerBag->pOwnerShape;
         if (ownerShape) {
             ownerShape->cachedMeshSets = 0;
@@ -41,9 +41,9 @@ extern "C" long long sub_140df22c0(GFxMeshCache* self, GFxCachedMeshSet* cachedM
             (*(Struct_140df22c0**)ownerBag)->unk08 = (((Struct_140df22c0_v4*)ownerBag)->unk08);
             *(void**)((((Struct_140df22c0_v4*)ownerBag)->unk08)) = *(Struct_140df22c0**)ownerBag;
         }
-        *(void**)&(*(Struct_140df22c0**)ownerBag) = self->unk98;
-        self->unk98 = ownerBag;
-        LeaveCriticalSection((LPCRITICAL_SECTION)&self->unkB8);
+        *(void**)&(*(Struct_140df22c0**)ownerBag) = self->freeBags;
+        self->freeBags = ownerBag;
+        LeaveCriticalSection((LPCRITICAL_SECTION)&self->lock);
     }
     --self->NumMeshes;
     self->NumStrokes -= GFxMeshSet_GetNumStrokes((char*)cachedMeshSet->pMeshSet);
@@ -52,8 +52,8 @@ extern "C" long long sub_140df22c0(GFxMeshCache* self, GFxCachedMeshSet* cachedM
     GFxMeshSet* meshSet = cachedMeshSet->pMeshSet;
     if (meshSet)
         (*(void (**)(void*, int))(meshSet->__vftable))(meshSet, 1);
-    long long result = (long long)self->unk50;
+    long long result = (long long)self->freeMeshSets;
     *(long long*)&(*(void**)cachedMeshSet) = result;
-    self->unk50 = cachedMeshSet;
+    self->freeMeshSets = cachedMeshSet;
     return result;
 }

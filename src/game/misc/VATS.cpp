@@ -421,11 +421,11 @@ void VATS::Destruct_140805bb0() {
     SKD_FN(140805bb0);
     Struct_1405574f0* self /* src: GUESS (medium) */ = (Struct_1405574f0*)this;
     VATS_ClearCommandList((VATS*)self);
-    BGSCameraShot* child30 = (BGSCameraShot*)self->unk30;  // src: GUESS (low)
+    BGSCameraShot* child30 = (BGSCameraShot*)self->cameraShot;  // src: GUESS (low)
     if (child30)
         BGSCameraShot_FreeCamera(child30);
     self->unk28 = 0;
-    self->unk30 = 0;
+    self->cameraShot = 0;
     self->unk38 = 0;
     self->unk40 = 0;
     RefObj* obj60 = (RefObj*)self->unk60;  // src: GUESS (low)
@@ -438,9 +438,9 @@ void VATS::Destruct_140805bb0() {
         ImageSpaceModifierInstance_Stop((ImageSpaceModifierInstanceDOF*)obj68);
         self->unk68 = 0;
     }
-    char* node98 = (char*)self->unk98;  // src: GUESS (low)
+    char* node98 = (char*)self->combatLight;  // src: GUESS (low)
     if (node98) {
-        self->unk98 = 0;
+        self->combatLight = 0;
         release_sub(node98 + 0x20);
     }
     Struct_140805bb0_nodeB0* nodeB0 = (Struct_140805bb0_nodeB0*)self->unkB0;  // src: GUESS (low)
@@ -449,18 +449,18 @@ void VATS::Destruct_140805bb0() {
     Struct_140805bb0_nodeA8* nodeA8 = (Struct_140805bb0_nodeA8*)self->unkA8;  // src: GUESS (low)
     if (nodeA8)
         release_sub((char*)&nodeA8->unk20);
-    char* node98b = (char*)self->unk98;  // src: GUESS (low)
+    char* node98b = (char*)self->combatLight;  // src: GUESS (low)
     if (node98b)
         release_sub(node98b + 0x20);
     NiRefObject* sharedObj = (NiRefObject*)self->unk70;  // src: GUESS (low)
     if (sharedObj && _InterlockedExchangeAdd((volatile long*)&sharedObj->_refCount, -1) == 1)
         sharedObj->DeleteThis();
-    if (self->unk08) {
-        BSTArrayHeapAllocator_Deallocate(&self->unk08);
+    if (self->commands) {
+        BSTArrayHeapAllocator_Deallocate(&self->commands);
         self->unk18 = 0;
     }
     BSTArrayBase_dtor_e0ca0(&self->unk18);
-    BSTArrayHeapAllocator_dtor(&self->unk08);
+    BSTArrayHeapAllocator_dtor(&self->commands);
     VATS_pInstance = 0;
 }
 
@@ -499,9 +499,9 @@ void VATS::SetMode(int mode /* src: GUESS (high) */) {
             if (trackA)
                 ((void (*)(BGSCameraShot* p, long long q))BGSCameraShot_FreeCamera)(trackA, 0);
             eVATSCameraAction = 0;
-            long long refC = self->unk98;  // src: GUESS (low) ref at +0x98
+            long long refC = self->target;  // src: GUESS (low) ref at +0x98
             if (refC) {
-                self->unk98 = 0;
+                self->target = 0;
                 relRef(refC);
             }
             self->unk28 = 0;
@@ -511,22 +511,22 @@ void VATS::SetMode(int mode /* src: GUESS (high) */) {
             self->unk48 = 0;
             self->unk50 = 0;
             pCameraPath = 0;
-            long long stateA = self->unk60;  // src: GUESS (low) sub-state object
+            long long stateA = self->imageSpaceModifier;  // src: GUESS (low) sub-state object
             if (stateA) {
                 ((void (*)(long long p))ImageSpaceModifierInstance_Stop)(stateA);
-                self->unk60 = 0;
+                self->imageSpaceModifier = 0;
             }
-            Struct_140805d50_newState* stateB = (Struct_140805d50_newState*)self->unk68;  // src: GUESS (low) sub-state object
+            Struct_140805d50_newState* stateB = (Struct_140805d50_newState*)self->camTransitionBlur;  // src: GUESS (low) sub-state object
             if (stateB) {
                 ((void (*)(long long p))ImageSpaceModifierInstance_Stop)((long long)stateB);
-                self->unk68 = 0;
+                self->camTransitionBlur = 0;
             }
             self->wantsStranger = 1;
-            TESBoundObject* ctrl = (TESBoundObject*)self->unk88;  // src: GUESS (low) controller
+            TESBoundObject* ctrl = (TESBoundObject*)self->item;  // src: GUESS (low) controller
             if (ctrl) {
-                ActorEquipManager_UnequipObject((Struct_1406de5c0*)ActorEquipManager_pInstance, g_pPlayer, ctrl, (BaseExtraList*)self->unk90, 1, 0, false, false, true, false, 0);
-                self->unk88 = 0;
-                self->unk90 = 0;
+                ActorEquipManager_UnequipObject((Struct_1406de5c0*)ActorEquipManager_pInstance, g_pPlayer, ctrl, (BaseExtraList*)self->extraList, 1, 0, false, false, true, false, 0);
+                self->item = 0;
+                self->extraList = 0;
             }
             PlayerCamera_StopVATSMode(PlayerCamera_pInstance);
             ((PlayerControls*)PlayerControls_pInstance)->ForceReleaseHeldStateHandlers();
@@ -536,8 +536,8 @@ void VATS::SetMode(int mode /* src: GUESS (high) */) {
         } else if (mode == 3) {
             makeController((char*)self);
         } else if (mode == 4) {
-            self->unk88 = 0;
-            self->unk90 = 0;
+            self->item = 0;
+            self->extraList = 0;
             self->unk7C = 0;
             fVATSPlaybackTimer = 0;
             g_VATS_float = 0;
@@ -546,19 +546,19 @@ void VATS::SetMode(int mode /* src: GUESS (high) */) {
             self->unk79 = 0;
             g_VATS_float_2 = 0;
             g_VATS_float_3 = 0;
-            long long stateC = self->unk60;  // src: GUESS (low) sub-state object
+            long long stateC = self->imageSpaceModifier;  // src: GUESS (low) sub-state object
             if (stateC) {
                 ((void (*)(long long p))ImageSpaceModifierInstance_Stop)(stateC);
-                self->unk60 = 0;
+                self->imageSpaceModifier = 0;
             }
-            Struct_140805d50_newState* stateD = (Struct_140805d50_newState*)self->unk68;  // src: GUESS (low) sub-state object
+            Struct_140805d50_newState* stateD = (Struct_140805d50_newState*)self->camTransitionBlur;  // src: GUESS (low) sub-state object
             if (stateD) {
                 ((void (*)(long long p))ImageSpaceModifierInstance_Stop)((long long)stateD);
-                self->unk68 = 0;
+                self->camTransitionBlur = 0;
             }
             float halfVec[2] = {0.5f, 0.5f};  // src: GUESS (medium) 0.5/0.5 camera constant
             Struct_140805d50_newState_2* newState = (Struct_140805d50_newState_2*)ImageSpaceModifierInstanceRB_Trigger_a5020(0.0f, fVATSCamTransRBRampup, fVATSCamTransRBStart, fVATSCamTransRBRampDown, fVATSCamTransRBDownStart, halfVec, 0.0f);  // src: GUESS (low) new sub-state
-            self->unk68 = (long long)newState;
+            self->camTransitionBlur = (long long)newState;
             if (newState)
                 newState->flags |= 1u;
             PlayerCamera_StartVATSMode(PlayerCamera_pInstance);
@@ -569,16 +569,16 @@ void VATS::SetMode(int mode /* src: GUESS (high) */) {
         self->mode = mode;
     }
     if (mode) {
-        if ((unsigned)(mode - 2) <= 1 && self->unk98)
-            VATS_UpdateVATSLight((char*)self, self->unk98);
+        if ((unsigned)(mode - 2) <= 1 && self->target)
+            VATS_UpdateVATSLight((char*)self, self->target);
     } else {
-        Struct_140805d50_v25* lightNode = (Struct_140805d50_v25*)self->unk70;  // src: GUESS (confidence: low)
+        Struct_140805d50_v25* lightNode = (Struct_140805d50_v25*)self->vatsLight;  // src: GUESS (confidence: low)
         if (lightNode) {
             g_pMainShadowSceneNode->RemoveLight((NiPointLight*)lightNode->light);
-            g_pMainShadowSceneNode->DetachChild2((NiAVObject*)(*(long long*)((long long)self->unk70 + 0x48)));
-            Struct_140805d50_v26* lightRecord = (Struct_140805d50_v26*)self->unk70;
+            g_pMainShadowSceneNode->DetachChild2((NiAVObject*)(*(long long*)((long long)self->vatsLight + 0x48)));
+            Struct_140805d50_v26* lightRecord = (Struct_140805d50_v26*)self->vatsLight;
             if (lightRecord) {
-                self->unk70 = 0;
+                self->vatsLight = 0;
                 if (_InterlockedExchangeAdd((volatile long*)lightRecord->refCount, -1) == 1)
                     ((NiRefObject*)lightRecord)->DeleteThis();
             }
@@ -660,9 +660,9 @@ void VATS::QueueAction(long long item /* src: GUESS (medium) item pushed into th
     Struct_14067d590* self = (Struct_14067d590*)this;
     if (item != 0) {
         // (fix 2026-10-27 functor sweep: retail {vtbl_1417e16e8, array} pair instead of an invented C++ functor)
-        BSTArrayAllocatorFunctorImage allocFn = {vtbl_1417e16e8, (char*)&self->unk08};  // src: GUESS (medium) allocator functor pair
-        unsigned int slot = BSTArrayBase_AddUninitialized(&self->unk18, &allocFn, self->unk10, 8);  // src: GUESS (medium) index of the new slot
-        if (slot != 0xffffffffu) (((long long*)self->unk08))[slot] = item;
+        BSTArrayAllocatorFunctorImage allocFn = {vtbl_1417e16e8, (char*)&self->commands};  // src: GUESS (medium) allocator functor pair
+        unsigned int slot = BSTArrayBase_AddUninitialized(&self->commandCount, &allocFn, self->unk10, 8);  // src: GUESS (medium) index of the new slot
+        if (slot != 0xffffffffu) (((long long*)self->commands))[slot] = item;
     }
 }
 
@@ -673,7 +673,7 @@ void VATS::FreeHeadAction() {
     Struct_14067d590* self /* src: GUESS (high) */ = (Struct_14067d590*)this;
     uint32_t idx = 0;  // src: GUESS (medium)
     bool keepGoing = true;  // src: GUESS (medium)
-    uint32_t count = self->unk18;  // src: GUESS (medium)
+    uint32_t count = self->commandCount;  // src: GUESS (medium)
     if (!count)
         return;
 
@@ -681,7 +681,7 @@ void VATS::FreeHeadAction() {
         if (!keepGoing)
             break;
 
-        Struct_1408068b0_item* item = (Struct_1408068b0_item*)((char**)self->unk08)[idx];  // src: GUESS (medium)
+        Struct_1408068b0_item* item = (Struct_1408068b0_item*)((char**)self->commands)[idx];  // src: GUESS (medium)
         keepGoing = (idx == 0);
         if (idx != 0 && item->targetHandle != 0) {
             RefGuard ref;  // src: GUESS (medium)
@@ -703,39 +703,39 @@ void VATS::FreeHeadAction() {
         }
 
         if (keepGoing) {
-            ((char**)self->unk08)[idx] = nullptr;
+            ((char**)self->commands)[idx] = nullptr;
             if (item) {
                 delete (DelHelper*)item;
             }
         }
 
         ++idx;
-        count = self->unk18;
+        count = self->commandCount;
     } while (idx < count);
 
     if (idx != 0) {
         if (idx == count) {
-            if (self->unk08 != nullptr) {
-                self->unk18 = 0;
+            if (self->commands != nullptr) {
+                self->commandCount = 0;
                 count = 0;
             }
         } else {
-            BSTArrayBase_MoveItems(&self->unk18, self->unk08, 0, idx, count - idx, 8);
-            self->unk18 -= idx;
-            count = self->unk18;
+            BSTArrayBase_MoveItems(&self->commandCount, self->commands, 0, idx, count - idx, 8);
+            self->commandCount -= idx;
+            count = self->commandCount;
         }
     }
 
     if (count != 0) {
-        Struct_1408068b0_first* first = (Struct_1408068b0_first*)*(char**)self->unk08;  // src: GUESS (medium)
+        Struct_1408068b0_first* first = (Struct_1408068b0_first*)*(char**)self->commands;  // src: GUESS (medium)
         if (first->isStrangerShot != 0) {
-            Struct_1408068b0_oldPtr* oldPtr = (Struct_1408068b0_oldPtr*)self->unkA8;  // src: GUESS (medium)
+            Struct_1408068b0_oldPtr* oldPtr = (Struct_1408068b0_oldPtr*)self->attacker;  // src: GUESS (medium)
             Struct_1408068b0_newPtr* newPtr = (Struct_1408068b0_newPtr*)self->unkB0;  // src: GUESS (medium)
             if ((char*)oldPtr != (char*)newPtr) {
                 if (newPtr) {
                     _InterlockedIncrement((volatile long*)&newPtr->refCount);
                 }
-                self->unkA8 = newPtr;
+                self->attacker = newPtr;
                 if (oldPtr) {
                     NiRefObject* rcObj = (NiRefObject*)&oldPtr->handleRefObject;  // src: GUESS (medium)
                     if (((_InterlockedExchangeAdd((volatile long*)&rcObj->_refCount, -1) - 1) & 0x3FF) == 0) {
@@ -834,18 +834,18 @@ void VATS::SetVATSLight(NiPointLight* id /* src: GUESS (medium) */, bool drop /*
     SKD_FN(140808bf0);
     Struct_140805d50* self = (Struct_140805d50*)this;
     if (drop) {
-        long long* oldRef = (long long*)self->unk70;  // src: GUESS (medium)
+        long long* oldRef = (long long*)self->vatsLight;  // src: GUESS (medium)
         if (oldRef) {
-            self->unk70 = 0;
+            self->vatsLight = 0;
             relRef_140808bf0(oldRef);
         }
     }
     if (id != 0) {
         long long* newRef = (long long*)g_pMainShadowSceneNode->AddLight(id, true);  // src: GUESS (medium)
-        long long* oldRef = (long long*)self->unk70;  // src: GUESS (medium)
+        long long* oldRef = (long long*)self->vatsLight;  // src: GUESS (medium)
         if (oldRef != newRef) {
             if (newRef) _InterlockedIncrement((long*)(newRef + 1));
-            self->unk70 = newRef;
+            self->vatsLight = newRef;
             if (oldRef) relRef_140808bf0(oldRef);
         }
         ((void (*)(void*, long long, bool))(*(const ShadowSceneNode_vtbl**)g_pMainShadowSceneNode)->AttachChild)(g_pMainShadowSceneNode, (long long)id, true);  // class: GUESS (confidence: medium) (read, not recorded)

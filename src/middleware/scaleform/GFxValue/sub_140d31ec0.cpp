@@ -32,8 +32,8 @@ extern "C" GFxScale9GridInfo* sub_140d31ec0(GFxCharacter* self, float pixelScale
     char bounds[16];
     long long identity[3];
     _mm_storeu_ps(shapeMtx, _mm_loadu_ps((float*)&self->Matrix_1));
-    shapeMtx[5] = self->unk6C;
-    shapeMtx[4] = self->unk68;
+    shapeMtx[5] = self->matrixTranslateY;
+    shapeMtx[4] = self->matrixScaleY;
     Struct_140d31ec0_v3* unk30 = (Struct_140d31ec0_v3*)self->pParent;
     if (!unk30) return nullptr;
     do {

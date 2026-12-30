@@ -28,9 +28,9 @@ extern "C" void GFxTextEditorKit_SetSelection(void* obj, long long a, long long 
 extern "C" long long sub_140d9cce0(GFxEditTextCharacter* self /* src: GUESS (high) */, long long rangeStart /* src: GUESS (medium) */, long long rangeEnd /* src: GUESS (medium) */) {
     Struct_140d8f0a0* ctx = (Struct_140d8f0a0*)self->textDocView;  // src: GUESS (low)
     Struct_140d9cce0_result* result;  // src: GUESS (low)
-    if (ctx->unk180 != nullptr ||
-        (result = (Struct_140d9cce0_result*)GFxEditTextCharacter_CreateEditorKit(self), ctx = (Struct_140d8f0a0*)self->textDocView, ctx->unk180 != nullptr)) {
-        Struct_140d956a0* owner = ctx->unk10;  // src: GUESS (low)
+    if (ctx->editorKit != nullptr ||
+        (result = (Struct_140d9cce0_result*)GFxEditTextCharacter_CreateEditorKit(self), ctx = (Struct_140d8f0a0*)self->textDocView, ctx->editorKit != nullptr)) {
+        Struct_140d956a0* owner = ctx->styledText;  // src: GUESS (low)
         if (rangeStart < 0) rangeStart = 0;
         if (rangeEnd < 0) rangeEnd = 0;
         long long size = StyledText_GetTextLength(owner);  // src: GUESS (medium)

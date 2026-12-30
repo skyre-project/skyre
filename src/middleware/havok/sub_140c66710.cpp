@@ -112,7 +112,7 @@ extern "C" __m128i* sub_140c66710(Struct_140c66710* self /* src: GUESS (medium) 
     __m128i* handle = hkDataObject_getHandle((void**)object, &copiedObject);
     Copier_addObjectToDo(self, &sourceKey, handle);
 
-    int unk08 = self->unk08;
+    int unk08 = self->pendingCount;
     if (!unk08) {
         *resultOut = nullHandle;
         goto LABEL_15;
@@ -120,19 +120,19 @@ extern "C" __m128i* sub_140c66710(Struct_140c66710* self /* src: GUESS (medium) 
 
     while (true) {
         int prev = unk08 - 1;
-        __m128i pendingKey = _mm_loadu_si128((const __m128i*)((Struct_140c66710_unk00_el*)self->unk00)[prev].unk00);
+        __m128i pendingKey = _mm_loadu_si128((const __m128i*)((Struct_140c66710_unk00_el*)self->pendingObjects)[prev].unk00);
         sourceKey = pendingKey;
         if (_mm_cvtsi128_si64(pendingKey) != 0) {
-            if (self->unk50 == (self->unk54 & 0x3FFFFFFF)) {
-                hkArrayUtil_reserveMore((void***)&hkContainerHeapAllocator_s_alloc, (ArrData*)&self->unk48, 0x10);
+            if (self->visitedCount == (self->unk54 & 0x3FFFFFFF)) {
+                hkArrayUtil_reserveMore((void***)&hkContainerHeapAllocator_s_alloc, (ArrData*)&self->visitedObjects, 0x10);
                 pendingKey = sourceKey;
             }
-            __m128i* unk00 = (__m128i*)((Struct_140c66710_unk00_el*)self->unk48)[self->unk50].unk00;
+            __m128i* unk00 = (__m128i*)((Struct_140c66710_unk00_el*)self->visitedObjects)[self->visitedCount].unk00;
             if (unk00) {
                 _mm_storeu_si128(unk00, pendingKey);
             }
-            ++self->unk50;
-            _mm_storeu_si128((__m128i*)((Struct_140c66710_unk00_el*)self->unk00)[self->unk08 - 1].unk00, _mm_setzero_si128());
+            ++self->visitedCount;
+            _mm_storeu_si128((__m128i*)((Struct_140c66710_unk00_el*)self->pendingObjects)[self->pendingCount - 1].unk00, _mm_setzero_si128());
 
             (*(void(__fastcall**)(void*, Buf26*, __m128i*))(*(void***)sourceClassObject + 10))(sourceClassObject, &memberInfo, &sourceKey);
             hkDataObjectToNative_allocateObject(&nativeContext, &copiedObject, &memberInfo, &arrPair.a);
@@ -159,20 +159,20 @@ extern "C" __m128i* sub_140c66710(Struct_140c66710* self /* src: GUESS (medium) 
             arrPair.a.size = 0;
             hkRefPtr_Release(&memberInfo);
         } else {
-            self->unk08 = prev;
-            --self->unk50;
+            self->pendingCount = prev;
+            --self->visitedCount;
         }
 
-        unk08 = self->unk08;
+        unk08 = self->pendingCount;
         if (!unk08) {
             *resultOut = nullHandle;
             goto LABEL_15;
         }
     }
 
-    hkSerializeMultiMap_hkDataObject_Handle_Copier_PointerPatch_hkMap_clear(&self->unk10);
-    self->unk08 = 0;
-    BSTHashMap_Clear_665c0(&self->unk38);
+    hkSerializeMultiMap_hkDataObject_Handle_Copier_PointerPatch_hkMap_clear(&self->pointerPatches);
+    self->pendingCount = 0;
+    BSTHashMap_Clear_665c0(&self->copiedObjects);
     *(uint64_t*)resultOut = 0;
     *((uint64_t*)resultOut + 1) = 0;
     hkRefPtr_Release(&memberInfo);

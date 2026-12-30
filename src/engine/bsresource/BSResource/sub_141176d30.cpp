@@ -48,7 +48,7 @@ extern "C" int sub_141176d30(BSResourceLoadContext* self /* src: GUESS (medium) 
     if (mode == 0x10000000) {
         ret = sub_1411768e0(self, holder, key, self->location, &lookupResult);  // src: GUESS (low)
     } else {
-        Struct_141176d30_lookupResult* sub = (Struct_141176d30_lookupResult*)holder->unk20;  // src: GUESS (low)
+        Struct_141176d30_lookupResult* sub = (Struct_141176d30_lookupResult*)holder->stream;  // src: GUESS (low)
         holderSub = sub;
         if (sub) {
             // take a reference on the holder's sub-object (add 1 to refcount in high bits)

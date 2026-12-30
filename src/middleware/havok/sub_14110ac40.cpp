@@ -166,13 +166,13 @@ extern "C" char str_1419ba240[];
 struct Opaque_14110ac40_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" __int64 sub_14110ac40(Struct_14110ac40_a1* a1, Opaque_14110ac40_a2* lpCriticalSection /* src: GUESS (medium) */, Struct_1410db0c0* jobIn /* src: GUESS (low) */) {
-    Struct_14110a1b0* o = (Struct_14110a1b0*)jobIn->unk20;
+    Struct_14110a1b0* o = (Struct_14110a1b0*)jobIn->taskHeader;
     __m128i loc[10];
     for (int k = 0; k < 10; k++)
         loc[k] = _mm_loadu_si128(&((__m128i*)(&a1->stepInfo))[k]);
     unsigned long long* q = (unsigned long long*)loc;
 
-    if (o->unkB0 > 0) {
+    if (o->callbackConstraintCount > 0) {
         Struct_14110ac40_Value* Value = (Struct_14110ac40_Value*)TlsGetValue(hkMonitorStream_m_instance);
         unsigned long long startTime = Value->startTime;
         if (startTime < Value->end) {
@@ -183,15 +183,15 @@ extern "C" __int64 sub_14110ac40(Struct_14110ac40_a1* a1, Opaque_14110ac40_a2* l
             Value->startTime = startTime + 0x18;
         }
         int cnt = 0;
-        if (o->unkB0 > 0) {
+        if (o->callbackConstraintCount > 0) {
             long long off = 0;
             do {
-                Struct_14110ac40_v19* conRec = (Struct_14110ac40_v19*)*(char***)((char*)o->unkA8 + off);
+                Struct_14110ac40_v19* conRec = (Struct_14110ac40_v19*)*(char***)((char*)o->callbackConstraints + off);
                 Struct_14110ac40_t* t = (Struct_14110ac40_t*)((char**)conRec)[0];
                 q[14] = (unsigned long long)((char**)conRec)[0];
                 q[15] = (unsigned long long)((char**)conRec)[6];
-                q[6] = o->unk40 + ((Struct_14110ac40_v19_b*)(((char**)conRec)[1]))->accumulatorOffset;
-                q[7] = o->unk40 + ((Struct_14110ac40_v19_c*)(((char**)conRec)[2]))->accumulatorOffset;
+                q[6] = o->accumulators + ((Struct_14110ac40_v19_b*)(((char**)conRec)[1]))->accumulatorOffset;
+                q[7] = o->accumulators + ((Struct_14110ac40_v19_c*)(((char**)conRec)[2]))->accumulatorOffset;
                 q[8] = t->entityA->unk30;
                 q[9] = t->entityB->unk30;
                 if ((*(unsigned char*)&conRec->callbackFlags & 9) != 0) {
@@ -201,7 +201,7 @@ extern "C" __int64 sub_14110ac40(Struct_14110ac40_a1* a1, Opaque_14110ac40_a2* l
                     hkSimpleContactConstraintData_fireCallbacks(t->constraintData, loc, chainEnd, 2);
                     Struct_14110ac40_v22* endRec = (Struct_14110ac40_v22*)t->endRec;
                     if (ii != (char*)endRec) {
-                        Struct_14110ac40_v23* slotRec = (Struct_14110ac40_v23*)((Struct_14110ac40_unkA8*)((char*)o->unkA8 + off))->atomInfo;
+                        Struct_14110ac40_v23* slotRec = (Struct_14110ac40_v23*)((Struct_14110ac40_unkA8*)((char*)o->callbackConstraints + off))->atomInfo;
                         slotRec->endRec = endRec;
                         slotRec->size = endRec->size;
                     }
@@ -212,15 +212,15 @@ extern "C" __int64 sub_14110ac40(Struct_14110ac40_a1* a1, Opaque_14110ac40_a2* l
                 }
                 ++cnt;
                 off += 0x10;
-            } while (cnt < o->unkB0);
+            } while (cnt < o->callbackConstraintCount);
         }
-        int countSnap = o->unkB0;
-        char* arrBase = (char*)o->unkA8;
+        int countSnap = o->callbackConstraintCount;
+        char* arrBase = (char*)o->callbackConstraints;
         hkMemoryRouter* routerRef = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* h = routerRef->heap;
         h->blockFree(arrBase, 0x10 * countSnap);
-        o->unkA8 = 0;
-        o->unkB0 = 0;
+        o->callbackConstraints = 0;
+        o->callbackConstraintCount = 0;
         Struct_14110ac40_v27* stopRec = (Struct_14110ac40_v27*)TlsGetValue(hkMonitorStream_m_instance);
         unsigned long long stopTime = stopRec->stopTime;
         if (stopTime < stopRec->end) {

@@ -44,9 +44,9 @@ extern "C" UI_image* UI_image_ctor(UI_image* self, UI_element* a2);  // 1415f5e3
 void DownloadProgressBar::Update(float x) {
     SKD_FN(1415c3700);
     if (((char*)this)[0x70]) {
-        void* slot58Obj = this->unk58;  // src: GUESS (low) object whose vtable slot 3 is called first
+        void* slot58Obj = this->backgroundImage;  // src: GUESS (low) object whose vtable slot 3 is called first
         (*(void (**)(void*))(*(char**)slot58Obj + 0x18))(slot58Obj);
-        UI_image* slot60Obj = this->unk60;  // src: GUESS (low) object whose vtable slot 3 is called second
+        UI_image* slot60Obj = this->fillImage;  // src: GUESS (low) object whose vtable slot 3 is called second
         ((void (*)(void*, float))(*(UI_image_vtbl**)slot60Obj)->vf3)(slot60Obj, x);
     }
 }
@@ -57,10 +57,10 @@ long long DownloadProgressBar::UpdateChildren() {
     SKD_FN(1415c3740);
     s64 ret;  // src: GUESS (low)
     // 0x70 falls inside the inferred _pad_68 block, so the flag is read as a raw byte.
-    if (this->unk70) {
-        void* obj58 = this->unk58;  // src: GUESS (medium)
+    if (this->isVisible) {
+        void* obj58 = this->backgroundImage;  // src: GUESS (medium)
         (*(void (**)(void*))(*(char**)obj58 + 0x10))(obj58);
-        UI_image* obj60 = this->unk60;  // src: GUESS (medium)
+        UI_image* obj60 = this->fillImage;  // src: GUESS (medium)
         return obj60->vf2();
     }
     return ret;  // src: GUESS (low)
@@ -71,9 +71,9 @@ long long DownloadProgressBar::UpdateChildren() {
 void DownloadProgressBar::Destruct() {
     SKD_FN(1415c3cc0);
     (*(void**)this) = DownloadProgressBar_vftable;
-    Struct_1415c3cc0_elems* elems = (Struct_1415c3cc0_elems*)(*(void**)&this->unk88);  // src: GUESS (medium) element array at +0x88
+    Struct_1415c3cc0_elems* elems = (Struct_1415c3cc0_elems*)(*(void**)&this->callbacks);  // src: GUESS (medium) element array at +0x88
     if (elems) {
-        unsigned count = this->unk88.size;  // src: GUESS (medium) element count at +0x98
+        unsigned count = this->callbacks.size;  // src: GUESS (medium) element count at +0x98
         if (count) {
             char* elem = (char*)&elems->unk08;  // src: GUESS (low) first element's held pointer (16-byte stride)
             u64 remaining = count;  // src: GUESS (medium) loop counter
@@ -84,10 +84,10 @@ void DownloadProgressBar::Destruct() {
                 remaining--;
             } while (remaining);
         }
-        BSTArrayHeapAllocator_Deallocate(&this->unk88);
-        this->unk88.size = 0;
+        BSTArrayHeapAllocator_Deallocate(&this->callbacks);
+        this->callbacks.size = 0;
     }
-    ReleaseEntryArray_0bf00(&this->unk88);
+    ReleaseEntryArray_0bf00(&this->callbacks);
     Opaque_1415c3cc0_held* held = (Opaque_1415c3cc0_held*)*(void**)&this->unk78;  // src: GUESS (medium) held object at +0x78
     if (held) {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -109,13 +109,13 @@ DownloadProgressBar* DownloadProgressBar::Construct(char* parent /* src: GUESS (
 
     *(void**)this = DownloadProgressBar_vftable;
     this->unk68 = 0;
-    this->unk6C = 0x44D84000;
-    this->unk70 = 0;
+    this->barWidth = 0x44D84000;
+    this->isVisible = 0;
     *(unsigned long long*)&this->unk78 = 0;
     *(unsigned int*)&this->unk78.size = 0;
     BSString_Set_0d710(&this->unk78, str_Empty_19, 0);
-    BSTArrayHeapAllocator_ctor(&this->unk88);
-    BSTArrayBase_ctor(&this->unk88.size);
+    BSTArrayHeapAllocator_ctor(&this->callbacks);
+    BSTArrayBase_ctor(&this->callbacks.size);
 
     // allocate first UI_image3 (0xB8 bytes) and store at +0x58
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -129,7 +129,7 @@ DownloadProgressBar* DownloadProgressBar::Construct(char* parent /* src: GUESS (
     } else {
         uiImage58 = 0;
     }
-    this->unk58 = uiImage58;
+    this->backgroundImage = uiImage58;
 
     // allocate second UI_image3 (0xB8 bytes) and store at +0x60
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -143,6 +143,6 @@ DownloadProgressBar* DownloadProgressBar::Construct(char* parent /* src: GUESS (
     } else {
         uiImage60 = 0;
     }
-    *(void**)&this->unk60 = uiImage60;
+    *(void**)&this->fillImage = uiImage60;
     return this;
 }

@@ -38,8 +38,8 @@ extern "C" void* DAT_1432049c0;
 extern "C" void* DAT_143211180;
 
 extern "C" char sub_1405aa6d0(Struct_140575800* holder /* src: GUESS (medium) */) {
-    if (!holder->unk00 || BSPlatform_IsErrorResult((holder->unk00->unk18))) {
-        Struct_1405aa6d0_ctrl* ctrl = (Struct_1405aa6d0_ctrl*)holder->unk08;  // src: GUESS (medium) control block of the holder
+    if (!holder->response || BSPlatform_IsErrorResult((holder->response->resultCode))) {
+        Struct_1405aa6d0_ctrl* ctrl = (Struct_1405aa6d0_ctrl*)holder->controlBlock;  // src: GUESS (medium) control block of the holder
         if (ctrl) {
             volatile long* refCount = (volatile long*)&ctrl->useCount;  // src: GUESS (medium) strong count at +8
             if (_InterlockedExchangeAdd(refCount, -1) == 1) {
@@ -54,22 +54,22 @@ extern "C" char sub_1405aa6d0(Struct_140575800* holder /* src: GUESS (medium) */
         return 0;
     }
 
-    Struct_140593320* obj = holder->unk00;  // src: GUESS (medium)
-    unsigned state = obj->unk18;  // src: GUESS (medium) type/state code
+    Struct_140593320* obj = holder->response;  // src: GUESS (medium)
+    unsigned state = obj->resultCode;  // src: GUESS (medium) type/state code
     if (!state || state == 0x87) {
         if (obj) {
             const char* name = str_Empty_19;  // src: GUESS (low)
-            if (obj->unk08)
-                name = (const char*)obj->unk08;
+            if (obj->contentName)
+                name = (const char*)obj->contentName;
             char tmp[56];  // src: GUESS (low) scratch buffer
             BSPlatform_ContentId_ContentId_FromPath(tmp, name);
-            if (*(unsigned*)holder->unk00 == 0xDF) {
-                long long result = sub_1405f56d0(g_pRequester, 0xD8, tmp, &obj->unk38, -2);  // src: GUESS (low)
+            if (*(unsigned*)holder->response == 0xDF) {
+                long long result = sub_1405f56d0(g_pRequester, 0xD8, tmp, &obj->userContent, -2);  // src: GUESS (low)
                 if (result == -1 && g_SetGlobal_a7770_ptr) {
                     MarketplaceMenu_ShowError(g_SetGlobal_a7770_ptr, result + 3);
                 }
             }
-            BSPlatform_UpdateContentEntry(tmp, &obj->unk38);
+            BSPlatform_UpdateContentEntry(tmp, &obj->userContent);
             BSPlatform_ContentId_dtor(tmp);
         }
     } else {

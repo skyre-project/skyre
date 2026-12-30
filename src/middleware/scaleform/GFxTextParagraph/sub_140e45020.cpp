@@ -6,20 +6,20 @@
 extern "C" void GFxTextFormat_dtor(void* p);  // 140d403b0
 
 extern "C" long long* sub_140e45020(Struct_140e42450* record /* src: GUESS (medium) */, s64 field0 /* src: GUESS (low) */, s64 field1 /* src: GUESS (low) */, s64 field2 /* src: GUESS (low) */, unsigned* refPtr /* src: GUESS (medium) */) {
-    record->unk00 = field0;
+    record->text = field0;
     record->unk08 = field1;
-    record->unk10 = field2;
+    record->length = field2;
     if (refPtr != 0) *refPtr = *refPtr + 1;  // take a reference on the new pointer first
-    unsigned* prevRef = (unsigned*)record->unk18;  // src: GUESS (medium)
+    unsigned* prevRef = (unsigned*)record->format;  // src: GUESS (medium)
     if (prevRef != 0) {
         *prevRef -= 1;  // release the old pointer
         if (*prevRef == 0) {
             GFxTextFormat_dtor(prevRef);
             GFree(prevRef);
-            record->unk18 = (long long)refPtr;
+            record->format = (long long)refPtr;
             return (long long*)record;  // src: GUESS (low)
         }
     }
-    record->unk18 = (long long)refPtr;
+    record->format = (long long)refPtr;
     return (long long*)record;  // src: GUESS (low)
 }

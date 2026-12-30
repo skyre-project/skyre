@@ -50,17 +50,17 @@ struct Slot16 {
 };
 
 extern "C" unsigned long long sub_1407a37b0(Struct_1407a3560* self /* src: GUESS (medium) */) {
-    int bucketCount = self->unk04;  // src: GUESS (medium)
-    unsigned long long* oldBuckets = (unsigned long long*)self->unk318;  // src: GUESS (medium)
+    int bucketCount = self->capacity;  // src: GUESS (medium)
+    unsigned long long* oldBuckets = (unsigned long long*)self->entries;  // src: GUESS (medium)
     unsigned long long resultVal = (unsigned int)(2 * bucketCount);  // src: GUESS (low)
     if (!bucketCount)
         resultVal = 0x20;
-    self->unk04 = (int)resultVal;
+    self->capacity = (int)resultVal;
     bool badTable = (uintptr_t)self == 0xFFFFFFFFFFFFFFE8ULL;  // src: GUESS (low)
     Struct_1407a37b0_entriesBase* entriesBase = (Struct_1407a37b0_entriesBase*)&self->unk18;  // src: GUESS (medium)
-    self->unk08 = (int)resultVal;
-    *(char**)&self->unk318 = (char*)entriesBase;
-    self->unk0C = (int)resultVal;
+    self->freeCount = (int)resultVal;
+    *(char**)&self->entries = (char*)entriesBase;
+    self->lastFree = (int)resultVal;
     if (!badTable && (int)resultVal) {
         unsigned long long* entryNext = &entriesBase->next;  // src: GUESS (low)
         do {
@@ -77,29 +77,29 @@ extern "C" unsigned long long sub_1407a37b0(Struct_1407a3560* self /* src: GUESS
                 unsigned int hashLo;  // src: GUESS (medium)
                 BSCRC32_CRC_8Bytes(&hashLo, *oldBuckets);
                 resultVal = hashLo;
-                long long buckets = self->unk318;  // src: GUESS (medium)
+                long long buckets = self->entries;  // src: GUESS (medium)
                 if (buckets) {
-                    int mask = self->unk04 - 1;  // src: GUESS (medium)
+                    int mask = self->capacity - 1;  // src: GUESS (medium)
                     Struct_1407a37b0_dstEntry* dstEntry = (Struct_1407a37b0_dstEntry*)(buckets + 0x18LL * (hashLo & (unsigned int)mask));  // src: GUESS (medium)
                     if (dstEntry->next) {
-                        int freeCount = self->unk08;  // src: GUESS (low)
+                        int freeCount = self->freeCount;  // src: GUESS (low)
                         Struct_1407a37b0_prevFree* prevFree = 0;  // src: GUESS (low)
                         if (freeCount) {
-                            unsigned int freeIdx = self->unk0C;  // src: GUESS (low)
+                            unsigned int freeIdx = self->lastFree;  // src: GUESS (low)
                             Struct_1407a37b0_candidate* candidate;  // src: GUESS (low)
                             do {
                                 freeIdx = mask & (freeIdx - 1);
-                                self->unk0C = freeIdx;
+                                self->lastFree = freeIdx;
                                 candidate = (Struct_1407a37b0_candidate*)(buckets + 0x18LL * freeIdx);
                                 if (candidate->next)
                                     candidate = (Struct_1407a37b0_candidate*)prevFree;
                                 prevFree = (Struct_1407a37b0_prevFree*)candidate;
                             } while (!candidate);
-                            self->unk08 = freeCount - 1;
+                            self->freeCount = freeCount - 1;
                         }
                         unsigned int hashDst;  // src: GUESS (medium)
                         BSCRC32_CRC_8Bytes(&hashDst, dstEntry->key);
-                        unsigned long long* chainHead = (unsigned long long*)(buckets + 0x18LL * (hashDst & (unsigned int)(self->unk04 - 1)));  // src: GUESS (low)
+                        unsigned long long* chainHead = (unsigned long long*)(buckets + 0x18LL * (hashDst & (unsigned int)(self->capacity - 1)));  // src: GUESS (low)
                         if ((unsigned long long*)dstEntry == chainHead) {
                             if (prevFree) {
                                 *(Slot16*)prevFree = *(Slot16*)oldBuckets;
@@ -128,15 +128,15 @@ extern "C" unsigned long long sub_1407a37b0(Struct_1407a3560* self /* src: GUESS
                             chainHead[2] = (unsigned long long)prevFree;
                             *(Slot16*)dstEntry = *(Slot16*)oldBuckets;
                             dstEntry->next = oldBuckets[2];
-                            resultVal = self->unk10;
+                            resultVal = self->sentinel;
                             dstEntry->next = resultVal;
                         }
                     } else {
                         *(Slot16*)dstEntry = *(Slot16*)oldBuckets;
                         dstEntry->next = oldBuckets[2];
-                        resultVal = self->unk10;
+                        resultVal = self->sentinel;
                         dstEntry->next = resultVal;
-                        --*(int*)&self->unk08;
+                        --*(int*)&self->freeCount;
                     }
                 }
             }

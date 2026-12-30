@@ -31,19 +31,19 @@ extern "C" unsigned char sub_141490080(Struct_141490200* pool /* src: GUESS (med
     BSScriptPoolEntry* node2;  // src: GUESS (medium)
     unsigned char result;  // src: GUESS (medium)
 
-    if (pool->unk10 == nullptr) {
-        node = pool->unk18;
+    if (pool->head == nullptr) {
+        node = pool->freeHead;
         if (node) {
-            pool->unk18 = node->next;
+            pool->freeHead = node->next;
         } else {
             node = (BSScriptPoolEntry*)alloc_140ce3f70((char*)pool, (char*)0x80);
-            pool->unk0C += 6;
+            pool->keyCapacity += 6;
         }
         node->keyCount = 0;
-        pool->unk10 = node;
+        pool->head = node;
         node->next = 0;
     }
-    head = (BTreeNode*)pool->unk10;
+    head = (BTreeNode*)pool->head;
     scratchRef = &scratch;
     outSecond = 0;
     pushed = 0;
@@ -51,18 +51,18 @@ extern "C" unsigned char sub_141490080(Struct_141490200* pool /* src: GUESS (med
     result = BTreeNode_InsertRecursive_8fcf0(pool, head, &pushed, outPair, link, link, &scratchRef, 0);
     if (pushed) {
         // push result node onto pool list
-        node2 = pool->unk18;
+        node2 = pool->freeHead;
         if (node2) {
-            pool->unk18 = node2->next;
+            pool->freeHead = node2->next;
         } else {
             node2 = (BSScriptPoolEntry*)alloc_140ce3f70((char*)pool, (char*)0x80);
-            pool->unk0C += 6;
+            pool->keyCapacity += 6;
         }
         node2->keyCount = 1;
         *(void**)&node2->next = head;
         node2->unk00 = outFirst;
         node2->unk38 = outSecond;
-        pool->unk10 = node2;
+        pool->head = node2;
     }
     pool->unk08 += pending;
     return result;

@@ -29,15 +29,15 @@ void* ExtraPlayerCrimeList::Destruct() {
     Struct_140181b00* crimeNodes = (Struct_140181b00*)*(char**)&this->crimes;  // src: GUESS (medium)
     if (crimeNodes) {
         // Detach each node from the list head and release it before freeing the list block.
-        for (Struct_140181b90_curNode* curNode = (Struct_140181b90_curNode*)crimeNodes->unk08; curNode; crimeNodes->unk08 = curNode) {  // src: GUESS (medium)
+        for (Struct_140181b90_curNode* curNode = (Struct_140181b90_curNode*)crimeNodes->next; curNode; crimeNodes->next = curNode) {  // src: GUESS (medium)
             char** nextLink = (char**)&curNode->unk08;  // src: GUESS (medium)
             curNode = (Struct_140181b90_curNode*)*nextLink;
             *nextLink = 0;
-            Opaque_140181b90_headLink* headLink = (Opaque_140181b90_headLink*)crimeNodes->unk08;  // src: GUESS (medium)
+            Opaque_140181b90_headLink* headLink = (Opaque_140181b90_headLink*)crimeNodes->next;  // src: GUESS (medium)
             if (headLink)
                 BSSimpleList_delete_7bfd0(headLink, 1);
         }
-        crimeNodes->unk00 = 0;
+        crimeNodes->item = 0;
         operator_delete_sized(crimeNodes, 0x10);
         *(void**)this = BSExtraData_vftable;
         return BSExtraData_vftable;

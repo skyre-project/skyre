@@ -185,7 +185,7 @@ extern "C" int* sub_1410dba50(hkpMultiThreadedSimulation* self, __int64 entries,
             rbx->jobData = *(__int64*)(long long*)&((hkpWorld*)((void*)self->world))->multithreadedSimulationJobData;
             if (zf)
                 rbx->unk48 = 0x10 * (__int64)*(int*)&rbx->unk48;
-            hkJobQueue_addJob_f96b0(self->unk128, (char*)rbx - 0x18, 1);
+            hkJobQueue_addJob_f96b0(self->jobQueue, (char*)rbx - 0x18, 1);
             ++rbx;
             --remaining;
         } while (remaining);

@@ -14,5 +14,5 @@ extern "C" u64* sub_140a95610(Json__StyledWriter* self, u64* s) {
     const char* p = (const char*)s;
     if (s[3] >= 0x10)
         p = (const char*)*s;
-    return std_string_append_14530(&self->unk20, p, s[2]);
+    return std_string_append_14530(&self->outputText, p, s[2]);
 }

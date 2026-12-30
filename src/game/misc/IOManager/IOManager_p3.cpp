@@ -21,13 +21,13 @@ extern "C" IOManager* DAT_14331f570;
 // sub_140196ee0: lock a1+0x98, compare a1+0x14/0x18 counters, poll three virtual checks; returns nonzero if any fails.
 char IOManager::IsBusy() {
     SKD_FN(140196ee0);
-    BSReadWriteLock_LockForRead(&this->unk98);
+    BSReadWriteLock_LockForRead(&this->workerThreads);
     int counterDiff = (this->unk14) - *(int*)&this->unk18;  // src: GUESS (low)
-    if ((&this->unk98))
-        BSReadWriteLock_UnlockForRead(&this->unk98);
+    if ((&this->workerThreads))
+        BSReadWriteLock_UnlockForRead(&this->workerThreads);
     if (counterDiff)
         return 1;
-    Struct_140196ee0_subsys* subsys = (Struct_140196ee0_subsys*)this->unkB0;  // src: GUESS (medium)
+    Struct_140196ee0_subsys* subsys = (Struct_140196ee0_subsys*)this->bucketTaskCounts;  // src: GUESS (medium)
     void* childObj = subsys->childObj;  // src: GUESS (low)
     int busyResult = (*(int (**)(void*))(*(char**)childObj + 0x18))(childObj);  // src: GUESS (low) virtual check result
     busyResult += subsys->unk68;

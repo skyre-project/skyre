@@ -230,9 +230,9 @@ void TESRegionObjectList::Clear() {
     do {
         Struct_1402589f0* unlinked = (Struct_1402589f0*)this->next;  // src: GUESS (medium) (second list, popped first)
         if (unlinked) {
-            this->next = unlinked->unk08;
-            this->item = unlinked->unk00;
-            unlinked->unk08 = 0;
+            this->next = unlinked->next;
+            this->item = unlinked->item;
+            unlinked->next = 0;
             ClearSinglyLinkedList_590e0(unlinked, 0, 0);
             operator_delete_sized(unlinked, 0x10);
         } else {

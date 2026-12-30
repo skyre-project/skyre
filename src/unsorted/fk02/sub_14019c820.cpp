@@ -4,5 +4,5 @@
 #include <intrin.h>
 
 extern "C" void sub_14019c820(SynchronizedQueue* queue /* src: GUESS (medium) */) {
-    _InterlockedDecrement((volatile long*)&queue->unk30);
+    _InterlockedDecrement((volatile long*)&queue->itemCount);
 }

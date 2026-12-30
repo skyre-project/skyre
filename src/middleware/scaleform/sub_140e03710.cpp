@@ -37,38 +37,38 @@ extern "C" void GFxResource_Release_07fb0(void** self);  // 140d07fb0
 // copy/assign a record: release old members, copy new fields
 extern "C" Struct_140e03710* sub_140e03710(Struct_140e03710* self /* src: GUESS (medium) */, Struct_140e03710_a2* object /* src: GUESS (low) */) {
     char unk00;
-    self->unk10 = 0;
-    self->unk18 = 0;
+    self->handleType = 0;
+    self->resource = 0;
     GFxMatrix2D_SetIdentity(&self->unk20);
     unk00 = 0;
-    self->unk00 = 0;
+    self->typeFlags = 0;
     if ((object->typeFlags & 0x10) != 0) {
         Opaque_140e03710_v5* unk08 = (Opaque_140e03710_v5*)(object->gradient);
         if (unk08) {
             RefCountImpl_AddRef(unk08);
-            unk00 = self->unk00;
+            unk00 = self->typeFlags;
         }
     }
     if ((unk00 & 0x10) != 0) {
-        Opaque_140e03710_v6* unk08 = (Opaque_140e03710_v6*)(self->unk08);
+        Opaque_140e03710_v6* unk08 = (Opaque_140e03710_v6*)(self->gradient);
         if (unk08)
             RefCountImpl_Release(unk08);
     }
-    self->unk00 = object->typeFlags;
+    self->typeFlags = object->typeFlags;
     self->unk01 = object->unk01;
-    self->unk08 = object->gradient;
+    self->gradient = object->gradient;
     if (!object->handleType) {
         Opaque_140e03710_v7* unk18 = (Opaque_140e03710_v7*)(object->resource);
         if (unk18)
             GFxResource_AddRef_077d0(unk18);
     }
-    if (!self->unk10) {
-        Opaque_140e03710_v8** unk18 = (Opaque_140e03710_v8**)self->unk18;
+    if (!self->handleType) {
+        Opaque_140e03710_v8** unk18 = (Opaque_140e03710_v8**)self->resource;
         if (unk18)
             GFxResource_Release_07fb0((void**)unk18);
     }
-    self->unk10 = object->handleType;
-    self->unk18 = object->resource;
+    self->handleType = object->handleType;
+    self->resource = object->resource;
     self->unk20 = object->scaleX;
     self->unk24 = object->skewX;
     self->unk28 = object->translateX;

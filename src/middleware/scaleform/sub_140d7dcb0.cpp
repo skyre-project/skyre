@@ -411,8 +411,8 @@ extern "C" long long sub_140d7dcb0(GFxMovieBindProcess* self) {
         unsigned index = 0;
         if (frameData->importCount) {
             for (;;) {
-                char* unk18 = (char*)&pimport->unk18;
-                const char* urlData = (const char*)(pimport->unk18 & ~3ULL);
+                char* unk18 = (char*)&pimport->sourceUrl;
+                const char* urlData = (const char*)(pimport->sourceUrl & ~3ULL);
                 unsigned long long maskedBits = *(const unsigned long long*)urlData & 0x7FFFFFFFFFFFFFFFULL;
                 bool needLoad;
                 if (maskedBits < 0xE || GString_CompareNoCase(&urlData[maskedBits - 2], "gfxfontlib.swf")) {
@@ -421,8 +421,8 @@ extern "C" long long sub_140d7dcb0(GFxMovieBindProcess* self) {
                     needLoad = false;
                     Struct_140d82580* implAddRef = (Struct_140d82580*)GFxMovieDefImpl_BindTaskData_GetMovieDefImplAddRef((char*)A->pBindData);
                     if (implAddRef) {
-                        void* o = &implAddRef->unk18;
-                        void* fontLibRef = ((void* (*)(void*, unsigned))(((void**)implAddRef->unk18))[0x18 / 8])(o, 0x13);
+                        void* o = &implAddRef->sourceUrl;
+                        void* fontLibRef = ((void* (*)(void*, unsigned))(((void**)implAddRef->sourceUrl))[0x18 / 8])(o, 0x13);
                         if (!fontLibRef) {
                             GFxResource_Release_07fb0((void**)implAddRef);
                             needLoad = true;
@@ -448,7 +448,7 @@ extern "C" long long sub_140d7dcb0(GFxMovieBindProcess* self) {
                         *(void**)&A->pLoadStack = stackEntry;
                     }
                     if (A->Stripped) {
-                        const char* reloadedUrlData = (const char*)(pimport->unk18 & ~3ULL);
+                        const char* reloadedUrlData = (const char*)(pimport->sourceUrl & ~3ULL);
                         unsigned long long reloadedUrlLength = *(const unsigned long long*)reloadedUrlData & 0x7FFFFFFFFFFFFFFFULL;
                         if (reloadedUrlLength > 4 && !GString_CompareNoCase(&reloadedUrlData[reloadedUrlLength + 8], ".swf")) {
                             LoadKey k;
@@ -456,8 +456,8 @@ extern "C" long long sub_140d7dcb0(GFxMovieBindProcess* self) {
                             GString_ctor_fc640(&k.s1, (unsigned long long*)unk18);
                             GString_ctor_fc640(&k.s2, (unsigned long long*)((Struct_140d7dcb0_v110*)pls)->parentPath);
                             GString_Clear(&k.s1);
-                            GString_AppendString_fdd30(&k.s1, ((GString__DataDesc*)(pimport->unk18 & ~3ULL))->Data,
-                                                       (*(unsigned long long*)(pimport->unk18 & ~3ULL) & 0x7FFFFFFFFFFFFFFFULL) - 4);
+                            GString_AppendString_fdd30(&k.s1, ((GString__DataDesc*)(pimport->sourceUrl & ~3ULL))->Data,
+                                                       (*(unsigned long long*)(pimport->sourceUrl & ~3ULL) & 0x7FFFFFFFFFFFFFFFULL) - 4);
                             GString_AppendString_fdd30(&k.s1, ".gfx", -1);
                             movie = GFxLoaderImpl_CreateMovie_LoadState_f4840(clone, (long long)&k, loadConstants, (long long**)A->pLoadStack, 0);
                             releaseStr(k.s2);
@@ -505,7 +505,7 @@ extern "C" long long sub_140d7dcb0(GFxMovieBindProcess* self) {
                         Struct_140d7dcb0_v32* warnSink = (Struct_140d7dcb0_v32*)pls->unk18;
                         if (warnSink) {
                             GFxLogBase_GFxLog_LogWarning((long long)&warnSink->log, "Warning: Self recursive import detected in '%s'\n",
-                                                         ((GString__DataDesc*)(pimport->unk18 & ~3ULL))->Data);
+                                                         ((GString__DataDesc*)(pimport->sourceUrl & ~3ULL))->Data);
                             bindDataPtr = (char*)A->pBindData;
                         }
                     }
@@ -514,9 +514,9 @@ extern "C" long long sub_140d7dcb0(GFxMovieBindProcess* self) {
                     if (progressHandler) {
                         char* implAddRef = GFxMovieDefImpl_BindTaskData_GetMovieDefImplAddRef((char*)A->pBindData);
                         if (implAddRef) {
-                            void* o = &progressHandler->unk18;
-                            ((void (*)(void*, void*, void*, unsigned long long))((void**)progressHandler->unk18)[8 / 8])(
-                                o, implAddRef, movie, (pimport->unk18 & ~3ULL) + 0xC);
+                            void* o = &progressHandler->sourceUrl;
+                            ((void (*)(void*, void*, void*, unsigned long long))((void**)progressHandler->sourceUrl)[8 / 8])(
+                                o, implAddRef, movie, (pimport->sourceUrl & ~3ULL) + 0xC);
                             GFxResource_Release_07fb0((void**)implAddRef);
                         }
                     }

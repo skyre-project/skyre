@@ -62,8 +62,8 @@ static __forceinline int strEq(u64 a /* src: GUESS (high) */, u64 b /* src: GUES
 }
 
 extern "C" bool sub_140dfd7a0(Struct_140d94ef0* recA /* src: GUESS (medium) */, Struct_140d94ef0* recB /* src: GUESS (medium) */) {
-    unsigned short fa = recA->unk42;  // src: GUESS (medium)
-    unsigned short fb = recB->unk42;  // src: GUESS (medium)
+    unsigned short fa = recA->formatFlags;  // src: GUESS (medium)
+    unsigned short fb = recB->formatFlags;  // src: GUESS (medium)
     if (fa != fb)
         return false;
     if ((u8)recA->unk40 != (u8)recB->unk40)
@@ -83,8 +83,8 @@ extern "C" bool sub_140dfd7a0(Struct_140d94ef0* recA /* src: GUESS (medium) */, 
 
     if (recA->unk3C != recB->unk3C)
         return false;
-    bool sa = (recA->unk42 >> 11) & 1;  // src: GUESS (medium)
-    bool sb = (recB->unk42 >> 11) & 1;  // src: GUESS (medium)
+    bool sa = (recA->formatFlags >> 11) & 1;  // src: GUESS (medium)
+    bool sb = (recB->formatFlags >> 11) & 1;  // src: GUESS (medium)
     if (sa != sb)
         return false;
     if (sa) {
@@ -119,9 +119,9 @@ extern "C" bool sub_140dfd7a0(Struct_140d94ef0* recA /* src: GUESS (medium) */, 
         GString_CompareNoCase(strData((u64)recA->unk18), strData((u64)recB->unk18)))
         return false;
 
-    Struct_140dfd7a0_auxA* auxA = (Struct_140dfd7a0_auxA*)recA->unk28;  // src: GUESS (medium)
+    Struct_140dfd7a0_auxA* auxA = (Struct_140dfd7a0_auxA*)recA->url;  // src: GUESS (medium)
     if (auxA) {
-        Struct_140dfd7a0_auxA* auxB = (Struct_140dfd7a0_auxA*)recB->unk28;  // src: GUESS (medium)
+        Struct_140dfd7a0_auxA* auxB = (Struct_140dfd7a0_auxA*)recB->url;  // src: GUESS (medium)
         if (auxB) {
             if (!strEq(auxA->sourceName, auxB->sourceName) &&
                 !strEq(auxA->imageId, auxB->imageId) &&
@@ -132,5 +132,5 @@ extern "C" bool sub_140dfd7a0(Struct_140d94ef0* recA /* src: GUESS (medium) */, 
                 return true;
         }
     }
-    return (char*)auxA == (char*)recB->unk28;  // src: GUESS (low)
+    return (char*)auxA == (char*)recB->url;  // src: GUESS (low)
 }

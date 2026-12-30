@@ -233,7 +233,7 @@ extern "C" char sub_140d4b770(GFxLoadQueueEntryMT_LoadMovie* self) {
             newCharacter->CreateFrame = self->pOldChar->CreateFrame;
             newCharacter->Depth = self->pOldChar->Depth;
             GFxASCharacter* reloadedOldChar = self->pOldChar;
-            if (((reloadedOldChar->unkE8 >> 14) & 1) == 0) {
+            if (((reloadedOldChar->stateFlags >> 14) & 1) == 0) {
                 long long characterHandle = (long long)reloadedOldChar->pNameHandle;
                 if (characterHandle == 0) {
                     characterHandle = GFxASCharacter_CreateCharacterHandle(reloadedOldChar);
@@ -321,7 +321,7 @@ extern "C" char sub_140d4b770(GFxLoadQueueEntryMT_LoadMovie* self) {
             sprite->CreateFrame = self->pOldChar->CreateFrame;
             sprite->Depth = self->pOldChar->Depth;
             GFxASCharacter* oldChar = self->pOldChar;
-            if (((oldChar->unkE8 >> 14) & 1) == 0) {
+            if (((oldChar->stateFlags >> 14) & 1) == 0) {
                 long long characterHandle = (long long)oldChar->pNameHandle;
                 if (characterHandle == 0) {
                     characterHandle = GFxASCharacter_CreateCharacterHandle(oldChar);
@@ -378,7 +378,7 @@ extern "C" char sub_140d4b770(GFxLoadQueueEntryMT_LoadMovie* self) {
         unsigned int level = self->pQueueEntry->Level;
         Struct_140d4b770_v52* value;
         if (level == 0xFFFFFFFF)
-            value = (Struct_140d4b770_v52*)GASObjectInterface_ToSprite_14810((void**)&self->pOldChar->unk98);
+            value = (Struct_140d4b770_v52*)GASObjectInterface_ToSprite_14810((void**)&self->pOldChar->objectInterface);
         else
             value = (Struct_140d4b770_v52*)GFxMovieRoot_GetLevelMovie((char*)self->pMovieRoot, level);
 
@@ -422,7 +422,7 @@ extern "C" char sub_140d4b770(GFxLoadQueueEntryMT_LoadMovie* self) {
     unsigned int reloadedLevel = self->pQueueEntry->Level;
     GFxSprite* targetSprite;
     if (reloadedLevel == 0xFFFFFFFF) {
-        targetSprite = (GFxSprite*)GASObjectInterface_ToSprite_14810((void**)&self->pOldChar->unk98);
+        targetSprite = (GFxSprite*)GASObjectInterface_ToSprite_14810((void**)&self->pOldChar->objectInterface);
         if (targetSprite != nullptr)
             ++targetSprite->RefCount;
         GFxMovieRoot_ResolveStickyVariables((long long)self->pMovieRoot, (long long*)self->pOldChar);

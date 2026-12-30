@@ -73,7 +73,7 @@ static_assert(offsetof(BSImagespaceShaderCopyScaleBias, effectParams) == 0xB8, "
 static_assert(offsetof(BSImagespaceShaderCopyScaleBias, effectTextures) == 0xD0, "BSImagespaceShaderCopyScaleBias layout");
 static_assert(offsetof(BSImagespaceShaderCopyScaleBias, effectInputs) == 0xE8, "BSImagespaceShaderCopyScaleBias layout");
 static_assert(offsetof(BSImagespaceShaderCopyScaleBias, effectOutput) == 0x100, "BSImagespaceShaderCopyScaleBias layout");
-static_assert(offsetof(BSImagespaceShaderCopyScaleBias, unk88) == 0x118, "BSImagespaceShaderCopyScaleBias layout");
+static_assert(offsetof(BSImagespaceShaderCopyScaleBias, usesDynamicResolution) == 0x118, "BSImagespaceShaderCopyScaleBias layout");
 static_assert(offsetof(BSImagespaceShaderCopyScaleBias, pad89) == 0x119, "BSImagespaceShaderCopyScaleBias layout");
 static_assert(offsetof(BSImagespaceShaderCopyScaleBias, pad8A) == 0x11A, "BSImagespaceShaderCopyScaleBias layout");
 static_assert(offsetof(BSImagespaceShaderCopyScaleBias, pad8C) == 0x11C, "BSImagespaceShaderCopyScaleBias layout");

@@ -12,32 +12,32 @@
 struct Struct_1414a1170 {
     unsigned char _pad_0[0x8];
     uint8_t docString[8];                     // 08  std::uint8_t [0x8]  // src: FO4_PDB (confidence: medium) BSScript::UnlinkedTypes::Function::sDocString (old: unk08)
-    uint8_t unk10;                            // 10  std::uint8_t
+    uint8_t isNative;                         // 10  std::uint8_t  // src: GUESS (confidence: medium) (when set a native function stub is built, locals are skipped)
     uint8_t unk11;                            // 11  std::uint8_t
     unsigned char _pad_12[0x2];
-    uint32_t unk14;                           // 14  std::uint32_t
-    uint32_t unk18;                           // 18  std::uint32_t
+    uint32_t functionType;                    // 14  std::uint32_t  // src: GUESS (confidence: medium) (copied to function type, non-zero reported as non-normal function)
+    uint32_t functionFlags;                   // 18  std::uint32_t  // src: GUESS (confidence: medium) (copied to the function flags and written as 32 bits)
     unsigned char _pad_1C[0x4];
     uint64_t unk20;                           // 20  std::uint64_t
-    uint64_t unk28;                           // 28  std::uint64_t
+    uint64_t paramNames;                      // 28  std::uint64_t  // src: GUESS (confidence: medium) (array of parameter names, one per parameter)
     uint32_t unk30;                           // 30  std::uint32_t
     unsigned char _pad_34[0x4];
-    uint32_t unk38;                           // 38  std::uint32_t
+    uint32_t paramCount;                      // 38  std::uint32_t  // src: GUESS (confidence: medium) (loop limit over parameter names and types)
     unsigned char _pad_3C[0x4];
     uint64_t unk40;                           // 40  std::uint64_t
-    uint64_t unk48;                           // 48  std::uint64_t
+    uint64_t paramTypes;                      // 48  std::uint64_t  // src: GUESS (confidence: medium) (array of parameter type names that are converted)
     uint32_t unk50;                           // 50  std::uint32_t
     unsigned char _pad_54[0x4];
     uint32_t unk58;                           // 58  std::uint32_t
     unsigned char _pad_5C[0x4];
     uint64_t unk60;                           // 60  std::uint64_t
-    uint64_t unk68;                           // 68  std::uint64_t
+    uint64_t localNames;                      // 68  std::uint64_t  // src: GUESS (confidence: medium) (names of the variables after the parameters)
     uint32_t unk70;                           // 70  std::uint32_t
     unsigned char _pad_74[0x4];
-    uint32_t unk78;                           // 78  std::uint32_t
+    uint32_t localCount;                      // 78  std::uint32_t  // src: GUESS (confidence: medium) (number of variables besides the parameters)
     unsigned char _pad_7C[0x4];
     uint64_t unk80;                           // 80  std::uint64_t
-    uint64_t unk88;                           // 88  std::uint64_t
+    uint64_t localTypes;                      // 88  std::uint64_t  // src: GUESS (confidence: medium) (type names of those variables)
     uint32_t unk90;                           // 90  std::uint32_t
     unsigned char _pad_94[0x4];
     uint32_t unk98;                           // 98  std::uint32_t
@@ -56,24 +56,24 @@ struct Struct_1414a1170 {
 
 static_assert(sizeof(Struct_1414a1170) == 0xE8, "Struct_1414a1170 layout");
 static_assert(offsetof(Struct_1414a1170, docString) == 0x08, "Struct_1414a1170 layout");
-static_assert(offsetof(Struct_1414a1170, unk10) == 0x10, "Struct_1414a1170 layout");
+static_assert(offsetof(Struct_1414a1170, isNative) == 0x10, "Struct_1414a1170 layout");
 static_assert(offsetof(Struct_1414a1170, unk11) == 0x11, "Struct_1414a1170 layout");
-static_assert(offsetof(Struct_1414a1170, unk14) == 0x14, "Struct_1414a1170 layout");
-static_assert(offsetof(Struct_1414a1170, unk18) == 0x18, "Struct_1414a1170 layout");
+static_assert(offsetof(Struct_1414a1170, functionType) == 0x14, "Struct_1414a1170 layout");
+static_assert(offsetof(Struct_1414a1170, functionFlags) == 0x18, "Struct_1414a1170 layout");
 static_assert(offsetof(Struct_1414a1170, unk20) == 0x20, "Struct_1414a1170 layout");
-static_assert(offsetof(Struct_1414a1170, unk28) == 0x28, "Struct_1414a1170 layout");
+static_assert(offsetof(Struct_1414a1170, paramNames) == 0x28, "Struct_1414a1170 layout");
 static_assert(offsetof(Struct_1414a1170, unk30) == 0x30, "Struct_1414a1170 layout");
-static_assert(offsetof(Struct_1414a1170, unk38) == 0x38, "Struct_1414a1170 layout");
+static_assert(offsetof(Struct_1414a1170, paramCount) == 0x38, "Struct_1414a1170 layout");
 static_assert(offsetof(Struct_1414a1170, unk40) == 0x40, "Struct_1414a1170 layout");
-static_assert(offsetof(Struct_1414a1170, unk48) == 0x48, "Struct_1414a1170 layout");
+static_assert(offsetof(Struct_1414a1170, paramTypes) == 0x48, "Struct_1414a1170 layout");
 static_assert(offsetof(Struct_1414a1170, unk50) == 0x50, "Struct_1414a1170 layout");
 static_assert(offsetof(Struct_1414a1170, unk58) == 0x58, "Struct_1414a1170 layout");
 static_assert(offsetof(Struct_1414a1170, unk60) == 0x60, "Struct_1414a1170 layout");
-static_assert(offsetof(Struct_1414a1170, unk68) == 0x68, "Struct_1414a1170 layout");
+static_assert(offsetof(Struct_1414a1170, localNames) == 0x68, "Struct_1414a1170 layout");
 static_assert(offsetof(Struct_1414a1170, unk70) == 0x70, "Struct_1414a1170 layout");
-static_assert(offsetof(Struct_1414a1170, unk78) == 0x78, "Struct_1414a1170 layout");
+static_assert(offsetof(Struct_1414a1170, localCount) == 0x78, "Struct_1414a1170 layout");
 static_assert(offsetof(Struct_1414a1170, unk80) == 0x80, "Struct_1414a1170 layout");
-static_assert(offsetof(Struct_1414a1170, unk88) == 0x88, "Struct_1414a1170 layout");
+static_assert(offsetof(Struct_1414a1170, localTypes) == 0x88, "Struct_1414a1170 layout");
 static_assert(offsetof(Struct_1414a1170, unk90) == 0x90, "Struct_1414a1170 layout");
 static_assert(offsetof(Struct_1414a1170, unk98) == 0x98, "Struct_1414a1170 layout");
 static_assert(offsetof(Struct_1414a1170, scrapHeap) == 0xA0, "Struct_1414a1170 layout");

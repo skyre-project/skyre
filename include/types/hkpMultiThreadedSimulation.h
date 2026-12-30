@@ -75,7 +75,7 @@ struct hkpMultiThreadedSimulation : public hkpContinuousSimulation {
     SKD_METHOD void* Destruct_1410dd2f0(char freeFlags /* src: GUESS (high) */);       // sub_1410dd2f0
     SKD_METHOD __int64 stepBeginSt_1410da2e0(void* a2__p, float stepLength /* src: GUESS (medium) */); // sub_1410da2e0
     void* unk40;                              // 40
-    int32_t unk48;                            // 48
+    int32_t toiEventCount;                    // 48  // src: GUESS (confidence: medium) (size of the array of time of impact events)
     int32_t unk4C;                            // 4C
     unsigned char unk50[0x50];                // 50
     char unkA0;                               // A0
@@ -88,7 +88,7 @@ struct hkpMultiThreadedSimulation : public hkpContinuousSimulation {
     unsigned char _pad_EC[0x30];
     int32_t unk11C;                           // 11C
     unsigned char _pad_120[0x8];
-    void* unk128;                             // 128
+    void* jobQueue;                           // 128  // src: GUESS (confidence: medium) (queue the jobs are added to, null means single threaded)
     unsigned char _pad_130[0x10];
     unsigned char unk140[0x8];                // 140
 };
@@ -106,7 +106,7 @@ static_assert(offsetof(hkpMultiThreadedSimulation, simulateUntilTime) == 0x30, "
 static_assert(offsetof(hkpMultiThreadedSimulation, frameMarkerPsiSnap) == 0x34, "hkpMultiThreadedSimulation layout");
 static_assert(offsetof(hkpMultiThreadedSimulation, previousStepResult) == 0x38, "hkpMultiThreadedSimulation layout");
 static_assert(offsetof(hkpMultiThreadedSimulation, unk40) == 0x40, "hkpMultiThreadedSimulation layout");
-static_assert(offsetof(hkpMultiThreadedSimulation, unk48) == 0x48, "hkpMultiThreadedSimulation layout");
+static_assert(offsetof(hkpMultiThreadedSimulation, toiEventCount) == 0x48, "hkpMultiThreadedSimulation layout");
 static_assert(offsetof(hkpMultiThreadedSimulation, unk4C) == 0x4C, "hkpMultiThreadedSimulation layout");
 static_assert(offsetof(hkpMultiThreadedSimulation, unk50) == 0x50, "hkpMultiThreadedSimulation layout");
 static_assert(offsetof(hkpMultiThreadedSimulation, unkA0) == 0xA0, "hkpMultiThreadedSimulation layout");
@@ -115,5 +115,5 @@ static_assert(offsetof(hkpMultiThreadedSimulation, unkB0) == 0xB0, "hkpMultiThre
 static_assert(offsetof(hkpMultiThreadedSimulation, unkE0) == 0xE0, "hkpMultiThreadedSimulation layout");
 static_assert(offsetof(hkpMultiThreadedSimulation, unkE8) == 0xE8, "hkpMultiThreadedSimulation layout");
 static_assert(offsetof(hkpMultiThreadedSimulation, unk11C) == 0x11C, "hkpMultiThreadedSimulation layout");
-static_assert(offsetof(hkpMultiThreadedSimulation, unk128) == 0x128, "hkpMultiThreadedSimulation layout");
+static_assert(offsetof(hkpMultiThreadedSimulation, jobQueue) == 0x128, "hkpMultiThreadedSimulation layout");
 static_assert(offsetof(hkpMultiThreadedSimulation, unk140) == 0x140, "hkpMultiThreadedSimulation layout");

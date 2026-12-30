@@ -535,7 +535,7 @@ bool BSXAudio2DataSrc::DoFinishAsyncOpen() {
     bool result = true;  // src: GUESS (medium)
 
     Struct_140cdbd80_stream* stream = (Struct_140cdbd80_stream*)self->requests.unk08;  // src: GUESS (medium)
-    unsigned int dataSize = *(unsigned int*)&self->unk98;  // src: GUESS (high)
+    unsigned int dataSize = *(unsigned int*)&self->destroyCallbackContext;  // src: GUESS (high)
     if (dataSize < stream->totalSize) {
         self->requests.unk04 &= ~0x01000000u;
         self->requests.unk04 |= 0x02000000u;
@@ -544,19 +544,19 @@ bool BSXAudio2DataSrc::DoFinishAsyncOpen() {
         self->requests.unk04 |= 0x01000000u;
     }
 
-    unsigned int* buf = (unsigned int*)self->unkA0;  // src: GUESS (medium)
+    unsigned int* buf = (unsigned int*)self->completionCallbackContext;  // src: GUESS (medium)
     if (*buf == 0x455A5546u || *buf == 0x46555A45u) {
         unsigned int skip = buf[2] + 0xCu;  // src: GUESS (medium)
         buf = (unsigned int*)((char*)buf + skip);
-        self->unkA0 = buf;
+        self->completionCallbackContext = buf;
         dataSize -= skip;
-        *(unsigned int*)&self->unk98 = dataSize;
+        *(unsigned int*)&self->destroyCallbackContext = dataSize;
     }
 
     ((void (*)(void* buf, unsigned int size, void* outInfo))BSWaveFile_ParseHeader)(buf, dataSize, &self->unk58);
 
-    if ((*(unsigned char*)&self->unk78 & 1) != 0) {
-        char* base = (char*)self->unkA0;  // src: GUESS (medium)
+    if ((*(unsigned char*)&self->minDistance & 1) != 0) {
+        char* base = (char*)self->completionCallbackContext;  // src: GUESS (medium)
         if (*(unsigned short*)&self->beamEnd.x == 0x161) {
             unsigned int count = *(unsigned int*)&self->faderAttenuation;  // src: GUESS (medium)
             unsigned short blockAlign;  // src: GUESS (low)
@@ -572,12 +572,12 @@ bool BSXAudio2DataSrc::DoFinishAsyncOpen() {
         }
 
         unsigned int dataOffset = self->durationMilliseconds;  // src: GUESS (medium)
-        unsigned int copyLen = *(unsigned int*)&self->unk98 - dataOffset;  // src: GUESS (medium)
+        unsigned int copyLen = *(unsigned int*)&self->destroyCallbackContext - dataOffset;  // src: GUESS (medium)
         if (*(unsigned int*)&self->staticAttenuation < copyLen)
             copyLen = *(unsigned int*)&self->staticAttenuation;
 
         // unk90 is the destination buffer pointer; read it directly
-        memmove_s(self->unk90, ((Struct_140cdbd80_self*)self)->bufferSize, base + dataOffset, copyLen);
+        memmove_s(self->completionCallback, ((Struct_140cdbd80_self*)self)->bufferSize, base + dataOffset, copyLen);
 
         *(unsigned int*)&self->category = copyLen;
         if (((self->requests.unk04 >> 25) & 1) != 0) {
@@ -585,7 +585,7 @@ bool BSXAudio2DataSrc::DoFinishAsyncOpen() {
             copyLen -= copyLen % align2;
             *(unsigned int*)&self->category = copyLen;
         }
-        self->outputModel = (BSISoundOutputModel*)self->unk90;
+        self->outputModel = (BSISoundOutputModel*)self->completionCallback;
     }
 
 done:

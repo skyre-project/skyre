@@ -24,7 +24,7 @@ L6:
     if (offset == (int)((unsigned (*)(void*))self->vtbl->Tell)(self))
         return ((long long (*)(void*))self->vtbl->Tell)(self);
 L7:
-    if (fseek_a9a2c(self->unk20, offset, stdOrigin))
+    if (fseek_a9a2c(self->fileHandle, offset, stdOrigin))
         return 0xFFFFFFFFLL;
     return ((long long (*)(void*))self->vtbl->Tell)(self);
 }

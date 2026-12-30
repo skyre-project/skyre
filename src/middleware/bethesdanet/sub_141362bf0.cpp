@@ -10,8 +10,8 @@ extern "C" void* bnet_DeleteObject_09e30(void* p);  // 141309e30
 extern "C" void* sub_141362bf0(void* object /* src: GUESS (low) */, void* out /* src: GUESS (medium) */, Struct_14134a900* response /* src: GUESS (medium) */) {
     try {
         bnet_Request_KeepResponse_4ae70(object, response);
-        long long errorCode = bnet_Mods_MapError(response->unk0C, response->unk10,
-                                                 response->unk1E30);
+        long long errorCode = bnet_Mods_MapError(response->status, response->errorCode,
+                                                 response->errorContext);
         if (bnet_HttpResponse_HasError((char*)response)) {
             (*(void (**)(void*, void*, long long))(*(char**)object + 0x20))(object, out, errorCode);
         } else {

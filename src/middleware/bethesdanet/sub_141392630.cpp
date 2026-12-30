@@ -5,11 +5,11 @@ extern "C" void bnet_Response_dtor(void*);  // 141390aa0
 extern "C" void operator_delete_sized();  // 1415a743c
 
 extern "C" void* sub_141392630(Struct_141392550* p, char flag) {
-    bnet_Response_dtor(&p->unk78);
-    void (*fn)(void*) = *(void (**)(void*))(&p->unk10);
+    bnet_Response_dtor(&p->message);
+    void (*fn)(void*) = *(void (**)(void*))(&p->payloadDeleter);
     if (fn)
-        fn(p->unk08);
-    p->unk08 = 0;
+        fn(p->payload);
+    p->payload = 0;
     if (flag & 1)
         ((void (*)(void*, unsigned))operator_delete_sized)(p, 0xab0);
     return p;

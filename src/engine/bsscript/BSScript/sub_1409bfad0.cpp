@@ -66,14 +66,14 @@ extern "C" char sub_1409bfad0(clib::BSTScatterTableBody* self /* src: GUESS (med
     mask = self->capacity - 1;
     bucket = ARRAY_ELEMENT(Struct_1409bfad0, buckets, (hash & (unsigned)mask));
     node = bucket;
-    if (bucket->unk28) {
+    if (bucket->next) {
         // walk the chain at this bucket looking for an existing key
         do {
-            if (node->unk00 == *key) {
+            if (node->key == *key) {
                 sub_1409c01e0(&node->unk08, value);
                 return 1;
             }
-            node = node->unk28;
+            node = node->next;
         } while ((char*)node != (char*)self->sentinel);
         freeCount = self->free;
         freeSlot = 0;
@@ -90,17 +90,17 @@ extern "C" char sub_1409bfad0(clib::BSTScatterTableBody* self /* src: GUESS (med
             freeSlot = (Struct_1409bfad0*)cand;
         } while (!cand);
         self->free = freeCount - 1;
-        BSCRC32_CRC_8Bytes(&hash2, bucket->unk00);
+        BSCRC32_CRC_8Bytes(&hash2, bucket->key);
         home = (Struct_1409bfad0_home*)ARRAY_ELEMENT(Struct_1409bfad0, buckets, (hash2 & (unsigned)(self->capacity - 1)));
         if ((char*)bucket == (char*)home) {
-            BSScript_CopyTaggedValue(freeSlot, bucket->unk28, key, value);
-            bucket->unk28 = freeSlot;
+            BSScript_CopyTaggedValue(freeSlot, bucket->next, key, value);
+            bucket->next = freeSlot;
         } else {
             // occupant belongs to another chain: move it to the free slot and relink
             for (walk = (Struct_1409bfad0_walk*)home->freeSlot; (char*)walk != (char*)bucket; walk = (Struct_1409bfad0_walk*)walk->next)
                 home = (Struct_1409bfad0_home*)walk;
             _mm_storeu_si128((__m128i*)freeSlot, _mm_loadu_si128((const __m128i*)bucket));
-            _mm_storeu_si128((__m128i*)&freeSlot->unk10, _mm_loadu_si128((const __m128i*)&bucket->unk10));
+            _mm_storeu_si128((__m128i*)&freeSlot->scriptObject, _mm_loadu_si128((const __m128i*)&bucket->scriptObject));
             _mm_storeu_si128((__m128i*)&freeSlot->unk20, _mm_loadu_si128((const __m128i*)&bucket->unk20));
             *(void**)&home->freeSlot = freeSlot;
             BSScript_CopyTaggedValue(bucket, self->sentinel, key, value);

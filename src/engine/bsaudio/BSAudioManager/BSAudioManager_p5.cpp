@@ -2061,7 +2061,7 @@ int BSAudioManager::DeleteSound(unsigned int key /* src: GUESS (low) */) {
                 void (*callback)(void*, bool) = (void (*)(void*, bool))entry->destroyCallback;  // src: GUESS (medium)
                 if (callback) {
                     bool flagBit = ((entry->flags >> 8) & 1) != 0;  // src: GUESS (low)
-                    callback((void*)entry->unk98, flagBit);
+                    callback((void*)entry->destroyCallbackContext, flagBit);
                 }
 
                 int itemKey = entry->soundID;  // src: GUESS (medium)

@@ -12,10 +12,10 @@ struct Struct_140d39ca0_r {
 static_assert(sizeof(Struct_140d39ca0_r) == 0x25E8, "Struct_140d39ca0_r layout");
 }
 extern "C" void* sub_140d39ca0(GFxASCharacter* self, bool flag) {
-    unsigned v = self->unkE8 | 1u;
+    unsigned v = self->stateFlags | 1u;
     if (!flag)
-        v = self->unkE8 & 0xfffffffeu;
-    self->unkE8 = v;
+        v = self->stateFlags & 0xfffffffeu;
+    self->stateFlags = v;
     Struct_140d39ca0_r* r = (Struct_140d39ca0_r*)((void* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)self)->vf15)(self);
     r->unk25E0 |= 0x400u;
     return r;

@@ -10,8 +10,8 @@
 
 
 struct Struct_14017be10 {
-    int64_t unk00;                            // 00  std::int64_t
+    int64_t reference;                        // 00  std::int64_t  // src: GUESS (confidence: medium) (smart pointer content, new object reference swapped in with counting)
 };
 
 static_assert(sizeof(Struct_14017be10) == 0x8, "Struct_14017be10 layout");
-static_assert(offsetof(Struct_14017be10, unk00) == 0x00, "Struct_14017be10 layout");
+static_assert(offsetof(Struct_14017be10, reference) == 0x00, "Struct_14017be10 layout");

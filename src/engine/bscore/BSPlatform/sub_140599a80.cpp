@@ -70,7 +70,7 @@ extern "C" long long sub_140599a80(Struct_140588f30* recordsArg /* src: GUESS (m
     }
     g_MissingContent_CancelAndClear_pNode = 0;
     unsigned idx = 0;  // src: GUESS (high) loop index over source entries
-    long long count = ((long long)recordsArg->unk08 - (long long)recordsArg->unk00) >> 3;  // src: GUESS (medium) entry count from 8-byte stride
+    long long count = ((long long)recordsArg->end - (long long)recordsArg->begin) >> 3;  // src: GUESS (medium) entry count from 8-byte stride
     if (count) {
         do {
             BSPlatform_ContentId_ctor_5ac80(&tmp);
@@ -104,7 +104,7 @@ extern "C" long long sub_140599a80(Struct_140588f30* recordsArg /* src: GUESS (m
             }
             BSPlatform_ContentId_dtor(&tmp);
             ++idx;
-            count = ((long long)recordsArg->unk08 - (long long)recordsArg->unk00) >> 3;
+            count = ((long long)recordsArg->end - (long long)recordsArg->begin) >> 3;
         } while ((unsigned long long)idx < (unsigned long long)count);
         if (g_MissingContent_CancelAndClear_pNode) {
             MissingContent_DownloadNext();

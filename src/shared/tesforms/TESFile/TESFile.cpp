@@ -972,9 +972,9 @@ void TESFile::RemoveFromOwnedIDMap() {
     Struct_1401d00f0* reg = (Struct_1401d00f0*)g_TESFile_ptr;  // src: GUESS (medium) (global registry)
     Struct_1401d0240_cur* cur = 0;  // src: GUESS (medium) (current hash entry cursor)
     char* limit = 0;  // src: GUESS (medium) (end of bucket array)
-    char* buckets = (char*)reg->unk28;  // src: GUESS (medium) (bucket array)
+    char* buckets = (char*)reg->entries;  // src: GUESS (medium) (bucket array)
     if (buckets) {
-        limit = (char*)&((Struct_1401d0240_buckets_el*)buckets)[reg->unk0C];
+        limit = (char*)&((Struct_1401d0240_buckets_el*)buckets)[reg->tableCapacity];
         char found = 0;  // src: GUESS (medium) (chain node with link set)
         cur = (Struct_1401d0240_cur*)buckets;
         do {
@@ -988,8 +988,8 @@ void TESFile::RemoveFromOwnedIDMap() {
     for (;;) {
         do {
             for (;;) {
-                char* bkts = (char*)reg->unk28;  // src: GUESS (medium) (bucket array)
-                char* bucketEnd = bkts ? (char*)&((Struct_1401d0240_buckets_el*)bkts)[reg->unk0C] : 0;  // src: GUESS (medium) (bucket array end)
+                char* bkts = (char*)reg->entries;  // src: GUESS (medium) (bucket array)
+                char* bucketEnd = bkts ? (char*)&((Struct_1401d0240_buckets_el*)bkts)[reg->tableCapacity] : 0;  // src: GUESS (medium) (bucket array end)
                 if ((char*)cur == bucketEnd) return;
                 char* owner = 0;  // src: GUESS (medium) (entry owner at +8)
                 if (cur) owner = cur->owner;
@@ -1000,17 +1000,17 @@ void TESFile::RemoveFromOwnedIDMap() {
         } while (!cur);
         Struct_1401d0240_next* next = (Struct_1401d0240_next*)cur->next;  // src: GUESS (medium) (chain link)
         if (next) {
-            if ((char*)next == (char*)reg->unk18) {
+            if ((char*)next == (char*)reg->chainEnd) {
                 unsigned hash;  // src: GUESS (medium) (hash of entry key)
                 BSCRC32_CRC_4Bytes(&hash, *(unsigned*)cur);
-                Struct_1401d0240_head* head = &((Struct_1401d0240_head*)reg->unk28)[(hash & (reg->unk0C - 1))];  // src: GUESS (medium) (bucket head)
+                Struct_1401d0240_head* head = &((Struct_1401d0240_head*)reg->entries)[(hash & (reg->tableCapacity - 1))];  // src: GUESS (medium) (bucket head)
                 if ((char*)head != (char*)cur) {
                     Struct_1401d0240_walk* walk = (Struct_1401d0240_walk*)head->next;  // src: GUESS (medium) (chain walker)
                     while ((char*)walk != (char*)cur) {
                         head = (Struct_1401d0240_head*)walk;
                         walk = walk->next;
                     }
-                    head->next = (char*)reg->unk18;
+                    head->next = (char*)reg->chainEnd;
                 }
                 next = (Struct_1401d0240_next*)cur;
             } else {
@@ -1373,15 +1373,15 @@ bool TESFile::GetTempIDCanLoadFromFile(uint32_t id /* src: GUESS (medium) */, TE
         return true;
     uint32_t h;  // src: GUESS (low) hash of id
     ((void (*)(void* out, unsigned long long key))BSCRC32_CRC_4Bytes)(&h, id);
-    Entry* tab = (Entry*)reg->unk28;  // src: GUESS (low) bucket table
+    Entry* tab = (Entry*)reg->entries;  // src: GUESS (low) bucket table
     if (!tab)
         return true;
-    Entry* e = &tab[h & (reg->unk0C - 1)];  // src: GUESS (low) current bucket entry
+    Entry* e = &tab[h & (reg->tableCapacity - 1)];  // src: GUESS (low) current bucket entry
     if (!e->next)
         return true;
     while (e->key != id) {
         e = e->next;
-        if (e == (Entry*)reg->unk18)
+        if (e == (Entry*)reg->chainEnd)
             return true;
     }
     char* owner = e->val;  // src: GUESS (medium) registered owner file
@@ -1406,16 +1406,16 @@ unsigned long long TESFile::GetFileForTempID(unsigned int key /* src: GUESS (med
         return 0;
     unsigned hash;  // src: GUESS (medium) hash of key, selects the bucket
     ((void (*)(void* out, unsigned long long key))BSCRC32_CRC_4Bytes)(&hash, key);
-    char* buckets = (char*)table->unk28;  // src: GUESS (medium) bucket array base
+    char* buckets = (char*)table->entries;  // src: GUESS (medium) bucket array base
     if (!buckets)
         return 0;
-    unsigned long long bucketIndex = (unsigned long long)hash & (unsigned long long)(table->unk0C - 1);  // src: GUESS (medium) masked by bucket count - 1
+    unsigned long long bucketIndex = (unsigned long long)hash & (unsigned long long)(table->tableCapacity - 1);  // src: GUESS (medium) masked by bucket count - 1
     Struct_1401d01c0_node* node = (Struct_1401d01c0_node*)(buckets + 0x18 * bucketIndex);  // src: GUESS (medium) first entry in the bucket chain
     if (!node->next)
         return 0;
     while (node->unk00 != key) {
         node = node->next;
-        if ((char*)node == (char*)table->unk18)  // end-of-chain sentinel
+        if ((char*)node == (char*)table->chainEnd)  // end-of-chain sentinel
             return 0;
     }
     return node->unk08;

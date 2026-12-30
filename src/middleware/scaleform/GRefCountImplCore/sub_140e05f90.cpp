@@ -69,7 +69,7 @@ extern "C" void sub_140e05f90(GFxLineStyle* self, Struct_140e05a40* object /* sr
         stackObj.v15 = 0;
         stackObj.v16 = nullptr;
         GFxMatrix2D_SetIdentity(stackObj.sub);
-        Struct_140e05f90_v8* unk38 = (Struct_140e05f90_v8*)object->unk38;
+        Struct_140e05f90_v8* unk38 = (Struct_140e05f90_v8*)object->loadTaskData;
         stackObj.flags = 0x200;
         stackObj.ref = nullptr;
         void* heap = unk38->heap;

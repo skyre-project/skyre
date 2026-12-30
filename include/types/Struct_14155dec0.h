@@ -12,17 +12,17 @@ struct BSBatchRenderer;
 
 struct Struct_14155dec0 {
     BSBatchRenderer* unk00;                   // 00  (retail code: BSBatchRenderer)
-    uint64_t unk08;                           // 08  std::uint64_t
-    uint64_t unk10;                           // 10  std::uint64_t
+    uint64_t firstPass;                       // 08  std::uint64_t  // src: GUESS (confidence: medium) (head of the render pass list)
+    uint64_t lastPass;                        // 10  std::uint64_t  // src: GUESS (confidence: medium) (tail of the render pass list)
     unsigned char _pad_18[0xC];
-    uint16_t unk24;                           // 24  std::uint16_t
-    uint8_t unk26;                            // 26  std::uint8_t
+    uint16_t passCount;                       // 24  std::uint16_t  // src: GUESS (confidence: medium) (raised per registered pass, zero after rendering)
+    uint8_t groupFlags;                       // 26  std::uint8_t  // src: GUESS (confidence: medium) (lowest bit means the group keeps its own passes)
     unsigned char _pad_27[0x1];
 };
 
 static_assert(sizeof(Struct_14155dec0) == 0x28, "Struct_14155dec0 layout");
 static_assert(offsetof(Struct_14155dec0, unk00) == 0x00, "Struct_14155dec0 layout");
-static_assert(offsetof(Struct_14155dec0, unk08) == 0x08, "Struct_14155dec0 layout");
-static_assert(offsetof(Struct_14155dec0, unk10) == 0x10, "Struct_14155dec0 layout");
-static_assert(offsetof(Struct_14155dec0, unk24) == 0x24, "Struct_14155dec0 layout");
-static_assert(offsetof(Struct_14155dec0, unk26) == 0x26, "Struct_14155dec0 layout");
+static_assert(offsetof(Struct_14155dec0, firstPass) == 0x08, "Struct_14155dec0 layout");
+static_assert(offsetof(Struct_14155dec0, lastPass) == 0x10, "Struct_14155dec0 layout");
+static_assert(offsetof(Struct_14155dec0, passCount) == 0x24, "Struct_14155dec0 layout");
+static_assert(offsetof(Struct_14155dec0, groupFlags) == 0x26, "Struct_14155dec0 layout");

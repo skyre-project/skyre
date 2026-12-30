@@ -50,11 +50,11 @@ extern "C" char* GFxTimelineSnapshot_Add(GFxTimelineSnapshot* self, int id);
 extern "C" char* sub_140d5f4c0(char* removeTag /* src: GUESS (medium) */, unsigned short depth /* src: GUESS (low) */, GFxTimelineSnapshot* object /* src: GUESS (low) */) {
     int searchDepth = depth;
     Struct_140d5f4c0_result* result = (Struct_140d5f4c0_result*)(*(char* (**)(char*, const char*))(*(char**)removeTag + 0x38))(removeTag, Table_Scaleform_Render_Text_StyledText_ParseHtmlImpl_wchar_t);
-    long long unk30 = object->unk30;
+    long long unk30 = object->sortedElementCount;
     unsigned long long tagIndex = 0;
     long long insertPosition = 0;
     if (unk30 > 0) {
-        char** unk28 = (char**)object->unk28;
+        char** unk28 = (char**)object->sortedElements;
         do {
             long long halfCount = unk30 >> 1;
             long long middleIndex = halfCount + insertPosition;

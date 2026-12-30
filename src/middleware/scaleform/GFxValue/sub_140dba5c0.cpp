@@ -47,7 +47,7 @@ extern "C" void sub_140dba5c0(GASFnCall* fnCall /* src: GUESS (medium) */) {
         double d = GASValue_ToNumber(firstArgument, (char*)fnCall->Env);
         int year = dateObj->unk8C;
         int month = 0;
-        int dayOfYear = dateObj->unk90;
+        int dayOfYear = dateObj->localDayOfYear;
         int newDate = d;
 
         for (intptr_t i = 0;; ++i) {
@@ -65,8 +65,8 @@ extern "C" void sub_140dba5c0(GASFnCall* fnCall /* src: GUESS (medium) */) {
         }
 
         int delta = (prevDays - dayOfYear) + (newDate - 1);
-        dateObj->unk90 = dayOfYear + delta;
-        dateObj->unk80 += (int64_t)delta * 86400000LL;
+        dateObj->localDayOfYear = dayOfYear + delta;
+        dateObj->localTimeMs += (int64_t)delta * 86400000LL;
         GASDate_UpdateGMT(dateObj);
     }
 }

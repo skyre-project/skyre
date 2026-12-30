@@ -46,13 +46,13 @@ extern "C" void sub_140dbf7f0(void* object /* src: GUESS (low) */, Struct_140dbf
     GASFunctionRefBase_ForEachChild_GC_15850(&self->functionRef, prcc);
     Struct_140dbf7f0* unk78 = (Struct_140dbf7f0*)self->child;
     if (unk78) {
-        if ((--unk78->unk10 & 0x8000000u) == 0) {
-            unk78->unk18 = ((Struct_140dbf7f0_unk08*)(((Struct_140dbf7f0_unk58*)rbx->lastNode)->next))->prev;
-            unk78->unk08 = ((Struct_140dbf7f0_unk58*)rbx->lastNode)->next;
+        if ((--unk78->refCountAndFlags & 0x8000000u) == 0) {
+            unk78->prev = ((Struct_140dbf7f0_unk08*)(((Struct_140dbf7f0_unk58*)rbx->lastNode)->next))->prev;
+            unk78->next = ((Struct_140dbf7f0_unk58*)rbx->lastNode)->next;
             ((Struct_140dbf7f0_unk08*)(((Struct_140dbf7f0_unk58*)rbx->lastNode)->next))->prev = unk78;
             *(void**)&((Struct_140dbf7f0_unk58*)rbx->lastNode)->next = unk78;
             rbx->lastNode = unk78;
-            unk78->unk10 |= 0x8000000u;
+            unk78->refCountAndFlags |= 0x8000000u;
         }
     }
     return GASObject_ForEachChild_GC((long long)object, (long long)prcc);

@@ -30,16 +30,16 @@ extern "C" void GRefCountBaseGC_323_ReleaseInternal(char* self);  // 140cf6c80
 extern "C" void sub_140d1cbe0(GVClass_141a28d10* self) {
     *(void**)self = GASGlobalContext_vftable;
     GHashSetBase_dtor_1c880(((Struct_140d1cbe0_self*)self)->unk560);
-    GVClass_141a290c0* c = self->unk550;
+    GVClass_141a290c0* c = self->globalObject;
     if (c) {
-        int v = c->unk10;
+        int v = c->refCount;
         if ((v & 0x3ffffff) != 0) {
-            c->unk10 = v - 1;
+            c->refCount = v - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)c);
         }
     }
-    GHashSetBase_dtor_1c910(&self->unk510);
-    GHashSetBase_dtor_1c9c0(&self->unk508);
+    GHashSetBase_dtor_1c910(&self->classRegistrations);
+    GHashSetBase_dtor_1c9c0(&self->registeredClasses);
     GHashSetBase_dtor_1cae0(&self->unk500);
     GASStringBuiltinManager_dtor(((Struct_140d1cbe0_self*)self)->builtinStrings);
     return GRefCountImplCore_dtor_f3100((void**)self);

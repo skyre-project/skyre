@@ -23,10 +23,10 @@ struct GVClass_141a3dc40 {
     };
     unsigned char _pad_8[0x10];
     void* unk18;                              // 18
-    void* unk20;                              // 20
+    void* mutexState;                         // 20  // src: GUESS (confidence: medium) (allocated block with the system handle and lock count)
 };
 
 static_assert(sizeof(GVClass_141a3dc40) == 0x28, "GVClass_141a3dc40 layout");
 static_assert(offsetof(GVClass_141a3dc40, __vftable) == 0x00, "GVClass_141a3dc40 layout");
 static_assert(offsetof(GVClass_141a3dc40, unk18) == 0x18, "GVClass_141a3dc40 layout");
-static_assert(offsetof(GVClass_141a3dc40, unk20) == 0x20, "GVClass_141a3dc40 layout");
+static_assert(offsetof(GVClass_141a3dc40, mutexState) == 0x20, "GVClass_141a3dc40 layout");

@@ -63,13 +63,13 @@ extern "C" unsigned sub_1412bdcf0(void** owner /* src: GUESS (medium) */, Struct
     } r;
     sub_1412c0450(owner, &r, fn);
     Struct_1412bdab0* query = (Struct_1412bdab0*)r.p;
-    if (query->unk70) {
+    if (query->requestCount) {
         do {
-            BSPlatform_BSAsyncRequestMap_Wait(*(unsigned long long*)(query->unk60 + 8 * (unsigned long long)requestIndex));
+            BSPlatform_BSAsyncRequestMap_Wait(*(unsigned long long*)(query->pendingRequests + 8 * (unsigned long long)requestIndex));
             requestIndex = requestIndex + 1;
-        } while (requestIndex < query->unk70);
+        } while (requestIndex < query->requestCount);
     }
-    unsigned result = query->unk50;
+    unsigned result = query->status;
     CtlGuard g = {r.c};
     return result;
 }

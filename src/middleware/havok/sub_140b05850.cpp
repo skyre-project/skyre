@@ -241,7 +241,7 @@ extern "C" void sub_140b05850(Struct_140b05850_a1* modifier /* src: GUESS (mediu
     modifier->attachment = inst;
 
     hkbBehaviorGraph* ctxSub = context->behavior;
-    char* ptr58 = (char*)inst->unk58;
+    char* ptr58 = (char*)inst->attacheeCharacter;
     char* symTab = (char*)ctxSub->eventIDMap.unk00;
 
     int evId1 = modifier->unk60;
@@ -255,7 +255,7 @@ extern "C" void sub_140b05850(Struct_140b05850_a1* modifier /* src: GUESS (mediu
     }
 
     int evId2 = modifier->unk50;
-    char* ptr28 = (char*)inst->unk28;
+    char* ptr28 = (char*)inst->attacherCharacter;
     if (evId2 != -1 && ptr28) {
         void* payload2 = modifier->unk58;
         EventInfo ev;

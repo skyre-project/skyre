@@ -125,7 +125,7 @@ static_assert(offsetof(QueuedReference, entryCapacity) == 0x58, "QueuedReference
 static_assert(offsetof(QueuedReference, entryData) == 0x60, "QueuedReference layout");
 static_assert(offsetof(QueuedReference, unk70) == 0x70, "QueuedReference layout");
 static_assert(offsetof(QueuedReference, artObject) == 0x78, "QueuedReference layout");
-static_assert(offsetof(QueuedReference, unk80) == 0x80, "QueuedReference layout");
+static_assert(offsetof(QueuedReference, entryCount) == 0x80, "QueuedReference layout");
 static_assert(offsetof(QueuedReference, baseModelIndex) == 0x88, "QueuedReference layout");
 static_assert(offsetof(QueuedReference, projectToLoadA) == 0x90, "QueuedReference layout");
 static_assert(offsetof(QueuedReference, animationProjectPath) == 0x198, "QueuedReference layout");

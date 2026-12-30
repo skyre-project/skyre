@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_140667100_eventOwner) == 0x38, "Struct_140667100_eve
 }
 
 extern "C" DWORD sub_140667100(Struct_140667100* self /* src: GUESS (medium) */) {
-    Struct_140667100_eventOwner* eventOwner = (Struct_140667100_eventOwner*)self->unk08;  // src: GUESS (medium)
+    Struct_140667100_eventOwner* eventOwner = (Struct_140667100_eventOwner*)self->secondaryQueue;  // src: GUESS (medium)
     DWORD waitResult = WaitForSingleObject(*(HANDLE*)&eventOwner->unk28, 0xFFFFFFFF);  // src: GUESS (high)
     if (!waitResult)
         _InterlockedDecrement((volatile long*)&eventOwner->unk30);

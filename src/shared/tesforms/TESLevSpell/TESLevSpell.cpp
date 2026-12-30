@@ -307,8 +307,8 @@ long long* TESLevSpell::GetLeveledSpells(char* owner /* src: GUESS (low) */) {
                     if (result) {
                         Struct_140272cb0* probe = result;  // src: GUESS (medium)
                         do {
-                            if ((long long)probe->unk00 == nodeKey) break;
-                            probe = probe->unk08;
+                            if ((long long)probe->item == nodeKey) break;
+                            probe = probe->next;
                         } while (probe);
                         if (probe) skip = true;
                     } else {
@@ -318,27 +318,27 @@ long long* TESLevSpell::GetLeveledSpells(char* owner /* src: GUESS (low) */) {
                         Struct_140272cb0* allocated = (Struct_140272cb0*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
                         result = allocated;
                         if (allocated) {
-                            allocated->unk00 = 0;
-                            allocated->unk08 = 0;
+                            allocated->item = 0;
+                            allocated->next = 0;
                         } else {
                             result = 0;
                         }
                     }
                     if (!skip) {
-                        if (result->unk00) {
+                        if (result->item) {
                             if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
                                 MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
                             Struct_140272cb0* copy = (Struct_140272cb0*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
                             if (copy) {
-                                copy->unk00 = result->unk00;
-                                copy->unk08 = 0;
+                                copy->item = result->item;
+                                copy->next = 0;
                             } else {
                                 copy = 0;
                             }
-                            copy->unk08 = result->unk08;
-                            result->unk08 = copy;
+                            copy->next = result->next;
+                            result->next = copy;
                         }
-                        result->unk00 = nodeKey;
+                        result->item = nodeKey;
                     }
                 }
                 node = (LevSpellEntryNode*)node->next;

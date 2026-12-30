@@ -14,23 +14,23 @@ extern "C" unsigned int BSResource_LooseFile_ReadBlockCached(void* self, void* s
 
 extern "C" unsigned sub_140ed66d0(Struct_140ed66d0* self, u64* outPtr /* src: GUESS (high) */, unsigned* outLeft /* src: GUESS (high) */, size_t pos /* src: GUESS (high) */) {
     self->flags |= 1u;
-    unsigned long long blockEnd = self->unk18;  // src: GUESS (high)
+    unsigned long long blockEnd = self->bufferEnd;  // src: GUESS (high)
     unsigned status = 0;  // src: GUESS (high)
-    unsigned long long blockStart = self->unk10;  // src: GUESS (high)
+    unsigned long long blockStart = self->bufferStart;  // src: GUESS (high)
     if (blockEnd == blockStart || pos < blockStart || pos >= blockEnd) {
         unsigned long long pageStart = pos & 0xFFFFFFFFFFFFF000ull;  // src: GUESS (high)
         if (pageStart < blockStart || pageStart >= blockEnd) {
-            long long delta = pageStart - self->unk20;  // src: GUESS (high)
+            long long delta = pageStart - self->filePosition;  // src: GUESS (high)
             if (delta) {
-                unsigned* state = (unsigned int*)self->unk08;
+                unsigned* state = (unsigned int*)self->stream;
                 if ((unsigned char)(*state >> 0x1f)) {
                     // raw mode: slide the base window instead of seeking
                     unsigned long long rebased = (delta + self->unk00) & 0xFFFFFFFFFFFFF000ull;  // src: GUESS (medium)
                     self->unk00 = rebased;
-                    self->unk20 = rebased;
+                    self->filePosition = rebased;
                 } else {
                     unsigned rc = 1;  // src: GUESS (medium)
-                    int seekStatus = BSSystemFile_DoSeek((BSResourceStreamCursor*)state, delta, 1, &self->unk20);  // src: GUESS (medium)
+                    int seekStatus = BSSystemFile_DoSeek((BSResourceStreamCursor*)state, delta, 1, &self->filePosition);  // src: GUESS (medium)
                     *state &= 0xA0000000u;
                     *state |= seekStatus;
                     if (seekStatus) {
@@ -46,26 +46,26 @@ extern "C" unsigned sub_140ed66d0(Struct_140ed66d0* self, u64* outPtr /* src: GU
                     if (rc) return rc;
                 }
             }
-            unsigned chunkSize = self->unk28;  // src: GUESS (medium)
+            unsigned chunkSize = self->bufferSize;  // src: GUESS (medium)
             u64 bytesRead = 0;  // src: GUESS (medium)
             unsigned wantBytes = (*outLeft + 0xFFF) & 0xFFFFF000u;  // src: GUESS (medium)
             if (wantBytes && wantBytes < chunkSize) chunkSize = wantBytes;
-            status = BSResource_LooseFile_ReadBlockCached(self, self->unk08, (void*)self->unk30, chunkSize, &bytesRead);  // src: GUESS (low)
+            status = BSResource_LooseFile_ReadBlockCached(self, self->stream, (void*)self->buffer, chunkSize, &bytesRead);  // src: GUESS (low)
             if (bytesRead) {
-                unsigned long long filePos = self->unk20;  // src: GUESS (medium)
-                self->unk10 = filePos;
-                self->unk20 = filePos + bytesRead;
-                self->unk18 = filePos + bytesRead;
+                unsigned long long filePos = self->filePosition;  // src: GUESS (medium)
+                self->bufferStart = filePos;
+                self->filePosition = filePos + bytesRead;
+                self->bufferEnd = filePos + bytesRead;
             }
             if (status) return status;
         }
     }
-    unsigned long long curStart = self->unk10;  // src: GUESS (medium)
-    unsigned long long curEnd = self->unk18;  // src: GUESS (medium)
+    unsigned long long curStart = self->bufferStart;  // src: GUESS (medium)
+    unsigned long long curEnd = self->bufferEnd;  // src: GUESS (medium)
     if (curStart >= curEnd || curStart > pos || pos >= curEnd) {
         *outLeft = 0;
     } else {
-        *outPtr = self->unk30 - curStart + pos;
+        *outPtr = self->buffer - curStart + pos;
         *outLeft = (unsigned)curEnd - (unsigned)pos;
     }
     return status;  // src: GUESS (low)

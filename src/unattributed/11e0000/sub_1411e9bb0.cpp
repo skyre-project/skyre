@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_1411e9bb0_obj) == 0x10, "Struct_1411e9bb0_obj layout
 extern "C" long long sub_1411e9bb0(Struct_1411e9b70* arr /* src: GUESS (medium) */, unsigned int startIndex /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */) {
     long long result;  // src: GUESS (medium)
     if (count) {
-        char** entry = (char**)((char*)arr->unk00 + ((unsigned long long)startIndex << 4));  // src: GUESS (medium)
+        char** entry = (char**)((char*)arr->entries + ((unsigned long long)startIndex << 4));  // src: GUESS (medium)
         u64 remaining = count;  // src: GUESS (medium)
         do {
             Struct_1411e9bb0_obj* obj = (Struct_1411e9bb0_obj*)*entry;  // src: GUESS (medium)

@@ -52,8 +52,8 @@ struct SpinLockGuard {
 extern "C" void sub_1411f3cc0(Struct_1411f2e50* holder /* src: GUESS (medium) */) {
     TagScope tag;  // src: GUESS (medium) (RAII restore of TLS alloc tag)
     Struct_1411f3000* self = holder->impl;
-    SpinLockGuard guard((SpinLock*)&self->unk40);  // src: GUESS (medium) (RAII spinlock at self+0x40)
-    if (self->unk28 == 0) {
+    SpinLockGuard guard((SpinLock*)&self->lock);  // src: GUESS (medium) (RAII spinlock at self+0x40)
+    if (self->pauseState == 0) {
         BSTaskletManager_CloseTaskGroup(BSTaskletManager_QInstance(), self);
         char* obj = (char*)self->unk00;  // src: GUESS (medium) (self[0] is the owned object)
         if (obj && !obj[8]) {

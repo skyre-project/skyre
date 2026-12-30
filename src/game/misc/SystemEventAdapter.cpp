@@ -15,7 +15,7 @@ extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 // sub_140651110: dispatch on *(a2+0x10); sets flags on a1 and global state, returns 0
 BSEventNotifyControl SystemEventAdapter::ProcessPlatformEvent(BSSystemEvent* eventData /* src: GUESS (low) */) {
     SKD_FN(140651110);
-    unsigned eventType = eventData->unk10;  // src: GUESS (medium) (event type field at +0x10)
+    unsigned eventType = eventData->eventType;  // src: GUESS (medium) (event type field at +0x10)
     if (eventType) {
         if (eventType <= 2) {
             ((void (*)(void*))&BSPlatform_LogStub_On_57fb0)(g_pBSPlatform_BSBethesdaPlatform);

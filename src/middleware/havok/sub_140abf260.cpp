@@ -33,7 +33,7 @@ extern "C" void hkCachedHashMap_resizeTable_bf970(Struct_140abf260* table, unsig
 extern "C" int hkString_strCmp(void* a, void* b);  // 140aa58f0
 
 extern "C" unsigned long long sub_140abf260(Struct_140abf260* table /* src: GUESS (high) */, Struct_140abf260_a2* a2, long long payload /* src: GUESS (high) */) {
-    int cap = table->unk0C;
+    int cap = table->hashMask;
     if (2 * table->unk08 > cap)
         hkCachedHashMap_resizeTable_bf970(table, 2 * cap + 2);
 
@@ -48,18 +48,18 @@ extern "C" unsigned long long sub_140abf260(Struct_140abf260* table /* src: GUES
         } while (*p);
     }
     unsigned long long key = (unsigned long long)h & 0x7FFFFFFFFFFFFFFFULL;
-    unsigned long long i = key & (unsigned long long)(long long)table->unk0C;
+    unsigned long long i = key & (unsigned long long)(long long)table->hashMask;
 
-    for (;; i = (unsigned long long)(long long)table->unk0C & (i + 1)) {
+    for (;; i = (unsigned long long)(long long)table->hashMask & (i + 1)) {
         unsigned long long off = 0x18 * i;
-        if (*(unsigned long long*)((char*)table->unk00 + off) == key &&
-            !hkString_strCmp(a2, ((Struct_140abf260_unk00*)((char*)table->unk00 + off))->key))
+        if (*(unsigned long long*)((char*)table->entries + off) == key &&
+            !hkString_strCmp(a2, ((Struct_140abf260_unk00*)((char*)table->entries + off))->key))
             break;
-        if (*(unsigned long long*)((char*)table->unk00 + off) == 0xFFFFFFFFFFFFFFFFULL) {
+        if (*(unsigned long long*)((char*)table->entries + off) == 0xFFFFFFFFFFFFFFFFULL) {
             unsigned long long o2 = 0x18 * i;
-            *(unsigned long long*)((char*)table->unk00 + o2) = key;
-            ((Struct_140abf260_unk00_b*)((char*)table->unk00 + o2))->key = a2;
-            ((Struct_140abf260_unk00_b*)((char*)table->unk00 + o2))->payload = payload;
+            *(unsigned long long*)((char*)table->entries + o2) = key;
+            ((Struct_140abf260_unk00_b*)((char*)table->entries + o2))->key = a2;
+            ((Struct_140abf260_unk00_b*)((char*)table->entries + o2))->payload = payload;
             ++table->unk08;
             return i;
         }

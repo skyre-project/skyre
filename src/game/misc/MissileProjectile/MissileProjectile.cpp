@@ -566,13 +566,13 @@ void MissileProjectile::UpdateImpl(float dt) {
             Struct_1407f2310_v12* havokObject = (Struct_1407f2310_v12*)launcher->hitHavokObject;
             if (havokObject) {
                 Struct_1407f2310* worldHolder = (Struct_1407f2310*)havokObject->worldHolder;
-                if (worldHolder && worldHolder->unk430) {
-                    bhkWorld_LockForRead((char*)worldHolder->unk430);
+                if (worldHolder && worldHolder->physicsWorld) {
+                    bhkWorld_LockForRead((char*)worldHolder->physicsWorld);
                     havokObject = (Struct_1407f2310_v12*)launcher->hitHavokObject;
                 }
                 xformSrc = (NiAVObject*)TESHavokUtilities_FindCollidableObject((char*)&havokObject->collidable);
                 if (worldHolder) {
-                    Opaque_1407f2310_v14* lockedWorld = (Opaque_1407f2310_v14*)worldHolder->unk430;
+                    Opaque_1407f2310_v14* lockedWorld = (Opaque_1407f2310_v14*)worldHolder->physicsWorld;
                     if (lockedWorld) bhkWorld_UnlockForRead((char*)lockedWorld);
                 }
             }
@@ -642,9 +642,9 @@ void MissileProjectile::UpdateImpl(float dt) {
                 float dx = aimPoint[0] - this->data.location.x;
                 Struct_14067d590* mgr = (Struct_14067d590*)VATS_pInstance;
                 unsigned char isReorientAllowed = 1;
-                int st = mgr->unk20;
+                int st = mgr->mode;
                 if (st != 0 && st == 4 && (self == (char*)mgr->unk48 || self == (char*)mgr->unk50)) {
-                    BGSCameraShot* cameraShot = (BGSCameraShot*)mgr->unk30;
+                    BGSCameraShot* cameraShot = (BGSCameraShot*)mgr->cameraShot;
                     unsigned projectileFlags = this->flags;
                     if (!((projectileFlags >> 0x18) & 1)) {
                         float nearDistance = cameraShot ? cameraShot->data.nearTargetDistance : 0.0f;

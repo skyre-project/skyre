@@ -9,11 +9,11 @@
 
 extern "C" Struct_1402474c0* sub_14071e1f0(HighProcessData* highProcessData) {
     Struct_1406f5f90* unk3B8 = highProcessData->lipSynchAnimHandle;
-    if (unk3B8 && (((unk3B8->unk0C & 0x70000000u) - 0x30000000u) & 0xEFFFFFFFu) == 0) {
+    if (unk3B8 && (((unk3B8->stateAndRefCount & 0x70000000u) - 0x30000000u) & 0xEFFFFFFFu) == 0) {
         _ReadWriteBarrier();
         Struct_1406f5f90* stateObject = highProcessData->lipSynchAnimHandle;
         if (stateObject)
-            return stateObject->unk28;
+            return stateObject->lipAnim;
     }
     return nullptr;
 }

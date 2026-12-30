@@ -45,7 +45,7 @@ extern "C" unsigned sub_1404f9830(Struct_140502030* self /* src: GUESS (medium) 
     float fx = vec3[0];  // src: GUESS (high) x component of vec3
     float fy = vec3[1];  // src: GUESS (high) y component of vec3
     float fz = vec3[2];  // src: GUESS (high) z component of vec3
-    Struct_1404f9830_arr* arr = (Struct_1404f9830_arr*)&self->unk90;  // src: GUESS (medium) array header at +0x90
+    Struct_1404f9830_arr* arr = (Struct_1404f9830_arr*)&self->pathPoints;  // src: GUESS (medium) array header at +0x90
     allocFunctor[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     allocFunctor[1] = arr;
     unsigned index = BSTArrayBase_AddUninitialized(&arr->unk10, allocFunctor, arr->unk08, 0x48);  // src: GUESS (medium) index of the newly reserved slot

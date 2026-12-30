@@ -19,14 +19,14 @@ extern "C" void* sub_1411806d0(GFxStateBagImpl* self, void* pdelegate) {
     (*(void**)self) = GFxStateBagImpl_vftable;
     self->unk10 = GFxStateBagImpl_vftable_GFxStateBag;
     *(void**)&self->unk20 = GFxStateBagImpl_vftable_GFxLogBase;
-    self->unk28 = 0;
+    self->sharedStates = 0;
     self->unk30 = 0;
     GLock_ctor((unsigned char*)&self->unk38, 0u);
     if (pdelegate)
         RefCountImpl_AddRef(pdelegate);
-    void* unk28 = self->unk28;
+    void* unk28 = self->sharedStates;
     if (unk28)
         RefCountImpl_Release(unk28);
-    self->unk28 = pdelegate;
+    self->sharedStates = pdelegate;
     return self;
 }

@@ -464,7 +464,7 @@ char FlameProjectile::RunTargetPick() {
         filter = (next << 16) | (filter & 0x7Fu);
     }
 
-    Struct_1407ea750* targetHolder = this->unk118;
+    Struct_1407ea750* targetHolder = this->pickCache;
     if (targetHolder) {
         Opaque_1407ea750_p10* targetPick = (Opaque_1407ea750_p10*)targetHolder->unk10;
         void* cur = pick->startCollector;  // src: GUESS (low)
@@ -582,7 +582,7 @@ bool FlameProjectile::ShouldUseDesiredTarget() {
     SKD_FN(1407eb450);
     FlameProjectile* self = this;
     Struct_14067d590* globals = (Struct_14067d590*)VATS_pInstance;  // src: GUESS (low)
-    if (globals->unk20 != 4)
+    if (globals->mode != 4)
         return 0;
     if (((char*)self) != (char*)globals->unk48) {
         if (((char*)self) != (char*)globals->unk50)

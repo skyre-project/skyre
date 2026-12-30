@@ -74,17 +74,17 @@ extern "C" void sub_140aa89f0(char* object, Opaque_140aa89f0_a2* classData, hkSt
     for (int idx = 0; idx < count; ++idx) {
         Struct_140aa89f0* m = (Struct_140aa89f0*)hkClass_getDeclaredMember(classData, idx);
         if ((m->unk1C >> 9) & 1) continue;
-        const char* name = (const char*)m->unk00;
+        const char* name = (const char*)m->name;
         switch (m->unk18) {
         case 0x14:
             if (m->unk19 == 0x19) {
-                unsigned long long subObject = *(unsigned long long*)(object + m->unk1E);
+                unsigned long long subObject = *(unsigned long long*)(object + m->memberOffset);
                 unsigned long long objectClass = hkClassMember_getStructClass((char*)m);
                 hkStatisticsCollectorUtil_addObjectContents(name, subObject, objectClass, (char*)collector);
             }
             break;
         case 0x16: {
-            Struct_140aa89f0_f* f = (Struct_140aa89f0_f*)(object + m->unk1E);
+            Struct_140aa89f0_f* f = (Struct_140aa89f0_f*)(object + m->memberOffset);
             int unk0C = f->capacityAndFlags;
             if (unk0C >= 0 || collector->includeUnmanagedArrayMemory) {
                 unsigned unk08 = f->elementCount;
@@ -110,7 +110,7 @@ extern "C" void sub_140aa89f0(char* object, Opaque_140aa89f0_a2* classData, hkSt
         }
         case 0x19: {
             unsigned long long sz = hkClassMember_getStructClass((char*)m);
-            hkStatisticsCollectorUtil_addObject(name, object + m->unk1E, sz, (char*)collector);
+            hkStatisticsCollectorUtil_addObject(name, object + m->memberOffset, sz, (char*)collector);
             break;
         }
         case 0x1A: {
@@ -140,17 +140,17 @@ extern "C" void sub_140aa89f0(char* object, Opaque_140aa89f0_a2* classData, hkSt
                 int hi = p.hi;
                 if (p.hi) {
                     wrBegin((char*)collector, name);
-                    const char* unk00 = (const char*)m->unk00;
+                    const char* unk00 = (const char*)m->name;
                     int objSize = hkClass_getObjectSize(p.lo);
                     hkStatisticsCollectorUtil_addArrayData(unk00, (unsigned long long)(long long)hi, capacity, capacity, objSize, (char*)collector);
-                    hkStatisticsCollectorUtil_addHomogeneousArrayContents((const char*)m->unk00, p.lo, hi, capacity, (char*)collector);
+                    hkStatisticsCollectorUtil_addHomogeneousArrayContents((const char*)m->name, p.lo, hi, capacity, (char*)collector);
                     wrEnd((char*)collector);
                 }
             }
             break;
         }
         case 0x1C: {
-            unsigned short off = m->unk1E;
+            unsigned short off = m->memberOffset;
             unsigned long long pointee = *(unsigned long long*)(object + off);
             if (pointee) {
                 unsigned long long elementClass = ((Struct_140aa89f0_object*)((char*)object + off))->elementClass;

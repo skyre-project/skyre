@@ -78,8 +78,8 @@ extern "C" __int64 sub_140e8d9e0(Struct_140e8d9e0_a1* self, Struct_140e64390* sh
     self->minY = 0x7149F2CA;
     self->maxX = 0xF149F2CA;
     self->maxY = 0xF149F2CA;
-    for (; index < shape->unk28; ++index) {
-        Struct_140e8cd20* path = (Struct_140e8cd20*)&((Struct_140e8d9e0_index_el*)(((char**)shape->unk40)[((unsigned long long)index >> 6)]))[(index & 0x3F)];
+    for (; index < shape->pathCount; ++index) {
+        Struct_140e8cd20* path = (Struct_140e8cd20*)&((Struct_140e8d9e0_index_el*)(((char**)shape->pathPages)[((unsigned long long)index >> 6)]))[(index & 0x3F)];
         unsigned int leftStyle = addStyle + path->unk10;
         unsigned int rightStyle = addStyle + path->unk14;
         if (leftStyle != rightStyle) {

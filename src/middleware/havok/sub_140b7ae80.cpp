@@ -12,8 +12,8 @@ extern "C" long long sub_140b7ae80(Struct_140b5b4a0* self, hkReferencedObject* r
     if (referencedObject) {
         referencedObject->AddReference();
         if (self->unk48 == (self->unk4C & 0x3fffffff))
-            hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&self->unk40, 8);
-        result = (long long)self->unk40;
+            hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&self->phantoms, 8);
+        result = (long long)self->phantoms;
         ((long long*)result)[(int)(self->unk48)++] = (long long)referencedObject;
     }
     return result;

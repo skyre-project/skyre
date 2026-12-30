@@ -11,14 +11,14 @@
 
 struct Struct_1404f01e0 {
     unsigned char _pad_0[0x8];
-    int64_t unk08;                            // 08  std::int64_t
-    uint32_t unk10;                           // 10  std::uint32_t
+    int64_t entries;                          // 08  std::int64_t  // src: GUESS (confidence: medium) (array memory of the elements)
+    uint32_t entryCapacity;                   // 10  std::uint32_t  // src: GUESS (confidence: medium) (capacity passed when adding an element)
     unsigned char _pad_14[0x4];
-    uint32_t unk18;                           // 18  std::uint32_t
+    uint32_t entryCount;                      // 18  std::uint32_t  // src: GUESS (confidence: medium) (count passed when adding an element)
     unsigned char _pad_1C[0x4];
 };
 
 static_assert(sizeof(Struct_1404f01e0) == 0x20, "Struct_1404f01e0 layout");
-static_assert(offsetof(Struct_1404f01e0, unk08) == 0x08, "Struct_1404f01e0 layout");
-static_assert(offsetof(Struct_1404f01e0, unk10) == 0x10, "Struct_1404f01e0 layout");
-static_assert(offsetof(Struct_1404f01e0, unk18) == 0x18, "Struct_1404f01e0 layout");
+static_assert(offsetof(Struct_1404f01e0, entries) == 0x08, "Struct_1404f01e0 layout");
+static_assert(offsetof(Struct_1404f01e0, entryCapacity) == 0x10, "Struct_1404f01e0 layout");
+static_assert(offsetof(Struct_1404f01e0, entryCount) == 0x18, "Struct_1404f01e0 layout");

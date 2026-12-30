@@ -660,8 +660,8 @@ bool BSTextureDB::GetCached(char* base_dir /* src: GUESS (low) */, s64* out_hand
         Struct_140fd4010* node = (Struct_140fd4010*)*entry;  // src: GUESS (medium)
         if (node) {
             // match on key, skip sentinel, and require refcount/flag bits clear
-            if ((char*)node != BSResource_QTombstone_deadbeef && (int)node->unk08 == (int)key_ptr->unk08 && (long long)node->unk00 == *(long long*)key_ptr && ((((node->unk0C) & 0x70000000u) + 0xD0000000u) & 0xEFFFFFFFu) == 0) {
-                _InterlockedIncrement((volatile long*)&node->unk0C);
+            if ((char*)node != BSResource_QTombstone_deadbeef && (int)node->unk08 == (int)key_ptr->directoryHash && (long long)node->unk00 == *(long long*)key_ptr && ((((node->refCount) & 0x70000000u) + 0xD0000000u) & 0xEFFFFFFFu) == 0) {
+                _InterlockedIncrement((volatile long*)&node->refCount);
                 ++cache->unk14;
                 handle = (long long)node;
             }

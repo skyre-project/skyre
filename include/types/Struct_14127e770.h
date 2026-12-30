@@ -11,17 +11,17 @@
 
 struct Struct_14127e770 {
     unsigned char _pad_0[0x8];
-    unsigned char unk08[8];                   // 08
-    void* unk10;                              // 10
-    unsigned char unk18[96];                  // 18
-    unsigned char unk78[1104];                // 78
+    unsigned char callable[8];                // 08  // src: GUESS (confidence: medium) (pointer to the stored callable)
+    void* destroyFunction;                    // 10  // src: GUESS (confidence: medium) (called to free the stored callable)
+    unsigned char inlineStorage[96];          // 18  // src: GUESS (confidence: medium) (callable stored in place when it is small)
+    unsigned char params[1104];               // 78  // src: GUESS (confidence: medium) (callback parameters moved to the new callback)
     char unk4C8;                              // 4C8
     unsigned char _pad_4C9[0x7];
 };
 
 static_assert(sizeof(Struct_14127e770) == 0x4D0, "Struct_14127e770 layout");
-static_assert(offsetof(Struct_14127e770, unk08) == 0x08, "Struct_14127e770 layout");
-static_assert(offsetof(Struct_14127e770, unk10) == 0x10, "Struct_14127e770 layout");
-static_assert(offsetof(Struct_14127e770, unk18) == 0x18, "Struct_14127e770 layout");
-static_assert(offsetof(Struct_14127e770, unk78) == 0x78, "Struct_14127e770 layout");
+static_assert(offsetof(Struct_14127e770, callable) == 0x08, "Struct_14127e770 layout");
+static_assert(offsetof(Struct_14127e770, destroyFunction) == 0x10, "Struct_14127e770 layout");
+static_assert(offsetof(Struct_14127e770, inlineStorage) == 0x18, "Struct_14127e770 layout");
+static_assert(offsetof(Struct_14127e770, params) == 0x78, "Struct_14127e770 layout");
 static_assert(offsetof(Struct_14127e770, unk4C8) == 0x4C8, "Struct_14127e770 layout");

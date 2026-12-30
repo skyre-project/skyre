@@ -120,7 +120,7 @@ void CraftingSubMenus__ConstructibleObjectMenu::SetSelectedItem() {
     if (selfBytes->_numArgs) {
         Struct_140926900* focus = (Struct_140926900*)selfBytes->_args;  // src: GUESS (low)
         Struct_140926900_menu* menu = (Struct_140926900_menu*)selfBytes->_handler;  // src: GUESS (low)
-        unsigned int index = (unsigned int)(long long)focus->unk10;  // src: GUESS (medium)
+        unsigned int index = (unsigned int)(long long)focus->numberValue;  // src: GUESS (medium)
         unsigned int clamped = 0;  // src: GUESS (medium)
         // Out-of-range indices are clamped to 0.
         if (index < menu->unk110)

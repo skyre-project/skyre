@@ -299,7 +299,7 @@ void PlayHitEffect(NiControllerManager* manager, float age) {
 __forceinline bool TakeModel(ModelReferenceEffect* effect) {
     refhandle::ReferencePointer target;
     BSPointerHandleManagerInterface_GetSmartPointer((unsigned*)&effect->target, (char**)&target.object);
-    NiPointer_NiAVObject_assign((void**)&effect->artObject3D, *(void**)&effect->cloneTask->unk80);
+    NiPointer_NiAVObject_assign((void**)&effect->artObject3D, *(void**)&effect->cloneTask->entryCount);
     if (!effect->artObject3D || !target.object || !target.object->Get3D2()) return false;
     if (effect->controller) {
         const float scale = effect->controller->GetScale();

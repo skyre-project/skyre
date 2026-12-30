@@ -10,10 +10,10 @@
 
 
 struct Struct_1403241f0 {
-    void* unk00;                              // 00
-    Struct_1403241f0* unk08;                  // 08
+    void* item;                               // 00  // src: GUESS (confidence: medium) (payload of the list node, a menu button)
+    Struct_1403241f0* next;                   // 08  // src: GUESS (confidence: medium) (next node of the list)
 };
 
 static_assert(sizeof(Struct_1403241f0) == 0x10, "Struct_1403241f0 layout");
-static_assert(offsetof(Struct_1403241f0, unk00) == 0x00, "Struct_1403241f0 layout");
-static_assert(offsetof(Struct_1403241f0, unk08) == 0x08, "Struct_1403241f0 layout");
+static_assert(offsetof(Struct_1403241f0, item) == 0x00, "Struct_1403241f0 layout");
+static_assert(offsetof(Struct_1403241f0, next) == 0x08, "Struct_1403241f0 layout");

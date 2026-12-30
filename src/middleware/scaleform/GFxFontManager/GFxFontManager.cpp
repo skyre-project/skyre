@@ -64,29 +64,29 @@ ScaleformFontRecord* GFxFontManager::CreateFontHandleFromName(const char* fontNa
                 void* heap = GMemory_pGlobalHeap;  // src: GUESS (medium)
                 font = (Struct_140df9f10*)((long long (*)(void*, long long, int, int*))(*(const GMemoryHeap_vtbl**)heap)->AllocAutoHeap_E)(heap, (long long)((Struct_140dfb620*)this), 0x40, &allocTag);  // class: GUESS (confidence: medium) (read, not recorded)
                 if (font) {
-                    font->unk00 = 1;
-                    font->unk08 = sourceFont->unk08;
-                    font->unk10 = sourceFont->unk10;
-                    GStringLH_CopyConstructHelper(&font->unk18, &sourceFont->unk18);
+                    font->refCount = 1;
+                    font->fontManager = sourceFont->fontManager;
+                    font->overriddenFontFlags = sourceFont->overriddenFontFlags;
+                    GStringLH_CopyConstructHelper(&font->fontName, &sourceFont->fontName);
                     font->unk20 = sourceFont->unk20;
                     font->unk24 = sourceFont->unk24;
                     font->unk28 = sourceFont->unk28;
-                    long long rec30 = (long long)sourceFont->unk30;  // src: GUESS (low)
+                    long long rec30 = (long long)sourceFont->font;  // src: GUESS (low)
                     if (rec30) {
                         GFxResource_AddRef_077d0((void*)rec30);
-                        rec30 = (long long)sourceFont->unk30;
+                        rec30 = (long long)sourceFont->font;
                     }
-                    *(long long*)&font->unk30 = rec30;
-                    long long rec38 = (long long)sourceFont->unk38;  // src: GUESS (low)
+                    *(long long*)&font->font = rec30;
+                    long long rec38 = (long long)sourceFont->sourceMovieDef;  // src: GUESS (low)
                     if (rec38) {
                         GFxResource_AddRef_077d0((void*)rec38);
-                        rec38 = (long long)sourceFont->unk38;
+                        rec38 = (long long)sourceFont->sourceMovieDef;
                     }
-                    *(long long*)&font->unk38 = rec38;
+                    *(long long*)&font->sourceMovieDef = rec38;
                 } else {
                     font = 0;
                 }
-                font->unk10 |= styleBits;
+                font->overriddenFontFlags |= styleBits;
                 newFont = (long long)font;
                 if (log) {
                     GStringBuffer_ctor_fcaa0((GStringBuffer*)&msg, (GMemoryHeap*)GMemory_pGlobalHeap);
@@ -106,7 +106,7 @@ ScaleformFontRecord* GFxFontManager::CreateFontHandleFromName(const char* fontNa
                 } else {
                     GHashSetBase_GFxFontHandle_Add(&((Struct_140dfb620*)this)->unk10, &((Struct_140dfb620*)this)->unk10, &newFont);
                 }
-                if (--sourceFont->unk00 == 0) {
+                if (--sourceFont->refCount == 0) {
                     GFxFontHandle_dtor(sourceFont);
                     void* freeHeap = GMemory_pGlobalHeap;  // src: GUESS (medium)
                     ((GMemoryHeap*)freeHeap)->vtbl->Free((GMemoryHeap*)freeHeap, (void*)sourceFont);  // class: GUESS (confidence: medium) (read, not recorded)

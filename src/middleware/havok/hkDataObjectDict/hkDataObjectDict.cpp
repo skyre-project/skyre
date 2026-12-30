@@ -91,7 +91,7 @@ extern "C" void FreeValues_604c0(int, void*, int);
 unsigned int hkDataObjectDict::_hasMember(s64 key /* src: GUESS (medium) */) {
     SKD_FN(140c5ed20);
     StructArrayImplementation* self /* src: GUESS (high) */ = (StructArrayImplementation*)this;
-    int entryCount = *(int*)&self->unk20;  // src: GUESS (medium) entry count of this level
+    int entryCount = *(int*)&self->elementClass;  // src: GUESS (medium) entry count of this level
     if (entryCount > 0) {
         long long* entry = *(long long**)&self->memberDataSize;  // src: GUESS (medium) 16-byte entry array
         for (long long i = 0; i < entryCount; ++i, entry += 2)  // src: GUESS (high) loop index
@@ -123,7 +123,7 @@ unsigned int hkDataObjectDict::_hasMember(s64 key /* src: GUESS (medium) */) {
 unsigned int hkDataObjectDict::isValid_140c61a30(int index /* src: GUESS (high) */) {
     SKD_FN(140c61a30);
     const hkDataObjectDict* self = (const hkDataObjectDict*)this;
-    return (unsigned int)(bool)(index < (const int)self->unk20);
+    return (unsigned int)(bool)(index < (const int)self->memberCount);
 }
 
 // sub_140c62ae0  name: hkDataObjectDict::selfDestruct  // src: FO4_PDB (hkDataObjectDict::selfDestruct, Diaphora partial match (Local affinity, ratio 0.843), agrees with candidate rank 1)
@@ -133,7 +133,7 @@ __int64 hkDataObjectDict::selfDestruct() {
     StructArrayImplementation* self /* src: GUESS (high) */ = (StructArrayImplementation*)this;
     int entryIndex = 0;  // src: GUESS (medium)
     __int64 result;  // src: GUESS (medium)
-    if (*(int*)&self->unk20 > 0) {
+    if (*(int*)&self->elementClass > 0) {
         __int64 entryOffset = 0;  // src: GUESS (high)
         do {
             char* keyBuffer = *(char**)&self->memberDataSize;  // src: GUESS (medium)
@@ -166,12 +166,12 @@ __int64 hkDataObjectDict::selfDestruct() {
         LABEL_12:
             ++entryIndex;
             entryOffset += 0x10;
-        } while (entryIndex < *(int*)&self->unk20);
+        } while (entryIndex < *(int*)&self->elementClass);
     }
     Struct_140c5eb90* head = self->memberDataData;  // src: GUESS (medium)
     unsigned flushCount = ((Struct_140c62ae0_self*)self)->entryCapacity;  // src: GUESS (medium)
     hkMemoryAllocator* /* src: FO4_PDB */ flushTarget = (hkMemoryAllocator*)((Struct_140c62ae0_unk10*)head->unk10)->allocator;  // src: GUESS (medium)
-    *(int*)&self->unk20 = 0;
+    *(int*)&self->elementClass = 0;
     result = (__int64)head;
     if ((int)flushCount >= 0)
         result = ((long long (*)(void*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)flushTarget)->bufFree)(flushTarget, *(void**)&self->memberDataSize, 0x10u * flushCount);

@@ -77,12 +77,12 @@ void UI_tag::SetText(const char* text /* src: GUESS (high) */) {
     Str s(str_Space_4, 1);  // src: GUESS (medium)
     std_string_append_14530(&s, text, strlen(text));
     std_string_append_14530(&s, str_Space_4, 1);
-    UIComponent_SetLabelText(this->unk58, s.c_str());
-    float w = measure((char*)this->unk58).x;  // src: GUESS (medium)
-    float h = measure((char*)this->unk58).y;  // src: GUESS (medium)
+    UIComponent_SetLabelText(this->label, s.c_str());
+    float w = measure((char*)this->label).x;  // src: GUESS (medium)
+    float h = measure((char*)this->label).y;  // src: GUESS (medium)
     this->right = w + this->left;
     this->bottom = h + this->top;
-    Box* icon = (Box*)this->unk60;  // src: GUESS (medium)
+    Box* icon = (Box*)this->icon;  // src: GUESS (medium)
     Rect r;  // src: GUESS (medium)
     r.x0 = icon->x0;
     r.y0 = icon->y0;
@@ -96,7 +96,7 @@ void UI_tag::SetText(const char* text /* src: GUESS (high) */) {
     } else {
         ((void (*)(Box*, Rect*))icon->vtbl[8])(icon, &r);
     }
-    UI_Text3* tb = this->unk58;  // src: GUESS (medium)
+    UI_Text3* tb = this->label;  // src: GUESS (medium)
     r.x0 = tb->left;
     r.y0 = tb->top;
     r.x1 = r.x0 + w;

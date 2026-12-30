@@ -40,7 +40,7 @@ extern "C" unsigned sub_140fd4ce0(BSResourceLoaderContext* owner /* src: GUESS (
     if (flags == 0x10000000) {
         result = BSResource_AcquireEntryReference(owner, holder, (void*)handle, owner->buffer, &acquired);
     } else {
-        Struct_140fd4ce0_cur* cur = (Struct_140fd4ce0_cur*)holder->unk20;  // src: GUESS (medium) (node field of holder)
+        Struct_140fd4ce0_cur* cur = (Struct_140fd4ce0_cur*)holder->stream;  // src: GUESS (medium) (node field of holder)
         node = (char*)cur;
         if (cur) {
             long seen = cur->seen;  // src: GUESS (medium) (refcount word)
@@ -71,7 +71,7 @@ extern "C" unsigned sub_140fd4ce0(BSResourceLoaderContext* owner /* src: GUESS (
         scratch[0] = 0;
         if (!handle && ((BSResource__Stream*)acquired)->DoGetName(scratch))
             handle = scratch[0];
-        BSTextureDB_DBTraits_Create(&acquired, handle, outValue, &holder->unk28);
+        BSTextureDB_DBTraits_Create(&acquired, handle, outValue, &holder->texture);
         result = 0;
         BSFixedString_Release(scratch);
         last = (Struct_140fd4ce0_last*)acquired;

@@ -58,13 +58,13 @@ extern "C" long long sub_140da44f0(long long* objectBase /* src: GUESS (medium) 
     Struct_140da44f0_b* b = (Struct_140da44f0_b*)collector;
     Struct_140da44f0_result* result;
     GASObject_ForEachChild_GC((long long)objectBase, collector);
-    GASFunctionRefBase_ForEachChild_GC_15850((long long)(&self->unk90), collector);
-    result = (Struct_140da44f0_result*)GASFunctionRefBase_ForEachChild_GC_15850((long long)(&self->unkA8), collector);
-    Struct_140da44f0_v5* nodeArray = (Struct_140da44f0_v5*)self->unkC0;
+    GASFunctionRefBase_ForEachChild_GC_15850((long long)(&self->constructorRef), collector);
+    result = (Struct_140da44f0_result*)GASFunctionRefBase_ForEachChild_GC_15850((long long)(&self->classConstructorRef), collector);
+    Struct_140da44f0_v5* nodeArray = (Struct_140da44f0_v5*)self->interfaces;
     if (nodeArray) {
         unsigned long long nodeCount = nodeArray->nodeCount;
         for (unsigned long long i = 0; i < nodeCount; ++i) {
-            result = (Struct_140da44f0_result*)((long long*)(*(char**)(self->unkC0)))[i];
+            result = (Struct_140da44f0_result*)((long long*)(*(char**)(self->interfaces)))[i];
             if (result) {
                 unsigned v = --result->refCount;
                 if (!(v & 0x8000000)) {

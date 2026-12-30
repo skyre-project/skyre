@@ -152,8 +152,8 @@ extern "C" void sub_1402065d0(BSQueuedResourceCollectionBase* owner /* src: GUES
     Struct_140197870* mgr = (Struct_140197870*)BSResource_EntryDB_BSModelDB_D_pInstance;  // src: GUESS (medium)
     Opaque_1402065d0_entry* entry = nullptr;  // src: GUESS (medium)
 
-    if (BSResource_EntryDB_GetOrCreateEntry_0bd20(&mgr->unkD0, &lookupKey.low, &entry, 0)) {
-        if (MeshRequestQueue_QueueRequest(&mgr->unkD0, nullptr, entry, &node.p, 1, desc) == 6) {
+    if (BSResource_EntryDB_GetOrCreateEntry_0bd20(&mgr->entryDatabase, &lookupKey.low, &entry, 0)) {
+        if (MeshRequestQueue_QueueRequest(&mgr->entryDatabase, nullptr, entry, &node.p, 1, desc) == 6) {
             BSResource_IEntryDB_QRequestQueuedCB_instance();
         }
     }

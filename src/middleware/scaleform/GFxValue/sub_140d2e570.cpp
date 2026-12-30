@@ -120,12 +120,12 @@ extern "C" void sub_140d2e570(GASExecutionContext* self) {
 L19:
     environment = (GASEnvironment*)self->environment;
     if (unk08) {
-        *(char*)&environment->unk186 &= ~2u;
+        *(char*)&environment->environmentFlags &= ~2u;
         unkE8 = unk08;
         environment->Target = (GFxASCharacter*)unk08;
     } else {
         unkE8 = self->unk08;
-        *(char*)&environment->unk186 |= 2u;
+        *(char*)&environment->environmentFlags |= 2u;
         environment->Target = (GFxASCharacter*)unkE8;
     }
     environment->StringContext_SWFVersion = GFxCharacter_GetVersion(unkE8);

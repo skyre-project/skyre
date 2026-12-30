@@ -75,8 +75,8 @@ extern "C" unsigned long long* sub_140e5aeb0(Struct_140deb840* table /* src: GUE
     if (result && *result) {
         skipped = 0;
         capacity = (5ULL * *result) >> 2;
-        if (table->unk00)
-            curCount = *(unsigned long long*)table->unk00;
+        if (table->table)
+            curCount = *(unsigned long long*)table->table;
         else
             curCount = 0;
         if (capacity > curCount) {

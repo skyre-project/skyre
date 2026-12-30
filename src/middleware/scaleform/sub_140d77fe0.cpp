@@ -22,13 +22,13 @@ extern "C" void RefCountImpl_Release(void*);  // 140cf3250
 extern "C" void operator_delete_sized();  // 1415a743c
 
 extern "C" void** sub_140d77fe0(GVClass_141a2dab0* self, char flags) {
-    uintptr_t unk30 = (uintptr_t)self->unk30;
+    uintptr_t unk30 = (uintptr_t)self->fileName;
     *(void**)self = GFxStream_vftable;
     if (_InterlockedExchangeAdd((volatile long*)&((Struct_140d77fe0_uintptr_t*)(unk30 & ~(uintptr_t)3))->unk08[0], -1) == 1) {
         GMemoryHeap* m = GMemory_pGlobalHeap;
         m->vtbl->Free(m, (void*)(unk30 & ~(uintptr_t)3));
     }
-    void* unk20 = self->unk20;
+    void* unk20 = self->file;
     if (unk20)
         RefCountImpl_Release(unk20);
     *(void**)self = GFxLogBase_GFxStream_vftable;

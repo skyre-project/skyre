@@ -108,10 +108,10 @@ extern "C" void GFxTextDocView_ImageSubstitutor_RemoveImageDesc(long long* recor
 extern "C" void sub_140d8ae90(Struct_140d0c7f0* call /* src: GUESS (medium) */) {
     Struct_140d0f5e0* res = (Struct_140d0f5e0*)((*(void**)&call->unk08));
     GASValue_DropRefs((unsigned char*)res);
-    res->unk00 = 2;
-    res->unk08 = 0;
+    res->valueType = 2;
+    res->boolValue = 0;
 
-    char* target = (char*)call->unk10;
+    char* target = (char*)call->thisInterface;
     if (!target)
         return;
 
@@ -119,13 +119,13 @@ extern "C" void sub_140d8ae90(Struct_140d0c7f0* call /* src: GUESS (medium) */) 
     if (type != 4)
         return;
 
-    target = (char*)call->unk10;
+    target = (char*)call->thisInterface;
     Struct_140d8ae90_sprite* sprite = (Struct_140d8ae90_sprite*)(target ? (target - 0x98) : nullptr);
 
-    if (((*(int*)&call->unk38)) < 1)
+    if (((*(int*)&call->argumentCount)) < 1)
         return;
 
-    long long ctx = (long long)call->unk30;
+    long long ctx = (long long)call->environment;
     char* firstSlot = GASFnCall_Arg(call, 0);
     Obj* strObj = nullptr;
     GASValue_ToStringImpl(firstSlot, (long long*)&strObj, ctx, -1, 0);
@@ -184,7 +184,7 @@ extern "C" void sub_140d8ae90(Struct_140d0c7f0* call /* src: GUESS (medium) */) 
 
         if (valPtr) {
             Struct_140d8ae90_val* val = (Struct_140d8ae90_val*)*valPtr;
-            if (((*(int*)&call->unk38)) >= 2) {
+            if (((*(int*)&call->argumentCount)) >= 2) {
                 Struct_140d8ae90_a1_val1* a1_val1 = (Struct_140d8ae90_a1_val1*)GASFnCall_Arg(call, 1);
                 unsigned char typeTag = a1_val1->typeTag;
                 bool isNullOrFalse = false;
@@ -264,12 +264,12 @@ extern "C" void sub_140d8ae90(Struct_140d0c7f0* call /* src: GUESS (medium) */) 
                     }
                 } else {
                     char* secondSlot = GASFnCall_Arg(call, 1);
-                    Struct_140d8ae90_obj* obj = (Struct_140d8ae90_obj*)GASValue_ToObject(secondSlot, (char*)call->unk30);
+                    Struct_140d8ae90_obj* obj = (Struct_140d8ae90_obj*)GASValue_ToObject(secondSlot, (char*)call->environment);
                     if (obj) {
                         int objType = (*(int (**)(char*))((uintptr_t)obj->objectInterface + 0x10))((char*)&obj->objectInterface);
                         if (objType == 0x1A) {
                             char* netStream = (char*)obj->netStream;
-                            void* heap = *(void**)(*(uintptr_t*)((uintptr_t)call->unk30 + 0xF0) + 0x520);
+                            void* heap = *(void**)(*(uintptr_t*)((uintptr_t)call->environment + 0xF0) + 0x520);
                             Opaque_140d8ae90_mem* mem = (Opaque_140d8ae90_mem*)(*(void* (**)(void*, size_t, size_t))(*(uintptr_t*)heap + 0x50))(heap, 0xD0, 0);
                             char* audio = mem ? GFxShapeWithStyles_ctor_249e0(mem, 0x1FF0) : nullptr;
                             GFxShapeWithStyles_SetToImage(audio, netStream, 1);

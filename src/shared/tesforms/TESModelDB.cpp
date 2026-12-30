@@ -53,7 +53,7 @@ extern "C" long long BSModelDB_KillSDM();
 int TESModelDB::Request(TESModel* self, Struct_14020ca20* ctxA /* src: GUESS (low) */, QueuedFile* src /* src: GUESS (medium) */, void* ctxB /* src: GUESS (low) */) {
     SKD_FN(1401d15a0);
     ::sub_1401d1510(self, src);
-    unsigned flags = (unsigned char)(src->unk10 >> 16);  // src: GUESS (low)
+    unsigned flags = (unsigned char)(src->priority >> 16);  // src: GUESS (low)
     void* modelName = (void*)self->GetModel();  // src: GUESS (medium)
     return BSModelDB_Request((const char*)modelName, ctxA, ctxB, flags);
 }

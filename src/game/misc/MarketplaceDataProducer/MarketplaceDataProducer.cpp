@@ -100,7 +100,7 @@ void MarketplaceDataProducer::Destruct_140590ea0() {
     // Tear down the three embedded arrays, last to first.
     BSTArray_dtor_85690(&this->unk58);
     BSTArray_dtor_85690(&this->unk38);
-    BSTArray_dtor_85690(&this->unk18);
+    BSTArray_dtor_85690(&this->updatedContents);
     held = (Opaque_140590ea0_held*)(this->unk10);
     if (held)
         RefCountImpl_Release(held);
@@ -124,7 +124,7 @@ MarketplaceDataProducer* MarketplaceDataProducer::DeletingDtor(unsigned int free
     this->unk10 = 0;
     BSTArray_dtor_85690(&this->unk58);  // src: GUESS (low)
     BSTArray_dtor_85690(&this->unk38);  // src: GUESS (low)
-    BSTArray_dtor_85690(&this->unk18);  // src: GUESS (low)
+    BSTArray_dtor_85690(&this->updatedContents);  // src: GUESS (low)
     Opaque_1405965a0_member10Again* member10Again = (Opaque_1405965a0_member10Again*)(this->unk10);  // src: GUESS (medium)
     if (member10Again)
         RefCountImpl_Release(member10Again);

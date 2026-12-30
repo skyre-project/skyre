@@ -73,7 +73,7 @@ static_assert(offsetof(BSImagespaceShaderHDRDownSample16, effectParams) == 0xB8,
 static_assert(offsetof(BSImagespaceShaderHDRDownSample16, effectTextures) == 0xD0, "BSImagespaceShaderHDRDownSample16 layout");
 static_assert(offsetof(BSImagespaceShaderHDRDownSample16, effectInputs) == 0xE8, "BSImagespaceShaderHDRDownSample16 layout");
 static_assert(offsetof(BSImagespaceShaderHDRDownSample16, effectOutput) == 0x100, "BSImagespaceShaderHDRDownSample16 layout");
-static_assert(offsetof(BSImagespaceShaderHDRDownSample16, unk88) == 0x118, "BSImagespaceShaderHDRDownSample16 layout");
+static_assert(offsetof(BSImagespaceShaderHDRDownSample16, usesDynamicResolution) == 0x118, "BSImagespaceShaderHDRDownSample16 layout");
 static_assert(offsetof(BSImagespaceShaderHDRDownSample16, pad89) == 0x119, "BSImagespaceShaderHDRDownSample16 layout");
 static_assert(offsetof(BSImagespaceShaderHDRDownSample16, pad8A) == 0x11A, "BSImagespaceShaderHDRDownSample16 layout");
 static_assert(offsetof(BSImagespaceShaderHDRDownSample16, pad8C) == 0x11C, "BSImagespaceShaderHDRDownSample16 layout");

@@ -50,9 +50,9 @@ extern "C" void sub_14063d8d0(Struct_1401c81a0* self /* src: GUESS (high) */, lo
     unsigned int iC;  // src: GUESS (low) loop index
     int shift;  // src: GUESS (low) number of trailing elements moved
     if (self->unk50) {
-        target = (Struct_1401c81a0*)&self->unk18;
+        target = (Struct_1401c81a0*)&self->pendingRegisters;
         foundIdxA = 0xFFFFFFFF;
-        countA = self->unk28;
+        countA = self->pendingRegisterCount;
         iA = 0;
         if (countA) {
             while (foundIdxA == 0xFFFFFFFF) {
@@ -85,7 +85,7 @@ L17:
     BSTArray_PushBack_3ce90(target, &itemCopy);
 L18:
     foundIdxC = 0xFFFFFFFF;
-    countC = self->unk40;
+    countC = self->pendingUnregisterCount;
     iC = 0;
     if (countC) {
         while (foundIdxC == 0xFFFFFFFF) {
@@ -97,8 +97,8 @@ L18:
         }
         shift = 1;
         if (countC - foundIdxC == 1) shift = countC - foundIdxC - 1;
-        BSTArrayBase_MoveItems(&self->unk40, (char*)self->unk30, foundIdxC, countC - shift, shift, 8);
-        --*(int*)&self->unk40;
+        BSTArrayBase_MoveItems(&self->pendingUnregisterCount, (char*)self->unk30, foundIdxC, countC - shift, shift, 8);
+        --*(int*)&self->pendingUnregisterCount;
     }
 L27:;
 }

@@ -24,7 +24,7 @@ __forceinline float ClampUnit(float v) {
 }
 
 extern "C" void sub_1416091b0(Struct_141609050* holder /* src: GUESS (low) */, unsigned int argb /* src: GUESS (medium) */) {
-    Struct_1416091b0_dst* dst = (Struct_1416091b0_dst*)holder->unk68;
+    Struct_1416091b0_dst* dst = (Struct_1416091b0_dst*)holder->background;
     dst->unk9C = ClampUnit((float)(unsigned char)(argb >> 24) * (1.0f / 255.0f));
     dst->unkA0 = ClampUnit((float)(unsigned char)(argb >> 16) * (1.0f / 255.0f));
     dst->unkA4 = ClampUnit((float)(unsigned char)(argb >> 8) * (1.0f / 255.0f));

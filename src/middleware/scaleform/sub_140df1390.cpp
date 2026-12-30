@@ -50,8 +50,8 @@ extern "C" void sub_140df1390(GFxMeshCache* a1) {
         ((GMemoryHeap*)obj)->vtbl->SetLimitHandler((GMemoryHeap*)obj, 0);
     }
     GFxMeshCache_Clear(self);
-    ((void (*)(void*))GLock_dtor)(&(*(unsigned char(*)[8])((unsigned char*)&self->unkB8)));
-    Struct_140df1390_n* n = (Struct_140df1390_n*)(self->unk80);
+    ((void (*)(void*))GLock_dtor)(&(*(unsigned char(*)[8])((unsigned char*)&self->lock)));
+    Struct_140df1390_n* n = (Struct_140df1390_n*)(self->firstBagPage);
     if (n) {
         do {
             char* nx = n->nextAlternate;
@@ -60,7 +60,7 @@ extern "C" void sub_140df1390(GFxMeshCache* a1) {
             n = (Struct_140df1390_n*)nx;
         } while (n);
     }
-    n = (Struct_140df1390_n*)(self->unk38);
+    n = (Struct_140df1390_n*)(self->firstMeshSetPage);
     if (n) {
         do {
             char* nx = n->next;

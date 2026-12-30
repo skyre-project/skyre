@@ -190,7 +190,7 @@ char ImageSpaceEffectRadialBlur::UpdateParams() {
     float paramC = ImageSpaceManager_pInstance->data.modData.data[12];  // src: GUESS (low) tuning float 0x148
     obj->SetPixelConstant(0, ImageSpaceManager_pInstance->data.modData.data[6], ImageSpaceManager_pInstance->data.modData.data[7], ImageSpaceManager_pInstance->data.modData.data[8], ImageSpaceManager_pInstance->data.modData.data[9]);
     float activeFlag;  // src: GUESS (medium) 1.0 when the effect is active
-    if (this->unk88)
+    if (this->usesDynamicResolution)
         activeFlag = 1.0f;
     else
         activeFlag = 0.0f;

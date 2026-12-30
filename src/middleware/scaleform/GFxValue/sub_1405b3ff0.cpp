@@ -27,8 +27,8 @@ extern "C" unsigned int sub_1405b3ff0(Struct_140571400* movieObject /* src: GUES
     Var v;
     v.a = 0;
     v.flags = 0;
-    bool flag = (movieObject->unk08 & 0x8f) == 8;
-    GFxValue_ObjectInterface_GetMember(movieObject->unk00, (VObj*)movieObject->unk10, str_filename, (char*)&v, flag);
+    bool flag = (movieObject->typeFlags & 0x8f) == 8;
+    GFxValue_ObjectInterface_GetMember(movieObject->objectInterface, (VObj*)movieObject->payload, str_filename, (char*)&v, flag);
     Opaque_1405b3ff0_s* s = (Opaque_1405b3ff0_s*)((v.flags & 0x40) ? *(const char**)v.p : (const char*)v.p);
     Opaque_1405b3ff0_r* r = (Opaque_1405b3ff0_r*)(TESDataHandler_GetListFile(g_pTESDataHandler, (char*)s));
     if (r)

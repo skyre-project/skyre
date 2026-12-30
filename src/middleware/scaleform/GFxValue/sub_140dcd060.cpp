@@ -8,7 +8,7 @@ extern "C" void crt_global_delete();  // 141177a80
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void** sub_140dcd060(GASSharedObjectLoader* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
-    GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self->unk20);
+    GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self->objectStack);
     GRefCountImplCore_dtor_f3100((void**)self);
     if (flags & 1) {
         if (!(flags & 4)) {

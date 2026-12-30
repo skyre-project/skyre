@@ -13,13 +13,13 @@ struct BSScriptBTreeNode;
 struct Struct_1414ca890 {
     unsigned char _pad_0[0x8];
     int32_t unk08;                            // 08  std::int32_t
-    int32_t unk0C;                            // 0C  std::int32_t
-    BSScriptBTreeNode* unk10;                 // 10
-    BSScriptBTreeNode* unk18;                 // 18
+    int32_t entryCapacity;                    // 0C  std::int32_t  // src: GUESS (confidence: medium) (grows by six for every allocated node)
+    BSScriptBTreeNode* root;                  // 10  // src: GUESS (confidence: medium) (root node of the tree, replaced on a split)
+    BSScriptBTreeNode* freeNodes;             // 18  // src: GUESS (confidence: medium) (list of unused nodes taken before allocating)
 };
 
 static_assert(sizeof(Struct_1414ca890) == 0x20, "Struct_1414ca890 layout");
 static_assert(offsetof(Struct_1414ca890, unk08) == 0x08, "Struct_1414ca890 layout");
-static_assert(offsetof(Struct_1414ca890, unk0C) == 0x0C, "Struct_1414ca890 layout");
-static_assert(offsetof(Struct_1414ca890, unk10) == 0x10, "Struct_1414ca890 layout");
-static_assert(offsetof(Struct_1414ca890, unk18) == 0x18, "Struct_1414ca890 layout");
+static_assert(offsetof(Struct_1414ca890, entryCapacity) == 0x0C, "Struct_1414ca890 layout");
+static_assert(offsetof(Struct_1414ca890, root) == 0x10, "Struct_1414ca890 layout");
+static_assert(offsetof(Struct_1414ca890, freeNodes) == 0x18, "Struct_1414ca890 layout");

@@ -98,7 +98,7 @@ extern "C" void sub_1407f7810(Struct_1407f7810* self /* src: GUESS (medium) */) 
     }
 
     FreeMember((char*)&self->unk58, (char*)&self->unk68);
-    FreeMember((char*)&self->unk38, (char*)&self->unk48);
+    FreeMember((char*)&self->projectileHandles, (char*)&self->projectileHandleCount);
     FreeMember((char*)&self->unk20, (char*)&self->unk30);
     FreeMember((char*)&self->unk08, (char*)&self->unk18);
     *(void**)Projectile_Manager_pInstance = 0;

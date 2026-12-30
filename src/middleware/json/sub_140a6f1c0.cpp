@@ -283,11 +283,11 @@ extern "C" bool sub_140a6f1c0(Struct_140a6eb30* catalog /* src: GUESS (medium) *
         kcopy(&k2, &key);
         Struct_140a6d280* entry = (Struct_140a6d280*)BSPlatform_FindEntryByNameAndKey((char*)catalog, &k2);  // by-value key: destroyed by the callee
         if (entry) {
-            entry->unk28 = *(unsigned*)ver.d;
+            entry->version = *(unsigned*)ver.d;
             BSString_Set_0d710(entry->unk30, ((Struct_140a6f1c0_d*)ver.d)->versionText ? ((Struct_140a6f1c0_d*)ver.d)->versionText : Default, 0);
-            BSString_Set_0d710(&entry->unk40, title.data ? title.data : Default, 0);
-            BSTArray_BSFixedString_assign(&files, entry->unk50);
-            entry->unk68 = filesSize;
+            BSString_Set_0d710(&entry->title, title.data ? title.data : Default, 0);
+            BSTArray_BSFixedString_assign(&files, entry->files);
+            entry->filesSize = filesSize;
             entry->unk70 = st_mtime;
             ((Struct_140a6f1c0_entry*)entry)->isAchievementSafe = ach;
         } else {
@@ -298,10 +298,10 @@ extern "C" bool sub_140a6f1c0(Struct_140a6eb30* catalog /* src: GUESS (medium) *
             char ent[0x80];
             InitContentCatalogEntry(ent, &kc, recCopy, title.data ? title.data : Default, (char*)&files, (void*)filesSize,
                           (void*)st_mtime, ach);
-            char* arr = (char*)&catalog->unk118;
+            char* arr = (char*)&catalog->entries;
             {
                 HeapFunctor f(arr);
-                unsigned idx = BSTArrayBase_AddUninitialized(&catalog->unk128, &f, catalog->unk120, 0x80);
+                unsigned idx = BSTArrayBase_AddUninitialized(&catalog->entryCount, &f, catalog->unk120, 0x80);
                 if (idx != 0xFFFFFFFFu) sub_140a70130((unsigned __int64*)arr, idx, 1, (__int64)ent);
             }
             BSTArray_BSFixedString_dtor((char**)(ent + 0x50));

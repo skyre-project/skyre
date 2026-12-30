@@ -31,11 +31,11 @@ extern "C" void sub_1411467e0(hkgpMesh* mesh /* src: GUESS (medium) */, ArrData*
     uint8_t pred = 0;  // HARMLESS: empty comparator by value (retail reads its never-written rcx home slot [rsp+30h])
     int cap = facesOut->capAndFlags & 0x3FFFFFFF;
     facesOut->size = 0;
-    int req = mesh->unk38;
+    int req = mesh->faceCount;
     if (cap < req)
         hkArrayUtil_reserve((void***)&hkContainerHeapAllocator_s_alloc, facesOut, req, 8);
 
-    for (Struct_1411467e0_f* f = (Struct_1411467e0_f*)mesh->unk30; f; f = (Struct_1411467e0_f*)f->unk00) {
+    for (Struct_1411467e0_f* f = (Struct_1411467e0_f*)mesh->firstFace; f; f = (Struct_1411467e0_f*)f->unk00) {
         if (resetTag)
             f->unk54 = -1;
         facesOut->data[facesOut->size++] = f;

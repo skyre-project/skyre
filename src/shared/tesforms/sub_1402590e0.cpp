@@ -9,27 +9,27 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" void* sub_1402590e0(Struct_1402589f0* p /* src: GUESS (medium) */, void* (*destroyFn /* src: GUESS (low) */)(void*, void*)/* src: GUESS (medium) */, Opaque_1402590e0_a3* context /* src: GUESS (low) */) {
     Struct_1402589f0* list = p;  // src: GUESS (medium)
     try {
-        Struct_1402589f0* node = list->unk08;  // src: GUESS (medium)
+        Struct_1402589f0* node = list->next;  // src: GUESS (medium)
         void* lastResult = 0;  // src: GUESS (low)
         if (node) {
             do {
-                lastResult = &node->unk08;
-                node = node->unk08;
+                lastResult = &node->next;
+                node = node->next;
                 *(void**)lastResult = 0;
                 if (destroyFn) {
-                    lastResult = destroyFn(list->unk08, context);
+                    lastResult = destroyFn(list->next, context);
                 } else {
-                    Struct_1402589f0* child = list->unk08;  // src: GUESS (medium)
+                    Struct_1402589f0* child = list->next;  // src: GUESS (medium)
                     if (child) {
                         sub_1402590e0(child, 0, 0);
                         operator_delete_sized(child, 0x10);
                     }
                 }
-                list->unk08 = node;
+                list->next = node;
             } while (node);
-            list->unk00 = 0;
+            list->item = 0;
         } else {
-            list->unk00 = 0;
+            list->item = 0;
         }
         return lastResult;  // src: GUESS (low)
     } catch (...) {

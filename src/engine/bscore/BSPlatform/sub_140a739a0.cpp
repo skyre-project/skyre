@@ -254,7 +254,7 @@ extern "C" uint64_t sub_140a739a0(char* base /* src: GUESS (medium) heap array o
         rightExt = val->m40.data;
     BSString_Set_0d710(reinterpret_cast<BSStr*>((char*)&dst->unk40), rightExt, 0);
 
-    BSTArray_BSFixedString_assign(const_cast<BSTArr*>(&val->m50), reinterpret_cast<BSTArr*>((char*)&dst->unk50));
+    BSTArray_BSFixedString_assign(const_cast<BSTArr*>(&val->m50), reinterpret_cast<BSTArr*>((char*)&dst->fileNames));
     dst->unk68 = val->m68;
     uint64_t res = val->m70;  // src: GUESS (low)
     dst->unk70 = res;

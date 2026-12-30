@@ -12,9 +12,9 @@ extern "C" void GFxValue_ObjectInterface_ObjectRelease(void* unused, void* t, vo
 extern "C" __int64 sub_140955ab0(Struct_140955ab0* self /* src: GUESS (medium) */) {
     try {
         MagicItemList_Clear(self);
-        if (self->unk00)
-            (*(void (**)(void*))(*(char**)(self->unk00) + 0x228))(self->unk00);
-        self->unk00 = 0;
+        if (self->movieView)
+            (*(void (**)(void*))(*(char**)(self->movieView) + 0x228))(self->movieView);
+        self->movieView = 0;
         if (self->unk38) {
             BSTArrayHeapAllocator_Deallocate(&self->unk38);
             self->unk48 = 0;
@@ -31,8 +31,8 @@ extern "C" __int64 sub_140955ab0(Struct_140955ab0* self /* src: GUESS (medium) *
             GFxValue_ObjectInterface_ObjectRelease((void*)self->unk08, &self->unk08, (int*)self->unk18);
             *(void**)&self->unk08 = 0;
         }
-        if (self->unk00)
-            return (*(__int64 (**)(void*))(*(char**)(self->unk00) + 0x228))(self->unk00);
+        if (self->movieView)
+            return (*(__int64 (**)(void*))(*(char**)(self->movieView) + 0x228))(self->movieView);
         return result;
     } catch (...) {
         throw;

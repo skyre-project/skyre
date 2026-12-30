@@ -28,12 +28,12 @@ struct GVClass_141a327d8 {
     const GVClass_141a327d8_vtbl* vtbl;
     };
     unsigned char _pad_8[0x8];
-    int32_t unk10;                            // 10
+    int32_t refCount;                         // 10  // src: GUESS (confidence: medium) (low bits are the count, decreased on release)
     unsigned char _pad_14[0xC];
-    void* unk20;                              // 20
+    void* objectInterface;                    // 20  // src: GUESS (confidence: medium) (embedded script object interface of the point)
 };
 
 static_assert(sizeof(GVClass_141a327d8) == 0x28, "GVClass_141a327d8 layout");
 static_assert(offsetof(GVClass_141a327d8, __vftable) == 0x00, "GVClass_141a327d8 layout");
-static_assert(offsetof(GVClass_141a327d8, unk10) == 0x10, "GVClass_141a327d8 layout");
-static_assert(offsetof(GVClass_141a327d8, unk20) == 0x20, "GVClass_141a327d8 layout");
+static_assert(offsetof(GVClass_141a327d8, refCount) == 0x10, "GVClass_141a327d8 layout");
+static_assert(offsetof(GVClass_141a327d8, objectInterface) == 0x20, "GVClass_141a327d8 layout");

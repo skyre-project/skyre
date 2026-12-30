@@ -22,8 +22,8 @@ extern "C" long long sub_1412ca6e0(void* unusedArg /* src: GUESS (low) */, Struc
     Frame f;
     f.v5 = *(unsigned long long*)object;
     f.v6 = object->unk10;
-    f.v7 = object->unk18;
-    f.v8 = object->unk1C;
+    f.v7 = object->httpStatus;
+    f.v8 = object->errorCode;
     FixedString_511_FixedString_Move(f.v9, (char*)&object->unk20);
     FixedString_511_FixedString_Move(f.v10, (char*)&object->unk230);
     f.v11 = object->unk440;

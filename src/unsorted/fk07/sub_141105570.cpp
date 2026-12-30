@@ -94,12 +94,12 @@ extern "C" void* hkOstream_write_char_const(char* self, const char* a2);  // 140
 extern "C" char* hkbClientCharacterState_ctor_04170(char* self, long long charKey);  // 141104170
 
 extern "C" void sub_141105570(Struct_141105570_a1* clientList /* src: GUESS (low) */, Struct_141105570* charSource /* src: GUESS (low) */) {
-    if (!hkbBehaviorClient_getCharacterStateById((char*)clientList, (unsigned long long)charSource->unk10)) {
+    if (!hkbBehaviorClient_getCharacterStateById((char*)clientList, (unsigned long long)charSource->characterId)) {
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* mem = tls->heap;
         Struct_141105570_raw* raw = (Struct_141105570_raw*)mem->blockAlloc(0x110);
         raw->memSize = 0x110;
-        Struct_141105570_ch* ch = (Struct_141105570_ch*)hkbClientCharacterState_ctor_04170((char*)raw, (long long)charSource->unk10);
+        Struct_141105570_ch* ch = (Struct_141105570_ch*)hkbClientCharacterState_ctor_04170((char*)raw, (long long)charSource->characterId);
 
         hkStringPtr_assign_a7820(&((Struct_141105570_ch_2*)ch)->unk78, (unsigned long long*)&charSource->unk18);
         hkStringPtr_assign_a7820(&((Struct_141105570_ch_2*)ch)->unk80, (unsigned long long*)&charSource->unk20);
@@ -144,7 +144,7 @@ extern "C" void sub_141105570(Struct_141105570_a1* clientList /* src: GUESS (low
                 (*(void (**)(void*, char*, uint64_t, uint64_t))(*(void***)listener + 1))(
                     listener,
                     (char*)clientList,
-                    (unsigned long long)charSource->unk10,
+                    (unsigned long long)charSource->characterId,
                     (unsigned long long)charSource->unk18 & ~1ULL);
                 ++i;
                 off += 8;

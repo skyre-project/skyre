@@ -54,8 +54,8 @@ static_assert(sizeof(Struct_140e331c0_header) == 0x20, "Struct_140e331c0_header 
 long long* GFxTextLineBuffer__Line::Begin(Struct_140e2f7d0* dst /* src: GUESS (medium) (view record to fill) */) {
     SKD_FN(140e087c0);
     Struct_140e087c0* self /* src: GUESS (medium) (small-array container) */ = (Struct_140e087c0*)this;
-    bool inl = (self->unk00 >> 31) != 0;  // src: GUESS (medium) (bit31 of +0 is the inline flag)
-    unsigned n = inl ? (unsigned)self->unk1C : (unsigned)self->unk04;  // src: GUESS (medium) (element count)
+    bool inl = (self->lineFlags >> 31) != 0;  // src: GUESS (medium) (bit31 of +0 is the inline flag)
+    unsigned n = inl ? (unsigned)self->shortGlyphCount : (unsigned)self->glyphCount;  // src: GUESS (medium) (element count)
     s64 off = inl ? 0x1e : 0x2a;  // src: GUESS (medium) (begin offset into src)
     long long id = GFxTextLineBuffer_Line_GetFormatData(self);  // src: GUESS (low) (id returned by callee)
     dst->unk30 = -1;
@@ -73,9 +73,9 @@ long long* GFxTextLineBuffer__Line::Begin(Struct_140e2f7d0* dst /* src: GUESS (m
     dst->unk80 = 0;
     dst->unk88 = 0;
     dst->unk90 = 0;
-    *(long long*)&dst->unk00 = off + (long long)self;
+    *(long long*)&dst->currentGlyph = off + (long long)self;
     dst->unk10 = id;
-    *(long long*)&dst->unk08 = (long long)&((long long*)(off + (long long)self))[(unsigned long long)n];
+    *(long long*)&dst->glyphsEnd = (long long)&((long long*)(off + (long long)self))[(unsigned long long)n];
     GFxTextLineBuffer_GlyphIterator_UpdateDesc(dst);
     return (long long*)dst;
 }
@@ -85,8 +85,8 @@ long long* GFxTextLineBuffer__Line::Begin(Struct_140e2f7d0* dst /* src: GUESS (m
 uint64_t GFxTextLineBuffer__Line::GetFormatData() {
     SKD_FN(140e331c0);
     Struct_140e087c0* header /* src: GUESS (low) */ = (Struct_140e087c0*)this;
-    uint8_t isShort = (uint8_t)((const uint32_t)header->unk00 >> 31);  // src: GUESS (medium) (top bit of first dword selects short header)
-    uint32_t count = isShort ? (const uint8_t)header->unk1C : (const uint32_t)header->unk04;  // src: GUESS (medium) (entry count, width depends on header kind)
+    uint8_t isShort = (uint8_t)((const uint32_t)header->lineFlags >> 31);  // src: GUESS (medium) (top bit of first dword selects short header)
+    uint32_t count = isShort ? (const uint8_t)header->shortGlyphCount : (const uint32_t)header->glyphCount;  // src: GUESS (medium) (entry count, width depends on header kind)
     u64 offset = isShort ? 0x25 : 0x31;  // src: GUESS (medium) (fixed header size for each kind)
     return ((uintptr_t)header + offset + 8ULL * count) & ~7ULL;
 }

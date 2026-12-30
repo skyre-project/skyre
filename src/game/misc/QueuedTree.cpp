@@ -108,10 +108,10 @@ void QueuedTree::QueueModels(Opaque_1401982d0_param_2* param_2, Opaque_1401982d0
         spec[0] = pri;
         spec[1] = 3;
         spec[2] = 0x1010001;
-        unsigned before = self_->unk80;  // src: GUESS (medium) (queue size before submit)
+        unsigned before = self_->entryCount;  // src: GUESS (medium) (queue size before submit)
         TESModel* arg = (TESModel*)((m != 0) ? (m + 0x30) : 0);  // src: GUESS (medium)
         TESModelDB_TESQueuedHandles_AddRequest(this, (long long)arg, spec);
-        if (before < self_->unk80)
+        if (before < self_->entryCount)
             self_->baseModelIndex = before;
     }
 

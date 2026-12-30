@@ -80,7 +80,7 @@ struct AIProcess {
     float trackedDamage;                      // 98
     uint32_t pad09C;                          // 9C  std::uint32_t
     clib::BSTArray<void> equippedForms;       // A0  BSTArray<EquippedObject>
-    clib::BV_AIProcess_unk0B8 unk0B8;         // B8  BSTHeapObjectArena<ModelDBHandle, 16> (view: our accesses)
+    clib::BV_AIProcess_unk0B8 modelHandles;   // B8  BSTHeapObjectArena<ModelDBHandle, 16> (view: our accesses)  // src: GUESS (confidence: low) (arena list of model handles, released in the destructor)
     TESForm* equippedObjects[2];              // F0
     void* itemBeingUsed;                      // 100  // src: FO4_PDB +0x100 (old: unk100)
     uint64_t combatDelayTimer;                // 108  std::uint64_t  // src: FO4_PDB +0x108 (old: unk108)
@@ -615,7 +615,7 @@ static_assert(offsetof(AIProcess, deathTime) == 0x94, "AIProcess layout");
 static_assert(offsetof(AIProcess, trackedDamage) == 0x98, "AIProcess layout");
 static_assert(offsetof(AIProcess, pad09C) == 0x9C, "AIProcess layout");
 static_assert(offsetof(AIProcess, equippedForms) == 0xA0, "AIProcess layout");
-static_assert(offsetof(AIProcess, unk0B8) == 0xB8, "AIProcess layout");
+static_assert(offsetof(AIProcess, modelHandles) == 0xB8, "AIProcess layout");
 static_assert(offsetof(AIProcess, equippedObjects) == 0xF0, "AIProcess layout");
 static_assert(offsetof(AIProcess, itemBeingUsed) == 0x100, "AIProcess layout");
 static_assert(offsetof(AIProcess, combatDelayTimer) == 0x108, "AIProcess layout");

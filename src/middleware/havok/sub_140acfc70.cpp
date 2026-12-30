@@ -68,12 +68,12 @@ extern "C" void hkbBehaviorGraph_updateActiveNodes(Graph* self, Ctx* ctx, void* 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140acfc70(hkbBehaviorGraph* graph /* src: GUESS (medium) */, Struct_140acfc70* ctx /* src: GUESS (medium) */, Rec* event /* src: GUESS (medium) */) {
     Struct_140acfc70* ctxPtr = ctx;
-    unsigned char savedFlag = ctxPtr->unk30;
+    unsigned char savedFlag = ctxPtr->isEventHandled;
     Struct_140acfc70_owner* owner = (Struct_140acfc70_owner*)ctx->unk18;
-    ctxPtr->unk30 = 0;
-    long long count = *(int*)&graph->activeNodes->unk08;
+    ctxPtr->isEventHandled = 0;
+    long long count = *(int*)&graph->activeNodes->count;
     if (!owner)
-        owner = (Struct_140acfc70_owner*)((Struct_140acfc70_unk00*)ctx->unk00)->eventQueue;
+        owner = (Struct_140acfc70_owner*)((Struct_140acfc70_unk00*)ctx->character)->eventQueue;
 
     bool savedB = owner->hasEventIdMap != 0;
     long long savedPtr = owner->eventIdMap;
@@ -94,7 +94,7 @@ extern "C" void sub_140acfc70(hkbBehaviorGraph* graph /* src: GUESS (medium) */,
                     id = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(b8 + 0x20, id + 1, 0xffffffffffffffffULL);
                 if (id != -1) {
                     long long f8 = event->f8;
-                    ctx->unk08 = (long long)sub60;
+                    ctx->behavior = (long long)sub60;
                     bool isDirect = entry->hasOwnHandler == 0;
                     rec.id = id;
                     rec.f8 = f8;
@@ -113,7 +113,7 @@ extern "C" void sub_140acfc70(hkbBehaviorGraph* graph /* src: GUESS (medium) */,
     owner->eventIdMap = savedPtr;
     owner->hasEventIdMap = savedB;
 
-    if ((ctxPtr->unk30 & DAT_1419c07c8) == 0) {
+    if ((ctxPtr->isEventHandled & DAT_1419c07c8) == 0) {
         rec.id = event->id;
         rec.f8 = event->f8;
         rec.f10 = event->f10;
@@ -122,9 +122,9 @@ extern "C" void sub_140acfc70(hkbBehaviorGraph* graph /* src: GUESS (medium) */,
     if (*(unsigned char*)&graph->updateActiveNodes != 0)
         hkbBehaviorGraph_updateActiveNodes((Graph*)graph, (Ctx*)ctx, 0);
 
-    ctx->unk08 = 0;
-    if (savedFlag || ctxPtr->unk30)
-        ctxPtr->unk30 = 1;
+    ctx->behavior = 0;
+    if (savedFlag || ctxPtr->isEventHandled)
+        ctxPtr->isEventHandled = 1;
     else
-        ctxPtr->unk30 = 0;
+        ctxPtr->isEventHandled = 0;
 }

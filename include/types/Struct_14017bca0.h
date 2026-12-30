@@ -10,8 +10,8 @@
 
 
 struct Struct_14017bca0 {
-    void* unk00;                              // 00
+    void* reference;                          // 00  // src: GUESS (confidence: medium) (smart pointer content, used as the object reference and released)
 };
 
 static_assert(sizeof(Struct_14017bca0) == 0x8, "Struct_14017bca0 layout");
-static_assert(offsetof(Struct_14017bca0, unk00) == 0x00, "Struct_14017bca0 layout");
+static_assert(offsetof(Struct_14017bca0, reference) == 0x00, "Struct_14017bca0 layout");

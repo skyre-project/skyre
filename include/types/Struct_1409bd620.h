@@ -10,10 +10,10 @@
 
 
 struct Struct_1409bd620 {
-    void* unk00;                              // 00
-    void* unk08;                              // 08
+    void* primaryScript;                      // 00  // src: GUESS (confidence: low) (script object asked first for its name and properties)
+    void* fallbackScript;                     // 08  // src: GUESS (confidence: low) (second script object, used when the first is missing)
 };
 
 static_assert(sizeof(Struct_1409bd620) == 0x10, "Struct_1409bd620 layout");
-static_assert(offsetof(Struct_1409bd620, unk00) == 0x00, "Struct_1409bd620 layout");
-static_assert(offsetof(Struct_1409bd620, unk08) == 0x08, "Struct_1409bd620 layout");
+static_assert(offsetof(Struct_1409bd620, primaryScript) == 0x00, "Struct_1409bd620 layout");
+static_assert(offsetof(Struct_1409bd620, fallbackScript) == 0x08, "Struct_1409bd620 layout");

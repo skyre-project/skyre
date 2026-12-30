@@ -120,8 +120,8 @@ extern "C" void sub_141132560(Struct_141131a70* bvh /* src: GUESS (medium) */, u
             parentNode = getNodeB(tree, nextParent);
         } while (parentNode != nullptr);
     } else {
-        bvh->unk10 = newInternal;
+        bvh->rootNode = newInternal;
         newInternal->parent |= 0x7FFFu;
-        bvh->unk18 = splitIdx;
+        bvh->rootIndex = splitIdx;
     }
 }

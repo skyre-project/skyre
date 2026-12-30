@@ -74,7 +74,7 @@ static_assert(offsetof(BSImagespaceShaderISCompositeLensFlareVolumetricLighting,
 static_assert(offsetof(BSImagespaceShaderISCompositeLensFlareVolumetricLighting, effectTextures) == 0xD0, "BSImagespaceShaderISCompositeLensFlareVolumetricLighting layout");
 static_assert(offsetof(BSImagespaceShaderISCompositeLensFlareVolumetricLighting, effectInputs) == 0xE8, "BSImagespaceShaderISCompositeLensFlareVolumetricLighting layout");
 static_assert(offsetof(BSImagespaceShaderISCompositeLensFlareVolumetricLighting, effectOutput) == 0x100, "BSImagespaceShaderISCompositeLensFlareVolumetricLighting layout");
-static_assert(offsetof(BSImagespaceShaderISCompositeLensFlareVolumetricLighting, unk88) == 0x118, "BSImagespaceShaderISCompositeLensFlareVolumetricLighting layout");
+static_assert(offsetof(BSImagespaceShaderISCompositeLensFlareVolumetricLighting, usesDynamicResolution) == 0x118, "BSImagespaceShaderISCompositeLensFlareVolumetricLighting layout");
 static_assert(offsetof(BSImagespaceShaderISCompositeLensFlareVolumetricLighting, pad89) == 0x119, "BSImagespaceShaderISCompositeLensFlareVolumetricLighting layout");
 static_assert(offsetof(BSImagespaceShaderISCompositeLensFlareVolumetricLighting, pad8A) == 0x11A, "BSImagespaceShaderISCompositeLensFlareVolumetricLighting layout");
 static_assert(offsetof(BSImagespaceShaderISCompositeLensFlareVolumetricLighting, pad8C) == 0x11C, "BSImagespaceShaderISCompositeLensFlareVolumetricLighting layout");

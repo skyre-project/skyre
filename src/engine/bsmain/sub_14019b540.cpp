@@ -35,18 +35,18 @@ extern "C" long long sub_14019b540(s64* slot /* src: GUESS (medium) */) {
     Struct_140152b50* objPtr = (Struct_140152b50*)(*slot);  // src: GUESS (medium)
     if (objPtr) {
         Struct_14019b540_table* table = (Struct_14019b540_table*)BSResource_EntryDB_BSModelDB_D_pInstance;  // src: GUESS (medium)
-        res = objPtr->unk0C;
+        res = objPtr->refCountAndState;
         do {
             for (;;) {
                 unsigned int prev = res;  // src: GUESS (medium)
                 if (res == 0x30000001) break;
                 res = _InterlockedCompareExchange(
-                    (volatile long*)&objPtr->unk0C, res - 1, res);
+                    (volatile long*)&objPtr->refCountAndState, res - 1, res);
                 if (res == prev) return res;
             }
             // acquire: flip refcount state 0x30000001 -> 0x40000000
             res = _InterlockedCompareExchange(
-                (volatile long*)&objPtr->unk0C, 0x40000000, 0x30000001);
+                (volatile long*)&objPtr->refCountAndState, 0x40000000, 0x30000001);
         } while (res != 0x30000001);
         return ((long long (*)(char*, char*, unsigned int))BSResource_EntryDB_QueueReleasedEntry)(
             (char*)&table->unk1F8, (char*)objPtr, table->unk228 + 1);

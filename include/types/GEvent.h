@@ -26,21 +26,21 @@ struct GEvent {
     char RefCount;                            // 08  // src: SCALEFORM_SDK +0x8 (old: unk08)
     char unk09;                               // 09
     unsigned char _pad_A[0x6];
-    void* unk10;                              // 10
+    void* waitHandlers;                       // 10  // src: GUESS (confidence: low) (ref-counted handler array, called after the event is set)
     unsigned char _pad_18[0x8];
-    char unk20;                               // 20
-    char unk21;                               // 21
+    char isSet;                               // 20  // src: GUESS (confidence: medium) (set when signalled, waiters loop until it is set)
+    char isPulsed;                            // 21  // src: GUESS (confidence: medium) (set by pulse only, the woken waiter then clears the event)
     unsigned char _pad_22[0x6];
-    unsigned char unk28[0x28];                // 28
-    unsigned char unk50[0x8];                 // 50
+    unsigned char mutex[0x28];                // 28  // src: GUESS (confidence: medium) (locked and unlocked around the state, given to the wait)
+    unsigned char waitCondition[0x8];         // 50  // src: GUESS (confidence: medium) (notified when set and waited on with the mutex)
 };
 
 static_assert(sizeof(GEvent) == 0x58, "GEvent layout");
 static_assert(offsetof(GEvent, __vftable) == 0x00, "GEvent layout");
 static_assert(offsetof(GEvent, RefCount) == 0x08, "GEvent layout");
 static_assert(offsetof(GEvent, unk09) == 0x09, "GEvent layout");
-static_assert(offsetof(GEvent, unk10) == 0x10, "GEvent layout");
-static_assert(offsetof(GEvent, unk20) == 0x20, "GEvent layout");
-static_assert(offsetof(GEvent, unk21) == 0x21, "GEvent layout");
-static_assert(offsetof(GEvent, unk28) == 0x28, "GEvent layout");
-static_assert(offsetof(GEvent, unk50) == 0x50, "GEvent layout");
+static_assert(offsetof(GEvent, waitHandlers) == 0x10, "GEvent layout");
+static_assert(offsetof(GEvent, isSet) == 0x20, "GEvent layout");
+static_assert(offsetof(GEvent, isPulsed) == 0x21, "GEvent layout");
+static_assert(offsetof(GEvent, mutex) == 0x28, "GEvent layout");
+static_assert(offsetof(GEvent, waitCondition) == 0x50, "GEvent layout");

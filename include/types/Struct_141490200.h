@@ -13,13 +13,13 @@ struct BSScriptPoolEntry;
 struct Struct_141490200 {
     unsigned char _pad_0[0x8];
     int32_t unk08;                            // 08  std::int32_t
-    int32_t unk0C;                            // 0C  std::int32_t
-    BSScriptPoolEntry* unk10;                 // 10  (retail code: BSScriptPoolEntry)
-    BSScriptPoolEntry* unk18;                 // 18  (retail code: BSScriptPoolEntry)
+    int32_t keyCapacity;                      // 0C  std::int32_t  // src: GUESS (confidence: medium) (grows by six with every newly allocated six-key node)
+    BSScriptPoolEntry* head;                  // 10  (retail code: BSScriptPoolEntry)  // src: GUESS (confidence: medium) (first node with keys, walked when searching)
+    BSScriptPoolEntry* freeHead;              // 18  (retail code: BSScriptPoolEntry)  // src: GUESS (confidence: medium) (list of unused nodes taken before allocating)
 };
 
 static_assert(sizeof(Struct_141490200) == 0x20, "Struct_141490200 layout");
 static_assert(offsetof(Struct_141490200, unk08) == 0x08, "Struct_141490200 layout");
-static_assert(offsetof(Struct_141490200, unk0C) == 0x0C, "Struct_141490200 layout");
-static_assert(offsetof(Struct_141490200, unk10) == 0x10, "Struct_141490200 layout");
-static_assert(offsetof(Struct_141490200, unk18) == 0x18, "Struct_141490200 layout");
+static_assert(offsetof(Struct_141490200, keyCapacity) == 0x0C, "Struct_141490200 layout");
+static_assert(offsetof(Struct_141490200, head) == 0x10, "Struct_141490200 layout");
+static_assert(offsetof(Struct_141490200, freeHead) == 0x18, "Struct_141490200 layout");

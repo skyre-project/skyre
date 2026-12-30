@@ -11,12 +11,12 @@
 
 struct Struct_140da44f0 {
     unsigned char _pad_0[0x90];
-    unsigned char unk90[24];                  // 90
-    unsigned char unkA8[24];                  // A8
-    char* unkC0;                              // C0
+    unsigned char constructorRef[24];         // 90  // src: GUESS (confidence: medium) (embedded function reference of the prototype, visited for collection)
+    unsigned char classConstructorRef[24];    // A8  // src: GUESS (confidence: low) (second embedded function reference of the prototype, visited for collection)
+    char* interfaces;                         // C0  // src: GUESS (confidence: medium) (optional array with count whose members are visited for collection)
 };
 
 static_assert(sizeof(Struct_140da44f0) == 0xC8, "Struct_140da44f0 layout");
-static_assert(offsetof(Struct_140da44f0, unk90) == 0x90, "Struct_140da44f0 layout");
-static_assert(offsetof(Struct_140da44f0, unkA8) == 0xA8, "Struct_140da44f0 layout");
-static_assert(offsetof(Struct_140da44f0, unkC0) == 0xC0, "Struct_140da44f0 layout");
+static_assert(offsetof(Struct_140da44f0, constructorRef) == 0x90, "Struct_140da44f0 layout");
+static_assert(offsetof(Struct_140da44f0, classConstructorRef) == 0xA8, "Struct_140da44f0 layout");
+static_assert(offsetof(Struct_140da44f0, interfaces) == 0xC0, "Struct_140da44f0 layout");

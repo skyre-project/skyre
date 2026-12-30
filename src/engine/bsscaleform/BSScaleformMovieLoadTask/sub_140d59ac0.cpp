@@ -51,7 +51,7 @@ extern "C" void GString_assign_fd1f0(void* self, void* src);  // 140cfd1f0
 extern "C" unsigned long long GStringLH_CopyConstructHelper(void* out, void* src);  // 140cfe4b0
 
 extern "C" unsigned int* sub_140d59ac0(Struct_140d5d610* table /* src: GUESS (medium) */, Struct_140d5d610* ctx /* src: GUESS (low) */, Struct_140d59ac0_kv* kv /* src: GUESS (medium) */, u64 hash /* src: GUESS (medium) */) {
-    Struct_140d59ac0* block = (Struct_140d59ac0*)table->unk00;  // src: GUESS (medium) table storage header
+    Struct_140d59ac0* block = (Struct_140d59ac0*)table->table;  // src: GUESS (medium) table storage header
     u64 newCapacity;  // src: GUESS (medium) new bucket count when growing
     if (block) {
         unsigned long long bucketMask = block->unk08;  // src: GUESS (medium) mask of bucket count
@@ -63,10 +63,10 @@ extern "C" unsigned int* sub_140d59ac0(Struct_140d5d610* table /* src: GUESS (me
     }
     GHashSetBase_GStringLH_HashNode_unsigned_int_SetRawCapacity(table, ctx, newCapacity, ctx);
 L6:
-    Struct_140d59ac0* header = (Struct_140d59ac0*)table->unk00;  // src: GUESS (medium) reloaded after grow
+    Struct_140d59ac0* header = (Struct_140d59ac0*)table->table;  // src: GUESS (medium) reloaded after grow
     unsigned long long home = header->unk08 & hash;  // src: GUESS (medium) home bucket index
     ++header->unk00;
-    char* nodes = (char*)table->unk00;  // src: GUESS (medium) node array base
+    char* nodes = (char*)table->table;  // src: GUESS (medium) node array base
     Struct_140d59ac0_freeNode* homeNode = (Struct_140d59ac0_freeNode*)&((Struct_140d59ac0_nodes_el*)nodes)[home];  // src: GUESS (medium) node at home bucket
     unsigned long long storedKey = homeNode->freeIndex;  // src: GUESS (medium) chain link / key state
     unsigned int* valuePtr;  // src: GUESS (high) returned value pointer

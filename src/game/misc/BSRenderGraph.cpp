@@ -73,7 +73,7 @@ bool BSRenderGraph::ProcessPendingTasks() {
     SmartPtr pendingTask;  // src: GUESS (medium) item popped from the queue
     Struct_140195980* graphMgr = (Struct_140195980*)ModelLoader_pInstance;  // src: GUESS (low) global manager pointer
     {
-        char* renderGraph = (char*)graphMgr->unkA8;  // src: GUESS (medium) graph object at +0xa8
+        char* renderGraph = (char*)graphMgr->taskQueue;  // src: GUESS (medium) graph object at +0xa8
         LockGuard lockGuard((volatile unsigned long*)&((SynchronizedQueue*)renderGraph)->queueLock);  // src: GUESS (medium) queue lock
         LFHandle* queue = (LFHandle*)SynchronizedQueue_GetThreadInterface((SynchronizedQueue*)renderGraph);  // src: GUESS (medium) task queue handle
         LockFreeQueue_Pop(queue, &pendingTask.p);
@@ -82,7 +82,7 @@ bool BSRenderGraph::ProcessPendingTasks() {
     // Run each popped task, then pop the next one under the lock.
     while (pendingTask.p) {
         ((void(__fastcall*)(RefObj*))((const QueuedFile_vtbl*)pendingTask.p->vftable)->PostProcess)(pendingTask.p);  // class: GUESS (confidence: medium) (read, not recorded)
-        char* renderGraph = (char*)graphMgr->unkA8;  // src: GUESS (medium) graph object at +0xa8
+        char* renderGraph = (char*)graphMgr->taskQueue;  // src: GUESS (medium) graph object at +0xa8
         LockGuard lockGuard((volatile unsigned long*)&((SynchronizedQueue*)renderGraph)->queueLock);  // src: GUESS (medium) queue lock
         LFHandle* queue = (LFHandle*)SynchronizedQueue_GetThreadInterface((SynchronizedQueue*)renderGraph);  // src: GUESS (medium) task queue handle
         LockFreeQueue_Pop(queue, &pendingTask.p);

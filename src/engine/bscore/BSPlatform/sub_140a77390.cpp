@@ -15,8 +15,8 @@ extern "C" char DAT_141b58020[];
 extern "C" char sub_140a77390(Struct_140a762e0* self /* src: GUESS (high) */, char flag /* src: GUESS (medium) */) {
     // Fall back to the default name when the object's name pointer is null.
     const char* name = str_Empty_19;  // src: GUESS (medium)
-    if (self->unk00)
-        name = (const char*)self->unk00;
+    if (self->fileName)
+        name = (const char*)self->fileName;
     TESFile* entry = g_pTESDataHandler->GetListFile(name);  // src: GUESS (low)
     char result = (char)(intptr_t)((char*)entry);  // src: GUESS (medium)
     if (entry) {
@@ -24,6 +24,6 @@ extern "C" char sub_140a77390(Struct_140a762e0* self /* src: GUESS (high) */, ch
         if (flag != result)
             result = TESFile_SetChecked(entry, (char*)(uintptr_t)(unsigned char)flag);
     }
-    *(char*)&self->unkA9 = flag;
+    *(char*)&self->isEnabled = flag;
     return result;
 }

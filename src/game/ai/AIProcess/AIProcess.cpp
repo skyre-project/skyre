@@ -1110,20 +1110,20 @@ void AIProcess::Destruct() {
   // Drain the intrusive node list at +0x17; (+0x1d) is a pending-count worklist.
   long long* listHead = (long long*)this + 0x17;  // src: GUESS (medium)
   Struct_1406f00a0_cur* cur;  // src: GUESS (low)
-  if ((int)*(long long*)&this->unk0B8.unk30 == 0) {
+  if ((int)*(long long*)&this->modelHandles.unk30 == 0) {
     cur = (Struct_1406f00a0_cur*)*listHead;
   } else {
     do {
-      BSModelDB_ReleaseEntry(*(void**)*(long long*)&this->unk0B8.unk28);
-      *(long long*)&this->unk0B8.unk28 = *(long long*)&this->unk0B8.unk28 + 8;
+      BSModelDB_ReleaseEntry(*(void**)*(long long*)&this->modelHandles.unk28);
+      *(long long*)&this->modelHandles.unk28 = *(long long*)&this->modelHandles.unk28 + 8;
       cur = (Struct_1406f00a0_cur*)*listHead;
-      if ((unsigned long long)&cur->nextNode <= (unsigned long long)*(long long*)&this->unk0B8.unk28) {
+      if ((unsigned long long)&cur->nextNode <= (unsigned long long)*(long long*)&this->modelHandles.unk28) {
         long long nextNode = cur->nextNode;  // src: GUESS (low)
-        if ((long long)cur == *(long long*)&this->unk0B8.unk10) {
-          this->unk0B8.unk20 = 0; *(long long*)&this->unk0B8.unk28 = 0;
-          *(long long*)&this->unk0B8.unk08 = (long long)listHead; this->unk0B8.unk10 = 0;
+        if ((long long)cur == *(long long*)&this->modelHandles.unk10) {
+          this->modelHandles.unk20 = 0; *(long long*)&this->modelHandles.unk28 = 0;
+          *(long long*)&this->modelHandles.unk08 = (long long)listHead; this->modelHandles.unk10 = 0;
         } else {
-          *(long long*)&this->unk0B8.unk28 = nextNode;
+          *(long long*)&this->modelHandles.unk28 = nextNode;
         }
         Free_e3eb0(listHead, (long long)cur);
         *listHead = nextNode;
@@ -1137,27 +1137,27 @@ void AIProcess::Destruct() {
   // Unlink every remaining node in the list.
   while (cur != 0) {
     long long nextNode = cur->nextNode;  // src: GUESS (low)
-    if ((long long)cur == *(long long*)&this->unk0B8.unk10) {
-      this->unk0B8.unk20 = 0; *(long long*)&this->unk0B8.unk28 = 0;
-      *(long long*)&this->unk0B8.unk08 = (long long)listHead; this->unk0B8.unk10 = 0;
+    if ((long long)cur == *(long long*)&this->modelHandles.unk10) {
+      this->modelHandles.unk20 = 0; *(long long*)&this->modelHandles.unk28 = 0;
+      *(long long*)&this->modelHandles.unk08 = (long long)listHead; this->modelHandles.unk10 = 0;
     } else {
-      *(long long*)&this->unk0B8.unk28 = nextNode;
+      *(long long*)&this->modelHandles.unk28 = nextNode;
     }
     Free_e3eb0(listHead, (long long)cur);
     *listHead = nextNode;
     cur = (Struct_1406f00a0_cur*)nextNode;
   }
-  *(long long*)&this->unk0B8.unk08 = (long long)listHead;
-  *(long long*)&this->unk0B8.unk10 = 0;
-  *(long long*)&this->unk0B8.unk20 = 0;
-  *(long long*)&this->unk0B8.unk28 = 0;
+  *(long long*)&this->modelHandles.unk08 = (long long)listHead;
+  *(long long*)&this->modelHandles.unk10 = 0;
+  *(long long*)&this->modelHandles.unk20 = 0;
+  *(long long*)&this->modelHandles.unk28 = 0;
   // Secondary list at +0x1a.
-  long long listIt = *(long long*)&this->unk0B8.unk18;  // src: GUESS (low)
+  long long listIt = *(long long*)&this->modelHandles.unk18;  // src: GUESS (low)
   while (listIt != 0) {
-    Struct_1406f00a0_node* node = (Struct_1406f00a0_node*)*(long long*)&this->unk0B8.unk18;  // src: GUESS (low)
+    Struct_1406f00a0_node* node = (Struct_1406f00a0_node*)*(long long*)&this->modelHandles.unk18;  // src: GUESS (low)
     listIt = node->listIt;
     Free_e3eb0(listHead, (long long)node);   // was passing 0: node never released
-    *(long long*)&this->unk0B8.unk18 = listIt;
+    *(long long*)&this->modelHandles.unk18 = listIt;
   }
   // Owned arrays at +0x14 / +0x16.
   if (*(long long*)&this->equippedForms.data != 0) { BSTArrayHeapAllocator_Deallocate((long long*)this + 0x14); ((Struct_1406f00a0_this*)((long long*)this))->unkB0 = 0; }
@@ -2263,12 +2263,12 @@ char AIProcess::ProcessEatOneHour_MiddleHigh(Actor* key /* src: GUESS (medium) *
     SKD_FN(140731ec0);
   Struct_140464650* entry = (Struct_140464650*)Actor_GetBestFood(key);  // src: GUESS (medium)
   if (entry) {
-    Struct_14072c6b0* data = entry->unk08;  // src: GUESS (low)
+    Struct_14072c6b0* data = entry->extraLists;  // src: GUESS (low)
     ExtraDataList* extra = 0;  // src: GUESS (low)
     if (data)
       extra = (ExtraDataList*)data->unk00;
     // sub_1406d5550 may be Actor::ConsumeAlchemyItem; argument order as in the code
-    Actor_Eat(key, (char*)entry->unk00, extra);
+    Actor_Eat(key, (char*)entry->item, extra);
     // AIProcess::AddToProcedureIndexRunning(this, key, 1)
     this->AddToProcedureIndexRunning(key, 1);
   }

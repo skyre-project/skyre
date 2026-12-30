@@ -54,42 +54,42 @@ struct Guard {
 }
 
 extern "C" void sub_140ff9de0(Struct_140ff9de0* self /* src: GUESS (medium) */) {
-    if (self->unk20) {
+    if (self->buffer) {
         Struct_140ffa3d0* manager = (Struct_140ffa3d0*)LogWriteThread_ctor();  // src: GUESS (medium) (singleton returned by getter)
         Guard lockGuard;  // src: GUESS (medium) (RAII lock release)
         BSAutoLock_BSSpinLock_ctor(&lockGuard.p, &manager->unk54);
         unsigned idx = 0xFFFFFFFFu;  // src: GUESS (medium) (index of self in registry list)
-        unsigned count = manager->unk70;  // src: GUESS (medium) (list length)
+        unsigned count = manager->logCount;  // src: GUESS (medium) (list length)
         unsigned i = 0;  // src: GUESS (low) (scan cursor)
         if (count) {
             // Find self in the list of registered entries.
             while (idx == 0xFFFFFFFFu) {
                 idx = i;
-                if (*(void**)((char*)manager->unk60 + 8 * i) != self)
+                if (*(void**)((char*)manager->logs + 8 * i) != self)
                     idx = 0xFFFFFFFFu;
                 if (++i >= count)
                     break;
             }
             if (idx != 0xFFFFFFFFu) {
                 if (count == 1) {
-                    if (manager->unk60)
-                        manager->unk70 = 0;
+                    if (manager->logs)
+                        manager->logCount = 0;
                 } else {
-                    BSTArrayBase_MoveItems(&manager->unk70, manager->unk60, idx, (int)idx + 1, count - idx - 1, 8);
-                    --*(int*)&manager->unk70;
+                    BSTArrayBase_MoveItems(&manager->logCount, manager->logs, idx, (int)idx + 1, count - idx - 1, 8);
+                    --*(int*)&manager->logCount;
                 }
             }
         }
     }
     BSLog_WriteEntry(self, str_LogClosed, true);
-    void* oldPtr = self->unk20;  // src: GUESS (low) (owned sub-object freed below)
+    void* oldPtr = self->buffer;  // src: GUESS (low) (owned sub-object freed below)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     MemoryManager_Instance_cbuffer.Deallocate(oldPtr, false);
-    self->unk20 = 0;
-    self->unk30 = 0;
-    self->unk38 = 0;
-    BSSystemFile_dtor(&self->unk48);
+    self->buffer = 0;
+    self->writePosition = 0;
+    self->readPosition = 0;
+    BSSystemFile_dtor(&self->logFile);
     BSFixedString_Release(&self->unk08);
     BSFixedString_Release(self);
 }

@@ -2024,9 +2024,9 @@ void BSAnimationGraphManager::UnregisterChannels(char* srcList__p /* src: GUESS 
     Struct_140bc2bb0* srcList = (Struct_140bc2bb0*)srcList__p;
     SKD_FN(140bc3190);
     unsigned int srcIdx = 0;  // src: GUESS (medium)
-    if (srcList->unk18 != 0) {
+    if (srcList->channelCount != 0) {
         do {
-            RefItem* srcItem = ((RefItem**)srcList->unk08)[(size_t)srcIdx];  // src: GUESS (medium)
+            RefItem* srcItem = ((RefItem**)srcList->channels)[(size_t)srcIdx];  // src: GUESS (medium)
             if (srcItem) {
                 Struct_140bc3190_arr* arr = (Struct_140bc3190_arr*)&this->boundChannels;  // src: GUESS (medium)
                 unsigned int matchIdx = 0xFFFFFFFF;  // src: GUESS (medium)
@@ -2058,7 +2058,7 @@ void BSAnimationGraphManager::UnregisterChannels(char* srcList__p /* src: GUESS 
                     if (matchIdx != 0xFFFFFFFF) {
                         // drop the matched entry from the owner list
                         BSTArray_ReleaseRange((char*)arr, matchIdx, 1);
-                        Struct_140bc3190_srcEntry* srcEntry = (Struct_140bc3190_srcEntry*)((char**)srcList->unk08)[(size_t)srcIdx];  // src: GUESS (medium)
+                        Struct_140bc3190_srcEntry* srcEntry = (Struct_140bc3190_srcEntry*)((char**)srcList->channels)[(size_t)srcIdx];  // src: GUESS (medium)
                         unsigned int mapIdx = FindIndexByKey((char*)&this->bumpedChannels, (char*)&srcEntry->unk10, g_BSAnimationGraphManager_IsChannelRegistered_data);  // src: GUESS (medium)
                         if (mapIdx != 0xFFFFFFFF) {
                             RefItem* moved = ((RefItem**)this->bumpedChannels.data)[(size_t)mapIdx];  // src: GUESS (medium)
@@ -2087,7 +2087,7 @@ void BSAnimationGraphManager::UnregisterChannels(char* srcList__p /* src: GUESS 
                 }
             }
             ++srcIdx;
-        } while (srcIdx < srcList->unk18);
+        } while (srcIdx < srcList->channelCount);
     }
 }
 

@@ -74,7 +74,7 @@ static_assert(offsetof(BSImagespaceShaderISDownsample, effectParams) == 0xB8, "B
 static_assert(offsetof(BSImagespaceShaderISDownsample, effectTextures) == 0xD0, "BSImagespaceShaderISDownsample layout");
 static_assert(offsetof(BSImagespaceShaderISDownsample, effectInputs) == 0xE8, "BSImagespaceShaderISDownsample layout");
 static_assert(offsetof(BSImagespaceShaderISDownsample, effectOutput) == 0x100, "BSImagespaceShaderISDownsample layout");
-static_assert(offsetof(BSImagespaceShaderISDownsample, unk88) == 0x118, "BSImagespaceShaderISDownsample layout");
+static_assert(offsetof(BSImagespaceShaderISDownsample, usesDynamicResolution) == 0x118, "BSImagespaceShaderISDownsample layout");
 static_assert(offsetof(BSImagespaceShaderISDownsample, pad89) == 0x119, "BSImagespaceShaderISDownsample layout");
 static_assert(offsetof(BSImagespaceShaderISDownsample, pad8A) == 0x11A, "BSImagespaceShaderISDownsample layout");
 static_assert(offsetof(BSImagespaceShaderISDownsample, pad8C) == 0x11C, "BSImagespaceShaderISDownsample layout");

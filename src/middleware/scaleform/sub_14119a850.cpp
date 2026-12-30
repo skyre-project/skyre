@@ -66,20 +66,20 @@ extern "C" void sub_14119a850(Struct_14119a850_png_ptr* png_ptr, Struct_141199f7
         info_ptr->unk00,
         info_ptr->unk04,
         info_ptr->unk1C,
-        info_ptr->unk1D,
+        info_ptr->colorType,
         info_ptr->unk1E,
         info_ptr->unk1F,
         info_ptr->unk20);
 
-    if ((*(uint8_t*)&info_ptr->unk08 & 1) != 0) {
+    if ((*(uint8_t*)&info_ptr->validChunks & 1) != 0) {
         WritePNGGammaChunk_ae690((char*)png_ptr, info_ptr->unk2C);
     }
 
-    if ((info_ptr->unk08 & 0x800) != 0) {
+    if ((info_ptr->validChunks & 0x800) != 0) {
         png_write_sRGB((char*)png_ptr, info_ptr->unk30);
     }
 
-    if ((info_ptr->unk08 & 0x1000) != 0) {
+    if ((info_ptr->validChunks & 0x1000) != 0) {
         png_write_iCCP(
             png_ptr,
             (const char*)info_ptr->unkF0,
@@ -88,11 +88,11 @@ extern "C" void sub_14119a850(Struct_14119a850_png_ptr* png_ptr, Struct_141199f7
             info_ptr->unk100);
     }
 
-    if ((*(uint8_t*)&info_ptr->unk08 & 2) != 0) {
-        png_write_sBIT((char*)png_ptr, ((Struct_14119a850_info_ptr*)info_ptr)->significantBits, info_ptr->unk1D);
+    if ((*(uint8_t*)&info_ptr->validChunks & 2) != 0) {
+        png_write_sBIT((char*)png_ptr, ((Struct_14119a850_info_ptr*)info_ptr)->significantBits, info_ptr->colorType);
     }
 
-    if ((*(uint8_t*)&info_ptr->unk08 & 4) != 0) {
+    if ((*(uint8_t*)&info_ptr->validChunks & 4) != 0) {
         png_write_cHRM(
             (char*)png_ptr,
             info_ptr->unk98,
@@ -105,9 +105,9 @@ extern "C" void sub_14119a850(Struct_14119a850_png_ptr* png_ptr, Struct_141199f7
             info_ptr->unkB4);
     }
 
-    if (info_ptr->unkE8 != 0) {
-        PngUnknownChunk* up = (PngUnknownChunk*)info_ptr->unkE0;
-        for (; up < (PngUnknownChunk*)info_ptr->unkE0 + info_ptr->unkE8; ++up) {
+    if (info_ptr->unknownChunkCount != 0) {
+        PngUnknownChunk* up = (PngUnknownChunk*)info_ptr->unknownChunks;
+        for (; up < (PngUnknownChunk*)info_ptr->unknownChunks + info_ptr->unknownChunkCount; ++up) {
             int keep = png_handle_as_unknown((char*)png_ptr, up->name);
             if (keep != 1 &&
                 up->location &&

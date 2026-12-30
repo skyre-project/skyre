@@ -156,7 +156,7 @@ extern "C" void sub_141074d10(Struct_141075be0* self /* src: GUESS (high) */, fl
     TagScope tag(0x36);
 
     Struct_141079490* skel = (Struct_141079490*)((Struct_141074d10_unk50*)self->ragdollInstance)->unk40;  // src: GUESS (medium)
-    int numBones = skel->unk30;  // src: GUESS (medium)
+    int numBones = skel->boneCount;  // src: GUESS (medium)
     int rawBytes = numBones * 0x30;  // src: GUESS (medium)
     int alignedBytes = (rawBytes + 0x7F) & ~0x7F;  // src: GUESS (medium)
 
@@ -165,7 +165,7 @@ extern "C" void sub_141074d10(Struct_141075be0* self /* src: GUESS (high) */, fl
     if (!updateCache) {
         LocalArray arr2(numBones, alignedBytes);  // src: GUESS (medium)
         hkaRagdollInstance_getPoseModelSpace((long long)self->ragdollInstance, (long long)arr1.m_data, (__m128*)&self->worldTransform[0]);
-        hkaSkeletonUtils_transformModelPoseToLocalPose(numBones, (long long)skel->unk18, (long long)arr1.m_data, (long long)arr2.m_data);
+        hkaSkeletonUtils_transformModelPoseToLocalPose(numBones, (long long)skel->parentIndices, (long long)arr1.m_data, (long long)arr2.m_data);
 
         hkArrayTransform* cached = (hkArrayTransform*)self->cachedLocalPose;  // src: GUESS (medium)
         if (!cached) {
@@ -189,11 +189,11 @@ extern "C" void sub_141074d10(Struct_141075be0* self /* src: GUESS (high) */, fl
     }
 
     LocalArray arr3(numBones, alignedBytes);  // src: GUESS (medium)
-    hkaSkeletonUtils_transformLocalPoseToModelPose(numBones, (long long)skel->unk18, skel->unk38, (__int64)arr1.m_data);
-    __int64 refPose = skel->unk38;  // src: GUESS (medium)
+    hkaSkeletonUtils_transformLocalPoseToModelPose(numBones, (long long)skel->parentIndices, skel->referencePose, (__int64)arr1.m_data);
+    __int64 refPose = skel->referencePose;  // src: GUESS (medium)
     Struct_141074d10_animCtx* animCtx = (Struct_141074d10_animCtx*)hkaPose_getSyncedPoseModelSpace(self->unk78);  // src: GUESS (low)
     hkaSkeletonMapper_mapPose_ecaa0(((Struct_141074d10_unk358*)self->unk358)->unk20, (long long)animCtx->unk00, refPose, arr1.m_data, 2);
-    hkaSkeletonUtils_transformModelPoseToLocalPose(numBones, (long long)skel->unk18, (long long)arr1.m_data, (long long)arr3.m_data);
+    hkaSkeletonUtils_transformModelPoseToLocalPose(numBones, (long long)skel->parentIndices, (long long)arr1.m_data, (long long)arr3.m_data);
 
     Transform* finalPose = arr3.m_data;  // src: GUESS (medium)
     if (blendWeight < 1.0f) {

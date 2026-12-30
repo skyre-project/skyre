@@ -182,7 +182,7 @@ extern "C" void* hkGeometryProcessing_PoolAllocator_allocateNewPool_52520(void**
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1411437e0(Struct_141140bb0* dest /* src: GUESS (medium) */, Struct_141140bb0* source /* src: GUESS (medium) */) {
-    Struct_1411437e0_v2* vertNode = (Struct_1411437e0_v2*)source->unk18;
+    Struct_1411437e0_v2* vertNode = (Struct_1411437e0_v2*)source->vertexHead;
     Map vertMap;
     vertMap.m_elem = 0;
     vertMap.m_numElems = 0;
@@ -209,18 +209,18 @@ extern "C" void sub_1411437e0(Struct_141140bb0* dest /* src: GUESS (medium) */, 
         node->unk50 = vertNode->unk50;
         node->unk54 = vertNode->unk54;
         node->prev = 0;
-        *(uint64_t*)node = (uint64_t)dest->unk18;
-        Struct_1411437e0_node* prev = (Struct_1411437e0_node*)dest->unk18;
+        *(uint64_t*)node = (uint64_t)dest->vertexHead;
+        Struct_1411437e0_node* prev = (Struct_1411437e0_node*)dest->vertexHead;
         if (prev) {
             prev->prev = node;
         }
         ++dest->unk20;
-        dest->unk18 = node;
+        dest->vertexHead = node;
         hkMapBase_insert_a6a60(&vertMap, &hkContainerHeapAllocator_s_alloc, (uint64_t)vertNode, (uint64_t)node);
     }
 
-    for (Struct_1411437e0* j = (Struct_1411437e0*)source->unk30; j != nullptr; j = (Struct_1411437e0*)j->unk00) {
-        Struct_1411437e0_page* page = (Struct_1411437e0_page*)dest->unk28;
+    for (Struct_1411437e0* j = (Struct_1411437e0*)source->triangleHead; j != nullptr; j = (Struct_1411437e0*)j->unk00) {
+        Struct_1411437e0_page* page = (Struct_1411437e0_page*)dest->trianglePages;
         if (!page || !page->freeList) {
             void* freeList = nullptr;
             page = (Struct_1411437e0_page*)((char*(__fastcall*)(Alloc140aa66b0*, int))hkContainerHeapAllocator_s_alloc.vtbl[1])(&hkContainerHeapAllocator_s_alloc, 0x1020);
@@ -235,8 +235,8 @@ extern "C" void sub_1411437e0(Struct_141140bb0* dest /* src: GUESS (medium) */, 
             page->usedCount = 0;
             *(void**)&page->freeList = freeList;
             page->prevPage = 0;
-            page->nextPage = (char*)dest->unk28;
-            dest->unk28 = page;
+            page->nextPage = (char*)dest->trianglePages;
+            dest->trianglePages = page;
             Struct_1411437e0_nextPage* nextPage = (Struct_1411437e0_nextPage*)page->nextPage;
             if (nextPage) {
                 nextPage->page = (char*)page;
@@ -259,14 +259,14 @@ extern "C" void sub_1411437e0(Struct_141140bb0* dest /* src: GUESS (medium) */, 
         tri->unk60 = j->unk60;
         tri->unk68 = j->unk68;
         tri->tri = 0;
-        tri->freeList = (uint64_t)dest->unk30;
-        Struct_1411437e0_tri* prevTri = (Struct_1411437e0_tri*)dest->unk30;
+        tri->freeList = (uint64_t)dest->triangleHead;
+        Struct_1411437e0_tri* prevTri = (Struct_1411437e0_tri*)dest->triangleHead;
         if (prevTri) {
             prevTri->tri = tri;
         }
-        ++dest->unk38;
+        ++dest->triangleCount;
         int64_t rem = 3;
-        dest->unk30 = tri;
+        dest->triangleHead = tri;
         do {
             *vtxPtr = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&vertMap, *vtxPtr, 0);
             ++vtxPtr;

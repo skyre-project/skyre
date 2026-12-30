@@ -102,7 +102,7 @@ struct PathSegment_14123cf20 {
 // body: MUDCRAB (skyrim_shared/pathfinding/FreeFunction_123cf20.cpp)
 extern "C" void sub_14123cf20(Struct_14123d430* array /* src: GUESS (medium) */, unsigned index /* src: GUESS (medium) */,
                               unsigned count /* src: GUESS (medium) */, Struct_14123cf20_srcBytes* src /* src: GUESS (high) */) {
-    PathSegment_14123cf20* dest = (PathSegment_14123cf20*)array->unk08 + index;
+    PathSegment_14123cf20* dest = (PathSegment_14123cf20*)array->segments + index;
     for (unsigned i = 0; i < count; ++i, ++dest) {
         new (dest) PathSegment_14123cf20(*(const PathSegment_14123cf20*)src);
     }

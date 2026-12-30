@@ -39,7 +39,7 @@ extern "C" void ModelLoader_QueueReference(void* self, TESObjectREFR* ref, unsig
 extern "C" bool TESObjectREFR_IsProceduralWater(TESObjectREFR* self);  // 1402e3f50
 
 extern "C" long long sub_1402d1fe0(int** dispatch /* src: GUESS (low) */, Struct_14017bca0* formSlot /* src: GUESS (medium) */) {
-    Struct_1402d1fe0_obj* obj = (Struct_1402d1fe0_obj*)formSlot->unk00;  // src: GUESS (medium)
+    Struct_1402d1fe0_obj* obj = (Struct_1402d1fe0_obj*)formSlot->reference;  // src: GUESS (medium)
     if (obj) {
         long long formType = obj->formType;  // src: GUESS (medium)
         bool isMatchingType = formType && (formType == pRoomMarker || formType == pBoundMarker || formType == pPortalMarker);  // src: GUESS (medium)
@@ -61,18 +61,18 @@ extern "C" long long sub_1402d1fe0(int** dispatch /* src: GUESS (low) */, Struct
         unsigned flags = obj->flags;  // src: GUESS (medium)
         if ((flags & 0x800) == 0 && (flags & 0x20) == 0) {
             (*(void (**)(long long))(obj->unk00 + 0x488))((long long)obj);
-            ModelLoader_QueueReference((void*)ModelLoader_pInstance, (TESObjectREFR*)formSlot->unk00, *dispatch[1], 0);
-            if (((TESObjectREFR*)formSlot->unk00)->Get3D2()) {
-                if (!(*(unsigned char (**)(long long))(*(long long*)formSlot->unk00 + 0x150))((long long)formSlot->unk00) || !TESObjectREFR_IsProceduralWater((TESObjectREFR*)formSlot->unk00))
-                    TESObjectCELL_AttachReference3D((long long)dispatch[2], (long long*)formSlot->unk00);
+            ModelLoader_QueueReference((void*)ModelLoader_pInstance, (TESObjectREFR*)formSlot->reference, *dispatch[1], 0);
+            if (((TESObjectREFR*)formSlot->reference)->Get3D2()) {
+                if (!(*(unsigned char (**)(long long))(*(long long*)formSlot->reference + 0x150))((long long)formSlot->reference) || !TESObjectREFR_IsProceduralWater((TESObjectREFR*)formSlot->reference))
+                    TESObjectCELL_AttachReference3D((long long)dispatch[2], (long long*)formSlot->reference);
             }
         }
     }
-    if (formSlot->unk00) {
-        long newRefCount = _InterlockedExchangeAdd((volatile long*)((long long)formSlot->unk00 + 0x28), -1) - 1;  // src: GUESS (medium)
+    if (formSlot->reference) {
+        long newRefCount = _InterlockedExchangeAdd((volatile long*)((long long)formSlot->reference + 0x28), -1) - 1;  // src: GUESS (medium)
         // release the ref block once every 1024 references
         if ((newRefCount & 0x3ff) == 0)
-            ((NiRefObject*)((long long)formSlot->unk00 + 0x20))->DeleteThis();
+            ((NiRefObject*)((long long)formSlot->reference + 0x20))->DeleteThis();
     }
     return 1;
 }

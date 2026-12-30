@@ -35,8 +35,8 @@ struct CombatPathingDebugData : public CombatObject {
 
     // flat union member was: const CombatPathingDebugData_vtbl* vtbl;      // classhdr: vtable access
 
-    clib::BSTArray<void> unk10;               // 10  BSTArray<void>
-    clib::BSTArray<void> unk28;               // 28  BSTArray<void>
+    clib::BSTArray<void> pathSegments;        // 10  BSTArray<void>  // src: GUESS (confidence: low) (entries with two navmesh locations each)
+    clib::BSTArray<void> pathPoints;          // 28  BSTArray<void>  // src: GUESS (confidence: low) (entries with one navmesh location each)
     clib::BSTArray<void> pathDataArray;       // 40  BSTArray<void>  // src: FO4_PDB +0x40 (old: unk40)
     void* request;                            // 58  // src: FO4_PDB +0x58 (old: unk58)
     uint32_t flags;                           // 60  std::uint32_t  // src: FO4_PDB +0x60 (old: unk60)
@@ -51,8 +51,8 @@ struct CombatPathingDebugData : public CombatObject {
 static_assert(sizeof(CombatPathingDebugData) == 0x68, "CombatPathingDebugData layout");
 static_assert(offsetof(CombatPathingDebugData, _refCount) == 0x08, "CombatPathingDebugData layout");
 static_assert(offsetof(CombatPathingDebugData, unk0C) == 0x0C, "CombatPathingDebugData layout");
-static_assert(offsetof(CombatPathingDebugData, unk10) == 0x10, "CombatPathingDebugData layout");
-static_assert(offsetof(CombatPathingDebugData, unk28) == 0x28, "CombatPathingDebugData layout");
+static_assert(offsetof(CombatPathingDebugData, pathSegments) == 0x10, "CombatPathingDebugData layout");
+static_assert(offsetof(CombatPathingDebugData, pathPoints) == 0x28, "CombatPathingDebugData layout");
 static_assert(offsetof(CombatPathingDebugData, pathDataArray) == 0x40, "CombatPathingDebugData layout");
 static_assert(offsetof(CombatPathingDebugData, request) == 0x58, "CombatPathingDebugData layout");
 static_assert(offsetof(CombatPathingDebugData, flags) == 0x60, "CombatPathingDebugData layout");

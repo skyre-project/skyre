@@ -28,7 +28,7 @@ struct Struct_1415df0c0 {
     unsigned char _pad_ED[0x27];
     uint8_t unk114;                           // 114  std::uint8_t
     unsigned char _pad_115[0x63];
-    uint8_t unk178;                           // 178  std::uint8_t
+    uint8_t isCancelPressed;                  // 178  std::uint8_t  // src: GUESS (confidence: medium) (cleared when read, then closes the menu with cancel)
     unsigned char _pad_179[0x13];
     uint8_t unk18C;                           // 18C  std::uint8_t
     unsigned char _pad_18D[0x3];
@@ -44,5 +44,5 @@ static_assert(offsetof(Struct_1415df0c0, unk74) == 0x74, "Struct_1415df0c0 layou
 static_assert(offsetof(Struct_1415df0c0, unkD8) == 0xD8, "Struct_1415df0c0 layout");
 static_assert(offsetof(Struct_1415df0c0, unkEC) == 0xEC, "Struct_1415df0c0 layout");
 static_assert(offsetof(Struct_1415df0c0, unk114) == 0x114, "Struct_1415df0c0 layout");
-static_assert(offsetof(Struct_1415df0c0, unk178) == 0x178, "Struct_1415df0c0 layout");
+static_assert(offsetof(Struct_1415df0c0, isCancelPressed) == 0x178, "Struct_1415df0c0 layout");
 static_assert(offsetof(Struct_1415df0c0, unk18C) == 0x18C, "Struct_1415df0c0 layout");

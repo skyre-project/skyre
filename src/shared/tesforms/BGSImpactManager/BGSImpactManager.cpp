@@ -747,7 +747,7 @@ BGSImpactManager* BGSImpactManager::DeletingDtor(unsigned int freeFlag /* src: G
 // sub_1406438b0: counted lock release (adjust depth at +0x24, clear owner at +0x18 / lock at +0x1C when last level)
 unsigned int BGSImpactManager::Unlock(char increment /* src: GUESS (medium) */) {
     SKD_FN(1406438b0);
-    BSRecursiveLock_Lock(&this->unk18, 0);
+    BSRecursiveLock_Lock(&this->lockOwnerThread, 0);
     int depth = *(int*)&this->collisionSoundHistory[4];  // src: GUESS (medium) recursion depth
     int newDepth;  // src: GUESS (medium)
     if (increment) {
@@ -761,9 +761,9 @@ unsigned int BGSImpactManager::Unlock(char increment /* src: GUESS (medium) */) 
 L7:
     _mm_lfence();
     unsigned int threadId = GetCurrentThreadId();  // src: GUESS (high) current thread id
-    if (this->unk18 == threadId) {
+    if (this->lockOwnerThread == threadId) {
         if ((this->lockCount) == 1) {
-            this->unk18 = 0;
+            this->lockOwnerThread = 0;
             _mm_mfence();
             return _InterlockedCompareExchange((volatile long*)&this->lockCount, 0, 1);
         } else {

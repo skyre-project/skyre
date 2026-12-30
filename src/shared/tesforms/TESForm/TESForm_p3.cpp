@@ -442,7 +442,7 @@ void* TESForm::Destruct() {
             }
             Struct_1401e6d60* singletonB = (Struct_1401e6d60*)TESForm_pAllFormsByEditorID;  // src: GUESS (medium)
             if (singletonB != 0) {
-                Struct_1401e3350_entries* entries = (Struct_1401e3350_entries*)singletonB->unk28;  // src: GUESS (low)
+                Struct_1401e3350_entries* entries = (Struct_1401e3350_entries*)singletonB->entries;  // src: GUESS (low)
                 if (entries != 0) {
                     int count = singletonB->unk0C;  // src: GUESS (low)
                     if (count != 0) {
@@ -455,10 +455,10 @@ void* TESForm::Destruct() {
                             }
                             ++entries;
                         } while (count != 0);
-                        entries = (Struct_1401e3350_entries*)singletonB->unk28;
+                        entries = (Struct_1401e3350_entries*)singletonB->entries;
                     }
                     MMFree(entries);
-                    singletonB->unk28 = 0;
+                    singletonB->entries = 0;
                 }
                 singletonB->unk0C = 0;
                 singletonB->unk10 = 0;

@@ -6,9 +6,9 @@ extern "C" long long std_vector_UI_Text_Emplace_reallocate(void* a, void* b, voi
 
 extern "C" long long sub_140139840(char* object /* src: GUESS (low) */, void* text /* src: GUESS (low) */) {
     Struct_140139840* const self_ = (Struct_140139840*)object;
-    if (*(char**)&self_->unk10 == *(char**)&self_->unk08)
-        return std_vector_UI_Text_Emplace_reallocate(object, *(void**)&self_->unk08, text);
-    long long result = (long long)UI_Text_ctor_f4b00(*(void**)&self_->unk08, text);
-    *(char**)&self_->unk08 += 0xe8;
+    if (*(char**)&self_->unk10 == *(char**)&self_->end)
+        return std_vector_UI_Text_Emplace_reallocate(object, *(void**)&self_->end, text);
+    long long result = (long long)UI_Text_ctor_f4b00(*(void**)&self_->end, text);
+    *(char**)&self_->end += 0xe8;
     return result;
 }

@@ -17,27 +17,27 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size) thro
 extern "C" void sub_140254ff0(Struct_1402549f0* listHead /* src: GUESS (medium) */, void* (*callback)(void*, unsigned long long)/* src: GUESS (medium) */, unsigned long long arg /* src: GUESS (low) */) throw(...);
 
 extern "C" void sub_140254ff0(Struct_1402549f0* listHead /* src: GUESS (medium) */, void* (*callback)(void*, unsigned long long)/* src: GUESS (medium) */, u64 arg /* src: GUESS (low) */) throw(...) {
-    Struct_140254ff0_node* node = (Struct_140254ff0_node*)listHead->unk08;  // src: GUESS (medium)
+    Struct_140254ff0_node* node = (Struct_140254ff0_node*)listHead->next;  // src: GUESS (medium)
     if (node) {
         do {
             void** nextLink = (void**)&node->next;  // src: GUESS (medium)
             node = (Struct_140254ff0_node*)*nextLink;
             *nextLink = 0;
             if (callback) {
-                callback(listHead->unk08, arg);
+                callback(listHead->next, arg);
             } else {
-                Struct_1402549f0* child = listHead->unk08;  // src: GUESS (medium)
+                Struct_1402549f0* child = listHead->next;  // src: GUESS (medium)
                 if (child) {
                     // Free the child's own list before releasing it.
                     CallNoexcept(sub_140254ff0, child, nullptr, 0);
                     operator_delete_sized(child, 0x10);
                 }
             }
-            *(void**)&listHead->unk08 = node;
+            *(void**)&listHead->next = node;
         } while (node);
         // Head is cleared once the chain has been detached.
-        listHead->unk00 = 0;
+        listHead->item = 0;
     } else {
-        listHead->unk00 = 0;
+        listHead->item = 0;
     }
 }

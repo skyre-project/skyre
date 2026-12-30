@@ -24,13 +24,13 @@ extern "C" char sub_140d0f6e0(GASFnCall* object /* src: GUESS (low) */) {
         Struct_140d0f6e0* resultValue = (Struct_140d0f6e0*)(*(unsigned char**)(uint64_t*)&object->Result);
         char unk08 = isInstance;
         GASValue_DropRefs((unsigned char*)resultValue);
-        resultValue->unk08 = unk08;
-        resultValue->unk00 = 2;
+        resultValue->boolValue = unk08;
+        resultValue->valueType = 2;
     } else {
         Struct_140d0f6e0* emptyResult = (Struct_140d0f6e0*)(*(unsigned char**)(uint64_t*)&object->Result);
         GASValue_DropRefs((unsigned char*)emptyResult);
-        emptyResult->unk08 = 0;
-        emptyResult->unk00 = 2;
+        emptyResult->boolValue = 0;
+        emptyResult->valueType = 2;
     }
     return result;
 }

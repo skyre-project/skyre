@@ -68,11 +68,11 @@ extern "C" long long* sub_1415eddb0(Opaque_1415eddb0_ctx* ctx /* src: GUESS (med
             if (alloc) {
                 alloc->UI_Dialog::Construct();
                 *(void**)obj = UI_DialogDownloadCC_vftable;
-                obj->unkA8 = 0;
-                obj->unkB0 = 0;
+                obj->textWidget = 0;
+                obj->imageWidget = 0;
                 obj->unkB8 = 0;
-                BSTArrayHeapAllocator_ctor(&obj->unkC0);
-                BSTArrayBase_ctor(&obj->unkC0.size);
+                BSTArrayHeapAllocator_ctor(&obj->downloads);
+                BSTArrayBase_ctor(&obj->downloads.size);
                 obj->unk50 = 7;
                 obj->unkA0 = 0;
             } else {

@@ -82,7 +82,7 @@ struct bhkCharRigidBodyController : public bhkCharacterController {
     void* unk358;                             // 358  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
     bhkRigidBody* rigidBody;                  // 360  (run time: bhkRigidBody)  // src: GUESS (confidence: medium) +0x360 (old: unk360)
     unsigned char _pad_368[0x8];
-    uint8_t unk370[576];                      // 370  std::uint8_t [0x240]  // src: SHAPE (embedded object: its address taken at 3 sites in 3 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
+    uint8_t pointCollector[576];              // 370  std::uint8_t [0x240]  // src: SHAPE (embedded object: its address taken at 3 sites in 3 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: medium) (embedded collector of contact points)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bhkCharRigidBodyController* Construct(bhkCharRigidBodyControllerCinfo* arInfo /* name src: FO4_PDB */);           // sub_141099a40
@@ -150,7 +150,7 @@ static_assert(offsetof(bhkCharRigidBodyController, actorHeight) == 0x260, "bhkCh
 static_assert(offsetof(bhkCharRigidBodyController, speedPct) == 0x264, "bhkCharRigidBodyController layout");
 static_assert(offsetof(bhkCharRigidBodyController, pushCount) == 0x268, "bhkCharRigidBodyController layout");
 static_assert(offsetof(bhkCharRigidBodyController, shapeType) == 0x26C, "bhkCharRigidBodyController layout");
-static_assert(offsetof(bhkCharRigidBodyController, unk270) == 0x270, "bhkCharRigidBodyController layout");
+static_assert(offsetof(bhkCharRigidBodyController, collisionBox) == 0x270, "bhkCharRigidBodyController layout");
 static_assert(offsetof(bhkCharRigidBodyController, currentShapeIndex) == 0x278, "bhkCharRigidBodyController layout");
 static_assert(offsetof(bhkCharRigidBodyController, sizedShapeType) == 0x27C, "bhkCharRigidBodyController layout");
 static_assert(offsetof(bhkCharRigidBodyController, shapes) == 0x280, "bhkCharRigidBodyController layout");
@@ -186,4 +186,4 @@ static_assert(offsetof(bhkCharRigidBodyController, charRigidBody) == 0x340, "bhk
 static_assert(offsetof(bhkCharRigidBodyController, charRigidBodyCharRigidObject) == 0x350, "bhkCharRigidBodyController layout");
 static_assert(offsetof(bhkCharRigidBodyController, unk358) == 0x358, "bhkCharRigidBodyController layout");
 static_assert(offsetof(bhkCharRigidBodyController, rigidBody) == 0x360, "bhkCharRigidBodyController layout");
-static_assert(offsetof(bhkCharRigidBodyController, unk370) == 0x370, "bhkCharRigidBodyController layout");
+static_assert(offsetof(bhkCharRigidBodyController, pointCollector) == 0x370, "bhkCharRigidBodyController layout");

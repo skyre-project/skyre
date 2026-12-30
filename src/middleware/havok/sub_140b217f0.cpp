@@ -44,8 +44,8 @@ extern "C" char sub_140b217f0(void* self, Struct_140b21150* expression, Struct_1
     __int64 separatorMask = 0x130100000000LL;
     int nextIndex = *currIndex + 1;
     int length = 1;
-    char ch = *(char*)((char*)expression->unk00 + nextIndex);
-    int lastIndex = expression->unk08 - 2;
+    char ch = *(char*)((char*)expression->expressionText + nextIndex);
+    int lastIndex = expression->textSize - 2;
     char SubStr[2];
     SubStr[0] = ch;
     SubStr[1] = 0;
@@ -53,8 +53,8 @@ extern "C" char sub_140b217f0(void* self, Struct_140b21150* expression, Struct_1
     if (nextIndex <= lastIndex) {
         while (((char* (*)(const char*, const char*))hkString_strStr)(DAT_1420c25b8, SubStr)) {
             int scanIndex = ++length + *currIndex;
-            ch = *(char*)((char*)expression->unk00 + scanIndex);
-            int scanLimit = expression->unk08 - 2;
+            ch = *(char*)((char*)expression->expressionText + scanIndex);
+            int scanLimit = expression->textSize - 2;
             SubStr[0] = ch;
             if (scanIndex > scanLimit)
                 goto LABEL_6;
@@ -64,7 +64,7 @@ extern "C" char sub_140b217f0(void* self, Struct_140b21150* expression, Struct_1
 LABEL_6:
     if (((unsigned char)ch <= 0x2c && _bittest64(&separatorMask, ch)) || (result = ((char* (*)(const char*, const char*))hkString_strStr)(hkbCompiledExpressionSet_OPERATORS, SubStr)) != nullptr) {
         Out19 out;
-        hkStringBuf_ctor_ad4d0((char*)&out, (char*)expression->unk00 + *currIndex, length);
+        hkStringBuf_ctor_ad4d0((char*)&out, (char*)expression->expressionText + *currIndex, length);
         const char* numberText = out.p;
         *(char*)&token->tokenType = 2;
         float unk00 = hkString_atof(numberText);

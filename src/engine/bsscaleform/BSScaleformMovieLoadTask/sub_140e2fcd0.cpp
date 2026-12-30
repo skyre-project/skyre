@@ -904,7 +904,7 @@ extern "C" void sub_140e2fcd0(Struct_140e2fcd0_self* self, Struct_140e323a0* ctx
                 float lim = (self->viewBottom - self->viewTop) + 20.0f;
                 float top = (float)((Struct_140e2fcd0_line*)line)->offsetY + yOffset;
                 if (lim >= top && (float)(int)lineHeight(line) + top > lim)
-                    maskApplied = GFxTextLineBuffer_DrawMask(ctx, matrix, &self->viewLeft, (u32)ctx->unkF0 != 0);
+                    maskApplied = GFxTextLineBuffer_DrawMask(ctx, matrix, &self->viewLeft, (u32)ctx->maskCount != 0);
             }
         }
 
@@ -1025,7 +1025,7 @@ extern "C" void sub_140e2fcd0(Struct_140e2fcd0_self* self, Struct_140e323a0* ctx
                             }
                             if (apply)
                                 maskApplied =
-                                    GFxTextLineBuffer_DrawMask(ctx, matrix, &self->viewLeft, (u32)ctx->unkF0 != 0);
+                                    GFxTextLineBuffer_DrawMask(ctx, matrix, &self->viewLeft, (u32)ctx->maskCount != 0);
                         }
 
                         float m[6];
@@ -1214,7 +1214,7 @@ extern "C" void sub_140e2fcd0(Struct_140e2fcd0_self* self, Struct_140e323a0* ctx
         GFxDrawingContext_Display(ud, (char*)ctx, mat, cxform, 0, 0);
 
     if (maskApplied) {
-        if (ctx->unkF0) {
+        if (ctx->maskCount) {
             GFxTextLineBuffer_DrawMask(ctx, matrix, &self->viewLeft, 2);
         } else {
             char* r = *(char**)&((Struct_140e2fcd0_unk68*)ctx->unk68)->renderer;
@@ -1223,7 +1223,7 @@ extern "C" void sub_140e2fcd0(Struct_140e2fcd0_self* self, Struct_140e323a0* ctx
     }
 
     if (text3d && GFxTextLineBuffer_Display_static_flag) {
-        char* dst = (char*)ctx->unk10;
+        char* dst = (char*)ctx->worldMatrix;
         memcpy(dst, GFxTextLineBuffer_Display_static_vector, 0x40);
     }
 }

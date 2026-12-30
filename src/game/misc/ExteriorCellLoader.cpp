@@ -691,11 +691,11 @@ void ExteriorCellLoader::QueueCellLoad_1402a1b90(TESForm* cell /* src: GUESS (me
     unsigned cellKey = cell->formID;  // src: GUESS (medium)
     unsigned hash;  // src: GUESS (low)
     ((void (*)(void* out, unsigned long long key))BSCRC32_CRC_4Bytes)(&hash, cellKey);
-    char* buckets = (char*)queue->unk30;  // src: GUESS (medium)
+    char* buckets = (char*)queue->entries;  // src: GUESS (medium)
     Struct_1402a1b90_node* node = 0;  // src: GUESS (medium)
     bool found = false;
     if (buckets) {
-        unsigned long long bucketIdx = (unsigned long long)(queue->unk14 - 1) & (unsigned long long)hash;  // src: GUESS (medium)
+        unsigned long long bucketIdx = (unsigned long long)(queue->capacity - 1) & (unsigned long long)hash;  // src: GUESS (medium)
         node = (Struct_1402a1b90_node*)(buckets + bucketIdx * 0x18);
         if (node->next) {
             while (node->unk00 != cellKey) {
@@ -722,7 +722,7 @@ void ExteriorCellLoader::QueueCellLoad_1402a1b90(TESForm* cell /* src: GUESS (me
             *(void**)task = BSTask_vftable;
             task->refCount = 0;
             task->taskState = 0;
-            *(void**)&task->unk10 = 0;
+            *(void**)&task->priority = 0;
             _InterlockedIncrement((volatile long*)&g_QueuedReference_AttachDistant3D_data);
             ((Struct_1402a1b90_task*)task)->unk12 = 0;
             *(void**)task = CellLoaderTask_vftable;

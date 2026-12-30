@@ -95,7 +95,7 @@ extern "C" long long sub_1405ab700(Struct_1405869a0* key /* src: GUESS (low) */)
         Clo c;
         c.fn = reinterpret_cast<void*>(BSPlatform_BSBethesdaPlatform_UpdateContentPreference_54e20);
         c.z = 0;
-        const char* t = (const char*)key->unk18;
+        const char* t = (const char*)key->contentPath;
         const char* s = t ? t : str_Empty_19;
         return BNETRequester_StartRequest_f4380(g_pRequester, 0xd8, s, &c);
     }

@@ -74,7 +74,7 @@ extern "C" unsigned char sub_1407992d0(clib::BSTArray<void>* srcArr /* src: GUES
             char* end = (char*)&((Struct_1407992d0_src_el*)src)[(unsigned long long)n];
             if (src != end) {
                 do {
-                    char* dst = (char*)&((Struct_1411f6c20_unk08_el_2*)dstArr->unk08)[(unsigned long long)i++];
+                    char* dst = (char*)&((Struct_1411f6c20_unk08_el_2*)dstArr->locations)[(unsigned long long)i++];
                     assignElem(dst, src);
                     src += 0x40;
                 } while (src != end);
@@ -87,7 +87,7 @@ extern "C" unsigned char sub_1407992d0(clib::BSTArray<void>* srcArr /* src: GUES
                 unsigned cap = dstArr->allocSize;
                 if (n <= cap) {
                     if (n < cur) {
-                        char* p = (char*)&((Struct_1411f6c20_unk08_el_2*)dstArr->unk08)[(unsigned long long)n];
+                        char* p = (char*)&((Struct_1411f6c20_unk08_el_2*)dstArr->locations)[(unsigned long long)n];
                         unsigned cnt = cur - n;
                         if (cnt) {
                             unsigned long long k = cnt;
@@ -113,7 +113,7 @@ extern "C" unsigned char sub_1407992d0(clib::BSTArray<void>* srcArr /* src: GUES
                 BSTArray_ConstructDefaultItems_9aa40(dstArr, cur, n - cur);
             }
         } else {
-            char* p = (char*)dstArr->unk08;
+            char* p = (char*)dstArr->locations;
             if (p && *sizep) {
                 unsigned long long k = *sizep;
                 do {
@@ -147,7 +147,7 @@ extern "C" unsigned char sub_1407992d0(clib::BSTArray<void>* srcArr /* src: GUES
                 if (i >= oldSize) {
                     BSTArray_OptWarpToMessage_BSScrapArrayAllocator_Add(dstArr, src);
                 } else {
-                    char* dst = (char*)&((Struct_1411f6c20_unk08_el_2*)dstArr->unk08)[(unsigned long long)i++];
+                    char* dst = (char*)&((Struct_1411f6c20_unk08_el_2*)dstArr->locations)[(unsigned long long)i++];
                     assignElem(dst, src);
                 }
                 src += 0x40;

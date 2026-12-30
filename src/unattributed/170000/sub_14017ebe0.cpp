@@ -26,26 +26,26 @@ extern "C" bool sub_14017ebe0(unsigned* handle /* src: GUESS (high) */, Struct_1
         unsigned gen = h & 0x3f00000;  // src: GUESS (high) bits 20-25 = generation
         HandleEntry* e = HandleSlot(idx);  // src: GUESS (medium) slot entry for idx
         Opaque_14017ebe0_np* np = (Opaque_14017ebe0_np*)(e->ref ? e->ref - 0x20 : 0);  // src: GUESS (medium) new object, ref points past header
-        p = (Opaque_14017ebe0_np*)out->unk00;
+        p = (Opaque_14017ebe0_np*)out->reference;
         if (p != np) {
             if (np) RefAdd((char*)np);
-            *(void**)&out->unk00 = np;
+            *(void**)&out->reference = np;
             if (p) RefRelease(RefSub((char*)p));
         }
         if (((e->flags >> 26) & 1) && (e->flags & 0x3f00000) == gen &&
-            (((Struct_14017ebe0_unk00*)out->unk00)->unk28 >> 11) == idx)
+            (((Struct_14017ebe0_unk00*)out->reference)->unk28 >> 11) == idx)
             goto done;
         *handle = 0;
-        p = (Opaque_14017ebe0_np*)out->unk00;
+        p = (Opaque_14017ebe0_np*)out->reference;
         if (!p) goto done;
-        *(void**)&out->unk00 = 0;
+        *(void**)&out->reference = 0;
     } else {
-        p = (Opaque_14017ebe0_np*)out->unk00;
+        p = (Opaque_14017ebe0_np*)out->reference;
         if (!p) goto done;
-        *(void**)&out->unk00 = 0;
+        *(void**)&out->reference = 0;
         if (!p) goto done;
     }
     RefRelease(RefSub((char*)p));
 done:
-    return (char*)out->unk00 != 0;
+    return (char*)out->reference != 0;
 }

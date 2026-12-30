@@ -39,7 +39,7 @@ extern "C" char sub_140d4b2e0(GFxMovieRoot* self, long long pmethodName, GFxMovi
         return 0;
     Struct_140d4b180* unk00 = (Struct_140d4b180*)alias->ThisObject;
     if (unk00) {
-        unsigned int* rc = &unk00->unk10;
+        unsigned int* rc = &unk00->refCount;
         *rc = (*rc + 1) & 0x8fffffff;
         unk00 = (Struct_140d4b180*)alias->ThisObject;
     }
@@ -67,9 +67,9 @@ extern "C" char sub_140d4b2e0(GFxMovieRoot* self, long long pmethodName, GFxMovi
     if (character)
         GRefCountNTSImpl_Release((long long)character);
     if (unk00) {
-        unsigned int unk10 = unk00->unk10;
+        unsigned int unk10 = unk00->refCount;
         if ((unk10 & 0x3ffffff) != 0) {
-            unk00->unk10 = unk10 - 1;
+            unk00->refCount = unk10 - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)unk00);
         }
     }

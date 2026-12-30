@@ -83,42 +83,42 @@ extern "C" char sub_1404e1da0(Struct_1404e1da0* self /* src: GUESS (high) */, un
     BSCRC32_CRC_4Bytes(&keyHashOut, *key);
     hash = keyHashOut;
 LOOP:
-    buckets = (char*)self->unk618;
+    buckets = (char*)self->entries;
     if (!buckets) {
         BSTScatterTable_Resize_e20a0(self);
         goto LOOP;
     }
-    mask = self->unk04 - 1;
+    mask = self->capacity - 1;
     homeBucket = (Struct_1404e1da0_cur*)(buckets + 0x18ULL * (hash & (unsigned)mask));
     if (homeBucket->next) {
         // Occupied home bucket: look for an existing entry with the same key first.
-        node = (Struct_1404e1da0_node*)(buckets + 0x18ULL * (hash & (unsigned)(self->unk04 - 1)));
+        node = (Struct_1404e1da0_node*)(buckets + 0x18ULL * (hash & (unsigned)(self->capacity - 1)));
         do {
             if (node->key == *key) {
                 node->unk08 = *val;
                 return 1;
             }
             node = node->next;
-        } while ((char*)node != (char*)self->unk10);
-        freeCount = self->unk08;
+        } while ((char*)node != (char*)self->sentinel);
+        freeCount = self->freeCount;
         freeSlot = 0;
         if (!freeCount) {
             BSTScatterTable_Resize_e20a0(self);
             goto LOOP;
         }
         // Probe downward for a free slot.
-        freeIndex = self->unk0C;
+        freeIndex = self->freeIndex;
         do {
             freeIndex = (unsigned)mask & (freeIndex - 1);
-            self->unk0C = freeIndex;
+            self->freeIndex = freeIndex;
             candidate = (Struct_1404e1da0_candidate*)(buckets + 0x18ULL * freeIndex);
             if (candidate->next)
                 candidate = (Struct_1404e1da0_candidate*)freeSlot;
             freeSlot = (Struct_1404e1da0_cur*)candidate;
         } while (!candidate);
-        self->unk08 = freeCount - 1;
+        self->freeCount = freeCount - 1;
         BSCRC32_CRC_4Bytes(&displacedHashOut, homeBucket->key);
-        prevNode = (Struct_1404e1da0_prevNode*)(buckets + 0x18ULL * (displacedHashOut & (unsigned)(self->unk04 - 1)));
+        prevNode = (Struct_1404e1da0_prevNode*)(buckets + 0x18ULL * (displacedHashOut & (unsigned)(self->capacity - 1)));
         if ((char*)homeBucket == (char*)prevNode) {
             // Colliding entry belongs to this chain: link the new entry in after it.
             savedNextValue = (unsigned long long)homeBucket->next;
@@ -133,18 +133,18 @@ LOOP:
             _mm_storeu_si128((__m128i*)freeSlot, _mm_loadu_si128((__m128i*)homeBucket));
             freeSlot->next = homeBucket->next;
             prevNode->freeSlot = (char*)freeSlot;
-            head = (char*)self->unk10;
+            head = (char*)self->sentinel;
             homeBucket->key = *key;
             homeBucket->unk08 = *val;
             *(char**)&homeBucket->next = head;
         }
     } else {
         // Empty home bucket: store the entry directly.
-        savedNext = (char*)self->unk10;
+        savedNext = (char*)self->sentinel;
         homeBucket->key = *key;
         homeBucket->unk08 = *val;
         *(char**)&homeBucket->next = savedNext;
-        --*(int*)&self->unk08;
+        --*(int*)&self->freeCount;
     }
     return 1;
 }

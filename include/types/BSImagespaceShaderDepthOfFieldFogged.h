@@ -73,7 +73,7 @@ static_assert(offsetof(BSImagespaceShaderDepthOfFieldFogged, effectParams) == 0x
 static_assert(offsetof(BSImagespaceShaderDepthOfFieldFogged, effectTextures) == 0xD0, "BSImagespaceShaderDepthOfFieldFogged layout");
 static_assert(offsetof(BSImagespaceShaderDepthOfFieldFogged, effectInputs) == 0xE8, "BSImagespaceShaderDepthOfFieldFogged layout");
 static_assert(offsetof(BSImagespaceShaderDepthOfFieldFogged, effectOutput) == 0x100, "BSImagespaceShaderDepthOfFieldFogged layout");
-static_assert(offsetof(BSImagespaceShaderDepthOfFieldFogged, unk88) == 0x118, "BSImagespaceShaderDepthOfFieldFogged layout");
+static_assert(offsetof(BSImagespaceShaderDepthOfFieldFogged, usesDynamicResolution) == 0x118, "BSImagespaceShaderDepthOfFieldFogged layout");
 static_assert(offsetof(BSImagespaceShaderDepthOfFieldFogged, pad89) == 0x119, "BSImagespaceShaderDepthOfFieldFogged layout");
 static_assert(offsetof(BSImagespaceShaderDepthOfFieldFogged, pad8A) == 0x11A, "BSImagespaceShaderDepthOfFieldFogged layout");
 static_assert(offsetof(BSImagespaceShaderDepthOfFieldFogged, pad8C) == 0x11C, "BSImagespaceShaderDepthOfFieldFogged layout");

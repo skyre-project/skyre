@@ -187,7 +187,7 @@ char PathingStreamLoadGame::sub_14121fcb0(Struct_14121fc10* list /* src: GUESS (
     newCount = queried;
     if (!queried)
         goto L12;
-    curCount = list->unk10;
+    curCount = list->count;
     if (queried == curCount)
         goto L12;
     capacity = list->unk08;
@@ -200,7 +200,7 @@ char PathingStreamLoadGame::sub_14121fcb0(Struct_14121fc10* list /* src: GUESS (
             visitCount = queried;
             goto L13;
         }
-        curCount = list->unk10;
+        curCount = list->count;
         BSTArray_ConstructDefaultItems_1fc10(list, curCount, newCount - curCount);
         visitCount = queried;
     } else if (queried >= curCount) {
@@ -208,12 +208,12 @@ char PathingStreamLoadGame::sub_14121fcb0(Struct_14121fc10* list /* src: GUESS (
         visitCount = queried;
     }
 L12:
-    list->unk10 = newCount;
+    list->count = newCount;
 L13:
     if (visitCount) {
         // Visit each 0x40-byte element: fields are passed to the visitor's vtable callbacks.
         do {
-            Struct_14121fcb0_elem* elem /* src: GUESS (medium) (0x40-byte element of list) */ = (Struct_14121fcb0_elem*)((char*)list->unk00 + ((size_t)index << 6));
+            Struct_14121fcb0_elem* elem /* src: GUESS (medium) (0x40-byte element of list) */ = (Struct_14121fcb0_elem*)((char*)list->entries + ((size_t)index << 6));
             ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(this))->DoReadNumericID_C)(this, &elem->actorId);
             ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(this))->DoRead_1)(this, elem);
             ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(this))->DoRead_1)(this, &elem->unk04);

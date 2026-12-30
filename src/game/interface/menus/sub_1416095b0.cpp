@@ -39,50 +39,50 @@ extern "C" void SetColorFromPackedARGB(void* self, unsigned int v);  // 1416091b
 
 extern "C" void sub_1416095b0(Struct_141609050* menu /* src: GUESS (low) */, bool useFirst /* src: GUESS (low) */) {
     Struct_141609050* self = menu;
-    UI_Text2* state = self->unk70;  // src: GUESS (medium) holds per-state record
+    UI_Text2* state = self->labelText;  // src: GUESS (medium) holds per-state record
     if (self->unk09) {
         if (useFirst) {
             int tagA = self->unk90;  // src: GUESS (low) tag value
-            self->unk60 = 1;
+            self->buttonState = 1;
             // Tag changed: release the cached handle before storing the new tag.
-            if ((int)state->unk98 != tagA) {
+            if ((int)state->textColor != tagA) {
                 void* handle = state->debugText;  // src: GUESS (medium) cached handle
                 if (handle) GRefCountNTSImpl_Release(handle);
                 state->debugText = 0;
-                state->unk98 = tagA;
+                state->textColor = tagA;
             }
-            if (self->unk68) {
+            if (self->background) {
                 SetColorFromPackedARGB(self, self->unk98);
             }
         } else {
-            int tagB = self->unk94;  // src: GUESS (low) tag value
-            self->unk60 = 0;
+            int tagB = self->normalTextColor;  // src: GUESS (low) tag value
+            self->buttonState = 0;
             // Tag changed: release the cached handle before storing the new tag.
-            if ((int)state->unk98 != tagB) {
+            if ((int)state->textColor != tagB) {
                 void* handle = state->debugText;  // src: GUESS (medium) cached handle
                 if (handle) GRefCountNTSImpl_Release(handle);
                 state->debugText = 0;
-                state->unk98 = tagB;
+                state->textColor = tagB;
             }
-            if (self->unk68) {
-                SetColorFromPackedARGB(self, self->unk9C);
+            if (self->background) {
+                SetColorFromPackedARGB(self, self->normalBackgroundColor);
             }
         }
     } else {
-        self->unk60 = 2;
+        self->buttonState = 2;
         // Fixed sentinel tag for state 2; same release-then-store as above.
-        if ((int)state->unk98 != 0x61a0a0a0) {
+        if ((int)state->textColor != 0x61a0a0a0) {
             void* handle = state->debugText;  // src: GUESS (medium) cached handle
             if (handle) GRefCountNTSImpl_Release(handle);
             state->debugText = 0;
-            state->unk98 = 0x61a0a0a0;
+            state->textColor = 0x61a0a0a0;
         }
-        Struct_1416095b0_sub* sub = (Struct_1416095b0_sub*)self->unk68;  // src: GUESS (medium) sub-object receiving 0.1f values
+        Struct_1416095b0_sub* sub = (Struct_1416095b0_sub*)self->background;  // src: GUESS (medium) sub-object receiving 0.1f values
         // 0x3dcccccd is the IEEE-754 bit pattern of 0.1f.
         if (sub) {
             sub->colorRed = 0x3dcccccd;
-            ((Struct_1416095b0_unk68*)self->unk68)->colorGreen = 0x3dcccccd;
-            ((Struct_1416095b0_unk68*)self->unk68)->colorBlue = 0x3dcccccd;
+            ((Struct_1416095b0_unk68*)self->background)->colorGreen = 0x3dcccccd;
+            ((Struct_1416095b0_unk68*)self->background)->colorBlue = 0x3dcccccd;
         }
     }
 }

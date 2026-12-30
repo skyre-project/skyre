@@ -42,7 +42,7 @@ extern "C" void** sub_140ac6a00(hkbRagdollDriver* self) {
     hkbRagdollDriver_setRagdoll(self, 0);
     char* poseBuf = (char*)self->lastPoseLocal;
     if (poseBuf) {
-        int count = *(int*)&self->unkB0;
+        int count = *(int*)&self->lastPoseBoneCount;
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator* obj = tls->heap;
         obj->blockFree(poseBuf, (unsigned)(0x30 * count));
@@ -52,7 +52,7 @@ extern "C" void** sub_140ac6a00(hkbRagdollDriver* self) {
         Struct_140ac6a00_tls* tls = (Struct_140ac6a00_tls*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         hkMemoryAllocator_SizedHeaderFree(tls->unk58, text);
     }
-    hkMapBase_clearAndDeallocate_a66b0(&self->unk70, (Alloc140aa66b0*)&hkContainerHeapAllocator_s_alloc);
+    hkMapBase_clearAndDeallocate_a66b0(&self->rigidBodyMap, (Alloc140aa66b0*)&hkContainerHeapAllocator_s_alloc);
     hkMapBase_dtor();
     int capFlags = self->reportingWhenKeyframed.capacityAndFlags;
     self->reportingWhenKeyframed.size = 0;

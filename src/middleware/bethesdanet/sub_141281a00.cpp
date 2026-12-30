@@ -3,14 +3,14 @@
 typedef void* (*fn_141281a00_t)(void*);
 extern "C" void* sub_141281a00(Struct_141281810* self) {
     try {
-        fn_141281a00_t f = *(fn_141281a00_t*)&self->unk88;
+        fn_141281a00_t f = *(fn_141281a00_t*)&self->resultDeleter;
         if (f)
-            f(self->unk80);
-        self->unk80 = 0;
-        void* result = self->unk10;
+            f(self->result);
+        self->result = 0;
+        void* result = self->callableDeleter;
         if (result)
-            result = ((fn_141281a00_t)result)(self->unk08);
-        self->unk08 = 0;
+            result = ((fn_141281a00_t)result)(self->callable);
+        self->callable = 0;
         return result;
     } catch (...) {
         throw;

@@ -34,14 +34,14 @@ extern "C" __int64 hkGeometryUtils_weldVertices_NoMaps(void* geometry, float thr
 
 extern "C" unsigned int sub_1410ea560(hkpCompressedMeshShapeBuilder* builder /* src: GUESS (medium) */, hkpCompressedMeshShape* meshOut /* src: GUESS (medium) */) {
     typedef __int64 (*fn_14110d420_t)(void*, float);
-    ((fn_14110d420_t)(void*)&hkGeometryUtils_weldVertices_NoMaps)(&builder->unk18, kFloat_0p001);
+    ((fn_14110d420_t)(void*)&hkGeometryUtils_weldVertices_NoMaps)(&builder->bigVertices, kFloat_0p001);
 
     int baseVert = meshOut->bigVertices.size;
-    hkArray_append_ebf20((char*)&meshOut->bigVertices, hkContainerHeapAllocator_s_alloc, builder->unk18, builder->unk20);
+    hkArray_append_ebf20((char*)&meshOut->bigVertices, hkContainerHeapAllocator_s_alloc, builder->bigVertices, builder->bigVertexCount);
 
     unsigned int ret = meshOut->bigTriangles.size;
     ArrData* arr = (ArrData*)&meshOut->bigTriangles;
-    intptr_t addCount = builder->unk30;
+    intptr_t addCount = builder->bigTriangleCount;
     intptr_t oldSize = arr->size;
     int cap = arr->capAndFlags & 0x3FFFFFFF;
     int needed = (int)oldSize + (int)addCount;
@@ -65,10 +65,10 @@ extern "C" unsigned int sub_1410ea560(hkpCompressedMeshShapeBuilder* builder /* 
 
     int i = 0;
     Elem16* dst = (Elem16*)arr->data + oldSize;
-    if (builder->unk30 > 0) {
+    if (builder->bigTriangleCount > 0) {
         intptr_t byteOff = 0;
         do {
-            char* src = (char*)builder->unk28;
+            char* src = (char*)builder->bigTriangles;
             ++dst;
             ++i;
             byteOff += 0x10;
@@ -79,12 +79,12 @@ extern "C" unsigned int sub_1410ea560(hkpCompressedMeshShapeBuilder* builder /* 
             tmp.f8 = *(uint16_t*)(src + byteOff - 0x04);
             tmp.fC = 0xFFFF0000u;
             dst[-1] = tmp;
-        } while (i < builder->unk30);
+        } while (i < builder->bigTriangleCount);
     }
 
-    builder->unk6C += builder->unk30;
-    builder->unk70 += builder->unk20;
-    builder->unk20 = 0;
-    builder->unk30 = 0;
+    builder->unk6C += builder->bigTriangleCount;
+    builder->unk70 += builder->bigVertexCount;
+    builder->bigVertexCount = 0;
+    builder->bigTriangleCount = 0;
     return ret;
 }

@@ -85,11 +85,11 @@ extern "C" long long sub_140d105d0(void** self, long long pmemAddr /* src: GUESS
     long long unk10 = unk00->freeIndex;
     if (unk10 == -2) {
         unk00->freeIndex = -1;
-        Struct_140d105d0* keyString = key->unk00;
+        Struct_140d105d0* keyString = key->name;
         unk00->name = keyString;
         ++keyString->unk10;
-        GASValue_ctor_0b700((char*)((Struct_140d105d0_v9_2*)unk00)->memberValue, (char*)&key->unk08);
-        result = key->unk09;
+        GASValue_ctor_0b700((char*)((Struct_140d105d0_v9_2*)unk00)->memberValue, (char*)&key->memberValue);
+        result = key->memberFlags;
         unk00->memberFlags = result;
     } else {
         unsigned long long unk08 = tableData->sizeMask;
@@ -122,14 +122,14 @@ extern "C" long long sub_140d105d0(void** self, long long pmemAddr /* src: GUESS
             GASValue_ctor_0b700((char*)((Struct_140d105d0_v9_2*)freeEntry)->memberValue, (char*)((Struct_140d105d0_v9_2*)unk00)->memberValue);
             freeEntry->memberFlags = unk00->memberFlags;
             *chainLink = freeIndex;
-            Struct_140d105d0* keyNode = key->unk00;
+            Struct_140d105d0* keyNode = key->name;
             ++keyNode->unk10;
             Struct_140d105d0* oldString = (Struct_140d105d0*)unk00->name;
             if ((oldString->unk10)-- == 1)
                 GASStringNode_ReleaseNode(oldString);
             unk00->name = keyNode;
-            GASValue_assign((char*)((Struct_140d105d0_v9_2*)unk00)->memberValue, (char*)&key->unk08);
-            result = key->unk09;
+            GASValue_assign((char*)((Struct_140d105d0_v9_2*)unk00)->memberValue, (char*)&key->memberValue);
+            result = key->memberFlags;
             unk00->memberFlags = result;
             unk00->freeIndex = -1;
         }

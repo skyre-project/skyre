@@ -43,10 +43,10 @@ extern "C" long long sub_140bc8690(long long self /* src: GUESS (medium) */, Str
     long long* node = (long long*)HashTable_FindSlot(lockBase, key, g_BSResource_EntryDB_GetOrCreateEntry_c70d0_pEntry);  // src: GUESS (medium)
     if (node && (long long)g_BSResource_EntryDB_GetOrCreateEntry_c70d0_pEntry != *node) {
         *node = (long long)g_BSResource_EntryDB_GetOrCreateEntry_c70d0_pEntry;  // reset the found node to the sentinel
-        unsigned newCount = lockBase->unk0C + 1;  // src: GUESS (low)
-        lockBase->unk0C = newCount;
+        unsigned newCount = lockBase->removedCount + 1;  // src: GUESS (low)
+        lockBase->removedCount = newCount;
         --lockBase->unk10;
-        unsigned capacity = lockBase->unk08;  // src: GUESS (low)
+        unsigned capacity = lockBase->capacity;  // src: GUESS (low)
         // rebuild the table once it has become sparse relative to capacity
         if (capacity > 0x20 && newCount > (capacity >> 1))
             sub_140bc8920(lockBase);  // BSResource::RebuildHashTable

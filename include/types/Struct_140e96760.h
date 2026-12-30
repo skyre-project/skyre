@@ -10,9 +10,9 @@
 
 struct Struct_140e96760 {
     uint64_t unk00;                           // 00
-    uint64_t unk08;                           // 08
+    uint64_t pageCount;                       // 08  // src: GUESS (confidence: medium) (number of pages freed one by one)
     uint64_t unk10;                           // 10
-    uint64_t unk18;                           // 18
+    uint64_t pages;                           // 18  // src: GUESS (confidence: medium) (table of pages, freed last)
     unsigned char _pad_20[0x40];
     void* unk60;                              // 60
     unsigned char _pad_68[0x70];
@@ -21,8 +21,8 @@ struct Struct_140e96760 {
 
 static_assert(sizeof(Struct_140e96760) == 0xE0, "Struct_140e96760 layout");
 static_assert(offsetof(Struct_140e96760, unk00) == 0x00, "Struct_140e96760 layout");
-static_assert(offsetof(Struct_140e96760, unk08) == 0x08, "Struct_140e96760 layout");
+static_assert(offsetof(Struct_140e96760, pageCount) == 0x08, "Struct_140e96760 layout");
 static_assert(offsetof(Struct_140e96760, unk10) == 0x10, "Struct_140e96760 layout");
-static_assert(offsetof(Struct_140e96760, unk18) == 0x18, "Struct_140e96760 layout");
+static_assert(offsetof(Struct_140e96760, pages) == 0x18, "Struct_140e96760 layout");
 static_assert(offsetof(Struct_140e96760, unk60) == 0x60, "Struct_140e96760 layout");
 static_assert(offsetof(Struct_140e96760, unkD8) == 0xD8, "Struct_140e96760 layout");

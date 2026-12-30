@@ -44,34 +44,34 @@ BGSLocAlias* BGSLocAlias::DeletingDtor(unsigned int releaseMemory /* src: GUESS 
     BSCRC32_CRC_8Bytes(&hash, (unsigned long long)this);  // src: GUESS (low)
     if (g_BGSRefAlias_KillSDM_ptr) {
         bucketNode = &((Struct_140392450*)g_BGSRefAlias_KillSDM_ptr)[(hash & (g_BGSRefAlias_KillSDM_qword - 1))];
-        if (bucketNode->unk10) {
+        if (bucketNode->next) {
             prevNode = 0;
             // walk the bucket chain looking for this alias
-            while ((void**)bucketNode->unk00 != (void**)this) {
+            while ((void**)bucketNode->key != (void**)this) {
                 prevNode = bucketNode;
-                bucketNode = bucketNode->unk10;
+                bucketNode = bucketNode->next;
                 if ((void*)bucketNode == g_BGSLocAlias_dtor_92450_pScatterEntry)
                     goto LABEL_18;
             }
-            nextNode = bucketNode->unk10;
+            nextNode = bucketNode->next;
             if ((void*)nextNode == g_BGSLocAlias_dtor_92450_pScatterEntry) {
                 if (prevNode)
-                    *(void**)&prevNode->unk10 = g_BGSLocAlias_dtor_92450_pScatterEntry;
-                bucketNode->unk10 = 0;
+                    *(void**)&prevNode->next = g_BGSLocAlias_dtor_92450_pScatterEntry;
+                bucketNode->next = 0;
             } else {
-                bucketNode->unk10 = 0;
+                bucketNode->next = 0;
                 if (nextNode) {
                     // move the next entry into the unlinked slot
                     _mm_storeu_si128((__m128i*)bucketNode, _mm_loadu_si128((const __m128i*)nextNode));
-                    bucketNode->unk10 = nextNode->unk10;
+                    bucketNode->next = nextNode->next;
                 } else {
-                    bucketNode->unk00 = 0;
+                    bucketNode->key = 0;
                     bucketNode->unk08 = 0;
-                    bucketNode->unk10 = 0;
+                    bucketNode->next = 0;
                     *_errno() = 0x16;
                     _invalid_parameter_noinfo();
                 }
-                nextNode->unk10 = 0;
+                nextNode->next = 0;
             }
             ++g_BGSLocAlias_count;
         }

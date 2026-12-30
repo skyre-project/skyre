@@ -85,7 +85,7 @@ extern "C" char* sub_140c6a190(Struct_140c68730* reader /* src: GUESS (medium) *
         switch (tag) {
         case 1: {
             unsigned int ver = ReadPackedInt((char*)reader);
-            reader->unk00 = ver;
+            reader->version = ver;
             if (ver == 0) {
                 break;
             }
@@ -108,7 +108,7 @@ extern "C" char* sub_140c6a190(Struct_140c68730* reader /* src: GUESS (medium) *
                 break;
             }
             if (ver - 2 <= 1) {
-                ArrData* arr60 = (ArrData*)&reader->unk60;
+                ArrData* arr60 = (ArrData*)&reader->dataObjects;
                 if (arr60->size == (arr60->capAndFlags & 0x3FFFFFFF)) {
                     hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, arr60, 8);
                 }
@@ -117,7 +117,7 @@ extern "C" char* sub_140c6a190(Struct_140c68730* reader /* src: GUESS (medium) *
             }
             hkErrStream_ctor(errStream, buf, 0x200);
             void* s = hkOstream_write_char_const((char*)errStream, "Unrecognised tagfile version ");
-            hkOstream_write_int((char*)s, reader->unk00);
+            hkOstream_write_int((char*)s, reader->version);
             ((hkError*)hkSingleton_hkError_s_instance)->message(1, 0x2AB6036Fu, buf, "Tagfile\\Binary\\hkBinaryTagfileReader.cpp", 0x239);
             hkOstream_dtor_aeed0(errStream);
             hkRefPtr_ctor(outRef, 0);
@@ -132,7 +132,7 @@ extern "C" char* sub_140c6a190(Struct_140c68730* reader /* src: GUESS (medium) *
         case 4:
         case 6:
             hkBinaryTagfileReader_Reader_readObjectTopLevel(reader, u1.refBuf, tag, 0);
-            if (reader->unk00 < 2) {
+            if (reader->version < 2) {
                 hkDataObject_ctor_5a910(outRef, u1.refBuf);
                 hkRefPtr_Release(u1.refBuf);
                 return outRef;
@@ -140,7 +140,7 @@ extern "C" char* sub_140c6a190(Struct_140c68730* reader /* src: GUESS (medium) *
             hkRefPtr_Release(u1.refBuf);
             break;
         case 7:
-            res = ((Struct_140c6a190_unk60*)reader->unk60)->unk08;
+            res = ((Struct_140c6a190_unk60*)reader->dataObjects)->unk08;
             goto DONE;
         default:
             goto DONE;

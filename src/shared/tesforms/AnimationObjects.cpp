@@ -422,20 +422,20 @@ unsigned AnimationObjects::QueueAnimationObject(unsigned* handle /* src: GUESS (
     Struct_1407d7dc0_actor* actor = 0;  // src: GUESS (medium) -- actor resolved from the handle
     BSPointerHandleManagerInterface_GetSmartPointer(handle, (char**)&actor);
     if (actor) {
-        volatile long* lock = (volatile long*)&((Struct_1407d7ce0*)this)->unk20;  // src: GUESS (high) -- spin flag
+        volatile long* lock = (volatile long*)&((Struct_1407d7ce0*)this)->lock;  // src: GUESS (high) -- spin flag
         while (_InterlockedCompareExchange(lock, 1, 0) != 0) Sleep(0);
         _mm_mfence();
         unsigned i = 0;  // src: GUESS (medium) -- loop index over entries
         bool found = false;  // src: GUESS (medium) -- duplicate entry seen
-        if (((Struct_1407d7ce0*)this)->unk18) {
-            char* base = (char*)((Struct_1407d7ce0*)this)->unk08;  // src: GUESS (medium) -- element array base
+        if (((Struct_1407d7ce0*)this)->entryCount) {
+            char* base = (char*)((Struct_1407d7ce0*)this)->entries;  // src: GUESS (medium) -- element array base
             do {
                 Struct_1407d7dc0_e* e = &((Struct_1407d7dc0_e*)base)[(unsigned long long)i];  // src: GUESS (medium) -- current element
                 if (*(unsigned*)e == *handle && e->animObject == (char*)target) {
                     found = true;
                     break;
                 }
-            } while (++i < ((Struct_1407d7ce0*)this)->unk18);
+            } while (++i < ((Struct_1407d7ce0*)this)->entryCount);
         }
         if (found) {
             entryObj = 0;
@@ -445,7 +445,7 @@ unsigned AnimationObjects::QueueAnimationObject(unsigned* handle /* src: GUESS (
             }
         } else {
             unsigned key = *handle;  // src: GUESS (medium) -- key stored in the new element
-            QueuedAnimationObject* arr = (QueuedAnimationObject*)&((Struct_1407d7ce0*)this)->unk08;  // src: GUESS (medium) -- element array header
+            QueuedAnimationObject* arr = (QueuedAnimationObject*)&((Struct_1407d7ce0*)this)->entries;  // src: GUESS (medium) -- element array header
             void* functor[2];  // src: GUESS (low) -- callback object passed to the array-grow helper
             functor[0] = vtbl_1417e16e8;
             functor[1] = arr;
@@ -558,13 +558,13 @@ void AnimationObjects::CheckEvent(unsigned int* wantId /* src: GUESS (medium) */
     SKD_FN(1407d88f0);
     Struct_1407d7ce0* table /* src: GUESS (medium) */ = (Struct_1407d7ce0*)this;
     TagScope_1407d88f0 tag(0x68);  // src: GUESS (low) -- tags the TLS slot for the duration of the call
-    SpinLockGuard_1407d88f0 lock((volatile long*)&table->unk20);
+    SpinLockGuard_1407d88f0 lock((volatile long*)&table->lock);
 
     bool found = false;  // src: GUESS (medium)
     bool allMatched = true;  // src: GUESS (medium)
     unsigned int idx = 0;  // src: GUESS (medium)
-    unsigned int* count = &table->unk18;  // src: GUESS (medium)
-    Entry_1407d88f0** entries = (Entry_1407d88f0**)&table->unk08;  // src: GUESS (medium)
+    unsigned int* count = &table->entryCount;  // src: GUESS (medium)
+    Entry_1407d88f0** entries = (Entry_1407d88f0**)&table->entries;  // src: GUESS (medium)
 
     if (*count > 0) {
         float fillValue = kFloat_0p85;  // src: GUESS (low)
@@ -592,8 +592,8 @@ void AnimationObjects::CheckEvent(unsigned int* wantId /* src: GUESS (medium) */
                     }
                     unsigned int remaining = *count - idx - 1;  // src: GUESS (low)
                     unsigned int moveCount = remaining < 1 ? remaining : 1;  // src: GUESS (low)
-                    AnimationObjects_DestroyEntries(&table->unk08, idx, 1);
-                    BSTArrayBase_MoveItems(&table->unk18, *entries, idx, *count - moveCount, moveCount, 0x28);
+                    AnimationObjects_DestroyEntries(&table->entries, idx, 1);
+                    BSTArrayBase_MoveItems(&table->entryCount, *entries, idx, *count - moveCount, moveCount, 0x28);
                     --(*count);
                     --idx;
                 } else {
@@ -647,10 +647,10 @@ void AnimationObjects::ReleaseAnimationObjects() {
     TagScope_1407d8420 tag(0x68);  // src: GUESS (low)
     SpinLockGuard_1407d8420 guard((volatile long*)&self->unk20);  // src: GUESS (medium)
 
-    if ((void*)self->unk08 != nullptr) {
-        AnimationObjects_DestroyEntries(&self->unk08, 0, self->unk18);
-        BSTArrayHeapAllocator_Deallocate(&self->unk08);
-        self->unk18 = 0;
+    if ((void*)self->entries != nullptr) {
+        AnimationObjects_DestroyEntries(&self->entries, 0, self->count);
+        BSTArrayHeapAllocator_Deallocate(&self->entries);
+        self->count = 0;
     }
 }
 

@@ -107,7 +107,7 @@ extern "C" long long sub_140acd1d0(hkbBehaviorGraph* graph /* src: GUESS (low) *
         blk = (Struct_140acd1d0_blk*)hkLifoAllocator_allocateFromNewSlab(sa, 0x80);
     else
         sa->stack.cur = &blk->unk80;
-    int cnt = *(int*)&graph->activeNodes->unk08;
+    int cnt = *(int*)&graph->activeNodes->count;
     f.a.ptr = (char*)blk;
     f.a.cap = 0x8000000Au;
     f.a.ptr2 = (char*)blk;
@@ -153,7 +153,7 @@ extern "C" long long sub_140acd1d0(hkbBehaviorGraph* graph /* src: GUESS (low) *
         arr = f.b.ptr2;
     }
     f.b.size = n;
-    hkString_memSet(arr, 0, 8 * *(int*)&graph->activeNodes->unk08);
+    hkString_memSet(arr, 0, 8 * *(int*)&graph->activeNodes->count);
     *(char*)&f.flags = genFlag;
     hkbBehaviorGraph_preGenerate(graph, &f, preFlag, 1);
 

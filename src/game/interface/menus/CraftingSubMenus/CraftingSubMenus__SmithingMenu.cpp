@@ -878,9 +878,9 @@ void CraftingSubMenus__SmithingMenu::RefreshItemList() {
     SKD_FN(1409217e0);
     CraftingSubMenus__SmithingMenu* menu = this;
     Struct_1409217e0* arr = (Struct_1409217e0*)((Struct_1409217e0_a1*)menu)->recipes;
-    char** data = (char**)arr->unk00;
+    char** data = (char**)arr->entries;
     if (data) {
-        unsigned int count = arr->unk10;
+        unsigned int count = arr->entryCount;
         if (count) {
             u64 rem = count;
             do {
@@ -893,7 +893,7 @@ void CraftingSubMenus__SmithingMenu::RefreshItemList() {
                 --rem;
             } while (rem);
         }
-        arr->unk10 = 0;
+        arr->entryCount = 0;
     }
 
     CraftingSubMenus_SmithingMenu_SetChosenItem(menu, 0xFFFFFFFF);
@@ -978,13 +978,13 @@ void CraftingSubMenus__SmithingMenu::RefreshItemList() {
         unsigned int idx;
         {
             IAllocatorFunctor func(((char*)arr));
-            idx = BSTArrayBase_AddUninitialized(&arr->unk10, &func, arr->unk08, 0x30);
+            idx = BSTArrayBase_AddUninitialized(&arr->entryCount, &func, arr->unk08, 0x30);
         }
         if (idx == 0xFFFFFFFF)
             continue;
 
         uint64_t offset = (uint64_t)idx * 6;
-        char* base = (char*)arr->unk00;
+        char* base = (char*)arr->entries;
         Struct_1409217e0_slot* slot = (Struct_1409217e0_slot*)(base + offset * 8);
         slot->inventoryEntry = entry;
         slot->recipe = found;
@@ -1020,12 +1020,12 @@ void CraftingSubMenus__SmithingMenu::RefreshItemList() {
 
         ((Struct_1409217e0_DAT_143230778*)g_pPlayer)->temperingItem = nullptr;
 
-        char* base2 = (char*)arr->unk00;
+        char* base2 = (char*)arr->entries;
         Struct_1409217e0_slot2* slot2 = (Struct_1409217e0_slot2*)(base2 + offset * 8);
         Struct_1409217e0* pEntry = (Struct_1409217e0*)slot2->pEntry;
         if (!pEntry)
             continue;
-        TESObjectARMO* itemForm = (TESObjectARMO*)pEntry->unk00;
+        TESObjectARMO* itemForm = (TESObjectARMO*)pEntry->entries;
         if (!itemForm)
             continue;
 
@@ -1043,7 +1043,7 @@ void CraftingSubMenus__SmithingMenu::RefreshItemList() {
         slot2->finalVal = finalVal;
     }
 
-    unsigned int finalCount = arr->unk10;
+    unsigned int finalCount = arr->entryCount;
     if (finalCount > 1)
         BSTArray_QuickSort_0x30(arr, CompareInventoryEntriesByName, 0, finalCount - 1);
 

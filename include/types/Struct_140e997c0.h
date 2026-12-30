@@ -19,9 +19,9 @@ struct Struct_140e997c0 {
     uint64_t unk58;                           // 58  std::uint64_t
     unsigned char _pad_60[0x18];
     uint64_t unk78;                           // 78  std::uint64_t
-    uint64_t unk80;                           // 80  std::uint64_t
+    uint64_t pageCount;                       // 80  std::uint64_t  // src: GUESS (confidence: medium) (new page is allocated when the page number reaches it)
     unsigned char _pad_88[0x8];
-    void* unk90;                              // 90
+    void* pages;                              // 90  // src: GUESS (confidence: medium) (table of pages holding the triangle indexes)
     uint64_t unk98;                           // 98  std::uint64_t
     unsigned char _pad_A0[0x18];
     uint64_t unkB8;                           // B8  std::uint64_t
@@ -38,8 +38,8 @@ static_assert(offsetof(Struct_140e997c0, unk20) == 0x20, "Struct_140e997c0 layou
 static_assert(offsetof(Struct_140e997c0, unk40) == 0x40, "Struct_140e997c0 layout");
 static_assert(offsetof(Struct_140e997c0, unk58) == 0x58, "Struct_140e997c0 layout");
 static_assert(offsetof(Struct_140e997c0, unk78) == 0x78, "Struct_140e997c0 layout");
-static_assert(offsetof(Struct_140e997c0, unk80) == 0x80, "Struct_140e997c0 layout");
-static_assert(offsetof(Struct_140e997c0, unk90) == 0x90, "Struct_140e997c0 layout");
+static_assert(offsetof(Struct_140e997c0, pageCount) == 0x80, "Struct_140e997c0 layout");
+static_assert(offsetof(Struct_140e997c0, pages) == 0x90, "Struct_140e997c0 layout");
 static_assert(offsetof(Struct_140e997c0, unk98) == 0x98, "Struct_140e997c0 layout");
 static_assert(offsetof(Struct_140e997c0, unkB8) == 0xB8, "Struct_140e997c0 layout");
 static_assert(offsetof(Struct_140e997c0, unkD0) == 0xD0, "Struct_140e997c0 layout");

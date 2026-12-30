@@ -284,8 +284,8 @@ void BSLookAtModifierUtils::modifyInternal(BSLookAtModifier* lookAtModifier /* s
 
     Struct_140ad84b0* generatorOutput = *outputHandle;
     int numBones = 0;
-    if (generatorOutput->unk04 > 2) {
-        numBones = (int16_t)(unsigned short)generatorOutput->unk32;
+    if (generatorOutput->trackCount > 2) {
+        numBones = (int16_t)(unsigned short)generatorOutput->boneCount;
     }
 
     int count1 = lookAtModifier->bonesSize;
@@ -320,10 +320,10 @@ void BSLookAtModifierUtils::modifyInternal(BSLookAtModifier* lookAtModifier /* s
             int16_t boneIdx = lastElem->boneIndex;
             float limitAngle = lookAtModifier->limitAngleDegrees * degToRad;
             Xf* boneXf;
-            if (*((uint8_t*)&((unsigned int*)pose->unk28)[(int64_t)boneIdx]) & 2) {
+            if (*((uint8_t*)&((unsigned int*)pose->boneFlags)[(int64_t)boneIdx]) & 2) {
                 boneXf = hkaPose_calculateBoneModelSpace(pose, boneIdx);
             } else {
-                boneXf = (Xf*)((Struct_140bbeab0_unk18_el*)pose->unk18)[(int64_t)boneIdx].boneTransform;
+                boneXf = (Xf*)((Struct_140bbeab0_unk18_el*)pose->modelSpacePose)[(int64_t)boneIdx].boneTransform;
             }
 
             __m128 fwd = *(__m128*)((Struct_140bbeab0_lastElem_2*)lastElem)->forwardAxis;
@@ -355,7 +355,7 @@ void BSLookAtModifierUtils::modifyInternal(BSLookAtModifier* lookAtModifier /* s
             __m128 worldFwd = _mm_mul_ps(rotFwd, _mm_shuffle_ps(invLen, invLen, 0));
 
             Struct_140ad84b0* base3 = *outputHandle;
-            hkQuaternion_RotatePointAboutAxis(&localDir, (V4*)((char*)base3 + (int16_t)(short)base3->unk14), &targetPos);
+            hkQuaternion_RotatePointAboutAxis(&localDir, (V4*)((char*)base3 + (int16_t)(short)base3->worldTransformOffset), &targetPos);
 
             __m128 diff = _mm_sub_ps(localDir.v, boneXf->pos);
             __m128 diffSq = _mm_mul_ps(diff, diff);
@@ -444,7 +444,7 @@ void BSLookAtModifierUtils::modifyInternal(BSLookAtModifier* lookAtModifier /* s
         after_event:
             if (!lookAtModifier->targetOutsideLimits || lookAtModifier->continueLookOutsideOfLimit) {
                 Struct_140ad84b0* base3b = *outputHandle;
-                hkQuaternion_RotatePointAboutAxis(&worldTarget, (V4*)((char*)base3b + (int16_t)(short)base3b->unk14), &targetPos);
+                hkQuaternion_RotatePointAboutAxis(&worldTarget, (V4*)((char*)base3b + (int16_t)(short)base3b->worldTransformOffset), &targetPos);
                 if (lookAtModifier->targetOutsideLimits && lookAtModifier->continueLookOutsideOfLimit) {
                     __m128 upAxis = kVec4_0_0_1_0;
                     __m128 side = _mm_sub_ps(
@@ -595,12 +595,12 @@ void BSLookAtModifierUtils::modifyInternal(BSLookAtModifier* lookAtModifier /* s
 
         Struct_140bbeab0_posePtr* posePtr = (Struct_140bbeab0_posePtr*)hkaPose_getSyncedPoseLocalSpace(pose);
         Struct_140ad84b0* outPose = *outputHandle;
-        hkString_memCpy((char*)outPose + (int16_t)(short)outPose->unk34, (char*)posePtr->transforms, (char*)(int64_t)(numBones * 0x30));
+        hkString_memCpy((char*)outPose + (int16_t)(short)outPose->poseOffset, (char*)posePtr->transforms, (char*)(int64_t)(numBones * 0x30));
 
         Struct_140ad84b0* outPose2 = *outputHandle;
         int dwords = (numBones + 0x20) >> 5;
         uint32_t flags = (uint32_t)dwords | 0x80000000u;
-        uint32_t* maskPtr = (uint32_t*)&((float(*)[12])((char*)outPose2 + (int16_t)(short)outPose2->unk34))[(int64_t)numBones];
+        uint32_t* maskPtr = (uint32_t*)&((float(*)[12])((char*)outPose2 + (int16_t)(short)outPose2->poseOffset))[(int64_t)numBones];
         if (dwords > 0) {
             __stosd((unsigned long*)maskPtr, 0xFFFFFFFFu, dwords);
         }

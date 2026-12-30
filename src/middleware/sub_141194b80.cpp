@@ -10,7 +10,7 @@ extern "C" GHeapSegment* sub_141194b80(Struct_141193720* self, unsigned long lon
     GHeapSegment* r = GHeapAllocEngine_allocSegmentBitSet_94a80(self, size, alignSize, v, limHandlerOK);
     if (!r) {
         if (*limHandlerOK)
-            return GHeapAllocEngine_allocSegmentBitSet_94a80(self, size, alignSize, self->unk6F8, limHandlerOK);
+            return GHeapAllocEngine_allocSegmentBitSet_94a80(self, size, alignSize, self->granularity, limHandlerOK);
         return nullptr;
     }
     return r;

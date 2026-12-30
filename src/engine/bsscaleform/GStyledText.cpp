@@ -110,7 +110,7 @@ __int64 GStyledText::GetText(Struct_140e2e6d0* outStr /* src: GUESS (low) */, u6
         unsigned __int64 chunk = count;  // src: GUESS (medium)
         if (avail <= count)
             chunk = avail;
-        memcpy((void*)((long long)outStr->unk00 + 2 * written), curSeg->chars + startOffset, 2 * chunk);
+        memcpy((void*)((long long)outStr->chars + 2 * written), curSeg->chars + startOffset, 2 * chunk);
         written += chunk;
         count -= chunk;
         startOffset = 0;
@@ -118,7 +118,7 @@ __int64 GStyledText::GetText(Struct_140e2e6d0* outStr /* src: GUESS (low) */, u6
             ++segIndex;
     }
 
-    __int64 result = (long long)outStr->unk00;  // src: GUESS (medium)
-    *(uint16_t*)((long long)outStr->unk00 + 2 * written) = 0;
+    __int64 result = (long long)outStr->chars;  // src: GUESS (medium)
+    *(uint16_t*)((long long)outStr->chars + 2 * written) = 0;
     return result;
 }

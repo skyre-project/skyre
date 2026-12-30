@@ -26,14 +26,14 @@ extern "C" int sub_14013a9b0(basic_stringbuf* self, unsigned int character /* sr
         return 0xFFFFFFFF;
     if (character == 0xFFFFFFFF)
         return 0;
-    unsigned long long putNext = *(unsigned long long*)self->unk40;
-    unsigned long long putEnd = putNext + (unsigned long long)(long long)*(int*)self->unk58;
+    unsigned long long putNext = *(unsigned long long*)self->putNext;
+    unsigned long long putEnd = putNext + (unsigned long long)(long long)*(int*)self->putRemaining;
     if (putNext && putNext < putEnd) {
         *sub_1000000000000012e((char*)self) = (char)character;
         *(unsigned long long*)&self->seekhigh = putNext + 1;
         return character;
     }
-    char* oldBegin = *(char**)self->unk18;
+    char* oldBegin = *(char**)self->getBegin;
     unsigned long long offset = putEnd - (unsigned long long)oldBegin;
     if (!putNext)
         offset = 0;
@@ -52,20 +52,20 @@ extern "C" int sub_14013a9b0(basic_stringbuf* self, unsigned int character /* sr
     char* newBuffer = (char*)MemoryManager_AllocAligned_0ec50(newCapacity);
     crt_memcpy(newBuffer, oldBegin, offset);
     *(char**)&self->seekhigh = newBuffer + offset + 1;
-    **(char***)&self->unk20 = newBuffer;
-    **(char***)&self->unk40 = newBuffer + offset;
-    **(int**)&self->unk58 = (int)(newCapacity - offset);
+    **(char***)&self->putBegin = newBuffer;
+    **(char***)&self->putNext = newBuffer + offset;
+    **(int**)&self->putRemaining = (int)(newCapacity - offset);
     if ((*(unsigned char*)&self->mystate) & 4) {
-        **(char***)&self->unk18 = newBuffer;
-        **(char***)&self->unk38 = 0;
-        **(int**)&self->unk50 = (int)(unsigned long long)newBuffer;
+        **(char***)&self->getBegin = newBuffer;
+        **(char***)&self->getNext = 0;
+        **(int**)&self->getRemaining = (int)(unsigned long long)newBuffer;
     } else {
         unsigned long long v12_raw = *(volatile unsigned long long*)&self->seekhigh;
-        char* getNext = newBuffer + (*(unsigned long long*)self->unk38 - (unsigned long long)oldBegin);
+        char* getNext = newBuffer + (*(unsigned long long*)self->getNext - (unsigned long long)oldBegin);
         int getRemaining = (int)v12_raw - (int)(unsigned long long)getNext;
-        **(char***)&self->unk18 = newBuffer;
-        **(char***)&self->unk38 = getNext;
-        **(int**)&self->unk50 = getRemaining;
+        **(char***)&self->getBegin = newBuffer;
+        **(char***)&self->getNext = getNext;
+        **(int**)&self->getRemaining = getRemaining;
     }
     int unk70 = self->mystate;
     if (unk70 & 1) {

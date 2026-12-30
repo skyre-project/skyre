@@ -33,12 +33,12 @@ extern "C" char sub_14106fbe0(bhkRagdollController* self /* src: GUESS (medium) 
         long long boneIdx = *(short*)&self->unk188;  // src: GUESS (low)
         __m128 pos = *rootXf;  // src: GUESS (low)
         void* boneXf;  // src: GUESS (low)
-        unsigned char* flags = (unsigned char*)hkData->unk28;  // src: GUESS (low)
+        unsigned char* flags = (unsigned char*)hkData->boneFlags;  // src: GUESS (low)
         // flag bit 2 on the bone selects a model-space transform, otherwise read the local pose entry
         if (flags[4 * boneIdx] & 2)
             boneXf = hkaPose_calculateBoneModelSpace(hkData, boneIdx);
         else
-            boneXf = ((Struct_14106fbe0_unk18_el*)hkData->unk18)[boneIdx].unk00;
+            boneXf = ((Struct_14106fbe0_unk18_el*)hkData->modelSpacePose)[boneIdx].unk00;
         hkVector4_setTransformedPos_a7390(&pos, boneXf, &pos);
         hkVector4_setTransformedPos_a7390(&pos, ((Struct_14106fbe0_self*)self)->unk20, &pos);
         float scaledX = pos.m128_f32[0] * 69.991249f;  // src: GUESS (low)

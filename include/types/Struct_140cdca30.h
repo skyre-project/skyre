@@ -10,7 +10,7 @@
 
 
 struct Struct_140cdca30 {
-    void* unk00;                              // 00
+    void* entries;                            // 00  // src: GUESS (confidence: medium) (storage of the found records, searched for duplicates)
     uint32_t unk08;                           // 08  std::uint32_t
     uint32_t unk0C;                           // 0C  std::uint32_t
     uint32_t unk10;                           // 10  std::uint32_t
@@ -22,7 +22,7 @@ struct Struct_140cdca30 {
 };
 
 static_assert(sizeof(Struct_140cdca30) == 0x178, "Struct_140cdca30 layout");
-static_assert(offsetof(Struct_140cdca30, unk00) == 0x00, "Struct_140cdca30 layout");
+static_assert(offsetof(Struct_140cdca30, entries) == 0x00, "Struct_140cdca30 layout");
 static_assert(offsetof(Struct_140cdca30, unk08) == 0x08, "Struct_140cdca30 layout");
 static_assert(offsetof(Struct_140cdca30, unk0C) == 0x0C, "Struct_140cdca30 layout");
 static_assert(offsetof(Struct_140cdca30, unk10) == 0x10, "Struct_140cdca30 layout");

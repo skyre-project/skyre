@@ -123,7 +123,7 @@ struct FS {
 void BGSProcedureSay::Process(char* dataPtr /* src: GUESS (low) */) {
     SKD_FN(140482fb0);
     Struct_14045c650* params = (Struct_14045c650*)*(char***)dataPtr;  // src: GUESS (low)
-    Actor* actor = (Actor*)(params->unk00);  // src: GUESS (medium)
+    Actor* actor = (Actor*)(params->actor);  // src: GUESS (medium)
     AIProcess* process = (AIProcess*)(*(char**)&actor->currentProcess);  // src: GUESS (medium)
     if (!process) {
         return;
@@ -138,7 +138,7 @@ void BGSProcedureSay::Process(char* dataPtr /* src: GUESS (low) */) {
     }
 
     char* procData = (char*)&this->parameters;  // src: GUESS (low)
-    Opaque_140482fb0_rdi* rdi = (Opaque_140482fb0_rdi*)BGSProcedureBase_ParameterArray_GetParam(procData, 0, params->unk10);
+    Opaque_140482fb0_rdi* rdi = (Opaque_140482fb0_rdi*)BGSProcedureBase_ParameterArray_GetParam(procData, 0, params->packageData);
     if (!rdi) {
         return;
     }

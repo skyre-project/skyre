@@ -8,7 +8,7 @@ extern "C" void sub_140d39e30(GFxASCharacter* self) {
     x = x < 0 ? -x : x;
     y = y < 0 ? -y : y;
     if ((double)0.001f > x && 1.0 > y)
-        self->unkE8 |= 2;
+        self->stateFlags |= 2;
     else
-        self->unkE8 &= ~2u;
+        self->stateFlags &= ~2u;
 }

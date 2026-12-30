@@ -1330,13 +1330,13 @@ void* BGSProcedureUseWeapon::ProcessLow(Struct_1404696e0* ctx /* src: GUESS (low
     Struct_1404740b0* form = (Struct_1404740b0*)*(char**)ctx->params;  // src: GUESS (medium) object pointed to by *ctx
     if (form->unkF8) {
         Struct_140469c20* state = ctx->execState;  // src: GUESS (medium) second slot of ctx
-        char* childA = (char*)state->unk08;  // src: GUESS (medium)
+        char* childA = (char*)state->location;  // src: GUESS (medium)
         // Child not ready: let the owner (vtbl+0x48) handle this context first.
         if (!childA || !(*(unsigned char (**)(void*))(*(char**)childA + 0x90))(childA))
             (*(void (**)(void*, void*))(*(char**)self + 0x48))(self, ctx);
-        char* childB = (char*)state->unk08;  // src: GUESS (medium)
+        char* childB = (char*)state->location;  // src: GUESS (medium)
         if (childB && (*(unsigned char (**)(void*))(*(char**)childB + 0x90))(childB)) {
-            result = (uint64_t)(*(void* (**)(void*, void*))(*(char**)state->unk08 + 0x18))(state->unk08, form);
+            result = (uint64_t)(*(void* (**)(void*, void*))(*(char**)state->location + 0x18))(state->location, form);
             if (!(unsigned char)result) {
                 // Reuse the cached helper if one exists; otherwise build and cache it.
                 BGSProcedureTravelExecState* cached = (BGSProcedureTravelExecState*)((Struct_140493670_state*)state)->unk18;  // src: GUESS (medium) cached slot
@@ -1347,7 +1347,7 @@ void* BGSProcedureUseWeapon::ProcessLow(Struct_1404696e0* ctx /* src: GUESS (low
                 uint64_t found = ((unsigned long long (*)(void* self, void* keyPtr))BSTScatterTable_Lookup_5d070)(mgr, BGSTypedItem_BGSProcedureTravelExecState_IProcedureTreeExecState_TypeName);  // src: GUESS (low) lookup result
                 if (found)
                     newCache = (BGSProcedureTravelExecState*)(*(void* (**)(void*))(*(char**)found + 8))((void*)found);
-                BGSAIWorldLocationRefRadius* inner = (BGSAIWorldLocationRefRadius*)state->unk08;  // src: GUESS (medium)
+                BGSAIWorldLocationRefRadius* inner = (BGSAIWorldLocationRefRadius*)state->location;  // src: GUESS (medium)
                 ((Struct_140493670_state*)state)->unk18 = (char*)newCache;
                 result = newCache->Init(inner);
                 cached = (BGSProcedureTravelExecState*)((Struct_140493670_state*)state)->unk18;

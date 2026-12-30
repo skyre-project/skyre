@@ -10,14 +10,14 @@
 
 struct Struct_140c6d970 {
     unsigned char _pad_0[0xB0];
-    int32_t unkB0;                            // B0
+    int32_t currentToken;                     // B0  // src: GUESS (confidence: medium) (result of the last parser advance, compared with token kinds)
     unsigned char _pad_B4[0x4];
-    void* unkB8;                              // B8
+    void* dataWorld;                          // B8  // src: GUESS (confidence: low) (looks up classes by name and wraps created data objects)
     unsigned char _pad_C0[0x78];
     int64_t unk138;                           // 138
 };
 
 static_assert(sizeof(Struct_140c6d970) == 0x140, "Struct_140c6d970 layout");
-static_assert(offsetof(Struct_140c6d970, unkB0) == 0xB0, "Struct_140c6d970 layout");
-static_assert(offsetof(Struct_140c6d970, unkB8) == 0xB8, "Struct_140c6d970 layout");
+static_assert(offsetof(Struct_140c6d970, currentToken) == 0xB0, "Struct_140c6d970 layout");
+static_assert(offsetof(Struct_140c6d970, dataWorld) == 0xB8, "Struct_140c6d970 layout");
 static_assert(offsetof(Struct_140c6d970, unk138) == 0x138, "Struct_140c6d970 layout");

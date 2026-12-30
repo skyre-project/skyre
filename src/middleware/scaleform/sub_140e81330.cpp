@@ -10,7 +10,7 @@ extern "C" long long sub_140e81330(Struct_140e7d780* vec /* src: GUESS (low) */,
     unsigned long long cap = vec->unk10;
     if (idx >= cap) {
         long long newBuffer;
-        long long oldBuffer = (long long)vec->unk18;
+        long long oldBuffer = (long long)vec->pages;
         if (oldBuffer) {
             char* obj = ((char*)GMemory_pGlobalHeap);
             newBuffer = (long long)((GMemoryHeap*)obj)->vtbl->Realloc((GMemoryHeap*)obj, (void*)oldBuffer, 8 * cap + 0x200);
@@ -19,13 +19,13 @@ extern "C" long long sub_140e81330(Struct_140e7d780* vec /* src: GUESS (low) */,
             char* obj = ((char*)GMemory_pGlobalHeap);
             newBuffer = (long long)((GMemoryHeap*)obj)->vtbl->Alloc_A((GMemoryHeap*)obj, 0x200, &t);
         }
-        *(long long*)&vec->unk18 = newBuffer;
+        *(long long*)&vec->pages = newBuffer;
         vec->unk10 += 0x40;
     }
     int t2 = 0x105;
     GMemoryHeap* obj2 = GMemory_pGlobalHeap;
     long long result = (long long)obj2->vtbl->Alloc_A(obj2, 0x200, &t2);
-    ((long long*)vec->unk18)[idx] = result;
+    ((long long*)vec->pages)[idx] = result;
     ++vec->unk08;
     return result;
 }

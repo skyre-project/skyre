@@ -14,5 +14,5 @@ void bhkCharacterController::SetNiObject(BSFadeNode* arg /* src: GUESS (low) */)
     SKD_FN(141064ae0);
     hkpWorldObject* body = this->GetBodyImpl();  // src: GUESS (medium) slot 0x80 = GetBodyImpl
     sub_1410481e0(body, arg, 0);
-    if (this->unk270) bhkWorldObject_SetAVObject(this->unk270, arg, 0);
+    if (this->collisionBox) bhkWorldObject_SetAVObject(this->collisionBox, arg, 0);
 }

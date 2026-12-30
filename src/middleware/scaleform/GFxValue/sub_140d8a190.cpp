@@ -64,7 +64,7 @@ extern "C" void sub_140d8a190(GASFnCall* self /* src: GUESS (medium) */) {
     if (!textField)
         p = (char*)(uintptr_t)0x118;
     if (Scaleform_Render_Text_DocView_GetExactCharBoundaries(*(char**)p, charRect, indexOfChar)) {
-        char* heap = ((Struct_140d8a190_unkF0*)((Struct_140d192f0*)self->Env)->unkF0)->unk520;
+        char* heap = ((Struct_140d8a190_unkF0*)((Struct_140d192f0*)self->Env)->stringContext)->unk520;
         char* rectMemory = (*(char* (**)(char*, unsigned int, unsigned int))(*(char**)heap + 0x50))(heap, 0x68u, 0u);
         Struct_140d8a190_v9* rectangleObject;
         if (rectMemory)

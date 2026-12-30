@@ -959,20 +959,20 @@ void CombatManager::UpdateMainThread(char skipExtra /* src: GUESS (low) */) {
         crt_NiFree((const char*)oldArray);
       }
       Struct_140851a00* subOwner = (Struct_140851a00*)self->localActorTargetingMap;  // src: GUESS (low)
-      Struct_140851a00_cursor* cursor = (Struct_140851a00_cursor*)subOwner->unk28;  // src: GUESS (low)
+      Struct_140851a00_cursor* cursor = (Struct_140851a00_cursor*)subOwner->entries;  // src: GUESS (low)
       int slotCount;  // src: GUESS (low)
       if (cursor) {
-        slotCount = subOwner->unk0C;
+        slotCount = subOwner->capacity;
         if (slotCount) {
           do {
             --slotCount;
             if (cursor->next) cursor->next = 0;
             ++cursor;
           } while (slotCount);
-          slotCount = subOwner->unk0C;
+          slotCount = subOwner->capacity;
         }
       } else {
-        subOwner->unk0C = 0;
+        subOwner->capacity = 0;
         slotCount = 0;
       }
       subOwner->unk10 = slotCount;
@@ -1627,7 +1627,7 @@ void CombatManager::FinishLoadGame(BGSLoadGameBuffer* arg /* src: GUESS (low) */
         Struct_140818d90* entry = (Struct_140818d90*)*(char**)(self->combatGroupsBase + index * 8);  // src: GUESS (medium)
         if (entry) {
             CombatGroup_FinishLoadGame_20ab0(entry, arg);
-            self->combatantCount += entry->unk30;
+            self->combatantCount += entry->memberCount;
         }
     }
 }
@@ -1808,7 +1808,7 @@ long long CombatManager::SaveGame(BGSSaveGameBuffer* saveBuf /* src: GUESS (medi
   unsigned countPos = saveBuf->StartVariableSizedValue();  // src: GUESS (low)
   BGSSaveGameBuffer_WriteVariableSizedInt(saveBuf, 0, countPos, 0);
   Struct_140851a00* tbl = (Struct_140851a00*)record->localActorTargetingMap;  // src: GUESS (medium)
-  saveBuf->SaveVariableSizedValue(tbl->unk0C - (unsigned int)tbl->unk10, 0, 0);
+  saveBuf->SaveVariableSizedValue(tbl->capacity - (unsigned int)tbl->unk10, 0, 0);
 
   Struct_140853970_cur* cur = 0;  // src: GUESS (medium)
   char* end = 0;  // src: GUESS (medium)
@@ -1827,8 +1827,8 @@ long long CombatManager::SaveGame(BGSSaveGameBuffer* saveBuf /* src: GUESS (medi
   }
   while (true) {
     Struct_140851a00* t = (Struct_140851a00*)record->localActorTargetingMap;  // src: GUESS (medium)
-    char* b = (char*)t->unk28;  // src: GUESS (medium)
-    char* tableEnd = b ? b + 0x18ull * t->unk0C : 0;  // src: GUESS (medium)
+    char* b = (char*)t->entries;  // src: GUESS (medium)
+    char* tableEnd = b ? b + 0x18ull * t->capacity : 0;  // src: GUESS (medium)
     if ((char*)cur == tableEnd) break;
     unsigned key = 0;  // src: GUESS (medium)
     if (cur) key = *(unsigned*)cur;

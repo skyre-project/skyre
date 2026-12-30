@@ -32,14 +32,14 @@ __forceinline unsigned char ReadTableByte(Struct_140e19e80_pages* source, unsign
 }
 
 extern "C" float sub_140e19e80(GFxFontDataCompactedSwf* self /* src: GUESS (high) */, unsigned int index /* src: GUESS (high) */) {
-    if (index == 0xFFFFFFFFu || index >= self->unk60)
+    if (index == 0xFFFFFFFFu || index >= self->glyphCount)
         return 512.0f;
 
-    const unsigned int entry = self->unk64 + 8u * index;
+    const unsigned int entry = self->glyphTableOffset + 8u * index;
     const unsigned int lowIndex = entry + 2;
     const unsigned int highIndex = entry + 3;
-    const unsigned char high = ReadTableByte((Struct_140e19e80_pages*)self->unk58, highIndex);
-    const unsigned char low = ReadTableByte((Struct_140e19e80_pages*)self->unk58, lowIndex);
+    const unsigned char high = ReadTableByte((Struct_140e19e80_pages*)self->fontBytes, highIndex);
+    const unsigned char low = ReadTableByte((Struct_140e19e80_pages*)self->fontBytes, lowIndex);
     const std::int16_t raw = (std::int16_t)(unsigned short)((high << 8) | low);
-    return (float)raw * 1024.0f / (float)(int)self->unk8C;
+    return (float)raw * 1024.0f / (float)(int)self->unitsPerEm;
 }

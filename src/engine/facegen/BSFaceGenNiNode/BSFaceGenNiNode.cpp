@@ -458,9 +458,9 @@ void BSFaceGenNiNode::UpdateAllChildrenMorphData(bool forceRefresh /* src: GUESS
                             float distSq = dy * dy + dx * dx + dz * dz;
                             float dist = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq)));
 
-                            if (dist <= (fTalkingDistance_LOD + 10.0f) || bit6 || mgr->unk160 > 0) {
+                            if (dist <= (fTalkingDistance_LOD + 10.0f) || bit6 || mgr->menuModeCount > 0) {
                                 inRange1 = true;
-                                if (dist <= (fLodDistance_LOD + 10.0f) || bit6 || mgr->unk160 > 0) {
+                                if (dist <= (fLodDistance_LOD + 10.0f) || bit6 || mgr->menuModeCount > 0) {
                                     inRange2 = true;
                                 }
                             }

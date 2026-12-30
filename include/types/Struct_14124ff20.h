@@ -11,14 +11,14 @@
 
 struct Struct_14124ff20 {
     unsigned char _pad_0[0x8];
-    void* unk08;                              // 08
+    void* indices;                            // 08  // src: GUESS (confidence: medium) (array of unsigned numbers, sorted and searched for an index)
     uint32_t unk10;                           // 10  std::uint32_t
     unsigned char _pad_14[0x4];
-    uint32_t unk18;                           // 18  std::uint32_t
+    uint32_t count;                           // 18  std::uint32_t  // src: GUESS (confidence: medium) (number of entries sorted and searched)
     unsigned char _pad_1C[0x4];
 };
 
 static_assert(sizeof(Struct_14124ff20) == 0x20, "Struct_14124ff20 layout");
-static_assert(offsetof(Struct_14124ff20, unk08) == 0x08, "Struct_14124ff20 layout");
+static_assert(offsetof(Struct_14124ff20, indices) == 0x08, "Struct_14124ff20 layout");
 static_assert(offsetof(Struct_14124ff20, unk10) == 0x10, "Struct_14124ff20 layout");
-static_assert(offsetof(Struct_14124ff20, unk18) == 0x18, "Struct_14124ff20 layout");
+static_assert(offsetof(Struct_14124ff20, count) == 0x18, "Struct_14124ff20 layout");

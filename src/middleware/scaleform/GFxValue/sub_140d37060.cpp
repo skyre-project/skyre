@@ -35,17 +35,17 @@ extern "C" long long sub_140d37060(GFxASCharacter* self, char accept) {
     if (!accept)
         GFxASCharacter_EnsureGeomDataCreated(self);
     Struct_140d37060_v5* movieRoot = (Struct_140d37060_v5*)((char* (*)(GFxASCharacter*))(*(const GFxASCharacter_vtbl**)self)->vf15)(self);
-    unsigned int edx = p->unkE8;
+    unsigned int edx = p->stateFlags;
     unsigned int ecx = edx & ~0x1000u;
     edx |= 0x1000u;
     if (!accept)
         edx = ecx;
-    p->unkE8 = edx;
+    p->stateFlags = edx;
     unsigned int eax = edx & ~0x100000u;
     unsigned int unkE8 = edx | 0x100000u;
     if ((movieRoot->flags & 0x200000u) == 0)
         unkE8 = eax;
-    p->unkE8 = unkE8;
+    p->stateFlags = unkE8;
     unsigned int unk25E0 = movieRoot->flags;
     long long result = unk25E0 >> 0x15;
     if ((result & 1) && accept) {

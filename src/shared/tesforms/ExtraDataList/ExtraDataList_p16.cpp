@@ -791,7 +791,7 @@ bool ExtraDataList::GetRoomIsMaster() {
     ExtraRoomRefData* extra = (ExtraRoomRefData*)self->GetExtraByType(0x77);  // src: GUESS (medium) (extra entry found by type 0x77)
     if (extra) {
         Struct_14016b900* record = (Struct_14016b900*)extra->data;  // src: GUESS (medium) (record pointer stored at +0x10)
-        if (record->unk20 == 0 && ((long long)record->unk18 != 0 || (int)record->unk10 != 0)) return false;
+        if (record->unk20 == 0 && ((long long)record->nextLinkedRoom != 0 || (int)record->linkedRoomHandle != 0)) return false;
     }
     return true;
 }
@@ -815,7 +815,7 @@ int* ExtraDataList::GetMasterRoom(int* out) {
         ExtraRoomRefData* extra = (ExtraRoomRefData*)self->GetExtraByType(0x77);  // src: GUESS (medium) (extra entry returned for type 0x77)
         if (extra != 0) {
             Struct_14016b900* record = (Struct_14016b900*)extra->data;  // src: GUESS (medium) (payload record of the extra)
-            if (record->unk20 == 0 && ((long long)record->unk18 != 0 || (int)record->unk10 != 0)) {
+            if (record->unk20 == 0 && ((long long)record->nextLinkedRoom != 0 || (int)record->linkedRoomHandle != 0)) {
                 // ONE object (retail rsp0-0x1038): scratch (+0x0) followed by the 0x1020 table t (+0x8, rsp0-0x1030);
                 // sub_14017e9b0 uses it through r8 to +0x1028
                 struct {

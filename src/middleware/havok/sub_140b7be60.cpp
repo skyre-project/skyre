@@ -122,7 +122,7 @@ struct SmallArr {
     int n;
     int cap;
 };
-__forceinline bool done(char* a2) { return ***(int***)a2 == -*(int*)&((Struct_140c126f0*)a2)->unk08; }
+__forceinline bool done(char* a2) { return ***(int***)a2 == -*(int*)&((Struct_140c126f0*)a2)->nodeCount; }
 __forceinline void release(SmallArr& a) {
     a.n = 0;
     if (a.cap >= 0) {

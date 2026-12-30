@@ -32,10 +32,10 @@ static_assert(sizeof(Struct_140d3a740_a1) == 0x20, "Struct_140d3a740_a1 layout")
 extern "C" void GArrayDataBase_GFxDisplayList_DisplayEntry_Resize(Struct_140d3b710* self, unsigned long long n);  // 140d3b7b0
 
 extern "C" void sub_140d3a740(Struct_140d3b710* displayList /* src: GUESS (high) */) {
-    unsigned long long n = displayList->unk08;
+    unsigned long long n = displayList->entryCount;
     unsigned long long i = 0;
     while (i < n) {
-        void** slot = (void**)(&((unsigned long long*)displayList->unk00)[i]);
+        void** slot = (void**)(&((unsigned long long*)displayList->entries)[i]);
         (*(void (**)(void*))(*(char**)*slot + 0x110))(*slot);
         ++i;
         ((Struct_140d3a740_slot*)(*slot))->unk30 = 0;

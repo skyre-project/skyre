@@ -70,12 +70,12 @@ __forceinline bool IsPositive(float v) {
 }  // namespace
 
 extern "C" void sub_140ac8b80(Struct_140ac8b80* driver /* src: GUESS (low) */, unsigned long long inOut /* src: GUESS (medium) */, void** animHolder /* src: GUESS (medium) */) {
-    if (driver->unk88 && driver->unkC6) {
+    if (driver->ragdollInstance && driver->unkC6) {
         if (!driver->unkC8 && !driver->unkC7) {
             hkbRagdollDriver_saveRagdollPoseHiResLocal(driver, inOut, (unsigned long long)animHolder);
             if (driver->unk10 > driver->unkC0) {
                 hkbRagdollDriver_discardRagdollPoseWS((char*)driver);
-                if (driver->unkA0) {
+                if (driver->savedRagdollPose) {
                     Struct_140ac8b80_anim* anim = (Struct_140ac8b80_anim*)*animHolder;
                     float ratio = driver->unkC0 / driver->unk10;
                     int count = (anim->state > 2) ? anim->boneCount : 0;
@@ -94,7 +94,7 @@ extern "C" void sub_140ac8b80(Struct_140ac8b80* driver /* src: GUESS (low) */, u
                     char* dst = (char*)*animHolder + ((Struct_140ac8b80_a3*)(*animHolder))->poseOffset;
                     hkaSkeletonUtils_blendPoses(
                         count,
-                        (long long)driver->unkA0,
+                        (long long)driver->savedRagdollPose,
                         (long long)dst,
                         ratio,
                         (__m128*)buf);
@@ -106,19 +106,19 @@ extern "C" void sub_140ac8b80(Struct_140ac8b80* driver /* src: GUESS (low) */, u
                         buf + releaseAligned == (char*)tls2->stack.cur &&
                         (char*)tls2->stack.firstNonLifoEnd != buf) {
                         tls2->stack.cur = buf;
-                        *(unsigned long long*)&driver->unkB4 = 0;
+                        *(unsigned long long*)&driver->previousBlendWeight = 0;
                         return;
                     }
                     hkLifoAllocator_slowBlockFree((Lifo*)tls2, buf, releaseAligned);
                 }
             }
-            *(unsigned long long*)&driver->unkB4 = 0;
+            *(unsigned long long*)&driver->previousBlendWeight = 0;
         } else {
-            void* oldBuf = driver->unkA0;
+            void* oldBuf = driver->savedRagdollPose;
             if (oldBuf) {
                 Lifo* tls = (Lifo*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                 hkMemoryAllocator_SizedHeaderFree(tls->m_heap, oldBuf);
-                driver->unkA0 = nullptr;
+                driver->savedRagdollPose = nullptr;
             }
             hkbRagdollDriver_updateRagdollPoseWS((char*)driver);
             Struct_140ac8b80_anim* anim = (Struct_140ac8b80_anim*)*animHolder;
@@ -144,7 +144,7 @@ extern "C" void sub_140ac8b80(Struct_140ac8b80* driver /* src: GUESS (low) */, u
                     -1,
                     -1);
             }
-            driver->unkB4 = f7;
+            driver->previousBlendWeight = f7;
             driver->unkB8 = f6;
         }
     }

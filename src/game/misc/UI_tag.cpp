@@ -173,9 +173,9 @@ struct Child {
 // sub_141620b70: calls vslot 0x10 on this->[0x58], then tail-returns vslot 0x10 on this->[0x60].
 long long UI_tag::sub_141620b70() {
     SKD_FN(141620b70);
-    UI_Text3* first = this->unk58;  // src: GUESS (low)
+    UI_Text3* first = this->label;  // src: GUESS (low)
     first->vf2();
-    void* second = this->unk60;  // src: GUESS (low)
+    void* second = this->icon;  // src: GUESS (low)
     return (*(long long (**)(void*))(*(char**)second + 0x10))(second);
 }
 
@@ -217,8 +217,8 @@ void UI_tag::SetRect(void* rectInput /* src: GUESS (medium) */) {
     this->right = zVal;
     this->bottom = wVal;
     Vec4 tmp = *in;  // src: GUESS (medium)
-    ((Child*)this->unk58)->set(&tmp);
-    Child* child = (Child*)this->unk60;  // src: GUESS (medium)
+    ((Child*)this->label)->set(&tmp);
+    Child* child = (Child*)this->icon;  // src: GUESS (medium)
     float xCopy = in->x, yCopy = in->y, zCopy = in->z, wCopy = in->w;  // src: GUESS (medium)
     tmp.x = xCopy;
     tmp.y = yCopy;

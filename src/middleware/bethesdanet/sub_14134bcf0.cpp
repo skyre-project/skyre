@@ -104,7 +104,7 @@ struct FullObj : Base5A8 {
 extern "C" void** sub_14134bcf0(Struct_14134bcf0_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, Struct_14134a900* object /* src: GUESS (low) */) {
     const char* platform = (const char*)out;
     bnet_Request_KeepResponse_4c0c0(self, object);
-    long long errorCode = bnet_Mods_MapError(object->unk0C, object->unk10, object->unk1E30);
+    long long errorCode = bnet_Mods_MapError(object->status, object->errorCode, object->errorContext);
     if (bnet_HttpResponse_HasError((char*)object)) {
         (*(void (**)(char*, void**, long long))(*(long long*)self + 0x20))((char*)self, out, errorCode);
     } else {

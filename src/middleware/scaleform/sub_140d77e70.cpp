@@ -33,16 +33,16 @@ extern "C" void GString_Clear(unsigned long long* s);  // 140cfe280
 extern "C" void* sub_140d77e70(GFxStream* self, void* pbuffer, int bufSize, void* pheap, void* plog, GFxParseControl* pparseControl) {
     GVClass_141a2dab0* p = (GVClass_141a2dab0*)self;
     *(void**)p = GFxStream_vftable;
-    p->unk20 = 0;
-    GFxValue_ctor_fcc30(&p->unk30, pheap);
+    p->file = 0;
+    GFxValue_ctor_fcc30(&p->fileName, pheap);
     p->unk60 = pbuffer;
     if (!pbuffer)
         bufSize = 0;
-    p->unk68 = bufSize;
-    void* unk20 = p->unk20;
+    p->bufferSize = bufSize;
+    void* unk20 = p->file;
     if (unk20)
         RefCountImpl_Release(unk20);
-    p->unk20 = 0;
+    p->file = 0;
     p->unk08 = plog;
     p->unk10 = pparseControl;
     int parseFlags;
@@ -52,10 +52,10 @@ extern "C" void* sub_140d77e70(GFxStream* self, void* pbuffer, int bufSize, void
         parseFlags = 0;
     p->unk18 = parseFlags;
     p->unk28 = 0;
-    GString_Clear((unsigned long long*)&p->unk30);
+    GString_Clear((unsigned long long*)&p->fileName);
     *(unsigned long long*)((Struct_140d77e70_p*)p)->unk44 = 0;
     p->unk40 = 0;
-    int unk68 = p->unk68;
+    int unk68 = p->bufferSize;
     p->unk50 = unk68;
     p->unk54 = unk68;
     p->unk4C = 0;

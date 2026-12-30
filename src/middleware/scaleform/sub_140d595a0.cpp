@@ -54,21 +54,21 @@ extern "C" long long sub_140d595a0(void* objHandle /* src: GUESS (medium) */, St
     GASObject_ForEachChild_GC((long long)objHandle, (long long)collector);
     GASFunctionRefBase_ForEachChild_GC_15850(&objRec->unk80, collector);
     result = GASFunctionRefBase_ForEachChild_GC_15850(&objRec->unk98, collector);
-    arrayHolder = (Struct_140d595a0_v5*)objRec->unkB0;
+    arrayHolder = (Struct_140d595a0_v5*)objRec->childObjects;
     if (arrayHolder) {
         entryCount = arrayHolder->entryCount;
         for (i = 0; i < entryCount; ++i) {
-            result = ((long long*)(*(char**)(objRec->unkB0)))[i];
+            result = ((long long*)(*(char**)(objRec->childObjects)))[i];
             if (result) {
                 Struct_140d595a0* r = (Struct_140d595a0*)result;
-                --*(int*)&r->unk10;
-                if ((r->unk10 & 0x8000000u) == 0) {
-                    *(long long*)&r->unk18 = collectorRec->lastNode->unk08->unk18;
-                    r->unk08 = collectorRec->lastNode->unk08;
+                --*(int*)&r->refCountAndFlags;
+                if ((r->refCountAndFlags & 0x8000000u) == 0) {
+                    *(long long*)&r->prev = collectorRec->lastNode->unk08->unk18;
+                    r->next = collectorRec->lastNode->unk08;
                     collectorRec->lastNode->unk08->unk18 = result;
                     *(long long*)&collectorRec->lastNode->unk08 = result;
                     *(long long*)&collectorRec->lastNode = result;
-                    r->unk10 |= 0x8000000u;
+                    r->refCountAndFlags |= 0x8000000u;
                 }
             }
         }

@@ -87,23 +87,23 @@ void PackageList::AddPackage(void* value__p) {
 Struct_1404a2c50* PackageList::FreePackageList() {
     SKD_FN(1404a2c50);
     Struct_1404a2c50* list /* src: GUESS (medium) */ = (Struct_1404a2c50*)this;
-    Struct_1404a2c50* node = list->unk08;  // src: GUESS (medium)
+    Struct_1404a2c50* node = list->next;  // src: GUESS (medium)
     void* linkSlot = 0;  // src: GUESS (medium)
     if (node) {
         do {
-            linkSlot = &node->unk08;
-            node = node->unk08;
+            linkSlot = &node->next;
+            node = node->next;
             *(void**)linkSlot = 0;
-            Struct_1404a2c50* cur = list->unk08;  // src: GUESS (low)
+            Struct_1404a2c50* cur = list->next;  // src: GUESS (low)
             if (cur) {
                 BSSimpleList_RemoveAll_a32a0(cur, 0, 0);
                 operator_delete_sized(cur, 0x10);
             }
-            list->unk08 = node;
+            list->next = node;
         } while (node);
-        list->unk00 = 0;
+        list->package = 0;
     } else {
-        list->unk00 = 0;
+        list->package = 0;
     }
     return (Struct_1404a2c50*)linkSlot;  // src: GUESS (low)
 }
@@ -115,32 +115,32 @@ Struct_1404a2c50* PackageList::Copy(Struct_1404a2c50* cursor /* src: GUESS (medi
     SKD_FN(1404a2f10);
     Struct_1404a2c50* list /* src: GUESS (medium) list head */ = (Struct_1404a2c50*)this;
     Struct_1404a2c50* node = (Struct_1404a2c50*)((void* (*)(void* list))PackageList_FreePackageList)(list);  // src: GUESS (medium) last allocated or walked node
-    if (cursor->unk08 || cursor->unk00) {
+    if (cursor->next || cursor->package) {
         do {
-            Opaque_1404a2f10_value* value = (Opaque_1404a2f10_value*)(cursor->unk00);  // src: GUESS (medium) chain value to append
+            Opaque_1404a2f10_value* value = (Opaque_1404a2f10_value*)(cursor->package);  // src: GUESS (medium) chain value to append
             if (value) {
                 Struct_1404a2c50* tail = list;  // src: GUESS (medium) last node of list
-                node = list->unk08;
-                for (; node; node = node->unk08)
+                node = list->next;
+                for (; node; node = node->next)
                     tail = node;
-                if (tail->unk00) {
+                if (tail->package) {
                     // one-time init of the memory manager slot
                     if (MemoryManager_Instance_uiinitFence != 2)
                         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                     node = (Struct_1404a2c50*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (low)
                     if (node) {
-                        node->unk00 = value;
-                        node->unk08 = 0;
-                        tail->unk08 = node;
+                        node->package = value;
+                        node->next = 0;
+                        tail->next = node;
                     } else {
                         node = 0;
-                        tail->unk08 = 0;
+                        tail->next = 0;
                     }
                 } else {
-                    tail->unk00 = value;
+                    tail->package = value;
                 }
             }
-            cursor = cursor->unk08;
+            cursor = cursor->next;
         } while (cursor);
     }
     return node;  // src: GUESS (low)

@@ -41,16 +41,16 @@ struct TrianglePathWaterAndLedgeSplitter : public ITrianglePathSplitter {
     float actorRadius;                        // 10  // src: FO4_PDB +0x10 (old: unk10)
     uint8_t arcParameters[20];                // 14  std::uint8_t [0x14]  // src: FO4_PDB (confidence: high) TrianglePathWaterAndLedgeSplitter::ArcParameters (block passed by address to the node generators, 20 bytes)
     uint64_t scrapAllocatedValidators;        // 28  std::uint64_t  // src: FO4_PDB (confidence: high) TrianglePathWaterAndLedgeSplitter::ScrapAllocatedValidators (array that receives each segment's ray validator)
-    uint64_t unk30;                           // 30  std::uint64_t
+    uint64_t validators;                      // 30  std::uint64_t  // src: GUESS (confidence: medium) (array of the scrap allocated validators)
     uint32_t unk38;                           // 38  std::uint32_t
     unsigned char _pad_3C[0x4];
-    uint32_t unk40;                           // 40  std::uint32_t
+    uint32_t validatorCount;                  // 40  std::uint32_t  // src: GUESS (confidence: medium) (bounds the loop that destroys the validators)
     unsigned char _pad_44[0x4];
     uint64_t scrapAllocatedGenerators;        // 48  std::uint64_t  // src: FO4_PDB (confidence: high) TrianglePathWaterAndLedgeSplitter::ScrapAllocatedGenerators (array that receives each segment's node generator)
-    uint64_t unk50;                           // 50  std::uint64_t
+    uint64_t generators;                      // 50  std::uint64_t  // src: GUESS (confidence: medium) (array of the scrap allocated generators)
     uint32_t unk58;                           // 58  std::uint32_t
     unsigned char _pad_5C[0x4];
-    uint32_t unk60;                           // 60  std::uint32_t
+    uint32_t generatorCount;                  // 60  std::uint32_t  // src: GUESS (confidence: medium) (bounds the loop that destroys the generators)
     unsigned char _pad_64[0x4];
 
     // ---- class methods (classhdr.py) ----
@@ -65,10 +65,10 @@ static_assert(offsetof(TrianglePathWaterAndLedgeSplitter, request) == 0x08, "Tri
 static_assert(offsetof(TrianglePathWaterAndLedgeSplitter, actorRadius) == 0x10, "TrianglePathWaterAndLedgeSplitter layout");
 static_assert(offsetof(TrianglePathWaterAndLedgeSplitter, arcParameters) == 0x14, "TrianglePathWaterAndLedgeSplitter layout");
 static_assert(offsetof(TrianglePathWaterAndLedgeSplitter, scrapAllocatedValidators) == 0x28, "TrianglePathWaterAndLedgeSplitter layout");
-static_assert(offsetof(TrianglePathWaterAndLedgeSplitter, unk30) == 0x30, "TrianglePathWaterAndLedgeSplitter layout");
+static_assert(offsetof(TrianglePathWaterAndLedgeSplitter, validators) == 0x30, "TrianglePathWaterAndLedgeSplitter layout");
 static_assert(offsetof(TrianglePathWaterAndLedgeSplitter, unk38) == 0x38, "TrianglePathWaterAndLedgeSplitter layout");
-static_assert(offsetof(TrianglePathWaterAndLedgeSplitter, unk40) == 0x40, "TrianglePathWaterAndLedgeSplitter layout");
+static_assert(offsetof(TrianglePathWaterAndLedgeSplitter, validatorCount) == 0x40, "TrianglePathWaterAndLedgeSplitter layout");
 static_assert(offsetof(TrianglePathWaterAndLedgeSplitter, scrapAllocatedGenerators) == 0x48, "TrianglePathWaterAndLedgeSplitter layout");
-static_assert(offsetof(TrianglePathWaterAndLedgeSplitter, unk50) == 0x50, "TrianglePathWaterAndLedgeSplitter layout");
+static_assert(offsetof(TrianglePathWaterAndLedgeSplitter, generators) == 0x50, "TrianglePathWaterAndLedgeSplitter layout");
 static_assert(offsetof(TrianglePathWaterAndLedgeSplitter, unk58) == 0x58, "TrianglePathWaterAndLedgeSplitter layout");
-static_assert(offsetof(TrianglePathWaterAndLedgeSplitter, unk60) == 0x60, "TrianglePathWaterAndLedgeSplitter layout");
+static_assert(offsetof(TrianglePathWaterAndLedgeSplitter, generatorCount) == 0x60, "TrianglePathWaterAndLedgeSplitter layout");

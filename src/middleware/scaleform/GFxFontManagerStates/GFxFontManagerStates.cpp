@@ -23,43 +23,43 @@ unsigned char GFxFontManagerStates::CheckStateChange(long long newPtr18 /* src: 
     SKD_FN(140dfaed0);
     GVClass_141a2ac20* self = (GVClass_141a2ac20*)this;
     unsigned char changed = 0;  // src: GUESS (medium)
-    long long cur = (long long)self->unk18;  // src: GUESS (medium)
+    long long cur = (long long)self->fontLib;  // src: GUESS (medium)
     if (cur != newPtr18) {
         if (newPtr18 != 0) {
             RefCountImpl_AddRef((void*)newPtr18);
-            cur = (long long)self->unk18;
+            cur = (long long)self->fontLib;
         }
         if (cur != 0) RefCountImpl_Release((void*)cur);
-        *(long long*)&self->unk18 = newPtr18;
+        *(long long*)&self->fontLib = newPtr18;
     }
-    cur = (long long)self->unk20;
+    cur = (long long)self->fontMap;
     if (cur != newPtr20) {
         changed = 1;
         if (newPtr20 != 0) {
             RefCountImpl_AddRef((void*)newPtr20);
-            cur = (long long)self->unk20;
+            cur = (long long)self->fontMap;
         }
         if (cur != 0) RefCountImpl_Release((void*)cur);
-        *(long long*)&self->unk20 = newPtr20;
+        *(long long*)&self->fontMap = newPtr20;
     }
-    cur = (long long)self->unk28;
+    cur = (long long)self->translator;
     if (cur != newPtr28) {
         changed = changed | 2;
         if (newPtr28 != 0) {
             RefCountImpl_AddRef((void*)newPtr28);
-            cur = (long long)self->unk28;
+            cur = (long long)self->translator;
         }
         if (cur != 0) RefCountImpl_Release((void*)cur);
-        *(long long*)&self->unk28 = newPtr28;
+        *(long long*)&self->translator = newPtr28;
     }
-    cur = (long long)self->unk30;
+    cur = (long long)self->fontTable;
     if (cur != newPtr30) {
         if (newPtr30 != 0) {
             RefCountImpl_AddRef((void*)newPtr30);
-            cur = (long long)self->unk30;
+            cur = (long long)self->fontTable;
         }
         if (cur != 0) RefCountImpl_Release((void*)cur);
-        *(long long*)&self->unk30 = newPtr30;
+        *(long long*)&self->fontTable = newPtr30;
         changed = 3;
     }
     return changed;  // src: GUESS (low)

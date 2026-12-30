@@ -19,11 +19,11 @@ extern "C" char vtbl_141a2d280[];
 extern "C" char vtbl_141a279a8[];
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void sub_140d70780(Struct_140d70d40* self) {
-    unsigned long long n = self->unk40;
+    unsigned long long n = self->recordCount;
     (*(void**)self) = vtbl_141a2d280;
     unsigned long long off = 0;
     for (unsigned long long i = 0; i < n; i++, off += 0x18) {
-        char* e = (i < 0x10) ? (char*)self + 0x60 : (char*)self->unk48 - 0x180;
+        char* e = (i < 0x10) ? (char*)self + 0x60 : (char*)self->heapRecords - 0x180;
         e += off;
         if (F_(int, e, 0) == 2 && *(char*)&((Struct_140d70780_140d70780*)e)->unk10) {
             char* o = ((Struct_140d70780_140d70780*)e)->unk08;
@@ -34,6 +34,6 @@ extern "C" void sub_140d70780(Struct_140d70d40* self) {
             }
         }
     }
-    VF_(GMemory_pGlobalHeap, 0x60, void (*)(void*, void*))(GMemory_pGlobalHeap, self->unk48);
+    VF_(GMemory_pGlobalHeap, 0x60, void (*)(void*, void*))(GMemory_pGlobalHeap, self->heapRecords);
     (*(void**)self) = vtbl_141a279a8;
 }

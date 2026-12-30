@@ -7,19 +7,19 @@ extern "C" int* crt_errno(void);  // 1415a986a
 
 // sub_140eaa9a0: ftell on a1->FILE with errno-based error status at a1+0x2c
 extern "C" long long sub_140eaa9a0(GFILEFile* self) {
-    int filePosition = ftell_a9a32(self->unk20);
+    int filePosition = ftell_a9a32(self->fileHandle);
     s64 result = filePosition;
     if (filePosition < 0) {
         if (*crt_errno() == 2) {
-            self->unk2C = 0x1001;
+            self->errorCode = 0x1001;
             return result;
         }
         if (*crt_errno() != 0xD && *crt_errno() != 1) {
             int z = (*crt_errno() == 0x1C);
-            self->unk2C = z + 0x1003;
+            self->errorCode = z + 0x1003;
             return result;
         }
-        self->unk2C = 0x1002;
+        self->errorCode = 0x1002;
     }
     return result;
 }

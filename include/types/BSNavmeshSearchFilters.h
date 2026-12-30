@@ -47,7 +47,7 @@ struct BSNavmeshSearchFilters : public INavmeshSearchFilterSet {
     unsigned char _pad_15C[0x4];
     void* triangleCostStorage;                // 160  // src: GUESS (confidence: medium) (inline buffer or heap pointer of the per flag cost multipliers)
     unsigned char _pad_168[0x28];
-    clib::BSTArray<void> unk190;              // 190  BSTArray<void>
+    clib::BSTArray<void> triangleCosts;       // 190  BSTArray<void>  // src: GUESS (confidence: low) (its size bounds the loop over the triangle costs)
     uint32_t triangleFlagsFilterMustHaveFlags; // 1A8  std::uint32_t  // src: FO4_PDB (confidence: high) BSNavmeshSearchFilters::TriangleFlagsFilter.FlagFilters.uiMustHaveFlags (CanCrossEdge rejects a triangle lacking these flags)
     uint32_t triangleFlagsFilterCantHaveFlags; // 1AC  std::uint32_t  // src: FO4_PDB (confidence: high) BSNavmeshSearchFilters::TriangleFlagsFilter.FlagFilters.uiCantHaveFlags (CanCrossEdge rejects a triangle having any of these flags)
     Struct_1407a9f20* avoidNodeFilterAvoidNodes; // 1B0  (retail code: Struct_1407a9f20)  // src: FO4_PDB (confidence: high) BSNavmeshSearchFilters::AvoidNodeFilter.spAvoidNodes (counted avoid node array taken from the request in the constructor)
@@ -73,7 +73,7 @@ static_assert(offsetof(BSNavmeshSearchFilters, badNodeFilterBadNodes) == 0x148, 
 static_assert(offsetof(BSNavmeshSearchFilters, badTriangleMultiplier) == 0x150, "BSNavmeshSearchFilters layout");
 static_assert(offsetof(BSNavmeshSearchFilters, triangleCostCapacity) == 0x158, "BSNavmeshSearchFilters layout");
 static_assert(offsetof(BSNavmeshSearchFilters, triangleCostStorage) == 0x160, "BSNavmeshSearchFilters layout");
-static_assert(offsetof(BSNavmeshSearchFilters, unk190) == 0x190, "BSNavmeshSearchFilters layout");
+static_assert(offsetof(BSNavmeshSearchFilters, triangleCosts) == 0x190, "BSNavmeshSearchFilters layout");
 static_assert(offsetof(BSNavmeshSearchFilters, triangleFlagsFilterMustHaveFlags) == 0x1A8, "BSNavmeshSearchFilters layout");
 static_assert(offsetof(BSNavmeshSearchFilters, triangleFlagsFilterCantHaveFlags) == 0x1AC, "BSNavmeshSearchFilters layout");
 static_assert(offsetof(BSNavmeshSearchFilters, avoidNodeFilterAvoidNodes) == 0x1B0, "BSNavmeshSearchFilters layout");

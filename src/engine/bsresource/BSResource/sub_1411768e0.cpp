@@ -59,14 +59,14 @@ extern "C" unsigned sub_1411768e0(BSResourceLoadContext* ctx /* src: GUESS (low)
     char* published = 0;  // entry we handed back to the caller (src: GUESS (low))
     Opaque_1411768e0_loaded* loaded = 0;  // result of the lookup or loader (src: GUESS (low))
     char* held = 0;  // reference we hold while trying to publish (src: GUESS (low))
-    char* cur = (char*)cacheSlot->unk20;  // src: GUESS (low)
+    char* cur = (char*)cacheSlot->stream;  // src: GUESS (low)
     if (cur) {
         held = cur;
         AddRef((BSResource__StreamBase*)held);
     }
     for (;;) {
-        char* observed = (char*)cacheSlot->unk20;  // src: GUESS (low)
-        char* prev = (char*)_InterlockedCompareExchange64((volatile long long*)&cacheSlot->unk20, (long long)held, (long long)observed);  // src: GUESS (low)
+        char* observed = (char*)cacheSlot->stream;  // src: GUESS (low)
+        char* prev = (char*)_InterlockedCompareExchange64((volatile long long*)&cacheSlot->stream, (long long)held, (long long)observed);  // src: GUESS (low)
         if (prev) {
             AddRef((BSResource__StreamBase*)prev);
             published = prev;

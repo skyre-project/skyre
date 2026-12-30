@@ -201,10 +201,10 @@ void BGSProcedureWander::InitActorLocation(Struct_140494b80* arContext /* name s
 void* BGSProcedureWander::InitExecState(void* arContext /* name src: FO4_PDB */) {
     SKD_FN(140494c00);
     Struct_140469c20* state = ((Struct_1404696e0*)arContext)->execState;  // src: GUESS (low) [retyped member Struct_1404696e0: GUESS (confidence: low), read off the code]
-    char* child = (char*)state->unk08;  // src: GUESS (low)
+    char* child = (char*)state->location;  // src: GUESS (low)
     // Refresh the cached flag when there is no active child node.
     if (!child || !((unsigned char (*)(void*))(*(IAIWorldLocation_vtbl**)child)->IsValid)(child)) {
-        this->AllocateLocation((Struct_1404696e0*)arContext, 0, (s64*)&state->unk08);
+        this->AllocateLocation((Struct_1404696e0*)arContext, 0, (s64*)&state->location);
         Struct_140494aa0_entry* entry = (Struct_140494aa0_entry*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 1u, (Struct_14044bcd0*)((Struct_140494c00_arContext*)(*(char**)arContext))->parameterContext);  // src: GUESS (low)
         unsigned char flag = 0;  // src: GUESS (low)
         if (entry)

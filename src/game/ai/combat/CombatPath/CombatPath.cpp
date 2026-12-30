@@ -1045,26 +1045,26 @@ long long CombatPath::AddPathRecord(unsigned* record /* src: GUESS (medium) */) 
             holder = (Struct_1407a9f20*)newHolder;
             if (newHolder) {
                 BSTArrayHeapAllocator_ctor((char*)newHolder);
-                BSTArrayBase_ctor((char*)&holder->unk10);
-                holder->unk18 = 0;
+                BSTArrayBase_ctor((char*)&holder->entryCount);
+                holder->refCount = 0;
             } else {
                 holder = 0;
             }
             if (holder)
-                _InterlockedIncrement((volatile long*)&holder->unk18);
+                _InterlockedIncrement((volatile long*)&holder->refCount);
             Struct_1407a9f20* oldHolder = (Struct_1407a9f20*)ownerRef->pathRecords;  // src: GUESS (medium) [retyped oldHolder -> Struct_1407a9f20: GUESS (confidence: low), read off the code]
             if (oldHolder != holder) {
                 if (holder)
-                    _InterlockedIncrement((volatile long*)&holder->unk18);
+                    _InterlockedIncrement((volatile long*)&holder->refCount);
                 ownerRef->pathRecords = (char*)holder;
                 // drop the owner's previous holder ref; free it when the last ref goes
-                if (oldHolder && _InterlockedExchangeAdd((volatile long*)&oldHolder->unk18, -1) == 1) {
+                if (oldHolder && _InterlockedExchangeAdd((volatile long*)&oldHolder->refCount, -1) == 1) {
                     BSTArray_dtor_6cf60((long long*)oldHolder);
                     ((void (*)(void*, unsigned long long))operator_delete_sized)(oldHolder, 0x20);  // retail frees (p, size); this was sub_1415a743c() with no arguments
                 }
             }
             // release the local ref taken above
-            if (holder && _InterlockedExchangeAdd((volatile long*)&holder->unk18, -1) == 1) {
+            if (holder && _InterlockedExchangeAdd((volatile long*)&holder->refCount, -1) == 1) {
                 BSTArray_dtor_6cf60((long long*)holder);
                 ((void (*)(void*, unsigned long long))operator_delete_sized)(holder, 0x20);  // retail frees (p, size); this was sub_1415a743c() with no arguments
             }
@@ -1072,11 +1072,11 @@ long long CombatPath::AddPathRecord(unsigned* record /* src: GUESS (medium) */) 
         void* allocFunctor[2];  // src: GUESS (medium)
         allocFunctor[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         allocFunctor[1] = holder;
-        unsigned slot = BSTArrayBase_AddUninitialized(&holder->unk10, (IAllocatorFunctor*)allocFunctor,  // src: GUESS (low)
+        unsigned slot = BSTArrayBase_AddUninitialized(&holder->entryCount, (IAllocatorFunctor*)allocFunctor,  // src: GUESS (low)
                                                       holder->unk08, 0x24);  // src: GUESS (medium)
         retVal = slot;
         if (slot != 0xFFFFFFFFu) {
-            char* data = (char*)holder->unk00;  // src: GUESS (medium)
+            char* data = (char*)holder->entries;  // src: GUESS (medium)
             unsigned long long index9 = 9ULL * slot;  // src: GUESS (low)
             Struct_1408d9320_dst* dst = (Struct_1408d9320_dst*)&((Struct_1407a9f20_unk00_el*)data)[index9];  // src: GUESS (low)
             dst->unk00 = record[0];

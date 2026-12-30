@@ -15,11 +15,11 @@ static_assert(sizeof(Struct_140c81a90_self) == 0x20, "Struct_140c81a90_self layo
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" __int64 sub_140c81a90(hkpSphereSphereAgent* p, __int64 a2) {
     hkpSphereSphereAgent* self = p;
-    __int64 contactId = (self->unk18);
+    __int64 contactId = (self->contactPointId);
     if ((unsigned short)contactId != 0xFFFF) {
         hkpContactMgr* sub = (hkpContactMgr*)self->contactMgr;
         ((void (*)(hkpContactMgr*, __int64, __int64))(*(const hkpContactMgr_vtbl**)sub)->removeContactPointImpl)(sub, contactId, a2);
-        (self->unk18) = 0xFFFF;
+        (self->contactPointId) = 0xFFFF;
     }
     return ((__int64 (*)(void*, __int64, __int64))(*(hkpSphereSphereAgent_vtbl**)p)->__vecDelDtor)(p, 1, a2);
 }

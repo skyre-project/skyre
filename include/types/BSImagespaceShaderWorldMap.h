@@ -73,7 +73,7 @@ static_assert(offsetof(BSImagespaceShaderWorldMap, effectParams) == 0xB8, "BSIma
 static_assert(offsetof(BSImagespaceShaderWorldMap, effectTextures) == 0xD0, "BSImagespaceShaderWorldMap layout");
 static_assert(offsetof(BSImagespaceShaderWorldMap, effectInputs) == 0xE8, "BSImagespaceShaderWorldMap layout");
 static_assert(offsetof(BSImagespaceShaderWorldMap, effectOutput) == 0x100, "BSImagespaceShaderWorldMap layout");
-static_assert(offsetof(BSImagespaceShaderWorldMap, unk88) == 0x118, "BSImagespaceShaderWorldMap layout");
+static_assert(offsetof(BSImagespaceShaderWorldMap, usesDynamicResolution) == 0x118, "BSImagespaceShaderWorldMap layout");
 static_assert(offsetof(BSImagespaceShaderWorldMap, pad89) == 0x119, "BSImagespaceShaderWorldMap layout");
 static_assert(offsetof(BSImagespaceShaderWorldMap, pad8A) == 0x11A, "BSImagespaceShaderWorldMap layout");
 static_assert(offsetof(BSImagespaceShaderWorldMap, pad8C) == 0x11C, "BSImagespaceShaderWorldMap layout");

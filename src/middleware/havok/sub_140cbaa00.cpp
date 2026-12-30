@@ -72,7 +72,7 @@ struct Probe {  // 0x30 byte scratch (rbp-0x20)
     long long q;
 };
 inline bool stopKind(char* m) {
-    return *(unsigned char*)&((Struct_140cbaa00*)m)->unk18 == 0x1a || (unsigned char)(*(unsigned char*)&((Struct_140cbaa00*)m)->unk19 - 0x1c) <= 1u;
+    return *(unsigned char*)&((Struct_140cbaa00*)m)->memberType == 0x1a || (unsigned char)(*(unsigned char*)&((Struct_140cbaa00*)m)->memberSubtype - 0x1c) <= 1u;
 }
 }  // namespace
 
@@ -89,9 +89,9 @@ extern "C" int sub_140cbaa00(Struct_140cbd6e0* nativeCtx /* src: GUESS (low) */,
             for (;;) {
                 Struct_140cbaa00* v8 = (Struct_140cbaa00*)hkClass_getDeclaredMember(walkClass, memberIdx);
                 Struct_140cbaa00_v9* nativeSlot = (Struct_140cbaa00_v9*)(destination + v8->unk1E);
-                int kind = v8->unk18;
+                int kind = v8->memberType;
                 bool process = false;
-                if (sub_140c5aeb0(dataObject, v8->unk00)) {
+                if (sub_140c5aeb0(dataObject, v8->memberName)) {
                     process = true;
                 } else {
                     Probe pr;
@@ -101,27 +101,27 @@ extern "C" int sub_140cbaa00(Struct_140cbd6e0* nativeCtx /* src: GUESS (low) */,
                     pr.c = 0;
                     pr.d = 0;
                     pr.q = 0;
-                    void* key = v8->unk00;
+                    void* key = v8->memberName;
                     int idx = sub_140c5b550(hkDataObject_getClass(dataObject, h1), key);
                     hkDataClass_dtor(h1);
                     if (idx > -1) {
                         sub_140c5b540(hkDataObject_getClass(dataObject, h2), idx, &pr);
                         hkDataClass_dtor(h2);
                     }
-                    if (v8->unk18 == 0x16) ((Struct_140cbaa00_v9_2*)nativeSlot)->capacityAndFlags = 0x80000000;
+                    if (v8->memberType == 0x16) ((Struct_140cbaa00_v9_2*)nativeSlot)->capacityAndFlags = 0x80000000;
                     if (idx > -1 && pr.q)
                         process = true;
-                    else if (kind == 0x19 && (v8->unk1C & 0x400) == 0)
+                    else if (kind == 0x19 && (v8->memberFlags & 0x400) == 0)
                         process = true;
                 }
                 if (process) {
                     alignas(16) char holder[16];
-                    hkDataObject_at_5ad50(dataObject, holder, v8->unk00);
+                    hkDataObject_at_5ad50(dataObject, holder, v8->memberName);
                     int dv = hkClassMember_getCstyleArraySize((char*)v8);
                     int div = 1;
                     if (dv) div = dv;
                     int quot = hkClassMember_getSizeInBytes(v8) / div;
-                    int flag = (~(unsigned)v8->unk1C >> 9) & 1;
+                    int flag = (~(unsigned)v8->memberFlags >> 9) & 1;
                     char buf[16];
                     char hh[8];
                     char h2[8];
@@ -172,7 +172,7 @@ extern "C" int sub_140cbaa00(Struct_140cbd6e0* nativeCtx /* src: GUESS (low) */,
                         }
                         break;
                     case 0x14: {
-                        unsigned char sub = v8->unk19;
+                        unsigned char sub = v8->memberSubtype;
                         if (sub == 2) {
                             if (div == 1) {
                                 setResult = hkDataObjectToNative_setNativeValue(nativeCtx, (char*)nativeSlot, 0x1d, holder, 0, flag, pending);

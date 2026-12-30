@@ -13,18 +13,18 @@ struct Struct_140a99040 {
     void* unk00;                              // 00
     int32_t unk08;                            // 08  std::int32_t
     unsigned char _pad_C[0x4];
-    void* unk10;                              // 10
+    void* pendingBuffer;                      // 10  // src: GUESS (confidence: medium) (output buffer allocated and copied)
     uint32_t unk18;                           // 18  std::uint32_t
     unsigned char _pad_1C[0x4];
-    void* unk20;                              // 20
-    uint32_t unk28;                           // 28  std::uint32_t
+    void* pendingOutput;                      // 20  // src: GUESS (confidence: medium) (next byte to copy out of the buffer)
+    uint32_t pendingCount;                    // 28  std::uint32_t  // src: GUESS (confidence: medium) (bytes still to copy out, output resets at zero)
     unsigned char _pad_2C[0x18];
-    uint32_t unk44;                           // 44  std::uint32_t
+    uint32_t windowSize;                      // 44  std::uint32_t  // src: GUESS (confidence: medium) (size used to allocate the window)
     unsigned char _pad_48[0x8];
-    void* unk50;                              // 50
+    void* window;                             // 50  // src: GUESS (confidence: medium) (window copied from the source state)
     unsigned char _pad_58[0x8];
-    void* unk60;                              // 60
-    void* unk68;                              // 68
+    void* prevLinks;                          // 60  // src: GUESS (confidence: medium) (link table with one entry per window position)
+    void* hashTable;                          // 68  // src: GUESS (confidence: medium) (hash table copied from the source state)
     unsigned char _pad_70[0x4];
     uint32_t unk74;                           // 74  std::uint32_t
     unsigned char _pad_78[0x44];
@@ -46,14 +46,14 @@ struct Struct_140a99040 {
 static_assert(sizeof(Struct_140a99040) == 0x1700, "Struct_140a99040 layout");
 static_assert(offsetof(Struct_140a99040, unk00) == 0x00, "Struct_140a99040 layout");
 static_assert(offsetof(Struct_140a99040, unk08) == 0x08, "Struct_140a99040 layout");
-static_assert(offsetof(Struct_140a99040, unk10) == 0x10, "Struct_140a99040 layout");
+static_assert(offsetof(Struct_140a99040, pendingBuffer) == 0x10, "Struct_140a99040 layout");
 static_assert(offsetof(Struct_140a99040, unk18) == 0x18, "Struct_140a99040 layout");
-static_assert(offsetof(Struct_140a99040, unk20) == 0x20, "Struct_140a99040 layout");
-static_assert(offsetof(Struct_140a99040, unk28) == 0x28, "Struct_140a99040 layout");
-static_assert(offsetof(Struct_140a99040, unk44) == 0x44, "Struct_140a99040 layout");
-static_assert(offsetof(Struct_140a99040, unk50) == 0x50, "Struct_140a99040 layout");
-static_assert(offsetof(Struct_140a99040, unk60) == 0x60, "Struct_140a99040 layout");
-static_assert(offsetof(Struct_140a99040, unk68) == 0x68, "Struct_140a99040 layout");
+static_assert(offsetof(Struct_140a99040, pendingOutput) == 0x20, "Struct_140a99040 layout");
+static_assert(offsetof(Struct_140a99040, pendingCount) == 0x28, "Struct_140a99040 layout");
+static_assert(offsetof(Struct_140a99040, windowSize) == 0x44, "Struct_140a99040 layout");
+static_assert(offsetof(Struct_140a99040, window) == 0x50, "Struct_140a99040 layout");
+static_assert(offsetof(Struct_140a99040, prevLinks) == 0x60, "Struct_140a99040 layout");
+static_assert(offsetof(Struct_140a99040, hashTable) == 0x68, "Struct_140a99040 layout");
 static_assert(offsetof(Struct_140a99040, unk74) == 0x74, "Struct_140a99040 layout");
 static_assert(offsetof(Struct_140a99040, unkBC) == 0xBC, "Struct_140a99040 layout");
 static_assert(offsetof(Struct_140a99040, unk9B0) == 0x9B0, "Struct_140a99040 layout");

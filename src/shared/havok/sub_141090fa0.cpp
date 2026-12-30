@@ -17,9 +17,9 @@ extern "C" long long sub_141090fa0(bhkRefObject* self, Struct_141093370* out /* 
     Struct_141090fa0_value* value = (Struct_141090fa0_value*)self->referencedObject;  // src: GUESS (low)
     if (value) {
         value = (Struct_141090fa0_value*)value->unk30;
-        out->unk08 = (long long)value;
+        out->entity = (long long)value;
     } else {
-        out->unk08 = 0;
+        out->entity = 0;
     }
     return (long long)value;  // src: GUESS (low)
 }

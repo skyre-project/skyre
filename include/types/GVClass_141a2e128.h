@@ -22,9 +22,9 @@ struct GVClass_141a2e128 {
     const GVClass_141a2e128_vtbl* vtbl;
     };
     void* unk08;                              // 08
-    uint64_t unk10;                           // 10
+    uint64_t userLimit;                       // 10  // src: GUESS (confidence: medium) (upper bound the new heap limit may not pass, read as user limit)
     uint64_t unk18;                           // 18
-    uint64_t unk20;                           // 20
+    uint64_t currentLimit;                    // 20  // src: GUESS (confidence: medium) (last heap limit, stored from the heap after setting it)
     float unk28;                              // 28
     unsigned char _pad_2C[0x4];
 };
@@ -32,7 +32,7 @@ struct GVClass_141a2e128 {
 static_assert(sizeof(GVClass_141a2e128) == 0x30, "GVClass_141a2e128 layout");
 static_assert(offsetof(GVClass_141a2e128, __vftable) == 0x00, "GVClass_141a2e128 layout");
 static_assert(offsetof(GVClass_141a2e128, unk08) == 0x08, "GVClass_141a2e128 layout");
-static_assert(offsetof(GVClass_141a2e128, unk10) == 0x10, "GVClass_141a2e128 layout");
+static_assert(offsetof(GVClass_141a2e128, userLimit) == 0x10, "GVClass_141a2e128 layout");
 static_assert(offsetof(GVClass_141a2e128, unk18) == 0x18, "GVClass_141a2e128 layout");
-static_assert(offsetof(GVClass_141a2e128, unk20) == 0x20, "GVClass_141a2e128 layout");
+static_assert(offsetof(GVClass_141a2e128, currentLimit) == 0x20, "GVClass_141a2e128 layout");
 static_assert(offsetof(GVClass_141a2e128, unk28) == 0x28, "GVClass_141a2e128 layout");

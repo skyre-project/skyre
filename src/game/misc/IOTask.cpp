@@ -24,7 +24,7 @@ IOTask* IOTask::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */)
 void IOTask::GenerateKey() {
     SKD_FN(140fc6680);
     unsigned long long serialLo = (unsigned short)(_InterlockedExchangeAdd(&IOTask_iStaticCounter, 1) + 1);  // src: GUESS (medium) (low 16 bits of global counter)
-    unsigned long long oldByte2 = (unsigned char)((long long)(unsigned int)this->unk10 >> 16);  // src: GUESS (medium) (byte 2 of previous id dword)
+    unsigned long long oldByte2 = (unsigned char)((long long)(unsigned int)this->priority >> 16);  // src: GUESS (medium) (byte 2 of previous id dword)
     unsigned int serialHi = _InterlockedExchangeAdd(&IOTask_iStaticOffset, 1) + 1;  // src: GUESS (medium) (high 32 bits from second global counter)
-    *(uint64_t*)&this->unk10 = ((((unsigned long long)serialHi + 0x300000000ULL << 8) + oldByte2) << 16) + serialLo;
+    *(uint64_t*)&this->priority = ((((unsigned long long)serialHi + 0x300000000ULL << 8) + oldByte2) << 16) + serialLo;
 }

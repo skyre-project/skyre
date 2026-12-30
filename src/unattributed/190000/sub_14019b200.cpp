@@ -29,7 +29,7 @@ extern "C" BOOL sub_14019b200(Struct_14019b200_self* self /* src: GUESS (medium)
         Struct_14019c840* entry = (Struct_14019c840*)*(char**)((char*)self->table + 16 * index + 8);  // src: GUESS (medium)
         if (entry) {
             // wait until the entry's busy counter at +0x18 drains
-            while (entry->unk18)
+            while (entry->retiredCount)
                 LockFreeQueue_FreeRetiredNodes(entry);
             operator_delete_sized(entry, 0x28);
         }

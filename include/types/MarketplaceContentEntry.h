@@ -29,7 +29,7 @@ struct MarketplaceContentEntry {
     uint8_t unkD8;                            // D8  std::uint8_t
     uint8_t unkD9;                            // D9  std::uint8_t
     uint8_t unkDA;                            // DA  std::uint8_t
-    uint8_t unkDB;                            // DB  std::uint8_t
+    uint8_t isOwned;                          // DB  std::uint8_t  // src: GUESS (confidence: medium) (setter named so, price is hidden when set)
     uint8_t unkDC;                            // DC  std::uint8_t
     uint8_t unkDD;                            // DD  std::uint8_t
     uint8_t unkDE;                            // DE  std::uint8_t
@@ -37,7 +37,7 @@ struct MarketplaceContentEntry {
     uint8_t unkE1;                            // E1  std::uint8_t
     uint8_t unkE2;                            // E2  std::uint8_t
     uint8_t unkE3;                            // E3  std::uint8_t
-    char unkE4;                               // E4
+    char isAchievementFriendly;               // E4  // src: GUESS (confidence: medium) (set together with adding the achievement tag)
     uint8_t unkE5;                            // E5  std::uint8_t
     uint8_t unkE6;                            // E6  std::uint8_t
     uint8_t unkE7;                            // E7  std::uint8_t
@@ -47,11 +47,11 @@ struct MarketplaceContentEntry {
     uint64_t unkF8;                           // F8  std::uint64_t
     void* unk100;                             // 100
     void* unk108;                             // 108
-    uint64_t unk110;                          // 110  std::uint64_t
-    uint64_t unk118;                          // 118  std::uint64_t
+    uint64_t imagesBegin;                     // 110  std::uint64_t  // src: GUESS (confidence: medium) (start of the list of registered images)
+    uint64_t imagesEnd;                       // 118  std::uint64_t  // src: GUESS (confidence: medium) (end of the list of registered images)
     uint64_t unk120;                          // 120  std::uint64_t
-    uint64_t unk128;                          // 128  std::uint64_t
-    void* unk130;                             // 130
+    uint64_t tagsBegin;                       // 128  std::uint64_t  // src: GUESS (confidence: medium) (start of the tag text list)
+    void* tagsEnd;                            // 130  // src: GUESS (confidence: medium) (end of the tag text list)
     uint64_t unk138;                          // 138  std::uint64_t
 };
 
@@ -72,14 +72,14 @@ static_assert(offsetof(MarketplaceContentEntry, unkD7) == 0xD7, "MarketplaceCont
 static_assert(offsetof(MarketplaceContentEntry, unkD8) == 0xD8, "MarketplaceContentEntry layout");
 static_assert(offsetof(MarketplaceContentEntry, unkD9) == 0xD9, "MarketplaceContentEntry layout");
 static_assert(offsetof(MarketplaceContentEntry, unkDA) == 0xDA, "MarketplaceContentEntry layout");
-static_assert(offsetof(MarketplaceContentEntry, unkDB) == 0xDB, "MarketplaceContentEntry layout");
+static_assert(offsetof(MarketplaceContentEntry, isOwned) == 0xDB, "MarketplaceContentEntry layout");
 static_assert(offsetof(MarketplaceContentEntry, unkDC) == 0xDC, "MarketplaceContentEntry layout");
 static_assert(offsetof(MarketplaceContentEntry, unkDD) == 0xDD, "MarketplaceContentEntry layout");
 static_assert(offsetof(MarketplaceContentEntry, unkDE) == 0xDE, "MarketplaceContentEntry layout");
 static_assert(offsetof(MarketplaceContentEntry, unkE1) == 0xE1, "MarketplaceContentEntry layout");
 static_assert(offsetof(MarketplaceContentEntry, unkE2) == 0xE2, "MarketplaceContentEntry layout");
 static_assert(offsetof(MarketplaceContentEntry, unkE3) == 0xE3, "MarketplaceContentEntry layout");
-static_assert(offsetof(MarketplaceContentEntry, unkE4) == 0xE4, "MarketplaceContentEntry layout");
+static_assert(offsetof(MarketplaceContentEntry, isAchievementFriendly) == 0xE4, "MarketplaceContentEntry layout");
 static_assert(offsetof(MarketplaceContentEntry, unkE5) == 0xE5, "MarketplaceContentEntry layout");
 static_assert(offsetof(MarketplaceContentEntry, unkE6) == 0xE6, "MarketplaceContentEntry layout");
 static_assert(offsetof(MarketplaceContentEntry, unkE7) == 0xE7, "MarketplaceContentEntry layout");
@@ -88,9 +88,9 @@ static_assert(offsetof(MarketplaceContentEntry, unkF0) == 0xF0, "MarketplaceCont
 static_assert(offsetof(MarketplaceContentEntry, unkF8) == 0xF8, "MarketplaceContentEntry layout");
 static_assert(offsetof(MarketplaceContentEntry, unk100) == 0x100, "MarketplaceContentEntry layout");
 static_assert(offsetof(MarketplaceContentEntry, unk108) == 0x108, "MarketplaceContentEntry layout");
-static_assert(offsetof(MarketplaceContentEntry, unk110) == 0x110, "MarketplaceContentEntry layout");
-static_assert(offsetof(MarketplaceContentEntry, unk118) == 0x118, "MarketplaceContentEntry layout");
+static_assert(offsetof(MarketplaceContentEntry, imagesBegin) == 0x110, "MarketplaceContentEntry layout");
+static_assert(offsetof(MarketplaceContentEntry, imagesEnd) == 0x118, "MarketplaceContentEntry layout");
 static_assert(offsetof(MarketplaceContentEntry, unk120) == 0x120, "MarketplaceContentEntry layout");
-static_assert(offsetof(MarketplaceContentEntry, unk128) == 0x128, "MarketplaceContentEntry layout");
-static_assert(offsetof(MarketplaceContentEntry, unk130) == 0x130, "MarketplaceContentEntry layout");
+static_assert(offsetof(MarketplaceContentEntry, tagsBegin) == 0x128, "MarketplaceContentEntry layout");
+static_assert(offsetof(MarketplaceContentEntry, tagsEnd) == 0x130, "MarketplaceContentEntry layout");
 static_assert(offsetof(MarketplaceContentEntry, unk138) == 0x138, "MarketplaceContentEntry layout");

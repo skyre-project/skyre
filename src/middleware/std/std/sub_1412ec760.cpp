@@ -9,7 +9,7 @@ extern "C" int DAT_14369ac98;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1412ec760(_Ref_count_resource* resource /* src: GUESS (medium) */) {
-    void* heldBlock = resource->unk10;
+    void* heldBlock = resource->resource;
     try {
         if (MemoryManager_Instance_uiinitFence != 2)
             ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);

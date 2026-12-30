@@ -13,7 +13,7 @@ struct Shape {
 };
 
 extern "C" float sub_1411fe8a0(Struct_1407a9f20* shapeList /* src: GUESS (medium) */, const float* point /* src: GUESS (medium) */) {  // src: GUESS (confidence: low) (read off the code: shapeList -> Struct_1407a9f20)
-    unsigned shapeCount = shapeList->unk10;  // src: GUESS (medium)
+    unsigned shapeCount = shapeList->entryCount;  // src: GUESS (medium)
     float weightSum = 0.0f;  // src: GUESS (medium)
     if (shapeCount) {
         const Shape* shape = *(const Shape**)shapeList;  // src: GUESS (medium)

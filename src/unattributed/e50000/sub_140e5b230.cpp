@@ -18,12 +18,12 @@ static_assert(sizeof(Struct_140e5b230_arr) == 0x10, "Struct_140e5b230_arr layout
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" long long sub_140e5b230(Struct_140deb840* arrRef /* src: GUESS (medium) */) {
-    Struct_140e5b230_arr* arr = (Struct_140e5b230_arr*)arrRef->unk00;  // src: GUESS (medium)
+    Struct_140e5b230_arr* arr = (Struct_140e5b230_arr*)arrRef->table;  // src: GUESS (medium)
     if (arr) {
         s64 offset = 0;  // src: GUESS (high)
         long long count = arr->unk08 + 1;  // src: GUESS (medium)
         do {
-            long long entries = (long long)arrRef->unk00;  // src: GUESS (medium)
+            long long entries = (long long)arrRef->table;  // src: GUESS (medium)
             if (*(long long*)(entries + offset + 0x10) != -2) {
                 // Drop one reference on the entry's refcounted object; free it when this was the last.
                 if (_InterlockedExchangeAdd((volatile long*)((*(long long*)(entries + offset + 0x28) & ~3LL) + 8), -1) == 1) {
@@ -36,8 +36,8 @@ extern "C" long long sub_140e5b230(Struct_140deb840* arrRef /* src: GUESS (mediu
             --count;
         } while (count);
         GMemoryHeap* allocator = GMemory_pGlobalHeap;  // src: GUESS (medium)
-        arr = (Struct_140e5b230_arr*)((long long (*)(void*, long long))allocator->vtbl->Free)(allocator, (long long)arrRef->unk00);
-        arrRef->unk00 = 0;
+        arr = (Struct_140e5b230_arr*)((long long (*)(void*, long long))allocator->vtbl->Free)(allocator, (long long)arrRef->table);
+        arrRef->table = 0;
     }
     return (long long)arr;  // src: GUESS (low)
 }

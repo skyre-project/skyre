@@ -23,20 +23,20 @@ struct GVClass_141a28d10 {
     unsigned char _pad_8[0x4F0];
     void* unk4F8;                             // 4F8
     void* unk500;                             // 500
-    void* unk508;                             // 508
-    void* unk510;                             // 510
+    void* registeredClasses;                  // 508  // src: GUESS (confidence: medium) (hash table of class names to constructor functions)
+    void* classRegistrations;                 // 510  // src: GUESS (confidence: medium) (hash table of class name to class registration)
     void* unk518;                             // 518
     void* unk520;                             // 520
     unsigned char _pad_528[0x28];
-    GVClass_141a290c0* unk550;                // 550
+    GVClass_141a290c0* globalObject;          // 550  // src: GUESS (confidence: medium) (replaced by a newly built global script object)
 };
 
 static_assert(sizeof(GVClass_141a28d10) == 0x558, "GVClass_141a28d10 layout");
 static_assert(offsetof(GVClass_141a28d10, __vftable) == 0x00, "GVClass_141a28d10 layout");
 static_assert(offsetof(GVClass_141a28d10, unk4F8) == 0x4F8, "GVClass_141a28d10 layout");
 static_assert(offsetof(GVClass_141a28d10, unk500) == 0x500, "GVClass_141a28d10 layout");
-static_assert(offsetof(GVClass_141a28d10, unk508) == 0x508, "GVClass_141a28d10 layout");
-static_assert(offsetof(GVClass_141a28d10, unk510) == 0x510, "GVClass_141a28d10 layout");
+static_assert(offsetof(GVClass_141a28d10, registeredClasses) == 0x508, "GVClass_141a28d10 layout");
+static_assert(offsetof(GVClass_141a28d10, classRegistrations) == 0x510, "GVClass_141a28d10 layout");
 static_assert(offsetof(GVClass_141a28d10, unk518) == 0x518, "GVClass_141a28d10 layout");
 static_assert(offsetof(GVClass_141a28d10, unk520) == 0x520, "GVClass_141a28d10 layout");
-static_assert(offsetof(GVClass_141a28d10, unk550) == 0x550, "GVClass_141a28d10 layout");
+static_assert(offsetof(GVClass_141a28d10, globalObject) == 0x550, "GVClass_141a28d10 layout");

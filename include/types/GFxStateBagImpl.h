@@ -28,7 +28,7 @@ struct GFxStateBagImpl {
     void* unk10;                              // 10
     uint64_t unk18;                           // 18
     uint64_t unk20;                           // 20
-    void* unk28;                              // 28
+    void* sharedStates;                       // 28  // src: GUESS (confidence: medium) (shared state object taken from the level zero movie definition)
     void* unk30;                              // 30
     unsigned char unk38[0x8];                 // 38
 };
@@ -39,6 +39,6 @@ static_assert(offsetof(GFxStateBagImpl, unk10) == 0x10, "GFxStateBagImpl layout"
 static_assert(offsetof(GFxStateBagImpl, unk18) == 0x18, "GFxStateBagImpl layout");
 static_assert(offsetof(GFxStateBagImpl, unk20) == 0x20, "GFxStateBagImpl layout");
 static_assert(offsetof(GFxStateBagImpl, unk08) == 0x08, "GFxStateBagImpl layout");
-static_assert(offsetof(GFxStateBagImpl, unk28) == 0x28, "GFxStateBagImpl layout");
+static_assert(offsetof(GFxStateBagImpl, sharedStates) == 0x28, "GFxStateBagImpl layout");
 static_assert(offsetof(GFxStateBagImpl, unk30) == 0x30, "GFxStateBagImpl layout");
 static_assert(offsetof(GFxStateBagImpl, unk38) == 0x38, "GFxStateBagImpl layout");

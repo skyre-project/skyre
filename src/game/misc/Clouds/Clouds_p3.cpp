@@ -327,25 +327,25 @@ void Clouds::CollectTexturePaths(Sky* sky /* src: GUESS (high) */, Struct_14040d
                         StrTmp tmpStr;  // src: GUESS (medium) temporary string
                         BSFixedString_ctor_b0f90((char**)&tmpStr, (const char*)name);
                         BSFixedString_write((u64*)&tmpStr, slot->texturePath);
-                        Struct_14040e8b0* head = (Struct_14040e8b0*)*(char**)&outList->unk18;  // src: GUESS (low) list head
-                        void** tail = (void**)&outList->unk28;  // src: GUESS (low) list tail slot
+                        Struct_14040e8b0* head = (Struct_14040e8b0*)*(char**)&outList->lastBlock;  // src: GUESS (low) list head
+                        void** tail = (void**)&outList->nextSlot;  // src: GUESS (low) list tail slot
                         Struct_14040d030_node* node;  // src: GUESS (low) list node
                         if (!head || (node = (Struct_14040d030_node*)*tail, (char*)*tail == (char*)&head->unk100)) {
-                            node = (Struct_14040d030_node*)*(char**)&outList->unk20;
+                            node = (Struct_14040d030_node*)*(char**)&outList->freeBlocks;
                             if (node)
-                                outList->unk20 = node->next;
+                                outList->freeBlocks = node->next;
                             else
                                 node = (Struct_14040d030_node*)((char* (*)(char*, unsigned))AllocateFromScrapHeap)((char*)outList, 0x108);
                             node->next = 0;
-                            *(char**)outList->unk10 = (char*)node;
-                            outList->unk10 = &node->next;
-                            *(char**)&outList->unk18 = (char*)node;
+                            *(char**)outList->tailLink = (char*)node;
+                            outList->tailLink = &node->next;
+                            *(char**)&outList->lastBlock = (char*)node;
                             *tail = node;
-                            if (!outList->unk30)
-                                *(char**)&outList->unk30 = (char*)node;
+                            if (!outList->firstBlock)
+                                *(char**)&outList->firstBlock = (char*)node;
                         }
                         *tail = &node->entries;
-                        ++*(int*)&outList->unk38;
+                        ++*(int*)&outList->count;
                         BSFixedString_ctor_b1090((long long*)node, (long long*)&tmpStr);
                     }
                     ++layerIdx;

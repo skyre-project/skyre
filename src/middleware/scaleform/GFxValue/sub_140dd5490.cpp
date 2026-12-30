@@ -44,18 +44,18 @@ extern "C" void sub_140dd5490(GVClass_141a38b00* self /* src: GUESS (medium) */,
     static_assert(sizeof(slf_v8_t1) <= 0x4, "splitlocal_fix: v9 overruns its retail slot");
     // GFxValue member +0x10 (retail keeps it in the record; as a separate local the callee read garbage and wrote past the record)
     double& numberValue = *reinterpret_cast<double*>(slf_v8 + 0x0 + 0x10);
-    BSFixedString_Set((unsigned long long*)((Struct_140dd5490_unk78*)self->unk78)->errorMessage, "Error in loading candidate list from ");
-    GString_add((unsigned long long*)((Struct_140dd5490_unk78*)self->unk78)->errorMessage, (unsigned long long*)((Struct_140dd5490_unk78*)self->unk78)->filePath);
-    if (*(unsigned long long*)self->unk78) {
+    BSFixedString_Set((unsigned long long*)((Struct_140dd5490_unk78*)self->candidateListState)->errorMessage, "Error in loading candidate list from ");
+    GString_add((unsigned long long*)((Struct_140dd5490_unk78*)self->candidateListState)->errorMessage, (unsigned long long*)((Struct_140dd5490_unk78*)self->candidateListState)->filePath);
+    if (*(unsigned long long*)self->candidateListState) {
         GString_ctor_fc9d0(&ppath);
-        GFxMovieRoot_GetLevel0Path(*(void**)self->unk78, &ppath);
-        GString_AppendString_fdd30((unsigned long long*)((Struct_140dd5490_unk78*)self->unk78)->errorMessage, " at ", -1);
-        GString_add((unsigned long long*)((Struct_140dd5490_unk78*)self->unk78)->errorMessage, &ppath);
+        GFxMovieRoot_GetLevel0Path(*(void**)self->candidateListState, &ppath);
+        GString_AppendString_fdd30((unsigned long long*)((Struct_140dd5490_unk78*)self->candidateListState)->errorMessage, " at ", -1);
+        GString_add((unsigned long long*)((Struct_140dd5490_unk78*)self->candidateListState)->errorMessage, &ppath);
         numberValue = -1.0;
         errorValue = 0;
         valueType = 3;
         {
-            char* p = *(char**)self->unk78;
+            char* p = *(char**)self->candidateListState;
             (*(void (**)(void*, const char*, unsigned long long*, int))(*(char**)p + 0x80))(
                 p, "_global.gfx_ime_candidate_list_state", &errorValue, 1);
         }
@@ -67,6 +67,6 @@ extern "C" void sub_140dd5490(GVClass_141a38b00* self /* src: GUESS (medium) */,
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(ppath & 0xFFFFFFFFFFFFFFFCULL));
         }
     }
-    GString_AppendString_fdd30((unsigned long long*)((Struct_140dd5490_unk78*)self->unk78)->errorMessage, ": ", -1);
-    GString_AppendString_fdd30((unsigned long long*)((Struct_140dd5490_unk78*)self->unk78)->errorMessage, suffixText, -1);
+    GString_AppendString_fdd30((unsigned long long*)((Struct_140dd5490_unk78*)self->candidateListState)->errorMessage, ": ", -1);
+    GString_AppendString_fdd30((unsigned long long*)((Struct_140dd5490_unk78*)self->candidateListState)->errorMessage, suffixText, -1);
 }

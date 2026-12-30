@@ -65,7 +65,7 @@ struct LocalArray : ArrayAlloc, ArrayBase {
 
 extern "C" void sub_14060c100(Struct_14060c100* self /* src: GUESS (medium) */) {
     LocalArray batch;  // src: GUESS (low) (local content ID array)
-    unsigned int entryIdx = self->unk58;  // src: GUESS (medium) (cursor into source list)
+    unsigned int entryIdx = self->processedCount;  // src: GUESS (medium) (cursor into source list)
     unsigned int batchCount;  // src: GUESS (medium) (number of IDs collected)
     if (entryIdx < self->unk50) {
         while (true) {
@@ -80,8 +80,8 @@ extern "C" void sub_14060c100(Struct_14060c100* self /* src: GUESS (medium) */) 
             }
             if (slot != 0xFFFFFFFF)
                 *((uint64_t*)batch.data + slot) = *srcEntry;
-            entryIdx = self->unk58 + 1;
-            self->unk58 = entryIdx;
+            entryIdx = self->processedCount + 1;
+            self->processedCount = entryIdx;
             if (entryIdx >= self->unk50) {
                 batchCount = batch.size;
                 break;
@@ -97,13 +97,13 @@ extern "C" void sub_14060c100(Struct_14060c100* self /* src: GUESS (medium) */) 
         callbackTable[1] = self;
         callbackTable[7] = callbackTable;
         long long resolveResult = BSPlatform_BSBethesdaPlatform_SearchDefaultContent_56280((void*)g_pBSPlatform_BSBethesdaPlatform, &batch.data, callbackTable);  // src: GUESS (medium)
-        self->unk38 = resolveResult;
+        self->pendingRequest = resolveResult;
         if (resolveResult != -1)
             return;
     } else {
         // nothing collected: hand the request object to the cleanup helper
-        ClearContentFileEntries(&self->unk08);
+        ClearContentFileEntries(&self->contentFiles);
     }
-    self->unk38 = -1;
+    self->pendingRequest = -1;
     MainMenu_SendMenuProperties_On_5b110();
 }

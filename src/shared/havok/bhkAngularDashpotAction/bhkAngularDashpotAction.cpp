@@ -215,7 +215,7 @@ bhkSerializable* bhkAngularDashpotAction::GetOrCreateParameters(bool* outCreated
         ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)
         Struct_141093370* paramBlock = (Struct_141093370*)heap->Allocate(0x40, 0x10);  // src: GUESS (medium)
         paramBlock->unk00 = 0;
-        paramBlock->unk08 = 0;
+        paramBlock->entity = 0;
         paramBlock->unk10 = 0;
         *(u64*)&paramBlock->unk20 = 0;  // src: GUESS (confidence: low) (read off the code: member Struct_141093370)
         *(u64*)&paramBlock->unk28 = 0;

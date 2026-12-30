@@ -1044,7 +1044,7 @@ float* VATS::GetTargetPos(float* out /* src: GUESS (medium) */) {
     Struct_14067d590* self /* src: GUESS (high) */ = (Struct_14067d590*)this;
     char buf[16];  // src: GUESS (medium) scratch passed to sub_140319f60
     float defaultX = NiPoint3_ZERO;  // src: GUESS (medium) default x component
-    BGSCameraShot* owner = (BGSCameraShot*)self->unk30;  // src: GUESS (medium) pointer at +0x30
+    BGSCameraShot* owner = (BGSCameraShot*)self->cameraShot;  // src: GUESS (medium) pointer at +0x30
     out[0] = NiPoint3_ZERO;
     out[1] = g_HighProcessData_ctor_float;
     out[2] = g_HighProcessData_ctor_float_2;
@@ -1060,7 +1060,7 @@ float* VATS::GetTargetPos(float* out /* src: GUESS (medium) */) {
     }
     if (x == NiPoint3_ZERO && g_HighProcessData_ctor_float == out[1] && g_HighProcessData_ctor_float_2 == out[2]) {
         float scale = g_pPlayer->eyeHeight;  // src: GUESS (medium) global scale factor
-        NiNode* ref = TESObjectREFR_Get3D2((char*)self->unkA8);  // src: GUESS (medium) fallback source object
+        NiNode* ref = TESObjectREFR_Get3D2((char*)self->attacker);  // src: GUESS (medium) fallback source object
         float z = scale + ref->world.translate.z;  // src: GUESS (medium) z = scale + ref z
         int yBitsFallback = *(int*)&ref->world.translate.y;  // src: GUESS (low) y component bits
         out[0] = ref->world.translate.x;

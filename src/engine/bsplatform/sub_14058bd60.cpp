@@ -166,17 +166,17 @@ extern "C" void sub_14058bd60(Struct_140588720* source /* src: GUESS (low) */, S
     }
 
     PathDesc base_desc;
-    base_desc.f0 = source->unkB0;
-    base_desc.f4 = source->unkB4;
+    base_desc.f0 = source->contentKind;
+    base_desc.f4 = source->hasInnerFolder;
     base_desc.s1.data = nullptr;
     base_desc.s1.size = 0;
-    const char* baseFirstText = (const char*)source->unkB8;
+    const char* baseFirstText = (const char*)source->contentName;
     if (!baseFirstText) baseFirstText = str_Empty_19;
     BSString_Set_0d710(&base_desc.s1, baseFirstText, 0);
 
     base_desc.s2.data = nullptr;
     base_desc.s2.size = 0;
-    const char* baseSecondText = (const char*)source->unkC8;
+    const char* baseSecondText = (const char*)source->contentPath;
     if (!baseSecondText) baseSecondText = str_Empty_19;
     BSString_Set_0d710(&base_desc.s2, baseSecondText, 0);
 
@@ -261,9 +261,9 @@ extern "C" void sub_14058bd60(Struct_140588720* source /* src: GUESS (low) */, S
     BSTArrayBase_ctor((char*)&arr2.size);
     BSPlatform_BSContentDetails_GetRecords150(source, &arr2);
 
-    Elem40* old_elems = (Elem40*)dest->unkE0;
+    Elem40* old_elems = (Elem40*)dest->stringPairs;
     if (old_elems) {
-        uint32_t old_count = dest->unkF0;
+        uint32_t old_count = dest->stringPairCount;
         if (old_count) {
             uint64_t rem = old_count;
             do {
@@ -273,8 +273,8 @@ extern "C" void sub_14058bd60(Struct_140588720* source /* src: GUESS (low) */, S
                 --rem;
             } while (rem);
         }
-        BSTArrayHeapAllocator_Deallocate(&dest->unkE0);
-        dest->unkF0 = 0;
+        BSTArrayHeapAllocator_Deallocate(&dest->stringPairs);
+        dest->stringPairCount = 0;
     }
 
     uint32_t arr2_count = arr2.size;

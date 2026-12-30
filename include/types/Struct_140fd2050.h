@@ -11,14 +11,14 @@
 
 struct Struct_140fd2050 {
     unsigned char _pad_0[0xC];
-    uint32_t unk0C;                           // 0C  std::uint32_t
+    uint32_t bucketCount;                     // 0C  std::uint32_t  // src: GUESS (confidence: medium) (power of two size that masks the hash)
     unsigned char _pad_10[0x8];
     void* unk18;                              // 18
     unsigned char _pad_20[0x8];
-    void* unk28;                              // 28
+    void* buckets;                            // 28  // src: GUESS (confidence: medium) (storage of the hash table entries)
 };
 
 static_assert(sizeof(Struct_140fd2050) == 0x30, "Struct_140fd2050 layout");
-static_assert(offsetof(Struct_140fd2050, unk0C) == 0x0C, "Struct_140fd2050 layout");
+static_assert(offsetof(Struct_140fd2050, bucketCount) == 0x0C, "Struct_140fd2050 layout");
 static_assert(offsetof(Struct_140fd2050, unk18) == 0x18, "Struct_140fd2050 layout");
-static_assert(offsetof(Struct_140fd2050, unk28) == 0x28, "Struct_140fd2050 layout");
+static_assert(offsetof(Struct_140fd2050, buckets) == 0x28, "Struct_140fd2050 layout");

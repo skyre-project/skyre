@@ -10,13 +10,13 @@
 
 
 struct Struct_140924080 {
-    void* unk00;                              // 00
-    uint32_t unk08;                           // 08  std::uint32_t
+    void* objectInterface;                    // 00  // src: GUESS (confidence: medium) (interface through which members of the script value are set)
+    uint32_t valueType;                       // 08  std::uint32_t  // src: GUESS (confidence: medium) (type bits compared with the display object type)
     unsigned char _pad_C[0x4];
-    void* unk10;                              // 10
+    void* valueHandle;                        // 10  // src: GUESS (confidence: medium) (script value passed to the interface with every member)
 };
 
 static_assert(sizeof(Struct_140924080) == 0x18, "Struct_140924080 layout");
-static_assert(offsetof(Struct_140924080, unk00) == 0x00, "Struct_140924080 layout");
-static_assert(offsetof(Struct_140924080, unk08) == 0x08, "Struct_140924080 layout");
-static_assert(offsetof(Struct_140924080, unk10) == 0x10, "Struct_140924080 layout");
+static_assert(offsetof(Struct_140924080, objectInterface) == 0x00, "Struct_140924080 layout");
+static_assert(offsetof(Struct_140924080, valueType) == 0x08, "Struct_140924080 layout");
+static_assert(offsetof(Struct_140924080, valueHandle) == 0x10, "Struct_140924080 layout");

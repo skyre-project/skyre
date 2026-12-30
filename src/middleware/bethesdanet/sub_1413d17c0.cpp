@@ -144,7 +144,7 @@ struct ErrorBuf {
 extern "C" uint64_t* sub_1413d17c0(Struct_1413d17c0_a1* client /* src: GUESS (medium) */, uint64_t* out /* src: GUESS (medium) */, Struct_14137dbe0* reply /* src: GUESS (medium) */) {
     const char* resp_json = (const char*)out;
     sub_1413d1c50(client, reply);
-    long long status = bnet_ResultFromCoreError(reply->unk0C, reply->unk10, reply->unk1E30);
+    long long status = bnet_ResultFromCoreError(reply->httpStatus, reply->errorCode, reply->errorBody);
     if (bnet_HttpResponse_HasError((char*)reply)) {
         (*(void(__fastcall**)(uint64_t*, uint64_t*, long long))(*(uint64_t*)client + 0x20))((uint64_t*)client, out, status);
     } else {

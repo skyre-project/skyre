@@ -14,20 +14,20 @@ extern "C" void sub_140e67a50(Struct_140e67a50* self, Struct_140e67a50* pheapAdd
         if (unk00) {
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, unk00);
             self->unk00 = 0;
-            self->unk10 = 0;
+            self->capacity = 0;
             return;
         }
-        self->unk10 = (void*)alignedCapacity;
+        self->capacity = (void*)alignedCapacity;
         return;
     }
     unsigned long long alignedCount = (newCapacity + 3) & ~3ULL;
     unsigned long long byteCount = 2 * alignedCount;
     if (unk00) {
         self->unk00 = GMemory_pGlobalHeap->vtbl->Realloc(GMemory_pGlobalHeap, unk00, byteCount);
-        self->unk10 = (void*)alignedCount;
+        self->capacity = (void*)alignedCount;
         return;
     }
     int statId = 2;
     self->unk00 = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, pheapAddr, byteCount, &statId);
-    self->unk10 = (void*)alignedCount;
+    self->capacity = (void*)alignedCount;
 }

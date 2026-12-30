@@ -10,8 +10,8 @@
 
 
 struct Struct_140bca010 {
-    uint64_t unk00;                           // 00  std::uint64_t
+    uint64_t variableName;                    // 00  std::uint64_t  // src: GUESS (confidence: medium) (name hashed to find the graph variable)
 };
 
 static_assert(sizeof(Struct_140bca010) == 0x8, "Struct_140bca010 layout");
-static_assert(offsetof(Struct_140bca010, unk00) == 0x00, "Struct_140bca010 layout");
+static_assert(offsetof(Struct_140bca010, variableName) == 0x00, "Struct_140bca010 layout");

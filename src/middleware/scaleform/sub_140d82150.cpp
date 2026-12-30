@@ -167,7 +167,7 @@ extern "C" void sub_140d82150(GFxMovieDefImpl__BindTaskData* self, Struct_140d82
                         (char*)(logger + 0x18),
                         "Import error: GFxResource '%s' is not exported from movie '%s'\n",
                         ((GString__DataDesc*)(symbol->symbolName & ~3ULL))->Data,
-                        ((GString__DataDesc*)(pimport->unk18 & ~3ULL))->Data);
+                        ((GString__DataDesc*)(pimport->sourceUrl & ~3ULL))->Data);
                 }
             }
             if (resBindingPair.res)
@@ -197,7 +197,7 @@ extern "C" void sub_140d82150(GFxMovieDefImpl__BindTaskData* self, Struct_140d82
 AFTER_LOCK:
     bool wasInList = false;
     recursive = 0;
-    GString_ToLower(&pimport->unk18, &lowerName);
+    GString_ToLower(&pimport->sourceUrl, &lowerName);
     if (crt_strstr_a97e6(((GString__DataDesc*)(lowerName & ~3ULL))->Data, "_glyphs")) {
         wasInList = true;
         recursive = 1;
@@ -207,7 +207,7 @@ AFTER_LOCK:
         uint64_t unk08 = substituteFontMovieDefs->unk08;
         uint64_t newCapacity = unk08 + 1;
         if (newCapacity < unk08) {
-            void*** releasedSlot = &((void***)substituteFontMovieDefs->unk00)[(unk08 - 1)];
+            void*** releasedSlot = &((void***)substituteFontMovieDefs->items)[(unk08 - 1)];
             uint64_t remaining = unk08 - newCapacity;
             if (remaining != 0) {
                 do {
@@ -217,14 +217,14 @@ AFTER_LOCK:
                     --remaining;
                 } while (remaining != 0);
             }
-            if (newCapacity < ((uint64_t)substituteFontMovieDefs->unk10 >> 1))
+            if (newCapacity < ((uint64_t)substituteFontMovieDefs->capacity >> 1))
                 sub_140d81ef0(substituteFontMovieDefs, substituteFontMovieDefs, newCapacity);
             wasInList = (recursive != 0);
         } else {
-            if (newCapacity >= (uint64_t)substituteFontMovieDefs->unk10)
+            if (newCapacity >= (uint64_t)substituteFontMovieDefs->capacity)
                 sub_140d81ef0(substituteFontMovieDefs, substituteFontMovieDefs, newCapacity + (newCapacity >> 2));
         }
-        uint64_t unk00 = (uint64_t)substituteFontMovieDefs->unk00;
+        uint64_t unk00 = (uint64_t)substituteFontMovieDefs->items;
         substituteFontMovieDefs->unk08 = newCapacity;
         char** newArrayEnd = &((char**)unk00)[newCapacity];
         if (pdefImpl)

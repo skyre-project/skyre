@@ -1183,7 +1183,7 @@ float Actor::GetMiddleHighProcessFloat() {
 // sub_1406af630  name: Actor::TestField27B  // src: GUESS (confidence: low) (reads the field at that offset; nothing else happens)
 bool Actor::TestField27B() {
     SKD_FN(1406af630);
-    return ((this->unk27B >> 2) & 1) != 0;
+    return ((this->raceSwitchFlags >> 2) & 1) != 0;
 }
 
 // sub_1406bcea0  name: Actor::AddTrackedRef  // src: GUESS (confidence: low) (locks self's ref array, appends ref with refcount bump, then registers self on ref's controller list)

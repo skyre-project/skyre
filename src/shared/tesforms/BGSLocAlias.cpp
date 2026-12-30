@@ -176,32 +176,32 @@ void BGSLocAlias::Destruct() {
     BSCRC32_CRC_8Bytes(&hash, (unsigned long long)this);
     if (g_BGSRefAlias_KillSDM_ptr) {
         Struct_140392450* bucket = &((Struct_140392450*)g_BGSRefAlias_KillSDM_ptr)[(unsigned long long)((g_BGSRefAlias_KillSDM_qword - 1) & hash)];  // src: GUESS (medium)
-        if (bucket->unk10) {
+        if (bucket->next) {
             Struct_140392450* prev = 0;  // src: GUESS (medium)
-            while ((char*)bucket->unk00 != (char*)this) {
+            while ((char*)bucket->key != (char*)this) {
                 prev = bucket;
-                bucket = bucket->unk10;
+                bucket = bucket->next;
                 if ((char*)bucket == (char*)g_BGSLocAlias_dtor_92450_pScatterEntry)
                     goto LABEL_18;
             }
-            Struct_140392450* next = bucket->unk10;  // src: GUESS (medium)
+            Struct_140392450* next = bucket->next;  // src: GUESS (medium)
             if ((char*)next == (char*)g_BGSLocAlias_dtor_92450_pScatterEntry) {
                 if (prev)
-                    *(void**)&prev->unk10 = g_BGSLocAlias_dtor_92450_pScatterEntry;
-                bucket->unk10 = 0;
+                    *(void**)&prev->next = g_BGSLocAlias_dtor_92450_pScatterEntry;
+                bucket->next = 0;
             } else {
-                bucket->unk10 = 0;
+                bucket->next = 0;
                 if (next) {
                     _mm_storeu_si128((__m128i*)bucket, _mm_loadu_si128((__m128i*)next));
-                    bucket->unk10 = next->unk10;
+                    bucket->next = next->next;
                 } else {
-                    bucket->unk00 = 0;
+                    bucket->key = 0;
                     bucket->unk08 = 0;
-                    bucket->unk10 = 0;
+                    bucket->next = 0;
                     *_errno() = 0x16;  // EINVAL: bucket chain was inconsistent
                     _invalid_parameter_noinfo();
                 }
-                next->unk10 = 0;
+                next->next = 0;
             }
             ++g_BGSLocAlias_count;
         }

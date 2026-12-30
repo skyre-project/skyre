@@ -10,18 +10,18 @@
 
 
 struct Struct_14068ddc0 {
-    void* unk00;                              // 00
+    void* responseText;                       // 00  // src: GUESS (confidence: medium) (text shown as the subtitle)
     uint16_t unk08;                           // 08  std::uint16_t
     unsigned char _pad_A[0x6];
     int64_t unk10;                            // 10  std::int64_t
-    void* unk18;                              // 18
+    void* voicePath;                          // 18  // src: GUESS (confidence: medium) (sound file name of the spoken response)
     unsigned char _pad_20[0x10];
     void* unk30;                              // 30
 };
 
 static_assert(sizeof(Struct_14068ddc0) == 0x38, "Struct_14068ddc0 layout");
-static_assert(offsetof(Struct_14068ddc0, unk00) == 0x00, "Struct_14068ddc0 layout");
+static_assert(offsetof(Struct_14068ddc0, responseText) == 0x00, "Struct_14068ddc0 layout");
 static_assert(offsetof(Struct_14068ddc0, unk08) == 0x08, "Struct_14068ddc0 layout");
 static_assert(offsetof(Struct_14068ddc0, unk10) == 0x10, "Struct_14068ddc0 layout");
-static_assert(offsetof(Struct_14068ddc0, unk18) == 0x18, "Struct_14068ddc0 layout");
+static_assert(offsetof(Struct_14068ddc0, voicePath) == 0x18, "Struct_14068ddc0 layout");
 static_assert(offsetof(Struct_14068ddc0, unk30) == 0x30, "Struct_14068ddc0 layout");

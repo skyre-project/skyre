@@ -63,10 +63,10 @@ extern "C" GFxTextDocView* sub_141181360(Struct_141181360* self, GFxDrawTextMana
     GFxTextDocView* obj = 0;  // src: GUESS (medium) -- constructed widget
     void* h = 0;  // src: GUESS (medium) -- provider handle #4
     bool ok = false;  // src: GUESS (high)
-    void* mem = ((Alloc*)(self->unk20))->alloc(0x1d0, 0);  // src: GUESS (high)
+    void* mem = ((Alloc*)(self->heap))->alloc(0x1d0, 0);  // src: GUESS (high)
     if (mem) {
         h = ((Provider*)&self->unk10)->get(4);
-        Struct_141181360_d* d = ((Struct_141181360_d*)self->unk18);  // src: GUESS (medium) -- config block
+        Struct_141181360_d* d = ((Struct_141181360_d*)self->sharedState);  // src: GUESS (medium) -- config block
         obj = (GFxTextDocView*)GFxTextDocView_ctor(mem, d->unk10, d->unk18, h);
         ok = true;
     }

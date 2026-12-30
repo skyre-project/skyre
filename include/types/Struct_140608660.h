@@ -11,12 +11,12 @@
 
 struct Struct_140608660 {
     unsigned char _pad_0[0x8];
-    void* unk08;                              // 08
+    void* paths;                              // 08  // src: GUESS (confidence: medium) (array of file path strings)
     unsigned char _pad_10[0x8];
-    int32_t unk18;                            // 18  std::int32_t
+    int32_t pathCount;                        // 18  std::int32_t  // src: GUESS (confidence: medium) (bounds the loop over the paths)
     unsigned char _pad_1C[0x4];
 };
 
 static_assert(sizeof(Struct_140608660) == 0x20, "Struct_140608660 layout");
-static_assert(offsetof(Struct_140608660, unk08) == 0x08, "Struct_140608660 layout");
-static_assert(offsetof(Struct_140608660, unk18) == 0x18, "Struct_140608660 layout");
+static_assert(offsetof(Struct_140608660, paths) == 0x08, "Struct_140608660 layout");
+static_assert(offsetof(Struct_140608660, pathCount) == 0x18, "Struct_140608660 layout");

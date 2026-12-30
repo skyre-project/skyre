@@ -1327,14 +1327,14 @@ char BSNavmesh::RemoveTrianglesFromGrid(unsigned short firstTri /* src: GUESS (h
                         do {
                             if (found != 0xFFFFFFFFu)
                                 break;
-                            found = (*(unsigned short**)&((Struct_1412014f0*)cells)[cellIdx].unk00)[i] == triIdx ? i : 0xFFFFFFFFu;
+                            found = (*(unsigned short**)&((Struct_1412014f0*)cells)[cellIdx].triangleIndices)[i] == triIdx ? i : 0xFFFFFFFFu;
                             ++i;
                         } while (i < count);
                     }
                     unsigned rest = count - found - 1;  // src: GUESS (low) elements after found
                     unsigned n = rest < 1u ? rest : 1u;  // src: GUESS (low) elements to move, at most one
                     // swap-remove: move the last element over the found slot
-                    BSTArrayBase_MoveItems(&cell->count, *(char**)&((Struct_1412014f0*)cells)[cellIdx].unk00, found, count - n, n, 2);
+                    BSTArrayBase_MoveItems(&cell->count, *(char**)&((Struct_1412014f0*)cells)[cellIdx].triangleIndices, found, count - n, n, 2);
                     cell->count += 0xFFFFFFFFu;
                 }
             }

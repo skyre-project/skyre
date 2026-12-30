@@ -22,11 +22,11 @@ extern "C" void BSPathingLocation_ctor_b6600(Struct_1411b6600* self, void* a2);
 extern "C" Struct_1411b6600* sub_141203cd0(Struct_1411b6600* self /* src: GUESS (high) */, Struct_1411b6ab0* arLocation /* name src: FO4_PDB */, unsigned int* arTangent /* name src: FO4_PDB */) {
     BSPathingLocation_ctor_b6600(self, arLocation);  // src: GUESS (low)
     // three dwords copied from src into the 0x38..0x40 block
-    self->unk38 = arTangent[0];
-    self->unk3C = arTangent[1];
-    self->unk40 = arTangent[2];
+    self->tangentX = arTangent[0];
+    self->tangentY = arTangent[1];
+    self->tangentZ = arTangent[2];
     // reset the qword at +0x30 and the flag byte at +0x2B
-    self->unk30 = 0;
-    self->unk2B = 0;
+    self->actionAtNode = 0;
+    self->clientData = 0;
     return self;  // src: GUESS (low)
 }

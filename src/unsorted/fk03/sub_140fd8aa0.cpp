@@ -13,11 +13,11 @@ struct RefObj {
 
 extern "C" void sub_140fd8aa0(Struct_140fd6a60* self, RefObj** rhs) {
     RefObj* next = *rhs;
-    RefObj* prev = (RefObj*)self->unk28;
+    RefObj* prev = (RefObj*)self->texture;
     if (prev != next) {
         if (next)
             _InterlockedIncrement(&next->refCount);
-        self->unk28 = next;
+        self->texture = next;
         if (prev) {
             if (_InterlockedExchangeAdd(&prev->refCount, -1) == 1)
                 ((void (*)(void*))(*(const NiRefObject_vtbl**)prev)->DeleteThis)(prev);

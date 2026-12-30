@@ -72,11 +72,11 @@ extern "C" long long sub_140e26380(GVClass_141a3e7f0* self, GFxMeshSet* meshSet,
     float bounds[4] = {0, 0, 0, 0};
     unsigned int fillStylesNum = 0;
     char* pfillStyles = 0;
-    unsigned char unk38 = (unsigned char)(char)self->unk38;
+    unsigned char unk38 = (unsigned char)(char)self->shapeFlags;
     unsigned int index = 0;
     if (unk38 & 0x40) {
         pfillStyles = ((char* (*)(void*, void*))(*(void***)self)[0x48 / 8])(self, &fillStylesNum);
-        unk38 = (unsigned char)(char)self->unk38;
+        unk38 = (unsigned char)(char)self->shapeFlags;
     }
     if ((unk38 & 0xc0) != 0 && src) {
         if (src->unk64 && (unk38 & 0x40) && (int)object->Paths == 1) {

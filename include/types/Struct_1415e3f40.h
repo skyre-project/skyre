@@ -10,12 +10,12 @@
 
 
 struct Struct_1415e3f40 {
-    int64_t unk00;                            // 00  std::int64_t
-    int64_t unk08;                            // 08  std::int64_t
-    int64_t unk10;                            // 10  std::int64_t
+    int64_t begin;                            // 00  std::int64_t  // src: GUESS (confidence: medium) (start of the vector buffer)
+    int64_t end;                              // 08  std::int64_t  // src: GUESS (confidence: medium) (end of the used part of the vector)
+    int64_t capacityEnd;                      // 10  std::int64_t  // src: GUESS (confidence: medium) (end of the allocated vector buffer)
 };
 
 static_assert(sizeof(Struct_1415e3f40) == 0x18, "Struct_1415e3f40 layout");
-static_assert(offsetof(Struct_1415e3f40, unk00) == 0x00, "Struct_1415e3f40 layout");
-static_assert(offsetof(Struct_1415e3f40, unk08) == 0x08, "Struct_1415e3f40 layout");
-static_assert(offsetof(Struct_1415e3f40, unk10) == 0x10, "Struct_1415e3f40 layout");
+static_assert(offsetof(Struct_1415e3f40, begin) == 0x00, "Struct_1415e3f40 layout");
+static_assert(offsetof(Struct_1415e3f40, end) == 0x08, "Struct_1415e3f40 layout");
+static_assert(offsetof(Struct_1415e3f40, capacityEnd) == 0x10, "Struct_1415e3f40 layout");

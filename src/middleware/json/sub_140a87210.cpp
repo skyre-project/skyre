@@ -35,11 +35,11 @@ extern "C" void Json_BuiltStyledStreamWriter_writeValue_93840(Json__BuiltStyledS
 extern "C" bool sub_140a87210(Json__BuiltStyledStreamWriter* self /* src: GUESS (medium) */, long long container /* src: GUESS (high) */) {
     int count = Json_Value_size((void*)container);
     int64_t childCount = count;
-    bool result = (3 * count) >= self->unk48;
+    bool result = (3 * count) >= self->lineWidthLimit;
 
-    DestroyStringRange((long long*)self->unk10, (long long*)self->unk18);
+    DestroyStringRange((long long*)self->childValues, (long long*)self->childValuesEnd);
     int itemIndex = 0;
-    *(void**)&self->unk18 = (long long*)self->unk10;
+    *(void**)&self->childValuesEnd = (long long*)self->childValues;
 
     for (int index = 0; index < count; ++index) {
         if (result)
@@ -51,15 +51,15 @@ extern "C" bool sub_140a87210(Json__BuiltStyledStreamWriter* self /* src: GUESS 
 
     if (!result) {
         int64_t remaining = childCount;
-        int64_t cap = ((int64_t)self->unk20 - (int64_t)self->unk10) >> 5;
+        int64_t cap = ((int64_t)self->childValuesCapacityEnd - (int64_t)self->childValues) >> 5;
         if ((uint64_t)childCount > (uint64_t)cap) {
             if ((uint64_t)childCount > 0x7FFFFFFFFFFFFFFULL)
                 std_vector_Xlength_0ef10();
-            std_vector_std_string_Reallocate((long long*)&self->unk10, childCount);
+            std_vector_std_string_Reallocate((long long*)&self->childValues, childCount);
         }
-        self->unkD8 |= 1u;
+        self->stateFlags |= 1u;
         int sum = 2 * (int)childCount + 2;
-        uint8_t unkD8 = self->unkD8;
+        uint8_t unkD8 = self->stateFlags;
         if (remaining > 0) {
             int64_t offset = 0;
             do {
@@ -70,14 +70,14 @@ extern "C" bool sub_140a87210(Json__BuiltStyledStreamWriter* self /* src: GUESS 
                 long long itemValue = Json_Value_at_7d920(container, itemIndex);
                 Json_BuiltStyledStreamWriter_writeValue_93840(self, (char*)itemValue);
                 ++itemIndex;
-                sum += *(int*)((char*)self->unk10 + offset + 0x10);
+                sum += *(int*)((char*)self->childValues + offset + 0x10);
                 offset += 0x20;
                 --remaining;
             } while (remaining);
-            unkD8 = self->unkD8;
+            unkD8 = self->stateFlags;
         }
-        self->unkD8 = unkD8 & 0xFE;
-        if (result || sum >= self->unk48)
+        self->stateFlags = unkD8 & 0xFE;
+        if (result || sum >= self->lineWidthLimit)
             return true;
     }
     return result;

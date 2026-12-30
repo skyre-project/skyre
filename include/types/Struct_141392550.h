@@ -11,12 +11,12 @@
 
 struct Struct_141392550 {
     unsigned char _pad_0[0x8];
-    void* unk08;                              // 08
-    unsigned char unk10[104];                 // 10
-    unsigned char unk78[8];                   // 78
+    void* payload;                            // 08  // src: GUESS (confidence: medium) (passed to the stored free function on teardown)
+    unsigned char payloadDeleter[104];        // 10  // src: GUESS (confidence: medium) (starts with the function that frees the payload)
+    unsigned char message[8];                 // 78  // src: GUESS (confidence: medium) (embedded received message or response, destroyed first)
 };
 
 static_assert(sizeof(Struct_141392550) == 0x80, "Struct_141392550 layout");
-static_assert(offsetof(Struct_141392550, unk08) == 0x08, "Struct_141392550 layout");
-static_assert(offsetof(Struct_141392550, unk10) == 0x10, "Struct_141392550 layout");
-static_assert(offsetof(Struct_141392550, unk78) == 0x78, "Struct_141392550 layout");
+static_assert(offsetof(Struct_141392550, payload) == 0x08, "Struct_141392550 layout");
+static_assert(offsetof(Struct_141392550, payloadDeleter) == 0x10, "Struct_141392550 layout");
+static_assert(offsetof(Struct_141392550, message) == 0x78, "Struct_141392550 layout");

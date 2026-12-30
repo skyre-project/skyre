@@ -676,7 +676,7 @@ void** DebugText::Destruct() {
                     }
                 }
                 reinterpret_cast<void (*)(__int64, uint32_t)>(operator_delete_sized)((__int64)removed, 0x18);
-                --this->unk18;
+                --this->floatingTextCount;
             }
         }
     LABEL_27:
@@ -693,9 +693,9 @@ void** DebugText::Destruct() {
 
     if (this->printData) {
         BSTArrayHeapAllocator_Deallocate((void**)&this->printData);
-        this->unk30 = 0;
+        this->printDataCount = 0;
     }
-    reinterpret_cast<void (*)(void*)>(BSTArrayBase_dtor_e0ca0)(&this->unk30);
+    reinterpret_cast<void (*)(void*)>(BSTArrayBase_dtor_e0ca0)(&this->printDataCount);
     reinterpret_cast<void (*)(void*)>(BSTArrayHeapAllocator_dtor)(&this->printData);
 
     // free whatever entries remain in the list
@@ -707,7 +707,7 @@ void** DebugText::Destruct() {
         reinterpret_cast<void (*)(__int64, uint32_t)>(operator_delete_sized)((__int64)dead, 0x18);
     }
 
-    this->unk18 = 0;
+    this->floatingTextCount = 0;
     this->floatingTextList = 0;
     this->nodeTextTail = 0;
     return vtbl_141a9bd88;
@@ -764,7 +764,7 @@ __int64 DebugText::Print(char* text /* src: GUESS (medium) */, float posX /* src
     SpinLockGuard guard((volatile unsigned long*)&this->printLock);
 
     unsigned int idx = 0;  // src: GUESS (high)
-    unsigned int count = this->unk30;  // src: GUESS (medium)
+    unsigned int count = this->printDataCount;  // src: GUESS (medium)
     while (idx < count) {
         EntrySlot** slots = (EntrySlot**)this->printData;  // src: GUESS (medium)
         ItemNode* node = slots[idx]->node;
@@ -783,7 +783,7 @@ __int64 DebugText::Print(char* text /* src: GUESS (medium) */, float posX /* src
         ++idx;
         if (found)
             break;
-        count = this->unk30;
+        count = this->printDataCount;
     }
 
     if (!found) {
@@ -831,7 +831,7 @@ __int64 DebugText::Print(char* text /* src: GUESS (medium) */, float posX /* src
 void DebugText::DeleteAllDebugText() {
     SKD_FN(1411795a0);
     unsigned index = 0;  // src: GUESS (high)
-    for (; index < this->unk30; index = index + 1) {
+    for (; index < this->printDataCount; index = index + 1) {
         Struct_1411795a0_holder* holder = (Struct_1411795a0_holder*)*(char**)((char*)this->printData + 8 * (size_t)index);  // src: GUESS (high)
         GRefCountNTSImpl_Release(holder->unk00->unk40);
         // retail: v4 = **(arr + 8*i) -- the array holds 0x20-byte holders whose first qword is the 0x48-byte entry.
@@ -849,7 +849,7 @@ void DebugText::DeleteAllDebugText() {
     }
     if (this->printData) {
         BSTArrayHeapAllocator_Deallocate((void**)&this->printData);  // src: GUESS (low)
-        this->unk30 = 0;
+        this->printDataCount = 0;
     }
 }
 
@@ -924,7 +924,7 @@ unsigned DebugText::Print_141178fa0(const char* src /* src: GUESS (high) text to
     bool found = false;  // src: GUESS (high) set when an existing record matched
     ((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(&lockGuard, &self->printLock);
     unsigned i = 0;  // src: GUESS (medium) search loop index
-    while (i < self->unk30) {
+    while (i < self->printDataCount) {
         Struct_141178fa0_entry* entry = (Struct_141178fa0_entry*)((char**)(*(void**)&self->printData))[(size_t)i];  // src: GUESS (medium) array element
         if (entry->textId == id) {
             ((bool (*)(void* self, const char* src, unsigned int reserve))BSString_Set_0d710)(&entry->textData->unk18, src, 0);
@@ -948,7 +948,7 @@ unsigned DebugText::Print_141178fa0(const char* src /* src: GUESS (high) text to
         FnAlloc allocFunctor;  // src: GUESS (medium) growth allocator for the array
         allocFunctor.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         allocFunctor.p = (char*)&(*(void**)&self->printData);
-        unsigned slotIdx = ((unsigned int (*)(void* size, void* alloc, unsigned int cap, unsigned int arg))BSTArrayBase_AddUninitialized)(&self->unk30, &allocFunctor, (*(unsigned int*)&self->textEntryCount), 8);  // src: GUESS (low) insert index
+        unsigned slotIdx = ((unsigned int (*)(void* size, void* alloc, unsigned int cap, unsigned int arg))BSTArrayBase_AddUninitialized)(&self->printDataCount, &allocFunctor, (*(unsigned int*)&self->textEntryCount), 8);  // src: GUESS (low) insert index
         if (slotIdx != 0xFFFFFFFF) ((void**)(*(void**)&self->printData))[slotIdx] = newEntry;
     }
     Struct_141178fa0_lockRec* lockRec = lockGuard;  // src: GUESS (medium) lock record
@@ -1065,7 +1065,7 @@ int DebugText::Render() {
         ((Struct_1411798b0_displayParams*)displayParams)->Scale = 0x3f800000u;
         GFxDrawTextManager_BeginDisplay(textManager, (GViewport*)displayParams);
         unsigned int i;  // src: GUESS (medium) (loop index over the list at +0x20)
-        for (i = 0; i < debugText->unk30; ++i) {
+        for (i = 0; i < debugText->printDataCount; ++i) {
             Struct_1411798b0_elem* elem = (Struct_1411798b0_elem*)((void**)debugText->printData + i);  // src: GUESS (medium) (list entry)
             Struct_1411798b0_element* element = (Struct_1411798b0_element*)*(void**)elem->element;  // src: GUESS (low) (object stored in list entry)
             void* elementChild = element->elementChild;  // src: GUESS (low) (child object at +0x40)

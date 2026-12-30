@@ -104,7 +104,7 @@ struct BSDecalPlacementVectorExtraData : public NiIntegerExtraData {
     void* unk50;                              // 50
     void* unk58;                              // 58
     void* unk60;                              // 60
-    void* unk68;                              // 68
+    void* nodesHead;                          // 68  // src: GUESS (confidence: medium) (first entry of the linked list freed on destruction)
     void* unk70;                              // 70
     uint32_t unk78;                           // 78  std::uint32_t
     unsigned char _pad_7C[0x4];
@@ -137,6 +137,6 @@ static_assert(offsetof(BSDecalPlacementVectorExtraData, unk48) == 0x48, "BSDecal
 static_assert(offsetof(BSDecalPlacementVectorExtraData, unk50) == 0x50, "BSDecalPlacementVectorExtraData layout");
 static_assert(offsetof(BSDecalPlacementVectorExtraData, unk58) == 0x58, "BSDecalPlacementVectorExtraData layout");
 static_assert(offsetof(BSDecalPlacementVectorExtraData, unk60) == 0x60, "BSDecalPlacementVectorExtraData layout");
-static_assert(offsetof(BSDecalPlacementVectorExtraData, unk68) == 0x68, "BSDecalPlacementVectorExtraData layout");
+static_assert(offsetof(BSDecalPlacementVectorExtraData, nodesHead) == 0x68, "BSDecalPlacementVectorExtraData layout");
 static_assert(offsetof(BSDecalPlacementVectorExtraData, unk70) == 0x70, "BSDecalPlacementVectorExtraData layout");
 static_assert(offsetof(BSDecalPlacementVectorExtraData, unk78) == 0x78, "BSDecalPlacementVectorExtraData layout");

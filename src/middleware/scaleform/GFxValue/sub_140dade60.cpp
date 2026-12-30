@@ -106,12 +106,12 @@ extern "C" void sub_140dade60(GASFnCall* fnCall /* src: GUESS (medium) */) {
     GFxVal pt0[2];
     GFxVal pt1[2];
 
-    (*(GetMemberFn*)(*(char**)firstInterface + 0x58))(firstInterface, &env0->unkF0, (long long)env0->unkF0 + 0x418, &pt0[0]);
-    (*(GetMemberFn*)(*(char**)firstInterface + 0x58))(firstInterface, &env0->unkF0, (long long)env0->unkF0 + 0x420, &pt0[1]);
+    (*(GetMemberFn*)(*(char**)firstInterface + 0x58))(firstInterface, &env0->stringContext, (long long)env0->stringContext + 0x418, &pt0[0]);
+    (*(GetMemberFn*)(*(char**)firstInterface + 0x58))(firstInterface, &env0->stringContext, (long long)env0->stringContext + 0x420, &pt0[1]);
 
     Struct_140d192f0* env1 = (Struct_140d192f0*)fnCall->Env;
-    (*(GetMemberFn*)(*(char**)secondInterface + 0x58))(secondInterface, &env1->unkF0, (long long)env1->unkF0 + 0x418, &pt1[0]);
-    (*(GetMemberFn*)(*(char**)secondInterface + 0x58))(secondInterface, &env1->unkF0, (long long)env1->unkF0 + 0x420, &pt1[1]);
+    (*(GetMemberFn*)(*(char**)secondInterface + 0x58))(secondInterface, &env1->stringContext, (long long)env1->stringContext + 0x418, &pt1[0]);
+    (*(GetMemberFn*)(*(char**)secondInterface + 0x58))(secondInterface, &env1->stringContext, (long long)env1->stringContext + 0x420, &pt1[1]);
 
     GFxVal dx(pt1[0]);
     char* env2 = (char*)(Struct_140d192f0*)fnCall->Env;

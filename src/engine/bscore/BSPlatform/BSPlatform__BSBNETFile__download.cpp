@@ -143,7 +143,7 @@ L40:
         MemoryManager_Instance_cbuffer.Deallocate(oldBuf2, 0);
     }
 L45:
-    this->unk68 = 0;
+    this->fileSize = 0;
     unsigned len3 = 0;  // src: GUESS (low)
     char* oldBuf3 = this->unk70.data;  // src: GUESS (medium)
     unsigned short cap3 = this->unk70.capacity;  // src: GUESS (medium)

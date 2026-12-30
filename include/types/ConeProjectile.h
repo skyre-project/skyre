@@ -330,7 +330,7 @@ static_assert(offsetof(ConeProjectile, phantomLock) == 0xF0, "ConeProjectile lay
 static_assert(offsetof(ConeProjectile, velocity) == 0xF8, "ConeProjectile layout");
 static_assert(offsetof(ConeProjectile, linearVelocity) == 0x104, "ConeProjectile layout");
 static_assert(offsetof(ConeProjectile, light) == 0x110, "ConeProjectile layout");
-static_assert(offsetof(ConeProjectile, unk118) == 0x118, "ConeProjectile layout");
+static_assert(offsetof(ConeProjectile, pickCache) == 0x118, "ConeProjectile layout");
 static_assert(offsetof(ConeProjectile, actorCause) == 0x120, "ConeProjectile layout");
 static_assert(offsetof(ConeProjectile, shooter) == 0x128, "ConeProjectile layout");
 static_assert(offsetof(ConeProjectile, desiredTarget) == 0x12C, "ConeProjectile layout");

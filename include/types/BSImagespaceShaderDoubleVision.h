@@ -73,7 +73,7 @@ static_assert(offsetof(BSImagespaceShaderDoubleVision, effectParams) == 0xB8, "B
 static_assert(offsetof(BSImagespaceShaderDoubleVision, effectTextures) == 0xD0, "BSImagespaceShaderDoubleVision layout");
 static_assert(offsetof(BSImagespaceShaderDoubleVision, effectInputs) == 0xE8, "BSImagespaceShaderDoubleVision layout");
 static_assert(offsetof(BSImagespaceShaderDoubleVision, effectOutput) == 0x100, "BSImagespaceShaderDoubleVision layout");
-static_assert(offsetof(BSImagespaceShaderDoubleVision, unk88) == 0x118, "BSImagespaceShaderDoubleVision layout");
+static_assert(offsetof(BSImagespaceShaderDoubleVision, usesDynamicResolution) == 0x118, "BSImagespaceShaderDoubleVision layout");
 static_assert(offsetof(BSImagespaceShaderDoubleVision, pad89) == 0x119, "BSImagespaceShaderDoubleVision layout");
 static_assert(offsetof(BSImagespaceShaderDoubleVision, pad8A) == 0x11A, "BSImagespaceShaderDoubleVision layout");
 static_assert(offsetof(BSImagespaceShaderDoubleVision, pad8C) == 0x11C, "BSImagespaceShaderDoubleVision layout");

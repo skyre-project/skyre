@@ -154,7 +154,7 @@ extern "C" void sub_140af37a0(char* a);
 
 extern "C" void sub_140af7730(hkbStateMachine* self, int idx, Struct_140c40020* ctx) {
     if (idx < 0) return;
-    Struct_140af4600* graph = (Struct_140af4600*)((Struct_140af7730_unk00*)ctx->unk00)->behaviorGraph;
+    Struct_140af4600* graph = (Struct_140af4600*)((Struct_140af7730_unk00*)ctx->character)->behaviorGraph;
     Arr* arr = (Arr*)&self->activeTransitions;
     char* base = arr->data;
     long long k = idx;

@@ -78,7 +78,7 @@ extern "C" void sub_140dad710(GASFnCall* call /* src: GUESS (medium) */) {
         GASValue_dtor(&lengthInput);
     } else {
         Struct_140dad710_env* env = (Struct_140dad710_env*)call->Env;
-        char* base = (char*)&obj->unk20;
+        char* base = (char*)&obj->objectInterface;
         char flags;
 
         flags = 0;

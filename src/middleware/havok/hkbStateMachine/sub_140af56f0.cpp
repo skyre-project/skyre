@@ -186,7 +186,7 @@ extern "C" void sub_140af56f0(hkbStateMachine* self, hkbStateMachine* otherMachi
                             if (*rec == -1) {
                                 hkbStateMachine* o = self;
                                 if (rec[2] != -1)
-                                    o = (hkbStateMachine*)hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(((Struct_140af56f0_x58*)(((Struct_140af56f0_unk00*)context->unk00)->behaviorGraph))->nodeMaps + 0x50, rec[2], 0);
+                                    o = (hkbStateMachine*)hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(((Struct_140af56f0_x58*)(((Struct_140af56f0_unk00*)context->character)->behaviorGraph))->nodeMaps + 0x50, rec[2], 0);
                                 other = (Struct_140af56f0_other*)&((Struct_140af56f0_data_el*)o->wildcardTransitions->transitions.data)[(long long)rec[1]];
                             } else {
                                 other = (Struct_140af56f0_other*)&((Struct_140af56f0_x10_el*)(((Struct_140af56f0_x50*)(((Struct_140af56f0_rec*)(((char**)self->states.data)[(long long)*rec]))->transitions))->transitions))[(long long)rec[1]];

@@ -11,14 +11,14 @@
 
 struct Struct_1411dca30 {
     unsigned char _pad_0[0x8];
-    void* unk08;                              // 08
+    void* nodes;                              // 08  // src: GUESS (confidence: medium) (storage of the path nodes)
     uint32_t unk10;                           // 10  std::uint32_t
     unsigned char _pad_14[0x4];
-    uint32_t unk18;                           // 18  std::uint32_t
+    uint32_t nodeCount;                       // 18  std::uint32_t  // src: GUESS (confidence: medium) (set to the new number of nodes)
     unsigned char _pad_1C[0x4];
 };
 
 static_assert(sizeof(Struct_1411dca30) == 0x20, "Struct_1411dca30 layout");
-static_assert(offsetof(Struct_1411dca30, unk08) == 0x08, "Struct_1411dca30 layout");
+static_assert(offsetof(Struct_1411dca30, nodes) == 0x08, "Struct_1411dca30 layout");
 static_assert(offsetof(Struct_1411dca30, unk10) == 0x10, "Struct_1411dca30 layout");
-static_assert(offsetof(Struct_1411dca30, unk18) == 0x18, "Struct_1411dca30 layout");
+static_assert(offsetof(Struct_1411dca30, nodeCount) == 0x18, "Struct_1411dca30 layout");

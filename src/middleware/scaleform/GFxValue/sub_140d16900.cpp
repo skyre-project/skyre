@@ -117,9 +117,9 @@ extern "C" unsigned long long sub_140d16900(Struct_140d16900_self* self) {
     Struct_140d0c870* object = (Struct_140d0c870*)self->frame;
     unsigned long long unk50 = self->savedFrameCount;
     unsigned long long unk190 = object->unk190;
-    GArrayData_GPtr_Resize_177d0((char*)&object->unk188, (char*)&object->unk188, (unsigned int)unk50);
+    GArrayData_GPtr_Resize_177d0((char*)&object->localFrames, (char*)&object->localFrames, (unsigned int)unk50);
     if (unk50 > unk190) {
-        char* destination = (char*)&((Struct_140d16900_unk188_el*)object->unk188)[unk190];
+        char* destination = (char*)&((Struct_140d16900_unk188_el*)object->localFrames)[unk190];
         unsigned long long grownBy = unk50 - unk190;
         if (grownBy)
             memset(destination, 0, 8 * grownBy);
@@ -132,20 +132,20 @@ extern "C" unsigned long long sub_140d16900(Struct_140d16900_self* self) {
 
     Struct_140d0c870* localFrame = (Struct_140d0c870*)self->frame;
     if (localFrame) {
-        char* unk100 = (char*)localFrame->unk100;
+        char* unk100 = (char*)localFrame->stackTop;
         Struct_140d16900_v15* scriptObject = (Struct_140d16900_v15*)*(char**)unk100;
         if (scriptObject) {
             unsigned int unk10 = scriptObject->refCount;
             if (unk10 & 0x3ffffff) {
                 scriptObject->refCount = unk10 - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)scriptObject);
-                unk100 = (char*)localFrame->unk100;
+                unk100 = (char*)localFrame->stackTop;
             }
         }
         result = (Struct_140d16900_result*)(unk100 - 8);
-        localFrame->unk100 = result;
+        localFrame->stackTop = result;
         if ((unsigned long long)result < localFrame->unk108)
-            return PagedStack_PopPage((char*)&localFrame->unk100);
+            return PagedStack_PopPage((char*)&localFrame->stackTop);
     }
     return (unsigned long long)result;
 }

@@ -133,7 +133,7 @@ struct QueuedCmd {
 }  // namespace
 
 extern "C" bool sub_1408de410(Struct_1408de410* self /* src: GUESS (medium) */, const Rec* src /* src: GUESS (medium) */, char* target /* src: GUESS (low) */) {
-    BSPathingLocation_assign(&self->unk08[0], src);
+    BSPathingLocation_assign(&self->startLocation[0], src);
     self->unk62 |= 2u;
     BSWin32TaskletManager* mgr = BSTaskletManager_QInstance();  // src: GUESS (medium)
     DWORD tid = GetCurrentThreadId();  // src: GUESS (high)
@@ -147,11 +147,11 @@ extern "C" bool sub_1408de410(Struct_1408de410* self /* src: GUESS (medium) */, 
                 ctx,
                 &sp.p,
                 target,
-                &self->unk08[0],
+                &self->startLocation[0],
                 &scrap.arr,
                 1);
         }
-        BSTArray_CopyTo_f3240(&scrap.arr, &self->unk70);
+        BSTArray_CopyTo_f3240(&scrap.arr, &self->resultPath);
     } else {
         QueuedCmd cmd;  // src: GUESS (medium)
         BSPathingLocation_assign(&cmd.rec2.r, src);

@@ -11,15 +11,15 @@
 
 struct Struct_1403a7970 {
     unsigned char _pad_0[0x8];
-    void* unk08;                              // 08  // src: SHAPE (gap member: 3 accesses in 1 functions, width from our code; no class evidence)
-    char unk10;                               // 10
-    char unk11;                               // 11
-    char unk12;                               // 12
+    void* completionConditions;               // 08  // src: SHAPE (gap member: 3 accesses in 1 functions, width from our code; no class evidence)  // src: GUESS (confidence: medium) (conditions checked before the phase may end)
+    char isRunning;                           // 10  // src: GUESS (confidence: medium) (set when the phase starts, cleared when it ends)
+    char isWaitingForScript;                  // 11  // src: GUESS (confidence: medium) (set after the phase event is sent, blocks another send)
+    char isScriptDone;                        // 12  // src: GUESS (confidence: medium) (cleared before the event, needed to go on afterwards)
     unsigned char _pad_13[0x5];
 };
 
 static_assert(sizeof(Struct_1403a7970) == 0x18, "Struct_1403a7970 layout");
-static_assert(offsetof(Struct_1403a7970, unk08) == 0x08, "Struct_1403a7970 layout");
-static_assert(offsetof(Struct_1403a7970, unk10) == 0x10, "Struct_1403a7970 layout");
-static_assert(offsetof(Struct_1403a7970, unk11) == 0x11, "Struct_1403a7970 layout");
-static_assert(offsetof(Struct_1403a7970, unk12) == 0x12, "Struct_1403a7970 layout");
+static_assert(offsetof(Struct_1403a7970, completionConditions) == 0x08, "Struct_1403a7970 layout");
+static_assert(offsetof(Struct_1403a7970, isRunning) == 0x10, "Struct_1403a7970 layout");
+static_assert(offsetof(Struct_1403a7970, isWaitingForScript) == 0x11, "Struct_1403a7970 layout");
+static_assert(offsetof(Struct_1403a7970, isScriptDone) == 0x12, "Struct_1403a7970 layout");

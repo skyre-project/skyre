@@ -911,11 +911,11 @@ void Script::SetAngleBase_140350a40(TESObjectREFR* self, char axis /* src: GUESS
             matrixWordA = ((unsigned int*)matrixSrc)[5];
             w2 = ((unsigned int*)matrixSrc)[6];
             w3 = ((unsigned int*)matrixSrc)[7];
-            child->rotationYy = matrixSrc->unk10;
+            child->rotationYy = matrixSrc->rotationYy;
             child->rotationYz = matrixWordA;
             child->rotationZx = w2;
             child->rotationZy = w3;
-            child->rotationZz = matrixSrc->unk20;
+            child->rotationZz = matrixSrc->rotationZz;
             ((void (*)(void* node /* src: GUESS (medium) */, int flag /* src: GUESS (medium) */))bhkNiCollisionObject_ResetSim)(child, 1);
         }
     }

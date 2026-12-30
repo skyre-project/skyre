@@ -94,24 +94,24 @@ extern "C" void sub_1412315b0(MovementTweenerArbiter* self, Stream* stream /* sr
         }
     }
 
-    MovementCorrection_Read(&self->unkD4, (PathingStreamLoadGame*)stream);
+    MovementCorrection_Read(&self->movementCorrection, (PathingStreamLoadGame*)stream);
     NiTransform_LoadBinary_32a30(stream, &self->accumulatedTweenTransform);
     NiTransform_LoadBinary_32a30(stream, &self->accumulatedInputTransform);
 
-    if (!NiPoint3_IsOk((NiPoint3*)&self->unk80)) {
-        *(float*)&self->unk80 = 0.0f;
+    if (!NiPoint3_IsOk((NiPoint3*)&self->inputTranslation)) {
+        *(float*)&self->inputTranslation = 0.0f;
         ((Struct_1412315b0_self*)self)->unk84 = 0.0f;
-        self->unk88 = 0.0f;
+        self->inputTranslationZ = 0.0f;
     }
 
     uint32_t fltMaxBits = 0x7F7FFFFF;
     float fltMax = *(float*)&fltMaxBits;
-    float val = self->unk8C;
-    if (val == fltMax || _isnan(val) || !_finite(self->unk8C)) {
-        self->unk8C = 1.0f;
+    float val = self->inputScale;
+    if (val == fltMax || _isnan(val) || !_finite(self->inputScale)) {
+        self->inputScale = 1.0f;
     }
 
-    NiTransform_LoadBinary_32a30(stream, &self->unk90);
+    NiTransform_LoadBinary_32a30(stream, &self->initialTransform);
     stream->vtbl->ReadFloat(stream, &self->stateLastFrameSpeedVector.x);
     stream->vtbl->ReadFloat(stream, &self->stateLastFrameSpeedVector.y);
     stream->vtbl->ReadFloat(stream, &self->stateLastFrameSpeedVector.z);

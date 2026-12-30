@@ -66,7 +66,7 @@ extern "C" void** sub_141063c10(bhkCharRigidBodyController* self) {
         hkReferencedObject_RemoveReference((RefObj*)self->supportBody);
     self->supportBody = 0;
     CRT_EHVectorDestructorIterator(&self->shapes[0], 8, 2, (void (*)(void*))SmartPointerRelease);
-    volatile long* unk270 = (volatile long*)self->unk270;
+    volatile long* unk270 = (volatile long*)self->collisionBox;
     if (unk270 && _InterlockedExchangeAdd(unk270 + 2, -1) == 1)
         (*(void (**)(volatile long*))(*(char**)unk270 + 8))(unk270);
     hkpCharacterContext_dtor_97840((void**)&self->context);

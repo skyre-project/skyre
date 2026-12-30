@@ -14,7 +14,7 @@ extern "C" void GFxLogBase_LogParse_2b8b0(void*, void*, ...);  // 140d2b8b0
 extern "C" long long BSScaleform_AppendArrayElement(void*, void*);  // 140e0e8c0
 
 extern "C" long long sub_140e0c2f0(GFxSwfLoadContext* self /* src: GUESS (medium) (unk38 pool owner, unk20 log arg) */) {
-    GFxDataAllocator* pool = (GFxDataAllocator*)&self->inputStream->unk10;  // src: GUESS (medium) (allocator header inside unk38 block)
+    GFxDataAllocator* pool = (GFxDataAllocator*)&self->inputStream->nextFree;  // src: GUESS (medium) (allocator header inside unk38 block)
     size_t poolSize = pool->BytesLeft;  // src: GUESS (medium) (free bytes in pool)
     Struct_140d4f8d0* record;  // src: GUESS (medium) (0x10-byte allocated record)
     if (poolSize < 0x10) {
@@ -28,7 +28,7 @@ extern "C" long long sub_140e0c2f0(GFxSwfLoadContext* self /* src: GUESS (medium
     }
     record->unk00 = off_141A3CD18;  // record vtable
     sub_140d4f8d0(record, self);
-    GFxLogBase_LogParse_2b8b0(&(self->unk20), str_RemoveObject,
+    GFxLogBase_LogParse_2b8b0(&(self->parseLog), str_RemoveObject,
                               record->unk08,
                               record->unk0A);
     // tail-call dispatch with the new record

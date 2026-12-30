@@ -50,26 +50,26 @@ extern "C" long long sub_1410eabf0(hkpCompressedMeshShapeBuilder* self, clib::hk
     Rec16 triangle;
     long long result;
     Struct_1410eabf0_v8* mapRec;
-    triangle.a = addVertex(&self->unk18, vertexA);
-    triangle.b = addVertex(&self->unk18, vertexB);
-    triangle.c = addVertex(&self->unk18, vertexC);
+    triangle.a = addVertex(&self->bigVertices, vertexA);
+    triangle.b = addVertex(&self->bigVertices, vertexB);
+    triangle.c = addVertex(&self->bigVertices, vertexC);
     triangle.d = material;
-    if (self->unk30 == ((((Struct_1410eabf0_self*)self)->unk34) & 0x3fffffff))
-        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&self->unk28, 0x10);
-    result = (long long)self->unk28 + 0x10LL * self->unk30;
+    if (self->bigTriangleCount == ((((Struct_1410eabf0_self*)self)->unk34) & 0x3fffffff))
+        hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&self->bigTriangles, 0x10);
+    result = (long long)self->bigTriangles + 0x10LL * self->bigTriangleCount;
     *(Rec16*)result = triangle;
-    ++self->unk30;
+    ++self->bigTriangleCount;
     if (map) {
-        if (self->unkA8 == ((((Struct_1410eabf0_self*)self)->unkAC) & 0x3fffffff))
-            hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&self->unkA0, 0x14);
-        result = (long long)self->unkA0;
-        mapRec = &((Struct_1410eabf0_v8*)result)[self->unkA8];
+        if (self->bigTriangleMappingCount == ((((Struct_1410eabf0_self*)self)->unkAC) & 0x3fffffff))
+            hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&self->bigTriangleMappings, 0x14);
+        result = (long long)self->bigTriangleMappings;
+        mapRec = &((Struct_1410eabf0_v8*)result)[self->bigTriangleMappingCount];
         if (mapRec) {
             *(Rec16*)mapRec = *(Rec16*)map;
             result = map->unk10;
             mapRec->unk10 = result;
         }
-        ++self->unkA8;
+        ++self->bigTriangleMappingCount;
     }
     return result;
 }

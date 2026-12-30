@@ -34,11 +34,11 @@ extern "C" void sub_1414c2860(Struct_141498fc0* self /* src: GUESS (medium) */, 
         }
         if (releaseViaCallback) {
             DeallocateFromScrapHeap(self, node);
-            *(int*)&self->unk0C -= 8;
+            *(int*)&self->allocatedSize -= 8;
         } else {
-            node->childSlot[0] = (Struct_1414c2860_node*)self->unk18;  // push onto the free list
+            node->childSlot[0] = (Struct_1414c2860_node*)self->freeNodes;  // push onto the free list
             node->childCount = 0;
-            self->unk18 = node;
+            self->freeNodes = node;
         }
     }
     *nodeSlot = 0;

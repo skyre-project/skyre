@@ -240,7 +240,7 @@ __forceinline QueuedPromoteQuestTask* NewTask(TESQuest* quest) {
                                                                                                             sizeof(QueuedPromoteQuestTask), 0, 0);
     if (!task)
         return nullptr;
-    unsigned long long& unk10 = (unsigned long long&)task->unk10;
+    unsigned long long& unk10 = (unsigned long long&)task->priority;
     *(void**)task = vtbl_1417eeea8;  // BSTask
     task->refCount = 0;
     task->taskState = 0;
@@ -356,16 +356,16 @@ unsigned TESQuest::StartUp() {
 // Always returns the byte at m+0x32.
 unsigned char TESQuest::GetAllMatchingInfos(Struct_1403d90a0* msg /* src: GUESS (high) */) {
     SKD_FN(1403d90a0);
-    if (msg->unk10 != 0 && msg->unk28 < 2) {
+    if (msg->unk10 != 0 && msg->dialogueTypeIndex < 2) {
         Opaque_1403d90a0_handler* handler = 0;  // src: GUESS (medium) out-param of the map lookup
-        if (BSTHashMap_Find_df8c0(((Struct_1403d90a0_branchedDialogue_el*)this->branchedDialogue)[(long long)msg->unk28].topicMap, &msg->unk10, (void**)&handler) != 0 && handler != 0)
+        if (BSTHashMap_Find_df8c0(((Struct_1403d90a0_branchedDialogue_el*)this->branchedDialogue)[(long long)msg->dialogueTypeIndex].topicMap, &msg->unk10, (void**)&handler) != 0 && handler != 0)
             BSTArray_TESTopic_BSTArrayHeapAllocator_ForEach(handler, msg);
-        return msg->unk32;
+        return msg->hasValidInfos;
     }
-    int kind = msg->unk28;  // src: GUESS (medium) message kind
+    int kind = msg->dialogueTypeIndex;  // src: GUESS (medium) message kind
     if (kind > 1) {
         BSTArray_TESTopic_BSTArrayHeapAllocator_ForEach(((Struct_1403d90a0_topics_el*)this->topics)[(unsigned long long)(kind - 2)].topics, msg);
-        return msg->unk32;
+        return msg->hasValidInfos;
     }
     Struct_1403d90a0_kindTable* kindTable = (Struct_1403d90a0_kindTable*)&((Struct_1403d90a0_this_el*)this)[((long long)kind + 6)];  // src: GUESS (medium) per-kind table
     Ent* first = (Ent*)kindTable->entries;  // src: GUESS (medium) entry array base
@@ -388,7 +388,7 @@ unsigned char TESQuest::GetAllMatchingInfos(Struct_1403d90a0* msg /* src: GUESS 
         if (first != 0) endPtr = first + kindTable->capacity;
     }
     for (;;) {
-        if (cursor == endPtr) return msg->unk32;
+        if (cursor == endPtr) return msg->hasValidInfos;
         Ent* entry = cursor;  // src: GUESS (medium) entry being delivered to
         if (entry->v != 0) BSTArray_TESTopic_BSTArrayHeapAllocator_ForEach(entry->v, msg);
         for (;;) {

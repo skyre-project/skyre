@@ -448,7 +448,7 @@ namespace {
 __forceinline float fsqrt(float x) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(x))); }
 __forceinline void put(char* a1, unsigned& idx, float v) {
     unsigned short s = ConvertFloatToHalfFloat(v);
-    (*(unsigned short**)&((Struct_140206b80*)a1)->unk80)[idx] = s;
+    (*(unsigned short**)&((Struct_140206b80*)a1)->instanceBuffer)[idx] = s;
     ++idx;
 }
 }
@@ -919,11 +919,11 @@ void BGSGrassManager::UpdateGrassRadius() {
     SKD_FN(140208c60);
     Struct_140206b80* self /* src: GUESS (medium) */ = (Struct_140206b80*)this;
     float sum = fGrassFadeRange_Grass + fGrassStartFadeDistance_Grass;  // src: GUESS (medium)
-    self->unk60 = sum;
+    self->renderDistance = sum;
     float clamped = (float)(uint32_t)(uGridsToLoad_General << 12);  // src: GUESS (medium)
     // the stored value is capped at the clamped maximum
     if (sum > clamped)
-        self->unk60 = clamped;
+        self->renderDistance = clamped;
     else
         clamped = sum;
     // lower bound is the smaller of the clamped value and DAT_1420793e8
@@ -1060,7 +1060,7 @@ unsigned BGSGrassManager::CreateGrass(void* a2__p) {
     float* table = (float*)settings->table;
     TESObjectLAND* ctx = (TESObjectLAND*)settings->land;
 
-    float cnt = (float)(long long)manager->unk78;
+    float cnt = (float)(long long)manager->halfTileSize;
     float extent = cnt + cnt;
     unsigned stepCount = (unsigned)(long long)(extent / X->positionSpacing);
     unsigned minSizeCount = (unsigned)(long long)(extent / (float)iMinGrassSize_Grass);
@@ -1276,8 +1276,8 @@ unsigned BGSGrassManager::CreateGrass(void* a2__p) {
                             unsigned rE = BSRandom_UnsignedInt(GetSharedRandomGenerator(), 0xffffffffu);
                             float sc = ((float)(long long)rE * kFloat_4p656613em10 - kFloat_1_copy10) * X->heightVariance;
                             put((char*)manager, outCount, sc);
-                            (((unsigned short*)manager->unk80))[outCount] = 0;
-                            (((unsigned short*)manager->unk80))[outCount + 1] = 0;
+                            (((unsigned short*)manager->instanceBuffer))[outCount] = 0;
+                            (((unsigned short*)manager->instanceBuffer))[outCount + 1] = 0;
                             outCount += 2;
                         }
                     }

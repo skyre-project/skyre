@@ -101,15 +101,15 @@ extern "C" unsigned int sub_140e2dd20(
                     ++packerState->count;
                 } else {
                     Struct_140e2ce70* arr = (Struct_140e2ce70*)&packerState->failedRects;
-                    uint64_t cnt = arr->unk00;
+                    uint64_t cnt = arr->count;
                     uint64_t blk = cnt >> 6;
                     if (blk >= arr->unk08) {
                         GArrayPagedBase_allocatePage_2ce70(arr, blk);
                     }
-                    uint64_t cur = arr->unk00;
-                    uint32_t** blocks = (uint32_t**)arr->unk18;
+                    uint64_t cur = arr->count;
+                    uint32_t** blocks = (uint32_t**)arr->pages;
                     blocks[blk][cur & 0x3F] = i;
-                    ++arr->unk00;
+                    ++arr->count;
                 }
             }
             ++i;

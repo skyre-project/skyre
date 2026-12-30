@@ -76,7 +76,7 @@ struct LockRelease {
 
 extern "C" __int64 sub_1409b5090(Struct_1409b4dd0* self /* src: GUESS (medium) */, unsigned formId /* src: GUESS (medium) */,
                                  Opaque_1409b5090_outA* outA /* src: GUESS (medium) */, Opaque_1409b5090_outB* outB /* src: GUESS (medium) */) {
-    unsigned* lock = &self->unkD8;  // src: GUESS (medium)
+    unsigned* lock = &self->lock;  // src: GUESS (medium)
     BSRecursiveLock_Lock(lock, 0);
     LockRelease g{lock};  // src: GUESS (low) (RAII unlock on scope exit)
     Struct_1409b5090_holder* holder = 0;  // src: GUESS (medium)
@@ -84,11 +84,11 @@ extern "C" __int64 sub_1409b5090(Struct_1409b4dd0* self /* src: GUESS (medium) *
     char** src = 0;  // src: GUESS (medium)
     unsigned key;  // src: GUESS (medium)
     BSCRC32_CRC_4Bytes(&key, formId);
-    char* table = (char*)self->unkD0;  // src: GUESS (medium)
+    char* table = (char*)self->entries;  // src: GUESS (medium)
     if (table) {
-        unsigned idx = key & (self->unkB4 - 1);  // src: GUESS (medium)
+        unsigned idx = key & (self->tableCapacity - 1);  // src: GUESS (medium)
         Struct_1409b5090_node* node = &((Struct_1409b5090_node*)table)[(unsigned long long)idx];  // src: GUESS (medium)
-        for (bool isNull = node->next == nullptr; !isNull; isNull = (char*)node == (char*)self->unkC0) {  // src: GUESS (low)
+        for (bool isNull = node->next == nullptr; !isNull; isNull = (char*)node == (char*)self->chainEnd) {  // src: GUESS (low)
             if (node->key == formId) {
                 volatile long* rc = (volatile long*)node->entry;  // src: GUESS (medium)
                 if (rc) {

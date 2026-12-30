@@ -133,7 +133,7 @@ inline void addref(char* p) {
 }
 
 extern "C" GASFunctionRef* sub_140de5d80(GASFunctionRef* functionRef, Struct_140dddd70* object /* src: GUESS (low) */) {
-    Struct_140de5d80_v29* className = (Struct_140de5d80_v29*)object->unk138;
+    Struct_140de5d80_v29* className = (Struct_140de5d80_v29*)object->filterClassName;
     ++className->refCount;
     union {
         Pair pr;
@@ -151,7 +151,7 @@ extern "C" GASFunctionRef* sub_140de5d80(GASFunctionRef* functionRef, Struct_140
     Ctx ctx;
     ctx.p = (long long*)object;
     ctx.k = 8;
-    char* obj = (char*)object->unk520;
+    char* obj = (char*)object->heap;
     GASColorMatrixFilterCtorFunction* filterCtorFunction = (GASColorMatrixFilterCtorFunction*)(*(void* (**)(void*, unsigned, int))(*(char**)obj + 0x50))(obj, 0x70, 0);
     if (filterCtorFunction) {
         GASCFunctionObject_ctor_16080((void**)filterCtorFunction, (void**)&ctx, (void*)GASColorMatrixFilterCtorFunction_GlobalCtor);
@@ -164,7 +164,7 @@ extern "C" GASFunctionRef* sub_140de5d80(GASFunctionRef* functionRef, Struct_140
     *(void**)&functionRef->Function = filterCtorFunction;
     functionRef->LocalFrame = 0;
 
-    char* o2 = (char*)object->unk520;
+    char* o2 = (char*)object->heap;
     Struct_140de5d80_v12* pthis = (Struct_140de5d80_v12*)(*(char* (**)(void*, unsigned, int))(*(char**)o2 + 0x50))(o2, 0x148, 0);
     if (pthis) {
         unsigned long long prototype = GASGlobalContext_GetPrototype((char*)object, 0x25);
@@ -218,7 +218,7 @@ extern "C" GASFunctionRef* sub_140de5d80(GASFunctionRef* functionRef, Struct_140
     GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add((long long**)((long long*)object + 0xA0), (long long*)object + 0xA0, (void**)&pr, 0xB8908FFCB768F02Full);
     rel((char*)flags);
 
-    Struct_140ddf870* unk548 = (Struct_140ddf870*)object->unk548;
+    Struct_140ddf870* unk548 = (Struct_140ddf870*)object->filtersPackage;
     *(unsigned char*)&className = 0;
     char* obj2 = (char*)&unk548->unk20;
     unsigned char* value = GASValue_ctor_0baa0((unsigned char*)&pr, functionRef);

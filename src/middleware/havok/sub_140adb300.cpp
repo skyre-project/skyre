@@ -70,13 +70,13 @@ struct Iter {
 
 struct Opaque_140adb300_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" void sub_140adb300(hkbWorld* self, void* character, Opaque_140adb300_a3* eventQueue, unsigned char raisedBySdk) {
-    Struct_140adb300_v5* unk140 = (Struct_140adb300_v5*)self->unk140;
+    Struct_140adb300_v5* unk140 = (Struct_140adb300_v5*)self->workingData;
     if (unk140) {
         CRITICAL_SECTION* cs = (CRITICAL_SECTION*)unk140->lock;
         if (cs) EnterCriticalSection(cs);
     }
     int innerIndex = 0;
-    if (self->unk38 > 0) {
+    if (self->listenerCount > 0) {
         unsigned long long listenerOffset = 0;
         do {
             Iter it;
@@ -110,7 +110,7 @@ extern "C" void sub_140adb300(hkbWorld* self, void* character, Opaque_140adb300_
                     r = *(int*)buffer;
                 }
                 *(int*)buffer = r;
-                char* tbl = (char*)self->unk30;
+                char* tbl = (char*)self->listeners;
                 char* obj = *(char**)(tbl + listenerOffset);
                 (*(void (**)(void*, void*, void*, unsigned int))(*(char**)obj + 0x28))(obj, character, buffer, raisedBySdk);
             }
@@ -119,9 +119,9 @@ extern "C" void sub_140adb300(hkbWorld* self, void* character, Opaque_140adb300_
             hkbEventQueue_dtor((void**)&it);
             ++innerIndex;
             listenerOffset += 8;
-        } while (innerIndex < self->unk38);
+        } while (innerIndex < self->listenerCount);
     }
-    Struct_140adb300_v17* eventLock = (Struct_140adb300_v17*)self->unk140;
+    Struct_140adb300_v17* eventLock = (Struct_140adb300_v17*)self->workingData;
     if (eventLock) {
         CRITICAL_SECTION* cs2 = (CRITICAL_SECTION*)eventLock->lock;
         if (cs2) LeaveCriticalSection(cs2);

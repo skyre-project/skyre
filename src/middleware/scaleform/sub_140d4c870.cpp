@@ -4,10 +4,10 @@
 // retail runs it before the main menu. From the bytes.
 #include "types/GVClass_141a2e128.h"
 extern "C" void sub_140d4c870(GVClass_141a2e128* self, void* obj, unsigned long long n) {
-    unsigned long long v = self->unk20;
-    if (v <= self->unk10) return;
+    unsigned long long v = self->currentLimit;
+    if (v <= self->userLimit) return;
     if (v <= n) return;
     v -= n;
-    self->unk20 = v;
+    self->currentLimit = v;
     (*(void (**)(void*, unsigned long long, unsigned long long))(*(char**)obj + 0x30))(obj, v, n);
 }

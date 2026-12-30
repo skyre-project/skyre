@@ -74,7 +74,7 @@ unsigned int CombatState::CheckShouldHide() {
     unsigned epsBits = 0x38d1b717u;  // 0.0001f
     if (st->actorExtents + st->maximumOptimalOffensiveRange > st->minimumRange + *(float*)&epsBits) return (unsigned int)(bool)(false);
     if (*(unsigned*)g_CombatState_CheckShouldHide_int & ctl->blackboard->unk40) return (unsigned int)(bool)(true);
-    if (!(*(float*)AITimer_fTimer - self->unk28 >= 1.0f)) return (unsigned int)(bool)(true);
+    if (!(*(float*)AITimer_fTimer - self->lastDamagedTimeStamp >= 1.0f)) return (unsigned int)(bool)(true);
 
     Actor* targetRef = 0;  // src: GUESS (medium) owned target ref, released at exit
     Actor* attacker;  // src: GUESS (medium) attacker actor

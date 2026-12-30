@@ -173,13 +173,13 @@ extern "C" void sub_141182f20(Struct_140e4b740* self /* src: GUESS (medium) */, 
             Struct_141182f20_imgRes* imgRes = nullptr;
             Struct_140cfea00* strPtr = (Struct_140cfea00*)(base + offset + 8);
 
-            if (GString_GetLength(strPtr) && (((*(unsigned char*)((strPtr->unk00 & ~3ULL) + 0xC) - 0x49) & 0xDF) == 0)) {
+            if (GString_GetLength(strPtr) && (((*(unsigned char*)((strPtr->taggedText & ~3ULL) + 0xC) - 0x49) & 0xDF) == 0)) {
                 unsigned long long lowerStr = 0;
                 GString_ToLower((unsigned long long*)strPtr, &lowerStr);
 
                 Opaque_141182f20_sub1* sub1 = nullptr;
                 Struct_140cfea00* protocolPrefix = (Struct_140cfea00*)GString_Substring(&lowerStr, (void**)&sub1, 0, 6);
-                int cmp1 = strcmp((const char*)((protocolPrefix->unk00 & ~3ULL) + 0xC), "img://");
+                int cmp1 = strcmp((const char*)((protocolPrefix->taggedText & ~3ULL) + 0xC), "img://");
                 ReleaseGFxStringData((unsigned long long)sub1);
 
                 bool isImgProtocol;
@@ -188,7 +188,7 @@ extern "C" void sub_141182f20(Struct_140e4b740* self /* src: GUESS (medium) */, 
                 } else {
                     Opaque_141182f20_sub2* sub2 = nullptr;
                     Struct_140cfea00* altProtocolPrefix = (Struct_140cfea00*)GString_Substring(&lowerStr, (void**)&sub2, 0, 8);
-                    int cmp2 = strcmp((const char*)((altProtocolPrefix->unk00 & ~3ULL) + 0xC), "imgps://");
+                    int cmp2 = strcmp((const char*)((altProtocolPrefix->taggedText & ~3ULL) + 0xC), "imgps://");
                     ReleaseGFxStringData((unsigned long long)sub2);
                     isImgProtocol = (cmp2 == 0);
                 }
@@ -196,7 +196,7 @@ extern "C" void sub_141182f20(Struct_140e4b740* self /* src: GUESS (medium) */, 
                 ReleaseGFxStringData(lowerStr);
 
                 if (isImgProtocol) {
-                    const char* url = (const char*)((strPtr->unk00 & ~3ULL) + 0xC);
+                    const char* url = (const char*)((strPtr->taggedText & ~3ULL) + 0xC);
                     if (!imgLoader) {
                         RefObj* log1 = (*(RefObj * (**)(char*, unsigned int))(*(char**)stateBag + 0x18))(stateBag, 4);
                         GFxLogBase_GFxLog_LogScriptWarning(
@@ -314,7 +314,7 @@ extern "C" void sub_141182f20(Struct_140e4b740* self /* src: GUESS (medium) */, 
         }
 
         log_unable: {
-            const char* url2 = (const char*)((strPtr->unk00 & ~3ULL) + 0xC);
+            const char* url2 = (const char*)((strPtr->taggedText & ~3ULL) + 0xC);
             RefObj* log2 = (*(RefObj * (**)(char*, unsigned int))(*(char**)stateBag + 0x18))(stateBag, 4);
             GFxLogBase_GFxLog_LogScriptWarning(
                 ((Struct_141182f20_log1*)log2)->log,

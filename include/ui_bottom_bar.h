@@ -45,10 +45,10 @@ enum ClickSound { kNoSound = 0, kSoundOK = 1 };                 // src: GUESS (c
 __forceinline int KeyPicture(int keyboard, int gamepad) { return DAT_1420daa87 ? gamepad : keyboard; }
 
 __forceinline void AddSpacer(UI_bottomBar* bar, Column column) {
-    ((SizerSlots**)bar->unk78.data)[column]->AddStretchSpacer(1);
+    ((SizerSlots**)bar->sizers.data)[column]->AddStretchSpacer(1);
 }
 
-__forceinline void LayoutBar(UI_bottomBar* bar) { ((SizerSlots*)bar->unk70)->Layout(); }
+__forceinline void LayoutBar(UI_bottomBar* bar) { ((SizerSlots*)bar->rootElement)->Layout(); }
 
 // What a click on a button runs: a function of the bar or of the page.
 template <class Object> struct Action {

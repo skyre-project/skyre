@@ -21,7 +21,7 @@ extern "C" void sub_140df69b0(GFxLoaderImpl* loader /* src: GUESS (medium) */, G
     LPCRITICAL_SECTION cs = (LPCRITICAL_SECTION)&loader->LoadProcessesLock_cs;
     EnterCriticalSection(cs);
 
-    ListNode* cur = (ListNode*)loader->unk40;
+    ListNode* cur = (ListNode*)loader->firstLoadProcess;
     ListNode* sentinel = (ListNode*)&loader->LoadProcesses;
     if (cur != sentinel) {
         while (cur->payload != loaderTask) {

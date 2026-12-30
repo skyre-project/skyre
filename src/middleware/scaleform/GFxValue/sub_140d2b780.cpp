@@ -12,5 +12,5 @@ extern "C" GASValue* sub_140d2b780(GASEnvironment* self, unsigned int reg) {
     if ((unsigned long long)reg < unkD8)
         return &((GASValue*)self->LocalRegister)[(unkD8 - (unsigned long long)reg - 1)];
     GFxLogBase_GASEnvironment_LogError(self, str_InvalidLocalRegisterStackOnlyHasEntries, reg, unkD8);
-    return (GASValue*)&self->unk50;
+    return (GASValue*)&self->invalidRegister;
 }

@@ -14,10 +14,10 @@ extern "C" __int64 sub_140bcb0f0(BShkbAnimationGraph* self, __int64 updateData /
         *(unsigned*)&((Struct_140bcab40*)(*(char**)self->generatorOutputs[0]))->unk38 = 0x3F800000;
         BShkbAnimationGraph_UpdateFloatControllers((char*)self, self->generatorOutputs[0]);
     }
-    BShkbAnimationGraph_InterpPose((char*)self, *(unsigned short*)&self->unk240);
+    BShkbAnimationGraph_InterpPose((char*)self, *(unsigned short*)&self->poseBoneCount);
     bool r = BShkbAnimationGraph_IsRagdollInWorld((char*)self);
     if (!r) {
-        unsigned short numBones = *(unsigned short*)&self->unk240;
+        unsigned short numBones = *(unsigned short*)&self->poseBoneCount;
         if (numBones) {
             void* pose = hkbCharacter_accessPoseLocal((char*)&self->characterInstance);
             return SetBoneNodeTransforms(pose, (char*)&self->boneNodes, numBones);

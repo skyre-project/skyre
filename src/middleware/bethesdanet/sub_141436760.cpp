@@ -108,7 +108,7 @@ extern "C" uint64_t* sub_141436760(uint64_t* client /* src: GUESS (medium) */, u
     uint64_t err_code = (uint64_t)errCode;
     JSONParser_ParseEscapedStringToken(client, reply);
 
-    long long status = bnet_ResultFromCoreError(reply->unk0C, reply->unk10, reply->unk1E30);
+    long long status = bnet_ResultFromCoreError(reply->httpStatus, reply->errorCode, reply->errorBody);
     if (status != 0x4000000000019LL && bnet_HttpResponse_HasError((char*)reply)) {
         (*(void(__fastcall**)(uint64_t*, uint64_t*, long long))(*client + 0x20))(client, errCode, status);
         return errCode;

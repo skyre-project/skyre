@@ -17,15 +17,15 @@ extern "C" void GRefCountNTSImpl_Release(void*);  // 140cf3270
 extern "C" void* crt_memmove(void*, const void*, unsigned long long);  // 1415a97f2
 
 extern "C" void sub_140e4f830(Struct_140d90780* records /* src: GUESS (medium) */, GFxTextImageDesc* key /* src: GUESS (medium) */) {
-    unsigned long long count = records->unk08;  // src: GUESS (high)
+    unsigned long long count = records->imageDescCount;  // src: GUESS (high)
     unsigned long long index = 0;  // src: GUESS (medium)
     if (count) {
         unsigned long long offset = 0;  // src: GUESS (medium)
         do {
-            long long data = records->unk00;  // src: GUESS (medium)
+            long long data = records->imageDescs;  // src: GUESS (medium)
             long long recordKey = ((Struct_140e4f830_data*)((char*)data + offset))->unk28;  // src: GUESS (medium)
             if (recordKey == (long long)key) {
-                long long size = records->unk08;  // src: GUESS (medium)
+                long long size = records->imageDescCount;  // src: GUESS (medium)
                 if (size == 1) {
                     // last record: resize array to empty (BSTArray::Resize)
                     BSTArray_Resize_4f9e0(records, 0);
@@ -33,12 +33,12 @@ extern "C" void sub_140e4f830(Struct_140d90780* records /* src: GUESS (medium) *
                     // release the record's owned object before shifting the tail down
                     if (recordKey) {
                         GRefCountNTSImpl_Release((void*)recordKey);
-                        size = records->unk08;
-                        data = records->unk00;
+                        size = records->imageDescCount;
+                        data = records->imageDescs;
                     }
                     crt_memmove((char*)data + offset, (char*)&((Struct_140e4f830_data*)((char*)data + offset))->unk38[0],
                                 0x38 * (size - (long long)index) - 0x38);
-                    --records->unk08;
+                    --records->imageDescCount;
                 }
             } else {
                 ++index;

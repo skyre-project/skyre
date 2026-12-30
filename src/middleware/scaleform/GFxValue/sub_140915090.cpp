@@ -20,7 +20,7 @@ extern "C" unsigned int sub_140915090(ContainerMenuItemEntry* entry /* src: GUES
     FilterVar v;
     v.p = 0;
     v.flags = 0;
-    GFxValue_ObjectInterface_GetMember(entry->unk18, (VObj*)entry->unk28, str_filterFlag, (char*)&v, (entry->refHandle & 0x8F) == 8);
+    GFxValue_ObjectInterface_GetMember(entry->objectInterface, (VObj*)entry->menuObject, str_filterFlag, (char*)&v, (entry->refHandle & 0x8F) == 8);
     if ((v.flags & 0x8F) == 3)
         r = (unsigned int)(int)v.val;
     if ((v.flags & 0x40) != 0)

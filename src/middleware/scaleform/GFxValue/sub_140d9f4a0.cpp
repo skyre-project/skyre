@@ -147,7 +147,7 @@ extern "C" void sub_140d9f4a0(void** fnCall /* src: GUESS (medium) */) {
 
     GASEnvironment* env = (GASEnvironment*)fnCall[6];
     Struct_140d12200* sc = (Struct_140d12200*)(*(int64_t*)&env->StringContext_pContext);
-    void* heap = sc->unk520;
+    void* heap = sc->heap;
     void** mem = (void**)((*(void*** (**)(void*, size_t, size_t))(*(char**)heap + 0x50))(heap, 0x68, 0));
     if (mem)
         obj = (GASObject*)GASObject_ctor_10f50(mem, env);

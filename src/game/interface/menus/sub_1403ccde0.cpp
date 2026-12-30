@@ -84,7 +84,7 @@ extern "C" void sub_1403ccde0(MenuTopicManager* self, MenuTopicManager* item /* 
     if (((BSTEventSource*)base)->notifying) {
         arr = (void**)&(*(unsigned char(*)[16])(&base->selectedResponseNode));
         foundA = 0xFFFFFFFF;
-        countA = (*(unsigned int*)&base->unk28);
+        countA = (*(unsigned int*)&base->nextDialogueQueueNode);
         iA = 0;
         if (countA) {
             while (foundA == 0xFFFFFFFF) {

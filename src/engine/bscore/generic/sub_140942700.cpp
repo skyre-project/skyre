@@ -50,7 +50,7 @@ LABEL_7:
     *(unsigned long long*)(data + 0x18 * (newSize - 1)) = 0;
     Struct_1405759c0* elem = (Struct_1405759c0*)(data + 0x18 * (newSize - 1));  // src: GUESS (medium)
     elem->unk08 = element->flags;
-    elem->unk10 = element->managedObject;
+    elem->managedObject = element->managedObject;
     unsigned flags = element->flags;  // src: GUESS (medium)
     if (((flags >> 6) & 1) != 0) {
         // Flag 0x40: copy the first qword and run the init hook.

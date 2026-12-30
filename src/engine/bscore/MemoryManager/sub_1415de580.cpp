@@ -45,7 +45,7 @@ extern "C" long long sub_1415de580(Struct_1415d5db0* ctx /* src: GUESS (medium) 
     } else {
         int ok = stbi_check_png_header_d8370(ctx);  // src: GUESS (medium) (generic decoder status)
         res = 0;
-        ctx->unkB8 = ctx->unkC8;
+        ctx->readCursor = ctx->bufferStart;
         if (ok) {
             Work work;  // src: GUESS (low)
             long long first;  // src: GUESS (low) (scratch buffer to free)

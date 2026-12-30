@@ -95,42 +95,42 @@ unsigned int BSOrientedBoxConstructor::CreateTriangleData(Struct_141590170* vtxB
     float oy = ny * hw;  // src: GUESS (medium)
     float h = this->depth;  // src: GUESS (medium)
 
-    Vec3* v = (Vec3*)vtxBuf->unk08;  // src: GUESS (medium)
+    Vec3* v = (Vec3*)vtxBuf->vertices;  // src: GUESS (medium)
     v[0].x = this->rightVertex.x - ox;
     v[0].y = rightY - oy;
     v[0].z = h + this->rightVertex.z;
 
-    v = (Vec3*)vtxBuf->unk08;
+    v = (Vec3*)vtxBuf->vertices;
     v[1].x = ox + this->rightVertex.x;
     v[1].y = oy + this->rightVertex.y;
     v[1].z = h + this->rightVertex.z;
 
-    v = (Vec3*)vtxBuf->unk08;
+    v = (Vec3*)vtxBuf->vertices;
     v[2].x = this->rightVertex.x - ox;
     v[2].y = this->rightVertex.y - oy;
     v[2].z = this->rightVertex.z;
 
-    v = (Vec3*)vtxBuf->unk08;
+    v = (Vec3*)vtxBuf->vertices;
     v[3].x = ox + this->rightVertex.x;
     v[3].y = oy + this->rightVertex.y;
     v[3].z = this->rightVertex.z;
 
-    v = (Vec3*)vtxBuf->unk08;
+    v = (Vec3*)vtxBuf->vertices;
     v[4].x = this->leftVertex.x - ox;
     v[4].y = this->leftVertex.y - oy;
     v[4].z = h + this->leftVertex.z;
 
-    v = (Vec3*)vtxBuf->unk08;
+    v = (Vec3*)vtxBuf->vertices;
     v[5].x = ox + this->leftVertex.x;
     v[5].y = oy + this->leftVertex.y;
     v[5].z = h + this->leftVertex.z;
 
-    v = (Vec3*)vtxBuf->unk08;
+    v = (Vec3*)vtxBuf->vertices;
     v[6].x = this->leftVertex.x - ox;
     v[6].y = this->leftVertex.y - oy;
     v[6].z = this->leftVertex.z;
 
-    v = (Vec3*)vtxBuf->unk08;
+    v = (Vec3*)vtxBuf->vertices;
     v[7].x = ox + this->leftVertex.x;
     v[7].y = oy + this->leftVertex.y;
     v[7].z = this->leftVertex.z;

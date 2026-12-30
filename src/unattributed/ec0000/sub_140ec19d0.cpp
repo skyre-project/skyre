@@ -16,18 +16,18 @@ extern "C" MemoryManager DAT_14369a810;
 
 extern "C" Struct_140ec19d0* sub_140ec19d0(Struct_140ec19d0* self, unsigned int count /* src: GUESS (medium) number of pointer slots */) {
     BSTSingletonSDMBase_QInstancePtr_pinstanceS_2 = self;
-    self->unk08 = 0;
-    self->unk10 = count;
+    self->stageGroups = 0;
+    self->stageGroupCount = count;
     if (count) {
         u64 size = (unsigned long long)count << 3;  // src: GUESS (medium) byte size of count pointer slots
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
-        self->unk08 = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
+        self->stageGroups = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, false);
     } else {
-        self->unk08 = 0;
+        self->stageGroups = 0;
     }
     // zero every slot in the freshly allocated pointer array
-    for (unsigned int i = 0; i < self->unk10; ++i)  // src: GUESS (high) loop index over slot count
-        ((unsigned long long*)(self->unk08))[i] = 0;
+    for (unsigned int i = 0; i < self->stageGroupCount; ++i)  // src: GUESS (high) loop index over slot count
+        ((unsigned long long*)(self->stageGroups))[i] = 0;
     return self;
 }

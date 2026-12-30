@@ -9,9 +9,9 @@ extern "C" void sub_1411627f0(hkgpJobQueue* jobQueue /* src: GUESS (medium) */) 
     bool hasWork;
     if (jobQueue->unk08 > 1) {
         for (;;) {
-            EnterCriticalSection(*(LPCRITICAL_SECTION*)&jobQueue->unk50);
-            hasWork = jobQueue->unk80 != 0 || jobQueue->unk78 != 0;
-            LeaveCriticalSection(*(LPCRITICAL_SECTION*)&jobQueue->unk50);
+            EnterCriticalSection(*(LPCRITICAL_SECTION*)&jobQueue->lock);
+            hasWork = jobQueue->unk80 != 0 || jobQueue->jobCount != 0;
+            LeaveCriticalSection(*(LPCRITICAL_SECTION*)&jobQueue->lock);
             if (!hasWork)
                 break;
             WaitForHandleInfinite(jobQueue->unk60);

@@ -3,7 +3,7 @@
 #include "types/hkAvoidBox.h"
 
 extern "C" void sub_14108dcd0(hkAvoidBox* self) {
-    int n = self->unk138;
+    int n = self->collidableAreaCount;
     for (unsigned int i = 0; (int)i < n; ++i)
         ((void (*)(hkAvoidBox*, unsigned int))(*(const hkAvoidBox_vtbl**)self)->CalcAreas)(self, i);
 }

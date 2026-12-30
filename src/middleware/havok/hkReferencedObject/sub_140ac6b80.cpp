@@ -55,7 +55,7 @@ extern "C" void sub_140ac6b80(hkbRagdollDriver* self, hkaRagdollInstance* nw) {
     }
     if (nw) {
         self->ragdoll = nw;
-        *(char*)&self->unkC4 = 1;
+        *(char*)&self->needsInit = 1;
         if (changed) {
             hkBitField_setSizeAndFill(&self->reportingWhenKeyframed, *(int*)&nw->skeleton->bones.size, 0);
             unsigned long long off = 0;
@@ -67,7 +67,7 @@ extern "C" void sub_140ac6b80(hkbRagdollDriver* self, hkaRagdollInstance* nw) {
                     off += 4;
                 } while (i < self->reportingWhenKeyframed.size);
             }
-            hkMapBase_unsigned_long_long_unsigned_long_long_clear(&self->unk70);
+            hkMapBase_unsigned_long_long_unsigned_long_long_clear(&self->rigidBodyMap);
         }
     }
 }

@@ -326,8 +326,8 @@ MovementPlannerAgentNavmeshBounds* MovementPlannerAgentNavmeshBounds::Construct(
   *(unsigned int*)&this->normalizedDeceleration = 0;
   *(unsigned int*)&this->timeSinceLastRequest = 0x7F7FFFFF;
   this->pendingObstacles = nullptr;
-  this->unk58 = 0x80000000;
-  cur = (char*)&this->unk58;
+  this->boundPolygonCapacity = 0x80000000;
+  cur = (char*)&this->boundPolygonCapacity;
   CALL(BSTArrayBase_ctor((char*)&this->currentObstaclesSize));
   this->path = nullptr;
   this->normalizedPathSpeed = 0x3F800000;
@@ -377,7 +377,7 @@ void MovementPlannerAgentNavmeshBounds::Destruct() {
         BSPathingSolution_dtor((char*)sharedA);
         operator_delete_sized((void*)sharedA, 0xb0);
     }
-    BSTArray_dtor_12bf0(&this->unk58);
+    BSTArray_dtor_12bf0(&this->boundPolygonCapacity);
     // refcount release at 0x50: last reference destroys the shared object (size 0x2F8)
     Struct_14122d340* sharedB = this->pendingObstacles;  // src: GUESS (low)
     if (sharedB && _InterlockedExchangeAdd((volatile long*)sharedB, -1) == 1) {
@@ -439,7 +439,7 @@ char MovementPlannerAgentNavmeshBounds::UpdateSmallDelta(Opaque_14122d770_arg2* 
             if (count) {
                 char* begin = (char*)&self->obstacles;  // src: GUESS (medium) inline or heap data start
                 Struct_14122d770_cur* cur = (Struct_14122d770_cur*)&self->obstacles;  // src: GUESS (medium) iterator over source entries
-                if ((outer->unk58) >= 0) {
+                if ((outer->boundPolygonCapacity) >= 0) {
                     cur = (Struct_14122d770_cur*)*(char**)begin;
                     begin = *(char**)begin;
                 }
@@ -609,7 +609,7 @@ __int64 MovementPlannerAgentNavmeshBounds::SaveGame(PathingStreamSaveGame* visit
     ptrdiff_t stride_off = 0;  // src: GUESS (medium) byte offset into the element array
     do {
       char* elem = (char*)&this->boundPolygons;  // src: GUESS (low) inline element array base
-      if (this->unk58 >= 0)
+      if (this->boundPolygonCapacity >= 0)
         elem = (char*)this->boundPolygons;
       sub_141248320(elem + stride_off, visitor);
       stride_off += 0xA8;
@@ -629,7 +629,7 @@ __int64 MovementPlannerAgentNavmeshBounds::LoadGame(PathingStreamLoadGame* obj) 
   this->state = outValue;
   ((void (*)(void*, void*))(*(const PathingStreamLoadGame_vtbl**)(obj))->DoRead_1)(obj, &this->normalizedDeceleration);
   ((void (*)(void*, void*))(*(const PathingStreamLoadGame_vtbl**)(obj))->DoRead_1)(obj, &this->timeSinceLastRequest);
-  MovementPlannerAgentNavmeshBounds_SyncBoundsArray(obj, &this->unk58);
+  MovementPlannerAgentNavmeshBounds_SyncBoundsArray(obj, &this->boundPolygonCapacity);
   s64 vcallResult = ((__int64 (*)(void*, void*))(*(const PathingStreamLoadGame_vtbl**)(obj))->DoReadPathingSolution)(obj, &this->path);  // src: GUESS (medium)
   bool unk40IsZero = (int)this->state == 0;  // src: GUESS (medium)
   this->normalizedPathSpeed = 0x40000000;
@@ -655,7 +655,7 @@ MovementPlannerAgentNavmeshBounds* MovementPlannerAgentNavmeshBounds::Destruct_1
         BSPathingSolution_dtor((char*)refObjA);
         operator_delete_sized((void*)refObjA, 0xb0);
     }
-    BSTArray_dtor_12bf0(&this->unk58);
+    BSTArray_dtor_12bf0(&this->boundPolygonCapacity);
     // refcounted object at 0x50; last release tears down its subobjects and frees it
     Struct_14122d340* refObjB /* src: GUESS (low) */ = this->pendingObstacles;
     if (refObjB && _InterlockedExchangeAdd((volatile long*)refObjB, -1) == 1) {

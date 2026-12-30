@@ -12,23 +12,23 @@ extern "C" int DAT_14369ac98;
 extern "C" const char* DAT_143211020;
 
 extern "C" long long sub_1405a7590(Struct_1405a4eb0* self /* src: GUESS (medium) */, long long cursor /* src: GUESS (medium) */, int n /* src: GUESS (medium) */) {
-    self->unk18 = cursor;
+    self->outputCursor = cursor;
     if (self->unk30 == 0) {
         g_LoadJpegImage_a01a0_ptr = "output buffer limit";
         return 0;
     }
-    int used = (int)cursor - *(int*)&self->unk20;  // src: GUESS (medium) bytes written so far
-    int newCap = *(int*)&self->unk28 - *(int*)&self->unk20;  // src: GUESS (medium) current capacity
+    int used = (int)cursor - *(int*)&self->outputStart;  // src: GUESS (medium) bytes written so far
+    int newCap = *(int*)&self->outputEnd - *(int*)&self->outputStart;  // src: GUESS (medium) current capacity
     while (used + n > newCap)
         newCap *= 2;
-    long long oldBase = self->unk20;  // src: GUESS (medium) old buffer base
+    long long oldBase = self->outputStart;  // src: GUESS (medium) old buffer base
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     void* newBase = MemoryManager_func_de4a0(&MemoryManager_Instance_cbuffer, (void*)oldBase, newCap, 0, 0);  // src: GUESS (medium) reallocated buffer
     if (newBase) {
-        self->unk18 = (long long)newBase + used;
-        self->unk28 = (long long)newCap + (long long)newBase;
-        *(void**)&self->unk20 = newBase;
+        self->outputCursor = (long long)newBase + used;
+        self->outputEnd = (long long)newCap + (long long)newBase;
+        *(void**)&self->outputStart = newBase;
         return 1;
     }
     g_LoadJpegImage_a01a0_ptr = "outofmem";

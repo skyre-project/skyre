@@ -7,13 +7,13 @@ extern "C" void* AllocateFromScrapHeap(void* a, void* b);  // 140ce3f70
 
 // body: MUDCRAB (unmapped/support/Obj14ca890.cpp)
 extern "C" BTreeNode* sub_1414ca890(Struct_1414ca890* pool /* src: GUESS (low) */) {
-    BSScriptBTreeNode* node = pool->unk18;  // src: GUESS (medium) free-list head
+    BSScriptBTreeNode* node = pool->freeNodes;  // src: GUESS (medium) free-list head
     if (node) {
-        pool->unk18 = node->next;
+        pool->freeNodes = node->next;
     } else {
         // 0x80 is the size the function asks for
         node = (BSScriptBTreeNode*)AllocateFromScrapHeap(pool, (void*)0x80);  // src: GUESS (medium) allocated node
-        pool->unk0C += 6;
+        pool->entryCapacity += 6;
     }
     node->next = 0;
     node->entryCount = 0;

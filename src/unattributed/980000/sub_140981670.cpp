@@ -149,13 +149,13 @@ extern "C" _A0xd9af04ff__StatsStarSelector* sub_140981670(Struct_140981670_self*
     ((_A0xd9af04ff__StatsStarSelector*)self)->directionY = dirY;
     NiPoint3_Unitize((NiPoint3*)&self->dirX);
 
-    ((_A0xd9af04ff__StatsStarSelector*)self)->unk38 = axis[1] * axis[1] + axis[2] * axis[2];
-    ((_A0xd9af04ff__StatsStarSelector*)self)->unk40 = -(axis[0] * axis[2]);
-    ((_A0xd9af04ff__StatsStarSelector*)self)->unk3C = -(axis[0] * axis[1]);
+    ((_A0xd9af04ff__StatsStarSelector*)self)->projectionXX = axis[1] * axis[1] + axis[2] * axis[2];
+    ((_A0xd9af04ff__StatsStarSelector*)self)->projectionXZ = -(axis[0] * axis[2]);
+    ((_A0xd9af04ff__StatsStarSelector*)self)->projectionXY = -(axis[0] * axis[1]);
     float normalZ = axis[2], b0 = axis[0], normalY = axis[1];  // src: GUESS (medium)
-    ((_A0xd9af04ff__StatsStarSelector*)self)->unk44 = -(b0 * normalY);
-    ((_A0xd9af04ff__StatsStarSelector*)self)->unk4C = -(normalY * normalZ);
-    ((_A0xd9af04ff__StatsStarSelector*)self)->unk48 = b0 * b0 + normalZ * normalZ;
+    ((_A0xd9af04ff__StatsStarSelector*)self)->projectionYX = -(b0 * normalY);
+    ((_A0xd9af04ff__StatsStarSelector*)self)->projectionYZ = -(normalY * normalZ);
+    ((_A0xd9af04ff__StatsStarSelector*)self)->projectionYY = b0 * b0 + normalZ * normalZ;
     float xPart = axis[0], yPart = axis[1];  // src: GUESS (medium)
     float xzTerm = -(xPart * axis[2]);  // src: GUESS (medium)
     ((_A0xd9af04ff__StatsStarSelector*)self)->unk50 = xzTerm;
@@ -165,8 +165,8 @@ extern "C" _A0xd9af04ff__StatsStarSelector* sub_140981670(Struct_140981670_self*
     ((_A0xd9af04ff__StatsStarSelector*)self)->unk58 = xySquared;
     char* s = (char*)star->node;  // src: GUESS (medium)
     float anchorY = pos[1], originX = pos[0], originZ = pos[2];  // src: GUESS (medium)
-    ((_A0xd9af04ff__StatsStarSelector*)self)->origin.x = (anchorY * ((_A0xd9af04ff__StatsStarSelector*)self)->unk3C + originX * ((_A0xd9af04ff__StatsStarSelector*)self)->unk38) + originZ * ((_A0xd9af04ff__StatsStarSelector*)self)->unk40;
-    ((_A0xd9af04ff__StatsStarSelector*)self)->origin.y = (originX * ((_A0xd9af04ff__StatsStarSelector*)self)->unk44 + anchorY * ((_A0xd9af04ff__StatsStarSelector*)self)->unk48) + originZ * ((_A0xd9af04ff__StatsStarSelector*)self)->unk4C;
+    ((_A0xd9af04ff__StatsStarSelector*)self)->origin.x = (anchorY * ((_A0xd9af04ff__StatsStarSelector*)self)->projectionXY + originX * ((_A0xd9af04ff__StatsStarSelector*)self)->projectionXX) + originZ * ((_A0xd9af04ff__StatsStarSelector*)self)->projectionXZ;
+    ((_A0xd9af04ff__StatsStarSelector*)self)->origin.y = (originX * ((_A0xd9af04ff__StatsStarSelector*)self)->projectionYX + anchorY * ((_A0xd9af04ff__StatsStarSelector*)self)->projectionYY) + originZ * ((_A0xd9af04ff__StatsStarSelector*)self)->projectionYZ;
     *(float*)&self->originZ = (originX * xzTerm + anchorY * yzTerm) + originZ * xySquared;
     if (s && _InterlockedExchangeAdd((volatile long*)&((Struct_140981670_s_b*)s)->refCount[0], -1) == 1)
         ((PolymorphicObject*)s)->DeletingDtor(1);

@@ -18,9 +18,9 @@ struct MuzzleFlashEntry {
     float timeRemaining;                      // 04  // src: GUESS (confidence: medium) +0x4 (old: unk04)
     uint32_t flags;                           // 08  std::uint32_t  // src: GUESS (confidence: medium) +0x8 (old: unk08)
     unsigned char _pad_C[0x4];
-    char* unk10;                        // 10
+    char* flashNode;                    // 10  // src: GUESS (confidence: medium) (model node detached from its parent and released)
     char* unk18;                        // 18
-    char* unk20;                        // 20
+    char* light;                        // 20  // src: GUESS (confidence: medium) (light removed from the scene and released)
     int64_t unk28;                            // 28  std::int64_t
 };
 

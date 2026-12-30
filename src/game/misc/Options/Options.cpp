@@ -125,10 +125,10 @@ extern "C" void sub_141604920(Options* options);
 void Options::SetActiveButton(int* params /* src: GUESS (low) */) {
     SKD_FN(141603f30);
     if (params[5] == 1 && !params[4]) {
-        UI_Button3_SetHighlighted(((char**)this->unkA8)[(long long)this->unkC0], 0);
+        UI_Button3_SetHighlighted(((char**)this->buttonsBegin)[(long long)this->selectedIndex], 0);
         int slot = params[3];  // src: GUESS (medium) new active slot index
-        this->unkC0 = slot;
-        UI_Button3_SetHighlighted(((char**)this->unkA8)[(long long)slot], 1);
+        this->selectedIndex = slot;
+        UI_Button3_SetHighlighted(((char**)this->buttonsBegin)[(long long)slot], 1);
     }
 }
 
@@ -139,9 +139,9 @@ char Options::HitTestButtons(float* pos /* src: GUESS (medium) */, Opaque_141603
     SKD_FN(141603fa0);
     char found = 0;  // src: GUESS (medium) set when a button is hit
     unsigned long long idx = 0;  // src: GUESS (medium) button index
-    if (((this->unkB0 - (long long)this->unkA8) >> 3) != 0) {
+    if (((this->buttonsEnd - (long long)this->buttonsBegin) >> 3) != 0) {
         do {
-            char** buttons = (char**)this->unkA8;  // src: GUESS (medium) button array
+            char** buttons = (char**)this->buttonsBegin;  // src: GUESS (medium) button array
             UI_Button3* button = (UI_Button3*)(buttons[idx]);  // src: GUESS (medium) current button
             if (*(void**)button == (void*)UI_Button3_vftable) {
                 if (button->visible && button->enabled && button->unk0A &&
@@ -162,10 +162,10 @@ char Options::HitTestButtons(float* pos /* src: GUESS (medium) */, Opaque_141603
             hitRecord->pad0C = idx;
             found = 1;
             hitRecord->size = 0;
-            this->unkC0 = (unsigned)idx;
+            this->selectedIndex = (unsigned)idx;
         next:
             ++idx;
-        } while (idx < (unsigned long long)((this->unkB0 - (long long)this->unkA8) >> 3));
+        } while (idx < (unsigned long long)((this->buttonsEnd - (long long)this->buttonsBegin) >> 3));
         if (found) return 1;
     }
     // No button consumed the hit: fall back to the UI_bottomBar element.
@@ -181,13 +181,13 @@ char Options::HitTestButtons(float* pos /* src: GUESS (medium) */, Opaque_141603
                     if (py <= bottomBar->bottom) {
                         float bottom = bottomBar->top;  // src: GUESS (low) bottom edge
                         if (py >= bottom) {
-                            char* child = (char*)bottomBar->unk70;  // src: GUESS (low) nested child element
+                            char* child = (char*)bottomBar->rootElement;  // src: GUESS (low) nested child element
                             float localPos[2];  // src: GUESS (low) position relative to bottomBar
                             localPos[0] = pos[0] - left;
                             localPos[1] = pos[1] - bottom;
                             if (!(*(char (**)(void*, float*, char*))(*(char**)child + 0x20))(child, localPos, (char*)hitRecord)) {
                                 hitRecord->data = bottomBar;
-                                hitRecord->pad14 = bottomBar->unk50;
+                                hitRecord->pad14 = bottomBar->hitId;
                                 hitRecord->size = 1;
                                 return 1;
                             }
@@ -214,13 +214,13 @@ unsigned long long Options::ProcessMenuInput(char* state /* src: GUESS (low) */)
     char pendingSelect = state[0x18c];  // src: GUESS (low)
     state[0x18c] = 0;
     if (pendingSelect)
-        UI_Button3_Activate(((void**)this->unkA8)[this->unkC0]);
+        UI_Button3_Activate(((void**)this->buttonsBegin)[this->selectedIndex]);
 
     char pendingBack = state[0x178];  // src: GUESS (low)
     state[0x178] = 0;
     if (pendingBack) {
         // Back request: close via the list at unk60 and report cancel.
-        OptionsValueList* list = this->unk60;  // src: GUESS (medium)
+        OptionsValueList* list = this->pageStack;  // src: GUESS (medium)
         unsigned long long count = ((long long)list->count - (long long)list->data) >> 2;  // src: GUESS (medium)
         int lastId;  // src: GUESS (low)
         if (count <= 1)
@@ -237,21 +237,21 @@ unsigned long long Options::ProcessMenuInput(char* state /* src: GUESS (low) */)
     char pendingUp = state[0x60];  // src: GUESS (low)
     state[0x60] = 0;
     if (pendingUp) {
-        int curIndex = this->unkC0;  // src: GUESS (medium)
+        int curIndex = this->selectedIndex;  // src: GUESS (medium)
         newIndex = 0;
         if (curIndex - 1 >= 0)
             newIndex = curIndex - 1;
         if (newIndex == curIndex)
             goto label19;
-        oldItem = (UI_Button3*)((void**)this->unkA8)[curIndex];
+        oldItem = (UI_Button3*)((void**)this->buttonsBegin)[curIndex];
     } else {
         unsigned long long pendingDown = (unsigned char)state[0x74];  // src: GUESS (low)
         state[0x74] = 0;
         if (!(unsigned char)pendingDown)
             return pendingDown;  // src: GUESS (low)
-        int curIndex = this->unkC0;  // src: GUESS (medium)
-        char* items = (char*)this->unkA8;  // src: GUESS (medium)
-        newIndex = ((this->unkB0 - (long long)items) >> 3) - 1;
+        int curIndex = this->selectedIndex;  // src: GUESS (medium)
+        char* items = (char*)this->buttonsBegin;  // src: GUESS (medium)
+        newIndex = ((this->buttonsEnd - (long long)items) >> 3) - 1;
         if (curIndex + 1 <= newIndex)
             newIndex = curIndex + 1;
         if (newIndex == curIndex)
@@ -259,8 +259,8 @@ unsigned long long Options::ProcessMenuInput(char* state /* src: GUESS (low) */)
         oldItem = (UI_Button3*)((void**)items)[curIndex];
     }
     UI_Button3_SetHighlighted((char*)oldItem, 0);
-    this->unkC0 = newIndex;
-    UI_Button3_SetHighlighted((char*)((void**)this->unkA8)[newIndex], 1);
+    this->selectedIndex = newIndex;
+    UI_Button3_SetHighlighted((char*)((void**)this->buttonsBegin)[newIndex], 1);
 
 label19:
     SendMarketplaceEvent_c1cc0(3, "UIMenuFocus", 0, 0);
@@ -276,10 +276,10 @@ unsigned long long Options::Update() {
     child = this->unk90;
     (*(void (**)(void*))(*(char**)child + 0x10))(child);
 
-    long long begin = (long long)this->unkA8;  // src: GUESS (medium)
+    long long begin = (long long)this->buttonsBegin;  // src: GUESS (medium)
     unsigned long long idx = 0;  // src: GUESS (medium)
     unsigned long long index;  // src: GUESS (medium)
-    for (index = 0; index < (unsigned long long)((this->unkB0 - begin) >> 3); ++index) {
+    for (index = 0; index < (unsigned long long)((this->buttonsEnd - begin) >> 3); ++index) {
         Struct_1416042e0_entry* entry = (Struct_1416042e0_entry*)*(void**)(begin + 8 * index);  // src: GUESS (medium)
         void (*visit)(void*) = *(void (**)(void*))(entry->unk00)->unk10;  // src: GUESS (low)
         if (entry->unk00 == (void*)vtbl_141b59cc8) {
@@ -294,10 +294,10 @@ unsigned long long Options::Update() {
         } else {
             visit(entry);
         }
-        begin = (long long)this->unkA8;
+        begin = (long long)this->buttonsBegin;
     }
 
-    child = this->unk88;
+    child = this->selectionImage;
     (*(void (**)(void*))(*(char**)child + 0x10))(child);
 
     Struct_1416042e0_owner* owner = (Struct_1416042e0_owner*)this->bottomBar;  // src: GUESS (low)
@@ -329,8 +329,8 @@ void** Options::Update_141604460(float f /* src: GUESS (low) scale passed to eac
     unsigned long long i, j;  // src: GUESS (high) loop indices
     Struct_141604460_obj* obj;  // src: GUESS (medium) element of this's first list
     char* child;  // src: GUESS (medium) element of obj's child list
-    for (i = 0; i < (unsigned long long)((this->unkB0 - (long long)this->unkA8) >> 3); ++i) {
-        obj = (Struct_141604460_obj*)((char**)this->unkA8)[i];
+    for (i = 0; i < (unsigned long long)((this->buttonsEnd - (long long)this->buttonsBegin) >> 3); ++i) {
+        obj = (Struct_141604460_obj*)((char**)this->buttonsBegin)[i];
         void (*fn)(void*, float) = *(void (**)(void*, float))(obj->unk00 + 0x18);  // src: GUESS (low) virtual slot 3 of obj
         if (obj->unk00 == UI_Button3_vftable) {
             // Container type: recurse one level into its children.
@@ -359,8 +359,8 @@ void** Options::Update_141604460(float f /* src: GUESS (low) scale passed to eac
         }
     }
     {
-        int* record = ((int**)this->unkA8)[(long long)this->unkC0];  // src: GUESS (medium) entry selected by unkC0
-        Struct_141604460_target* target = (Struct_141604460_target*)this->unk88;  // src: GUESS (medium) object receiving the four ints
+        int* record = ((int**)this->buttonsBegin)[(long long)this->selectedIndex];  // src: GUESS (medium) entry selected by unkC0
+        Struct_141604460_target* target = (Struct_141604460_target*)this->selectionImage;  // src: GUESS (medium) object receiving the four ints
         int c6 = record[6];  // src: GUESS (low) record field at [6]
         int c5 = record[5];  // src: GUESS (low) record field at [5]
         int c4 = record[4];  // src: GUESS (low) record field at [4]
@@ -390,11 +390,11 @@ Options* Options::Construct() {
     __m128 rect = *(__m128*)kVec4_0_0_1_1;  // src: GUESS (medium)
     this->UI_element::Construct(0, 0, (const float*)&rect);
     (*(void**)this) = Options_vftable;
-    this->unk68 = 0;
+    this->reportedEntries = 0;
     this->unk70 = 0;
     this->unk78 = 0;
-    this->unkA8 = 0;
-    this->unkB0 = 0;
+    this->buttonsBegin = 0;
+    this->buttonsEnd = 0;
     this->unkB8 = 0;
     return this;
 }

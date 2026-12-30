@@ -250,14 +250,14 @@ long long BSPathingLOSGridCell::SetLOSMapFromSeenTriangles(void* key__p) {
         }
         count = self->seenTriangleList.size;
         if (count) {
-            n = slot->unk10;
+            n = slot->triangleCount;
             if (count < n)
                 n = self->seenTriangleList.size;
             if (n) {
                 remain = n;
                 // copy source bytes into the destination indices
                 do {
-                    *(char*)((unsigned long long)*(unsigned short*)((char*)slotCopy->unk00 + 2 * i) + base) =
+                    *(char*)((unsigned long long)*(unsigned short*)((char*)slotCopy->triangleIndices + 2 * i) + base) =
                         *(char*)(i + (char*)self->seenTriangleList.data);
                     ++i;
                     --remain;
@@ -269,23 +269,23 @@ long long BSPathingLOSGridCell::SetLOSMapFromSeenTriangles(void* key__p) {
         }
         if (!self->allSeen) {
             // clear marker bytes equal to 0x7F
-            if (slot->unk10) {
+            if (slot->triangleCount) {
                 do {
-                    long long idx = *(unsigned short*)((char*)slot->unk00 + 2 * (unsigned int)i);  // src: GUESS (low) mapped byte offset
+                    long long idx = *(unsigned short*)((char*)slot->triangleIndices + 2 * (unsigned int)i);  // src: GUESS (low) mapped byte offset
                     if (*(char*)(idx + base) == 0x7F)
                         *(char*)(idx + base) = 0;
                     i = i + 1;
-                } while (i < slot->unk10);
+                } while (i < slot->triangleCount);
             }
             goto L19;
         }
-        if (!slot->unk10)
+        if (!slot->triangleCount)
             goto L19;
         // set every mapped index to 3
         do {
-            *(char*)((unsigned long long)*(unsigned short*)((char*)slot->unk00 + 2 * (unsigned int)i) + base) = 3;
+            *(char*)((unsigned long long)*(unsigned short*)((char*)slot->triangleIndices + 2 * (unsigned int)i) + base) = 3;
             i = i + 1;
-        } while (i < slot->unk10);
+        } while (i < slot->triangleCount);
         ok = 1;
         goto L21;
     L19:
@@ -359,9 +359,9 @@ char BSPathingLOSGridCell::IsLocationSeen(void* ref__p) {
     guard.p = 0;
     if (BSNavmeshInfo_GetNavMesh(self->navMeshInfo, &guard.p)) {
         Struct_1412014f0* table = (Struct_1412014f0*)BSNavmesh_GetTrianglesForGridCell((BSNavmesh*)guard.p, self->navMeshGridCellIndex);  // src: GUESS (medium)
-        unsigned int count = table->unk10;  // src: GUESS (medium)
+        unsigned int count = table->triangleCount;  // src: GUESS (medium)
         if (count == self->seenTriangleList.size && count) {
-            char* keys = (char*)table->unk00;  // src: GUESS (medium)
+            char* keys = (char*)table->triangleIndices;  // src: GUESS (medium)
             short key = ref->unk28;  // src: GUESS (medium)
             // linear search of 16-bit keys; idx ends up as the matching slot
             while (*(short*)(keys + 2 * idx) != key) {

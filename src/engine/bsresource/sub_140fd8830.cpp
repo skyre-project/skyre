@@ -46,13 +46,13 @@ extern "C" unsigned sub_140fd8830(Struct_140fd8830_self* self /* src: GUESS (med
     unsigned result = BSResource_EntryDB_BSTextureDB_DBTraits_ClaimEntry((BSResourceLoaderContext*)self, node, &status);  // src: GUESS (medium)
     unsigned retCode = result;  // src: GUESS (medium)
     if (status == 1) {
-        volatile signed __int32* oldRef = (volatile int*)node->unk28;  // src: GUESS (medium)
+        volatile signed __int32* oldRef = (volatile int*)node->texture;  // src: GUESS (medium)
         volatile signed __int32* newRefVal = *newRef;  // src: GUESS (medium)
         // Swap the shared-ptr at node+0x28, refcounting both sides.
         if (oldRef != newRefVal) {
             if (newRefVal)
                 _InterlockedIncrement((volatile long*)(newRefVal + 2));
-            *(volatile int**)&node->unk28 = newRefVal;
+            *(volatile int**)&node->texture = newRefVal;
             if (oldRef) {
                 if (_InterlockedExchangeAdd((volatile long*)(oldRef + 2), -1) == 1)
                     ((NiRefObject*)oldRef)->DeleteThis();
@@ -63,7 +63,7 @@ extern "C" unsigned sub_140fd8830(Struct_140fd8830_self* self /* src: GUESS (med
     } else if (result) {
         if (result == 6) {
             while (1) {
-                int flags = node->unk0C & 0x70000000;  // src: GUESS (low)
+                int flags = node->stateAndRefCount & 0x70000000;  // src: GUESS (low)
                 if (((flags - 0x30000000) & 0xEFFFFFFF) == 0)
                     break;
                 if (flags == 0x50000000) {
@@ -73,13 +73,13 @@ extern "C" unsigned sub_140fd8830(Struct_140fd8830_self* self /* src: GUESS (med
                 }
                 BSResource_EntryDB_HandleLoads(self);
             }
-            volatile signed __int32* oldRef = (volatile int*)node->unk28;  // src: GUESS (medium)
+            volatile signed __int32* oldRef = (volatile int*)node->texture;  // src: GUESS (medium)
             volatile signed __int32* newRefVal = *newRef;  // src: GUESS (medium)
             // Same shared-ptr swap as the status==1 path.
             if (oldRef != newRefVal) {
                 if (newRefVal)
                     _InterlockedIncrement((volatile long*)(newRefVal + 2));
-                *(volatile int**)&node->unk28 = newRefVal;
+                *(volatile int**)&node->texture = newRefVal;
                 if (oldRef) {
                     if (_InterlockedExchangeAdd((volatile long*)(oldRef + 2), -1) == 1)
                         ((NiRefObject*)oldRef)->DeleteThis();

@@ -79,7 +79,7 @@ extern "C" void** sub_14136b210(void** client /* src: GUESS (medium) */, void** 
     void* jsonNode = out;
     sub_14136b810(client, reply);
 
-    long long status = bnet_Mods_MapError(reply->unk0C, reply->unk10, reply->unk1E30);
+    long long status = bnet_Mods_MapError(reply->status, reply->errorCode, reply->errorContext);
     if (status == 0x10000000000003LL || !bnet_HttpResponse_HasError((char*)reply)) {
         Struct_14136b210_obj* obj = (Struct_14136b210_obj*)g_bnet_ModDetails_dtor_pItem(0x120);
         ((uint64_t*)obj)[0] = 0;

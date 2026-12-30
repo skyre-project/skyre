@@ -56,11 +56,11 @@ __forceinline void release_slot(char* obj, char* pool) {
 
 extern "C" void sub_140d15af0(GVClass_141a288b0* self, char* prcc /* src: GUESS (medium) */) {
     GASObject_ForEachChild_GC_GRefCountBaseGC_323_ReleaseFunctor((long long)self, (long long)prcc);
-    char* unk68 = (char*)self->unk68;
+    char* unk68 = (char*)self->superPrototype;
     if (unk68)
         release_slot(unk68, prcc);
-    char* unk70 = (char*)self->unk70;
+    char* unk70 = (char*)self->savedPrototype;
     if (unk70)
         release_slot(unk70, prcc);
-    GASFunctionRefBase_ForEachChild_GC_159d0((char**)&self->unk80, prcc);  // swapfixA: retail a1 is _QWORD*, a1+0x10 = +0x80 bytes
+    GASFunctionRefBase_ForEachChild_GC_159d0((char**)&self->function, prcc);  // swapfixA: retail a1 is _QWORD*, a1+0x10 = +0x80 bytes
 }

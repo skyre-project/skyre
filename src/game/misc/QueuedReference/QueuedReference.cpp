@@ -710,9 +710,9 @@ void QueuedReference::QueueModels(Opaque_1401939e0_unusedArg2* unusedArg2 /* src
                 loadSpec[0] = priority;
                 loadSpec[1] = tlsFlags;
                 loadSpec[2] = 0x1010001;
-                unsigned prevLoadState = this->unk80;  // src: GUESS (medium)
+                unsigned prevLoadState = this->entryCount;  // src: GUESS (medium)
                 TESModelDB_TESQueuedHandles_AddRequest(this, (long long)loadRequest, loadSpec);
-                if (prevLoadState < this->unk80)
+                if (prevLoadState < this->entryCount)
                     this->baseModelIndex = prevLoadState;
 
                 long long childPass = (long long)model3D->GetModelComponent();  // src: GUESS (medium)
@@ -961,7 +961,7 @@ void QueuedReference::QueueAnimationData(long long* owner /* src: GUESS (medium)
     int* dbHandle = 0;  // src: GUESS (medium)
     Struct_1401944d0* queuedHandles = (Struct_1401944d0*)((TESObjectREFR*)(*owner))->GetBiped2();  // this = *owner (retail)  // src: GUESS (medium)
     int* dbRef = 0;  // src: GUESS (medium)
-    int* hkxDb = (int*)queuedHandles->unk00;  // src: GUESS (medium)
+    int* hkxDb = (int*)queuedHandles->biped;  // src: GUESS (medium)
     if (hkxDb != 0) {
         _InterlockedExchangeAdd((long*)hkxDb, 1);
         dbHandle = hkxDb;
@@ -1045,7 +1045,7 @@ void QueuedReference::CreateAnimationGraph(long long* refHolder /* src: GUESS (l
 
             int* keep = 0;  // src: GUESS (medium) DB handle held for the scope
             Struct_1401944d0* qh = (Struct_1401944d0*)((TESObjectREFR*)(*refHolder))->GetBiped2();  // src: GUESS (low) DB handle wrapper
-            int* db = (int*)qh->unk00;  // src: GUESS (low) refcounted DB object
+            int* db = (int*)qh->biped;  // src: GUESS (low) refcounted DB object
             if (db != 0) {
                 _InterlockedExchangeAdd((long*)db, 1);
                 BipedAnim_LoadBipedAnimationGraphs(db);

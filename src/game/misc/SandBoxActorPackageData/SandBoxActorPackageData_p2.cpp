@@ -904,7 +904,7 @@ void SandBoxActorPackageData::ReleaseTargetObject() {
 void SandBoxActorPackageData::HandleSubprocessFinished() {
     SKD_FN(1407bd670);
     this->ReleaseTargetObject();
-    *(uint8_t*)&this->unk44 = 1;
+    *(uint8_t*)&this->activityFlags = 1;
     this->procedureState = 1;  // +0x08 is padding in the inferred layout
 }
 
@@ -1053,16 +1053,16 @@ bool SandBoxActorPackageData::ShouldPickNewProcedure(TESObjectREFR* ref /* src: 
     Struct_1407be8d0_cell* cell = (Struct_1407be8d0_cell*)((GetCellFn)&Actor_GetCurrentPackage_a15c0)((char*)ref);  // src: GUESS (medium)
     if (cell) {
         bool changed = false;  // src: GUESS (medium)
-        if (((unsigned char*)&this->unk44)[3] != 0 && !bit_not_set(cell->unk2A, 1)) {
-            ((unsigned char*)&this->unk44)[3] = 0;
+        if (((unsigned char*)&this->activityFlags)[3] != 0 && !bit_not_set(cell->unk2A, 1)) {
+            ((unsigned char*)&this->activityFlags)[3] = 0;
             changed = true;
         }
-        if (((unsigned char*)&this->unk44)[1] != 0 && !bit_not_set(cell->unk2A, 0)) {
-            ((unsigned char*)&this->unk44)[1] = 0;
+        if (((unsigned char*)&this->activityFlags)[1] != 0 && !bit_not_set(cell->unk2A, 0)) {
+            ((unsigned char*)&this->activityFlags)[1] = 0;
             changed = true;
         }
-        if (((unsigned char*)&this->unk44)[2] != 0 && !bit_not_set(cell->unk2A, 4)) {
-            ((unsigned char*)&this->unk44)[2] = 0;
+        if (((unsigned char*)&this->activityFlags)[2] != 0 && !bit_not_set(cell->unk2A, 4)) {
+            ((unsigned char*)&this->activityFlags)[2] = 0;
             this->nextScanTime = (*(unsigned int*)&appTimer);
             return true;
         }
@@ -1087,10 +1087,10 @@ bool SandBoxActorPackageData::ShouldPickNewProcedure(TESObjectREFR* ref /* src: 
         return false;
     }
 
-    if (*(uint8_t*)&this->unk44 != 0 ||
+    if (*(uint8_t*)&this->activityFlags != 0 ||
         this->currentActivity == -1 ||
         (*(float*)&this->activityDuration) <= 0.0f ||
-        ((float*)&this->unk18)[1] == 0.0f) {
+        ((float*)&this->activityStartHour)[1] == 0.0f) {
         return true;
     }
 
@@ -1107,9 +1107,9 @@ bool SandBoxActorPackageData::ShouldPickNewProcedure(TESObjectREFR* ref /* src: 
         if ((int)idx != -1) {
             unsigned char flag;  // src: GUESS (medium)
             if ((int)idx == 0) {
-                flag = ((unsigned char*)&this->unk44)[3];
+                flag = ((unsigned char*)&this->activityFlags)[3];
             } else if ((unsigned int)((int)idx - 1) <= 2U) {
-                flag = ((unsigned char*)&this->unk44)[1];
+                flag = ((unsigned char*)&this->activityFlags)[1];
             } else {
                 return this->currentActivity != ((int*)g_SandBoxActorPackageData_data)[idx];
             }
@@ -1120,7 +1120,7 @@ bool SandBoxActorPackageData::ShouldPickNewProcedure(TESObjectREFR* ref /* src: 
     }
 
     float elapsed = ((float (*)(void* a))Calendar_GetHour)((*(void**)&Calendar_pInstance));  // src: GUESS (medium)
-    float posA = *(float*)&this->unk18;  // src: GUESS (low)
+    float posA = *(float*)&this->activityStartHour;  // src: GUESS (low)
     int cellA = (signed char)(int)posA;  // src: GUESS (low)
     float baseA = cellA;  // src: GUESS (low)
     int fracA = (posA - baseA) * kFloat_60;  // src: GUESS (low)
@@ -1307,12 +1307,12 @@ void SandBoxActorPackageData::SaveGame_1407bf320(BGSSaveGameBuffer* buf) {
     SaveData(buf, &this->procedureState, 4, 4, 0);
     SaveData(buf, &this->currentActivity, 4, 4, 0);
     SaveData(buf, &this->activityDuration, 4, 4, 0);
-    SaveData(buf, &this->unk18, 4, 4, 0);
+    SaveData(buf, &this->activityStartHour, 4, 4, 0);
     SaveData(buf, ((Struct_1407bf320_self*)this)->unk1C, 4, 4, 0);
     SaveData(buf, &this->nextLocationTime, 4, 4, 0);
     SaveData(buf, &this->activityDuration, 4, 4, 0);
     SaveData(buf, &this->nextScanTime, 4, 4, 0);
-    SaveData(buf, &this->unk44, 1, 1, 0);
+    SaveData(buf, &this->activityFlags, 1, 1, 0);
     SaveData(buf, ((Struct_1407bf320_self*)this)->unk45, 1, 1, 0);
     SaveData(buf, ((Struct_1407bf320_self*)this)->unk46, 1, 1, 0);
     SaveData(buf, ((Struct_1407bf320_self*)this)->unk47, 1, 1, 0);
@@ -1408,7 +1408,7 @@ void SandBoxActorPackageData::InitLoadGame() {
         this->activityDuration = 0;
         this->targetObjectHandle = (*(unsigned int*)&BSUntypedPointerHandle_16_10_hNull);
         this->targetMarkerIndex = 0x7F;
-        *(uint8_t*)&this->unk44 = 1;
+        *(uint8_t*)&this->activityFlags = 1;
         this->nextScanTime = 0;
     }
 
@@ -1484,7 +1484,7 @@ void SandBoxActorPackageData::ScanWorld(TESObjectREFR* ref /* src: GUESS (medium
 
     if (test_not_bit0(*(unsigned char*)&obj->packData.packageSpecificFlags)) {
         Struct_140464650* holder = (Struct_140464650*)Actor_GetBestFood(ref);  // src: GUESS (medium)
-        if (holder && holder->unk00) {
+        if (holder && holder->item) {
             Entry16 entry1;  // src: GUESS (medium)
             entry1.a = (*(unsigned int*)&BSUntypedPointerHandle_16_10_hNull);
             entry1.b = 2;

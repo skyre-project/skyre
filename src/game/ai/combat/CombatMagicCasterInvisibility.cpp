@@ -148,7 +148,7 @@ bool CombatMagicCasterInvisibility::CheckShouldEquip(CombatController* apCombatC
                 result = true;
             } else {
                 Struct_140824a00* holder = (Struct_140824a00*)*(char**)&apCombatController->inventory;  // src: GUESS (low)
-                if (holder->unk1B0 > *(float*)fCombatMagicInvisibilityDistance_value) {
+                if (holder->targetDistance > *(float*)fCombatMagicInvisibilityDistance_value) {
                     volatile long* ref;  // src: GUESS (low)
                     // take a counted reference on the holder's handle; released below
                     if (holder->unk18) {

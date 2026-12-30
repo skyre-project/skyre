@@ -49,25 +49,25 @@ extern "C" void DeallocateFromScrapHeap(void*, void*);  // 140ce3f90
 typedef void (*NodeRelFn)(char*, void*);
 
 extern "C" void* sub_14020aca0(Struct_14020aca0* self /* src: GUESS (high) */) {
-    void** listHead = (void**)&self->unk08;  // src: GUESS (medium) (pointer to list head at +8)
+    void** listHead = (void**)&self->headPage;  // src: GUESS (medium) (pointer to list head at +8)
     Struct_14020aca0_next* next;  // src: GUESS (medium) (next node to visit)
     Struct_14020aca0_nextAfter* nextAfter;  // src: GUESS (low) (node after the current one)
     if (self->unk38) {
         do {
-            *(uintptr_t*)&self->unk30 += 0x10;
+            *(uintptr_t*)&self->headCursor += 0x10;
             Struct_14020aca0_end* end = (Struct_14020aca0_end*)((char*)*listHead + 0x200);  // src: GUESS (medium) (end link of current node)
-            if ((uintptr_t)self->unk30 < (uintptr_t)end) {
+            if ((uintptr_t)self->headCursor < (uintptr_t)end) {
                 next = (Struct_14020aca0_next*)*listHead;
             } else {
                 next = (Struct_14020aca0_next*)end->next;
                 Struct_14020aca0_nextAfter* node = (Struct_14020aca0_nextAfter*)*listHead;  // src: GUESS (medium) (node being released)
-                if (node == self->unk18) {
-                    self->unk28 = 0;
-                    *(uintptr_t*)&self->unk30 = 0;
-                    self->unk10 = listHead;
-                    self->unk18 = nullptr;
+                if (node == self->tailPage) {
+                    self->tailCursor = 0;
+                    *(uintptr_t*)&self->headCursor = 0;
+                    self->tailLink = listHead;
+                    self->tailPage = nullptr;
                 } else {
-                    self->unk30 = next;
+                    self->headCursor = next;
                 }
                 DeallocateFromScrapHeap(self, node);
                 *listHead = next;
@@ -79,30 +79,30 @@ extern "C" void* sub_14020aca0(Struct_14020aca0* self /* src: GUESS (high) */) {
     if (next) {
         do {
             nextAfter = (Struct_14020aca0_nextAfter*)next->next;
-            if (next == self->unk18) {
-                self->unk28 = 0;
-                *(uintptr_t*)&self->unk30 = 0;
-                self->unk10 = listHead;
-                self->unk18 = nullptr;
+            if (next == self->tailPage) {
+                self->tailCursor = 0;
+                *(uintptr_t*)&self->headCursor = 0;
+                self->tailLink = listHead;
+                self->tailPage = nullptr;
             } else {
-                self->unk30 = nextAfter;
+                self->headCursor = nextAfter;
             }
             DeallocateFromScrapHeap(self, next);
             *listHead = nextAfter;
             next = (Struct_14020aca0_next*)nextAfter;
         } while (nextAfter);
     }
-    self->unk10 = listHead;
-    self->unk18 = nullptr;
-    self->unk28 = 0;
-    self->unk30 = nullptr;
-    if (self->unk20) {
+    self->tailLink = listHead;
+    self->tailPage = nullptr;
+    self->tailCursor = 0;
+    self->headCursor = nullptr;
+    if (self->freePages) {
         Struct_14020aca0_cur* nextInList;  // src: GUESS (low) (link read before release)
         do {
-            Struct_14020aca0_cur* cur = (Struct_14020aca0_cur*)self->unk20;  // src: GUESS (medium) (head of second list at +0x20)
+            Struct_14020aca0_cur* cur = (Struct_14020aca0_cur*)self->freePages;  // src: GUESS (medium) (head of second list at +0x20)
             nextInList = cur->nextInList;
             DeallocateFromScrapHeap(self, cur);
-            self->unk20 = nextInList;
+            self->freePages = nextInList;
         } while (nextInList);
     }
     return ((void* (*)(char*))ScrapHeapAllocator_Dtor)((char*)self);

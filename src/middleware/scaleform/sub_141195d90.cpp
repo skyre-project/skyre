@@ -7,6 +7,6 @@
 extern "C" void* sub_141195d90(GZLibFile* self) {
     Struct_141195ad0* s = (Struct_141195ad0*)self->pImpl;
     if (!s) return nullptr;
-    void* o = s->unk00;
+    void* o = s->sourceFile;
     return (*(void* (**)(void*))(*(char**)o + 8))(o);
 }

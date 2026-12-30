@@ -176,17 +176,17 @@ bool BSBlendTreadTransfInterpolator::Update1(float time /* src: GUESS (medium) *
             t = this->singleTime;
         }
         if (t == kFloat_NegMax_copy2) {
-            outTransform->unk00 = 0xFF7FFFFFu;
+            outTransform->translateX = 0xFF7FFFFFu;
             *(uint32_t*)&outTransform->unk10 = 0xFF7FFFFFu;
-            outTransform->unk1C = 0xFF7FFFFFu;
+            outTransform->scale = 0xFF7FFFFFu;
             result = false;
         } else {
             NiKeyBasedInterpolator* sub = this->singleInterpolator;  // src: GUESS (medium)
             VFunc128 fn = *(VFunc128*)(*(char**)sub + 0x128);  // src: GUESS (medium)
             if (!fn(sub, t, interpTarget, outTransform)) {
-                outTransform->unk00 = 0xFF7FFFFFu;
+                outTransform->translateX = 0xFF7FFFFFu;
                 *(uint32_t*)&outTransform->unk10 = 0xFF7FFFFFu;
-                outTransform->unk1C = 0xFF7FFFFFu;
+                outTransform->scale = 0xFF7FFFFFu;
                 result = false;
             } else {
                 Struct_140f6d060_subBytes* subBytes = (Struct_140f6d060_subBytes*)this->singleInterpolator;  // src: GUESS (medium)
@@ -267,9 +267,9 @@ bool BSBlendTreadTransfInterpolator::Update1(float time /* src: GUESS (medium) *
             this->currLerp = phase + one;
         }
 
-        outTransform->unk00 = 0xFF7FFFFFu;
+        outTransform->translateX = 0xFF7FFFFFu;
         *(uint32_t*)&outTransform->unk10 = 0xFF7FFFFFu;
-        outTransform->unk1C = 0xFF7FFFFFu;
+        outTransform->scale = 0xFF7FFFFFu;
         result = true;
     }
 

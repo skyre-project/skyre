@@ -48,8 +48,8 @@ static_assert(sizeof(Struct_141177920_expectedObj) == 0x18, "Struct_141177920_ex
 
 // Swaps a refcounted pointer held at self+0x20 with *newPtr, writing the old value to *expectedPtr.
 extern "C" char sub_141177920(Struct_141176d30* self /* src: GUESS (medium) */, s64* newPtr /* src: GUESS (medium) */, s64* expectedPtr /* src: GUESS (medium) */) {
-    Struct_141177920_oldValue* oldValue = (Struct_141177920_oldValue*)self->unk20;  // src: GUESS (medium)
-    Struct_141177920_casResult* casResult = (Struct_141177920_casResult*)_InterlockedCompareExchange64((volatile long long*)&self->unk20, *newPtr, (long long)oldValue);  // src: GUESS (medium)
+    Struct_141177920_oldValue* oldValue = (Struct_141177920_oldValue*)self->stream;  // src: GUESS (medium)
+    Struct_141177920_casResult* casResult = (Struct_141177920_casResult*)_InterlockedCompareExchange64((volatile long long*)&self->stream, *newPtr, (long long)oldValue);  // src: GUESS (medium)
     Struct_141177920_expectedObj* expectedObj = (Struct_141177920_expectedObj*)(*expectedPtr);  // src: GUESS (medium)
     long long slotObj = (long long)casResult;  // src: GUESS (medium)
     if ((long long)casResult != *expectedPtr) {

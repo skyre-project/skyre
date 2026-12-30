@@ -23,7 +23,7 @@ extern "C" long long sub_140c60160(hkDataObjectDict* self /* src: GUESS (high) *
     ++value->count;
     int f = value->getType();
     hkDataObjectDict_writeAccess(self, &out, handle, f | 0x10);
-    char* base = (char*)self->unk18;
+    char* base = (char*)self->memberEntries;
     ((Struct_140c60160_base_el*)base)[(long long)out.idx].unk08 = value;
     return (long long)base;
 }

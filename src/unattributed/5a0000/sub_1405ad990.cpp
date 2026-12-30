@@ -59,19 +59,19 @@ extern "C" unsigned sub_1405ad990(clib::BSScrapArray<void>* self /* src: GUESS (
     if (slot != 0xFFFFFFFFu) {
         // each entry is 0x28 bytes; copy header then the two strings
         Struct_1405ad990_entry* entry = &((Struct_1405ad990_entry*)self->data)[(size_t)slot];  // src: GUESS (medium)
-        entry->unk00 = src->unk00;
-        entry->unk04 = src->unk04;
+        entry->unk00 = src->contentKind;
+        entry->unk04 = src->hasInnerFolder;
         entry->primaryText = 0;
         entry->unk10 = 0;
         const char* defaultStr2 = str_Empty_19;  // src: GUESS (low)
         const char* defaultStr1 = str_Empty_19;  // src: GUESS (low)
-        if (src->unk08)
-            defaultStr1 = (char*)src->unk08;
+        if (src->contentName)
+            defaultStr1 = (char*)src->contentName;
         BSString_Set_0d710(&entry->primaryText, defaultStr1, 0);
         entry->secondaryText = 0;
         entry->unk20 = 0;
-        if (src->unk18)
-            defaultStr2 = (char*)src->unk18;
+        if (src->contentPath)
+            defaultStr2 = (char*)src->contentPath;
         BSString_Set_0d710(&entry->secondaryText, defaultStr2, 0);
     }
     return result;

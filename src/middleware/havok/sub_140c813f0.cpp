@@ -108,22 +108,22 @@ extern "C" void sub_140c813f0(hkpSphereSphereAgent* agent /* src: GUESS (medium)
         out[0] = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(radB, radB, 0), out[1]), xfB[3]);
         ((float*)&out[1])[3] = pen;
 
-        if (agent->unk18 == 0xFFFF) {
+        if (agent->contactPointId == 0xFFFF) {
             void* mgr = (void*)agent->contactMgr;
             uint16_t id = ((hkpContactMgr*)mgr)->addContactPointImpl((void**)bodyA, (void**)bodyB, (char*)input, outStream, nullptr, out);
-            agent->unk18 = id;
+            agent->contactPointId = id;
         }
-        uint16_t id = agent->unk18;
+        uint16_t id = agent->contactPointId;
         if (id != 0xFFFF) {
             *(uint32_t*)(&out[2]) = id;
             *(char**)outStream += 0x30;
         }
     } else {
-        uint16_t id = agent->unk18;
+        uint16_t id = agent->contactPointId;
         if (id != 0xFFFF) {
             void* mgr = (void*)agent->contactMgr;
             ((void (*)(hkpContactMgr*, uint64_t, void*))(*(const hkpContactMgr_vtbl**)mgr)->removeContactPointImpl)((hkpContactMgr*)mgr, id, outStream[1]);
-            agent->unk18 = 0xFFFF;
+            agent->contactPointId = 0xFFFF;
         }
     }
 

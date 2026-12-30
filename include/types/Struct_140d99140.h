@@ -10,12 +10,12 @@
 
 
 struct Struct_140d99140 {
-    int64_t unk00;                            // 00  std::int64_t
-    int64_t unk08;                            // 08  std::int64_t
-    int64_t unk10;                            // 10  std::int64_t
+    int64_t entries;                          // 00  std::int64_t  // src: GUESS (confidence: medium) (array storage, entries of thirty two bytes moved on insert)
+    int64_t count;                            // 08  std::int64_t  // src: GUESS (confidence: medium) (number of entries, one more requested on insert)
+    int64_t capacity;                         // 10  std::int64_t  // src: GUESS (confidence: medium) (set to zero when the storage is freed)
 };
 
 static_assert(sizeof(Struct_140d99140) == 0x18, "Struct_140d99140 layout");
-static_assert(offsetof(Struct_140d99140, unk00) == 0x00, "Struct_140d99140 layout");
-static_assert(offsetof(Struct_140d99140, unk08) == 0x08, "Struct_140d99140 layout");
-static_assert(offsetof(Struct_140d99140, unk10) == 0x10, "Struct_140d99140 layout");
+static_assert(offsetof(Struct_140d99140, entries) == 0x00, "Struct_140d99140 layout");
+static_assert(offsetof(Struct_140d99140, count) == 0x08, "Struct_140d99140 layout");
+static_assert(offsetof(Struct_140d99140, capacity) == 0x10, "Struct_140d99140 layout");

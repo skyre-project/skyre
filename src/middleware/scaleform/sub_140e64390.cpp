@@ -50,7 +50,7 @@ extern "C" void GArrayDataBase_unsigned_int_Reserve(long long* self, long long p
 extern "C" long long sub_140e64390(Struct_140e64390_a1* elem /* src: GUESS (low) */, Struct_140e64390* shape /* src: GUESS (medium) */, unsigned pathIndex /* src: GUESS (medium) */, float scale) {
     unsigned i = 0;
     unsigned long long oldSize = elem->Coords_Size;
-    Struct_140e64390_ent* ent = (Struct_140e64390_ent*)&((Struct_140e64390_a3_el*)(((char**)shape->unk40)[pathIndex >> 6]))[(pathIndex & 0x3f)];
+    Struct_140e64390_ent* ent = (Struct_140e64390_ent*)&((Struct_140e64390_a3_el*)(((char**)shape->pathPages)[pathIndex >> 6]))[(pathIndex & 0x3f)];
     unsigned base = oldSize;
     if (!oldSize) {
         base = 0;

@@ -56,7 +56,7 @@ struct TempName {
 extern "C" void sub_140d41da0(GFxMovieRoot* self, GFxASCharacter* ptarget, const char* purl, int method, GASMovieClipLoader* pmovieClipLoader) {
     if (!ptarget) return;
     Struct_140d3db60* pentry;
-    Struct_140d41da0_t* t = (Struct_140d41da0_t*)GASObjectInterface_ToSprite_14810(&ptarget->unk98);
+    Struct_140d41da0_t* t = (Struct_140d41da0_t*)GASObjectInterface_ToSprite_14810(&ptarget->objectInterface);
     int idx;
     if (!t || (idx = t->unk308) == -1) {
         char* obj = (char*)(void*)self->pHeap;

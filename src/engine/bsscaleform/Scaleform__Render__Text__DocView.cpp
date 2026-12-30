@@ -1215,19 +1215,19 @@ char Scaleform__Render__Text__DocView::CreateVisibleTextLayout(Struct_140e48ee0*
 
     if (self->unk08 != 0 &&
         (!self->unk30 ||
-         self->unkF8 != layoutWidth ||
-         self->unkFC != layoutHeight ||
+         self->lastHScrollOffset != layoutWidth ||
+         self->lastVScrollOffset != layoutHeight ||
          self->unk100 != srcState->unk1C0)) {
-        self->unkF8 = layoutWidth;
-        self->unkFC = layoutHeight;
+        self->lastHScrollOffset = layoutWidth;
+        self->lastVScrollOffset = layoutHeight;
         self->unk100 = srcState->unk1C0;
 
         uint64_t index = srcState->unk70;  // src: GUESS (medium)
         if ((srcState->unk1C8 & 3) != 0) {
             Scaleform_Render_Text_DocView_Format(srcState);
             srcState->unk1C8 &= 0xFC;
-            layoutHeight = self->unkFC;
-            layoutWidth = self->unkF8;
+            layoutHeight = self->lastVScrollOffset;
+            layoutWidth = self->lastHScrollOffset;
         }
 
         uint64_t resultIndex;  // src: GUESS (low)

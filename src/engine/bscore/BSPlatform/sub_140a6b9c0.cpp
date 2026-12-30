@@ -120,12 +120,12 @@ extern "C" void sub_140a6b9c0(Struct_140a67fa0* self /* src: GUESS (medium) */) 
         void* fn[8];
     } scratch;  // src: GUESS (low) shared buffer for compare record and vtable call frame
 
-    unsigned count = self->unk20;  // src: GUESS (medium)
+    unsigned count = self->entryCount;  // src: GUESS (medium)
     for (unsigned i = 0; i < count; ++i) {  // src: GUESS (high)
-        Struct_140a6b9c0_elem* elem = (Struct_140a6b9c0_elem*)((char**)*(void**)&self->unk10)[i];  // src: GUESS (medium)
+        Struct_140a6b9c0_elem* elem = (Struct_140a6b9c0_elem*)((char**)*(void**)&self->entries)[i];  // src: GUESS (medium)
         BSPlatform_ContentId_ContentId_Copy(&scratch.rec, &elem->unk48);
         if (BSPlatform_ContentId_IsSet_AndRelease(&scratch.rec)) {
-            Struct_140a6b9c0_item* item = (Struct_140a6b9c0_item*)((char**)*(void**)&self->unk10)[i];  // src: GUESS (medium)
+            Struct_140a6b9c0_item* item = (Struct_140a6b9c0_item*)((char**)*(void**)&self->entries)[i];  // src: GUESS (medium)
             Rec copy;  // src: GUESS (medium)
             copy.f0 = item->unk48;
             copy.f4 = item->unk4C;
@@ -150,7 +150,7 @@ extern "C" void sub_140a6b9c0(Struct_140a67fa0* self /* src: GUESS (medium) */) 
             BSPlatform_ContentId_ContentId_Copy(((Struct_140a6b9c0_data_el*)records.data)[slot].unk00, &copy);
             BSPlatform_ContentId_dtor(&copy);
         }
-        count = self->unk20;
+        count = self->entryCount;
     }
 
     if (records.size > 0) {

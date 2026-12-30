@@ -28,7 +28,7 @@ extern "C" long long sub_140c601c0(hkDataObjectDict* self /* src: LE_MAP */, Opa
         ++value->count;
     char buf[16];
     hkDataObjectDict_writeAccess(self, buf, handle, 8);
-    long long result = (long long)self->unk18;
+    long long result = (long long)self->memberEntries;
     ((Struct_140c601c0_result_el*)result)[(long long)((Struct_140c601c0_buf*)buf)->unk08].unk08 = value;
     return result;
 }

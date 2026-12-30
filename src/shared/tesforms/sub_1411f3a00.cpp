@@ -28,11 +28,11 @@ extern "C" void sub_1411f3a00(Struct_1411f2e50* objRef /* src: GUESS (medium) */
     unsigned savedTag = core1_tlsAllocTag;  // src: GUESS (high) (saved and restored around the body)
     core1_tlsAllocTag = 0x4e;
     Struct_1411f3000* obj = objRef->impl;  // src: GUESS (medium) (object pointer loaded from the parameter)
-    Struct_1411f3a00_mutex* mutex = (Struct_1411f3a00_mutex*)&(*(uint32_t*)&obj->unk40);  // src: GUESS (medium) (lock lives at +0x40)
+    Struct_1411f3a00_mutex* mutex = (Struct_1411f3a00_mutex*)&(*(uint32_t*)&obj->lock);  // src: GUESS (medium) (lock lives at +0x40)
     BSRecursiveLock_Lock(mutex, 0);  // BSRecursiveLock::Lock
     PathManagerImpl_RequestPause(obj);  // TESForm::ExitLockedAccess
     unsigned spinCount = 0;  // src: GUESS (medium) (counts Sleep backoff iterations)
-    while ((int32_t)obj->unk28 != 2) {  // src: GUESS (medium) (state field at +0x28 must reach 2)
+    while ((int32_t)obj->pauseState != 2) {  // src: GUESS (medium) (state field at +0x28 must reach 2)
         PathManagerImpl_Update(obj, 0);  // BGSTaskQueue::Update
         unsigned long sleepMs;  // src: GUESS (medium) (backoff delay passed to Sleep)
         if (spinCount >= 0x2710) {

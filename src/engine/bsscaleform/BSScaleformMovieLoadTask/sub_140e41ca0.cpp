@@ -143,8 +143,8 @@ extern "C" unsigned int sub_140e41ca0(Struct_140e41ca0_table* table /* src: GUES
                 if (cur.pos >= runStart) {
                     Struct_140e42450* r = (Struct_140e42450*)GFxTextParagraph_StyledTextRun_Set(&cur, text0 + 2 * runStart, runStart, run->runLength, (void*)run->format);
                     rcOut = cur.rc;
-                    if (r->unk18)
-                        resultVal = r->unk18;
+                    if (r->format)
+                        resultVal = r->format;
                     goto release;
                 }
                 textLen = runStart;

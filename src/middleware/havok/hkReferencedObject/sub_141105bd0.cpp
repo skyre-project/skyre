@@ -27,7 +27,7 @@ extern "C" void* hkOstream_write_char_const(char* self, const char*);  // 140aaf
 extern "C" void** DAT_14325a898;
 
 extern "C" void sub_141105bd0(Struct_141105bd0_a1* self /* src: GUESS (medium) */, Struct_141105570* command /* src: GUESS (medium) */) {
-    Struct_1411052b0* element = (Struct_1411052b0*)hkbBehaviorClient_getCharacterStateById((char*)self, command->unk10);
+    Struct_1411052b0* element = (Struct_1411052b0*)hkbBehaviorClient_getCharacterStateById((char*)self, command->characterId);
     if (element) {
         char* unk18 = (char*)command->unk18;
         if (unk18)
@@ -60,15 +60,15 @@ extern "C" void sub_141105bd0(Struct_141105bd0_a1* self /* src: GUESS (medium) *
             do {
                 char* obj = *(char**)(offset + self->listeners);
                 (*(void (**)(void*, void*, void*, unsigned long long, void*))(*(char**)obj + 0x30))(
-                    obj, self, command->unk10,
+                    obj, self, command->characterId,
                     element->unk78 & 0xFFFFFFFFFFFFFFFEull, command);
                 obj = *(char**)(offset + self->listeners);
                 (*(void (**)(void*, void*, void*, unsigned long long))(*(char**)obj + 0x48))(
-                    obj, self, command->unk10,
+                    obj, self, command->characterId,
                     element->unk78 & 0xFFFFFFFFFFFFFFFEull);
                 obj = *(char**)(offset + self->listeners);
                 (*(void (**)(void*, void*, void*))(*(char**)obj + 0x60))(
-                    obj, self, command->unk10);
+                    obj, self, command->characterId);
                 ++index;
                 offset += 8;
             } while (index < self->listenerCount);

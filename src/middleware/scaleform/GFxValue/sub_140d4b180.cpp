@@ -91,7 +91,7 @@ extern "C" bool sub_140d4b180(GFxMovieRoot* self, void* methodName /* src: GUESS
     if ((void*)self->pLevel0Movie) {
         Struct_140d4b180* obj = (Struct_140d4b180*)value->ThisObject;
         if (obj) {
-            obj->unk10 = (obj->unk10 + 1) & 0x8fffffff;
+            obj->refCount = (obj->refCount + 1) & 0x8fffffff;
             obj = (Struct_140d4b180*)value->ThisObject;
         }
         Struct_140d4b180_ch* ch = 0;
@@ -112,9 +112,9 @@ extern "C" bool sub_140d4b180(GFxMovieRoot* self, void* methodName /* src: GUESS
         GASValue_dtor(&tmp);
         if (ch) GRefCountNTSImpl_Release((char*)ch);
         if (obj) {
-            unsigned rc = obj->unk10;
+            unsigned rc = obj->refCount;
             if (rc & 0x3ffffff) {
-                obj->unk10 = rc - 1;
+                obj->refCount = rc - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)obj);
             }
         }

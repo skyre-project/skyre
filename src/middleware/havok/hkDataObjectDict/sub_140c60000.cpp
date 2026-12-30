@@ -71,6 +71,6 @@ extern "C" int64_t sub_140c60000(hkDataObjectDict* self, int64_t key /* src: GUE
     hkDataObjectDict_writeAccess((__int64)self, (__int64)&out, key);
 
     int64_t res = *(int64_t*)&((Struct_140c60000_unk18_el_2*)src->members)[srcIdx].memberValue;
-    *(int64_t*)&((Struct_140c60000_unk18_el*)(char*)self->unk18)[(intptr_t)out.index].memberValue = res;
+    *(int64_t*)&((Struct_140c60000_unk18_el*)(char*)self->memberEntries)[(intptr_t)out.index].memberValue = res;
     return res;
 }

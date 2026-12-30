@@ -27,5 +27,5 @@ extern "C" bool sub_140d94d30(const GFxEditTextCharacter* textField /* src: GUES
     if (p)
         return ((const uint8_t)p->unk88) & 1;
     const Struct_140d8d660* q = (Struct_140d8d660*)textField->textDefinition;
-    return (((const uint16_t)q->unk70) >> 3) & 1;
+    return (((const uint16_t)q->textFieldFlags) >> 3) & 1;
 }

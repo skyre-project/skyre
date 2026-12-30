@@ -28,15 +28,15 @@ extern "C" void sub_140437050(Struct_140436ff0* morph /* src: GUESS (low) */, Ni
     unsigned vertexLimit = morph->unk30;  // src: GUESS (medium)
     if (triShape->vertexCount < vertexLimit) return;
 
-    unsigned remainingVerts = morph->unk2C;  // src: GUESS (low)
+    unsigned remainingVerts = morph->deltaCount;  // src: GUESS (low)
     int recordCount = morph->unk34;  // src: GUESS (medium)
     char stackObj23[24];  // src: GUESS (low)
     char stackObj22[16];  // src: GUESS (low)
     CompactingStore_Accessor_ctor_e4800(stackObj23);
     unsigned bulkVerts = 0;  // src: GUESS (low)
     signed char* records;  // src: GUESS (medium)
-    if (recordCount && morph->unk20 && morph->unk10)
-        records = (signed char*)(&((unsigned short*)morph->unk10)[(unsigned)(3 * morph->unk2C)]);
+    if (recordCount && morph->deltaBufferSize && morph->deltaBuffer)
+        records = (signed char*)(&((unsigned short*)morph->deltaBuffer)[(unsigned)(3 * morph->deltaCount)]);
     else
         records = nullptr;
     ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0((MemoryManager*)MemoryManager_func_0b9b0(), nullptr);  // src: GUESS (medium)
@@ -44,7 +44,7 @@ extern "C" void sub_140437050(Struct_140436ff0* morph /* src: GUESS (low) */, Ni
     BSGraphics_CopyVec4ArrayToVec3Array(vertexSrc, scratch, vertexLimit);
     float* cursor = scratch;  // src: GUESS (medium)
     CompactingStore_Accessor_ctor_e4800(stackObj22);
-    short* deltas = morph->unk20 ? (short*)morph->unk10 : nullptr;  // src: GUESS (medium)
+    short* deltas = morph->deltaBufferSize ? (short*)morph->deltaBuffer : nullptr;  // src: GUESS (medium)
     if (scratch) {
         while (recordCount) {
             --recordCount;

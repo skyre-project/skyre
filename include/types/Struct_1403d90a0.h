@@ -16,11 +16,11 @@ struct Struct_1403d90a0 {
     void* unk10;                              // 10
     void* unk18;                              // 18
     unsigned char _pad_20[0x8];
-    int32_t unk28;                            // 28  std::int32_t
+    int32_t dialogueTypeIndex;                // 28  std::int32_t  // src: GUESS (confidence: medium) (index into the two topic maps of the quest)
     uint32_t unk2C;                           // 2C  std::uint32_t
     uint8_t unk30;                            // 30  std::uint8_t
     uint8_t unk31[1];                         // 31  std::uint8_t [0x1]
-    char unk32;                               // 32
+    char hasValidInfos;                       // 32  // src: GUESS (confidence: medium) (result of the search for valid topic infos)
     unsigned char _pad_33[0x5];
 };
 
@@ -30,8 +30,8 @@ static_assert(offsetof(Struct_1403d90a0, unk08) == 0x08, "Struct_1403d90a0 layou
 static_assert(offsetof(Struct_1403d90a0, unk0C) == 0x0C, "Struct_1403d90a0 layout");
 static_assert(offsetof(Struct_1403d90a0, unk10) == 0x10, "Struct_1403d90a0 layout");
 static_assert(offsetof(Struct_1403d90a0, unk18) == 0x18, "Struct_1403d90a0 layout");
-static_assert(offsetof(Struct_1403d90a0, unk28) == 0x28, "Struct_1403d90a0 layout");
+static_assert(offsetof(Struct_1403d90a0, dialogueTypeIndex) == 0x28, "Struct_1403d90a0 layout");
 static_assert(offsetof(Struct_1403d90a0, unk2C) == 0x2C, "Struct_1403d90a0 layout");
 static_assert(offsetof(Struct_1403d90a0, unk30) == 0x30, "Struct_1403d90a0 layout");
 static_assert(offsetof(Struct_1403d90a0, unk31) == 0x31, "Struct_1403d90a0 layout");
-static_assert(offsetof(Struct_1403d90a0, unk32) == 0x32, "Struct_1403d90a0 layout");
+static_assert(offsetof(Struct_1403d90a0, hasValidInfos) == 0x32, "Struct_1403d90a0 layout");

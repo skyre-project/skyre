@@ -20,11 +20,11 @@ extern "C" void sub_14118faa0(Struct_14118f7e0* refArray /* src: GUESS (medium) 
     Struct_14118f7e0* s = refArray;
     unsigned long long size = s->unk08;
     if (newCapacity >= size) {
-        if (newCapacity >= (unsigned long long)s->unk10) {
+        if (newCapacity >= (unsigned long long)s->capacity) {
             GArrayDataBase_Reserve_8_8f7e0(refArray, heapOwner, newCapacity + (newCapacity >> 2));
         }
     } else {
-        unsigned long long* cursor = &((unsigned long long*)s->unk00)[(size - 1)];
+        unsigned long long* cursor = &((unsigned long long*)s->items)[(size - 1)];
         unsigned long long remaining = size - newCapacity;
         if (size != newCapacity) {
             do {
@@ -36,7 +36,7 @@ extern "C" void sub_14118faa0(Struct_14118f7e0* refArray /* src: GUESS (medium) 
                 --remaining;
             } while (remaining);
         }
-        if (newCapacity < ((unsigned long long)s->unk10 >> 1)) {
+        if (newCapacity < ((unsigned long long)s->capacity >> 1)) {
             GArrayDataBase_Reserve_8_8f7e0(refArray, heapOwner, newCapacity);
         }
     }

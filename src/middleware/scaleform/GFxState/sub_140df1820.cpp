@@ -35,21 +35,21 @@ extern "C" unsigned int sub_140df1820(GFxMeshCache* self) {
     unsigned int result;
     Struct_140df1820_v5* unk78;
     if (--self->LockedFrame == 0) {
-        if ((char*)self->unk68 != (char*)&self->FrameQueue) {
+        if ((char*)self->frameQueueTail != (char*)&self->FrameQueue) {
             Struct_140df1820_v4* cacheQueue = (Struct_140df1820_v4*)&self->CacheQueue;
             do {
-                Struct_140df1820_v4* unk68 = (Struct_140df1820_v4*)self->unk68;
+                Struct_140df1820_v4* unk68 = (Struct_140df1820_v4*)self->frameQueueTail;
                 ((Struct_140df1820_unk00*)unk68->prev)->next = (char*)unk68->cacheQueue;
                 *(char**)unk68->cacheQueue = (char*)unk68->prev;
                 unk68->prev = cacheQueue->prev;
                 unk68->cacheQueue = cacheQueue;
                 ((Struct_140df1820_unk00*)cacheQueue->prev)->next = (char*)unk68;
                 cacheQueue->prev = unk68;
-            } while ((char*)self->unk68 != (char*)&self->FrameQueue);
+            } while ((char*)self->frameQueueTail != (char*)&self->FrameQueue);
         }
         self->LockedFrame = self->NumLockedFrames;
     }
-    unk78 = (Struct_140df1820_v5*)self->unk78;
+    unk78 = (Struct_140df1820_v5*)self->cacheQueueTail;
     result = 0;
     *(long long*)&self->NumMeshes = 0;
     for (; (char*)unk78 != (char*)&self->CacheQueue; unk78 = (Struct_140df1820_v5*)unk78->next) {

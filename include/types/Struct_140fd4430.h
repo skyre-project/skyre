@@ -10,20 +10,20 @@
 
 
 struct Struct_140fd4430 {
-    uint64_t unk00;                           // 00  std::uint64_t
-    uint32_t unk08;                           // 08  std::uint32_t
-    uint32_t unk0C;                           // 0C  std::uint32_t
+    uint64_t entries;                         // 00  std::uint64_t  // src: GUESS (confidence: medium) (table of entry pointers)
+    uint32_t capacity;                        // 08  std::uint32_t  // src: GUESS (confidence: medium) (number of slots, doubled on growth)
+    uint32_t tombstoneCount;                  // 0C  std::uint32_t  // src: GUESS (confidence: medium) (slots marked deleted, zero after rehash)
     uint32_t unk10;                           // 10  std::uint32_t
-    uint32_t unk14;                           // 14  std::uint32_t
+    uint32_t hitCount;                        // 14  std::uint32_t  // src: GUESS (confidence: medium) (raised when the key is already present)
     uint32_t unk18;                           // 18  std::uint32_t
-    uint32_t unk1C;                           // 1C  std::uint32_t
+    uint32_t lockState;                       // 1C  std::uint32_t  // src: GUESS (confidence: medium) (reader count with top bit for the writer)
 };
 
 static_assert(sizeof(Struct_140fd4430) == 0x20, "Struct_140fd4430 layout");
-static_assert(offsetof(Struct_140fd4430, unk00) == 0x00, "Struct_140fd4430 layout");
-static_assert(offsetof(Struct_140fd4430, unk08) == 0x08, "Struct_140fd4430 layout");
-static_assert(offsetof(Struct_140fd4430, unk0C) == 0x0C, "Struct_140fd4430 layout");
+static_assert(offsetof(Struct_140fd4430, entries) == 0x00, "Struct_140fd4430 layout");
+static_assert(offsetof(Struct_140fd4430, capacity) == 0x08, "Struct_140fd4430 layout");
+static_assert(offsetof(Struct_140fd4430, tombstoneCount) == 0x0C, "Struct_140fd4430 layout");
 static_assert(offsetof(Struct_140fd4430, unk10) == 0x10, "Struct_140fd4430 layout");
-static_assert(offsetof(Struct_140fd4430, unk14) == 0x14, "Struct_140fd4430 layout");
+static_assert(offsetof(Struct_140fd4430, hitCount) == 0x14, "Struct_140fd4430 layout");
 static_assert(offsetof(Struct_140fd4430, unk18) == 0x18, "Struct_140fd4430 layout");
-static_assert(offsetof(Struct_140fd4430, unk1C) == 0x1C, "Struct_140fd4430 layout");
+static_assert(offsetof(Struct_140fd4430, lockState) == 0x1C, "Struct_140fd4430 layout");

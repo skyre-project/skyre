@@ -249,17 +249,17 @@ __forceinline TESObjectREFR* Find(uint32_t isCached, Actor* cached, unsigned han
 __forceinline float ReadBlackboard(const Struct_140563540* blackboard, const void* key) {
     unsigned hash;
     BSCRC32_CRC_8Bytes(&hash, key);
-    const auto* entries = (const BlackboardEntry*)blackboard->unk28;
+    const auto* entries = (const BlackboardEntry*)blackboard->buckets;
     if (!entries)
         return 0.0f;
-    const BlackboardEntry* entry = &entries[hash & (blackboard->unk0C - 1)];
+    const BlackboardEntry* entry = &entries[hash & (blackboard->capacity - 1)];
     if (!entry->next)
         return 0.0f;
     do {
         if (entry->key == key)
-            return *(const float*)((const char*)blackboard->unk30 + entry->offset);
+            return *(const float*)((const char*)blackboard->valueStorage + entry->offset);
         entry = entry->next;
-    } while (entry != blackboard->unk18);
+    } while (entry != blackboard->sentinel);
     return 0.0f;
 }
 

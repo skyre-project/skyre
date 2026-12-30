@@ -1005,7 +1005,7 @@ unsigned char AIProcess::GetWaitingforLipFile() {
     if (owner) {
         // +0x3b8 is not in the header; byte offset applied on a char* to keep the same addressing
         Struct_1406f5f90* ownerData = owner->lipSynchAnimHandle;  // src: GUESS (low) pointer at +0x3b8 of owner
-        if (ownerData && ((((ownerData->unk0C & 0x70000000u) + 0xf0000000u) & 0xefffffffu) == 0)) return 1;
+        if (ownerData && ((((ownerData->stateAndRefCount & 0x70000000u) + 0xf0000000u) & 0xefffffffu) == 0)) return 1;
     }
     return 0;
 }
@@ -1018,7 +1018,7 @@ unsigned char AIProcess::GetLipFileFailed() {
     if (high) {
         Struct_1406f5f90* unk3B8Obj = high->lipSynchAnimHandle;  // src: GUESS (low) (object behind unk3B8, only its +0xC field is read)
         if (unk3B8Obj) {
-            uint32_t flags = unk3B8Obj->unk0C & 0x70000000u;  // src: GUESS (medium) (masked flag bits at +0xC)
+            uint32_t flags = unk3B8Obj->stateAndRefCount & 0x70000000u;  // src: GUESS (medium) (masked flag bits at +0xC)
             if (flags == 0x50000000u || flags == 0) return 1;
         }
     }
@@ -1033,9 +1033,9 @@ unsigned long long AIProcess::GetLipAnim() {
     if (baseForm) {
         Struct_1406f5f90* subObj = baseForm->lipSynchAnimHandle;  // src: GUESS (low) (sub-object at +0x3b8)
         // Type-bits test: (flags & 0x70000000) must be 0x30000000 or 0x70000000.
-        if (subObj && ((((subObj->unk0C & 0x70000000u) + 0xd0000000u) & 0xefffffffu) == 0)) {
+        if (subObj && ((((subObj->stateAndRefCount & 0x70000000u) + 0xd0000000u) & 0xefffffffu) == 0)) {
             Struct_1406f5f90* payload = baseForm->lipSynchAnimHandle;  // src: GUESS (low) (re-read of the same sub-object)
-            if (payload) return (unsigned long long)payload->unk28;
+            if (payload) return (unsigned long long)payload->lipAnim;
         }
     }
     return 0;
@@ -1357,17 +1357,17 @@ char* AIProcess::GetLeveledSpells(TESObjectREFR* ref /* src: GUESS (high) */, bo
                     cur = (LevSpellEntryNode*)nextSlot->item;
                 } while (cur);
                 // Release the temporary list nodes after their refs were copied out.
-                for (Struct_140272cb0* item = (Struct_140272cb0*)list->unk08; (char*)item; *(char**)& list->unk08 = (char*)item) {  // src: GUESS (low)
-                    LevSpellEntryNode* pItem = (LevSpellEntryNode*)&item->unk08;  // src: GUESS (low)
+                for (Struct_140272cb0* item = (Struct_140272cb0*)list->next; (char*)item; *(char**)& list->next = (char*)item) {  // src: GUESS (low)
+                    LevSpellEntryNode* pItem = (LevSpellEntryNode*)&item->next;  // src: GUESS (low)
                     item = (Struct_140272cb0*)(char*)pItem->item;
                     *(char**)&pItem->item = 0;
-                    Struct_140272cb0* d = list->unk08;
+                    Struct_140272cb0* d = list->next;
                     if (d) {
-                        BSSimpleList_SpellItem_RemoveAll(list->unk08, 0, 0);
+                        BSSimpleList_SpellItem_RemoveAll(list->next, 0, 0);
                         operator_delete_sized(d, 0x10);
                     }
                 }
-                list->unk00 = 0;
+                list->item = 0;
                 BSSimpleList_SpellItem_dtor(list, 1);
             }
         }

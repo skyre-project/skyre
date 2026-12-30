@@ -10,8 +10,8 @@
 
 
 struct Struct_14117acc0 {
-    int64_t unk00;                            // 00  std::int64_t
+    int64_t table;                            // 00  std::int64_t  // src: GUESS (confidence: medium) (storage of the hash set with count and size mask)
 };
 
 static_assert(sizeof(Struct_14117acc0) == 0x8, "Struct_14117acc0 layout");
-static_assert(offsetof(Struct_14117acc0, unk00) == 0x00, "Struct_14117acc0 layout");
+static_assert(offsetof(Struct_14117acc0, table) == 0x00, "Struct_14117acc0 layout");

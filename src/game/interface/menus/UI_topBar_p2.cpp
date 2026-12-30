@@ -221,7 +221,7 @@ static __forceinline void set_btn_color(char* btn, unsigned int col) {
 void UI_topBar::InitLayout(void* payload /* src: GUESS (low) */) {
     SKD_FN(14161f520);
     ImageObj* img1 = new ImageObj(((char*)this));
-    this->unk60 = img1;
+    this->barImage = img1;
 
     UI_Text* lbl1 = (UI_Text*)create_text_label();
     u64* title_str = StringInternMap_GetOrInsert("Marketplace Title");
@@ -281,7 +281,7 @@ void UI_topBar::InitLayout(void* payload /* src: GUESS (low) */) {
         MeasureTextExtent(g_pGFxDrawTextManager, out2_s, str_p, height, (const TC*)&lbl2->textColor);
         width_val = out2;
     }
-    *(float*)&this->unk68 = width_val;
+    *(float*)&this->numberLabelWidth = width_val;
 
     Struct_14161f520_img2* img2 = (Struct_14161f520_img2*)(new ImageObj(nullptr));
 
@@ -310,7 +310,7 @@ tex1_done:
     r_img2.h = imageHeight;
     (*(void (**)(void*, Rect*))(img2->unk00)->unk40)(img2, &r_img2);
 
-    float x_pos = kFloat_95 - (*(float*)&this->unk68);
+    float x_pos = kFloat_95 - (*(float*)&this->numberLabelWidth);
     float w_pos = x_pos + kFloat_70;
     r_img2.x = x_pos;
     *(unsigned int*)&r_img2.y = 0x40a00000;
@@ -354,14 +354,14 @@ tex1_done:
     _mm_storeu_ps(&r_c1.x, kVec4_3620_13_3810_103);
     container->vf8(&r_c1);
     UIContainer_SetContent((long long*)container, (long long)img2);
-    *(char**)&this->unk70 = (char*)container;
+    *(char**)&this->iconContainer = (char*)container;
     ((Struct_14161f520_container*)container)->unk5C = 0;
 
     _mm_storeu_ps(&r_c1.x, kVec4_3620_13_3810_103);
-    Struct_14161f520_c_ptr* c_ptr = (Struct_14161f520_c_ptr*)this->unk70;
+    Struct_14161f520_c_ptr* c_ptr = (Struct_14161f520_c_ptr*)this->iconContainer;
     (*(void (**)(void*, Rect*))(*(char**)c_ptr + 0x40))(c_ptr, &r_c1);
 
-    c_ptr = (Struct_14161f520_c_ptr*)this->unk70;
+    c_ptr = (Struct_14161f520_c_ptr*)this->iconContainer;
     r_c1.x = x_pos;
     *(unsigned int*)&r_c1.y = 0x40a00000;
     r_c1.w = w_pos;
@@ -376,10 +376,10 @@ tex1_done:
         (*(void (**)(void*, Rect*))(sub_img->unk00)->unk40)(sub_img, &r_c1);
     }
 
-    set_btn_callback((char*)this->unk70, (void*)sub_14161f0f0, this);
-    set_btn_color((char*)this->unk70, 0xffbbbbbb);
+    set_btn_callback((char*)this->iconContainer, (void*)sub_14161f0f0, this);
+    set_btn_color((char*)this->iconContainer, 0xffbbbbbb);
 
-    c_ptr = (Struct_14161f520_c_ptr*)this->unk70;
+    c_ptr = (Struct_14161f520_c_ptr*)this->iconContainer;
     if (c_ptr->color != 0xffbbbbbb) {
         c_ptr->color = 0xffbbbbbb;
         if (c_ptr->image != nullptr) {
@@ -435,7 +435,7 @@ tex1_done:
         tex2 = node2->data;
     }
 tex2_done:
-    Struct_14161f520_img_main* img_main = (Struct_14161f520_img_main*)this->unk60;
+    Struct_14161f520_img_main* img_main = (Struct_14161f520_img_main*)this->barImage;
     img_main->texture = tex2;
     float bannerHeight = def_sz;
     float bannerWidth = def_sz;
@@ -459,7 +459,7 @@ tex2_done:
     }
 
     _mm_storeu_ps(&r_main.x, kVec4_0_0_3840_160);
-    img_main = (Struct_14161f520_img_main*)this->unk60;
+    img_main = (Struct_14161f520_img_main*)this->barImage;
     if ((void**)img_main->unk00 == vtbl_141b59880) {
         *(u64*)((Struct_14161f520_img_main_2*)img_main)->origin = 0;
         img_main->right = 0x45700000;

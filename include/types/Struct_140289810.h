@@ -14,9 +14,9 @@ struct Struct_140289810 {
     float unk04;                              // 04
     float unk08;                              // 08
     float unk0C;                              // 0C
-    float unk10;                              // 10
+    float rumbleDuration;                     // 10  // src: GUESS (confidence: medium) (duration of the controller rumble when the weapon fires)
     unsigned char _pad_14[0x4];
-    uint8_t unk18;                            // 18  std::uint8_t
+    uint8_t projectileCount;                  // 18  std::uint8_t  // src: GUESS (confidence: medium) (number of projectiles per shot, one by default)
     unsigned char _pad_19[0x7];
 };
 
@@ -24,5 +24,5 @@ static_assert(sizeof(Struct_140289810) == 0x20, "Struct_140289810 layout");
 static_assert(offsetof(Struct_140289810, unk04) == 0x04, "Struct_140289810 layout");
 static_assert(offsetof(Struct_140289810, unk08) == 0x08, "Struct_140289810 layout");
 static_assert(offsetof(Struct_140289810, unk0C) == 0x0C, "Struct_140289810 layout");
-static_assert(offsetof(Struct_140289810, unk10) == 0x10, "Struct_140289810 layout");
-static_assert(offsetof(Struct_140289810, unk18) == 0x18, "Struct_140289810 layout");
+static_assert(offsetof(Struct_140289810, rumbleDuration) == 0x10, "Struct_140289810 layout");
+static_assert(offsetof(Struct_140289810, projectileCount) == 0x18, "Struct_140289810 layout");

@@ -11,14 +11,14 @@
 
 struct Struct_140dfe0d0 {
     unsigned char _pad_0[0x18];
-    void* unk18;                              // 18
+    void* paragraphFormats;                   // 18  // src: GUESS (confidence: medium) (hash set of the paragraph formats made by the allocator)
     unsigned char _pad_20[0x4];
-    uint32_t unk24;                           // 24  std::uint32_t
+    uint32_t paragraphFormatLimit;            // 24  std::uint32_t  // src: GUESS (confidence: medium) (purge starts when the number of formats reaches it)
     unsigned char _pad_28[0x8];
     void* unk30;                              // 30
 };
 
 static_assert(sizeof(Struct_140dfe0d0) == 0x38, "Struct_140dfe0d0 layout");
-static_assert(offsetof(Struct_140dfe0d0, unk18) == 0x18, "Struct_140dfe0d0 layout");
-static_assert(offsetof(Struct_140dfe0d0, unk24) == 0x24, "Struct_140dfe0d0 layout");
+static_assert(offsetof(Struct_140dfe0d0, paragraphFormats) == 0x18, "Struct_140dfe0d0 layout");
+static_assert(offsetof(Struct_140dfe0d0, paragraphFormatLimit) == 0x24, "Struct_140dfe0d0 layout");
 static_assert(offsetof(Struct_140dfe0d0, unk30) == 0x30, "Struct_140dfe0d0 layout");

@@ -80,6 +80,6 @@ extern "C" void sub_140dbaad0(Struct_140db9d40* call /* src: GUESS (medium) */) 
 
         Struct_140d0cd70* res = (Struct_140d0cd70*)call->unk08;
         GASValue_DropRefs(res);
-        res->unk00 = 0;
+        res->valueType = 0;
     }
 }

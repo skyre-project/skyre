@@ -98,13 +98,13 @@ extern "C" unsigned int sub_14042ded0(Struct_14042d600* ctx /* src: GUESS (low) 
     SmartPtr loaded;  // src: GUESS (medium)
     SmartPtr current;  // src: GUESS (medium)
 
-    RefObj* init = (RefObj*)self->unk20;  // src: GUESS (medium)
+    RefObj* init = (RefObj*)self->resource;  // src: GUESS (medium)
     if (init) {
         AddRef(init);
         current.p = init;
     }
 
-    while (!BSTSmartPointer_CompareExchange_51e20(&self->unk20, &current.p, &observed.p) || !current.p) {
+    while (!BSTSmartPointer_CompareExchange_51e20(&self->resource, &current.p, &observed.p) || !current.p) {
         if (observed.p) {
             RefObj* oldOut = *outRef;  // src: GUESS (medium)
             RefObj* observedRef = observed.p;  // src: GUESS (medium)

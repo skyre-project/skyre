@@ -142,26 +142,26 @@ extern "C" long long sub_140d92310(GFxEditTextCharacter* textField /* src: GUESS
                 long long fontHandle = (*(VFn0*)(*(char**)fontObj + 0x78))(fontObj);  // src: GUESS (low)
                 GFxTextFormat_SetFontName(effectRec, fontHandle, -1ll);
                 if (*(char*)&((Struct_GFxEditTextCharacter_unk110*)textField->textDefinition)->unk70 >= 0) {
-                    Struct_140d92310_fontFlagsObj* fontFlagsObj = (Struct_140d92310_fontFlagsObj*)fontRes->unk18;  // src: GUESS (low)
+                    Struct_140d92310_fontFlagsObj* fontFlagsObj = (Struct_140d92310_fontFlagsObj*)fontRes->fontName;  // src: GUESS (low)
                     GFxTextFormat_SetEnabled(effectRec, (fontFlagsObj->fontFlags & 2) != 0);
-                    GFxTextFormat_SetItalic(effectRec, *(unsigned char*)&((Struct_140d4fb80_unk18*)fontRes->unk18)->unk1C & 1);
+                    GFxTextFormat_SetItalic(effectRec, *(unsigned char*)&((Struct_140d4fb80_unk18*)fontRes->fontName)->unk1C & 1);
                     if ((((Struct_GFxEditTextCharacter_unk110*)textField->textDefinition)->unk71 & 1) == 0 &&
-                        (*(unsigned*)&((Struct_140d4fb80_unk18*)fontRes->unk18)->unk1C & 0x40) == 0) {
+                        (*(unsigned*)&((Struct_140d4fb80_unk18*)fontRes->fontName)->unk1C & 0x40) == 0) {
                         int tag = 0x146;
                         void* heap = GMemory_pGlobalHeap;
                         Struct_140d4fb80* record = (Struct_140d4fb80*)(*(AllocFn*)(*(char**)heap + 0x70))(heap, (char*)textField, 0x40, &tag);  // src: GUESS (medium)
                         if (record) {
                             long long parentObj = *(long long*)&textField->resourceBinding->pOwnerDefRes;  // src: GUESS (low)
                             record->unk00 = 1;
-                            record->unk08 = 0;
+                            record->fontManager = 0;
                             record->unk10 = 0;
-                            GStringLH_ctor_fd1b0(&record->unk18);
+                            GStringLH_ctor_fd1b0(&record->fontName);
                             (record->unk20) = 0x3F800000;
                             GFxResource_AddRef_077d0((long long)fontRes);
-                            record->unk30 = fontRes;
+                            record->font = fontRes;
                             if (parentObj)
                                 GFxResource_AddRef_077d0(parentObj);
-                            record->unk38 = parentObj;
+                            record->ownerDefinition = parentObj;
                             *(long long*)((Struct_140d92310_record*)record)->unk24 = 0;
                         } else {
                             record = 0;

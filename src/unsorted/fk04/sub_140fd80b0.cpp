@@ -34,7 +34,7 @@ __forceinline bool TryCas(volatile long* ptr, long desired, long expected, long*
 }  // namespace
 
 extern "C" void sub_140fd80b0(Struct_140fd80b0_self* self, Struct_140fd6a60* node) {
-    volatile long* state = (volatile long*)&node->unk0C;
+    volatile long* state = (volatile long*)&node->stateAndRefCount;
     long cur = *state;
     for (;;) {
         long expected = cur;

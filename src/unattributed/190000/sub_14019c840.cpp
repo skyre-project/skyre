@@ -57,11 +57,11 @@ extern "C" void* sub_14019c840(Struct_14019c840_list* listp /* src: GUESS (mediu
         if (_InterlockedExchangeAdd((volatile long*)&prev->refCount, -1) == 1)
             ((PolymorphicObject*)prev)->DeletingDtor(1);
     }
-    node->prev = self_->unk20;
-    ++*(int*)&self_->unk18;
+    node->prev = self_->retiredNodes;
+    ++*(int*)&self_->retiredCount;
     Struct_14019c840_head* head = list->queue;  // src: GUESS (low)
-    int count = *(int*)&self_->unk18;  // src: GUESS (low)
-    self_->unk20 = node;
+    int count = *(int*)&self_->retiredCount;  // src: GUESS (low)
+    self_->retiredNodes = node;
     // If the count has reached the head's limit, hand off to the resize routine.
     if (count == head->retireThreshold)
         return LockFreeQueue_FreeRetiredNodes(self_);

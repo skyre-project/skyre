@@ -22,15 +22,15 @@ extern "C" void BSTArray_RemoveRange_74b70(void*, unsigned int, unsigned int);  
 extern "C" void sub_140a6cf60(Struct_140a6eb30* self /* src: GUESS (medium) */, const char* name /* src: GUESS (medium) */) {
     unsigned int matchCount = 0;  // src: GUESS (medium)
     unsigned int recordIndex = 0;  // src: GUESS (medium)
-    if (self->unk128) {
+    if (self->entryCount) {
         do {
             unsigned int nameIndex = 0;  // src: GUESS (medium)
-            Struct_140a6cf60_record* record = (Struct_140a6cf60_record*)((char*)self->unk118 + ((uint64_t)recordIndex << 7));  // src: GUESS (medium)
+            Struct_140a6cf60_record* record = (Struct_140a6cf60_record*)((char*)self->entries + ((uint64_t)recordIndex << 7));  // src: GUESS (medium)
             if (record->unk60) {
                 do {
                     // first name in the record's list that matches wins; stop scanning this record
                     if (!_stricmp(((const char**)record->unk50)[nameIndex], name)) {
-                        BSTArray_RemoveRange_74b70(&self->unk118, recordIndex, 1);
+                        BSTArray_RemoveRange_74b70(&self->entries, recordIndex, 1);
                         ++matchCount;
                         break;
                     }
@@ -38,7 +38,7 @@ extern "C" void sub_140a6cf60(Struct_140a6eb30* self /* src: GUESS (medium) */, 
                 } while (nameIndex < record->unk60);
             }
             ++recordIndex;
-        } while (recordIndex < self->unk128);
+        } while (recordIndex < self->entryCount);
         if (matchCount)
             ContentCatalog_Load(self);
     }

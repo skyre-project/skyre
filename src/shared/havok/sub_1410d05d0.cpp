@@ -20,11 +20,11 @@ extern "C" int sub_1410d05d0(Struct_1410d05d0_obj* obj /* src: GUESS (medium) */
     Struct_1410cfe30* stream = ctx->stream;  // src: GUESS (medium) stream pointer loaded from ctx+0x2a0
     int size;  // src: GUESS (medium) byte count passed by pointer to the stream call
     size = 4;
-    int written = (((int (*)(void*, char*, int, int*, int))stream->unk18))(stream, (char*)&obj->unk20, 4, &size, 1);  // src: GUESS (medium) bytes written by the first stream call
+    int written = (((int (*)(void*, char*, int, int*, int))stream->transferFunction))(stream, (char*)&obj->unk20, 4, &size, 1);  // src: GUESS (medium) bytes written by the first stream call
     size = 4;
-    stream->unk08 += written;  // accumulate written count into stream+8
+    stream->processedSize += written;  // accumulate written count into stream+8
     Struct_1410cfe30* stream2 = ctx->stream;  // src: GUESS (medium) stream reloaded for second write
-    int result = (((int (*)(void*, char*, int, int*, int))stream2->unk18))(stream2, (char*)&obj->unk24, 4, &size, 1);  // src: GUESS (medium) bytes written by the second stream call
-    stream2->unk08 += result;  // accumulate second count into stream+8
+    int result = (((int (*)(void*, char*, int, int*, int))stream2->transferFunction))(stream2, (char*)&obj->unk24, 4, &size, 1);  // src: GUESS (medium) bytes written by the second stream call
+    stream2->processedSize += result;  // accumulate second count into stream+8
     return result;
 }

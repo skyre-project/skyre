@@ -10,12 +10,12 @@
 
 struct Struct_140c3c8c0 {
     unsigned char _pad_0[0x14];
-    int32_t unk14;                            // 14
+    int32_t sectionCount;                     // 14  // src: GUESS (confidence: medium) (number of sections in the packed file)
     int32_t unk18;                            // 18
     int32_t unk1C;                            // 1C
 };
 
 static_assert(sizeof(Struct_140c3c8c0) == 0x20, "Struct_140c3c8c0 layout");
-static_assert(offsetof(Struct_140c3c8c0, unk14) == 0x14, "Struct_140c3c8c0 layout");
+static_assert(offsetof(Struct_140c3c8c0, sectionCount) == 0x14, "Struct_140c3c8c0 layout");
 static_assert(offsetof(Struct_140c3c8c0, unk18) == 0x18, "Struct_140c3c8c0 layout");
 static_assert(offsetof(Struct_140c3c8c0, unk1C) == 0x1C, "Struct_140c3c8c0 layout");

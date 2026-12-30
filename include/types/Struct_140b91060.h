@@ -10,32 +10,32 @@
 
 struct Struct_140b91060 {
     unsigned char _pad_0[0x18];
-    void* unk18;                              // 18
-    float unk20;                              // 20
+    void* moppCode;                           // 18  // src: GUESS (confidence: medium) (code block with offset, scale and the instruction bytes)
+    float inverseScale;                       // 20  // src: GUESS (confidence: medium) (one divided by the scale of the code block)
     unsigned char _pad_24[0x2C];
     uint32_t unk50;                           // 50
     unsigned char _pad_54[0x4];
-    void* unk58;                              // 58
+    void* rayFilter;                          // 58  // src: GUESS (confidence: medium) (filter asked whether a child shape may be tested)
     uint8_t unk60;                            // 60
     unsigned char _pad_61[0x3];
-    float unk64;                              // 64
-    void* unk68;                              // 68
-    void* unk70;                              // 70
+    float hitFraction;                        // 64  // src: GUESS (confidence: medium) (starts at 1, takes the fraction of the closest hit)
+    void* rayOutput;                          // 68  // src: GUESS (confidence: medium) (receives hit fraction and shape keys of the closest hit)
+    void* hitCollector;                       // 70  // src: GUESS (confidence: medium) (collector used when there is no single output)
     void* unk78;                              // 78
-    void* unk80;                              // 80
-    int32_t unk88;                            // 88
+    void* shapeContainer;                     // 80  // src: GUESS (confidence: medium) (asked for the child shape of a shape key)
+    int32_t chunkKeyMask;                     // 88  // src: GUESS (confidence: low) (all or no bits, masks the chunk part of the key)
     unsigned char _pad_8C[0x4];
 };
 
 static_assert(sizeof(Struct_140b91060) == 0x90, "Struct_140b91060 layout");
-static_assert(offsetof(Struct_140b91060, unk18) == 0x18, "Struct_140b91060 layout");
-static_assert(offsetof(Struct_140b91060, unk20) == 0x20, "Struct_140b91060 layout");
+static_assert(offsetof(Struct_140b91060, moppCode) == 0x18, "Struct_140b91060 layout");
+static_assert(offsetof(Struct_140b91060, inverseScale) == 0x20, "Struct_140b91060 layout");
 static_assert(offsetof(Struct_140b91060, unk50) == 0x50, "Struct_140b91060 layout");
-static_assert(offsetof(Struct_140b91060, unk58) == 0x58, "Struct_140b91060 layout");
+static_assert(offsetof(Struct_140b91060, rayFilter) == 0x58, "Struct_140b91060 layout");
 static_assert(offsetof(Struct_140b91060, unk60) == 0x60, "Struct_140b91060 layout");
-static_assert(offsetof(Struct_140b91060, unk64) == 0x64, "Struct_140b91060 layout");
-static_assert(offsetof(Struct_140b91060, unk68) == 0x68, "Struct_140b91060 layout");
-static_assert(offsetof(Struct_140b91060, unk70) == 0x70, "Struct_140b91060 layout");
+static_assert(offsetof(Struct_140b91060, hitFraction) == 0x64, "Struct_140b91060 layout");
+static_assert(offsetof(Struct_140b91060, rayOutput) == 0x68, "Struct_140b91060 layout");
+static_assert(offsetof(Struct_140b91060, hitCollector) == 0x70, "Struct_140b91060 layout");
 static_assert(offsetof(Struct_140b91060, unk78) == 0x78, "Struct_140b91060 layout");
-static_assert(offsetof(Struct_140b91060, unk80) == 0x80, "Struct_140b91060 layout");
-static_assert(offsetof(Struct_140b91060, unk88) == 0x88, "Struct_140b91060 layout");
+static_assert(offsetof(Struct_140b91060, shapeContainer) == 0x80, "Struct_140b91060 layout");
+static_assert(offsetof(Struct_140b91060, chunkKeyMask) == 0x88, "Struct_140b91060 layout");

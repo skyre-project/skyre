@@ -510,9 +510,9 @@ void* BSPathingSolution::FindClosestPointOnPathXY(void* queryArg__p, float thres
 void BSPathingSolution::ClearCurrentDetailedPath() {
     SKD_FN(140502b10);
     Struct_140502030* self /* src: GUESS (high) */ = (Struct_140502030*)this;
-  char* elements = (char*)self->unk90;  // src: GUESS (medium)
+  char* elements = (char*)self->pathPoints;  // src: GUESS (medium)
   if (elements) {
-    unsigned int count = self->unkA0;  // src: GUESS (medium)
+    unsigned int count = self->pathPointCount;  // src: GUESS (medium)
     if (count) {
       u64 remaining = count;  // src: GUESS (medium)
       do {
@@ -521,8 +521,8 @@ void BSPathingSolution::ClearCurrentDetailedPath() {
         --remaining;
       } while (remaining);
     }
-    BSTArrayHeapAllocator_Deallocate(&self->unk90);
-    self->unkA0 = 0;
+    BSTArrayHeapAllocator_Deallocate(&self->pathPoints);
+    self->pathPointCount = 0;
     self->unk88 = -1;
   } else {
     self->unk88 = -1;
@@ -695,7 +695,7 @@ void BSPathingSolution::Clear() {
     Struct_1408ded50* self = (Struct_1408ded50*)this;
     TagScope_1411d7930 scope(0x4E);
 
-    int cap = self->unk08;
+    int cap = self->virtualNodeCapacity;
     char* inlineBuf = (char*)&((BSPathingSolution*)self)->virtualNodes;
     char* data = (cap < 0) ? inlineBuf : *(char**)inlineBuf;
     if (data) {
@@ -709,13 +709,13 @@ void BSPathingSolution::Clear() {
                 --n;
             } while (n);
         }
-        BSTSmallArrayHeapAllocatorCore_Deallocate(&self->unk08);
+        BSTSmallArrayHeapAllocatorCore_Deallocate(&self->virtualNodeCapacity);
         (self->unk80) = 0;
     }
 
-    char* nodeCursor = (char*)self->unk90;
+    char* nodeCursor = (char*)self->nodes;
     if (nodeCursor) {
-        unsigned count2 = self->unkA0;
+        unsigned count2 = self->nodeCount;
         if (count2) {
             size_t remaining = count2;
             do {
@@ -724,8 +724,8 @@ void BSPathingSolution::Clear() {
                 --remaining;
             } while (remaining);
         }
-        BSTArrayHeapAllocator_Deallocate(&self->unk90);
-        self->unkA0 = 0;
+        BSTArrayHeapAllocator_Deallocate(&self->nodes);
+        self->nodeCount = 0;
     }
 
     ((*(unsigned long long*)&((BSPathingSolution*)self)->firstLoadedVirtualNodeIndex)) = 0xFFFFFFFFFFFFFFFFULL;

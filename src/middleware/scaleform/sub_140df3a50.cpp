@@ -41,7 +41,7 @@ extern "C" void sub_140df3a50(GFxLoaderImpl* self) {
     void* taskManager = (*(void* (**)(void*, int))(*(char**)o + 0x18))(o, 0x17);
     if (taskManager) {
         EnterCriticalSection((LPCRITICAL_SECTION)&self->LoadProcessesLock_cs);
-        for (ListNode* i = (ListNode*)self->unk40; i != (ListNode*)&self->LoadProcesses; i = (ListNode*)self->unk40) {
+        for (ListNode* i = (ListNode*)self->firstLoadProcess; i != (ListNode*)&self->LoadProcesses; i = (ListNode*)self->firstLoadProcess) {
             i->next->prev = i->prev;
             i->prev->next = i->next;
             (*(void (**)(void*, void*))(*(char**)taskManager + 0x10))(taskManager, i->payload);

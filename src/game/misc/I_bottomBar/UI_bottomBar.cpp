@@ -46,14 +46,14 @@ char UI_bottomBar::HitTest(float* point /* src: GUESS (medium) */, Struct_1415e5
     float minY = this->top;  // src: GUESS (medium)
     if (y < minY)
         return 0;
-    UI_element* child = (UI_element*)this->unk70;  // src: GUESS (medium)
+    UI_element* child = (UI_element*)this->rootElement;  // src: GUESS (medium)
     float offset[2];  // src: GUESS (medium)
     offset[0] = x - minX;
     offset[1] = y - minY;
     // Child handles the point; if it does not claim it, report this object in out.
     if (!child->vf4(offset, out)) {  // slot 4, same slot as this method
         out->unk00 = this;
-        out->unk14 = this->unk50;
+        out->unk14 = this->hitId;
     }
     return 1;
 }
@@ -66,13 +66,13 @@ void UI_bottomBar::Destruct_1415e58f0() {
     *(void**)this = UI_bottomBar_vftable;
     UI_bottomBar* base = this;  // src: GUESS (low)
     // +0x78 holds a buffer; free it if present, otherwise run the empty-case cleanup on +0x88.
-    if (this->unk78.data) {
-        BSTArrayHeapAllocator_Deallocate(&base->unk78);
-        this->unk78.size = 0;
+    if (this->sizers.data) {
+        BSTArrayHeapAllocator_Deallocate(&base->sizers);
+        this->sizers.size = 0;
     } else {
-        BSTArrayBase_dtor_e0ca0(&base->unk78.size);
+        BSTArrayBase_dtor_e0ca0(&base->sizers.size);
     }
-    BSTArrayHeapAllocator_dtor(&base->unk78);
+    BSTArrayHeapAllocator_dtor(&base->sizers);
     // Restore the vtable to the base class before chaining to the base destructor.
     *(void**)this = UI_bar_vftable;
     this->Destruct();

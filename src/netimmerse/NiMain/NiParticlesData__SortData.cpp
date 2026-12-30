@@ -118,61 +118,61 @@ void NiParticlesData__SortData::Sort(unsigned count /* src: GUESS (medium) */, v
     Struct_140f14890_matrix* matrix /* src: GUESS (medium) */ = (Struct_140f14890_matrix*)matrix__p;
     unsigned vec4Done = 0;  // src: GUESS (medium) -- float count covered by the unrolled loop
     ScrapArr* indexScrap = (ScrapArr*)&((Struct_140f147a0*)this)->unk10;  // src: GUESS (medium) [retyped indexScrap -> ScrapArr: GUESS (confidence: medium), read off the code]
-    if (((Struct_140f147a0*)this)->unk18)
-        ((Struct_140f147a0*)this)->unk28 = 0;
+    if (((Struct_140f147a0*)this)->indices)
+        ((Struct_140f147a0*)this)->indexCount = 0;
     unsigned curCount;  // src: GUESS (medium)
     unsigned capacity;  // src: GUESS (medium)
     bool grown;  // src: GUESS (medium)
-    if (!count || (curCount = ((Struct_140f147a0*)this)->unk28, count == curCount) || (capacity = ((Struct_140f147a0*)this)->unk20, count <= capacity) || (capacity ? (grown = BSScrapArrayAllocator_Reallocate(indexScrap, count, curCount, 0, 0, 2)) : (grown = BSScrapArrayAllocator_Allocate(indexScrap, count, 2)), grown)) {
-        ((Struct_140f147a0*)this)->unk28 = count;
+    if (!count || (curCount = ((Struct_140f147a0*)this)->indexCount, count == curCount) || (capacity = ((Struct_140f147a0*)this)->unk20, count <= capacity) || (capacity ? (grown = BSScrapArrayAllocator_Reallocate(indexScrap, count, curCount, 0, 0, 2)) : (grown = BSScrapArrayAllocator_Allocate(indexScrap, count, 2)), grown)) {
+        ((Struct_140f147a0*)this)->indexCount = count;
     }
     unsigned index = 0;  // src: GUESS (high) -- fills 0..count-1
     if (count) {
         long long byteOff = 0;  // src: GUESS (medium)
         do {
             byteOff += 2;
-            ((Struct_140f14890_byteOff*)((char*)byteOff + ((Struct_140f147a0*)this)->unk18))[-1].index = index++;
+            ((Struct_140f14890_byteOff*)((char*)byteOff + ((Struct_140f147a0*)this)->indices))[-1].index = index++;
         } while (index < count);
     }
     if (count > 1) {
         char* floatScrap = (char*)&((Struct_140f147a0*)this)->unk30;  // src: GUESS (medium)
-        if (((Struct_140f147a0*)this)->unk38)
-            ((Struct_140f147a0*)this)->unk48 = 0;
-        unsigned curFloats = ((Struct_140f147a0*)this)->unk48;  // src: GUESS (medium)
+        if (((Struct_140f147a0*)this)->depths)
+            ((Struct_140f147a0*)this)->depthCount = 0;
+        unsigned curFloats = ((Struct_140f147a0*)this)->depthCount;  // src: GUESS (medium)
         unsigned floatCap;  // src: GUESS (medium)
         bool grownFloats;  // src: GUESS (medium)
         if (count == curFloats || (floatCap = ((Struct_140f147a0*)this)->unk40, count <= floatCap) || (floatCap ? (grownFloats = BSScrapArrayAllocator_Reallocate(floatScrap, count, curFloats, 0, 0, 4)) : (grownFloats = BSScrapArrayAllocator_Allocate(floatScrap, count, 4)), grownFloats)) {
-            ((Struct_140f147a0*)this)->unk48 = count;
+            ((Struct_140f147a0*)this)->depthCount = count;
         }
         if (count >= 4) {
-            float* outRow = (float*)(((Struct_140f147a0*)this)->unk38 + 8);  // src: GUESS (medium)
+            float* outRow = (float*)(((Struct_140f147a0*)this)->depths + 8);  // src: GUESS (medium)
             unsigned quads = ((count - 4) >> 2) + 1;  // src: GUESS (medium)
             float* inRow = &matrix->unk14;  // src: GUESS (medium)
             u64 loop = quads;  // src: GUESS (medium)
             vec4Done = 4 * quads;
             do {
-                outRow[-2] = (float)((float)(inRow[-5] * *(float*)((Struct_140f147a0*)this)) + (float)(inRow[-4] * ((Struct_140f147a0*)this)->unk04)) + (float)(inRow[-3] * ((Struct_140f147a0*)this)->unk08);
-                outRow[-1] = (float)((float)(inRow[-2] * *(float*)((Struct_140f147a0*)this)) + (float)(inRow[-1] * ((Struct_140f147a0*)this)->unk04)) + (float)(((Struct_140f147a0*)this)->unk08 * *inRow);
-                *outRow = (float)((float)(inRow[1] * *(float*)((Struct_140f147a0*)this)) + (float)(inRow[2] * ((Struct_140f147a0*)this)->unk04)) + (float)(inRow[3] * ((Struct_140f147a0*)this)->unk08);
+                outRow[-2] = (float)((float)(inRow[-5] * *(float*)((Struct_140f147a0*)this)) + (float)(inRow[-4] * ((Struct_140f147a0*)this)->directionY)) + (float)(inRow[-3] * ((Struct_140f147a0*)this)->directionZ);
+                outRow[-1] = (float)((float)(inRow[-2] * *(float*)((Struct_140f147a0*)this)) + (float)(inRow[-1] * ((Struct_140f147a0*)this)->directionY)) + (float)(((Struct_140f147a0*)this)->directionZ * *inRow);
+                *outRow = (float)((float)(inRow[1] * *(float*)((Struct_140f147a0*)this)) + (float)(inRow[2] * ((Struct_140f147a0*)this)->directionY)) + (float)(inRow[3] * ((Struct_140f147a0*)this)->directionZ);
                 float pointX = inRow[4];  // src: GUESS (medium)
                 float pointY = inRow[5];  // src: GUESS (medium)
                 float pointZ = inRow[6];  // src: GUESS (medium)
                 inRow += 12;
-                outRow[1] = (float)((float)(pointX * *(float*)((Struct_140f147a0*)this)) + (float)(pointY * ((Struct_140f147a0*)this)->unk04)) + (float)(pointZ * ((Struct_140f147a0*)this)->unk08);
+                outRow[1] = (float)((float)(pointX * *(float*)((Struct_140f147a0*)this)) + (float)(pointY * ((Struct_140f147a0*)this)->directionY)) + (float)(pointZ * ((Struct_140f147a0*)this)->directionZ);
                 outRow += 4;
                 --loop;
             } while (loop);
         }
         if (vec4Done < count) {
             u64 remain = count - vec4Done;  // src: GUESS (medium)
-            float* outTail = &((float*)(((Struct_140f147a0*)this)->unk38))[vec4Done];  // src: GUESS (medium)
+            float* outTail = &((float*)(((Struct_140f147a0*)this)->depths))[vec4Done];  // src: GUESS (medium)
             float* inTail = (float*)&((Struct_140f14890_unk08_el*)(((Struct_140f14890_matrix_2*)matrix)->unk08))[vec4Done];  // src: GUESS (medium)
             do {
                 float y = inTail[-1];  // src: GUESS (medium)
                 float xTerm = inTail[-2] * *(float*)((Struct_140f147a0*)this);  // src: GUESS (medium)
-                float zTerm = ((Struct_140f147a0*)this)->unk08 * *inTail;  // src: GUESS (medium)
+                float zTerm = ((Struct_140f147a0*)this)->directionZ * *inTail;  // src: GUESS (medium)
                 inTail += 3;
-                *outTail++ = (float)((float)(y * ((Struct_140f147a0*)this)->unk04) + xTerm) + zTerm;
+                *outTail++ = (float)((float)(y * ((Struct_140f147a0*)this)->directionY) + xTerm) + zTerm;
                 --remain;
             } while (remain);
         }
@@ -193,7 +193,7 @@ long long NiParticlesData__SortData::QuickSort(int lo_index /* src: GUESS (high)
     s64 result = 0;  // src: GUESS (medium) last pivot position, returned
     int lo = lo_index;  // src: GUESS (medium) left bound of the current partition
     for (;;) {
-        unsigned short* idx = (unsigned short*)sortState->unk18;  // src: GUESS (medium) index array
+        unsigned short* idx = (unsigned short*)sortState->indices;  // src: GUESS (medium) index array
         float* key = (float*)self->color;  // src: GUESS (medium) float keys
         unsigned short pivIdx = idx[(unsigned int)lo];  // src: GUESS (medium) pivot index
         float pivot = key[pivIdx];  // src: GUESS (medium) pivot key
@@ -201,28 +201,28 @@ long long NiParticlesData__SortData::QuickSort(int lo_index /* src: GUESS (high)
         if (i < hi_index) {
             int j = hi_index;  // src: GUESS (medium) right scan cursor
             do {
-                idx = (unsigned short*)sortState->unk18;
+                idx = (unsigned short*)sortState->indices;
                 key = (float*)self->color;
                 while (pivot >= key[idx[(unsigned int)j]]) {
                     if (i >= j) break;
-                    idx = (unsigned short*)sortState->unk18;
+                    idx = (unsigned short*)sortState->indices;
                     --j;
                 }
                 if (i != j) {
                     idx[(unsigned int)i] = idx[(unsigned int)j];
                     ++i;
                     key = (float*)self->color;
-                    idx = (unsigned short*)sortState->unk18;
+                    idx = (unsigned short*)sortState->indices;
                 }
                 while (!(pivot > key[idx[(unsigned int)i]])) {
                     if (i >= j) break;
                     ++i;
-                    idx = (unsigned short*)sortState->unk18;
+                    idx = (unsigned short*)sortState->indices;
                 }
                 if (i != j) {
                     idx[(unsigned int)j] = idx[(unsigned int)i];
                     --j;
-                    idx = (unsigned short*)sortState->unk18;
+                    idx = (unsigned short*)sortState->indices;
                 }
             } while (i < j);
         }

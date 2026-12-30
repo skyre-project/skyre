@@ -555,12 +555,12 @@ void CombatBehaviorSearch::Enter() {
             CombatPath_BuildRequest((long long*)obj1, nullptr, nullptr, nullptr);
             CombatPath_SetSpeed_d95e0(obj1, 1);
 
-            NiRefObject* oldObj = searchBase->unk00;
+            NiRefObject* oldObj = searchBase->path;
             if (((char*)oldObj) != (char*)obj1) {
                 if (obj1 != nullptr) {
                     _InterlockedIncrement((volatile long*)&obj1->_refCount);
                 }
-                searchBase->unk00 = (CombatPath*)obj1;
+                searchBase->path = (CombatPath*)obj1;
                 if (oldObj != nullptr) {
                     if (_InterlockedExchangeAdd((volatile long*)&oldObj->_refCount, -1) == 1) {
                         oldObj->DeleteThis();
@@ -608,7 +608,7 @@ void CombatBehaviorSearch::Enter() {
                 ehFlags |= 2;
             }
 
-            CombatPath* curObj = searchBase->unk00;
+            CombatPath* curObj = searchBase->path;
             BSPathingRequest* res28 = (BSPathingRequest*)curObj->GetRequest();
             res28->SetActorLockData((Struct_1411cbe20*)lockArg);
 
@@ -645,12 +645,12 @@ void CombatBehaviorSearch::Enter() {
             }
 
             // CombatPath::Start on the controller's path object
-            searchBase->unk00->Start();
+            searchBase->path->Start();
             CombatGroup_SetSearchingMember(groupState, (long long)targetRef);
             float checkTime = fCombatSearchCheckDestinationTime;
             float stampTime = AITimer_fTimer;
-            searchBase->unk08 = stampTime;
-            searchBase->unk0C = checkTime;
+            searchBase->checkStartTime = stampTime;
+            searchBase->checkInterval = checkTime;
         }
     } else {
         // no valid search target: reset the combat thread
@@ -665,14 +665,14 @@ void CombatBehaviorSearch::Enter() {
 void CombatBehaviorSearch::Update() {
     SKD_FN(1408c7060);
     Struct_1408c7060* self /* src: GUESS (medium) */ = (Struct_1408c7060*)this;
-    CombatPath* target = self->unk00;  // src: GUESS (medium) (first field of self)
+    CombatPath* target = self->path;  // src: GUESS (medium) (first field of self)
     if (!target) {
         CombatBehaviorSearch_Enter(self);
         return;
     }
 
     target->Update();
-    int state = self->unk00->state;  // src: GUESS (medium) (state enum, value 5 is special)
+    int state = self->path->state;  // src: GUESS (medium) (state enum, value 5 is special)
     if (state == 5) {
         char* tlsObj = unk_tls6a0;  // src: GUESS (medium) (thread-local actor/thread object)
         ((void (*)(char* a, bool b))CombatBehaviorThread_SetStatus)(tlsObj, true);
@@ -685,8 +685,8 @@ void CombatBehaviorSearch::Update() {
     }
 
     PathQuery query;  // src: GUESS (medium) (path query with position and triangle index)
-    if ((AITimer_fTimer - self->unk08) > self->unk0C &&
-        CombatPath_GetPathDestination(self->unk00, &query)) {
+    if ((AITimer_fTimer - self->checkStartTime) > self->checkInterval &&
+        CombatPath_GetPathDestination(self->path, &query)) {
         Struct_1408c7060_tlsObj* tlsObj = (Struct_1408c7060_tlsObj*)unk_tls6a0;  // src: GUESS (medium) (thread-local actor/thread object)
         Struct_1408c7060_proc* proc = (Struct_1408c7060_proc*)((Struct_1408c7060_unk158*)tlsObj->behaviorController)->combatController;  // src: GUESS (medium) (process/state object)
         float* targetPtr;  // src: GUESS (medium) (target position pointer)
@@ -755,8 +755,8 @@ void CombatBehaviorSearch::Update() {
         }
 
         float nextInterval = fCombatSearchCheckDestinationTime;  // src: GUESS (medium) (next check interval)
-        self->unk08 = AITimer_fTimer;
-        self->unk0C = nextInterval;
+        self->checkStartTime = AITimer_fTimer;
+        self->checkInterval = nextInterval;
     }
 }
 

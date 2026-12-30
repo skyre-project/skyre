@@ -58,15 +58,15 @@ extern "C" void sub_140dae7c0(long long objectBase /* src: GUESS (medium) */, lo
         for (unsigned long long i = 0; i < n; ++i) {
             Struct_140dae5f0* listener = (Struct_140dae5f0*)((char**)(*(char**)(self->listeners)))[i];
             if (listener) {
-                unsigned int newRefCount = ++listener->unk10;
+                unsigned int newRefCount = ++listener->refCountAndFlags;
                 if ((newRefCount & 0x70000000) != 0) {
                     unsigned int unk10 = newRefCount & 0x8fffffff;
-                    listener->unk10 = unk10;
+                    listener->refCountAndFlags = unk10;
                     if ((unk10 & 0x8000000) != 0) {
-                        ((Struct_140dae7c0_unk18*)listener->unk18)->next = (long long)listener->unk08;
-                        ((Struct_140dae7c0_unk08*)listener->unk08)->prev = (long long)listener->unk18;
-                        *(long long*)&listener->unk18 = (long long)((GRefCountBaseGC_323*)((char*)arg->pLastPtr->pNext))->pPrev;
-                        listener->unk08 = (char*)arg->pLastPtr->pNext;
+                        ((Struct_140dae7c0_unk18*)listener->prev)->next = (long long)listener->next;
+                        ((Struct_140dae7c0_unk08*)listener->next)->prev = (long long)listener->prev;
+                        *(long long*)&listener->prev = (long long)((GRefCountBaseGC_323*)((char*)arg->pLastPtr->pNext))->pPrev;
+                        listener->next = (char*)arg->pLastPtr->pNext;
                         *(long long*)&((GRefCountBaseGC_323*)((char*)arg->pLastPtr->pNext))->pPrev = (long long)listener;
                         *(long long*)(char**)&arg->pLastPtr->pNext = (long long)listener;
                     }

@@ -41,5 +41,5 @@ unsigned long long Scaleform__HeapPT__AllocEngine::GetUsableSize(const Struct_14
 uint64_t Scaleform__HeapPT__AllocEngine::GetUsedSpace() {
     SKD_FN(141194080);
     const Struct_141193720* object = (const Struct_141193720*)this;
-    return (const uint64_t)object->unk718 - ((const uint64_t)object->unk650 << (const uint64_t)object->unk28) - (const uint64_t)object->unk720;
+    return (const uint64_t)object->footprint - ((const uint64_t)object->unk650 << (const uint64_t)object->bitSetShift) - (const uint64_t)object->unk720;
 }

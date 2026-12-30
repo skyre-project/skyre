@@ -35,12 +35,12 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 // Releases refcounted member at +0x10 and tears down critical section / vtable state.
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" long long sub_140d761f0(GEvent* self) {
-    char* unk28 = (char*)&self->unk28;
+    char* unk28 = (char*)&self->mutex;
     GMutex_Lock(unk28);
     ((char*)self)[0x20] = 1;
     ((char*)self)[0x21] = 1;
-    GWaitCondition_Notify((char*)&self->unk50);
-    volatile long* unk10 = (volatile long*)self->unk10;
+    GWaitCondition_Notify((char*)&self->waitCondition);
+    volatile long* unk10 = (volatile long*)self->waitHandlers;
     volatile Struct_140d761f0_v4* handlerArray = 0;
     volatile long* curUnk10 = 0;
     volatile long* pendingRef = 0;

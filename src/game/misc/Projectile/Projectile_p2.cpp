@@ -340,11 +340,11 @@ __forceinline void SetUp(Projectile* projectile, const LaunchData& data, bool is
     }
     struct Counted : NiRefObject {};
     Counted* const unk = (Counted*)data.unk50;
-    Counted* const old = (Counted*)projectile->unk118;
+    Counted* const old = (Counted*)projectile->pickCache;
     if (old != unk) {
         if (unk)
             _InterlockedIncrement((volatile long*)&unk->_refCount);
-        *(Counted**)&projectile->unk118 = unk;
+        *(Counted**)&projectile->pickCache = unk;
         if (old && _InterlockedExchangeAdd((volatile long*)&old->_refCount, -1) == 1)
             old->DeleteThis();
     }

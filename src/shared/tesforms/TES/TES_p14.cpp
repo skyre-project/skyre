@@ -1195,7 +1195,7 @@ long long TES::CleanupTemporaryParticleCache() {
     int* tagSlot = (int*)&tls[g_tls_index]->allocTag;  // src: GUESS (medium)
     TagScope_1401a9160 guard(tagSlot, 0x5F);  // src: GUESS (medium)
     long long result = 0;  // src: GUESS (medium)
-    Struct_1401a9160_node* node = (Struct_1401a9160_node*)self->unk290.__vftable;  // src: GUESS (medium)
+    Struct_1401a9160_node* node = (Struct_1401a9160_node*)self->systemEventAdapter.__vftable;  // src: GUESS (medium)
     void** nextNode = 0;  // src: GUESS (medium)
     if (node) {
         do {
@@ -1220,7 +1220,7 @@ long long TES::CleanupTemporaryParticleCache() {
             node = (Struct_1401a9160_node*)nextNode;
         } while (nextNode);
     }
-    self->unk290.__vftable = 0;
+    self->systemEventAdapter.__vftable = 0;
     return result;
 }
 

@@ -219,9 +219,9 @@ extern "C" void sub_140a93840(Json__BuiltStyledStreamWriter* self /* src: GUESS 
                 StdStr openBrace("{", 1);
                 Json_BuiltStyledStreamWriter_writeWithIndent(self, (u64*)&openBrace);
             }
-            const char* indentPtr = (const char*)&self->unk50;
+            const char* indentPtr = (const char*)&self->indentUnit;
             if ((u64)self->unk68 >= 0x10) {
-                indentPtr = (const char*)self->unk50;
+                indentPtr = (const char*)self->indentUnit;
             }
             StdStr* indentStr = (StdStr*)&self->indentString;
             std_string_append_14530((u64*)indentStr, indentPtr, self->indentationSize);
@@ -261,12 +261,12 @@ extern "C" void sub_140a93840(Json__BuiltStyledStreamWriter* self /* src: GUESS 
             Json_BuiltStyledStreamWriter_unindent(self);
             {
                 StdStr closeBrace("}", 1);
-                if (((char)self->unkD8 & 2) == 0 && (u64)self->indentationSize != 0) {
+                if (((char)self->stateFlags & 2) == 0 && (u64)self->indentationSize != 0) {
                     long long* os = std_write_78a60((long long*)self->sout, 0x0A);
                     std_Insert_string((std::ostream*)os, indentStr->c_str(), indentStr->size);
                 }
                 std_Insert_string((std::ostream*)self->sout, closeBrace.c_str(), closeBrace.size);
-                *(char*)&self->unkD8 &= ~2;
+                *(char*)&self->stateFlags &= ~2;
             }
         }
         break;

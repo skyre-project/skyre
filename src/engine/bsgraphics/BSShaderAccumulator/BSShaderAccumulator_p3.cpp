@@ -127,7 +127,7 @@ __forceinline void SetCullState(BSShaderAccumulator* self /* src: GUESS (high) *
 __forceinline void DispatchGroupOrFallback(BSShaderAccumulator* self /* src: GUESS (high) */, size_t offset /* src: GUESS (medium) */, unsigned int renderFlags /* src: GUESS (medium) */, int fallback /* src: GUESS (medium) */) {
     Struct_14155dec0* group /* src: GUESS (medium) */ = (Struct_14155dec0*)*(char**)((char*)self->batchRenderer + offset);
     if (group) {
-        if ((unsigned char)(group->unk26 & 1) > 0)
+        if ((unsigned char)(group->groupFlags & 1) > 0)
             BSBatchRenderer_GeometryGroup_Render((Struct_14155dec0*)group, renderFlags);
         else
             self->RenderBatchGroup(1, 0x5C006074, renderFlags, fallback);
@@ -185,7 +185,7 @@ __forceinline void RenderGroup(BSShaderAccumulator* accumulator, int group, unsi
     Struct_14155dec0* const geometry = (Struct_14155dec0*)accumulator->batchRenderer->geometryGroups[group];
     if (!geometry)
         return;
-    if (geometry->unk26 & kKeepsOwnPasses)
+    if (geometry->groupFlags & kKeepsOwnPasses)
         BSBatchRenderer_GeometryGroup_Render(geometry, renderFlags);
     else
         accumulator->RenderBatchGroup(kFirstTechnique, kLastTechnique, renderFlags, group);
@@ -352,7 +352,7 @@ long long BSShaderAccumulator::RenderPostComposite(unsigned passFlags /* src: GU
     if (GetGlobal_15560() == 1) SetRenderTarget(0, 1, 5);
 
     const Struct_14101e4e0* const temporalAA = (const Struct_14101e4e0*)(const void*)ImageSpaceManager_pInstance->BSImagespaceShaderISTemporalAA;
-    const bool blendsWaterOverTime = !temporalAA->unk3C && (int)temporalAA->unk2C == 1 && (passFlags & 0x280) == 0 && isMainView && g_TESWaterSystem_UpdateWaterSystem_int != 2 && (g_TESWaterSystem_UpdateWaterSystem_int != 1 || TESWaterSystem_pInstance->underwaterHeight < this->camera->world.translate.z) && !BSShaderAccumulator_bSimpleWaterMode[0];
+    const bool blendsWaterOverTime = !temporalAA->usesWaterHistory && (int)temporalAA->renderMode == 1 && (passFlags & 0x280) == 0 && isMainView && g_TESWaterSystem_UpdateWaterSystem_int != 2 && (g_TESWaterSystem_UpdateWaterSystem_int != 1 || TESWaterSystem_pInstance->underwaterHeight < this->camera->world.translate.z) && !BSShaderAccumulator_bSimpleWaterMode[0];
     g_BSShaderAccumulator_RenderPostComposite_flag[0] = blendsWaterOverTime;
     RenderGroup(this, 10, passFlags);
     this->RenderBatchGroup(kWater, kLastWater, passFlags, kNoGroup);
@@ -511,7 +511,7 @@ void BSShaderAccumulator::RenderDecalGroups(unsigned int flags /* src: GUESS (lo
         // renderer child at 0x88 (geometryGroups[3])
         Struct_14155dec0* childA /* src: GUESS (medium) */ = (Struct_14155dec0*)this->batchRenderer->geometryGroups[3];
         if (childA) {
-            if ((char)childA->unk26 & 1)
+            if ((char)childA->groupFlags & 1)
                 BSBatchRenderer_GeometryGroup_Render(childA, flags);
             else
                 this->RenderBatchGroup(1, 0x5C006074, flags, 3);
@@ -530,7 +530,7 @@ void BSShaderAccumulator::RenderDecalGroups(unsigned int flags /* src: GUESS (lo
         BSBatchRenderer* renderer /* src: GUESS (medium) */ = this->batchRenderer;
         Struct_14155dec0* childB /* src: GUESS (medium) */ = (Struct_14155dec0*)renderer->geometryGroups[2];
         if (childB) {
-            if ((char)childB->unk26 & 1)
+            if ((char)childB->groupFlags & 1)
                 BSBatchRenderer_GeometryGroup_Render(childB, flags);
             else
                 this->RenderBatchGroup(1, 0x5C006074, flags, 2);
@@ -594,7 +594,7 @@ L16: {
     Struct_14155dec0* geometryGroup = (Struct_14155dec0*)(batchRenderer->geometryGroups[4]);  // src: GUESS (medium)
     unsigned int renderFlags = flags | (~(unsigned char)(flags >> 3) & 4u);  // src: GUESS (low)
     if (geometryGroup) {
-        if ((geometryGroup->unk26 & 1) != 0)
+        if ((geometryGroup->groupFlags & 1) != 0)
             BSBatchRenderer_GeometryGroup_Render(geometryGroup, renderFlags);
         else
             this->RenderBatchGroup(1, 0x5C006074, renderFlags, 4);
@@ -703,7 +703,7 @@ void BSShaderAccumulator::FinishAccumulatingSharedModes_206a0(unsigned int flags
             }
             renderState = (Struct_14155dec0*)this->batchRenderer->geometryGroups[15];
             if (renderState) {
-                if ((char)renderState->unk26 & 1)
+                if ((char)renderState->groupFlags & 1)
                     BSBatchRenderer_GeometryGroup_Render(renderState, flags);
                 else
                     this->RenderBatchGroup(1, 0x5c006074, flags, 0xf);
@@ -714,7 +714,7 @@ void BSShaderAccumulator::FinishAccumulatingSharedModes_206a0(unsigned int flags
             {
                 Struct_14155dec0* stateMain = (Struct_14155dec0*)this->batchRenderer->geometryGroups[1];  // src: GUESS (low) batchRenderer+0x78 entry
                 if (stateMain) {
-                    if (stateMain->unk26 & 1)
+                    if (stateMain->groupFlags & 1)
                         BSBatchRenderer_GeometryGroup_Render(stateMain, flags);
                     else
                         this->RenderBatchGroup(1, 0x5c006074, flags, 1);
@@ -723,7 +723,7 @@ void BSShaderAccumulator::FinishAccumulatingSharedModes_206a0(unsigned int flags
             {
                 Struct_14155dec0* stateAlt = (Struct_14155dec0*)this->batchRenderer->geometryGroups[9];  // src: GUESS (low) batchRenderer+0xB8 entry
                 if (stateAlt) {
-                    if (stateAlt->unk26 & 1) {
+                    if (stateAlt->groupFlags & 1) {
                         BSBatchRenderer_GeometryGroup_Render(stateAlt, flags);
                     } else {
                         this->RenderBatchGroup(1, 0x5c006074, flags, 9);
@@ -778,7 +778,7 @@ long long BSShaderAccumulator::FinishAccumulatingMode28_PrecipitationOcclusionMa
         // target at batchRenderer+0xE0; flag byte +0x26 selects the path
         Struct_14155dec0* batchTarget = (Struct_14155dec0*)result->geometryGroups[14];  // src: GUESS (low)
         if (batchTarget) {
-            if (batchTarget->unk26 & 1)
+            if (batchTarget->groupFlags & 1)
                 return ((long long (*)(Struct_14155dec0* p /* src: GUESS (low) */, int a2 /* src: GUESS (low) */))BSBatchRenderer_GeometryGroup_Render)(batchTarget, arg);
             return this->RenderBatchGroup(1, 0x5C006074u, arg, 0xE);
         }
@@ -818,7 +818,7 @@ char BSShaderAccumulator::RenderBatches_141520a10(NiCamera* cameraValue /* src: 
             ((BSGraphics__State*)g_BSGraphics_ShadowSampleSet)->SetCameraData((NiCamera*)(*(uint64_t*)&this->camera), 0);
             Struct_14155dec0* firstBatchRef = (Struct_14155dec0*)this->batchRenderer->geometryGroups[6];  // src: GUESS (low)
             if (firstBatchRef) {
-                if ((uint8_t)(firstBatchRef->unk26 & 1) > 0)
+                if ((uint8_t)(firstBatchRef->groupFlags & 1) > 0)
                     BSBatchRenderer_GeometryGroup_Render(firstBatchRef, 0);
                 else
                     this->RenderBatchGroup(1, 0x5C006074, 0, 6);
@@ -844,7 +844,7 @@ char BSShaderAccumulator::RenderBatches_141520a10(NiCamera* cameraValue /* src: 
         BSShaderAccumulator_SetCurrentAccumulator((unsigned long long)this);
         Struct_14155dec0* secondBatchRef = (Struct_14155dec0*)this->batchRenderer->geometryGroups[5];  // src: GUESS (low)
         if (secondBatchRef) {
-            if ((uint8_t)(secondBatchRef->unk26 & 1) > 0)
+            if ((uint8_t)(secondBatchRef->groupFlags & 1) > 0)
                 BSBatchRenderer_GeometryGroup_Render(secondBatchRef, 0);
             else
                 this->RenderBatchGroup(1, 0x5C006074, 0, 5);

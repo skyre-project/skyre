@@ -130,7 +130,7 @@ extern "C" void sub_14060bd20(Struct_14060c100* owner /* src: GUESS (medium) */,
                     FreeBlockAndNull_Member08(rec3);
                 }
                 {
-                    Struct_14060bd20_arr* arr = (Struct_14060bd20_arr*)&owner->unk08;  // BSTArray at owner+8
+                    Struct_14060bd20_arr* arr = (Struct_14060bd20_arr*)&owner->contentFiles;  // BSTArray at owner+8
                     HeapFunctor f(((char*)arr));
                     unsigned idx = BSTArrayBase_AddUninitialized(&arr->count, &f, arr->capacity, 8);
                     if (idx != 0xFFFFFFFFu) ((char**)arr->entries)[idx] = (char*)node;

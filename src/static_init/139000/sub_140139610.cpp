@@ -34,7 +34,7 @@ extern "C" char* sub_140139610(UI_MarkdownText* markdown /* src: GUESS (medium) 
     self->unk00 = (void*)UI_MarkdownText_vftable;
     UI_MarkdownText_ClearRecordEntries((char*)self);
 
-    unsigned long long cap = markdown->unk88;
+    unsigned long long cap = markdown->textCapacity;
     if (cap >= 0x10) {
         char* p = self->unk70;
         if (cap + 1 >= 0x1000) {
@@ -46,17 +46,17 @@ extern "C" char* sub_140139610(UI_MarkdownText* markdown /* src: GUESS (medium) 
         release_mem(p);
     }
 
-    markdown->unk88 = 0xf;
+    markdown->textCapacity = 0xf;
     markdown->unk80 = 0;
     *((char*)&self->unk70) = 0;
 
     {
-        char* first = *(char**)&markdown->unk58;
+        char* first = *(char**)&markdown->recordsBegin;
         if (!first)
             goto skip;
-        UI_MarkdownText_DestroyRecordRange(first, *(char**)&markdown->unk60);
-        char* recordBuf = *(char**)&markdown->unk58;
-        long long n = (*(long long*)&markdown->unk68 - (long long)recordBuf) / 0x58;
+        UI_MarkdownText_DestroyRecordRange(first, *(char**)&markdown->recordsEnd);
+        char* recordBuf = *(char**)&markdown->recordsBegin;
+        long long n = (*(long long*)&markdown->recordsCapacityEnd - (long long)recordBuf) / 0x58;
         if ((unsigned long long)(0x58 * n) >= 0x1000) {
             if ((unsigned long long)((char*)recordBuf - *(char**)(recordBuf - 8) - 8) <= 0x1f) {
                 recordBuf = *(char**)(recordBuf - 8);
@@ -66,9 +66,9 @@ extern "C" char* sub_140139610(UI_MarkdownText* markdown /* src: GUESS (medium) 
         }
     free_vec:
         release_mem(recordBuf);
-        markdown->unk58 = 0;
-        markdown->unk60 = 0;
-        *(void**)&markdown->unk68 = 0;
+        markdown->recordsBegin = 0;
+        markdown->recordsEnd = 0;
+        *(void**)&markdown->recordsCapacityEnd = 0;
     }
 
 skip:

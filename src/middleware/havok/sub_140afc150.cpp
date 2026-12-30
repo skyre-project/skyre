@@ -49,30 +49,30 @@ extern "C" Struct_140afc150* sub_140afc150(Opaque_140afc150_a1* self, Opaque_140
         attachment->unk40 = 0x1FFFF;
         attachment->unk30 = 0xFFFF;
         attachment->unk18 = 0;
-        attachment->unk20 = 0;
-        attachment->unk28 = 0;
+        attachment->attacherBody = 0;
+        attachment->attacherCharacter = 0;
         attachment->unk48 = 0;
-        attachment->unk50 = 0;
-        attachment->unk58 = 0;
+        attachment->attacheeBody = 0;
+        attachment->attacheeCharacter = 0;
         attachment->unk60 = 0xFFFF;
     } else {
         attachment = 0;
     }
     attachment->unk00 = setup;
     attachment->unk18 = targets->attacherFrame;
-    attachment->unk20 = targets->attacherBody;
-    attachment->unk28 = targets->attacherCharacter;
+    attachment->attacherBody = targets->attacherBody;
+    attachment->attacherCharacter = targets->attacherCharacter;
     attachment->unk30 = targets->attacherBoneIndex;
     attachment->unk48 = targets->attacheeFrame;
-    attachment->unk50 = targets->attacheeBody;
-    attachment->unk58 = targets->attacheeCharacter;
+    attachment->attacheeBody = targets->attacheeBody;
+    attachment->attacheeCharacter = targets->attacheeCharacter;
     attachment->unk60 = targets->attacheeBoneIndex;
     attachment->unk68 = 0;
     attachment->unk70 = 0;
-    char* unk20 = (char*)attachment->unk20;
+    char* unk20 = (char*)attachment->attacherBody;
     if (unk20)
         hkReferencedObject_AddReference(unk20);
-    char* unk50 = (char*)attachment->unk50;
+    char* unk50 = (char*)attachment->attacheeBody;
     if (unk50)
         hkReferencedObject_AddReference(unk50);
     hkReferencedObject_AddReference((char*)setup);

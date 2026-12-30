@@ -17,9 +17,9 @@ static_assert(sizeof(Struct_140df1c30_i) == 0x40, "Struct_140df1c30_i layout");
 extern "C" void GFxMeshCache_deleteMeshSet(void* self, void* node);  // 140df22c0
 
 extern "C" void sub_140df1c30(GFxMeshCache* self /* src: GUESS (medium) */) {
-    EnterCriticalSection((LPCRITICAL_SECTION)&self->unkB8);
-    while (self->unkB0 != (char*)&self->unkA8) {
+    EnterCriticalSection((LPCRITICAL_SECTION)&self->lock);
+    while (self->unkB0 != (char*)&self->killList) {
         for (Struct_140df1c30_i* i = (Struct_140df1c30_i*)self->unkB0; i->unk38 != (char*)&i->unk20; GFxMeshCache_deleteMeshSet(self, i->unk38));
     }
-    LeaveCriticalSection((LPCRITICAL_SECTION)&self->unkB8);
+    LeaveCriticalSection((LPCRITICAL_SECTION)&self->lock);
 }

@@ -68,34 +68,34 @@ extern "C" void sub_140588720(Struct_140588720* self /* src: GUESS (medium) */) 
     MarketplaceContent* found;  // src: GUESS (low)
     long long allocBase;  // src: GUESS (low)
 
-    rec10.k[0] = self->unkB0;
-    rec10.k[1] = self->unkB4;
+    rec10.k[0] = self->contentKind;
+    rec10.k[1] = self->hasInnerFolder;
     nameA.p = 0;
     nameA.n = 0;
     fallback = str_Empty_19;
     nameSrc = str_Empty_19;
-    if (self->unkB8) nameSrc = (char*)self->unkB8;
+    if (self->contentName) nameSrc = (char*)self->contentName;
     BSString_Set_0d710(&nameA, nameSrc, 0);
     nameB.p = 0;
     nameB.n = 0;
     nameSrc2 = str_Empty_19;
-    if (self->unkC8) nameSrc2 = (char*)self->unkC8;
+    if (self->contentPath) nameSrc2 = (char*)self->contentPath;
     BSString_Set_0d710(&nameB, nameSrc2, 0);
     found = FindMarketplaceContent(&rec10);
     BSPlatform_ContentId_dtor(&rec10);
     if (!found) MarketplaceContentCollection_GetOrCreate(self);
     keyPtr = &rec10;
-    keys14[0] = self->unkB0;
-    keys14[1] = self->unkB4;
+    keys14[0] = self->contentKind;
+    keys14[1] = self->hasInnerFolder;
     nameA2.p = 0;
     nameA2.n = 0;
     nameSrc = str_Empty_19;
-    if (self->unkB8) nameSrc = (char*)self->unkB8;
+    if (self->contentName) nameSrc = (char*)self->contentName;
     BSString_Set_0d710(&nameA2, nameSrc, 0);
     nameB2.p = 0;
     nameB2.n = 0;
     nameSrc3 = str_Empty_19;
-    if (self->unkC8) nameSrc3 = (char*)self->unkC8;
+    if (self->contentPath) nameSrc3 = (char*)self->contentPath;
     BSString_Set_0d710(&nameB2, nameSrc3, 0);
     if (nameB2.p) fallback = (char*)nameB2.p;
     rec10.vec.b = 0;

@@ -54,7 +54,7 @@ extern "C" GFxLoaderImpl* sub_140df3e20(GFxLoaderImpl* loaderImpl, unsigned int 
     void* taskManager = (*(void* (**)(void*, int))(*(char**)p + 0x18))(p, 0x17);
     if (taskManager) {
         EnterCriticalSection((LPCRITICAL_SECTION)&loaderImpl->LoadProcessesLock_cs);
-        for (Struct_140df3e20_i* i = (Struct_140df3e20_i*)loaderImpl->unk40; (char*)i != (char*)&loaderImpl->LoadProcesses; i = (Struct_140df3e20_i*)loaderImpl->unk40) {
+        for (Struct_140df3e20_i* i = (Struct_140df3e20_i*)loaderImpl->firstLoadProcess; (char*)i != (char*)&loaderImpl->LoadProcesses; i = (Struct_140df3e20_i*)loaderImpl->firstLoadProcess) {
             i->prev->unk08 = i->next;
             *(void**)i->next = i->prev;
             (*(void (**)(void*, void*))(*(char**)taskManager + 0x10))(taskManager, i->loadTask);

@@ -10,22 +10,22 @@ extern "C" void sub_1415a743c_sized(void*, unsigned int) throw(...);
 extern "C" void sub_1402514f0(Struct_140250e80* list /* src: GUESS (medium) */);
 
 extern "C" void sub_1402514f0(Struct_140250e80* list /* src: GUESS (medium) */) {
-    long long node = list->unk08;  // src: GUESS (medium)
+    long long node = list->next;  // src: GUESS (medium)
     if (node) {
         do {
             long long* nextSlot = (long long*)(node + 8);  // src: GUESS (medium) next-pointer field
             node = *nextSlot;
             *nextSlot = 0;
-            Struct_140205ff0* child = (Struct_140205ff0*)list->unk08;  // src: GUESS (medium)
+            Struct_140205ff0* child = (Struct_140205ff0*)list->next;  // src: GUESS (medium)
             if (child) {
-                CallNoexcept(sub_1402514f0, (Struct_140250e80*)list->unk08);
+                CallNoexcept(sub_1402514f0, (Struct_140250e80*)list->next);
                 CallNoexcept(sub_1415a743c_sized, child, 0x10);  // free node (0x10 bytes)
             }
-            list->unk08 = node;
+            list->next = node;
         } while (node);
-        list->unk00 = 0;
+        list->item = 0;
     } else {
-        list->unk00 = 0;
+        list->item = 0;
     }
 }
 

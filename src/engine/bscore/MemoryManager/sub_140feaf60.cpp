@@ -21,7 +21,7 @@ extern "C" void crt_memcpy_s_0c240(void*, unsigned long long, const void*, unsig
 extern "C" void sub_140feaf60(Opaque_140feaf60_unused* unused /* src: GUESS (low) */, SkinPartitionIndexBuffer* dst /* src: GUESS (medium) */, Struct_14100bac0* src /* src: GUESS (medium) */) {
     // drop the current payload object (vtable slot 2 = Release)
     if (dst->vtable != 0) ((void (*)(void*))((const IUnknown_vtbl*)(*(void***)dst->vtable))->Release)(dst->vtable);  // class: GUESS (confidence: medium) (read, not recorded)
-    Opaque_140feaf60_newObj* newObj = (Opaque_140feaf60_newObj*)src->unk00;  // src: GUESS (medium)
+    Opaque_140feaf60_newObj* newObj = (Opaque_140feaf60_newObj*)src->buffer;  // src: GUESS (medium)
     if (newObj != 0) {
         dst->vtable = newObj;
         // vtable slot 1 = AddRef on the new payload
@@ -32,9 +32,9 @@ extern "C" void sub_140feaf60(Opaque_140feaf60_unused* unused /* src: GUESS (low
         if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(oldBuf, 0);  // MemoryManager::Deallocate
     }
-    unsigned size = src->unk10;  // src: GUESS (medium)
+    unsigned size = src->byteSize;  // src: GUESS (medium)
     if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     Opaque_140feaf60_newBuf* newBuf = (Opaque_140feaf60_newBuf*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, size, 0, 0);  // src: GUESS (low) -- MemoryManager::GetThreadScrapHeap
     dst->data = newBuf;
-    crt_memcpy_s_0c240(newBuf, src->unk10, src->unk08, src->unk10);  // src: GUESS (low)
+    crt_memcpy_s_0c240(newBuf, src->byteSize, src->cpuCopy, src->byteSize);  // src: GUESS (low)
 }

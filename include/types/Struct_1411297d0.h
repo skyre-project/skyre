@@ -9,7 +9,7 @@
 
 
 struct Struct_1411297d0 {
-    void* unk00;                              // 00
+    void* parent;                             // 00  // src: GUESS (confidence: medium) (parent node of the tree)
     uint8_t unk08;                            // 08
     unsigned char _pad_9[0x17];
     uint64_t unk20;                           // 20
@@ -26,13 +26,13 @@ struct Struct_1411297d0 {
     float unk78;                              // 78
     unsigned char _pad_7C[0x4];
     void* unk80;                              // 80
-    void* unk88;                              // 88
+    void* rightChild;                         // 88  // src: GUESS (confidence: medium) (child for the second side, the first side is set before it)
     int32_t unk90;                            // 90
     unsigned char _pad_94[0x4];
 };
 
 static_assert(sizeof(Struct_1411297d0) == 0x98, "Struct_1411297d0 layout");
-static_assert(offsetof(Struct_1411297d0, unk00) == 0x00, "Struct_1411297d0 layout");
+static_assert(offsetof(Struct_1411297d0, parent) == 0x00, "Struct_1411297d0 layout");
 static_assert(offsetof(Struct_1411297d0, unk08) == 0x08, "Struct_1411297d0 layout");
 static_assert(offsetof(Struct_1411297d0, unk20) == 0x20, "Struct_1411297d0 layout");
 static_assert(offsetof(Struct_1411297d0, unk3C) == 0x3C, "Struct_1411297d0 layout");
@@ -42,5 +42,5 @@ static_assert(offsetof(Struct_1411297d0, unk60) == 0x60, "Struct_1411297d0 layou
 static_assert(offsetof(Struct_1411297d0, unk68) == 0x68, "Struct_1411297d0 layout");
 static_assert(offsetof(Struct_1411297d0, unk78) == 0x78, "Struct_1411297d0 layout");
 static_assert(offsetof(Struct_1411297d0, unk80) == 0x80, "Struct_1411297d0 layout");
-static_assert(offsetof(Struct_1411297d0, unk88) == 0x88, "Struct_1411297d0 layout");
+static_assert(offsetof(Struct_1411297d0, rightChild) == 0x88, "Struct_1411297d0 layout");
 static_assert(offsetof(Struct_1411297d0, unk90) == 0x90, "Struct_1411297d0 layout");

@@ -10,10 +10,10 @@
 
 
 struct Struct_140228290 {
-    void* unk00;                              // 00
-    void* unk08;                              // 08
+    void* item;                               // 00  // src: GUESS (confidence: medium) (extra data list the node holds, compared and merged)
+    void* next;                               // 08  // src: GUESS (confidence: medium) (followed to walk the list, relinked on removal)
 };
 
 static_assert(sizeof(Struct_140228290) == 0x10, "Struct_140228290 layout");
-static_assert(offsetof(Struct_140228290, unk00) == 0x00, "Struct_140228290 layout");
-static_assert(offsetof(Struct_140228290, unk08) == 0x08, "Struct_140228290 layout");
+static_assert(offsetof(Struct_140228290, item) == 0x00, "Struct_140228290 layout");
+static_assert(offsetof(Struct_140228290, next) == 0x08, "Struct_140228290 layout");

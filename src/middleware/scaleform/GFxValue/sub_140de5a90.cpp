@@ -84,7 +84,7 @@ extern "C" void sub_140de5a90(GASFnCall* fnCall /* src: GUESS (low) */) {
         char* thisRaw = (char*)fnCall->ThisPtr;
         matrixObject = (GVClass_141a3af00*)(thisRaw ? (thisRaw - 0x20) : nullptr);
         if (matrixObject) {
-            matrixObject->unk10 = (matrixObject->unk10 + 1) & 0x8FFFFFFFu;
+            matrixObject->refCount = (matrixObject->refCount + 1) & 0x8FFFFFFFu;
         }
     } else {
         Struct_140de5a90_env* env = (Struct_140de5a90_env*)fnCall->Env;
@@ -164,9 +164,9 @@ extern "C" void sub_140de5a90(GASFnCall* fnCall /* src: GUESS (low) */) {
     }
     GASValue_dtor(val);
 
-    uint32_t rc = matrixObject->unk10;
+    uint32_t rc = matrixObject->refCount;
     if ((rc & 0x3FFFFFFu) != 0) {
-        matrixObject->unk10 = rc - 1;
+        matrixObject->refCount = rc - 1;
         GRefCountBaseGC_323_ReleaseInternal((char*)matrixObject);
     }
 }

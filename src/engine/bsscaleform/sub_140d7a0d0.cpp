@@ -64,11 +64,11 @@ extern "C" long long sub_140d7a0d0(Struct_140d7a0d0_table* table /* src: GUESS (
     unsigned long long slotNext = slot->nextInChain;  // src: GUESS (low)
     if (slotNext == 0xFFFFFFFFFFFFFFFEull) {
         slot->nextInChain = 0xFFFFFFFFFFFFFFFFull;
-        slot->keyHash = record->unk00;
-        unsigned flags = record->unk08;  // src: GUESS (low)
+        slot->keyHash = record->resourceId;
+        unsigned flags = record->handleType;  // src: GUESS (low)
         retval = flags;
         slot->flags = flags;
-        Opaque_140d7a0d0_newPayload* payload = (Opaque_140d7a0d0_newPayload*)*(void**)&record->unk10;  // src: GUESS (low)
+        Opaque_140d7a0d0_newPayload* payload = (Opaque_140d7a0d0_newPayload*)*(void**)&record->resource;  // src: GUESS (low)
         slot->slotPayload = payload;
         if (!flags) {
             if (payload)
@@ -107,9 +107,9 @@ extern "C" long long sub_140d7a0d0(Struct_140d7a0d0_table* table /* src: GUESS (
             if (!savedFlags2 && savedPayload2)
                 GFxResource_AddRef_077d0(savedPayload2);
             *link = probe;
-            slot->keyHash = record->unk00;
-            if (!record->unk08) {
-                Opaque_140d7a0d0_newPayload* recPayload = (Opaque_140d7a0d0_newPayload*)*(void**)&record->unk10;  // src: GUESS (low)
+            slot->keyHash = record->resourceId;
+            if (!record->handleType) {
+                Opaque_140d7a0d0_newPayload* recPayload = (Opaque_140d7a0d0_newPayload*)*(void**)&record->resource;  // src: GUESS (low)
                 if (recPayload)
                     GFxResource_AddRef_077d0(recPayload);
             }
@@ -118,8 +118,8 @@ extern "C" long long sub_140d7a0d0(Struct_140d7a0d0_table* table /* src: GUESS (
                 if (slotPayload)
                     GFxResource_Release_07fb0(slotPayload);
             }
-            slot->flags = record->unk08;
-            Opaque_140d7a0d0_newPayload* newPayload = (Opaque_140d7a0d0_newPayload*)*(void**)&record->unk10;  // src: GUESS (low)
+            slot->flags = record->handleType;
+            Opaque_140d7a0d0_newPayload* newPayload = (Opaque_140d7a0d0_newPayload*)*(void**)&record->resource;  // src: GUESS (low)
             slot->slotPayload = newPayload;
             retval = (long long)newPayload;
             slot->nextInChain = 0xFFFFFFFFFFFFFFFFull;

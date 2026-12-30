@@ -332,7 +332,7 @@ static_assert(offsetof(GrenadeProjectile, phantomLock) == 0xF0, "GrenadeProjecti
 static_assert(offsetof(GrenadeProjectile, velocity) == 0xF8, "GrenadeProjectile layout");
 static_assert(offsetof(GrenadeProjectile, linearVelocity) == 0x104, "GrenadeProjectile layout");
 static_assert(offsetof(GrenadeProjectile, light) == 0x110, "GrenadeProjectile layout");
-static_assert(offsetof(GrenadeProjectile, unk118) == 0x118, "GrenadeProjectile layout");
+static_assert(offsetof(GrenadeProjectile, pickCache) == 0x118, "GrenadeProjectile layout");
 static_assert(offsetof(GrenadeProjectile, actorCause) == 0x120, "GrenadeProjectile layout");
 static_assert(offsetof(GrenadeProjectile, shooter) == 0x128, "GrenadeProjectile layout");
 static_assert(offsetof(GrenadeProjectile, desiredTarget) == 0x12C, "GrenadeProjectile layout");

@@ -428,12 +428,12 @@ LABEL_11:
     if (count >= 4) {
         cursorHead = (float**)list;
         cursorNode = (Struct_140259d60*)list->next;
-        cursorNext = (Struct_140259d60*)&*(long long*)&cursorNode->unk08;
-        nodeA = cursorNode->unk08;
+        cursorNext = (Struct_140259d60*)&*(long long*)&cursorNode->next;
+        nodeA = cursorNode->next;
         if (nodeA) {
         LABEL_13:
             if (nodeA)
-                nodeB = nodeA->unk08;
+                nodeB = nodeA->next;
             else
                 nodeB = 0;
             atEnd = 0;
@@ -441,17 +441,17 @@ LABEL_11:
                 if (!nodeB)
                     atEnd = 1;
                 if (cursorHead && nodeA && nodeB &&
-                    TESRegionPoint_LineSegmentsIntersect(*cursorHead, cursorNode->unk00, nodeA->unk00, nodeB->unk00))
+                    TESRegionPoint_LineSegmentsIntersect(*cursorHead, cursorNode->point, nodeA->point, nodeB->point))
                     break;
                 nodeA = nodeB;
                 if (nodeB)
-                    nodeB = nodeB->unk08;
+                    nodeB = nodeB->next;
                 if (atEnd) {
                     cursorHead = (float**)cursorNode;
-                    cursorNode = (Struct_140259d60*)cursorNext->unk00;
-                    cursorNext = (Struct_140259d60*)((long long)cursorNext->unk00 + 8);
-                    nodeA = (Struct_140259d60*)cursorNext->unk00;
-                    if (cursorNext->unk00)
+                    cursorNode = (Struct_140259d60*)cursorNext->point;
+                    cursorNext = (Struct_140259d60*)((long long)cursorNext->point + 8);
+                    nodeA = (Struct_140259d60*)cursorNext->point;
+                    if (cursorNext->point)
                         goto LABEL_13;
                     count = list->count;
                     goto LABEL_28;
@@ -460,9 +460,9 @@ LABEL_11:
             // prune: unlink the head node and free it
             removed = (Struct_140259d60*)list->next;
             if (removed) {
-                list->next = removed->unk08;
-                list->item = removed->unk00;
-                removed->unk08 = 0;
+                list->next = removed->next;
+                list->item = removed->point;
+                removed->next = 0;
                 BSSimpleList_TESRegionPoint_RemoveAll(removed, 0, 0);
                 operator_delete_sized(removed, 0x10);
                 return 0;
@@ -575,8 +575,8 @@ char TESRegionPointList::RemoveRPL(void* node__p, float bound /* src: GUESS (low
             return 0;
         scan = list;
         if (list) {
-            while (scan->unk00 != node) {
-                scan = scan->unk08;
+            while (scan->point != node) {
+                scan = scan->next;
                 if (!scan)
                     goto L6;
             }
@@ -586,34 +586,34 @@ char TESRegionPointList::RemoveRPL(void* node__p, float bound /* src: GUESS (low
         }
         if (!found)
             return 0;
-        link = list->unk08;
-        if (link || list->unk00) {
+        link = list->next;
+        if (link || list->point) {
             cur = list;
             prev = list;
-            while (cur->unk00 != found) {
+            while (cur->point != found) {
                 prev = cur;
-                cur = cur->unk08;
+                cur = cur->next;
                 if (!cur)
                     goto L20;
             }
             if ((void**)cur != (void**)list) {
-                prev->unk08 = cur->unk08;
-                cur->unk08 = 0;
+                prev->next = cur->next;
+                cur->next = 0;
                 BSSimpleList_TESRegionPoint_RemoveAll(cur, 0, 0);
                 freed = cur;
                 goto L19;
             }
             if (link) {
-                list->unk08 = link->unk08;
-                list->unk00 = link->unk00;
-                link->unk08 = 0;
+                list->next = link->next;
+                list->point = link->point;
+                link->next = 0;
                 BSSimpleList_TESRegionPoint_RemoveAll(link, 0, 0);
                 freed = link;
             L19:
                 operator_delete_sized(freed, 0x10);
                 goto L20;
             }
-            list->unk00 = 0;
+            list->point = 0;
         }
     L20:
         --list->unk30;
@@ -643,9 +643,9 @@ void TESRegionPointList::Clear() {
             oldHead = (Opaque_14025a220_oldHead*)self->item;
             node = (Struct_140259d60*)self->next;
             if (node) {
-                self->next = node->unk08;
-                self->item = node->unk00;
-                node->unk08 = 0;
+                self->next = node->next;
+                self->item = node->point;
+                node->next = 0;
                 BSSimpleList_TESRegionPoint_RemoveAll(node, 0, 0);
                 operator_delete_sized(node, 0x10);
             } else {

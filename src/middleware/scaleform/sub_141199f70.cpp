@@ -49,35 +49,35 @@ extern "C" void sub_141199f70(Struct_141199f70_Buf* Buf, Struct_141199f70* infoP
         if ((*(unsigned char*)&Buf->mode & 4) == 0)
             png_error((char*)Buf, str_NoIDATsWrittenIntoFile);
         if (infoPtr) {
-            if (((int)infoPtr->unk08 & 0x200) != 0 && (Buf->mode & 0x200) == 0)
+            if (((int)infoPtr->validChunks & 0x200) != 0 && (Buf->mode & 0x200) == 0)
                 png_write_tIME((char*)Buf, (char*)((Struct_141199f70_a2*)infoPtr)->modTime);
             int index = 0;
-            if (infoPtr->unk34 > 0) {
+            if (infoPtr->textCount > 0) {
                 long long offset = 0;
                 while (1) {
-                    Struct_141199f70_e* e = (Struct_141199f70_e*)((char*)infoPtr->unk40 + offset);
+                    Struct_141199f70_e* e = (Struct_141199f70_e*)((char*)infoPtr->texts + offset);
                     int unk00 = e->compression;
                     if (unk00 > 0) {
                         png_warning_a16f0((char*)Buf, str_UnableToWriteInternationalText);
-                        *(int*)((char*)infoPtr->unk40 + offset) = -3;
+                        *(int*)((char*)infoPtr->texts + offset) = -3;
                     } else if (unk00 < 0) {
                         if (unk00 == -1) {
                             png_write_tEXt((char*)Buf, e->key, e->text, 0);
-                            *(int*)((char*)infoPtr->unk40 + offset) = -3;
+                            *(int*)((char*)infoPtr->texts + offset) = -3;
                         }
                     } else {
                         png_write_zTXt((char*)Buf, e->key, e->text, 0, unk00);
-                        *(int*)((char*)infoPtr->unk40 + offset) = -2;
+                        *(int*)((char*)infoPtr->texts + offset) = -2;
                     }
                     ++index;
                     offset += 0x20;
-                    if (index >= infoPtr->unk34)
+                    if (index >= infoPtr->textCount)
                         break;
                 }
             }
-            long long unkE8 = infoPtr->unkE8;
+            long long unkE8 = infoPtr->unknownChunkCount;
             if (unkE8) {
-                unsigned long long unkE0 = (unsigned long long)infoPtr->unkE0;
+                unsigned long long unkE0 = (unsigned long long)infoPtr->unknownChunks;
                 if (unkE0 < unkE0 + 0x20 * (unsigned long long)unkE8) {
                     char* cursor = (char*)(unkE0 + 0x18);
                     do {
@@ -88,7 +88,7 @@ extern "C" void sub_141199f70(Struct_141199f70_Buf* Buf, Struct_141199f70* infoP
                         }
                         cursor += 0x20;
                     } while ((unsigned long long)(cursor - 0x18) <
-                             (unsigned long long)infoPtr->unkE0 + 0x20 * infoPtr->unkE8);
+                             (unsigned long long)infoPtr->unknownChunks + 0x20 * infoPtr->unknownChunkCount);
                 }
             }
         }

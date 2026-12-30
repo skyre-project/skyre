@@ -81,7 +81,7 @@ extern "C" float* sub_141182bc0(Struct_141181360* self /* src: GUESS (high) */,
                                 float scale /* src: GUESS (medium) scaled by 20 before layout */,
                                 const TC* styleBlock /* src: GUESS (medium) null -> owner default */) {
     GFxDrawTextManager_CheckFontStatesChange(self);
-    Opaque_141182970_owner* owner = (Opaque_141182970_owner*)(self->unk20);
+    Opaque_141182970_owner* owner = (Opaque_141182970_owner*)(self->heap);
     Frame fr;  // src: GUESS (medium) stack frame holding the three parameter records
     TA& ta = fr.ta;  // src: GUESS (medium) run/format state record
     TC& tc = fr.tc;  // src: GUESS (medium) copy of the style block
@@ -100,7 +100,7 @@ extern "C" float* sub_141182bc0(Struct_141181360* self /* src: GUESS (high) */,
     tb.b = 0;
     tb.c = 0;
     // Null style block falls back to the owner's default style.
-    if (!styleBlock) styleBlock = (const TC*)(((char*)self->unk18) + 0x330);
+    if (!styleBlock) styleBlock = (const TC*)(((char*)self->sharedState) + 0x330);
     tc.f0 = styleBlock->f0;
     tc.f1 = styleBlock->f1;
     tc.f2 = styleBlock->f2;

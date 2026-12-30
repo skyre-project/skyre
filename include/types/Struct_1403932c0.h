@@ -12,10 +12,10 @@
 struct Struct_1403932c0 {
     void* unk00;                              // 00
     void* unk08;                              // 08
-    Struct_1403932c0* unk10;                  // 10
+    Struct_1403932c0* next;                   // 10  // src: GUESS (confidence: medium) (chain link, set to the end marker when unlinking)
 };
 
 static_assert(sizeof(Struct_1403932c0) == 0x18, "Struct_1403932c0 layout");
 static_assert(offsetof(Struct_1403932c0, unk00) == 0x00, "Struct_1403932c0 layout");
 static_assert(offsetof(Struct_1403932c0, unk08) == 0x08, "Struct_1403932c0 layout");
-static_assert(offsetof(Struct_1403932c0, unk10) == 0x10, "Struct_1403932c0 layout");
+static_assert(offsetof(Struct_1403932c0, next) == 0x10, "Struct_1403932c0 layout");

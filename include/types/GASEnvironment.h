@@ -33,7 +33,7 @@ struct GASEnvironment {
     unsigned char _pad_3C[0x4];
     uint64_t Stack_Pages_Policy_Capacity;     // 40  // src: SCALEFORM_SDK +0x40 (old: unk40)
     int64_t Stack_pReserved;                  // 48  // src: SCALEFORM_SDK +0x48 (old: unk48)
-    uint8_t unk50;                            // 50
+    uint8_t invalidRegister;                  // 50  // src: GUESS (confidence: medium) (stand-in returned when a local register does not exist)
     unsigned char _pad_51[0x1F];
     uint8_t unk70;                            // 70
     unsigned char _pad_71[0x1F];
@@ -64,7 +64,7 @@ struct GASEnvironment {
     unsigned char _pad_161[0x1F];
     int32_t ExecutionNestingLevel;            // 180  // src: SCALEFORM_SDK +0x180 (old: unk180)
     uint16_t FuncCallNestingLevel;            // 184  // src: SCALEFORM_SDK +0x184 (old: unk184)
-    uint8_t unk186;                           // 186
+    uint8_t environmentFlags;                 // 186  // src: GUESS (confidence: medium) (bits for a pending thrown value and an invalid target)
     unsigned char _pad_187[0x1];
     void* LocalFrames;                        // 188  // src: SCALEFORM_SDK +0x188 (old: unk188)
     uint64_t LocalFrames_Size;                // 190  // src: SCALEFORM_SDK +0x190 (old: unk190)
@@ -81,7 +81,7 @@ static_assert(offsetof(GASEnvironment, Stack_Pages_Data) == 0x30, "GASEnvironmen
 static_assert(offsetof(GASEnvironment, Stack_Pages_Size) == 0x38, "GASEnvironment layout");
 static_assert(offsetof(GASEnvironment, Stack_Pages_Policy_Capacity) == 0x40, "GASEnvironment layout");
 static_assert(offsetof(GASEnvironment, Stack_pReserved) == 0x48, "GASEnvironment layout");
-static_assert(offsetof(GASEnvironment, unk50) == 0x50, "GASEnvironment layout");
+static_assert(offsetof(GASEnvironment, invalidRegister) == 0x50, "GASEnvironment layout");
 static_assert(offsetof(GASEnvironment, unk70) == 0x70, "GASEnvironment layout");
 static_assert(offsetof(GASEnvironment, unk90) == 0x90, "GASEnvironment layout");
 static_assert(offsetof(GASEnvironment, unkB0) == 0xB0, "GASEnvironment layout");
@@ -106,7 +106,7 @@ static_assert(offsetof(GASEnvironment, TryBlocks_Policy_Capacity) == 0x158, "GAS
 static_assert(offsetof(GASEnvironment, ThrowingValue_T) == 0x160, "GASEnvironment layout");
 static_assert(offsetof(GASEnvironment, ExecutionNestingLevel) == 0x180, "GASEnvironment layout");
 static_assert(offsetof(GASEnvironment, FuncCallNestingLevel) == 0x184, "GASEnvironment layout");
-static_assert(offsetof(GASEnvironment, unk186) == 0x186, "GASEnvironment layout");
+static_assert(offsetof(GASEnvironment, environmentFlags) == 0x186, "GASEnvironment layout");
 static_assert(offsetof(GASEnvironment, LocalFrames) == 0x188, "GASEnvironment layout");
 static_assert(offsetof(GASEnvironment, LocalFrames_Size) == 0x190, "GASEnvironment layout");
 static_assert(offsetof(GASEnvironment, LocalFrames_Policy_Capacity) == 0x198, "GASEnvironment layout");

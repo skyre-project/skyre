@@ -152,11 +152,11 @@ void CombatBehaviorDiveBomb::Enter() {
     Struct_140877130* actorCtx1 = (Struct_140877130*)*(char**)(((Struct_1408a9550_tls_6a0*)tls_6a0)->unk158 + 0x20);  // src: GUESS (medium)
     Actor* targetActor;  // src: GUESS (low)
     unsigned handle1;  // src: GUESS (high)
-    if (actorCtx1->unkC8) {
-        targetActor = (Actor*)actorCtx1->unkD0;
+    if (actorCtx1->cacheCount) {
+        targetActor = (Actor*)actorCtx1->cachedAttacker;
         handle1 = 0;
     } else {
-        handle1 = actorCtx1->unk28;
+        handle1 = actorCtx1->attackerHandle;
         targetActor = nullptr;
     }
 
@@ -175,11 +175,11 @@ void CombatBehaviorDiveBomb::Enter() {
     Struct_140877130* actorCtx2 = (Struct_140877130*)*(char**)(((Struct_1408a9550_tls_6a0*)tls_6a0)->unk158 + 0x20);  // src: GUESS (medium)
     TESObjectREFR* selfActor;  // src: GUESS (low) [retyped selfActor -> TESObjectREFR: GUESS (confidence: medium), read off the code]
     unsigned handle2;  // src: GUESS (high)
-    if (actorCtx2->unkC8) {
-        selfActor = (TESObjectREFR*)actorCtx2->unkD8;
+    if (actorCtx2->cacheCount) {
+        selfActor = (TESObjectREFR*)actorCtx2->cachedTarget;
         handle2 = 0;
     } else {
-        handle2 = actorCtx2->unk2C;
+        handle2 = actorCtx2->targetHandle;
         selfActor = nullptr;
     }
 

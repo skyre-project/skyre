@@ -18,13 +18,13 @@ extern "C" void sub_1415a4020(Struct_1415a4020* self, unsigned char* srcRows /* 
         if (rowBytes) {
             unsigned char* srcByte = rowPtr;  // src: GUESS (medium)
             do {
-                char* end = (char*)vec->unk08;  // src: GUESS (medium)
-                char* cap = (char*)vec->unk10;  // src: GUESS (medium)
+                char* end = (char*)vec->end;  // src: GUESS (medium)
+                char* cap = (char*)vec->capacityEnd;  // src: GUESS (medium)
                 if (end == cap) {
-                    unsigned long long size = end - (char*)vec->unk00;  // src: GUESS (medium)
+                    unsigned long long size = end - (char*)vec->begin;  // src: GUESS (medium)
                     if (size == 0x7FFFFFFFFFFFFFFFULL)
                         std_vector_Xlength_27990();
-                    unsigned long long oldcap = cap - (char*)vec->unk00;  // src: GUESS (medium)
+                    unsigned long long oldcap = cap - (char*)vec->begin;  // src: GUESS (medium)
                     u64 half = oldcap >> 1;  // src: GUESS (medium)
                     unsigned long long newcap;  // src: GUESS (medium)
                     if (oldcap <= 0x7FFFFFFFFFFFFFFFULL - half) {
@@ -36,8 +36,8 @@ extern "C" void sub_1415a4020(Struct_1415a4020* self, unsigned char* srcRows /* 
                     }
                     char* nb = (char*)MemoryManager_AllocAligned_0ec50(newcap);  // src: GUESS (medium) (new buffer)
                     nb[size] = *srcByte;
-                    char* begin = (char*)vec->unk00;  // src: GUESS (medium)
-                    char* cur = (char*)vec->unk08;  // src: GUESS (medium)
+                    char* begin = (char*)vec->begin;  // src: GUESS (medium)
+                    char* cur = (char*)vec->end;  // src: GUESS (medium)
                     char* dst;  // src: GUESS (medium)
                     unsigned long long n;  // src: GUESS (medium)
                     if (end == cur) {
@@ -46,13 +46,13 @@ extern "C" void sub_1415a4020(Struct_1415a4020* self, unsigned char* srcRows /* 
                         crt_memmove(nb, dst, n);
                     } else {
                         crt_memmove(nb, begin, end - begin);
-                        n = (char*)vec->unk08 - (char*)end;
+                        n = (char*)vec->end - (char*)end;
                         crt_memmove(nb + size + 1, end, n);
                     }
                     sub_1415a3ed0(self, nb, size + 1, newcap);
                 } else {
                     *end = *srcByte;
-                    vec->unk08 = end + 1;
+                    vec->end = end + 1;
                 }
                 ++byteIdx;
                 ++srcByte;

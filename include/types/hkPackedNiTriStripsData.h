@@ -90,12 +90,12 @@ struct hkPackedNiTriStripsData : public NiObject {
 
     // flat union member was: const hkPackedNiTriStripsData_vtbl* vtbl;     // classhdr: vtable access
 
-    uint32_t unk10;                           // 10
-    uint32_t unk14;                           // 14
+    uint32_t triangleCount;                   // 10  // src: GUESS (confidence: low) (number of the twenty byte elements read before the vertices)
+    uint32_t vertexCount;                     // 14  // src: GUESS (confidence: medium) (number of points with three coordinates, scaled for old files)
     uint16_t unk18;                           // 18
     unsigned char _pad_1A[0x6];
-    void* unk20;                              // 20
-    void* unk28;                              // 28
+    void* triangles;                          // 20  // src: GUESS (confidence: low) (array of twenty byte elements read before the vertices)
+    void* vertices;                           // 28  // src: GUESS (confidence: medium) (array of points with three coordinates, scaled for old files)
     void* unk30;                              // 30
     void* unk38;                              // 38
 
@@ -106,10 +106,10 @@ struct hkPackedNiTriStripsData : public NiObject {
 static_assert(sizeof(hkPackedNiTriStripsData) == 0x40, "hkPackedNiTriStripsData layout");
 static_assert(offsetof(hkPackedNiTriStripsData, _refCount) == 0x08, "hkPackedNiTriStripsData layout");
 static_assert(offsetof(hkPackedNiTriStripsData, unk0C) == 0x0C, "hkPackedNiTriStripsData layout");
-static_assert(offsetof(hkPackedNiTriStripsData, unk10) == 0x10, "hkPackedNiTriStripsData layout");
-static_assert(offsetof(hkPackedNiTriStripsData, unk14) == 0x14, "hkPackedNiTriStripsData layout");
+static_assert(offsetof(hkPackedNiTriStripsData, triangleCount) == 0x10, "hkPackedNiTriStripsData layout");
+static_assert(offsetof(hkPackedNiTriStripsData, vertexCount) == 0x14, "hkPackedNiTriStripsData layout");
 static_assert(offsetof(hkPackedNiTriStripsData, unk18) == 0x18, "hkPackedNiTriStripsData layout");
-static_assert(offsetof(hkPackedNiTriStripsData, unk20) == 0x20, "hkPackedNiTriStripsData layout");
-static_assert(offsetof(hkPackedNiTriStripsData, unk28) == 0x28, "hkPackedNiTriStripsData layout");
+static_assert(offsetof(hkPackedNiTriStripsData, triangles) == 0x20, "hkPackedNiTriStripsData layout");
+static_assert(offsetof(hkPackedNiTriStripsData, vertices) == 0x28, "hkPackedNiTriStripsData layout");
 static_assert(offsetof(hkPackedNiTriStripsData, unk30) == 0x30, "hkPackedNiTriStripsData layout");
 static_assert(offsetof(hkPackedNiTriStripsData, unk38) == 0x38, "hkPackedNiTriStripsData layout");

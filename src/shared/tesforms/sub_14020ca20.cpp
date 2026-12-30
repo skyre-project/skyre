@@ -137,7 +137,7 @@ extern "C" int sub_14020ca20(
                 }
                 done = true;
                 _mm_mfence();
-                ((Struct_140152b50*)entry)->unk10 = exp;  // src: GUESS (confidence: low) (read off the code: member Struct_140152b50)
+                ((Struct_140152b50*)entry)->openContext = exp;  // src: GUESS (confidence: low) (read off the code: member Struct_140152b50)
                 exp->a = desc->a;
                 exp->b = desc->b;
                 exp->c = desc->c;

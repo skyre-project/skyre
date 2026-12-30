@@ -54,7 +54,7 @@ extern "C" void ReturnItemToSlotTable(void* ring, unsigned long long job);  // 1
 typedef volatile long VL;
 
 extern "C" void sub_140fd4e50(Struct_140fd4e50_self* self, Struct_140508860* node /* src: GUESS (high) */) {
-    int slotWord = node->unk0C;  // src: GUESS (medium) current request/slot state word
+    int slotWord = node->stateAndRefCount;  // src: GUESS (medium) current request/slot state word
     unsigned long long k = 0xF0000000ull;  // src: GUESS (low) retire key
     for (;;) {
         int snap = slotWord;  // src: GUESS (medium) value expected by the CAS
@@ -63,7 +63,7 @@ extern "C" void sub_140fd4e50(Struct_140fd4e50_self* self, Struct_140508860* nod
             // finish flag set: drop one reference, retire to the pool when count hits zero
             int count = slotWord & 0x7FFFFFF;  // src: GUESS (medium) low 27 bits
             unsigned newWord = count ? (slotWord & 0xF7FFFFFF) : 0x40000000;  // src: GUESS (medium) new state word
-            slotWord = _InterlockedCompareExchange((VL*)&node->unk0C, newWord, slotWord);
+            slotWord = _InterlockedCompareExchange((VL*)&node->stateAndRefCount, newWord, slotWord);
             if (slotWord == snap) {
                 if (!count) BSResource_EntryBucketQueue_Push_64e40(&self->pendingQueue, node, self->unk428 + 0x1F, k);
                 return;
@@ -72,12 +72,12 @@ extern "C" void sub_140fd4e50(Struct_140fd4e50_self* self, Struct_140508860* nod
         }
         if (((slotWord - 0x10000000) & 0xEFFFFFFF) == 0) {
             // state 1 with no finish flag: claim the job and recycle it into the free ring
-            slotWord = _InterlockedCompareExchange((VL*)&node->unk0C, 0xF0000000, slotWord);
+            slotWord = _InterlockedCompareExchange((VL*)&node->stateAndRefCount, 0xF0000000, slotWord);
             if (slotWord == snap) {
-                Struct_140fd4e50_job* job = (Struct_140fd4e50_job*)node->unk10;  // src: GUESS (medium) attached job
+                Struct_140fd4e50_job* job = (Struct_140fd4e50_job*)node->loadJob;  // src: GUESS (medium) attached job
                 char* ring = (char*)&self->jobPool;  // src: GUESS (medium) free ring base
                 unsigned spins = 0;  // src: GUESS (medium) backoff counter
-                node->unk10 = 0;
+                node->loadJob = 0;
                 if (job && (unsigned long long)job >= (unsigned long long)ring && (unsigned long long)job < (unsigned long long)&self->freeRing) {
                     BSFixedString_Release(&job->name);
                     unsigned long long slot = (unsigned long long)&((Struct_140fd4e50_ring_el_b*)ring)[(unsigned)_InterlockedExchangeAdd((VL*)&self->freeCursor, 1)];  // src: GUESS (medium) ring slot
@@ -95,7 +95,7 @@ extern "C" void sub_140fd4e50(Struct_140fd4e50_self* self, Struct_140508860* nod
                 }
                 for (;;) {
                     int expect = slotWord;  // src: GUESS (medium) value expected by the CAS
-                    slotWord = _InterlockedCompareExchange((VL*)&node->unk0C, slotWord & 0x7FFFFFF, slotWord);
+                    slotWord = _InterlockedCompareExchange((VL*)&node->stateAndRefCount, slotWord & 0x7FFFFFF, slotWord);
                     if (slotWord == expect) break;
                 }
                 return;
@@ -105,33 +105,33 @@ extern "C" void sub_140fd4e50(Struct_140fd4e50_self* self, Struct_140508860* nod
         if (state == 0x20000000 || state == 0x10000000) {
             // in-flight state: set the busy bit, then run the attached job
             unsigned busyWord = slotWord | 0x80000000;  // src: GUESS (medium) busy state word
-            int prevWord = _InterlockedCompareExchange((VL*)&node->unk0C, busyWord, slotWord & 0x7FFFFFFF);  // src: GUESS (medium) value observed by the CAS
+            int prevWord = _InterlockedCompareExchange((VL*)&node->stateAndRefCount, busyWord, slotWord & 0x7FFFFFFF);  // src: GUESS (medium) value observed by the CAS
             bool ok = (slotWord & 0x7FFFFFFF) == prevWord;  // src: GUESS (medium) CAS succeeded
             slotWord = prevWord;
             if (ok) {
-                Struct_140fd4e50_job* job = (Struct_140fd4e50_job*)node->unk10;  // src: GUESS (medium) attached job
-                node->unk10 = 0;
+                Struct_140fd4e50_job* job = (Struct_140fd4e50_job*)node->loadJob;  // src: GUESS (medium) attached job
+                node->loadJob = 0;
                 int ret = sub_140fd4ce0(self, node, job->name, (BSResourceCacheSlot*)job, state);  // src: GUESS (low) job result
                 ReturnItemToSlotTable(&self->jobPool, (unsigned long long)job);
                 if (ret) {
-                    int cur2 = node->unk0C;  // src: GUESS (medium) re-read state word
+                    int cur2 = node->stateAndRefCount;  // src: GUESS (medium) re-read state word
                     for (;;) {
                         int expect = cur2;  // src: GUESS (medium) value expected by the CAS
-                        cur2 = _InterlockedCompareExchange((VL*)&node->unk0C, (cur2 & 0x7FFFFFF) | 0x50000000, cur2);
+                        cur2 = _InterlockedCompareExchange((VL*)&node->stateAndRefCount, (cur2 & 0x7FFFFFF) | 0x50000000, cur2);
                         if (cur2 == expect) break;
                     }
                 } else {
                     for (;;) {
                         int expect = busyWord;  // src: GUESS (medium) value expected by the CAS
                         if ((busyWord & 0x7FFFFFF) == 0) {
-                            busyWord = _InterlockedCompareExchange((VL*)&node->unk0C, 0x40000000, busyWord);
+                            busyWord = _InterlockedCompareExchange((VL*)&node->stateAndRefCount, 0x40000000, busyWord);
                             if ((int)busyWord == expect) {
                                 BSResource_EntryBucketQueue_Push_64e40(&self->pendingQueue, node, self->unk428 + 0x1F, k);
                                 return;
                             }
                             continue;
                         }
-                        busyWord = _InterlockedCompareExchange((VL*)&node->unk0C, (busyWord & 0x7FFFFFF) | 0x30000000, busyWord);
+                        busyWord = _InterlockedCompareExchange((VL*)&node->stateAndRefCount, (busyWord & 0x7FFFFFF) | 0x30000000, busyWord);
                         if ((int)busyWord == expect) break;
                     }
                 }

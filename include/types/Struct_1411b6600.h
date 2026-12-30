@@ -20,12 +20,12 @@ struct Struct_1411b6600 {
     uint64_t unk20;                           // 20  std::uint64_t
     uint16_t unk28;                           // 28  std::uint16_t
     uint8_t unk2A;                            // 2A  std::uint8_t
-    uint8_t unk2B;                            // 2B  std::uint8_t
+    uint8_t clientData;                       // 2B  std::uint8_t  // src: GUESS (confidence: medium) (byte copied from the client data of the location)
     unsigned char _pad_2C[0x4];
-    MovementMessageActivateDoor* unk30;       // 30  (retail code: MovementMessageActivateDoor)
-    uint32_t unk38;                           // 38  std::uint32_t
-    uint32_t unk3C;                           // 3C  std::uint32_t
-    uint32_t unk40;                           // 40  std::uint32_t
+    MovementMessageActivateDoor* actionAtNode; // 30  (retail code: MovementMessageActivateDoor)  // src: GUESS (confidence: medium) (counted action or door message at the node)
+    uint32_t tangentX;                        // 38  std::uint32_t  // src: GUESS (confidence: medium) (first part of the tangent argument)
+    uint32_t tangentY;                        // 3C  std::uint32_t  // src: GUESS (confidence: medium) (second part of the tangent argument)
+    uint32_t tangentZ;                        // 40  std::uint32_t  // src: GUESS (confidence: medium) (third part of the tangent argument)
     unsigned char _pad_44[0x4];
 };
 
@@ -38,8 +38,8 @@ static_assert(offsetof(Struct_1411b6600, unk18) == 0x18, "Struct_1411b6600 layou
 static_assert(offsetof(Struct_1411b6600, unk20) == 0x20, "Struct_1411b6600 layout");
 static_assert(offsetof(Struct_1411b6600, unk28) == 0x28, "Struct_1411b6600 layout");
 static_assert(offsetof(Struct_1411b6600, unk2A) == 0x2A, "Struct_1411b6600 layout");
-static_assert(offsetof(Struct_1411b6600, unk2B) == 0x2B, "Struct_1411b6600 layout");
-static_assert(offsetof(Struct_1411b6600, unk30) == 0x30, "Struct_1411b6600 layout");
-static_assert(offsetof(Struct_1411b6600, unk38) == 0x38, "Struct_1411b6600 layout");
-static_assert(offsetof(Struct_1411b6600, unk3C) == 0x3C, "Struct_1411b6600 layout");
-static_assert(offsetof(Struct_1411b6600, unk40) == 0x40, "Struct_1411b6600 layout");
+static_assert(offsetof(Struct_1411b6600, clientData) == 0x2B, "Struct_1411b6600 layout");
+static_assert(offsetof(Struct_1411b6600, actionAtNode) == 0x30, "Struct_1411b6600 layout");
+static_assert(offsetof(Struct_1411b6600, tangentX) == 0x38, "Struct_1411b6600 layout");
+static_assert(offsetof(Struct_1411b6600, tangentY) == 0x3C, "Struct_1411b6600 layout");
+static_assert(offsetof(Struct_1411b6600, tangentZ) == 0x40, "Struct_1411b6600 layout");

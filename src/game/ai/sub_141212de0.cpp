@@ -22,7 +22,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" void sub_141212de0(Struct_141212de0* tableOwner /* src: GUESS (low) */, unsigned firstIndex /* src: GUESS (low) */, unsigned count /* src: GUESS (medium) */) {
     if (count) {
         u64 remaining = count;  // src: GUESS (medium)
-        void** slot = (void**)(&((unsigned long long*)tableOwner->unk00)[(unsigned long long)firstIndex]);  // src: GUESS (medium)
+        void** slot = (void**)(&((unsigned long long*)tableOwner->items)[(unsigned long long)firstIndex]);  // src: GUESS (medium)
         do {
             Struct_141212de0_obj* obj = (Struct_141212de0_obj*)*slot;  // src: GUESS (medium)
             if (obj) {

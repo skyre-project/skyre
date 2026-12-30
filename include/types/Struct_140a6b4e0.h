@@ -10,10 +10,10 @@
 
 
 struct Struct_140a6b4e0 {
-    void* unk00;                              // 00
+    void* contentName;                        // 00  // src: GUESS (confidence: low) (string used to look up the installed content)
     void* unk08;                              // 08
 };
 
 static_assert(sizeof(Struct_140a6b4e0) == 0x10, "Struct_140a6b4e0 layout");
-static_assert(offsetof(Struct_140a6b4e0, unk00) == 0x00, "Struct_140a6b4e0 layout");
+static_assert(offsetof(Struct_140a6b4e0, contentName) == 0x00, "Struct_140a6b4e0 layout");
 static_assert(offsetof(Struct_140a6b4e0, unk08) == 0x08, "Struct_140a6b4e0 layout");

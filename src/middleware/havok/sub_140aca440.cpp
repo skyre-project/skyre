@@ -325,7 +325,7 @@ extern "C" void sub_140aca440(
 
         hkbLodUtils_computeFullPoseModelFromPartialPoseLocal_d8670((char**)object, animationSkeletonData, partialModel);
 
-        Struct_140aca440_v84* unk40 = (Struct_140aca440_v84*)((Struct_140aca440_unk88*)self->unk88)->skeleton;
+        Struct_140aca440_v84* unk40 = (Struct_140aca440_v84*)((Struct_140aca440_unk88*)self->ragdollInstance)->skeleton;
         int numTransforms = unk40->numTransforms;
         int32_t allocatedBytes = (0x30 * numTransforms + 0x7F) & ~0x7F;
         void* modelPose = lifoAlloc(hkMemoryRouter_s_memoryRouter, allocatedBytes, hkLifoAllocator_allocateFromNewSlab);
@@ -346,7 +346,7 @@ extern "C" void sub_140aca440(
         }
 
         Struct_140ad84b0* outputHeader = *object;
-        intptr_t unk14 = (int16_t)(short)outputHeader->unk14;
+        intptr_t unk14 = (int16_t)(short)outputHeader->worldTransformOffset;
         *(__m128*)((char*)outputHeader + unk14) = transform.v[0];
         *(__m128*)&((Struct_140aca440_outputHeader*)((char*)outputHeader + unk14))->rotation[0] = transform.v[1];
         *(__m128*)&((Struct_140aca440_outputHeader*)((char*)outputHeader + unk14))->scale[0] = transform.v[2];
@@ -359,23 +359,23 @@ extern "C" void sub_140aca440(
         Struct_140aca440_pA3* pA3 = (Struct_140aca440_pA3*)*object;
         float f = ((Struct_140aca440_pA3_b*)((char*)pA3 + pA3->rootTransformOffset))->scale;
         __m128 scaleVec = _mm_set_ss(f);
-        hkaRagdollInstance_ComposeBoneWorldTransform((char*)self->unk88, 0, (__m128*)&tempArray);
+        hkaRagdollInstance_ComposeBoneWorldTransform((char*)self->ragdollInstance, 0, (__m128*)&tempArray);
         hkbRagdollDriver_scaleTransf(nullptr, &tempArray, &transform);
         Struct_140ad84b0* secondHeader = *object;
         __m128 middleRow = transform.v[1];
-        intptr_t unk14 = (int16_t)(short)secondHeader->unk14;
+        intptr_t unk14 = (int16_t)(short)secondHeader->worldTransformOffset;
         *(__m128*)((char*)secondHeader + unk14) = transform.v[0];
         *(__m128*)((char*)secondHeader + unk14 + 0x10) = middleRow;
         *(__m128*)&((Struct_140aca440_secondHeader*)((char*)secondHeader + unk14))->scale[0] = _mm_shuffle_ps(scaleVec, scaleVec, 0);
     }
 
     Struct_140ad84b0* reloadedHeader = *object;
-    if (reloadedHeader->unk04 > 2) {
-        unk32 = (int16_t)(unsigned short)reloadedHeader->unk32;
+    if (reloadedHeader->trackCount > 2) {
+        unk32 = (int16_t)(unsigned short)reloadedHeader->boneCount;
         numBones = unk32;
     }
 
-    Struct_140aca440_v40* posePointer = (Struct_140aca440_v40*)((char*)reloadedHeader + (int16_t)reloadedHeader->unk34);
+    Struct_140aca440_v40* posePointer = (Struct_140aca440_v40*)((char*)reloadedHeader + (int16_t)reloadedHeader->poseOffset);
     int32_t scaleBytes = (0x10 * unk32 + 0x7F) & ~0x7F;
     __m128* savedScales = (__m128*)lifoAlloc(hkMemoryRouter_s_memoryRouter, scaleBytes, hkLifoAllocator_allocateFromNewSlab);
 
@@ -392,11 +392,11 @@ extern "C" void sub_140aca440(
         } while (count);
     }
 
-    int ragdollBoneCount = *(int32_t*)&((Struct_140aca440_unk40*)(((Struct_140aca440_unk88*)self->unk88)->skeleton))->boneCount;
+    int ragdollBoneCount = *(int32_t*)&((Struct_140aca440_unk40*)(((Struct_140aca440_unk88*)self->ragdollInstance)->skeleton))->boneCount;
     int32_t ragdollBytes = (0x30 * ragdollBoneCount + 0x7F) & ~0x7F;
     void* retargeted = lifoAlloc(hkMemoryRouter_s_memoryRouter, ragdollBytes, hkLifoAllocator_allocateFromNewSlab);
 
-    char* parent = (char*)*object + *(int16_t*)&((Struct_140ad84b0*)(*object))->unk14;
+    char* parent = (char*)*object + *(int16_t*)&((Struct_140ad84b0*)(*object))->worldTransformOffset;
     void* retargetInfo = sub_140ac6cc0(self);
     sub_140bf1590(ragdollBoneCount, parent, retargetInfo, retargeted);
 
@@ -409,7 +409,7 @@ extern "C" void sub_140aca440(
 
     float unkB4, unkB8;
     if (usesPrevious &&
-        (((unkB4 = self->unkB4, value0 < unkB4) && value1 == 0.0f) ||
+        (((unkB4 = self->previousBlendWeight, value0 < unkB4) && value1 == 0.0f) ||
          ((unkB8 = self->unkB8, value1 < unkB8) && value0 == 0.0f) ||
          (value0 < unkB4 && value1 < unkB8))) {
         void* poseA = lifoAlloc(hkMemoryRouter_s_memoryRouter, worldPoseBytes, hkLifoAllocator_allocateFromNewSlab);

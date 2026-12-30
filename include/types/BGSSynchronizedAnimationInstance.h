@@ -51,7 +51,7 @@ struct BGSSynchronizedAnimationInstance {
     unsigned char _pad_24[0x4];
     void* charactersData;                     // 28  // src: GUESS (confidence: medium) (heap pointer or inline storage of the character entries, picked by the flag)
     unsigned char _pad_30[0x30];
-    clib::BSTArray<void> unk60;               // 60  BSTArray<void>
+    clib::BSTArray<void> characters;          // 60  BSTArray<void>  // src: GUESS (confidence: low) (its size is the number of character entries walked)
     int32_t characterHandlesCapacity;         // 78  std::int32_t  // src: GUESS (confidence: medium) (header of a small array of unique actor handles; AddCharacter appends to it)
     unsigned char _pad_7C[0x4];
     void* characterHandles;                   // 80  // src: GUESS (confidence: medium) (heap pointer or inline storage of handles, each resolved and released on destroy)
@@ -90,7 +90,7 @@ static_assert(offsetof(BGSSynchronizedAnimationInstance, sceneLocalTimeOffset) =
 static_assert(offsetof(BGSSynchronizedAnimationInstance, numCharactersInScene) == 0x1C, "BGSSynchronizedAnimationInstance layout");
 static_assert(offsetof(BGSSynchronizedAnimationInstance, charactersCapacity) == 0x20, "BGSSynchronizedAnimationInstance layout");
 static_assert(offsetof(BGSSynchronizedAnimationInstance, charactersData) == 0x28, "BGSSynchronizedAnimationInstance layout");
-static_assert(offsetof(BGSSynchronizedAnimationInstance, unk60) == 0x60, "BGSSynchronizedAnimationInstance layout");
+static_assert(offsetof(BGSSynchronizedAnimationInstance, characters) == 0x60, "BGSSynchronizedAnimationInstance layout");
 static_assert(offsetof(BGSSynchronizedAnimationInstance, characterHandlesCapacity) == 0x78, "BGSSynchronizedAnimationInstance layout");
 static_assert(offsetof(BGSSynchronizedAnimationInstance, characterHandles) == 0x80, "BGSSynchronizedAnimationInstance layout");
 static_assert(offsetof(BGSSynchronizedAnimationInstance, allSceneCharactersSize) == 0x88, "BGSSynchronizedAnimationInstance layout");

@@ -930,7 +930,7 @@ void BSXAudio2GameSound::UpdateEmitterPosition() {
         BSGameSound_SetVolume((float*)this, this->volume);
         if (isInReach) SetOutput(this);
     } else if (this->Is2DRadiusSound()) {
-        const float farthest = this->maxDistance, closest = this->unk78;
+        const float farthest = this->maxDistance, closest = this->minDistance;
         if (fabsf(farthest - closest) > 1.0f) {
             const float volume = VolumeAt(this, distance, closest, farthest);
             const float decibels = volume == 0.0f ? kFloat_NegMax : log10f(volume) * 20.0f;

@@ -72,7 +72,7 @@ static_assert(offsetof(BSImagespaceShaderISBasicCopy, effectParams) == 0xB8, "BS
 static_assert(offsetof(BSImagespaceShaderISBasicCopy, effectTextures) == 0xD0, "BSImagespaceShaderISBasicCopy layout");
 static_assert(offsetof(BSImagespaceShaderISBasicCopy, effectInputs) == 0xE8, "BSImagespaceShaderISBasicCopy layout");
 static_assert(offsetof(BSImagespaceShaderISBasicCopy, effectOutput) == 0x100, "BSImagespaceShaderISBasicCopy layout");
-static_assert(offsetof(BSImagespaceShaderISBasicCopy, unk88) == 0x118, "BSImagespaceShaderISBasicCopy layout");
+static_assert(offsetof(BSImagespaceShaderISBasicCopy, usesDynamicResolution) == 0x118, "BSImagespaceShaderISBasicCopy layout");
 static_assert(offsetof(BSImagespaceShaderISBasicCopy, pad89) == 0x119, "BSImagespaceShaderISBasicCopy layout");
 static_assert(offsetof(BSImagespaceShaderISBasicCopy, pad8A) == 0x11A, "BSImagespaceShaderISBasicCopy layout");
 static_assert(offsetof(BSImagespaceShaderISBasicCopy, pad8C) == 0x11C, "BSImagespaceShaderISBasicCopy layout");

@@ -204,11 +204,11 @@ void NavMeshInfoMap::CheckMap() {
         do
             ++it;
         while ((char*)it < end && !it->next);
-        if (!PathingCell_GetParentSpace((char*)info->unk38)) {
+        if (!PathingCell_GetParentSpace((char*)info->pathingCell)) {
             Push(&dead, info);
             continue;
         }
-        char* nm = (char*)info->unk28;
+        char* nm = (char*)info->navMesh;
         if (!nm) {
             NavMesh_FixPortalsFromNavMeshDeletion_bb920(info);
             Push(&dead, info);
@@ -218,7 +218,7 @@ void NavMeshInfoMap::CheckMap() {
         if (nm - 0x28) {
             _InterlockedIncrement((volatile long*)(nm - 0x28 + 0x30));
             nav1 = (Struct_1404c5d80_nav1*)(nm - 0x28);
-            nm = (char*)info->unk28;
+            nm = (char*)info->navMesh;
         }
         if (!nm) {
             Push(&dead, info);
@@ -228,10 +228,10 @@ void NavMeshInfoMap::CheckMap() {
         }
         if ((nav1->formFlags >> 5) & 1)
             Push(&dead, info);
-        for (unsigned short b = 0; b < info->unk22;) {
+        for (unsigned short b = 0; b < info->adjacentMeshCount;) {
             char* ids = (char*)info->adjacentMeshesA;
             unsigned id;
-            if (ids && b < info->unk22 && (id = *(unsigned*)(ids + (unsigned long long)b * 4)) != 0 &&
+            if (ids && b < info->adjacentMeshCount && (id = *(unsigned*)(ids + (unsigned long long)b * 4)) != 0 &&
                 static_cast<BSNavmeshInfoMap&>(*this).GetNavmeshInfo(id))
                 ++b;
             else
@@ -239,8 +239,8 @@ void NavMeshInfoMap::CheckMap() {
         }
         ScrapArr near;
         Init(&near, 0x40);
-        if (PathingCell_GetWorldSpace((char*)info->unk38)) {
-            unsigned c = ((Struct_1404c5d80_unk38*)info->unk38)->cellCoords;
+        if (PathingCell_GetWorldSpace((char*)info->pathingCell)) {
+            unsigned c = ((Struct_1404c5d80_unk38*)info->pathingCell)->cellCoords;
             int cy = (short)(c >> 16);
             int cx = (short)c;
             for (int y = cy - 1; y <= cy + 1; ++y) {
@@ -248,7 +248,7 @@ void NavMeshInfoMap::CheckMap() {
                     if (y == cy && x == cx)
                         continue;
                     unsigned key = ((unsigned)(int)(short)y << 16) | (unsigned short)x;
-                    Struct_1407b5a30* arr = this->GetCkNavMeshInfo((TESWorldSpace*)PathingCell_GetWorldSpace((char*)info->unk38), key);
+                    Struct_1407b5a30* arr = this->GetCkNavMeshInfo((TESWorldSpace*)PathingCell_GetWorldSpace((char*)info->pathingCell), key);
                     if (arr) {
                         for (unsigned k = 0; k < arr->unk10; ++k) {
                             void** d = (void**)arr->unk00;
@@ -266,12 +266,12 @@ void NavMeshInfoMap::CheckMap() {
         }
         NavMesh* nav = 0;  // retail rbp+0x2d8
         {
-            char* navPtr = (char*)info->unk28;
+            char* navPtr = (char*)info->navMesh;
             NavMesh* o = (NavMesh*)(navPtr ? navPtr - 0x28 : 0);
             if (o) {
                 _InterlockedIncrement((volatile long*)&o->_refCount);
                 nav = o;
-                navPtr = (char*)info->unk28;
+                navPtr = (char*)info->navMesh;
             }
             if (!navPtr)
                 goto release_nav;
@@ -280,7 +280,7 @@ void NavMeshInfoMap::CheckMap() {
             bool dirty = false;
             {
                 bool miss = false;
-                for (unsigned short b = 0; b < info->unk22; ++b) {
+                for (unsigned short b = 0; b < info->adjacentMeshCount; ++b) {
                     if (miss)
                         break;
                     Opaque_1404c5d80_form* form = (Opaque_1404c5d80_form*)LookupForm(LinkedId((char*)info, b));
@@ -303,7 +303,7 @@ void NavMeshInfoMap::CheckMap() {
                     continue;
                 }
                 bool notLinked = true;
-                unsigned short n = info->unk22;
+                unsigned short n = info->adjacentMeshCount;
                 if (n) {
                     bool ne = true;
                     unsigned short b = 0;
@@ -338,7 +338,7 @@ void NavMeshInfoMap::CheckMap() {
             }
         doors:
             for (unsigned short r = 0; r < info->unk20; ++r) {
-                PathingDoor* door = (PathingDoor*)((char**)info->unk10)[(unsigned long long)r];
+                PathingDoor* door = (PathingDoor*)((char**)info->doors)[(unsigned long long)r];
                 if (door)
                     _InterlockedIncrement((volatile long*)&door->_refCount);
                 unsigned htmp;
@@ -395,7 +395,7 @@ void NavMeshInfoMap::CheckMap() {
                 for (unsigned short r = 0; r < info->unk20; ++r) {
                     if (ok)
                         break;
-                    char** doors = (char**)info->unk10;
+                    char** doors = (char**)info->doors;
                     if (!doors[r]) {
                         ok = false;
                     } else {
@@ -403,7 +403,7 @@ void NavMeshInfoMap::CheckMap() {
                         if (tmp)
                             _InterlockedIncrement((volatile long*)(tmp + 8));
                         flags |= 2;
-                        char* dr = ((char**)info->unk10)[r];
+                        char* dr = ((char**)info->doors)[r];
                         ok = (*(bool (**)(char*, char**))(*(char**)dr + 0x80))(dr, &tmp);
                         if (flags & 2) {
                             flags &= ~2u;

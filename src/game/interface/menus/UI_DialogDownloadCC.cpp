@@ -279,9 +279,9 @@ long long UI_DialogDownloadCC::Destruct() {
     SKD_FN(141610680);
     *(void**)this = UI_DialogDownloadCC_vftable;  // install UI_DialogDownloadCC vtable
     g_UI_DialogDownloadCC_pUI_DialogDownloadCC = 0;
-    void** entries = (void**)this->unkC0.data;  // src: GUESS (medium) entry array at +0xC0
+    void** entries = (void**)this->downloads.data;  // src: GUESS (medium) entry array at +0xC0
     if (entries) {
-        unsigned int count = this->unkC0.size;  // src: GUESS (medium) entry count at +0xD0
+        unsigned int count = this->downloads.size;  // src: GUESS (medium) entry count at +0xD0
         if (count) {
             void** cursor = entries + 1;  // src: GUESS (medium) walks the pointer slot of each 16-byte entry
             u64 remaining = count;  // src: GUESS (medium) loop counter
@@ -292,10 +292,10 @@ long long UI_DialogDownloadCC::Destruct() {
                 --remaining;
             } while (remaining);
         }
-        BSTArrayHeapAllocator_Deallocate(&this->unkC0);
-        this->unkC0.size = 0;
+        BSTArrayHeapAllocator_Deallocate(&this->downloads);
+        this->downloads.size = 0;
     }
-    ReleaseEntryArray_0bf00(&this->unkC0);
+    ReleaseEntryArray_0bf00(&this->downloads);
     return UI_Dialog_dtor(this);  // base class destructor, UI_Dialog::~UI_Dialog
 }
 
@@ -334,12 +334,12 @@ void UI_DialogDownloadCC::CreateChildWidgets(float* bounds /* src: GUESS (medium
     UI_Text2* rawText = (UI_Text2*)MMAlloc(0xe8);
     homeA1 = rawText;
     char* textWidget = ((char*)rawText) ? rawText->Init() : nullptr;
-    *(char**)&dialog->unkA8 = textWidget;
+    *(char**)&dialog->textWidget = textWidget;
 
     float rect[4] = {rectL, rectT, rectR, rectB};
     (*(void (**)(char*, float*))(*(char**)textWidget + 0x40))(textWidget, rect);
 
-    Struct_14160fea0_w* w = (Struct_14160fea0_w*)dialog->unkA8;
+    Struct_14160fea0_w* w = (Struct_14160fea0_w*)dialog->textWidget;
     if (w->horizontalAlign != 2) {
         if (w->textLayout)
             GRefCountNTSImpl_Release(w->textLayout);
@@ -347,7 +347,7 @@ void UI_DialogDownloadCC::CreateChildWidgets(float* bounds /* src: GUESS (medium
         w->horizontalAlign = 2;
     }
 
-    w = (Struct_14160fea0_w*)dialog->unkA8;
+    w = (Struct_14160fea0_w*)dialog->textWidget;
     if (w->verticalAlign != 1) {
         if (w->textLayout)
             GRefCountNTSImpl_Release(w->textLayout);
@@ -355,7 +355,7 @@ void UI_DialogDownloadCC::CreateChildWidgets(float* bounds /* src: GUESS (medium
         w->verticalAlign = 1;
     }
 
-    w = (Struct_14160fea0_w*)dialog->unkA8;
+    w = (Struct_14160fea0_w*)dialog->textWidget;
     if (w->fontSize != 75.0f) {
         if (w->textLayout)
             GRefCountNTSImpl_Release(w->textLayout);
@@ -363,7 +363,7 @@ void UI_DialogDownloadCC::CreateChildWidgets(float* bounds /* src: GUESS (medium
         w->fontSize = 75.0f;
     }
 
-    w = (Struct_14160fea0_w*)dialog->unkA8;
+    w = (Struct_14160fea0_w*)dialog->textWidget;
     if (w->isUpperCase != 0) {
         if (w->textLayout)
             GRefCountNTSImpl_Release(w->textLayout);
@@ -371,21 +371,21 @@ void UI_DialogDownloadCC::CreateChildWidgets(float* bounds /* src: GUESS (medium
         w->isUpperCase = 0;
     }
 
-    w = (Struct_14160fea0_w*)dialog->unkA8;
+    w = (Struct_14160fea0_w*)dialog->textWidget;
     {
         StdStr emptyStr(str_Empty_19);
         UI_Text2_SetText(w, &emptyStr);
     }
 
     if (label)
-        UI_Text2_SetText_08c20((void*)dialog->unkA8, label);
+        UI_Text2_SetText_08c20((void*)dialog->textWidget, label);
 
-    PushChild((char*)dialog, (void*)dialog->unkA8, (void**)&homeA1);
+    PushChild((char*)dialog, (void*)dialog->textWidget, (void**)&homeA1);
 
     UI_image2* rawImg = (UI_image2*)MMAlloc(0xb8);
     homeA1 = rawImg;
     char* imgWidget = ((void*)rawImg) ? (char*)UI_image2_ctor(rawImg) : nullptr;
-    *(char**)&dialog->unkB0 = imgWidget;
+    *(char**)&dialog->imageWidget = imgWidget;
 
     UIMenuListNode* node = (UIMenuListNode*)g_pListNode_2;
     UIImageTextureSlot* tex = nullptr;
@@ -400,7 +400,7 @@ void UI_DialogDownloadCC::CreateChildWidgets(float* bounds /* src: GUESS (medium
 set_tex:
     UI_image2_SetTexture(imgWidget, tex);
 
-    Struct_14160fea0_img* img = (Struct_14160fea0_img*)dialog->unkB0;
+    Struct_14160fea0_img* img = (Struct_14160fea0_img*)dialog->imageWidget;
     float imgY0 = img->imgT;
     float negImgY0 = -imgY0;
     float imgH = img->imgB + negImgY0;
@@ -419,7 +419,7 @@ set_tex:
         (*(void (**)(char*, float*))((char*)(img->unk00)->unk40))((char*)img, imgRect);
     }
 
-    PushChild((char*)dialog, (void*)dialog->unkB0, (void**)&homeA1);
+    PushChild((char*)dialog, (void*)dialog->imageWidget, (void**)&homeA1);
 
     float btnX = ((baseL + baseR) * 0.5f) - 150.0f;
     float btnY = baseB - 190.0f;

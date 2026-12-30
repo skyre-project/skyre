@@ -40,11 +40,11 @@ static_assert(sizeof(Struct_140735270_s) == 0x8, "Struct_140735270_s layout");
 
 extern "C" Struct_14017be10* sub_140735270(Struct_14017be10* t /* src: GUESS (medium) */, Struct_140735270_s* s /* src: GUESS (medium) */) {
     Struct_140735270_newObj* newObj = (Struct_140735270_newObj*)s->sourceRef;  // src: GUESS (medium) (source pointer value)
-    Struct_140735270_oldObj* oldObj = (Struct_140735270_oldObj*)t->unk00;  // src: GUESS (medium) (previous destination value)
+    Struct_140735270_oldObj* oldObj = (Struct_140735270_oldObj*)t->reference;  // src: GUESS (medium) (previous destination value)
     if ((char*)oldObj != (char*)newObj) {
         // take a reference on the new object
         if (newObj) _InterlockedIncrement((volatile long*)&newObj->refCount);
-        *(void**)&t->unk00 = newObj;
+        *(void**)&t->reference = newObj;
         if (oldObj) {
             // release the old object; the block at +0x20 holds its refcount
             Struct_140735270_oldCtrl* oldCtrl = (Struct_140735270_oldCtrl*)&oldObj->handleRefObject;  // src: GUESS (medium) (control block at +0x20)

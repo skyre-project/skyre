@@ -140,11 +140,11 @@ struct NodeScrapArray {
 }  // namespace
 
 extern "C" unsigned char sub_1411c7210(Struct_1411c69d0* self /* src: GUESS (low) */) {
-    unsigned int nodeCount = self->unk10;  // src: GUESS (medium)
+    unsigned int nodeCount = self->nodeCount;  // src: GUESS (medium)
     NodeScrapArray nodeArr(nodeCount);  // src: GUESS (medium)
     unsigned char result = BuildPathNodeArray(self, &nodeArr.arr);  // src: GUESS (medium)
     if (result) {
-        unsigned int boneCount = self->unk14;  // src: GUESS (medium)
+        unsigned int boneCount = self->segmentCount;  // src: GUESS (medium)
         IntScrapArray idxArr;  // src: GUESS (medium)
         {
             FunctorGuard func(&idxArr);
@@ -156,7 +156,7 @@ extern "C" unsigned char sub_1411c7210(Struct_1411c69d0* self /* src: GUESS (low
                 idxArr.size = newSize;
             }
         }
-        for (unsigned int i = 0; i < self->unk14; ++i) {  // src: GUESS (high)
+        for (unsigned int i = 0; i < self->segmentCount; ++i) {  // src: GUESS (high)
             *((unsigned int*)idxArr.data + i) = i;
         }
         unsigned int sortCount = idxArr.size;  // src: GUESS (medium)
@@ -197,12 +197,12 @@ extern "C" unsigned char sub_1411c7210(Struct_1411c69d0* self /* src: GUESS (low
                     QuickSortIndicesByFloatKey(&idxArr, &arrPtr, hi + 1, last);
             }
         }
-        for (unsigned int i = 0; i < self->unk14; ++i) {  // src: GUESS (high)
+        for (unsigned int i = 0; i < self->segmentCount; ++i) {  // src: GUESS (high)
             unsigned int idx = *((unsigned int*)idxArr.data + i);  // src: GUESS (medium)
             char* base = (char*)nodeArr.arr.data;  // src: GUESS (medium)
             CombatNavmeshSearch_c5ef0(self, (char*)&((Struct_1411c7210_base_el*)base)[idx], (char*)&((Struct_1411c7210_base_el*)base)[(unsigned int)(idx + 1)]);
         }
-        for (unsigned int j = 0; j < self->unk10; ++j) {  // src: GUESS (high)
+        for (unsigned int j = 0; j < self->nodeCount; ++j) {  // src: GUESS (high)
             Struct_1411c7210_elem* elem = (Struct_1411c7210_elem*)(nodeArr.arr.data)[j].unk00;  // src: GUESS (medium)
             float w = elem->directionScale;  // src: GUESS (medium)
             float z = w * elem->directionZ;  // src: GUESS (medium)

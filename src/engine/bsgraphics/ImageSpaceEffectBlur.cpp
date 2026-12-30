@@ -271,14 +271,14 @@ char ImageSpaceEffectBlur::UpdateParams() {
     int nextIdx;  // src: GUESS (medium)
     if (this->brightPass == 0) {
         ((bool (*)(char* constBuffer /* src: GUESS (low) */))ImageSpaceShaderParam_SetBlurClearMode)((char*)firstBuffer);
-        float x = *(unsigned char*)&this->unk88 ? 0.0f : 1.0f;  // src: GUESS (low)
+        float x = *(unsigned char*)&this->usesDynamicResolution ? 0.0f : 1.0f;  // src: GUESS (low)
         float f = g_SetFramebufferRange_Execute_float;  // src: GUESS (low)
         firstBuffer->SetPixelConstant(0, x, 0.0f, f, 1.0f / f);
         nextIdx = 1;
     } else {
         ((bool (*)(char* constBuffer /* src: GUESS (low) */))ImageSpaceShaderParam_SetBlurClearMode)((char*)firstBuffer);
         firstBuffer->SetPixelConstant(0, g_ImageSpaceEffectHDR_Render_float, g_ImageSpaceEffectHDR_Render_float_2, 0.0f, 0.0f);
-        float x = *(unsigned char*)&this->unk88 ? 0.0f : 1.0f;  // src: GUESS (low)
+        float x = *(unsigned char*)&this->usesDynamicResolution ? 0.0f : 1.0f;  // src: GUESS (low)
         float f = g_SetFramebufferRange_Execute_float;  // src: GUESS (low)
         firstBuffer->SetPixelConstant(1, x, 0.0f, f, 1.0f / f);
         nextIdx = 2;
@@ -288,7 +288,7 @@ char ImageSpaceEffectBlur::UpdateParams() {
 
     ImageSpaceShaderParam* secondBuffer = (ImageSpaceShaderParam*)((Struct_1415836d0_data_2*)this->effectParams.data)->unk08;  // src: GUESS (medium)
     ((bool (*)(char* constBuffer /* src: GUESS (low) */))ImageSpaceShaderParam_SetBlurClearMode)((char*)secondBuffer);
-    float x2 = *(unsigned char*)&this->unk88 ? 0.0f : 1.0f;  // src: GUESS (low)
+    float x2 = *(unsigned char*)&this->usesDynamicResolution ? 0.0f : 1.0f;  // src: GUESS (low)
     float framebufferRange = g_SetFramebufferRange_Execute_float;  // src: GUESS (low)
     secondBuffer->SetPixelConstant(0, x2, 0.0f, framebufferRange, 1.0f / framebufferRange);
     ImageSpaceShaderParam_SetPixelConstant_2b1b0(secondBuffer, 1, (char*)&((Struct_g_ImageSpaceEffectHDR_Setup_data_el*)g_ImageSpaceEffectBlur_UpdateParams_data_2)[(long long)tblOff], bytes);

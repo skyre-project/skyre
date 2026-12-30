@@ -15,7 +15,7 @@ struct Struct_140875cb0 {
     unsigned char _pad_4[0x4];
     TESBoundObject* unk08;                    // 08  (retail code: TESBoundObject)
     uint8_t unk10[8];                         // 10  std::uint8_t [0x8]
-    uint8_t unk18[24];                        // 18  std::uint8_t [0x18]
+    uint8_t secondaryItem[24];                // 18  std::uint8_t [0x18]  // src: GUESS (confidence: low) (second item to acquire, loaded like the first)
     void* unk30;                              // 30
 };
 
@@ -23,5 +23,5 @@ static_assert(sizeof(Struct_140875cb0) == 0x38, "Struct_140875cb0 layout");
 static_assert(offsetof(Struct_140875cb0, unk00) == 0x00, "Struct_140875cb0 layout");
 static_assert(offsetof(Struct_140875cb0, unk08) == 0x08, "Struct_140875cb0 layout");
 static_assert(offsetof(Struct_140875cb0, unk10) == 0x10, "Struct_140875cb0 layout");
-static_assert(offsetof(Struct_140875cb0, unk18) == 0x18, "Struct_140875cb0 layout");
+static_assert(offsetof(Struct_140875cb0, secondaryItem) == 0x18, "Struct_140875cb0 layout");
 static_assert(offsetof(Struct_140875cb0, unk30) == 0x30, "Struct_140875cb0 layout");

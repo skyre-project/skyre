@@ -57,7 +57,7 @@ extern "C" long long sub_14100bed0(Opaque_14100bed0_unused_ctx* unused_ctx /* sr
     vb_desc[0] = ib_desc->unk00;
     secondOffset = (unsigned int)(key_copy >> 2) & 0x3cu;
     mode_key = 0;
-    vb_desc[1] = (unsigned long long)state_ref->unk00;
+    vb_desc[1] = (unsigned long long)state_ref->buffer;
     ((void (*)(void*, int, int, unsigned long long*, int*, unsigned long long*))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->IASetVertexBuffers)(BSGraphics_pContext, 0, 2, vb_desc, &firstOffset, &mode_key);
     return ((long long (*)(void*, int, unsigned int, unsigned int, int, int))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->DrawIndexedInstanced)(BSGraphics_pContext, 3 * index_count, start_index, flags_b, 0, 0);
 }

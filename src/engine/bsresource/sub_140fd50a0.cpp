@@ -57,7 +57,7 @@ extern "C" void sub_140fd50a0(Struct_140fd4430* self /* src: GUESS (medium) */) 
     Struct_140fd50a0_lastBlock* tailBlock = 0;  // src: GUESS (medium)
     unsigned long long queueCursor = 0;  // src: GUESS (medium)
     unsigned index = 0;  // src: GUESS (high)
-    if (self->unk08) {
+    if (self->capacity) {
         do {
             s64* slot = (s64*)(*(char**)self + 8LL * index);  // src: GUESS (medium)
             if (*slot && (char*)(*slot) != BSResource_QTombstone_deadbeef) {
@@ -84,7 +84,7 @@ extern "C" void sub_140fd50a0(Struct_140fd4430* self /* src: GUESS (medium) */) 
                 tailBlock = lastBlock;
             }
             ++index;
-        } while (index < self->unk08);
+        } while (index < self->capacity);
         if (liveCount) {
             long long* writeEnd = writePos.wr;  // src: GUESS (medium)
             long long* reinsertCur;  // src: GUESS (medium)
@@ -102,10 +102,10 @@ extern "C" void sub_140fd50a0(Struct_140fd4430* self /* src: GUESS (medium) */) 
             }
             if (tailBlock && writePos.wr >= (long long*)&tailBlock->nextBlock && tailBlock->nextBlock)
                 writeEnd = (long long*)tailBlock->nextBlock;
-            memset(*(void**)self, 0, 8ULL * self->unk08);
+            memset(*(void**)self, 0, 8ULL * self->capacity);
             while (reinsertCur != writeEnd) {
                 unsigned* entry = (unsigned*)*reinsertCur;  // src: GUESS (medium)
-                int probeLeft = self->unk08;  // src: GUESS (medium)
+                int probeLeft = self->capacity;  // src: GUESS (medium)
                 long long* buckets = *(long long**)self;  // src: GUESS (medium)
                 unsigned mask = probeLeft - 1;  // src: GUESS (medium)
                 unsigned slotIdx = mask & *entry;  // src: GUESS (medium)
@@ -131,7 +131,7 @@ extern "C" void sub_140fd50a0(Struct_140fd4430* self /* src: GUESS (medium) */) 
         }
         queueHead = firstBlock;
     }
-    for (self->unk0C = 0; liveCount; --liveCount) {
+    for (self->tombstoneCount = 0; liveCount; --liveCount) {
         queueCursor += 8;
         cursorVol = queueCursor;
         if (queueCursor >= (unsigned long long)(queueHead + 0x80)) {

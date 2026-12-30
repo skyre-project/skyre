@@ -40,19 +40,19 @@ extern "C" void sub_140da7cb0(Struct_140d0fdd0* self, GRefCountCollector_323* pr
             char* arr = self->childObjects;
             Struct_140da7bf0* object = (Struct_140da7bf0*)((char**)*(char**)arr)[i];
             if (object) {
-                if ((--object->unk10 & 0x3ffffff) != 0) {
+                if ((--object->refCountAndFlags & 0x3ffffff) != 0) {
                     GRefCountBaseGC_323_ReleaseInternal((char*)object);
                 } else {
                     GRefCountCollector_323_RemoveFromRoots(prcc, (char*)object);
-                    unsigned t = object->unk10 | 0x4000000u;
-                    object->unk10 = t;
+                    unsigned t = object->refCountAndFlags | 0x4000000u;
+                    object->refCountAndFlags = t;
                     if (((t >> 0x1b) & 1) == 0) {
-                        object->unk18 = ((Struct_140da7cb0_pLastPtr*)(*(char**)(prcc->pLastPtr)))->unk08 + 0x18 ? ((Struct_140da7cb0_pLastPtr*)(*(char**)(prcc->pLastPtr)))->unk08 : 0;
-                        object->unk08 = (char*)prcc->pLastPtr->pNext;
+                        object->prev = ((Struct_140da7cb0_pLastPtr*)(*(char**)(prcc->pLastPtr)))->unk08 + 0x18 ? ((Struct_140da7cb0_pLastPtr*)(*(char**)(prcc->pLastPtr)))->unk08 : 0;
+                        object->next = (char*)prcc->pLastPtr->pNext;
                         *(char**)&((GRefCountBaseGC_323*)((char*)prcc->pLastPtr->pNext))->pPrev = (char*)object;
                         *(char**)&prcc->pLastPtr->pNext = (char*)object;
                         prcc->pLastPtr = (GRefCountBaseGC_323*)object;
-                        object->unk10 |= 0x8000000u;
+                        object->refCountAndFlags |= 0x8000000u;
                     }
                 }
             }

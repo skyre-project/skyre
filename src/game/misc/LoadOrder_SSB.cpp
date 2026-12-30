@@ -81,7 +81,7 @@ long long LoadOrder_SSB::UpdateLoadingAnimation(float deltaTime /* src: GUESS (m
     float phase = deltaTime + this->unkB8;  // src: GUESS (medium)
     this->unkB8 = phase;
     float clamped = (crt_sinf(phase) + kFloat_1_copy10) * kFloat_0p5_copy3;  // src: GUESS (medium)
-    UI_image* barWidget = this->unk68;  // src: GUESS (low)
+    UI_image* barWidget = this->pendingBar;  // src: GUESS (low)
     Args args;  // src: GUESS (medium)
     args.lo = 0;
     args.hi = 0x42a00000u;
@@ -90,10 +90,10 @@ long long LoadOrder_SSB::UpdateLoadingAnimation(float deltaTime /* src: GUESS (m
     clamped = clamped > 0.0f ? clamped : 0.0f;
     clamped = clamped < kFloat_1_copy10 ? clamped : kFloat_1_copy10;
     barWidget->alpha = clamped;
-    float progress = this->unkB0;  // src: GUESS (medium)
+    float progress = this->barWidth;  // src: GUESS (medium)
     args.f = progress;
     float progressOffset = progress - kFloat_4;  // src: GUESS (low)
-    Struct_1415f2a10_frameWidget* frameWidget = (Struct_1415f2a10_frameWidget*)this->unk58;  // src: GUESS (low)
+    Struct_1415f2a10_frameWidget* frameWidget = (Struct_1415f2a10_frameWidget*)this->backgroundImage;  // src: GUESS (low)
     // default-vtable widgets are patched directly; others get a virtual update call
     if ((char*)frameWidget->unk00 == UI_image3_vftable) {
         frameWidget->progress = progress;
@@ -103,7 +103,7 @@ long long LoadOrder_SSB::UpdateLoadingAnimation(float deltaTime /* src: GUESS (m
     } else {
         (*(void (**)(void*, void*))(frameWidget->unk00 + 0x40))(frameWidget, &args);
     }
-    UI_image* iconWidget = this->unk60;  // src: GUESS (low)
+    UI_image* iconWidget = this->usedBar;  // src: GUESS (low)
     args.f = progressOffset;
     *(float*)&args.hi = kFloat_84;
     args.g = kFloat_136;
@@ -116,7 +116,7 @@ long long LoadOrder_SSB::UpdateLoadingAnimation(float deltaTime /* src: GUESS (m
     } else {
         iconWidget->vf8(&args);
     }
-    UI_Text3* labelWidget = this->unk70;  // src: GUESS (low)
+    UI_Text3* labelWidget = this->usedLabel;  // src: GUESS (low)
     args.f = progress;
     args.ll = 0;
     *(unsigned*)&args.g = 0x42a00000u;
@@ -129,13 +129,13 @@ long long LoadOrder_SSB::UpdateLoadingAnimation(float deltaTime /* src: GUESS (m
 // sub_1415f2b90: calls vslot+0x10 on the four sub-objects at this+0x58/0x60/0x68/0x70; the last call's result is returned.
 long long LoadOrder_SSB::Shutdown() {
     SKD_FN(1415f2b90);
-    void* sub58 = this->unk58;  // src: GUESS (medium)
+    void* sub58 = this->backgroundImage;  // src: GUESS (medium)
     (*(void (**)(void*))(*(char**)sub58 + 0x10))(sub58);
-    UI_image* sub60 = this->unk60;  // src: GUESS (medium)
+    UI_image* sub60 = this->usedBar;  // src: GUESS (medium)
     sub60->vf2();
-    UI_image* sub68 = this->unk68;  // src: GUESS (medium)
+    UI_image* sub68 = this->pendingBar;  // src: GUESS (medium)
     sub68->vf2();
-    UI_Text3* sub70 = this->unk70;  // src: GUESS (medium)
+    UI_Text3* sub70 = this->usedLabel;  // src: GUESS (medium)
     return sub70->vf2();
 }
 
@@ -147,12 +147,12 @@ void** LoadOrder_SSB::UpdateLayout() {
     s64 totalRaw = this->unk80;  // src: GUESS (medium)
     double total = totalRaw;  // src: GUESS (medium)
     if (totalRaw < 0) total = total + 1.844674407370955e19;
-    s64 partRaw = this->unk88;  // src: GUESS (medium)
-    double scale = this->unkB0;  // src: GUESS (medium)
+    s64 partRaw = this->selectedSize;  // src: GUESS (medium)
+    double scale = this->barWidth;  // src: GUESS (medium)
     double invTotal = 1.0 / total;  // src: GUESS (medium)
     double part = partRaw;  // src: GUESS (medium)
     if (partRaw < 0) part = part + 1.844674407370955e19;
-    s64 remRaw = this->unk90;  // src: GUESS (medium)
+    s64 remRaw = this->freeSpace;  // src: GUESS (medium)
     double spanA = part * invTotal * scale;  // src: GUESS (low)
     double rem = remRaw;  // src: GUESS (medium)
     if (remRaw < 0) rem = rem + 1.844674407370955e19;
@@ -164,7 +164,7 @@ void** LoadOrder_SSB::UpdateLayout() {
         offset = offset + extra;
         spanA = spanA - extra;
     }
-    UI_image* rect = this->unk60;  // src: GUESS (medium)
+    UI_image* rect = this->usedBar;  // src: GUESS (medium)
     float offsetF = offset;  // src: GUESS (low)
     float left = rect->left;  // src: GUESS (medium)
     int top = *(int*)&rect->top;  // src: GUESS (medium)
@@ -197,20 +197,20 @@ void** LoadOrder_SSB::UpdateLayout() {
         rect->vf8(&leftEdge);
     }
     StorageSpaceBar_FormatUsage(this);
-    UI_image* rect2 = this->unk60;  // src: GUESS (medium)
+    UI_image* rect2 = this->usedBar;  // src: GUESS (medium)
     int top2 = (*(int*)&rect2->top);  // src: GUESS (medium)
     int bottom2 = (*(int*)&rect2->bottom);  // src: GUESS (medium)
-    if (this->unk98) {
-        this->unk68->red = 0.21f;
-        this->unk68->green = 0.21f;
-        this->unk68->blue = 0.21f;
+    if (this->hasEnoughSpace) {
+        this->pendingBar->red = 0.21f;
+        this->pendingBar->green = 0.21f;
+        this->pendingBar->blue = 0.21f;
     } else {
-        spanA = this->unkB0 - (double)(float)(edgeA - left) - 10.0;
-        this->unk68->red = 0.56f;
-        this->unk68->green = 0.06f;
-        this->unk68->blue = 0.06f;
+        spanA = this->barWidth - (double)(float)(edgeA - left) - 10.0;
+        this->pendingBar->red = 0.56f;
+        this->pendingBar->green = 0.06f;
+        this->pendingBar->blue = 0.06f;
     }
-    UI_image* other = this->unk68;  // src: GUESS (medium)
+    UI_image* other = this->pendingBar;  // src: GUESS (medium)
     leftEdge = edgeA;
     topEdge = top2;
     bottomEdge = bottom2;

@@ -824,7 +824,7 @@ void BipedAnim::LoadBipedParts(float weightOverride, char force) {
                         }
                         dest[len - 5] = '0';
                         if (BSModelDB_Demand_c8fe0(dest, (char**)&handle2, &args2) == 0) {
-                            char* n = (char*)handle2->unk28;
+                            char* n = (char*)handle2->resource;
                             char* old = modelNode;
                             if (old != n) {
                                 if (n)
@@ -844,7 +844,7 @@ void BipedAnim::LoadBipedParts(float weightOverride, char force) {
                     } else {
                         dest[len - 5] = '1';
                         if (BSModelDB_Demand_c8fe0(dest, (char**)&handle2, &args2) == 0) {
-                            char* n = (char*)handle2->unk28;
+                            char* n = (char*)handle2->resource;
                             if (n) {
                                 niAddRef(n);
                                 other = n;

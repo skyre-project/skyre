@@ -31,9 +31,9 @@ extern "C" void sub_140cf6e60(GFxValue* self) {
         goto done;
     if (valueType <= 7) {
         Struct_140cf58e0* p = (Struct_140cf58e0*)GASObjectInterface_ToASObject_14790((*(void**)&self->Value));
-        int c = p->unk10;
+        int c = p->refCount;
         if (c & 0x3FFFFFF) {
-            p->unk10 = c - 1;
+            p->refCount = c - 1;
             GRefCountBaseGC_323_ReleaseInternal(p);
             self->pObjectInterface = 0;
             return;

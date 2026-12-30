@@ -74,18 +74,18 @@ extern "C" void sub_140d90240(GFxEditTextCharacter* self /* src: GUESS (high) */
 
     Struct_140d8f0a0* state2 = (Struct_140d8f0a0*)self->textDocView;  // src: GUESS (medium)
     if (state2->unk170 != 0) {
-        uint64_t curLen = StyledText_GetTextLength(state2->unk10);  // src: GUESS (medium)
+        uint64_t curLen = StyledText_GetTextLength(state2->styledText);  // src: GUESS (medium)
         state2 = (Struct_140d8f0a0*)self->textDocView;
         uint64_t maxLen = state2->unk170;  // src: GUESS (medium)
         if (curLen + insertLen > maxLen) {
-            uint64_t curLen2 = StyledText_GetTextLength(state2->unk10);  // src: GUESS (medium)
+            uint64_t curLen2 = StyledText_GetTextLength(state2->styledText);  // src: GUESS (medium)
             state2 = (Struct_140d8f0a0*)self->textDocView;
             insertLen = maxLen - curLen2;
         }
     }
 
     uint64_t curPos = (uint64_t)textObj->String_StartIndex;  // src: GUESS (medium)
-    if (curPos != GFxTextEditorKit_GetCursorPos((char*)state2->unk180)) {
+    if (curPos != GFxTextEditorKit_GetCursorPos((char*)state2->editorKit)) {
         char* newPos = (char*)GFxTextEditorKit_GetCursorPos((char*)((Struct_140d90240_unk118*)self->textDocView)->editorKit);  // src: GUESS (medium)
         sub_140e538a0((char*)textObj, newPos);
     }

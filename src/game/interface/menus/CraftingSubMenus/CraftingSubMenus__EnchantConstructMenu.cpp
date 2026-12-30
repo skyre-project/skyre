@@ -666,8 +666,8 @@ long long CraftingSubMenus__EnchantConstructMenu::PopulateChargeSliderData(Struc
             s.v = 0;
             s.flags = 3;
             s.d = 15.0;
-            GFxValue_ObjectInterface_SetMember((void**)ctx->unk00, (char*)ctx->unk10, str_type, &s,
-                                               (ctx->unk08 & 0x8F) == 8);
+            GFxValue_ObjectInterface_SetMember((void**)ctx->objectInterface, (char*)ctx->valueHandle, str_type, &s,
+                                               (ctx->valueType & 0x8F) == 8);
         }
         float usedCharge = 0.0f;  // src: GUESS (medium)
         float total = 0.0f;  // src: GUESS (medium)
@@ -693,16 +693,16 @@ long long CraftingSubMenus__EnchantConstructMenu::PopulateChargeSliderData(Struc
             s.v = 0;
             s.flags = 3;
             s.d = total;
-            GFxValue_ObjectInterface_SetMember((void**)ctx->unk00, (char*)ctx->unk10, str_totalCharges, &s,
-                                               (ctx->unk08 & 0x8F) == 8);
+            GFxValue_ObjectInterface_SetMember((void**)ctx->objectInterface, (char*)ctx->valueHandle, str_totalCharges, &s,
+                                               (ctx->valueType & 0x8F) == 8);
         }
         {
             SlotTag s;
             s.v = 0;
             s.flags = 3;
             s.d = usedCharge;
-            GFxValue_ObjectInterface_SetMember((void**)ctx->unk00, (char*)ctx->unk10, str_usedCharge, &s,
-                                               (ctx->unk08 & 0x8F) == 8);
+            GFxValue_ObjectInterface_SetMember((void**)ctx->objectInterface, (char*)ctx->valueHandle, str_usedCharge, &s,
+                                               (ctx->valueType & 0x8F) == 8);
             result = s.flags >> 6;
         }
         if (this->sliderEnchantmentIndex != -1) {
@@ -710,8 +710,8 @@ long long CraftingSubMenus__EnchantConstructMenu::PopulateChargeSliderData(Struc
             s.v = 0;
             s.flags = 2;
             *(unsigned char*)&s.d = 1;
-            GFxValue_ObjectInterface_SetMember((void**)ctx->unk00, (char*)ctx->unk10, str_sliderShown, &s,
-                                               (ctx->unk08 & 0x8F) == 8);
+            GFxValue_ObjectInterface_SetMember((void**)ctx->objectInterface, (char*)ctx->valueHandle, str_sliderShown, &s,
+                                               (ctx->valueType & 0x8F) == 8);
             result = s.flags >> 6;
         }
     }

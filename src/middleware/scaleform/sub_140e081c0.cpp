@@ -50,7 +50,7 @@ extern "C" GFxStaticTextCharacter* sub_140e081c0(GFxStaticTextCharacter* self, c
         GFxLineStyle_dtor(((Struct_140e081c0_v2*)object)->unkD0);
         GFxFillStyle_dtor(((Struct_140e081c0_v2*)object)->unk98);
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, object->unk70);
-        void* c = object->unk48;
+        void* c = object->geometry;
         if (c)
             GFxResource_Release_2b2b0(c);
         GRefCountImplCore_dtor_f3100(&object->unk38);

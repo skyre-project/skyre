@@ -45,7 +45,7 @@ extern "C" void sub_140deb840(Struct_140deb840* table /* src: GUESS (medium) */,
     callArgs[1] = value;
     unsigned long long hashStart = key[1];  // src: GUESS (low) (hash partial)
     unsigned long long hashEnd = hashStart + 0x1003FULL * hashMiddle;  // src: GUESS (low) (hash partial)
-    ScaleformHashSetTable* buckets = table->unk00;  // src: GUESS (medium) (bucket array pointer)
+    ScaleformHashSetTable* buckets = table->table;  // src: GUESS (medium) (bucket array pointer)
     unsigned long long hash = key[0] + 0x5D02F409D62AEE81ULL * key[6] + 0xD7C3E496A311B1BFULL * key[7] + 0x9B302C28162C613FULL * key[5] + 0xFC5D1543EC5F01ULL * key[4] + 0x1003FULL * hashEnd - 0x514D9AFBC3E934FBULL;  // src: GUESS (medium) (key hash)
     if (!buckets) {
         GHashSetBase_Add(table, table, callArgs, hash);

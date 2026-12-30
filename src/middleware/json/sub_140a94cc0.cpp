@@ -247,12 +247,12 @@ extern "C" void sub_140a94cc0(Json__StyledWriter* self /* src: GUESS (medium) */
                 u64 curSize = self->unk30;
                 u64 curRes = self->unk38;
                 if (curRes - curSize < 3) {
-                    std_string_Reallocate_grow_by_append((const void**)&self->unk20, 3, 0, " : ", 3);
+                    std_string_Reallocate_grow_by_append((const void**)&self->outputText, 3, 0, " : ", 3);
                 } else {
                     self->unk30 = curSize + 3;
-                    char* dst = (char*)&self->unk20;
+                    char* dst = (char*)&self->outputText;
                     if (curRes >= 0x10) {
-                        dst = (char*)self->unk20;
+                        dst = (char*)self->outputText;
                     }
                     memmove(dst + curSize, " : ", 3);
                     dst[curSize + 3] = 0;
@@ -262,7 +262,7 @@ extern "C" void sub_140a94cc0(Json__StyledWriter* self /* src: GUESS (medium) */
                 if (it == members.last) {
                     break;
                 }
-                std_string_add_char(&self->unk20, ',');
+                std_string_add_char(&self->outputText, ',');
                 Json_StyledWriter_writeCommentAfterValueOnSameLine((char*)self, childValue);
             }
             Json_StyledWriter_writeCommentAfterValueOnSameLine((char*)self, childValue);

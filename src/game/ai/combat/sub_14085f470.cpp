@@ -84,14 +84,14 @@ extern "C" char sub_14085f470(Struct_14085f470_srcArr* srcArr /* src: GUESS (med
     AllocSlot alloc;  // src: GUESS (medium) allocator functor
 
     count = srcArr->count;
-    if (dstArr->unk18 >= count) {
+    if (dstArr->count >= count) {
         i = 0;
         if (!count) goto L13;
         srcCur = (char*)srcArr->entries;
         srcEnd = (char*)&((Struct_14085f470_srcPtr_el*)srcCur)[(__int64)count];
         if (srcCur != srcEnd) {
             do {
-                char* dst = (char*)((Struct_14085f470_unk08_el*)dstArr->unk08)[(__int64)i].unk00;  // src: GUESS (medium) destination element address
+                char* dst = (char*)((Struct_14085f470_unk08_el*)dstArr->entries)[(__int64)i].unk00;  // src: GUESS (medium) destination element address
                 copyElem((Struct_14085f470_copyElem_dst*)dst, (Struct_14085f470_copyElem_dst*)srcCur);
                 ++i;
                 srcCur += 0x18;
@@ -99,18 +99,18 @@ extern "C" char sub_14085f470(Struct_14085f470_srcArr* srcArr /* src: GUESS (med
             count = srcArr->count;
         }
         // Grow destination only when it is smaller than the copied count.
-        if (!count || (dstCount = dstArr->unk18, count == dstCount) || (dstCap = dstArr->unk10, count <= dstCap) || (dstCap ? (grew = BSScrapArrayAllocator_Reallocate(dstArr, count, dstCount, 0, 0, 0x18)) : (grew = BSScrapArrayAllocator_Allocate(dstArr, count, 0x18)), grew)) {
+        if (!count || (dstCount = dstArr->count, count == dstCount) || (dstCap = dstArr->capacity, count <= dstCap) || (dstCap ? (grew = BSScrapArrayAllocator_Reallocate(dstArr, count, dstCount, 0, 0, 0x18)) : (grew = BSScrapArrayAllocator_Allocate(dstArr, count, 0x18)), grew)) {
         L13:
-            dstArr->unk18 = count;
+            dstArr->count = count;
         }
         return 1;
     }
 
-    oldCap = dstArr->unk10;
+    oldCap = dstArr->capacity;
     if (oldCap >= count || (alloc.vt = (void**)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable,
                             alloc.owner = (char*)dstArr,
-                            (ret = BSTArrayBase_SetAllocSize(&dstArr->unk18, &alloc.vt, oldCap, count, 0x18)) != 0)) {
-        dstLen = dstArr->unk18;
+                            (ret = BSTArrayBase_SetAllocSize(&dstArr->count, &alloc.vt, oldCap, count, 0x18)) != 0)) {
+        dstLen = dstArr->count;
         k = 0;
         srcCount2 = srcArr->count;
         if (!srcCount2) return 1;
@@ -122,8 +122,8 @@ extern "C" char sub_14085f470(Struct_14085f470_srcArr* srcArr /* src: GUESS (med
             if (k >= dstLen) {
                 alloc.vt = (void**)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
                 alloc.owner = (char*)dstArr;
-                unsigned r = BSTArrayBase_AddUninitialized(&dstArr->unk18, &alloc.vt,  // src: GUESS (medium) slot index or 0xFFFFFFFF on failure
-                                                           dstArr->unk10, 0x18);
+                unsigned r = BSTArrayBase_AddUninitialized(&dstArr->count, &alloc.vt,  // src: GUESS (medium) slot index or 0xFFFFFFFF on failure
+                                                           dstArr->capacity, 0x18);
                 alloc.vt = (void**)BSTArrayBase_IAllocatorFunctor_vftable;
                 if (r == 0xFFFFFFFFu) goto next;
                 idx = r;
@@ -131,7 +131,7 @@ extern "C" char sub_14085f470(Struct_14085f470_srcArr* srcArr /* src: GUESS (med
                 idx = k;
                 k++;
             }
-            copyElem((Struct_14085f470_copyElem_dst*)((Struct_14085f470_unk08_el*)dstArr->unk08)[(__int64)idx].unk00, (Struct_14085f470_copyElem_dst*)srcPtr);
+            copyElem((Struct_14085f470_copyElem_dst*)((Struct_14085f470_unk08_el*)dstArr->entries)[(__int64)idx].unk00, (Struct_14085f470_copyElem_dst*)srcPtr);
         next:
             srcPtr += 0x18;
         } while (srcPtr != srcEndB);

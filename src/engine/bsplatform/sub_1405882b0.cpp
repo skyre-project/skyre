@@ -79,7 +79,7 @@ extern "C" void sub_1405882b0(MarketplaceContentRecord* self) {
     StrRec& strB = scratch.rec.s2;    // retail: the second string is v9+0x18 (rsp0-0x1b0)  // src: GUESS (medium) second string slot
     strB.s = 0;
     strB.c = 0;
-    srcStr = (char*)self->unkE8;
+    srcStr = (char*)self->contentId;
     if (!srcStr) srcStr = str_Empty_19;
     STEP(BSString_Set_0d710((BSStr*)&strB.s, srcStr, 0));
 

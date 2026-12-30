@@ -10,8 +10,8 @@ extern "C" void sub_140e1f980(void* self) {
     if (b->unk1C == 0)
         return;
 
-    int8_t* buf = *(int8_t**)b->unk00;
-    uint32_t pos = b->unk08;
+    int8_t* buf = *(int8_t**)b->byteSource;
+    uint32_t pos = b->readPosition;
     int32_t b0 = buf[pos];
     int32_t val1 = b0 >> 1;
     uint32_t step1;
@@ -23,10 +23,10 @@ extern "C" void sub_140e1f980(void* self) {
         step1 = 1;
     }
     b->unk14 = val1;
-    b->unk08 += step1;
+    b->readPosition += step1;
 
-    int8_t* buf2 = *(int8_t**)b->unk00;
-    uint32_t pos2 = b->unk08;
+    int8_t* buf2 = *(int8_t**)b->byteSource;
+    uint32_t pos2 = b->readPosition;
     int32_t c0 = buf2[pos2];
     int32_t val2 = c0 >> 1;
     uint32_t step2 = 1;
@@ -36,19 +36,19 @@ extern "C" void sub_140e1f980(void* self) {
         val2 = (c1 << 7) | (val2 & 0x7F);
     }
     b->unk18 = val2;
-    b->unk08 += step2;
+    b->readPosition += step2;
 
-    b->unk08 += ReadVarLengthUInt(self, b->unk08, &b->unk20);
-    b->unk24 = b->unk08;
+    b->readPosition += ReadVarLengthUInt(self, b->readPosition, &b->edgeCount);
+    b->edgesPosition = b->readPosition;
 
-    uint32_t v = b->unk20;
+    uint32_t v = b->edgeCount;
     b->unk28 = 1;
     if (v & 1) {
         uint32_t shifted = v >> 1;
-        b->unk24 = shifted;
-        b->unk24 += ReadVarLengthUInt(self, shifted, &b->unk20);
-        v = b->unk20;
+        b->edgesPosition = shifted;
+        b->edgesPosition += ReadVarLengthUInt(self, shifted, &b->edgeCount);
+        v = b->edgeCount;
         b->unk28 = 0;
     }
-    b->unk20 = v >> 1;
+    b->edgeCount = v >> 1;
 }

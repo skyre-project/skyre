@@ -21,7 +21,7 @@ extern "C" void* sub_140c60110(hkDataObjectDict* self /* src: LE_MAP */, long lo
     Out o;
     hkDataObjectDict_writeAccess(self, &o, key, 3);
     long long idx = o.v6;
-    char* result = (char*)self->unk18;
+    char* result = (char*)self->memberEntries;
     ((Struct_140c60110_result_el*)result)[idx].unk08 = value;
     return result;
 }

@@ -16,9 +16,9 @@ extern "C" char DAT_1432207d8[];
 
 extern "C" int sub_140606460(Struct_140605670* self /* src: GUESS (high) */) {
     char lastResult;  // src: GUESS (medium) (value of the final lookup, returned as the result)
-    *(char*)&self->unkC0 |= TranslateUIString(self, str_SaveGameMissingUnownedContent, g_ReleaseStaticCachedPointer_data);
-    *(char*)&self->unkC0 |= TranslateUIString(self, str_SaveGameUnownedContinue, g_ReleaseStaticBuffer_92cd0_data);
+    *(char*)&self->isTextTranslated |= TranslateUIString(self, str_SaveGameMissingUnownedContent, g_ReleaseStaticCachedPointer_data);
+    *(char*)&self->isTextTranslated |= TranslateUIString(self, str_SaveGameUnownedContinue, g_ReleaseStaticBuffer_92cd0_data);
     lastResult = TranslateUIString(self, str_Downloading, g_Static_ReleaseGlobalObject_data);
-    *(char*)&self->unkC0 |= lastResult;
+    *(char*)&self->isTextTranslated |= lastResult;
     return (char)(lastResult);
 }

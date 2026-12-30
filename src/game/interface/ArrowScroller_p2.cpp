@@ -38,7 +38,7 @@ void ArrowScroller::sub_1415ebed0(Struct_1415ebed0* fn__p) {
     c.ptr = 0;
     Struct_1415ebed0_impl* impl = (Struct_1415ebed0_impl*)fn->unk38;  // src: GUESS (medium)
     if (impl != 0) c.ptr = ((void* (*)(void*, void*))(((void**)impl->unk00))[0])(impl, c.buf);
-    UI_Button3_AddCallback(this->unk60, &c);
+    UI_Button3_AddCallback(this->button, &c);
     impl = (Struct_1415ebed0_impl*)fn->unk38;
     if (impl != 0) {
         // impl == fn means the callable is stored inline in fn, so it must not be freed

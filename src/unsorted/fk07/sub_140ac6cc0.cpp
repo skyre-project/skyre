@@ -4,6 +4,6 @@
 #include <stdint.h>
 
 extern "C" uint64_t sub_140ac6cc0(hkbRagdollDriver* self) {
-    ((char*)&self->unkC8)[2] = 1;
+    ((char*)&self->isPowered)[2] = 1;
     return self->ragdollPoseWS;
 }

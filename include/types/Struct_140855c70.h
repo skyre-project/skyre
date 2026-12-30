@@ -23,16 +23,16 @@ struct Struct_140855c70 {
     unsigned char _pad_58[0x8];
     uint32_t unk60;                           // 60  std::uint32_t
     unsigned char _pad_64[0x4];
-    float unk68;                              // 68
+    float lastThreatListChangeTime;           // 68  // src: GUESS (confidence: medium) (set to the AI timer when the anticipated threats differ)
     unsigned char _pad_6C[0x8];
     float unk74;                              // 74  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
     float unk78;                              // 78
     unsigned char _pad_7C[0x1C];
-    void* unk98;                              // 98
+    void* combatController;                   // 98  // src: GUESS (confidence: medium) (read as the combat controller that owns this state)
     unsigned char _pad_A0[0x4];
-    float unkA4;                              // A4
+    float lastStrengthUpdateTime;             // A4  // src: GUESS (confidence: medium) (AI timer at the last combat strength update)
     float combatStrengthUpdateTime;           // A8  // src: EXE +0xA8 (old: unkA8)
-    float unkAC;                              // AC
+    float lastThreatRatioUpdateTime;          // AC  // src: GUESS (confidence: medium) (AI timer at the last threat ratio update)
     float combatThreatRatioUpdateTime;        // B0  // src: EXE +0xB0 (old: unkB0)
     float unkB4;                              // B4
     float combatThreatUpdateTimeMax;          // B8  // src: EXE +0xB8 (old: unkB8)
@@ -48,13 +48,13 @@ static_assert(offsetof(Struct_140855c70, unk38) == 0x38, "Struct_140855c70 layou
 static_assert(offsetof(Struct_140855c70, unk4C) == 0x4C, "Struct_140855c70 layout");
 static_assert(offsetof(Struct_140855c70, unk50) == 0x50, "Struct_140855c70 layout");
 static_assert(offsetof(Struct_140855c70, unk60) == 0x60, "Struct_140855c70 layout");
-static_assert(offsetof(Struct_140855c70, unk68) == 0x68, "Struct_140855c70 layout");
+static_assert(offsetof(Struct_140855c70, lastThreatListChangeTime) == 0x68, "Struct_140855c70 layout");
 static_assert(offsetof(Struct_140855c70, unk74) == 0x74, "Struct_140855c70 layout");
 static_assert(offsetof(Struct_140855c70, unk78) == 0x78, "Struct_140855c70 layout");
-static_assert(offsetof(Struct_140855c70, unk98) == 0x98, "Struct_140855c70 layout");
-static_assert(offsetof(Struct_140855c70, unkA4) == 0xA4, "Struct_140855c70 layout");
+static_assert(offsetof(Struct_140855c70, combatController) == 0x98, "Struct_140855c70 layout");
+static_assert(offsetof(Struct_140855c70, lastStrengthUpdateTime) == 0xA4, "Struct_140855c70 layout");
 static_assert(offsetof(Struct_140855c70, combatStrengthUpdateTime) == 0xA8, "Struct_140855c70 layout");
-static_assert(offsetof(Struct_140855c70, unkAC) == 0xAC, "Struct_140855c70 layout");
+static_assert(offsetof(Struct_140855c70, lastThreatRatioUpdateTime) == 0xAC, "Struct_140855c70 layout");
 static_assert(offsetof(Struct_140855c70, combatThreatRatioUpdateTime) == 0xB0, "Struct_140855c70 layout");
 static_assert(offsetof(Struct_140855c70, unkB4) == 0xB4, "Struct_140855c70 layout");
 static_assert(offsetof(Struct_140855c70, combatThreatUpdateTimeMax) == 0xB8, "Struct_140855c70 layout");

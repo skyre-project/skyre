@@ -119,7 +119,7 @@ unsigned char CombatAimController::GetRelationshipToTarget() {
         unsigned entryVal = curVal ? entry->targetHandle : (curVal = entry->targetHandle);  // src: GUESS (low)
         if (entryVal == curVal) {
             // Early out: relation flag stored on the entry's linked object.
-            return ((CombatState*)entry->state)->unk09;
+            return ((CombatState*)entry->state)->targetAllAroundLOS;
         }
         if (entry->cacheCount != 0) {
             actorA = (char*)entry->cachedAttacker;
@@ -200,7 +200,7 @@ unsigned char CombatAimController::GetTargetRelationship() {
         unsigned mode = this->targetHandle;  // src: GUESS (low)
         unsigned cmp = mode ? ai->targetHandle : (mode = ai->targetHandle);  // src: GUESS (low)
         if (cmp == mode) {
-            return ((CombatState*)ai->state)->unk07;
+            return ((CombatState*)ai->state)->isTargetVisible;
         }
         if (ai->cacheCount != 0) {
             obj1 = ai->cachedAttacker;

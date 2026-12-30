@@ -95,18 +95,18 @@ void BShkbHkxDB__QueuedHandles::LoadAnimEventResource(unsigned* resId /* src: GU
 label15:
     if (held) {
         Struct_140bc5630_resMgr* resMgr = (Struct_140bc5630_resMgr*)BSResource_EntryDB_BShkbHkxDB_pInstance;  // src: GUESS (medium) -- resource manager
-        long stateWord = held->unk0C;  // src: GUESS (medium) -- state word
+        long stateWord = held->stateAndRefCount;  // src: GUESS (medium) -- state word
         long expected;  // src: GUESS (low) -- last observed state
         do {
             for (;;) {
                 expected = stateWord;
                 if (stateWord == 0x30000001)
                     break;
-                stateWord = _InterlockedCompareExchange((volatile long*)&held->unk0C, stateWord - 1, stateWord);
+                stateWord = _InterlockedCompareExchange((volatile long*)&held->stateAndRefCount, stateWord - 1, stateWord);
                 if (stateWord == expected)
                     return;
             }
-            stateWord = _InterlockedCompareExchange((volatile long*)&held->unk0C, 0x40000000, 0x30000001);
+            stateWord = _InterlockedCompareExchange((volatile long*)&held->stateAndRefCount, 0x40000000, 0x30000001);
         } while (stateWord != 0x30000001);
         BSResource_EntryQueue_Push_c8620(&resMgr->unk1F8, outHandle, resMgr->unk228 + 1);
     }

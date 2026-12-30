@@ -4,16 +4,16 @@
 extern "C" void GArrayDataBase_Reserve_339a0(Struct_140e339a0*, void*, unsigned long long);
 extern "C" void sub_140e33ae0(Struct_140e339a0* self, size_t newSize /* src: GUESS (high); src: SCALEFORM_SDK (declared UPInt) */) {
     // self is not BSScaleformMovieLoadTask: its header has int32 at +8, but this code treats +8 as a 64-bit size.
-    if (newSize < self->unk08) {
-        if (newSize < ((unsigned long long)self->unk10 >> 1)) {
+    if (newSize < self->size) {
+        if (newSize < ((unsigned long long)self->capacity >> 1)) {
             GArrayDataBase_Reserve_339a0(self, self, newSize);
-            self->unk08 = newSize;
+            self->size = newSize;
             return;
         }
-    } else if ((unsigned long long)self->unk10 <= newSize) {
+    } else if ((unsigned long long)self->capacity <= newSize) {
         GArrayDataBase_Reserve_339a0(self, self, (newSize >> 2) + newSize);
-        self->unk08 = newSize;
+        self->size = newSize;
         return;
     }
-    self->unk08 = newSize;
+    self->size = newSize;
 }

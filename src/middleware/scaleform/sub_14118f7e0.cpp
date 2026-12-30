@@ -7,25 +7,25 @@
 #include "global_names.h"  // global names
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void sub_14118f7e0(Struct_14118f7e0* object /* src: GUESS (low) */, Struct_14118f7e0* heapOwner /* src: GUESS (medium) */, unsigned __int64 newCapacity /* src: GUESS (medium) */) {
-    __int64 unk00 = object->unk00;
+    __int64 unk00 = object->items;
     if (newCapacity == 0) {
         if (unk00) {
             void* o = GMemory_pGlobalHeap;
             ((GMemoryHeap*)o)->vtbl->Free((GMemoryHeap*)o, (void*)(unk00));
-            object->unk00 = 0;
+            object->items = 0;
         }
-        object->unk10 = 0;
+        object->capacity = 0;
         return;
     }
     void* o = GMemory_pGlobalHeap;
     unsigned __int64 unk10 = (newCapacity + 3) & ~(unsigned __int64)3;
     unsigned __int64 byteCount = 8 * unk10;
     if (unk00) {
-        object->unk00 = (__int64)((GMemoryHeap*)o)->vtbl->Realloc((GMemoryHeap*)o, (void*)unk00, byteCount);
-        object->unk10 = unk10;
+        object->items = (__int64)((GMemoryHeap*)o)->vtbl->Realloc((GMemoryHeap*)o, (void*)unk00, byteCount);
+        object->capacity = unk10;
         return;
     }
     int allocInfo = 2;
-    object->unk00 = (__int64)((GMemoryHeap*)o)->vtbl->AllocAutoHeap_E((GMemoryHeap*)o, heapOwner, byteCount, &allocInfo);
-    object->unk10 = unk10;
+    object->items = (__int64)((GMemoryHeap*)o)->vtbl->AllocAutoHeap_E((GMemoryHeap*)o, heapOwner, byteCount, &allocInfo);
+    object->capacity = unk10;
 }

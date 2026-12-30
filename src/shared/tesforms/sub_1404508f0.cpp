@@ -20,17 +20,17 @@ extern "C" long long sub_1404508f0(u64* keyPtr /* src: GUESS (medium) */) {
     Struct_1404524f0* self = BSTSingletonImplicit_QInstance_50ac0();  // src: GUESS (medium)
     unsigned hash;  // src: GUESS (medium)
     BSCRC32_CRC_8Bytes(&hash, *keyPtr);
-    char* buckets = (char*)self->unk1820;  // src: GUESS (medium)
+    char* buckets = (char*)self->buckets;  // src: GUESS (medium)
     if (!buckets)
         return 0;
     // Each bucket entry is 24 bytes: key, value, next-link.
-    Struct_1404508f0_entry* entry = (Struct_1404508f0_entry*)(buckets + (unsigned long long)(hash & (self->unk0C - 1)) * 3 * 8);  // src: GUESS (medium)
+    Struct_1404508f0_entry* entry = (Struct_1404508f0_entry*)(buckets + (unsigned long long)(hash & (self->bucketCount - 1)) * 3 * 8);  // src: GUESS (medium)
     if (!entry->next)
         return 0;
     // Walk the chain until the stored key matches; stop at the chain sentinel.
     while (entry->unk00 != *keyPtr) {
         entry = (Struct_1404508f0_entry*)entry->next;
-        if ((char*)entry == (char*)self->unk18)
+        if ((char*)entry == (char*)self->endMarker)
             return 0;
     }
     BSTDerivedCreator* value = (BSTDerivedCreator*)entry->unk08;  // src: GUESS (medium)

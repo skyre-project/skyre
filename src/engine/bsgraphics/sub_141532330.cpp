@@ -9,7 +9,7 @@ extern "C" char DAT_141b42a58[];
 
 extern "C" long long sub_141532330(Struct_141530e60* constants /* src: GUESS (low) */) {
     BSGraphics_Create3DTexture(BSGraphics_gRenderer, 0u, str_VOLUMETRICLIGHTINGACCUMULATION,
-                               *(int*)&constants->unk30, ((int*)&constants->unk30)[1], constants->unk38, 0, 0x36);
+                               *(int*)&constants->gridWidthHeight, ((int*)&constants->gridWidthHeight)[1], constants->gridDepth, 0, 0x36);
     return BSGraphics_Create3DTexture(BSGraphics_gRenderer, 1u, str_VOLUMETRICLIGHTINGACCUMULATIONCOPY,
-                                      *(int*)&constants->unk30, ((int*)&constants->unk30)[1], constants->unk38, 0, 0x36);
+                                      *(int*)&constants->gridWidthHeight, ((int*)&constants->gridWidthHeight)[1], constants->gridDepth, 0, 0x36);
 }

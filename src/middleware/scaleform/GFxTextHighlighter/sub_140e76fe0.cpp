@@ -29,16 +29,16 @@ extern "C" void Scaleform_Render_Text_HighlighterPosIterator_InitCurDesc(Struct_
 
 extern "C" void* sub_140e76fe0(Struct_140e77090* vtbl /* src: GUESS (medium) */, Struct_140e75ee0* self /* src: GUESS (high) object base is the second argument */, Opaque_140e76fe0_owner* owner /* src: GUESS (low) */, Opaque_140e76fe0_handle* handle /* src: GUESS (low) */) {
     self->unk00 = vtbl;
-    *(void**)&self->unk08 = owner;
-    *(void**)&self->unk10 = handle;
+    *(void**)&self->currentPos = owner;
+    *(void**)&self->endPos = handle;
     self->unk20 = 0;
-    self->unk30 = 0;
-    self->unk38 = 0;
+    self->descStartPos = 0;
+    self->descLength = 0;
     self->unk40 = 0;
     self->unk18 = -1;
     self->unk28 = -1;
-    self->unk48 = 0;
-    self->unk50 = 0;
+    self->textColor = 0;
+    self->highlightFlags = 0;
     Scaleform_Render_Text_HighlighterPosIterator_InitCurDesc(self);  // src: GUESS (low)
     return self;  // src: GUESS (low)
 }

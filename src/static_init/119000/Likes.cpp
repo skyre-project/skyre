@@ -35,7 +35,7 @@ void* Likes::Construct(void* parentWidget /* src: GUESS (medium) */) {
             *(void**)a = &UI_image3_vftable;
             child1 = (void*)a;
         }
-        this->unk58 = child1;
+        this->icon = child1;
 
         UI_Text3* b = (UI_Text3*)MMAlloc(0xf8);
         void* child2 = 0;
@@ -49,7 +49,7 @@ void* Likes::Construct(void* parentWidget /* src: GUESS (medium) */) {
             rect.a = 0.0f; rect.b = 0.0f; rect.c = 1.0f; rect.d = 1.0f;
             child2 = UI_Text3_ctor((void*)b, (void*)this, &s, 0, &rect);
         }
-        *(void**)&this->unk60 = child2;
+        *(void**)&this->label = child2;
 
         this->unk50 = 0x10;
     } catch (...) {

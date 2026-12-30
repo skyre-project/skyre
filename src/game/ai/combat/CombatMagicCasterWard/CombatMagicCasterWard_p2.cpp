@@ -107,7 +107,7 @@ unsigned char CombatMagicCasterWard::CheckShouldEquip(CombatController* apCombat
             if (CombatUtilities_IsInAttackRange(weaponObj, (TESObjectREFR*)targetObj, fCombatMagicWardAttackRangeDistance)) {
                 float x = apMagicItem->tacticalDuration;  // src: GUESS (medium) (float compared against two thresholds)
                 if (x > fCombatMagicDefaultLongDuration) {
-                    result = ((CombatState*)apCombatController->state)->unk05;
+                    result = ((CombatState*)apCombatController->state)->isTargetDetected;
                 } else if (x > fCombatMagicDefaultShortDuration) {
                     result = CombatState_CheckTargetEngaged(apCombatController->state);
                 } else {

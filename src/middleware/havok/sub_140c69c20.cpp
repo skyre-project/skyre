@@ -133,7 +133,7 @@ extern "C" void* sub_140c69c20(Struct_140c68730* self /* src: GUESS (medium) */,
         currentTag = hkBinaryTagfileReader_ReadPackedInt((char*)self);
     if (currentTag == 5) {
         int packedInt = ReadPackedInt((char*)self);
-        hkRefPtr_ctor(objectOut, ((void**)self->unk60)[packedInt]);
+        hkRefPtr_ctor(objectOut, ((void**)self->dataObjects)[packedInt]);
         return objectOut;
     }
     if (currentTag == 6) {
@@ -141,43 +141,43 @@ extern "C" void* sub_140c69c20(Struct_140c68730* self /* src: GUESS (medium) */,
         return objectOut;
     }
     if (!className)
-        className = ((char**)self->unk38)[(int)ReadPackedInt((char*)self)];
+        className = ((char**)self->dataClasses)[(int)ReadPackedInt((char*)self)];
     long long classHandle[2];
     hkDataClass_ctor(classHandle, className);
     long long allocSz = (int)hkDataClass_getNumMembers(classHandle);
     long long argPair[2];
     {
-        char* o = (char*)self->unk28;
+        char* o = (char*)self->objectFactory;
         void* rawObject = (*(void* (**)(char*, void*))(*(char**)o + 0x20))(o, classHandle);
         hkRefPtr_ctor(argPair, rawObject);
     }
     int tagOffset = currentTag - 3;
     if (tagOffset) {
         if (tagOffset == 1) {
-            long long unk68 = self->unk68;
+            long long unk68 = self->dataObjectCount;
             long long objectHandle = argPair[0];
-            if (self->unk68 == (int)(self->unk6C & 0x3fffffff))
-                hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, &self->unk60, 8);
-            int idx = self->unk68;
-            ((long long*)self->unk60)[idx] = objectHandle;
-            self->unk68 = idx + 1;
-            long long index = hkMapBase_findKey(&self->unk70, unk68);
+            if (self->dataObjectCount == (int)(self->unk6C & 0x3fffffff))
+                hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, &self->dataObjects, 8);
+            int idx = self->dataObjectCount;
+            ((long long*)self->dataObjects)[idx] = objectHandle;
+            self->dataObjectCount = idx + 1;
+            long long index = hkMapBase_findKey(&self->forwardReferences, unk68);
             long long savedIndex = index;
             if ((int)index <= self->unk7C) {
                 int innerIndex = 0;
-                Struct_140c68b00* object = (Struct_140c68b00*)ARRAY_ELEMENT(Struct_140c69c20_unk70_el, self->unk70, (int)index)->forwardReferences;
-                if (object->unk08 > 0) {
+                Struct_140c68b00* object = (Struct_140c68b00*)ARRAY_ELEMENT(Struct_140c69c20_unk70_el, self->forwardReferences, (int)index)->forwardReferences;
+                if (object->arraySlotCount > 0) {
                     do {
-                        hkDataArray_Value_assign((char*)&((Struct_140c69c20_a0_el*)object->unk00)[innerIndex++], argPair);
-                    } while (innerIndex < object->unk08);
+                        hkDataArray_Value_assign((char*)&((Struct_140c69c20_a0_el*)object->arraySlots)[innerIndex++], argPair);
+                    } while (innerIndex < object->arraySlotCount);
                 }
                 for (int i = 0; i < object->unk18; ++i)
-                    hkDataObject_Value_assign_const_hkDataObject(((Struct_140c69c20_unk10_el*)object->unk10)[i].unk00, argPair);
+                    hkDataObject_Value_assign_const_hkDataObject(((Struct_140c69c20_unk10_el*)object->objectMembers)[i].unk00, argPair);
                 Reader_ForwardReferences_dtor(object);
                 hkMemoryRouter* t = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                 char* r = (char*)t->heap;
                 ((hkMemoryAllocator*)r)->blockFree(object, 0x20);
-                hkMapBase_unsigned_long_long_unsigned_long_long_remove(&self->unk70, savedIndex);
+                hkMapBase_unsigned_long_long_unsigned_long_long_remove(&self->forwardReferences, savedIndex);
             }
         } else {
             // hkfix: hkStringBuf header (0x30, rbp-0x80) directly followed by its 0x200 inline buffer (rbp-0x50).

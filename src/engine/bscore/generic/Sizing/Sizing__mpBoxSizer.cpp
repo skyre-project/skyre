@@ -130,7 +130,7 @@ float Sizing__mpBoxSizer::ComputeTotalSize() {
     float sum = 0.0f;  // src: GUESS (high)
     for (; idx < (size_t)((char*)this->unk60 - elems) >> 3; ++idx) {
         Struct_1415f9d60* elem = (Struct_1415f9d60*)*(void**)(elems + 8 * idx);  // src: GUESS (medium)
-        if (((elem->unk08 >> 10) & 1) == 0)
+        if (((elem->itemFlags >> 10) & 1) == 0)
             sum = sum + Sizing_GetItemWidth(elem);  // src: GUESS (low)
         elems = (char*)this->unk58;
     }

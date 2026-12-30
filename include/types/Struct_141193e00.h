@@ -11,23 +11,23 @@
 
 struct Struct_141193e00 {
     uint64_t unk00;                           // 00  std::uint64_t
-    Struct_141193e00* unk08;                  // 08
+    Struct_141193e00* next;                   // 08  // src: GUESS (confidence: medium) (next segment of the chain)
     uint64_t unk10;                           // 10  std::uint64_t
     uint32_t unk18;                           // 18  std::uint32_t
     int32_t unk1C;                            // 1C  std::int32_t
     uint64_t unk20;                           // 20  std::uint64_t
     int64_t unk28;                            // 28  std::int64_t
     uint64_t unk30;                           // 30  std::uint64_t
-    uint64_t unk38;                           // 38  std::uint64_t
+    uint64_t memoryStart;                     // 38  std::uint64_t  // src: GUESS (confidence: medium) (start address of the segment memory)
 };
 
 static_assert(sizeof(Struct_141193e00) == 0x40, "Struct_141193e00 layout");
 static_assert(offsetof(Struct_141193e00, unk00) == 0x00, "Struct_141193e00 layout");
-static_assert(offsetof(Struct_141193e00, unk08) == 0x08, "Struct_141193e00 layout");
+static_assert(offsetof(Struct_141193e00, next) == 0x08, "Struct_141193e00 layout");
 static_assert(offsetof(Struct_141193e00, unk10) == 0x10, "Struct_141193e00 layout");
 static_assert(offsetof(Struct_141193e00, unk18) == 0x18, "Struct_141193e00 layout");
 static_assert(offsetof(Struct_141193e00, unk1C) == 0x1C, "Struct_141193e00 layout");
 static_assert(offsetof(Struct_141193e00, unk20) == 0x20, "Struct_141193e00 layout");
 static_assert(offsetof(Struct_141193e00, unk28) == 0x28, "Struct_141193e00 layout");
 static_assert(offsetof(Struct_141193e00, unk30) == 0x30, "Struct_141193e00 layout");
-static_assert(offsetof(Struct_141193e00, unk38) == 0x38, "Struct_141193e00 layout");
+static_assert(offsetof(Struct_141193e00, memoryStart) == 0x38, "Struct_141193e00 layout");

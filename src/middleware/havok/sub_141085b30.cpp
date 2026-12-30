@@ -42,16 +42,16 @@ extern "C" int sub_141085b30(hkPackedNiTriStripsData* triData /* src: GUESS (low
 
     o = (Struct_141085b30_o*)Obj(outStream);
     elemSize = 4;
-    r = Write((char*)o, &triData->unk10, 4, &elemSize, 1);
+    r = Write((char*)o, &triData->triangleCount, 4, &elemSize, 1);
     o->position += r;
 
     o = (Struct_141085b30_o*)Obj(outStream);
-    r = Write((char*)o, triData->unk20, 20 * triData->unk10, DAT_1420d2218, 7);
+    r = Write((char*)o, triData->triangles, 20 * triData->triangleCount, DAT_1420d2218, 7);
     elemSize = 4;
     o->position += r;
 
     o = (Struct_141085b30_o*)Obj(outStream);
-    r = Write((char*)o, &triData->unk14, 4, &elemSize, 1);
+    r = Write((char*)o, &triData->vertexCount, 4, &elemSize, 1);
     elemSize = 1;
     o->position += r;
 
@@ -61,7 +61,7 @@ extern "C" int sub_141085b30(hkPackedNiTriStripsData* triData /* src: GUESS (low
     o->position += r;
 
     o = (Struct_141085b30_o*)Obj(outStream);
-    unsigned int n = 3 * triData->unk14;
+    unsigned int n = 3 * triData->vertexCount;
     char* p;
     void* aux;
     if (hasWide) {
@@ -70,7 +70,7 @@ extern "C" int sub_141085b30(hkPackedNiTriStripsData* triData /* src: GUESS (low
         elemSize = 2;
         n = 2 * n;
     } else {
-        p = (char*)triData->unk28;
+        p = (char*)triData->vertices;
         aux = DAT_1420d2234;
         n = 4 * n;
     }

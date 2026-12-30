@@ -74,15 +74,15 @@ static_assert(sizeof(Struct_14073de90_home) == 0x18, "Struct_14073de90_home layo
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned key);  // 140ce2570
 
 extern "C" void sub_14073de90(Struct_14073db30* self /* src: GUESS (medium) */) {
-    unsigned oldCount = self->unk04;  // src: GUESS (medium) (old capacity)
-    Struct_14073de90_oldNodes* oldNodes = (Struct_14073de90_oldNodes*)*(char**)&self->unkD8;  // src: GUESS (medium) (old node array)
+    unsigned oldCount = self->capacity;  // src: GUESS (medium) (old capacity)
+    Struct_14073de90_oldNodes* oldNodes = (Struct_14073de90_oldNodes*)*(char**)&self->entries;  // src: GUESS (medium) (old node array)
     unsigned newCap = 2u * oldCount;  // src: GUESS (medium) (doubled capacity)
     if (!oldCount) newCap = 8;  // empty table starts at 8 slots
-    self->unk04 = newCap;
+    self->capacity = newCap;
     Struct_14073de90_inlineNodes* inlineNodes = (Struct_14073de90_inlineNodes*)&self->unk18;  // src: GUESS (medium) (inline node storage)
-    self->unk08 = newCap;  // src: GUESS (low) (free count)
-    *(char**)&self->unkD8 = (char*)inlineNodes;
-    self->unk0C = newCap;  // src: GUESS (low) (free cursor)
+    self->freeCount = newCap;  // src: GUESS (low) (free count)
+    *(char**)&self->entries = (char*)inlineNodes;
+    self->freeIndex = newCap;  // src: GUESS (low) (free cursor)
     if (inlineNodes && newCap) {
         char* clearPtr = (char*)&inlineNodes->next;  // src: GUESS (medium) (next-link field)
         do {
@@ -96,27 +96,27 @@ extern "C" void sub_14073de90(Struct_14073db30* self /* src: GUESS (medium) */) 
             if (oldNodes->next) {
                 unsigned hash;  // src: GUESS (medium) (hash of old key)
                 BSCRC32_CRC_4Bytes(&hash, *(unsigned*)oldNodes);
-                char* newNodes = (char*)self->unkD8;  // src: GUESS (medium) (new node array)
+                char* newNodes = (char*)self->entries;  // src: GUESS (medium) (new node array)
                 if (newNodes) {
-                    unsigned mask = self->unk04 - 1;  // src: GUESS (high) (capacity - 1)
+                    unsigned mask = self->capacity - 1;  // src: GUESS (high) (capacity - 1)
                     Struct_14073de90_home* home = (Struct_14073de90_home*)(newNodes + 0x18ull * (hash & mask));  // src: GUESS (medium) (home slot)
                     if (home->freeSlot) {
-                        unsigned freeCount = self->unk08;  // src: GUESS (low) (free count)
+                        unsigned freeCount = self->freeCount;  // src: GUESS (low) (free count)
                         Struct_14073de90_freeSlot* freeSlot = 0;  // src: GUESS (medium) (free slot found by scan)
                         if (freeCount) {
-                            unsigned freeCursor = self->unk0C;  // src: GUESS (low) (scan cursor)
+                            unsigned freeCursor = self->freeIndex;  // src: GUESS (low) (scan cursor)
                             do {
                                 freeCursor = (freeCursor - 1) & mask;
-                                self->unk0C = freeCursor;
+                                self->freeIndex = freeCursor;
                                 Struct_14073de90_candidate* candidate = (Struct_14073de90_candidate*)(newNodes + 0x18ull * freeCursor);  // src: GUESS (low)
                                 if (candidate->next) candidate = (Struct_14073de90_candidate*)freeSlot;
                                 freeSlot = (Struct_14073de90_freeSlot*)candidate;
                             } while (!freeSlot);
-                            self->unk08 = freeCount - 1;
+                            self->freeCount = freeCount - 1;
                         }
                         unsigned homeHash;  // src: GUESS (medium) (hash of occupant key)
                         BSCRC32_CRC_4Bytes(&homeHash, home->key);
-                        char* mainPos = newNodes + 0x18ull * ((self->unk04 - 1) & homeHash);  // src: GUESS (medium) (occupant's main slot)
+                        char* mainPos = newNodes + 0x18ull * ((self->capacity - 1) & homeHash);  // src: GUESS (medium) (occupant's main slot)
                         if ((char*)home == mainPos) {
                             // occupant is in its main slot: chain the new node behind it
                             if (freeSlot) {
@@ -143,13 +143,13 @@ extern "C" void sub_14073de90(Struct_14073db30* self /* src: GUESS (medium) */) 
                             }
                             prev->next = (char*)freeSlot;
                             memcpy(home, oldNodes, 0x18);
-                            *(unsigned long long*)&home->freeSlot = self->unk10;
+                            *(unsigned long long*)&home->freeSlot = self->sentinel;
                         }
                     } else {
                         // home slot is empty: place the node directly
                         memcpy(home, oldNodes, 0x18);
-                        *(unsigned long long*)&home->freeSlot = self->unk10;
-                        --*(int*)&self->unk08;
+                        *(unsigned long long*)&home->freeSlot = self->sentinel;
+                        --*(int*)&self->freeCount;
                     }
                 }
             }

@@ -7,10 +7,10 @@
 #include "types/TESObjectREFR.h"
 #include <intrin.h>
 extern "C" long long* sub_14017be10(Struct_14017be10* self, TESObjectREFR* newObj /* src: GUESS (medium) */) {
-    TESObjectREFR* oldObj = (TESObjectREFR*)self->unk00;  // src: GUESS (medium)
+    TESObjectREFR* oldObj = (TESObjectREFR*)self->reference;  // src: GUESS (medium)
     if (oldObj != newObj) {
         if (newObj != 0) _InterlockedIncrement((volatile long*)&newObj->_refCount);
-        self->unk00 = (long long)newObj;
+        self->reference = (long long)newObj;
         if (oldObj != 0) {
             BSHandleRefObject* subObj = &static_cast<BSHandleRefObject&>(*oldObj);  // src: GUESS (medium)
             long prevCount = _InterlockedExchangeAdd((volatile long*)&subObj->_refCount, -1);  // src: GUESS (medium)

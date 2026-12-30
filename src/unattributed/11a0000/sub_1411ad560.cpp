@@ -38,20 +38,20 @@ extern "C" char DAT_141ab89a0[];
 
 extern "C" void sub_1411ad560(Struct_14119a110* self, u64 value /* src: GUESS (medium) stored at self+0x158 */) {
     int nextCount = self->unk22C + 1;  // src: GUESS (low)
-    self->unk158 = value;
+    self->compressStream = value;
     self->unk160 = nextCount;
     do {
         // deflate(z, flush=0): emit pending output while the stream reports progress
-        if (deflate(&self->unk158, 0)) {
+        if (deflate(&self->compressStream, 0)) {
             const char* name = (char*)self->unk178;  // src: GUESS (medium)
             if (!name)
                 name = str_ZlibError;  // empty-string fallback
             png_error((PngReadContext*)self, name);
         }
-        if ((int)self->unk170 == 0) {
-            PNGReader_ProcessIDATChunk((char*)self, (unsigned char*)self->unk1B0, self->unk1B8);
-            self->unk168 = (unsigned long long)self->unk1B0;
-            self->unk170 = *(int*)&self->unk1B8;
+        if ((int)self->availableOutput == 0) {
+            PNGReader_ProcessIDATChunk((char*)self, (unsigned char*)self->compressBuffer, self->compressBufferSize);
+            self->outputCursor = (unsigned long long)self->compressBuffer;
+            self->availableOutput = *(int*)&self->compressBufferSize;
         }
     } while (self->unk160);
     // swap the two 64-bit slots at 0x1f8 / 0x200 when the first is set
@@ -61,10 +61,10 @@ extern "C" void sub_1411ad560(Struct_14119a110* self, u64 value /* src: GUESS (m
         self->unk200 = pendingHead;
     }
     png_write_finish_row((char*)self);
-    ++self->unk28C;
+    ++self->rowsSinceFlush;
     unsigned int threshold = self->unk288;  // src: GUESS (low)
     if (threshold) {
-        if (self->unk28C >= threshold)
+        if (self->rowsSinceFlush >= threshold)
             png_write_flush(self);
     }
 }

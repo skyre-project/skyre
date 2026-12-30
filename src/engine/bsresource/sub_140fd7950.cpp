@@ -12,12 +12,12 @@ extern "C" char DAT_1420b6390[];
 extern "C" long long sub_140fd7950(Struct_140fd4430* lockedTable /* src: GUESS (medium) */, Struct_140fd4430_1* key /* src: GUESS (medium) */) {
     Struct_140fd4430* const self_ = lockedTable;
     Struct_140fd4430* self = lockedTable;
-    unsigned lockWord = self_->unk1C;  // src: GUESS (medium)
+    unsigned lockWord = self_->lockState;  // src: GUESS (medium)
     unsigned spinCount = 0;  // src: GUESS (high)
     Struct_140fd4010* result = 0;  // src: GUESS (high) [retyped result -> Struct_140fd4010: GUESS (confidence: low), read off the code]
     // Spin until the lock count is taken: low 31 bits are readers, top bit is writer.
     for (;;) {
-        long prevLock = _InterlockedCompareExchange((volatile long*)&self->unk1C,  // src: GUESS (medium)
+        long prevLock = _InterlockedCompareExchange((volatile long*)&self->lockState,  // src: GUESS (medium)
                                                     (lockWord & 0x7FFFFFFF) + 1,
                                                     lockWord & 0x7FFFFFFF);
         if ((lockWord & 0x7FFFFFFF) == (unsigned)prevLock) {
@@ -39,13 +39,13 @@ extern "C" long long sub_140fd7950(Struct_140fd4430* lockedTable /* src: GUESS (
         if (node) {
             // Match the stored key (8 bytes + 4-byte tag) before handing out a reference.
             if ((char*)node != BSResource_QTombstone_deadbeef && node->unk08 == key->unk08 && node->unk00 == *(unsigned long long*)key) {
-                _InterlockedIncrement((volatile long*)&node->unk0C);
-                ++self_->unk14;
+                _InterlockedIncrement((volatile long*)&node->refCount);
+                ++self_->hitCount;
                 result = node;
             }
         }
     }
     _mm_mfence();
-    _InterlockedDecrement((volatile long*)&self->unk1C);
+    _InterlockedDecrement((volatile long*)&self->lockState);
     return (long long)result;
 }

@@ -21,13 +21,13 @@ extern "C" int sub_1411c4ee0(_A0x6854232c__FindClosestOpenEdgeFunctor* self, BSN
         V3_1411df7f0 mid /* src: GUESS (medium) */;
         *(long long*)&mid = 0;
         *(int*)&mid.z = 0;
-        BSNavmeshMath_ProjectPointOntoSegment_f8f00(&self->unk08, &edgeA, &edgeB, &mid);
+        BSNavmeshMath_ProjectPointOntoSegment_f8f00(&self->edgeDistancesAllocator, &edgeA, &edgeB, &mid);
         // squared distance from the stored point at self+8 to the computed point
         float dy /* src: GUESS (medium) */ = mid.y - self->unk0C;
         dy = dy * dy;
-        float dx /* src: GUESS (medium) */ = mid.x - self->unk08;
+        float dx /* src: GUESS (medium) */ = mid.x - self->edgeDistancesAllocator;
         dx = dx * dx;
-        float dz /* src: GUESS (medium) */ = mid.z - *(float*)&self->unk10;  // src: GUESS (confidence: medium) (read off the code: member _A0x6854232c__FindClosestOpenEdgeFunctor)
+        float dz /* src: GUESS (medium) */ = mid.z - *(float*)&self->edgeDistances;  // src: GUESS (confidence: medium) (read off the code: member _A0x6854232c__FindClosestOpenEdgeFunctor)
         dz = dz * dz;
         float distSq /* src: GUESS (medium) */ = (dy + dx) + dz;
         // keep only the closer candidate
@@ -35,7 +35,7 @@ extern "C" int sub_1411c4ee0(_A0x6854232c__FindClosestOpenEdgeFunctor* self, BSN
             self->closestDistanceSq = distSq;
             u64 recordId /* src: GUESS (low) */ = BSNavmesh_QNavmeshInfo((char*)target);
             *(unsigned long long*)&self->unk18 = recordId;
-            *(unsigned short*)&self->unk20 = tri;
+            *(unsigned short*)&self->edgeDistanceCount = tri;
             self->closestEdgeIndex = c;
             self->closestPoint.x = mid.x;
             self->closestPoint.z = mid.z;

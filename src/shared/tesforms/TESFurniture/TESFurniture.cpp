@@ -797,7 +797,7 @@ TESFurniture* TESFurniture::FindOccupiedEntryPoint(Struct_140303cc0* ctx) {
             BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handle, &obj);
             bool setSlot = false;  // src: GUESS (medium)
             if (obj) {
-                if (obj == (char*)ctx->unk00) {
+                if (obj == (char*)ctx->occupant) {
                     keepScanning = 0;
                     setSlot = true;
                 }
@@ -810,23 +810,23 @@ TESFurniture* TESFurniture::FindOccupiedEntryPoint(Struct_140303cc0* ctx) {
                     BSPointerHandleManagerInterface_GetSmartPointer_676c0(sub_1401824d0(sourceObj, &tmp, slot), &sourceRef);
                     if (sourceRef) {
                         got = true;
-                        if (sourceRef == (char*)ctx->unk00) {
-                            ctx->unk10 = slot;
+                        if (sourceRef == (char*)ctx->occupant) {
+                            ctx->markerIndex = slot;
                             keepScanning = 0;
                         }
                         release(sourceRef);
                     }
                 }
                 if (!got) {
-                    if (ctx->unk00) {
+                    if (ctx->occupant) {
                         BGSKeyword* form = (BGSKeyword*)TESFurniture_FindEntryPointValue((char*)((TESObjectREFR*)ctx->unk08)->data.objectReference, slot);  // src: GUESS (medium)
                         if (form) {
-                            TESObjectREFR* target = (TESObjectREFR*)ctx->unk00;  // src: GUESS (high)
+                            TESObjectREFR* target = (TESObjectREFR*)ctx->occupant;  // src: GUESS (high)
                             if (target->HasKeywordHelper(form)) {
                                 keepScanning = 0;
                                 setSlot = true;
                             }
-                        } else if (ctx->unk10 == -1) {
+                        } else if (ctx->markerIndex == -1) {
                             setSlot = true;
                         }
                     } else {
@@ -835,7 +835,7 @@ TESFurniture* TESFurniture::FindOccupiedEntryPoint(Struct_140303cc0* ctx) {
                     }
                 }
             }
-            if (setSlot) ctx->unk10 = slot;
+            if (setSlot) ctx->markerIndex = slot;
             if (obj) release(obj);
         }
         if (keepScanning != 1) return this;

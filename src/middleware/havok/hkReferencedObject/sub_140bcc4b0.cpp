@@ -157,6 +157,6 @@ extern "C" void sub_140bcc4b0(BShkbAnimationGraph* self) {
     ResetLayer(firstLayer);
     long long* secondLayer = (long long*)self->generatorOutputs[1];
     ResetLayer(secondLayer);
-    *(short*)&((Struct_140bcab40*)(*(long long*)self->generatorOutputs[0]))->unk32 = 0;
-    *(short*)&((Struct_140bcab40*)(*(long long*)self->generatorOutputs[1]))->unk32 = 0;
+    *(short*)&((Struct_140bcab40*)(*(long long*)self->generatorOutputs[0]))->boneCount = 0;
+    *(short*)&((Struct_140bcab40*)(*(long long*)self->generatorOutputs[1]))->boneCount = 0;
 }

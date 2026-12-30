@@ -55,21 +55,21 @@ bool SummonPlacementEffect::CheckArtReady() {
     if (SimpleAnimationGraphManagerHolder_HasAnimationLoadingTask(&static_cast<SimpleAnimationGraphManagerHolder&>(*this))) {
         if (!SimpleAnimationGraphManagerHolder_HasAnimationLoadingTask(&static_cast<SimpleAnimationGraphManagerHolder&>(*this)) || !SimpleAnimationGraphManagerHolder_IsAnimationLoadingComplete(&static_cast<SimpleAnimationGraphManagerHolder&>(*this)))
             return false;
-        NiNode* taskArt3D = (NiNode*)(*(void**)&this->cloneTask->unk80);  // src: GUESS (medium)
+        NiNode* taskArt3D = (NiNode*)(*(void**)&this->cloneTask->entryCount);  // src: GUESS (medium)
         if (taskArt3D)
             IAnimationGraphManagerHolder_SetAnimationGraphTargets_53cb0(&static_cast<SimpleAnimationGraphManagerHolder&>(*this), taskArt3D);
     } else {
-        if (!*(void**)&this->cloneTask->unk80)
+        if (!*(void**)&this->cloneTask->entryCount)
             return false;
         IAnimationGraphManagerHolder_ClearAnimationGraphManager(&static_cast<SimpleAnimationGraphManagerHolder&>(*this));
-        BSFadeNode* taskArt3D = (BSFadeNode*)(*(void**)&this->cloneTask->unk80);  // src: GUESS (medium)
+        BSFadeNode* taskArt3D = (BSFadeNode*)(*(void**)&this->cloneTask->entryCount);  // src: GUESS (medium)
         TESModelTextureSwap* obj = (TESModelTextureSwap*)((Struct_1405e4ee0_artObject*)this->artObject)->unk30;  // src: GUESS (low)
         Opaque_1405e4ee0_artData* artData = (Opaque_1405e4ee0_artData*)((void* (*)(void*))(*(const TESModelTextureSwap_vtbl**)obj)->GetModel)(obj);  // src: GUESS (low)
         if (SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager(&static_cast<SimpleAnimationGraphManagerHolder&>(*this), artData, taskArt3D, 0))
             return false;
     }
     NiAVObject* oldArt3D = this->artObject3D;  // src: GUESS (medium)
-    Struct_1405e4ee0_newArt3D* newArt3D = (Struct_1405e4ee0_newArt3D*)(*(void**)&this->cloneTask->unk80);  // src: GUESS (medium)
+    Struct_1405e4ee0_newArt3D* newArt3D = (Struct_1405e4ee0_newArt3D*)(*(void**)&this->cloneTask->entryCount);  // src: GUESS (medium)
     if ((char*)oldArt3D != (char*)newArt3D) {
         if (newArt3D)
             _InterlockedIncrement((volatile long*)&newArt3D->unk08);

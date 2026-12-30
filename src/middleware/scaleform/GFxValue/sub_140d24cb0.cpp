@@ -65,7 +65,7 @@ extern "C" long long GFxLogBase_GASEnvironment_LogError(long long owner, const c
 extern "C" GFxASCharacter* sub_140d24cb0(GASEnvironment* self, char*** pathRef /* src: GUESS (medium) */, char quiet /* src: GUESS (medium) */, long long unusedArg /* src: GUESS (low) */) {
     (void)unusedArg;
     if (!((Struct_140d24cb0_a2*)(*pathRef))->length) {
-        if (self->unk186 & 2)
+        if (self->environmentFlags & 2)
             return nullptr;
         return (GFxASCharacter*)(*(void**)&self->Target);
     }

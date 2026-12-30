@@ -12,7 +12,7 @@
 struct Struct_14044b5a0 {
     uint64_t dataA;                           // 00  std::uint64_t  // src: FO4_PDB (confidence: high) BGSPackageDataList::pDataA (old: unk00)
     uint64_t UIDsA;                           // 08  std::uint64_t  // src: FO4_PDB (confidence: high) BGSPackageDataList::pUIDsA (old: unk08)
-    uint16_t unk10;                           // 10  std::uint16_t
+    uint16_t itemCount;                       // 10  std::uint16_t  // src: GUESS (confidence: medium) (number of package items and of their ids)
     uint8_t nextUID;                          // 12  std::uint8_t  // src: FO4_PDB (confidence: high) BGSPackageDataList::ucNextUID (old: unk12)
     unsigned char _pad_13[0x5];
 };
@@ -20,5 +20,5 @@ struct Struct_14044b5a0 {
 static_assert(sizeof(Struct_14044b5a0) == 0x18, "Struct_14044b5a0 layout");
 static_assert(offsetof(Struct_14044b5a0, dataA) == 0x00, "Struct_14044b5a0 layout");
 static_assert(offsetof(Struct_14044b5a0, UIDsA) == 0x08, "Struct_14044b5a0 layout");
-static_assert(offsetof(Struct_14044b5a0, unk10) == 0x10, "Struct_14044b5a0 layout");
+static_assert(offsetof(Struct_14044b5a0, itemCount) == 0x10, "Struct_14044b5a0 layout");
 static_assert(offsetof(Struct_14044b5a0, nextUID) == 0x12, "Struct_14044b5a0 layout");

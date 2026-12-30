@@ -404,8 +404,8 @@ struct TagScope_1414a1bf0 {
 
 __forceinline unsigned long long* tabBase_1414a1bf0(char* ownerArg /* src: GUESS (medium) */) {
     Struct_14149d500* owner = (Struct_14149d500*)ownerArg;
-    unsigned long long* t = (unsigned long long*)(&owner->unk20);  // src: GUESS (medium) (block table pointer slot)
-    if (owner->unk18 >= 0)
+    unsigned long long* t = (unsigned long long*)(&owner->pages);  // src: GUESS (medium) (block table pointer slot)
+    if (owner->pageCapacityAndLocalBit >= 0)
         t = (unsigned long long*)*t;
     return t;
 }
@@ -414,7 +414,7 @@ __forceinline bool inBlock_1414a1bf0(unsigned long long a /* src: GUESS (medium)
 }
 __forceinline unsigned findBlock_1414a1bf0(char* ownerArg /* src: GUESS (medium) */, unsigned long long a /* src: GUESS (medium) */) {
     Struct_14149d500* owner = (Struct_14149d500*)ownerArg;
-    unsigned count = owner->unk50;  // src: GUESS (medium) (block count)
+    unsigned count = owner->pageCount;  // src: GUESS (medium) (block count)
     unsigned i = 0;  // src: GUESS (medium) (block index)
     bool hit = false;  // src: GUESS (medium) (address found in block i)
     if (count) {
@@ -517,14 +517,14 @@ bool BSScript__StackFrame::InitFrame(Struct_14149ca70* apFunc /* name src: FO4_P
     unsigned int idx = 0;  // src: GUESS (medium)
     bool found = false;  // src: GUESS (medium)
     bool result = true;  // src: GUESS (medium)
-    unsigned int count = owner->unk50;  // src: GUESS (medium)
+    unsigned int count = owner->pageCount;  // src: GUESS (medium)
     if (count) {
         unsigned int next;  // src: GUESS (medium)
         do {
             if (found)
                 break;
-            char* base = (char*)&owner->unk20;  // src: GUESS (medium)
-            if (owner->unk18 >= 0)
+            char* base = (char*)&owner->pages;  // src: GUESS (medium)
+            if (owner->pageCapacityAndLocalBit >= 0)
                 base = *(char**)base;
             unsigned int* entry = ((Struct_14149ca70_base_el*)base)[(unsigned long long)idx].page;  // src: GUESS (medium)
             found = (unsigned long long)self >= (unsigned long long)(entry + 1) && (unsigned long long)self < (unsigned long long)entry + *entry + 4;
@@ -551,8 +551,8 @@ bool BSScript__StackFrame::InitFrame(Struct_14149ca70* apFunc /* name src: FO4_P
             unsigned int slotIdx = idx;  // src: GUESS (medium)
             unsigned int offsetOut = 0;  // src: GUESS (medium)
             BSScript_Stack_CalculateVariablePosition(owner2, self, i, &slotIdx, &offsetOut);
-            char* base2 = (char*)&owner2->unk20;  // src: GUESS (medium)
-            if (owner2->unk18 >= 0)
+            char* base2 = (char*)&owner2->pages;  // src: GUESS (medium)
+            if (owner2->pageCapacityAndLocalBit >= 0)
                 base2 = *(char**)base2;
             unsigned long long slot = ((Struct_14149ca70_base2_el*)base2)[(unsigned long long)slotIdx].page;  // src: GUESS (medium)
             BSScript_Variable_Assign((unsigned long long*)(slot + offsetOut + 4), (unsigned long long*)&((Struct_14149ca70_srcArr_el*)srcArr)[(unsigned long long)i]);
@@ -1202,14 +1202,14 @@ after_type:
     Struct_14149d500* stack = (Struct_14149d500*)frame->parent;
     unsigned int pageHint = 0;
     bool foundPage = false;
-    unsigned int pageCount = stack->unk50;
+    unsigned int pageCount = stack->pageCount;
     if (pageCount) {
         do {
             if (foundPage)
                 break;
-            char* pages = (char*)&stack->unk20;
-            if (stack->unk18 >= 0)
-                pages = (char*)stack->unk20;
+            char* pages = (char*)&stack->pages;
+            if (stack->pageCapacityAndLocalBit >= 0)
+                pages = (char*)stack->pages;
             unsigned int* page = *(unsigned int**)(pages + 0x10ULL * pageHint);
             foundPage = ((unsigned long long)frame >= (unsigned long long)(page + 1) && (unsigned long long)frame < (unsigned long long)page + *page + 4);
             unsigned int next = pageHint + 1;
@@ -1384,7 +1384,7 @@ void BSScript__StackFrame::Clear() {
             }
             Struct_14149d500* owner = (Struct_14149d500*)rec->parent;  // src: GUESS (medium) (block owner)
             unsigned idx = cached;  // src: GUESS (medium) (current block index)
-            if (idx >= owner->unk50 || !inBlock_1414a1bf0((unsigned long long)rec, (unsigned*)tabBase_1414a1bf0((char*)owner)[2 * idx]))
+            if (idx >= owner->pageCount || !inBlock_1414a1bf0((unsigned long long)rec, (unsigned*)tabBase_1414a1bf0((char*)owner)[2 * idx]))
                 idx = findBlock_1414a1bf0((char*)owner, (unsigned long long)rec);
             unsigned off = 0x10 * i - (unsigned)tabBase_1414a1bf0((char*)owner)[2 * idx] + (unsigned)(unsigned long long)rec + 0x3c;  // src: GUESS (low) (offset within block)
             for (;;) {

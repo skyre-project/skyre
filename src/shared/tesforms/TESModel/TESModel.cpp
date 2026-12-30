@@ -559,7 +559,7 @@ void TESModel::sub_1401d1510(QueuedFile* src /* src: GUESS (medium) */) {
     if (this == nullptr) return;
     Struct_1401d1510_owner* owner = (Struct_1401d1510_owner*)this->GetAsModelTextureSwap();  // src: GUESS (medium) virtual slot 6 returns the owning sub-object
     if (owner == 0) return;
-    unsigned char flagByte = (src->unk10) >> 0x10;  // src: GUESS (low) bits 16-23 of src+0x10
+    unsigned char flagByte = (src->priority) >> 0x10;  // src: GUESS (low) bits 16-23 of src+0x10
     unsigned int index = 0;  // src: GUESS (high) loop counter
     unsigned int count = owner->count;  // src: GUESS (medium) entry count
     if (count != 0) {

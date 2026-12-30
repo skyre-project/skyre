@@ -1076,17 +1076,17 @@ void CombatBehaviorThread::ValidateCombatTarget() {
     BSCRC32_CRC_8Bytes(&hash1, (unsigned long long)g_CombatBlackboardKey_AITimer);
 
     float* timerVal1;  // src: GUESS (low)
-    ScatterEntry* entries1 = (ScatterEntry*)tbl1->unk28;
+    ScatterEntry* entries1 = (ScatterEntry*)tbl1->entries;
     if (entries1) {
-        ScatterEntry* e = &entries1[hash1 & (tbl1->unk0C - 1)];
+        ScatterEntry* e = &entries1[hash1 & (tbl1->tableCapacity - 1)];
         if (e->next) {
             while (e->key != (void*)g_CombatBlackboardKey_AITimer) {
                 e = e->next;
-                if (e == (ScatterEntry*)tbl1->unk18) {
+                if (e == (ScatterEntry*)tbl1->chainEnd) {
                     goto not_found_1;
                 }
             }
-            timerVal1 = (float*)((char*)tbl1->unk30 + e->offset);
+            timerVal1 = (float*)((char*)tbl1->valueBuffer + e->offset);
             goto found_1;
         }
     }
@@ -1107,17 +1107,17 @@ found_1:
     BSCRC32_CRC_8Bytes(&hash2, (unsigned long long)g_CombatBlackboardKey_AITimeStamp);
 
     float* timerVal2;  // src: GUESS (low)
-    ScatterEntry* entries2 = (ScatterEntry*)tbl2->unk28;
+    ScatterEntry* entries2 = (ScatterEntry*)tbl2->entries;
     if (entries2) {
-        ScatterEntry* e = &entries2[hash2 & (tbl2->unk0C - 1)];
+        ScatterEntry* e = &entries2[hash2 & (tbl2->tableCapacity - 1)];
         if (e->next) {
             while (e->key != (void*)g_CombatBlackboardKey_AITimeStamp) {
                 e = e->next;
-                if (e == (ScatterEntry*)tbl2->unk18) {
+                if (e == (ScatterEntry*)tbl2->chainEnd) {
                     goto not_found_2;
                 }
             }
-            timerVal2 = (float*)((char*)tbl2->unk30 + e->offset);
+            timerVal2 = (float*)((char*)tbl2->valueBuffer + e->offset);
             goto found_2;
         }
     }

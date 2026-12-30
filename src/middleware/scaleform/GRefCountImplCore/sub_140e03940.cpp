@@ -60,13 +60,13 @@ extern "C" void* sub_140e03940(Struct_140e03940_self* elem /* src: GUESS (low) *
     self->flags = src->flags;
     self->miterLimit = src->miterLimit;
     if (object) {
-        if (((unsigned char)object->unk00 & 0x10) != 0) {
-            RefObj* unk08 = (RefObj*)object->unk08;
+        if (((unsigned char)object->typeFlags & 0x10) != 0) {
+            RefObj* unk08 = (RefObj*)object->gradient;
             if (unk08)
                 RefCountImpl_Release(unk08);
         }
-        if (object->unk10 == 0) {
-            void** unk18 = (void**)object->unk18;
+        if (object->handleType == 0) {
+            void** unk18 = (void**)object->resource;
             if (unk18)
                 GFxResource_Release_07fb0(unk18);
         }

@@ -10,12 +10,12 @@
 
 
 struct Struct_140acbb50 {
-    void* unk00;                              // 00
-    int32_t unk08;                            // 08  std::int32_t
-    uint32_t unk0C;                           // 0C  std::uint32_t
+    void* nodes;                              // 00  // src: GUESS (confidence: medium) (array of 0x90 byte node records, reported as active nodes)
+    int32_t count;                            // 08  std::int32_t  // src: GUESS (confidence: medium) (loop limit over the node records)
+    uint32_t capacityAndFlags;                // 0C  std::uint32_t  // src: GUESS (confidence: medium) (allocated size is taken from the low 30 bits)
 };
 
 static_assert(sizeof(Struct_140acbb50) == 0x10, "Struct_140acbb50 layout");
-static_assert(offsetof(Struct_140acbb50, unk00) == 0x00, "Struct_140acbb50 layout");
-static_assert(offsetof(Struct_140acbb50, unk08) == 0x08, "Struct_140acbb50 layout");
-static_assert(offsetof(Struct_140acbb50, unk0C) == 0x0C, "Struct_140acbb50 layout");
+static_assert(offsetof(Struct_140acbb50, nodes) == 0x00, "Struct_140acbb50 layout");
+static_assert(offsetof(Struct_140acbb50, count) == 0x08, "Struct_140acbb50 layout");
+static_assert(offsetof(Struct_140acbb50, capacityAndFlags) == 0x0C, "Struct_140acbb50 layout");

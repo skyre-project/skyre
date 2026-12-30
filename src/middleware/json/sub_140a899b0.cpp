@@ -142,8 +142,8 @@ extern "C" char sub_140a899b0(Struct_140a848d0* self /* src: GUESS (medium) */, 
     uint64_t offset = token->unk08 - (uint64_t)self->unk70;
     *(uint64_t*)(Deque_Back(self) + 0x18) = offset;
 
-    const unsigned char* p = (const unsigned char*)self->unk80;
-    const unsigned char* end = (const unsigned char*)self->unk78;
+    const unsigned char* p = (const unsigned char*)self->cursor;
+    const unsigned char* end = (const unsigned char*)self->textEnd;
     if (p != end) {
         const unsigned char* r8 = p;
         uint64_t mask = 0x100002200ULL;
@@ -152,7 +152,7 @@ extern "C" char sub_140a899b0(Struct_140a848d0* self /* src: GUESS (medium) */, 
             if ((c > 0x20u || !_bittest64((const long long*)&mask, c)) && c != 0x0Au)
                 break;
             p = r8 + 1;
-            *(uint64_t*)&self->unk80 = (uint64_t)p;
+            *(uint64_t*)&self->cursor = (uint64_t)p;
             r8 = p;
         } while (p != end);
     }
@@ -170,8 +170,8 @@ extern "C" char sub_140a899b0(Struct_140a848d0* self /* src: GUESS (medium) */, 
             long long elemPtr = (long long)elem;
             std_deque_Json_Value_push_back(self, &elemPtr);
             char ok = Json_OurReader_readValue(self);
-            if (--self->unk20 == 0)
-                self->unk18 = 0;
+            if (--self->nodeCount == 0)
+                self->firstNodeOffset = 0;
             if (!ok) {
                 result = Json_OurReader_recoverFromError((char*)self, 4);
                 return result;

@@ -83,9 +83,9 @@ __forceinline void relink_node(char* n, long long a2) {
 extern "C" void sub_140d15d10(void* owner /* src: GUESS (high) */, long long collector /* src: GUESS (high) */) {
     GVClass_141a288b0* p = (GVClass_141a288b0*)owner;
     GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor((long long)owner, collector);
-    char* n4 = (char*)p->unk68;
+    char* n4 = (char*)p->superPrototype;
     if (n4) relink_node(n4, collector);
-    char* n7 = (char*)p->unk70;
+    char* n7 = (char*)p->savedPrototype;
     if (n7) relink_node(n7, collector);
-    GASFunctionRefBase_ForEachChild_GC_15c20(&p->unk80, collector);
+    GASFunctionRefBase_ForEachChild_GC_15c20(&p->function, collector);
 }

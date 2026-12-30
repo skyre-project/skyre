@@ -142,12 +142,12 @@ extern "C" void sub_140e063a0(GFxFillStyle* self, GFxFillStyle* fillStyle, GFxFi
             }
             curGradientData->FocalRatio = (float)((float)(toGradient->FocalRatio - fromGradient->FocalRatio) * value) + fromGradient->FocalRatio;
             if (!self->pImage) {
-                char* unk18 = (char*)self->unk18;
+                char* unk18 = (char*)self->imageResource;
                 if (unk18)
                     GFxResource_Release_07fb0((void**)unk18);
             }
             self->pImage = 0;
-            self->unk18 = 0;
+            self->imageResource = 0;
         } else if (ch & 0x40) {
             GFxResourcePtr_GFxImageResource_assign_03b30((char*)&self->pImage, (char*)&fillStyle->pImage);
         }

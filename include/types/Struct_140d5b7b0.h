@@ -15,8 +15,8 @@ struct Struct_140d5b7b0 {
     unsigned char _pad_14[0x4];
     void* unk18;                              // 18
     void* unk20;                              // 20
-    void* unk28;                              // 28
-    int64_t unk30;                            // 30
+    void* entries;                            // 28  // src: GUESS (confidence: medium) (sorted pointer array walked by a binary search)
+    int64_t entryCount;                       // 30  // src: GUESS (confidence: medium) (number of entries in the binary search)
     uint64_t unk38;                           // 38
     unsigned char _pad_40[0x8];
     void* unk48;                              // 48
@@ -31,8 +31,8 @@ static_assert(offsetof(Struct_140d5b7b0, unk08) == 0x08, "Struct_140d5b7b0 layou
 static_assert(offsetof(Struct_140d5b7b0, unk10) == 0x10, "Struct_140d5b7b0 layout");
 static_assert(offsetof(Struct_140d5b7b0, unk18) == 0x18, "Struct_140d5b7b0 layout");
 static_assert(offsetof(Struct_140d5b7b0, unk20) == 0x20, "Struct_140d5b7b0 layout");
-static_assert(offsetof(Struct_140d5b7b0, unk28) == 0x28, "Struct_140d5b7b0 layout");
-static_assert(offsetof(Struct_140d5b7b0, unk30) == 0x30, "Struct_140d5b7b0 layout");
+static_assert(offsetof(Struct_140d5b7b0, entries) == 0x28, "Struct_140d5b7b0 layout");
+static_assert(offsetof(Struct_140d5b7b0, entryCount) == 0x30, "Struct_140d5b7b0 layout");
 static_assert(offsetof(Struct_140d5b7b0, unk38) == 0x38, "Struct_140d5b7b0 layout");
 static_assert(offsetof(Struct_140d5b7b0, unk48) == 0x48, "Struct_140d5b7b0 layout");
 static_assert(offsetof(Struct_140d5b7b0, unk60) == 0x60, "Struct_140d5b7b0 layout");

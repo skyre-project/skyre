@@ -186,7 +186,7 @@ uint32_t BSScript__MergedBoundScript::GetPropertyCount() {
     void* treePtr = &tree;
     int splitFlag;
 
-    Struct_141498c90_arr0* arr0 = (Struct_141498c90_arr0*)arrays->unk00;
+    Struct_141498c90_arr0* arr0 = (Struct_141498c90_arr0*)arrays->primaryScript;
     if (arr0) {
         uint32_t i = 0;
         if ((arr0->countAndFlags & 0xFFFFFFF8u) != 0) {
@@ -229,12 +229,12 @@ uint32_t BSScript__MergedBoundScript::GetPropertyCount() {
                     tree.count += ctx.added;
                 }
                 ++i;
-                arr0 = (Struct_141498c90_arr0*)arrays->unk00;
+                arr0 = (Struct_141498c90_arr0*)arrays->primaryScript;
             } while (i < (arr0->countAndFlags >> 3));
         }
     }
 
-    Struct_141498c90_arr0* arr1 = (Struct_141498c90_arr0*)arrays->unk08;
+    Struct_141498c90_arr0* arr1 = (Struct_141498c90_arr0*)arrays->fallbackScript;
     if (arr1) {
         uint32_t i = 0;
         if ((arr1->countAndFlags & 0xFFFFFFF8u) != 0) {
@@ -277,7 +277,7 @@ uint32_t BSScript__MergedBoundScript::GetPropertyCount() {
                     tree.count += ctx.added;
                 }
                 ++i;
-                arr1 = (Struct_141498c90_arr0*)arrays->unk08;
+                arr1 = (Struct_141498c90_arr0*)arrays->fallbackScript;
             } while (i < (arr1->countAndFlags >> 3));
         }
     }

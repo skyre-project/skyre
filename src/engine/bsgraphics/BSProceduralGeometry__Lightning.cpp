@@ -380,17 +380,17 @@ void BSProceduralGeometry__Lightning::Process(void* arParams__p, Struct_14100564
 
     char* pos;  // src: GUESS (high)
     char* uv;  // src: GUESS (medium)
-    if (arParams->isRegenerating != 0 && (pos = ((char*)arInstance->unk08)) != 0 && ((void*)arInstance->unk18) != 0 &&
+    if (arParams->isRegenerating != 0 && (pos = ((char*)arInstance->positions)) != 0 && ((void*)arInstance->unk18) != 0 &&
         (uv = ((char*)arInstance->unk10)) != 0) {
         char* col = ((char*)arInstance->unk20);  // src: GUESS (medium)
         char* e = 0;  // branch entry cursor // src: GUESS (medium)
         if (arInstance->unk50 != 0)
-            e = ((char*)arInstance->unk40);
+            e = ((char*)arInstance->branches);
         const float half = kFloat_0p5_copy3;  // src: GUESS (high)
         const float one = kFloat_1_copy10;  // src: GUESS (high)
         for (;;) {
             unsigned cnt = arInstance->unk50;  // src: GUESS (medium)
-            char* end = cnt ? (char*)&((Struct_141005640_unk40_el*)arInstance->unk40)[(unsigned long long)cnt] : 0;  // src: GUESS (medium)
+            char* end = cnt ? (char*)&((Struct_141005640_unk40_el*)arInstance->branches)[(unsigned long long)cnt] : 0;  // src: GUESS (medium)
             if (e == end)
                 break;
             unsigned long long base = ((Struct_141006000_e*)e)->firstVertex;  // src: GUESS (medium)
@@ -427,7 +427,7 @@ void BSProceduralGeometry__Lightning::Process(void* arParams__p, Struct_14100564
             int parent = ((Struct_141006000_e*)e)->parentIndex;  // src: GUESS (medium)
             float cx = NiPoint3_ZERO, cy = g_HighProcessData_ctor_float, cz = g_HighProcessData_ctor_float_2;  // centre line point // src: GUESS (medium)
             if (parent >= 0) {
-                Struct_141006000_pe* pe = (Struct_141006000_pe*)&((Struct_141005640_unk40_el*)arInstance->unk40)[(unsigned long long)(unsigned)parent];  // src: GUESS (medium)
+                Struct_141006000_pe* pe = (Struct_141006000_pe*)&((Struct_141005640_unk40_el*)arInstance->branches)[(unsigned long long)(unsigned)parent];  // src: GUESS (medium)
                 unsigned long long pbase = pe->pbase;  // src: GUESS (medium)
                 unsigned range = 1u << ((pe->subdivisionShift - 1) & 31);  // src: GUESS (medium)
                 unsigned randomSegment = BSRandom_UnsignedInt(GetSharedRandomGenerator(), range) << 2;  // src: GUESS (medium)
@@ -545,7 +545,7 @@ void BSProceduralGeometry__Lightning::Process(void* arParams__p, Struct_14100564
         br = bound[3];
     } else {
         unsigned short cnt = arInstance->unk28 >> 2;  // src: GUESS (medium)
-        float* p = ((float*)arInstance->unk08);  // src: GUESS (medium)
+        float* p = ((float*)arInstance->positions);  // src: GUESS (medium)
         const float half = kFloat_0p5_copy3;  // src: GUESS (high)
         unsigned short i = 0;  // src: GUESS (medium)
         if (i < cnt) {

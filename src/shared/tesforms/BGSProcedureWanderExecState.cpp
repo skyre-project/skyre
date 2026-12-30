@@ -313,7 +313,7 @@ struct ScatterEntry {
 long long BGSProcedureWanderExecState::Process(char*** recPtr /* src: GUESS (medium) */, long long passThrough /* src: GUESS (low) */) {
     SKD_FN(140494ec0);
     Struct_14045c650* rec = (Struct_14045c650*)*recPtr;  // src: GUESS (high) execution record behind recPtr
-    Struct_14046f1f0* actor = (Struct_14046f1f0*)rec->unk00;  // src: GUESS (high) actor is record +0
+    Struct_14046f1f0* actor = (Struct_14046f1f0*)rec->actor;  // src: GUESS (high) actor is record +0
     if (actor->unkF8) {  // process present: dispatch on mode
         unsigned mode = rec->unk34;  // src: GUESS (high) mode dword at record +0x34
         if (mode == 0) return ::BGSProcedureWanderExecState_ProcessHigh((char*)this, recPtr, passThrough);

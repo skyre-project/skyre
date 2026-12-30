@@ -53,8 +53,8 @@ extern "C" void* sub_140fdc890() {
         if (result) {
             BSCoreMessage_ctor(instance);
             *(void**)instance = MessageHandler_vftable;
-            BSTArrayHeapAllocator_ctor(&instance->unk08);
-            result = (Struct_140fdc890_result*)BSTArrayBase_ctor(&instance->unk08.size);
+            BSTArrayHeapAllocator_ctor(&instance->handlers);
+            result = (Struct_140fdc890_result*)BSTArrayBase_ctor(&instance->handlers.size);
             instance->unk20 = 0;
         } else {
             instance = 0;

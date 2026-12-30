@@ -9,18 +9,18 @@
 
 
 struct Struct_140c68b00 {
-    void* unk00;                              // 00
-    int32_t unk08;                            // 08
+    void* arraySlots;                         // 00  // src: GUESS (confidence: medium) (array elements that wait for the object being read)
+    int32_t arraySlotCount;                   // 08  // src: GUESS (confidence: medium) (bound of the loop over the waiting array elements)
     int32_t unk0C;                            // 0C
-    void* unk10;                              // 10
+    void* objectMembers;                      // 10  // src: GUESS (confidence: medium) (object members that wait for the object being read)
     int32_t unk18;                            // 18
     int32_t unk1C;                            // 1C
 };
 
 static_assert(sizeof(Struct_140c68b00) == 0x20, "Struct_140c68b00 layout");
-static_assert(offsetof(Struct_140c68b00, unk00) == 0x00, "Struct_140c68b00 layout");
-static_assert(offsetof(Struct_140c68b00, unk08) == 0x08, "Struct_140c68b00 layout");
+static_assert(offsetof(Struct_140c68b00, arraySlots) == 0x00, "Struct_140c68b00 layout");
+static_assert(offsetof(Struct_140c68b00, arraySlotCount) == 0x08, "Struct_140c68b00 layout");
 static_assert(offsetof(Struct_140c68b00, unk0C) == 0x0C, "Struct_140c68b00 layout");
-static_assert(offsetof(Struct_140c68b00, unk10) == 0x10, "Struct_140c68b00 layout");
+static_assert(offsetof(Struct_140c68b00, objectMembers) == 0x10, "Struct_140c68b00 layout");
 static_assert(offsetof(Struct_140c68b00, unk18) == 0x18, "Struct_140c68b00 layout");
 static_assert(offsetof(Struct_140c68b00, unk1C) == 0x1C, "Struct_140c68b00 layout");

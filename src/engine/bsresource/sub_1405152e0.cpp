@@ -125,9 +125,9 @@ struct TaskNode {
 extern "C" int sub_1405152e0(Struct_1405137e0* loaderQueue /* src: GUESS (medium) */, const char* entryPath /* src: GUESS (medium) */, Struct_1405152e0_a3* queuedEntry /* src: GUESS (medium) */, Struct_1405108c0* holderRef /* src: GUESS (medium) */, int queueOffset /* src: GUESS (medium) */, uint64_t* taskHandle /* src: GUESS (medium) */) {
     unsigned int state = 0;
     int res = sub_140515680(loaderQueue, queuedEntry, &state);
-    char* old = (char*)holderRef->unk00;
+    char* old = (char*)holderRef->heldEntry;
     if ((char*)queuedEntry != old) {
-        holderRef->unk00 = queuedEntry;
+        holderRef->heldEntry = queuedEntry;
         BSResource_ReleaseEntryRef_14e00((QueuedTerrainDowngradeLink*)old);
     }
     if (state != 1) {
@@ -183,7 +183,7 @@ extern "C" int sub_1405152e0(Struct_1405137e0* loaderQueue /* src: GUESS (medium
         }
 
         if (allocated) {
-            uint32_t qIdx = (loaderQueue->unk120 + (uint32_t)queueOffset) & 7;
+            uint32_t qIdx = (loaderQueue->currentQueueIndex + (uint32_t)queueOffset) & 7;
             Struct_1405152e0_q* q = (Struct_1405152e0_q*)((Struct_1405152e0_a1_el*)loaderQueue)[(uint64_t)qIdx].queue;
             if (queuedEntry) {
                 while (_InterlockedCompareExchange((volatile long*)&q->lock, 1, 0) != 0) {
@@ -198,11 +198,11 @@ extern "C" int sub_1405152e0(Struct_1405137e0* loaderQueue /* src: GUESS (medium
             return res;
         }
 
-        _m_prefetchw(&loaderQueue->unk120);
+        _m_prefetchw(&loaderQueue->currentQueueIndex);
         int32_t idx;
         do {
-            idx = loaderQueue->unk120;
-        } while (_InterlockedCompareExchange((volatile long*)&loaderQueue->unk120, (idx + 1) & 7, idx) != idx);
+            idx = loaderQueue->currentQueueIndex;
+        } while (_InterlockedCompareExchange((volatile long*)&loaderQueue->currentQueueIndex, (idx + 1) & 7, idx) != idx);
 
         Struct_1405152e0_q* q = (Struct_1405152e0_q*)((Struct_1405152e0_a1_el*)loaderQueue)[(uint64_t)(uint32_t)idx].queue;
         Opaque_1405152e0_head* head = nullptr;

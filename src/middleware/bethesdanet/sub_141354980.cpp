@@ -108,7 +108,7 @@ struct ErrBuf {
 extern "C" void** sub_141354980(Struct_141354980_a1* client /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, Struct_14134a900* reply /* src: GUESS (medium) */) {
     void* jsonNode = out;
     sub_141354d90(client, reply);
-    long long status = bnet_Mods_MapError(reply->unk0C, reply->unk10, reply->unk1E30);
+    long long status = bnet_Mods_MapError(reply->status, reply->errorCode, reply->errorContext);
     if (bnet_HttpResponse_HasError((char*)reply)) {
         (*(void (**)(char*, void**, long long))(*(char**)client + 0x20))((char*)client, out, status);
     } else {

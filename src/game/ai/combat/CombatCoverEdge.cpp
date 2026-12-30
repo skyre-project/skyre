@@ -54,14 +54,14 @@ bool CombatCoverEdge::CheckCover(void* probe__p, long long pos /* src: GUESS (lo
     OutPair hit;  // src: GUESS (medium) out-pair filled by sub_1411fb320
     hit.a = 0;
     hit.b = 0.0f;
-    if (!BSNavmeshMath_Find2DIntersection_fb320(probe, (float*)pos, &self->unk24, &self->unk30, &hit))
+    if (!BSNavmeshMath_Find2DIntersection_fb320(probe, (float*)pos, &self->startX, &self->endX, &hit))
         return false;
     float scaled;  // src: GUESS (medium) byte * 16, or max float when byte is 0xF
-    if (self->unk00 == 0xF) {
+    if (self->coverHeight == 0xF) {
         unsigned bits = 0x7F7FFFFFu;  // src: GUESS (high) IEEE bit pattern of FLT_MAX
         scaled = *(float*)&bits;
     } else {
-        scaled = (float)(unsigned char)self->unk00 * 16.0f;
+        scaled = (float)(unsigned char)self->coverHeight * 16.0f;
     }
     float clamped = scaled > fCombatCoverCheckCoverHeightMin ? scaled : fCombatCoverCheckCoverHeightMin;  // src: GUESS (low) lower-bounded value
     return (clamped + probe->unk08) > (fCombatCoverCheckCoverHeightOffset + hit.b);

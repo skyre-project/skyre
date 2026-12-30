@@ -30,20 +30,20 @@ extern "C" void sub_140db7220(Struct_140d0fdd0* self, GRefCountCollector_323* po
                 char* arr = self->childObjects;
                 Struct_140db7160* e = (Struct_140db7160*)((char**)*(char**)arr)[i];
                 if (e) {
-                    int rc = --*(int*)&e->unk10;
+                    int rc = --*(int*)&e->refCountAndFlags;
                     if (rc & 0x3ffffff) {
                         GRefCountBaseGC_323_ReleaseInternal((char*)e);
                     } else {
                         GRefCountCollector_323_RemoveFromRoots(pool, (char*)e);
-                        unsigned v = e->unk10 | 0x4000000u;
-                        e->unk10 = v;
+                        unsigned v = e->refCountAndFlags | 0x4000000u;
+                        e->refCountAndFlags = v;
                         if (((v >> 0x1b) & 1) == 0) {
-                            e->unk18 = (char*)((GRefCountBaseGC_323*)((char*)pool->pLastPtr->pNext))->pPrev;
-                            e->unk08 = (char*)pool->pLastPtr->pNext;
+                            e->prev = (char*)((GRefCountBaseGC_323*)((char*)pool->pLastPtr->pNext))->pPrev;
+                            e->next = (char*)pool->pLastPtr->pNext;
                             *(char**)&((GRefCountBaseGC_323*)((char*)pool->pLastPtr->pNext))->pPrev = (char*)e;
                             *(char**)&pool->pLastPtr->pNext = (char*)e;
                             pool->pLastPtr = (GRefCountBaseGC_323*)e;
-                            e->unk10 |= 0x8000000u;
+                            e->refCountAndFlags |= 0x8000000u;
                         }
                     }
                 }

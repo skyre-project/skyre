@@ -596,7 +596,7 @@ void BSGraphics::SaveD3D11TextureToFile(void* texture /* src: GUESS (low) */, co
     ScratchImage capture;  // src: GUESS (medium)
 
     Struct_14100e750* renderer = (Struct_14100e750*)(*(void**)&BSGraphics_pData);  // src: GUESS (low)
-    DirectX_CaptureTexture(renderer->unk38, renderer->unk40, texture, &capture);
+    DirectX_CaptureTexture(renderer->device, renderer->context, texture, &capture);
 
     wchar_t widePath[264];  // src: GUESS (high)
     mbstowcs(widePath, filePath, 0x104);

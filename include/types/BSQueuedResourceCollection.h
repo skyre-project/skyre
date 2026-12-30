@@ -87,7 +87,7 @@ struct BSQueuedResourceCollection {
     uint32_t unk70;                           // 70  std::uint32_t
     unsigned char _pad_74[0x4];
     BGSArtObject* artObject;                  // 78  (retail code: BGSArtObject)  // src: GUESS (confidence: medium) +0x78 (old: unk78)
-    uint32_t unk80;                           // 80  std::uint32_t
+    uint32_t entryCount;                      // 80  std::uint32_t  // src: GUESS (confidence: medium) (count passed when adding to the entry array)
     unsigned char _pad_84[0x4];
 
     // ---- class methods (classhdr.py) ----
@@ -130,4 +130,4 @@ static_assert(offsetof(BSQueuedResourceCollection, entryCapacity) == 0x58, "BSQu
 static_assert(offsetof(BSQueuedResourceCollection, entryData) == 0x60, "BSQueuedResourceCollection layout");
 static_assert(offsetof(BSQueuedResourceCollection, unk70) == 0x70, "BSQueuedResourceCollection layout");
 static_assert(offsetof(BSQueuedResourceCollection, artObject) == 0x78, "BSQueuedResourceCollection layout");
-static_assert(offsetof(BSQueuedResourceCollection, unk80) == 0x80, "BSQueuedResourceCollection layout");
+static_assert(offsetof(BSQueuedResourceCollection, entryCount) == 0x80, "BSQueuedResourceCollection layout");

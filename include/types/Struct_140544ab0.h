@@ -12,13 +12,13 @@
 struct Struct_140544ab0 {
     unsigned char _pad_0[0x8];
     int64_t unk08;                            // 08  std::int64_t
-    uint32_t unk10;                           // 10  std::uint32_t
+    uint32_t capacity;                        // 10  std::uint32_t  // src: GUESS (confidence: medium) (compared with the needed size before growing)
     unsigned char _pad_14[0x4];
-    uint32_t unk18;                           // 18  std::uint32_t
+    uint32_t count;                           // 18  std::uint32_t  // src: GUESS (confidence: medium) (number of entries, added to the new ones)
     unsigned char _pad_1C[0x4];
 };
 
 static_assert(sizeof(Struct_140544ab0) == 0x20, "Struct_140544ab0 layout");
 static_assert(offsetof(Struct_140544ab0, unk08) == 0x08, "Struct_140544ab0 layout");
-static_assert(offsetof(Struct_140544ab0, unk10) == 0x10, "Struct_140544ab0 layout");
-static_assert(offsetof(Struct_140544ab0, unk18) == 0x18, "Struct_140544ab0 layout");
+static_assert(offsetof(Struct_140544ab0, capacity) == 0x10, "Struct_140544ab0 layout");
+static_assert(offsetof(Struct_140544ab0, count) == 0x18, "Struct_140544ab0 layout");

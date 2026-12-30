@@ -8,29 +8,29 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 // locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void sub_140d3b710(Struct_140d3b710* self, long long pheapAddr, unsigned long long newCapacity) {
-    long long unk00 = (long long)self->unk00;
+    long long unk00 = (long long)self->entries;
     unsigned long long unk10;
     if (newCapacity) {
         unk10 = (newCapacity + 3) & ~3ULL;
         unsigned long long byteCap = 8 * unk10;
         if (unk00) {
             char* mm = (char*)GMemory_pGlobalHeap;
-            *(long long*)&self->unk00 = (long long)((GMemoryHeap*)mm)->vtbl->Realloc((GMemoryHeap*)mm, (void*)unk00, byteCap);
-            self->unk10 = unk10;
+            *(long long*)&self->entries = (long long)((GMemoryHeap*)mm)->vtbl->Realloc((GMemoryHeap*)mm, (void*)unk00, byteCap);
+            self->entryCapacity = unk10;
             return;
         }
         int allocTag = 2;
         GMemoryHeap* mm2 = GMemory_pGlobalHeap;
-        *(long long*)&self->unk00 = ((long long (*)(void*, long long, unsigned long long, int*))GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E)(mm2, pheapAddr, byteCap, &allocTag);
+        *(long long*)&self->entries = ((long long (*)(void*, long long, unsigned long long, int*))GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E)(mm2, pheapAddr, byteCap, &allocTag);
     } else {
         unk10 = 0;
         if (unk00) {
             char* mm = (char*)GMemory_pGlobalHeap;
             ((GMemoryHeap*)mm)->vtbl->Free((GMemoryHeap*)mm, (void*)unk00);
-            self->unk00 = 0;
-            self->unk10 = 0;
+            self->entries = 0;
+            self->entryCapacity = 0;
             return;
         }
     }
-    self->unk10 = unk10;
+    self->entryCapacity = unk10;
 }

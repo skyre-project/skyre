@@ -56,29 +56,29 @@ extern "C" __m128* sub_140cc5f90(Struct_140cc5310* object /* src: GUESS (low) */
     float f[3];
     int i;
     for (i = 0; i < 0xA; ++i) {
-        *(__m128*)object->unk80 = *(__m128*)face->vertexA;
-        *(__m128*)((Struct_140cc5f90_unk80*)object->unk80)->secondPoint = *(__m128*)face->vertexB;
-        *(__m128*)((Struct_140cc5f90_unk80*)object->unk80)->thirdPoint = *(__m128*)face->vertexC;
-        hkpTriangleUtil_CalcBarycentricCoordinates(kVec4_Zero_copy2, object->unk80,
-                                                   ((Struct_140cc5f90_unk80*)object->unk80)->secondPoint, ((Struct_140cc5f90_unk80*)object->unk80)->thirdPoint, &f[0]);
+        *(__m128*)object->simplexVertices = *(__m128*)face->vertexA;
+        *(__m128*)((Struct_140cc5f90_unk80*)object->simplexVertices)->secondPoint = *(__m128*)face->vertexB;
+        *(__m128*)((Struct_140cc5f90_unk80*)object->simplexVertices)->thirdPoint = *(__m128*)face->vertexC;
+        hkpTriangleUtil_CalcBarycentricCoordinates(kVec4_Zero_copy2, object->simplexVertices,
+                                                   ((Struct_140cc5f90_unk80*)object->simplexVertices)->secondPoint, ((Struct_140cc5f90_unk80*)object->simplexVertices)->thirdPoint, &f[0]);
         if (f[0] >= 0.0f && f[1] >= 0.0f && f[2] >= 0.0f)
             break;
         face = (Struct_140cc5f90_a3*)sub_140cc8300(polytope, face);
     }
     Struct_140cc5f90_unk80* r9 = face->vertexA;
-    *(__m128*)object->unk70 = *(__m128*)r9->secondPoint;
-    *(__m128*)object->unk78 = *(__m128*)r9->thirdPoint;
+    *(__m128*)object->supportPointsA = *(__m128*)r9->secondPoint;
+    *(__m128*)object->supportPointsB = *(__m128*)r9->thirdPoint;
     Struct_140cc5f90_unk80* r10 = face->vertexB;
-    *(__m128*)((Struct_140cc5f90_unk80*)object->unk70)->secondPoint = *(__m128*)r10->secondPoint;
-    *(__m128*)((Struct_140cc5f90_unk80*)object->unk78)->secondPoint = *(__m128*)r10->thirdPoint;
+    *(__m128*)((Struct_140cc5f90_unk80*)object->supportPointsA)->secondPoint = *(__m128*)r10->secondPoint;
+    *(__m128*)((Struct_140cc5f90_unk80*)object->supportPointsB)->secondPoint = *(__m128*)r10->thirdPoint;
     Struct_140cc5f90_unk80* r11 = face->vertexC;
-    *(__m128*)((Struct_140cc5f90_unk80*)object->unk70)->thirdPoint = *(__m128*)r11->secondPoint;
-    *(__m128*)((Struct_140cc5f90_unk80*)object->unk78)->thirdPoint = *(__m128*)r11->thirdPoint;
-    __m128* result = (__m128*)object->unk70;
+    *(__m128*)((Struct_140cc5f90_unk80*)object->supportPointsA)->thirdPoint = *(__m128*)r11->secondPoint;
+    *(__m128*)((Struct_140cc5f90_unk80*)object->supportPointsB)->thirdPoint = *(__m128*)r11->thirdPoint;
+    __m128* result = (__m128*)object->supportPointsA;
     __m128 weightY = _mm_set_ss(f[1]);
     __m128 weightX = _mm_set_ss(f[0]);
     __m128 weightZ = _mm_set_ss(f[2]);
-    object->unk88 = 3;
+    object->simplexVertexCount = 3;
     (*(__m128*)&contactOut->position) = _mm_add_ps(
         _mm_add_ps(
             _mm_mul_ps(_mm_shuffle_ps(weightY, weightY, 0), result[1]),

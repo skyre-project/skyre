@@ -42,29 +42,29 @@ extern "C" hkDataObjectImpl* /* src: LE_MAP */ sub_140c64f90(hkDataArrayNative* 
     long long world, classRegistry, unk18, object;
     char variantStorage[16];
     _mm_storeu_si128((__m128i*)&pair, _mm_setzero_si128());
-    int t = p->unk28;
+    int t = p->elementType;
     if (t == 0x14) {
-        unk10 = (Struct_140c64f90_v5*)p->unk10;
+        unk10 = (Struct_140c64f90_v5*)p->world;
         classRegistry = unk10->classRegistry;
         unk18 = unk10->typeRegistry;
-        object = *(long long*)((char*)p->unk18 + (long long)(index * p->unk24));
+        object = *(long long*)((char*)p->elements + (long long)(index * p->stride));
         goto L7;
     }
     if (t == 0x19) {
-        world = (long long)p->unk10;
+        world = (long long)p->world;
         classRegistry = ((Struct_140c64f90_v5_2*)world)->classRegistry;
         unk18 = ((Struct_140c64f90_v5_2*)world)->typeRegistry;
-        object = (long long)p->unk18 + (long long)(index * p->unk24);
+        object = (long long)p->elements + (long long)(index * p->stride);
     L7:
-        variantPair = _mm_loadu_si128((__m128i*)getVariantWithMostDerivedClass(variantStorage, (long long)p->unk30, object, unk18, classRegistry));
+        variantPair = _mm_loadu_si128((__m128i*)getVariantWithMostDerivedClass(variantStorage, (long long)p->elementClass, object, unk18, classRegistry));
         goto L8;
     }
     if (t != 0x1c)
         return nullptr;
-    variantPair = _mm_loadu_si128((__m128i*)((long long)p->unk18 + (long long)(index * p->unk24)));
+    variantPair = _mm_loadu_si128((__m128i*)((long long)p->elements + (long long)(index * p->stride)));
 L8:
     _mm_storeu_si128((__m128i*)&pair, variantPair);
     if (pair.lo && pair.hi)
-        return (hkDataObjectImpl*)hkNativeDataObjectImplCreate(&pair, p->unk10);
+        return (hkDataObjectImpl*)hkNativeDataObjectImplCreate(&pair, p->world);
     return nullptr;
 }

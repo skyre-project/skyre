@@ -25,7 +25,7 @@ struct Json__StyledWriter {
     // flat union member was: const Json__StyledWriter_vtbl* vtbl;          // classhdr: vtable access
 
     uint8_t childValues_[24];                 // 08  std::uint8_t [0x18]  // src: FO4_PDB +0x8 (old: unk08)
-    uint64_t unk20;                           // 20  std::uint64_t
+    uint64_t outputText;                      // 20  std::uint64_t  // src: GUESS (confidence: medium) (string that all written text is appended to)
     unsigned char _pad_28[0x8];
     uint64_t unk30;                           // 30  std::uint64_t
     uint64_t unk38;                           // 38  std::uint64_t
@@ -36,7 +36,7 @@ struct Json__StyledWriter {
 
 static_assert(sizeof(Json__StyledWriter) == 0x70, "Json__StyledWriter layout");
 static_assert(offsetof(Json__StyledWriter, childValues_) == 0x08, "Json__StyledWriter layout");
-static_assert(offsetof(Json__StyledWriter, unk20) == 0x20, "Json__StyledWriter layout");
+static_assert(offsetof(Json__StyledWriter, outputText) == 0x20, "Json__StyledWriter layout");
 static_assert(offsetof(Json__StyledWriter, unk30) == 0x30, "Json__StyledWriter layout");
 static_assert(offsetof(Json__StyledWriter, unk38) == 0x38, "Json__StyledWriter layout");
 static_assert(offsetof(Json__StyledWriter, unk40) == 0x40, "Json__StyledWriter layout");

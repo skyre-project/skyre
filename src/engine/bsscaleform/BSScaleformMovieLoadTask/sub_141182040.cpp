@@ -122,7 +122,7 @@ extern "C" float* sub_141182040(Struct_141181d70* self /* src: GUESS (high) */,
                                 float scale /* src: GUESS (medium) */,
                                 Struct_141182040_src* src /* src: GUESS (low) */) {
     GFxDrawTextManager_CheckFontStatesChange(self);
-    void* heap = (self->unk20);
+    void* heap = (self->heap);
 
     Base base;
     base.f0 = 1;
@@ -168,7 +168,7 @@ extern "C" float* sub_141182040(Struct_141181d70* self /* src: GUESS (high) */,
     arr.data = 0;
     arr.size = 0;
     arr.cap = 0;
-    arr.heap = (self->unk20);
+    arr.heap = (self->heap);
 
     long long len = Utf8Length(text, -1);
     GFxTextDocView_ParseHtml_4f680((GFxTextDocView*)field, text, len, 0, &arr, nullptr, nullptr, nullptr);

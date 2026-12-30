@@ -18,10 +18,10 @@ extern "C" void sub_140b4aca0(hkpRigidBody* self, hkpEntityListener* key) {
         hkMemoryAllocator* a = tls->heap;
         Struct_1404041b0* n = (Struct_1404041b0*)((char* (*)(void*, int))VT_(a, 8))(a, 0x20);
         if (n) {
-            n->unk00 = 0;
-            n->unk08 = 0x80000000;
-            n->unk10 = 0;
-            n->unk18 = 0x80000000;
+            n->contactListeners = 0;
+            n->contactListenerCount = 0x80000000;
+            n->entityListeners = 0;
+            n->entityListenerCount = 0x80000000;
         } else {
             n = 0;
         }
@@ -29,9 +29,9 @@ extern "C" void sub_140b4aca0(hkpRigidBody* self, hkpEntityListener* key) {
     }
     Struct_140b4abb0* o = (Struct_140b4abb0*)(*(char**)&self->extendedListeners);
     int idx = 0;
-    unsigned cnt = o->unk18;
+    unsigned cnt = o->entityListenerCount;
     if ((int)cnt > 0) {
-        void** p = (void**)o->unk10;
+        void** p = (void**)o->entityListeners;
         long long i = 0;
         do {
             if (*p == key) goto found;
@@ -42,5 +42,5 @@ extern "C" void sub_140b4aca0(hkpRigidBody* self, hkpEntityListener* key) {
     }
     idx = -1;
 found:
-    F_(void*, (*(char**)&o->unk10), (long long)idx * 8) = 0;
+    F_(void*, (*(char**)&o->entityListeners), (long long)idx * 8) = 0;
 }

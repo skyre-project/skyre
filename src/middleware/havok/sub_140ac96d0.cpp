@@ -222,7 +222,7 @@ extern "C" void sub_140ac96d0(hkbRagdollDriver* driver /* src: GUESS (medium) */
         int sz52;
         void* buf51 = lifoAlloc(partialSkel->bones.size, sz52);
 
-        hkbLodUtils_computeFullPoseModelFromPartialPoseLocal((void*)driver->lastPoseLocal, *(int*)&driver->unkB0, partialSkel, nullptr, buf51);
+        hkbLodUtils_computeFullPoseModelFromPartialPoseLocal((void*)driver->lastPoseLocal, *(int*)&driver->lastPoseBoneCount, partialSkel, nullptr, buf51);
         hkaSkeletonMapper_mapPose_ecaa0(retargetInfo->skeletonMapper, buf51, skel->referencePose.data, buf41, 2);
 
         lifoFree(buf51, sz52);
@@ -235,7 +235,7 @@ extern "C" void sub_140ac96d0(hkbRagdollDriver* driver /* src: GUESS (medium) */
         hkbRagdollDriver_scalePose(1, skel->bones.size, buf41, buf58, kFloat_1_copy10);
 
         QsTransform trans80;
-        hkbRagdollDriver_scaleTransf(1, &driver->unk20, &trans80);
+        hkbRagdollDriver_scaleTransf(1, &driver->lastWorldFromModel, &trans80);
         trans80.scale = scaleVec;
 
         hkaRagdollInstance_setPoseAndVelocities(v4, buf58, &trans80, buf18, &trans78, dt);

@@ -11,10 +11,10 @@
 
 struct Struct_1407e4090 {
     unsigned char _pad_0[0x8];
-    void* unk08;                              // 08
-    void* unk10;                              // 10
+    void* listItem;                           // 08  // src: GUESS (confidence: low) (payload of the list head inside the record)
+    void* listNext;                           // 10  // src: GUESS (confidence: medium) (first further node of the list inside the record)
 };
 
 static_assert(sizeof(Struct_1407e4090) == 0x18, "Struct_1407e4090 layout");
-static_assert(offsetof(Struct_1407e4090, unk08) == 0x08, "Struct_1407e4090 layout");
-static_assert(offsetof(Struct_1407e4090, unk10) == 0x10, "Struct_1407e4090 layout");
+static_assert(offsetof(Struct_1407e4090, listItem) == 0x08, "Struct_1407e4090 layout");
+static_assert(offsetof(Struct_1407e4090, listNext) == 0x10, "Struct_1407e4090 layout");

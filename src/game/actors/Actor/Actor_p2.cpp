@@ -2824,9 +2824,9 @@ L121d:
             ((void (*)(char*, bool))(*(const Actor_vtbl**)this)->DrawWeaponMagicHands)((char*)this, (c & 0xe0) == 0x20);  // class: GUESS (confidence: medium) (read, not recorded)
         }
     }
-    if (this->unk27B & 2) {
+    if (this->raceSwitchFlags & 2) {
         Actor_UpdateSprinting_b72c0(this);
-        this->unk27B &= 0xfd;
+        this->raceSwitchFlags &= 0xfd;
     }
 
 L1270:
@@ -2921,15 +2921,15 @@ void Actor::EndInterruptPackage(char quick) {
         }
         for (;;) {
             if (!it) goto done;
-            Struct_14068fb70* node = (Struct_14068fb70*)(it->unk00);
+            Struct_14068fb70* node = (Struct_14068fb70*)(it->item);
             if (!node) goto done;
-            if (node->unk04 <= 1 && (void*)node->crimeFaction == target && node->breported == 0) {
+            if (node->crimeType <= 1 && (void*)node->crimeFaction == target && node->breported == 0) {
                 Actor_AddCrimeTrackingFactionCrimeGold(this, node);
                 if (target) this->currentProcess->CallforHelp(this, node);
                 node->breported = 1;
                 break;
             }
-            it = it->unk08;
+            it = it->next;
         }
     } else if ((ty == 0x25 || ty == 0x26) && ((char*)this) == ((void*)TESObjectREFR_pPlayerRefr)) {
         g_pPlayer->SetAIDriven(0);
@@ -5370,7 +5370,7 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* a2__p) {
         }
     }
 
-    if (self_->unk27B & 1) {
+    if (self_->raceSwitchFlags & 1) {
         TaskQueueInterface_QueueSendRaceSwitchComplete(TaskQueueInterface_pInstance, (char*)actorRef);
     }
 
@@ -5403,7 +5403,7 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* a2__p) {
 
     bool res = TESRace_IsBeastRace((long long)self_->race);
     if (res && (char*)actorRef != TESObjectREFR_pPlayerRefr) {
-        self_->unk27B |= 2;
+        self_->raceSwitchFlags |= 2;
     }
     return;
 }

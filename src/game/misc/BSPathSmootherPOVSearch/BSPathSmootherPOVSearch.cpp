@@ -2579,9 +2579,9 @@ void BSPathSmootherPOVSearch::AddPOVsFromAvoidNodes() {
     SKD_FN(141239d30);
     Struct_1407bb190* object = (Struct_1407bb190*)((PathingRequest*)this->request)->restrictions.avoidNodeArray;
     if (object) {
-        _InterlockedIncrement((volatile long*)&object->unk18);
-        for (u32 i = 0; i < (u32)object->unk10; ++i) {
-            Struct_141239d30_e* e = (Struct_141239d30_e*)((Struct_141239d30_unk00_el*)object->unk00)[(u64)i].unk00;
+        _InterlockedIncrement((volatile long*)&object->refCount);
+        for (u32 i = 0; i < (u32)object->avoidNodeCount; ++i) {
+            Struct_141239d30_e* e = (Struct_141239d30_e*)((Struct_141239d30_unk00_el*)object->avoidNodes)[(u64)i].unk00;
             Struct_141239d30_v8* avoidNode = (Struct_141239d30_v8*)NewNode_141239d30();
             avoidNode->unk00 = (e->unk20 == 2) + 4;
             *(u32*)&avoidNode->unk04 = e->unk00;
@@ -2662,13 +2662,13 @@ void BSPathSmootherPOVSearch::AddPOVsFromAvoidNodes() {
             }
         }
     }
-    if (object && _InterlockedExchangeAdd((volatile long*)&object->unk18, -1) == 1) {
-        Opaque_140715c20_listItems* unk00 = (Opaque_140715c20_listItems*)object->unk00;
-        u32* countPtr = &object->unk10;
+    if (object && _InterlockedExchangeAdd((volatile long*)&object->refCount, -1) == 1) {
+        Opaque_140715c20_listItems* unk00 = (Opaque_140715c20_listItems*)object->avoidNodes;
+        u32* countPtr = &object->avoidNodeCount;
         if (unk00) {
             BSTArrayHeapAllocator_Deallocate(object);
             *countPtr = 0;
-            unk00 = (Opaque_140715c20_listItems*)object->unk00;
+            unk00 = (Opaque_140715c20_listItems*)object->avoidNodes;
         }
         if (unk00) {
             BSTArrayHeapAllocator_Deallocate(object);

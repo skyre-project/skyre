@@ -44,9 +44,9 @@ unsigned BGSPackageDataSaveableTemplate::InternalLoad_IPackageData_Float(TESFile
 // sub_14044e8c0: BGSNamedPackageData ctor (vptr sets, base ctor at +8), optional sized free when flag bit0 set.
 BGSPackageDataSaveableTemplate* BGSPackageDataSaveableTemplate::DeletingDtor_IPackageData_Float(unsigned int flags /* src: GUESS (medium) */) {
     SKD_FN(14044e8c0);
-    this->unk08 &= 0xFFFFFFFFFFFFFFFCULL;
+    this->nameAndFlags &= 0xFFFFFFFFFFFFFFFCULL;
     (*(void**)this) = BGSNamedPackageData_IPackageData_vftable;
-    BSFixedString_Release(&this->unk08);
+    BSFixedString_Release(&this->nameAndFlags);
     (*(void**)this) = IPackageData_vftable;
     // Bit 0 requests the sized free of the 0x18-byte object.
     if ((flags & 1) != 0)

@@ -12,7 +12,7 @@ extern "C" char* sub_140ff6680(void* a, void* b, void* c, void* d);
 extern "C" char* sub_14158e040(BSSubIndexLandTriShape* self /* src: GUESS (medium) */, unsigned int index /* src: GUESS (medium) */, Opaque_14158e040_ctxA* ctxA /* src: GUESS (low) */, Opaque_14158e040_ctxB* ctxB /* src: GUESS (low) */, int value /* src: GUESS (low) */) {
     unsigned long long idx = index;  // src: GUESS (medium)
     sub_140ff6680(self, (char*)(unsigned long long)index, ctxA, ctxB);
-    ((int*)*(char**)&self->unk178)[idx] = value;
+    ((int*)*(char**)&self->segmentIds)[idx] = value;
     u64 offset = 0x14 * idx;  // src: GUESS (medium) stride 0x14 per entry
     *((char*)self->segmentData + offset + 8) = 1;
     char* entries = (char*)self->segmentData;  // src: GUESS (low)

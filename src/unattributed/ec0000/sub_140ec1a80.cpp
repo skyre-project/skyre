@@ -22,12 +22,12 @@ extern "C" void* DAT_143220a98;
 
 extern "C" long long sub_140ec1a80(Struct_140ec19d0* container /* src: GUESS (medium) */) {
     unsigned i = 0;  // src: GUESS (high)
-    while (i < container->unk10) {
-        Struct_140ec2020* slot = (Struct_140ec2020*)((void**)(container->unk08) + i);  // src: GUESS (medium)
+    while (i < container->stageGroupCount) {
+        Struct_140ec2020* slot = (Struct_140ec2020*)((void**)(container->stageGroups) + i);  // src: GUESS (medium)
         Struct_140ec2020* entry = (Struct_140ec2020*)slot->unk00;  // src: GUESS (medium)
         if (entry) {
             // close every handle held by the entry, then release the entry itself
-            for (unsigned h = 0; h < entry->unk08; ++h)  // src: GUESS (medium)
+            for (unsigned h = 0; h < entry->handleCount; ++h)  // src: GUESS (medium)
                 CloseHandle(((void**)(entry->unk00))[h]);
             FreeAndNullifySlot(entry);
             operator_delete_sized(entry, 0x10);
@@ -35,7 +35,7 @@ extern "C" long long sub_140ec1a80(Struct_140ec19d0* container /* src: GUESS (me
         ++i;
         slot->unk00 = 0;
     }
-    s64 compactResult = MemoryManager_DeallocateAndNull_c1fb0(&container->unk08);  // src: GUESS (low)
+    s64 compactResult = MemoryManager_DeallocateAndNull_c1fb0(&container->stageGroups);  // src: GUESS (low)
     BSTSingletonSDMBase_QInstancePtr_pinstanceS_2 = 0;
     return compactResult;  // src: GUESS (low)
 }

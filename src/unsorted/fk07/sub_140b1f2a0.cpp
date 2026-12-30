@@ -27,7 +27,7 @@ extern "C" void sub_140b1f2a0(
     bool isLoad /* src: GUESS (low) */) {
     int16_t val;
 
-    switch ((uint8_t)property->unk22) {
+    switch ((uint8_t)property->memberType) {
     case 1:
         if (isLoad) {
             *(int32_t*)valuePtr = (*(uint8_t*)storage != 0);

@@ -23,7 +23,7 @@ extern "C" void sub_140437520(Struct_140436ff0* morph /* src: GUESS (high) */, B
     BSFaceGenBaseMorphExtraData* extra = (BSFaceGenBaseMorphExtraData*)(target ? (char*)NiObjectNET_GetExtraData((NiObjectNET*)target, BSFaceGenBaseMorphExtraData_sTag) : nullptr);  // src: GUESS (medium)
     unsigned targetCount = extra->vertsModelCount;  // src: GUESS (medium)
     if (scale >= -1.0f && scale <= 1.0f && targetCount >= morph->unk30) {
-        unsigned remaining = morph->unk2C;  // src: GUESS (medium) -- vertex count
+        unsigned remaining = morph->deltaCount;  // src: GUESS (medium) -- vertex count
         char scratchA[16];  // src: GUESS (low) -- scratch object
         char scratchB[16];  // src: GUESS (low) -- scratch object
         char scratchC[24];  // src: GUESS (low) -- scratch object
@@ -31,13 +31,13 @@ extern "C" void sub_140437520(Struct_140436ff0* morph /* src: GUESS (high) */, B
         float* dst = (float*)BSFaceGenBaseMorphExtraData_AccessBaseVerts(extra, scratchA);  // src: GUESS (medium) -- output vertex stream
         float weightedScale = scale * morph->unk28;  // src: GUESS (medium)
         CompactingStore_Accessor_ctor_e4800(scratchC);
-        short* src = morph->unk20 ? (short*)morph->unk10 : nullptr;  // src: GUESS (medium) -- int16 delta stream
+        short* src = morph->deltaBufferSize ? (short*)morph->deltaBuffer : nullptr;  // src: GUESS (medium) -- int16 delta stream
         int blockCount = morph->unk34;  // src: GUESS (medium)
         CompactingStore_Accessor_ctor_e4800(scratchB);
         if (blockCount) {
             signed char* rle;  // src: GUESS (medium) -- run-length control stream
-            if (morph->unk20 && morph->unk10)
-                rle = (signed char*)(&((unsigned short*)morph->unk10)[(unsigned)(3 * morph->unk2C)]);
+            if (morph->deltaBufferSize && morph->deltaBuffer)
+                rle = (signed char*)(&((unsigned short*)morph->deltaBuffer)[(unsigned)(3 * morph->deltaCount)]);
             else
                 rle = nullptr;
             do {

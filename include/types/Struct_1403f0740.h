@@ -10,12 +10,12 @@
 
 
 struct Struct_1403f0740 {
-    int64_t unk00;                            // 00  std::int64_t
-    int64_t unk08;                            // 08  std::int64_t
+    int64_t item;                             // 00  std::int64_t  // src: GUESS (confidence: medium) (payload of the list node, a dialogue item)
+    int64_t next;                             // 08  std::int64_t  // src: GUESS (confidence: medium) (next node of the list)
     int64_t unk10;                            // 10  std::int64_t
 };
 
 static_assert(sizeof(Struct_1403f0740) == 0x18, "Struct_1403f0740 layout");
-static_assert(offsetof(Struct_1403f0740, unk00) == 0x00, "Struct_1403f0740 layout");
-static_assert(offsetof(Struct_1403f0740, unk08) == 0x08, "Struct_1403f0740 layout");
+static_assert(offsetof(Struct_1403f0740, item) == 0x00, "Struct_1403f0740 layout");
+static_assert(offsetof(Struct_1403f0740, next) == 0x08, "Struct_1403f0740 layout");
 static_assert(offsetof(Struct_1403f0740, unk10) == 0x10, "Struct_1403f0740 layout");

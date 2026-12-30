@@ -74,7 +74,7 @@ static_assert(offsetof(BSImagespaceShaderISDepthOfFieldBlurHCS, effectParams) ==
 static_assert(offsetof(BSImagespaceShaderISDepthOfFieldBlurHCS, effectTextures) == 0xD0, "BSImagespaceShaderISDepthOfFieldBlurHCS layout");
 static_assert(offsetof(BSImagespaceShaderISDepthOfFieldBlurHCS, effectInputs) == 0xE8, "BSImagespaceShaderISDepthOfFieldBlurHCS layout");
 static_assert(offsetof(BSImagespaceShaderISDepthOfFieldBlurHCS, effectOutput) == 0x100, "BSImagespaceShaderISDepthOfFieldBlurHCS layout");
-static_assert(offsetof(BSImagespaceShaderISDepthOfFieldBlurHCS, unk88) == 0x118, "BSImagespaceShaderISDepthOfFieldBlurHCS layout");
+static_assert(offsetof(BSImagespaceShaderISDepthOfFieldBlurHCS, usesDynamicResolution) == 0x118, "BSImagespaceShaderISDepthOfFieldBlurHCS layout");
 static_assert(offsetof(BSImagespaceShaderISDepthOfFieldBlurHCS, pad89) == 0x119, "BSImagespaceShaderISDepthOfFieldBlurHCS layout");
 static_assert(offsetof(BSImagespaceShaderISDepthOfFieldBlurHCS, pad8A) == 0x11A, "BSImagespaceShaderISDepthOfFieldBlurHCS layout");
 static_assert(offsetof(BSImagespaceShaderISDepthOfFieldBlurHCS, pad8C) == 0x11C, "BSImagespaceShaderISDepthOfFieldBlurHCS layout");

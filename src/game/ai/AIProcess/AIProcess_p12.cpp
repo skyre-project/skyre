@@ -1090,7 +1090,7 @@ void* AIProcess::Construct_1406e66a0() {
   EH(BSTArrayHeapAllocator_ctor((char*)&((AIProcess*)self)->equippedForms.data));
   EH(BSTArrayBase_ctor((char*)&((AIProcess*)self)->equippedForms.size));
   ((Struct_1406e66a0_self*)self)->listHead = 0;
-  ((Struct_1406e66a0_self*)self)->listTail = (long long)((char*)&((AIProcess*)self)->unk0B8);
+  ((Struct_1406e66a0_self*)self)->listTail = (long long)((char*)&((AIProcess*)self)->modelHandles);
   ((Struct_1406e66a0_self*)self)->unkC8 = 0;
   ((Struct_1406e66a0_self*)self)->unkD0 = 0;
   ((Struct_1406e66a0_self*)self)->unkD8 = 0;

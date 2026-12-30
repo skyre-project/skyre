@@ -23,15 +23,15 @@ extern "C" int sub_1410d0240(Opaque_1410cfe30_self* self /* src: GUESS (medium) 
     bhkLimitedForceConstraintMotor_SaveBinary(ctx, self);
     Struct_1410cfe30* stream = ctx->stream;  // src: GUESS (medium) stream object at ctx+0x2a0
     int count = 4;  // src: GUESS (low) element count passed by pointer
-    int written = (((int (*)(void*, void*, int, int*, int))stream->unk18))(stream, ((Struct_1410d0240_self*)self)->unk20, 4, &count, 1);  // src: GUESS (medium)
+    int written = (((int (*)(void*, void*, int, int*, int))stream->transferFunction))(stream, ((Struct_1410d0240_self*)self)->unk20, 4, &count, 1);  // src: GUESS (medium)
     count = 4;
-    stream->unk08 += written;
+    stream->processedSize += written;
     stream = ctx->stream;
-    written = (((int (*)(void*, void*, int, int*, int))stream->unk18))(stream, ((Struct_1410d0240_self*)self)->unk24, 4, &count, 1);
+    written = (((int (*)(void*, void*, int, int*, int))stream->transferFunction))(stream, ((Struct_1410d0240_self*)self)->unk24, 4, &count, 1);
     count = 1;
-    stream->unk08 += written;
+    stream->processedSize += written;
     stream = ctx->stream;
-    written = (((int (*)(void*, void*, int, int*, int))stream->unk18))(stream, ((Struct_1410d0240_self*)self)->unk28, 1, &count, 1);
-    stream->unk08 += written;
+    written = (((int (*)(void*, void*, int, int*, int))stream->transferFunction))(stream, ((Struct_1410d0240_self*)self)->unk28, 1, &count, 1);
+    stream->processedSize += written;
     return written;  // src: GUESS (low)
 }

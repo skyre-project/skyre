@@ -14,9 +14,9 @@ struct Struct_14154c600 {
     unsigned char _pad_0[0x30];
     float unk30;                              // 30
     unsigned char _pad_34[0x4];
-    uint64_t unk38;                           // 38  std::uint64_t
+    uint64_t shaderFlags;                     // 38  std::uint64_t  // src: GUESS (confidence: medium) (64 single bits tested to choose the drawing state)
     unsigned char _pad_40[0x20];
-    void* unk60;                              // 60
+    void* fadeNode;                           // 60  // src: GUESS (confidence: low) (gives the fade amount multiplied into alpha)
     unsigned char _pad_68[0x10];
     Struct_14154ddd0* unk78;                  // 78
     unsigned char _pad_80[0x8];
@@ -46,8 +46,8 @@ struct Struct_14154c600 {
 
 static_assert(sizeof(Struct_14154c600) == 0x130, "Struct_14154c600 layout");
 static_assert(offsetof(Struct_14154c600, unk30) == 0x30, "Struct_14154c600 layout");
-static_assert(offsetof(Struct_14154c600, unk38) == 0x38, "Struct_14154c600 layout");
-static_assert(offsetof(Struct_14154c600, unk60) == 0x60, "Struct_14154c600 layout");
+static_assert(offsetof(Struct_14154c600, shaderFlags) == 0x38, "Struct_14154c600 layout");
+static_assert(offsetof(Struct_14154c600, fadeNode) == 0x60, "Struct_14154c600 layout");
 static_assert(offsetof(Struct_14154c600, unk78) == 0x78, "Struct_14154c600 layout");
 static_assert(offsetof(Struct_14154c600, unk88) == 0x88, "Struct_14154c600 layout");
 static_assert(offsetof(Struct_14154c600, unk8C) == 0x8C, "Struct_14154c600 layout");

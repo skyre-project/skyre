@@ -63,25 +63,25 @@ extern "C" unsigned short sub_140ec0f70(long long path /* src: GUESS (medium) */
     unsigned int sepIndex = FindLastPathSeparator(path);  // src: GUESS (medium)
     if (sepIndex == 0xffffffff) {
         BSString_Assign_9ebc0(tailBuf, path, 0);
-        short cap = ((headBuf->unk112));  // src: GUESS (medium)
+        short cap = ((headBuf->pathCapacity));  // src: GUESS (medium)
         char* buf;  // src: GUESS (medium)
         if (cap == 0) {
             cap = 0x104;
-            headBuf->unk108 = headBuf;
-            headBuf->unk112 = 0x104;
+            headBuf->pathText = headBuf;
+            headBuf->pathCapacity = 0x104;
             buf = (char*)headBuf;
         } else {
-            buf = (char*)headBuf->unk108;
+            buf = (char*)headBuf->pathText;
         }
         if (buf == 0) return 0;
         if (cap != 0) {
             if (buf != &str_Empty_16[0]) {
                 crt_memcpy_s_0c240(buf, cap, &str_Empty_16[0], 0);
-                buf = (char*)headBuf->unk108;
+                buf = (char*)headBuf->pathText;
             }
             *buf = 0;
         }
-        headBuf->unk110 = 0;
+        headBuf->pathLength = 0;
         return 0;
     }
     BSString_Assign_9ebc0(headBuf, path, sepIndex);

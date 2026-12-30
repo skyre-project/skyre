@@ -116,7 +116,7 @@ long long SpectatorThreatInfo::SetupThreatFromActorToCombatTarget(void* src__p) 
     } else {
         handleId = BSUntypedPointerHandle_16_10_hNull;
     }
-    dst->unk00 = handleId;
+    dst->actorHandle = handleId;
     dst->targetHandle = src->currentCombatTargetHandle;
     dstHandleRef = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_8ff80(dst, &dstHandleRef);
@@ -168,8 +168,8 @@ void SpectatorThreatInfo::Update() {
     if (objA)
         tickCount = GetTickCount();
     else
-        tickCount = self->unk10;  // src: GUESS (low)
-    self->unk10 = tickCount;
+        tickCount = self->lastValidTick;  // src: GUESS (low)
+    self->lastValidTick = tickCount;
 
     const int* vecA = (const int*)&objA->data.location.x;  // src: GUESS (medium) (3-dword vector source) [retyped member Actor: GUESS (confidence: medium), read off the code]
     if (!objA) vecA = &self->unk1C;

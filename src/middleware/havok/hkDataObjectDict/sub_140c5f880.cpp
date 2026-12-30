@@ -39,5 +39,5 @@ extern "C" long long sub_140c5f880(hkDataObjectDict* self /* src: LE_MAP */, Opa
     hkDataObjectDict_readAccess(self, &o, handle, 0);
     if ((unsigned int)(o.p->unk18 - 1) > 1)
         return 0;
-    return ((Struct_140c5f880_unk18_el*)((char*)self->unk18))[(long long)o.v].unk08;
+    return ((Struct_140c5f880_unk18_el*)((char*)self->memberEntries))[(long long)o.v].unk08;
 }

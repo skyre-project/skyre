@@ -90,7 +90,7 @@ extern "C" void sub_140e0eed0(GFxRasterImage* image /* src: GUESS (medium) */) {
             do {
                 nextRow = y + 1;
                 Struct_140e0eed0_row* row = (Struct_140e0eed0_row*)(pad + (unsigned long long)(nextRow * stride));  // src: GUESS (medium)
-                memcpy(&row->pixels, (void*)((unsigned long long)image->pixels + (unsigned long long)(image->unk1C * y)),
+                memcpy(&row->pixels, (void*)((unsigned long long)image->pixels + (unsigned long long)(image->pitch * y)),
                        (unsigned int)(4 * image->width));
                 row->unk00 = 0;
                 y = nextRow;
@@ -102,7 +102,7 @@ extern "C" void sub_140e0eed0(GFxRasterImage* image /* src: GUESS (medium) */) {
         if (h) {
             do {
                 unsigned int x = 0;  // src: GUESS (medium)
-                unsigned char* dstRow = (unsigned char*)((unsigned long long)image->pixels + (unsigned long long)(image->unk1C * r));  // src: GUESS (medium)
+                unsigned char* dstRow = (unsigned char*)((unsigned long long)image->pixels + (unsigned long long)(image->pitch * r));  // src: GUESS (medium)
                 ++r;
                 unsigned long long rowOff = (unsigned long long)(r * stride) + 4;  // src: GUESS (medium)
                 if (image->width > x) {

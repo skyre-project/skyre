@@ -35,7 +35,7 @@ extern "C" char sub_140dad610(GASFnCall* fnCall) {
         long long otherObject = GASValue_ToObject(argValue, (long long*)fnCall->Env);
         if (otherObject) {
             GVClass_141a327d8* p = (GVClass_141a327d8*)otherObject;
-            if ((*(unsigned (**)(void*))((Struct_140dad610_unk20*)p->unk20)->unk10)(&p->unk20) == 0x10) {
+            if ((*(unsigned (**)(void*))((Struct_140dad610_unk20*)p->objectInterface)->unk10)(&p->objectInterface) == 0x10) {
                 if (!GASFnCall_CheckThisPtr((void**)fnCall, 0x10)) {
                     GASFnCall_ThisPtrError((char*)fnCall, "Point", 0, 0);
                     return result;

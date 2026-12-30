@@ -140,16 +140,16 @@ extern "C" long long* sub_14137ab00(Struct_14137ab00_a1* self /* src: GUESS (med
     t.extra.buf[0] = 0;
 
     Struct_14134ee40* obj = (Struct_14134ee40*)holder.obj;
-    obj->unk98 = t.code;
-    obj->unk9C = t.sub;
-    obj->unkA8 = 0;
-    obj->unkB0 = 0;
-    FixedString_Append_8baf0((char*)&obj->unkA0, t.text.buf, t.text.len);
+    obj->httpStatus = t.code;
+    obj->errorCode = t.sub;
+    obj->errorMessageLength = 0;
+    obj->errorMessageText = 0;
+    FixedString_Append_8baf0((char*)&obj->errorMessage, t.text.buf, t.text.len);
     t.text.len = 0;
     t.text.buf[0] = 0;
-    obj->unk2B8 = 0;
-    obj->unk2C0 = 0;
-    FixedString_Append_8baf0((char*)&obj->unk2B0, t.extra.buf, t.extra.len);
+    obj->errorDetailsLength = 0;
+    obj->errorDetailsText = 0;
+    FixedString_Append_8baf0((char*)&obj->errorDetails, t.extra.buf, t.extra.len);
 
     long long r = bnet_ResultFromHttpStatus_Thunk((unsigned long long)(unsigned int)msg->status, (unsigned long long)(unsigned int)msg->code, msg->context);
     if (r)

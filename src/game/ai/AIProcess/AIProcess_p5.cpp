@@ -2326,7 +2326,7 @@ volatile long** AIProcess::GetGreetingInfo(volatile long** outRef /* src: GUESS 
 namespace {
 
 void ReleaseAvoidArea(Struct_1407a9f20* area) {
-    if (area && _InterlockedDecrement((volatile long*)&area->unk18) == 0) {
+    if (area && _InterlockedDecrement((volatile long*)&area->refCount) == 0) {
         BSTArray_dtor_6cf60((long long*)area);
         operator_delete_sized(area, sizeof(*area));
     }
@@ -2362,10 +2362,10 @@ void StepBackFromEvent(Actor* actor, SpectatorPackage* package, clib::NiPoint3& 
     path->goal.goalRadius = 64.0f;
 
     Struct_1407a9f20* const fighters = (Struct_1407a9f20*)package->CreateAvoidNodeArray();
-    if (fighters) _InterlockedIncrement((volatile long*)&fighters->unk18);
+    if (fighters) _InterlockedIncrement((volatile long*)&fighters->refCount);
     Struct_1407a9f20* const oldArea = (Struct_1407a9f20*)path->restrictions.avoidNodeArray;
     if (oldArea != fighters) {
-        if (fighters) _InterlockedIncrement((volatile long*)&fighters->unk18);
+        if (fighters) _InterlockedIncrement((volatile long*)&fighters->refCount);
         path->restrictions.avoidNodeArray = fighters;
         ReleaseAvoidArea(oldArea);
     }

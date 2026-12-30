@@ -49,7 +49,7 @@ extern "C" void hkCachedHashMap_insert_b5b10(Tab140ab5b10* t, const char* key, v
 extern "C" void** sub_140c5f3b0(hkDataObjectDict* self /* src: GUESS (medium) */, Struct_140c5f3b0_a2* out /* src: GUESS (medium) */, void* object /* src: GUESS (low) */) {
     void* internedName;
     if (object) {
-        Struct_140c5f3b0_rax* rax = (Struct_140c5f3b0_rax*)self->unk10;
+        Struct_140c5f3b0_rax* rax = (Struct_140c5f3b0_rax*)self->dataClass;
         Struct_140c5f3b0_r9* r9 = (Struct_140c5f3b0_r9*)rax->unk10;
         Struct_140c5f3b0_r14* r14 = (Struct_140c5f3b0_r14*)r9->tracker;
         internedName = hkCachedHashMap_getWithDefault(&r14->internedStrings, object, 0);

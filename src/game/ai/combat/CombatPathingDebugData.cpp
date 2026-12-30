@@ -95,19 +95,19 @@ CombatPathingDebugData* CombatPathingDebugData::DeletingDtor(unsigned int freeFl
         ((void (*)(void*))&BSTArrayBase_dtor_e0ca0)(&this->pathDataArray.size);
         BSTArrayHeapAllocator_dtor(&this->pathDataArray);
 
-        if (*(void**)&this->unk28) {
-            BSTArrayHeapAllocator_Deallocate(&this->unk28);
-            this->unk28.size = 0;
+        if (*(void**)&this->pathPoints) {
+            BSTArrayHeapAllocator_Deallocate(&this->pathPoints);
+            this->pathPoints.size = 0;
         }
-        ((void (*)(void*))&BSTArrayBase_dtor_e0ca0)(&this->unk28.size);
-        BSTArrayHeapAllocator_dtor(&this->unk28);
+        ((void (*)(void*))&BSTArrayBase_dtor_e0ca0)(&this->pathPoints.size);
+        BSTArrayHeapAllocator_dtor(&this->pathPoints);
 
-        if (*(void**)&this->unk10) {
-            BSTArrayHeapAllocator_Deallocate(&this->unk10);
-            this->unk10.size = 0;
+        if (*(void**)&this->pathSegments) {
+            BSTArrayHeapAllocator_Deallocate(&this->pathSegments);
+            this->pathSegments.size = 0;
         }
-        ((void (*)(void*))&BSTArrayBase_dtor_e0ca0)(&this->unk10.size);
-        BSTArrayHeapAllocator_dtor(&this->unk10);
+        ((void (*)(void*))&BSTArrayBase_dtor_e0ca0)(&this->pathSegments.size);
+        BSTArrayHeapAllocator_dtor(&this->pathSegments);
 
         NiRefObject_dtor_54f30(this);
         // Bit 0 of freeFlags requests the deleting-destructor path (free of 0x68-byte object).

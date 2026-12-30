@@ -6,10 +6,10 @@
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void* h, unsigned long ms);
 
 extern "C" void sub_140e14600(GVClass_141a3dc40* self) {
-    Struct_140e13690* p = (Struct_140e13690*)self->unk20;
-    if (WaitForSingleObject((void*)p->unk00, 0xffffffff) == 0) {
-        int c = p->unk0C;
+    Struct_140e13690* p = (Struct_140e13690*)self->mutexState;
+    if (WaitForSingleObject((void*)p->handle, 0xffffffff) == 0) {
+        int c = p->lockCount;
         c++;
-        p->unk0C = c;
+        p->lockCount = c;
     }
 }

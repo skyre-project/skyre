@@ -31,13 +31,13 @@ __forceinline unsigned int ReadByteAt(Struct_140e1a280_pageTable* table, unsigne
 }  // namespace
 
 extern "C" long long sub_140e1a280(GFxFontDataCompactedSwf* self /* src: GUESS (high) */, unsigned int index /* src: GUESS (high) */) {
-    if (index >= self->unk60)
+    if (index >= self->glyphCount)
         return 0xFFFFFFFFLL;
 
     // Each entry is 8 bytes; the 16-bit value is stored low byte first. The second position wraps at 32 bits.
-    const unsigned int position = self->unk64 + 8 * index;
+    const unsigned int position = self->glyphTableOffset + 8 * index;
     const unsigned int nextPosition = position + 1;
-    const unsigned int low = ReadByteAt((Struct_140e1a280_pageTable*)self->unk58, position);
-    const unsigned int high = ReadByteAt((Struct_140e1a280_pageTable*)self->unk58, nextPosition);
+    const unsigned int low = ReadByteAt((Struct_140e1a280_pageTable*)self->fontBytes, position);
+    const unsigned int high = ReadByteAt((Struct_140e1a280_pageTable*)self->fontBytes, nextPosition);
     return (long long)(low | (high << 8));
 }

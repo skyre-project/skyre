@@ -59,12 +59,12 @@ extern "C" void* sub_141151fd0(Struct_141151fd0_p1* object /* src: GUESS (low) *
     unkC00->unk28 = nodeSrc->unk28;
     unkC00->unk30 = nodeSrc->unk30;
     unkC00->unk38 = nodeSrc->unk38;
-    unkC00->unk42 ^= (unkC00->unk42 ^ nodeSrc->flags) & 7;
-    unsigned short unk42 = unkC00->unk42 ^ ((unkC00->unk42 ^ nodeSrc->flags) & 8);
-    unkC00->unk42 = unk42;
+    unkC00->elementFlags ^= (unkC00->elementFlags ^ nodeSrc->flags) & 7;
+    unsigned short unk42 = unkC00->elementFlags ^ ((unkC00->elementFlags ^ nodeSrc->flags) & 8);
+    unkC00->elementFlags = unk42;
     unsigned short mergedFlags = unk42 ^ (((unsigned char)unk42 ^ (unsigned char)nodeSrc->flags) & 0x10);
-    unkC00->unk42 = mergedFlags;
-    unkC00->unk42 = nodeSrc->flags ^ (((unsigned char)mergedFlags ^ (unsigned char)nodeSrc->flags) & 0x1F);
+    unkC00->elementFlags = mergedFlags;
+    unkC00->elementFlags = nodeSrc->flags ^ (((unsigned char)mergedFlags ^ (unsigned char)nodeSrc->flags) & 0x1F);
     unkC00->unk44 = nodeSrc->unk44;
     unkC00->unk08 = 0;
     *(char**)&unkC00->unk00 = (char*)poolRoot->head;

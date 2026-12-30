@@ -7,6 +7,6 @@ extern "C" float DAT_1417f4240;
 
 extern "C" float sub_140e1b0e0(GFxFontDataCompactedSwf* self, unsigned leftCode /* src: GUESS (medium) */, unsigned rightCode /* src: GUESS (medium) */) {
     float r = GFxCompactedFont_GetKerningAdjustment((char*)&self->CompactedFont, leftCode, rightCode) * kFloat_1024;
-    unsigned n = self->unk8C;
+    unsigned n = self->unitsPerEm;
     return r / (float)(long long)n;
 }

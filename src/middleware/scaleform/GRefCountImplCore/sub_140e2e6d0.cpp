@@ -9,23 +9,23 @@ extern "C" void* crt_memcpy(void*, const void*, unsigned long long);  // 1415a97
 // locals: src: GUESS (confidence: high) (named from their use)
 extern "C" char sub_140e2e6d0(Struct_140e2e6d0* self, unsigned long long size) {
     Struct_140e2e6d0* b = self;
-    if (size <= b->unk08 || size < b->unk18) {
-        unsigned short* unk00 = (unsigned short*)b->unk00;
+    if (size <= b->length || size < b->unk18) {
+        unsigned short* unk00 = (unsigned short*)b->chars;
         if (unk00)
             unk00[size] = 0;
-        b->unk08 = size;
+        b->length = size;
         return 1;
     }
     GMemoryHeap* obj = GMemory_pGlobalHeap;
     unsigned short* newBuffer = (unsigned short*)obj->vtbl->Alloc_A(obj, 2 * size + 2, 0);
     if (!newBuffer)
         return 0;
-    if (b->unk00)
-        crt_memcpy(newBuffer, b->unk00, 2 * b->unk08 + 2);
+    if (b->chars)
+        crt_memcpy(newBuffer, b->chars, 2 * b->length + 2);
     newBuffer[size] = 0;
-    if (b->unk00 != b->unk10 && b->unk00)
-        obj->vtbl->Free(obj, b->unk00);
-    b->unk00 = newBuffer;
-    b->unk08 = size;
+    if (b->chars != b->unk10 && b->chars)
+        obj->vtbl->Free(obj, b->chars);
+    b->chars = newBuffer;
+    b->length = size;
     return 1;
 }

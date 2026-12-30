@@ -25,11 +25,11 @@ __forceinline unsigned int rd(char** t, unsigned int i) {
 extern "C" void GFxGlyphPathIterator_GArrayPagedLH_POD_ReadBounds(void* out, unsigned int v);  // 140e1d530
 
 extern "C" float sub_140e1a570(GFxFontDataCompactedSwf* self, unsigned int glyphIndex) {
-    if (glyphIndex == 0xFFFFFFFFu || glyphIndex >= self->unk60)
+    if (glyphIndex == 0xFFFFFFFFu || glyphIndex >= self->glyphCount)
         return 1024.0f;
-    unsigned int tableOffset = self->unk64 + 8 * glyphIndex + 4;
+    unsigned int tableOffset = self->glyphTableOffset + 8 * glyphIndex + 4;
     Out o;
-    o.p = self->unk58;
+    o.p = self->fontBytes;
     char** t = (char**)((Struct_140e1a570_p*)o.p)->unk18;
     unsigned int w = rd(t, tableOffset + 3);
     w = (w << 8) | rd(t, tableOffset + 2);
@@ -42,6 +42,6 @@ extern "C" float sub_140e1a570(GFxFontDataCompactedSwf* self, unsigned int glyph
         minY = 0;
     }
     int d = (int)maxY - (int)minY;
-    unsigned int dv = self->unk8C;
+    unsigned int dv = self->unitsPerEm;
     return ((float)d * 1024.0f) / (float)dv;
 }

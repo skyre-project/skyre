@@ -224,7 +224,7 @@ extern "C" void sub_1405b5a10(SharedArg sharedHandle /* src: GUESS (low) */, boo
 
             GFxVal vEntry;
             char* defStr = str_Empty_19;
-            char* nameStr = (char*)pSub->unkE8;
+            char* nameStr = (char*)pSub->name;
             if (!nameStr) nameStr = defStr;
             bool notFound = !ContentMenu_GetMovieMember(g_ContentMenu, nameStr, (char*)&vEntry);
 

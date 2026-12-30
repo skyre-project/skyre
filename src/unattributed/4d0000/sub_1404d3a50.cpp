@@ -32,9 +32,9 @@ extern "C" unsigned sub_1404d3a50(clib::BSTArray<void>* array /* src: GUESS (hig
                                                  array->capacity, 0x18);  // src: GUESS (medium)
     if (idx != 0xFFFFFFFFu) {
         Struct_1404d3a50_slot* slot = &((Struct_1404d3a50_slot*)(*(char**)array))[(size_t)idx];  // src: GUESS (medium)
-        slot->unk00 = (void*)record->unk00;
-        slot->unk08 = record->unk08;
-        slot->unk10 = record->unk10;
+        slot->unk00 = (void*)record->primaryKey;
+        slot->unk08 = record->secondaryKey;
+        slot->unk10 = record->tertiaryKey;
     }
     return idx;
 }

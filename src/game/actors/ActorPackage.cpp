@@ -79,14 +79,14 @@ void ActorPackage::NullOut() {
             self->package = 0;
         }
     }
-    void* slot10 = self->unk10;  // src: GUESS (medium) second refcounted slot
+    void* slot10 = self->packageData;  // src: GUESS (medium) second refcounted slot
     if (slot10 != 0) ((PolymorphicObject*)slot10)->DeletingDtor(1);
-    self->unk10 = 0;
+    self->packageData = 0;
     self->packageStartTime = 0xbf800000u;
     self->currentProcedureIndex = 0xffffffffu;
     *(long long*)&self->modifiedPackageFlag = 0;
     self->unk18 = 0;
     _ReadWriteBarrier();
-    GuardActorPackageData* slot10Again = (GuardActorPackageData* volatile)self->unk10;  // src: GUESS (low) re-read after barrier [retyped slot10Again -> GuardActorPackageData: GUESS (confidence: medium), read off the code]
+    GuardActorPackageData* slot10Again = (GuardActorPackageData* volatile)self->packageData;  // src: GUESS (low) re-read after barrier [retyped slot10Again -> GuardActorPackageData: GUESS (confidence: medium), read off the code]
     if (slot10Again != 0) slot10Again->ClearProcedureExecState();
 }

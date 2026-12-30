@@ -64,10 +64,10 @@ extern "C" unsigned char sub_140cf6160(Struct_140cf5a40* self, Struct_1401bb0c0*
                                        char* recs, unsigned count, char resolve) {
     void** target = (void**)slot2;  // slot2's home slot is reused for the ref-counted lookup result
     if (resolve) {
-        Struct_140cf6160_owner* owner = (Struct_140cf6160_owner*)GFxCharacterHandle_ResolveCharacter(target, self->unk00);
+        Struct_140cf6160_owner* owner = (Struct_140cf6160_owner*)GFxCharacterHandle_ResolveCharacter(target, self->movieRoot);
         if (!owner || !(target = (void**)&owner->objectInterface)) return 0;
     }
-    Struct_140cf6160_ctx* ctx = (Struct_140cf6160_ctx*)((char* (*)(void*))(*(void***)(*(void***)&((Struct_140cf6160_unk00*)self->unk00)->levelMovie))[0xe0 / 8])(((Struct_140cf6160_unk00*)self->unk00)->levelMovie);
+    Struct_140cf6160_ctx* ctx = (Struct_140cf6160_ctx*)((char* (*)(void*))(*(void***)(*(void***)&((Struct_140cf6160_unk00*)self->movieRoot)->levelMovie))[0xe0 / 8])(((Struct_140cf6160_unk00*)self->movieRoot)->levelMovie);
     char s1[32];
     char s2[32];
     s1[0] = 0;
@@ -90,7 +90,7 @@ extern "C" unsigned char sub_140cf6160(Struct_140cf5a40* self, Struct_1401bb0c0*
             unsigned long long n = (unsigned)(last + 1);
             recs += (long long)last * 0x18;
             do {
-                GFxMovieRoot_GFxValue2ASValue(self->unk00, recs, s0);
+                GFxMovieRoot_GFxValue2ASValue(self->movieRoot, recs, s0);
                 *(long long*)&ctx->stackTop += 0x20;
                 unsigned long long cur = (unsigned long long)ctx->stackTop;
                 if (cur >= ctx->pageEnd) {
@@ -109,7 +109,7 @@ extern "C" unsigned char sub_140cf6160(Struct_140cf5a40* self, Struct_1401bb0c0*
             *(long long*)&ctx->stackTop -= 0x20;
             if ((unsigned long long)ctx->stackTop < (unsigned long long)ctx->pageStart) GASPagedStack_GASValue_32_PopPage(&ctx->stackTop);
         }
-        if (extra) GFxMovieRoot_ASValue2GFxValue(self->unk00, ctx, s2, extra);
+        if (extra) GFxMovieRoot_ASValue2GFxValue(self->movieRoot, ctx, s2, extra);
         GASValue_dtor(s0);
     }
     GASValue_dtor(s2);

@@ -70,7 +70,7 @@ bool UI::IsOnlyCustomRendering() {
     SKD_FN(141169810);
     const Struct_1411693c0* self = (const Struct_1411693c0*)this;
     spinlock::Lock(&g_UI_pFastSpinLock);
-    bool hasReachedAll = self->unk174 == self->unk120;
+    bool hasReachedAll = self->unk174 == self->menuCount;
     spinlock::Unlock(&g_UI_pFastSpinLock);
     return hasReachedAll;
 }
@@ -80,8 +80,8 @@ bool UI::IsOnlyCustomRendering() {
 void UI::MenuControls_UpdateMenus_14116b270() {
     SKD_FN(14116b270);
     Struct_1411693c0* self = (Struct_1411693c0*)this;
-    auto& menus = (clib::BSTArray<Menu*>&)self->unk110;
-    static_assert(offsetof(Struct_1411693c0, unk120) == offsetof(Struct_1411693c0, unk110) + offsetof(clib::BSTArray<Menu*>, size), "array layout");
+    auto& menus = (clib::BSTArray<Menu*>&)self->menuStack;
+    static_assert(offsetof(Struct_1411693c0, menuCount) == offsetof(Struct_1411693c0, menuStack) + offsetof(clib::BSTArray<Menu*>, size), "array layout");
 
     spinlock::Lock(&g_UI_pFastSpinLock);
     Menu** menu = menus.size ? menus.items : nullptr;

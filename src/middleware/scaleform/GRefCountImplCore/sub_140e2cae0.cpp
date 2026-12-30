@@ -83,7 +83,7 @@ extern "C" long long sub_140e2cae0(GlyphTextureCache* glyphTextureCache, Arr* ob
     if (object->n) {
         do {
             Struct_140e2cae0_v9* fontHandle = (Struct_140e2cae0_v9*)object->data[index];
-            if (!fontHandle->glyphData && (!((Struct_140e2cae0_unk10*)self->unk10)->maxGlyphCount || (*(int (**)(void*))(*(char**)(fontHandle->font) + 0x70))(fontHandle->font) <= ((Struct_140e2cae0_unk10*)self->unk10)->maxGlyphCount)) {
+            if (!fontHandle->glyphData && (!((Struct_140e2cae0_unk10*)self->packParams)->maxGlyphCount || (*(int (**)(void*))(*(char**)(fontHandle->font) + 0x70))(fontHandle->font) <= ((Struct_140e2cae0_unk10*)self->packParams)->maxGlyphCount)) {
                 void* font = ((Struct_140e2cae0_data*)(*(char**)object->data[index]))->font;
                 sum += (*(unsigned int (**)(void*))(*(char**)font + 0x70))(font);
             }
@@ -102,25 +102,25 @@ extern "C" long long sub_140e2cae0(GlyphTextureCache* glyphTextureCache, Arr* ob
         glyphCount = loc[1];
         glyphRecords = (char*)loc[0];
     }
-    Struct_140e2cfb0* unk218 = self->unk218;
+    Struct_140e2cfb0* unk218 = self->glyphTable;
     if (unk218) {
         unsigned long long offset = 0;
         unsigned long long remaining = unk218->unk08 + 1;
         do {
-            char* nodeTable = (char*)self->unk218;
+            char* nodeTable = (char*)self->glyphTable;
             if (((Struct_140e2cae0_nodeTable*)((char*)nodeTable + offset))->nextInChain != 0xFFFFFFFFFFFFFFFEull)
                 *(unsigned long long*)(nodeTable + offset + 0x10) = 0xFFFFFFFFFFFFFFFEull;
             offset += 0x30;
             --remaining;
         } while (remaining);
-        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self->unk218);
-        self->unk218 = 0;
+        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self->glyphTable);
+        self->glyphTable = 0;
     }
     unsigned int fontIndex = 0;
     if (object->n) {
         do {
             Struct_140e2cae0_v21* reloadedFont = (Struct_140e2cae0_v21*)object->data[fontIndex];
-            if (!reloadedFont->glyphData && (!((Struct_140e2cae0_unk10*)self->unk10)->maxGlyphCount || (*(int (**)(void*))(*(char**)(reloadedFont->font) + 0x70))(reloadedFont->font) <= ((Struct_140e2cae0_unk10*)self->unk10)->maxGlyphCount)) {
+            if (!reloadedFont->glyphData && (!((Struct_140e2cae0_unk10*)self->packParams)->maxGlyphCount || (*(int (**)(void*))(*(char**)(reloadedFont->font) + 0x70))(reloadedFont->font) <= ((Struct_140e2cae0_unk10*)self->packParams)->maxGlyphCount)) {
                 sub_140e2cfb0(glyphTextureCache, loc, object->data[fontIndex]);
             }
             ++fontIndex;
@@ -128,7 +128,7 @@ extern "C" long long sub_140e2cae0(GlyphTextureCache* glyphTextureCache, Arr* ob
         glyphCount = loc[1];
         glyphRecords = (char*)loc[0];
     }
-    if (((Struct_140e2cae0_unk10*)self->unk10)->isPackedPerFont) {
+    if (((Struct_140e2cae0_unk10*)self->packParams)->isPackedPerFont) {
         unsigned int innerIndex = 1;
         unsigned int runStart = 0;
         if (glyphCount > 1) {

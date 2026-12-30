@@ -23,7 +23,7 @@ BSImagespaceShaderWaterBlendHeightmaps* BSImagespaceShaderWaterBlendHeightmaps::
     imagespace::Add(imagespace::PixelConstantNames(this), kPixelConstants);
     imagespace::Add(imagespace::SamplerNames(this), "HeightMap01");
     imagespace::Add(imagespace::SamplerNames(this), "HeightMap02");
-    this->unk88 = false;
+    this->usesDynamicResolution = false;
     this->BSImagespaceShader::LoadShaders();
     return this;
 }

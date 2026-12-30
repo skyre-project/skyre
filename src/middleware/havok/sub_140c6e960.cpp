@@ -102,7 +102,7 @@ extern "C" __int64 sub_140c6e960(Struct_140c6d970* self /* src: GUESS (medium) *
         m->unk18 = 0;
         hkXmlStreamParser_getIntAttribute(self, "count", &m->count);
         if (m->className) {
-            void* ctx = self->unkB8;
+            void* ctx = self->dataWorld;
             (*(void (**)(void*, __int64))(*(char**)ctx + 0x48))(ctx, m->className);
         }
         hkXmlStreamParser_advance_c0c70(self);
@@ -114,7 +114,7 @@ extern "C" __int64 sub_140c6e960(Struct_140c6d970* self /* src: GUESS (medium) *
         res = 1;
     } else {
         hkXmlStreamParser_advance_c0c70(self);
-        void* ctx = self->unkB8;
+        void* ctx = self->dataWorld;
         (*(void (**)(void*, ClassDesc*))(*(char**)ctx + 0x18))(ctx, &desc);
         res = 0;
     }

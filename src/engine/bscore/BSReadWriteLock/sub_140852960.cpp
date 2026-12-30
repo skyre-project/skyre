@@ -58,8 +58,8 @@ extern "C" void sub_140852960(Struct_140852960_self* self, int* bitIndex, TESObj
     BSCRC32_CRC_4Bytes(&hash, id);
     bool found = false;  // src: GUESS (medium)
     unsigned long long val = 0;  // src: GUESS (medium)
-    if (hashMap->unk28 != nullptr) {
-        Struct_140852960_entry* entry = &((Struct_140852960_entry*)hashMap->unk28)[(unsigned long long)((hashMap->unk0C - 1u) & hash)];  // src: GUESS (medium)
+    if (hashMap->entries != nullptr) {
+        Struct_140852960_entry* entry = &((Struct_140852960_entry*)hashMap->entries)[(unsigned long long)((hashMap->capacity - 1u) & hash)];  // src: GUESS (medium)
         bool atEnd = entry->next == nullptr;  // src: GUESS (medium)
         while (val = 0, !atEnd) {
             if (entry->refHandle == id) {
@@ -68,7 +68,7 @@ extern "C" void sub_140852960(Struct_140852960_self* self, int* bitIndex, TESObj
                 break;
             }
             entry = (Struct_140852960_entry*)entry->next;
-            atEnd = (char*)entry == (char*)hashMap->unk18;
+            atEnd = (char*)entry == (char*)hashMap->sentinel;
         }
     }
     u64 mask = 0;  // src: GUESS (medium)
@@ -77,6 +77,6 @@ extern "C" void sub_140852960(Struct_140852960_self* self, int* bitIndex, TESObj
     unsigned long long bit = 1ull << ((unsigned char)*bitIndex & 0x3f);  // src: GUESS (medium)
     if ((mask & bit) == 0) {
         unsigned long long nm = bit | mask;  // src: GUESS (medium)
-        BSTScatterTable_int_T_insert_or_assign((char*)&((Struct_140851a00*)self->hashMap)->unk08[0], &id, &nm, &hash);
+        BSTScatterTable_int_T_insert_or_assign((char*)&((Struct_140851a00*)self->hashMap)->targetingMap[0], &id, &nm, &hash);
     }
 }

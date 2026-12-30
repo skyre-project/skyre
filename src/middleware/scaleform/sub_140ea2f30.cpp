@@ -18,7 +18,7 @@ extern "C" void sub_140ea2f30(long long unusedSelf /* src: GUESS (low) */, Struc
     if (ratio == 1.0f) return;
     for (unsigned int i = 0; i < height; ++i) {
         unsigned int done = 0;
-        unsigned char* p = (unsigned char*)(x + (char*)img->unk20 + (int)img->unk1C * (int)(i + y));
+        unsigned char* p = (unsigned char*)(x + (char*)img->pixels + (int)img->pitch * (int)(i + y));
         if (width >= 4) {
             unsigned int c = ((width - 4) >> 2) + 1;
             long long n = c;

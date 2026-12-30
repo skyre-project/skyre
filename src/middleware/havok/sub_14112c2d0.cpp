@@ -24,12 +24,12 @@ extern "C" unsigned __int64 sub_14112c2d0(hkpMoppDefaultAssembler* self, hkpMopp
     Struct_14112c260* q = (Struct_14112c260*)node;
     int unk14;
     hkpMoppDefaultAssembler_fixScale(0, node);
-    unk14 = ((Struct_14112c2d0_unk20*)p->unk20)->unk14;
-    ++p->unk40;
+    unk14 = ((Struct_14112c2d0_unk20*)p->codeGenerator)->unk14;
+    ++p->assembledNodeCount;
     hkpMoppDefaultAssembler_addTerminals(self, node, rightNode, leftNode);
     hkpMoppDefaultAssembler_addCut(self, node, leftNode);
-    q->unk60 = ((Struct_14112c2d0_unk20*)p->unk20)->unk14;
-    unsigned __int64 result = (unsigned)(((Struct_14112c2d0_unk20*)p->unk20)->unk14 - unk14);
+    q->unk60 = ((Struct_14112c2d0_unk20*)p->codeGenerator)->unk14;
+    unsigned __int64 result = (unsigned)(((Struct_14112c2d0_unk20*)p->codeGenerator)->unk14 - unk14);
     q->unk3C = 1;
     return result;
 }

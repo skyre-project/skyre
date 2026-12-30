@@ -45,8 +45,8 @@ extern "C" __int64 sub_14023f8c0(_A0x3f954fdf__CountObjectsWithKeywordFunctor* s
     } else if (handle && ((bool (*)(void*, void*))(*(BGSKeywordForm_vtbl**)handle)->HasKeyword)(handle, self->keyword)) {
         self->count += node->countDelta;
     } else {
-        for (Struct_140231280* entry = (Struct_140231280*)node->extraLists; entry; entry = entry->unk08) {  // src: GUESS (medium) walks the list at node+8
-            if (entry->unk00 && ExtraDataList_HasKeyWordOnAlias(entry->unk00, self->keyword))
+        for (Struct_140231280* entry = (Struct_140231280*)node->extraLists; entry; entry = entry->next) {  // src: GUESS (medium) walks the list at node+8
+            if (entry->extraList && ExtraDataList_HasKeyWordOnAlias(entry->extraList, self->keyword))
                 ++self->count;
         }
     }

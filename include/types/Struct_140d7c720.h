@@ -10,9 +10,9 @@
 
 
 struct Struct_140d7c720 {
-    uint64_t unk00;                           // 00  std::uint64_t
-    uint64_t unk08;                           // 08  std::uint64_t
-    uint64_t unk10;                           // 10  std::uint64_t
+    uint64_t filters;                         // 00  std::uint64_t  // src: GUESS (confidence: medium) (storage of filter descriptions)
+    uint64_t filterCount;                     // 08  std::uint64_t  // src: GUESS (confidence: medium) (number of filters)
+    uint64_t filterCapacity;                  // 10  std::uint64_t  // src: GUESS (confidence: medium) (reserved number of filters)
     uint32_t unk18;                           // 18  std::uint32_t  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
     unsigned char _pad_1C[0xC];
     uint32_t unk28;                           // 28  std::uint32_t  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
@@ -32,9 +32,9 @@ struct Struct_140d7c720 {
 };
 
 static_assert(sizeof(Struct_140d7c720) == 0x60, "Struct_140d7c720 layout");
-static_assert(offsetof(Struct_140d7c720, unk00) == 0x00, "Struct_140d7c720 layout");
-static_assert(offsetof(Struct_140d7c720, unk08) == 0x08, "Struct_140d7c720 layout");
-static_assert(offsetof(Struct_140d7c720, unk10) == 0x10, "Struct_140d7c720 layout");
+static_assert(offsetof(Struct_140d7c720, filters) == 0x00, "Struct_140d7c720 layout");
+static_assert(offsetof(Struct_140d7c720, filterCount) == 0x08, "Struct_140d7c720 layout");
+static_assert(offsetof(Struct_140d7c720, filterCapacity) == 0x10, "Struct_140d7c720 layout");
 static_assert(offsetof(Struct_140d7c720, unk18) == 0x18, "Struct_140d7c720 layout");
 static_assert(offsetof(Struct_140d7c720, unk28) == 0x28, "Struct_140d7c720 layout");
 static_assert(offsetof(Struct_140d7c720, unk38) == 0x38, "Struct_140d7c720 layout");

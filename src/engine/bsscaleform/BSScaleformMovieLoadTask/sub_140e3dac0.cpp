@@ -91,7 +91,7 @@ extern "C" char* sub_140e3dac0(char* self /* src: GUESS (low) */, long long star
         Struct_140d403b0* oldRef = (Struct_140d403b0*)obj->ref;  // src: GUESS (medium)
         u64 newRef = relRes;  // src: GUESS (medium)
         if (oldRef) {
-            if ((oldRef->unk00)-- == 1) {
+            if ((oldRef->refCount)-- == 1) {
                 GFxTextFormat_dtor(oldRef);
                 ((GMemoryHeap*)GMemory_pGlobalHeap)->vtbl->Free((GMemoryHeap*)GMemory_pGlobalHeap, oldRef);
             }

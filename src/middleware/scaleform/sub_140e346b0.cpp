@@ -28,25 +28,25 @@ struct Struct_140e346b0_unk00 {
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" long long sub_140e346b0(Struct_140e34760* recordTable /* src: GUESS (medium) */) {
-    Struct_140e346b0* block = recordTable->unk00;  // src: GUESS (medium)
+    Struct_140e346b0* block = recordTable->table;  // src: GUESS (medium)
     long long ret = (long long)block;  // src: GUESS (medium)
     if (block) {
         long long recordOffset = 0;  // src: GUESS (medium)
-        long long remaining = block->unk08 + 1;  // src: GUESS (medium)
+        long long remaining = block->hashMask + 1;  // src: GUESS (medium)
         do {
-            char* table = (char*)recordTable->unk00;  // src: GUESS (medium)
+            char* table = (char*)recordTable->table;  // src: GUESS (medium)
             if (((Struct_140e346b0_table*)((char*)table + recordOffset))->unk10 != -2LL) {
                 // Drop one reference on the object held at +0x20 (low bits are tag bits).
                 volatile long* refCount = &((GString__DataDesc*)(((Struct_140e346b0_table*)((char*)table + recordOffset))->unk20 & ~3LL))->RefCount;  // src: GUESS (medium)
                 if (_InterlockedExchangeAdd(refCount, -1) == 1)
                     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (char*)refCount - 8);
-                ((Struct_140e346b0_unk00*)((char*)recordTable->unk00 + recordOffset))->unk10 = -2LL;
+                ((Struct_140e346b0_unk00*)((char*)recordTable->table + recordOffset))->unk10 = -2LL;
             }
             recordOffset += 0x28;
             --remaining;
         } while (remaining);
-        ret = ((long long (*)(void*, long long))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, (long long)recordTable->unk00);
-        recordTable->unk00 = 0;
+        ret = ((long long (*)(void*, long long))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, (long long)recordTable->table);
+        recordTable->table = 0;
     }
     return ret;  // src: GUESS (low)
 }

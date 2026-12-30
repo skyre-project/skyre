@@ -216,7 +216,7 @@ void BSTextureDB__QueuedHandles::AddRequest(unsigned int* key /* src: GUESS (med
     ((Struct_140fd6850_packedArgs*)(&packedArgs))->unk04 = flagA;
     ((Struct_140fd6850_packedArgs*)(&packedArgs))->unk05 = flagB;
     ((Struct_140fd6850_packedArgs*)(&packedArgs))->unk06 = entryKey == (unsigned)expectedKey;
-    long long shiftedHigh = (long long)owner->unk10 >> 0x10;  // src: GUESS (low)
+    long long shiftedHigh = (long long)owner->priority >> 0x10;  // src: GUESS (low)
     BSResourceLoaderContext* self = (BSResourceLoaderContext*)(g_BSTSingletonSDMBase_QInstancePtr_pinstanceS + 0xd0);
     g.p = 0;
     if (BSResource_ConcurrentCache_FindOrCreateEntry(self, key, &g.p, locked)) {
@@ -244,7 +244,7 @@ void BSTextureDB__QueuedHandles::AddRequest_140fd6990(const char* name /* src: G
     BSTask* self /* src: GUESS (high) */ = (BSTask*)this;
     long long handle = 0;  // src: GUESS (medium) out-handle from lookup
     int result = BSTextureDB_Request(name, &handle, flag, mode, flags,
-                                     (unsigned char)(self->unk10 >> 16), flagByte);
+                                     (unsigned char)(self->priority >> 16), flagByte);
     // result 0 and result 6 take the same path, differing only in the flag passed on
     if (result == 0) {
         Scratch scratch;  // src: GUESS (low) temp buffer for name ref
@@ -276,13 +276,13 @@ void BSTextureDB__QueuedHandles::AddRequest_140fd6a60(s64* keyPtr /* src: GUESS 
     long long handle;  // src: GUESS (medium) handle, released on every exit
     handle = 0;  // swapfixA: retail zeroes the handle first; every exit releases it via sub_14024dc20
 
-    int nodeKey = ((Struct_140ec9c20*)(sub_140ec8ed0((char*)(*keyPtr))))->unk04;  // src: GUESS (medium)
+    int nodeKey = ((Struct_140ec9c20*)(sub_140ec8ed0((char*)(*keyPtr))))->extension;  // src: GUESS (medium)
     int tableKey = ((Struct_140fd5e10_ret*)(BSTextureDB_GetExtensionIDs()))->unk10;  // src: GUESS (medium)
     vout.s.v = status;
     vout.s.f1 = flagA;
     vout.s.f2 = flagB;
     vout.s.f3 = nodeKey == tableKey;
-    long long shifted = (long long)(self->unk10) >> 16;  // src: GUESS (low)
+    long long shifted = (long long)(self->priority) >> 16;  // src: GUESS (low)
     Struct_140fd6a60_table* table = (Struct_140fd6a60_table*)g_BSTSingletonSDMBase_QInstancePtr_pinstanceS;  // src: GUESS (medium) global resolver table
     if (*keyPtr) {
         Struct_140fd6a60_entry* entry = (Struct_140fd6a60_entry*)BSResource_EntryDB_FindEntryAddRef(&table->entryDatabase, sub_140ec8ed0((char*)(*keyPtr)));  // src: GUESS (medium) lookup in primary map
@@ -293,7 +293,7 @@ void BSTextureDB__QueuedHandles::AddRequest_140fd6a60(s64* keyPtr /* src: GUESS 
                 ReleasePooledNodeRef((NiRefObject*)handle);
                 return;
             }
-            if (!entry2->unk20) {
+            if (!entry2->stream) {
                 Guard21 g;
                 BSResource_CreateEntryStream((BPlusTreeCursorState*)(g.buf + 8), (char*)(*keyPtr), &entry->stream, &flagB);
             }

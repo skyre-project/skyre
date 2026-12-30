@@ -291,7 +291,7 @@ void BGSProcedureAcquire::InitExecState(void*** request /* src: GUESS (low) */) 
             pair[1] = req->unk08;
 
             // Gather three condition flags from the owner's condition table
-            char* condA = (char*)BGSProcedureBase_ParameterArray_GetParam(owner, 2, (Struct_14044bcd0*)req->unk10);  // src: GUESS (low)
+            char* condA = (char*)BGSProcedureBase_ParameterArray_GetParam(owner, 2, (Struct_14044bcd0*)req->packageData);  // src: GUESS (low)
             char* condB = (char*)BGSProcedureBase_ParameterArray_GetParam(owner, 3, (Struct_14044bcd0*)(*request)[2]);  // src: GUESS (low)
             char* condC = (char*)BGSProcedureBase_ParameterArray_GetParam(owner, 4, (Struct_14044bcd0*)(*request)[2]);  // src: GUESS (low)
 

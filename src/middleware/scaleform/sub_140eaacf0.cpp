@@ -40,33 +40,33 @@ extern "C" char sub_140eaacf0(GFILEFile* a1) {
     GUTF8Util_DecodeString(path, (const char*)(((uintptr_t)a1->unk10 & ~(uintptr_t)3) + 0xC), -1);
     wchar_t Mode[16];
     GUTF8Util_DecodeString(Mode, modeStr, -1);
-    crt_wfopen_s(&a1->unk20, path, Mode);
+    crt_wfopen_s(&a1->fileHandle, path, Mode);
     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, path);
-    void* fp = a1->unk20;
+    void* fp = a1->fileHandle;
     bool z = (fp == nullptr);
     if (fp) {
         rewind_a9b3a(fp);
-        fp = a1->unk20;
+        fp = a1->fileHandle;
         z = (fp == nullptr);
     }
     int* errorSlot = (int*)(uintptr_t)(unsigned char)(!z);
     a1->unk18 = !z;
     if (fp) {
-        *(unsigned long long*)(unsigned int*)&a1->unk2C = 0;
+        *(unsigned long long*)(unsigned int*)&a1->errorCode = 0;
     } else {
         errorSlot = crt_errno();
         if (*errorSlot == 2) {
-            a1->unk2C = 0x1001;
-            a1->unk30 = 0;
+            a1->errorCode = 0x1001;
+            a1->lastOperation = 0;
         } else {
             errorSlot = crt_errno();
             if (*errorSlot == 0xD || (errorSlot = crt_errno(), *errorSlot == 1)) {
-                a1->unk2C = 0x1002;
-                a1->unk30 = 0;
+                a1->errorCode = 0x1002;
+                a1->lastOperation = 0;
             } else {
                 errorSlot = crt_errno();
-                a1->unk2C = (*errorSlot == 0x1C) + 0x1003;
-                a1->unk30 = 0;
+                a1->errorCode = (*errorSlot == 0x1C) + 0x1003;
+                a1->lastOperation = 0;
             }
         }
     }

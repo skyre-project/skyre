@@ -81,10 +81,10 @@ extern "C" bool sub_141243470(Struct_141243470_ctx* ctx /* src: GUESS (low) */, 
                               Opaque_141243470_endPos* endPos /* src: GUESS (medium) */, float maxStep /* src: GUESS (high) */) {
     unsigned char resolved = 1;  // src: GUESS (high)
     Struct_141243470_start* start = startRec;  // src: GUESS (medium)
-    NodeAndTangentFunctor_WaterNodeAndTangentModifyFunctor_call(ctx, arc, arc->unk10, mesh, startRec);
+    NodeAndTangentFunctor_WaterNodeAndTangentModifyFunctor_call(ctx, arc, arc->isClockwise, mesh, startRec);
     float arcLen = AngleSinCosArc_GetAngleLength(arc);  // src: GUESS (medium)
     if (arcLen > maxStep) {
-        int flag = arc->unk10;  // src: GUESS (medium)
+        int flag = arc->isClockwise;  // src: GUESS (medium)
         unsigned stepCount = (unsigned)(long long)(arcLen / maxStep);  // src: GUESS (medium)
         float step = arcLen / (float)(long long)(unsigned)(stepCount + 1);  // src: GUESS (medium)
         if (flag)
@@ -98,7 +98,7 @@ extern "C" bool sub_141243470(Struct_141243470_ctx* ctx /* src: GUESS (low) */, 
         Seg d;  // src: GUESS (medium)
         float* p = d.p;  // src: GUESS (medium)
         float x = arc->unk00;  // src: GUESS (medium)
-        float y = arc->unk04;  // src: GUESS (medium)
+        float y = arc->startY;  // src: GUESS (medium)
         cur.f18 = start->posX;
         cur.f1c = start->posY;
         cur.f20 = start->posZ;
@@ -120,7 +120,7 @@ extern "C" bool sub_141243470(Struct_141243470_ctx* ctx /* src: GUESS (low) */, 
                 next.f20 = 0;
                 resolved = BSPathSmootherRayCast_SimpleCheckArcAgainstNavMesh((long long)&cur, (long long)((Struct_141243470_mesh*)mesh)->navMesh, (long long)p, (long long)&next);  // src: GUESS (low)
                 if (resolved) {
-                    NodeAndTangentFunctor_WaterNodeAndTangentModifyFunctor_call(ctx, &d.x, arc->unk10, mesh, &next);
+                    NodeAndTangentFunctor_WaterNodeAndTangentModifyFunctor_call(ctx, &d.x, arc->isClockwise, mesh, &next);
                     float px = p[0];  // src: GUESS (medium)
                     cur.q0 = next.q0;
                     cur.w8 = next.w8;
@@ -144,6 +144,6 @@ extern "C" bool sub_141243470(Struct_141243470_ctx* ctx /* src: GUESS (low) */, 
                 return resolved;  // src: GUESS (low)
         }
     }
-    NodeAndTangentFunctor_WaterNodeAndTangentModifyFunctor_call(ctx, &arc->unk08, arc->unk10, mesh, endPos);
+    NodeAndTangentFunctor_WaterNodeAndTangentModifyFunctor_call(ctx, &arc->endX, arc->isClockwise, mesh, endPos);
     return resolved;  // src: GUESS (low)
 }

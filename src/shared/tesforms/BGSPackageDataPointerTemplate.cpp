@@ -85,7 +85,7 @@ void** BGSPackageDataPointerTemplate::Destruct_IPackageDataAIWorldLocationHandle
 void** BGSPackageDataPointerTemplate::Destruct_140454360() {
     SKD_FN(140454360);
     BGSPackageDataRef* self /* src: GUESS (high) */ = (BGSPackageDataRef*)this;
-    Opaque_140454360_target* target = (Opaque_140454360_target*)(self->unk18);  // src: GUESS (medium)
+    Opaque_140454360_target* target = (Opaque_140454360_target*)(self->packageTarget);  // src: GUESS (medium)
     ((void**)self)[0] = BGSPackageDataPointerTemplate_IAITarget_PackageTarget_RefkPackageDataRef2TypeName_vftable;
     self->unk08 = BGSPackageDataPointerTemplate_IAITarget_PackageTarget_RefkPackageDataRef2TypeName_vftable_IPackageData;
     if (target) {

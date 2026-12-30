@@ -8,8 +8,8 @@
 
 extern "C" void sub_140e28290(GVClass_141a3e7f0* self, void** outFills, uint32_t* outFillCount, void** outStrokes,
                               uint32_t* outStrokeCount) {
-    *outFillCount = *(volatile uint32_t*)&self->unk90;
-    *outStrokeCount = *(volatile uint32_t*)&self->unkA8;
-    *outFills = *(volatile uint32_t*)&self->unk90 != 0 ? self->unk88 : nullptr;
-    *outStrokes = *(volatile uint32_t*)&self->unkA8 != 0 ? self->unkA0 : nullptr;
+    *outFillCount = *(volatile uint32_t*)&self->fillStyleCount;
+    *outStrokeCount = *(volatile uint32_t*)&self->lineStyleCount;
+    *outFills = *(volatile uint32_t*)&self->fillStyleCount != 0 ? self->fillStyles : nullptr;
+    *outStrokes = *(volatile uint32_t*)&self->lineStyleCount != 0 ? self->lineStyles : nullptr;
 }

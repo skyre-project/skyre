@@ -81,7 +81,7 @@ extern "C" void sub_140d8aa70(GASFnCall* self /* src: GUESS (medium) */) {
         GString_AppendString_fde30(&tempString, (void*)lineText, plen);
 
         unsigned long long node = tempString & ~3ULL;
-        long long pool = ((Struct_140d8aa70_unkF0*)((Struct_140d192f0*)self->Env)->unkF0)->unk4F8;
+        long long pool = ((Struct_140d8aa70_unkF0*)((Struct_140d192f0*)self->Env)->stringContext)->unk4F8;
         GASStringNode* stringNode = (GASStringNode*)GASStringManager_CreateStringNode_0a130(pool, (char*)&((GString__DataDesc*)node)->Data[0], *(unsigned long long*)node & 0x7FFFFFFFFFFFFFFFULL);
         ++stringNode->RefCount;
 
@@ -103,9 +103,9 @@ extern "C" void sub_140d8aa70(GASFnCall* self /* src: GUESS (medium) */) {
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, stringData);
         }
     } else {
-        char* pool = *(char**)&((Struct_140d8aa70_unkF0*)((Struct_140d192f0*)self->Env)->unkF0)->unk4F8;
+        char* pool = *(char**)&((Struct_140d8aa70_unkF0*)((Struct_140d192f0*)self->Env)->stringContext)->unk4F8;
         Struct_140d0cbf0* constStringNode = (Struct_140d0cbf0*)GASStringManager_CreateConstStringNode(pool, &str_Empty_19, 0, 0);
-        ++constStringNode->unk10;
+        ++constStringNode->refCount;
 
         GASValue* emptyResult = (GASValue*)(*(unsigned char**)(uint64_t*)&self->Result);
         if (emptyResult->T >= 5u) {
@@ -114,8 +114,8 @@ extern "C" void sub_140d8aa70(GASFnCall* self /* src: GUESS (medium) */) {
         emptyResult->T = 5;
         emptyResult->payload = constStringNode;
 
-        int rc = *(volatile int*)&constStringNode->unk10;
-        constStringNode->unk10 = rc;
+        int rc = *(volatile int*)&constStringNode->refCount;
+        constStringNode->refCount = rc;
         if (!rc) {
             GASStringNode_ReleaseNode((Obj*)constStringNode);
         }

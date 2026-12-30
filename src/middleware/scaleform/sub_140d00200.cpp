@@ -66,14 +66,14 @@ L8:
     if (ok) {
         ((Struct_140d00200_unk24A8*)self->pRetValHolder)->stringCount = 0;
         Struct_140d3e830* retValHolder = (Struct_140d3e830*)self->pRetValHolder;
-        unsigned long long unk30 = retValHolder->unk30;
-        retValHolder->unk30 = unk30 + 1;
+        unsigned long long unk30 = retValHolder->stringCount;
+        retValHolder->stringCount = unk30 + 1;
         Struct_140d3e830* reloadedRetValHolder = (Struct_140d3e830*)self->pRetValHolder;
-        unsigned int n = reloadedRetValHolder->unk30;
-        if (reloadedRetValHolder->unk18 < n) {
+        unsigned int n = reloadedRetValHolder->stringCount;
+        if (reloadedRetValHolder->stringCapacity < n) {
             if (n < 1u)
                 n = 1;
-            GArrayDataBase_GASString_Resize((Arr*)&reloadedRetValHolder->unk10, n);
+            GArrayDataBase_GASString_Resize((Arr*)&reloadedRetValHolder->strings, n);
         }
         GFxSprite* obj = self->pLevel0Movie;
         long long ctx = ((long long (*)(void*))obj->vtbl->vf1C)(obj);

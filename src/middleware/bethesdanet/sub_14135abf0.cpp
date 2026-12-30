@@ -145,19 +145,19 @@ extern "C" long long sub_14135abf0(Struct_14135abf0_a1* self /* src: GUESS (medi
     {
         Record rec(response->status, response->code, buf);
         Struct_14134ee40* dst = (Struct_14134ee40*)self->unk23028;
-        dst->unk98 = rec.a;
-        dst->unk9C = rec.b;
+        dst->httpStatus = rec.a;
+        dst->errorCode = rec.b;
 
-        dst->unkA8 = 0;
-        dst->unkB0 = 0;
-        FixedString_Append_8baf0((char*)&dst->unkA0, rec.s1.data, rec.s1.len);
+        dst->errorMessageLength = 0;
+        dst->errorMessageText = 0;
+        FixedString_Append_8baf0((char*)&dst->errorMessage, rec.s1.data, rec.s1.len);
 
         rec.s1.len = 0;
         rec.s1.data[0] = 0;
 
-        dst->unk2B8 = 0;
-        dst->unk2C0 = 0;
-        FixedString_Append_8baf0((char*)&dst->unk2B0, rec.s2.data, rec.s2.len);
+        dst->errorDetailsLength = 0;
+        dst->errorDetailsText = 0;
+        FixedString_Append_8baf0((char*)&dst->errorDetails, rec.s2.data, rec.s2.len);
     }
 
     Struct_14135abf0_vtbl* vtbl = (Struct_14135abf0_vtbl*)self->unk00;

@@ -40,11 +40,11 @@ struct UI_DialogDownloadCC : public UI_Dialog {
 
     // flat union member was: const UI_DialogDownloadCC_vtbl* vtbl;         // classhdr: vtable access
 
-    uint64_t unkA8;                           // A8  std::uint64_t
-    uint64_t unkB0;                           // B0  std::uint64_t
+    uint64_t textWidget;                      // A8  std::uint64_t  // src: GUESS (confidence: medium) (text child created with the dialog)
+    uint64_t imageWidget;                     // B0  std::uint64_t  // src: GUESS (confidence: medium) (image child created with the dialog)
     uint8_t unkB8;                            // B8  std::uint8_t
     unsigned char _pad_B9[0x7];
-    clib::BSTArray<void> unkC0;               // C0  BSTArray<void>
+    clib::BSTArray<void> downloads;           // C0  BSTArray<void>  // src: GUESS (confidence: medium) (array of shared download pointers, released with the dialog)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long Destruct();                    // sub_141610680
@@ -70,14 +70,14 @@ static_assert(offsetof(UI_DialogDownloadCC, unk50) == 0x50, "UI_DialogDownloadCC
 static_assert(offsetof(UI_DialogDownloadCC, unk58) == 0x58, "UI_DialogDownloadCC layout");
 static_assert(offsetof(UI_DialogDownloadCC, unk60) == 0x60, "UI_DialogDownloadCC layout");
 static_assert(offsetof(UI_DialogDownloadCC, unk68) == 0x68, "UI_DialogDownloadCC layout");
-static_assert(offsetof(UI_DialogDownloadCC, unk70) == 0x70, "UI_DialogDownloadCC layout");
-static_assert(offsetof(UI_DialogDownloadCC, unk78) == 0x78, "UI_DialogDownloadCC layout");
-static_assert(offsetof(UI_DialogDownloadCC, unk80) == 0x80, "UI_DialogDownloadCC layout");
-static_assert(offsetof(UI_DialogDownloadCC, unk88) == 0x88, "UI_DialogDownloadCC layout");
-static_assert(offsetof(UI_DialogDownloadCC, unk90) == 0x90, "UI_DialogDownloadCC layout");
+static_assert(offsetof(UI_DialogDownloadCC, leftArrow) == 0x70, "UI_DialogDownloadCC layout");
+static_assert(offsetof(UI_DialogDownloadCC, rightArrow) == 0x78, "UI_DialogDownloadCC layout");
+static_assert(offsetof(UI_DialogDownloadCC, selectedIndex) == 0x80, "UI_DialogDownloadCC layout");
+static_assert(offsetof(UI_DialogDownloadCC, buttonsBegin) == 0x88, "UI_DialogDownloadCC layout");
+static_assert(offsetof(UI_DialogDownloadCC, buttonsEnd) == 0x90, "UI_DialogDownloadCC layout");
 static_assert(offsetof(UI_DialogDownloadCC, unk98) == 0x98, "UI_DialogDownloadCC layout");
 static_assert(offsetof(UI_DialogDownloadCC, unkA0) == 0xA0, "UI_DialogDownloadCC layout");
-static_assert(offsetof(UI_DialogDownloadCC, unkA8) == 0xA8, "UI_DialogDownloadCC layout");
-static_assert(offsetof(UI_DialogDownloadCC, unkB0) == 0xB0, "UI_DialogDownloadCC layout");
+static_assert(offsetof(UI_DialogDownloadCC, textWidget) == 0xA8, "UI_DialogDownloadCC layout");
+static_assert(offsetof(UI_DialogDownloadCC, imageWidget) == 0xB0, "UI_DialogDownloadCC layout");
 static_assert(offsetof(UI_DialogDownloadCC, unkB8) == 0xB8, "UI_DialogDownloadCC layout");
-static_assert(offsetof(UI_DialogDownloadCC, unkC0) == 0xC0, "UI_DialogDownloadCC layout");
+static_assert(offsetof(UI_DialogDownloadCC, downloads) == 0xC0, "UI_DialogDownloadCC layout");

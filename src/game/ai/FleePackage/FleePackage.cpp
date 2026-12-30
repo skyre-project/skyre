@@ -420,8 +420,8 @@ char* FleePackage::CreateAvoidNodeArray() {
     Struct_1407bb190* recArr = (Struct_1407bb190*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);  // src: GUESS (medium)
     if (recArr) {
         BSTArrayHeapAllocator_ctor((char*)recArr);  // src: GUESS (low)
-        BSTArrayBase_ctor((char*)&recArr->unk10);  // src: GUESS (low)
-        recArr->unk18 = 0;
+        BSTArrayBase_ctor((char*)&recArr->avoidNodeCount);  // src: GUESS (low)
+        recArr->refCount = 0;
     } else {
         recArr = 0;
     }
@@ -472,14 +472,14 @@ char* FleePackage::CreateAvoidNodeArray() {
             }
         } else {
             ++cur;
-            unsigned long long recIndex = recArr->unk10;  // src: GUESS (medium)
+            unsigned long long recIndex = recArr->avoidNodeCount;  // src: GUESS (medium)
             unsigned newCount = (unsigned)recIndex + 1;  // src: GUESS (medium)
             bool store = true;
             if ((unsigned)recIndex != 0xFFFFFFFFu && newCount != (unsigned)recIndex) {
                 unsigned cap = recArr->unk08;  // src: GUESS (low)
                 if (newCount <= cap) {
                     if (newCount >= (unsigned)recIndex) {
-                        char* d = (char*)recArr->unk00;  // src: GUESS (low)
+                        char* d = (char*)recArr->avoidNodes;  // src: GUESS (low)
                         unsigned long long o = 9 * recIndex;
                         *(unsigned long long*)&((Struct_1407bb190_d*)(&((unsigned int*)d)[o]))->positionX = 0;
                         *(unsigned long long*)&((Struct_1407bb190_d*)(&((unsigned int*)d)[o]))->positionZ = 0;
@@ -494,16 +494,16 @@ char* FleePackage::CreateAvoidNodeArray() {
                     if (!ok)
                         store = false;
                     else
-                        BSTArray_ConstructDefaultItems_bb900((char**)recArr, recArr->unk10, newCount - recArr->unk10);  // src: GUESS (low)
+                        BSTArray_ConstructDefaultItems_bb900((char**)recArr, recArr->avoidNodeCount, newCount - recArr->avoidNodeCount);  // src: GUESS (low)
                 }
             }
-            if (store) recArr->unk10 = newCount;
+            if (store) recArr->avoidNodeCount = newCount;
             float x = ref->positionX;
             float y = ref->positionY;
             float z = ref->positionZ;
             float radiusSq = radius * radius;  // src: GUESS (high)
             float maxR2 = (radiusSq > 100.0f) ? radiusSq : 100.0f;  // src: GUESS (medium)
-            char* d = (char*)recArr->unk00;  // src: GUESS (low)
+            char* d = (char*)recArr->avoidNodes;  // src: GUESS (low)
             unsigned long long o = 9 * recIndex;
             ((Struct_1407bb190_d*)(&((unsigned int*)d)[o]))->positionX = x;
             ((Struct_1407bb190_d*)(&((unsigned int*)d)[o]))->positionY = y;

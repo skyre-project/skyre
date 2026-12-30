@@ -36,10 +36,10 @@ extern "C" int sub_140e1a710(GFxFontDataCompactedGfx* table /* src: GUESS (high)
     if (high < 0)
         return -1;
 
-    const unsigned char* base = ((Struct_140e1a710_bytes*)table->unk50)->data;
+    const unsigned char* base = ((Struct_140e1a710_bytes*)table->byteSource)->data;
     for (;;) {
         const int mid = (low + high) / 2;
-        const unsigned int value = ReadRecordKey(base, table->unk5C, mid);
+        const unsigned int value = ReadRecordKey(base, table->glyphTableOffset, mid);
         if (value == key)
             return mid;
         if (value <= key)

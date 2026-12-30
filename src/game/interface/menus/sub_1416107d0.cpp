@@ -62,10 +62,10 @@ extern "C" UI_DialogDownloadCC* sub_1416107d0(float* outPos /* src: GUESS (low) 
     if (dialog) {
         UI_Dialog_ctor((UI_Dialog*)dialog);
         (*(void**)dialog) = UI_DialogDownloadCC_vftable;
-        (*(long long*)&dialog->unkA8) = 0;
-        (*(long long*)&dialog->unkB0) = 0;
+        (*(long long*)&dialog->textWidget) = 0;
+        (*(long long*)&dialog->imageWidget) = 0;
         ((char*)dialog)[0xb8] = 0;
-        Struct_1416107d0_sub* sub = (Struct_1416107d0_sub*)&dialog->unkC0;  // src: GUESS (low)
+        Struct_1416107d0_sub* sub = (Struct_1416107d0_sub*)&dialog->downloads;  // src: GUESS (low)
         BSTArrayHeapAllocator_ctor(sub);
         BSTArrayBase_ctor(&sub->unk10);
         (*(int*)&dialog->unk50) = 7;

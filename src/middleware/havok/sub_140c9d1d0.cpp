@@ -223,7 +223,7 @@ __forceinline bool Allowed(void** a1, void* collidable) {
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140c9d1d0(Struct_140c9d1d0_a1* pairCtx /* src: GUESS (low) */, void* provider /* src: GUESS (low) */, Struct_140c9d1d0* stateRec /* src: GUESS (low) */) {
-    Struct_140c9d1d0_list* list = (Struct_140c9d1d0_list*)stateRec->unk3090;
+    Struct_140c9d1d0_list* list = (Struct_140c9d1d0_list*)stateRec->potentialContacts;
     unsigned short conflicts[256];  // rbp-0x80
     unsigned short slot[256];  // rbp+0x180
     char buf1[0x200];  // rbp+0x380
@@ -392,8 +392,8 @@ extern "C" void sub_140c9d1d0(Struct_140c9d1d0_a1* pairCtx /* src: GUESS (low) *
         } else {
             ((void (*)(void*, int))VT(pairCtx->mgr)[0x20 / 8])(pairCtx->mgr, -1);
             TypeFunc(table, it->cdBody, 0x1cd8)(it->cdBody, it->info, 0xffff);
-            *(char**)&stateRec->unk00 -= 0x30;
-            Struct_140c9d1d0_src* src = (Struct_140c9d1d0_src*)stateRec->unk00;
+            *(char**)&stateRec->nextFreePoint -= 0x30;
+            Struct_140c9d1d0_src* src = (Struct_140c9d1d0_src*)stateRec->nextFreePoint;
             Struct_140c9d1d0_dst* dst = (Struct_140c9d1d0_dst*)it->point;
             *(__m128*)dst = *(__m128*)src;
             (*(__m128*)&dst->normal) = *(__m128*)src->normal;

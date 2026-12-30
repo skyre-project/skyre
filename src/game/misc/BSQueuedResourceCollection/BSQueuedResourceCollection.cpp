@@ -312,12 +312,12 @@ BSQueuedResourceCollection* BSQueuedResourceCollection::ScalarDeletingDtor(bool 
 // sub_140153290 (SkyrimSE.exe 1.7.104.0): for each of the entries at +0x60 (count +0x80, stride 0x10): while the entry's type nibble (+0xc & 0x70000000) is not one of {0,0x30000000,0x40000000,0x50000000}, pump the queue (sub_140152b50 after 8 tries, else sub_140ecd910); then zero the count at +0x50
 void BSQueuedResourceCollection::Run() {
     SKD_FN(140153290);
-    if (this->unk80 == 0) {
+    if (this->entryCount == 0) {
         this->busyCount = 0;
         return;
     }
     long long entryOffset = 0;  // src: GUESS (medium) byte offset of the current 0x10-byte entry
-    unsigned long long remaining = this->unk80;  // src: GUESS (medium) entry count
+    unsigned long long remaining = this->entryCount;  // src: GUESS (medium) entry count
     do {
         Struct_140197870* pumpCtx = (Struct_140197870*)BSResource_EntryDB_BSModelDB_D_pInstance;  // src: GUESS (low) global whose +0xd0 is the pump context
         char* entries = (char*)&this->entryData;  // src: GUESS (medium) entry array base
@@ -328,7 +328,7 @@ void BSQueuedResourceCollection::Run() {
             while (typeBits != 0 && typeBits != 0x30000000u && typeBits != 0x40000000u &&
                    typeBits != 0x50000000u) {
                 if (tries == 0) {
-                    BSQueuedResourceCollection_ProcessRequest(&pumpCtx->unkD0, *(char**)(entryOffset + entries));  // retail 0x140153324: rdx = the entry
+                    BSQueuedResourceCollection_ProcessRequest(&pumpCtx->entryDatabase, *(char**)(entryOffset + entries));  // retail 0x140153324: rdx = the entry
                     typeBits = ((Struct_140153290_entries*)(*(char**)(entryOffset + entries)))->unk0C & 0x70000000u;
                 } else {
                     BSQueuedResourceCollection_ProcessDeferredJobs(pumpCtx, 0);
@@ -481,7 +481,7 @@ void BSQueuedResourceCollection::WaitForPendingRecords() {
                 while (stateTag != 0 && stateTag != 0x30000000u && stateTag != 0x40000000u &&
                        stateTag != 0x50000000u) {
                     if (spins == 0) {
-                        BSQueuedResourceCollection_ProcessRequest(&manager->unkD0, *(char**)(records + byteOffset));
+                        BSQueuedResourceCollection_ProcessRequest(&manager->entryDatabase, *(char**)(records + byteOffset));
                         stateTag = ((Struct_14025d980_byteOffset*)(*(char**)(records + byteOffset)))->unk0C & 0x70000000u;
                     } else {
                         BSQueuedResourceCollection_ProcessDeferredJobs(manager, 0);
@@ -505,7 +505,7 @@ BSQueuedResourceCollection* BSQueuedResourceCollection::DeletingDtor_1404349c0(i
     try {
         // clear the entry list at +0x58 before tearing down the members
         BSTArray_BSQueuedResourceCollection_HandleEntry_BSTSmallArrayHeapAllocator_Clear_34ae0(&this->entryCapacity, true);
-        ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(&this->unk80);
+        ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(&this->entryCount);
         BSResource_IEntryDB_PostFlushNotify_dtor(&this->__vftable_BSResource__IEntryDB__PostFlushNotify_);
         QueuedFile_dtor_c79a0((QueuedFile*)this);
         if (deleteFlags & 1)
@@ -520,7 +520,7 @@ BSQueuedResourceCollection* BSQueuedResourceCollection::DeletingDtor_1404349c0(i
 // sub_140434c70: iterate a1[0x80] entries, flush per-entry flags via callees, zero a1[0x50]
 long long BSQueuedResourceCollection::FlushEntries() {
     SKD_FN(140434c70);
-    unsigned int count = this->unk80;  // src: GUESS (medium) entry count
+    unsigned int count = this->entryCount;  // src: GUESS (medium) entry count
     unsigned long long ret = count;  // src: GUESS (medium) return value
     if (count) {
         unsigned long long offset = 0;  // src: GUESS (medium) byte offset into entry array
@@ -623,7 +623,7 @@ void BSQueuedResourceCollection::EnqueueNode() {
 // sub_140547590: iterate a1[0x80] entries, flush per-entry flags via callees, zero a1[0x50]
 long long BSQueuedResourceCollection::Run_140547590() {
     SKD_FN(140547590);
-    unsigned int count = this->unk80;  // src: GUESS (medium)
+    unsigned int count = this->entryCount;  // src: GUESS (medium)
     unsigned long long lastFlags = count;  // src: GUESS (low)
     if (count) {
         unsigned long long offset = 0;  // src: GUESS (medium)
@@ -718,7 +718,7 @@ void BSQueuedResourceCollection::ClearEntries() {
 // sub_140fd8980: iterate [this+0x80] slots, resolve each entry, walk type bits calling helpers; clear [this+0x50].
 long long BSQueuedResourceCollection::FlushResources() {
     SKD_FN(140fd8980);
-    unsigned count = this->unk80;  // src: GUESS (medium) slot count
+    unsigned count = this->entryCount;  // src: GUESS (medium) slot count
     if (!count) {
         this->busyCount = 0;
         return 0;
@@ -734,7 +734,7 @@ long long BSQueuedResourceCollection::FlushResources() {
         if (retVal) {
             int retries = 8;  // src: GUESS (low) helper call budget
             volatile unsigned typeBits = retVal->unk0C & 0x70000000;  // src: GUESS (medium) type bits of entry
-            for (;; typeBits = ((Struct_140508860*)(*entry))->unk0C & 0x70000000) {
+            for (;; typeBits = ((Struct_140508860*)(*entry))->stateAndRefCount & 0x70000000) {
                 retVal = (Struct_140fd8980_retVal*)typeBits;
                 if (!typeBits || typeBits == 0x30000000 || typeBits == 0x40000000 || typeBits == 0x50000000)
                     break;
@@ -769,7 +769,7 @@ void BSQueuedResourceCollection::Add(Struct_140bc6940** refHandle /* src: GUESS 
             allocFunctor.vt = &vtbl_1417ff7a0;
             allocFunctor.p = (char*)&this->entryCapacity;
             unsigned count = this->entryCapacity & 0x7FFFFFFFu;  // src: GUESS (medium) -- element count, high bit is heap flag
-            unsigned index = BSTArrayBase_AddUninitialized(&this->unk80, (IAllocatorFunctor*)&allocFunctor, count, 0x10);  // src: GUESS (medium) -- new slot index
+            unsigned index = BSTArrayBase_AddUninitialized(&this->entryCount, (IAllocatorFunctor*)&allocFunctor, count, 0x10);  // src: GUESS (medium) -- new slot index
             allocFunctor.vt = &vtbl_1417e1408;
             char* base = (this->entryCapacity >= 0) ? (char*)this->entryData : (char*)&this->entryData;  // src: GUESS (medium) -- inline vs heap storage
             void** slot = (void**)&((Struct_140bc7470_base_el*)base)[(size_t)index];  // src: GUESS (medium) -- 16-byte element

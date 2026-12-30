@@ -68,4 +68,4 @@ static_assert(offsetof(BGSQueuedGrassModelHandles, entryCapacity) == 0x58, "BGSQ
 static_assert(offsetof(BGSQueuedGrassModelHandles, entryData) == 0x60, "BGSQueuedGrassModelHandles layout");
 static_assert(offsetof(BGSQueuedGrassModelHandles, unk70) == 0x70, "BGSQueuedGrassModelHandles layout");
 static_assert(offsetof(BGSQueuedGrassModelHandles, artObject) == 0x78, "BGSQueuedGrassModelHandles layout");
-static_assert(offsetof(BGSQueuedGrassModelHandles, unk80) == 0x80, "BGSQueuedGrassModelHandles layout");
+static_assert(offsetof(BGSQueuedGrassModelHandles, entryCount) == 0x80, "BGSQueuedGrassModelHandles layout");

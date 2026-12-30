@@ -28,7 +28,7 @@ struct Struct_1401d3420 {
     unsigned char _pad_F5[0x23];
     void* unk118;                             // 118
     unsigned char _pad_120[0x4];
-    uint16_t unk124;                          // 124  std::uint16_t
+    uint16_t childCount;                      // 124  std::uint16_t  // src: GUESS (confidence: medium) (checked before a child of the node is taken)
     unsigned char _pad_126[0x4A];
     Struct_1401d3420* unk170;                 // 170
     unsigned char _pad_178[0x98];
@@ -49,7 +49,7 @@ static_assert(offsetof(Struct_1401d3420, unk60) == 0x60, "Struct_1401d3420 layou
 static_assert(offsetof(Struct_1401d3420, unkF0) == 0xF0, "Struct_1401d3420 layout");
 static_assert(offsetof(Struct_1401d3420, unkF4) == 0xF4, "Struct_1401d3420 layout");
 static_assert(offsetof(Struct_1401d3420, unk118) == 0x118, "Struct_1401d3420 layout");
-static_assert(offsetof(Struct_1401d3420, unk124) == 0x124, "Struct_1401d3420 layout");
+static_assert(offsetof(Struct_1401d3420, childCount) == 0x124, "Struct_1401d3420 layout");
 static_assert(offsetof(Struct_1401d3420, unk170) == 0x170, "Struct_1401d3420 layout");
 static_assert(offsetof(Struct_1401d3420, unk210) == 0x210, "Struct_1401d3420 layout");
 static_assert(offsetof(Struct_1401d3420, unk328) == 0x328, "Struct_1401d3420 layout");

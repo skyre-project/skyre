@@ -392,9 +392,9 @@ BSPlatform__BSUserContent* BSPlatform__BSUserContent::BSUserContent_14125cf90(ch
     this->unk10C = ((Struct_14125cf90_src*)src)->unk7C7;
     this->unk10D = ((Struct_14125cf90_src*)src)->unk7C1;
     this->unk10E = ((Struct_14125cf90_src*)src)->unk7C3;
-    this->unk104 = ((Struct_14125cf90_src*)src)->unk7C8;
+    this->isOwned = ((Struct_14125cf90_src*)src)->unk7C8;
     this->unkF8 = ((Struct_14125cf90_src*)src)->unk5748;
-    GetDownloadInfo_92260(src, &self->downloadFilePath, &self->version, &self->unkB0, &self->unk138);
+    GetDownloadInfo_92260(src, &self->downloadFilePath, &self->version, &self->unkB0, &self->fileSize);
     return (BSPlatform__BSUserContent*)self;
 }
 
@@ -442,7 +442,7 @@ void BSPlatform__BSUserContent::Reset() {
     this->unk148 = ~0ULL;
     sub_140ce80e0((char*)&this->version[0], 0, 0, 0);
 
-    this->unk138 = 0;
+    this->fileSize = 0;
     *(uint64_t*)&this->unk150 = 0;
     this->unk158 = 0;
     this->unk160 = 0;
@@ -526,7 +526,7 @@ void BSPlatform__BSUserContent::Reset() {
     ((bool (*)(void* self, const char* src, unsigned int reserve))BSString_Set_0d710)(&this->unk120, "", 0);
 
     *(uint64_t*)&this->unk109 = 0;
-    *(uint16_t*)&this->unk104 = 0;
+    *(uint16_t*)&this->isOwned = 0;
     *(uint16_t*)&this->unk111 = 0;
     *(uint16_t*)&this->unk258 = 0;
     ((bool (*)(void* self, const char* src, unsigned int reserve))BSString_Set_0d710)(&this->unk260, "", 0);

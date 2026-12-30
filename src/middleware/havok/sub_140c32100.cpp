@@ -283,18 +283,18 @@ extern "C" __int64 sub_140c32100(Struct_140c32100_a1* collPair /* src: GUESS (me
     Struct_140c32100* collB = (Struct_140c32100*)collPair->bodyB;
     uint8_t* filter = *(uint8_t**)world;
 
-    int idxA = *(int32_t*)&((Struct_140c32100_unk00*)collA->unk00)->shapeType;
+    int idxA = *(int32_t*)&((Struct_140c32100_unk00*)collA->shape)->shapeType;
     bool flagA = ((((uint32_t*)((Struct_140c32100_filter_h*)filter)->shapeTypeFlags)[(int64_t)idxA] >> 8) & 1) == 0;
 
-    int idxB = *(int32_t*)&((Struct_140c32100_unk00*)collB->unk00)->shapeType;
+    int idxB = *(int32_t*)&((Struct_140c32100_unk00*)collB->shape)->shapeType;
     bool flagB = ((((uint32_t*)((Struct_140c32100_filter_h*)filter)->shapeTypeFlags)[(int64_t)idxB] >> 8) & 1) == 0;
 
     bool dirFlag;
     if (flagA || flagB) {
         dirFlag = flagA;
     } else {
-        bool bA = (collA->unk18 == nullptr && collA->unk58 != nullptr);
-        bool bB = (collB->unk18 == nullptr && collB->unk58 != nullptr);
+        bool bA = (collA->parent == nullptr && collA->childBounds != nullptr);
+        bool bB = (collB->parent == nullptr && collB->childBounds != nullptr);
         dirFlag = bA;
         if (bA == bB) {
             hkpListShape* sA = (hkpListShape*)sub_140c35480(collA, &buf143);
@@ -326,9 +326,9 @@ extern "C" __int64 sub_140c32100(Struct_140c32100_a1* collPair /* src: GUESS (me
         int n = (*(int(__fastcall**)(void*))(*(uint64_t*)shapes + 8))(shapes);
         Struct_140c32100* cA = (Struct_140c32100*)collPair->bodyA;
         int cap = n;
-        if (cA->unk18 == nullptr && cA->unk58 != nullptr &&
-            cA->unk30 <= cA->unk40) {
-            int m = cA->unk50;
+        if (cA->parent == nullptr && cA->childBounds != nullptr &&
+            cA->boundsMin <= cA->boundsMax) {
+            int m = cA->childCount;
             if (n > m) m = n;
             cap = m;
         }
@@ -499,9 +499,9 @@ extern "C" __int64 sub_140c32100(Struct_140c32100_a1* collPair /* src: GUESS (me
     if (count1 != 0) {
         int n = (*(int(__fastcall**)(void*))(*(uint64_t*)secondShape + 8))(secondShape);
         int cap = n;
-        if (secondColl->unk18 == nullptr && secondColl->unk58 != nullptr &&
-            secondColl->unk30 <= secondColl->unk40) {
-            int m = secondColl->unk50;
+        if (secondColl->parent == nullptr && secondColl->childBounds != nullptr &&
+            secondColl->boundsMin <= secondColl->boundsMax) {
+            int m = secondColl->childCount;
             if (n > m) m = n;
             cap = m;
         }

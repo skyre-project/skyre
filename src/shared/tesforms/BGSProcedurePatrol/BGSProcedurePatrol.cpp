@@ -1120,7 +1120,7 @@ char BGSProcedurePatrol::Process(long long** args /* src: GUESS (low) */) {
         result = ((unsigned char)flagRecord[8] >> 1) & 1;
     Struct_1404799e0* state = (Struct_1404799e0*)args[1];  // src: GUESS (low)
     if (result) {
-        if (!state->unk51)
+        if (!state->isPatrolDone)
             result = BGSProcedurePatrol_ProcessStaticPath((char*)this, args);
     } else if (actor->currentProcess) {
         int stage = actor->GetProcessLevel();  // src: GUESS (low)
@@ -1128,7 +1128,7 @@ char BGSProcedurePatrol::Process(long long** args /* src: GUESS (low) */) {
         if (stage >= 0) {
             if (stage <= 1)
                 result = BGSProcedurePatrol_ProcessHigh((char*)this, args);
-            else if (stage <= 3 && !state->unk51)
+            else if (stage <= 3 && !state->isPatrolDone)
                 result = BGSProcedurePatrol_ProcessLow(this, args);
         }
     }
@@ -1147,7 +1147,7 @@ void BGSProcedurePatrol::TravelingToNextRef(__int64** pkgData /* src: GUESS (low
     RefGuard refGuard;
     Actor_GetCurrentPathingRequest(actor, &refGuard.p);
 
-    if ((char*)state->unk48 == refGuard.p && Actor_DidPathingFail(actor)) {
+    if ((char*)state->pathingRequest == refGuard.p && Actor_DidPathingFail(actor)) {
         this->StartTravelToRef((Struct_1404797c0*)pkgData, flag, false);
         return;
     }
@@ -1158,7 +1158,7 @@ void BGSProcedurePatrol::TravelingToNextRef(__int64** pkgData /* src: GUESS (low
     }
 
     unsigned handleTmp;
-    unsigned* hPtr = ((PatrolActorPackageData*)state->unk10)->GetCurrentReference(&handleTmp);
+    unsigned* hPtr = ((PatrolActorPackageData*)state->patrolData)->GetCurrentReference(&handleTmp);
     HandleObjGuard objGuard(hPtr);
 
     if (objGuard.p) {
@@ -1179,20 +1179,20 @@ void BGSProcedurePatrol::TravelingToNextRef(__int64** pkgData /* src: GUESS (low
 
         if (objGuard.p) {
             TESForm* furniture = (TESForm*)((Struct_14047a550_p*)objGuard.p)->unk40;
-            if (furniture->formType == FormType::kFurniture && state->unk20 == nullptr) {
+            if (furniture->formType == FormType::kFurniture && state->sitSleepExecState == nullptr) {
                 Opaque_14047a550_mgr* mgr = (Opaque_14047a550_mgr*)BGSProcedureTreeExecStateFactory_QInstance();
                 u64 fac = BSTScatterTable_Lookup_5d070((char*)mgr, &(*(u64*)&BGSTypedItem_BGSProcedureSitSleepExecState_IProcedureTreeExecState_TypeName));
                 __int64 created = 0;
                 if (fac) {
                     created = ((long long (*)(unsigned long long))(*(const AutoRegisterCreator_vtbl**)fac)->Create)(fac);
                 }
-                *(long long*)&state->unk20 = created;
+                *(long long*)&state->sitSleepExecState = created;
                 Opaque_14047a550_subObj* subObj = (Opaque_14047a550_subObj*)state->unk40;
                 PackageTarget_SetTargType((unsigned char*)subObj, 0);
                 PackageTarget_SetTargReference((char*)subObj, (TESObjectREFR*)objGuard.p);
                 bool isType = TESFurniture_CanSleepOn((TESFurniture*)furniture);
                 u64 initBuf = (u64)((__int64*)state + 5);
-                BGSProcedureSitSleepExecState* sitSleepState = (BGSProcedureSitSleepExecState*)state->unk20;
+                BGSProcedureSitSleepExecState* sitSleepState = (BGSProcedureSitSleepExecState*)state->sitSleepExecState;
                 if (isType) {
                     sitSleepState->InitSleep(initBuf);
                 } else {
@@ -1203,7 +1203,7 @@ void BGSProcedurePatrol::TravelingToNextRef(__int64** pkgData /* src: GUESS (low
         flag = forceFlag;
     }
 
-    if (state->unk20 == nullptr) {
+    if (state->sitSleepExecState == nullptr) {
         if (objGuard.p && (unsigned char)state->unk50 != 0) {
             bool ok = Actor_IsPathingComplete(actor);
             if (!ok) {
@@ -1218,10 +1218,10 @@ void BGSProcedurePatrol::TravelingToNextRef(__int64** pkgData /* src: GUESS (low
                 if (res) {
                     bBit = ((res->flags >> 1) & 1) != 0;
                 }
-                if (PatrolActorPackageData_SetNextReferenceForPatrol((long long)state->unk10, bBit, true)) {
+                if (PatrolActorPackageData_SetNextReferenceForPatrol((long long)state->patrolData, bBit, true)) {
                     this->StartTravelToRef((Struct_1404797c0*)pkgData, flag, false);
                 } else {
-                    state->unk51 = 1;
+                    state->isPatrolDone = 1;
                     BGSProcessContext_SetNodeSucceeded(pkgData);
                 }
             }
@@ -1243,7 +1243,7 @@ void BGSProcedurePatrol::StartTravelToRefLow(char** ctx /* src: GUESS (low) */, 
         return;
 
     unsigned handle1;  // src: GUESS (medium)
-    ((PatrolActorPackageData*)effectData->unk10)->GetCurrentReference(&handle1);
+    ((PatrolActorPackageData*)effectData->patrolData)->GetCurrentReference(&handle1);
 
     HandleRef ref1;
     char* outRef1 = nullptr;  // src: GUESS (medium)
@@ -1259,7 +1259,7 @@ void BGSProcedurePatrol::StartTravelToRefLow(char** ctx /* src: GUESS (low) */, 
     process->SetTarget(actor, &handleCopy);
 
     unsigned handleBuf2;  // src: GUESS (medium)
-    unsigned* handle2 = ((PatrolActorPackageData*)effectData->unk10)->GetCurrentReference(&handleBuf2);  // src: GUESS (medium)
+    unsigned* handle2 = ((PatrolActorPackageData*)effectData->patrolData)->GetCurrentReference(&handleBuf2);  // src: GUESS (medium)
 
     HandleRef ref2;
     char* outRef2 = nullptr;  // src: GUESS (medium)
@@ -1281,7 +1281,7 @@ void BGSProcedurePatrol::StartTravelToRefLow(char** ctx /* src: GUESS (low) */, 
             unsigned outHandle;  // src: GUESS (low)
             effectNode->refHandle = *actor->GetHandle(&outHandle);
 
-            nodeSlot = &effectData->unk48;
+            nodeSlot = &effectData->pathingRequest;
             Struct_14047ae70_oldNode* oldNode = (Struct_14047ae70_oldNode*)*nodeSlot;  // src: GUESS (medium)
             if (effectNode)
                 _InterlockedIncrement((volatile long*)&effectNode->_refCount);
@@ -1292,7 +1292,7 @@ void BGSProcedurePatrol::StartTravelToRefLow(char** ctx /* src: GUESS (low) */, 
             scale = kFloat_Max;
         } else {
             PathingRequest* ctrlNode = (PathingRequest*)(new Obj100());  // src: GUESS (medium)
-            nodeSlot = &effectData->unk48;
+            nodeSlot = &effectData->pathingRequest;
             BSTSmartPointer_PathingRequest_assign((char**)nodeSlot, ctrlNode);
         }
 
@@ -1338,7 +1338,7 @@ void BGSProcedurePatrol::StartTravelToRefLow(char** ctx /* src: GUESS (low) */, 
         }
     }
 
-    effectData->unk10->unk08 = 2;
+    effectData->patrolData->unk08 = 2;
 }
 
 // sub_14047b250  name: BGSProcedurePatrol::TravelingToNextRefLow  // src: FO4_PDB (order: between 14047a550 and 14047be40; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 917, here 874)

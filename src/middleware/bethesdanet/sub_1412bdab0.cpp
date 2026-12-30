@@ -70,13 +70,13 @@ extern "C" unsigned sub_1412bdab0(void** owner /* src: GUESS (medium) */, Struct
         sub_1412c02c0(owner, &h, &impl);
         Struct_1412bdab0* o = (Struct_1412bdab0*)h.p;
         unsigned i = 0;
-        if (o->unk70) {
+        if (o->requestCount) {
             do {
-                BSPlatform_BSAsyncRequestMap_Wait(*(unsigned long long*)(o->unk60 + (size_t)i * 8));
+                BSPlatform_BSAsyncRequestMap_Wait(*(unsigned long long*)(o->pendingRequests + (size_t)i * 8));
                 i++;
-            } while (i < o->unk70);
+            } while (i < o->requestCount);
         }
-        status = o->unk50;
+        status = o->status;
     }
     return status;
 }

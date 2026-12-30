@@ -9,7 +9,7 @@ extern "C" void sub_140deb630(Struct_140deb450* self, void* pheapAddr /* src: GU
     Struct_140deb450* p = self;
     unsigned long long size = p->unk08;
     if (newSize < size) {
-        void** item = (void**)(&((unsigned long long*)p->unk00)[size - 1]);
+        void** item = (void**)(&((unsigned long long*)p->items)[size - 1]);
         unsigned long long remaining = size - newSize;
         if (size != newSize) {
             do {
@@ -19,9 +19,9 @@ extern "C" void sub_140deb630(Struct_140deb450* self, void* pheapAddr /* src: GU
                 --remaining;
             } while (remaining);
         }
-        if (newSize < ((unsigned long long)p->unk10 >> 1))
+        if (newSize < ((unsigned long long)p->capacity >> 1))
             GArrayDataBase_GPtr_FuncTreeItem_Reserve(self, pheapAddr, newSize);
-    } else if (newSize >= (unsigned long long)p->unk10) {
+    } else if (newSize >= (unsigned long long)p->capacity) {
         GArrayDataBase_GPtr_FuncTreeItem_Reserve(self, pheapAddr, newSize + (newSize >> 2));
     }
     p->unk08 = newSize;

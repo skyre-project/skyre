@@ -12,8 +12,8 @@ struct Opaque_14100d8d0_ctx;
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" void sub_14100d8d0(Opaque_14100d8d0_ctx* ctx /* src: GUESS (low) (parameter is unused in the body) */, Struct_14100bac0* node /* src: GUESS (medium) (node holds {obj, buf}) */) {
     if (node != 0) {
-        if (node->unk00 != nullptr) ((void (*)(void*))(*(const IUnknown_vtbl**)node->unk00)->Release)(node->unk00);  // class: GUESS (confidence: medium) (read, not recorded)
-        long long buffer = (long long)node->unk08;  // src: GUESS (medium) (second field of the node)
+        if (node->buffer != nullptr) ((void (*)(void*))(*(const IUnknown_vtbl**)node->buffer)->Release)(node->buffer);  // class: GUESS (confidence: medium) (read, not recorded)
+        long long buffer = (long long)node->cpuCopy;  // src: GUESS (medium) (second field of the node)
         if (buffer != 0) {
             if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             MemoryManager_Instance_cbuffer.Deallocate((void*)buffer, 0);

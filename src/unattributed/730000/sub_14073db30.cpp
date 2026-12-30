@@ -92,40 +92,40 @@ extern "C" char sub_14073db30(Struct_14073db30* self /* src: GUESS (high) */, un
     BSCRC32_CRC_4Bytes(&hashValue, *key);
     bucketHash = hashValue;
 LOOP:
-    bucketArray = (char*)self->unkD8;
+    bucketArray = (char*)self->entries;
     if (bucketArray)
         goto HAVE;
 LABEL_13:
     BSScatterTable_Grow_3de90(self);
     goto LOOP;
 HAVE:
-    bucketMask = self->unk04 - 1;
+    bucketMask = self->capacity - 1;
     bucketHead = (Struct_14073db30_bucketHead*)(bucketArray + 0x18ull * ((unsigned)bucketHash & (unsigned)bucketMask));
     if (bucketHead->next) {
-        chainNode = (Struct_14073db30_chainNode*)(bucketArray + 0x18ull * ((unsigned)bucketHash & (unsigned)(self->unk04 - 1)));
+        chainNode = (Struct_14073db30_chainNode*)(bucketArray + 0x18ull * ((unsigned)bucketHash & (unsigned)(self->capacity - 1)));
         do {
             if (chainNode->key == *key) {
                 chainNode->unk08 = *value;
                 return 1;
             }
             chainNode = chainNode->next;
-        } while ((char*)chainNode != (char*)self->unk10);
-        freeSlots = self->unk08;
+        } while ((char*)chainNode != (char*)self->sentinel);
+        freeSlots = self->freeCount;
         freeSlot = 0;
         if (!freeSlots)
             goto LABEL_13;
-        freeIdx = self->unk0C;
+        freeIdx = self->freeIndex;
         do {
             freeIdx = (unsigned)bucketMask & (freeIdx - 1);
-            self->unk0C = freeIdx;
+            self->freeIndex = freeIdx;
             candidate = (Struct_14073db30_candidate*)(bucketArray + 0x18ull * freeIdx);
             if (candidate->next)
                 candidate = (Struct_14073db30_candidate*)freeSlot;
             freeSlot = (Struct_14073db30_freeSlot*)candidate;
         } while (!candidate);
-        self->unk08 = freeSlots - 1;
+        self->freeCount = freeSlots - 1;
         BSCRC32_CRC_4Bytes(&existingHash, bucketHead->key);
-        prevNode = (Struct_14073db30_prevNode*)(bucketArray + 0x18ull * ((unsigned)existingHash & (unsigned)(self->unk04 - 1)));
+        prevNode = (Struct_14073db30_prevNode*)(bucketArray + 0x18ull * ((unsigned)existingHash & (unsigned)(self->capacity - 1)));
         if ((char*)bucketHead == (char*)prevNode) {
             savedNext = bucketHead->next;
             freeSlot->key = *key;
@@ -139,17 +139,17 @@ HAVE:
             freeSlot->unk08 = bucketHead->unk08;
             freeSlot->next = bucketHead->next;
             prevNode->next = (char*)freeSlot;
-            oldNext = (char*)self->unk10;
+            oldNext = (char*)self->sentinel;
             bucketHead->key = *key;
             bucketHead->unk08 = *value;
             *(char**)&bucketHead->next = oldNext;
         }
     } else {
-        chainEnd = (char*)self->unk10;
+        chainEnd = (char*)self->sentinel;
         bucketHead->key = *key;
         bucketHead->unk08 = *value;
         *(char**)&bucketHead->next = chainEnd;
-        --*(int*)&self->unk08;
+        --*(int*)&self->freeCount;
     }
     return 1;
 }

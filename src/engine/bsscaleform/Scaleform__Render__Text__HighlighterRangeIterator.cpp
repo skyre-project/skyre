@@ -96,10 +96,10 @@ unsigned __int64 Scaleform__Render__Text__HighlighterRangeIterator::InitCurDesc(
     flagBits = 0;
     do {
         nextPos = 0xFFFFFFFFFFFFFFFFuLL;
-        recCount = ((Struct_140e77200_unk00*)(((Struct_140e75f30*)this)->unk00))->count;
+        recCount = ((Struct_140e77200_unk00*)(((Struct_140e75f30*)this)->ranges))->count;
         if (recCount) {
-            rec = (unsigned long long*)((Struct_140e75f30*)this)->unk00;
-            mask = ((Struct_140e75f30*)this)->unk58;
+            rec = (unsigned long long*)((Struct_140e75f30*)this)->ranges;
+            mask = ((Struct_140e75f30*)this)->flagMask;
             recField = (Struct_140e77200_recField*)(rec + 6);
             while (1) {
                 recFlags = *((char*)recField->styleFlags);
@@ -120,7 +120,7 @@ unsigned __int64 Scaleform__Render__Text__HighlighterRangeIterator::InitCurDesc(
                 }
             }
             spanLen = RECORD_OF(Struct_140e77200_range, unk30, recField)->length;
-            pos = ((Struct_140e75f30*)this)->unk08;
+            pos = ((Struct_140e75f30*)this)->nextPosition;
             spanStart = RECORD_OF(Struct_140e77200_range, unk30, recField)->startPos;
             if (spanLen && pos >= spanStart && pos < spanStart + spanLen) {
                 if (!matchTag) {
@@ -128,18 +128,18 @@ unsigned __int64 Scaleform__Render__Text__HighlighterRangeIterator::InitCurDesc(
                     spanRemain = spanStart + spanLen - pos;
                     savedRec0 = *rec;
                     flagBits = *((char*)recField->styleFlags);
-                    curPos = ((Struct_140e75f30*)this)->unk08;
+                    curPos = ((Struct_140e75f30*)this)->nextPosition;
                     savedField = RECORD_OF(Struct_140e77200_range, unk30, recField)->unk10;
                     saved1 = RECORD_OF(Struct_140e77200_range, unk30, recField)->unk28;
                     saved2 = RECORD_OF(Struct_140e77200_range, unk30, recField)->unk2C;
                     saved3 = RECORD_OF(Struct_140e77200_range, unk30, recField)->unk30;
                     saved4 = RECORD_OF(Struct_140e77200_range, unk30, recField)->unk34;
-                    mask = ((Struct_140e75f30*)this)->unk58;
+                    mask = ((Struct_140e75f30*)this)->flagMask;
                     if (spanLen + spanStart > nextPos)
                         spanRemain = nextPos - pos;
                     goto LABEL_27;
                 }
-                mask = ((Struct_140e75f30*)this)->unk58;
+                mask = ((Struct_140e75f30*)this)->flagMask;
                 if (hit == mask) {
                 LABEL_27:
                     if (spanStart > pos) {
@@ -147,7 +147,7 @@ unsigned __int64 Scaleform__Render__Text__HighlighterRangeIterator::InitCurDesc(
                             spanStart = nextPos;
                         nextPos = spanStart;
                         if (matchTag) {
-                            mask = ((Struct_140e75f30*)this)->unk58;
+                            mask = ((Struct_140e75f30*)this)->flagMask;
                             if (spanRemain + curPos > spanStart)
                                 spanRemain = spanStart - curPos;
                         }
@@ -173,21 +173,21 @@ unsigned __int64 Scaleform__Render__Text__HighlighterRangeIterator::InitCurDesc(
                     nextPos = spanLen + spanStart;
                 spanRemain = nextPos - curPos;
             }
-            mask = ((Struct_140e75f30*)this)->unk58;
+            mask = ((Struct_140e75f30*)this)->flagMask;
             goto LABEL_27;
         }
     LABEL_35:
         ((Struct_140e75f30*)this)->unk18 = outStart;
         ((Struct_140e75f30*)this)->unk20 = matchTag;
         ((Struct_140e75f30*)this)->unk28 = outPos28;
-        ((Struct_140e75f30*)this)->unk30 = curPos;
-        ((Struct_140e75f30*)this)->unk38 = spanRemain;
+        ((Struct_140e75f30*)this)->currentStart = curPos;
+        ((Struct_140e75f30*)this)->currentLength = spanRemain;
         *(int*)&((Struct_140e75f30*)this)->unk40 = outInt40;
         ((Struct_140e77200_a0*)((Struct_140e75f30*)this))->unk44 = outInt44;
         *(int*)&((Struct_140e75f30*)this)->unk48 = outInt48;
         ((Struct_140e77200_a0*)((Struct_140e75f30*)this))->unk4C = outInt4C;
-        ((Struct_140e75f30*)this)->unk50 = flagBits;
-        ((Struct_140e75f30*)this)->unk08 = nextPos;
+        ((Struct_140e75f30*)this)->currentFlags = flagBits;
+        ((Struct_140e75f30*)this)->nextPosition = nextPos;
     } while (!matchTag && nextPos != 0xFFFFFFFFFFFFFFFFuLL);
     return nextPos;  // src: GUESS (low)
 }

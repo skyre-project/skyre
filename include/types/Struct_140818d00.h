@@ -11,18 +11,18 @@
 
 struct Struct_140818d00 {
     unsigned char _pad_0[0x8];
-    int64_t unk08;                            // 08  std::int64_t
+    int64_t targets;                          // 08  std::int64_t  // src: GUESS (confidence: medium) (array of target records searched by the target test)
     unsigned char _pad_10[0x8];
-    uint32_t unk18;                           // 18  std::uint32_t
+    uint32_t targetCount;                     // 18  std::uint32_t  // src: GUESS (confidence: medium) (bound of the loops over the target records)
     unsigned char _pad_1C[0x4];
-    void* unk20;                              // 20
+    void* members;                            // 20  // src: GUESS (confidence: medium) (array the new group member is appended to)
     unsigned char _pad_28[0x8];
     uint32_t unk30;                           // 30  std::uint32_t
     unsigned char _pad_34[0x4];
 };
 
 static_assert(sizeof(Struct_140818d00) == 0x38, "Struct_140818d00 layout");
-static_assert(offsetof(Struct_140818d00, unk08) == 0x08, "Struct_140818d00 layout");
-static_assert(offsetof(Struct_140818d00, unk18) == 0x18, "Struct_140818d00 layout");
-static_assert(offsetof(Struct_140818d00, unk20) == 0x20, "Struct_140818d00 layout");
+static_assert(offsetof(Struct_140818d00, targets) == 0x08, "Struct_140818d00 layout");
+static_assert(offsetof(Struct_140818d00, targetCount) == 0x18, "Struct_140818d00 layout");
+static_assert(offsetof(Struct_140818d00, members) == 0x20, "Struct_140818d00 layout");
 static_assert(offsetof(Struct_140818d00, unk30) == 0x30, "Struct_140818d00 layout");

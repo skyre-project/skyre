@@ -51,7 +51,7 @@ extern "C" void sub_140d65b60(GFxSprite* self, GFxFontResource* pfont) {
         char* obj = (char*)self->pRoot->pHeap;
         void* fontHandleCopy = ((GMemoryHeap*)obj)->vtbl->Alloc_A((GMemoryHeap*)obj, 0x40, 0);
         if (fontHandleCopy)
-            fontHandle = GFxFontHandle_ctor((unsigned*)fontHandleCopy, 0, (char*)object->unk30, str_IMECandidateListFont, 0, (char*)object->unk38);
+            fontHandle = GFxFontHandle_ctor((unsigned*)fontHandleCopy, 0, (char*)object->font, str_IMECandidateListFont, 0, (char*)object->ownerDefinition);
         GFxFontHandle_Release((int*)object);
     } else {
         Struct_140d65b60_v7* unk28 = (Struct_140d65b60_v7*)pfont->pBinding;

@@ -22,7 +22,7 @@ extern "C" char off_141A284B0[];
 
 extern "C" GASAsFunctionObject* sub_140d16440(GASAsFunctionObject* self, char flags) {
     Struct_140d15e20* unkC0 = (Struct_140d15e20*)self->unkC0;
-    if (--unkC0->unk10 == 0)
+    if (--unkC0->refCount == 0)
         GASStringNode_ReleaseNode((Obj*)unkC0);
     GArrayDataBase_dtor_16340(&self->Args);
     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self->WithStack);

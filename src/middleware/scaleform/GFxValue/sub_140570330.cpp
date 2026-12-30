@@ -19,15 +19,15 @@ struct Rec {
 
 extern "C" long long sub_140570330(Struct_14056ffd0* menu /* src: GUESS (high) */, char* payload /* src: GUESS (high) */) {
     try {
-        unsigned v = menu->unk70 & 0x8f;
+        unsigned v = menu->menuObjectType & 0x8f;
         if (v >= 2) {
             Rec rec;
             rec.h = 0;
             rec.flags = 4;
             rec.d = payload;
-            GFxValue_ObjectInterface_Invoke((void**)menu->unk68, (char*)menu->unk78, 0,
+            GFxValue_ObjectInterface_Invoke((void**)menu->menuObjectInterface, (char*)menu->menuObjectData, 0,
                                             str_ShowSpinner, (char*)&rec, 1,
-                                            (menu->unk70 & 0x8f) == 8);
+                                            (menu->menuObjectType & 0x8f) == 8);
             unsigned res = rec.flags >> 6;
             if (rec.flags & 0x40) {
                 GFxValue_ObjectInterface_ObjectRelease(rec.h, (char*)&rec, (int*)payload);

@@ -21,8 +21,8 @@ extern "C" unsigned long long sub_1412ca8b0(void* unusedArg /* src: GUESS (low) 
     Hdr h;
     h.v5 = *(unsigned long long*)object;
     h.v6 = object->unk10;
-    h.v7 = object->unk18;
-    h.v8 = object->unk1C;
+    h.v7 = object->httpStatus;
+    h.v8 = object->errorCode;
     char firstText[0x210];
     // splitlocal_fix: retail stack record rsp+0x250..0x468 {v10 +0x0, v11 +0x210} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v10[0x0 + 0x220];

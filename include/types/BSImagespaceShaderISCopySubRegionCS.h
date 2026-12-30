@@ -73,7 +73,7 @@ static_assert(offsetof(BSImagespaceShaderISCopySubRegionCS, effectParams) == 0xB
 static_assert(offsetof(BSImagespaceShaderISCopySubRegionCS, effectTextures) == 0xD0, "BSImagespaceShaderISCopySubRegionCS layout");
 static_assert(offsetof(BSImagespaceShaderISCopySubRegionCS, effectInputs) == 0xE8, "BSImagespaceShaderISCopySubRegionCS layout");
 static_assert(offsetof(BSImagespaceShaderISCopySubRegionCS, effectOutput) == 0x100, "BSImagespaceShaderISCopySubRegionCS layout");
-static_assert(offsetof(BSImagespaceShaderISCopySubRegionCS, unk88) == 0x118, "BSImagespaceShaderISCopySubRegionCS layout");
+static_assert(offsetof(BSImagespaceShaderISCopySubRegionCS, usesDynamicResolution) == 0x118, "BSImagespaceShaderISCopySubRegionCS layout");
 static_assert(offsetof(BSImagespaceShaderISCopySubRegionCS, pad89) == 0x119, "BSImagespaceShaderISCopySubRegionCS layout");
 static_assert(offsetof(BSImagespaceShaderISCopySubRegionCS, pad8A) == 0x11A, "BSImagespaceShaderISCopySubRegionCS layout");
 static_assert(offsetof(BSImagespaceShaderISCopySubRegionCS, pad8C) == 0x11C, "BSImagespaceShaderISCopySubRegionCS layout");

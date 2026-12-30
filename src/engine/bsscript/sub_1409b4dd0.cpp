@@ -73,18 +73,18 @@ struct EntryPtr {
 
 // Lookup key -> (nameA, nameB). Both outputs are filled even on a miss (fallback empty string).
 extern "C" bool sub_1409b4dd0(Struct_1409b4dd0* self /* src: GUESS (medium) */, unsigned int key /* src: GUESS (medium) */, Opaque_1409b4dd0_outA* outA /* src: GUESS (medium) */, Opaque_1409b4dd0_outB* outB /* src: GUESS (medium) */) {
-    SpinLockGuard guard((unsigned*)&self->unkD8);
+    SpinLockGuard guard((unsigned*)&self->lock);
     EntryPtr entry;
     volatile Struct_1409b4dd0_foundEntry* foundEntry = nullptr;  // src: GUESS (medium)
     unsigned hash;  // src: GUESS (medium)
     BSCRC32_CRC_4Bytes(&hash, key);
     // bucket array at +0xD0; bucket count (power of two) at +0xB4; list tail sentinel at +0xC0
-    __int64 bucketTable = self->unkD0;  // src: GUESS (medium)
+    __int64 bucketTable = self->entries;  // src: GUESS (medium)
     bool found;  // src: GUESS (medium)
     char** nameA;  // src: GUESS (medium)
     if (bucketTable) {
-        Struct_1409b4dd0_slot* slot = &((Struct_1409b4dd0_slot*)bucketTable)[(hash & (self->unkB4 - 1))];  // src: GUESS (medium)
-        for (bool done = (slot->next == 0); !done; done = ((__int64)slot == self->unkC0)) {
+        Struct_1409b4dd0_slot* slot = &((Struct_1409b4dd0_slot*)bucketTable)[(hash & (self->tableCapacity - 1))];  // src: GUESS (medium)
+        for (bool done = (slot->next == 0); !done; done = ((__int64)slot == self->chainEnd)) {
             if (slot->unk00 == key) {
                 volatile long* candidate = (volatile long*)slot->unk08;  // src: GUESS (medium)
                 if (candidate) {

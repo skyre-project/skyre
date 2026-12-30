@@ -122,8 +122,8 @@ extern "C" void sub_1415d24e0(Opaque_1415d24e0_self* self /* src: GUESS (low) */
     // format the id into the local buffer (sprintf_s)
     crt_sprintf_s_18990(textBuf, 0x80, str_D, *(long long*)argPtr->number);
     // UI_Button3::SetText
-    UI_Button3_SetText((UI_Button3*)uiMenu->unk70, textBuf);
-    Struct_1415d24e0_widget* widget = ((Struct_1415d24e0_unk70*)uiMenu->unk70)->textField;  // src: GUESS (medium)
+    UI_Button3_SetText((UI_Button3*)uiMenu->amountButton, textBuf);
+    Struct_1415d24e0_widget* widget = ((Struct_1415d24e0_unk70*)uiMenu->amountButton)->textField;  // src: GUESS (medium)
     float span = widget->endX - widget->startX;  // src: GUESS (low)
     float newValue;  // src: GUESS (low)
     if (widget->isAltText) {
@@ -138,7 +138,7 @@ extern "C" void sub_1415d24e0(Opaque_1415d24e0_self* self /* src: GUESS (low) */
         MeasureTextExtent(g_pGFxDrawTextManager, rect, textPtr2, span, &widget->textStyle);
         newValue = rect[0];
     }
-    Struct_1415d24e0_parent* parent = (Struct_1415d24e0_parent*)uiMenu->unk70;  // src: GUESS (medium)
+    Struct_1415d24e0_parent* parent = (Struct_1415d24e0_parent*)uiMenu->amountButton;  // src: GUESS (medium)
     uiMenu->unk68 = newValue;
     Struct_1415d24e0_subWidget* subWidget = parent->subWidget;  // src: GUESS (medium)
     float remaining = (parent->endX - parent->startX) - newValue;  // src: GUESS (low)

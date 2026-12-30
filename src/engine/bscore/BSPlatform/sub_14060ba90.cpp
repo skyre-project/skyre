@@ -23,7 +23,7 @@ extern "C" bool sub_14060ba90(const char* filename /* src: GUESS (high) */) {
     if (!filename)
         return false;
     Struct_1401f2c80* extension = (Struct_1401f2c80*)crt_strrchr_a97fe(filename, 0x2e);  // src: GUESS (high) strrchr-style '.' lookup
-    if (!extension || !extension->unk00)
+    if (!extension || !extension->separatorChar)
         return false;
     // nested like the original: a zero result from any of the three comparisons means a plugin extension
     if (PluginExtCompare_14060ba90(extension, PluginExtName_ESM_14060ba90) != 0) {

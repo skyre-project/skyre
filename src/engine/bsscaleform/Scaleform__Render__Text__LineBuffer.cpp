@@ -256,12 +256,12 @@ __int64 Scaleform__Render__Text__LineBuffer::FindLineByTextPos(void* resultRecor
     unsigned int foundSpan;  // src: GUESS (low) found record range length
     bool flag;  // src: GUESS (low) bit 2 of byte at +0x88
 
-    if (!recordArray->unk08)
+    if (!recordArray->lineCount)
         goto LABEL_29;
-    remaining = recordArray->unk08;
+    remaining = recordArray->lineCount;
     lo = 0;
     if (remaining > 0) {
-        records = (long long)recordArray->unk00;
+        records = (long long)recordArray->lines;
         do {
             mid = (remaining >> 1) + lo;
             rec = ((int**)records)[mid];
@@ -290,9 +290,9 @@ __int64 Scaleform__Render__Text__LineBuffer::FindLineByTextPos(void* resultRecor
         } while (remaining > 0);
     }
     index = lo - 1;
-    if (lo != (long long)recordArray->unk08)
+    if (lo != (long long)recordArray->lineCount)
         index = lo;
-    foundRec = ((int**)recordArray->unk00)[(__int64)index];
+    foundRec = ((int**)recordArray->lines)[(__int64)index];
     foundStart = foundRec[2];
     foundSpan = foundStart >> 24;
     if (*foundRec >= 0) {
@@ -329,7 +329,7 @@ __int64 Scaleform__Render__Text__LineBuffer::FindLineByTextPos(void* resultRecor
 bool Scaleform__Render__Text__LineBuffer::IsLineVisible(unsigned int index /* src: GUESS (high) */, float threshold /* src: GUESS (medium) */) {
     SKD_FN(140e33470);
     Struct_140e32e40* self /* src: GUESS (high) */ = (Struct_140e32e40*)this;
-    Struct_140e33470_item* item = (Struct_140e33470_item*)((char**)self->unk00)[index];  // entry looked up through the table at offset 0 (src: GUESS (low))
+    Struct_140e33470_item* item = (Struct_140e33470_item*)((char**)self->lines)[index];  // entry looked up through the table at offset 0 (src: GUESS (low))
     unsigned int currentIndex = self->unk28;  // src: GUESS (medium)
 
     if (index == currentIndex) {
@@ -363,10 +363,10 @@ void Scaleform__Render__Text__LineBuffer::RemoveLines(unsigned int start /* src:
         do {
             if (array == 0)
                 break;
-            unsigned long long length = array->unk08;  // src: GUESS (medium)
+            unsigned long long length = array->size;  // src: GUESS (medium)
             if (length <= idx || (int)idx < 0)
                 break;
-            unsigned int* entry = *(unsigned int**)&((Struct_140e33360_unk00_el*)array->unk00)[(long long)idx].unk00;  // src: GUESS (medium)
+            unsigned int* entry = *(unsigned int**)&((Struct_140e33360_unk00_el*)array->entries)[(long long)idx].unk00;  // src: GUESS (medium)
             if (entry != 0) {
                 unsigned int entryFlags = *entry;  // src: GUESS (medium)
                 if ((entryFlags >> 0x1e) & 1) {
@@ -398,14 +398,14 @@ void Scaleform__Render__Text__LineBuffer::RemoveLines(unsigned int start /* src:
     }
 
     u64 startIdx = start;  // src: GUESS (medium)
-    if ((unsigned long long)array->unk08 == removeCount) {
+    if ((unsigned long long)array->size == removeCount) {
         GArrayData_Resize_33ae0(array, 0);
         return;
     }
-    crt_memmove((void*)&((Struct_140e33360_unk00_el*)array->unk00)[(long long)startIdx],
-                (const void*)&((Struct_140e33360_unk00_el*)array->unk00)[(long long)(startIdx + removeCount)],
-                ((long long)array->unk08 - (long long)startIdx - (long long)removeCount) * 8);
-    array->unk08 = (long long)array->unk08 - (long long)removeCount;
+    crt_memmove((void*)&((Struct_140e33360_unk00_el*)array->entries)[(long long)startIdx],
+                (const void*)&((Struct_140e33360_unk00_el*)array->entries)[(long long)(startIdx + removeCount)],
+                ((long long)array->size - (long long)startIdx - (long long)removeCount) * 8);
+    array->size = (long long)array->size - (long long)removeCount;
 }
 
 // sub_140e33b60  name: Scaleform::Render::Text::LineBuffer::Scale  // src: FO4_PDB (Scaleform::Render::Text::LineBuffer::Scale, Diaphora partial match (Same constants, ratio 0.701), agrees with candidate rank 1)
@@ -596,11 +596,11 @@ unsigned* Scaleform__Render__Text__LineBuffer::InsertNewLine_33360(unsigned idx 
         block->countA = countA;
     else
         ((unsigned*)block)[1] = countA;  // src: GUESS (low)
-    ((void (*)(Struct_140e339a0*, unsigned long long))GArrayData_Resize_33ae0)(arr, (long long)arr->unk08 + 1);
-    if (insertIdx < (long long)arr->unk08 - 1U) {
-        Opaque_140e33360_moveSrc* moveSrc = (Opaque_140e33360_moveSrc*)&((Struct_140e33360_unk00_el*)arr->unk00)[insertIdx];  // src: GUESS (medium)
-        ((void* (*)(void*, void*, unsigned long long))crt_memmove)(((Struct_140e33360_moveSrc*)moveSrc)->shiftedEntries, moveSrc, ((long long)arr->unk08 - insertIdx) * 8 - 8);
+    ((void (*)(Struct_140e339a0*, unsigned long long))GArrayData_Resize_33ae0)(arr, (long long)arr->size + 1);
+    if (insertIdx < (long long)arr->size - 1U) {
+        Opaque_140e33360_moveSrc* moveSrc = (Opaque_140e33360_moveSrc*)&((Struct_140e33360_unk00_el*)arr->entries)[insertIdx];  // src: GUESS (medium)
+        ((void* (*)(void*, void*, unsigned long long))crt_memmove)(((Struct_140e33360_moveSrc*)moveSrc)->shiftedEntries, moveSrc, ((long long)arr->size - insertIdx) * 8 - 8);
     }
-    ((Struct_140e33360_unk00_el*)arr->unk00)[insertIdx].unk00 = (unsigned*)block;
+    ((Struct_140e33360_unk00_el*)arr->entries)[insertIdx].unk00 = (unsigned*)block;
     return (unsigned*)block;  // src: GUESS (low)
 }

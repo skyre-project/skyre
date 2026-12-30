@@ -46,7 +46,7 @@ bool DebugText::GetDebugText(char* outBuffer /* src: GUESS (medium) */, float x 
     unsigned index = 0;  // src: GUESS (medium)
     *outBuffer = 0;
     // entries live at +0x20 (array), count at +0x30
-    while (index < this->unk30) {
+    while (index < this->printDataCount) {
         Struct_1411796a0_entryPtr* entryPtr = (Struct_1411796a0_entryPtr*)*(char***)((char*)this->printData + 8 * index);  // src: GUESS (medium)
         Struct_1411796a0_record* record = (Struct_1411796a0_record*)entryPtr->textData;  // src: GUESS (medium)
         if (x == record->screenX && y == record->screenY && record->key == key) {

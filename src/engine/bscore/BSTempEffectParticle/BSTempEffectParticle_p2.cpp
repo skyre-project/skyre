@@ -120,9 +120,9 @@ struct CloneTask {
         *(void**)s = vtbl_1417eeea8;
         ((BGSParticleObjectCloneTask*)s)->refCount = 0;
         ((BGSParticleObjectCloneTask*)s)->taskState = 0;
-        *(u64*)&((BGSParticleObjectCloneTask*)s)->unk10 = 0;
+        *(u64*)&((BGSParticleObjectCloneTask*)s)->priority = 0;
         _InterlockedIncrement(&g_QueuedReference_AttachDistant3D_data);
-        *(u64*)&((BGSParticleObjectCloneTask*)s)->unk10 = (*(u64*)&((BGSParticleObjectCloneTask*)s)->unk10 & 0xffffffffff00ffffull) + 0x10000;
+        *(u64*)&((BGSParticleObjectCloneTask*)s)->priority = (*(u64*)&((BGSParticleObjectCloneTask*)s)->priority & 0xffffffffff00ffffull) + 0x10000;
         *(void**)s = vtbl_1418d7728;
         ((BGSParticleObjectCloneTask*)s)->modelHandle = 0;
         *(u32*)&((BGSParticleObjectCloneTask*)s)->cloneFlags = 0;

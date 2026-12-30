@@ -88,10 +88,10 @@ extern "C" bool GFxFontManager_NodePtr_equals(void*, void*);  // 140dfa210
 #define VT(obj, off) ((*(void***)(obj))[(off) / 8])
 extern "C" void sub_140dfc3a0(GFxFontManager* self, Struct_140d4fb80* task /* src: GUESS (medium) */) {
     if (((char*)task) != (char*)self->pEmptyFont && self->CreatedFonts != nullptr) {
-        Struct_140dfc3a0_np* np = (Struct_140dfc3a0_np*)(task->unk18 & ~3ULL);  // src: GUESS (medium)
+        Struct_140dfc3a0_np* np = (Struct_140dfc3a0_np*)(task->fontName & ~3ULL);  // src: GUESS (medium)
         const char* name;  // src: GUESS (medium)
         if ((*(u64*)np & 0x7fffffffffffffffULL) == 0) {
-            Struct_140dfc3a0_o* o = (Struct_140dfc3a0_o*)((Struct_140dfc3a0_unk30*)task->unk30)->fontFace;  // src: GUESS (low)
+            Struct_140dfc3a0_o* o = (Struct_140dfc3a0_o*)((Struct_140dfc3a0_unk30*)task->font)->fontFace;  // src: GUESS (low)
             name = ((const char* (*)(void*))(*(const FontFace_vtbl**)o)->GetName)(o);  // class: GUESS (confidence: low) (placeholder: class not known)
         } else {
             name = (const char*)np->name;
@@ -99,7 +99,7 @@ extern "C" void sub_140dfc3a0(GFxFontManager* self, Struct_140d4fb80* task /* sr
         unsigned long long prevIdx = 0xffffffffffffffffULL;  // src: GUESS (medium)
         unsigned taskFlags = task->unk10;  // src: GUESS (low)
         s64 len = -1;  // src: GUESS (medium)
-        unsigned ownerFlags = ((Struct_140dfc3a0_unk18*)(((Struct_140dfc3a0_unk30*)task->unk30)->fontFace))->fontFlags;  // src: GUESS (low)
+        unsigned ownerFlags = ((Struct_140dfc3a0_unk18*)(((Struct_140dfc3a0_unk30*)task->font)->fontFace))->fontFlags;  // src: GUESS (low)
         do { len = len + 1; } while (name[len] != 0);
         unsigned long long h = GString_BernsteinHashFunctionCIS(name, len, 0x1505);  // src: GUESS (medium)
         long long* tbl = (long long*)self->CreatedFonts;  // src: GUESS (medium)

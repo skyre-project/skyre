@@ -36,7 +36,7 @@ extern "C" long long sub_140deb6d0(Struct_140de8280* table /* src: GUESS (medium
     void* args[2];  // src: GUESS (low)
     args[0] = key;
     args[1] = out;
-    Struct_140de6a70* buckets = table->unk00;  // src: GUESS (medium)
+    Struct_140de6a70* buckets = table->table;  // src: GUESS (medium)
     if (!buckets)
         return GHashSet_Add_e6a70(table, table, args, hash);
     unsigned long long bucket = hash & buckets->unk08;  // src: GUESS (medium)

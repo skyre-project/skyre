@@ -80,7 +80,7 @@ extern "C" JsonValueNode* sub_140a7bad0(JsonValueNode* valueOut /* src: GUESS (m
     case 2:
     case 3:
     case 5:
-        *(long long*)&valueOut->unk00 = other->payload;
+        *(long long*)&valueOut->payload = other->payload;
         break;
     case 4: {
         char* s = (char*)other->payload;
@@ -95,10 +95,10 @@ extern "C" JsonValueNode* sub_140a7bad0(JsonValueNode* valueOut /* src: GUESS (m
                     ++len;
                 } while (s[len] != 0);
             }
-            valueOut->unk00 = Json_Value_duplicateAndPrefixStringValue(s, (unsigned int)len);
+            valueOut->payload = Json_Value_duplicateAndPrefixStringValue(s, (unsigned int)len);
             valueOut->valueType |= 0x100u;
         } else {
-            valueOut->unk00 = s;
+            valueOut->payload = s;
             valueOut->valueType = flagsWord & 0xFFFFFEFFu;
         }
         break;
@@ -106,7 +106,7 @@ extern "C" JsonValueNode* sub_140a7bad0(JsonValueNode* valueOut /* src: GUESS (m
     case 6:
     case 7: {
         void* dummy;
-        valueOut->unk00 = new MapNode(other->payload, &dummy);
+        valueOut->payload = new MapNode(other->payload, &dummy);
         break;
     }
     default:

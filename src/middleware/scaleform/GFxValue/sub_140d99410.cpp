@@ -20,11 +20,11 @@ extern "C" long long GRefCountNTSImpl_Release(void* p);  // 140cf3270
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140d99410(GFxEditTextCharacter* self, unsigned short* text /* src: GUESS (low) */, unsigned long long textLength /* src: GUESS (medium) */) {
     Struct_140d8f0a0* result = (Struct_140d8f0a0*)self->textDocView;
-    Struct_140d8f7e0* unk180 = result->unk180;
+    Struct_140d8f7e0* unk180 = result->editorKit;
     if (unk180) {
-        Struct_140d90240* unk28 = unk180->unk28;
+        Struct_140d90240* unk28 = unk180->compositionString;
         if (unk28) {
-            ++*(int*)&unk28->unk08;
+            ++*(int*)&unk28->refCount;
             Initialize_53920(unk28, text, textLength);
             Struct_140d99410_v7* movieRoot = (Struct_140d99410_v7*)((char* (*)(void*))((const GFxEditTextCharacter_vtbl*)self->__vftable)->GetMovieRoot)(self);
             if (movieRoot)

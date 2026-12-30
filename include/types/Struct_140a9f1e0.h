@@ -10,12 +10,12 @@
 
 
 struct Struct_140a9f1e0 {
-    void* unk00;                              // 00
-    int64_t unk08;                            // 08  std::int64_t
+    void* skeleton;                           // 00  // src: GUESS (confidence: medium) (gives bone count, parents and reference pose)
+    int64_t localPose;                        // 08  std::int64_t  // src: GUESS (confidence: medium) (array of bone transforms in local space)
     unsigned char _pad_10[0x8];
     int64_t unk18;                            // 18  std::int64_t
     unsigned char _pad_20[0x8];
-    int64_t unk28;                            // 28  std::int64_t
+    int64_t boneFlags;                        // 28  std::int64_t  // src: GUESS (confidence: medium) (array of dirty bits, one entry per bone)
     int32_t unk30;                            // 30  std::int32_t
     unsigned char _pad_34[0x5];
     char unk39;                               // 39
@@ -23,9 +23,9 @@ struct Struct_140a9f1e0 {
 };
 
 static_assert(sizeof(Struct_140a9f1e0) == 0x40, "Struct_140a9f1e0 layout");
-static_assert(offsetof(Struct_140a9f1e0, unk00) == 0x00, "Struct_140a9f1e0 layout");
-static_assert(offsetof(Struct_140a9f1e0, unk08) == 0x08, "Struct_140a9f1e0 layout");
+static_assert(offsetof(Struct_140a9f1e0, skeleton) == 0x00, "Struct_140a9f1e0 layout");
+static_assert(offsetof(Struct_140a9f1e0, localPose) == 0x08, "Struct_140a9f1e0 layout");
 static_assert(offsetof(Struct_140a9f1e0, unk18) == 0x18, "Struct_140a9f1e0 layout");
-static_assert(offsetof(Struct_140a9f1e0, unk28) == 0x28, "Struct_140a9f1e0 layout");
+static_assert(offsetof(Struct_140a9f1e0, boneFlags) == 0x28, "Struct_140a9f1e0 layout");
 static_assert(offsetof(Struct_140a9f1e0, unk30) == 0x30, "Struct_140a9f1e0 layout");
 static_assert(offsetof(Struct_140a9f1e0, unk39) == 0x39, "Struct_140a9f1e0 layout");

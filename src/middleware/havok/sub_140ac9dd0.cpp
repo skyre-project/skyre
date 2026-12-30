@@ -160,13 +160,13 @@ extern "C" void hkaSkeletonUtils_transformModelPoseToLocalPose(long long a, void
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void __fastcall sub_140ac9dd0(Struct_140ac8b80* self, unsigned long long context, unsigned long long* output) {
-    if (!self->unkA0 && self->unk90) {
+    if (!self->savedRagdollPose && self->unk90) {
         int numPoses = ((Struct_140ac9dd0_x20*)(((Struct_140ac9dd0_x50_b*)(*(unsigned long long*)(*(unsigned long long*)context + 0x50)))->skeleton))->boneCount;
         hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        self->unkA0 = hkMemoryRouter_easyAlloc((void**)(unsigned long long)Value->heap, (int)(0x30 * numPoses));
+        self->savedRagdollPose = hkMemoryRouter_easyAlloc((void**)(unsigned long long)Value->heap, (int)(0x30 * numPoses));
 
         // retail: mov rax,[rbp+0x88]; mov rcx,[rax+0x40]; mov ebx,[rcx+0x30] (ours dereferenced unk88 once more)
-        int count = ((Struct_140ac9dd0_unk40*)(((Struct_140ac9dd0_unk88*)self->unk88)->skeleton))->boneCount;
+        int count = ((Struct_140ac9dd0_unk40*)(((Struct_140ac9dd0_unk88*)self->ragdollInstance)->skeleton))->boneCount;
         hkMemoryRouter* memoryRouter = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         unsigned long long current = (unsigned long long)memoryRouter->stack.cur;
         int allocBytes = (0x30 * count + 0x7F) & 0xFFFFFF80;
@@ -200,7 +200,7 @@ extern "C" void __fastcall sub_140ac9dd0(Struct_140ac8b80* self, unsigned long l
             boneCount = 0;
         else
             boneCount = (unsigned int)((Struct_140ac9dd0_output*)(*output))->poseBoneCount;
-        hkaSkeletonUtils_transformModelPoseToLocalPose(boneCount, (void*)skeleton->parentIndices, (void*)reloadedCurrent, self->unkA0);
+        hkaSkeletonUtils_transformModelPoseToLocalPose(boneCount, (void*)skeleton->parentIndices, (void*)reloadedCurrent, self->savedRagdollPose);
 
         hkMemoryRouter* releaseRouter = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         int size = (allocatedBytes + 0xF) & 0xFFFFFFF0;

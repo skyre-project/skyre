@@ -70,7 +70,7 @@ extern "C" void sub_140da6060(GASFnCall* fnCall) {
                 upperCorner = _mm_setzero_pd();
                 GASRectangleObject_GetProperties_a8cf0(thisRectangle, environment, rectangleBounds);
                 GFxObject_GetPointProperties_af0a0((long long)fnCall->Env, (char*)pointObject, objs);
-                if ((*(int (**)(char*))((Struct_140da6060_unk20*)pointObject->unk20)->unk10)((char*)&pointObject->unk20) == 0x10 ||
+                if ((*(int (**)(char*))((Struct_140da6060_unk20*)pointObject->objectInterface)->unk10)((char*)&pointObject->objectInterface) == 0x10 ||
                     (objs[0] && objs[0] != 0xA && objs[0x20] && objs[0x20] != 0xA)) {
                     double pointCoordinates[2];
                     GASPointObject_GetProperties_af2a0(pointObject, (long long)fnCall->Env, pointCoordinates);

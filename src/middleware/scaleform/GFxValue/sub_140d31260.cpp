@@ -41,7 +41,7 @@ extern "C" long long sub_140d31260(GFxCharacterHandle* self, char** name, GFxASC
     Struct_140d31260_v3* nameNode = (Struct_140d31260_v3*)*name;
     ++nameNode->unk10;
     Struct_140d30470* reloadedName = (Struct_140d30470*)self->Name;
-    if (--reloadedName->unk10 == 0)
+    if (--reloadedName->refCount == 0)
         GASStringNode_ReleaseNode((Obj*)reloadedName);
     self->Name = nameNode;
     unsigned long long ppath;

@@ -28,7 +28,7 @@ struct GVClass_141a290c0 {
     const GVClass_141a290c0_vtbl* vtbl;
     };
     unsigned char _pad_8[0x8];
-    uint32_t unk10;                           // 10
+    uint32_t refCount;                        // 10  // src: GUESS (confidence: medium) (masked count, decremented on release)
     unsigned char _pad_14[0xC];
     void* unk20;                              // 20
     unsigned char _pad_28[0x40];
@@ -37,6 +37,6 @@ struct GVClass_141a290c0 {
 
 static_assert(sizeof(GVClass_141a290c0) == 0x70, "GVClass_141a290c0 layout");
 static_assert(offsetof(GVClass_141a290c0, __vftable) == 0x00, "GVClass_141a290c0 layout");
-static_assert(offsetof(GVClass_141a290c0, unk10) == 0x10, "GVClass_141a290c0 layout");
+static_assert(offsetof(GVClass_141a290c0, refCount) == 0x10, "GVClass_141a290c0 layout");
 static_assert(offsetof(GVClass_141a290c0, unk20) == 0x20, "GVClass_141a290c0 layout");
 static_assert(offsetof(GVClass_141a290c0, unk68) == 0x68, "GVClass_141a290c0 layout");

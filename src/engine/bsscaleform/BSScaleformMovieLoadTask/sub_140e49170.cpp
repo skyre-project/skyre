@@ -106,40 +106,40 @@ extern "C" uint64_t sub_140e49170(Struct_140e51400* self /* src: GUESS (medium) 
 
     switch (op) {
     case 0: {
-        uint32_t maxChars = (self->unk170);
+        uint32_t maxChars = (self->maxLength);
         if (maxChars != 0) {
-            uint64_t curLen = StyledText_GetTextLength(self->unk10);
-            if (curLen + 1 > (uint64_t)(self->unk170))
+            uint64_t curLen = StyledText_GetTextLength(self->styledText);
+            if (curLen + 1 > (uint64_t)(self->maxLength))
                 return result;
         }
-        result = insertText(self->unk10, &args->secondPos, args->firstPos, 1, 1);
+        result = insertText(self->styledText, &args->secondPos, args->firstPos, 1, 1);
         return result;
     }
     case 1: {
         uint64_t count = args->unk10;
-        uint64_t curLen = StyledText_GetTextLength(self->unk10);
-        uint32_t maxChars = (self->unk170);
+        uint64_t curLen = StyledText_GetTextLength(self->styledText);
+        uint32_t maxChars = (self->maxLength);
         if (maxChars != 0 && curLen + count > (uint64_t)maxChars)
             count = (uint64_t)maxChars - curLen;
-        result = insertText(self->unk10, (const void*)args->secondPos, args->firstPos, count, 0);
+        result = insertText(self->styledText, (const void*)args->secondPos, args->firstPos, count, 0);
         return result;
     }
     case 2: {
         uint64_t maxIns = ~0ULL;
-        if ((self->unk170) != 0) {
-            uint64_t curLen = StyledText_GetTextLength(self->unk10);
+        if ((self->maxLength) != 0) {
+            uint64_t curLen = StyledText_GetTextLength(self->styledText);
             uint64_t addLen = StyledText_GetTextLength((void*)args->secondPos);
-            uint64_t maxChars = (self->unk170);
+            uint64_t maxChars = (self->maxLength);
             if (curLen + addLen > maxChars)
                 maxIns = maxChars - curLen;
         }
-        result = GFxStyledText_InsertStyledText(self->unk10, (GFxStyledText*)args->secondPos, args->firstPos, maxIns);
+        result = GFxStyledText_InsertStyledText(self->styledText, (GFxStyledText*)args->secondPos, args->firstPos, maxIns);
         return result;
     }
     case 3: {
         uint64_t pos = args->firstPos;
         u64 len = (pos + 1 >= pos) ? 1ULL : 0ULL;
-        GFxStyledText_Remove(self->unk10, pos, len);
+        GFxStyledText_Remove(self->styledText, pos, len);
         return 1;
     }
     case 4: {
@@ -165,14 +165,14 @@ extern "C" uint64_t sub_140e49170(Struct_140e51400* self /* src: GUESS (medium) 
             hi = lo;
             lo = firstPos;
         }
-        if ((self->unk170) != 0) {
-            uint64_t curLen = StyledText_GetTextLength(self->unk10);
+        if ((self->maxLength) != 0) {
+            uint64_t curLen = StyledText_GetTextLength(self->styledText);
             uint64_t cLo = (lo < curLen) ? lo : curLen;
             uint64_t cHi = (hi < curLen) ? hi : curLen;
-            if ((curLen + 1) + (cLo - cHi) > (uint64_t)(self->unk170))
+            if ((curLen + 1) + (cLo - cHi) > (uint64_t)(self->maxLength))
                 return result;
         }
-        result = insertText(self->unk10, &args->unk10, lo, 1, 0);
+        result = insertText(self->styledText, &args->unk10, lo, 1, 0);
         delPos = lo + 1;
         uint64_t endPos = hi + 1;
         delLen = endPos - delPos;
@@ -188,16 +188,16 @@ extern "C" uint64_t sub_140e49170(Struct_140e51400* self /* src: GUESS (medium) 
             hi = lo;
             lo = firstPos;
         }
-        if ((self->unk170) != 0) {
-            uint64_t curLen = StyledText_GetTextLength(self->unk10);
-            uint64_t maxChars = (self->unk170);
+        if ((self->maxLength) != 0) {
+            uint64_t curLen = StyledText_GetTextLength(self->styledText);
+            uint64_t maxChars = (self->maxLength);
             uint64_t cLo = (lo < curLen) ? lo : curLen;
             uint64_t cHi = (hi < curLen) ? hi : curLen;
             uint64_t remLen = curLen + (cLo - cHi);
             if (remLen + args->insertCount > maxChars)
                 count = maxChars - remLen;
         }
-        result = insertText(self->unk10, (const void*)args->unk10, lo, count, 0);
+        result = insertText(self->styledText, (const void*)args->unk10, lo, count, 0);
         uint64_t endPos = hi + result;
         delPos = lo + result;
         delLen = endPos - delPos;
@@ -214,17 +214,17 @@ extern "C" uint64_t sub_140e49170(Struct_140e51400* self /* src: GUESS (medium) 
             lo = firstPos;
         }
         outOff = hi;
-        if ((self->unk170) != 0) {
-            uint64_t curLen = StyledText_GetTextLength(self->unk10);
+        if ((self->maxLength) != 0) {
+            uint64_t curLen = StyledText_GetTextLength(self->styledText);
             uint64_t cHi = (hi < curLen) ? hi : curLen;
             uint64_t cLo = (lo < curLen) ? lo : curLen;
-            uint64_t maxChars = (self->unk170);
+            uint64_t maxChars = (self->maxLength);
             uint64_t remLen = curLen + (cLo - cHi);
             uint64_t addLen = StyledText_GetTextLength((void*)args->unk10);
             if (remLen + addLen > maxChars)
-                maxIns = (uint64_t)(self->unk170) - remLen;
+                maxIns = (uint64_t)(self->maxLength) - remLen;
         }
-        result = GFxStyledText_InsertStyledText(self->unk10, (GFxStyledText*)args->unk10, lo, maxIns);
+        result = GFxStyledText_InsertStyledText(self->styledText, (GFxStyledText*)args->unk10, lo, maxIns);
         uint64_t endPos = outOff + result;
         delPos = lo + result;
         delLen = endPos - delPos;
@@ -233,7 +233,7 @@ extern "C" uint64_t sub_140e49170(Struct_140e51400* self /* src: GUESS (medium) 
     }
     case 8: {
         uint64_t key = args->firstPos;
-        GFxStyledText* doc = (GFxStyledText*)self->unk10;
+        GFxStyledText* doc = (GFxStyledText*)self->styledText;
         result = 1;
         outOff = 0;
         GFxStyledText_GetParagraphByIndex(doc, &lookup.ptr, key, &outOff);
@@ -271,7 +271,7 @@ extern "C" uint64_t sub_140e49170(Struct_140e51400* self /* src: GUESS (medium) 
                     style.f1a |= 6;
                     *(uint32_t*)&style.f10 = 0;
                 }
-                StyledTextContextRecord* ctx = GFxStyledText_GetAllocator(self->unk10);
+                StyledTextContextRecord* ctx = GFxStyledText_GetAllocator(self->styledText);
                 GFxTextParagraph_SetFormat_45450(elem, ctx, &style);
                 ((void (*)(char*, unsigned long long))(*(const TextView_vtbl**)((char*)self))->TextChanged)((char*)self, 2);  // class: GUESS (confidence: low) (placeholder: class not known)
                 GFxTextParagraphFormat_FreeTabStops(&style);
@@ -288,7 +288,7 @@ extern "C" uint64_t sub_140e49170(Struct_140e51400* self /* src: GUESS (medium) 
     do_delete:
         if (underflow)
             delLen = zero;
-        GFxStyledText_Remove(self->unk10, delPos, delLen);
+        GFxStyledText_Remove(self->styledText, delPos, delLen);
         return result;
     }
     default:

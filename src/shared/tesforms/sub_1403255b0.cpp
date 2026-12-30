@@ -78,15 +78,15 @@ static_assert(sizeof(Struct_1403255b0_homeNode) == 0x18, "Struct_1403255b0_homeN
 extern "C" void BSCRC32_CRC_4Bytes(unsigned* out, unsigned key);  // 140ce2570
 
 extern "C" void sub_1403255b0(Struct_140325110* self /* src: GUESS (medium) */) {
-    unsigned oldCap = self->unk04;  // src: GUESS (medium)
-    Struct_1403255b0_oldNodes* oldNodes = (Struct_1403255b0_oldNodes*)*(char**)&self->unkD8;  // src: GUESS (medium)
+    unsigned oldCap = self->tableCapacity;  // src: GUESS (medium)
+    Struct_1403255b0_oldNodes* oldNodes = (Struct_1403255b0_oldNodes*)*(char**)&self->entries;  // src: GUESS (medium)
     unsigned newCap = 2u * oldCap;  // src: GUESS (medium)
     if (!oldCap) newCap = 8;
-    self->unk04 = newCap;
+    self->tableCapacity = newCap;
     Struct_1403255b0_inlineNodes* inlineNodes = (Struct_1403255b0_inlineNodes*)&self->unk18;  // src: GUESS (medium)
-    self->unk08 = newCap;
-    *(char**)&self->unkD8 = (char*)inlineNodes;
-    self->unk0C = newCap;
+    self->freeCount = newCap;
+    *(char**)&self->entries = (char*)inlineNodes;
+    self->freeIndex = newCap;
     if (inlineNodes && newCap) {
         // zero the chain/link field of every new node
         char* clearPtr = (char*)&inlineNodes->next;  // src: GUESS (medium)
@@ -101,28 +101,28 @@ extern "C" void sub_1403255b0(Struct_140325110* self /* src: GUESS (medium) */) 
             if (oldNodes->next) {
                 unsigned hash;  // src: GUESS (medium)
                 BSCRC32_CRC_4Bytes(&hash, *(unsigned*)oldNodes);
-                char* nodes = (char*)self->unkD8;  // src: GUESS (medium)
+                char* nodes = (char*)self->entries;  // src: GUESS (medium)
                 if (nodes) {
-                    unsigned mask = self->unk04 - 1;  // src: GUESS (medium)
+                    unsigned mask = self->tableCapacity - 1;  // src: GUESS (medium)
                     Struct_1403255b0_homeNode* homeNode = (Struct_1403255b0_homeNode*)(nodes + 0x18ull * (hash & mask));  // src: GUESS (medium)
                     if (homeNode->freeSlot) {
-                        unsigned freeCount = self->unk08;  // src: GUESS (medium)
+                        unsigned freeCount = self->freeCount;  // src: GUESS (medium)
                         Struct_1403255b0_freeSlot_2* freeSlot = 0;  // src: GUESS (medium)
                         if (freeCount) {
                             // probe downward from the last free-slot cursor for an empty node
-                            unsigned probe = self->unk0C;  // src: GUESS (medium)
+                            unsigned probe = self->freeIndex;  // src: GUESS (medium)
                             do {
                                 probe = (probe - 1) & mask;
-                                self->unk0C = probe;
+                                self->freeIndex = probe;
                                 Struct_1403255b0_candidate* candidate = (Struct_1403255b0_candidate*)(nodes + 0x18ull * probe);  // src: GUESS (medium)
                                 if (candidate->next) candidate = (Struct_1403255b0_candidate*)freeSlot;
                                 freeSlot = (Struct_1403255b0_freeSlot_2*)candidate;
                             } while (!freeSlot);
-                            self->unk08 = freeCount - 1;
+                            self->freeCount = freeCount - 1;
                         }
                         unsigned homeHash;  // src: GUESS (medium)
                         BSCRC32_CRC_4Bytes(&homeHash, homeNode->key);
-                        char* mainPos = nodes + 0x18ull * ((self->unk04 - 1) & homeHash);  // src: GUESS (medium)
+                        char* mainPos = nodes + 0x18ull * ((self->tableCapacity - 1) & homeHash);  // src: GUESS (medium)
                         if ((char*)homeNode == mainPos) {
                             if (freeSlot) {
                                 memcpy(freeSlot, oldNodes, 0x18);
@@ -153,7 +153,7 @@ extern "C" void sub_1403255b0(Struct_140325110* self /* src: GUESS (medium) */) 
                     } else {
                         memcpy(homeNode, oldNodes, 0x18);
                         *(unsigned long long*)&homeNode->freeSlot = self->unk10;
-                        --*(int*)&self->unk08;
+                        --*(int*)&self->freeCount;
                     }
                 }
             }

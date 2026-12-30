@@ -146,9 +146,9 @@ insert:
         GFxStateBagImpl* stateBag = self->pStateBag;
         if (unk20)
             RefCountImpl_AddRef(unk20);
-        if (stateBag->unk28)
-            RefCountImpl_Release(stateBag->unk28);
-        stateBag->unk28 = unk20;
+        if (stateBag->sharedStates)
+            RefCountImpl_Release(stateBag->sharedStates);
+        stateBag->sharedStates = unk20;
         void* o = self->pLevel0Def;
         float frameRate = (*(VFnF*)(*(char**)o + 0x48))(o);
         bool noFlag = (*(unsigned char*)&self->Flags & 1) == 0;

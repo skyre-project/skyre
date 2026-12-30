@@ -37,7 +37,7 @@ extern "C" unsigned char sub_140a69280(char* self /* src: GUESS (medium) */, cli
                     unsigned j = 0;  // src: GUESS (medium)
                     for (unsigned count = arrB.n[0]; j < count; ++j) {  // src: GUESS (medium)
                         Struct_140a762e0* obj = (Struct_140a762e0*)((void**)arrA.d[0])[j];  // src: GUESS (medium)
-                        if (obj && (unsigned char)(char)obj->unkA9 != flag) {
+                        if (obj && (unsigned char)(char)obj->isEnabled != flag) {
                             SetContentEntryEnabled(obj, flag);
                             changed = 1;
                             count = arrB.n[0];

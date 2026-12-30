@@ -10,17 +10,17 @@
 
 
 struct Struct_140812370 {
-    uint8_t unk00;                            // 00  std::uint8_t
+    uint8_t coverHeight;                      // 00  std::uint8_t  // src: GUESS (confidence: medium) (compared with the cover height of the probe)
     unsigned char _pad_1[0x2];
     char unk03;                               // 03
     unsigned char _pad_4[0x4];
     void* unk08;                              // 08
     unsigned char _pad_10[0x10];
     uint32_t unk20;                           // 20  std::uint32_t
-    float unk24;                              // 24
+    float startX;                             // 24  // src: GUESS (confidence: medium) (first component of the start point of the edge)
     float unk28;                              // 28
-    float unk2C;                              // 2C
-    float unk30;                              // 30
+    float startZ;                             // 2C  // src: GUESS (confidence: medium) (height of the start point of the edge)
+    float endX;                               // 30  // src: GUESS (confidence: medium) (first component of the end point of the edge)
     float unk34;                              // 34
     float unk38;                              // 38
     float unk3C;                              // 3C
@@ -33,14 +33,14 @@ struct Struct_140812370 {
 };
 
 static_assert(sizeof(Struct_140812370) == 0x58, "Struct_140812370 layout");
-static_assert(offsetof(Struct_140812370, unk00) == 0x00, "Struct_140812370 layout");
+static_assert(offsetof(Struct_140812370, coverHeight) == 0x00, "Struct_140812370 layout");
 static_assert(offsetof(Struct_140812370, unk03) == 0x03, "Struct_140812370 layout");
 static_assert(offsetof(Struct_140812370, unk08) == 0x08, "Struct_140812370 layout");
 static_assert(offsetof(Struct_140812370, unk20) == 0x20, "Struct_140812370 layout");
-static_assert(offsetof(Struct_140812370, unk24) == 0x24, "Struct_140812370 layout");
+static_assert(offsetof(Struct_140812370, startX) == 0x24, "Struct_140812370 layout");
 static_assert(offsetof(Struct_140812370, unk28) == 0x28, "Struct_140812370 layout");
-static_assert(offsetof(Struct_140812370, unk2C) == 0x2C, "Struct_140812370 layout");
-static_assert(offsetof(Struct_140812370, unk30) == 0x30, "Struct_140812370 layout");
+static_assert(offsetof(Struct_140812370, startZ) == 0x2C, "Struct_140812370 layout");
+static_assert(offsetof(Struct_140812370, endX) == 0x30, "Struct_140812370 layout");
 static_assert(offsetof(Struct_140812370, unk34) == 0x34, "Struct_140812370 layout");
 static_assert(offsetof(Struct_140812370, unk38) == 0x38, "Struct_140812370 layout");
 static_assert(offsetof(Struct_140812370, unk3C) == 0x3C, "Struct_140812370 layout");

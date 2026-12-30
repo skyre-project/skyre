@@ -44,11 +44,11 @@ struct UI_listEntry__OnSale : public UI_element {
     // flat union member was: const UI_listEntry__OnSale_vtbl* vtbl;        // classhdr: vtable access
 
     unsigned char _pad_50[0x8];
-    UI_image* unk58;                          // 58  (retail code: UI_image)
-    UI_Text* unk60;                           // 60  (retail code: UI_Text)
-    UI_image* unk68;                          // 68  (retail code: UI_image)
+    UI_image* priceStrike;                    // 58  (retail code: UI_image)  // src: GUESS (confidence: low) (image laid over the full width of the old price text)
+    UI_Text* saleText;                        // 60  (retail code: UI_Text)  // src: GUESS (confidence: medium) (text set to the percentage and the sale word)
+    UI_image* saleBackground;                 // 68  (retail code: UI_image)  // src: GUESS (confidence: medium) (background image behind the sale text)
     uint64_t unk70;                           // 70  std::uint64_t
-    uint8_t unk78;                            // 78  std::uint8_t
+    uint8_t isSaleLabelVisible;               // 78  std::uint8_t  // src: GUESS (confidence: medium) (decides visibility of the sale text and its background)
     unsigned char _pad_79[0x7];
 
     // ---- class methods (classhdr.py) ----
@@ -71,8 +71,8 @@ static_assert(offsetof(UI_listEntry__OnSale, button3) == 0x30, "UI_listEntry__On
 static_assert(offsetof(UI_listEntry__OnSale, childrenBegin) == 0x38, "UI_listEntry__OnSale layout");
 static_assert(offsetof(UI_listEntry__OnSale, childrenEnd) == 0x40, "UI_listEntry__OnSale layout");
 static_assert(offsetof(UI_listEntry__OnSale, childrenCapacityEnd) == 0x48, "UI_listEntry__OnSale layout");
-static_assert(offsetof(UI_listEntry__OnSale, unk58) == 0x58, "UI_listEntry__OnSale layout");
-static_assert(offsetof(UI_listEntry__OnSale, unk60) == 0x60, "UI_listEntry__OnSale layout");
-static_assert(offsetof(UI_listEntry__OnSale, unk68) == 0x68, "UI_listEntry__OnSale layout");
+static_assert(offsetof(UI_listEntry__OnSale, priceStrike) == 0x58, "UI_listEntry__OnSale layout");
+static_assert(offsetof(UI_listEntry__OnSale, saleText) == 0x60, "UI_listEntry__OnSale layout");
+static_assert(offsetof(UI_listEntry__OnSale, saleBackground) == 0x68, "UI_listEntry__OnSale layout");
 static_assert(offsetof(UI_listEntry__OnSale, unk70) == 0x70, "UI_listEntry__OnSale layout");
-static_assert(offsetof(UI_listEntry__OnSale, unk78) == 0x78, "UI_listEntry__OnSale layout");
+static_assert(offsetof(UI_listEntry__OnSale, isSaleLabelVisible) == 0x78, "UI_listEntry__OnSale layout");

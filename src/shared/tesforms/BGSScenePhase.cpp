@@ -193,13 +193,13 @@ long long BGSScenePhase::InitItem(BGSScene* arg /* src: GUESS (low) */) {
 char BGSScenePhase::StartPhase(BGSScene* scene /* src: GUESS (medium) */, int mode /* src: GUESS (low) */) {
     SKD_FN(1403adcc0);
     Struct_1403a7970* self /* src: GUESS (medium) */ = (Struct_1403a7970*)this;
-    if (self->unk10)
+    if (self->isRunning)
         return 0;
     TESQuest* quest = scene ? scene->parentQuest : 0;  // src: GUESS (low)
     char scratch[64];  // src: GUESS (low) -- output buffer for the quest lookup
     ConditionCheckParams_ctor_a6660(scratch, (Actor*)g_pPlayer, 0, quest);  // src: GUESS (low)
-    if (TESCondition_IsTrue_a6e70((TESCondition*)self, (ConditionEvalContext*)scratch) && !self->unk11) {
-        self->unk12 = 0;
+    if (TESCondition_IsTrue_a6e70((TESCondition*)self, (ConditionEvalContext*)scratch) && !self->isWaitingForScript) {
+        self->isScriptDone = 0;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         _A0xa86607c4__ScenePhaseResultsCallBack* callback = (_A0xa86607c4__ScenePhaseResultsCallBack*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (medium) -- refcounted callback object
@@ -227,17 +227,17 @@ char BGSScenePhase::StartPhase(BGSScene* scene /* src: GUESS (medium) */, int mo
         _A0xa86607c4__ScenePhaseResultsCallBack* old = (_A0xa86607c4__ScenePhaseResultsCallBack*)arg.p;  // previous holder of the callback reference (src: GUESS (low)) [retyped old -> _A0xa86607c4__ScenePhaseResultsCallBack: GUESS (confidence: medium), read off the code]
         if (old && _InterlockedExchangeAdd((volatile long*)&old->_refCount, -1) == 1)
             ((void (*)(char*, int))(*(_A0xa86607c4__ScenePhaseResultsCallBack_vtbl**)old)->__vecDelDtor)((char*)old, 1);
-        self->unk11 = 1;
+        self->isWaitingForScript = 1;
         if (callback) {
             if (_InterlockedExchangeAdd((volatile long*)&callback->_refCount, -1) == 1)
                 ((void (*)(char*, int))(*(_A0xa86607c4__ScenePhaseResultsCallBack_vtbl**)callback)->__vecDelDtor)((char*)callback, 1);
         }
         return 0;
     }
-    if (!self->unk12)
+    if (!self->isScriptDone)
         return 0;
-    *(unsigned short*)&self->unk11 = 0;
-    self->unk10 = 1;
+    *(unsigned short*)&self->isWaitingForScript = 0;
+    self->isRunning = 1;
     return 1;
 }
 
@@ -255,24 +255,24 @@ char BGSScenePhase::EndPhase(BGSScene* scene /* src: GUESS (medium) */, int phas
     Pair pr;  // src: GUESS (low) argument block passed to sub_1403ae2b0
     _A0xa86607c4__ScenePhaseResultsCallBack* released;  // src: GUESS (low) pr.p after hand-off [retyped released -> _A0xa86607c4__ScenePhaseResultsCallBack: GUESS (confidence: medium), read off the code]
 
-    if (!state->unk10)
+    if (!state->isRunning)
         return 0;
     if (scene)
         quest = scene->parentQuest;
     else
         quest = 0;
     ConditionCheckParams_ctor_a6660(scratch, (Actor*)g_pPlayer, 0, quest);
-    if (!state->unk08)
+    if (!state->completionConditions)
         goto L8;
-    if (!TESCondition_IsTrue_a6e70((TESCondition*)&state->unk08, (ConditionEvalContext*)scratch)) {
-        if (state->unk08)
+    if (!TESCondition_IsTrue_a6e70((TESCondition*)&state->completionConditions, (ConditionEvalContext*)scratch)) {
+        if (state->completionConditions)
             goto L24;
     L8:
         if (!force)
             goto L24;
     }
-    if (!state->unk11) {
-        state->unk12 = 0;
+    if (!state->isWaitingForScript) {
+        state->isScriptDone = 0;
         callback = (_A0xa86607c4__ScenePhaseResultsCallBack*)MemoryManager_Allocate_0b9f0(0x18);
         if (callback) {
             formId = scene->formID;
@@ -297,7 +297,7 @@ char BGSScenePhase::EndPhase(BGSScene* scene /* src: GUESS (medium) */, int phas
         released = (_A0xa86607c4__ScenePhaseResultsCallBack*)pr.p;
         if (released && !_InterlockedDecrement((volatile long*)&released->_refCount))
             ((void (*)(void*, int))(*(_A0xa86607c4__ScenePhaseResultsCallBack_vtbl**)released)->__vecDelDtor)(released, 1);
-        state->unk11 = 1;
+        state->isWaitingForScript = 1;
         if (callback) {
             if (_InterlockedExchangeAdd((volatile long*)&callback->_refCount, -1) == 1)
                 ((void (*)(void*, int))(*(_A0xa86607c4__ScenePhaseResultsCallBack_vtbl**)callback)->__vecDelDtor)(callback, 1);
@@ -305,10 +305,10 @@ char BGSScenePhase::EndPhase(BGSScene* scene /* src: GUESS (medium) */, int phas
         return 0;
     }
 L24:
-    if (!state->unk12)
+    if (!state->isScriptDone)
         return 0;
-    *(unsigned short*)&state->unk10 = 0;
-    state->unk12 = 0;
+    *(unsigned short*)&state->isRunning = 0;
+    state->isScriptDone = 0;
     return 1;
 }
 

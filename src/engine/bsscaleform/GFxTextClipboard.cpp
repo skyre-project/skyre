@@ -107,7 +107,7 @@ long long GFxTextClipboard::SetText(Struct_140cfea00* src /* src: GUESS (medium)
     }
     unsigned long long len = GString_GetLength(src);  // src: GUESS (medium)
     GFxWStringBuffer_Resize(&self->PlainText, len + 1);
-    GUTF8Util_DecodeString(self->PlainText, (void*)((src->unk00 & ~3ULL) + 0xC), len);
+    GUTF8Util_DecodeString(self->PlainText, (void*)((src->taggedText & ~3ULL) + 0xC), len);
     void* buf = str_Empty_15;  // src: GUESS (medium)
     void* cur = self->PlainText;  // src: GUESS (medium)
     buf = cur ? cur : buf;  // fall back to the static empty string when no buffer

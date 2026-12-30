@@ -12,12 +12,12 @@ extern "C" void operator_delete_sized(void* block, unsigned int size);  // 1415a
 
 extern "C" void* sub_14012c040(UI_bottomBar* self, char flag) {
     *(void**)self = UI_bottomBar_vftable;
-    if (self->unk78.data) {
-        BSTArrayHeapAllocator_Deallocate((void**)((char*)&self->unk78));
-        *(int*)&self->unk78.size = 0;
+    if (self->sizers.data) {
+        BSTArrayHeapAllocator_Deallocate((void**)((char*)&self->sizers));
+        *(int*)&self->sizers.size = 0;
     }
-    BSTArrayBase_dtor_e0ca0((char*)&self->unk78.size);
-    BSTArrayHeapAllocator_dtor((char*)&self->unk78);
+    BSTArrayBase_dtor_e0ca0((char*)&self->sizers.size);
+    BSTArrayHeapAllocator_dtor((char*)&self->sizers);
     *(void**)self = UI_bar_vftable;
     self->Destruct();
     if ((flag & 1) != 0)

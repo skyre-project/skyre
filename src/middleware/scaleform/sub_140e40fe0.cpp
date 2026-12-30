@@ -48,10 +48,10 @@ extern "C" long long sub_140e40fe0(GFxSGMLParser_wchar_t* self /* src: GUESS (me
             *outValue = valueStart;
             char usedScratch = 0;  // src: GUESS (medium)
             *outLen = 0;
-            char prevNoEnt = self->unk2C;  // src: GUESS (low)
-            self->unk2C = 1;
+            char prevNoEnt = self->decodesReferences;  // src: GUESS (low)
+            self->decodesReferences = 1;
             if (!prevNoEnt && *(unsigned short*)((unsigned long long*)self)[2] == 0x26)
-                ParseXMLCharacterReference((unsigned long long*)&self->unk10);
+                ParseXMLCharacterReference((unsigned long long*)&self->cursor);
             unsigned short* cur = (unsigned short*)((unsigned long long*)self)[2];  // src: GUESS (medium)
             if ((unsigned long long)cur < ((unsigned long long*)self)[4]) {
                 unsigned long long end;  // src: GUESS (medium)
@@ -59,7 +59,7 @@ extern "C" long long sub_140e40fe0(GFxSGMLParser_wchar_t* self /* src: GUESS (me
                     int ch = *((int*)self + 0xA);  // src: GUESS (medium)
                     if (ch == quoteChar)
                         break;
-                    if (self->unk2C && *cur == 0x26) {
+                    if (self->decodesReferences && *cur == 0x26) {
                         if (!usedScratch) {
                             ((unsigned long long*)self)[8] = 0;
                             GFxSGMLParser_wchar_t_AppendToBuf(self, *outValue, *outLen);
@@ -94,7 +94,7 @@ extern "C" long long sub_140e40fe0(GFxSGMLParser_wchar_t* self /* src: GUESS (me
                     cur = (unsigned short*)((unsigned long long*)self)[2];
                 } while ((unsigned long long)cur < end);
             }
-            self->unk2C = 0;
+            self->decodesReferences = 0;
             if (usedScratch) {
                 *outValue = (const void*)((unsigned long long*)self)[6];
                 *outLen = ((unsigned long long*)self)[8];

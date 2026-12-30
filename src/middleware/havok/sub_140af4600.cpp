@@ -60,10 +60,10 @@ extern "C" void* DAT_1420bce08;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140af4600(hkbStateMachine* self /* src: GUESS (medium) */, unsigned int stateId /* name src: FO4_PDB */, Struct_140c40020* context /* name src: FO4_PDB */, bool ignoreTransitions /* name src: FO4_PDB */, bool forceTransition /* name src: FO4_PDB */, unsigned char clearStateHistory /* name src: FO4_PDB */) {
-    Struct_140af4600* stateData = (Struct_140af4600*)((Struct_140af4600_unk00*)context->unk00)->behaviorGraph;
+    Struct_140af4600* stateData = (Struct_140af4600*)((Struct_140af4600_unk00*)context->character)->behaviorGraph;
     if (self->isActive && !ignoreTransitions) {
         if (self->canTransition((char*)stateData)) {
-            void* eventData = ((Struct_140c40020_unk08*)context->unk08)->unkB8;
+            void* eventData = ((Struct_140c40020_unk08*)context->rootBehavior)->unkB8;
             unsigned int fromStateId = self->currentStateID;
             TempArr arr;
             arr.data = nullptr;
@@ -95,7 +95,7 @@ extern "C" void sub_140af4600(hkbStateMachine* self /* src: GUESS (medium) */, u
     self->delayedTransitions.size = 0;
     *(uint8_t*)&self->stateOrTransitionChanged = 1;
     stateData->unk12E = ((char)stateData->unk12E != 0) | 1;
-    context->unk30 = 1;
+    context->transitionFlags = 1;
     hkbStateMachine_setStateInternal((char*)self, stateId, clearStateHistory, (void**)context, false);
     self->setSyncVariable((long long*)context, stateId);
 }

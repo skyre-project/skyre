@@ -6,11 +6,11 @@ extern "C" void operator_delete_sized();  // 1415a743c
 
 extern "C" void* sub_141392550(Struct_141392550* self, char flags) {
     try {
-        bnet_Response_dtor(&self->unk78);
-        void (*f)(void*) = *(void (**)(void*))(&self->unk10);
+        bnet_Response_dtor(&self->message);
+        void (*f)(void*) = *(void (**)(void*))(&self->payloadDeleter);
         if (f)
-            f(self->unk08);
-        self->unk08 = 0;
+            f(self->payload);
+        self->payload = 0;
         if (flags & 1)
             ((void (*)(void*, unsigned))operator_delete_sized)(self, 0xab0);
     } catch (...) {

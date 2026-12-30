@@ -28,7 +28,7 @@ struct StrArray {
 
 extern "C" void sub_1406109e0(StrArray* a1) {
     Struct_140610230* mgr = (Struct_140610230*)g_InitGlobalManager_ptr;
-    const char* s = (const char*)mgr->unk20;
+    const char* s = (const char*)mgr->awaitedName;
     FixedStrGuard guard(s ? s : "");
 
     uint32_t count = a1->size;
@@ -40,9 +40,9 @@ extern "C" void sub_1406109e0(StrArray* a1) {
             BSFixedString_ctor_b0f90(&key, *it);
 
             Struct_140610230* g = (Struct_140610230*)g_InitGlobalManager_ptr;
-            uint32_t gcount = g->unk18;
+            uint32_t gcount = g->ownedContentCount;
             if (gcount) {
-                char** git = (char**)g->unk08;
+                char** git = (char**)g->ownedContentNames;
                 char** gend = git + gcount;
                 if (git != gend) {
                     while (*git != key) {
@@ -59,8 +59,8 @@ extern "C" void sub_1406109e0(StrArray* a1) {
         }
     }
 
-    if (mgr->unk28 != 0) {
-        uint32_t val = mgr->unk98;
-        mgr->unk70 = (float)val * 0.001f + 5.0f;
+    if (mgr->awaitedNameLength != 0) {
+        uint32_t val = mgr->elapsedMilliseconds;
+        mgr->expireTime = (float)val * 0.001f + 5.0f;
     }
 }

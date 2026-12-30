@@ -86,8 +86,8 @@ extern "C" ProjectilePickCache* sub_1407f6500(ProjectilePickCache* self, Opaque_
     self->_refCount = 0;
     _InterlockedIncrement(&NiRefObject_ms_uiObjects);
     *(void**)self = ProjectilePickCache_vftable;
-    self->unk10 = 0;
-    self->unk18 = 0;
+    self->shapeBuffer = 0;
+    self->shapeBufferSize = 0;
     if (collision) {
         RelGuard g;
         g.p = 0;
@@ -104,7 +104,7 @@ extern "C" ProjectilePickCache* sub_1407f6500(ProjectilePickCache* self, Opaque_
         Struct_1407f6500_v10* rigidBody = (Struct_1407f6500_v10*)(*(char* (**)(void*))(*(char**)collision + 0x138))(collision);
         void* o = rigidBody->shape;
         int unk18 = (*(int (**)(void*))(*(char**)o + 0xd0))(o);
-        self->unk18 = unk18;
+        self->shapeBufferSize = unk18;
         hkMemoryRouter* V = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         int roundedBytes = (unk18 + 0x7f) & ~0x7f;
         char* current = (char*)V->stack.cur;
@@ -114,10 +114,10 @@ extern "C" ProjectilePickCache* sub_1407f6500(ProjectilePickCache* self, Opaque_
         } else {
             *(unsigned long long*)&V->stack.cur = newCurrent;
         }
-        self->unk10 = current;
+        self->shapeBuffer = current;
         Struct_1407f6500_v16* physicsNode = (Struct_1407f6500_v16*)(*(char* (**)(void*))(*(char**)collision + 0x138))(collision);
         void* o2 = physicsNode->shape;
-        (*(void (**)(void*, __m128*, void*))(*(char**)o2 + 0xe0))(o2, v, self->unk10);
+        (*(void (**)(void*, __m128*, void*))(*(char**)o2 + 0xe0))(o2, v, self->shapeBuffer);
     }
     return self;
 }

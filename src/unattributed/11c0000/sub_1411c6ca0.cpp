@@ -63,11 +63,11 @@ __forceinline float fast_sqrt(float x) {
 
 // path: node-list header; count at +0x10, last index at +0x14, owner at +8
 extern "C" bool sub_1411c6ca0(Struct_1411c74c0* path /* src: GUESS (low) */, ScrapArr* outArr /* src: GUESS (medium) */) {
-    BSScrapArray_SetSize_c7770(outArr, path->unk10);
+    BSScrapArray_SetSize_c7770(outArr, path->nodeCount);
     bool ok = true;  // src: GUESS (medium)
     unsigned j = 0;  // src: GUESS (medium)
     unsigned i = 0;  // src: GUESS (medium)
-    if (path->unk10 != 0) {
+    if (path->nodeCount != 0) {
         while (ok) {
             char* base = ((Struct_1411c6ca0_unk08*)path->unk08)->nodes;  // src: GUESS (medium)
             Struct_1411c6ca0_elem* elem = (Struct_1411c6ca0_elem*)(base + 0x48ULL * i);  // src: GUESS (medium)
@@ -88,7 +88,7 @@ extern "C" bool sub_1411c6ca0(Struct_1411c74c0* path /* src: GUESS (low) */, Scr
                     float len = fast_sqrt((vy * vy + vx * vx) + vz * vz);  // src: GUESS (medium)
                     if (len < 0.1f) {
                         // degenerate tangent: fall back to neighbour difference
-                        unsigned lastIdx = path->unk14;  // src: GUESS (medium)
+                        unsigned lastIdx = path->segmentCount;  // src: GUESS (medium)
                         char* arr = ((Struct_1411c6ca0_unk08*)path->unk08)->nodes;  // src: GUESS (medium)
                         unsigned prevIdx = (i != 0) ? (i - 1) : 0;  // src: GUESS (medium)
                         unsigned nextIdx = (i != lastIdx) ? (i + 1) : lastIdx;  // src: GUESS (medium)
@@ -119,12 +119,12 @@ extern "C" bool sub_1411c6ca0(Struct_1411c74c0* path /* src: GUESS (low) */, Scr
                 }
             }
         next_iter:
-            if (++i >= path->unk10) {
+            if (++i >= path->nodeCount) {
                 break;
             }
         }
     }
-    if (ok && path->unk14 > 0) {
+    if (ok && path->segmentCount > 0) {
         do {
             char* d = outArr->data;  // src: GUESS (medium)
             size_t off0 = 0x38ULL * j;  // src: GUESS (medium)
@@ -134,7 +134,7 @@ extern "C" bool sub_1411c6ca0(Struct_1411c74c0* path /* src: GUESS (low) */, Scr
             float dy = *(float*)(d + off1 + 0x14) - *(float*)(d + off0 + 0x14);  // src: GUESS (medium)
             float dz = *(float*)(d + off1 + 0x18) - *(float*)(d + off0 + 0x18);  // src: GUESS (medium)
             *(float*)(d + off0 + 0x30) = (dy * dy + dx * dx) + dz * dz;
-        } while (j < path->unk14);
+        } while (j < path->segmentCount);
     }
     return ok;
 }

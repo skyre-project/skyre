@@ -72,16 +72,16 @@ extern "C" int* _errno(void);
 extern "C" void _invalid_parameter_noinfo(void);
 
 extern "C" long long sub_1412205b0(Struct_141220250* self /* src: GUESS (high) */) {
-    unsigned oldCapacity = self->unk04;  // src: GUESS (medium)
-    Struct_1412205b0_oldBuckets* oldBuckets = (Struct_1412205b0_oldBuckets*)*(char**)&self->unk318;  // src: GUESS (medium)
+    unsigned oldCapacity = self->capacity;  // src: GUESS (medium)
+    Struct_1412205b0_oldBuckets* oldBuckets = (Struct_1412205b0_oldBuckets*)*(char**)&self->entries;  // src: GUESS (medium)
     long long retval = (unsigned)(2 * oldCapacity);  // src: GUESS (low)
     if (!oldCapacity)
         retval = 0x20;
-    self->unk04 = retval;
+    self->capacity = retval;
     Struct_1412205b0_newBuckets* newBuckets = (Struct_1412205b0_newBuckets*)&self->unk18;  // src: GUESS (medium) inline bucket storage
-    self->unk08 = retval;
-    *(char**)&self->unk318 = (char*)newBuckets;
-    self->unk0C = retval;
+    self->freeCount = retval;
+    *(char**)&self->entries = (char*)newBuckets;
+    self->freeIndex = retval;
     if ((unsigned)retval) {
         unsigned count = retval;  // src: GUESS (medium)
         char* cursor = (char*)&newBuckets->next;  // src: GUESS (medium)
@@ -96,29 +96,29 @@ extern "C" long long sub_1412205b0(Struct_141220250* self /* src: GUESS (high) *
             if (oldBuckets->retval) {
                 int hash;  // src: GUESS (medium)
                 retval = BSCRC32_GenerateCRC_e2510(&hash, oldBuckets, 1);  // src: GUESS (low)
-                char* buckets = (char*)self->unk318;  // src: GUESS (medium)
+                char* buckets = (char*)self->entries;  // src: GUESS (medium)
                 if (buckets) {
-                    int mask = self->unk04 - 1;  // src: GUESS (medium)
+                    int mask = self->capacity - 1;  // src: GUESS (medium)
                     Struct_1412205b0_node* node = (Struct_1412205b0_node*)(buckets + 0x18LL * ((unsigned)hash & (unsigned)mask));  // src: GUESS (medium)
                     if (node->next) {
-                        unsigned freeCount = self->unk08;  // src: GUESS (low)
+                        unsigned freeCount = self->freeCount;  // src: GUESS (low)
                         Struct_1412205b0_freeSlot* freeSlot = 0;  // src: GUESS (low)
                         if (freeCount) {
-                            unsigned idx = self->unk0C;  // src: GUESS (low)
+                            unsigned idx = self->freeIndex;  // src: GUESS (low)
                             Struct_1412205b0_probe* probe;  // src: GUESS (low)
                             do {
                                 idx = (unsigned)mask & (idx - 1);
-                                self->unk0C = idx;
+                                self->freeIndex = idx;
                                 probe = (Struct_1412205b0_probe*)(buckets + 0x18LL * idx);
                                 if (probe->next)
                                     probe = (Struct_1412205b0_probe*)freeSlot;
                                 freeSlot = (Struct_1412205b0_freeSlot*)probe;
                             } while (!probe);
-                            self->unk08 = freeCount - 1;
+                            self->freeCount = freeCount - 1;
                         }
                         int hash2;  // src: GUESS (medium)
                         BSCRC32_GenerateCRC_e2510(&hash2, node, 1);
-                        Struct_1412205b0_prev* prev = (Struct_1412205b0_prev*)(buckets + 0x18LL * ((unsigned)hash2 & (unsigned)(self->unk04 - 1)));  // src: GUESS (medium)
+                        Struct_1412205b0_prev* prev = (Struct_1412205b0_prev*)(buckets + 0x18LL * ((unsigned)hash2 & (unsigned)(self->capacity - 1)));  // src: GUESS (medium)
                         if ((char*)node == (char*)prev) {
                             if (freeSlot) {
                                 freeSlot->key = *(long long*)oldBuckets;
@@ -148,16 +148,16 @@ extern "C" long long sub_1412205b0(Struct_141220250* self /* src: GUESS (high) *
                             node->key = *(long long*)oldBuckets;
                             node->mappedName = oldBuckets->mappedName;
                             node->next = oldBuckets->retval;
-                            retval = self->unk10;
+                            retval = self->sentinel;
                             node->next = retval;
                         }
                     } else {
                         node->key = *(long long*)oldBuckets;
                         node->mappedName = oldBuckets->mappedName;
                         node->next = oldBuckets->retval;
-                        retval = self->unk10;
+                        retval = self->sentinel;
                         node->next = retval;
-                        --self->unk08;
+                        --self->freeCount;
                     }
                 }
             }

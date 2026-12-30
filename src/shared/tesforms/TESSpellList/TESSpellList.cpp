@@ -602,12 +602,12 @@ void* TESSpellList::ReleaseHandleBlock() {
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate((void*)handle0, 0);
 
-        long long handle1 = handles->unk08;  // src: GUESS (medium) (second of three handles)
+        long long handle1 = handles->leveledSpells;  // src: GUESS (medium) (second of three handles)
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate((void*)handle1, 0);
 
-        long long handle2 = handles->unk10;  // src: GUESS (medium) (third of three handles)
+        long long handle2 = handles->shouts;  // src: GUESS (medium) (third of three handles)
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate((void*)handle2, 0);
@@ -777,7 +777,7 @@ void TESSpellList::SaveGame(char* saveBuffer /* src: GUESS (medium) save buffer 
     if (((*(unsigned int*)((Struct_1401f2140_saveBuffer*)saveBuffer)->unk1B) >> 4 & 1) != 0) {
         Struct_1401f1440* list = this->actorEffects;  // src: GUESS (medium) record's array block at this+8
         unsigned long long count = 0;  // src: GUESS (medium) element count of each array
-        if (list != 0) count = *(unsigned int*)&list->unk18;
+        if (list != 0) count = *(unsigned int*)&list->spellCount;
         BGSSaveGameBuffer_SaveVariableSizedValue(saveBuffer, count);  // write count prefix
         u64 byteOffset = 0;  // src: GUESS (medium) byte offset into the u64 array
         if ((int)count != 0) {
@@ -793,7 +793,7 @@ void TESSpellList::SaveGame(char* saveBuffer /* src: GUESS (medium) save buffer 
         byteOffset = 0;
         if ((int)count != 0) {
             do {
-                BGSSaveGameBuffer_SaveFormID_39b00(saveBuffer, *(unsigned long long*)((char*)list->unk08 + byteOffset), 0);
+                BGSSaveGameBuffer_SaveFormID_39b00(saveBuffer, *(unsigned long long*)((char*)list->leveledSpells + byteOffset), 0);
                 count--;
                 byteOffset += 8;
             } while (count != 0);
@@ -804,7 +804,7 @@ void TESSpellList::SaveGame(char* saveBuffer /* src: GUESS (medium) save buffer 
         byteOffset = 0;
         do {
             if (count == 0) break;
-            BGSSaveGameBuffer_SaveFormID_39b00(saveBuffer, *(unsigned long long*)((char*)list->unk10 + byteOffset), 0);
+            BGSSaveGameBuffer_SaveFormID_39b00(saveBuffer, *(unsigned long long*)((char*)list->shouts + byteOffset), 0);
             byteOffset += 8;
             count--;
         } while (true);

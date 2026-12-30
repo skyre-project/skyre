@@ -80,8 +80,8 @@ extern "C" void sub_140572190(Struct_14056ffd0* menu /* src: GUESS (medium) */, 
     if (((Struct_140572190_a1*)menu)->eulaPageCount || isRequested) {
         Val pages;
         Val tmp;
-        GFxValue_ObjectInterface_GetMember(menu->unk68, menu->unk78, "EULAPagesA", &pages,
-                                           (menu->unk70 & 0x8F) == 8);
+        GFxValue_ObjectInterface_GetMember(menu->menuObjectInterface, menu->menuObjectData, "EULAPagesA", &pages,
+                                           (menu->menuObjectType & 0x8F) == 8);
         GFxValue_ObjectInterface_RemoveElements(pages.iface, pages.data.ptr, 0, -1);
         unsigned count = ((Struct_140572190_a1*)menu)->eulaPageCount;
         if (count) {
@@ -91,13 +91,13 @@ extern "C" void sub_140572190(Struct_14056ffd0* menu /* src: GUESS (medium) */, 
                 Val obj;
                 Val str;
                 typedef void (*CreateFn)(void*, void*, int, int, int);
-                void* mv = menu->unk48;
+                void* mv = menu->movieView;
                 (*(CreateFn*)(*(char**)mv + 0x68))(mv, &obj, 0, 0, 0);
                 const char* s = it->text;
-                GFxMovieView_CreateString(menu->unk48, &str, s ? s : str_Empty_19);
+                GFxMovieView_CreateString(menu->movieView, &str, s ? s : str_Empty_19);
                 GFxValue_ObjectInterface_SetMember(obj.iface, obj.data.ptr, "text", &str, (obj.type & 0x8F) == 8);
                 s = it->title;
-                GFxMovieView_CreateString(menu->unk48, &str, s ? s : str_Empty_19);
+                GFxMovieView_CreateString(menu->movieView, &str, s ? s : str_Empty_19);
                 GFxValue_ObjectInterface_SetMember(obj.iface, obj.data.ptr, "title", &str, (obj.type & 0x8F) == 8);
                 Val id((double)*(int*)it);
                 GFxValue_ObjectInterface_SetMember(obj.iface, obj.data.ptr, "id", &id, (obj.type & 0x8F) == 8);

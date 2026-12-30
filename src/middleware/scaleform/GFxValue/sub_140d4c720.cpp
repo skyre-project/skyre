@@ -55,10 +55,10 @@ extern "C" char sub_140d4c720(GVClass_141a2e128* self, Struct_140d4c720_a2* heap
     }
     unsigned long long newLimit = overLimit + unk60 + signBias + (unsigned long long)(long long)clampedFraction;
     if (footprintBytes - (long long)self->unk18 < (long long)heapFraction) {
-        unsigned long long unk10 = self->unk10;
+        unsigned long long unk10 = self->userLimit;
         if (!unk10 || newLimit <= unk10) {
             (*(void (**)(void*, unsigned long long))(heap->unk00)->unk30)(heap, newLimit);
-            self->unk20 = heap->heapLimit;
+            self->currentLimit = heap->heapLimit;
             return 1;
         }
     }
@@ -70,18 +70,18 @@ extern "C" char sub_140d4c720(GVClass_141a2e128* self, Struct_140d4c720_a2* heap
     }
     GASRefCountCollector_ForceEmergencyCollect(p->unk18);
     long long footprintAfter = (*(long long (**)(void*))(heap->unk00)->unkA0)(heap);
-    unsigned long long userLimit = self->unk10;
+    unsigned long long userLimit = self->userLimit;
     self->unk18 = footprintAfter;
     if (userLimit && newLimit > userLimit) {
         unsigned long long unk20;
         if (overLimit <= (unsigned long long)(footprintBytes - footprintAfter)) {
-            unk20 = self->unk20;
+            unk20 = self->currentLimit;
         } else {
             unk20 = overLimit + unk60 + (unsigned long long)footprintAfter - (unsigned long long)footprintBytes;
-            self->unk20 = unk20;
+            self->currentLimit = unk20;
         }
         (*(void (**)(void*, unsigned long long))(heap->unk00)->unk30)(heap, unk20);
-        self->unk20 = heap->heapLimit;
+        self->currentLimit = heap->heapLimit;
         return 1;
     }
     return 1;

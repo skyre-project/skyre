@@ -2076,7 +2076,7 @@ void PlayerCharacter::UpdateCamera() {
     }
     {
         Struct_1405574f0* mgr = (Struct_1405574f0*)VATS_pInstance;  // src: GUESS (low)
-        BGSCameraShot* sub = (BGSCameraShot*)mgr->unk30;  // src: GUESS (low)
+        BGSCameraShot* sub = (BGSCameraShot*)mgr->cameraShot;  // src: GUESS (low)
         if (!sub || !sub->IsInitialized()) {
             return;
         }
@@ -3737,7 +3737,7 @@ void PlayerCharacter::AutoAmmo() throw(...) {
         }
         if (entry && (int)InventoryEntryData_GetCountDelta((char*)entry) > 0) {
             Struct_140231280* firstItem = (Struct_140231280*)entry->extraLists;  // src: GUESS (low)
-            BaseExtraList* extra = (BaseExtraList*)(firstItem ? (long long)firstItem->unk00 : 0);  // src: GUESS (low)
+            BaseExtraList* extra = (BaseExtraList*)(firstItem ? (long long)firstItem->extraList : 0);  // src: GUESS (low)
             TESBoundObject* object = entry->object;  // src: GUESS (low)
             Struct_1406de5c0* manager = (Struct_1406de5c0*)ActorEquipManager_pInstance;  // src: GUESS (medium)
             ActorEquipManager_EquipObject_dc310(manager, (long long)self, object, extra, (int)InventoryEntryData_GetCountDelta((char*)entry), 0, 0, 0, 1, 0);

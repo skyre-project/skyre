@@ -73,7 +73,7 @@ static_assert(offsetof(BSImagespaceShaderRefraction, effectParams) == 0xB8, "BSI
 static_assert(offsetof(BSImagespaceShaderRefraction, effectTextures) == 0xD0, "BSImagespaceShaderRefraction layout");
 static_assert(offsetof(BSImagespaceShaderRefraction, effectInputs) == 0xE8, "BSImagespaceShaderRefraction layout");
 static_assert(offsetof(BSImagespaceShaderRefraction, effectOutput) == 0x100, "BSImagespaceShaderRefraction layout");
-static_assert(offsetof(BSImagespaceShaderRefraction, unk88) == 0x118, "BSImagespaceShaderRefraction layout");
+static_assert(offsetof(BSImagespaceShaderRefraction, usesDynamicResolution) == 0x118, "BSImagespaceShaderRefraction layout");
 static_assert(offsetof(BSImagespaceShaderRefraction, pad89) == 0x119, "BSImagespaceShaderRefraction layout");
 static_assert(offsetof(BSImagespaceShaderRefraction, pad8A) == 0x11A, "BSImagespaceShaderRefraction layout");
 static_assert(offsetof(BSImagespaceShaderRefraction, pad8C) == 0x11C, "BSImagespaceShaderRefraction layout");

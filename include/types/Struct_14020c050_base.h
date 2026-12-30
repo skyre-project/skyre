@@ -7,6 +7,6 @@
 struct Struct_14020c050_base {
     unsigned char _pad_0[0x2000];
     unsigned char unk2000[0x3000];      // 2000
-    unsigned char unk5000[0x1000];      // 5000
-    unsigned char unk6000[0x8];         // 6000
+    unsigned char freeSlots[0x1000];    // 5000  // src: GUESS (confidence: low) (ring that takes back released entries for reuse)
+    unsigned char freeBlocks[0x8];      // 6000  // src: GUESS (confidence: low) (ring that takes back released request blocks)
 };

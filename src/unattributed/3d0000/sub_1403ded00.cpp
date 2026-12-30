@@ -10,13 +10,13 @@ extern "C" Struct_14038ce30* sub_1403ded00(Struct_14038ce30* obj /* src: GUESS (
     Struct_14038ce30* self = obj;  // src: GUESS (low)
     try {
         char* field;  // src: GUESS (medium)
-        if (self->unk00) {
+        if (self->entries) {
             // sub_140ce0ed0 is BSTArrayBase::FreeBuffer (holder at +0x0 is an array buffer)
             BSTArrayHeapAllocator_Deallocate(self);
-            field = (char*)&self->unk10;
-            self->unk10 = 0;
+            field = (char*)&self->entryCount;
+            self->entryCount = 0;
         } else {
-            field = (char*)&self->unk10;
+            field = (char*)&self->entryCount;
         }
         BSTArrayBase_dtor_e0ca0(field);
         BSTArrayHeapAllocator_dtor(self);

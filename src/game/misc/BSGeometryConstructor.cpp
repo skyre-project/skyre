@@ -848,11 +848,11 @@ unsigned long long BSGeometryConstructor::AppendRecord(unsigned count /* src: GU
       Struct_14158ed40_newRef* newRef = (Struct_14158ed40_newRef*)((void* (*)(void*, bool))(*(BSShaderResourceManager_vtbl**)(manager))->vf20)(manager, true);  // src: GUESS (low)
       if (newRef)
         (*(void (**)(void*, void*))(*(char**)newRef + 0x138))(newRef, node);
-      NiRefObject* oldRef = (NiRefObject*)node->unk128;  // src: GUESS (medium)
+      NiRefObject* oldRef = (NiRefObject*)node->shaderProperty;  // src: GUESS (medium)
       if (((char*)oldRef) != (char*)newRef) {
         if (newRef)
           _InterlockedIncrement((volatile long*)&newRef->refCount);
-        node->unk128 = newRef;
+        node->shaderProperty = newRef;
         if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, 0xFFFFFFFF) == 1)
           oldRef->DeleteThis();
       }

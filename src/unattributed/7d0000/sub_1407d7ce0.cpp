@@ -17,10 +17,10 @@ extern "C" void* DAT_14219e5c8;
 extern "C" char* sub_1407d7ce0(Struct_1407d7ce0* self /* src: GUESS (medium) */) {
     try {
         AnimationObjects_pInstance = self;
-        Struct_1407d7ce0_subObjA* subObjA = (Struct_1407d7ce0_subObjA*)&self->unk08;  // src: GUESS (medium)
+        Struct_1407d7ce0_subObjA* subObjA = (Struct_1407d7ce0_subObjA*)&self->entries;  // src: GUESS (medium)
         BSTArrayHeapAllocator_ctor(subObjA);
         BSTArrayBase_ctor(&subObjA->unk10);
-        self->unk20 = 0;
+        self->lock = 0;
     } catch (...) {
         throw;
     }

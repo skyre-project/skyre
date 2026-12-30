@@ -10,11 +10,11 @@
 
 
 struct Struct_1402e9b20 {
-    void* unk00;                              // 00
+    void* havokShape;                         // 00  // src: GUESS (confidence: low) (shape whose user pointer leads to the wrapper shape)
     unsigned char _pad_8[0x8];
-    void* unk10;                              // 10
+    void* referencedObject;                   // 10  // src: GUESS (confidence: medium) (physics object behind the wrapper, gets the transform)
 };
 
 static_assert(sizeof(Struct_1402e9b20) == 0x18, "Struct_1402e9b20 layout");
-static_assert(offsetof(Struct_1402e9b20, unk00) == 0x00, "Struct_1402e9b20 layout");
-static_assert(offsetof(Struct_1402e9b20, unk10) == 0x10, "Struct_1402e9b20 layout");
+static_assert(offsetof(Struct_1402e9b20, havokShape) == 0x00, "Struct_1402e9b20 layout");
+static_assert(offsetof(Struct_1402e9b20, referencedObject) == 0x10, "Struct_1402e9b20 layout");

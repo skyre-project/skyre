@@ -123,7 +123,7 @@ __forceinline void ClearBSStr(BSStr* s) noexcept {
 
 extern "C" void sub_1405f8950(Struct_1405f3c30* self /* src: GUESS (high) */, int flags /* src: GUESS (low) */, Struct_1405f81a0* src /* src: GUESS (medium) */, Opaque_1405f8950_extra* extra /* src: GUESS (low) */) {
     self->unk78 = ~0ULL;
-    ClearBSStr((BSStr*)&self->unk80);
+    ClearBSStr((BSStr*)&self->activeRequestName);
 
     const char* emptyStr = &str_Empty_19;  // src: GUESS (low)
     const char* srcName = (const char*)src->unk08;  // src: GUESS (medium)
@@ -142,5 +142,5 @@ extern "C" void sub_1405f8950(Struct_1405f3c30* self /* src: GUESS (high) */, in
     }
     copy.ptr = sp.ptr;
     copy.rep = sp.rep;
-    BNETRequester_QueueResponse(&self->unk48, &copy);
+    BNETRequester_QueueResponse(&self->responseQueue, &copy);
 }

@@ -17,8 +17,8 @@ extern "C" __int64 sub_14112abc0(hkpMoppDefaultSplitter* self /* src: GUESS (med
         if (cursor[0] < minimum)
             minimum = cursor[0];
         unsigned int buf[2];
-        int n = (*(int (**)(void*, unsigned int*, unsigned int*))(*(char**)(self->unk50) + 0x48))(
-            self->unk50, cursor, buf);
+        int n = (*(int (**)(void*, unsigned int*, unsigned int*))(*(char**)(self->primitiveSource) + 0x48))(
+            self->primitiveSource, cursor, buf);
         if (n > (int)extents[0xC])
             extents[0xC] = n;
         if (n > 0) {

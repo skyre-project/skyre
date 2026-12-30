@@ -40,7 +40,7 @@ extern "C" int sub_1410212e0(Struct_141020dc0* destination /* src: GUESS (low) *
             hr = DirectX_ScratchImage_Initialize2D(destination, format, (void*)width, (void*)1, (void*)imageCount, 1);
             if (hr < 0)
                 return hr;
-            destination->unk40 = 2;
+            destination->dimension = 2;
             hr = 0;
         } else {
             hr = 0x80070057;
@@ -55,17 +55,17 @@ extern "C" int sub_1410212e0(Struct_141020dc0* destination /* src: GUESS (low) *
             if (!sptr)
                 return 0x80004003;
 
-            const ImageDesc* dstImgs = (const ImageDesc*)destination->unk48;
+            const ImageDesc* dstImgs = (const ImageDesc*)destination->images;
             unsigned char* dptr = dstImgs[i].pixels;
             if (!dptr)
                 return 0x80004003;
 
             for (size_t y = 0; y < height; ++y) {
                 size_t spitch = sourceImages[i].rowPitch;
-                size_t dpitch = (((const ImageDesc*)destination->unk48))[i].rowPitch;
+                size_t dpitch = (((const ImageDesc*)destination->images))[i].rowPitch;
                 DirectX_CopyScanline(dptr, dpitch, sptr, spitch, format, 0);
                 sptr += sourceImages[i].rowPitch;
-                dptr += (((const ImageDesc*)destination->unk48))[i].rowPitch;
+                dptr += (((const ImageDesc*)destination->images))[i].rowPitch;
             }
         }
         return 0;

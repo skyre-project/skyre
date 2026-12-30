@@ -84,17 +84,17 @@ __forceinline void cp16(void* dst, const void* src) {
 }  // namespace
 
 extern "C" long long sub_140e6d4d0(Struct_140e6ed20* self, long long pmemAddr /* src: GUESS (medium) */, Struct_140e6d4d0_a3* key /* src: GUESS (medium) */, unsigned long long hashValue /* src: GUESS (medium) */) {
-    Struct_140e6d4d0* unk00 = (Struct_140e6d4d0*)self->unk00;
+    Struct_140e6d4d0* unk00 = (Struct_140e6d4d0*)self->batchTable;
     if (unk00) {
-        unsigned long long unk08 = unk00->unk08;
+        unsigned long long unk08 = unk00->hashMask;
         if (5ULL * (unsigned long long)unk00->unk00 > 4 * unk08 + 4)
             GHashSetBase_GFxGlyphParam_setRawCapacity((long long*)self, pmemAddr, 2 * unk08 + 2);
     } else {
         GHashSetBase_GFxGlyphParam_setRawCapacity((long long*)self, pmemAddr, 8);
     }
-    unsigned long long homeSlot = *(unsigned long long*)&((Struct_140e6d4d0*)self->unk00)->unk08 & hashValue;
-    ++*(unsigned long long*)self->unk00;
-    Struct_140e6d4d0_v11* table = (Struct_140e6d4d0_v11*)self->unk00;
+    unsigned long long homeSlot = *(unsigned long long*)&((Struct_140e6d4d0*)self->batchTable)->hashMask & hashValue;
+    ++*(unsigned long long*)self->batchTable;
+    Struct_140e6d4d0_v11* table = (Struct_140e6d4d0_v11*)self->batchTable;
     Struct_140e6d4d0_v12* homeEntry = (Struct_140e6d4d0_v12*)((long long)table + (long long)(homeSlot << 6));
     long long unk10 = homeEntry->nextInChain;
     long long result;

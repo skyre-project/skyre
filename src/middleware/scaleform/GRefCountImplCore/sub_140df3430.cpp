@@ -89,7 +89,7 @@ extern "C" void* sub_140df3430(GFxLoaderImpl* loaderImpl, Struct_140df3430_src* 
     }
     *(void**)&self->pWeakResourceLib = t;
     self->LoadProcesses = &self->LoadProcesses;
-    self->unk40 = &self->LoadProcesses;
+    self->firstLoadProcess = &self->LoadProcesses;
     GLock_ctor(&(*(unsigned char(*)[40])(&self->LoadProcessesLock_cs)), 0);
     self->DebugHeap = src->debugHeap;
 

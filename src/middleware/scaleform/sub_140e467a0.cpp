@@ -23,12 +23,12 @@ extern "C" unsigned long long sub_140e467a0(ScaleformXmlLexerState* lexer /* src
     unsigned short* loopPtr;  // src: GUESS (low)
     unsigned short* loopPtr2;  // src: GUESS (low)
 
-    ret = (unsigned int)lexer->unk08;
+    ret = (unsigned int)lexer->tokenKind;
     if ((unsigned int)ret == 7) {
         ret = GFxSGMLParser_wchar_t_SkipSpaces(lexer);  // src: GUESS (low)
-        if ((unsigned long long)lexer->buffer >= lexer->unk20)
+        if ((unsigned long long)lexer->buffer >= lexer->inputEnd)
             goto LABEL_26;
-        limit = lexer->unk20;
+        limit = lexer->inputEnd;
         cursor = (unsigned long long)lexer->buffer;
         while (1) {
             ch = lexer->tokenType;
@@ -47,7 +47,7 @@ extern "C" unsigned long long sub_140e467a0(ScaleformXmlLexerState* lexer /* src
                     chPtr = (unsigned short*)lexer->cursor;
                     lexer->buffer = chPtr;
                     if (noEscape || *chPtr != 0x26) {
-                        limitPos = lexer->unk20;
+                        limitPos = lexer->inputEnd;
                         if ((unsigned long long)chPtr < limitPos) {
                             lexer->tokenType = (unsigned short)*chPtr;
                             ret = (unsigned long long)(chPtr + 1);
@@ -55,7 +55,7 @@ extern "C" unsigned long long sub_140e467a0(ScaleformXmlLexerState* lexer /* src
                         }
                     } else {
                         ret = ParseXMLCharacterReference(&lexer->buffer);  // src: GUESS (low)
-                        limitPos = lexer->unk20;
+                        limitPos = lexer->inputEnd;
                     }
                     curPos = (unsigned long long)lexer->buffer;
                     limit = limitPos;
@@ -75,7 +75,7 @@ extern "C" unsigned long long sub_140e467a0(ScaleformXmlLexerState* lexer /* src
         if ((unsigned int)ret != 0x3D) {
             if ((unsigned int)ret == 0x2F || (unsigned int)ret == 0x3E) {
             LABEL_46:
-                lexer->unk08 = 9;
+                lexer->tokenKind = 9;
                 return ret;  // src: GUESS (low)
             }
             goto LABEL_26;
@@ -84,16 +84,16 @@ extern "C" unsigned long long sub_140e467a0(ScaleformXmlLexerState* lexer /* src
         chPtr2 = (unsigned short*)lexer->cursor;
         lexer->buffer = chPtr2;
         if (noEscape || *chPtr2 != 0x26) {
-            if ((unsigned long long)chPtr2 < lexer->unk20) {
+            if ((unsigned long long)chPtr2 < lexer->inputEnd) {
                 lexer->tokenType = (unsigned short)*chPtr2;
                 lexer->cursor = chPtr2 + 1;
             }
             ret = GFxSGMLParser_wchar_t_SkipSpaces(lexer);  // src: GUESS (low)
-            lexer->unk08 = 8;
+            lexer->tokenKind = 8;
         } else {
             ret = ParseXMLCharacterReference(&lexer->buffer);  // src: GUESS (low)
             ret = GFxSGMLParser_wchar_t_SkipSpaces(lexer);  // src: GUESS (low)
-            lexer->unk08 = 8;
+            lexer->tokenKind = 8;
         }
     LABEL_29:
         quote = lexer->tokenType;
@@ -103,14 +103,14 @@ extern "C" unsigned long long sub_140e467a0(ScaleformXmlLexerState* lexer /* src
                 loopPtr = (unsigned short*)lexer->cursor;
                 lexer->buffer = loopPtr;
                 if (noEscape || *loopPtr != 0x26) {
-                    if ((unsigned long long)loopPtr < lexer->unk20) {
+                    if ((unsigned long long)loopPtr < lexer->inputEnd) {
                         lexer->tokenType = (unsigned short)*loopPtr;
                         lexer->cursor = loopPtr + 1;
                     }
                 } else {
                     ret = ParseXMLCharacterReference(&lexer->buffer);  // src: GUESS (low)
                 }
-                ret = lexer->unk20;
+                ret = lexer->inputEnd;
                 if ((unsigned long long)lexer->buffer >= ret)
                     break;
                 if (lexer->tokenType == quote) {
@@ -128,7 +128,7 @@ extern "C" unsigned long long sub_140e467a0(ScaleformXmlLexerState* lexer /* src
                     GFxSGMLParser_wchar_t_SkipSpaces(lexer);
                     ret = (unsigned int)lexer->tokenType;
                     if ((unsigned int)ret != 0x3E && (unsigned int)ret != 0x2F) {
-                        lexer->unk08 = 7;
+                        lexer->tokenKind = 7;
                         return ret;  // src: GUESS (low)
                     }
                     goto LABEL_46;
@@ -136,7 +136,7 @@ extern "C" unsigned long long sub_140e467a0(ScaleformXmlLexerState* lexer /* src
             }
         }
     LABEL_26:
-        lexer->unk08 = 1;
+        lexer->tokenKind = 1;
         return ret;  // src: GUESS (low)
     }
     if ((unsigned int)ret == 8)

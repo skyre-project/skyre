@@ -10,10 +10,10 @@
 
 
 struct Struct_14024edc0 {
-    void* unk00;                              // 00
-    Struct_14024edc0* unk08;                  // 08
+    void* pointList;                          // 00  // src: GUESS (confidence: medium) (region point list held by the node, validated as such)
+    Struct_14024edc0* next;                   // 08  // src: GUESS (confidence: medium) (loops walk along it until null)
 };
 
 static_assert(sizeof(Struct_14024edc0) == 0x10, "Struct_14024edc0 layout");
-static_assert(offsetof(Struct_14024edc0, unk00) == 0x00, "Struct_14024edc0 layout");
-static_assert(offsetof(Struct_14024edc0, unk08) == 0x08, "Struct_14024edc0 layout");
+static_assert(offsetof(Struct_14024edc0, pointList) == 0x00, "Struct_14024edc0 layout");
+static_assert(offsetof(Struct_14024edc0, next) == 0x08, "Struct_14024edc0 layout");

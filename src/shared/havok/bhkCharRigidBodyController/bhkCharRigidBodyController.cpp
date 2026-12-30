@@ -664,7 +664,7 @@ bhkCharRigidBodyController* bhkCharRigidBodyController::Construct(bhkCharRigidBo
     ++bhkCharacterRigidBody_uiCountS;
     self->rigidBody = 0;
     // embedded member constructor
-    bhkCharacterPointCollector_ctor((char*)&self->unk370, 0);
+    bhkCharacterPointCollector_ctor((char*)&self->pointCollector, 0);
     self->Initialize((char*)arInfo);
     return self;
 }
@@ -895,10 +895,10 @@ long long bhkCharRigidBodyController::ProcessActualPoints(hkpWorld* world, hkpCh
             }
         }
         CollectedPoint collected = {point, point.normal, own, other};
-        ((hkpCdPointCollector*)controller->unk370)->addCdPoint(&collected);
+        ((hkpCdPointCollector*)controller->pointCollector)->addCdPoint(&collected);
     }
     if (controller->flags & kAllowJumpNoContact) controller->flags |= kCanJump;
-    bhkCharacterController_ProcessContactEvents(controller->unk370);
+    bhkCharacterController_ProcessContactEvents(controller->pointCollector);
     return hkpCharacterRigidBodyListener_ProcessActualPoints(this, world, characterRB, entry, mgr, contactIds_);
 }
 
@@ -1080,7 +1080,7 @@ void bhkCharRigidBodyController::SetWorldImpl(bhkWorld* newWorld /* src: GUESS (
         if (currentWorld) {
             bhkRigidBody* rigidBody = this->rigidBody;  // src: GUESS (medium)
             rigidBody->RemoveFromCurrentWorld();
-            hkpCdPointCollector* bodyAt370 = (hkpCdPointCollector*)&this->unk370;  // src: GUESS (low)
+            hkpCdPointCollector* bodyAt370 = (hkpCdPointCollector*)&this->pointCollector;  // src: GUESS (low)
             bodyAt370->reset();
         }
         if (newWorld) {

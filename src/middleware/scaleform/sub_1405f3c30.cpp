@@ -19,12 +19,12 @@ extern "C" void BGSChargenUtils_ClearMetadata(void* p);  // 1405f6c50
 extern "C" Struct_1405f3c30* sub_1405f3c30(Struct_1405f3c30* requesterSelf /* src: GUESS (medium) */) {
     try {
         g_pRequester = requesterSelf;
-        requesterSelf->unk08 = 0;
+        requesterSelf->pendingRequests = 0;
         InitializeCriticalSection((LPCRITICAL_SECTION)((Struct_1405f3c30_a1*)requesterSelf)->unk18);
         requesterSelf->unk40 = 0;
-        requesterSelf->unk48 = 0;
+        requesterSelf->responseQueue = 0;
         InitializeCriticalSection((LPCRITICAL_SECTION)((Struct_1405f3c30_a1*)requesterSelf)->unk50);
-        requesterSelf->unk80 = 0;
+        requesterSelf->activeRequestName = 0;
         requesterSelf->unk88 = 0;
         BGSChargenUtils_ClearMetadata(requesterSelf);
     } catch (...) {

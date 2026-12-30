@@ -111,9 +111,9 @@ struct EntryArray {
 extern "C" void sub_140971a80() {
     Struct_1403be3c0* arr = (Struct_1403be3c0*)GetActiveTintingTextureArray(&g_pPlayer->tintMasks);
     unsigned int index = 0;  // src: GUESS (high)
-    if (arr->unk10 > 0) {
+    if (arr->tintMaskCount > 0) {
         do {
-            EntryItem* item = ((EntryItem**)arr->unk00)[index];
+            EntryItem* item = ((EntryItem**)arr->tintMasks)[index];
             char nameBuf[0x108];  // src: GUESS (medium)
             *(double*)nameBuf = str_Textures_copy2;
             ((Struct_140971a80_nameBuf*)nameBuf)->unk08 = kInt16_92;
@@ -134,6 +134,6 @@ extern "C" void sub_140971a80() {
                 }
             }
             ++index;
-        } while (index < arr->unk10);
+        } while (index < arr->tintMaskCount);
     }
 }

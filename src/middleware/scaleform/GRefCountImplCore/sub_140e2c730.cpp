@@ -18,7 +18,7 @@ extern "C" GVClass_141a3ebc8* sub_140e2c730(GVClass_141a3ebc8* self, unsigned fl
     GArrayPagedBase_ClearAndRelease_25250(&self->unk1D0);
     GArrayPagedBase_ClearAndRelease_251c0(&self->unk1B0);
     GRasterizer_dtor(&self->unk108);
-    GRectPacker_dtor(&self->unk50);
+    GRectPacker_dtor(&self->rectPacker);
     gfx::ReleaseShared(self->unk40);
     gfx::ReleaseShared(self->unk38);
     gfx::ReleaseShared(self->unk30);

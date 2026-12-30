@@ -34,10 +34,10 @@ namespace {
 void ArrowScroller::SetScrollPosition(float value /* src: GUESS (low) */) {
     SKD_FN(1415ebdb0);
     // sub_1415ed0f0 is AnimatedFloat::Update on the +0x70 member
-    AnimatedFloat_Update(&this->unk70, value);
-    if (this->unk8C) {
+    AnimatedFloat_Update(&this->animationAmount, value);
+    if (this->isArrowShown) {
         // clamp the +0x70 value to [0, DAT_141b5be28] and push it into the +0x68 object
-        float pos = *(float*)&this->unk70;  // src: GUESS (medium)
+        float pos = *(float*)&this->animationAmount;  // src: GUESS (medium)
         __m128 clamped = _mm_max_ss(_mm_set_ss(pos), _mm_setzero_ps());  // src: GUESS (medium)
         clamped = _mm_min_ss(clamped, _mm_set_ss(kFloat_1_copy10));
         ((Struct_1415ebdb0_unk68*)this->unk68)->unk9C = _mm_cvtss_f32(clamped);
@@ -45,8 +45,8 @@ void ArrowScroller::SetScrollPosition(float value /* src: GUESS (low) */) {
         (*(void (**)(void*, float))(*(char**)target + 0x18))(target, value);
     }
     if (this->visible) {
-        UI_Button3* c = (UI_Button3*)this->unk60;  // src: GUESS (medium)
-        float scaled = *(float*)&this->unk70;  // src: GUESS (medium)
+        UI_Button3* c = (UI_Button3*)this->button;  // src: GUESS (medium)
+        float scaled = *(float*)&this->animationAmount;  // src: GUESS (medium)
         scaled = scaled - kFloat_0p25;
         float dy = c->bottom - c->top;  // src: GUESS (low)
         float dx = c->right - c->left;  // src: GUESS (low)
@@ -55,7 +55,7 @@ void ArrowScroller::SetScrollPosition(float value /* src: GUESS (low) */) {
         dx = dx * kFloat_0p5_copy3;
         dy = dy - scaled;
         UI_Button3_CenterImageAt(c, dx, dy);
-        c = (UI_Button3*)this->unk60;
+        c = (UI_Button3*)this->button;
         ((void (*)(void*, float))(*(UI_Button3_vtbl**)c)->vf3)(c, value);
     }
 }
@@ -64,12 +64,12 @@ void ArrowScroller::SetScrollPosition(float value /* src: GUESS (low) */) {
 // sub_1415ebe80: conditional vtable+0x10 calls on this->[0x68] and this->[0x60], returns result
 void ArrowScroller::ReleaseChildren() {
     SKD_FN(1415ebe80);
-    if (this->unk8C) {
+    if (this->isArrowShown) {
         void* target = this->unk68;  // src: GUESS (medium) object called via vtbl slot 2
         (*(void (**)(void*))(*(char**)target + 0x10))(target);
     }
     if (this->visible) {
-        void* target = this->unk60;  // src: GUESS (medium) object called via vtbl slot 2
+        void* target = this->button;  // src: GUESS (medium) object called via vtbl slot 2
         (*(void (**)(void*))(*(char**)target + 0x10))(target);
     }
 }
@@ -97,7 +97,7 @@ unsigned int ArrowScroller::HitTest(float* pos /* src: GUESS (medium) */, Struct
     if (y > this->bottom) return 0;
     float minY = this->top;  // src: GUESS (medium) bottom bound
     if (y < minY) return 0;
-    char* pred = (char*)this->unk60;  // src: GUESS (low) predicate object
+    char* pred = (char*)this->button;  // src: GUESS (low) predicate object
     out[0] = x - minX;
     out[1] = y - minY;
     if ((*(unsigned char (**)(void*, float*))(*(char**)pred + 0x20))(pred, out)) {
@@ -117,11 +117,11 @@ ArrowScroller* ArrowScroller::Construct(void* parent /* src: GUESS (medium) */) 
     // base ctor: UI_element::UI_element
     this->UI_element::Construct(parent, 0, (const float*)&rect);
     (*(void**)this) = ArrowScroller_vftable;
-    this->unk70 = 0;
+    this->animationAmount = 0;
     this->unk78 = 0;
     this->unk80 = 0;
     this->unk88 = 0;
-    this->unk8C = 1;
+    this->isArrowShown = 1;
     return this;
 }
 

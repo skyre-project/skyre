@@ -31,7 +31,7 @@ extern "C" void* DAT_1431e0138;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long sub_1405f54f0(Struct_1405f54f0_a1* self /* src: GUESS (medium) */, unsigned requestCode /* src: GUESS (medium) */, Struct_1405869a0* key /* src: GUESS (low) */, long long purchaseArgs /* src: GUESS (low) */) {
-    unsigned char* t = (unsigned char*)key->unk18;
+    unsigned char* t = (unsigned char*)key->contentPath;
     unsigned char* srcName = t ? t : (unsigned char*)str_Empty_19;
     if (*(char*)&((Struct_140573d00_ret*)(BSWin32SystemUtility_func()))->unk11F) {
         void* callbackStorage[8];

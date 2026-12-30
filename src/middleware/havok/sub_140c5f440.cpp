@@ -34,8 +34,8 @@ static_assert(sizeof(Struct_140c5f440_v5) == 0x50, "Struct_140c5f440_v5 layout")
 extern "C" int sub_140c5e990(StructArrayImplementation* self, char* memberInfo, int arraySize);
 
 extern "C" int sub_140c5f440(StructArrayImplementation* self) {
-    int memberIndex = (*(int (**)(void*))(*(char**)(self->unk20) + 0x58))(self->unk20);
-    Struct_140c5f440_v3* unk20 = (Struct_140c5f440_v3*)self->unk20;
+    int memberIndex = (*(int (**)(void*))(*(char**)(self->elementClass) + 0x58))(self->elementClass);
+    Struct_140c5f440_v3* unk20 = (Struct_140c5f440_v3*)self->elementClass;
     int sum = memberIndex - (*(int (**)(void*))(*(char**)unk20 + 0x48))(unk20);
     Struct_140c5f440_v5* unk28 = (Struct_140c5f440_v5*)unk20;
     char* memberInfo;

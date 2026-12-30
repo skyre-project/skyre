@@ -83,7 +83,7 @@ extern "C" char DAT_141a3e960[];
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_140e279d0(Struct_140e279d0* object /* src: GUESS (low) */, Struct_140e05a40* process /* src: GUESS (medium) */, unsigned int tagType) {
-    Struct_140e279d0_v3* unk3E8 = (Struct_140e279d0_v3*)process->unk3E8;
+    Struct_140e279d0_v3* unk3E8 = (Struct_140e279d0_v3*)process->overrideStream;
     if (!unk3E8) unk3E8 = (Struct_140e279d0_v3*)((Struct_140e279d0_a2*)process)->stream;
     unsigned int unk4C = unk3E8->bufferPos;
     int bytesAvailable = unk3E8->bufferDataSize - (int)unk4C;
@@ -99,19 +99,19 @@ extern "C" unsigned int sub_140e279d0(Struct_140e279d0* object /* src: GUESS (lo
         styleCount = GFxLoadProcess_ReadU16((char*)process);
         GFxLogBase_LogParse_2b8b0(((Struct_140e279d0_a2*)process)->log, str_GFxReadLineStylesCount2, styleCount);
     }
-    Struct_140e279d0_v10* stream = (Struct_140e279d0_v10*)process->unk3E8;
+    Struct_140e279d0_v10* stream = (Struct_140e279d0_v10*)process->overrideStream;
     if (!stream) stream = (Struct_140e279d0_v10*)((Struct_140e279d0_a2*)process)->stream;
     unsigned int result = stream->bufferPos + stream->filePos - stream->bufferDataSize;
     if (object) {
-        unsigned long long unk08 = object->unk08;
+        unsigned long long unk08 = object->lineStyleCount;
         unsigned int oldCount = unk08;
         unsigned int savedOldCount = oldCount;
         unsigned long long n = (unsigned int)(oldCount + styleCount);
         if (n >= unk08) {
-            if (n >= (unsigned long long)object->unk10)
+            if (n >= (unsigned long long)object->capacity)
                 GArrayDataBase_GFxLineStyle_Reserve_2b410(object, object, n + (n >> 2));
         } else {
-            char* cursor = (char*)object->unk00 + 0x20 * unk08 - 0x20;
+            char* cursor = (char*)object->lineStyles + 0x20 * unk08 - 0x20;
             unsigned long long remaining = unk08 - n;
             if (unk08 != n) {
                 do {
@@ -120,23 +120,23 @@ extern "C" unsigned int sub_140e279d0(Struct_140e279d0* object /* src: GUESS (lo
                     --remaining;
                 } while (remaining);
             }
-            if (n < ((unsigned long long)object->unk10 >> 1))
+            if (n < ((unsigned long long)object->capacity >> 1))
                 GArrayDataBase_GFxLineStyle_Reserve_2b410(object, object, n);
             oldCount = savedOldCount;
         }
-        object->unk08 = n;
+        object->lineStyleCount = n;
         if (n > unk08) {
-            char* unk00 = (char*)((Struct_140e279d0_unk00_el*)object->unk00)[unk08].unk00;
+            char* unk00 = (char*)((Struct_140e279d0_unk00_el*)object->lineStyles)[unk08].unk00;
             for (unsigned long long i = n - unk08; i; --i) {
                 sub_140e03a20(unk00);
                 unk00 += 0x20;
             }
         }
         for (unsigned int j = 0; j < styleCount; ++j) {
-            Struct_140e279d0_v20* styleStream = (Struct_140e279d0_v20*)process->unk3E8;
+            Struct_140e279d0_v20* styleStream = (Struct_140e279d0_v20*)process->overrideStream;
             if (!styleStream) styleStream = (Struct_140e279d0_v20*)((Struct_140e279d0_a2*)process)->stream;
             styleStream->unusedBits = 0;
-            GFxLineStyle_Read((char*)((Struct_140e279d0_unk00_el_2*)object->unk00)[j + oldCount].unk00, process, tagType);
+            GFxLineStyle_Read((char*)((Struct_140e279d0_unk00_el_2*)object->lineStyles)[j + oldCount].unk00, process, tagType);
         }
         return result;
     } else {

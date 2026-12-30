@@ -103,50 +103,50 @@ void CompactingStore__BatchDeallocateOperation::Reset(unsigned char releaseChunk
     typedef unsigned long long ull;
     if (pool->unk38) {
         do {
-            *(ull*)pool->unk30 = 0;
-            ull chunkStart = pool->unk08;  // src: GUESS (medium)
-            *(ull*)&pool->unk30 += 8;
-            if ((ull)pool->unk30 >= chunkStart + 0x100)
+            *(ull*)pool->headCursor = 0;
+            ull chunkStart = pool->headBlock;  // src: GUESS (medium)
+            *(ull*)&pool->headCursor += 8;
+            if ((ull)pool->headCursor >= chunkStart + 0x100)
                 sub_140ce7590(pool, releaseChunks);
         } while ((pool->unk38)-- != 1);
     }
-    ull chunk = pool->unk08;  // src: GUESS (medium)
-    ull* headLink = &pool->unk08;  // src: GUESS (medium)
+    ull chunk = pool->headBlock;  // src: GUESS (medium)
+    ull* headLink = &pool->headBlock;  // src: GUESS (medium)
     ull nextChunk;  // src: GUESS (medium)
     if (chunk) {
         do {
             nextChunk = *(ull*)((Struct_140ce7470_chunk*)chunk)->unk100;
             ull nextPending;  // src: GUESS (low)
-            if (chunk == (ull)pool->unk18) {
-                pool->unk28 = 0;
+            if (chunk == (ull)pool->tailBlock) {
+                pool->tailCursor = 0;
                 nextPending = 0;
-                pool->unk10 = headLink;
-                pool->unk18 = 0;
+                pool->tailLink = headLink;
+                pool->tailBlock = 0;
             } else {
                 nextPending = *(ull*)((Struct_140ce7470_chunk*)chunk)->unk100;
             }
-            *(ull*)&pool->unk30 = nextPending;
+            *(ull*)&pool->headCursor = nextPending;
             if (releaseChunks) {
                 DeallocateFromScrapHeap((char*)pool, *headLink);
             } else {
-                ((Struct_140ce7470_link*)*headLink)->unk100 = pool->unk20;
-                pool->unk20 = *headLink;
+                ((Struct_140ce7470_link*)*headLink)->unk100 = pool->freeBlocks;
+                pool->freeBlocks = *headLink;
             }
             *headLink = nextChunk;
             chunk = nextChunk;
         } while (nextChunk);
     }
-    pool->unk10 = headLink;
-    pool->unk18 = 0;
-    pool->unk28 = 0;
-    pool->unk30 = 0;
-    if (releaseChunks && pool->unk20) {
+    pool->tailLink = headLink;
+    pool->tailBlock = 0;
+    pool->tailCursor = 0;
+    pool->headCursor = 0;
+    if (releaseChunks && pool->freeBlocks) {
         ull nextFree;  // src: GUESS (medium)
         do {
-            ull freeChunk = pool->unk20;  // src: GUESS (medium)
+            ull freeChunk = pool->freeBlocks;  // src: GUESS (medium)
             nextFree = *(ull*)((Struct_140ce7470_chunk*)freeChunk)->unk100;
             DeallocateFromScrapHeap((char*)pool, freeChunk);
-            pool->unk20 = nextFree;
+            pool->freeBlocks = nextFree;
         } while (nextFree);
     }
 }

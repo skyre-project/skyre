@@ -70,7 +70,7 @@ UI_button2* UI_button2::Construct() {
     base->bottom = 1.0f;
     *(void**)base = UI_button2_vftable;  // vtable pointer for UI_button2, set after base init
     base->button3 = 0;
-    base->unk68 = 0;
+    base->backgroundImage = 0;
     base->unk70 = 0;
     base->unk78 = 0;
     base->unk80 = 0;

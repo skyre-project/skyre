@@ -40,7 +40,7 @@ extern "C" void sub_140e2f980(Struct_140e2f980_table* table /* src: GUESS (mediu
     __m128 expandedMatrix[4];  // rbp-0x30  // src: GUESS (medium)
     float pts[8];  // rbp+0x10  // src: GUESS (medium)
 
-    __m128* cur = (__m128*)ctx->unk10;  // src: GUESS (medium)
+    __m128* cur = (__m128*)ctx->worldMatrix;  // src: GUESS (medium)
     world[0] = _mm_loadu_ps((float*)cur);
     world[1] = _mm_loadu_ps((float*)cur + 4);
     world[2] = _mm_loadu_ps((float*)cur + 8);
@@ -102,7 +102,7 @@ extern "C" void sub_140e2f980(Struct_140e2f980_table* table /* src: GUESS (mediu
         matrix[4] = scaledX;
         NiMatrix4_SetIdentity(tmp);
         NiMatrix4_SetIdentity(tmp);
-        float* c = (float*)ctx->unk10;  // src: GUESS (medium)
+        float* c = (float*)ctx->worldMatrix;  // src: GUESS (medium)
         ((float*)&tmp[0])[0] = inv;
         ((float*)&tmp[1])[1] = inv;
         ((float*)&tmp[2])[2] = inv;
@@ -112,7 +112,7 @@ extern "C" void sub_140e2f980(Struct_140e2f980_table* table /* src: GUESS (mediu
         _mm_storeu_ps(save + 4, _mm_loadu_ps(c + 4));
         _mm_storeu_ps(save + 8, _mm_loadu_ps(c + 8));
         _mm_storeu_ps(save + 12, _mm_loadu_ps(c + 12));
-        float* dst = (float*)ctx->unk10;  // src: GUESS (medium)
+        float* dst = (float*)ctx->worldMatrix;  // src: GUESS (medium)
         expandedMatrix[0] = _mm_loadu_ps(dst);
         expandedMatrix[1] = _mm_loadu_ps(dst + 4);
         expandedMatrix[2] = _mm_loadu_ps(dst + 8);

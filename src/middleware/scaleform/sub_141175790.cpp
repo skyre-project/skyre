@@ -31,16 +31,16 @@ extern "C" void** sub_141175790(void** self, char flags) {
     Struct_1411760b0* node = (Struct_1411760b0*)self[6];
     if (node) {
         Struct_141175790_v5* resourceManager = (Struct_141175790_v5*)BSResource_EntryDB_ScaleformFil_pInstance;
-        long unk0C = node->unk0C;
+        long unk0C = node->stateAndRefCount;
         long oldState;
         do {
             for (;;) {
                 oldState = unk0C;
                 if ((unsigned)unk0C == 0x30000001) break;
-                unk0C = _InterlockedCompareExchange((volatile long*)&node->unk0C, unk0C - 1, unk0C);
+                unk0C = _InterlockedCompareExchange((volatile long*)&node->stateAndRefCount, unk0C - 1, unk0C);
                 if (unk0C == oldState) goto LABEL_6;
             }
-            unk0C = _InterlockedCompareExchange((volatile long*)&node->unk0C, 0x40000000, 0x30000001);
+            unk0C = _InterlockedCompareExchange((volatile long*)&node->stateAndRefCount, 0x40000000, 0x30000001);
         } while ((unsigned)unk0C != 0x30000001);
         BSResource_EntryQueue_Push_77120((char*)&resourceManager->unk1F8, node, resourceManager->unk228 + 1, (unsigned)oldState);
     }

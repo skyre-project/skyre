@@ -11,19 +11,19 @@
 
 struct Struct_1415cbf60 {
     unsigned char _pad_0[0x9C];
-    int32_t unk9C;                            // 9C  std::int32_t
+    int32_t alignment;                        // 9C  std::int32_t  // src: GUESS (confidence: low) (text style setting, a change drops the cached text)
     unsigned char _pad_A0[0x4];
     int32_t unkA4;                            // A4  std::int32_t
-    float unkA8;                              // A8
+    float fontSize;                           // A8  // src: GUESS (confidence: medium) (size given as a number, a change drops the cached text)
     unsigned char _pad_AC[0x4];
     uint64_t unkB0;                           // B0  std::uint64_t
     unsigned char _pad_B8[0x20];
-    void* unkD8;                              // D8
+    void* cachedText;                         // D8  // src: GUESS (confidence: medium) (ref-counted, released and cleared whenever a text setting changes)
 };
 
 static_assert(sizeof(Struct_1415cbf60) == 0xE0, "Struct_1415cbf60 layout");
-static_assert(offsetof(Struct_1415cbf60, unk9C) == 0x9C, "Struct_1415cbf60 layout");
+static_assert(offsetof(Struct_1415cbf60, alignment) == 0x9C, "Struct_1415cbf60 layout");
 static_assert(offsetof(Struct_1415cbf60, unkA4) == 0xA4, "Struct_1415cbf60 layout");
-static_assert(offsetof(Struct_1415cbf60, unkA8) == 0xA8, "Struct_1415cbf60 layout");
+static_assert(offsetof(Struct_1415cbf60, fontSize) == 0xA8, "Struct_1415cbf60 layout");
 static_assert(offsetof(Struct_1415cbf60, unkB0) == 0xB0, "Struct_1415cbf60 layout");
-static_assert(offsetof(Struct_1415cbf60, unkD8) == 0xD8, "Struct_1415cbf60 layout");
+static_assert(offsetof(Struct_1415cbf60, cachedText) == 0xD8, "Struct_1415cbf60 layout");

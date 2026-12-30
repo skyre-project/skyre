@@ -51,13 +51,13 @@ struct FloatingQuestMarker : public HUDObject {
     uint32_t unk64;                           // 64  std::uint32_t  // src: SHAPE (gap member: 2 accesses in 1 functions, width from our code; no class evidence)
     uint32_t unk68;                           // 68  std::uint32_t  // src: SHAPE (gap member: 2 accesses in 1 functions, width from our code; no class evidence)
     uint32_t unk6C;                           // 6C  std::uint32_t  // src: SHAPE (gap member: 2 accesses in 1 functions, width from our code; no class evidence)
-    float unk70;                              // 70
-    float unk74;                              // 74
+    float screenLeft;                         // 70  // src: GUESS (confidence: medium) (near end of the span the projected x is scaled into)
+    float screenTop;                          // 74  // src: GUESS (confidence: medium) (near end of the span the projected y is scaled into)
     float screenRight;                        // 78  // src: GUESS (confidence: medium) (far end of the span that the projected x from 0 to 1 is scaled into)
     float screenBottom;                       // 7C  // src: GUESS (confidence: medium) (far end of the span that the flipped projected y is scaled into)
     float clipOriginX;                        // 80  // src: GUESS (confidence: medium) (subtracted from screen x to get the display position of the clip)
     float clipOriginY;                        // 84  // src: GUESS (confidence: medium) (subtracted from screen y to get the display position of the clip)
-    void* unk88;                              // 88
+    void* markerObjectInterface;              // 88  // src: GUESS (confidence: low) (interface pointer of a script value, releases the value)
     uint32_t unk90;                           // 90  std::uint32_t
     unsigned char _pad_94[0x4];
     void* unk98;                              // 98
@@ -89,13 +89,13 @@ static_assert(offsetof(FloatingQuestMarker, unk60) == 0x60, "FloatingQuestMarker
 static_assert(offsetof(FloatingQuestMarker, unk64) == 0x64, "FloatingQuestMarker layout");
 static_assert(offsetof(FloatingQuestMarker, unk68) == 0x68, "FloatingQuestMarker layout");
 static_assert(offsetof(FloatingQuestMarker, unk6C) == 0x6C, "FloatingQuestMarker layout");
-static_assert(offsetof(FloatingQuestMarker, unk70) == 0x70, "FloatingQuestMarker layout");
-static_assert(offsetof(FloatingQuestMarker, unk74) == 0x74, "FloatingQuestMarker layout");
+static_assert(offsetof(FloatingQuestMarker, screenLeft) == 0x70, "FloatingQuestMarker layout");
+static_assert(offsetof(FloatingQuestMarker, screenTop) == 0x74, "FloatingQuestMarker layout");
 static_assert(offsetof(FloatingQuestMarker, screenRight) == 0x78, "FloatingQuestMarker layout");
 static_assert(offsetof(FloatingQuestMarker, screenBottom) == 0x7C, "FloatingQuestMarker layout");
 static_assert(offsetof(FloatingQuestMarker, clipOriginX) == 0x80, "FloatingQuestMarker layout");
 static_assert(offsetof(FloatingQuestMarker, clipOriginY) == 0x84, "FloatingQuestMarker layout");
-static_assert(offsetof(FloatingQuestMarker, unk88) == 0x88, "FloatingQuestMarker layout");
+static_assert(offsetof(FloatingQuestMarker, markerObjectInterface) == 0x88, "FloatingQuestMarker layout");
 static_assert(offsetof(FloatingQuestMarker, unk90) == 0x90, "FloatingQuestMarker layout");
 static_assert(offsetof(FloatingQuestMarker, unk98) == 0x98, "FloatingQuestMarker layout");
 static_assert(offsetof(FloatingQuestMarker, markerClips) == 0xA0, "FloatingQuestMarker layout");

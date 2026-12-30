@@ -10,12 +10,12 @@
 
 
 struct Struct_14148b8f0 {
-    void* unk00;                              // 00
+    void* stream;                             // 00  // src: GUESS (confidence: medium) (stream the values are written to)
     void* unk08;                              // 08
     void* unk10;                              // 10
 };
 
 static_assert(sizeof(Struct_14148b8f0) == 0x18, "Struct_14148b8f0 layout");
-static_assert(offsetof(Struct_14148b8f0, unk00) == 0x00, "Struct_14148b8f0 layout");
+static_assert(offsetof(Struct_14148b8f0, stream) == 0x00, "Struct_14148b8f0 layout");
 static_assert(offsetof(Struct_14148b8f0, unk08) == 0x08, "Struct_14148b8f0 layout");
 static_assert(offsetof(Struct_14148b8f0, unk10) == 0x10, "Struct_14148b8f0 layout");

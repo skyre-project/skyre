@@ -8,7 +8,7 @@ extern "C" bool sub_14060bb10(const char* path /* src: GUESS (high) */) {
     if (!path)
         return false;
     Struct_1401f2c80* slash = (Struct_1401f2c80*)crt_strrchr_a97fe(path, 0x2f);  // src: GUESS (high) result of finding '/'
-    const char* basename = slash ? (char*)&slash->unk01 : path;  // src: GUESS (high) text after last '/'
+    const char* basename = slash ? (char*)&slash->textAfterSeparator : path;  // src: GUESS (high) text after last '/'
     if (BSGameDataSystemUtility_IsCCFile(basename))
         return true;
     return false;

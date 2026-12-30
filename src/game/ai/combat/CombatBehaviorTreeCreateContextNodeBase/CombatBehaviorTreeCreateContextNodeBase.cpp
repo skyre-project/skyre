@@ -874,7 +874,7 @@ void** CombatBehaviorTreeCreateContextNodeBase::LoadGame_CombatBehaviorContextAc
         entry = 0;
 
     CombatAcquireItem_LoadGame(entry, stream);
-    CombatAcquireItem_LoadGame(&entry->unk18[0], stream);
+    CombatAcquireItem_LoadGame(&entry->secondaryItem[0], stream);
     newObj = ReadTaggedObject_55090(stream);
     oldObj = (NiRefObject*)entry->unk30;
     if ((void*)oldObj != newObj) {
@@ -1269,7 +1269,7 @@ void** CombatBehaviorTreeCreateContextNodeBase::LoadGame_CombatBehaviorContextFl
     resolvedDst = (Struct_14055f110*)ByteBuffer_ReserveAdvance(slotHolder, (void**)outBuf, 0x10);  // src: GUESS (low)
     Struct_14055ebd0* base = (Struct_14055ebd0*)resolvedDst->buffer;  // src: GUESS (medium) base of second resolved target
     if (base)
-        dstBlock = (Opaque_14089de90_dstBlock*)((char*)base->unk00 + resolvedDst->offset);
+        dstBlock = (Opaque_14089de90_dstBlock*)((char*)base->buffer + resolvedDst->offset);
     _mm_storeu_si128((__m128i*)dstBlock, savedBlock);
     _mm_storeu_si128((__m128i*)((Struct_14055f9e0_buffer*)slotHolder)->unk128, resolved);
     return (void**)resolvedDst;  // src: GUESS (low)
@@ -1403,7 +1403,7 @@ void** CombatBehaviorTreeCreateContextNodeBase::LoadGame_CombatBehaviorContextFl
     out = (Struct_14055f110*)ByteBuffer_ReserveAdvance(owner, (void**)buf, 0x10);
     if (out->buffer) {
         Struct_14055ebd0* p = (Struct_14055ebd0*)out->buffer;
-        target = (void**)((char*)p->unk00 + out->offset);
+        target = (void**)((char*)p->buffer + out->offset);
     }
     *(Ref*)target = savedRef;
     *(Ref*)((Struct_14055f9e0_buffer*)owner)->unk128 = refA;

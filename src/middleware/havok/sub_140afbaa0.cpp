@@ -91,13 +91,13 @@ extern "C" void sub_140afbaa0(
     Transform64 localTransform;
 
     Struct_140afbaa0* handle = (Struct_140afbaa0*)a5->handle;
-    if (handle->unk18 != nullptr && a5->extrapolationTime > 0.0f) {
+    if (handle->rigidBody != nullptr && a5->extrapolationTime > 0.0f) {
         hkbHandle_getExtrapolatedWorldFromHandle(handle, (char*)&localTransform, a5->extrapolationTime);
     } else {
         int boneCount;
         char* poseBase;
         __m128* poseVecs;
-        if ((uint64_t)handle->unk20 == *ctxKey) {
+        if ((uint64_t)handle->character == *ctxKey) {
             Struct_140afbaa0_v8* poseData = (Struct_140afbaa0_v8*)*nodeSlot;
             if (poseData->trackCount > 2)
                 boneCount = (int16_t)poseData->boneCount;
@@ -121,18 +121,18 @@ extern "C" void sub_140afbaa0(
         newTrans = localTransform.trans;
         outState->isBlending = 0;
         Struct_140afbaa0* paramRef = (Struct_140afbaa0*)a5->handle;
-        outState->previousFrame = (uint64_t)paramRef->unk10;
-        outState->previousRigidBody = (uint64_t)paramRef->unk18;
-        outState->previousCharacter = (uint64_t)paramRef->unk20;
-        outState->previousBoneIndex = paramRef->unk28;
+        outState->previousFrame = (uint64_t)paramRef->localFrame;
+        outState->previousRigidBody = (uint64_t)paramRef->rigidBody;
+        outState->previousCharacter = (uint64_t)paramRef->character;
+        outState->previousBoneIndex = paramRef->boneIndex;
         hkQuaternion_set((unsigned*)&qOut, localTransform.rot);
     } else {
         if (outState->previousRigidBody == 0 && outState->previousCharacter == 0) {
             Struct_140afbaa0* targetRef = (Struct_140afbaa0*)a5->handle;
-            outState->previousFrame = (uint64_t)targetRef->unk10;
-            outState->previousRigidBody = (uint64_t)targetRef->unk18;
-            outState->previousCharacter = (uint64_t)targetRef->unk20;
-            outState->previousBoneIndex = targetRef->unk28;
+            outState->previousFrame = (uint64_t)targetRef->localFrame;
+            outState->previousRigidBody = (uint64_t)targetRef->rigidBody;
+            outState->previousCharacter = (uint64_t)targetRef->character;
+            outState->previousBoneIndex = targetRef->boneIndex;
         }
         if (hkbHandle_areHandlesSame((char*)&outState->previousHandle, a5->handle) && outState->isBlending == 0) {
             newTrans = localTransform.trans;
@@ -183,10 +183,10 @@ extern "C" void sub_140afbaa0(
             }
 
             Struct_140afbaa0* srcRef = (Struct_140afbaa0*)a5->handle;
-            outState->previousFrame = (uint64_t)srcRef->unk10;
-            outState->previousRigidBody = (uint64_t)srcRef->unk18;
-            outState->previousCharacter = (uint64_t)srcRef->unk20;
-            outState->previousBoneIndex = srcRef->unk28;
+            outState->previousFrame = (uint64_t)srcRef->localFrame;
+            outState->previousRigidBody = (uint64_t)srcRef->rigidBody;
+            outState->previousCharacter = (uint64_t)srcRef->character;
+            outState->previousBoneIndex = srcRef->boneIndex;
         }
     }
 

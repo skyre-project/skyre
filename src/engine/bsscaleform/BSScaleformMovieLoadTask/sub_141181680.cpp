@@ -17,7 +17,7 @@ extern "C" GFxDrawTextImpl* GFxDrawTextImpl_ctor(GFxDrawTextImpl* a, BSTask* b);
 extern "C" void ApplyTextStyle(void* owner, GFxTextDocView* field, void* style, void* base, void* extra);  // 141184870
 
 extern "C" char* sub_141181680(Struct_141181100* self, Opaque_141181680_field* field /* src: GUESS (medium) */, Opaque_141181680_style* style /* src: GUESS (medium) */, char* base /* src: GUESS (medium) */) {
-    char* factory = ((char*)self->unk20);  // src: GUESS (medium)
+    char* factory = ((char*)self->heap);  // src: GUESS (medium)
     // factory allocates the 0x80-byte text field node
     GFxDrawTextImpl* rawNode = (GFxDrawTextImpl*)(*(char* (**)(char*, unsigned int, void*))(*(char**)factory + 0x50))(factory, 0x80, 0);  // src: GUESS (medium)
     char* node;  // src: GUESS (medium)
@@ -28,7 +28,7 @@ extern "C" char* sub_141181680(Struct_141181100* self, Opaque_141181680_field* f
     (*(void (**)(char*, char*))(*(char**)node + 0x90))(node, (char*)style);
     (*(void (**)(char*, char*, long long))(*(char**)node + 0x10))(node, (char*)field, -1);
     if (!base)
-        base = ((char*)self->unk18) + 0x330;
+        base = ((char*)self->textDefaults) + 0x330;
     GFxTextDocView* key = (GFxTextDocView*)(*(char* (**)(char*))(*(char**)node + 0x160))(node);  // src: GUESS (low)
     ApplyTextStyle(self, key, base, 0, 0);
     return node;  // src: GUESS (low)

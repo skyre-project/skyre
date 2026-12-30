@@ -55,7 +55,7 @@ extern "C" void sub_14100ecc0(Opaque_14100ecc0_context* context /* src: GUESS (l
     recordA.p[9] = 0;
     recordA.p[10] = 0;
     Struct_14100e750* globals = (Struct_14100e750*)BSGraphics_pData;  // src: GUESS (low)
-    DirectX_CaptureTexture(globals->unk38, globals->unk40, source, &recordA);
+    DirectX_CaptureTexture(globals->device, globals->context, source, &recordA);
     Opaque_14100ecc0_tempA* tempA = (Opaque_14100ecc0_tempA*)DirectX_ScratchImage_GetImage(&recordA, 0, 0, 0);  // src: GUESS (low)
     Arr12 recordB;  // src: GUESS (medium)
     recordB.p[0] = 0;

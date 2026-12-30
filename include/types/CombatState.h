@@ -16,11 +16,11 @@ struct TESObjectREFR;  // classhdr: method type
 struct CombatState {
     float unk00;                              // 00  src: SHAPE (gap member)
     uint8_t unk04;                            // 04  src: SHAPE (gap member)
-    uint8_t unk05;                            // 05  src: SHAPE (gap member)
+    uint8_t isTargetDetected;                 // 05  src: SHAPE (gap member)  // src: GUESS (confidence: medium) (set when the group's detection level is above zero)
     uint8_t unk06;                            // 06  src: SHAPE (gap member)
-    uint8_t unk07;                            // 07  src: SHAPE (gap member)
+    uint8_t isTargetVisible;                  // 07  src: SHAPE (gap member)  // src: GUESS (confidence: low) (detection flag that must be set before line of sight counts)
     uint8_t targetLOS;                        // 08  src: SHAPE (gap member)  // src: FO4_PDB (confidence: high) CombatState::bTargetLOS (set from the line of sight flag of the detection state)
-    uint8_t unk09;                            // 09  src: SHAPE (gap member)
+    uint8_t targetAllAroundLOS;               // 09  src: SHAPE (gap member)  // src: GUESS (confidence: medium) (copied from the detection record's all-round line of sight)
     uint8_t unk0A;                            // 0A  src: SHAPE (gap member)
     unsigned char _pad_B[0x1];
     uint32_t unk0C;                           // 0C  src: SHAPE (gap member)
@@ -30,7 +30,7 @@ struct CombatState {
     float unk1C;                              // 1C  src: SHAPE (gap member)
     float targetLastDetectedTimeStamp;        // 20  src: SHAPE (gap member)  // src: FO4_PDB (confidence: high) CombatState::fTargetLastDetectedTimeStamp (second time stamp saved, filled from the group target detection data)
     float lastAttackTimeStamp;                // 24  src: SHAPE (gap member)  // src: FO4_PDB (confidence: medium) CombatState::fLastAttackTimeStamp (time stamp whose age drives a last attack bonus)
-    float unk28;                              // 28  src: SHAPE (gap member)
+    float lastDamagedTimeStamp;               // 28  src: SHAPE (gap member)  // src: GUESS (confidence: medium) (its age is compared with the last damaged threshold)
     float attackDialogueTimerStart;           // 2C  src: SHAPE (gap member)  // src: GUESS (confidence: high) (timer for how long ago an attack, bash or block line was said)
     unsigned char _pad_30[0x4];
     float tauntDialogueTimerStart;            // 34  src: SHAPE (gap member)  // src: GUESS (confidence: high) (timer of the taunt line, restarted in Update with a random delay)
@@ -83,11 +83,11 @@ struct CombatState {
 static_assert(sizeof(CombatState) == 0xC0, "CombatState layout");
 static_assert(offsetof(CombatState, unk00) == 0x00, "CombatState layout");
 static_assert(offsetof(CombatState, unk04) == 0x04, "CombatState layout");
-static_assert(offsetof(CombatState, unk05) == 0x05, "CombatState layout");
+static_assert(offsetof(CombatState, isTargetDetected) == 0x05, "CombatState layout");
 static_assert(offsetof(CombatState, unk06) == 0x06, "CombatState layout");
-static_assert(offsetof(CombatState, unk07) == 0x07, "CombatState layout");
+static_assert(offsetof(CombatState, isTargetVisible) == 0x07, "CombatState layout");
 static_assert(offsetof(CombatState, targetLOS) == 0x08, "CombatState layout");
-static_assert(offsetof(CombatState, unk09) == 0x09, "CombatState layout");
+static_assert(offsetof(CombatState, targetAllAroundLOS) == 0x09, "CombatState layout");
 static_assert(offsetof(CombatState, unk0A) == 0x0A, "CombatState layout");
 static_assert(offsetof(CombatState, unk0C) == 0x0C, "CombatState layout");
 static_assert(offsetof(CombatState, targetLastSeenLocationX) == 0x10, "CombatState layout");
@@ -96,7 +96,7 @@ static_assert(offsetof(CombatState, targetLastSeenLocationZ) == 0x18, "CombatSta
 static_assert(offsetof(CombatState, unk1C) == 0x1C, "CombatState layout");
 static_assert(offsetof(CombatState, targetLastDetectedTimeStamp) == 0x20, "CombatState layout");
 static_assert(offsetof(CombatState, lastAttackTimeStamp) == 0x24, "CombatState layout");
-static_assert(offsetof(CombatState, unk28) == 0x28, "CombatState layout");
+static_assert(offsetof(CombatState, lastDamagedTimeStamp) == 0x28, "CombatState layout");
 static_assert(offsetof(CombatState, attackDialogueTimerStart) == 0x2C, "CombatState layout");
 static_assert(offsetof(CombatState, tauntDialogueTimerStart) == 0x34, "CombatState layout");
 static_assert(offsetof(CombatState, unk38) == 0x38, "CombatState layout");

@@ -10,13 +10,13 @@
 
 
 struct Struct_1401dff00 {
-    int32_t unk00;                            // 00  std::int32_t
+    int32_t count;                            // 00  std::int32_t  // src: GUESS (confidence: medium) (copied from the item count, starts at one)
     unsigned char _pad_4[0x4];
-    uint64_t unk08;                           // 08  std::uint64_t
-    void* unk10;                              // 10
+    uint64_t item;                            // 08  std::uint64_t  // src: GUESS (confidence: medium) (form that lies in the container)
+    void* itemExtra;                          // 10  // src: GUESS (confidence: medium) (extra record of the container item)
 };
 
 static_assert(sizeof(Struct_1401dff00) == 0x18, "Struct_1401dff00 layout");
-static_assert(offsetof(Struct_1401dff00, unk00) == 0x00, "Struct_1401dff00 layout");
-static_assert(offsetof(Struct_1401dff00, unk08) == 0x08, "Struct_1401dff00 layout");
-static_assert(offsetof(Struct_1401dff00, unk10) == 0x10, "Struct_1401dff00 layout");
+static_assert(offsetof(Struct_1401dff00, count) == 0x00, "Struct_1401dff00 layout");
+static_assert(offsetof(Struct_1401dff00, item) == 0x08, "Struct_1401dff00 layout");
+static_assert(offsetof(Struct_1401dff00, itemExtra) == 0x10, "Struct_1401dff00 layout");

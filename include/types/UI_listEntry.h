@@ -59,7 +59,7 @@ struct UI_listEntry : public UI_element {
 
     uint32_t kind;                            // 50  std::uint32_t  // src: GUESS (confidence: medium) (kind of element, three for a tile, handed out on a hit)
     unsigned char _pad_54[0x4];
-    Struct_141624510* unk58;                  // 58  (retail code: Struct_141624510)
+    Struct_141624510* itemInfo;               // 58  (retail code: Struct_141624510)  // src: GUESS (confidence: medium) (details shown: title, prices, author, tags)
     uint64_t unk60;                           // 60  std::uint64_t
     uint64_t unk68;                           // 68  std::uint64_t
     float unk70;                              // 70
@@ -134,7 +134,7 @@ static_assert(offsetof(UI_listEntry, childrenBegin) == 0x38, "UI_listEntry layou
 static_assert(offsetof(UI_listEntry, childrenEnd) == 0x40, "UI_listEntry layout");
 static_assert(offsetof(UI_listEntry, childrenCapacityEnd) == 0x48, "UI_listEntry layout");
 static_assert(offsetof(UI_listEntry, kind) == 0x50, "UI_listEntry layout");
-static_assert(offsetof(UI_listEntry, unk58) == 0x58, "UI_listEntry layout");
+static_assert(offsetof(UI_listEntry, itemInfo) == 0x58, "UI_listEntry layout");
 static_assert(offsetof(UI_listEntry, unk60) == 0x60, "UI_listEntry layout");
 static_assert(offsetof(UI_listEntry, unk68) == 0x68, "UI_listEntry layout");
 static_assert(offsetof(UI_listEntry, unk70) == 0x70, "UI_listEntry layout");

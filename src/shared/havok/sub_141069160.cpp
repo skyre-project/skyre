@@ -15,12 +15,12 @@ extern "C" long long sub_141069160(Struct_141069160* self /* src: GUESS (medium)
         *(void**)&self->unk18 = 0;
         self->unk24 = 0x80000000u;
         self->unk10 = 0;
-        int cap2 = self->unk14;  // src: GUESS (low)
+        int cap2 = self->childShapeCapacity;  // src: GUESS (low)
         if (cap2 >= 0)
             freeResult = ((long long (*)(void*, void*, unsigned))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(
-                hkContainerHeapAllocator_s_alloc, (void*)self->unk08, 8 * (cap2 & 0x3fffffff));
-        *(void**)&self->unk08 = 0;
-        self->unk14 = 0x80000000u;
+                hkContainerHeapAllocator_s_alloc, (void*)self->childShapes, 8 * (cap2 & 0x3fffffff));
+        *(void**)&self->childShapes = 0;
+        self->childShapeCapacity = 0x80000000u;
     } catch (...) {
         throw;
     }

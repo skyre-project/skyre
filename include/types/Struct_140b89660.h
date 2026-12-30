@@ -12,7 +12,7 @@ struct Struct_140b89660 {
     void* unk00;                              // 00
     void* unk08;                              // 08
     void* unk10;                              // 10
-    void* unk18;                              // 18
+    void* velocityAccumulators;               // 18  // src: GUESS (confidence: medium) (solver offset into it gives linear and angular velocity)
     int32_t unk20;                            // 20
     unsigned char _pad_24[0x4];
     void* unk28;                              // 28
@@ -41,7 +41,7 @@ static_assert(sizeof(Struct_140b89660) == 0xC8, "Struct_140b89660 layout");
 static_assert(offsetof(Struct_140b89660, unk00) == 0x00, "Struct_140b89660 layout");
 static_assert(offsetof(Struct_140b89660, unk08) == 0x08, "Struct_140b89660 layout");
 static_assert(offsetof(Struct_140b89660, unk10) == 0x10, "Struct_140b89660 layout");
-static_assert(offsetof(Struct_140b89660, unk18) == 0x18, "Struct_140b89660 layout");
+static_assert(offsetof(Struct_140b89660, velocityAccumulators) == 0x18, "Struct_140b89660 layout");
 static_assert(offsetof(Struct_140b89660, unk20) == 0x20, "Struct_140b89660 layout");
 static_assert(offsetof(Struct_140b89660, unk28) == 0x28, "Struct_140b89660 layout");
 static_assert(offsetof(Struct_140b89660, unk30) == 0x30, "Struct_140b89660 layout");

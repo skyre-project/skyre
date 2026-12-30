@@ -86,8 +86,8 @@ extern "C" long long sub_140a68070(char* self /* src: GUESS (low) */, const Rec*
         Rec* rec3 = (Rec*)Rec_ctor_e7ac0(recA, extra);  // src: GUESS (low)
         Rec* rec2 = (Rec*)BSPlatform_ContentId_ContentId_Copy(recB, keyRec);  // src: GUESS (low)
         result = sub_140a6cb50(((Struct_140a68070_self*)self)->unk08, rec2, rec3, text, info, value, flags);  // src: GUESS (low)
-        if (info->unk18) {
-            BSString_Format_c9390(formatBuf, "%s", *(const char**)info->unk08);
+        if (info->pathCount) {
+            BSString_Format_c9390(formatBuf, "%s", *(const char**)info->paths);
             const char* key = entryKey ? entryKey : str_Empty_19;  // src: GUESS (low)
             char* fallback = str_Empty_19;  // src: GUESS (low)
             BSPlatformNamedEntry* entry = FindEntryByName_76ee0(key, self + 0x10);  // src: GUESS (low)

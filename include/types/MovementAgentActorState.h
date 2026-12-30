@@ -57,7 +57,7 @@ struct MovementAgentActorState : public MovementPlannerAgent, public IMovementSe
 
     // flat union member was: const MovementAgentActorState_vtbl* vtbl;     // classhdr: vtable access
 
-    int32_t unk30;                            // 30  std::int32_t
+    int32_t currentFaceTargetType;            // 30  std::int32_t  // src: GUESS (confidence: medium) (first part of the face target, saved as its type)
     clib::NiPoint3 currentFaceTargetPoint;    // 34  NiPoint3  // src: FO4_PDB (confidence: high) MovementAgentActorState::CurrentFaceTarget.Point (set to the infinity point in both constructors)
     int32_t unk40;                            // 40  std::int32_t
     int32_t currentFaceTargetAngleToleranceCCW; // 44  std::int32_t  // src: FO4_PDB (confidence: medium) MovementAgentActorState::CurrentFaceTarget.fAngleToleranceCCW (set to the largest float after the angle in both constructors)
@@ -95,7 +95,7 @@ static_assert(offsetof(MovementAgentActorState, movementState) == 0x10, "Movemen
 static_assert(offsetof(MovementAgentActorState, __vftable_IMovementPlannerAgent_) == 0x18, "MovementAgentActorState layout");
 // inherit.py: base IMovementSetState at 0x20 (was offsetof(MovementAgentActorState, __vftable_IMovementSetState_); `inherit.py verify` checks it)
 // inherit.py: base IMovementQueryState at 0x28 (was offsetof(MovementAgentActorState, __vftable_IMovementQueryState_); `inherit.py verify` checks it)
-static_assert(offsetof(MovementAgentActorState, unk30) == 0x30, "MovementAgentActorState layout");
+static_assert(offsetof(MovementAgentActorState, currentFaceTargetType) == 0x30, "MovementAgentActorState layout");
 static_assert(offsetof(MovementAgentActorState, currentFaceTargetPoint) == 0x34, "MovementAgentActorState layout");
 static_assert(offsetof(MovementAgentActorState, unk40) == 0x40, "MovementAgentActorState layout");
 static_assert(offsetof(MovementAgentActorState, currentFaceTargetAngleToleranceCCW) == 0x44, "MovementAgentActorState layout");

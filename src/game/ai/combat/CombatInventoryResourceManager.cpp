@@ -230,11 +230,11 @@ char CombatInventoryResourceManager::DecayTargetRecord(CombatInventoryItem* targ
     // vtable slot 0x80 (index 16) fills index and reports whether the lookup succeeded
     if (target->GetResource(&index)) {
         Struct_140824bb0* record = (Struct_140824bb0*)CombatInventoryResourceManager_GetActorValueEntry(self, target, index);  // src: GUESS (medium)
-        float value = record->unk08;  // src: GUESS (medium)
+        float value = record->remainingAmount;  // src: GUESS (medium)
         if (delta * ((Struct_140829e10_self*)self)->unk30 >= value &&
-            delta >= record->unk0C * ((Struct_140829e10_self*)self)->unk34)
+            delta >= record->maxAmount * ((Struct_140829e10_self*)self)->unk34)
             return 0;
-        record->unk08 = value - delta;
+        record->remainingAmount = value - delta;
     }
     return 1;
 }
@@ -253,9 +253,9 @@ char CombatInventoryResourceManager::CombatTryApplyIndexedDelta(CombatInventoryI
     if (!source->GetResource(&out.index))
         return 1;
     Struct_140824bb0* record = ((Struct_140824bb0 * (*)(Struct_14082a1c0 * controller /* src: GUESS (low) */, void* source /* src: GUESS (low) */, unsigned int idx /* src: GUESS (low) */)) CombatInventoryResourceManager_GetActorValueEntry)(context, source, out.index);  // src: GUESS (medium)
-    float value = record->unk08;  // src: GUESS (medium)
-    if (value == record->unk04) {
-        record->unk08 = value - out.delta;
+    float value = record->remainingAmount;  // src: GUESS (medium)
+    if (value == record->initialAmount) {
+        record->remainingAmount = value - out.delta;
         return 1;
     }
     return 0;

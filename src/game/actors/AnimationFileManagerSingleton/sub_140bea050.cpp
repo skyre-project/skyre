@@ -166,15 +166,15 @@ extern "C" bool sub_140bea050(Struct_140bea050_self* self /* src: GUESS (medium)
         bool hasResults = self->loadedCount != 0;  // src: GUESS (medium)
         if (pending) {
             Struct_140bea050_taskManager* taskManager = (Struct_140bea050_taskManager*)BSResource_EntryDB_BShkbHkxDB_pInstance;  // src: GUESS (medium)
-            int state = pending->unk0C;  // src: GUESS (medium)
+            int state = pending->stateAndRefCount;  // src: GUESS (medium)
             do {
                 for (;;) {
                     int prevState = state;  // src: GUESS (low)
                     if (state == 0x30000001) break;
-                    state = _InterlockedCompareExchange((volatile long*)&pending->unk0C, state - 1, state);
+                    state = _InterlockedCompareExchange((volatile long*)&pending->stateAndRefCount, state - 1, state);
                     if (state == prevState) return hasResults;
                 }
-                state = _InterlockedCompareExchange((volatile long*)&pending->unk0C, 0x40000000, 0x30000001);
+                state = _InterlockedCompareExchange((volatile long*)&pending->stateAndRefCount, 0x40000000, 0x30000001);
             } while (state != 0x30000001);
             BSResource_EntryQueue_Push_c8620(&taskManager->entryQueue, pending, taskManager->priority + 1);
         }

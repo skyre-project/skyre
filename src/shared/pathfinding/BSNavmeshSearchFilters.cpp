@@ -286,11 +286,11 @@ BSNavmeshSearchFilters* BSNavmeshSearchFilters::Construct(BSPathingRequest* requ
     bool hasFlag10 = ((attrFlags >> 4) & 1) != 0;  // src: GUESS (low)
     char* arrayHeader = (char*)&this->triangleCostCapacity;  // src: GUESS (medium)
     *(unsigned*)arrayHeader = 0x80000000u;
-    BSTArrayBase_ctor(&this->unk190.size);  // src: GUESS (low)
+    BSTArrayBase_ctor(&this->triangleCosts.size);  // src: GUESS (low)
     *(unsigned long long*)&this->triangleFlagsFilterMustHaveFlags = 0;
     {
         AllocFunctor allocator(arrayHeader);  // src: GUESS (low)
-        unsigned idx = BSTArrayBase_AddUninitialized(&this->unk190.size, &allocator, *(unsigned*)arrayHeader & 0x7FFFFFFFu, 0x10);  // src: GUESS (low)
+        unsigned idx = BSTArrayBase_AddUninitialized(&this->triangleCosts.size, &allocator, *(unsigned*)arrayHeader & 0x7FFFFFFFu, 0x10);  // src: GUESS (low)
         char* data = (char*)&this->triangleCostStorage;  // src: GUESS (low)
         if (*(int*)arrayHeader >= 0)
             data = *(char**)data;
@@ -307,7 +307,7 @@ BSNavmeshSearchFilters* BSNavmeshSearchFilters::Construct(BSPathingRequest* requ
         this->triangleFlagsFilterCantHaveFlags |= 0x200;
     if (hasFlag10 && !none) {
         AllocFunctor allocator(arrayHeader);  // src: GUESS (low)
-        unsigned idx = BSTArrayBase_AddUninitialized(&this->unk190.size, &allocator, *(unsigned*)arrayHeader & 0x7FFFFFFFu, 0x10);  // src: GUESS (low)
+        unsigned idx = BSTArrayBase_AddUninitialized(&this->triangleCosts.size, &allocator, *(unsigned*)arrayHeader & 0x7FFFFFFFu, 0x10);  // src: GUESS (low)
         char* data = (char*)&this->triangleCostStorage;  // src: GUESS (low)
         if (*(int*)arrayHeader >= 0)
             data = *(char**)data;
@@ -358,7 +358,7 @@ unsigned char BSNavmeshSearchFilters::CanCrossEdge(char* arTraversalData /* name
     if ((need & flagsA) != need)
         return 0;
     unsigned diff = flagsB ^ flagsA;  // src: GUESS (low)
-    for (unsigned k = 0; k < this->unk190.size; ++k) {  // src: GUESS (medium)
+    for (unsigned k = 0; k < this->triangleCosts.size; ++k) {  // src: GUESS (medium)
         char* arr = (this->triangleCostCapacity < 0) ? (char*)&this->triangleCostStorage : (char*)this->triangleCostStorage;  // src: GUESS (low)
         float* rec = (float*)&((Struct_1411ff100_arr_el*)arr)[k];  // src: GUESS (medium)
         unsigned mask = *(unsigned*)rec;  // src: GUESS (medium)
@@ -441,9 +441,9 @@ long long BSNavmeshSearchFilters::DeletingDtor(unsigned int freeMemory /* src: G
         ownerPtr = (char*)this->triangleCostStorage;
     if (ownerPtr) {
         BSTSmallArrayHeapAllocatorCore_Deallocate(&this->triangleCostCapacity);
-        this->unk190.size = 0;
+        this->triangleCosts.size = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&this->unk190.size);
+    BSTArrayBase_dtor_e0ca0(&this->triangleCosts.size);
     long long refObj = (int64_t)this->doorFilterActorLockData;  // src: GUESS (low) refcounted object pointer
     if (refObj && _InterlockedExchangeAdd((volatile long*)(refObj + 8), -1) == 1)
         ((PolymorphicObject*)refObj)->DeletingDtor(1);
@@ -465,9 +465,9 @@ void BSNavmeshSearchFilters::Destruct_1404ee600() {
             buf = (char*)this->triangleCostStorage;
         if (buf) {
             ((void (*)(void* rec))BSTSmallArrayHeapAllocatorCore_Deallocate)(&this->triangleCostCapacity);
-            this->unk190.size = 0;
+            this->triangleCosts.size = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&this->unk190.size);
+        BSTArrayBase_dtor_e0ca0(&this->triangleCosts.size);
         BSPathingLockData* refCounted = this->doorFilterActorLockData;  // src: GUESS (medium) (ref-counted member released below)
         if (refCounted && _InterlockedExchangeAdd((volatile long*)&refCounted->_refCount, 0xFFFFFFFF) == 1)
             ((PolymorphicObject*)refCounted)->DeletingDtor(1);

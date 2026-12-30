@@ -104,10 +104,10 @@ extern "C" char sub_140e05020(GFxFillStyle* self, Struct_140e05020_a2* ptexture,
         centeredTranslation = scaledTranslation + 0.5f;
     ptexture->centeredTranslation = centeredTranslation;
     ptexture->scaledScaleX = scaledScaleX + 0.5f;
-    blk.v30 = *(int*)&self->unk34;
+    blk.v30 = *(int*)&self->imageTranslateY;
     blk.lo = *(unsigned long long*)&self->ImageMatrix_M_;
-    blk.hi = *(unsigned long long*)&self->unk28;
-    blk.v29 = *(int*)&self->unk30;
+    blk.hi = *(unsigned long long*)&self->imageTranslateX;
+    blk.v29 = *(int*)&self->imageScaleY;
     if (s9gImgAdjust)
         GMatrix2D_Append((float*)&blk, s9gImgAdjust);
     Tmp23 inverseMatrix;

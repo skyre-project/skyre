@@ -73,7 +73,7 @@ static_assert(offsetof(BSImagespaceShaderReflectionsRayTracing, effectParams) ==
 static_assert(offsetof(BSImagespaceShaderReflectionsRayTracing, effectTextures) == 0xD0, "BSImagespaceShaderReflectionsRayTracing layout");
 static_assert(offsetof(BSImagespaceShaderReflectionsRayTracing, effectInputs) == 0xE8, "BSImagespaceShaderReflectionsRayTracing layout");
 static_assert(offsetof(BSImagespaceShaderReflectionsRayTracing, effectOutput) == 0x100, "BSImagespaceShaderReflectionsRayTracing layout");
-static_assert(offsetof(BSImagespaceShaderReflectionsRayTracing, unk88) == 0x118, "BSImagespaceShaderReflectionsRayTracing layout");
+static_assert(offsetof(BSImagespaceShaderReflectionsRayTracing, usesDynamicResolution) == 0x118, "BSImagespaceShaderReflectionsRayTracing layout");
 static_assert(offsetof(BSImagespaceShaderReflectionsRayTracing, pad89) == 0x119, "BSImagespaceShaderReflectionsRayTracing layout");
 static_assert(offsetof(BSImagespaceShaderReflectionsRayTracing, pad8A) == 0x11A, "BSImagespaceShaderReflectionsRayTracing layout");
 static_assert(offsetof(BSImagespaceShaderReflectionsRayTracing, pad8C) == 0x11C, "BSImagespaceShaderReflectionsRayTracing layout");

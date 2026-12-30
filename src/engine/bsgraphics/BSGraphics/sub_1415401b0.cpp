@@ -26,34 +26,34 @@ extern "C" char sub_1415401b0(Struct_1415401b0* self /* src: GUESS (medium) */) 
     void* texture = 0;  // src: GUESS (medium) out-param of the texture lookup
     BSShaderManager_GetTexture(str_EffectsLensFlaresRampsDds, 1, &texture, 0);
     volatile long* newTex = (volatile long*)texture;  // src: GUESS (medium) new Ramps texture
-    NiRefObject* oldTex = (NiRefObject*)self->unk38;  // src: GUESS (medium) previous Ramps texture
+    NiRefObject* oldTex = (NiRefObject*)self->rampTexture;  // src: GUESS (medium) previous Ramps texture
     if ((volatile long*)oldTex != (volatile long*)texture) {
         if (texture)
             _InterlockedIncrement((volatile long*)texture + 2);  // addref new (refcount at +8)
-        *(volatile long**)&self->unk38 = newTex;
+        *(volatile long**)&self->rampTexture = newTex;
         if (oldTex && _InterlockedExchangeAdd((volatile long*)&oldTex->_refCount, -1) == 1)  // release old; vtbl slot 1 is destructor
             oldTex->DeleteThis();
     }
-    sub_141555120(&self->unk40[0], 1);
-    sub_141555130(&self->unk40[0], 0);
-    BSTSmartPointer_Assign_54fe0(&self->unk40[0], (NiSourceTexture*)self->unk38);
+    sub_141555120(&self->rampTextureMap[0], 1);
+    sub_141555130(&self->rampTextureMap[0], 0);
+    BSTSmartPointer_Assign_54fe0(&self->rampTextureMap[0], (NiSourceTexture*)self->rampTexture);
 
     BSShaderManager_GetTexture(str_EffectsLensFlaresMasksDds, 1, &texture, 0);
     newTex = (volatile long*)texture;
-    oldTex = (NiRefObject*)self->unk60;  // src: GUESS (medium) previous Masks texture
+    oldTex = (NiRefObject*)self->maskTexture;  // src: GUESS (medium) previous Masks texture
     if ((volatile long*)oldTex != (volatile long*)texture) {
         if (texture)
             _InterlockedIncrement((volatile long*)texture + 2);  // addref new
-        *(volatile long**)&self->unk60 = newTex;
+        *(volatile long**)&self->maskTexture = newTex;
         if (oldTex && (_InterlockedExchangeAdd((volatile long*)&oldTex->_refCount, -1) - 1) == 0)  // release old
             oldTex->DeleteThis();
     }
     sub_141555120(&((Struct_1415401b0_self*)self)->unk68, 1);
     sub_141555130(&((Struct_1415401b0_self*)self)->unk68, 0);
-    BSTSmartPointer_Assign_54fe0(&((Struct_1415401b0_self*)self)->unk68, (NiSourceTexture*)self->unk60);
+    BSTSmartPointer_Assign_54fe0(&((Struct_1415401b0_self*)self)->unk68, (NiSourceTexture*)self->maskTexture);
 
     char bothLoaded = 0;  // src: GUESS (high) return value is flag at +0x31
-    if (self->unk38 && self->unk60)
+    if (self->rampTexture && self->maskTexture)
         bothLoaded = 1;
     self->unk31 = bothLoaded;
     NiRefObject* tmpTex = (NiRefObject*)texture;  // src: GUESS (medium) last-lookup texture, released below

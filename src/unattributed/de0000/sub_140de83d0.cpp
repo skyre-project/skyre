@@ -18,12 +18,12 @@ static_assert(sizeof(Struct_140de83d0_block) == 0x10, "Struct_140de83d0_block la
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" __int64 sub_140de83d0(Struct_140de83d0* slots /* src: GUESS (medium) slot array handle */) {
-    Struct_140de83d0_block* block = (Struct_140de83d0_block*)slots->unk00;  // src: GUESS (medium) slot array block, its size is at +8
+    Struct_140de83d0_block* block = (Struct_140de83d0_block*)slots->table;  // src: GUESS (medium) slot array block, its size is at +8
     if (block) {
         __int64 offset = 0;  // src: GUESS (medium) byte offset of current 0x20-byte entry
         __int64 remaining = block->unk08 + 1;  // src: GUESS (medium) entries left to visit
         do {
-            __int64 current = slots->unk00;  // src: GUESS (medium) block base re-read each pass
+            __int64 current = slots->table;  // src: GUESS (medium) block base re-read each pass
             if (*(__int64*)(offset + current + 0x10) != (__int64)0xFFFFFFFFFFFFFFFEULL) {
                 // entry holds a tagged refcounted pointer (low 2 bits are flags); drop one ref and free at zero
                 if (_InterlockedExchangeAdd((volatile long*)((*(__int64*)(offset + current + 0x20) & (__int64)0xFFFFFFFFFFFFFFFCULL) + 8), -1) == 1)
@@ -33,8 +33,8 @@ extern "C" __int64 sub_140de83d0(Struct_140de83d0* slots /* src: GUESS (medium) 
             offset += 0x20;
             --remaining;
         } while (remaining);
-        block = (Struct_140de83d0_block*)((__int64 (*)(void*, __int64))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, slots->unk00);
-        slots->unk00 = 0;
+        block = (Struct_140de83d0_block*)((__int64 (*)(void*, __int64))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, slots->table);
+        slots->table = 0;
     }
     return (__int64)block;  // src: GUESS (low)
 }

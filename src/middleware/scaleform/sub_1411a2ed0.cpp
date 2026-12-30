@@ -35,7 +35,7 @@ extern "C" void sub_1411a2ed0(Struct_1411a2ed0_png* png, PngInfo* info, unsigned
                 void* h = png->buffer;
                 info->valid = info->valid | 0x40;
                 info->freeMe = info->freeMe | 8;
-                info->unk90 = h;
+                info->histogram = h;
                 return;
             }
             msg = "Insufficient memory for hIST chunk data.";

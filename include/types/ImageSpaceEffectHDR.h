@@ -65,7 +65,7 @@ static_assert(offsetof(ImageSpaceEffectHDR, effectParams) == 0x28, "ImageSpaceEf
 static_assert(offsetof(ImageSpaceEffectHDR, effectTextures) == 0x40, "ImageSpaceEffectHDR layout");
 static_assert(offsetof(ImageSpaceEffectHDR, effectInputs) == 0x58, "ImageSpaceEffectHDR layout");
 static_assert(offsetof(ImageSpaceEffectHDR, effectOutput) == 0x70, "ImageSpaceEffectHDR layout");
-static_assert(offsetof(ImageSpaceEffectHDR, unk88) == 0x88, "ImageSpaceEffectHDR layout");
+static_assert(offsetof(ImageSpaceEffectHDR, usesDynamicResolution) == 0x88, "ImageSpaceEffectHDR layout");
 static_assert(offsetof(ImageSpaceEffectHDR, pad89) == 0x89, "ImageSpaceEffectHDR layout");
 static_assert(offsetof(ImageSpaceEffectHDR, pad8A) == 0x8A, "ImageSpaceEffectHDR layout");
 static_assert(offsetof(ImageSpaceEffectHDR, pad8C) == 0x8C, "ImageSpaceEffectHDR layout");

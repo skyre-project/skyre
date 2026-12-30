@@ -206,7 +206,7 @@ extern "C" void sub_140e08ce0(GFxStaticTextCharacter* self /* src: GUESS (medium
             (((Struct_140e08ce0_subObj*)subObj)->isGeometryBuilt) = 1;
             subObj = (Struct_140e07ff0*)(*(void**)&self->pHighlight);
         }
-        Struct_140e08ce0_subData* subData = (Struct_140e08ce0_subData*)subObj->unk48;  // src: GUESS (medium)
+        Struct_140e08ce0_subData* subData = (Struct_140e08ce0_subData*)subObj->geometry;  // src: GUESS (medium)
         if (subData && (subData->unk90 != 0 || subData->unkA8 != 0)) {
             GFxDrawingContext_Display((char*)&subObj->unk38, renderState, (__m128i*)&mat2x3, mat4x2.r, 0, 0);
         }

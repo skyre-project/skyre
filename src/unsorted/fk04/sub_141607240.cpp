@@ -28,10 +28,10 @@ extern "C" void sub_141607240(UI_Dialog* dialog /* src: GUESS (medium) */, Struc
     uint8_t enter = input->enter;
     input->enter = 0;
     if (enter) {
-        intptr_t idx = dialog->unk80;
+        intptr_t idx = dialog->selectedIndex;
         if (idx >= 0) {
-            char** begin = (char**)dialog->unk88;
-            char** end = (char**)dialog->unk90;
+            char** begin = (char**)dialog->buttonsBegin;
+            char** end = (char**)dialog->buttonsEnd;
             if ((size_t)idx < (size_t)(end - begin)) {
                 UIButtonControl* item = (UIButtonControl*)begin[idx];
                 if (item) {
@@ -45,7 +45,7 @@ extern "C" void sub_141607240(UI_Dialog* dialog /* src: GUESS (medium) */, Struc
     uint8_t up = input->unk38;
     input->unk38 = 0;
     if (up) {
-        int prev = dialog->unk80 - 1;
+        int prev = dialog->selectedIndex - 1;
         int target = 0;
         if (prev > 0) {
             target = prev;
@@ -57,9 +57,9 @@ extern "C" void sub_141607240(UI_Dialog* dialog /* src: GUESS (medium) */, Struc
     uint8_t down = input->down;
     input->down = 0;
     if (down) {
-        int next = dialog->unk80 + 1;
-        char** begin = (char**)dialog->unk88;
-        char** end = (char**)dialog->unk90;
+        int next = dialog->selectedIndex + 1;
+        char** begin = (char**)dialog->buttonsBegin;
+        char** end = (char**)dialog->buttonsEnd;
         int last = (int)(end - begin) - 1;
         if (next < last) {
             last = next;

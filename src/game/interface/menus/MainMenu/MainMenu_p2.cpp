@@ -339,7 +339,7 @@ BSEventNotifyControl MainMenu::ProcessEvent(const BSSystemEvent* event_ /* src: 
     SKD_FN(140958340);
     BSSystemEvent* event = (BSSystemEvent*)event_;  // EVID1 w10: the typed parameter, read as before
     Struct_140958340_self* self /* src: GUESS (high) */ = (Struct_140958340_self*)(&static_cast<BSTEventSinkT<BSSystemEvent>&>(*this));
-    int eventType = (event->unk10);  // src: GUESS (medium)
+    int eventType = (event->eventType);  // src: GUESS (medium)
     if (eventType == 0) {
         SendUIMessage_6eb60(g_pInterfaceStrings + 0xA8, 9, 1);
         return BSEventNotifyControl::kContinue;

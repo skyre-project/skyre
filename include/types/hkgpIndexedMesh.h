@@ -42,9 +42,9 @@ struct hkgpIndexedMesh : public hkgpAbstractMesh {
     int32_t unk38;                            // 38
     unsigned char _pad_3C[0x4];
     unsigned char unk40[0x10];                // 40
-    void* unk50;                              // 50
-    int32_t unk58;                            // 58
-    uint32_t unk5C;                           // 5C
+    void* buckets;                            // 50  // src: GUESS (confidence: low) (array of small arrays reserved to a fixed size)
+    int32_t bucketCount;                      // 58  // src: GUESS (confidence: low) (number of the small arrays)
+    uint32_t bucketCapacityAndFlags;          // 5C  // src: GUESS (confidence: low) (capacity in the low bits, sign bit means not owned)
     int32_t unk60;                            // 60
     unsigned char _pad_64[0x4];
     int32_t unk68;                            // 68
@@ -63,9 +63,9 @@ static_assert(offsetof(hkgpIndexedMesh, unk28) == 0x28, "hkgpIndexedMesh layout"
 static_assert(offsetof(hkgpIndexedMesh, unk30) == 0x30, "hkgpIndexedMesh layout");
 static_assert(offsetof(hkgpIndexedMesh, unk38) == 0x38, "hkgpIndexedMesh layout");
 static_assert(offsetof(hkgpIndexedMesh, unk40) == 0x40, "hkgpIndexedMesh layout");
-static_assert(offsetof(hkgpIndexedMesh, unk50) == 0x50, "hkgpIndexedMesh layout");
-static_assert(offsetof(hkgpIndexedMesh, unk58) == 0x58, "hkgpIndexedMesh layout");
-static_assert(offsetof(hkgpIndexedMesh, unk5C) == 0x5C, "hkgpIndexedMesh layout");
+static_assert(offsetof(hkgpIndexedMesh, buckets) == 0x50, "hkgpIndexedMesh layout");
+static_assert(offsetof(hkgpIndexedMesh, bucketCount) == 0x58, "hkgpIndexedMesh layout");
+static_assert(offsetof(hkgpIndexedMesh, bucketCapacityAndFlags) == 0x5C, "hkgpIndexedMesh layout");
 static_assert(offsetof(hkgpIndexedMesh, unk60) == 0x60, "hkgpIndexedMesh layout");
 static_assert(offsetof(hkgpIndexedMesh, unk68) == 0x68, "hkgpIndexedMesh layout");
 static_assert(offsetof(hkgpIndexedMesh, unk70) == 0x70, "hkgpIndexedMesh layout");

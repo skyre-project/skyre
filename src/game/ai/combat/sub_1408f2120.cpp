@@ -15,9 +15,9 @@ extern "C" void sub_1408f2120(Actor* self /* src: GUESS (high) */, float* outMin
     CombatController* subObj = self->combatController;  // src: GUESS (medium) sub-object pointer at +0x160; byte-offset access kept
     if (subObj) {
         Struct_140824a00* subData = (Struct_140824a00*)*(char**)&subObj->inventory;  // src: GUESS (medium) data block at +0x10
-        float limitMax = fCombatCoverRangeMaxBufferDistance + subData->unk1A4;  // src: GUESS (medium) upper limit
-        float vMin = subData->unk1A0 - fCombatCoverRangeMinBufferDistance;  // src: GUESS (medium) lower value before clamp
+        float limitMax = fCombatCoverRangeMaxBufferDistance + subData->optimalRangeMax;  // src: GUESS (medium) upper limit
+        float vMin = subData->optimalRangeMin - fCombatCoverRangeMinBufferDistance;  // src: GUESS (medium) lower value before clamp
         *outMin = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(vMin), _mm_set_ss(fCombatCoverMinimumRange)));
-        *outMax = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(subData->unk19C), _mm_set_ss(limitMax)));
+        *outMax = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(subData->maximumRange), _mm_set_ss(limitMax)));
     }
 }

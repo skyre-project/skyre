@@ -72,7 +72,7 @@ static_assert(offsetof(BSImagespaceShaderGreyScale, effectParams) == 0xB8, "BSIm
 static_assert(offsetof(BSImagespaceShaderGreyScale, effectTextures) == 0xD0, "BSImagespaceShaderGreyScale layout");
 static_assert(offsetof(BSImagespaceShaderGreyScale, effectInputs) == 0xE8, "BSImagespaceShaderGreyScale layout");
 static_assert(offsetof(BSImagespaceShaderGreyScale, effectOutput) == 0x100, "BSImagespaceShaderGreyScale layout");
-static_assert(offsetof(BSImagespaceShaderGreyScale, unk88) == 0x118, "BSImagespaceShaderGreyScale layout");
+static_assert(offsetof(BSImagespaceShaderGreyScale, usesDynamicResolution) == 0x118, "BSImagespaceShaderGreyScale layout");
 static_assert(offsetof(BSImagespaceShaderGreyScale, pad89) == 0x119, "BSImagespaceShaderGreyScale layout");
 static_assert(offsetof(BSImagespaceShaderGreyScale, pad8A) == 0x11A, "BSImagespaceShaderGreyScale layout");
 static_assert(offsetof(BSImagespaceShaderGreyScale, pad8C) == 0x11C, "BSImagespaceShaderGreyScale layout");

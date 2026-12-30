@@ -10,14 +10,14 @@
 
 
 struct Struct_1404a5840 {
-    uint8_t unk00;                            // 00  std::uint8_t
+    uint8_t targetType;                       // 00  std::uint8_t  // src: GUESS (confidence: medium) (passed as target type, decides how the target is read)
     unsigned char _pad_1[0x7];
-    uint64_t unk08;                           // 08  std::uint64_t
+    uint64_t target;                          // 08  std::uint64_t  // src: GUESS (confidence: medium) (handle, form or number depending on the target type)
     uint32_t unk10;                           // 10  std::uint32_t
     unsigned char _pad_14[0x4];
 };
 
 static_assert(sizeof(Struct_1404a5840) == 0x18, "Struct_1404a5840 layout");
-static_assert(offsetof(Struct_1404a5840, unk00) == 0x00, "Struct_1404a5840 layout");
-static_assert(offsetof(Struct_1404a5840, unk08) == 0x08, "Struct_1404a5840 layout");
+static_assert(offsetof(Struct_1404a5840, targetType) == 0x00, "Struct_1404a5840 layout");
+static_assert(offsetof(Struct_1404a5840, target) == 0x08, "Struct_1404a5840 layout");
 static_assert(offsetof(Struct_1404a5840, unk10) == 0x10, "Struct_1404a5840 layout");

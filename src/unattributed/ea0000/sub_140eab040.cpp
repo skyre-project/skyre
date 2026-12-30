@@ -46,16 +46,16 @@ extern "C" long long sub_140eab040(Struct_140eab040* self /* src: GUESS (medium)
 
     if (hasAxis2 || hasAxis1) {
         unsigned int i = 0;  // src: GUESS (low) loop counter
-        if (self->unk08) {
+        if (self->contourCount) {
             u64 idx = 0;  // src: GUESS (low) entry index
             do {
                 u64 blockIdx = idx >> 4;  // src: GUESS (low) 16 entries per block
                 u64 entryIdx = idx & 0xF;  // src: GUESS (low) index within block
-                char* blk = ((char**)self->unk20)[blockIdx];  // src: GUESS (low) entry block
+                char* blk = ((char**)self->contourPages)[blockIdx];  // src: GUESS (low) entry block
                 unsigned int* ent = (unsigned int*)&((void**)blk)[entryIdx];  // src: GUESS (low) current entry
                 unsigned int count = ent[1];  // src: GUESS (medium) run length
                 if (count > 2) {
-                    char** tab = (char**)self->unk40;  // src: GUESS (low) key table
+                    char** tab = (char**)self->pointPages;  // src: GUESS (low) key table
                     unsigned int startKey = ent[0];  // src: GUESS (low) first key of run
                     unsigned short* f = (unsigned short*)ARRAY_ELEMENT(Struct_140eab040_startKey_el, (tab[startKey >> 6]), (startKey & 0x3f));  // src: GUESS (low) run start record
                     unsigned int endKey = startKey + count - 1;  // src: GUESS (low) last key of run
@@ -64,25 +64,25 @@ extern "C" long long sub_140eab040(Struct_140eab040* self /* src: GUESS (medium)
                         ent[1] = count - 1;
                 }
                 idx = ++i;
-            } while ((unsigned long long)i < self->unk08);
+            } while ((unsigned long long)i < self->contourCount);
         }
 
         result = TessShape_ComputeBounds(self);
         if (hasAxis2) {
-            result = *(unsigned short*)&self->unkB2;
-            if (self->unkB6 > (short)result) {
+            result = *(unsigned short*)&self->minY;
+            if (self->maxY > (short)result) {
                 Tessellator_BuildScanlineEdgeFlags(self, 2);
-                short lowSecond = self->unkB2;  // src: GUESS (low) axis 2 lower bound
-                short highSecond = self->unkB6;  // src: GUESS (low) axis 2 upper bound
+                short lowSecond = self->minY;  // src: GUESS (low) axis 2 lower bound
+                short highSecond = self->maxY;  // src: GUESS (low) axis 2 upper bound
                 result = GFxGlyphFitter_computeLerpRamp(self, 2, self->unkC0,  // src: GUESS (low) divisor for axis 2
                                                         lowSecond + (highSecond - lowSecond) / 3, lowerCaseTop, upperCaseTop);
             }
         }
         if (hasAxis1) {
-            if (self->unkB6 > self->unkB2) {
+            if (self->maxY > self->minY) {
                 Tessellator_BuildScanlineEdgeFlags(self, 1);
-                short lowFirst = self->unkB0;  // src: GUESS (low) axis 1 lower bound
-                short highFirst = self->unkB4;  // src: GUESS (low) axis 1 upper bound
+                short lowFirst = self->minX;  // src: GUESS (low) axis 1 lower bound
+                short highFirst = self->maxX;  // src: GUESS (low) axis 1 upper bound
                 return GFxGlyphFitter_computeLerpRamp(self, 1, self->unkBC,  // src: GUESS (low) divisor for axis 1
                                                       lowFirst + (highFirst - lowFirst) / 3, 0, 0);
             }

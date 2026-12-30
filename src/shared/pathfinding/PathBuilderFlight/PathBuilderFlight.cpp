@@ -681,11 +681,11 @@ bool PathBuilderFlight::BuildFlightPath(void** pathState /* src: GUESS (low) */,
                 float dfltY = g_HighProcessData_ctor_float;  // src: GUESS (low)
                 float dfltZ = g_HighProcessData_ctor_float_2;  // src: GUESS (low)
 
-                char** listPtr = (char**)&ctxCur->unk90;  // src: GUESS (low)
+                char** listPtr = (char**)&ctxCur->pathPoints;  // src: GUESS (low)
                 IAllocatorFunctor_1404fb4c0 allocFunctor;  // src: GUESS (low)
                 allocFunctor.vtbl = vtbl_1417e16e8;
                 allocFunctor.alloc = listPtr;
-                unsigned int newIndex = ((unsigned (*)(unsigned* size, IAllocatorFunctor_1404fb4c0* alloc, unsigned cap, unsigned arg))BSTArrayBase_AddUninitialized)(&ctxCur->unkA0, &allocFunctor, ctxCur->unk98, 0x48);  // src: GUESS (low)
+                unsigned int newIndex = ((unsigned (*)(unsigned* size, IAllocatorFunctor_1404fb4c0* alloc, unsigned cap, unsigned arg))BSTArrayBase_AddUninitialized)(&ctxCur->pathPointCount, &allocFunctor, ctxCur->unk98, 0x48);  // src: GUESS (low)
                 allocFunctor.vtbl = vtbl_1417e1408;
 
                 if (newIndex != 0xFFFFFFFF) {
@@ -738,12 +738,12 @@ void PathBuilderFlight::PadSolution(void** navRef /* src: GUESS (medium) */, Str
     Struct_140502030_heightObj* heightObj;  // src: GUESS (medium)
 
     Struct_140502030* path = *pathRef;  // src: GUESS (medium)
-    unsigned pointCount = path->unkA0;  // src: GUESS (high)
+    unsigned pointCount = path->pathPointCount;  // src: GUESS (high)
     if (pointCount < 2)
         return;
 
     float extend = clearance + clearance;  // src: GUESS (medium)
-    char* points = (char*)path->unk90;  // src: GUESS (medium)
+    char* points = (char*)path->pathPoints;  // src: GUESS (medium)
     float* last = (float*)(points + 0x48 * (pointCount - 1));  // src: GUESS (high)
     float* prev = (float*)(points + 0x48 * (pointCount - 2));  // src: GUESS (high)
     float dx = last[0] - prev[0];
@@ -794,7 +794,7 @@ void PathBuilderFlight::PadSolution(void** navRef /* src: GUESS (medium) */, Str
     float recVal0 = NiPoint3_ZERO;  // src: GUESS (low)
     float recVal1 = g_HighProcessData_ctor_float;  // src: GUESS (low)
     float recVal2 = g_HighProcessData_ctor_float_2;  // src: GUESS (low)
-    Struct_140502030_arr* arr = (Struct_140502030_arr*)&pathAgain->unk90;  // src: GUESS (medium)
+    Struct_140502030_arr* arr = (Struct_140502030_arr*)&pathAgain->pathPoints;  // src: GUESS (medium)
     unsigned allocIdx;  // src: GUESS (medium)
     {
         AllocFunctor_140502030 f(((char*)arr));

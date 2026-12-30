@@ -125,7 +125,7 @@ MovementPathManagerAgentLoadedAreaMonitor* MovementPathManagerAgentLoadedAreaMon
     this->__vftable_IMovementPathManagerAgent_ = MovementPathManagerAgentLoadedAreaMonitor_vftable_IMovementPathManagerAgent;
     this->myID = 0;
     // 0x28 is past the known sizeof (0x28 prefix), so it stays a raw store
-    this->unk28 = 0;
+    this->pathingSolution = 0;
     return this;  // src: GUESS (low)
 }
 
@@ -133,7 +133,7 @@ MovementPathManagerAgentLoadedAreaMonitor* MovementPathManagerAgentLoadedAreaMon
 void MovementPathManagerAgentLoadedAreaMonitor::Destruct() {
     SKD_FN(1412275a0);
     // offset 0x28 is not declared in the header; kept as a raw access
-    volatile long* pathingSolution = (volatile long*)this->unk28;  // src: GUESS (medium)
+    volatile long* pathingSolution = (volatile long*)this->pathingSolution;  // src: GUESS (medium)
     (*(void**)this) = MovementPathManagerAgentLoadedAreaMonitor_vftable;
     this->__vftable_IMovementPathManagerAgent_ = MovementPathManagerAgentLoadedAreaMonitor_vftable_IMovementPathManagerAgent;
     if (pathingSolution && _InterlockedExchangeAdd(pathingSolution, -1) == 1) {
@@ -160,11 +160,11 @@ void MovementPathManagerAgentLoadedAreaMonitor::SetNewPath(long long aspRequest 
     // `this` is the IMovementPathManagerAgent sub-object at +0x18 (retail: MovementPathManagerAgentLoadedAreaMonitor's vtable for IMovementPathManagerAgent, slot 0x2); the object is `outer`
     MovementPathManagerAgentLoadedAreaMonitor* outer = reinterpret_cast<MovementPathManagerAgentLoadedAreaMonitor*>(reinterpret_cast<char*>(this) - 0x18);
     long long newPtr = *refSlot;  // src: GUESS (medium)
-    volatile long* oldPtr = (*(volatile long**)&outer->unk28);  // src: GUESS (medium)
+    volatile long* oldPtr = (*(volatile long**)&outer->pathingSolution);  // src: GUESS (medium)
     if ((volatile long*)newPtr != oldPtr) {
         if (newPtr)
             _InterlockedIncrement((volatile long*)newPtr);
-        (*(long long*)&outer->unk28) = newPtr;
+        (*(long long*)&outer->pathingSolution) = newPtr;
         if (oldPtr) {
             // Slot +0x10 is not a header member here (inside _pad_8), so the raw offset stays.
             unsigned int refs = (unsigned int)_InterlockedExchangeAdd(oldPtr, -1);
@@ -252,11 +252,11 @@ long long MovementPathManagerAgentLoadedAreaMonitor::ClearPath() {
     // `this` is the IMovementPathManagerAgent sub-object at +0x18 (retail: MovementPathManagerAgentLoadedAreaMonitor's vtable for IMovementPathManagerAgent, slot 0x6); the object is `outer`
     MovementPathManagerAgentLoadedAreaMonitor* outer = reinterpret_cast<MovementPathManagerAgentLoadedAreaMonitor*>(reinterpret_cast<char*>(this) - 0x18);
     // +0x10 holds a refcounted pointer; it falls in the header's _pad_8 range, so offset access is kept.
-    volatile long* refCounter = (*(volatile long**)&outer->unk28);  // src: GUESS (medium)
+    volatile long* refCounter = (*(volatile long**)&outer->pathingSolution);  // src: GUESS (medium)
     s64 prevCount = 0;  // src: GUESS (medium)
     if (refCounter) {
         // Clear the slot before dropping the reference.
-        outer->unk28 = nullptr;
+        outer->pathingSolution = nullptr;
         prevCount = (unsigned int)_InterlockedExchangeAdd(refCounter, -1);
         if ((int)prevCount == 1) {
             // Last reference: tear down and free the object.
@@ -271,7 +271,7 @@ long long MovementPathManagerAgentLoadedAreaMonitor::ClearPath() {
 // Scalar deleting dtor for MovementPathManagerAgentLoadedAreaMonitor: resets vptrs, releases refcounted member at +0x28, base dtor, optional free.
 MovementPathManagerAgentLoadedAreaMonitor* MovementPathManagerAgentLoadedAreaMonitor::DeletingDtor(unsigned int freeSelf /* src: GUESS (medium) */) {
     SKD_FN(141227a70);
-    volatile long* refCount = (volatile long*)this->unk28;  // src: GUESS (medium) +0x28 is not in the header
+    volatile long* refCount = (volatile long*)this->pathingSolution;  // src: GUESS (medium) +0x28 is not in the header
     (*(void**)this) = MovementPathManagerAgentLoadedAreaMonitor_vftable;
     this->__vftable_IMovementPathManagerAgent_ = MovementPathManagerAgentLoadedAreaMonitor_vftable_IMovementPathManagerAgent;
     if (refCount && _InterlockedExchangeAdd(refCount, -1) == 1) {
@@ -288,14 +288,14 @@ MovementPathManagerAgentLoadedAreaMonitor* MovementPathManagerAgentLoadedAreaMon
 // sub_141227a00: tail-calls virtual slot +0x68 on writer with (writer, (char*)a1 + 0x28)
 int64_t MovementPathManagerAgentLoadedAreaMonitor::SaveGame_141227a00(PathingStreamSaveGame* writer /* src: GUESS (high) */) {
     SKD_FN(141227a00);
-    return ((int64_t (*)(void*, void*))(*(PathingStreamSaveGame_vtbl**)(writer))->DoWritePathingSolution)(writer, &this->unk28);
+    return ((int64_t (*)(void*, void*))(*(PathingStreamSaveGame_vtbl**)(writer))->DoWritePathingSolution)(writer, &this->pathingSolution);
 }
 
 // sub_141227a20  name: MovementPathManagerAgentLoadedAreaMonitor::LoadGame  // src: LE_MAP (by vtable slot, confidence: high: slot 0xc of MovementAgent; the LE vtable of the class has the same number of slots and this function there; 13 of 13 other sourced functions in this slot have the name)
 // Forwards (reader, (char*)a1 + 0x28) to virtual function +0x70 on reader.
 int64_t MovementPathManagerAgentLoadedAreaMonitor::LoadGame_141227a20(PathingStreamLoadGame* reader /* src: GUESS (high) */) {
     SKD_FN(141227a20);
-    return ((int64_t (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(reader))->DoReadPathingSolution)(reader, &this->unk28);
+    return ((int64_t (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(reader))->DoReadPathingSolution)(reader, &this->pathingSolution);
 }
 
 // sub_141227650  name: MovementPathManagerAgentLoadedAreaMonitor::GetLoadedAreaName  // src: GUESS (confidence: medium) (function-local static BSFixedString "Loaded Area Monitor")

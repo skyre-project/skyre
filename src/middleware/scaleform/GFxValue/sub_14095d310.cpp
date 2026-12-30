@@ -71,21 +71,21 @@ extern "C" unsigned int sub_14095d310() {
     g_MainMenu_dtor_57fd0_ptr = (char*)msg;
 
     unsigned int len = 0x48;
-    char* oldData = (char*)msg->unk10;
-    unsigned short cap = msg->unk1A;
+    char* oldData = (char*)msg->messageText;
+    unsigned short cap = msg->textCapacity;
     char* curData = oldData;
     char* newData = oldData;
     unsigned int reqCap = 0x49;
 
     if (cap < 0x49u) {
         void* alloc = MMAlloc(0x49);
-        msg->unk10 = alloc;
+        msg->messageText = alloc;
         unsigned int actualCap = alloc ? 0x49u : 0u;
         cap = actualCap;
-        msg->unk1A = actualCap;
+        msg->textCapacity = actualCap;
         if (actualCap < reqCap)
             reqCap = actualCap;
-        curData = (char*)msg->unk10;
+        curData = (char*)msg->messageText;
         newData = curData;
         if (reqCap <= 0x48u)
             len = reqCap - 1;
@@ -93,7 +93,7 @@ extern "C" unsigned int sub_14095d310() {
 
     if (curData) {
         if (cap < 1u) {
-            msg->unk18 = 0;
+            msg->textLength = 0;
         } else {
             const char* src = str_ToDownloadAndActivateCreationsLaterVisit;
             if (curData > src && curData <= src + len) {
@@ -101,12 +101,12 @@ extern "C" unsigned int sub_14095d310() {
             } else if (curData != src) {
                 crt_memcpy_s_0c240(curData, cap, src, len);
             }
-            ((char*)msg->unk10)[len] = 0;
+            ((char*)msg->messageText)[len] = 0;
             unsigned short finalLen = 0xFFFF;
             if (len <= 0xFFFFu)
                 finalLen = len;
-            msg->unk18 = finalLen;
-            newData = (char*)msg->unk10;
+            msg->textLength = finalLen;
+            newData = (char*)msg->messageText;
         }
         if (oldData != newData && oldData) {
             MMFree(oldData);
@@ -118,11 +118,11 @@ extern "C" unsigned int sub_14095d310() {
 
     CallbackObj* cb = new CallbackObj();
     Struct_14095d040* m = (Struct_14095d040*)g_MainMenu_dtor_57fd0_ptr;
-    CallbackObj* oldCb = (CallbackObj*)m->unk40;
+    CallbackObj* oldCb = (CallbackObj*)m->callback;
     if (cb != oldCb) {
         if (cb)
             _InterlockedIncrement(&cb->refCount);
-        m->unk40 = cb;
+        m->callback = cb;
         if (oldCb && _InterlockedExchangeAdd(&oldCb->refCount, -1) == 1) {
             (*(void (**)(CallbackObj*, unsigned int))(*(void***)oldCb))(oldCb, 1);
         }

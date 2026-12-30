@@ -29,30 +29,30 @@ extern "C" __int64 sub_1408759b0(Struct_1408756c0* buf /* src: GUESS (high) */, 
     unsigned int oldSize;  // src: GUESS (medium) (size before the append)
     __int64 result;  // src: GUESS (high) (value that was appended)
 
-    newSize = buf->unk0C + 8;
-    if (newSize > buf->unk08) {
-        oldData = (Opaque_1408759b0_newData*)buf->unk00;
+    newSize = buf->usedSize + 8;
+    if (newSize > buf->capacity) {
+        oldData = (Opaque_1408759b0_newData*)buf->buffer;
         newCap = 0x10;
         if (2 * newSize > 0x10)
             newCap = 2 * newSize;
-        buf->unk08 = newCap;
+        buf->capacity = newCap;
         // MemoryManager (sub_140cde810 one-time init, sub_140cde250 alloc, sub_140cde6a0 free)
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         newData = (Opaque_1408759b0_newData*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, newCap, 0, 0);
-        buf->unk00 = newData;
+        buf->buffer = newData;
         if (oldData) {
-            if (buf->unk0C) {
+            if (buf->usedSize) {
                 if (!newData) {
                     *_errno() = 0x16;
                     goto LABEL_13;
                 }
-                if (buf->unk08 < buf->unk0C) {
-                    crt_memset(newData, 0, buf->unk08);
+                if (buf->capacity < buf->usedSize) {
+                    crt_memset(newData, 0, buf->capacity);
                     *_errno() = 0x22;
                     goto LABEL_13;
                 }
-                crt_memcpy(newData, oldData, buf->unk0C);
+                crt_memcpy(newData, oldData, buf->usedSize);
             }
         LABEL_14:
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -66,9 +66,9 @@ extern "C" __int64 sub_1408759b0(Struct_1408756c0* buf /* src: GUESS (high) */, 
         goto LABEL_14;
     }
 LABEL_done:
-    oldSize = buf->unk0C;
-    buf->unk0C = newSize;
+    oldSize = buf->usedSize;
+    buf->usedSize = newSize;
     result = *value;
-    *(__int64*)((char*)buf->unk00 + oldSize) = *value;
+    *(__int64*)((char*)buf->buffer + oldSize) = *value;
     return result;
 }

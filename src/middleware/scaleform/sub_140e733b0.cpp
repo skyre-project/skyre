@@ -55,11 +55,11 @@ extern "C" long long* sub_140e733b0(Struct_140e6ed20* table /* src: GUESS (mediu
         Ent* ents = (Ent*)((Struct_140e733b0_v24*)newTable)->unk10;
         for (unsigned long long i = 0; i < cap; ++i) ents[i].next = -2;
     }
-    if (table->unk00) {
-        long long cnt = *(long long*)&((Struct_140e6d4d0*)table->unk00)->unk08 + 1;
+    if (table->batchTable) {
+        long long cnt = *(long long*)&((Struct_140e6d4d0*)table->batchTable)->hashMask + 1;
         unsigned long long off = 0;
         do {
-            Ent* old = (Ent*)((long long)table->unk00 + 0x10 + off);
+            Ent* old = (Ent*)((long long)table->batchTable + 0x10 + off);
             if (old->next != -2) {
                 unsigned long long key = old->d[0];
                 unsigned long long h = (unsigned long long)*(unsigned int*)&old->d[1] ^ (key >> 6);
@@ -104,8 +104,8 @@ extern "C" long long* sub_140e733b0(Struct_140e6ed20* table /* src: GUESS (mediu
             off += 0x40;
             --cnt;
         } while (cnt);
-        ((void (*)(void*, long long))(*(void***)GMemory_pGlobalHeap)[0x60 / 8])(GMemory_pGlobalHeap, (long long)table->unk00);
+        ((void (*)(void*, long long))(*(void***)GMemory_pGlobalHeap)[0x60 / 8])(GMemory_pGlobalHeap, (long long)table->batchTable);
     }
-    table->unk00 = newTable;
+    table->batchTable = newTable;
     return (long long*)newTable;
 }

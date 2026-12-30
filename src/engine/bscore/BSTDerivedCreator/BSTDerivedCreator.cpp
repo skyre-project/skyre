@@ -2342,7 +2342,7 @@ IPackageData* BSTDerivedCreator::Create_BGSPackageDataFloat() {
     pkgData = (BGSPackageDataFloat*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (low)
     if (pkgData) {
         // zero payload, then install vtable pointer
-        pkgData->unk08 = 0;
+        pkgData->nameAndFlags = 0;
         *(char**)pkgData = BGSPackageDataFloat_vftable;
         *(unsigned*)pkgData->unk10 = 0;
     }
@@ -2475,7 +2475,7 @@ IPackageData* BSTDerivedCreator::CreateImpl_BGSPackageDataRef() {
                 innerObj = ((char* (*)(char* rawBlock /* src: GUESS (medium) (raw block to wrap) */))PackageTarget_ctor)((char*)innerRaw);
             else
                 innerObj = 0;
-            (*(char**)&pkgRef->unk18) = innerObj;
+            (*(char**)&pkgRef->packageTarget) = innerObj;
             (*(void**)pkgRef) = BGSPackageDataRef_vftable;
             pkgRef->unk08 = BGSPackageDataRef_vftable_IPackageData;
         } else {
@@ -5261,7 +5261,7 @@ MovementAgent* BSTDerivedCreator::CreateImpl_MovementHandlerAgentDirectControl()
     ((Struct_1407a26d0_handler*)handler)->unk18 = MovementHandlerAgentDirectControl_vftable_IMovementHandlerAgent;
     handler->stateMovementDirectionEulerX = NiPoint3_ZERO;
     handler->stateMovementDirectionEulerY = g_HighProcessData_ctor_float;
-    handler->unk28 = g_HighProcessData_ctor_float_2;
+    handler->movementDirectionEulerZ = g_HighProcessData_ctor_float_2;
     *(int*)&handler->stateMovementSpeedMult = 0;
     handler->stateMovementRotationSpeedMult.x = NiPoint3_ZERO;
     handler->stateMovementRotationSpeedMult.y = g_HighProcessData_ctor_float;
@@ -5309,7 +5309,7 @@ MovementAgent* BSTDerivedCreator::CreateImpl_MovementHandlerAgentPlayerControls(
         agent->registerInterface = 0;
         BSReadWriteLock_ctor((unsigned int*)&agent->lock[0]);  // src: GUESS (low)
         agent->inputType = 0;
-        agent->unk40 = 0;
+        agent->inputHistory = 0;
         *(unsigned int*)&agent->controllerDampenTime = fControllerDampenTime_Controls;
         agent->freezeDirectionOnLargeDelta = bFreezeDirectionOnLargeDelta_Controls;
         return (MovementAgent*)(agent);  // src: GUESS (low)
@@ -9837,8 +9837,8 @@ CombatObject* BSTDerivedCreator::CreateImpl_CombatPathingDebugData() {
     // final vtable pointer
     *(void**)obj = CombatPathingDebugData_vftable;
     // sub-object constructors, scoped so their destructors run immediately
-    { Blk b((char*)&obj->unk10); }
-    { Blk b((char*)&obj->unk28); }
+    { Blk b((char*)&obj->pathSegments); }
+    { Blk b((char*)&obj->pathPoints); }
     { Blk b((char*)&obj->pathDataArray); }
     obj->request = 0;
     obj->flags = 0;
@@ -10300,7 +10300,7 @@ MovementAgent* BSTDerivedCreator::CreateImpl_MovementAgentActorState() {
     ((Struct_1407a39d0_agent*)state)->unk18 = MovementAgentActorState_vftable_IMovementPlannerAgent;
     *(void**)&static_cast<IMovementSetState&>(*state) = MovementAgentActorState_vftable_IMovementSetState;
     *(void**)&static_cast<IMovementQueryState&>(*state) = MovementAgentActorState_vftable_IMovementQueryState;
-    state->unk30 = 0;
+    state->currentFaceTargetType = 0;
     state->currentFaceTargetPoint.x = NiPoint3_INFINITY_POINT3;
     state->currentFaceTargetPoint.y = g_ConstructElem34Range_float;
     state->currentFaceTargetPoint.z = g_ConstructElem34Range_float_2;
@@ -10651,13 +10651,13 @@ MovementArbiter* BSTDerivedCreator::CreateImpl_MovementPostUpdateArbiter() {
         (*(void**)arbiter) = MovementPostUpdateArbiter_vftable;  // vtable
         *(void**)&static_cast<IMovementQueryDeltas&>(*arbiter) = MovementPostUpdateArbiter_vftable_IMovementQueryDeltas;
         arbiter->stateMovementRotationX = NiPoint3_ZERO;
-        arbiter->unk24 = g_HighProcessData_ctor_float;
-        arbiter->unk28 = g_HighProcessData_ctor_float_2;
-        *(int*)&arbiter->unk2C = 0;
+        arbiter->stateMovementRotationY = g_HighProcessData_ctor_float;
+        arbiter->stateMovementRotationZ = g_HighProcessData_ctor_float_2;
+        *(int*)&arbiter->stateMovementSpeed = 0;
         arbiter->stateRotationSpeedX = NiPoint3_ZERO;
         arbiter->stateRotationSpeedY = g_HighProcessData_ctor_float;
-        arbiter->unk38 = g_HighProcessData_ctor_float_2;
-        arbiter->unk3C = NiPoint3_ZERO;
+        arbiter->stateRotationSpeedZ = g_HighProcessData_ctor_float_2;
+        arbiter->stateLastLocationX = NiPoint3_ZERO;
         arbiter->stateLastLocationY = g_HighProcessData_ctor_float;
         arbiter->stateLastLocationZ = g_HighProcessData_ctor_float_2;
         arbiter->stateLastOrientation.x = NiPoint3_ZERO;
@@ -10665,12 +10665,12 @@ MovementArbiter* BSTDerivedCreator::CreateImpl_MovementPostUpdateArbiter() {
         arbiter->stateLastOrientation.z = g_HighProcessData_ctor_float_2;
         *(int*)&arbiter->stateLastFrameDelta = 0;
         arbiter->stateMovementRotationX = NiPoint3_ZERO;
-        arbiter->unk24 = g_HighProcessData_ctor_float;
-        arbiter->unk28 = g_HighProcessData_ctor_float_2;
-        *(int*)&arbiter->unk2C = 0;
+        arbiter->stateMovementRotationY = g_HighProcessData_ctor_float;
+        arbiter->stateMovementRotationZ = g_HighProcessData_ctor_float_2;
+        *(int*)&arbiter->stateMovementSpeed = 0;
         arbiter->stateRotationSpeedX = NiPoint3_ZERO;
         arbiter->stateRotationSpeedY = g_HighProcessData_ctor_float;
-        arbiter->unk38 = g_HighProcessData_ctor_float_2;
+        arbiter->stateRotationSpeedZ = g_HighProcessData_ctor_float_2;
         arbiter->registerInterface = 0;
         return arbiter;  // src: GUESS (low)
     }
@@ -10708,7 +10708,7 @@ MovementAgent* BSTDerivedCreator::CreateImpl_MovementPathManagerAgentStaticAvoid
     // zero the state fields
     agent->myID = 0;
     agent->registerInterface = 0;
-    MovementSampleTrail_ctor(&agent->unk40[0]);  // src: GUESS (low)
+    MovementSampleTrail_ctor(&agent->sampleTrail[0]);  // src: GUESS (low)
     agent->avoidNodeCapacity = 0x80000000;
     BSTArrayBase_ctor((char*)&agent->avoidNodesSize);  // src: GUESS (low)
     agent->request = 0;
@@ -10964,7 +10964,7 @@ MovementAgent* BSTDerivedCreator::CreateImpl_MovementAgentPathFollowerFlight() {
     ((MovementAgentPathFollowerFlight*)self)->__vftable_IMovementPathManagerAgent_ = MovementAgentPathFollowerFlight_vftable_IMovementPathManagerAgent;
     ((MovementAgentPathFollowerFlight*)self)->__vftable_IMovementQueryPathFollowing_ = MovementAgentPathFollowerFlight_vftable_IMovementQueryPathFollowing;
     ((MovementAgentPathFollowerFlight*)self)->__vftable_IMovementQueryFlight_ = MovementAgentPathFollowerFlight_vftable_IMovementQueryFlight;
-    *(void**)&self->unk38 = 0;
+    *(void**)&self->followState = 0;
     self->request = 0;
     self->path = 0;
     *(void**)&self->approximateSolutionDistance = 0;
@@ -11309,16 +11309,16 @@ MovementArbiter* BSTDerivedCreator::CreateImpl_MovementTweenerArbiter() {
         ((MovementTweenerArbiter*)arbiter)->__vftable_IMovementQueryTweener_ = MovementTweenerArbiter_vftable_IMovementQueryTweener;
         *(unsigned long long*)&arbiter->unk4C = 0;
         arbiter->unk54 = 0;
-        arbiter->unk80 = 0;
-        *(unsigned int*)&arbiter->unk88 = 0;
-        *(unsigned long long*)&arbiter->unkB4 = 0;
+        arbiter->inputTranslation = 0;
+        *(unsigned int*)&arbiter->inputTranslationZ = 0;
+        *(unsigned long long*)&arbiter->initialTranslationX = 0;
         arbiter->unkBC = 0;
         arbiter->stateLastFrameSpeedVector.x = NiPoint3_ZERO;
         arbiter->stateLastFrameSpeedVector.y = g_HighProcessData_ctor_float;
         arbiter->stateLastFrameSpeedVector.z = g_HighProcessData_ctor_float_2;
         *(unsigned int*)&arbiter->stateLastFrameRotationSpeed = 0;
-        NiTransform_MakeIdentity((char*)&arbiter->unk90[0]);  // src: GUESS (low)
-        ZeroInit_0x78((char*)&arbiter->unkD4[0]);  // src: GUESS (low)
+        NiTransform_MakeIdentity((char*)&arbiter->initialTransform[0]);  // src: GUESS (low)
+        ZeroInit_0x78((char*)&arbiter->movementCorrection[0]);  // src: GUESS (low)
         arbiter->myID = 0;
         Struct_1412306f0_subobj* subobj = (Struct_1412306f0_subobj*)&arbiter->agentsA;  // src: GUESS (low) embedded sub-object at +0x160
         BSTArrayHeapAllocator_ctor((char*)subobj);

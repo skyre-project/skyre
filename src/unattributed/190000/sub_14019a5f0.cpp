@@ -50,8 +50,8 @@ struct TagScope {
 extern "C" Struct_14019a5f0* sub_14019a5f0(Struct_14019a5f0* table /* src: GUESS (medium) */, unsigned count /* src: GUESS (high) */) {
     TagScope tag;  // src: GUESS (low)
     // header: entry count at +0x10 is zeroed before allocation
-    table->unk10 = 0;
-    table->unk00 = count;
+    table->slotCount = 0;
+    table->slotCapacity = count;
     u64 byteSize = (unsigned long long)count * 0x10ull;  // src: GUESS (high)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -68,7 +68,7 @@ extern "C" Struct_14019a5f0* sub_14019a5f0(Struct_14019a5f0* table /* src: GUESS
     } else {
         entries = 0;
     }
-    *(void**)&table->unk08 = entries;
-    table->unk04 = TlsAlloc();
+    *(void**)&table->slots = entries;
+    table->tlsIndex = TlsAlloc();
     return table;  // src: GUESS (low)
 }

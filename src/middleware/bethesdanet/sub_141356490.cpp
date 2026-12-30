@@ -100,7 +100,7 @@ struct ErrorBuf {
 extern "C" uint64_t* sub_141356490(uint64_t* self /* src: GUESS (medium) */, uint64_t* out /* src: GUESS (medium) */, Struct_14134a900* httpReply /* src: GUESS (medium) */) {
     char* jsonNode = (char*)out;
     bnet_Mods_CollectionRequest_StoreErrorMessage(self, (char*)httpReply);
-    long long mappedError = bnet_Mods_MapError(httpReply->unk0C, httpReply->unk10, httpReply->unk1E30);
+    long long mappedError = bnet_Mods_MapError(httpReply->status, httpReply->errorCode, httpReply->errorContext);
     if (bnet_HttpResponse_HasError((char*)httpReply)) {
         (*(void (**)(uint64_t*, uint64_t*, long long))(*self + 0x20))(self, out, mappedError);
     } else {

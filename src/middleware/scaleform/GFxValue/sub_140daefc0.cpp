@@ -28,8 +28,8 @@ extern "C" double GASValue_ToNumber(Val* v, GASEnvironment* env);  // 140d0e090
 
 extern "C" void sub_140daefc0(GASEnvironment* environment, GVClass_141a327d8* object /* src: GUESS (low) */, double* out /* src: GUESS (medium) */) {
     char vals[2][32];  // retail: ONE array rsp+0x20 .. +0x60, destroyed back to front (+96 lea rdi,[rsp+0x60])
-    char* objectInterface = (char*)&object->unk20;
-    Struct_140dad2b0* unk20 = (Struct_140dad2b0*)object->unk20;
+    char* objectInterface = (char*)&object->objectInterface;
+    Struct_140dad2b0* unk20 = (Struct_140dad2b0*)object->objectInterface;
     Struct_140daefc0_v6* globalContext = (Struct_140daefc0_v6*)(*(int64_t*)&environment->StringContext_pContext);
     vals[0][0] = 0;
     vals[1][0] = 0;

@@ -46,9 +46,9 @@ extern "C" long long sub_140ce5570(Struct_140ce4c40* self /* src: GUESS (medium)
     if (CompactingStore_Store_Allocate(self, a2, a3, &hg.p, (unsigned long long)size, alignment, nullptr, true, true)) {
         {
             // Lock guards the thread-id marker and the arena trim below.
-            SpinLockGuard slg((volatile long*)&self->unk08);  // src: GUESS (medium)
+            SpinLockGuard slg((volatile long*)&self->lock);  // src: GUESS (medium)
             self->currentThread = GetCurrentThreadId();
-            CompactingStore_Store_RequestCompact(self, self->unk258 - self->unk10);
+            CompactingStore_Store_RequestCompact(self, self->reserveEnd - self->reserveStart);
             self->currentThread = 0;
         }
         volatile long* handle = hg.p;  // src: GUESS (medium)

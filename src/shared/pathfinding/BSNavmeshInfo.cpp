@@ -673,7 +673,7 @@ void BSNavmeshInfo::RemoveAdjacentMeshByIndex(unsigned short index /* src: GUESS
     SKD_FN(1411eabd0);
     Struct_1404c5d80* self = (Struct_1404c5d80*)this;
     if (self->adjacentMeshesA) {
-        unsigned short count = self->unk22;  // src: GUESS (high)
+        unsigned short count = self->adjacentMeshCount;  // src: GUESS (high)
         if (index < count) {
             unsigned short newCount = count - 1;  // src: GUESS (medium)
             char* newData = 0;  // src: GUESS (medium)
@@ -696,7 +696,7 @@ void BSNavmeshInfo::RemoveAdjacentMeshByIndex(unsigned short index /* src: GUESS
                 MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
             MemoryManager_Instance_cbuffer.Deallocate(oldData, false);  // MemoryManager::Deallocate
             self->adjacentMeshesA = newData;
-            self->unk22 = newCount;
+            self->adjacentMeshCount = newCount;
         }
     }
 }

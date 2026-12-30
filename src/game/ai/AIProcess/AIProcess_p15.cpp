@@ -1870,10 +1870,10 @@ void AIProcess::UpdateMiddleHigh(Actor* subjectActor /* src: GUESS (low) */, flo
                     Struct_140464650* furnitureItem = (Struct_140464650*)Actor_GetBestFood(subjectActor);
                     if (furnitureItem) {
                         ExtraDataList* extraInfo = nullptr;
-                        Struct_14072c6b0* itemInfo = furnitureItem->unk08;
+                        Struct_14072c6b0* itemInfo = furnitureItem->extraLists;
                         if (itemInfo)
                             extraInfo = (ExtraDataList*)itemInfo->unk00;
-                        Actor_Eat(subjectActor, furnitureItem->unk00, extraInfo);
+                        Actor_Eat(subjectActor, furnitureItem->item, extraInfo);
                         this->AddToProcedureIndexRunning(subjectActor, 1);
                     }
                     keepGoing = false;
@@ -2835,9 +2835,9 @@ void AIProcess::ProcessEat_MiddleHigh(char* actor, char* refArg /* src: GUESS (m
     // no target left: hand the package target on and drain the candidate list
     if (pkgTarget) {
         ExtraDataList* extra = nullptr;  // src: GUESS (low) (second package target pointer)
-        if (char** p = (char**)pkgTarget->unk08)  // src: GUESS (low) (package target pair)
+        if (char** p = (char**)pkgTarget->extraLists)  // src: GUESS (low) (package target pair)
             extra = (ExtraDataList*)*p;
-        Actor_Eat((Actor*)actor, pkgTarget->unk00, extra);
+        Actor_Eat((Actor*)actor, pkgTarget->item, extra);
     }
     AIProcess_SetCurrentActionComplete(this, true);
     {

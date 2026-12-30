@@ -58,9 +58,9 @@ struct Node {
 void BSFaceGenUtils::DuplicateFaceTintData(Struct_1403be3c0* src, clib::BSTArray<void>* dest) {
     SKD_FN(14043cc90);
     unsigned index = 0;  // src: GUESS (medium)
-    if (src->unk10 != 0) {
+    if (src->tintMaskCount != 0) {
         do {
-            Struct_14043cc90_srcNode* srcNode = (Struct_14043cc90_srcNode*)((long long**)src->unk00)[index];  // src: GUESS (medium)
+            Struct_14043cc90_srcNode* srcNode = (Struct_14043cc90_srcNode*)((long long**)src->tintMasks)[index];  // src: GUESS (medium)
             Node* copy = new Node();  // src: GUESS (medium)
             copy->a = srcNode->unk00;
             copy->b = srcNode->unk08;
@@ -74,6 +74,6 @@ void BSFaceGenUtils::DuplicateFaceTintData(Struct_1403be3c0* src, clib::BSTArray
             }
             if (slot != 0xffffffff) ((long long*)dest->data)[slot] = (long long)copy;
             ++index;
-        } while (index < src->unk10);
+        } while (index < src->tintMaskCount);
     }
 }

@@ -125,7 +125,7 @@ StructArrayImplementation* StructArrayImplementation__Object::Destruct_140c5e0e0
         crt_global_delete(self, 0x20);
         return self;
     }
-    unsigned short rawSize = self->unk08;  // src: GUESS (medium)
+    unsigned short rawSize = self->allocatedSize;  // src: GUESS (medium)
     unsigned int size;  // src: GUESS (medium)
     if (rawSize == 0xFFFF)
         size = 0x20;
@@ -376,7 +376,7 @@ int StructArrayImplementation__Object::ContainsKey(__int64 context /* src: GUESS
 long long StructArrayImplementation__Object::ForEachElement(long long value /* src: GUESS (low) */, Opaque_140c61780_ctx* ctx /* src: GUESS (low) */) {
     SKD_FN(140c61780);
     StructArrayImplementation* impl = this->impl;  // src: GUESS (medium) // header has no member at 0x20, so the chain stays byte-addressed
-    Struct_140c61780_obj20* obj20 = (Struct_140c61780_obj20*)*(char**)&impl->unk20;  // src: GUESS (low) // accessed as a pointer chain, no header member
+    Struct_140c61780_obj20* obj20 = (Struct_140c61780_obj20*)*(char**)&impl->elementClass;  // src: GUESS (low) // accessed as a pointer chain, no header member
     Struct_140c61780_node* node = obj20->unk10;  // src: GUESS (low) // accessed as a pointer chain, no header member
     Opaque_140c5ec50_owner* child = (Opaque_140c5ec50_owner*)node->unk10;  // src: GUESS (low) // passed on to sub_140c617b0
     hkDataWorldDict_ObjectTracker_intern(child, value, ctx);  // src: GUESS (low)

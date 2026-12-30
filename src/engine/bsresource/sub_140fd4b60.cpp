@@ -54,10 +54,10 @@ extern "C" bool sub_140fd4b60(Struct_140fd4b60_self* self, unsigned* key /* src:
     } else {
         unsigned spins = 0;  // src: GUESS (medium) (spin counter before Sleep(1))
         entry = nullptr;
-        int lockWord = cacheTable->unk1C;  // src: GUESS (medium) (reader count / lock word)
+        int lockWord = cacheTable->lockState;  // src: GUESS (medium) (reader count / lock word)
         for (;;) {
             int expected = lockWord & 0x7FFFFFFF;  // src: GUESS (medium) (CAS expected value)
-            int got = _InterlockedCompareExchange((volatile long*)&cacheTable->unk1C, expected + 1, expected);  // src: GUESS (medium) (CAS result)
+            int got = _InterlockedCompareExchange((volatile long*)&cacheTable->lockState, expected + 1, expected);  // src: GUESS (medium) (CAS result)
             lockWord = got;
             if (got == expected) break;
             if (spins >= 10000) {
@@ -71,21 +71,21 @@ extern "C" bool sub_140fd4b60(Struct_140fd4b60_self* self, unsigned* key /* src:
         if (probe) {
             Struct_140fd4010* hit = (Struct_140fd4010*)*probe;  // src: GUESS (medium) (candidate entry)
             if (hit && (char*)hit != BSResource_QTombstone_deadbeef && hit->unk08 == key[2] && hit->unk00 == *(unsigned long long*)key) {
-                _InterlockedIncrement((volatile long*)&hit->unk0C);
+                _InterlockedIncrement((volatile long*)&hit->refCount);
                 entry = (Struct_140fd6a60*)hit;
-                ++cacheTable->unk14;
+                ++cacheTable->hitCount;
             }
         }
         _mm_mfence();
-        _InterlockedDecrement((volatile long*)&cacheTable->unk1C);
+        _InterlockedDecrement((volatile long*)&cacheTable->lockState);
         if (!entry) {
             Builder builder;  // src: GUESS (medium) (scoped builder for a new entry)
             long long tmp = 0;  // src: GUESS (low) (out-value of sub_140ec8700, passed to sub_140ec87d0)
             if (BSResource_BPlusTree_Cursor_RefreshEntry((BPlusTreeCursorState*)builder.b, key, &tmp)) {
                 entry = (Struct_140fd6a60*)BSResource_ConcurrentCache_GetOrCreate(cacheTable, key);
-                if (!entry->unk20) {
+                if (!entry->stream) {
                     int slotIndex;  // src: GUESS (low) (out-index for sub_140ec87d0)
-                    BSResource_CreateEntryStream((BPlusTreeCursorState*)builder.b, (void*)tmp, &entry->unk20, &slotIndex);
+                    BSResource_CreateEntryStream((BPlusTreeCursorState*)builder.b, (void*)tmp, &entry->stream, &slotIndex);
                 }
             }
         }

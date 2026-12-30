@@ -1621,20 +1621,20 @@ void BGSLocation::AppendUniqueNPCRecords(Struct_1403dd210* ctx /* src: GUESS (lo
         char* base = (char*)this->uniqueNPCs.data;  // src: GUESS (medium) (uniqueNPCs element storage)
         TESNPC* npc = (TESNPC*)*(void**)(base + off);  // src: GUESS (medium) (entry first pointer)
         if (npc) {
-            Struct_1403dd210_cfg* cfg = (Struct_1403dd210_cfg*)ctx->unk08;  // src: GUESS (medium) (config block from ctx)
+            Struct_1403dd210_cfg* cfg = (Struct_1403dd210_cfg*)ctx->fillSettings;  // src: GUESS (medium) (config block from ctx)
             if (test_bit(cfg->flags, 4) || !TES_GetDeadCount(g_tes, npc)) {
-                cfg = (Struct_1403dd210_cfg*)ctx->unk08;
+                cfg = (Struct_1403dd210_cfg*)ctx->fillSettings;
                 if (test_bit(cfg->flags, 7) || !BGSLocation_IsRefDisabled(*(unsigned*)&((Struct_1403dd210_base*)((char*)base + off))->refFormId)) {
-                    cfg = (Struct_1403dd210_cfg*)ctx->unk08;
+                    cfg = (Struct_1403dd210_cfg*)ctx->fillSettings;
                     if (test_bit(cfg->flags, 9) || !TESQuest_IsFormReserved(*(unsigned*)&((Struct_1403dd210_base*)((char*)base + off))->refFormId)) {
-                        TESObjectREFR* vobj = (TESObjectREFR*)ctx->unk20;  // src: GUESS (medium) (object receiving the virtual calls)
+                        TESObjectREFR* vobj = (TESObjectREFR*)ctx->testReference;  // src: GUESS (medium) (object receiving the virtual calls)
                         vobj->SetObjectReference((TESBoundObject*)(*(void**)(base + off)));
-                        vobj = (TESObjectREFR*)ctx->unk20;
+                        vobj = (TESObjectREFR*)ctx->testReference;
                         vobj->SetFormID(*(unsigned*)&((Struct_1403dd210_base*)((char*)base + off))->refFormId, true);
-                        vobj = (TESObjectREFR*)ctx->unk20;
+                        vobj = (TESObjectREFR*)ctx->testReference;
                         vobj->ForceEditorLocation((BGSLocation*)(((Struct_1403dd210_base*)((char*)base + off))->location));
                         Script_ClearCachedValues();
-                        TESCondition* sub = (TESCondition*)((Struct_1403dd210_unk08*)ctx->unk08)->conditions;  // src: GUESS (low) (optional sub-object in config)
+                        TESCondition* sub = (TESCondition*)((Struct_1403dd210_unk08*)ctx->fillSettings)->conditions;  // src: GUESS (low) (optional sub-object in config)
                         if (!sub || sub->IsTrue((ConditionEvalContext*)((Struct_1403dd210_ctx*)ctx)->evalContext)) {
                             Elem32 item;  // src: GUESS (medium) (record to append)
                             item.f0 = *(uint32_t*)&((Struct_1403dd210_base*)((char*)base + off))->refFormId;

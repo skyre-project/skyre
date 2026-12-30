@@ -219,7 +219,7 @@ extern "C" void sub_1410dbcb0(hkpMultiThreadedSimulation* sim /* src: GUESS (med
 
     EnterCriticalSection(critSection);
 
-    int size = sim->unk48;
+    int size = sim->toiEventCount;
     int cap = sim->unk4C & 0x3fffffff;
     if (size >= cap) {
         void* stream[4];
@@ -235,10 +235,10 @@ extern "C" void sub_1410dbcb0(hkpMultiThreadedSimulation* sim /* src: GUESS (med
         return;
     }
 
-    intptr_t idx = sim->unk48;
+    intptr_t idx = sim->toiEventCount;
     ToiEvent* base = (ToiEvent*)sim->unk40;
     int newSize = (int)idx + 1;
-    sim->unk48 = newSize;
+    sim->toiEventCount = newSize;
     int count = newSize - (int)idx;
     if (count > 0) {
         char* p = (char*)(base + idx) + 0x28;
@@ -268,7 +268,7 @@ extern "C" void sub_1410dbcb0(hkpMultiThreadedSimulation* sim /* src: GUESS (med
     dst->time = *(uint32_t*)&collisionOut->toi.time;
 
     hkpWorld* world = (hkpWorld*)(void*)sim->world;
-    intptr_t motionType = (intptr_t)((int8_t)narrowJob->unk10) << 6;
+    intptr_t motionType = (intptr_t)((int8_t)narrowJob->agentType) << 6;
     char* table = (char*)world->collisionDispatcher;
     dst->useSimpleToi = *(uint8_t*)&((Struct_1410dbcb0_table*)((char*)table + motionType))->useSimpleToi;
 
@@ -279,7 +279,7 @@ extern "C" void sub_1410dbcb0(hkpMultiThreadedSimulation* sim /* src: GUESS (med
     Struct_1410dbcb0_c0* c0 = (Struct_1410dbcb0_c0*)narrowJob->bodyA;
     dst->entityA = (char*)c0 + (int8_t)c0->ownerOffset;
 
-    Struct_1410dbcb0_c1* c1 = (Struct_1410dbcb0_c1*)narrowJob->unk20;
+    Struct_1410dbcb0_c1* c1 = (Struct_1410dbcb0_c1*)narrowJob->bodyB;
     dst->entityB = (char*)c1 + (int8_t)c1->ownerOffset;
 
     _mm_storeu_ps(&dst->unk28, _mm_loadu_ps((const float*)((Struct_1410dbcb0_a2*)collisionOut)->unk3050));

@@ -15,14 +15,14 @@ void MagicTarget::QueueSpellDispel(void* apSpell /* name src: FO4_PDB */, unsign
     TagScope tag(0x5f);  // src: GUESS (low) alloc tag scope
     MagicTargetEffectNode* node = (MagicTargetEffectNode*)MMAlloc21(0x20);  // src: GUESS (medium) new list node
     if (node != 0) {
-        node->unk00 = 0;
-        node->unk08 = BSUntypedPointerHandle_16_10_hNull;
-        node->unk10 = 0;
+        node->spell = 0;
+        node->casterHandle = BSUntypedPointerHandle_16_10_hNull;
+        node->effect = 0;
         node->next = 0;
     }
-    node->unk00 = apSpell;
-    node->unk08 = *ahCaster;
-    node->unk10 = arspEffect;
+    node->spell = apSpell;
+    node->casterHandle = *ahCaster;
+    node->effect = arspEffect;
     MagicTargetEffectNode* oldHead = this->postUpdateDispelList;  // src: GUESS (high) previous list head
     this->postUpdateDispelList = node;
     node->next = oldHead;

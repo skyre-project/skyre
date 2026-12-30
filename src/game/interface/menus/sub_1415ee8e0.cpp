@@ -44,8 +44,8 @@ extern "C" void** sub_1415ee8e0(Opaque_1415ee8e0_ctx* ctx /* src: GUESS (low) */
     if (uiData && g_MemoryManager_Shutdown_bb9b0_pGlobalMgr->unk88 != 2) {
         char buf[0x80];
         crt_sprintf_s_18990(buf, 0x80, "%lld", value);
-        UI_Button3_SetText((UI_Button3*)uiData->unk70, buf);
-        UI_Text3* info = ((UI_Button3*)uiData->unk70)->label;  // src: GUESS (medium) (sub_1415f2210 is a UI_Button3 method; its +0x68 is the UI_Text3)
+        UI_Button3_SetText((UI_Button3*)uiData->amountButton, buf);
+        UI_Text3* info = ((UI_Button3*)uiData->amountButton)->label;  // src: GUESS (medium) (sub_1415f2210 is a UI_Button3 method; its +0x68 is the UI_Text3)
         float span = info->right - info->left;  // src: GUESS (low)
         float ratio;  // src: GUESS (low)
         if (info->isUpperCase) {
@@ -65,12 +65,12 @@ extern "C" void** sub_1415ee8e0(Opaque_1415ee8e0_ctx* ctx /* src: GUESS (low) */
             MeasureTextExtent(g_pGFxDrawTextManager, outPair2, textPtr2, span, &info->textColor);
             ratio = outX2;
         }
-        UI_Button3* owner = (UI_Button3*)uiData->unk70;  // src: GUESS (medium)
+        UI_Button3* owner = (UI_Button3*)uiData->amountButton;  // src: GUESS (medium)
         uiData->unk68 = ratio;
         float rect[4];  // UI_image3 rect: [0]=left, [1]=top, [2]=right, [3]=bottom  // src: GUESS (medium)
         rect[1] = kFloat_5_copy2;
         rect[3] = kFloat_75;
-        float tmp1 = (((UI_Button3*)uiData->unk70)->right - owner->left) - ratio;  // src: GUESS (low)
+        float tmp1 = (((UI_Button3*)uiData->amountButton)->right - owner->left) - ratio;  // src: GUESS (low)
         float tmp2 = tmp1 - kFloat_95;  // src: GUESS (low)
         rect[0] = tmp2;
         rect[2] = tmp2 + kFloat_70;

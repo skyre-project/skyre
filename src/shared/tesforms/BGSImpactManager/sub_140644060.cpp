@@ -28,7 +28,7 @@ extern "C" unsigned sub_140644060(BGSImpactManager* self /* src: GUESS (medium) 
     try {
         AllocFunctor f = {(void**)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable, self};  // src: GUESS (low) allocator functor for the reserve call
         // BSTArrayBase::ReserveSlot on the array at +0x18, capacity read from +0x10
-        return BSTArrayBase_AddUninitialized(&self->unk18, &f,
+        return BSTArrayBase_AddUninitialized(&self->lockOwnerThread, &f,
                                              ((Struct_140644060_self*)self)->unk10, 8);
     } catch (...) {
         throw;

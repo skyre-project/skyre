@@ -80,7 +80,7 @@ static_assert(offsetof(BSImagespaceShaderCopyCustomViewport, effectParams) == 0x
 static_assert(offsetof(BSImagespaceShaderCopyCustomViewport, effectTextures) == 0xD0, "BSImagespaceShaderCopyCustomViewport layout");
 static_assert(offsetof(BSImagespaceShaderCopyCustomViewport, effectInputs) == 0xE8, "BSImagespaceShaderCopyCustomViewport layout");
 static_assert(offsetof(BSImagespaceShaderCopyCustomViewport, effectOutput) == 0x100, "BSImagespaceShaderCopyCustomViewport layout");
-static_assert(offsetof(BSImagespaceShaderCopyCustomViewport, unk88) == 0x118, "BSImagespaceShaderCopyCustomViewport layout");
+static_assert(offsetof(BSImagespaceShaderCopyCustomViewport, usesDynamicResolution) == 0x118, "BSImagespaceShaderCopyCustomViewport layout");
 static_assert(offsetof(BSImagespaceShaderCopyCustomViewport, pad89) == 0x119, "BSImagespaceShaderCopyCustomViewport layout");
 static_assert(offsetof(BSImagespaceShaderCopyCustomViewport, pad8A) == 0x11A, "BSImagespaceShaderCopyCustomViewport layout");
 static_assert(offsetof(BSImagespaceShaderCopyCustomViewport, pad8C) == 0x11C, "BSImagespaceShaderCopyCustomViewport layout");

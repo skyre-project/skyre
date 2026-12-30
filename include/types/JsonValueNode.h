@@ -11,7 +11,7 @@
 
 
 struct JsonValueNode {
-    void* unk00;                              // 00
+    void* payload;                            // 00  // src: GUESS (confidence: medium) (content whose meaning depends on the type)
     uint32_t valueType;                       // 08  std::uint32_t  // src: GUESS (confidence: medium) +0x8 (old: unk08)
     unsigned char _pad_C[0x4];
     int64_t child;                            // 10  std::int64_t  // src: GUESS (confidence: medium) +0x10 (old: unk10)
@@ -20,7 +20,7 @@ struct JsonValueNode {
 };
 
 static_assert(sizeof(JsonValueNode) == 0x28, "JsonValueNode layout");
-static_assert(offsetof(JsonValueNode, unk00) == 0x00, "JsonValueNode layout");
+static_assert(offsetof(JsonValueNode, payload) == 0x00, "JsonValueNode layout");
 static_assert(offsetof(JsonValueNode, valueType) == 0x08, "JsonValueNode layout");
 static_assert(offsetof(JsonValueNode, child) == 0x10, "JsonValueNode layout");
 static_assert(offsetof(JsonValueNode, sibling) == 0x18, "JsonValueNode layout");

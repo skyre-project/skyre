@@ -73,11 +73,11 @@ unsigned* BSSystemFile::Construct_140ebfd70(Struct_14060a920* filePath /* src: G
     Opaque_140ebfd70_arg3* accessKind /* src: GUESS (low) */ = (Opaque_140ebfd70_arg3*)arg3__p;
     Opaque_140ebfd70_arg4* openKind /* src: GUESS (low) */ = (Opaque_140ebfd70_arg4*)arg4__p;
     Opaque_140ebfd70_arg6* arg6 /* src: GUESS (low) */ = (Opaque_140ebfd70_arg6*)arg6__p;
-    self->unk00 = (unsigned)flag << 31;
+    self->openFlags = (unsigned)flag << 31;
     *(long long*)&self->fileHandle = -1;  // -1 marks the handle as invalid until it is opened
     unsigned helperResult = BSSystemFile_DoOpen(self, filePath, accessKind, openKind, arg6);  // src: GUESS (medium)
-    self->unk00 &= 0xA0000000u;  // keep only bits 31 and 29
-    self->unk00 |= helperResult;
+    self->openFlags &= 0xA0000000u;  // keep only bits 31 and 29
+    self->openFlags |= helperResult;
     return (unsigned*)self;
 }
 
@@ -92,7 +92,7 @@ void* BSSystemFile::sub_140ec01e0(Struct_140ec01e0* src /* src: GUESS (medium) s
         CloseHandle(h);
         dst->fileHandle = INVALID_HANDLE_VALUE;
     }
-    dst->unk00 = src->unk00;
+    dst->unk00 = src->openFlags;
     dst->fileHandle = src->fileHandle;
     BSSystemFile_Invalidate(src);  // source is reset so it no longer owns the moved handle
     return dst;
@@ -153,7 +153,7 @@ int BSSystemFile::DoReadAsync(void* buf, unsigned size, size_t pos, void* req__p
     SKD_FN(140ec0790);
     Struct_140ec01e0* self = (Struct_140ec01e0*)this;
     Req* req = (Req*)req__p;
-    if ((int)self->unk00 < 0) {
+    if ((int)self->openFlags < 0) {
         req->ov.Offset = (DWORD)pos;
         req->ov.OffsetHigh = (DWORD)(pos >> 32);
         req->ov.hEvent = (HANDLE)req;
@@ -175,7 +175,7 @@ int BSSystemFile::DoWriteAsync(void* apvBuffer__p, unsigned auiBytes /* name src
     Struct_140ec01e0* self /* src: GUESS (high) */ = (Struct_140ec01e0*)this;
     const Opaque_140ec0840_buf* apvBuffer /* name src: FO4_PDB */ = (const Opaque_140ec0840_buf*)apvBuffer__p;
     Req* arFunctor /* name src: FO4_PDB */ = (Req*)arFunctor__p;
-    if ((int)self->unk00 < 0) {
+    if ((int)self->openFlags < 0) {
         arFunctor->ov.Offset = (DWORD)auiPos;
         arFunctor->ov.OffsetHigh = (DWORD)(auiPos >> 32);
         arFunctor->ov.hEvent = (HANDLE)arFunctor;

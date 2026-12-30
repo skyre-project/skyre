@@ -40,7 +40,7 @@ extern "C" _A0x3d37f7d5__BSResourceAssetLoader* sub_140be2c70(_A0x3d37f7d5__BSRe
     self->unk18 = 0;
     self->unk1C = 0x80000000;
     *(void**)self = vtbl_141a08e28;
-    Struct_140be2c70_m* m = (Struct_140be2c70_m*)&self->unk20;
+    Struct_140be2c70_m* m = (Struct_140be2c70_m*)&self->scrapAllocator;
     MemoryManager_GetThreadScrapHeap_e3f00(m);
     m->listHead = 0;
     m->tailLink = &m->listHead;
@@ -49,12 +49,12 @@ extern "C" _A0x3d37f7d5__BSResourceAssetLoader* sub_140be2c70(_A0x3d37f7d5__BSRe
     m->cursor = 0;
     m->frontEntry = 0;
     m->entryCount = 0;
-    MemoryManager_AutoScrapBuffer_ctor(&self->unk60, 0x1000, 8);
+    MemoryManager_AutoScrapBuffer_ctor(&self->entryBuffer, 0x1000, 8);
     self->lastLoadedAsset = 0;
     *(long long*)&self->unk70 = 0;
     ((Struct_140be2c70_self*)self)->unk78 = a2;
     *(unsigned short*)&self->unk80 = 0;
-    long long* p = (long long*)self->unk60;
+    long long* p = (long long*)self->entryBuffer;
     for (long long i = 0x40; i; --i) {
         p[0] = 0;
         p[1] = 0;

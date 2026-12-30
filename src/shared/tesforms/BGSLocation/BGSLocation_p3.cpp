@@ -348,9 +348,9 @@ unsigned int BGSLocation::LoadLocation() {
             *(void**)task = BSTask_vftable;
             task->refCount = 0;
             task->taskState = 0;
-            *(unsigned long long*)&task->unk10 = 0;
+            *(unsigned long long*)&task->priority = 0;
             _InterlockedIncrement(&g_QueuedReference_AttachDistant3D_data);
-            *(unsigned long long*)&task->unk10 = (*(unsigned long long*)&task->unk10 & 0xFFFFFFFFFF00FFFFULL) + 0x20000;
+            *(unsigned long long*)&task->priority = (*(unsigned long long*)&task->priority & 0xFFFFFFFFFF00FFFFULL) + 0x20000;
             *(void**)task = QueuedPromoteReferencesTask_vftable;
             BSTArrayHeapAllocator_ctor((char*)&task->refDataArray);
             BSTArrayBase_ctor((char*)&task->refDataArray.size);

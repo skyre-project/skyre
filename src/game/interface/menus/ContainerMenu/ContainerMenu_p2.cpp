@@ -1331,7 +1331,7 @@ void* ContainerMenu::Construct_14090fc30() {
 void ContainerMenu::RequestItemCardInfo(Struct_14117a8a0* menuCtx /* src: GUESS (low) */) {
     SKD_FN(140911310);
     // menuCtx+0x18 holds the item card context; bail if it is missing
-    Struct_140911310_itemCardCtx* itemCardCtx = (Struct_140911310_itemCardCtx*)menuCtx->unk18;  // src: GUESS (low)
+    Struct_140911310_itemCardCtx* itemCardCtx = (Struct_140911310_itemCardCtx*)menuCtx->menu;  // src: GUESS (low)
     if (!itemCardCtx)
         return;
 

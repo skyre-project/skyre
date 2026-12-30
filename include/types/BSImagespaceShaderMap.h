@@ -74,7 +74,7 @@ static_assert(offsetof(BSImagespaceShaderMap, effectParams) == 0xB8, "BSImagespa
 static_assert(offsetof(BSImagespaceShaderMap, effectTextures) == 0xD0, "BSImagespaceShaderMap layout");
 static_assert(offsetof(BSImagespaceShaderMap, effectInputs) == 0xE8, "BSImagespaceShaderMap layout");
 static_assert(offsetof(BSImagespaceShaderMap, effectOutput) == 0x100, "BSImagespaceShaderMap layout");
-static_assert(offsetof(BSImagespaceShaderMap, unk88) == 0x118, "BSImagespaceShaderMap layout");
+static_assert(offsetof(BSImagespaceShaderMap, usesDynamicResolution) == 0x118, "BSImagespaceShaderMap layout");
 static_assert(offsetof(BSImagespaceShaderMap, pad89) == 0x119, "BSImagespaceShaderMap layout");
 static_assert(offsetof(BSImagespaceShaderMap, pad8A) == 0x11A, "BSImagespaceShaderMap layout");
 static_assert(offsetof(BSImagespaceShaderMap, pad8C) == 0x11C, "BSImagespaceShaderMap layout");

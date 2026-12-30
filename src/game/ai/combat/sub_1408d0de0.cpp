@@ -47,11 +47,11 @@ extern "C" unsigned char sub_1408d0de0(CombatBehaviorTreeNodeObjectBase* callbac
     Struct_140877130* ctx = (Struct_140877130*)*(char**)(((Struct_1408d0de0_tls_6a0*)tls_6a0)->unk158 + 0x20);  // src: GUESS (medium)
     char* ptr;  // src: GUESS (medium)
     unsigned int handle;  // src: GUESS (medium)
-    if (ctx->unkC8 != 0) {
-        ptr = (char*)ctx->unkD0;
+    if (ctx->cacheCount != 0) {
+        ptr = (char*)ctx->cachedAttacker;
         handle = 0;
     } else {
-        handle = ctx->unk28;
+        handle = ctx->attackerHandle;
         ptr = nullptr;
     }
 

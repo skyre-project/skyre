@@ -13,14 +13,14 @@ extern "C" void hkSemaphoreBusyWait_release(char* a, char* b);  // 140c03c30
 
 extern "C" void sub_141162850(hkgpJobQueue* self, char* job) {
     if (self->unk08 > 1) {
-        EnterCriticalSection((LPCRITICAL_SECTION)self->unk50);
-        if (self->unk78 == (self->unk7C & 0x3FFFFFFF))
+        EnterCriticalSection((LPCRITICAL_SECTION)self->lock);
+        if (self->jobCount == (self->unk7C & 0x3FFFFFFF))
             hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&self->unk70, 8);
-        int idx = self->unk78;
+        int idx = self->jobCount;
         char** arr = (char**)self->unk70;
         arr[idx] = job;
-        ++self->unk78;
-        LeaveCriticalSection((LPCRITICAL_SECTION)self->unk50);
+        ++self->jobCount;
+        LeaveCriticalSection((LPCRITICAL_SECTION)self->lock);
         return hkSemaphoreBusyWait_release((char*)self->unk58, (char*)1);
     } else {
         (*(void (**)(char*))(*(char**)job + 0x8))(job);

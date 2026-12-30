@@ -11,14 +11,14 @@
 struct Struct_140e9ff40 {
     unsigned char _pad_0[0x2];
     uint16_t unk02;                           // 02
-    uint16_t unk04;                           // 04
-    uint16_t unk06;                           // 06
+    uint16_t height;                          // 04  // src: GUESS (confidence: medium) (height of the row, used as the slot rectangle height)
+    uint16_t remainingWidth;                  // 06  // src: GUESS (confidence: medium) (unused width at the row end, given to the last slot)
     unsigned char _pad_8[0x18];
     void* unk20;                              // 20
 };
 
 static_assert(sizeof(Struct_140e9ff40) == 0x28, "Struct_140e9ff40 layout");
 static_assert(offsetof(Struct_140e9ff40, unk02) == 0x02, "Struct_140e9ff40 layout");
-static_assert(offsetof(Struct_140e9ff40, unk04) == 0x04, "Struct_140e9ff40 layout");
-static_assert(offsetof(Struct_140e9ff40, unk06) == 0x06, "Struct_140e9ff40 layout");
+static_assert(offsetof(Struct_140e9ff40, height) == 0x04, "Struct_140e9ff40 layout");
+static_assert(offsetof(Struct_140e9ff40, remainingWidth) == 0x06, "Struct_140e9ff40 layout");
 static_assert(offsetof(Struct_140e9ff40, unk20) == 0x20, "Struct_140e9ff40 layout");

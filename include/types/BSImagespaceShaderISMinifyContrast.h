@@ -73,7 +73,7 @@ static_assert(offsetof(BSImagespaceShaderISMinifyContrast, effectParams) == 0xB8
 static_assert(offsetof(BSImagespaceShaderISMinifyContrast, effectTextures) == 0xD0, "BSImagespaceShaderISMinifyContrast layout");
 static_assert(offsetof(BSImagespaceShaderISMinifyContrast, effectInputs) == 0xE8, "BSImagespaceShaderISMinifyContrast layout");
 static_assert(offsetof(BSImagespaceShaderISMinifyContrast, effectOutput) == 0x100, "BSImagespaceShaderISMinifyContrast layout");
-static_assert(offsetof(BSImagespaceShaderISMinifyContrast, unk88) == 0x118, "BSImagespaceShaderISMinifyContrast layout");
+static_assert(offsetof(BSImagespaceShaderISMinifyContrast, usesDynamicResolution) == 0x118, "BSImagespaceShaderISMinifyContrast layout");
 static_assert(offsetof(BSImagespaceShaderISMinifyContrast, pad89) == 0x119, "BSImagespaceShaderISMinifyContrast layout");
 static_assert(offsetof(BSImagespaceShaderISMinifyContrast, pad8A) == 0x11A, "BSImagespaceShaderISMinifyContrast layout");
 static_assert(offsetof(BSImagespaceShaderISMinifyContrast, pad8C) == 0x11C, "BSImagespaceShaderISMinifyContrast layout");

@@ -64,7 +64,7 @@ extern "C" char DAT_141b07520[];
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void** sub_1413be280(Struct_1413be280_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, Struct_14137dbe0* object /* src: GUESS (low) */) {
     bnet_Account_DeviceAuthRequest_StoreErrorMessage((char*)self, (char*)object);
-    long long unk1E30 = bnet_ResultFromCoreError(object->unk0C, object->unk10, object->unk1E30);
+    long long unk1E30 = bnet_ResultFromCoreError(object->httpStatus, object->errorCode, object->errorBody);
     char validFlag = 0;
     if (bnet_HttpResponse_HasError((char*)object)) {
         char* unk23028 = self->unk23028;

@@ -33,7 +33,7 @@ extern "C" GVClass_141a30860* sub_140da0370(void* a1, GASEnvironment* environmen
         GASObject_ctor_10f50((void**)d, environment);
         *(void**)d = GASColorObject_vftable;
         d->unk20 = GASColorObject_vftable_GASObjectInterface;
-        d->unk68 = 0;
+        d->targetProxy = 0;
         char* ref = (char*)GASGlobalContext_GetPrototype((char*)(*(int64_t*)&environment->StringContext_pContext), 0xb);
         GASObject_Set_proto(&d->unk20, (long long*)&environment->StringContext_pContext, ref);
         return d;

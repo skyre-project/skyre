@@ -80,8 +80,8 @@ extern "C" long long sub_1404d3fc0(Struct_1404cdfb0* posRef /* src: GUESS (high)
             ((char**)scrapArray->data)[at] = (char*)obj;
         return at;
     }
-    int cx = floorI(((Struct_1404d3fc0_unk00*)posRef->unk00)->positionX) >> 12;  // src: GUESS (medium) (grid cell x)
-    int cy = floorI(((Struct_1404d3fc0_unk00*)posRef->unk00)->positionY) >> 12;  // src: GUESS (medium) (grid cell y)
+    int cx = floorI(((Struct_1404d3fc0_unk00*)posRef->obstacle)->positionX) >> 12;  // src: GUESS (medium) (grid cell x)
+    int cy = floorI(((Struct_1404d3fc0_unk00*)posRef->obstacle)->positionY) >> 12;  // src: GUESS (medium) (grid cell y)
     int x = cx - 1;  // src: GUESS (medium) (loop x)
     int xEnd = cx + 1;  // src: GUESS (medium)
     int yStart = cy - 1;  // src: GUESS (medium)
@@ -119,7 +119,7 @@ extern "C" long long sub_1404d3fc0(Struct_1404cdfb0* posRef /* src: GUESS (high)
                 mx[0] = mn[0] + 4096.0f;
                 mx[1] = mn[1] + 4096.0f;
                 *(unsigned*)&mx[2] = 0x7F7FFFFFu;
-                Struct_1404d3fc0* w = (Struct_1404d3fc0*)posRef->unk00;  // src: GUESS (low) (actor box holder)
+                Struct_1404d3fc0* w = (Struct_1404d3fc0*)posRef->obstacle;  // src: GUESS (low) (actor box holder)
                 if (BSPathing_DoAABBsOverlap(Pathing_pInstance, mn, mx, &w->unk7C, &w->unk88)) {
                     AllocFunctor f;
                     f.vtbl = vtbl_1417efb40;

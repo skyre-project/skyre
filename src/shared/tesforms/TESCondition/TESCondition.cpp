@@ -136,7 +136,7 @@ bool TESCondition::EvaluateChain(ConditionEvalContext* record__p /* src: GUESS (
     ConditionEvalContext* record = record__p;
     SKD_FN(1403ba390);
     TESConditionItem* chainHead /* src: GUESS (medium) */ = (TESConditionItem*)this;
-    record->unk28 = 0;
+    record->isOrGroupTrue = 0;
     Struct_1403ba390_condNode* condNode = (Struct_1403ba390_condNode*)chainHead->next;  // src: GUESS (medium)
     bool ok = true;  // src: GUESS (medium)
     if (condNode == 0) return true;
@@ -162,7 +162,7 @@ bool TESCondition::EvaluateChain(ConditionEvalContext* record__p /* src: GUESS (
         if (inOrGroup) {
             if (lastNodeResult == 0) {
                 lastNodeResult = TESConditionItem_EvaluateStateCondition(ctx, condNode, record);
-                if ((((orGroupOpen == 0) && (record->unk28 == 0)) || (orGroupOpen = 1, record->unk28 == 0)) && (lastNodeResult == 0)) groupFailed = true;
+                if ((((orGroupOpen == 0) && (record->isOrGroupTrue == 0)) || (orGroupOpen = 1, record->isOrGroupTrue == 0)) && (lastNodeResult == 0)) groupFailed = true;
             }
             // node+0x30 bit 0 set: this node is still part of the current OR group
             if ((condNode->unk30 & 1) != 0) goto L49d;
@@ -170,7 +170,7 @@ bool TESCondition::EvaluateChain(ConditionEvalContext* record__p /* src: GUESS (
             if (!ok || lastNodeResult == 0) {
                 ok = false;
                 if (orGroupOpen != 0 && !groupFailed) {
-                    record->unk28 = 1;
+                    record->isOrGroupTrue = 1;
                     inOrGroup = false;
                     goto L4b0;
                 }
@@ -185,9 +185,9 @@ bool TESCondition::EvaluateChain(ConditionEvalContext* record__p /* src: GUESS (
                     ok = true;
                 else
                     ok = false;
-                if (lastNodeResult == 0 && record->unk28 == 0) pendingFail = true;
+                if (lastNodeResult == 0 && record->isOrGroupTrue == 0) pendingFail = true;
             } else {
-                orGroupOpen = record->unk28;
+                orGroupOpen = record->isOrGroupTrue;
                 groupFailed = false;
                 inOrGroup = true;
                 if (orGroupOpen == 0 && (inOrGroup = true, lastNodeResult == 0)) groupFailed = true;
@@ -195,7 +195,7 @@ bool TESCondition::EvaluateChain(ConditionEvalContext* record__p /* src: GUESS (
         L49d:
             if (!ok && !inOrGroup) {
             L4a6:
-                if (record->unk28 == 0) goto L57e;
+                if (record->isOrGroupTrue == 0) goto L57e;
             }
         }
     L4b0:
@@ -205,7 +205,7 @@ bool TESCondition::EvaluateChain(ConditionEvalContext* record__p /* src: GUESS (
         if (!ok || lastNodeResult == 0) {
             ok = false;
             if (orGroupOpen != 0 && !groupFailed) {
-                record->unk28 = 1;
+                record->isOrGroupTrue = 1;
                 goto L57e;
             }
         } else {
@@ -215,7 +215,7 @@ bool TESCondition::EvaluateChain(ConditionEvalContext* record__p /* src: GUESS (
     L57e:
         if (!pendingFail) goto L587;
     }
-    record->unk28 = 0;
+    record->isOrGroupTrue = 0;
 L587:
     // restore the saved TLS slots
     *tls620 = saved620;
@@ -326,7 +326,7 @@ bool TESCondition::EvaluateConditionList(char* ctx__p /* src: GUESS (medium) */)
     ConditionEvalContext* ctx = (ConditionEvalContext*)ctx__p;
     SKD_FN(1404a6fa0);
     TESConditionItem* chainHead /* src: GUESS (medium) */ = (TESConditionItem*)this;
-    ctx->unk28 = 0;
+    ctx->isOrGroupTrue = 0;
     Struct_1403ba390_condNode* node = (Struct_1403ba390_condNode*)chainHead->next;  // src: GUESS (medium)
     bool result = true;  // src: GUESS (low)
     if (node == 0) return true;
@@ -348,14 +348,14 @@ bool TESCondition::EvaluateConditionList(char* ctx__p /* src: GUESS (medium) */)
         if (inFlagged) {
             if (nodeResult == 0) {
                 nodeResult = TESConditionItem_IsTrue_a7b10(node, ctx);
-                if ((((savedVerdict == 0) && (ctx->unk28 == 0)) || (savedVerdict = 1, ctx->unk28 == 0)) && (nodeResult == 0)) failedAfterFlag = true;
+                if ((((savedVerdict == 0) && (ctx->isOrGroupTrue == 0)) || (savedVerdict = 1, ctx->isOrGroupTrue == 0)) && (nodeResult == 0)) failedAfterFlag = true;
             }
             if ((node->unk30 & 1) != 0) goto L_aa;
             inFlagged = false;
             if (result == false || nodeResult == 0) {
                 result = false;
                 if (savedVerdict != 0 && !failedAfterFlag) {
-                    ctx->unk28 = 1;
+                    ctx->isOrGroupTrue = 1;
                     inFlagged = false;
                     goto L_bd;
                 }
@@ -370,9 +370,9 @@ bool TESCondition::EvaluateConditionList(char* ctx__p /* src: GUESS (medium) */)
                     result = true;
                 else
                     result = false;
-                if (nodeResult == 0 && ctx->unk28 == 0) sawFailure = true;
+                if (nodeResult == 0 && ctx->isOrGroupTrue == 0) sawFailure = true;
             } else {
-                savedVerdict = ctx->unk28;
+                savedVerdict = ctx->isOrGroupTrue;
                 failedAfterFlag = false;
                 inFlagged = true;
                 if (savedVerdict == 0 && (inFlagged = true, nodeResult == 0)) failedAfterFlag = true;
@@ -380,7 +380,7 @@ bool TESCondition::EvaluateConditionList(char* ctx__p /* src: GUESS (medium) */)
         L_aa:
             if (result == false && !inFlagged) {
             L_b3:
-                if (ctx->unk28 == 0) goto L_188;
+                if (ctx->isOrGroupTrue == 0) goto L_188;
             }
         }
     L_bd:
@@ -390,7 +390,7 @@ bool TESCondition::EvaluateConditionList(char* ctx__p /* src: GUESS (medium) */)
         if (result == false || nodeResult == 0) {
             result = false;
             if (savedVerdict != 0 && !failedAfterFlag) {
-                ctx->unk28 = 1;
+                ctx->isOrGroupTrue = 1;
                 goto L_188;
             }
         } else {
@@ -400,7 +400,7 @@ bool TESCondition::EvaluateConditionList(char* ctx__p /* src: GUESS (medium) */)
     L_188:
         if (!sawFailure) goto L_191;
     }
-    ctx->unk28 = 0;
+    ctx->isOrGroupTrue = 0;
 L_191:
     // Restore the per-thread context saved on entry.
     bsa38_tls620 = savedTls620;

@@ -41,5 +41,5 @@ extern "C" void** sub_140a897c0(Json__StyledWriter* self /* src: GUESS (medium) 
     void* unk00 = object;
     if ((u64)object->unk18 >= 0x10)
         unk00 = object->unk00;
-    return (void**)std_string_append_14530(&self->unk20, (const char*)unk00, (u64)object->unk10);
+    return (void**)std_string_append_14530(&self->outputText, (const char*)unk00, (u64)object->unk10);
 }

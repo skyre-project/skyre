@@ -79,15 +79,15 @@ extern "C" int* _errno(void);
 extern "C" void _invalid_parameter_noinfo(void);
 
 extern "C" unsigned long long sub_1404e09a0(Struct_1404e05d0* self /* src: GUESS (high) */) {
-    int oldCapacity = self->unk04;  // src: GUESS (medium)
-    Struct_1404e09a0_oldTable* oldTable = (Struct_1404e09a0_oldTable*)*(unsigned**)&self->unk618;  // src: GUESS (medium)
+    int oldCapacity = self->tableCapacity;  // src: GUESS (medium)
+    Struct_1404e09a0_oldTable* oldTable = (Struct_1404e09a0_oldTable*)*(unsigned**)&self->entries;  // src: GUESS (medium)
     unsigned long long resultValue = (unsigned)(2 * oldCapacity);  // src: GUESS (low)
     if (!oldCapacity) resultValue = 0x40;
-    self->unk04 = resultValue;
+    self->tableCapacity = resultValue;
     Struct_1404e09a0_newTable* newTable = (Struct_1404e09a0_newTable*)&self->unk18;  // src: GUESS (medium)
-    self->unk08 = resultValue;
-    *(char**)&self->unk618 = (char*)newTable;
-    self->unk0C = resultValue;
+    self->freeCount = resultValue;
+    *(char**)&self->entries = (char*)newTable;
+    self->freeIndex = resultValue;
     if (newTable != nullptr && (unsigned)resultValue) {
         // Clear the chain link of every new slot before reinserting old entries.
         char* entry = (char*)&newTable->next;  // src: GUESS (medium)
@@ -105,27 +105,27 @@ extern "C" unsigned long long sub_1404e09a0(Struct_1404e05d0* self /* src: GUESS
             --oldCapacity;
             if (oldTable->next) {
                 BSCRC32_CRC_4Bytes(&slotHash, *(unsigned*)oldTable);
-                char* table = (char*)self->unk618;  // src: GUESS (medium)
+                char* table = (char*)self->entries;  // src: GUESS (medium)
                 if (table) {
-                    int mask = self->unk04 - 1;  // src: GUESS (medium)
+                    int mask = self->tableCapacity - 1;  // src: GUESS (medium)
                     Struct_1404e09a0_slot* slot = (Struct_1404e09a0_slot*)(table + 0x18ULL * (slotHash & (unsigned)mask));  // src: GUESS (medium)
                     if (slot->next) {
-                        int freeCount = self->unk08;  // src: GUESS (low)
+                        int freeCount = self->freeCount;  // src: GUESS (low)
                         Struct_1404e09a0_freeSlot* freeSlot = 0;  // src: GUESS (low)
                         if (freeCount) {
-                            unsigned freeIdx = self->unk0C;  // src: GUESS (low)
+                            unsigned freeIdx = self->freeIndex;  // src: GUESS (low)
                             Struct_1404e09a0_candidate* candidate;  // src: GUESS (low)
                             do {
                                 freeIdx = (unsigned)mask & (freeIdx - 1);
-                                self->unk0C = freeIdx;
+                                self->freeIndex = freeIdx;
                                 candidate = (Struct_1404e09a0_candidate*)(table + 0x18ULL * freeIdx);
                                 if (candidate->next) candidate = (Struct_1404e09a0_candidate*)freeSlot;
                                 freeSlot = (Struct_1404e09a0_freeSlot*)candidate;
                             } while (!candidate);
-                            self->unk08 = freeCount - 1;
+                            self->freeCount = freeCount - 1;
                         }
                         BSCRC32_CRC_4Bytes(&homeHash, slot->key);
-                        Struct_1404e09a0_home* home = (Struct_1404e09a0_home*)(table + 0x18ULL * (homeHash & (unsigned)(self->unk04 - 1)));  // src: GUESS (medium)
+                        Struct_1404e09a0_home* home = (Struct_1404e09a0_home*)(table + 0x18ULL * (homeHash & (unsigned)(self->tableCapacity - 1)));  // src: GUESS (medium)
                         if ((char*)slot == (char*)home) {
                             if (freeSlot) {
                                 copy24((char*)freeSlot, (unsigned*)oldTable);
@@ -160,7 +160,7 @@ extern "C" unsigned long long sub_1404e09a0(Struct_1404e05d0* self /* src: GUESS
                         copy24((char*)slot, (unsigned*)oldTable);
                         resultValue = self->unk10;
                         *(unsigned long long*)&slot->next = resultValue;
-                        --*(int*)&self->unk08;
+                        --*(int*)&self->freeCount;
                     }
                 }
             }

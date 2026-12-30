@@ -22,15 +22,15 @@ extern "C" Struct_14043b4d0* sub_14043df90(Struct_14043b4d0* self /* src: GUESS 
     Struct_14043df90_srcObj* srcObj = source;  // src: GUESS (medium)
     if ((char*)self != (char*)srcObj) {
         unsigned int width = srcObj->width;  // src: GUESS (medium)
-        self->unk18 = width;
+        self->rowCount = width;
         unsigned int height = srcObj->height;  // src: GUESS (medium)
-        self->unk1C = height;
+        self->columnCount = height;
         // resize the element buffer to width * height before copying
         ResizeUInt32Vector(self, height * width, self);  // src: GUESS (low)
-        Opaque_14043dd90_newData* dstData = (Opaque_14043dd90_newData*)self->unk00;  // src: GUESS (medium)
+        Opaque_14043dd90_newData* dstData = (Opaque_14043dd90_newData*)self->valuesBegin;  // src: GUESS (medium)
         void* srcData = srcObj->unk00;  // src: GUESS (medium)
         // byte count = rows * cols * 4 (32-bit elements)
-        unsigned long long byteCount = (unsigned long long)(self->unk1C * self->unk18) << 2;  // src: GUESS (medium)
+        unsigned long long byteCount = (unsigned long long)(self->columnCount * self->rowCount) << 2;  // src: GUESS (medium)
         crt_memcpy(dstData, srcData, byteCount);
     }
     return self;  // src: GUESS (low)

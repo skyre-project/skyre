@@ -144,7 +144,7 @@ BGSProcedureShoutExecState* BGSProcedureShoutExecState::Construct() {
         this->shoutState = 0;
         this->shoutLocation = 0;
         this->travelState = 0;
-        this->unk28 = 0;
+        this->shout = 0;
         this->shoutObjectType = 0;
         this->targetHandle = BSUntypedPointerHandle_16_10_hNull;
         this->unk38 = 0;
@@ -170,10 +170,10 @@ __int64 BGSProcedureShoutExecState::ProcessEvent(TESSpellCastEvent* ctx /* src: 
     RelGuard g;
     g.p = smartPtr;
     if (smartPtr) {
-        if (outer->unk28) {
+        if (outer->shout) {
             if (smartPtr == (char*)ctx->object && (*(unsigned*)(((char*)this) + 0xC) - 2) <= 1) {
                 TESForm* form = TESForm_GetFormByNumericID(ctx->spell);  // src: GUESS (medium)
-                if (TESShout_HasSpell(((char*)outer->unk28), (char*)form))
+                if (TESShout_HasSpell(((char*)outer->shout), (char*)form))
                     *(unsigned*)(((char*)this) + 0xC) = 4;
             }
         }
@@ -271,7 +271,7 @@ void BGSProcedureShoutExecState::LoadGame(BGSLoadGameBuffer* stream /* src: GUES
     int formId = 0;  // src: GUESS (high) form ID read from stream
     stream->ReadTag3(&formId);
     TESForm* form1 = TESForm_GetFormByNumericID(formId);  // src: GUESS (medium) resolved form
-    *(void**)&this->unk28 = RTDynamicCast_a97da(form1, 0, desc_1420db9f8, desc_1420e0598, 0);
+    *(void**)&this->shout = RTDynamicCast_a97da(form1, 0, desc_1420db9f8, desc_1420e0598, 0);
 
     BGSLoadGameBuffer_LoadDataEndian(stream, &this->shoutObjectType, 4, 4);
 

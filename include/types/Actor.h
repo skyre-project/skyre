@@ -732,7 +732,7 @@ struct Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner,
     uint32_t emotionType;                     // 174  EmotionType
     uint32_t emotionValue;                    // 178  std::uint32_t
     uint32_t speakingEmotionValue;            // 17C  std::uint32_t  // src: GUESS (confidence: high) (set with the emotion value of a spoken line; UpdateEmotion varies around it)
-    float unk180;                             // 180
+    float emotionTimer;                       // 180  // src: GUESS (confidence: medium) (set to a random emotion time when speaking, counted down)
     uint32_t intimidateBribeDayStamp;         // 184  std::uint32_t
     uint64_t castPowerItems;                  // 188  std::uint64_t  // src: FO4_PDB +0x188 (old: unk188)
     clib::BSTSmallArray<8> addedSpells;       // 190  BSTSmallArray<SpellItem*>
@@ -758,11 +758,11 @@ struct Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner,
     int8_t soundCallBackSet;                  // 278  std::int8_t
     uint8_t unk279;                           // 279  std::uint8_t
     uint8_t hasRagDoll;                       // 27A  std::uint8_t  // src: GUESS (confidence: medium) (returned by Character::HasRagDoll and stored by SetRagDoll)
-    uint8_t unk27B;                           // 27B  std::uint8_t
+    uint8_t raceSwitchFlags;                  // 27B  std::uint8_t  // src: GUESS (confidence: medium) (bits for a pending race switch and the sprint update after it)
     uint32_t visibilityFlags;                 // 27C  std::uint32_t  // src: GUESS (confidence: medium) (low 4 bits written by HighActorCuller::Operate from the 3D's fade and culling test)
     uint64_t unk280;                          // 280  std::uint64_t
     uint64_t unk288;                          // 288  std::uint64_t
-    clib::BV_Actor_unk290 unk290;             // 290  REX::W32::CRITICAL_SECTION (view: our accesses)
+    clib::BV_Actor_unk290 physicsLock;        // 290  REX::W32::CRITICAL_SECTION (view: our accesses)  // src: GUESS (confidence: low) (critical section held while the character physics are set up)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bool IsOnHorse();                        // sub_140285a30
@@ -1818,7 +1818,7 @@ static_assert(offsetof(Actor, calculateVendorFactionTimer) == 0x170, "Actor layo
 static_assert(offsetof(Actor, emotionType) == 0x174, "Actor layout");
 static_assert(offsetof(Actor, emotionValue) == 0x178, "Actor layout");
 static_assert(offsetof(Actor, speakingEmotionValue) == 0x17C, "Actor layout");
-static_assert(offsetof(Actor, unk180) == 0x180, "Actor layout");
+static_assert(offsetof(Actor, emotionTimer) == 0x180, "Actor layout");
 static_assert(offsetof(Actor, intimidateBribeDayStamp) == 0x184, "Actor layout");
 static_assert(offsetof(Actor, castPowerItems) == 0x188, "Actor layout");
 static_assert(offsetof(Actor, addedSpells) == 0x190, "Actor layout");
@@ -1844,8 +1844,8 @@ static_assert(offsetof(Actor, armorBaseFactorSum) == 0x274, "Actor layout");
 static_assert(offsetof(Actor, soundCallBackSet) == 0x278, "Actor layout");
 static_assert(offsetof(Actor, unk279) == 0x279, "Actor layout");
 static_assert(offsetof(Actor, hasRagDoll) == 0x27A, "Actor layout");
-static_assert(offsetof(Actor, unk27B) == 0x27B, "Actor layout");
+static_assert(offsetof(Actor, raceSwitchFlags) == 0x27B, "Actor layout");
 static_assert(offsetof(Actor, visibilityFlags) == 0x27C, "Actor layout");
 static_assert(offsetof(Actor, unk280) == 0x280, "Actor layout");
 static_assert(offsetof(Actor, unk288) == 0x288, "Actor layout");
-static_assert(offsetof(Actor, unk290) == 0x290, "Actor layout");
+static_assert(offsetof(Actor, physicsLock) == 0x290, "Actor layout");

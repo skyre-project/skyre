@@ -10,12 +10,12 @@
 
 
 struct Struct_140e7a7e0 {
-    void* unk00;                              // 00
-    uint64_t unk08;                           // 08  std::uint64_t
-    int64_t unk10;                            // 10  std::int64_t
+    void* entries;                            // 00  // src: GUESS (confidence: medium) (array memory of the elements)
+    uint64_t entryCount;                      // 08  std::uint64_t  // src: GUESS (confidence: medium) (number of elements, set on resize)
+    int64_t entryCapacity;                    // 10  std::int64_t  // src: GUESS (confidence: medium) (compared with the new size before growing)
 };
 
 static_assert(sizeof(Struct_140e7a7e0) == 0x18, "Struct_140e7a7e0 layout");
-static_assert(offsetof(Struct_140e7a7e0, unk00) == 0x00, "Struct_140e7a7e0 layout");
-static_assert(offsetof(Struct_140e7a7e0, unk08) == 0x08, "Struct_140e7a7e0 layout");
-static_assert(offsetof(Struct_140e7a7e0, unk10) == 0x10, "Struct_140e7a7e0 layout");
+static_assert(offsetof(Struct_140e7a7e0, entries) == 0x00, "Struct_140e7a7e0 layout");
+static_assert(offsetof(Struct_140e7a7e0, entryCount) == 0x08, "Struct_140e7a7e0 layout");
+static_assert(offsetof(Struct_140e7a7e0, entryCapacity) == 0x10, "Struct_140e7a7e0 layout");

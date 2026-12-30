@@ -51,7 +51,7 @@ struct TileContent {
 };
 static_assert(sizeof(TileContent) == 0x170, "ui::TileContent layout");
 
-__forceinline const TileContent* Content(const UI_listEntry* entry) { return (const TileContent*)entry->unk58; }
+__forceinline const TileContent* Content(const UI_listEntry* entry) { return (const TileContent*)entry->itemInfo; }
 
 // The tile around its own center, and the same on the screen with a margin of 20.
 __forceinline Rect& TileRect(UI_listEntry* entry) { return (Rect&)entry->unk60; }

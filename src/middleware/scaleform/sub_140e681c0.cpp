@@ -3,7 +3,7 @@
 extern "C" void GArrayDataBase_unsigned_short_Reserve(Struct_140e67a50*, void*, unsigned long long);
 
 extern "C" void sub_140e681c0(Struct_140e67a50* rcx, unsigned long long rdx) {
-    unsigned long long cap = (unsigned long long)rcx->unk10;
+    unsigned long long cap = (unsigned long long)rcx->capacity;
     if (rdx >= rcx->unk08) {
         if (rdx >= cap) {
             GArrayDataBase_unsigned_short_Reserve(rcx, rcx, rdx + (rdx >> 2));

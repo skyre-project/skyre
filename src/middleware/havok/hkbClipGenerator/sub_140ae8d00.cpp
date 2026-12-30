@@ -120,7 +120,7 @@ extern "C" void sub_140ae8d00(hkbClipGenerator* self, hkbContext* context /* src
         hkbBehaviorGraph* b1 = b0->behaviorGraph;
         int64_t idx = syncOut->index;
         Struct_140acbb50* b2 = b1->activeNodes;
-        syncOut = &((Struct_140ae8d00_a3*)b2->unk00)[idx];
+        syncOut = &((Struct_140ae8d00_a3*)b2->nodes)[idx];
     }
 
     syncOut->numPoints = 0;

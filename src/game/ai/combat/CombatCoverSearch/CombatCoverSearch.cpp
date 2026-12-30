@@ -48,7 +48,7 @@ void CombatCoverSearch::Save(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
     buf->SaveDataEndian(&this->searchDataActorRadius[0], 4u);
     buf->SaveDataEndian(&this->unk1C[0], 4u);
     buf->SaveDataEndian(&this->searchDataActorStandCoverHeight[0], 1u);
-    buf->SaveDataEndian(&this->unk21[0], 1u);
+    buf->SaveDataEndian(&this->minCoverHeight[0], 1u);
     buf->SaveDataEndian(&this->minDistance[0], 4u);
     buf->SaveDataEndian(&this->maxDistance[0], 4u);
     buf->SaveDataEndian(&this->searchDataActorLocation[0], 0xCu);
@@ -71,7 +71,7 @@ void CombatCoverSearch::Save(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
     CombatObject_Save(buf, this->searchDataAimController);
     CombatObject_Save(buf, this->coverSearchResult);
     buf->SaveDataEndian(&this->result[0], 4u);
-    buf->SaveDataEndian(&this->unk74[0], 0xCu);
+    buf->SaveDataEndian(&this->coverLocation[0], 0xCu);
     CombatObject_Save(buf, nullptr);
 }
 
@@ -85,7 +85,7 @@ __int64 CombatCoverSearch::LoadFromBuffer(BGSLoadGameBuffer* stream /* src: GUES
     CombatCoverSearchData_LoadGame(&this->searchDataActorHandle, stream);
     this->coverSearchResult = ReadTaggedObject_55090(stream);
     stream->LoadDataEndian(&this->result[0], 4);
-    stream->LoadDataEndian(&this->unk74[0], 12);
+    stream->LoadDataEndian(&this->coverLocation[0], 12);
     refToRelease = 0;
     refHeld = 0;
     ret = ReadTaggedObject_55090(stream);  // src: GUESS (low)

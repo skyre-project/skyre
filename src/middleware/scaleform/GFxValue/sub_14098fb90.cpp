@@ -43,7 +43,7 @@ extern "C" char GFxValue_ObjectInterface_RemoveElements(void* unused, char* o, u
 extern "C" long long SendSaveLoadBatchCompleteEvent(Struct_14098f170* a, bool b, unsigned c, unsigned d);  // 140991670
 
 extern "C" long long sub_14098fb90(UISaveLoadManager* self, Struct_14098f170* movieObject /* src: GUESS (medium) */) {
-    if (movieObject->unk00 && (self->entryList.type & 0x8f) == 7 && self->batchSize) {
+    if (movieObject->movieView && (self->entryList.type & 0x8f) == 7 && self->batchSize) {
         GFxValue_ObjectInterface_RemoveElements(self->entryList.objectInterface, (char*)self->entryList.value, 0u, -1);
         unsigned index = 0;
         Struct_14098fb90_result* result = (Struct_14098fb90_result*)BGSSaveLoadManager_GetSaveFileList(pSaveLoadManager);
@@ -52,7 +52,7 @@ extern "C" long long sub_14098fb90(UISaveLoadManager* self, Struct_14098f170* mo
                 Out8 s;
                 s.a = 0;
                 s.b = 0;
-                (*(void (**)(void*, void*, int, int, int))(*(char**)movieObject->unk00 + 0x68))(movieObject->unk00, &s, 0, 0, 0);
+                (*(void (**)(void*, void*, int, int, int))(*(char**)movieObject->movieView + 0x68))(movieObject->movieView, &s, 0, 0, 0);
                 GFxValue_ObjectInterface_PushBack((void**)self->entryList.objectInterface, (char*)self->entryList.value, &s);
                 if (s.b & 0x40)
                     GFxValue_ObjectInterface_ObjectRelease((void*)s.a, (char*)&s, (int*)s.c);

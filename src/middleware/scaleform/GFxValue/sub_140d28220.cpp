@@ -407,29 +407,29 @@ extern "C" char sub_140d28220(GASEnvironment* self, GASEnvironment__GetVarParams
                                         GASObject_ctor_10ed0((char*)object, protoHolder->unk08);
                                         *(void**)object = vtbl_141a288b0;
                                         object->unk20 = vtbl_141a288f8;
-                                        *(int*)&protoHolder->unk10 = (protoHolder->unk10 + 1) & 0x8FFFFFFF;
-                                        object->unk68 = protoHolder;
-                                        object->unk70 = 0;
+                                        *(int*)&protoHolder->refCountAndFlags = (protoHolder->refCountAndFlags + 1) & 0x8FFFFFFF;
+                                        object->superPrototype = protoHolder;
+                                        object->savedPrototype = 0;
                                         *(long long*)&object->unk78 = unk78;
-                                        object->unk90 = 0;
-                                        *(uint64_t*)&object->unk80 = scratchVal.a;
+                                        object->weakFlags = 0;
+                                        *(uint64_t*)&object->function = scratchVal.a;
                                         if (scratchVal.a) {
                                             ++((Struct_140d28220_a*)scratchVal.a)->refCount;
                                             ((Struct_140d28220_a*)scratchVal.a)->refCount &= 0x8FFFFFFF;
                                         }
-                                        object->unk88 = 0;
+                                        object->localFrame = 0;
                                         if (scratchVal.b)
-                                            GASFunctionRefBase_SetLocalFrame((char*)&object->unk80, (char*)scratchVal.b, scratchVal.c & 1);
-                                        protoHolder->unk10 = (protoHolder->unk10 + 1) & 0x8FFFFFFF;
-                                        Struct_140d17660* releasedPrototype = (Struct_140d17660*)object->unk30;
+                                            GASFunctionRefBase_SetLocalFrame((char*)&object->function, (char*)scratchVal.b, scratchVal.c & 1);
+                                        protoHolder->refCountAndFlags = (protoHolder->refCountAndFlags + 1) & 0x8FFFFFFF;
+                                        Struct_140d17660* releasedPrototype = (Struct_140d17660*)object->prototype;
                                         if (releasedPrototype) {
-                                            int refCount = releasedPrototype->unk10;
+                                            int refCount = releasedPrototype->refCountAndFlags;
                                             if ((refCount & 0x3FFFFFF) != 0) {
-                                                releasedPrototype->unk10 = refCount - 1;
+                                                releasedPrototype->refCountAndFlags = refCount - 1;
                                                 GRefCountBaseGC_323_ReleaseInternal((char*)releasedPrototype);
                                             }
                                         }
-                                        object->unk30 = protoHolder;
+                                        object->prototype = protoHolder;
                                     } else {
                                         object = nullptr;
                                     }
@@ -504,8 +504,8 @@ extern "C" char sub_140d28220(GASEnvironment* self, GASEnvironment__GetVarParams
     if (!unkE8)
         return 0;
 
-    if ((*(bool(__fastcall**)(char*, char*, void*, void*))((uint64_t)unkE8->unk98 + 0x58))(
-            (char*)&unkE8->unk98, (char*)stringContextPtr, (*(void**)params), params->pResult)) {
+    if ((*(bool(__fastcall**)(char*, char*, void*, void*))((uint64_t)unkE8->objectInterface + 0x58))(
+            (char*)&unkE8->objectInterface, (char*)stringContextPtr, (*(void**)params), params->pResult)) {
         if (!params->pOwner)
             return 1;
         GASValue_ctor_0bc90(buffer, self->Target);

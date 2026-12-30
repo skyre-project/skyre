@@ -10,8 +10,8 @@
 
 
 struct Struct_1405108c0 {
-    void* unk00;                              // 00
+    void* heldEntry;                          // 00  // src: GUESS (confidence: medium) (resource entry that is released when replaced)
 };
 
 static_assert(sizeof(Struct_1405108c0) == 0x8, "Struct_1405108c0 layout");
-static_assert(offsetof(Struct_1405108c0, unk00) == 0x00, "Struct_1405108c0 layout");
+static_assert(offsetof(Struct_1405108c0, heldEntry) == 0x00, "Struct_1405108c0 layout");

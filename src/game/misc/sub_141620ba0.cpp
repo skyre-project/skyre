@@ -16,7 +16,7 @@ extern "C" void UI_tag_SetRect(UI_tag* self, const void* in);  // 141621100
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_141620ba0(UI_tag* self /* src: GUESS (high) */) {
-    UI_Text3* data = self->unk58;  // src: GUESS (medium)
+    UI_Text3* data = self->label;  // src: GUESS (medium)
     float measureFirst[2];  // src: GUESS (low) out pair for the first lookup
     float measureSecond[2];  // src: GUESS (low) out pair for the second lookup
     float o3_s[2];  // src: GUESS (low) sub_141182970 writes two floats
@@ -38,7 +38,7 @@ extern "C" void sub_141620ba0(UI_tag* self /* src: GUESS (high) */) {
         MeasureTextExtent(g_pGFxDrawTextManager, measureSecond, ptr, dx, &data->textColor);
         lookupA = measureSecond[1];
     }
-    UI_Text3* data2 = self->unk58;  // src: GUESS (medium)
+    UI_Text3* data2 = self->label;  // src: GUESS (medium)
     float dy = data2->right - data2->left;  // src: GUESS (medium)
     float lookupB;  // src: GUESS (medium)
     if (data2->isUpperCase) {

@@ -45,17 +45,17 @@ extern "C" void sub_1409c39a0(Struct_1409c33f0* table /* src: GUESS (medium) */,
     Struct_1409c39a0_guardLock* lockGuard;  // src: GUESS (medium)
     unsigned keyHash;  // src: GUESS (medium)
     unsigned keyHash2;  // src: GUESS (medium)
-    BSAutoLock_BSSpinLock_ctor(&lockGuard, &table->unk08[0]);
+    BSAutoLock_BSSpinLock_ctor(&lockGuard, &table->lock[0]);
     BSCRC32_CRC_8Bytes(&keyHash, *key);
-    char* buckets = (char*)table->unk68;  // src: GUESS (medium)
+    char* buckets = (char*)table->scriptTableEntries;  // src: GUESS (medium)
     Struct_1409c39a0_chainEnd* node = 0;  // src: GUESS (medium)
     int i = 0;  // src: GUESS (low)
     if (buckets) {
-        node = (Struct_1409c39a0_chainEnd*)(buckets + 0x18ULL * ((unsigned long long)keyHash & (unsigned)((int)table->unk4C - 1)));
+        node = (Struct_1409c39a0_chainEnd*)(buckets + 0x18ULL * ((unsigned long long)keyHash & (unsigned)((int)table->scriptTableCapacity - 1)));
         if (node->next) {
             while (node->key != *key) {
                 node = node->next;
-                if ((char*)node == (char*)table->unk58) goto done;
+                if ((char*)node == (char*)table->scriptTableChainEnd) goto done;
             }
             Struct_140ff9de0* entryValue = (Struct_140ff9de0*)node->entryValue;  // src: GUESS (medium)
             if (entryValue) {
@@ -63,18 +63,18 @@ extern "C" void sub_1409c39a0(Struct_1409c33f0* table /* src: GUESS (medium) */,
                 operator_delete_sized(entryValue, 0x58);  // retail frees (p, size); this was sub_1415a743c() with no arguments
             }
             BSCRC32_CRC_8Bytes(&keyHash2, *key);
-            buckets = (char*)table->unk68;
+            buckets = (char*)table->scriptTableEntries;
             if (buckets) {
                 Struct_1409c39a0_chainEnd* prevNode = 0;  // src: GUESS (medium)
-                node = (Struct_1409c39a0_chainEnd*)(buckets + 0x18ULL * ((unsigned long long)keyHash2 & (unsigned)((int)table->unk4C - 1)));
+                node = (Struct_1409c39a0_chainEnd*)(buckets + 0x18ULL * ((unsigned long long)keyHash2 & (unsigned)((int)table->scriptTableCapacity - 1)));
                 if (node->next) {
                     while (node->key != *key) {
                         prevNode = node;
                         node = node->next;
-                        if ((char*)node == (char*)table->unk58) goto done;
+                        if ((char*)node == (char*)table->scriptTableChainEnd) goto done;
                     }
                     Struct_1409c39a0_chainEnd* nextNode = node->next;  // src: GUESS (medium)
-                    char* chainEnd = (char*)table->unk58;  // src: GUESS (medium)
+                    char* chainEnd = (char*)table->scriptTableChainEnd;  // src: GUESS (medium)
                     if ((char*)nextNode == chainEnd) {
                         if (prevNode) *(char**)&prevNode->next = chainEnd;
                         node->next = 0;

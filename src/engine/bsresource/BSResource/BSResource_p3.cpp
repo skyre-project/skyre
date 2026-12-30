@@ -307,8 +307,8 @@ static __forceinline void Lock(volatile long* spinFlag /* src: GUESS (medium) sl
 unsigned long long BSResource::WaitForEntryState(void* self__p, Struct_140427d10* ppState /* src: GUESS (medium) */, unsigned char flag /* src: GUESS (low) */) {
     SKD_FN(1404306a0);
     Struct_1404306a0_self* self /* src: GUESS (medium) */ = (Struct_1404306a0_self*)self__p;
-    if (ppState->unk00 == nullptr) return 1;
-    volatile unsigned state = *(unsigned*)((long long)ppState->unk00 + 0xc) & 0x70000000;  // src: GUESS (medium)
+    if (ppState->entry == nullptr) return 1;
+    volatile unsigned state = *(unsigned*)((long long)ppState->entry + 0xc) & 0x70000000;  // src: GUESS (medium)
     unsigned spinCount = 0;  // src: GUESS (medium)
     int retryCount = 8;  // src: GUESS (medium)
     Struct_1404306a0_tlsSlot* tlsSlot = (Struct_1404306a0_tlsSlot*)(__readgsqword(0x58) + (unsigned long long)_tls_index * 8);  // src: GUESS (low)
@@ -317,18 +317,18 @@ unsigned long long BSResource::WaitForEntryState(void* self__p, Struct_140427d10
         if (((state + 0xd0000000u) & 0xefffffffu) == 0) return 0;
         if (state == 0x50000000) return 1;
         if (retryCount == 0) {
-            sub_14042d8f0(&self->jobQueue, ppState->unk00);
-            state = *(unsigned*)((long long)ppState->unk00 + 0xc) & 0x70000000;
+            sub_14042d8f0(&self->jobQueue, ppState->entry);
+            state = *(unsigned*)((long long)ppState->entry + 0xc) & 0x70000000;
             continue;
         }
         if (flag != 0 || BSResource_IEntryDB_bPrimaryLoadingThreadActive == 0) {
             BSQueuedResourceCollection_ProcessDeferredJobs(self, 0);
             retryCount = retryCount - 1;
-            state = *(unsigned*)((long long)ppState->unk00 + 0xc) & 0x70000000;
+            state = *(unsigned*)((long long)ppState->entry + 0xc) & 0x70000000;
             continue;
         }
         if (((char (*)())(tlsSlot->tlsBlock->unk888))()) {
-            state = *(unsigned*)((long long)ppState->unk00 + 0xc) & 0x70000000;
+            state = *(unsigned*)((long long)ppState->entry + 0xc) & 0x70000000;
             continue;
         }
         if (spinCount < 10000) {
@@ -337,7 +337,7 @@ unsigned long long BSResource::WaitForEntryState(void* self__p, Struct_140427d10
         } else {
             Sleep(1);
         }
-        state = *(unsigned*)((long long)ppState->unk00 + 0xc) & 0x70000000;
+        state = *(unsigned*)((long long)ppState->entry + 0xc) & 0x70000000;
     }
 }
 
@@ -390,7 +390,7 @@ char BSResource::DrainStripedQueue(char* self) {
 long long BSResource::ReleaseQueueEntryRef(void* queue__p, Struct_140514060* entry /* src: GUESS (medium) */) {
     SKD_FN(140514a30);
     Struct_140514a30_queue* queue /* src: GUESS (medium) */ = (Struct_140514a30_queue*)queue__p;
-    long state = entry->unk0C;  // src: GUESS (medium) state word read at +0xC
+    long state = entry->stateAndRefCount;  // src: GUESS (medium) state word read at +0xC
     long oldState;  // src: GUESS (medium) snapshot used for the CAS compare
     long stateBits;  // src: GUESS (medium) state bits (0x70000000) of the snapshot
     long refCount;  // src: GUESS (high) refcount, low 27 bits
@@ -406,7 +406,7 @@ long long BSResource::ReleaseQueueEntryRef(void* queue__p, Struct_140514060* ent
             if (state & 0x8000000) {
                 refCount = state & 0x7FFFFFF;
                 newState = refCount ? (unsigned)(state & 0xF7FFFFFF) : 0x40000000u;
-                state = _InterlockedCompareExchange((volatile long*)&entry->unk0C, newState, state);
+                state = _InterlockedCompareExchange((volatile long*)&entry->stateAndRefCount, newState, state);
                 if (state == oldState) {
                     if (!refCount)
                         BSResource_EntryQueue_Push_14ca0(((Struct_140514a30_queue_2*)queue)->pendingQueue, entry, queue->unk158 + 1);
@@ -416,12 +416,12 @@ long long BSResource::ReleaseQueueEntryRef(void* queue__p, Struct_140514060* ent
             }
             if ((((unsigned)state - 0x10000000u) & 0xEFFFFFFFu) != 0)
                 break;
-            state = _InterlockedCompareExchange((volatile long*)&entry->unk0C, 0xF0000000u, state);
+            state = _InterlockedCompareExchange((volatile long*)&entry->stateAndRefCount, 0xF0000000u, state);
             if (state == oldState) {
-                Struct_140514a30_node* node = (Struct_140514a30_node*)entry->unk10;
+                Struct_140514a30_node* node = (Struct_140514a30_node*)entry->requestNode;
                 Struct_140514a30_pool* pool = (Struct_140514a30_pool*)((Struct_140514a30_queue_2*)queue)->nodePool;
                 unsigned spins = 0;
-                entry->unk10 = 0;
+                entry->requestNode = 0;
                 if (node && (char*)node >= (char*)pool && (char*)node < (char*)&pool->freeRing) {
                     BSFixedString_Release(&node->name);
                     ReleasePooledNodeRef((NiRefObject*)node->secondRef);
@@ -442,7 +442,7 @@ long long BSResource::ReleaseQueueEntryRef(void* queue__p, Struct_140514060* ent
                 }
                 for (;;) {
                     long prev = state;
-                    state = _InterlockedCompareExchange((volatile long*)&entry->unk0C, state & 0x7FFFFFF, state);
+                    state = _InterlockedCompareExchange((volatile long*)&entry->stateAndRefCount, state & 0x7FFFFFF, state);
                     if (state == prev)
                         return (unsigned)state;
                 }
@@ -450,7 +450,7 @@ long long BSResource::ReleaseQueueEntryRef(void* queue__p, Struct_140514060* ent
         }
         if (stateBits == 0x20000000 || stateBits == 0x10000000) {
             newBits = (unsigned)state | 0x80000000u;
-            prevState = _InterlockedCompareExchange((volatile long*)&entry->unk0C, newBits, state & 0x7FFFFFFF);
+            prevState = _InterlockedCompareExchange((volatile long*)&entry->stateAndRefCount, newBits, state & 0x7FFFFFFF);
             bool hit = ((state & 0x7FFFFFFF) == prevState);  // src: GUESS (medium) CAS succeeded
             state = prevState;
             if (hit)
@@ -458,15 +458,15 @@ long long BSResource::ReleaseQueueEntryRef(void* queue__p, Struct_140514060* ent
         }
     }
 
-    BSResourceCacheSlot* payload = (BSResourceCacheSlot*)entry->unk10;  // src: GUESS (medium) completion payload node
-    entry->unk10 = 0;
+    BSResourceCacheSlot* payload = (BSResourceCacheSlot*)entry->requestNode;  // src: GUESS (medium) completion payload node
+    entry->requestNode = 0;
     int done = BSResource_AcquireAndProcessHeldObject(queue, entry, payload->name, payload, stateBits);  // src: GUESS (low) completion result
     BSResource_ClaimTableSlot(((Struct_140514a30_queue_2*)queue)->nodePool, payload);
     if (done) {
-        long cur = entry->unk0C;
+        long cur = entry->stateAndRefCount;
         for (;;) {
             long prev = cur;
-            cur = _InterlockedCompareExchange((volatile long*)&entry->unk0C, (cur & 0x7FFFFFF) | 0x50000000, cur);
+            cur = _InterlockedCompareExchange((volatile long*)&entry->stateAndRefCount, (cur & 0x7FFFFFF) | 0x50000000, cur);
             if (cur == prev)
                 return (unsigned)cur;
         }
@@ -476,13 +476,13 @@ long long BSResource::ReleaseQueueEntryRef(void* queue__p, Struct_140514060* ent
             expected = newBits;
             if (newBits & 0x7FFFFFF)
                 break;
-            newBits = _InterlockedCompareExchange((volatile long*)&entry->unk0C, 0x40000000, newBits);
+            newBits = _InterlockedCompareExchange((volatile long*)&entry->stateAndRefCount, 0x40000000, newBits);
             if (newBits == expected) {
                 BSResource_EntryQueue_Push_14ca0(((Struct_140514a30_queue_2*)queue)->pendingQueue, entry, queue->unk158 + 1);
                 return result;
             }
         }
-        result = (unsigned)_InterlockedCompareExchange((volatile long*)&entry->unk0C, (newBits & 0x7FFFFFF) | 0x30000000,
+        result = (unsigned)_InterlockedCompareExchange((volatile long*)&entry->stateAndRefCount, (newBits & 0x7FFFFFF) | 0x30000000,
                                                        newBits);
         newBits = result;
         if (newBits == expected)

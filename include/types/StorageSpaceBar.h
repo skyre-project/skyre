@@ -47,23 +47,23 @@ struct StorageSpaceBar : public UI_element {
     // flat union member was: const StorageSpaceBar_vtbl* vtbl;             // classhdr: vtable access
 
     unsigned char _pad_50[0x8];
-    void* unk58;                              // 58
-    UI_image* unk60;                          // 60  (retail code: UI_image)
-    UI_image* unk68;                          // 68  (retail code: UI_image)
-    UI_Text3* unk70;                          // 70  (retail code: UI_Text3)
-    UI_Text3* unk78;                          // 78  (retail code: UI_Text3)
+    void* backgroundImage;                    // 58  // src: GUESS (confidence: medium) (image covering the full bar, drawn first)
+    UI_image* usedBar;                        // 60  (retail code: UI_image)  // src: GUESS (confidence: medium) (image whose width is the used share of the space)
+    UI_image* pendingBar;                     // 68  (retail code: UI_image)  // src: GUESS (confidence: medium) (pulsing image after the used part, red when space is short)
+    UI_Text3* usedLabel;                      // 70  (retail code: UI_Text3)  // src: GUESS (confidence: medium) (receives the text of the used size)
+    UI_Text3* freeLabel;                      // 78  (retail code: UI_Text3)  // src: GUESS (confidence: medium) (receives the text of the free size)
     int64_t unk80;                            // 80  std::int64_t
-    int64_t unk88;                            // 88  std::int64_t
-    int64_t unk90;                            // 90  std::int64_t
-    uint8_t unk98;                            // 98  std::uint8_t
+    int64_t selectedSize;                     // 88  std::int64_t  // src: GUESS (confidence: medium) (set from the selected card size, compared with the free space)
+    int64_t freeSpace;                        // 90  std::int64_t  // src: GUESS (confidence: medium) (formatted with the text Free, clamped to the total)
+    uint8_t hasEnoughSpace;                   // 98  std::uint8_t  // src: GUESS (confidence: medium) (set to selected size below free space, chooses grey or red)
     unsigned char _pad_99[0x7];
     double unkA0;                             // A0
     uint8_t unkA8;                            // A8  std::uint8_t
     unsigned char _pad_A9[0x7];
-    double unkB0;                             // B0
+    double barWidth;                          // B0  // src: GUESS (confidence: medium) (shares are scaled by it, width of the background)
     float unkB8;                              // B8
     unsigned char _pad_BC[0x4];
-    clib::BSTArray<void> unkC0;               // C0  BSTArray<void>
+    clib::BSTArray<void> listeners;           // C0  BSTArray<void>  // src: GUESS (confidence: low) (array of counted entries released on destruction, events are registered)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long Update(float dt);              // sub_1415f2ee0
@@ -89,17 +89,17 @@ static_assert(offsetof(StorageSpaceBar, button3) == 0x30, "StorageSpaceBar layou
 static_assert(offsetof(StorageSpaceBar, childrenBegin) == 0x38, "StorageSpaceBar layout");
 static_assert(offsetof(StorageSpaceBar, childrenEnd) == 0x40, "StorageSpaceBar layout");
 static_assert(offsetof(StorageSpaceBar, childrenCapacityEnd) == 0x48, "StorageSpaceBar layout");
-static_assert(offsetof(StorageSpaceBar, unk58) == 0x58, "StorageSpaceBar layout");
-static_assert(offsetof(StorageSpaceBar, unk60) == 0x60, "StorageSpaceBar layout");
-static_assert(offsetof(StorageSpaceBar, unk68) == 0x68, "StorageSpaceBar layout");
-static_assert(offsetof(StorageSpaceBar, unk70) == 0x70, "StorageSpaceBar layout");
-static_assert(offsetof(StorageSpaceBar, unk78) == 0x78, "StorageSpaceBar layout");
+static_assert(offsetof(StorageSpaceBar, backgroundImage) == 0x58, "StorageSpaceBar layout");
+static_assert(offsetof(StorageSpaceBar, usedBar) == 0x60, "StorageSpaceBar layout");
+static_assert(offsetof(StorageSpaceBar, pendingBar) == 0x68, "StorageSpaceBar layout");
+static_assert(offsetof(StorageSpaceBar, usedLabel) == 0x70, "StorageSpaceBar layout");
+static_assert(offsetof(StorageSpaceBar, freeLabel) == 0x78, "StorageSpaceBar layout");
 static_assert(offsetof(StorageSpaceBar, unk80) == 0x80, "StorageSpaceBar layout");
-static_assert(offsetof(StorageSpaceBar, unk88) == 0x88, "StorageSpaceBar layout");
-static_assert(offsetof(StorageSpaceBar, unk90) == 0x90, "StorageSpaceBar layout");
-static_assert(offsetof(StorageSpaceBar, unk98) == 0x98, "StorageSpaceBar layout");
+static_assert(offsetof(StorageSpaceBar, selectedSize) == 0x88, "StorageSpaceBar layout");
+static_assert(offsetof(StorageSpaceBar, freeSpace) == 0x90, "StorageSpaceBar layout");
+static_assert(offsetof(StorageSpaceBar, hasEnoughSpace) == 0x98, "StorageSpaceBar layout");
 static_assert(offsetof(StorageSpaceBar, unkA0) == 0xA0, "StorageSpaceBar layout");
 static_assert(offsetof(StorageSpaceBar, unkA8) == 0xA8, "StorageSpaceBar layout");
-static_assert(offsetof(StorageSpaceBar, unkB0) == 0xB0, "StorageSpaceBar layout");
+static_assert(offsetof(StorageSpaceBar, barWidth) == 0xB0, "StorageSpaceBar layout");
 static_assert(offsetof(StorageSpaceBar, unkB8) == 0xB8, "StorageSpaceBar layout");
-static_assert(offsetof(StorageSpaceBar, unkC0) == 0xC0, "StorageSpaceBar layout");
+static_assert(offsetof(StorageSpaceBar, listeners) == 0xC0, "StorageSpaceBar layout");

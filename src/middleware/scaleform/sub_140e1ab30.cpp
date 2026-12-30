@@ -15,8 +15,8 @@ extern "C" float sub_140e1ab30(GFxFontDataCompactedGfx* fontData /* src: GUESS (
         short w2;
         short w3;
     } c;
-    int entryBase = fontData->unk5C + glyphIndex * 8;
-    c.p = (long long*)fontData->unk50;
+    int entryBase = fontData->glyphTableOffset + glyphIndex * 8;
+    c.p = (long long*)fontData->byteSource;
     char* B = (char*)*c.p;
     unsigned int k = entryBase + 4;
     unsigned int val = ((unsigned int)(unsigned char)B[k + 3] << 24) | ((unsigned int)(unsigned char)B[k + 2] << 16) | ((unsigned int)(unsigned char)B[k + 1] << 8) | (unsigned int)(unsigned char)B[k];

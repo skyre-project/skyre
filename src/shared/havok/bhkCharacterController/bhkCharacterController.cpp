@@ -908,8 +908,8 @@ void bhkCharacterController::SetWorld(bhkWorld* newTarget /* src: GUESS (medium)
     bhkWorld* currentTarget = self->GetWorldImpl();  // src: GUESS (medium)
     if (currentTarget != newTarget) {
         // notify the child only when it exists; old target gets the 0x150 call, new one the 0x148 call
-        if (currentTarget != 0 && self->unk270 != nullptr) ((bhkWorldObject*)(*(uint64_t*)&self->unk270))->RemoveFromCurrentWorld();
-        if (newTarget != 0 && self->unk270 != nullptr) ((bhkWorldObject*)(*(uint64_t*)&self->unk270))->MoveToWorld(newTarget);
+        if (currentTarget != 0 && self->collisionBox != nullptr) ((bhkWorldObject*)(*(uint64_t*)&self->collisionBox))->RemoveFromCurrentWorld();
+        if (newTarget != 0 && self->collisionBox != nullptr) ((bhkWorldObject*)(*(uint64_t*)&self->collisionBox))->MoveToWorld(newTarget);
     }
     self->SetWorldImpl(newTarget);
 }
@@ -922,7 +922,7 @@ long long bhkCharacterController::SetCollisionGroup(int highBits /* src: GUESS (
     this->GetCollisionFilterInfo(&filterInfo);
     filterInfo = (unsigned short)filterInfo | ((unsigned int)highBits << 16);
     long long vfuncResult = ((long long (*)(void*, unsigned int))(*(const bhkCharacterController_vtbl**)this)->SetCollisionFilterImpl)(this, filterInfo);  // retail passes the merged value in edx; Unk_09 slot has no typed signature yet
-    bhkRefObject* fwdTarget = (bhkRefObject*)(this->unk270);  // src: GUESS (low)
+    bhkRefObject* fwdTarget = (bhkRefObject*)(this->collisionBox);  // src: GUESS (low)
     if (fwdTarget)
         return bhkWorldObject_SetCollisionGroup(fwdTarget, highBits);
     return vfuncResult;  // src: GUESS (low)
@@ -1270,7 +1270,7 @@ int bhkCharacterController::Move(char* sd) {
             }
         }
         if ((this->flags >> 7) & 1) ret = 2;
-        if (this->unk270) bhkRefObject_UpdateTransformFromNode((char*)this->unk270);
+        if (this->collisionBox) bhkRefObject_UpdateTransformFromNode((char*)this->collisionBox);
     L_ca7:
         ((void (*)(char*))((const bhkCharacterController_vtbl*)(vt((char*)self)))->PostIntegrateImpl)((char*)self);  // class: GUESS (confidence: medium) (read, not recorded)
         hkTimer(str_Et_2);
@@ -1529,31 +1529,31 @@ void bhkCharacterController::Init(const char* desc__p /* src: GUESS (high) */) {
     TagScope_141067390 scope(0x36);  // src: GUESS (medium)
 
     // Flag bits copied from descriptor +0x74 into self +0x218.
-    if ((((const unsigned int)desc->unk74 >> 25) & 1) != 0)
+    if ((((const unsigned int)desc->controllerFlags >> 25) & 1) != 0)
         this->flags |= 0x2000000u;
     else
         this->flags &= ~0x2000000u;
 
     unsigned flags = this->flags;  // src: GUESS (medium)
-    if ((((const unsigned int)desc->unk74 >> 26) & 1) != 0)
+    if ((((const unsigned int)desc->controllerFlags >> 26) & 1) != 0)
         flags |= 0x4000000u;
     else
         flags &= ~0x4000000u;
     this->flags = flags;
 
-    if ((*(const unsigned char*)&desc->unk74 & 1) != 0)
+    if ((*(const unsigned char*)&desc->controllerFlags & 1) != 0)
         flags |= 1u;
     else
         flags &= ~1u;
     this->flags = flags;
 
-    if ((((const unsigned int)desc->unk74 >> 19) & 1) != 0)
+    if ((((const unsigned int)desc->controllerFlags >> 19) & 1) != 0)
         flags |= 0x80000u;
     else
         flags &= ~0x80000u;
     this->flags = flags;
 
-    if ((((const unsigned int)desc->unk74 >> 30) & 1) != 0)
+    if ((((const unsigned int)desc->controllerFlags >> 30) & 1) != 0)
         flags |= 0x40000000u;
     else
         flags &= ~0x40000000u;
@@ -1571,7 +1571,7 @@ void bhkCharacterController::Init(const char* desc__p /* src: GUESS (high) */) {
     // Forward descriptor +0x20 to the object at self +0x270 via vtable slot 0x148/8.
     void* arg = (void* const)desc->world;  // src: GUESS (medium)
     if (arg) {
-        bhkWorldObject* obj = (bhkWorldObject*)this->unk270;  // src: GUESS (medium)
+        bhkWorldObject* obj = (bhkWorldObject*)this->collisionBox;  // src: GUESS (medium)
         if (obj) {
             obj->MoveToWorld((bhkWorld*)arg);
         }
@@ -1579,7 +1579,7 @@ void bhkCharacterController::Init(const char* desc__p /* src: GUESS (high) */) {
 
     // Sub-object at +0x190: freshly allocated when descriptor flag bit 0 is set, else shared default.
     void* res;  // src: GUESS (medium)
-    if ((*(const unsigned char*)&desc->unk74 & 1) != 0) {
+    if ((*(const unsigned char*)&desc->controllerFlags & 1) != 0) {
         res = new SubObj();
     } else {
         res = g_pbhkBipedOrientationController;

@@ -998,10 +998,10 @@ void CombatGroup::RemoveTarget(unsigned index /* src: GUESS (medium) */) {
 bool CombatGroup::CanAddTarget(Actor* arg /* src: GUESS (low) (passed as the target to CanAttackActor) */) {
     SKD_FN(140818d90);
     Struct_140818d90* self = (Struct_140818d90*)this;
-    unsigned count = self->unk30;  // src: GUESS (high) (count at +0x30)
+    unsigned count = self->memberCount;  // src: GUESS (high) (count at +0x30)
     u64 entryOffset = 0;  // src: GUESS (medium) (byte offset of 12-byte entry)
     for (unsigned idx = 0; idx < count; ++idx, entryOffset += 0xc) {  // src: GUESS (medium) (entry index)
-        unsigned handle = F_(unsigned, (*(char**)&self->unk20), entryOffset);  // src: GUESS (medium) (form id read from entry)
+        unsigned handle = F_(unsigned, (*(char**)&self->members), entryOffset);  // src: GUESS (medium) (form id read from entry)
         RefP ref;  // src: GUESS (medium) (ref-counted smart pointer holder)
         ((bool (*)(void*, void*))BSPointerHandleManagerInterface_GetSmartPointer_8ff80)(&handle, &ref.p);
         if (ref.p != 0 && Actor_CanAttackActor(ref.p, arg) == 0) return false;
@@ -1117,8 +1117,8 @@ bool CombatGroup::FindRecordByKey(Actor* key /* src: GUESS (medium) */) {
     Lock guard((char*)((Struct_1408192f0_self*)self)->unk160);  // src: GUESS (low)
     int* keyId = (int*)((Actor*)key)->GetActorHandle((unsigned*)keyBuf);  // src: GUESS (medium)
     int* found = 0;  // src: GUESS (medium)
-    for (unsigned idx = 0; idx < self->unk30; idx++) {  // src: GUESS (high)
-        int* entry = (int*)&((Struct_140819190_unk20_el*)self->unk20)[(unsigned long long)idx];  // src: GUESS (medium)
+    for (unsigned idx = 0; idx < self->memberCount; idx++) {  // src: GUESS (high)
+        int* entry = (int*)&((Struct_140819190_unk20_el*)self->members)[(unsigned long long)idx];  // src: GUESS (medium)
         if (*entry == *keyId) {
             found = entry;
             break;

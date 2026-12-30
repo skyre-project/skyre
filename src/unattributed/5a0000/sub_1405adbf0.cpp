@@ -13,9 +13,9 @@ extern "C" bool sub_1405adbf0(Struct_1405adaf0* arr /* src: GUESS (medium) */, u
     unsigned oldCount;  // src: GUESS (high)
     if (newCount == 0) {
         // clearing: destroy every live element first
-        char* elem = (char*)arr->unk08;  // src: GUESS (medium)
+        char* elem = (char*)arr->entries;  // src: GUESS (medium)
         if (elem) {
-            unsigned remaining = arr->unk18;  // src: GUESS (medium)
+            unsigned remaining = arr->count;  // src: GUESS (medium)
             if (remaining) {
                 do {
                     BSPlatform_ContentId_dtor(elem);
@@ -26,7 +26,7 @@ extern "C" bool sub_1405adbf0(Struct_1405adaf0* arr /* src: GUESS (medium) */, u
         }
         goto store;
     }
-    oldCount = arr->unk18;
+    oldCount = arr->count;
     if (newCount == oldCount) {
         ok = true;
         goto store;
@@ -48,10 +48,10 @@ extern "C" bool sub_1405adbf0(Struct_1405adaf0* arr /* src: GUESS (medium) */, u
             ok = BSScrapArrayAllocator_Allocate(arr, newCount, 0x28);  // src: GUESS (low)
         if (!ok)
             return false;
-        oldCount = arr->unk18;
+        oldCount = arr->count;
         sub_1405adaf0(arr, oldCount, newCount - oldCount);
     }
 store:
-    arr->unk18 = newCount;
+    arr->count = newCount;
     return ok;  // src: GUESS (low)
 }

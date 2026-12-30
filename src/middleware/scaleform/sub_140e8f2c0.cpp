@@ -83,18 +83,18 @@ extern "C" long long sub_140e8f2c0(Struct_140e8db10* self, unsigned start, unsig
             float ax = ARRAY_ELEMENT(Struct_140e8f2c0_p18_el, startPage, (old & 0x3ff))->x;
             float ay = ARRAY_ELEMENT(Struct_140e8f2c0_p18_el, startPage, (old & 0x3ff))->y;
             float dy = fy - ay;
-            unsigned long long unk00 = unk98->unk00;
+            unsigned long long unk00 = unk98->count;
             unsigned long long pageIndex = unk00 >> 10;
             r.s = (fx - ax) / dy;
             if (pageIndex >= unk98->unk08) {
                 GArrayPagedBase_allocatePage_8ed20(unk98, pageIndex);
-                unk00 = unk98->unk00;
+                unk00 = unk98->count;
             }
             unsigned long long wordOffset = 3 * (unk00 & 0x3ff);
-            char* edgePage = ((char**)unk98->unk18)[pageIndex];
+            char* edgePage = ((char**)unk98->pages)[pageIndex];
             *(Rec24*)&((Struct_140e8f2c0_edgePage*)(&((unsigned long long*)edgePage)[wordOffset]))->segment[0] = r;
             ((Struct_140e8f2c0_edgePage*)(&((unsigned long long*)edgePage)[wordOffset]))->next = 0;
-            unsigned long long lastEdgeIndex = (unk98->unk00)++;
+            unsigned long long lastEdgeIndex = (unk98->count)++;
             if (index) {
                 char** ch = (char**)self->unkB0;
                 ARRAY_ELEMENT(Struct_140e8f2c0_lastEdgeIndex_el, (ch[(lastEdgeIndex - 1) >> 10]), ((unsigned)(lastEdgeIndex - 1) & 0x3ff))->next =

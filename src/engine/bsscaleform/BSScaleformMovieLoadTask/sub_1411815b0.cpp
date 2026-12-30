@@ -16,7 +16,7 @@ extern "C" void ApplyTextStyle(void* owner, GFxTextDocView* field, void* style, 
 
 // Allocates via the owner's allocator (vtable slot 0x50), then wraps the raw block.
 extern "C" DebugText* sub_1411815b0(Struct_141181100* self, char* field /* src: GUESS (medium) */, Opaque_1411815b0_style* style /* src: GUESS (medium) */, char* base /* src: GUESS (medium) */) {
-    char* allocator = ((char*)self->unk20);  // src: GUESS (medium) owner's allocator object
+    char* allocator = ((char*)self->heap);  // src: GUESS (medium) owner's allocator object
     GFxDrawTextImpl* rawMem = (GFxDrawTextImpl*)(*(void* (**)(void*, unsigned int, void*))(*(char**)allocator + 0x50))(allocator, 0x80, 0);  // src: GUESS (medium) raw 0x80-byte block
     DebugText* wrapper;  // src: GUESS (medium) object wrapping rawMem
     if (rawMem)
@@ -27,7 +27,7 @@ extern "C" DebugText* sub_1411815b0(Struct_141181100* self, char* field /* src: 
     ((void (*)(void*, void*, size_t))(*(DebugText_vtbl**)wrapper)->SkipLine_3)(wrapper, field, -1);
     // Fall back to the default style path when the caller passes none.
     if (!base)
-        base = ((char*)self->unk18) + 0x330;
+        base = ((char*)self->textDefaults) + 0x330;
     GFxTextDocView* key = (GFxTextDocView*)(*(void* (**)(void*))(*(char**)wrapper + 0x160))(wrapper);  // src: GUESS (low) name/key from wrapper
     ApplyTextStyle(self, key, base, 0, 0);
     return wrapper;  // src: GUESS (low)

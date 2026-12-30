@@ -9,8 +9,8 @@ extern "C" char DAT_143435f50[];
 
 extern "C" __int64 sub_141530d90(Struct_141530e60* self /* src: GUESS (high) */, int idx /* src: GUESS (medium) */) {
     s64 entryScaled = 3LL * idx;  // 12-byte entries: 3 dwords per index  // src: GUESS (high)
-    *(double*)&self->unk30 = *(double*)(g_BSVolumetricLightingEffect_Initialize_double + 4 * entryScaled);
-    self->unk38 = *(unsigned int*)(g_BSVolumetricLightingEffect_Initialize_double + 4 * entryScaled + 8);
+    *(double*)&self->gridWidthHeight = *(double*)(g_BSVolumetricLightingEffect_Initialize_double + 4 * entryScaled);
+    self->gridDepth = *(unsigned int*)(g_BSVolumetricLightingEffect_Initialize_double + 4 * entryScaled + 8);
     sub_141532490(self);
     return RegisterVolumetricLightingConstants(self);
 }

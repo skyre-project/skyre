@@ -33,11 +33,11 @@ struct GSemaphore {
 
     int32_t RefCount;                         // 08  // src: SCALEFORM_SDK +0x8 (old: unk08)
     int32_t unk0C;                            // 0C
-    void* unk10;                              // 10
+    void* waitHandlers;                       // 10  // src: GUESS (confidence: low) (ref-counted handler array, its wait handlers are called after release)
     unsigned char _pad_18[0xC];
-    int32_t unk24;                            // 24
-    unsigned char unk28[0x28];                // 28
-    unsigned char unk50[0x8];                 // 50
+    int32_t acquiredCount;                    // 24  // src: GUESS (confidence: medium) (release lowers it by the count, never below zero)
+    unsigned char mutex[0x28];                // 28  // src: GUESS (confidence: medium) (locked and unlocked as a mutex around the count)
+    unsigned char waitCondition[0x8];         // 50  // src: GUESS (confidence: medium) (wait condition notified on release)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD bool ReleaseSemaphore(int count);        // sub_140d76320
@@ -46,7 +46,7 @@ struct GSemaphore {
 static_assert(sizeof(GSemaphore) == 0x58, "GSemaphore layout");
 static_assert(offsetof(GSemaphore, RefCount) == 0x08, "GSemaphore layout");
 static_assert(offsetof(GSemaphore, unk0C) == 0x0C, "GSemaphore layout");
-static_assert(offsetof(GSemaphore, unk10) == 0x10, "GSemaphore layout");
-static_assert(offsetof(GSemaphore, unk24) == 0x24, "GSemaphore layout");
-static_assert(offsetof(GSemaphore, unk28) == 0x28, "GSemaphore layout");
-static_assert(offsetof(GSemaphore, unk50) == 0x50, "GSemaphore layout");
+static_assert(offsetof(GSemaphore, waitHandlers) == 0x10, "GSemaphore layout");
+static_assert(offsetof(GSemaphore, acquiredCount) == 0x24, "GSemaphore layout");
+static_assert(offsetof(GSemaphore, mutex) == 0x28, "GSemaphore layout");
+static_assert(offsetof(GSemaphore, waitCondition) == 0x50, "GSemaphore layout");

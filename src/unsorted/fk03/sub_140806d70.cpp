@@ -5,7 +5,7 @@
 #include <stdint.h>
 
 extern "C" Struct_14032f6c0* sub_140806d70(Struct_14067d590* list /* src: GUESS (low) */) {
-    if (list->unk18 == 0)
+    if (list->commandCount == 0)
         return nullptr;
-    return (Struct_14032f6c0*)(*(void**)list->unk08);
+    return (Struct_14032f6c0*)(*(void**)list->commands);
 }

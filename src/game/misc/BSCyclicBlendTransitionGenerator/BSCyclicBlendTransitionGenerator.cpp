@@ -547,7 +547,7 @@ __int64 BSCyclicBlendTransitionGenerator::getChildren(unsigned char aFlags /* na
     __int64 unk90Val;  // src: GUESS (low)
     // bindable count from sub_140bb4540; sizes the record array
     bindableCount = BSCyclicBlendTransitionGenerator_GetCurrentNumberOfChildren(this);  // src: GUESS (low)
-    arr = (Struct_140bb40f0_arr*)arChildrenInfo->unk00;
+    arr = (Struct_140bb40f0_arr*)arChildrenInfo->children;
     usedCount = bindableCount;
     capacity = arr->capacityAndFlags & 0x3fffffff;
     if (capacity < (int)bindableCount) {
@@ -561,16 +561,16 @@ __int64 BSCyclicBlendTransitionGenerator::getChildren(unsigned char aFlags /* na
     flagBit = aFlags & 1;
     unk50Val = (long long)this->blenderGenerator;
     if (unk50Val) {
-        **(long long**)arChildrenInfo->unk00 = unk50Val;
-        bindableCount = (long long)arChildrenInfo->unk00;
-        ((Struct_140bb40f0_unk00*)(*(char**)arChildrenInfo->unk00))->isActive = flagBit;
+        **(long long**)arChildrenInfo->children = unk50Val;
+        bindableCount = (long long)arChildrenInfo->children;
+        ((Struct_140bb40f0_unk00*)(*(char**)arChildrenInfo->children))->isActive = flagBit;
     }
     if (this->currentMode == 2) {
         unk90Val = (long long)this->transitionBlenderGenerator;
         if (unk90Val) {
-            ((Struct_140bb40f0_unk00*)(*(char**)arChildrenInfo->unk00))->generator = unk90Val;
-            bindableCount = (long long)arChildrenInfo->unk00;
-            ((Struct_140bb40f0_unk00*)(*(char**)arChildrenInfo->unk00))->isTransitionActive = flagBit;
+            ((Struct_140bb40f0_unk00*)(*(char**)arChildrenInfo->children))->generator = unk90Val;
+            bindableCount = (long long)arChildrenInfo->children;
+            ((Struct_140bb40f0_unk00*)(*(char**)arChildrenInfo->children))->isTransitionActive = flagBit;
         }
     }
     arChildrenInfo->unk0A = flagBit;

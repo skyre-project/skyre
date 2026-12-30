@@ -25,12 +25,12 @@ struct BSPathing__EdgeFoundVisitor {
 
     // flat union member was: const BSPathing__EdgeFoundVisitor_vtbl* vtbl; // classhdr: vtable access
 
-    float unk08;                              // 08
+    float edgeDistancesAllocator;             // 08  // src: GUESS (confidence: low) (allocator part of the array of edge distances)
     float unk0C;                              // 0C
-    void* unk10;                              // 10
+    void* edgeDistances;                      // 10  // src: GUESS (confidence: medium) (sorted squared distances searched for the insert position)
     uint32_t unk18;                           // 18  std::uint32_t
     unsigned char _pad_1C[0x4];
-    uint32_t unk20;                           // 20  std::uint32_t
+    uint32_t edgeDistanceCount;               // 20  std::uint32_t  // src: GUESS (confidence: medium) (number of distances, upper bound of the binary search)
     float unk24;                              // 24
 
     // ---- class methods (classhdr.py) ----
@@ -40,9 +40,9 @@ struct BSPathing__EdgeFoundVisitor {
 };
 
 static_assert(sizeof(BSPathing__EdgeFoundVisitor) == 0x28, "BSPathing__EdgeFoundVisitor layout");
-static_assert(offsetof(BSPathing__EdgeFoundVisitor, unk08) == 0x08, "BSPathing__EdgeFoundVisitor layout");
+static_assert(offsetof(BSPathing__EdgeFoundVisitor, edgeDistancesAllocator) == 0x08, "BSPathing__EdgeFoundVisitor layout");
 static_assert(offsetof(BSPathing__EdgeFoundVisitor, unk0C) == 0x0C, "BSPathing__EdgeFoundVisitor layout");
-static_assert(offsetof(BSPathing__EdgeFoundVisitor, unk10) == 0x10, "BSPathing__EdgeFoundVisitor layout");
+static_assert(offsetof(BSPathing__EdgeFoundVisitor, edgeDistances) == 0x10, "BSPathing__EdgeFoundVisitor layout");
 static_assert(offsetof(BSPathing__EdgeFoundVisitor, unk18) == 0x18, "BSPathing__EdgeFoundVisitor layout");
-static_assert(offsetof(BSPathing__EdgeFoundVisitor, unk20) == 0x20, "BSPathing__EdgeFoundVisitor layout");
+static_assert(offsetof(BSPathing__EdgeFoundVisitor, edgeDistanceCount) == 0x20, "BSPathing__EdgeFoundVisitor layout");
 static_assert(offsetof(BSPathing__EdgeFoundVisitor, unk24) == 0x24, "BSPathing__EdgeFoundVisitor layout");

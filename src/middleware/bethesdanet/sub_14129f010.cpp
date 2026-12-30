@@ -36,20 +36,20 @@ struct TmpGuard {
 extern "C" void** sub_14129f010(Struct_14127e770* self, void** out) {
     Struct_1412847d0* newCallback = (Struct_1412847d0*)g_bnet_ModDetails_dtor_pItem(0x4d0);
     newCallback->unk00 = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_Mods_SearchCuratedListsResponse_bnet_HttpResponseInfo_vftable;
-    newCallback->unk08 = 0;
-    newCallback->unk10 = 0;
-    void** unk08 = (void**)&self->unk08;
-    if ((char*)&newCallback->unk08 != (char*)&self->unk08) {
+    newCallback->callable = 0;
+    newCallback->callableDeleter = 0;
+    void** unk08 = (void**)&self->callable;
+    if ((char*)&newCallback->callable != (char*)&self->callable) {
         void* sourceCallable = *unk08;
-        if (sourceCallable && sourceCallable == (char*)&self->unk18) {
+        if (sourceCallable && sourceCallable == (char*)&self->inlineStorage) {
             void* sourceCopy;
             {
                 TmpGuard g;
                 sourceCopy = (*(void* (**)(void*, void*, void*, unsigned int))(*(char**)sourceCallable + 0x18))(sourceCallable, &g, ((Struct_14129f010_v4*)newCallback)->unk18, 0x60);
-                bnet_OwnedPointer_assign_9e3b0(&newCallback->unk08, sourceCopy);
+                bnet_OwnedPointer_assign_9e3b0(&newCallback->callable, sourceCopy);
             }
-            void (*unk10)(void*) = (void (*)(void*))self->unk10;
-            self->unk10 = 0;
+            void (*unk10)(void*) = (void (*)(void*))self->destroyFunction;
+            self->destroyFunction = 0;
             void* count = *unk08;
             *unk08 = 0;
             if (unk10) {
@@ -57,10 +57,10 @@ extern "C" void** sub_14129f010(Struct_14127e770* self, void** out) {
                 unk10(0);
             }
         } else {
-            bnet_OwnedPointer_assign_9e3b0(&newCallback->unk08, &self->unk08);
+            bnet_OwnedPointer_assign_9e3b0(&newCallback->callable, &self->callable);
         }
     }
-    bnet_CallbackParams_ctor_9dfd0(&newCallback->unk78, &self->unk78);
+    bnet_CallbackParams_ctor_9dfd0(&newCallback->callbackParams, &self->params);
     newCallback->unk4C8 = self->unk4C8;
     newCallback->unk00 = bnet_Callback_bnet_UniquePtr_bnet_Mods_SearchCuratedListsResponse_bnet_HttpResponseInfo_vftable;
     *out = newCallback;

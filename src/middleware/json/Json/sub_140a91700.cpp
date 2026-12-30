@@ -25,8 +25,8 @@ extern "C" void* crt_memmove(void* dst, const void* src, unsigned long long n); 
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long* sub_140a91700(Json__StyledWriter* self /* src: GUESS (medium) */, unsigned long long* textOut /* src: GUESS (medium) */, void* valueRef /* src: GUESS (medium) */) {
-    Struct_140a91700_v3* unk20 = (Struct_140a91700_v3*)&self->unk20;
-    std_string_assign_0d1b0((long long*)&self->unk20, str_Empty_19, 0);
+    Struct_140a91700_v3* unk20 = (Struct_140a91700_v3*)&self->outputText;
+    std_string_assign_0d1b0((long long*)&self->outputText, str_Empty_19, 0);
     self->addChildValues_ = 0;
     std_string_assign_0d1b0((long long*)&self->unk40, str_Empty_19, 0);
     Json_StyledWriter_writeCommentBeforeValue(self, valueRef);

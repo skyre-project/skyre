@@ -94,7 +94,7 @@ extern "C" float* sub_141182710(Struct_141181d70* self /* src: GUESS (high) */,
     float heightRaw;  // src: GUESS (low)
 
     GFxDrawTextManager_CheckFontStatesChange(self);
-    ownerHandle = (unsigned long long)((self->unk20));
+    ownerHandle = (unsigned long long)((self->heap));
     L.v25 = 1;
     GFxValue_ctor_fcc30(&L.v26, (GMemoryHeap*)ownerHandle);
     GFxValue_ctor_fcc30(&L.v27, (GMemoryHeap*)ownerHandle);

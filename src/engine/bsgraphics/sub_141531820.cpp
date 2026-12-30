@@ -24,26 +24,26 @@ extern "C" int sub_141531820(Struct_1415312d0* owner /* src: GUESS (low) */, NiC
     Struct_1415312d0* const self_ = owner;
     Struct_1415312d0* self = owner;
     BSGraphics_VolumetricLightingUpdateConstants(owner, unk);
-    *(void**)&self_->unk68 = g_BSGraphics_VolumetricLightingNoiseBlur_data;
+    *(void**)&self_->lightingTexture = g_BSGraphics_VolumetricLightingNoiseBlur_data;
     // DAT_143331f40 is the global clustered-lighting state object, configured entry by entry below.
     BSGraphics_Renderer_CSSetBufferUAV(BSGraphics_gRenderer, 0, g_BSGraphics_VolumetricLightingNoiseBlur_data);
-    *(void**)&self_->unk70 = g_BSGraphics_VolumetricLightingNoiseBlur_data_2;
+    *(void**)&self_->swapLightingTexture = g_BSGraphics_VolumetricLightingNoiseBlur_data_2;
     BSGraphics_Renderer_CSSetBufferUAV(BSGraphics_gRenderer, 1, g_BSGraphics_VolumetricLightingNoiseBlur_data_2);
     BSGraphics_UpdateCachedShaderConstant(BSGraphics_gRenderer, 0, 2);
     BSGraphics_UpdateCachedShaderConstant(BSGraphics_gRenderer, 1, 3);
     BSGraphics_Renderer_SetCSTextureMode(BSGraphics_gRenderer, 0, 0, 0);
     BSGraphics_Renderer_SetCSTextureMode(BSGraphics_gRenderer, 1, 0, 1);
-    sub_14100f760(BSGraphics_gRenderer, 2, (BSGraphicsMappedResource*)self_->unk80);
+    sub_14100f760(BSGraphics_gRenderer, 2, (BSGraphicsMappedResource*)self_->depthRangeBuffer);
     BSGraphics_Renderer_SetCSTextureMode(BSGraphics_gRenderer, 2, 0, 1);
-    BSGraphics_Renderer_CSSetBufferSRV(BSGraphics_gRenderer, 3, (void*)self_->unk60);
+    BSGraphics_Renderer_CSSetBufferSRV(BSGraphics_gRenderer, 3, (void*)self_->noiseTexture);
     BSGraphics_Renderer_SetCSTextureMode(BSGraphics_gRenderer, 3, 5, 1);
     BSGraphics_Renderer_SetComputeConstants(BSGraphics_gRenderer, g_BSGraphics_pConstants, 0x180u);
     {
         // Calls vfunc slot 2 on the object at +0x50, passing dimensions scaled down by 32.
         void* obj = self_->unk50;  // src: GUESS (medium)
-        unsigned int dimX = self_->unk30;  // src: GUESS (low)
-        unsigned int dimY = self_->unk34;  // src: GUESS (low)
-        unsigned int dimZ = self_->unk38;  // src: GUESS (low)
+        unsigned int dimX = self_->volumeWidth;  // src: GUESS (low)
+        unsigned int dimY = self_->volumeHeight;  // src: GUESS (low)
+        unsigned int dimZ = self_->volumeDepth;  // src: GUESS (low)
         (*(void (**)(void*, int, unsigned int, unsigned int, unsigned int))(*(char**)obj + 0x10))(
             obj, 0, dimX >> 5, dimY >> 5, dimZ);
     }

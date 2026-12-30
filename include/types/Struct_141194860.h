@@ -17,8 +17,8 @@ struct Struct_141194860 {
     uint64_t unk20;                           // 20
     uint64_t unk28;                           // 28
     uint64_t unk30;                           // 30
-    void* unk38;                              // 38
-    uint32_t unk40;                           // 40
+    void* blockStart;                         // 38  // src: GUESS (confidence: medium) (start address of the memory that is split in blocks)
+    uint32_t allocationBits;                  // 40  // src: GUESS (confidence: medium) (bit array telling which blocks are free)
     unsigned char _pad_44[0x4];
 };
 
@@ -31,5 +31,5 @@ static_assert(offsetof(Struct_141194860, unk1C) == 0x1C, "Struct_141194860 layou
 static_assert(offsetof(Struct_141194860, unk20) == 0x20, "Struct_141194860 layout");
 static_assert(offsetof(Struct_141194860, unk28) == 0x28, "Struct_141194860 layout");
 static_assert(offsetof(Struct_141194860, unk30) == 0x30, "Struct_141194860 layout");
-static_assert(offsetof(Struct_141194860, unk38) == 0x38, "Struct_141194860 layout");
-static_assert(offsetof(Struct_141194860, unk40) == 0x40, "Struct_141194860 layout");
+static_assert(offsetof(Struct_141194860, blockStart) == 0x38, "Struct_141194860 layout");
+static_assert(offsetof(Struct_141194860, allocationBits) == 0x40, "Struct_141194860 layout");

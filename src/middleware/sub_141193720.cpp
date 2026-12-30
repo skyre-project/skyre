@@ -17,9 +17,9 @@ extern "C" void* GHeapFreeBin_Reset(void* p);  // 141192360
 // Drains list at +0x658 via sub_1411952e0, then tail-calls sub_141192360(this+0x38).
 extern "C" void* sub_141193720(Struct_141193720* engine /* src: GUESS (medium) */) {
     Struct_141193720* self = engine;
-    void* seg = self->unk660;
+    void* seg = self->segmentsHead;
     void* i = &(*(unsigned char(*)[8])(&self->unk658));
-    for (; seg != i; seg = self->unk660)
+    for (; seg != i; seg = self->segmentsHead)
         GHeapAllocEngine_freeSegment(engine, seg);
     return GHeapFreeBin_Reset(&(*(unsigned char(*)[1568])(&self->unk38)));
 }

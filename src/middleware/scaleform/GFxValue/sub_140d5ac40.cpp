@@ -81,9 +81,9 @@ LABEL_9: {
     if (rootNode) {
         --rootNode->SpriteRefCount;
         Struct_140d5a340* reloadedRootNode = (Struct_140d5a340*)self->pRootNode;
-        if (!reloadedRootNode->unk10) {
-            ((Struct_140d5ac40_unk00*)reloadedRootNode->unk00)->prev = reloadedRootNode->unk08;
-            *(void**)reloadedRootNode->unk08 = reloadedRootNode->unk00;
+        if (!reloadedRootNode->spriteRefCount) {
+            ((Struct_140d5ac40_unk00*)reloadedRootNode->next)->prev = reloadedRootNode->prev;
+            *(void**)reloadedRootNode->prev = reloadedRootNode->next;
             GFxMovieDefRootNode* nodeToFree = self->pRootNode;
             if (nodeToFree) {
                 char* unk30 = (char*)(void*)nodeToFree->pFontManager;

@@ -177,12 +177,12 @@ BGSWaterCollisionManager__bhkAutoWater* BGSWaterCollisionManager__bhkAutoWater::
 
     BGSWaterCollisionManager__BGSWaterUpdateI* waterUpdate = (BGSWaterCollisionManager__BGSWaterUpdateI*)&bhkObj->waterUpdate;  // src: GUESS (high)
     *(void**)waterUpdate = vtbl_141827600;
-    waterUpdate->unk08 = 0;
-    BSTArrayHeapAllocator_ctor(&waterUpdate->unk10);
-    BSTArrayBase_ctor(&waterUpdate->unk10.size);
+    waterUpdate->updateFlags = 0;
+    BSTArrayHeapAllocator_ctor(&waterUpdate->collisionEntries);
+    BSTArrayBase_ctor(&waterUpdate->collisionEntries.size);
     *(void**)&waterUpdate->next = 0;
     waterUpdate->waterType = 0;
-    waterUpdate->unk38 = 0;
+    waterUpdate->currentActions = 0;
 
     char* listHead = BGSWaterCollisionManager_BGSWaterUpdateI_pHead;  // src: GUESS (high)
     Struct_1405263a0_listNode* listNode = (Struct_1405263a0_listNode*)listHead;  // src: GUESS (medium)

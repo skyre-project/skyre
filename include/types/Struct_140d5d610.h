@@ -10,8 +10,8 @@
 
 
 struct Struct_140d5d610 {
-    int64_t unk00;                            // 00  std::int64_t
+    int64_t table;                            // 00  std::int64_t  // src: GUESS (confidence: medium) (hash table memory, null while empty)
 };
 
 static_assert(sizeof(Struct_140d5d610) == 0x8, "Struct_140d5d610 layout");
-static_assert(offsetof(Struct_140d5d610, unk00) == 0x00, "Struct_140d5d610 layout");
+static_assert(offsetof(Struct_140d5d610, table) == 0x00, "Struct_140d5d610 layout");

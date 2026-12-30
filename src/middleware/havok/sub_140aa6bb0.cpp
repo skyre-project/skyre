@@ -6,7 +6,7 @@ extern "C" void hkMapBase_unsigned_long_long_unsigned_long_long_remove(Struct_14
 
 extern "C" int sub_140aa6bb0(Struct_140af1980* self, unsigned long long key /* src: GUESS (medium) */) {
     unsigned long long n = hkMapBase_findKey((long long*)self, key);
-    if ((int)n <= (int)self->unk0C) {
+    if ((int)n <= (int)self->hashMask) {
         hkMapBase_unsigned_long_long_unsigned_long_long_remove(self, n);
         return 0;
     }

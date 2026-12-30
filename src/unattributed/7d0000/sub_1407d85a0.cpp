@@ -131,14 +131,14 @@ struct Entry {
 extern "C" void sub_1407d85a0(Struct_1407d7ce0* queue /* src: GUESS (medium) */, QueuedAnimationObject* target /* src: GUESS (medium) */) {
     Struct_1407d7dc0* const self_ = (Struct_1407d7dc0*)queue;
     TagScope tagScope(0x68);
-    SpinLockGuard lockGuard((volatile long*)&queue->unk20);
+    SpinLockGuard lockGuard((volatile long*)&queue->lock);
 
-    unsigned int count = self_->unk18;  // src: GUESS (medium)
+    unsigned int count = self_->count;  // src: GUESS (medium)
     unsigned int idx = 0;  // src: GUESS (medium)
     if (count > 0) {
-        Entry* entries = (Entry*)self_->unk08;  // src: GUESS (medium)
+        Entry* entries = (Entry*)self_->entries;  // src: GUESS (medium)
         while (entries[idx].obj18 != (char*)target) {
-            if (++idx >= self_->unk18) {
+            if (++idx >= self_->count) {
                 return;
             }
         }
@@ -148,7 +148,7 @@ extern "C" void sub_1407d85a0(Struct_1407d7ce0* queue /* src: GUESS (medium) */,
 
         Struct_1407d85a0_actor* actor = (Struct_1407d85a0_actor*)refGuard.ptr;  // src: GUESS (medium)
         if (!actor) {
-            Entry* arr = (Entry*)self_->unk08;
+            Entry* arr = (Entry*)self_->entries;
             char* obj = arr[idx].obj18;  // src: GUESS (medium)
             if (obj) {
                 arr[idx].obj18 = nullptr;
@@ -156,17 +156,17 @@ extern "C" void sub_1407d85a0(Struct_1407d7ce0* queue /* src: GUESS (medium) */,
                     ((PolymorphicObject*)obj)->DeletingDtor(1);
                 }
             }
-            unsigned int rem = self_->unk18 - idx - 1;  // src: GUESS (low)
+            unsigned int rem = self_->count - idx - 1;  // src: GUESS (low)
             unsigned int moveCount = 1;  // src: GUESS (low)
             if (rem < 1) {
                 moveCount = rem;
             }
-            AnimationObjects_DestroyEntries((long long*)&queue->unk08, idx, 1);
-            BSTArrayBase_MoveItems(&queue->unk18, (char*)self_->unk08, idx, self_->unk18 - moveCount, moveCount, 0x28);
-            --self_->unk18;
+            AnimationObjects_DestroyEntries((long long*)&queue->entries, idx, 1);
+            BSTArrayBase_MoveItems(&queue->entryCount, (char*)self_->entries, idx, self_->count - moveCount, moveCount, 0x28);
+            --self_->count;
         } else {
             if (((TESObjectREFR*)actor)->Get3D2()) {
-                Entry* arr = (Entry*)self_->unk08;
+                Entry* arr = (Entry*)self_->entries;
                 char* obj = arr[idx].obj18;  // src: GUESS (medium)
                 if (obj) {
                     arr[idx].obj18 = nullptr;
@@ -193,7 +193,7 @@ extern "C" void sub_1407d85a0(Struct_1407d7ce0* queue /* src: GUESS (medium) */,
                     }
                 }
 
-                Entry* arr2 = (Entry*)self_->unk08;
+                Entry* arr2 = (Entry*)self_->entries;
                 TESModel* addOnRecord = (TESModel*)arr2[idx].unk08;  // src: GUESS (low)
                 TESModel* modelArg = (TESModel*)(addOnRecord ? (char*)&addOnRecord->numTextures : nullptr);  // src: GUESS (low)
                 NiAVObject* newNode = (NiAVObject*)BipedAnim_LoadAndAttachAddOn(modelArg, -1, refGuard.ptr, &biped.ptr, nullptr);  // src: GUESS (low) [retyped newNode -> NiAVObject: GUESS (confidence: medium), read off the code]
@@ -209,11 +209,11 @@ extern "C" void sub_1407d85a0(Struct_1407d7ce0* queue /* src: GUESS (medium) */,
                     }
                 }
 
-                Entry* arr3 = (Entry*)self_->unk08;
+                Entry* arr3 = (Entry*)self_->entries;
                 NiAVObject* node = (NiAVObject*)(arr3[idx].node10);  // src: GUESS (medium)
                 if (node) {
                     ScaleHandsIfFemale(refGuard.ptr, node, kFloat_1_copy10);
-                    arr3 = (Entry*)self_->unk08;
+                    arr3 = (Entry*)self_->entries;
                 }
                 if (!arr3[idx].flag20) {
                     Struct_1407d85a0_node2* node2 = (Struct_1407d85a0_node2*)arr3[idx].node10;  // src: GUESS (medium)

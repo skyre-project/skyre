@@ -10,12 +10,12 @@
 
 
 struct Struct_140e279d0 {
-    void* unk00;                              // 00
-    uint64_t unk08;                           // 08  std::uint64_t
-    void* unk10;                              // 10
+    void* lineStyles;                         // 00  // src: GUESS (confidence: medium) (array of line styles with width and miter limit)
+    uint64_t lineStyleCount;                  // 08  std::uint64_t  // src: GUESS (confidence: medium) (number of line styles, loop limit and resize target)
+    void* capacity;                           // 10  // src: GUESS (confidence: medium) (stored after reallocation, compared before growing)
 };
 
 static_assert(sizeof(Struct_140e279d0) == 0x18, "Struct_140e279d0 layout");
-static_assert(offsetof(Struct_140e279d0, unk00) == 0x00, "Struct_140e279d0 layout");
-static_assert(offsetof(Struct_140e279d0, unk08) == 0x08, "Struct_140e279d0 layout");
-static_assert(offsetof(Struct_140e279d0, unk10) == 0x10, "Struct_140e279d0 layout");
+static_assert(offsetof(Struct_140e279d0, lineStyles) == 0x00, "Struct_140e279d0 layout");
+static_assert(offsetof(Struct_140e279d0, lineStyleCount) == 0x08, "Struct_140e279d0 layout");
+static_assert(offsetof(Struct_140e279d0, capacity) == 0x10, "Struct_140e279d0 layout");

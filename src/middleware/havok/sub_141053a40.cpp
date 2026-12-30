@@ -206,7 +206,7 @@ extern "C" void sub_141053a40(NiExtraData* self, bool flag) {
             Struct_141054cc0* nextp = (Struct_141054cc0*)&page->nextPage;
             pos = (Struct_141053a40_pos*)it;
             if ((char*)it >= (char*)nextp) {
-                page = (Struct_141053a40_page*)nextp->unk00;
+                page = (Struct_141053a40_page*)nextp->node;
                 if (page) {
                     it = (Struct_141053a40_it*)page;
                     pos = (Struct_141053a40_pos*)page;

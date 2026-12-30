@@ -16,7 +16,7 @@ extern "C" void sub_1411dcb00(Struct_1411dca30* self /* src: GUESS (medium) */, 
     if (count) {
         u64 remaining = count;  // src: GUESS (medium)
         // each element is 0x48 bytes; the array base is at self+8
-        char* elem = (char*)((Struct_1411dcb00_unk08_el*)self->unk08)[(unsigned long long)index].unk00;  // src: GUESS (medium)
+        char* elem = (char*)((Struct_1411dcb00_unk08_el*)self->nodes)[(unsigned long long)index].unk00;  // src: GUESS (medium)
         do {
             BSPathingNode_dtor(elem);
             elem += 0x48;

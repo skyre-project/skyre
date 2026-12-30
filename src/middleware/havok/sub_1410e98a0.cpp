@@ -115,8 +115,8 @@ extern "C" void sub_1410e98a0(hkpCompressedMeshShapeBuilder* builder /* src: GUE
     alignas(16) float tempFloats[4];
     _mm_store_ps(tempFloats, diff);
 
-    if (geometry->a.size <= 0xFF && (builder->unk00 * DAT_141a9714c) >= tempFloats[axis]) {
-        Struct_1410e98a0_cfg* cfg = (Struct_1410e98a0_cfg*)builder->unkF8;
+    if (geometry->a.size <= 0xFF && (builder->quantizationError * DAT_141a9714c) >= tempFloats[axis]) {
+        Struct_1410e98a0_cfg* cfg = (Struct_1410e98a0_cfg*)builder->meshShape;
         if (cfg->materialType != 1 || !hkpCompressedMeshShapeBuilder_hasSeveralMaterials(geometry)) {
             TargetObj obj;
             obj.v0 = _mm_setzero_ps();
@@ -157,7 +157,7 @@ extern "C" void sub_1410e98a0(hkpCompressedMeshShapeBuilder* builder /* src: GUE
                     unsigned int flagBit = *(unsigned int*)(base + off - 8) & 1;
                     unsigned int maskWord = *(unsigned int*)(base + off - 0x10);
                     *(int*)(base + off - 0xC) = idx;
-                    Struct_1410e98a0_rdx_cfg* rdx_cfg = (Struct_1410e98a0_rdx_cfg*)builder->unkF8;
+                    Struct_1410e98a0_rdx_cfg* rdx_cfg = (Struct_1410e98a0_rdx_cfg*)builder->meshShape;
                     unsigned int sh1 = flagBit << rdx_cfg->windingShift;
                     unsigned int sh2 = (unsigned int)(idx + 1) << rdx_cfg->chunkShift;
                     unsigned int msk = rdx_cfg->indexMask & maskWord;
@@ -205,19 +205,19 @@ extern "C" void sub_1410e98a0(hkpCompressedMeshShapeBuilder* builder /* src: GUE
             sub_1410e98a0(builder, &rightMesh, chunkList, rightChild);
             goto cleanup;
         }
-        hkpCompressedMeshShapeBuilder_appendGeometry(builder, (char*)&builder->unk18, (char*)&leftMesh.a);
+        hkpCompressedMeshShapeBuilder_appendGeometry(builder, (char*)&builder->bigVertices, (char*)&leftMesh.a);
         if (!mapping)
             goto cleanup;
         SplitNode* child = mapping->left;
-        hkArray_append_ebe70((ArrData*)&builder->unkA0, &hkContainerHeapAllocator_s_alloc, child->data, child->size);
+        hkArray_append_ebe70((ArrData*)&builder->bigTriangleMappings, &hkContainerHeapAllocator_s_alloc, child->data, child->size);
     } else {
         if (rightMesh.b.size == 0)
             goto free_nodes;
-        hkpCompressedMeshShapeBuilder_appendGeometry(builder, (char*)&builder->unk18, (char*)&rightMesh.a);
+        hkpCompressedMeshShapeBuilder_appendGeometry(builder, (char*)&builder->bigVertices, (char*)&rightMesh.a);
         if (!mapping)
             goto cleanup;
         SplitNode* child = mapping->right;
-        hkArray_append_ebe70((ArrData*)&builder->unkA0, &hkContainerHeapAllocator_s_alloc, child->data, child->size);
+        hkArray_append_ebe70((ArrData*)&builder->bigTriangleMappings, &hkContainerHeapAllocator_s_alloc, child->data, child->size);
     }
 
 free_nodes:

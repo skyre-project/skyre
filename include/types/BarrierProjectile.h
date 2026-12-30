@@ -314,7 +314,7 @@ static_assert(offsetof(BarrierProjectile, phantomLock) == 0xF0, "BarrierProjecti
 static_assert(offsetof(BarrierProjectile, velocity) == 0xF8, "BarrierProjectile layout");
 static_assert(offsetof(BarrierProjectile, linearVelocity) == 0x104, "BarrierProjectile layout");
 static_assert(offsetof(BarrierProjectile, light) == 0x110, "BarrierProjectile layout");
-static_assert(offsetof(BarrierProjectile, unk118) == 0x118, "BarrierProjectile layout");
+static_assert(offsetof(BarrierProjectile, pickCache) == 0x118, "BarrierProjectile layout");
 static_assert(offsetof(BarrierProjectile, actorCause) == 0x120, "BarrierProjectile layout");
 static_assert(offsetof(BarrierProjectile, shooter) == 0x128, "BarrierProjectile layout");
 static_assert(offsetof(BarrierProjectile, desiredTarget) == 0x12C, "BarrierProjectile layout");

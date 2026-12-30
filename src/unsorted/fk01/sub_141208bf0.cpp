@@ -130,7 +130,7 @@ extern "C" char sub_141208bf0(BSPathBuilder* pathState /* src: GUESS (low) */, S
         return 0;
     }
 
-    if ((startLoc->unk2B & 2) != 0) {
+    if ((startLoc->locationFlags & 2) != 0) {
         float* p = (float*)BSPathingLocation_GetBestNavMeshInfo((char*)startLoc);
         float dz = goalPos[2] - p[3];
         float dy = goalPos[1] - p[2];

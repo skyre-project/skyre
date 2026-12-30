@@ -10,10 +10,10 @@
 
 
 struct Struct_1414aafe0 {
-    void* unk00;                              // 00
-    void* unk08;                              // 08
+    void* stringTable;                        // 00  // src: GUESS (confidence: medium) (string table created on first use and handed out)
+    void* lookupTable;                        // 08  // src: GUESS (confidence: medium) (hash table searched first for a known string)
 };
 
 static_assert(sizeof(Struct_1414aafe0) == 0x10, "Struct_1414aafe0 layout");
-static_assert(offsetof(Struct_1414aafe0, unk00) == 0x00, "Struct_1414aafe0 layout");
-static_assert(offsetof(Struct_1414aafe0, unk08) == 0x08, "Struct_1414aafe0 layout");
+static_assert(offsetof(Struct_1414aafe0, stringTable) == 0x00, "Struct_1414aafe0 layout");
+static_assert(offsetof(Struct_1414aafe0, lookupTable) == 0x08, "Struct_1414aafe0 layout");

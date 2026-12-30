@@ -34,7 +34,7 @@ struct MessageHandler : public BSCoreMessage {
 
     // flat union member was: const MessageHandler_vtbl* vtbl;              // classhdr: vtable access
 
-    clib::BSTArray<void> unk08;               // 08  BSTArray<void>
+    clib::BSTArray<void> handlers;            // 08  BSTArray<void>  // src: GUESS (confidence: low) (array searched for a message handler that is taken out)
     uint8_t unk20;                            // 20  std::uint8_t
     unsigned char _pad_21[0x7];
 
@@ -50,5 +50,5 @@ struct MessageHandler : public BSCoreMessage {
 };
 
 static_assert(sizeof(MessageHandler) == 0x28, "MessageHandler layout");
-static_assert(offsetof(MessageHandler, unk08) == 0x08, "MessageHandler layout");
+static_assert(offsetof(MessageHandler, handlers) == 0x08, "MessageHandler layout");
 static_assert(offsetof(MessageHandler, unk20) == 0x20, "MessageHandler layout");

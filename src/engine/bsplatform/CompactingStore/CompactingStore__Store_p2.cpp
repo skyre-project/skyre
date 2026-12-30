@@ -16,20 +16,20 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void
 int CompactingStore__Store::RequestDecommit(bool abAlwaysCompact /* name src: FO4_PDB */) {
     SKD_FN(140ce5710);
     Struct_140ce4c40* self = (Struct_140ce4c40*)this;
-    int prevLock = _InterlockedCompareExchange((volatile long*)&self->unk08, 1, 0);  // src: GUESS (medium)
+    int prevLock = _InterlockedCompareExchange((volatile long*)&self->lock, 1, 0);  // src: GUESS (medium)
     if (prevLock == 0) {
         _mm_mfence();
         self->currentThread = GetCurrentThreadId();
-        if (self->unk288 >= 0x10000ull &&
+        if (self->freeSize >= 0x10000ull &&
             self->allocEnd > self->allocEndMin) {
-            CompactingStore_Store_RequestCompact(self, self->unk258 - self->unk10);
+            CompactingStore_Store_RequestCompact(self, self->reserveEnd - self->reserveStart);
             CompactingStore_Store_TryDecommit(self);
         } else if (abAlwaysCompact) {
-            CompactingStore_Store_RequestCompact(self, self->unk258 - self->unk10);
+            CompactingStore_Store_RequestCompact(self, self->reserveEnd - self->reserveStart);
         }
         prevLock = 0;
         self->currentThread = 0;
-        self->unk08 = 0;
+        self->lock = 0;
         _mm_mfence();
     }
     return prevLock;  // src: GUESS (low)

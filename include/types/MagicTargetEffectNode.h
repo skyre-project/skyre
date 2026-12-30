@@ -11,15 +11,15 @@
 
 
 struct MagicTargetEffectNode {
-    void* unk00;                              // 00
-    uint32_t unk08;                           // 08  std::uint32_t
+    void* spell;                              // 00  // src: GUESS (confidence: medium) (spell whose effects are dispelled)
+    uint32_t casterHandle;                    // 08  std::uint32_t  // src: GUESS (confidence: medium) (handle of the caster whose effects are dispelled)
     unsigned char _pad_C[0x4];
-    void* unk10;                              // 10
+    void* effect;                             // 10  // src: GUESS (confidence: medium) (single active effect to dispel)
     MagicTargetEffectNode* next;              // 18  // src: GUESS (confidence: medium) +0x18 (old: unk18)
 };
 
 static_assert(sizeof(MagicTargetEffectNode) == 0x20, "MagicTargetEffectNode layout");
-static_assert(offsetof(MagicTargetEffectNode, unk00) == 0x00, "MagicTargetEffectNode layout");
-static_assert(offsetof(MagicTargetEffectNode, unk08) == 0x08, "MagicTargetEffectNode layout");
-static_assert(offsetof(MagicTargetEffectNode, unk10) == 0x10, "MagicTargetEffectNode layout");
+static_assert(offsetof(MagicTargetEffectNode, spell) == 0x00, "MagicTargetEffectNode layout");
+static_assert(offsetof(MagicTargetEffectNode, casterHandle) == 0x08, "MagicTargetEffectNode layout");
+static_assert(offsetof(MagicTargetEffectNode, effect) == 0x10, "MagicTargetEffectNode layout");
 static_assert(offsetof(MagicTargetEffectNode, next) == 0x18, "MagicTargetEffectNode layout");

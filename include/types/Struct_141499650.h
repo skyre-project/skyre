@@ -12,15 +12,15 @@
 struct Struct_141499650 {
     int32_t unk00;                            // 00  std::int32_t
     unsigned char _pad_4[0x1C];
-    void* unk20;                              // 20
+    void* children;                           // 20  // src: GUESS (confidence: medium) (first of the child node pointers of a tree node)
     int64_t unk28;                            // 28  std::int64_t
     unsigned char _pad_30[0x38];
-    int32_t unk68;                            // 68  std::int32_t
+    int32_t keyCount;                         // 68  std::int32_t  // src: GUESS (confidence: medium) (number of keys, zero in a new tree node)
     unsigned char _pad_6C[0x4];
 };
 
 static_assert(sizeof(Struct_141499650) == 0x70, "Struct_141499650 layout");
 static_assert(offsetof(Struct_141499650, unk00) == 0x00, "Struct_141499650 layout");
-static_assert(offsetof(Struct_141499650, unk20) == 0x20, "Struct_141499650 layout");
+static_assert(offsetof(Struct_141499650, children) == 0x20, "Struct_141499650 layout");
 static_assert(offsetof(Struct_141499650, unk28) == 0x28, "Struct_141499650 layout");
-static_assert(offsetof(Struct_141499650, unk68) == 0x68, "Struct_141499650 layout");
+static_assert(offsetof(Struct_141499650, keyCount) == 0x68, "Struct_141499650 layout");

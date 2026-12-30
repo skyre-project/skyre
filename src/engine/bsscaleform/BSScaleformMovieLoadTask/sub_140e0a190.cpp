@@ -29,7 +29,7 @@ extern "C" unsigned int ReadSBits(void* a, int b);  // 140d79400
 extern "C" unsigned long long sub_140e0a190(Struct_140e0a190* self, Struct_140d271d0* ctx /* src: GUESS (low) */, int newCount /* src: GUESS (medium) */, int argA /* src: GUESS (low) */, int argB /* src: GUESS (low) */) {
     Struct_140e0a190* arr = self;  // src: GUESS (medium) array header: +0 data, +8 size, +0x10 capacity
     unsigned long long size = arr->unk08;  // src: GUESS (medium) current element count
-    unsigned long long cap = arr->unk10;  // src: GUESS (medium) current capacity
+    unsigned long long cap = arr->capacity;  // src: GUESS (medium) current capacity
     s64 newSize = newCount;  // src: GUESS (medium) requested size
     unsigned long long retVal = cap;  // src: GUESS (low) return value, reused as scratch
     if ((unsigned long long)newSize >= size) {
@@ -46,7 +46,7 @@ extern "C" unsigned long long sub_140e0a190(Struct_140e0a190* self, Struct_140d2
     arr->unk08 = newSize;
     if ((unsigned long long)newSize > size) {
         // initialise newly added slots to {-1, 0}
-        Struct_140e0a190_slot* slot = (Struct_140e0a190_slot*)&((unsigned long long*)arr->unk00)[size];  // src: GUESS (medium) pointer to first new slot
+        Struct_140e0a190_slot* slot = (Struct_140e0a190_slot*)&((unsigned long long*)arr->items)[size];  // src: GUESS (medium) pointer to first new slot
         u64 cnt = (unsigned long long)newSize - size;  // src: GUESS (medium) number of new slots
         retVal = cnt;
         if (cnt) {
@@ -61,9 +61,9 @@ extern "C" unsigned long long sub_140e0a190(Struct_140e0a190* self, Struct_140d2
     if (newSize > 0) {
         s64 i = 0;  // src: GUESS (high) loop index
         do {
-            char* data = (char*)arr->unk00;  // src: GUESS (medium) element storage
+            char* data = (char*)arr->items;  // src: GUESS (medium) element storage
             *(int*)(data + i * 8) = GFxStream_ReadUInt(ctx, argA);
-            data = (char*)arr->unk00;
+            data = (char*)arr->items;
             retVal = ReadSBits(ctx, argB);  // ReadSBits (src: GUESS (low))
             *(float*)(data + i * 8 + 4) = (float)(int)retVal;
             i++;

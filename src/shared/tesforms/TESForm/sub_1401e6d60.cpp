@@ -70,7 +70,7 @@ extern "C" void sub_1401e6d60() {
 
     Struct_1401e6d60* sysB = (Struct_1401e6d60*)TESForm_pAllFormsByEditorID;  // src: GUESS (low)
     if (sysB) {
-        Struct_1401e6d60_entry* entry = (Struct_1401e6d60_entry*)sysB->unk28;  // src: GUESS (medium)
+        Struct_1401e6d60_entry* entry = (Struct_1401e6d60_entry*)sysB->entries;  // src: GUESS (medium)
         if (entry) {
             int remaining = sysB->unk0C;  // src: GUESS (medium)
             if (remaining) {
@@ -83,12 +83,12 @@ extern "C" void sub_1401e6d60() {
                     }
                     ++entry;
                 } while (remaining);
-                entry = (Struct_1401e6d60_entry*)sysB->unk28;
+                entry = (Struct_1401e6d60_entry*)sysB->entries;
             }
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             MemoryManager_Instance_cbuffer.Deallocate(entry, false);
-            sysB->unk28 = nullptr;
+            sysB->entries = nullptr;
         }
         sysB->unk0C = 0;
         sysB->unk10 = nullptr;

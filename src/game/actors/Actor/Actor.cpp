@@ -5920,8 +5920,8 @@ void Actor::RemoveOutfitItems(TESForm* form /* src: GUESS (medium) */) {
     if (!entry) { bSkipRemovePart = 0; return; }
     Struct_1402e7ea0* node = entry->next;  // src: GUESS (medium)
     bool restartScan = false;  // src: GUESS (medium)
-    while (node && (node->unk08 != nullptr || node->unk00 != 0)) {
-      Opaque_1402e7ea0_candidate* candidate = (Opaque_1402e7ea0_candidate*)node->unk00;  // src: GUESS (medium)
+    while (node && (node->next != nullptr || node->extraList != 0)) {
+      Opaque_1402e7ea0_candidate* candidate = (Opaque_1402e7ea0_candidate*)node->extraList;  // src: GUESS (medium)
       Struct_1402e7ea0_helper* helper = (Struct_1402e7ea0_helper*)BaseExtraList_GetExtraByType_0x8e(candidate);  // src: GUESS (medium)
       if (helper && (id == 0 || helper->unk10 == id)) {
         char outBuf[8];  // src: GUESS (low)
@@ -5932,7 +5932,7 @@ void Actor::RemoveOutfitItems(TESForm* form /* src: GUESS (medium) */) {
         restartScan = true;
         break;
       }
-      node = node->unk08;
+      node = node->next;
     }
     if (!restartScan) list = list->next;
     if (!list) { bSkipRemovePart = 0; return; }
@@ -5985,9 +5985,9 @@ void Actor::AddWornOutfit(TESForm* form /* src: GUESS (high) */, char flag /* sr
             break;
         Struct_1402e7ea0* link = node->next;  // src: GUESS (low)
         for (;;) {
-            if (link == 0 || (link->unk08 == nullptr && link->unk00 == nullptr))
+            if (link == 0 || (link->next == nullptr && link->extraList == nullptr))
                 break;
-            work = (TESObjectCELL*)link->unk00;
+            work = (TESObjectCELL*)link->extraList;
             Struct_1402e7ea0_helper* classified = (Struct_1402e7ea0_helper*)((long long (*)(long long a))BaseExtraList_GetExtraByType_0x8e)((long long)work);  // src: GUESS (medium)
             if (classified != 0 && classified->unk10 == formIdKey) {
                 if (target != 0) {
@@ -5996,7 +5996,7 @@ void Actor::AddWornOutfit(TESForm* form /* src: GUESS (high) */, char flag /* sr
                 }
                 break;
             }
-            link = link->unk08;
+            link = link->next;
         }
         bucket = bucket->next;
     }
@@ -6652,7 +6652,7 @@ void** Actor::Destruct_140670e20() {
     if (!*(unsigned char*)&this->preDestroyed)
         this->Actor::Predestroy();
 
-    DeleteCriticalSection((LPCRITICAL_SECTION)&this->unk290);
+    DeleteCriticalSection((LPCRITICAL_SECTION)&this->physicsLock);
 
     // Drop our reference; free the shared block when the count hits zero.
     refCountBlock = (volatile long*)this->biped;
@@ -7957,7 +7957,7 @@ void Actor::InitHavok() {
     SKD_FN(140677000);
     TagScope_140677000 scope(0x36);  // src: GUESS (medium) (RAII guard for the TLS alloc tag)
     // Actor's critical section lives at +0x290 (not in the header yet)
-    LPCRITICAL_SECTION cs = (LPCRITICAL_SECTION)&this->unk290; // src: GUESS (high)
+    LPCRITICAL_SECTION cs = (LPCRITICAL_SECTION)&this->physicsLock; // src: GUESS (high)
     if (TryEnterCriticalSection(cs))
         this->InitCharacterPhysics();
     else
@@ -9319,25 +9319,25 @@ DONE_VISIT:
         currentPkg = (long long)curProcess->GetPackageThatIsRunning();
 
     uint32_t idx = 0xFFFFFFFF;
-    uint32_t n = outList->unk18;
+    uint32_t n = outList->packageCount;
     uint32_t i = 0;
     if (n) {
         do {
             if (idx != 0xFFFFFFFF)
                 break;
             idx = i;
-            if (((long long*)outList->unk08)[i] != currentPkg)
+            if (((long long*)outList->packages)[i] != currentPkg)
                 idx = 0xFFFFFFFF;
             ++i;
         } while (i < n);
 
         if (idx != 0xFFFFFFFF) {
             if (n == 1) {
-                if (outList->unk08)
-                    outList->unk18 = 0;
+                if (outList->packages)
+                    outList->packageCount = 0;
             } else {
-                BSTArrayBase_MoveItems(&outList->unk18, (char*)outList->unk08, idx, idx + 1, n - idx - 1, 8);
-                outList->unk18 += 0xFFFFFFFF;
+                BSTArrayBase_MoveItems(&outList->packageCount, (char*)outList->packages, idx, idx + 1, n - idx - 1, 8);
+                outList->packageCount += 0xFFFFFFFF;
             }
         }
     }
@@ -10501,11 +10501,11 @@ float* Actor::GetLookingAtLocation(float* out__p /* src: GUESS (medium) */) {
     if (obj3D) {
       // Try the primary entry first, then the fallback entry.
       Struct_14067f1d0* entryPrimary = (Struct_14067f1d0*)record->GetBodyPart(3u);  // src: GUESS (low)
-      if (!entryPrimary || !entryPrimary->unk00 ||
+      if (!entryPrimary || !entryPrimary->nodeName ||
           (result = BSUtilities_GetObjectByName(obj3D, entryPrimary, true)) == 0) {
         Struct_14067f1d0* entryFallback = (Struct_14067f1d0*)record->GetBodyPart(1u);  // src: GUESS (low)
         if (entryFallback) {
-          if (entryFallback->unk00)
+          if (entryFallback->nodeName)
             result = BSUtilities_GetObjectByName(obj3D, entryFallback, true);
         }
       }
@@ -11509,7 +11509,7 @@ void* Actor::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (high) */) {
     out.Value(this->intimidateBribeDayStamp);
     out.Value(this->underWaterTimer);
     out.Form(this->exclusiveBranch);
-    out.Value((char)(this->unk27B & 1));
+    out.Value((char)(this->raceSwitchFlags & 1));
     return nullptr;  // nobody uses it
 }
 
@@ -11724,8 +11724,8 @@ void Actor::LoadGame(BGSLoadFormBuffer* a2__p) {
   if (loadBuffer->GetVersion() >= 0x2D) {
     char storedBit;
     loadBuffer->LoadDataEndian(&storedBit, 1);
-    this->unk27B &= 0xFE;
-    this->unk27B |= (unsigned char)(storedBit & 1);
+    this->raceSwitchFlags &= 0xFE;
+    this->raceSwitchFlags |= (unsigned char)(storedBit & 1);
   }
   vis.vtbl = vtbl_14191c4c8;
   boot_tls698 = 0;
@@ -11923,7 +11923,7 @@ void Actor::Revert(BGSLoadFormBuffer* buf__p /* src: GUESS (medium) */) {
     this->thiefCrimeStamp = 0;
     this->selectedPower = nullptr;
     this->exclusiveBranch = nullptr;
-    this->unk27B &= 0xFAu;
+    this->raceSwitchFlags &= 0xFAu;
     this->cartHandle = (BSUntypedPointerHandle_16_10_hNull);
 
     if (((buf->oldChangeFlags >> 10) & 1) != 0 && (this->actorState1.lifeState & 0x1E00000u) != 0) {
@@ -13047,7 +13047,7 @@ void Actor::SwitchRace(TESRace* newTarget /* src: GUESS (medium) */, unsigned ch
   if (this->IsDead(0)) return;
   if (this->currentProcess && ((char (*)(void*))AIProcess_GetKillQueued)(this->currentProcess)) return;
   if (this->race) this->DispelPermanentMagic(0, true, 0, 0);
-  this->unk27B |= 1;
+  this->raceSwitchFlags |= 1;
   bool sneak = false;  // src: GUESS (medium) -- set when the player sneak state is started
   TESNPC* ownerRef = (TESNPC*)(this->data.objectReference);  // src: GUESS (medium)
   if (flag && (char*)this == ((char*)TESObjectREFR_pPlayerRefr) && TESRace_IsBeastRace(newTarget) && g_pPlayer->preTransformationData == nullptr) {
@@ -14012,7 +14012,7 @@ void Actor::WornArmorChanged(TESObjectARMO* armor /* src: GUESS (low) */) {
     SKD_FN(1406b3bf0);
     if (armor) {
         Struct_1401944d0* bipedData = (Struct_1401944d0*)this->GetBiped2();  // src: GUESS (medium) (GetBiped2 result, slot 0x7F)
-        if (bipedData->unk00)
+        if (bipedData->biped)
             TESNPC_InitWornObject_c43b0(this->data.objectReference, this, bipedData, armor);
     }
 }
@@ -14538,7 +14538,7 @@ Actor* Actor::DeletingDtor(unsigned int flags /* src: GUESS (low) */) {
     (*(void**)&static_cast<IPostAnimationChannelUpdateFunctor&>(*this)) = Actor_vftable_IPostAnimationChannelUpdateFunctor;
     if (!*((char*)&this->preDestroyed))
         this->Actor::Predestroy();
-    DeleteCriticalSection((LPCRITICAL_SECTION)&this->unk290);
+    DeleteCriticalSection((LPCRITICAL_SECTION)&this->physicsLock);
     volatile long* bipedRefCount = (volatile long*)this->biped;  // src: GUESS (medium) biped refcount
     if (bipedRefCount && _InterlockedExchangeAdd(bipedRefCount, -1) == 1) {
         BipedAnim_dtor((char*)bipedRefCount);
@@ -14626,16 +14626,16 @@ done:
     outData->keepScaledCharacterStep = keywordAndChild;
     if (race) {
         if ((race->data.flags >> 3) & 1)
-            *(unsigned int*)&outData->unk74 |= 0x2000000u;
+            *(unsigned int*)&outData->controllerFlags |= 0x2000000u;
         else
-            *(unsigned int*)&outData->unk74 &= ~0x2000000u;
-        unsigned flags = outData->unk74;  // src: GUESS (medium)
+            *(unsigned int*)&outData->controllerFlags &= ~0x2000000u;
+        unsigned flags = outData->controllerFlags;  // src: GUESS (medium)
         unsigned newFlags;  // src: GUESS (medium)
         if ((race->data.flags >> 4) & 1)
             newFlags = flags | 0x4000000u;
         else
             newFlags = flags & 0xFBFFFFFFu;
-        outData->unk74 = newFlags;
+        outData->controllerFlags = newFlags;
     }
     bhkCharacterControllerCinfo_Init((char*)outData);
     NiNode* refPtr = TESObjectREFR_Get3D2(this);  // src: GUESS (low)
@@ -15241,7 +15241,7 @@ int Actor::UpdateCombat() {
                     this->InitiateGetUpPackage();
                 }
                 process = this->currentProcess;
-                if (((CombatState*)combatCtrl->state)->unk07) {
+                if (((CombatState*)combatCtrl->state)->isTargetVisible) {
                     if (*AIProcess_GetCurrentHeadTrackTarget(process, (unsigned*)handleBuf, 3) != stamp) {
                         outRef = 0;
                         BSPointerHandleManagerInterface_GetSmartPointer_8ff80((unsigned*)&handle, (long long*)(&outRef));
@@ -16483,7 +16483,7 @@ long long Actor::VisitSpells(Actor__ForEachSpellVisitor* visitor /* src: GUESS (
   }
   TESActorBase* objRef = (TESActorBase*)this->data.objectReference;  // src: GUESS (medium) object reference base
   Struct_1401f1440* spellList = objRef->actorEffects;  // src: GUESS (medium) spell list header
-  if (spellList) result = (Struct_1406d7560_result*)*(unsigned int*)&spellList->unk18;
+  if (spellList) result = (Struct_1406d7560_result*)*(unsigned int*)&spellList->spellCount;
   else result = 0;
   long long spellCount = (int)(long long)result;  // src: GUESS (medium) spell list count
   unsigned int objIdx = 0;  // src: GUESS (medium) index into spell list
@@ -16493,7 +16493,7 @@ long long Actor::VisitSpells(Actor__ForEachSpellVisitor* visitor /* src: GUESS (
       if (keepGoing != 1) break;
       Struct_1401f1440* spellArray = objRef->actorEffects;  // src: GUESS (medium) spell list header
       if (spellArray) {
-        if (objIdx < *(unsigned int*)&spellArray->unk18) {
+        if (objIdx < *(unsigned int*)&spellArray->spellCount) {
           Opaque_1406d7560_spellData* spellData = (Opaque_1406d7560_spellData*)spellArray->spellsA;  // src: GUESS (medium) spell pointer array
           result = (Struct_1406d7560_result*)spellData;
           if (((char**)spellData)[objLoop]) {

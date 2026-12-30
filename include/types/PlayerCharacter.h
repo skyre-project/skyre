@@ -606,7 +606,7 @@ struct PlayerCharacter : public Character {
     TESFaction* currentPrisonFaction;         // 728
     int32_t jailSentence;                     // 730  std::int32_t
     uint32_t pad734;                          // 734  std::uint32_t
-    void* unk738;                             // 738
+    void* cellAttachedModel;                  // 738  // src: GUESS (confidence: low) (player's own scene node hung under the model of the cell)
     clib::PlayerCharacter__QueuedWeapon queuedWeaponAttachs[10]; // 740  QueuedWeapon [WEAPON_TYPE::kTotal]
     int32_t vampireFeedDetection;             // 7E0  std::int32_t
     uint32_t mapMarkerIterator;               // 7E4  std::uint32_t
@@ -1041,7 +1041,7 @@ static_assert(offsetof(PlayerCharacter, calculateVendorFactionTimer) == 0x170, "
 static_assert(offsetof(PlayerCharacter, emotionType) == 0x174, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, emotionValue) == 0x178, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, speakingEmotionValue) == 0x17C, "PlayerCharacter layout");
-static_assert(offsetof(PlayerCharacter, unk180) == 0x180, "PlayerCharacter layout");
+static_assert(offsetof(PlayerCharacter, emotionTimer) == 0x180, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, intimidateBribeDayStamp) == 0x184, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, castPowerItems) == 0x188, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, addedSpells) == 0x190, "PlayerCharacter layout");
@@ -1067,11 +1067,11 @@ static_assert(offsetof(PlayerCharacter, armorBaseFactorSum) == 0x274, "PlayerCha
 static_assert(offsetof(PlayerCharacter, soundCallBackSet) == 0x278, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, unk279) == 0x279, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, hasRagDoll) == 0x27A, "PlayerCharacter layout");
-static_assert(offsetof(PlayerCharacter, unk27B) == 0x27B, "PlayerCharacter layout");
+static_assert(offsetof(PlayerCharacter, raceSwitchFlags) == 0x27B, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, visibilityFlags) == 0x27C, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, unk280) == 0x280, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, unk288) == 0x288, "PlayerCharacter layout");
-static_assert(offsetof(PlayerCharacter, unk290) == 0x290, "PlayerCharacter layout");
+static_assert(offsetof(PlayerCharacter, physicsLock) == 0x290, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, __vftable_BSTEventSink__2B8) == 0x2B8, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, __vftable_BSTEventSink__2C0) == 0x2C0, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, __vftable_BSTEventSink__2C8) == 0x2C8, "PlayerCharacter layout");
@@ -1145,7 +1145,7 @@ static_assert(offsetof(PlayerCharacter, dynamicDOFLastPosition) == 0x71C, "Playe
 static_assert(offsetof(PlayerCharacter, currentPrisonFaction) == 0x728, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, jailSentence) == 0x730, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, pad734) == 0x734, "PlayerCharacter layout");
-static_assert(offsetof(PlayerCharacter, unk738) == 0x738, "PlayerCharacter layout");
+static_assert(offsetof(PlayerCharacter, cellAttachedModel) == 0x738, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, queuedWeaponAttachs) == 0x740, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, vampireFeedDetection) == 0x7E0, "PlayerCharacter layout");
 static_assert(offsetof(PlayerCharacter, mapMarkerIterator) == 0x7E4, "PlayerCharacter layout");

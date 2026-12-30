@@ -464,7 +464,7 @@ extern "C" bool sub_140d346e0(GFxASCharacter* self /* src: GUESS (medium) */, in
         return true;
     }
     case 17: {
-        unsigned int flags = self->unkE8;
+        unsigned int flags = self->stateFlags;
         GASValue_DropRefs(outValue);
         unsigned int f = flags & 0x180;
         if (f) {
@@ -568,21 +568,21 @@ extern "C" bool sub_140d346e0(GFxASCharacter* self /* src: GUESS (medium) */, in
         return true;
     }
     case 26: {
-        unsigned int v = self->unkE8 >> 4;
+        unsigned int v = self->stateFlags >> 4;
         GASValue_DropRefs(outValue);
         *outValue = 2;
         outValue[8] = v & 1;
         return true;
     }
     case 27: {
-        unsigned int v = self->unkE8 >> 13;
+        unsigned int v = self->stateFlags >> 13;
         GASValue_DropRefs(outValue);
         *outValue = 2;
         outValue[8] = v & 1;
         return true;
     }
     case 29: {
-        unsigned int flags = self->unkE8;
+        unsigned int flags = self->stateFlags;
         GASValue_DropRefs(outValue);
         unsigned int f = flags & 0x60;
         if (f) {
@@ -598,7 +598,7 @@ extern "C" bool sub_140d346e0(GFxASCharacter* self /* src: GUESS (medium) */, in
         return true;
     }
     case 31: {
-        unsigned int f = self->unkE8 & 0x600;
+        unsigned int f = self->stateFlags & 0x600;
         if (!f)
             return false;
         GASValue_DropRefs(outValue);

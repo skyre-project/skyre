@@ -8,15 +8,15 @@ extern "C" void GHeapAllocEngine_freeSegment(Struct_141193720* a, Struct_141193f
 extern "C" void GHeapAllocEngine_freeSegmentTiny(char* a, Struct_1411a5ba0* b);  // 141195520
 
 extern "C" long long sub_1411943e0(Struct_141193720* self) {
-    Struct_141193f40* unk730 = self->unk730;
+    Struct_141193f40* unk730 = self->cachedSegment;
     if (unk730 && !unk730->unk20) {
-        sub_1411a6da0((char*)&self->unk28, (char*)unk730);
-        GHeapAllocEngine_freeSegment(self, self->unk730);
+        sub_1411a6da0((char*)&self->bitSetShift, (char*)unk730);
+        GHeapAllocEngine_freeSegment(self, self->cachedSegment);
     }
     Struct_1411a5ba0* seg = (Struct_1411a5ba0*)self->unk738;
     if (seg && !seg->unk20)
         GHeapAllocEngine_freeSegmentTiny((char*)self, seg);
-    self->unk730 = 0;
+    self->cachedSegment = 0;
     self->unk738 = 0;
     return 0;
 }

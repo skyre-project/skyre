@@ -107,10 +107,10 @@ extern "C" long long sub_140d1b680(Struct_140d1e7a0* self /* src: GUESS (medium)
     Struct_140d2f370* newValue;
     long long* chainLink;
     Struct_140d1b680_k* k;
-    unk00 = self->unk00;
+    unk00 = self->table;
     if (unk00) {
-        unk08 = unk00->unk08;
-        if (5ULL * (unsigned long long)unk00->unk00 <= (unsigned long long)(4 * unk08 + 4))
+        unk08 = unk00->sizeMask;
+        if (5ULL * (unsigned long long)unk00->entryCount <= (unsigned long long)(4 * unk08 + 4))
             goto L6;
         newCap = 2 * unk08 + 2;
     } else {
@@ -118,9 +118,9 @@ extern "C" long long sub_140d1b680(Struct_140d1e7a0* self /* src: GUESS (medium)
     }
     GHashSetBase_GHashNode_GASString_GPtr_GASObject_setRawCapacity(self, pmemAddr, newCap);
 L6:
-    slotIndex = (unsigned long long)self->unk00->unk08 & hashValue;
-    ++*(long long*)&self->unk00->unk00;
-    tableData = self->unk00;
+    slotIndex = (unsigned long long)self->table->sizeMask & hashValue;
+    ++*(long long*)&self->table->entryCount;
+    tableData = self->table;
     occupiedEntry = (Struct_140d1b680_v12*)((Struct_140d1b680_v11_el*)tableData)[slotIndex].entry;
     unk10 = occupiedEntry->freeIndex;
     if (unk10 == -2) {
@@ -129,17 +129,17 @@ L6:
         occupiedEntry->movedNode = k;
         ++k->refCount;
         newValue = (Struct_140d2f370*)pair[1];
-        result = newValue->unk00;
+        result = newValue->entryCount;
         occupiedEntry->memberValue = result;
-        altNode = newValue->unk08;
+        altNode = newValue->sizeMask;
         if (altNode) {
             result = (((Struct_140d1b680_v17*)altNode)->refCount + 1) & 0x8fffffff;
             ((Struct_140d1b680_v17*)altNode)->refCount = result;
-            altNode = newValue->unk08;
+            altNode = newValue->sizeMask;
         }
         occupiedEntry->memberObject = altNode;
     } else {
-        sizeMask = tableData->unk08;
+        sizeMask = tableData->sizeMask;
         freeIndex = slotIndex;
         do {
             freeIndex = sizeMask & (freeIndex + 1);

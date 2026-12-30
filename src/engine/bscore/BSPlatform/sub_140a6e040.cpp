@@ -10,7 +10,7 @@ extern "C" const char* sub_140a6e040(Struct_140a6de20* self /* src: GUESS (high)
     if (self->unk60 == 0)
         return str_Empty_19;
     do {
-        const char* s = ((const char**)self->unk50)[(size_t)i];  // src: GUESS (medium) table entry string
+        const char* s = ((const char**)self->fileNames)[(size_t)i];  // src: GUESS (medium) table entry string
         if (IsPluginFileExtension(s))
             return s;
         i++;

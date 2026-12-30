@@ -29,16 +29,16 @@ extern "C" float sub_1415fa350(Struct_1415f9d60* rec /* src: GUESS (medium) */) 
         return rec->unk20 - rec->unk18;
     }
     float baseValue = (*(float (**)(void*))(*(char**)obj + 0x60))(obj);  // src: GUESS (low)
-    if (rec->unk08 & 1) {
-        return baseValue + (float)rec->unk10 * kFloat_2_copy2;
+    if (rec->itemFlags & 1) {
+        return baseValue + (float)rec->border * kFloat_2_copy2;
     }
     float result = baseValue;  // src: GUESS (low)
-    unsigned flags = rec->unk08;  // src: GUESS (medium)
+    unsigned flags = rec->itemFlags;  // src: GUESS (medium)
     if ((flags >> 2) & 1) {
-        result = result + (float)rec->unk10;
+        result = result + (float)rec->border;
     }
     if ((flags >> 3) & 1) {
-        result = result + (float)rec->unk10;
+        result = result + (float)rec->border;
     }
     return result;
 }

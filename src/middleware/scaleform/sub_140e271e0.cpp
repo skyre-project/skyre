@@ -65,8 +65,8 @@ extern "C" void sub_140e271e0(GFxShapeBase* self, GFxDisplayParams* params, bool
     Struct_140e654c0* unk68 = (Struct_140e654c0*)(void*)parent->pRenderConfig;
     GFxMeshCache* unk28 = ((Struct_140e271e0_unkA8*)(void*)parent->pMeshCacheManager)->unk28;
     unsigned char useEdgeAA;
-    if ((*(unsigned char*)&unk68->unk24 & 0x10) && (unk68->unk2C & 0x100) &&
-        ((unk68->unk2C & 0x200) || !(self->shapeFlags & 1)) && !edgeAADisabled &&
+    if ((*(unsigned char*)&unk68->renderFlags & 0x10) && (unk68->rendererCaps & 0x100) &&
+        ((unk68->rendererCaps & 0x200) || !(self->shapeFlags & 1)) && !edgeAADisabled &&
         !parent->MaskRenderCount)
         useEdgeAA = 1;
     else
@@ -75,7 +75,7 @@ extern "C" void sub_140e271e0(GFxShapeBase* self, GFxDisplayParams* params, bool
     GFxScale9GridInfo* scale9Grid = 0;
     GFxMeshSet* meshSet = 0;
     if ((signed char)self->shapeFlags < 0 && inst && (*(unsigned char*)&inst->Flags & 1))
-        scale9Grid = GFxCharacter_CreateScale9Grid((char*)inst, unk68->unk20 * parent->PixelScale);
+        scale9Grid = GFxCharacter_CreateScale9Grid((char*)inst, unk68->curveError * parent->PixelScale);
 
     GFxMeshSet* cached = (GFxMeshSet*)(void*)self->meshSet;
     if (cached && !scale9Grid && useEdgeAA == cached->EdgeAA) {
@@ -92,7 +92,7 @@ extern "C" void sub_140e271e0(GFxShapeBase* self, GFxDisplayParams* params, bool
             float scaledLength = maxXYLength * ((Struct_140e271e0_unk00*)params->Context)->unkC0;
             unsigned char cacheFlags =
                 useEdgeAA | (unsigned char)(2 * (unsigned char)((unsigned char)allowCxformAddAlpha |
-                                                                (unsigned char)(2 * ((unk68->unk24 >> 5) & 1))));
+                                                                (unsigned char)(2 * ((unk68->renderFlags >> 5) & 1))));
             unsigned int keyData[24];
             unsigned char* kb = (unsigned char*)keyData;
             unsigned int keyLen;
@@ -135,7 +135,7 @@ extern "C" void sub_140e271e0(GFxShapeBase* self, GFxDisplayParams* params, bool
                     e = ((unsigned int)(unsigned char)(bitsOf(scaledLength) >> 23) - 0x40) >> 1;
                 }
                 kb[1] = e;
-                kb[2] = ((unsigned int)(unsigned char)(bitsOf(unk68->unk20) >> 23) - 0x40) >> 1;
+                kb[2] = ((unsigned int)(unsigned char)(bitsOf(unk68->curveError) >> 23) - 0x40) >> 1;
                 keyLen = 3;
                 keyCat = 0;
             }
@@ -150,10 +150,10 @@ extern "C" void sub_140e271e0(GFxShapeBase* self, GFxDisplayParams* params, bool
                 char* alloc = (char*)unk28->pHeap;
                 void* mem = ((void* (*)(void*, int, int))(*(void***)alloc)[0x50 / 8])(alloc, 0xc8, 0);
                 float screenPixelSize = 20.0f / scaledLength;
-                float curveError = screenPixelSize * 0.75f * unk68->unk20;
+                float curveError = screenPixelSize * 0.75f * unk68->curveError;
                 if (mem) {
                     meshSet = GFxMeshSet_ctor((char*)mem, screenPixelSize, curveError, useEdgeAA ^ 1u,
-                                              (unk68->unk24 >> 5) & 1);
+                                              (unk68->renderFlags >> 5) & 1);
                 }
                 meshSet->AllowCxformAddAlpha = allowCxformAddAlpha;
                 ((void (*)(void*, void*, float, void*, void*))((void**)(*(void**)self))[0x20 / 8])(self, meshSet, curveError, params->Context, scale9Grid);

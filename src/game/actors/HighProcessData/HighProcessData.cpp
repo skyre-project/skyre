@@ -667,14 +667,14 @@ void HighProcessData::SendCombatEvent(void* handleA__p, void* handleB__p, int fl
 namespace {
 
 // How far a file is, in the upper bits of BSResource::Entry's state.
-__forceinline unsigned LoadingOf(const Struct_1406f5f90* entry) { return entry->unk0C >> 28 & 7; }
+__forceinline unsigned LoadingOf(const Struct_1406f5f90* entry) { return entry->stateAndRefCount >> 28 & 7; }
 __forceinline bool IsBeingLoaded(const Struct_1406f5f90* entry) { return LoadingOf(entry) == 1 || LoadingOf(entry) == 2; }
 __forceinline bool IsLoaded(const Struct_1406f5f90* entry) { return LoadingOf(entry) == 3 || LoadingOf(entry) == 4; }
 
 // The face plays the movements from their start; it holds on to them, and lets the ones before go.
 __forceinline void MoveLips(BSFaceGenAnimationData* face, Struct_1406f5f90* movements) {
     Guard held;
-    _InterlockedIncrement((volatile long*)&movements->unk0C);
+    _InterlockedIncrement((volatile long*)&movements->stateAndRefCount);
     held.p = (char*)movements;
     Struct_1404231a0* const old = (Struct_1404231a0*)face->dialogueData;
     if (movements != (void*)old) {
@@ -702,7 +702,7 @@ void HighProcessData::UpdateActorState(void* line /* src: GUESS (high) */, Actor
             Actor_LoadLipFile(speaker, *(void* const*)&response->voice, bBackgroundLoadLipFiles_BackgroundLoad);
             *isSpeaking = true;
         }
-        const bool isReady = lips && IsLoaded(lips) && lips->unk28;
+        const bool isReady = lips && IsLoaded(lips) && lips->lipAnim;
         if (!isReady && lips && IsBeingLoaded(lips)) return;
     }
 
@@ -751,7 +751,7 @@ void HighProcessData::StartSpeech(void* soundInfo__p, Actor* actor /* src: GUESS
         this->greetingPlayer = true;  // greetingPlayer: kept a byte store (the member store schedules differently)
         Struct_1406f5f90* unk3B8Val = this->lipSynchAnimHandle;  // src: GUESS (low)
         long long unk3B8Obj, unk3B8Obj2;  // src: GUESS (low)
-        if ((unk3B8Val != 0 && ((((unk3B8Val->unk0C) & 0x70000000u) - 0x30000000u) & 0xEFFFFFFFu) == 0 && (unk3B8Obj = (long long)this->lipSynchAnimHandle) != 0 && ((Struct_14071edf0_unk3B8Obj*)unk3B8Obj)->unk28) || (unk3B8Obj2 = (long long)this->lipSynchAnimHandle) == 0 || ((((((Struct_14071edf0_unk3B8Obj2*)unk3B8Obj2)->flags) & 0x70000000u) - 0x10000000u) & 0xEFFFFFFFu) != 0) {
+        if ((unk3B8Val != 0 && ((((unk3B8Val->stateAndRefCount) & 0x70000000u) - 0x30000000u) & 0xEFFFFFFFu) == 0 && (unk3B8Obj = (long long)this->lipSynchAnimHandle) != 0 && ((Struct_14071edf0_unk3B8Obj*)unk3B8Obj)->unk28) || (unk3B8Obj2 = (long long)this->lipSynchAnimHandle) == 0 || ((((((Struct_14071edf0_unk3B8Obj2*)unk3B8Obj2)->flags) & 0x70000000u) - 0x10000000u) & 0xEFFFFFFFu) != 0) {
             unsigned boolBitsNew = actor->boolBits & 0xFFFFFEFFu;  // src: GUESS (medium)
             actor->boolBits = boolBitsNew;
             if (this->processGreetSayTo) {

@@ -72,7 +72,7 @@ static_assert(offsetof(BSImagespaceShaderISSILComposite, effectParams) == 0xB8, 
 static_assert(offsetof(BSImagespaceShaderISSILComposite, effectTextures) == 0xD0, "BSImagespaceShaderISSILComposite layout");
 static_assert(offsetof(BSImagespaceShaderISSILComposite, effectInputs) == 0xE8, "BSImagespaceShaderISSILComposite layout");
 static_assert(offsetof(BSImagespaceShaderISSILComposite, effectOutput) == 0x100, "BSImagespaceShaderISSILComposite layout");
-static_assert(offsetof(BSImagespaceShaderISSILComposite, unk88) == 0x118, "BSImagespaceShaderISSILComposite layout");
+static_assert(offsetof(BSImagespaceShaderISSILComposite, usesDynamicResolution) == 0x118, "BSImagespaceShaderISSILComposite layout");
 static_assert(offsetof(BSImagespaceShaderISSILComposite, pad89) == 0x119, "BSImagespaceShaderISSILComposite layout");
 static_assert(offsetof(BSImagespaceShaderISSILComposite, pad8A) == 0x11A, "BSImagespaceShaderISSILComposite layout");
 static_assert(offsetof(BSImagespaceShaderISSILComposite, pad8C) == 0x11C, "BSImagespaceShaderISSILComposite layout");

@@ -72,9 +72,9 @@ extern "C" long long sub_140236ef0(InventoryChanges* listHead /* src: GUESS (low
         chainHead = (Struct_140231280*)entry->extraLists;
         found = false;
         chainCur = chainHead;
-        while (chainCur && chainCur->unk00) {
-            matched = ExtraDataList_HasLeveledItem(chainCur->unk00);
-            chainCur = chainCur->unk08;
+        while (chainCur && chainCur->extraList) {
+            matched = ExtraDataList_HasLeveledItem(chainCur->extraList);
+            chainCur = chainCur->next;
             if (matched) {
                 if (entry->countDelta < 0) {
                     ItemChange_SetWorn(entry, false, false, true);  // src: GUESS (low)
@@ -86,9 +86,9 @@ extern "C" long long sub_140236ef0(InventoryChanges* listHead /* src: GUESS (low
         node = (Struct_140236ef0_node*)node->next;
     }
     do {
-        if (!chainHead->unk00) break;
+        if (!chainHead->extraList) break;
         if (found) goto L23;
-        if (ExtraDataList_IsWorn(chainHead->unk00, 1, 0)) {
+        if (ExtraDataList_IsWorn(chainHead->extraList, 1, 0)) {
             if ((unsigned int)(matchKind - 0x20) > 8) {
                 BGSBipedObjectForm* result = entry->object->GetBipedModel();  // src: GUESS (medium) lookup result
                 if (result) found = BGSBipedObjectForm_FillsBipedSlot(result, matchKind);
@@ -96,7 +96,7 @@ extern "C" long long sub_140236ef0(InventoryChanges* listHead /* src: GUESS (low
                 found = (entry->object->formType) == 0x29;
             }
         }
-        chainHead = chainHead->unk08;
+        chainHead = chainHead->next;
     } while (chainHead);
     if (!found) goto L22;
 L23:

@@ -73,7 +73,7 @@ static_assert(offsetof(BSImagespaceShaderRadialBlurMedium, effectParams) == 0xB8
 static_assert(offsetof(BSImagespaceShaderRadialBlurMedium, effectTextures) == 0xD0, "BSImagespaceShaderRadialBlurMedium layout");
 static_assert(offsetof(BSImagespaceShaderRadialBlurMedium, effectInputs) == 0xE8, "BSImagespaceShaderRadialBlurMedium layout");
 static_assert(offsetof(BSImagespaceShaderRadialBlurMedium, effectOutput) == 0x100, "BSImagespaceShaderRadialBlurMedium layout");
-static_assert(offsetof(BSImagespaceShaderRadialBlurMedium, unk88) == 0x118, "BSImagespaceShaderRadialBlurMedium layout");
+static_assert(offsetof(BSImagespaceShaderRadialBlurMedium, usesDynamicResolution) == 0x118, "BSImagespaceShaderRadialBlurMedium layout");
 static_assert(offsetof(BSImagespaceShaderRadialBlurMedium, pad89) == 0x119, "BSImagespaceShaderRadialBlurMedium layout");
 static_assert(offsetof(BSImagespaceShaderRadialBlurMedium, pad8A) == 0x11A, "BSImagespaceShaderRadialBlurMedium layout");
 static_assert(offsetof(BSImagespaceShaderRadialBlurMedium, pad8C) == 0x11C, "BSImagespaceShaderRadialBlurMedium layout");

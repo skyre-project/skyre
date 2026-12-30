@@ -269,13 +269,13 @@ void NiPSysEmitter::EmitParticles(float currentTime /* src: GUESS (medium) */, u
                 float vy = sinDecl * g_TESObjectLIGH_Update_data[planIdx] * speed;  // src: GUESS (medium) (velocity y)
                 float vz = speed * g_UpdateBranchAnimations_Impl_data[declIdx];  // src: GUESS (medium) (velocity z)
 
-                particle->unk00 = vx;
-                particle->unk04 = vy;
-                particle->unk08 = vz;
+                particle->velocityX = vx;
+                particle->velocityY = vy;
+                particle->velocityZ = vz;
                 particle->unk18 = 0;
                 particle->unk1C = 0xFFFF;
-                particle->unk0C = age;
-                particle->unk10 = lifeSpan;
+                particle->age = age;
+                particle->lifeSpan = lifeSpan;
 
                 ((void (*)(char*, char*, char*))(*(const NiPSysEmitter_vtbl**)this)->ComputeInitialPositionAndVelocity)((char*)this, (char*)((Struct_140fa03b0_vertices_el*)vertices)[uIdx].unk00, (char*)particle);
 
@@ -293,7 +293,7 @@ void NiPSysEmitter::EmitParticles(float currentTime /* src: GUESS (medium) */, u
                     texIndices[uIdx] = (unsigned int)rand() % numSubtex;
                 }
 
-                particle->unk14 = currentTime - particle->unk0C;
+                particle->birthTime = currentTime - particle->age;
                 NiParticleSystem_InitializeNewParticle(this->target, idx, vertices);  // ApplyModifiers on the target system
             }
             ++i;

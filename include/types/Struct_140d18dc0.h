@@ -10,8 +10,8 @@
 
 
 struct Struct_140d18dc0 {
-    int64_t unk00;                            // 00  std::int64_t
+    int64_t arrayObject;                      // 00  std::int64_t  // src: GUESS (confidence: medium) (smart pointer to the script array the split returns)
 };
 
 static_assert(sizeof(Struct_140d18dc0) == 0x8, "Struct_140d18dc0 layout");
-static_assert(offsetof(Struct_140d18dc0, unk00) == 0x00, "Struct_140d18dc0 layout");
+static_assert(offsetof(Struct_140d18dc0, arrayObject) == 0x00, "Struct_140d18dc0 layout");

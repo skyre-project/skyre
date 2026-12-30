@@ -814,7 +814,7 @@ struct ObjectPointer {  // NiPointer
     }
 };
 // The model, once it is loaded and copied.
-__forceinline NiNode* ArtOf(const ActorMagicCaster* self) { return *(NiNode* const*)&self->cloneTask->unk80; }
+__forceinline NiNode* ArtOf(const ActorMagicCaster* self) { return *(NiNode* const*)&self->cloneTask->entryCount; }
 
 // The model may have an animation: true when that is ready, or when there is none.
 __forceinline bool IsAnimationReady(ActorMagicCaster* self) {

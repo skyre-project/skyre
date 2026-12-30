@@ -31,9 +31,9 @@ extern "C" char* GRenderer_Cxform_ctor(char* a);  // 140d6dcf0
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" uint64_t* sub_140d7c720(Struct_140d7c720* pheapAddr /* src: GUESS (medium) */, const Struct_140d7cb40* srcArray /* src: GUESS (low) */) {
-    uint64_t cap = pheapAddr->unk10;
+    uint64_t cap = pheapAddr->filterCapacity;
     uint64_t newSize = srcArray->unk08;
-    uint64_t oldSize = pheapAddr->unk08;
+    uint64_t oldSize = pheapAddr->filterCount;
 
     if (newSize < oldSize) {
         if (newSize < (cap >> 1)) {
@@ -44,12 +44,12 @@ extern "C" uint64_t* sub_140d7c720(Struct_140d7c720* pheapAddr /* src: GUESS (me
     }
 
     uint64_t i = 0;
-    pheapAddr->unk08 = newSize;
+    pheapAddr->filterCount = newSize;
 
     if (newSize > oldSize) {
         uint64_t count = newSize - oldSize;
         if (count != 0) {
-            char* p = (char*)&((Struct_140d7c720_unk00_el*)pheapAddr->unk00)[oldSize].blurX[0];
+            char* p = (char*)&((Struct_140d7c720_unk00_el*)pheapAddr->filters)[oldSize].blurX[0];
             do {
                 *reinterpret_cast<uint32_t*>(p - 0x4) = 0;
                 *reinterpret_cast<uint32_t*>(p + 0x0) = 0x40A00000;
@@ -61,7 +61,7 @@ extern "C" uint64_t* sub_140d7c720(Struct_140d7c720* pheapAddr /* src: GUESS (me
                 p += 0x9C;
                 --count;
             } while (count != 0);
-            newSize = pheapAddr->unk08;
+            newSize = pheapAddr->filterCount;
         }
     }
 
@@ -70,7 +70,7 @@ extern "C" uint64_t* sub_140d7c720(Struct_140d7c720* pheapAddr /* src: GUESS (me
         do {
             const char* src = reinterpret_cast<const char*>((const uint64_t)srcArray->unk00);
             off += 0x9C;
-            char* dst = reinterpret_cast<char*>(pheapAddr->unk00);
+            char* dst = reinterpret_cast<char*>(pheapAddr->filters);
             ++i;
 
             *reinterpret_cast<uint8_t*>(dst + off - 0x9C) = *reinterpret_cast<const uint8_t*>(src + off - 0x9C);
@@ -113,7 +113,7 @@ extern "C" uint64_t* sub_140d7c720(Struct_140d7c720* pheapAddr /* src: GUESS (me
             *reinterpret_cast<uint32_t*>(dst + off - 0x0C) = *reinterpret_cast<const uint32_t*>(src + off - 0x0C);
             *reinterpret_cast<uint32_t*>(dst + off - 0x08) = *reinterpret_cast<const uint32_t*>(src + off - 0x08);
             *reinterpret_cast<uint32_t*>(dst + off - 0x04) = *reinterpret_cast<const uint32_t*>(src + off - 0x04);
-        } while (i < pheapAddr->unk08);
+        } while (i < pheapAddr->filterCount);
     }
 
     return (uint64_t*)pheapAddr;

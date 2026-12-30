@@ -113,7 +113,7 @@ long long CellLoaderTask::Finish_1402a1460() {
         if (this)
             _InterlockedIncrement((volatile long*)&this->refCount);
         SynchronizedPriorityQueue* table = ioManager->postProcessQueue;  // src: GUESS (low)
-        sub_1402a2d70(((void**)table->queues)[(unsigned char)(this->unk10 >> 16)], &selfRef);
+        sub_1402a2d70(((void**)table->queues)[(unsigned char)(this->priority >> 16)], &selfRef);
         table->AllocateInterface();
         status = _InterlockedExchangeAdd((volatile long*)&this->refCount, -1);
         if (status == 1)

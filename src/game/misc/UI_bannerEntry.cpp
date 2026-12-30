@@ -273,13 +273,13 @@ void UI_bannerEntry::Render() {
     CallVFunc10(this->shadowImage);
     CallVFunc10(this->pictureImage);
     CallVFunc10(this->loadingImage);
-    UIText_MeasureSelectedString_f50e0(this->unk148);
+    UIText_MeasureSelectedString_f50e0(this->authorText);
     CallVFunc10(this->officialIcon);
     CallVFunc10(this->unkF0);
-    CallVFunc10(this->unk170);
+    CallVFunc10(this->titleUnderline);
 
-    void** begin = (void**)this->unk150;  // src: GUESS (medium) item array begin
-    void** end = (void**)this->unk158;  // src: GUESS (medium) item array end
+    void** begin = (void**)this->tagsBegin;  // src: GUESS (medium) item array begin
+    void** end = (void**)this->tagsEnd;  // src: GUESS (medium) item array end
     size_t count = end - begin;  // src: GUESS (medium)
     for (size_t i = 0; i < count; ++i) {  // src: GUESS (medium) loop index
         Struct_1416264e0_item* item = (Struct_1416264e0_item*)begin[i];  // src: GUESS (medium)
@@ -289,14 +289,14 @@ void UI_bannerEntry::Render() {
         } else {
             CallVFunc10(item);
         }
-        begin = (void**)this->unk150;
-        end = (void**)this->unk158;
+        begin = (void**)this->tagsBegin;
+        end = (void**)this->tagsEnd;
         count = end - begin;
     }
 
     CallVFunc10(this->glowImage);
     CallVFunc10(this->titleText);
-    CallVFunc10(this->unk148);
+    CallVFunc10(this->authorText);
 
     if (this->isOnSale != 0) {
         CallVFunc10(this->unk168);

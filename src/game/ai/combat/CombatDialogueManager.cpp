@@ -200,7 +200,7 @@ __forceinline unsigned int Length(const Struct_14068ddc0* text) {
     const unsigned short kLong = 0xFFFF;  // too long for the field
     if (text->unk08 != kLong)
         return text->unk08;
-    return (unsigned int)strlen((const char*)text->unk00);
+    return (unsigned int)strlen((const char*)text->responseText);
 }
 
 __forceinline void PlayerSays(Actor* speaker, Actor* target, TESTopicInfo* info) {
@@ -226,7 +226,7 @@ __forceinline void PlayerSays(Actor* speaker, Actor* target, TESTopicInfo* info)
         const int emotion = (int)response->unk10;  // src: GUESS (low), like the next one
         const unsigned int emotionValue = *((const unsigned int*)&response->unk10 + 1);
         const long long sound = BSTHashMap_Find_f2930(info);
-        Actor_SpeakSoundFunction(speaker, (long long)response->unk18, &voice, emotion, emotionValue, length, 0, 0, 0, 0, sound, 0, 0, 1);
+        Actor_SpeakSoundFunction(speaker, (long long)response->voicePath, &voice, emotion, emotionValue, length, 0, 0, 0, 0, sound, 0, 0, 1);
         DialogueItem_RunResult(item, 0, 0);
     }
     DialogueItem_dtor(item);

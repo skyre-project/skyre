@@ -20,20 +20,20 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void* crt_memcpy(void*, const void*, u64);  // 1415a97ec
 
 extern "C" void* sub_140e3cbf0(Struct_140e43810* self, const void* src /* src: GUESS (medium) */, unsigned long long charCount /* src: GUESS (medium) */) {
-    u64 oldCapacity = self->unk38;  // src: GUESS (low)
-    if (charCount + (u64)self->unk40 > oldCapacity) {
-        void* buffer = self->unk30;  // src: GUESS (medium)
-        *(u64*)&(*(void**)&self->unk38) = oldCapacity + charCount;
+    u64 oldCapacity = self->bufferCapacity;  // src: GUESS (low)
+    if (charCount + (u64)self->bufferLength > oldCapacity) {
+        void* buffer = self->buffer;  // src: GUESS (medium)
+        *(u64*)&(*(void**)&self->bufferCapacity) = oldCapacity + charCount;
         // grow to twice the required size (bytes = 2 * chars)
         u64 newBytes = 2 * (oldCapacity + charCount);  // src: GUESS (low)
         void* newBuffer;  // src: GUESS (medium)
         if (buffer)
             newBuffer = GMemory_pGlobalHeap->vtbl->Realloc(GMemory_pGlobalHeap, buffer, newBytes);
         else
-            newBuffer = (*(void* (**)(void*, u64, int))(*(char**)self->unk00 + 0x50))(self->unk00, newBytes, 0);
-        self->unk30 = newBuffer;
+            newBuffer = (*(void* (**)(void*, u64, int))(*(char**)self->heap + 0x50))(self->heap, newBytes, 0);
+        self->buffer = newBuffer;
     }
-    void* dest = crt_memcpy(&((unsigned short*)self->unk30)[(u64)self->unk40], src, 2 * charCount);  // src: GUESS (medium)
-    *(u64*)&self->unk40 += charCount;
+    void* dest = crt_memcpy(&((unsigned short*)self->buffer)[(u64)self->bufferLength], src, 2 * charCount);  // src: GUESS (medium)
+    *(u64*)&self->bufferLength += charCount;
     return dest;  // src: GUESS (low)
 }

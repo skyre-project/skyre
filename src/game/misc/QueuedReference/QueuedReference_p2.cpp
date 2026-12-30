@@ -283,7 +283,7 @@ void QueuedReference::DoAttach_140193d60() {
             ((void (*)(long long*))(*(TESObjectREFR_vtbl**)ref)->IsReadyForAttach)((long long*)ref);
             char accepted = TES_IsCellLoaded(g_tes, ref->parentCell, 0);  // src: GUESS (medium)
             if (accepted != 0) {
-                if (self_->baseModelIndex != 0xffffffff && self_->unk80 != 0) {
+                if (self_->baseModelIndex != 0xffffffff && self_->entryCount != 0) {
                     long long dataBase = (-1 < self_->entryCapacity)  // src: GUESS (medium)
                                              ? self_->entryData
                                              : (long long)&treeSelf->entryData;

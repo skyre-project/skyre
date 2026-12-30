@@ -1036,14 +1036,14 @@ bool TESObjectWEAP::Load(TESFile* mod) {
     // ensure the DNAM range sub-struct exists and carries its "set" flag
     Struct_140289810* rangeSub = (Struct_140289810*)this->weaponData.rangedData;  // src: GUESS (medium)
     uint8_t defaultSet = g_BGSProjectile_GetPreCloneCount_flag;  // src: GUESS (low)
-    uint8_t rangeSet = rangeSub ? rangeSub->unk18 : defaultSet;  // src: GUESS (medium)
+    uint8_t rangeSet = rangeSub ? rangeSub->projectileCount : defaultSet;  // src: GUESS (medium)
     if (!rangeSet) {
         if (defaultSet != 1 && !rangeSub) {
             if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             this->weaponData.rangedData = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x1c, 0, false);
         }
         Struct_140289810* rangeAfter = (Struct_140289810*)this->weaponData.rangedData;  // src: GUESS (medium)
-        if (rangeAfter) rangeAfter->unk18 = 1;
+        if (rangeAfter) rangeAfter->projectileCount = 1;
     }
     if (*(int8_t*)&this->weaponData.animationType >= 10) this->weaponData.animationType = 0;
     return 1;
@@ -1247,7 +1247,7 @@ void TESObjectWEAP::QueueModelsImpl(Opaque_14028d7f0_payload__p* payload__p /* s
                 ((BSQueuedResourceCollection*)resource)->__vftable_BSResource__IEntryDB__PostFlushNotify_ = BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_2_vftable_BSResource_IEntryDB_PostFlushNotify;
                 char* statePtr = (char*)&resource->entryCapacity;  // src: GUESS (low)
                 resource->entryCapacity = 0x80000000u;
-                BSTArrayBase_ctor((char*)&resource->unk80);
+                BSTArrayBase_ctor((char*)&resource->entryCount);
                 *(void**)resource = TESModelDB_TESQueuedHandles_vftable;
                 ((BSQueuedResourceCollection*)resource)->__vftable_BSResource__IEntryDB__PostFlushNotify_ = TESModelDB_TESQueuedHandles_vftable_BSResource_IEntryDB_PostFlushNotify;
             } else {

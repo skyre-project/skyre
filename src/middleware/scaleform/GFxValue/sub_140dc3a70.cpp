@@ -30,22 +30,22 @@ extern "C" void sub_140dc3a70(Struct_140d0fdd0* self, GRefCountCollector_323* po
             char* arr = self->childObjects;
             Struct_140dc39b0* b = (Struct_140dc39b0*)((char**)(*(char**)arr))[i];
             if (b) {
-                --b->unk10;
-                if (b->unk10 & 0x3ffffff) {
+                --b->refCountAndFlags;
+                if (b->refCountAndFlags & 0x3ffffff) {
                     GRefCountBaseGC_323_ReleaseInternal((char*)b);
                 } else {
                     GRefCountCollector_323_RemoveFromRoots(pool, (char*)b);
-                    unsigned v = b->unk10 | 0x4000000u;
-                    b->unk10 = v;
+                    unsigned v = b->refCountAndFlags | 0x4000000u;
+                    b->refCountAndFlags = v;
                     if (!((v >> 0x1b) & 1)) {
                         GRefCountBaseGC_323* x = pool->pLastPtr;
                         GRefCountBaseGC_323* y = (GRefCountBaseGC_323*)(void*)x->pNext;
-                        b->unk18 = (void*)y->pPrev;
-                        b->unk08 = y;
+                        b->prev = (void*)y->pPrev;
+                        b->next = y;
                         *(void**)&y->pPrev = b;
                         *(void**)&x->pNext = b;
                         pool->pLastPtr = (GRefCountBaseGC_323*)b;
-                        b->unk10 |= 0x8000000u;
+                        b->refCountAndFlags |= 0x8000000u;
                     }
                 }
             }

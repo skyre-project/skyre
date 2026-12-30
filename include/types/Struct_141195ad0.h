@@ -10,16 +10,16 @@
 
 
 struct Struct_141195ad0 {
-    void* unk00;                              // 00
+    void* sourceFile;                         // 00  // src: GUESS (confidence: medium) (underlying file asked for its path, position and seek)
     void* unk08;                              // 08  // src: SHAPE (gap member: 2 accesses in 2 functions, width from our code; no class evidence)
-    int32_t unk10;                            // 10  std::int32_t
+    int32_t unreadByteCount;                  // 10  std::int32_t  // src: GUESS (confidence: medium) (file position is moved back by it on close)
     unsigned char _pad_14[0x5C];
     int32_t unk70;                            // 70  std::int32_t
     unsigned char _pad_74[0x4];
 };
 
 static_assert(sizeof(Struct_141195ad0) == 0x78, "Struct_141195ad0 layout");
-static_assert(offsetof(Struct_141195ad0, unk00) == 0x00, "Struct_141195ad0 layout");
+static_assert(offsetof(Struct_141195ad0, sourceFile) == 0x00, "Struct_141195ad0 layout");
 static_assert(offsetof(Struct_141195ad0, unk08) == 0x08, "Struct_141195ad0 layout");
-static_assert(offsetof(Struct_141195ad0, unk10) == 0x10, "Struct_141195ad0 layout");
+static_assert(offsetof(Struct_141195ad0, unreadByteCount) == 0x10, "Struct_141195ad0 layout");
 static_assert(offsetof(Struct_141195ad0, unk70) == 0x70, "Struct_141195ad0 layout");

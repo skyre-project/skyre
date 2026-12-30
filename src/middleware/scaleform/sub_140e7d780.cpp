@@ -91,16 +91,16 @@ extern "C" unsigned long long sub_140e7d780(Struct_140e7d780_a1* compactor /* sr
                 pw[0] = leftCode;
                 ((Struct_140e7d780_packed*)(&packed))->adjustment = kernValue;
                 Struct_140e7d780* vb = (Struct_140e7d780*)&compactor->kerningPairs;
-                unsigned long long pairSlot = vb->unk00;
+                unsigned long long pairSlot = vb->count;
                 unsigned long long idx = pairSlot >> 6;
                 if (idx >= vb->unk08) {
                     GArrayPagedBase_GFxFontCompactor_KerningPairType_allocatePage(vb, idx);
-                    pairSlot = vb->unk00;
+                    pairSlot = vb->count;
                 }
-                unsigned long long** tbl = (unsigned long long**)vb->unk18;
+                unsigned long long** tbl = (unsigned long long**)vb->pages;
                 unsigned long long* blk = tbl[idx];
                 blk[pairSlot & 0x3f] = packed;
-                ++vb->unk00;
+                ++vb->count;
                 return packed;
             }
         }

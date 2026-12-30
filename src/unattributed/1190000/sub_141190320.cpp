@@ -28,7 +28,7 @@ extern "C" int sub_140e6a430(int v);
 extern "C" void crt_security_check_cookie(unsigned long long cookie);  // 1415a89e0
 
 extern "C" void sub_141190320(GVClass_141ab7618* self /* src: GUESS (medium) */, unsigned int mode /* src: GUESS (low) */, int recordCount /* src: GUESS (medium) */, Struct_141190320_records* records /* src: GUESS (low) */, Struct_141190320_params* params /* src: GUESS (low) */) {
-    if (self->unk70 && recordCount > 0) {
+    if (self->texture && recordCount > 0) {
         int* rec = &records->top;  // src: GUESS (medium)
         u64 remaining = (unsigned int)recordCount;  // src: GUESS (medium)
         do {
@@ -44,7 +44,7 @@ extern "C" void sub_141190320(GVClass_141ab7618* self /* src: GUESS (medium) */,
             rect[2] = 0;
             rect[5] = 1;
             int scale = sub_140e6a430(key);  // src: GUESS (low)
-            ((void (*)(void*, void*, unsigned int, int*, unsigned long long, int, int))(*(const ID3D11DeviceContext_vtbl**)self->unk68->deviceContext)->UpdateSubresource)(self->unk68->deviceContext, self->unk70, mode, rect, params->pixels  // class: GUESS (confidence: medium) (read, not recorded)
+            ((void (*)(void*, void*, unsigned int, int*, unsigned long long, int, int))(*(const ID3D11DeviceContext_vtbl**)self->renderer->deviceContext)->UpdateSubresource)(self->renderer->deviceContext, self->texture, mode, rect, params->pixels  // class: GUESS (confidence: medium) (read, not recorded)
                                                                                                                                                                                                                       + (unsigned int)(rec[1] * scale) + (unsigned long long)(unsigned int)(rec[2] * params->rowPitch),
                                                                                                                                                                     params->rowPitch, 0);
             rec += 6;

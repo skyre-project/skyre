@@ -98,7 +98,7 @@ extern "C" void sub_140d42010(Struct_140d3ddb0* movieRoot /* src: GUESS (medium)
     unsigned long long strVal;
 
     if (target) {
-        GFxSprite* sub = GASObjectInterface_ToSprite_14810(&target->unk98);
+        GFxSprite* sub = GASObjectInterface_ToSprite_14810(&target->objectInterface);
         if (sub) {
             frameIdx = sub->Level;
             if (frameIdx != -1)

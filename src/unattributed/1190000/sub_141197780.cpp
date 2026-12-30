@@ -27,7 +27,7 @@ extern "C" void sub_141197780(Struct_141197780_ptrA* ptrA /* src: GUESS (low) */
     if (ptrA) objA = (Struct_141197870*)ptrA->pngStruct;
     if (ptrB) objB = (PngInfo*)ptrB->pngStruct;
     if (ptrC) objC = (PngInfo*)ptrC->pngStruct;
-    Opaque_141197780_bufferA* bufferA = (Opaque_141197780_bufferA*)objA->unk430;  // src: GUESS (low)
+    Opaque_141197780_bufferA* bufferA = (Opaque_141197780_bufferA*)objA->freeCallback;  // src: GUESS (low)
     Opaque_141197780_bufferB* bufferB = (Opaque_141197780_bufferB*)objA->unk420;  // src: GUESS (low)
     png_read_destroy(objA, objB, objC);
     if (objB) {

@@ -31,14 +31,14 @@ extern "C" void GASFunctionRefBase_ForEachChild_GC_159d0(char** p, char* pool); 
 
 extern "C" char sub_140dd61a0(Struct_140d84db0* objectBase /* src: GUESS (medium) */, GRefCountCollector_323* collector /* src: GUESS (low) */) {
     GASObject_ForEachChild_GC_GRefCountBaseGC_323_ReleaseFunctor((long long)objectBase, collector);
-    GASFunctionRefBase_ForEachChild_GC_159d0((char**)&objectBase->unk78, (char*)collector);
-    GASFunctionRefBase_ForEachChild_GC_159d0((char**)&objectBase->unk90, (char*)collector);
-    Struct_140dd61a0_arr* arr = (Struct_140dd61a0_arr*)objectBase->unkA8;
+    GASFunctionRefBase_ForEachChild_GC_159d0((char**)&objectBase->constructorFunction, (char*)collector);
+    GASFunctionRefBase_ForEachChild_GC_159d0((char**)&objectBase->innerConstructor, (char*)collector);
+    Struct_140dd61a0_arr* arr = (Struct_140dd61a0_arr*)objectBase->interfaces;
     if (!arr) return 0;
     unsigned long long n = arr->unk08;
     if (!n) return 0;
     for (unsigned long long i = 0; i < n; ++i) {
-        char* arr2 = objectBase->unkA8;
+        char* arr2 = objectBase->interfaces;
         Struct_140dd61a0_b* b = (Struct_140dd61a0_b*)((char**)(*(char**)arr2))[i];
         if (!b) continue;
         unsigned* rc = (unsigned*)&b->unk10;

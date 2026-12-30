@@ -49,20 +49,20 @@ extern "C" void sub_140645140(Struct_140644f40* self /* src: GUESS (high) */, He
         LockGuard g;  // src: GUESS (medium) RAII release of the recursive lock at self+0x48
         BSAutoLock_BSSpinLock_ctor(&g.p, &self->unk48[0]);
         if (self->unk50) {
-            if (FindPtr(&self->unk30, self->unk40, entry) == 0xFFFFFFFFu)
-                BSTArray_PushBack_44bb0((char*)&self->unk30, &((void*)entry));
+            if (FindPtr(&self->pendingUnregisters, self->pendingUnregisterCount, entry) == 0xFFFFFFFFu)
+                BSTArray_PushBack_44bb0((char*)&self->pendingUnregisters, &((void*)entry));
         } else {
-            unsigned idx = FindPtr(self, self->unk10, entry);  // src: GUESS (medium) index of entry in first array
+            unsigned idx = FindPtr(self, self->sinkCount, entry);  // src: GUESS (medium) index of entry in first array
             if (idx != 0xFFFFFFFFu)
                 BSTArray_RemoveRange_450c0(self, idx, 1u);
         }
-        unsigned count = self->unk28;  // src: GUESS (medium) element count of second array
-        unsigned slot = FindPtr(&self->unk18, count, entry);  // src: GUESS (medium) index of entry in second array
+        unsigned count = self->pendingRegisterCount;  // src: GUESS (medium) element count of second array
+        unsigned slot = FindPtr(&self->pendingRegisters, count, entry);  // src: GUESS (medium) index of entry in second array
         if (slot != 0xFFFFFFFFu) {
             unsigned moveCount = count - slot - 1;  // src: GUESS (medium) number of entries after slot
             if (moveCount > 1) moveCount = 1;
-            BSTArrayBase_MoveItems(&self->unk28, (char*)self->unk18, slot, count - moveCount, moveCount, 8);
-            --*(int*)&self->unk28;
+            BSTArrayBase_MoveItems(&self->pendingRegisterCount, (char*)self->pendingRegisters, slot, count - moveCount, moveCount, 8);
+            --*(int*)&self->pendingRegisterCount;
         }
     }
 }

@@ -34,7 +34,7 @@ extern "C" void sub_141180f60(GFxDrawTextManager* self) {
     void* h14 = p->get(0x14);  // src: GUESS (medium)
     void* h15 = p->get(0x15);  // src: GUESS (medium)
     void* h13 = p->get(0x13);  // src: GUESS (medium)
-    GFxFontManagerStates_CheckStateChange(((Struct_14117f8a0*)self->pImpl)->unk20, h13, h15, h14, h3);
+    GFxFontManagerStates_CheckStateChange(((Struct_14117f8a0*)self->pImpl)->fontManagerStates, h13, h15, h14, h3);
     if (h13) RefCountImpl_Release(h13);
     if (h15) RefCountImpl_Release(h15);
     if (h14) RefCountImpl_Release(h14);

@@ -73,7 +73,7 @@ static_assert(offsetof(BSImagespaceShaderISParallaxMaskBlurHCS, effectParams) ==
 static_assert(offsetof(BSImagespaceShaderISParallaxMaskBlurHCS, effectTextures) == 0xD0, "BSImagespaceShaderISParallaxMaskBlurHCS layout");
 static_assert(offsetof(BSImagespaceShaderISParallaxMaskBlurHCS, effectInputs) == 0xE8, "BSImagespaceShaderISParallaxMaskBlurHCS layout");
 static_assert(offsetof(BSImagespaceShaderISParallaxMaskBlurHCS, effectOutput) == 0x100, "BSImagespaceShaderISParallaxMaskBlurHCS layout");
-static_assert(offsetof(BSImagespaceShaderISParallaxMaskBlurHCS, unk88) == 0x118, "BSImagespaceShaderISParallaxMaskBlurHCS layout");
+static_assert(offsetof(BSImagespaceShaderISParallaxMaskBlurHCS, usesDynamicResolution) == 0x118, "BSImagespaceShaderISParallaxMaskBlurHCS layout");
 static_assert(offsetof(BSImagespaceShaderISParallaxMaskBlurHCS, pad89) == 0x119, "BSImagespaceShaderISParallaxMaskBlurHCS layout");
 static_assert(offsetof(BSImagespaceShaderISParallaxMaskBlurHCS, pad8A) == 0x11A, "BSImagespaceShaderISParallaxMaskBlurHCS layout");
 static_assert(offsetof(BSImagespaceShaderISParallaxMaskBlurHCS, pad8C) == 0x11C, "BSImagespaceShaderISParallaxMaskBlurHCS layout");

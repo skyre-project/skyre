@@ -10,11 +10,11 @@
 
 
 struct Struct_1407c0320 {
-    uint32_t unk00;                           // 00  std::uint32_t
+    uint32_t actorHandle;                     // 00  std::uint32_t  // src: GUESS (confidence: medium) (handle of the watched threatening actor, next to its target handle)
     uint32_t targetHandle;                    // 04  std::uint32_t  // src: FO4_PDB (confidence: medium) SpectatorThreatInfo::hTarget (old: unk04)
     int32_t unk08;                            // 08  std::int32_t
     unsigned char _pad_C[0x4];
-    uint64_t unk10;                           // 10  std::uint64_t
+    uint64_t lastValidTick;                   // 10  std::uint64_t  // src: GUESS (confidence: medium) (tick count of the last update with an existing actor)
     float unk18;                              // 18
     int32_t unk1C;                            // 1C  std::int32_t
     int32_t unk20;                            // 20  std::int32_t
@@ -28,10 +28,10 @@ struct Struct_1407c0320 {
 };
 
 static_assert(sizeof(Struct_1407c0320) == 0x38, "Struct_1407c0320 layout");
-static_assert(offsetof(Struct_1407c0320, unk00) == 0x00, "Struct_1407c0320 layout");
+static_assert(offsetof(Struct_1407c0320, actorHandle) == 0x00, "Struct_1407c0320 layout");
 static_assert(offsetof(Struct_1407c0320, targetHandle) == 0x04, "Struct_1407c0320 layout");
 static_assert(offsetof(Struct_1407c0320, unk08) == 0x08, "Struct_1407c0320 layout");
-static_assert(offsetof(Struct_1407c0320, unk10) == 0x10, "Struct_1407c0320 layout");
+static_assert(offsetof(Struct_1407c0320, lastValidTick) == 0x10, "Struct_1407c0320 layout");
 static_assert(offsetof(Struct_1407c0320, unk18) == 0x18, "Struct_1407c0320 layout");
 static_assert(offsetof(Struct_1407c0320, unk1C) == 0x1C, "Struct_1407c0320 layout");
 static_assert(offsetof(Struct_1407c0320, unk20) == 0x20, "Struct_1407c0320 layout");

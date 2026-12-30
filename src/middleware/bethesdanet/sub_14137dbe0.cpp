@@ -76,8 +76,8 @@ struct ErrorBuffer {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void** sub_14137dbe0(Struct_14137dbe0_a1* self /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, Struct_14137dbe0* object /* src: GUESS (low) */) {
     bnet_Messages_ListRequest_StoreErrorMessage(self, object);
-    long long unk1E30 = bnet_ResultFromCoreError(object->unk0C, object->unk10, object->unk1E30);
-    if (object->unk0C == 0x194 && object->unk10 == 0x1389) {
+    long long unk1E30 = bnet_ResultFromCoreError(object->httpStatus, object->errorCode, object->errorBody);
+    if (object->httpStatus == 0x194 && object->errorCode == 0x1389) {
         ResponseGuard g(bnet_Messages_NewListResponse(), &bnet_Messages_DeleteMessageNode_7b9c0);
         Struct_14137dbe0_p* p = (Struct_14137dbe0_p*)self->unk23028;
         p->error = 0;

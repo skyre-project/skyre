@@ -73,7 +73,7 @@ static_assert(offsetof(BSImagespaceShaderISSILRawInd, effectParams) == 0xB8, "BS
 static_assert(offsetof(BSImagespaceShaderISSILRawInd, effectTextures) == 0xD0, "BSImagespaceShaderISSILRawInd layout");
 static_assert(offsetof(BSImagespaceShaderISSILRawInd, effectInputs) == 0xE8, "BSImagespaceShaderISSILRawInd layout");
 static_assert(offsetof(BSImagespaceShaderISSILRawInd, effectOutput) == 0x100, "BSImagespaceShaderISSILRawInd layout");
-static_assert(offsetof(BSImagespaceShaderISSILRawInd, unk88) == 0x118, "BSImagespaceShaderISSILRawInd layout");
+static_assert(offsetof(BSImagespaceShaderISSILRawInd, usesDynamicResolution) == 0x118, "BSImagespaceShaderISSILRawInd layout");
 static_assert(offsetof(BSImagespaceShaderISSILRawInd, pad89) == 0x119, "BSImagespaceShaderISSILRawInd layout");
 static_assert(offsetof(BSImagespaceShaderISSILRawInd, pad8A) == 0x11A, "BSImagespaceShaderISSILRawInd layout");
 static_assert(offsetof(BSImagespaceShaderISSILRawInd, pad8C) == 0x11C, "BSImagespaceShaderISSILRawInd layout");

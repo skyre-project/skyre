@@ -315,7 +315,7 @@ static_assert(offsetof(FlameProjectile, phantomLock) == 0xF0, "FlameProjectile l
 static_assert(offsetof(FlameProjectile, velocity) == 0xF8, "FlameProjectile layout");
 static_assert(offsetof(FlameProjectile, linearVelocity) == 0x104, "FlameProjectile layout");
 static_assert(offsetof(FlameProjectile, light) == 0x110, "FlameProjectile layout");
-static_assert(offsetof(FlameProjectile, unk118) == 0x118, "FlameProjectile layout");
+static_assert(offsetof(FlameProjectile, pickCache) == 0x118, "FlameProjectile layout");
 static_assert(offsetof(FlameProjectile, actorCause) == 0x120, "FlameProjectile layout");
 static_assert(offsetof(FlameProjectile, shooter) == 0x128, "FlameProjectile layout");
 static_assert(offsetof(FlameProjectile, desiredTarget) == 0x12C, "FlameProjectile layout");

@@ -64,9 +64,9 @@ extern "C" bool sub_140610230(Struct_140610230_target* target /* src: GUESS (low
     {
         FixedStrGuard key(name);  // src: GUESS (medium) interned copy of name for comparison
         Struct_140610230* table = (Struct_140610230*)g_InitGlobalManager_ptr;  // src: GUESS (medium) global table base
-        uint32_t count = table->unk18;  // src: GUESS (medium) entry count
+        uint32_t count = table->ownedContentCount;  // src: GUESS (medium) entry count
         if (count != 0) {
-            char** begin = (char**)table->unk08;  // src: GUESS (medium) first entry
+            char** begin = (char**)table->ownedContentNames;  // src: GUESS (medium) first entry
             char** end = begin + count;  // src: GUESS (medium) one past last entry
             for (char** it = begin; it != end; ++it) {  // src: GUESS (medium) table iterator
                 if (*it == key.p) {

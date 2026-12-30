@@ -43,9 +43,9 @@ struct UI_topBar : public UI_bar {
 
     // flat union member was: const UI_topBar_vtbl* vtbl;                   // classhdr: vtable access
 
-    uint32_t unk68;                           // 68  std::uint32_t
+    uint32_t numberLabelWidth;                // 68  std::uint32_t  // src: GUESS (confidence: medium) (measured text width of the label that starts with zero)
     unsigned char _pad_6C[0x4];
-    uint64_t unk70;                           // 70  std::uint64_t
+    uint64_t iconContainer;                   // 70  std::uint64_t  // src: GUESS (confidence: low) (container whose content is a picture beside the number)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char FindChildContainingPoint(float* point /* src: GUESS (medium) */, Struct_14161f150* out /* src: GUESS (medium) */); // sub_14161f150
@@ -69,8 +69,8 @@ static_assert(offsetof(UI_topBar, button3) == 0x30, "UI_topBar layout");
 static_assert(offsetof(UI_topBar, childrenBegin) == 0x38, "UI_topBar layout");
 static_assert(offsetof(UI_topBar, childrenEnd) == 0x40, "UI_topBar layout");
 static_assert(offsetof(UI_topBar, childrenCapacityEnd) == 0x48, "UI_topBar layout");
-static_assert(offsetof(UI_topBar, unk50) == 0x50, "UI_topBar layout");
+static_assert(offsetof(UI_topBar, hitId) == 0x50, "UI_topBar layout");
 static_assert(offsetof(UI_topBar, unk58) == 0x58, "UI_topBar layout");
-static_assert(offsetof(UI_topBar, unk60) == 0x60, "UI_topBar layout");
-static_assert(offsetof(UI_topBar, unk68) == 0x68, "UI_topBar layout");
-static_assert(offsetof(UI_topBar, unk70) == 0x70, "UI_topBar layout");
+static_assert(offsetof(UI_topBar, barImage) == 0x60, "UI_topBar layout");
+static_assert(offsetof(UI_topBar, numberLabelWidth) == 0x68, "UI_topBar layout");
+static_assert(offsetof(UI_topBar, iconContainer) == 0x70, "UI_topBar layout");

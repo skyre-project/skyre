@@ -60,9 +60,9 @@ struct hkAvoidBox : public hkpAabbPhantom {
 
     // flat union member was: const hkAvoidBox_vtbl* vtbl;                  // classhdr: vtable access
 
-    uint64_t unk130;                          // 130
-    uint32_t unk138;                          // 138
-    uint32_t unk13C;                          // 13C
+    uint64_t collidableAreas;                 // 130  // src: GUESS (confidence: medium) (array kept in step with the overlapping collidables)
+    uint32_t collidableAreaCount;             // 138  // src: GUESS (confidence: medium) (bounds the loop that calculates the areas)
+    uint32_t areaCapacityAndFlags;            // 13C  // src: GUESS (confidence: medium) (capacity in the low bits, sign bit means not owned)
     uint32_t unk140;                          // 140
     unsigned char _pad_144[0x4];
     uint64_t unk148;                          // 148
@@ -86,9 +86,9 @@ static_assert(offsetof(hkAvoidBox, phantomListeners) == 0xE0, "hkAvoidBox layout
 static_assert(offsetof(hkAvoidBox, aabb) == 0xF0, "hkAvoidBox layout");
 static_assert(offsetof(hkAvoidBox, overlappingCollidables) == 0x110, "hkAvoidBox layout");
 static_assert(offsetof(hkAvoidBox, orderDirty) == 0x120, "hkAvoidBox layout");
-static_assert(offsetof(hkAvoidBox, unk130) == 0x130, "hkAvoidBox layout");
-static_assert(offsetof(hkAvoidBox, unk138) == 0x138, "hkAvoidBox layout");
-static_assert(offsetof(hkAvoidBox, unk13C) == 0x13C, "hkAvoidBox layout");
+static_assert(offsetof(hkAvoidBox, collidableAreas) == 0x130, "hkAvoidBox layout");
+static_assert(offsetof(hkAvoidBox, collidableAreaCount) == 0x138, "hkAvoidBox layout");
+static_assert(offsetof(hkAvoidBox, areaCapacityAndFlags) == 0x13C, "hkAvoidBox layout");
 static_assert(offsetof(hkAvoidBox, unk140) == 0x140, "hkAvoidBox layout");
 static_assert(offsetof(hkAvoidBox, unk148) == 0x148, "hkAvoidBox layout");
 static_assert(offsetof(hkAvoidBox, unk1E0) == 0x1E0, "hkAvoidBox layout");

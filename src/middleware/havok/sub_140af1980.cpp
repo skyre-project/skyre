@@ -60,9 +60,9 @@ extern "C" hkbStateMachine* sub_140af1980(hkbStateMachine* self /* src: GUESS (h
     hkMemoryAllocator* obj = v->heap;
     Struct_140af1980* p = (Struct_140af1980*)(char*)obj->blockAlloc(0x10);
     if (p) {
-        p->unk00 = 0;
-        p->unk08 = 0;
-        p->unk0C = 0xFFFFFFFF;
+        p->entries = 0;
+        p->entryCount = 0;
+        p->hashMask = 0xFFFFFFFF;
         self->stateIdToIndexMap = p;
         return self;
     } else {

@@ -233,10 +233,10 @@ void* hkpEntity::addContactListener(bhkObstacleDeactivationListener* val) {
         hkMemoryAllocator* obj = tls->heap;
         Struct_1404041b0* listeners = (Struct_1404041b0*)obj->blockAlloc(0x20);
         if (listeners) {
-            listeners->unk00 = 0;
-            listeners->unk08 = 0x80000000;
-            listeners->unk10 = 0;
-            listeners->unk18 = 0x80000000;
+            listeners->contactListeners = 0;
+            listeners->contactListenerCount = 0x80000000;
+            listeners->entityListeners = 0;
+            listeners->entityListenerCount = 0x80000000;
         } else {
             listeners = 0;
         }
@@ -580,12 +580,12 @@ Struct_140403b60* hkpEntity::getEntityListeners() {
         Struct_1404041b0* record = (Struct_1404041b0*)allocator->blockAlloc(0x20);  // src: GUESS (medium) (2-slot record)
         listeners = 0;
         if (record != 0) {
-            record->unk00 = 0;
-            record->unk08 = 0x80000000u;
-            record->unk10 = 0;
-            record->unk18 = 0x80000000u;
+            record->contactListeners = 0;
+            record->contactListenerCount = 0x80000000u;
+            record->entityListeners = 0;
+            record->entityListenerCount = 0x80000000u;
             self->extendedListeners = record;
-            return (Struct_140403b60*)(&*(long long*)&record->unk10);
+            return (Struct_140403b60*)(&*(long long*)&record->entityListeners);
         }
         self->extendedListeners = 0;
     }

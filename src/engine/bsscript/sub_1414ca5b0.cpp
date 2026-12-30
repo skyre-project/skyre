@@ -13,7 +13,7 @@ static_assert(sizeof(Struct_1414ca5b0_node) == 0x6C, "Struct_1414ca5b0_node layo
 }
 
 extern "C" bool sub_1414ca5b0(Struct_141498fc0* self /* src: GUESS (medium) */, const unsigned int* keyPtr /* src: GUESS (medium) */) {
-    uintptr_t node = (uintptr_t)self->unk10;  // src: GUESS (medium) root node pointer
+    uintptr_t node = (uintptr_t)self->root;  // src: GUESS (medium) root node pointer
     if (!node)
         return false;
     bool found = false;  // src: GUESS (medium) lookup result

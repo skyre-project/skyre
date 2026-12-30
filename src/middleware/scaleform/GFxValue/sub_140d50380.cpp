@@ -7,26 +7,26 @@
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void sub_140d50380(Struct_140d5f1e0* self, char* pheapAddr, unsigned long long newCapacity) {
-    void* unk00 = self->unk00;
+    void* unk00 = self->characters;
     if (newCapacity == 0) {
         if (unk00) {
             char* mm = (char*)GMemory_pGlobalHeap;
             (*(void (**)(void*, void*, unsigned long long, char*))(*(char**)mm + 0x60))(mm, unk00, 0, pheapAddr);
-            self->unk00 = 0;
-            *(void**)&self->unk10 = 0;
+            self->characters = 0;
+            *(void**)&self->capacity = 0;
             return;
         }
-        *(void**)&self->unk10 = 0;
+        *(void**)&self->capacity = 0;
         return;
     }
     unsigned long long alignedCapacity = (newCapacity + 3) & ~3ULL;
     if (unk00) {
         char* mm = (char*)GMemory_pGlobalHeap;
-        self->unk00 = (*(void* (**)(void*, void*, unsigned long long, char*))(*(char**)mm + 0x58))(mm, unk00, 8 * alignedCapacity, pheapAddr);
-        *(void**)&self->unk10 = (void*)alignedCapacity;
+        self->characters = (*(void* (**)(void*, void*, unsigned long long, char*))(*(char**)mm + 0x58))(mm, unk00, 8 * alignedCapacity, pheapAddr);
+        *(void**)&self->capacity = (void*)alignedCapacity;
         return;
     }
     int flag = 0x146;
-    self->unk00 = (*(void* (**)(char*, unsigned long long, int*))(*(char**)pheapAddr + 0x50))(pheapAddr, 8 * alignedCapacity, &flag);
-    *(void**)&self->unk10 = (void*)alignedCapacity;
+    self->characters = (*(void* (**)(char*, unsigned long long, int*))(*(char**)pheapAddr + 0x50))(pheapAddr, 8 * alignedCapacity, &flag);
+    *(void**)&self->capacity = (void*)alignedCapacity;
 }

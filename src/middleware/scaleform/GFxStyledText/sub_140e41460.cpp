@@ -45,12 +45,12 @@ extern "C" __int64 sub_140e41460(GFxStyledText* self /* src: GUESS (high) */, St
             if (!*lastChar)
                 --segLen;
         }
-        crt_memcpy((unsigned short*)outBuffer->unk00 + writePos, segStr, 2 * segLen);
+        crt_memcpy((unsigned short*)outBuffer->chars + writePos, segStr, 2 * segLen);
         writePos += segLen;
         if (segIndex < *(long long*)&segments->unk08)
             ++segIndex;
     }
-    __int64 result = (long long)outBuffer->unk00;  // src: GUESS (medium)
-    ((unsigned short*)outBuffer->unk00)[writePos] = 0;
+    __int64 result = (long long)outBuffer->chars;  // src: GUESS (medium)
+    ((unsigned short*)outBuffer->chars)[writePos] = 0;
     return result;
 }

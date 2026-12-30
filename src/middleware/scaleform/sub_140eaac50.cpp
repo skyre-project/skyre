@@ -32,12 +32,12 @@ static __forceinline int LastFileError() {
 }
 
 extern "C" int sub_140eaac50(GFILEFile* self, const void* data, int byteCount) {
-    const int lastOperation = (int)self->unk30;
+    const int lastOperation = (int)self->lastOperation;
     if (lastOperation != kOpNone && lastOperation != kOpWrite)
-        fflush_a99a8(self->unk20);
-    self->unk30 = kOpWrite;
-    const int bytesWritten = (int)fwrite_a99d8(data, 1, byteCount, self->unk20);
+        fflush_a99a8(self->fileHandle);
+    self->lastOperation = kOpWrite;
+    const int bytesWritten = (int)fwrite_a99d8(data, 1, byteCount, self->fileHandle);
     if (bytesWritten < byteCount)
-        self->unk2C = LastFileError();
+        self->errorCode = LastFileError();
     return bytesWritten;
 }

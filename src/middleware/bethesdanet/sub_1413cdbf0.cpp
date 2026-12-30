@@ -123,7 +123,7 @@ static __forceinline void FreeStrField(unsigned char* base, size_t off, void (**
 extern "C" uint64_t* sub_1413cdbf0(uint64_t* self /* src: GUESS (medium) */, uint64_t* out /* src: GUESS (medium) */, Struct_14137dbe0* response /* src: GUESS (medium) */) {
     uint64_t* respNode = out;
     bnet_Request_KeepResponse_cd360(self, response);
-    long long status = bnet_ResultFromCoreError(response->unk0C, response->unk10, response->unk1E30);
+    long long status = bnet_ResultFromCoreError(response->httpStatus, response->errorCode, response->errorBody);
     if (bnet_HttpResponse_HasError((char*)response)) {
         (*(void (**)(uint64_t*, uint64_t*, long long))(*self + 0x20))(self, out, status);
         return out;

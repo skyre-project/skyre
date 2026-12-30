@@ -82,16 +82,16 @@ extern "C" void sub_140d11e50(Struct_140d11e50_a1* owner /* src: GUESS (medium) 
             owner->elements = 0;
             return;
         }
-        arr->unk08 = 0;
-        arr->unk00 = nullptr;
-        arr->unk10 = 0;
-        unsigned long long oldSize = *(volatile unsigned long long*)&arr->unk08;
+        arr->entryCount = 0;
+        arr->entries = nullptr;
+        arr->entryCapacity = 0;
+        unsigned long long oldSize = *(volatile unsigned long long*)&arr->entryCount;
         unsigned long long newCap;
         if (n >= oldSize) {
             newCap = n + (n >> 2);
             GArrayDataBase_GPtr_GAllocatorLH_GArrayDefaultPolicy_Reserve_13aa0(arr, arr, newCap);
         } else {
-            char** p = (char**)((char*)arr->unk00 + 8 * oldSize - 8);
+            char** p = (char**)((char*)arr->entries + 8 * oldSize - 8);
             unsigned long long cnt = oldSize - n;
             unsigned long long cap = 0;
             if (oldSize != n) {
@@ -100,14 +100,14 @@ extern "C" void sub_140d11e50(Struct_140d11e50_a1* owner /* src: GUESS (medium) 
                     p -= 1;
                     --cnt;
                 } while (cnt);
-                cap = arr->unk10;
+                cap = arr->entryCapacity;
             }
             if (n < (cap >> 1))
                 GArrayDataBase_GPtr_GAllocatorLH_GArrayDefaultPolicy_Reserve_13aa0(arr, arr, n);
         }
-        arr->unk08 = n;
+        arr->entryCount = n;
         if (n > oldSize) {
-            char* data = (char*)arr->unk00;
+            char* data = (char*)arr->entries;
             unsigned long long extra = n - oldSize;
             if (extra)
                 memset((char*)&((Struct_140d11e50_unk00_el*)data)[oldSize], 0, 8 * extra);

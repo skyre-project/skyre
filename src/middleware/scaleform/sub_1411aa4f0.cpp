@@ -23,7 +23,7 @@ extern "C" void sub_1411aa4f0(Struct_141196a30* png, Struct_1411a3740* info, uns
     } else {
         png_error(png, "Missing IHDR before sRGB");
     }
-    if (info && (info->unk08 & 0x800)) {
+    if (info && (info->validChunks & 0x800)) {
         png_warning_a16f0(png, "Duplicate sRGB chunk");
         png_crc_finish(png, length);
         return;
@@ -43,12 +43,12 @@ extern "C" void sub_1411aa4f0(Struct_141196a30* png, Struct_1411a3740* info, uns
         return;
     }
     if (info) {
-        if ((*(unsigned char*)&info->unk08 & 1) && (info->unk140 - 0xafc8u) > 0x3e8) {
+        if ((*(unsigned char*)&info->validChunks & 1) && (info->scaledGamma - 0xafc8u) > 0x3e8) {
             png_warning_a16f0(png, "Ignoring incorrect gAMA value when sRGB is also present");
             void* f = crt_acrt_iob_func(2);
             fprintf_0f160(f, "incorrect gamma=(%d/100000)\n", png->unk414);
         }
-        if (*(unsigned char*)&info->unk08 & 4) {
+        if (*(unsigned char*)&info->validChunks & 4) {
             if ((info->unk144 - 0x763eu) > 0x7d0 || (info->unk148 - 0x7c9cu) > 0x7d0 ||
                 (info->unk14C - 0xf618u) > 0x7d0 || (info->unk150 - 0x7d00u) > 0x7d0 ||
                 (info->unk154 - 0x7148u) > 0x7d0 || (info->unk158 - 0xe678u) > 0x7d0 ||

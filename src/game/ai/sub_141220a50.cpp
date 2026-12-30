@@ -79,12 +79,12 @@ extern "C" char sub_141220a50(Opaque_141220a50_mapObj* mapObj /* src: GUESS (low
     BSCRC32_GenerateCRC_e2510(&hashOut, key, 1);
     unsigned hash = hashOut;  // src: GUESS (medium)
     for (;;) {
-        char* buckets = (char*)self_->unkD8;  // src: GUESS (medium)
+        char* buckets = (char*)self_->entries;  // src: GUESS (medium)
         if (!buckets) {
             BSTScatterTable_Grow_20db0(self);
             continue;
         }
-        int bucketMask = self_->unk04 - 1;  // src: GUESS (medium)
+        int bucketMask = self_->capacity - 1;  // src: GUESS (medium)
         unsigned long long bucketIdx = hash & (unsigned)bucketMask;  // src: GUESS (medium)
         Struct_141220a50_bucket* bucket = (Struct_141220a50_bucket*)(buckets + 0x18 * bucketIdx);  // src: GUESS (medium)
         char keyChar = *key;  // src: GUESS (medium)
@@ -96,27 +96,27 @@ extern "C" char sub_141220a50(Opaque_141220a50_mapObj* mapObj /* src: GUESS (low
                     return 1;
                 }
                 node = node->next;
-            } while ((char*)node != (char*)self_->unk10);
-            int freeCount = self_->unk08;  // src: GUESS (medium)
+            } while ((char*)node != (char*)self_->sentinel);
+            int freeCount = self_->freeCount;  // src: GUESS (medium)
             Struct_141220a50_cur* freeNode = 0;  // src: GUESS (medium)
             if (!freeCount) {
                 BSTScatterTable_Grow_20db0(self);
                 continue;
             }
-            unsigned freeIdx = self_->unk0C;  // src: GUESS (medium)
+            unsigned freeIdx = self_->freeIndex;  // src: GUESS (medium)
             Struct_141220a50_cand* cand;  // src: GUESS (medium)
             do {
                 freeIdx = (unsigned)bucketMask & (freeIdx - 1);
-                self_->unk0C = freeIdx;
+                self_->freeIndex = freeIdx;
                 cand = (Struct_141220a50_cand*)(buckets + 0x18ULL * freeIdx);
                 if (cand->next)
                     cand = (Struct_141220a50_cand*)freeNode;
                 freeNode = (Struct_141220a50_cur*)cand;
             } while (!cand);
-            self_->unk08 = freeCount - 1;
+            self_->freeCount = freeCount - 1;
             unsigned int newHash;  // src: GUESS (medium)
             BSCRC32_GenerateCRC_e2510(&newHash, (char*)bucket, 1);
-            Struct_141220a50_homeBucket* homeBucket = (Struct_141220a50_homeBucket*)(buckets + 0x18ULL * ((unsigned)newHash & (unsigned)(self_->unk04 - 1)));  // src: GUESS (medium)
+            Struct_141220a50_homeBucket* homeBucket = (Struct_141220a50_homeBucket*)(buckets + 0x18ULL * ((unsigned)newHash & (unsigned)(self_->capacity - 1)));  // src: GUESS (medium)
             if ((char*)bucket == (char*)homeBucket) {
                 char* nextOfBucket = (char*)bucket->next;  // src: GUESS (medium)
                 freeNode->key = *key;
@@ -131,18 +131,18 @@ extern "C" char sub_141220a50(Opaque_141220a50_mapObj* mapObj /* src: GUESS (low
                 _mm_storeu_si128((__m128i*)freeNode, _mm_loadu_si128((const __m128i*)bucket));
                 *(char**)&freeNode->next = (char*)bucket->next;
                 homeBucket->freeNode = (char*)freeNode;
-                char* headNext = (char*)self_->unk10;  // src: GUESS (medium)
+                char* headNext = (char*)self_->sentinel;  // src: GUESS (medium)
                 bucket->keyChar = *key;
                 BSFixedString_ctor_b1040(&bucket->mappedName, value);
                 *(char**)&bucket->next = headNext;
             }
             return 1;
         } else {
-            char* oldHead = (char*)self_->unk10;  // src: GUESS (medium)
+            char* oldHead = (char*)self_->sentinel;  // src: GUESS (medium)
             bucket->keyChar = keyChar;
             BSFixedString_ctor_b1040(&bucket->mappedName, value);
             *(char**)&bucket->next = oldHead;
-            --*(int*)&self_->unk08;
+            --*(int*)&self_->freeCount;
             return 1;
         }
     }

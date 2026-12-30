@@ -67,20 +67,20 @@ extern "C" void sub_140c3d680(char* a1, char* a2, int a3, char* a4, char* a5, in
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char* sub_140c3c950(Struct_140c3c8c0* object /* src: GUESS (low) */, int a2, Struct_140c3c950_a3* outBuf /* src: GUESS (low) */, int totalSize /* src: GUESS (low) */, void* a5) {
     char* unk40 = (char*)((Struct_140c3c950_a1*)object)->sectionHeaders;
-    if (object->unk14 <= 0)
+    if (object->sectionCount <= 0)
         unk40 = nullptr;
 
     Struct_140c3c950_v8* unk18 = (Struct_140c3c950_v8*)&outBuf->sections;
     outBuf->magic = 0xD5109142u;
 
     if (unk18 != nullptr) {
-        int count = object->unk14;
+        int count = object->sectionCount;
         unk18->count = count;
         unk18->capacityAndFlags = count | 0x80000000;
         unk18->entries = &outBuf->sectionStorage;
     }
 
-    int count = object->unk14;
+    int count = object->sectionCount;
     int index = 0;
     int sum = 0x30 * (count + 1);
     if (count > 0) {
@@ -96,12 +96,12 @@ extern "C" char* sub_140c3c950(Struct_140c3c8c0* object /* src: GUESS (low) */, 
             ++index;
             unk18 = (Struct_140c3c950_v8*)&outBuf->sections;
             off += 0x30;
-        } while (index < object->unk14);
+        } while (index < object->sectionCount);
         unk18 = (Struct_140c3c950_v8*)&outBuf->sections;
     }
 
     int innerIndex = 0;
-    if (object->unk14 > 0) {
+    if (object->sectionCount > 0) {
         intptr_t off = 0;
         do {
             int* item = (int*)(unk40 + off);
@@ -111,7 +111,7 @@ extern "C" char* sub_140c3c950(Struct_140c3c8c0* object /* src: GUESS (low) */, 
             }
             ++innerIndex;
             off += 0x30;
-        } while (innerIndex < object->unk14);
+        } while (innerIndex < object->sectionCount);
     }
 
     Struct_140c3c950_v_arr* v_arr = (Struct_140c3c950_v_arr*)&outBuf->freeSpace;
@@ -129,7 +129,7 @@ extern "C" char* sub_140c3c950(Struct_140c3c8c0* object /* src: GUESS (low) */, 
 
     outBuf->unk28 = nullptr;
     int idx = 0;
-    if (object->unk14 > 0) {
+    if (object->sectionCount > 0) {
         intptr_t off = 0;
         do {
             int* item = (int*)(unk40 + off);
@@ -139,7 +139,7 @@ extern "C" char* sub_140c3c950(Struct_140c3c8c0* object /* src: GUESS (low) */, 
             }
             ++idx;
             off += 0x30;
-        } while (idx < object->unk14);
+        } while (idx < object->sectionCount);
     }
 
     return (char*)outBuf + outBuf->contentsOffset;

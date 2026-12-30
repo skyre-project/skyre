@@ -11,12 +11,12 @@
 struct CombatPath;
 
 struct Struct_1408c7060 {
-    CombatPath* unk00;                        // 00  (retail code: CombatPath)
-    float unk08;                              // 08
-    float unk0C;                              // 0C
+    CombatPath* path;                         // 00  (retail code: CombatPath)  // src: GUESS (confidence: medium) (combat path followed by the search)
+    float checkStartTime;                     // 08  // src: GUESS (confidence: medium) (time stamp of the last destination check)
+    float checkInterval;                      // 0C  // src: GUESS (confidence: medium) (time until the next destination check)
 };
 
 static_assert(sizeof(Struct_1408c7060) == 0x10, "Struct_1408c7060 layout");
-static_assert(offsetof(Struct_1408c7060, unk00) == 0x00, "Struct_1408c7060 layout");
-static_assert(offsetof(Struct_1408c7060, unk08) == 0x08, "Struct_1408c7060 layout");
-static_assert(offsetof(Struct_1408c7060, unk0C) == 0x0C, "Struct_1408c7060 layout");
+static_assert(offsetof(Struct_1408c7060, path) == 0x00, "Struct_1408c7060 layout");
+static_assert(offsetof(Struct_1408c7060, checkStartTime) == 0x08, "Struct_1408c7060 layout");
+static_assert(offsetof(Struct_1408c7060, checkInterval) == 0x0C, "Struct_1408c7060 layout");

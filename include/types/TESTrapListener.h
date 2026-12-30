@@ -41,8 +41,8 @@ struct TESTrapListener : public BGSZoneTargetListener, public bhkTrapListener {
 
     // flat union member was: const TESTrapListener_vtbl* vtbl;             // classhdr: vtable access
 
-    TrapListenerNode* unk30;                  // 30  (retail code: TrapListenerNode)
-    uint8_t unk38;                            // 38  std::uint8_t
+    TrapListenerNode* triggerHead;            // 30  (retail code: TrapListenerNode)  // src: GUESS (confidence: medium) (first node of the list of trigger entries)
+    uint8_t hasJustLoaded;                    // 38  std::uint8_t  // src: GUESS (confidence: medium) (set when a load ends, cleared after the next update)
     unsigned char _pad_39[0x7];
 
     // ---- class methods (classhdr.py) ----
@@ -71,5 +71,5 @@ static_assert(offsetof(TESTrapListener, unk08) == 0x18, "TESTrapListener layout"
 static_assert(offsetof(TESTrapListener, isEnabled) == 0x1C, "TESTrapListener layout");
 static_assert(offsetof(TESTrapListener, trackedObjects) == 0x20, "TESTrapListener layout");
 static_assert(offsetof(TESTrapListener, __vftable_hkpPhantomListener_) == 0x28, "TESTrapListener layout");
-static_assert(offsetof(TESTrapListener, unk30) == 0x30, "TESTrapListener layout");
-static_assert(offsetof(TESTrapListener, unk38) == 0x38, "TESTrapListener layout");
+static_assert(offsetof(TESTrapListener, triggerHead) == 0x30, "TESTrapListener layout");
+static_assert(offsetof(TESTrapListener, hasJustLoaded) == 0x38, "TESTrapListener layout");

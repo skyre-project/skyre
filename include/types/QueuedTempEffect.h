@@ -57,5 +57,5 @@ struct QueuedTempEffect : public IOTask {
 static_assert(sizeof(QueuedTempEffect) == 0x20, "QueuedTempEffect layout");
 static_assert(offsetof(QueuedTempEffect, refCount) == 0x08, "QueuedTempEffect layout");
 static_assert(offsetof(QueuedTempEffect, taskState) == 0x0C, "QueuedTempEffect layout");
-static_assert(offsetof(QueuedTempEffect, unk10) == 0x10, "QueuedTempEffect layout");
+static_assert(offsetof(QueuedTempEffect, priority) == 0x10, "QueuedTempEffect layout");
 static_assert(offsetof(QueuedTempEffect, empEffectGeometryDecal) == 0x18, "QueuedTempEffect layout");

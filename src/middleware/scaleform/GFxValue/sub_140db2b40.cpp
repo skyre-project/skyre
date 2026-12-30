@@ -21,28 +21,28 @@ extern "C" void GASFunctionRefBase_ForEachChild_GC_159d0(char** p, char* pool); 
 
 extern "C" void sub_140db2b40(Struct_140d84db0* self, GRefCountCollector_323* prcc /* src: GUESS (medium) */) {
     GASObject_ForEachChild_GC_GRefCountBaseGC_323_ReleaseFunctor((long long)self, prcc);
-    GASFunctionRefBase_ForEachChild_GC_159d0((char**)&self->unk78, (char*)prcc);
-    GASFunctionRefBase_ForEachChild_GC_159d0((char**)&self->unk90, (char*)prcc);
-    Struct_140db2b40_v5* unkA8 = (Struct_140db2b40_v5*)self->unkA8;
+    GASFunctionRefBase_ForEachChild_GC_159d0((char**)&self->constructorFunction, (char*)prcc);
+    GASFunctionRefBase_ForEachChild_GC_159d0((char**)&self->innerConstructor, (char*)prcc);
+    Struct_140db2b40_v5* unkA8 = (Struct_140db2b40_v5*)self->interfaces;
     if (unkA8) {
         unsigned long long n = unkA8->unk08;
         for (unsigned long long i = 0; i < n; ++i) {
-            char* arr = self->unkA8;
+            char* arr = self->interfaces;
             Struct_140db2a80* object = (Struct_140db2a80*)((char**)(*(char**)arr))[i];
             if (object) {
-                if ((--object->unk10 & 0x3ffffff) != 0) {
+                if ((--object->refCountAndFlags & 0x3ffffff) != 0) {
                     GRefCountBaseGC_323_ReleaseInternal((char*)object);
                 } else {
                     GRefCountCollector_323_RemoveFromRoots(prcc, (char*)object);
-                    object->unk10 = object->unk10 | 0x4000000u;
-                    unsigned e = object->unk10;
+                    object->refCountAndFlags = object->refCountAndFlags | 0x4000000u;
+                    unsigned e = object->refCountAndFlags;
                     if (((e >> 0x1b) & 1) == 0) {
-                        object->unk18 = (char*)((GRefCountBaseGC_323*)((char*)prcc->pLastPtr->pNext))->pPrev;
-                        object->unk08 = (char*)prcc->pLastPtr->pNext;
+                        object->prev = (char*)((GRefCountBaseGC_323*)((char*)prcc->pLastPtr->pNext))->pPrev;
+                        object->next = (char*)prcc->pLastPtr->pNext;
                         *(char**)&((GRefCountBaseGC_323*)((char*)prcc->pLastPtr->pNext))->pPrev = (char*)object;
                         *(char**)&prcc->pLastPtr->pNext = (char*)object;
                         prcc->pLastPtr = (GRefCountBaseGC_323*)object;
-                        object->unk10 |= 0x8000000u;
+                        object->refCountAndFlags |= 0x8000000u;
                     }
                 }
             }

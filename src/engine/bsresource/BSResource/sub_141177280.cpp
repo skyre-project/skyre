@@ -42,7 +42,7 @@ void AcquireTableLock_141177280(Struct_1411758a0* table) {
     bool acquired = false;
     while (!acquired) {
         // the lock word is shared between threads
-        if (_InterlockedCompareExchange((volatile long*)&table->unk1C, 0x80000000, 0) == 0) {
+        if (_InterlockedCompareExchange((volatile long*)&table->lock, 0x80000000, 0) == 0) {
             acquired = true;
         } else if (attempts < 0x2710) {
             ++attempts;
@@ -63,17 +63,17 @@ extern "C" int sub_141177280(Struct_141177280_owner* owner /* src: GUESS (low) *
     void** slot = BSResource_EntryDB_FindSlot(lockTable, key, g_BSResource_QTombstone_deadbeef);  // src: GUESS (medium) table slot for key
     if (slot && g_BSResource_QTombstone_deadbeef != (char*)*slot) {
         *slot = g_BSResource_QTombstone_deadbeef;
-        unsigned int count = lockTable->unk0C;  // src: GUESS (low) element count
+        unsigned int count = lockTable->deletedCount;  // src: GUESS (low) element count
         ++count;
-        lockTable->unk0C = count;
-        --lockTable->unk10;
-        unsigned int capacity = lockTable->unk08;  // src: GUESS (low) table capacity
+        lockTable->deletedCount = count;
+        --lockTable->entryCount;
+        unsigned int capacity = lockTable->capacity;  // src: GUESS (low) table capacity
         // rehash once the table is more than half full (and larger than 0x20)
         if (capacity > 0x20 && count > (capacity >> 1))
             BSTScatterTable_Rehash_77540(lockTable);
         _mm_mfence();
     }
     // release the spin-lock
-    *(volatile unsigned int*)&lockTable->unk1C = 0;
+    *(volatile unsigned int*)&lockTable->lock = 0;
     return 0;
 }

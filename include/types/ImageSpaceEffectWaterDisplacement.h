@@ -68,7 +68,7 @@ static_assert(offsetof(ImageSpaceEffectWaterDisplacement, effectParams) == 0x28,
 static_assert(offsetof(ImageSpaceEffectWaterDisplacement, effectTextures) == 0x40, "ImageSpaceEffectWaterDisplacement layout");
 static_assert(offsetof(ImageSpaceEffectWaterDisplacement, effectInputs) == 0x58, "ImageSpaceEffectWaterDisplacement layout");
 static_assert(offsetof(ImageSpaceEffectWaterDisplacement, effectOutput) == 0x70, "ImageSpaceEffectWaterDisplacement layout");
-static_assert(offsetof(ImageSpaceEffectWaterDisplacement, unk88) == 0x88, "ImageSpaceEffectWaterDisplacement layout");
+static_assert(offsetof(ImageSpaceEffectWaterDisplacement, usesDynamicResolution) == 0x88, "ImageSpaceEffectWaterDisplacement layout");
 static_assert(offsetof(ImageSpaceEffectWaterDisplacement, pad89) == 0x89, "ImageSpaceEffectWaterDisplacement layout");
 static_assert(offsetof(ImageSpaceEffectWaterDisplacement, pad8A) == 0x8A, "ImageSpaceEffectWaterDisplacement layout");
 static_assert(offsetof(ImageSpaceEffectWaterDisplacement, pad8C) == 0x8C, "ImageSpaceEffectWaterDisplacement layout");

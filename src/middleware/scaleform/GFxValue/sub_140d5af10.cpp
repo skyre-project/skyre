@@ -18,19 +18,19 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" long long sub_140d5af10(GFxTimelineSnapshot* self) {
     GFxTimelineSnapshot* a = self;
     void** unk50 = (void**)a->unk50;
-    void** unk48 = (void**)&a->unk48;
+    void** unk48 = (void**)&a->elementListHead;
     void** nextPage;
     if (unk50 != unk48) {
         do {
             nextPage = (void**)unk50[1];
-            *unk50 = a->unk18;
-            a->unk18 = unk50;
+            *unk50 = a->freeElements;
+            a->freeElements = unk50;
             unk50 = nextPage;
         } while (nextPage != unk48);
     }
     unk48[0] = unk48;
     unk48[1] = unk48;
-    long long result = ((long long (*)(void*, void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, a->unk28, unk50);
+    long long result = ((long long (*)(void*, void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, a->sortedElements, unk50);
     Struct_140d5af10_v6* unk00 = (Struct_140d5af10_v6*)a->unk00;
     if (unk00) {
         void* unk1450;

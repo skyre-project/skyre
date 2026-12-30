@@ -33,13 +33,13 @@ extern "C" void* BSPathingLocation_ctor_b6600(void*, const void*);
 extern "C" Struct_1411b6600* sub_141203c80(Struct_1411b6600* dst /* src: GUESS (medium) */, Struct_141203c80_srcBytes* arNode /* name src: FO4_PDB */) {
     Struct_141203c80_srcBytes* srcBytes = arNode;  // src: GUESS (medium)
     BSPathingLocation_ctor_b6600(dst, arNode);  // src: GUESS (low)
-    dst->unk30 = (MovementMessageActivateDoor*)srcBytes->heldRef;
+    dst->actionAtNode = (MovementMessageActivateDoor*)srcBytes->heldRef;
     Opaque_141203c80_refPtr* refPtr = (Opaque_141203c80_refPtr*)srcBytes->heldRef;  // src: GUESS (medium)
     // +0x30 is a shared pointer; bump its refcount at +8.
     if (refPtr)
         _InterlockedIncrement((volatile long*)((Struct_141203c80_refPtr*)refPtr)->refCount);
-    dst->unk38 = srcBytes->unk38;
-    dst->unk3C = srcBytes->unk3C;
-    dst->unk40 = srcBytes->unk40;
+    dst->tangentX = srcBytes->unk38;
+    dst->tangentY = srcBytes->unk3C;
+    dst->tangentZ = srcBytes->unk40;
     return dst;  // src: GUESS (low)
 }

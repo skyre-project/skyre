@@ -15,7 +15,7 @@ extern "C" char DAT_141b5c670[];
 extern "C" void* DAT_14369acd8;
 
 extern "C" u64* sub_1415c5d40(Struct_1415c5d40* self) {
-    Struct_1415ca830* dataHolder = (Struct_1415ca830*)self->unk68;  // src: GUESS (low)
+    Struct_1415ca830* dataHolder = (Struct_1415ca830*)self->item;  // src: GUESS (low)
     if (!dataHolder->unkE2)
         return SendMarketplaceItemEvent(0xc, dataHolder);
     // Interned key for the CreationsEnableFailDependency setting

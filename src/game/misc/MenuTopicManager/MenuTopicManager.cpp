@@ -889,7 +889,7 @@ MenuTopicManager* MenuTopicManager::ctor() {
     *(void**)&this->unk08 = MenuTopicManager_vftable_BSTEventSink;
     this->selectedResponseNode = 0;
     this->dialogueList = nullptr;
-    this->unk28 = nullptr;
+    this->nextDialogueQueueNode = nullptr;
     this->rootTopicInfo = nullptr;
     this->lastSelectedDialogue = 0;
     InitializeCriticalSection((LPCRITICAL_SECTION)&self->criticalSection);
@@ -904,7 +904,7 @@ MenuTopicManager* MenuTopicManager::ctor() {
     self->isGreetingPlayer = 0;
     *(unsigned char*)&this->rumorTopicAdded = 0;
     *(unsigned int*)((Struct_1405ee360_self_2*)self)->packedFlags = 0x1000000;
-    *(unsigned char*)&this->unkBB = 0;
+    *(unsigned char*)&this->isStoppingDialogue = 0;
     BSTArrayHeapAllocator_ctor((char*)&self->topics);  // src: GUESS (low)
     BSTArrayBase_ctor((char*)&self->unkD0);  // src: GUESS (low)
     {
@@ -927,7 +927,7 @@ long long MenuTopicManager::ProcessEvent(MenuOpenCloseEvent* request /* src: GUE
             Struct_1405ee850_outObj* refObj = outObj;  // src: GUESS (medium) refcounted result
             if (outObj)
                 this->shutMenu = true;
-            this->unkBB = false;
+            this->isStoppingDialogue = false;
             if (refObj) {
                 // drop the reference taken by the lookup; release when the count hits zero
                 long oldRefCount = _InterlockedExchangeAdd((volatile long*)&refObj->unk28, -1);  // src: GUESS (medium) value before decrement
@@ -1005,13 +1005,13 @@ void MenuTopicManager::ClearData() {
     g_MenuTopicManager_flag_2 = 0;
 
     for (;;) {
-        DialogueQueueNode* node = this->unk28;  // src: GUESS (medium) queue node
+        DialogueQueueNode* node = this->nextDialogueQueueNode;  // src: GUESS (medium) queue node
         if (!node && !this->dialogueList)
             break;
         Struct_1405ee6d0* chain = (Struct_1405ee6d0*)this->dialogueList;  // src: GUESS (medium) node being freed
         Struct_1405ee910* nextHead;  // src: GUESS (low)
         if (node) {
-            *(long long*)&this->unk28 = node->item;
+            *(long long*)&this->nextDialogueQueueNode = node->item;
             *(long long*)&this->dialogueList = node->next;
             node->item = 0;
             freeList_f2780((long long*)node, 0, 0);
@@ -1021,31 +1021,31 @@ void MenuTopicManager::ClearData() {
             this->dialogueList = nullptr;
             nextHead = 0;
         }
-        ::sub_1405eec80((char*)this, (long long*)chain, !this->unk28 && !nextHead);
-        DialogueQueueNode* child = (DialogueQueueNode*)chain->unk08;  // src: GUESS (medium) child chain cursor
+        ::sub_1405eec80((char*)this, (long long*)chain, !this->nextDialogueQueueNode && !nextHead);
+        DialogueQueueNode* child = (DialogueQueueNode*)chain->next;  // src: GUESS (medium) child chain cursor
         while (child) {
             long long* next = (long long*)child->item;  // src: GUESS (medium) next child
             child->item = 0;
-            long long* cur = (long long*)chain->unk08;  // src: GUESS (medium) current child
+            long long* cur = (long long*)chain->next;  // src: GUESS (medium) current child
             if (cur) {
                 BSSimpleList_Clear_f2830((char*)cur, 0, 0);
                 operator_delete_sized(cur, 0x10);
             }
-            *(long long*)&chain->unk08 = (long long)next;
+            *(long long*)&chain->next = (long long)next;
             child = (DialogueQueueNode*)next;
         }
-        chain->unk00 = 0;
-        child = (DialogueQueueNode*)chain->unk08;
+        chain->menuTopic = 0;
+        child = (DialogueQueueNode*)chain->next;
         while (child) {
             long long* next = (long long*)child->item;  // src: GUESS (medium) next child
             child->item = 0;
-            long long* cur = (long long*)chain->unk08;  // src: GUESS (medium) current child
+            long long* cur = (long long*)chain->next;  // src: GUESS (medium) current child
             if (cur)
                 BSSimpleList_MenuTopic_DeletingDtor(cur, 1);
-            *(long long*)&chain->unk08 = (long long)next;
+            *(long long*)&chain->next = (long long)next;
             child = (DialogueQueueNode*)next;
         }
-        chain->unk00 = 0;
+        chain->menuTopic = 0;
         operator_delete_sized(chain, 0x10);
     }
     this->rootTopicInfo = nullptr;
@@ -1127,14 +1127,14 @@ void MenuTopicManager::UpdateDialogueQueue(bool skipSort /* src: GUESS (low) */,
 // Pops the head node from a self-owned list, drains and frees the chain, and returns self->+0x20.
 long long MenuTopicManager::PopDialogueList() {
     SKD_FN(1405ef1d0);
-    if (!this->unk28)
+    if (!this->nextDialogueQueueNode)
         return (long long)this->dialogueList;
     Struct_1405ee6d0* head = (Struct_1405ee6d0*)this->dialogueList;  // src: GUESS (medium) head of the list
     if (!head)
         return 0;
-    DialogueQueueNode* node = this->unk28;  // src: GUESS (medium) popped node
+    DialogueQueueNode* node = this->nextDialogueQueueNode;  // src: GUESS (medium) popped node
     if (node) {
-        *(long long*)&this->unk28 = node->item;
+        *(long long*)&this->nextDialogueQueueNode = node->item;
         *(long long*)&this->dialogueList = node->next;
         node->item = 0;
         freeList_f2780((long long*)node, 0, 0);
@@ -1144,17 +1144,17 @@ long long MenuTopicManager::PopDialogueList() {
     }
     ((void (*)(MenuTopicManager* self, long long* l, bool flag))::sub_1405eec80)(this, (long long*)head, false);
     // Walk the detached chain, unlinking each entry before freeing its child.
-    for (Struct_1405ee6d0* next = head->unk08; next; head->unk08 = next) {  // src: GUESS (medium) next chain link
-        DialogueQueueNode* nextLink = (DialogueQueueNode*)&next->unk08;  // src: GUESS (medium) link field of current entry
-        next = next->unk08;
+    for (Struct_1405ee6d0* next = head->next; next; head->next = next) {  // src: GUESS (medium) next chain link
+        DialogueQueueNode* nextLink = (DialogueQueueNode*)&next->next;  // src: GUESS (medium) link field of current entry
+        next = next->next;
         nextLink->next = 0;
-        Struct_1405ee6d0* chain = head->unk08;  // src: GUESS (low) child object to free
+        Struct_1405ee6d0* chain = head->next;  // src: GUESS (low) child object to free
         if (chain) {
             BSSimpleList_Clear_f2830((char*)chain, 0, 0);
             operator_delete_sized(chain, 0x10);
         }
     }
-    head->unk00 = 0;
+    head->menuTopic = 0;
     BSSimpleList_MenuTopic_DeletingDtor(head, 1);
     return (long long)this->dialogueList;
 }
@@ -1423,7 +1423,7 @@ void MenuTopicManager::SkipText() {
             refTarget = refObj;
         // Owner-flag test; falls through to the state machine below when it fails.
         if ((ownerBase && ((ownerBase->unk3C >> 6) & 1)) || (self->lastSelectedDialogue && self->lastSelectedDialogue->topicRecord && self->lastSelectedDialogue->topicRecord->nextNode)) {
-            if (refObj && ((refTarget && Actor_IsTalking((char*)refTarget)) || (ExtraDataList_GetExtraDataByType((char*)&refObj->extraList) && !((Struct_1402e6e50*)(ExtraDataList_GetExtraDataByType((char*)&refObj->extraList)))->unk18))) {
+            if (refObj && ((refTarget && Actor_IsTalking((char*)refTarget)) || (ExtraDataList_GetExtraDataByType((char*)&refObj->extraList) && !((Struct_1402e6e50*)(ExtraDataList_GetExtraDataByType((char*)&refObj->extraList)))->isVoicePaused))) {
                 ((void (*)(char*))(*(const Actor_vtbl**)refObj)->StopCurrentDialogue)((char*)refObj);
                 *(short*)&self->topicListPending = 0;
             } else {
@@ -1825,11 +1825,11 @@ bool MenuTopicManager::GoToTopic(int steps /* src: GUESS (medium) */) {
     int i = 0;  // src: GUESS (medium)
     Struct_1405ee6d0* node = (Struct_1405ee6d0*)this->dialogueList;  // src: GUESS (medium)
     if (this->skipFirstDialogue)
-        node = node->unk08;
+        node = node->next;
     if (!node)
         return false;
     while (i < steps) {
-        node = node->unk08;
+        node = node->next;
         ++i;
         if (!node)
             return false;
@@ -1843,9 +1843,9 @@ bool MenuTopicManager::GoToTopic(int steps /* src: GUESS (medium) */) {
             Actor* form = 0;  // src: GUESS (low)
             if (handleObj->formType == 0x3E)
                 form = handleObj;
-            if (!form && node->unk00) {
-                handleObj->SetSayToTopic((TESTopic*)(*(char**)&node->unk00->unk50));
-                DialogueItem* result = ((DialogueItem * (*)(TESTopic * p1, TESObjectREFR * p2, TESObjectREFR * p3, TESTopicInfo * p4, TESTopic * p5, void* p6)) TESTopic_CreateDialogueItem)((TESTopic*)node->unk00->unk50, handleObj, (TESObjectREFR*)g_pPlayer, 0, 0, 0);  // src: GUESS (low)
+            if (!form && node->menuTopic) {
+                handleObj->SetSayToTopic((TESTopic*)(*(char**)&node->menuTopic->unk50));
+                DialogueItem* result = ((DialogueItem * (*)(TESTopic * p1, TESObjectREFR * p2, TESObjectREFR * p3, TESTopicInfo * p4, TESTopic * p5, void* p6)) TESTopic_CreateDialogueItem)((TESTopic*)node->menuTopic->unk50, handleObj, (TESObjectREFR*)g_pPlayer, 0, 0, 0);  // src: GUESS (low)
                 handleObj->SetSayToTopicInfo(result);  // retail: rdx = sub_1403ef230 result
             }
         }
@@ -1931,9 +1931,9 @@ talked:
             ((void (*)(const char* fmt, ...))DebugLog_Printf)(" %s  walkaway topic is running", CallSlot<void*>(&TESTopic_vtbl::GetFormEditorID, topic));  // class: GUESS (confidence: medium) (read, not recorded)
             if (!actor) {
                 CallSlot<void*>(&TESObjectREFR_vtbl::StopCurrentDialogue, s);  // class: GUESS (confidence: medium) (read, not recorded)
-                (*(char*)&this->unkBB) = 1;
+                (*(char*)&this->isStoppingDialogue) = 1;
                 CallSlot<void*>(&TESObjectREFR_vtbl::UpdateSoundCallBack, s);  // class: GUESS (confidence: medium) (read, not recorded)
-                (*(char*)&this->unkBB) = 0;
+                (*(char*)&this->isStoppingDialogue) = 0;
                 goto start;
             }
             actor->currentProcess->QueueDialogueToSay(actor, 0, 0, topic);
@@ -1987,7 +1987,7 @@ finish:
     if (g_pUserEvents && closeMenu) {
         DialogueMenuUtils_CloseMenu();
         (*(char*)&this->shutMenu) = 0;
-        (*(char*)&this->unkBB) = 1;
+        (*(char*)&this->isStoppingDialogue) = 1;
     }
 }
 

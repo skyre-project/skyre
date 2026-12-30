@@ -32,7 +32,7 @@ extern "C" void* BSPathingLocation_ctor_b65c0(void* rec);  // 1411b65c0
 
 extern "C" void sub_14079aa40(Struct_1407992d0* self, unsigned int start /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */) {
     if (count == 0) return;
-    Struct_14079aa40_record* record = (Struct_14079aa40_record*)((Struct_14079aa40_unk08_el*)self->unk08)[(unsigned long long)start].unk00;  // src: GUESS (medium)
+    Struct_14079aa40_record* record = (Struct_14079aa40_record*)((Struct_14079aa40_unk08_el*)self->locations)[(unsigned long long)start].unk00;  // src: GUESS (medium)
     // construct base sub-object, then write the three float defaults and the zero dword
     do {
         BSPathingLocation_ctor_b65c0(record);

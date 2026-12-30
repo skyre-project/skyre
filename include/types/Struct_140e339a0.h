@@ -10,12 +10,12 @@
 
 
 struct Struct_140e339a0 {
-    void* unk00;                              // 00
-    uint64_t unk08;                           // 08  std::uint64_t
-    void* unk10;                              // 10
+    void* entries;                            // 00  // src: GUESS (confidence: medium) (storage of pointers, elements moved, inserted, freed)
+    uint64_t size;                            // 08  std::uint64_t  // src: GUESS (confidence: medium) (element count, set to the new size on resize)
+    void* capacity;                           // 10  // src: GUESS (confidence: medium) (compared halved with new size before shrinking, reset on free)
 };
 
 static_assert(sizeof(Struct_140e339a0) == 0x18, "Struct_140e339a0 layout");
-static_assert(offsetof(Struct_140e339a0, unk00) == 0x00, "Struct_140e339a0 layout");
-static_assert(offsetof(Struct_140e339a0, unk08) == 0x08, "Struct_140e339a0 layout");
-static_assert(offsetof(Struct_140e339a0, unk10) == 0x10, "Struct_140e339a0 layout");
+static_assert(offsetof(Struct_140e339a0, entries) == 0x00, "Struct_140e339a0 layout");
+static_assert(offsetof(Struct_140e339a0, size) == 0x08, "Struct_140e339a0 layout");
+static_assert(offsetof(Struct_140e339a0, capacity) == 0x10, "Struct_140e339a0 layout");

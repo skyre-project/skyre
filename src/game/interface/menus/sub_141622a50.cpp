@@ -149,7 +149,7 @@ extern "C" void sub_141622a50(UI_listEntry__OnSale* self /* src: GUESS (medium) 
         icon20 = node->val;
     }
 after_lookup_20:
-    UI_image* elem58 = self->unk58;
+    UI_image* elem58 = self->priceStrike;
     *(float**)&elem58->picture = icon20;
     float defSize = 50.0f;
     float iconWidth = defSize;
@@ -175,13 +175,13 @@ after_lookup_20:
     const char* locText = (const char*)StringInternMap_GetOrInsert("CreationsSaleText");
     saleStr.append_cstr(locText);
 
-    UI_Text_SetText((char*)self->unk60, &saleStr);
+    UI_Text_SetText((char*)self->saleText, &saleStr);
 
     *(__m128*)&rect = kVec4_Neg450_17_450_87;
-    UI_Text* elem60 = self->unk60;
+    UI_Text* elem60 = self->saleText;
     elem60->vf8(&rect);
 
-    UI_Text* textElem = self->unk60;
+    UI_Text* textElem = self->saleText;
     if (textElem->fontSize != 57.0f) {
         void* cached = textElem->debugText;
         if (cached) {
@@ -191,7 +191,7 @@ after_lookup_20:
         textElem->fontSize = 57.0f;
     }
 
-    textElem = self->unk60;
+    textElem = self->saleText;
     if (textElem->alignment != 2) {
         void* cached = textElem->debugText;
         if (cached) {
@@ -213,7 +213,7 @@ after_lookup_20:
         icon23 = node2->val;
     }
 after_lookup_23:
-    UI_image* elem68 = self->unk68;
+    UI_image* elem68 = self->saleBackground;
     *(float**)&elem68->picture = icon23;
     float badgeHeight = defSize;
     float badgeWidth = defSize;
@@ -227,19 +227,19 @@ after_lookup_23:
     rect.h = badgeHeight;
     elem68->vf8(&rect);
 
-    UI_image* bg = self->unk68;
+    UI_image* bg = self->saleBackground;
     *(unsigned int*)&bg->leftBorder = 0x41a00000;
     *(unsigned int*)&bg->topBorder = 0x41a00000;
     *(unsigned int*)&bg->rightBorder = 0x41a00000;
     *(unsigned int*)&bg->bottomBorder = 0x41a00000;
     _ReadWriteBarrier();
-    bg = self->unk68;
+    bg = self->saleBackground;
     *(unsigned int*)&bg->leftBorderInPicture = 0x3e99999a;
     *(unsigned int*)&bg->topBorderInPicture = 0x3e99999a;
     *(unsigned int*)&bg->rightBorderInPicture = 0x3ecccccd;
     *(unsigned int*)&bg->bottomBorderInPicture = 0x3e99999a;
 
     *(__m128*)&rect = kVec4_Neg445_15_445_90;
-    elem68 = self->unk68;
+    elem68 = self->saleBackground;
     elem68->vf8(&rect);
 }

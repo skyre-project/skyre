@@ -11,9 +11,9 @@
 
 struct Struct_140d5df40 {
     unsigned char _pad_0[0x8];
-    int32_t unk08;                            // 08  std::int32_t
+    int32_t actionType;                       // 08  std::int32_t  // src: GUESS (confidence: medium) (set to the kind of queued action, always two here)
     unsigned char _pad_C[0x4];
-    void* unk10;                              // 10
+    void* targetCharacter;                    // 10  // src: GUESS (confidence: medium) (ref-counted sprite or character the action belongs to)
     void* unk18;                              // 18
     void* unk20;                              // 20  // src: SHAPE (gap member: 5 accesses in 3 functions, width from our code; no class evidence)
     unsigned char _pad_28[0x20];
@@ -21,8 +21,8 @@ struct Struct_140d5df40 {
 };
 
 static_assert(sizeof(Struct_140d5df40) == 0x50, "Struct_140d5df40 layout");
-static_assert(offsetof(Struct_140d5df40, unk08) == 0x08, "Struct_140d5df40 layout");
-static_assert(offsetof(Struct_140d5df40, unk10) == 0x10, "Struct_140d5df40 layout");
+static_assert(offsetof(Struct_140d5df40, actionType) == 0x08, "Struct_140d5df40 layout");
+static_assert(offsetof(Struct_140d5df40, targetCharacter) == 0x10, "Struct_140d5df40 layout");
 static_assert(offsetof(Struct_140d5df40, unk18) == 0x18, "Struct_140d5df40 layout");
 static_assert(offsetof(Struct_140d5df40, unk20) == 0x20, "Struct_140d5df40 layout");
 static_assert(offsetof(Struct_140d5df40, unk48) == 0x48, "Struct_140d5df40 layout");

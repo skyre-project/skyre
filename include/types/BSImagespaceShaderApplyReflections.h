@@ -73,7 +73,7 @@ static_assert(offsetof(BSImagespaceShaderApplyReflections, effectParams) == 0xB8
 static_assert(offsetof(BSImagespaceShaderApplyReflections, effectTextures) == 0xD0, "BSImagespaceShaderApplyReflections layout");
 static_assert(offsetof(BSImagespaceShaderApplyReflections, effectInputs) == 0xE8, "BSImagespaceShaderApplyReflections layout");
 static_assert(offsetof(BSImagespaceShaderApplyReflections, effectOutput) == 0x100, "BSImagespaceShaderApplyReflections layout");
-static_assert(offsetof(BSImagespaceShaderApplyReflections, unk88) == 0x118, "BSImagespaceShaderApplyReflections layout");
+static_assert(offsetof(BSImagespaceShaderApplyReflections, usesDynamicResolution) == 0x118, "BSImagespaceShaderApplyReflections layout");
 static_assert(offsetof(BSImagespaceShaderApplyReflections, pad89) == 0x119, "BSImagespaceShaderApplyReflections layout");
 static_assert(offsetof(BSImagespaceShaderApplyReflections, pad8A) == 0x11A, "BSImagespaceShaderApplyReflections layout");
 static_assert(offsetof(BSImagespaceShaderApplyReflections, pad8C) == 0x11C, "BSImagespaceShaderApplyReflections layout");

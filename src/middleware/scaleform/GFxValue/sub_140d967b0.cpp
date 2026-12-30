@@ -109,7 +109,7 @@ extern "C" char* sub_140d967b0(Struct_140d967b0_a1* styleOut /* src: GUESS (medi
     using GetMemberFn = bool(__fastcall*)(char*, char*, void*, char*);
 
     Struct_140d192f0* env = (Struct_140d192f0*)fnCall->Env;
-    char* pool = ((Struct_140d967b0_unkF0*)env->unkF0)->stringManager;
+    char* pool = ((Struct_140d967b0_unkF0*)env->stringContext)->stringManager;
     tmp.strObj = (Obj*)GASStringManager_CreateConstStringNode(pool, "textColor", 9u, 0);
     ++tmp.strObj->refCount;
     bool hasProp = (*(GetMemberFn*)(obj->objectInterface)->unk20)(
@@ -140,7 +140,7 @@ extern "C" char* sub_140d967b0(Struct_140d967b0_a1* styleOut /* src: GUESS (medi
     }
 
     env = (Struct_140d192f0*)fnCall->Env;
-    pool = ((Struct_140d967b0_unkF0*)env->unkF0)->stringManager;
+    pool = ((Struct_140d967b0_unkF0*)env->stringContext)->stringManager;
     tmp.strObj = (Obj*)GASStringManager_CreateConstStringNode(pool, "backgroundColor", 15u, 0);
     ++tmp.strObj->refCount;
     hasProp = (*(GetMemberFn*)(obj->objectInterface)->unk20)(
@@ -171,7 +171,7 @@ extern "C" char* sub_140d967b0(Struct_140d967b0_a1* styleOut /* src: GUESS (medi
     }
 
     env = (Struct_140d192f0*)fnCall->Env;
-    pool = ((Struct_140d967b0_unkF0*)env->unkF0)->stringManager;
+    pool = ((Struct_140d967b0_unkF0*)env->stringContext)->stringManager;
     tmp.strObj = (Obj*)GASStringManager_CreateConstStringNode(pool, "underlineColor", 14u, 0);
     ++tmp.strObj->refCount;
     hasProp = (*(GetMemberFn*)(obj->objectInterface)->unk20)(
@@ -202,7 +202,7 @@ extern "C" char* sub_140d967b0(Struct_140d967b0_a1* styleOut /* src: GUESS (medi
     }
 
     env = (Struct_140d192f0*)fnCall->Env;
-    pool = ((Struct_140d967b0_unkF0*)env->unkF0)->stringManager;
+    pool = ((Struct_140d967b0_unkF0*)env->stringContext)->stringManager;
     tmp.strObj = (Obj*)GASStringManager_CreateConstStringNode(pool, "underlineStyle", 14u, 0);
     ++tmp.strObj->refCount;
     hasProp = (*(GetMemberFn*)(obj->objectInterface)->unk20)(

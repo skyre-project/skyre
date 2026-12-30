@@ -25,12 +25,12 @@ extern "C" long long* sub_14051e690(long long* slot /* src: GUESS (medium) */, S
     if (!oldObj)
         return slot;  // src: GUESS (low)
     Struct_14051e690_manager* manager = (Struct_14051e690_manager*)g_pBSResource_EntryDB;  // src: GUESS (medium)
-    unsigned int refState = oldObj->unk0C;  // src: GUESS (medium)
+    unsigned int refState = oldObj->stateAndRefCount;  // src: GUESS (medium)
     for (;;) {
         unsigned int prevState = refState;  // src: GUESS (medium)
         if (refState == 0x30000001u) {
             // Last reference: try to mark the object as being destroyed.
-            refState = _InterlockedCompareExchange((volatile long*)&oldObj->unk0C, 0x40000000L, 0x30000001L);
+            refState = _InterlockedCompareExchange((volatile long*)&oldObj->stateAndRefCount, 0x40000000L, 0x30000001L);
             if (refState == 0x30000001u) {
                 BSResource_EntryBucketQueue_Push(&manager->unk1F8, oldObj, manager->unk378 + 0xf);
                 return slot;  // src: GUESS (low)
@@ -38,7 +38,7 @@ extern "C" long long* sub_14051e690(long long* slot /* src: GUESS (medium) */, S
             continue;
         }
         // Drop one reference count.
-        refState = _InterlockedCompareExchange((volatile long*)&oldObj->unk0C, refState - 1, refState);
+        refState = _InterlockedCompareExchange((volatile long*)&oldObj->stateAndRefCount, refState - 1, refState);
         if (refState == prevState)
             return slot;  // src: GUESS (low)
     }

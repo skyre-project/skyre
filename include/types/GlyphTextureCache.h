@@ -13,7 +13,7 @@ struct Struct_140e2cfb0;
 
 struct GlyphTextureCache {
     unsigned char _pad_0[0x10];
-    void* unk10;                              // 10
+    void* packParams;                         // 10  // src: GUESS (confidence: medium) (settings such as maximum glyph count and packing per font)
     uint32_t nominalGlyphSize;                // 18  std::uint32_t  // src: GUESS (confidence: medium) (divided by 1024 to scale glyph shapes into the rasterizer)
     int32_t glyphPadding;                     // 1C  std::int32_t  // src: GUESS (confidence: medium) (added to each glyph's x and y position in the page image)
     uint32_t maxTextureWidth;                 // 20  std::uint32_t  // src: GUESS (confidence: medium) (starting width that is halved to fit the packed glyphs)
@@ -30,13 +30,13 @@ struct GlyphTextureCache {
     int32_t rasterizerMaxY;                   // 194  std::int32_t  // src: GUESS (confidence: medium) (minus the value at 18C gives the number of scanlines to sweep)
     unsigned char _pad_198[0x10];
     uint8_t glyphShape[112];                  // 1A8  std::uint8_t [0x70]  // src: SHAPE (embedded object: its address taken at 2 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: medium) (filled from the font glyph, then added to the rasterizer)
-    Struct_140e2cfb0* unk218;                 // 218
+    Struct_140e2cfb0* glyphTable;             // 218  // src: GUESS (confidence: medium) (hash table of glyph shapes, freed before packing)
     uint8_t unk220;                           // 220  std::uint8_t
     unsigned char _pad_221[0x7];
 };
 
 static_assert(sizeof(GlyphTextureCache) == 0x228, "GlyphTextureCache layout");
-static_assert(offsetof(GlyphTextureCache, unk10) == 0x10, "GlyphTextureCache layout");
+static_assert(offsetof(GlyphTextureCache, packParams) == 0x10, "GlyphTextureCache layout");
 static_assert(offsetof(GlyphTextureCache, nominalGlyphSize) == 0x18, "GlyphTextureCache layout");
 static_assert(offsetof(GlyphTextureCache, glyphPadding) == 0x1C, "GlyphTextureCache layout");
 static_assert(offsetof(GlyphTextureCache, maxTextureWidth) == 0x20, "GlyphTextureCache layout");
@@ -50,5 +50,5 @@ static_assert(offsetof(GlyphTextureCache, rasterizer) == 0x108, "GlyphTextureCac
 static_assert(offsetof(GlyphTextureCache, unk18C) == 0x18C, "GlyphTextureCache layout");
 static_assert(offsetof(GlyphTextureCache, rasterizerMaxY) == 0x194, "GlyphTextureCache layout");
 static_assert(offsetof(GlyphTextureCache, glyphShape) == 0x1A8, "GlyphTextureCache layout");
-static_assert(offsetof(GlyphTextureCache, unk218) == 0x218, "GlyphTextureCache layout");
+static_assert(offsetof(GlyphTextureCache, glyphTable) == 0x218, "GlyphTextureCache layout");
 static_assert(offsetof(GlyphTextureCache, unk220) == 0x220, "GlyphTextureCache layout");

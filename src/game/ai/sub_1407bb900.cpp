@@ -24,7 +24,7 @@ struct Struct_1407bb900_record {
 static_assert(sizeof(Struct_1407bb900_record) == 0x24, "Struct_1407bb900_record layout");
 }
 extern "C" void sub_1407bb900(Struct_1407bb900* recordsBase /* src: GUESS (medium) */, int index /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */) {
-    Struct_1407bb900_record* record = (Struct_1407bb900_record*)((Struct_1407bb900_unk00_el*)recordsBase->unk00)[(unsigned long long)(unsigned int)index].unk00;  // src: GUESS (medium)
+    Struct_1407bb900_record* record = (Struct_1407bb900_record*)((Struct_1407bb900_unk00_el*)recordsBase->records)[(unsigned long long)(unsigned int)index].unk00;  // src: GUESS (medium)
     for (unsigned int i = 0; i < count; ++i, ++record) {  // src: GUESS (high)
         *(int*)record = 0;
         *(long long*)record->unk04 = 0;

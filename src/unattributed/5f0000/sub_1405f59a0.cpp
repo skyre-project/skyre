@@ -41,7 +41,7 @@ extern "C" long long sub_1405f59a0(Struct_1405f3c30* owner /* src: GUESS (low) *
         if (handlerResult == -1)
             BNETRequester_QueueRequestResponse(owner, requestId, (unsigned char*)requestData, 2);
         else
-            BNETRequestList_Add((char*)&owner->unk08, requestId, (void*)requestData, (void*)handlerResult);
+            BNETRequestList_Add((char*)&owner->pendingRequests, requestId, (void*)requestData, (void*)handlerResult);
         return returnValue;  // src: GUESS (low)
     }
 }

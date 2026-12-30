@@ -1332,7 +1332,7 @@ void TESObjectREFR::UpdateSoundCallBack() {
         return;
     }
 
-    if (speechState->unk18) {
+    if (speechState->isVoicePaused) {
         int speakerHandle = *(int*)BSUntypedPointerHandle_16_10_hNull;
         if (!this || (this->_refCount & 0x3ff)) {
             int id = 0;
@@ -1350,7 +1350,7 @@ void TESObjectREFR::UpdateSoundCallBack() {
             if (topicInfo) {
                 DialogueItem* dialogueItem = (DialogueItem*)ExtraSayToTopicInfo_GetTopic(speechState);
                 if (DialogueItem_GetCurrentResponse(dialogueItem)) {
-                    speechState->unk18 = 0;
+                    speechState->isVoicePaused = 0;
                     return;
                 }
             }
@@ -1365,7 +1365,7 @@ void TESObjectREFR::UpdateSoundCallBack() {
                 Struct_14068ddc0* responseAgain = (Struct_14068ddc0*)DialogueItem_GetCurrentResponse(r);
                 if (!responseAgain)
                     return;
-                speechState->unk18 = 0;
+                speechState->isVoicePaused = 0;
                 SubtitleManager_HideSubtitle(SubtitleManager_pInstance, this);
                 unsigned char rec[12] = {0};
                 *(int*)rec = -1;
@@ -1385,20 +1385,20 @@ void TESObjectREFR::UpdateSoundCallBack() {
         return;
     }
 
-    if (0.0f <= speechState->unk1C) {
-        float v = speechState->unk1C - *(float*)appTimer_2;
-        speechState->unk1C = v;
+    if (0.0f <= speechState->subtitleSpeechDelay) {
+        float v = speechState->subtitleSpeechDelay - *(float*)appTimer_2;
+        speechState->subtitleSpeechDelay = v;
         if (v > 0.0f)
             return;
-        speechState->unk18 = 1;
+        speechState->isVoicePaused = 1;
         return;
     }
 
-    int speakerHandle = BSSoundHandle_GetDuration(&speechState->unk28);
-    if (speakerHandle == 0 || speechState->unk1C != -1.0f) {
-        if (BSSoundHandle_IsValid(&speechState->unk28))
+    int speakerHandle = BSSoundHandle_GetDuration(&speechState->soundId);
+    if (speakerHandle == 0 || speechState->subtitleSpeechDelay != -1.0f) {
+        if (BSSoundHandle_IsValid(&speechState->soundId))
             return;
-        if (speechState->unk18)
+        if (speechState->isVoicePaused)
             return;
     }
 
@@ -1412,12 +1412,12 @@ void TESObjectREFR::UpdateSoundCallBack() {
         }
     }
     float countdown = *(float*)fGameplayVoiceFilePadding;
-    speakerHandle = BSSoundHandle_GetDuration(&speechState->unk28);
+    speakerHandle = BSSoundHandle_GetDuration(&speechState->soundId);
     countdown = (float)speakerHandle * 0.001f + countdown;
-    speechState->unk1C = countdown;
+    speechState->subtitleSpeechDelay = countdown;
     if (countdown > 0.0f)
         return;
-    *(unsigned int*)&speechState->unk1C = 0x40000000u;
+    *(unsigned int*)&speechState->subtitleSpeechDelay = 0x40000000u;
 }
 
 // sub_1402e6780  name: TESObjectREFR::RestoreRagDollData  // src: FO4_PDB (TESObjectREFR::RestoreRagDollData, Diaphora partial match (Same rare MD Index, ratio 0.852), agrees with candidate rank 1)
@@ -1530,14 +1530,14 @@ char TESObjectREFR::UpdateInDialogue(char* record__p /* src: GUESS (high) */) {
         result = 1;
         if (extraRec) {
             DialogueItem_NextResponse(ExtraSayToTopicInfo_GetTopic(extraRec));
-            extraRec->unk18 = 0;
-            extraRec->unk28 = handle2.id;
-            extraRec->unk2C = handle2.flag;
-            extraRec->unk30 = handle2.state;
-            *(unsigned int*)&extraRec->unk1C = 0xbf800000u;
-            extraRec->unk28 = handle2.id;
-            extraRec->unk2C = handle2.flag;
-            extraRec->unk30 = handle2.state;
+            extraRec->isVoicePaused = 0;
+            extraRec->soundId = handle2.id;
+            extraRec->assumeSuccess = handle2.flag;
+            extraRec->soundState = handle2.state;
+            *(unsigned int*)&extraRec->subtitleSpeechDelay = 0xbf800000u;
+            extraRec->soundId = handle2.id;
+            extraRec->assumeSuccess = handle2.flag;
+            extraRec->soundState = handle2.state;
         }
     }
     if (*(char*)&((MenuTopicManager*)MenuTopicManager_pInstance)->shutMenu && !extraRec)
@@ -2996,8 +2996,8 @@ void TESObjectREFR::MoveTo_Impl(unsigned int* destHandle /* src: GUESS (medium) 
                 char orientBuffer[56];
                 Struct_1402da3d0* orientation = this->GetOrientation((Struct_1402da3d0*)orientBuffer);  // src: GUESS (confidence: low) (read off the code: orientation -> Struct_1402da3d0)
                 _mm_storeu_ps((float*)&targetNode->local, _mm_loadu_ps((const float*)orientation));
-                _mm_storeu_ps(&targetNode->local.rotate.entry[1][1], _mm_loadu_ps((const float*)&orientation->unk10));
-                *(unsigned int*)&targetNode->local.rotate.entry[2][2] = orientation->unk20;
+                _mm_storeu_ps(&targetNode->local.rotate.entry[1][1], _mm_loadu_ps((const float*)&orientation->rotationYy));
+                *(unsigned int*)&targetNode->local.rotate.entry[2][2] = orientation->rotationZz;
                 bhkNiCollisionObject_ResetSim(targetNode, 1);
                 Vec2 zeroVec;
                 zeroVec.x = 0.0f;

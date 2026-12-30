@@ -148,7 +148,7 @@ extern "C" void sub_140bcab40(BShkbAnimationGraph* self /* src: GUESS (medium) *
         return;
     }
     Struct_140bcab40* graphHeader = (Struct_140bcab40*)*firstOutput;
-    int count = graphHeader->unk04;
+    int count = graphHeader->trackCount;
     if (count <= 2) {
         return;
     }
@@ -156,7 +156,7 @@ extern "C" void sub_140bcab40(BShkbAnimationGraph* self /* src: GUESS (medium) *
         return;
     }
 
-    unsigned short boneCount = (count > 2) ? graphHeader->unk32 : 0;
+    unsigned short boneCount = (count > 2) ? graphHeader->boneCount : 0;
     char* r15;
 
     if (self->physicsWorld != nullptr) {

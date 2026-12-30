@@ -45,14 +45,14 @@ BGSQueuedTerrainDowngrade* BGSQueuedTerrainDowngrade::Construct(BGSTerrainNode* 
     this->cancelled = 0;
     (*(void**)this) = BGSQueuedTerrainDowngrade_vftable;
     Struct_1405108c0* slot = (Struct_1405108c0*)&this->newChunk;  // src: GUESS (medium) -- member at +0x18 passed to sub_1405108c0
-    slot->unk00 = 0;
+    slot->heldEntry = 0;
     this->contentType = 1;
     *(void**)&this->node = source;
     try {
         BGSBtrDB_Request(slot, source,
-                         (((Struct_140510210*)source)->unk40 >> 0x15) & 0x3FC,
+                         (((Struct_140510210*)source)->levelAndFlags >> 0x15) & 0x3FC,
                          ((Struct_140510210*)source)->baseCellX,
-                         ((Struct_140510210*)source)->unk4A);  // src: GUESS (confidence: low) (read off the code: member Struct_140510210)
+                         ((Struct_140510210*)source)->baseCellY);  // src: GUESS (confidence: low) (read off the code: member Struct_140510210)
     } catch (...) {
         throw;
     }

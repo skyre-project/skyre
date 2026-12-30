@@ -45,15 +45,15 @@ extern "C" void sub_140dafe70(Struct_140dafe70_a1* self, GRefCountCollector_323*
         for (unsigned long long i = 0; i < unk08; ++i) {
             Struct_140dafca0* listener = (Struct_140dafca0*)((long long*)(*(long long*)(self->listeners)))[i];
             if (listener) {
-                unsigned newRefCount = ++listener->unk10;
+                unsigned newRefCount = ++listener->refCount;
                 if ((newRefCount & 0x70000000) != 0) {
                     unsigned unk10 = newRefCount & 0x8fffffff;
-                    listener->unk10 = unk10;
+                    listener->refCount = unk10;
                     if ((unk10 & 0x8000000) != 0) {
-                        ((Struct_140dafe70_unk18*)listener->unk18)->next = (long long)listener->unk08;
-                        *(long long*)&((Struct_140dafca0*)listener->unk08)->unk18 = (long long)listener->unk18;
-                        *(long long*)&listener->unk18 = (long long)((GRefCountBaseGC_323*)(*(long long*)&prcc->pLastPtr->pRCC))->pPrev;
-                        *(long long*)&listener->unk08 = (long long)prcc->pLastPtr->pNext;
+                        ((Struct_140dafe70_unk18*)listener->prev)->next = (long long)listener->next;
+                        *(long long*)&((Struct_140dafca0*)listener->next)->prev = (long long)listener->prev;
+                        *(long long*)&listener->prev = (long long)((GRefCountBaseGC_323*)(*(long long*)&prcc->pLastPtr->pRCC))->pPrev;
+                        *(long long*)&listener->next = (long long)prcc->pLastPtr->pNext;
                         *(long long*)&((GRefCountBaseGC_323*)(*(long long*)&prcc->pLastPtr->pRCC))->pPrev = (long long)listener;
                         *(long long*)&prcc->pLastPtr->pNext = (long long)listener;
                     }

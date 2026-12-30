@@ -45,7 +45,7 @@ extern "C" void* sub_1405999a0(Struct_1405869a0* self /* src: GUESS (medium) */)
             FnObj fo;  // src: GUESS (medium) callback descriptor
             fo.f = (void*)BSPlatform_BSBethesdaPlatform_UpdateContentPreference_54e20;
             fo.n = 0;
-            const char* nm = (const char*)self->unk18;  // src: GUESS (low) name string
+            const char* nm = (const char*)self->contentPath;  // src: GUESS (low) name string
             nm = nm ? nm : str_Empty_19;  // fall back to empty name
             result = (Opaque_1405999a0_ret*)(BNETRequester_StartRequest_f4380(g_pRequester, 0xfb, nm, &fo));
         }

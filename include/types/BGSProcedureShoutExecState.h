@@ -52,7 +52,7 @@ struct BGSProcedureShoutExecState : public BGSTypedItem, public BSTEventSinkT<TE
     uint32_t shoutState;                      // 14  std::uint32_t  // src: GUESS (confidence: medium) (step of the shout: switched on in ProcessHigh, set from the spell cast event)
     void* shoutLocation;                      // 18  // src: GUESS (confidence: medium) (world location from AllocateLocation; travel destination before shouting)
     void* travelState;                        // 20  // src: GUESS (confidence: high) (holds the BGSProcedureTravelExecState created to walk to the location)
-    TESShout* unk28;                          // 28  (retail code: TESShout)
+    TESShout* shout;                          // 28  (retail code: TESShout)  // src: GUESS (confidence: medium) (shout form chosen from the package target, saved and loaded)
     uint32_t shoutObjectType;                 // 30  std::uint32_t  // src: GUESS (confidence: medium) (package target object type, used to pick a shout when none is set)
     uint32_t targetHandle;                    // 34  std::uint32_t  // src: GUESS (confidence: high) (handle from the target selector, passed to SetTarget and Shout)
     void* unk38;                              // 38
@@ -76,7 +76,7 @@ static_assert(offsetof(BGSProcedureShoutExecState, shoutPosition) == 0x10, "BGSP
 static_assert(offsetof(BGSProcedureShoutExecState, shoutState) == 0x14, "BGSProcedureShoutExecState layout");
 static_assert(offsetof(BGSProcedureShoutExecState, shoutLocation) == 0x18, "BGSProcedureShoutExecState layout");
 static_assert(offsetof(BGSProcedureShoutExecState, travelState) == 0x20, "BGSProcedureShoutExecState layout");
-static_assert(offsetof(BGSProcedureShoutExecState, unk28) == 0x28, "BGSProcedureShoutExecState layout");
+static_assert(offsetof(BGSProcedureShoutExecState, shout) == 0x28, "BGSProcedureShoutExecState layout");
 static_assert(offsetof(BGSProcedureShoutExecState, shoutObjectType) == 0x30, "BGSProcedureShoutExecState layout");
 static_assert(offsetof(BGSProcedureShoutExecState, targetHandle) == 0x34, "BGSProcedureShoutExecState layout");
 static_assert(offsetof(BGSProcedureShoutExecState, unk38) == 0x38, "BGSProcedureShoutExecState layout");

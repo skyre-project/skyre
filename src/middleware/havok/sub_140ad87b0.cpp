@@ -29,11 +29,11 @@ struct Opaque_140ad87b0_a3;  // src: SHAPE (opaque placeholder: the pointer is o
 extern "C" void* sub_140ad87b0(Struct_140ad84b0** output /* src: GUESS (medium) */, Struct_140bb8930* skeleton /* src: GUESS (medium) */, Opaque_140ad87b0_a3* transforms /* src: GUESS (medium) */) {
     Struct_140ad84b0* track = *output;
     int unk32;
-    if (track->unk04 <= 2)
+    if (track->trackCount <= 2)
         unk32 = 0;
     else
-        unk32 = (short)track->unk32;
-    char* poseLocal = (char*)track + (short)track->unk34;
+        unk32 = (short)track->boneCount;
+    char* poseLocal = (char*)track + (short)track->poseOffset;
     volatile int boneCount = unk32 + 1;
     OutRec o;
     o.lo = (unk32 + 0x20) >> 5;

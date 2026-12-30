@@ -34,16 +34,16 @@ extern "C" void crt_global_delete();  // 141177a80
 extern "C" GVClass_141a28d10* sub_140d1d4e0(GVClass_141a28d10* self, char flags) {
     *(void**)self = GASGlobalContext_vftable;
     GHashSetBase_dtor_1c880(((Struct_140d1d4e0_self*)self)->unk560);
-    GVClass_141a290c0* unk550 = self->unk550;
+    GVClass_141a290c0* unk550 = self->globalObject;
     if (unk550) {
-        int unk10 = unk550->unk10;
+        int unk10 = unk550->refCount;
         if ((unk10 & 0x3ffffff) != 0) {
-            unk550->unk10 = unk10 - 1;
+            unk550->refCount = unk10 - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)unk550);
         }
     }
-    GHashSetBase_dtor_1c910(&self->unk510);
-    GHashSetBase_dtor_1c9c0(&self->unk508);
+    GHashSetBase_dtor_1c910(&self->classRegistrations);
+    GHashSetBase_dtor_1c9c0(&self->registeredClasses);
     GHashSetBase_dtor_1cae0(&self->unk500);
     GASStringBuiltinManager_dtor(((Struct_140d1d4e0_self*)self)->builtinStrings);
     GRefCountImplCore_dtor_f3100((void**)self);

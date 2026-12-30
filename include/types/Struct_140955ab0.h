@@ -10,7 +10,7 @@
 
 
 struct Struct_140955ab0 {
-    void* unk00;                              // 00
+    void* movieView;                          // 00  // src: GUESS (confidence: low) (view released when the item list is destroyed)
     uint64_t unk08;                           // 08  std::uint64_t
     uint32_t unk10;                           // 10  std::uint32_t
     unsigned char _pad_14[0x4];
@@ -26,7 +26,7 @@ struct Struct_140955ab0 {
 };
 
 static_assert(sizeof(Struct_140955ab0) == 0x50, "Struct_140955ab0 layout");
-static_assert(offsetof(Struct_140955ab0, unk00) == 0x00, "Struct_140955ab0 layout");
+static_assert(offsetof(Struct_140955ab0, movieView) == 0x00, "Struct_140955ab0 layout");
 static_assert(offsetof(Struct_140955ab0, unk08) == 0x08, "Struct_140955ab0 layout");
 static_assert(offsetof(Struct_140955ab0, unk10) == 0x10, "Struct_140955ab0 layout");
 static_assert(offsetof(Struct_140955ab0, unk18) == 0x18, "Struct_140955ab0 layout");

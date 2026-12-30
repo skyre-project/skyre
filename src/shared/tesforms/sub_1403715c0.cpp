@@ -152,11 +152,11 @@ extern "C" char sub_1403715c0() {
     Struct_14036efb0* table = (Struct_14036efb0*)TESForm_pAllForms;
     char* cur = nullptr;
     char* end1 = nullptr;
-    char* base = (char*)table->unk28;
+    char* base = (char*)table->buckets;
     char* end2;
 
     if (base) {
-        uint32_t cap = table->unk0C;
+        uint32_t cap = table->bucketCount;
         end1 = base + 0x18ULL * cap;
         bool found = false;
         cur = base;
@@ -168,7 +168,7 @@ extern "C" char sub_1403715c0() {
             else
                 cur += 0x18;
         } while (!found);
-        end2 = base + 0x18ULL * (table->unk0C);
+        end2 = base + 0x18ULL * (table->bucketCount);
     } else {
         end2 = nullptr;
     }

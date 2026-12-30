@@ -31,7 +31,7 @@ void** TES__SystemEventAdapter::Destruct_1401abba0() {
 // body: MUDCRAB (leaves/ValueChecks.cpp)
 int TES__SystemEventAdapter::ProcessEvent_1401abbf0(const BSSystemEvent* event, void* source) {
     SKD_FN(1401abbf0);
-    switch (event->unk10) {
+    switch (event->eventType) {
     case kSystemEventSetFlag:
         this->unk08 = 1;
         break;

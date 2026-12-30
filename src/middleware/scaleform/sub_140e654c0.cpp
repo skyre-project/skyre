@@ -334,20 +334,20 @@ extern "C" char sub_140e654c0(
     }
 
     uint32_t index = 0;
-    uint32_t unk24 = unk68->unk24;
+    uint32_t unk24 = unk68->renderFlags;
     uint8_t isOpaque = isSet ? 0 : ((uint8_t)canBlend ^ 1);
 
-    char wantsEdgeAA = ((unk24 & 0x10) != 0 && (unk68->unk2C & 0x100) != 0) ? 1 : 0;
-    if (complexFill && (unk68->unk2C & 0x200) == 0) {
+    char wantsEdgeAA = ((unk24 & 0x10) != 0 && (unk68->rendererCaps & 0x100) != 0) ? 1 : 0;
+    if (complexFill && (unk68->rendererCaps & 0x200) == 0) {
         wantsEdgeAA = 0;
     }
 
     if ((unk24 & 3) == 2 || styleWidth == 0) {
-        ((void (*)(GFxLineStyle*, void*))lineStyle->vtbl->vf1)(lineStyle, unk68->unk18);
+        ((void (*)(GFxLineStyle*, void*))lineStyle->vtbl->vf1)(lineStyle, unk68->renderer);
         PtrFlag pf;
         pf.ptr = (unsigned int*)self + 8;
         pf.flag = 0;
-        void* dev = unk68->unk18;
+        void* dev = unk68->renderer;
         (*(void(__fastcall**)(void*, void*, uint32_t, uint32_t, PtrFlag*))(*(uintptr_t*)dev + 0xD8))(
             dev,
             *((void**)self + 1),
@@ -359,7 +359,7 @@ extern "C" char sub_140e654c0(
             uint32_t* pathSizes = *((uint32_t**)self + 6);
             uint64_t curInnerIndex = 0;
             do {
-                void* dev2 = unk68->unk18;
+                void* dev2 = unk68->renderer;
                 (*(void(__fastcall**)(void*, uint32_t, uint32_t))(*(uintptr_t*)dev2 + 0xF8))(
                     dev2,
                     index >> 1,
@@ -413,7 +413,7 @@ extern "C" char sub_140e654c0(
     } else {
         float length = sqrtf(yScale * yScale + xScale * xScale);
         verticalWidthScale = length * 0.70710677f;
-        if ((*(uint8_t*)&unk68->unk24 & 3) == 0 || scale9Grid) {
+        if ((*(uint8_t*)&unk68->renderFlags & 3) == 0 || scale9Grid) {
             horizontalWidthScale = verticalWidthScale;
         } else {
             isScalable = 0;
@@ -510,16 +510,16 @@ extern "C" char sub_140e654c0(
         GFxMatrix2D_SetIdentity((unsigned long long*)&mat1);
         GFxMatrix2D_SetIdentity((unsigned long long*)&mat2);
 
-        bool usesEdgeAA = (*(uint8_t*)&unk68->unk24 & 0x10) != 0 && (unk68->unk2C & 0x100) != 0 && !self->isEdgeAaDisabled;
+        bool usesEdgeAA = (*(uint8_t*)&unk68->renderFlags & 0x10) != 0 && (unk68->rendererCaps & 0x100) != 0 && !self->isEdgeAaDisabled;
         bool savedEdgeAA = usesEdgeAA;
         if (lineStyle->pComplexFill) {
-            if ((unk68->unk2C & 0x200) == 0) {
+            if ((unk68->rendererCaps & 0x200) == 0) {
                 usesEdgeAA = false;
             }
             savedEdgeAA = usesEdgeAA;
         }
         if (curCxformAddAlpha && (unk68->unk30 & 0x10) == 0) {
-            if ((unk68->unk2C & 0x1000) != 0) {
+            if ((unk68->rendererCaps & 0x1000) != 0) {
                 usesEdgeAA = false;
                 savedEdgeAA = false;
             } else {
@@ -852,7 +852,7 @@ extern "C" char sub_140e654c0(
             TessellateCompoundShapePaths(&unk20->strokeWidthLeft, &unk20->compoundShape, *(unsigned int*)self, &unk20->strokeShape, 1);
 
             unk20->fillRule = 0;
-            uint8_t flag20 = ((unk68->unk24 >> 5) & 1);
+            uint8_t flag20 = ((unk68->renderFlags >> 5) & 1);
             unk20->unk134 = 1;
             unk20->optimizeTriangles = flag20;
             unk20->unk136 = flag20;
@@ -984,7 +984,7 @@ LABEL_250:
         PtrFlag pf2;
         pf2.ptr = (unsigned int*)self + 0x22;
         pf2.flag = 0;
-        GFxVertexArray_ApplyToRenderer((unsigned int*)self + 0x1A, unk68->unk18, (long long)&pf2);
+        GFxVertexArray_ApplyToRenderer((unsigned int*)self + 0x1A, unk68->renderer, (long long)&pf2);
 
         StyleObj st2;
         GFxFillStyle_ctor_037f0((char*)&st2);

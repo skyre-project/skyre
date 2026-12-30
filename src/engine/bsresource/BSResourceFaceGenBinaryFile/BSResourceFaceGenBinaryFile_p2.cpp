@@ -106,7 +106,7 @@ unsigned char BSResourceFaceGenBinaryFile::openForRead(unsigned long long* srcNa
     u64 srcLen = -1;  // src: GUESS (medium) strlen of read magic
     if (!(u64)((Struct_1404271e0_name*)name)->unk10) {
         char* fixedName = nullptr;  // src: GUESS (medium) name returned by owner vtable
-        if (((BSResource__Stream*)owner->unk00)->DoGetName(&fixedName)) {
+        if (((BSResource__Stream*)owner->stream)->DoGetName(&fixedName)) {
             u64 n = -1;  // src: GUESS (low) string length
             do
                 ++n;

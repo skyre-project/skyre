@@ -102,7 +102,7 @@ extern "C" __int64 hkDataObjectDict_selfDestruct(char* self);  // 140c62ae0
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140c5cfd0(Struct_140c5bc50* self /* src: GUESS (medium) */) {
     Struct_140c5bc50* v3 = self;
-    int capCount = self->unk58;
+    int capCount = self->objectsByClassCount;
 
     ArrData arr1;
     arr1.data = nullptr;
@@ -149,15 +149,15 @@ extern "C" void sub_140c5cfd0(Struct_140c5bc50* self /* src: GUESS (medium) */) 
     }
     int cap2 = pendingCap | 0x80000000;
 
-    hkSerializeMultiMap_clear(&v3->unk20);
+    hkSerializeMultiMap_clear(&v3->subclasses);
     char* classTable = (char*)((Struct_140c5cfd0_v3*)v3)->classMap;
-    v3->unk48 = 0;
+    v3->rootObject = 0;
 
     char valid = 0;
     char* it = hkCachedHashMap_getIterator_b59a0((char*)((Struct_140c5cfd0_v3*)v3)->classMap);
     hkCachedHashMap_isValid((char*)((Struct_140c5cfd0_v3*)v3)->classMap, &valid, it);
     if (valid) {
-        char* map50 = (char*)&v3->unk50;
+        char* map50 = (char*)&v3->objectsByClass;
         do {
             char* val = hkCachedHashMap_getValue(classTable, it);
             buf2[pendingCount++] = val;
@@ -272,41 +272,41 @@ extern "C" void sub_140c5cfd0(Struct_140c5bc50* self /* src: GUESS (medium) */) 
         }
     }
 
-    hkMapBase_clearAndDeallocate_a66b0(&v3->unkB8, (Alloc140aa66b0*)&hkContainerHeapAllocator_s_alloc);
-    hkMapBase_dtor(&v3->unkB8);
-    int capB4 = v3->unkB4;
+    hkMapBase_clearAndDeallocate_a66b0(&v3->arraysByClassMap, (Alloc140aa66b0*)&hkContainerHeapAllocator_s_alloc);
+    hkMapBase_dtor(&v3->arraysByClassMap);
+    int capB4 = v3->arraysByClassCapacity;
     v3->unkB0 = 0;
     if (capB4 >= 0) {
         (*(void (**)(void**, void*, uint32_t))((Struct_140c5cfd0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
-            (void**)(&hkContainerHeapAllocator_s_alloc), v3->unkA8, (capB4 & 0x3FFFFFFF) << 4);
+            (void**)(&hkContainerHeapAllocator_s_alloc), v3->arraysByClass, (capB4 & 0x3FFFFFFF) << 4);
     }
-    v3->unkA8 = nullptr;
-    v3->unkB4 = 0x80000000;
+    v3->arraysByClass = nullptr;
+    v3->arraysByClassCapacity = 0x80000000;
 
     hkCachedHashMap_dtor_b55b0(map90);
     hkCachedHashMap_dtor_b55b0(map78);
 
-    hkMapBase_clearAndDeallocate_a66b0(&v3->unk60, (Alloc140aa66b0*)&hkContainerHeapAllocator_s_alloc);
-    hkMapBase_dtor(&v3->unk60);
-    int cap5C = v3->unk5C;
-    v3->unk58 = 0;
+    hkMapBase_clearAndDeallocate_a66b0(&v3->objectsByClassMap, (Alloc140aa66b0*)&hkContainerHeapAllocator_s_alloc);
+    hkMapBase_dtor(&v3->objectsByClassMap);
+    int cap5C = v3->objectsByClassCapacity;
+    v3->objectsByClassCount = 0;
     if (cap5C >= 0) {
         (*(void (**)(void**, void*, uint32_t))((Struct_140c5cfd0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
-            (void**)(&hkContainerHeapAllocator_s_alloc), v3->unk50, (cap5C & 0x3FFFFFFF) << 4);
+            (void**)(&hkContainerHeapAllocator_s_alloc), v3->objectsByClass, (cap5C & 0x3FFFFFFF) << 4);
     }
-    v3->unk50 = nullptr;
-    v3->unk5C = 0x80000000;
+    v3->objectsByClass = nullptr;
+    v3->objectsByClassCapacity = 0x80000000;
 
-    hkMapBase_clearAndDeallocate_a66b0(&v3->unk30, (Alloc140aa66b0*)&hkContainerHeapAllocator_s_alloc);
-    hkMapBase_dtor(&v3->unk30);
-    int cap2C = v3->unk2C;
+    hkMapBase_clearAndDeallocate_a66b0(&v3->subclassIndexMap, (Alloc140aa66b0*)&hkContainerHeapAllocator_s_alloc);
+    hkMapBase_dtor(&v3->subclassIndexMap);
+    int cap2C = v3->subclassCapacity;
     v3->unk28 = 0;
     if (cap2C >= 0) {
         (*(void (**)(void**, void*, uint32_t))((Struct_140c5cfd0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
-            (void**)(&hkContainerHeapAllocator_s_alloc), v3->unk20, (cap2C & 0x3FFFFFFF) << 4);
+            (void**)(&hkContainerHeapAllocator_s_alloc), v3->subclasses, (cap2C & 0x3FFFFFFF) << 4);
     }
-    v3->unk20 = nullptr;
-    v3->unk2C = 0x80000000;
+    v3->subclasses = nullptr;
+    v3->subclassCapacity = 0x80000000;
 
     hkCachedHashMap_dtor_b55b0(classTable);
 }

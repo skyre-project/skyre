@@ -69,11 +69,11 @@ extern "C" void sub_1413dd820(Struct_1413dd820_a1* self /* src: GUESS (medium) *
 
         Struct_1412dd9e0* mgr = (Struct_1412dd9e0*)self->mgr;
         if (mgr) {
-            void* cs1 = &mgr->unk10;
+            void* cs1 = &mgr->queues;
             lock_cs(cs1);
             void* cs2 = &mgr->unk50;
             lock_cs(cs2);
-            Struct_1413dd820_slot* slot = (Struct_1413dd820_slot*)((char*)mgr + ((long long)mgr->unk08 << 6));
+            Struct_1413dd820_slot* slot = (Struct_1413dd820_slot*)((char*)mgr + ((long long)mgr->activeQueueIndex << 6));
             lock_cs(&slot->lock);
 
             char* q_end = slot->end;

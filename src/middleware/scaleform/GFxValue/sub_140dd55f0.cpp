@@ -39,7 +39,7 @@ struct GFxValue {
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" long long sub_140dd55f0(GVClass_141a38b00* imeContainer /* src: GUESS (low) */, long long a2, long long targetCharacter /* src: GUESS (low) */) {
     (void)a2;
-    Struct_140dd3870* pContainer = (Struct_140dd3870*)imeContainer->unk78;
+    Struct_140dd3870* pContainer = (Struct_140dd3870*)imeContainer->candidateListState;
     void* pMovie = pContainer->unk00;
     if (pMovie) {
         GFxValue val;
@@ -49,11 +49,11 @@ extern "C" long long sub_140dd55f0(GVClass_141a38b00* imeContainer /* src: GUESS
         (*(void(__fastcall**)(void*, const char*, GFxValue*, long long))(*(char**)pMovie + 0x80))(
             pMovie, "_global.gfx_ime_candidate_list_state", &val, 1);
 
-        Struct_140dd3870* pContainer2 = (Struct_140dd3870*)imeContainer->unk78;
+        Struct_140dd3870* pContainer2 = (Struct_140dd3870*)imeContainer->candidateListState;
         uintptr_t strNode = (uintptr_t)pContainer2->unk18 & ~3ULL;
         if ((val.Type >> 6) & 1) {
             GFxValue_ObjectInterface_ObjectRelease(val.pObjectInterface, (char*)&val, val.pData);
-            pContainer2 = (Struct_140dd3870*)imeContainer->unk78;
+            pContainer2 = (Struct_140dd3870*)imeContainer->candidateListState;
             val.pObjectInterface = nullptr;
         }
         val.Type = 4;

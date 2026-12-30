@@ -84,16 +84,16 @@ void* GHeapAllocEngine::reallocSysDirect(void* a2__p, char* oldBlock /* src: GUE
     }
 
     if (newSize > oldSize) {
-        unsigned long long limit = ((Struct_141193720*)this)->unk740;
+        unsigned long long limit = ((Struct_141193720*)this)->footprintLimit;
         if (limit) {
-            unsigned long long used = ((Struct_141193720*)this)->unk718;
+            unsigned long long used = ((Struct_141193720*)this)->footprint;
             if (used - oldSize + newSize > limit) {
                 Struct_1411955e0_handler* handler = (Struct_1411955e0_handler*)((Struct_141193720*)this)->unk748;
                 if (handler) {
                     typedef bool(__fastcall * LimitHandlerFn)(void*, void*, unsigned long long);
                     LimitHandlerFn fn = *(LimitHandlerFn*)((Struct_1411955e0_unk00*)handler->unk00)->unk08;
                     if (!fn(handler, ((Struct_141193720*)this)->unk00, used - limit - oldSize + newSize) ||
-                        ((Struct_141193720*)this)->unk718 - oldSize + newSize > ((Struct_141193720*)this)->unk740) {
+                        ((Struct_141193720*)this)->footprint - oldSize + newSize > ((Struct_141193720*)this)->footprintLimit) {
                         goto reload_shift;
                     }
                 }
@@ -105,14 +105,14 @@ void* GHeapAllocEngine::reallocSysDirect(void* a2__p, char* oldBlock /* src: GUE
         LPCRITICAL_SECTION cs = (LPCRITICAL_SECTION)(Scaleform_HeapPT_GlobalRoot + 0x888);
         EnterCriticalSection(cs);
         if (((Struct_141193720*)this)->unk6EB != 0) {
-            Struct_1411955e0_handler* sysAlloc = (Struct_1411955e0_handler*)((Struct_141193720*)this)->unk08;
+            Struct_1411955e0_handler* sysAlloc = (Struct_1411955e0_handler*)((Struct_141193720*)this)->systemAllocator;
             typedef bool(__fastcall * ReallocInPlaceFn)(void*, unsigned long long, unsigned long long, unsigned long long, unsigned long long);
             ReallocInPlaceFn fn = *(ReallocInPlaceFn*)((Struct_1411955e0_unk00_2*)sysAlloc->unk00)->unk30;
             if (fn(sysAlloc, (unsigned long long)allocRecord->pData, oldSize, newSize, align)) {
                 unsigned long long ptr = (unsigned long long)allocRecord->pData;
                 if (newSize > oldSize) {
                     if (!GHeapPageTable_RemapRange(Scaleform_HeapPT_GlobalPageTable, (const void*)ptr, newSize, oldSize)) {
-                        Struct_1411955e0_handler* sysAlloc2 = (Struct_1411955e0_handler*)((Struct_141193720*)this)->unk08;
+                        Struct_1411955e0_handler* sysAlloc2 = (Struct_1411955e0_handler*)((Struct_141193720*)this)->systemAllocator;
                         ReallocInPlaceFn revertFn = *(ReallocInPlaceFn*)((Struct_1411955e0_unk00_2*)sysAlloc2->unk00)->unk30;
                         revertFn(sysAlloc2, (unsigned long long)allocRecord->pData, newSize, oldSize, align);
                         LeaveCriticalSection(cs);
@@ -121,7 +121,7 @@ void* GHeapAllocEngine::reallocSysDirect(void* a2__p, char* oldBlock /* src: GUE
                 } else {
                     GHeapPageTable_RemapRange(Scaleform_HeapPT_GlobalPageTable, (const void*)ptr, newSize, oldSize);
                 }
-                ((Struct_141193720*)this)->unk718 += newSize - oldSize;
+                ((Struct_141193720*)this)->footprint += newSize - oldSize;
                 ((Struct_141193720*)this)->unk728 += newSize - oldSize;
                 allocRecord->size = newSize;
                 void* res = allocRecord->pData;

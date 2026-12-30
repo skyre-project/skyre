@@ -14,17 +14,17 @@ struct Struct_1403e1f60 {
     void* unk08;                              // 08
     unsigned char _pad_10[0x4];
     uint8_t unk14;                            // 14  std::uint8_t
-    uint8_t unk15;                            // 15  std::uint8_t
+    uint8_t itemIndex;                        // 15  std::uint8_t  // src: GUESS (confidence: medium) (counted up per log entry of the stage while loading)
     uint8_t unk16;                            // 16  std::uint8_t
     unsigned char _pad_17[0x1];
-    uint64_t unk18;                           // 18  std::uint64_t
-    void* unk20;                              // 20
+    uint64_t quest;                           // 18  std::uint64_t  // src: GUESS (confidence: medium) (quest that is completed or started by the item)
+    void* stage;                              // 20  // src: GUESS (confidence: medium) (quest stage of the item, its first number is read)
 };
 
 static_assert(sizeof(Struct_1403e1f60) == 0x28, "Struct_1403e1f60 layout");
 static_assert(offsetof(Struct_1403e1f60, unk08) == 0x08, "Struct_1403e1f60 layout");
 static_assert(offsetof(Struct_1403e1f60, unk14) == 0x14, "Struct_1403e1f60 layout");
-static_assert(offsetof(Struct_1403e1f60, unk15) == 0x15, "Struct_1403e1f60 layout");
+static_assert(offsetof(Struct_1403e1f60, itemIndex) == 0x15, "Struct_1403e1f60 layout");
 static_assert(offsetof(Struct_1403e1f60, unk16) == 0x16, "Struct_1403e1f60 layout");
-static_assert(offsetof(Struct_1403e1f60, unk18) == 0x18, "Struct_1403e1f60 layout");
-static_assert(offsetof(Struct_1403e1f60, unk20) == 0x20, "Struct_1403e1f60 layout");
+static_assert(offsetof(Struct_1403e1f60, quest) == 0x18, "Struct_1403e1f60 layout");
+static_assert(offsetof(Struct_1403e1f60, stage) == 0x20, "Struct_1403e1f60 layout");

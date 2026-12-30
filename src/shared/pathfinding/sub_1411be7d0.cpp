@@ -80,12 +80,12 @@ extern "C" void sub_1411be7d0(void* outSlot /* src: GUESS (low) */, Struct_1411b
     QueryParams params;  // src: GUESS (medium) query block passed to sub_1411c7210
     params.outPtr = &outSlot;
     params.state = (char*)state;
-    int count = state->unkA0;  // src: GUESS (medium) entry count
+    int count = state->pathStepCount;  // src: GUESS (medium) entry count
     int prev = count - 1;  // src: GUESS (medium) index of last entry
     params.idx1 = count;
     params.idx2 = prev;
     params.val = val;
-    char* table = (char*)state->unk90;  // src: GUESS (medium) 0x48-byte entry table
+    char* table = (char*)state->pathSteps;  // src: GUESS (medium) 0x48-byte entry table
     // Flag bit 4 on the last entry selects the earlier index pair
     if ((table[0x48ULL * (unsigned)prev + 0x2B] & 4) != 0) {
         params.idx1 = prev;

@@ -11,20 +11,20 @@
 
 struct Struct_140645ef0 {
     unsigned char _pad_0[0x8];
-    void* unk08;                              // 08
-    void* unk10;                              // 10
-    void* unk18;                              // 18
+    void* gameYear;                           // 08  // src: GUESS (confidence: medium) (global read by the year function)
+    void* gameMonth;                          // 10  // src: GUESS (confidence: medium) (global read by the month function)
+    void* gameDay;                            // 18  // src: GUESS (confidence: medium) (global read by the day function)
     void* unk20;                              // 20
-    void* unk28;                              // 28
+    void* gameDaysPassed;                     // 28  // src: GUESS (confidence: medium) (global read by the days passed functions)
     void* unk30;                              // 30
     void* unk38;                              // 38
 };
 
 static_assert(sizeof(Struct_140645ef0) == 0x40, "Struct_140645ef0 layout");
-static_assert(offsetof(Struct_140645ef0, unk08) == 0x08, "Struct_140645ef0 layout");
-static_assert(offsetof(Struct_140645ef0, unk10) == 0x10, "Struct_140645ef0 layout");
-static_assert(offsetof(Struct_140645ef0, unk18) == 0x18, "Struct_140645ef0 layout");
+static_assert(offsetof(Struct_140645ef0, gameYear) == 0x08, "Struct_140645ef0 layout");
+static_assert(offsetof(Struct_140645ef0, gameMonth) == 0x10, "Struct_140645ef0 layout");
+static_assert(offsetof(Struct_140645ef0, gameDay) == 0x18, "Struct_140645ef0 layout");
 static_assert(offsetof(Struct_140645ef0, unk20) == 0x20, "Struct_140645ef0 layout");
-static_assert(offsetof(Struct_140645ef0, unk28) == 0x28, "Struct_140645ef0 layout");
+static_assert(offsetof(Struct_140645ef0, gameDaysPassed) == 0x28, "Struct_140645ef0 layout");
 static_assert(offsetof(Struct_140645ef0, unk30) == 0x30, "Struct_140645ef0 layout");
 static_assert(offsetof(Struct_140645ef0, unk38) == 0x38, "Struct_140645ef0 layout");

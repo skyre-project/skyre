@@ -128,15 +128,15 @@ extern "C" int sub_140c33ba0(Struct_140c32100* node, hkAabb* queryBox /* src: GU
     const long long expand = ((Struct_140c33ba0_unk70*)info->qualityInfo)->isContinuousEnabled;
     int count = 0;
 
-    if (node->unk18 == 0) {
-        const CompAabb* leaf = (const CompAabb*)node->unk58;
-        const CompAabb* self = (const CompAabb*)&node->unk30;
-        if (leaf && node->unk30 <= node->unk40) {
-            if (node->unk50 == 0)
+    if (node->parent == 0) {
+        const CompAabb* leaf = (const CompAabb*)node->childBounds;
+        const CompAabb* self = (const CompAabb*)&node->boundsMin;
+        if (leaf && node->boundsMin <= node->boundsMax) {
+            if (node->childCount == 0)
                 return 0;
             const unsigned* keys = (const unsigned int*)node->unk60;
             IntAabb* o = out;
-            for (int i = 0; i < (int)node->unk50; ++i) {
+            for (int i = 0; i < (int)node->childCount; ++i) {
                 if ((int)expand)
                     expandOut((int*)o, leaf);
                 else
@@ -150,7 +150,7 @@ extern "C" int sub_140c33ba0(Struct_140c32100* node, hkAabb* queryBox /* src: GU
                 return count;
             goto sort;
         }
-        if (node->unk30 <= node->unk40 && queryBox) {
+        if (node->boundsMin <= node->boundsMax && queryBox) {
             if ((int)expand)
                 expandOut((int*)out, self);
             else

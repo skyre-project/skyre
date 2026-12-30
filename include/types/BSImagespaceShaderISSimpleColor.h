@@ -74,7 +74,7 @@ static_assert(offsetof(BSImagespaceShaderISSimpleColor, effectParams) == 0xB8, "
 static_assert(offsetof(BSImagespaceShaderISSimpleColor, effectTextures) == 0xD0, "BSImagespaceShaderISSimpleColor layout");
 static_assert(offsetof(BSImagespaceShaderISSimpleColor, effectInputs) == 0xE8, "BSImagespaceShaderISSimpleColor layout");
 static_assert(offsetof(BSImagespaceShaderISSimpleColor, effectOutput) == 0x100, "BSImagespaceShaderISSimpleColor layout");
-static_assert(offsetof(BSImagespaceShaderISSimpleColor, unk88) == 0x118, "BSImagespaceShaderISSimpleColor layout");
+static_assert(offsetof(BSImagespaceShaderISSimpleColor, usesDynamicResolution) == 0x118, "BSImagespaceShaderISSimpleColor layout");
 static_assert(offsetof(BSImagespaceShaderISSimpleColor, pad89) == 0x119, "BSImagespaceShaderISSimpleColor layout");
 static_assert(offsetof(BSImagespaceShaderISSimpleColor, pad8A) == 0x11A, "BSImagespaceShaderISSimpleColor layout");
 static_assert(offsetof(BSImagespaceShaderISSimpleColor, pad8C) == 0x11C, "BSImagespaceShaderISSimpleColor layout");

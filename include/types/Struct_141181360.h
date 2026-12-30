@@ -12,11 +12,11 @@
 struct Struct_141181360 {
     unsigned char _pad_0[0x10];
     uint64_t unk10;                           // 10  std::uint64_t
-    void* unk18;                              // 18
-    void* unk20;                              // 20
+    void* sharedState;                        // 18  // src: GUESS (confidence: low) (holds the default text settings and document services)
+    void* heap;                               // 20  // src: GUESS (confidence: medium) (allocates the text document)
 };
 
 static_assert(sizeof(Struct_141181360) == 0x28, "Struct_141181360 layout");
 static_assert(offsetof(Struct_141181360, unk10) == 0x10, "Struct_141181360 layout");
-static_assert(offsetof(Struct_141181360, unk18) == 0x18, "Struct_141181360 layout");
-static_assert(offsetof(Struct_141181360, unk20) == 0x20, "Struct_141181360 layout");
+static_assert(offsetof(Struct_141181360, sharedState) == 0x18, "Struct_141181360 layout");
+static_assert(offsetof(Struct_141181360, heap) == 0x20, "Struct_141181360 layout");

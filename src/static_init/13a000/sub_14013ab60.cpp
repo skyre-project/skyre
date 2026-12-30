@@ -23,11 +23,11 @@ extern "C" void sub_14013ab60(basic_stringbuf* self) {
   *(void**)self = vtbl_141840168;
   if (allocated) {
     long long end;
-    if (**(long long**)&self->unk40 != 0)
-      end = (long long)**(int**)&self->unk58 + **(long long**)&self->unk40;
+    if (**(long long**)&self->putNext != 0)
+      end = (long long)**(int**)&self->putRemaining + **(long long**)&self->putNext;
     else
-      end = (long long)**(int**)&self->unk50 + **(long long**)&self->unk38;
-    long long base = **(long long**)&self->unk18;
+      end = (long long)**(int**)&self->getRemaining + **(long long**)&self->getNext;
+    long long base = **(long long**)&self->getBegin;
     unsigned long long n = (unsigned long long)(end - base);
     long long blk = base;
     if (n >= 0x1000) {
@@ -37,12 +37,12 @@ extern "C" void sub_14013ab60(basic_stringbuf* self) {
     }
     operator_delete_sized((void*)blk, n);
   }
-  **(unsigned long long**)&self->unk18 = 0;
-  **(unsigned long long**)&self->unk38 = 0;
-  **(unsigned**)&self->unk50 = 0;
-  **(unsigned long long**)&self->unk20 = 0;
-  **(unsigned long long**)&self->unk40 = 0;
-  **(unsigned**)&self->unk58 = 0;
+  **(unsigned long long**)&self->getBegin = 0;
+  **(unsigned long long**)&self->getNext = 0;
+  **(unsigned**)&self->getRemaining = 0;
+  **(unsigned long long**)&self->putBegin = 0;
+  **(unsigned long long**)&self->putNext = 0;
+  **(unsigned**)&self->putRemaining = 0;
   *(unsigned*)&self->mystate &= 0xfffffffeu;
   *(unsigned long long*)&self->seekhigh = 0;
   ((std::streambuf*)self)->std::streambuf::~basic_streambuf();

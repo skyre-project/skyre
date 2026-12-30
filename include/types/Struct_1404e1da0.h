@@ -11,17 +11,17 @@
 
 struct Struct_1404e1da0 {
     unsigned char _pad_0[0x4];
-    uint32_t unk04;                           // 04  std::uint32_t
-    uint32_t unk08;                           // 08  std::uint32_t
-    uint32_t unk0C;                           // 0C  std::uint32_t
-    uint64_t unk10;                           // 10  std::uint64_t
+    uint32_t capacity;                        // 04  std::uint32_t  // src: GUESS (confidence: medium) (bucket count, minus one is the hash mask)
+    uint32_t freeCount;                       // 08  std::uint32_t  // src: GUESS (confidence: medium) (free slots left, lowered per insert, reset on resize)
+    uint32_t freeIndex;                       // 0C  std::uint32_t  // src: GUESS (confidence: medium) (cursor walking backwards to find a free slot)
+    uint64_t sentinel;                        // 10  std::uint64_t  // src: GUESS (confidence: medium) (end mark of every chain)
     unsigned char _pad_18[0x600];
-    uint64_t unk618;                          // 618  std::uint64_t
+    uint64_t entries;                         // 618  std::uint64_t  // src: GUESS (confidence: medium) (bucket storage indexed by the hash)
 };
 
 static_assert(sizeof(Struct_1404e1da0) == 0x620, "Struct_1404e1da0 layout");
-static_assert(offsetof(Struct_1404e1da0, unk04) == 0x04, "Struct_1404e1da0 layout");
-static_assert(offsetof(Struct_1404e1da0, unk08) == 0x08, "Struct_1404e1da0 layout");
-static_assert(offsetof(Struct_1404e1da0, unk0C) == 0x0C, "Struct_1404e1da0 layout");
-static_assert(offsetof(Struct_1404e1da0, unk10) == 0x10, "Struct_1404e1da0 layout");
-static_assert(offsetof(Struct_1404e1da0, unk618) == 0x618, "Struct_1404e1da0 layout");
+static_assert(offsetof(Struct_1404e1da0, capacity) == 0x04, "Struct_1404e1da0 layout");
+static_assert(offsetof(Struct_1404e1da0, freeCount) == 0x08, "Struct_1404e1da0 layout");
+static_assert(offsetof(Struct_1404e1da0, freeIndex) == 0x0C, "Struct_1404e1da0 layout");
+static_assert(offsetof(Struct_1404e1da0, sentinel) == 0x10, "Struct_1404e1da0 layout");
+static_assert(offsetof(Struct_1404e1da0, entries) == 0x618, "Struct_1404e1da0 layout");

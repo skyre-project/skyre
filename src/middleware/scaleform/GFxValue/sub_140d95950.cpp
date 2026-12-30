@@ -84,7 +84,7 @@ extern "C" char sub_140d95950(GFxEditTextCharacter* textField /* src: GUESS (low
     Struct_140d95950_rbp* rbp = (Struct_140d95950_rbp*)((void* (*)(void*))((const GFxEditTextCharacter_vtbl*)textField->__vftable)->GetMovieRoot)(textField);
     if (!rbp) return 1;
     Struct_140d8f0a0* r9 = (Struct_140d8f0a0*)textField->textDocView;
-    Struct_140d95950_rcx* rcx = (Struct_140d95950_rcx*)r9->unk180;
+    Struct_140d95950_rcx* rcx = (Struct_140d95950_rcx*)r9->editorKit;
     if (!rcx) return 1;
     if (((*(char*)&rcx->flags & 1) != 0) && ((rcx->flags >> 1) & 1) == 0) return 1;
     if (textField->focusedController != expectedSerial) return 1;

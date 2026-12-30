@@ -418,7 +418,7 @@ void Atmosphere::Update(Sky* sky, float arg2) {
 
         BSFogProperty* waterFog = this->fog;
         int32_t waterFogDistance = sky->waterFogFar;
-        waterFog->unk5C = sky->unk1A0;
+        waterFog->startWaterDistance = sky->unk1A0;
         waterFog->endWaterDistance = waterFogDistance;
 
         BSFogProperty* waterColorFog = this->fog;

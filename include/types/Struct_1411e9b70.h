@@ -10,14 +10,14 @@
 
 
 struct Struct_1411e9b70 {
-    void* unk00;                              // 00
+    void* entries;                            // 00  // src: GUESS (confidence: medium) (storage of the 16-byte counted links)
     uint32_t unk08;                           // 08  std::uint32_t
     unsigned char _pad_C[0x4];
-    uint32_t unk10;                           // 10  std::uint32_t
+    uint32_t count;                           // 10  std::uint32_t  // src: GUESS (confidence: medium) (set to the new number of entries)
     unsigned char _pad_14[0x4];
 };
 
 static_assert(sizeof(Struct_1411e9b70) == 0x18, "Struct_1411e9b70 layout");
-static_assert(offsetof(Struct_1411e9b70, unk00) == 0x00, "Struct_1411e9b70 layout");
+static_assert(offsetof(Struct_1411e9b70, entries) == 0x00, "Struct_1411e9b70 layout");
 static_assert(offsetof(Struct_1411e9b70, unk08) == 0x08, "Struct_1411e9b70 layout");
-static_assert(offsetof(Struct_1411e9b70, unk10) == 0x10, "Struct_1411e9b70 layout");
+static_assert(offsetof(Struct_1411e9b70, count) == 0x10, "Struct_1411e9b70 layout");

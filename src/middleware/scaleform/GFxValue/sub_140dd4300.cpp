@@ -93,8 +93,8 @@ extern "C" long long sub_140dd4300(GFxIMEManager* self, char* string) {
     buffer.begin = 0;
     buffer.size = 0;
     buffer.cap = 0;
-    if (impl->unk00) {
-        char* obj = ((Struct_140dd4300_unk00*)impl->unk00)->mainMovie;
+    if (impl->movieRoot) {
+        char* obj = ((Struct_140dd4300_unk00*)impl->movieRoot)->mainMovie;
         Struct_140dd4300_v4* environment = (Struct_140dd4300_v4*)(*(char* (**)(void*))(*(char**)obj + 0xe0))(obj);
         Struct_140dd4300_v5* stringNode = (Struct_140dd4300_v5*)GASStringManager_CreateStringNode_09c80(environment->StringContext_pContext->unk4F8, string);
         Ent ent;
@@ -105,8 +105,8 @@ extern "C" long long sub_140dd4300(GFxIMEManager* self, char* string) {
         GArrayDataBase_GASValue_ResizeNoConstruct(&buffer, &buffer, 1u);
         GASValue_ctor_0b700(buffer.begin + (buffer.size << 5) - 0x20, (char*)&ent);
         GASValue_dtor((char*)&ent);
-        Struct_140d4aca0* actionEntry = (Struct_140d4aca0*)GFxMovieRoot_ActionQueueType_InsertEntry(((Struct_140dd4300_unk00*)impl->unk00)->ActionQueue, 4);
-        Struct_140dd4300_v9* unk58 = (Struct_140dd4300_v9*)((Struct_140dd4300_unk00*)impl->unk00)->mainMovie;
+        Struct_140d4aca0* actionEntry = (Struct_140d4aca0*)GFxMovieRoot_ActionQueueType_InsertEntry(((Struct_140dd4300_unk00*)impl->movieRoot)->ActionQueue, 4);
+        Struct_140dd4300_v9* unk58 = (Struct_140dd4300_v9*)((Struct_140dd4300_unk00*)impl->movieRoot)->mainMovie;
         actionEntry->actionType = 4;
         if (unk58)
             ++unk58->refCount;

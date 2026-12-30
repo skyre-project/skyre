@@ -783,7 +783,7 @@ void AIProcess::ProcessBumpReaction_High(Actor* actor /* src: GUESS (high) */) {
             pathList = nullptr;
         }
         if (pathList) {
-            _InterlockedIncrement((volatile long*)&pathList->unk18);
+            _InterlockedIncrement((volatile long*)&pathList->refCount);
         }
 
         float tgtX = targetRef->data.location.x;  // src: GUESS (low)
@@ -793,8 +793,8 @@ void AIProcess::ProcessBumpReaction_High(Actor* actor /* src: GUESS (high) */) {
         IAllocatorFunctor allocFunc;  // src: GUESS (low)
         allocFunc.vtbl = vtbl_1417e16e8;
         allocFunc.data = pathList;
-        unsigned newIdx = BSTArrayBase_AddUninitialized(&pathList->unk10, &allocFunc, pathList->unk08, 0x24);  // src: GUESS (low)
-        char* listItems = (char*)pathList->unk00;  // src: GUESS (low)
+        unsigned newIdx = BSTArrayBase_AddUninitialized(&pathList->avoidNodeCount, &allocFunc, pathList->unk08, 0x24);  // src: GUESS (low)
+        char* listItems = (char*)pathList->avoidNodes;  // src: GUESS (low)
         size_t elemOff = (size_t)newIdx * 0x24;  // src: GUESS (low)
         *(float*)(listItems + elemOff + 0x00) = tgtX;
         ((Struct_140715c20_listItems*)((char*)listItems + elemOff))->y = tgtY;
@@ -808,9 +808,9 @@ void AIProcess::ProcessBumpReaction_High(Actor* actor /* src: GUESS (high) */) {
         PathingRequestFlee* pathState = this->high->request;  // src: GUESS (medium)
         Struct_1407bb190* oldList = (Struct_1407bb190*)pathState->restrictions.avoidNodeArray;  // src: GUESS (medium)
         if (oldList != pathList) {
-            _InterlockedIncrement((volatile long*)&pathList->unk18);
+            _InterlockedIncrement((volatile long*)&pathList->refCount);
             pathState->restrictions.avoidNodeArray = pathList;
-            if (oldList && _InterlockedExchangeAdd((volatile long*)&oldList->unk18, -1) == 1) {
+            if (oldList && _InterlockedExchangeAdd((volatile long*)&oldList->refCount, -1) == 1) {
                 BSTArray_dtor_6cf60((long long*)oldList);
                 operator_delete_sized(oldList, 0x20);
             }
@@ -851,7 +851,7 @@ void AIProcess::ProcessBumpReaction_High(Actor* actor /* src: GUESS (high) */) {
         ((Actor*)actor)->SetLookAtTarget(heading, kFloat_Neg1, one, one);
         this->high->bumpTimer.timeStamp = kFloat_NegMax;
 
-        if (_InterlockedExchangeAdd((volatile long*)&pathList->unk18, -1) == 1) {
+        if (_InterlockedExchangeAdd((volatile long*)&pathList->refCount, -1) == 1) {
             BSTArray_dtor_6cf60((long long*)pathList);
             operator_delete_sized(pathList, 0x20);
         }

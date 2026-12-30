@@ -20,16 +20,16 @@ extern "C" float sub_1405655d0(Struct_1405655d0* self /* src: GUESS (medium) */,
     float rz = self->unk08;  // src: GUESS (medium) ray origin z
     float dx = point->x - rx;  // src: GUESS (high) offset from origin to point
     float dz = point->z - rz;  // src: GUESS (high) offset from origin to point
-    float proj = ((dy * self->unk10) + (dx * self->unk0C)) + (dz * self->unk14);  // src: GUESS (high) dot product with direction
+    float proj = ((dy * self->directionY) + (dx * self->directionX)) + (dz * self->directionZ);  // src: GUESS (high) dot product with direction
     if (proj < 0.0f)
         goto clampStart;  // src: GUESS (low)
     {
         float length = self->unk18;  // src: GUESS (medium) ray length
         if (proj > length) {
             // Past the far end: measure from the endpoint instead.
-            rx = rx + self->unk0C;
-            ry = ry + self->unk10;
-            rz = rz + self->unk14;
+            rx = rx + self->directionX;
+            ry = ry + self->directionY;
+            rz = rz + self->directionZ;
         clampStart: {
             float ey = ry - point->y;  // src: GUESS (high) residual to endpoint y
             float ex = rx - point->x;  // src: GUESS (high) residual to endpoint x

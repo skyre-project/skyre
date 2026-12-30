@@ -14,8 +14,8 @@ struct BSTaskPool {
     void* unk40;                             // 40
     unsigned char _pad_48[0x18];
     unsigned char unk60[0xC0];               // 60
-    unsigned char unk120[0x8];               // 120
+    unsigned char nextQueueIndex[0x8];       // 120  // src: GUESS (confidence: medium) (turns through the eight task queues)
     unsigned char unk128[0x40];              // 128
-    unsigned char unk168[0x8];               // 168
+    unsigned char requestPool[0x8];          // 168  // src: GUESS (confidence: medium) (pool that takes back the load requests)
 };
-static_assert(offsetof(BSTaskPool, unk168) == 0x168, "BSTaskPool layout");
+static_assert(offsetof(BSTaskPool, requestPool) == 0x168, "BSTaskPool layout");

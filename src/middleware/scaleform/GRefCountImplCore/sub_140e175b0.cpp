@@ -76,10 +76,10 @@ extern "C" long long sub_140e175b0(long long* object /* src: GUESS (low) */, lon
     unk00 = (Struct_140e175b0_v10*)((Struct_140e175b0_b_el*)b)[bucketIndex].unk00;
     if (nextIndex == (long long)-2) {
         unk00->freeIndex = -1;
-        unk00->key = sourceEntry->unk00;
-        result = (unsigned int)sourceEntry->unk08;
+        unk00->key = sourceEntry->resourceId;
+        result = (unsigned int)sourceEntry->bindingType;
         unk00->bindingType = result;
-        unk10 = (long long)sourceEntry->unk10;
+        unk10 = (long long)sourceEntry->resource;
         unk00->bindingResource = unk10;
         if (!(int)result && unk10)
             result = GFxResource_AddRef_077d0((void*)unk10);
@@ -115,9 +115,9 @@ extern "C" long long sub_140e175b0(long long* object /* src: GUESS (low) */, lon
             if (!bindingType && bindingResource)
                 GFxResource_AddRef_077d0((void*)bindingResource);
             *chainLink = freeIndex;
-            unk00->key = sourceEntry->unk00;
-            if (!sourceEntry->unk08) {
-                newResource = (long long)sourceEntry->unk10;
+            unk00->key = sourceEntry->resourceId;
+            if (!sourceEntry->bindingType) {
+                newResource = (long long)sourceEntry->resource;
                 if (newResource)
                     GFxResource_AddRef_077d0((void*)newResource);
             }
@@ -126,8 +126,8 @@ extern "C" long long sub_140e175b0(long long* object /* src: GUESS (low) */, lon
                 if (oldResource)
                     GFxResource_Release_07fb0((void**)oldResource);
             }
-            unk00->bindingType = sourceEntry->unk08;
-            result = (long long)sourceEntry->unk10;
+            unk00->bindingType = sourceEntry->bindingType;
+            result = (long long)sourceEntry->resource;
             unk00->bindingResource = result;
             unk00->freeIndex = -1;
         }

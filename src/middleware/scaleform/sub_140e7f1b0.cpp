@@ -64,26 +64,26 @@ extern "C" unsigned long long sub_140e7f1b0(Struct_140e7f1b0_a1* self, char* nam
     char* i = name;
     while (ch) {
         Struct_140e7f1b0* unk10 = (Struct_140e7f1b0*)self->fontStream;
-        unsigned long long unk00 = unk10->unk00;
+        unsigned long long unk00 = unk10->size;
         unsigned long long pageIndex = unk00 >> 0xC;
-        if (pageIndex >= unk10->unk08) {
+        if (pageIndex >= unk10->pageCount) {
             GArrayPagedBase_allocatePage_81170(self->fontStream, unk00 >> 0xC);
-            unk00 = unk10->unk00;
+            unk00 = unk10->size;
         }
         ++i;
-        *(char*)((unk00 & 0xFFF) + ((unsigned long long*)unk10->unk18)[pageIndex]) = ch;
-        ++unk10->unk00;
+        *(char*)((unk00 & 0xFFF) + ((unsigned long long*)unk10->pages)[pageIndex]) = ch;
+        ++unk10->size;
         ch = *i;
     }
     Struct_140e7f1b0* nameData = (Struct_140e7f1b0*)self->fontStream;
-    unsigned long long nameSize = nameData->unk00;
+    unsigned long long nameSize = nameData->size;
     unsigned long long lastPage = nameSize >> 0xC;
-    if (lastPage >= nameData->unk08) {
+    if (lastPage >= nameData->pageCount) {
         GArrayPagedBase_allocatePage_81170(self->fontStream, nameSize >> 0xC);
-        nameSize = nameData->unk00;
+        nameSize = nameData->size;
     }
-    *(char*)((nameSize & 0xFFF) + ((unsigned long long*)nameData->unk18)[lastPage]) = 0;
-    ++nameData->unk00;
+    *(char*)((nameSize & 0xFFF) + ((unsigned long long*)nameData->pages)[lastPage]) = 0;
+    ++nameData->size;
     self->fontStartPos = *(unsigned int*)self->fontStream;
     GFxPathDataEncoder_GArrayPagedLH_POD_WriteUInt16fixlen(&self->fontStream, flags);
     GFxPathDataEncoder_GArrayPagedLH_POD_WriteUInt16fixlen(&self->fontStream, nominalSize);

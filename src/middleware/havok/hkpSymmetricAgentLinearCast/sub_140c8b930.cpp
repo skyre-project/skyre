@@ -20,20 +20,20 @@ extern "C" char DAT_1418ea790[];
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140c8b930(__int64 a1, __int64* bodyB /* src: GUESS (medium) */, __int64 bodyA /* src: GUESS (medium) */, __int64 input /* src: GUESS (medium) */, __m128* output /* src: GUESS (medium) */) {
     Struct_140c83db0* rbx = (Struct_140c83db0*)output;
-    Struct_140c8b930_v5* oldEnd = (Struct_140c8b930_v5*)rbx->unk00;
-    float v6 = rbx->unk3030;
+    Struct_140c8b930_v5* oldEnd = (Struct_140c8b930_v5*)rbx->contactPointsEnd;
+    float v6 = rbx->toi;
     unsigned int status = (unsigned char)hkpListAgent_processCollision(a1, bodyA, bodyB, input, output);
-    if ((uintptr_t)oldEnd < (uintptr_t)rbx->unk00) {
+    if ((uintptr_t)oldEnd < (uintptr_t)rbx->contactPointsEnd) {
         __m128* cursor = (__m128*)&oldEnd->unk10;
         do {
             cursor[-1] = _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(*cursor, *cursor, 0xFF), *cursor), cursor[-1]);
             *cursor = _mm_xor_ps(*cursor, *(__m128*)kMask_SSS0);
             cursor += 3;
             status = (unsigned char)(uintptr_t)((char*)cursor - 0x10);
-        } while ((uintptr_t)((char*)cursor - 0x10) < (uintptr_t)rbx->unk00);
+        } while ((uintptr_t)((char*)cursor - 0x10) < (uintptr_t)rbx->contactPointsEnd);
     }
-    if (v6 != rbx->unk3030) {
-        *(__m128*)&rbx->unk3020 = _mm_xor_ps(*(__m128*)&rbx->unk3020, *(__m128*)kMask_SSS0);
+    if (v6 != rbx->toi) {
+        *(__m128*)&rbx->toiNormal = _mm_xor_ps(*(__m128*)&rbx->toiNormal, *(__m128*)kMask_SSS0);
         unsigned char b4a = ((char*)rbx)[0x304a];
         unsigned char b48 = ((char*)rbx)[0x3048];
         unsigned char b49 = ((char*)rbx)[0x3049];

@@ -61,13 +61,13 @@ extern "C" long long sub_1408533b0(Struct_1408533b0_hashTable* hashTable /* src:
     Struct_140851a00* table = (Struct_140851a00*)hashTable->table;  // src: GUESS (medium)
     BSCRC32_CRC_4Bytes(&hash, key);
 
-    unsigned long long buckets = (unsigned long long)table->unk28;  // src: GUESS (medium)
+    unsigned long long buckets = (unsigned long long)table->entries;  // src: GUESS (medium)
     if (buckets) {
-        unsigned idx = (table->unk0C - 1) & hash;  // src: GUESS (medium)
+        unsigned idx = (table->capacity - 1) & hash;  // src: GUESS (medium)
         Struct_1408533b0_node* node = (Struct_1408533b0_node*)(buckets + 0x18ULL * idx);  // src: GUESS (medium)
         bool chainEnd;  // src: GUESS (low)
         for (chainEnd = node->next == 0; !chainEnd;
-             chainEnd = (unsigned long long)node == (unsigned long long)table->unk18) {
+             chainEnd = (unsigned long long)node == (unsigned long long)table->sentinel) {
             if (node->unk00 == key) {
                 foundMask = node->foundMask;
                 found = true;
@@ -83,7 +83,7 @@ extern "C" long long sub_1408533b0(Struct_1408533b0_hashTable* hashTable /* src:
     if (((unsigned long long)result & oldMask) == 0) {
         newMask = oldMask | (unsigned long long)result;
         result = ((long long (*)(void*, unsigned*, unsigned long long*, unsigned*, unsigned long long))
-                      BSTScatterTable_int_T_insert_or_assign)(&table->unk08, &keyBuf, &newMask, &hash, 0xFFFFFFFFFFFFFFFEULL);
+                      BSTScatterTable_int_T_insert_or_assign)(&table->targetingMap, &keyBuf, &newMask, &hash, 0xFFFFFFFFFFFFFFFEULL);
     }
 
     if (lock)

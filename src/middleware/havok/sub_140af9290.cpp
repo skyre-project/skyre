@@ -45,9 +45,9 @@ extern "C" unsigned int sub_140af9290(hkbStateMachine* self /* src: GUESS (high)
     hkMemoryAllocator* obj = Value->heap;
     Struct_140af1980* idMap = (Struct_140af1980*)obj->blockAlloc(0x10);
     if (idMap) {
-        idMap->unk00 = 0;
-        idMap->unk08 = 0;
-        idMap->unk0C = -1;
+        idMap->entries = 0;
+        idMap->entryCount = 0;
+        idMap->hashMask = -1;
     }
     int n = self->states.size;
     self->stateIdToIndexMap = idMap;

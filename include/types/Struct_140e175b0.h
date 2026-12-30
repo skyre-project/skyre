@@ -10,14 +10,14 @@
 
 
 struct Struct_140e175b0 {
-    int32_t unk00;                            // 00  std::int32_t
+    int32_t resourceId;                       // 00  std::int32_t  // src: GUESS (confidence: medium) (key of the entry, copied into a resource id)
     unsigned char _pad_4[0x4];
-    int32_t unk08;                            // 08  std::int32_t
+    int32_t bindingType;                      // 08  std::int32_t  // src: GUESS (confidence: medium) (copied into the binding type, zero means a resource)
     unsigned char _pad_C[0x4];
-    void* unk10;                              // 10
+    void* resource;                           // 10  // src: GUESS (confidence: medium) (reference-counted resource of the binding)
 };
 
 static_assert(sizeof(Struct_140e175b0) == 0x18, "Struct_140e175b0 layout");
-static_assert(offsetof(Struct_140e175b0, unk00) == 0x00, "Struct_140e175b0 layout");
-static_assert(offsetof(Struct_140e175b0, unk08) == 0x08, "Struct_140e175b0 layout");
-static_assert(offsetof(Struct_140e175b0, unk10) == 0x10, "Struct_140e175b0 layout");
+static_assert(offsetof(Struct_140e175b0, resourceId) == 0x00, "Struct_140e175b0 layout");
+static_assert(offsetof(Struct_140e175b0, bindingType) == 0x08, "Struct_140e175b0 layout");
+static_assert(offsetof(Struct_140e175b0, resource) == 0x10, "Struct_140e175b0 layout");

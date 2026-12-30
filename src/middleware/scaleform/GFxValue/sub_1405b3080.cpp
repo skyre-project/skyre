@@ -63,12 +63,12 @@ extern "C" long long sub_1405b3080(Struct_140572d50* object /* src: GUESS (low) 
     f.v8 = 0;
     f.v9 = 0;
 
-    GFxValue_ObjectInterface_GetMember((void**)object->unk00, (VObj*)object->unk10, str_subscribed, (char*)&f.v11,
-                                       (object->unk08 & 0x8f) == 8);
-    GFxValue_ObjectInterface_GetMember((void**)object->unk00, (VObj*)object->unk10, str_subscribeSyncing, (char*)&f.v5,
-                                       (object->unk08 & 0x8f) == 8);
-    GFxValue_ObjectInterface_GetMember((void**)object->unk00, (VObj*)object->unk10, str_downloadProgress, (char*)&f.v8,
-                                       (object->unk08 & 0x8f) == 8);
+    GFxValue_ObjectInterface_GetMember((void**)object->objectInterface, (VObj*)object->objectHandle, str_subscribed, (char*)&f.v11,
+                                       (object->valueType & 0x8f) == 8);
+    GFxValue_ObjectInterface_GetMember((void**)object->objectInterface, (VObj*)object->objectHandle, str_subscribeSyncing, (char*)&f.v5,
+                                       (object->valueType & 0x8f) == 8);
+    GFxValue_ObjectInterface_GetMember((void**)object->objectInterface, (VObj*)object->objectHandle, str_downloadProgress, (char*)&f.v8,
+                                       (object->valueType & 0x8f) == 8);
 
     int valueType = f.v6 & 0x8f;
     if ((valueType != 2 || !(char)f.v7) && (f.v9 & 0x8f) != 3) {
@@ -77,8 +77,8 @@ extern "C" long long sub_1405b3080(Struct_140572d50* object /* src: GUESS (low) 
         } else {
             f.v17 = 0;
             f.v18 = 0;
-            GFxValue_ObjectInterface_GetMember((void**)object->unk00, (VObj*)object->unk10, str_contentId, (char*)&f.v17,
-                                               (object->unk08 & 0x8f) == 8);
+            GFxValue_ObjectInterface_GetMember((void**)object->objectInterface, (VObj*)object->objectHandle, str_contentId, (char*)&f.v17,
+                                               (object->valueType & 0x8f) == 8);
             const char* stagingPath = str_Empty_19;
             if (g_strModsStagingPath)
                 stagingPath = (const char*)g_strModsStagingPath;
@@ -86,8 +86,8 @@ extern "C" long long sub_1405b3080(Struct_140572d50* object /* src: GUESS (low) 
                 f.v14 = 0;
                 f.v15 = 3;
                 f.v16 = 0;
-                GFxValue_ObjectInterface_SetMember((void**)object->unk00, (char*)object->unk10, str_downloadProgress, &f.v14,
-                                                   (object->unk08 & 0x8f) == 8);
+                GFxValue_ObjectInterface_SetMember((void**)object->objectInterface, (char*)object->objectHandle, str_downloadProgress, &f.v14,
+                                                   (object->valueType & 0x8f) == 8);
                 if (f.v15 & 0x40)
                     GFxValue_ObjectInterface_ObjectRelease((void*)f.v14, (char*)&f.v14, (int*)f.v16);
                 ++DAT_143211194;

@@ -4,9 +4,9 @@
 #include <stdint.h>
 
 extern "C" uint32_t sub_1403bb1e0(const Struct_140be0b90* string /* src: GUESS (medium) */) {
-    uint16_t len = string->unk110;
+    uint16_t len = string->pathLength;
     if (len == 0xFFFF) {
-        const char* str = (const char* const)string->unk108;
+        const char* str = (const char* const)string->pathText;
         size_t n = ~0ULL;
         do {
             ++n;

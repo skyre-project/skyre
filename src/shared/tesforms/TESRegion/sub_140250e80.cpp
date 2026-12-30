@@ -20,16 +20,16 @@ extern "C" void sub_140250e80(Struct_140250e80* list /* src: GUESS (medium) list
     TESForm* const self_ = (TESForm*)list;  // src: GUESS (medium) same list object viewed as TESForm for sourceFiles access
     Struct_140250e80* self = list;  // src: GUESS (medium) same list object as raw bytes for head/flag offsets
     while (tList_CountNonNullItems(list)) {
-        void* owner = self->unk00;  // src: GUESS (medium) head entry, released below
+        void* owner = self->item;  // src: GUESS (medium) head entry, released below
         Struct_140250e80* node = (Struct_140250e80*)self_->sourceFiles.array;  // src: GUESS (medium) popped list node
         if (node) {
-            *(void**)&self_->sourceFiles.array = (void*)node->unk08;
-            self->unk00 = node->unk00;
-            *(void**)&node->unk08 = 0;
+            *(void**)&self_->sourceFiles.array = (void*)node->next;
+            self->item = node->item;
+            *(void**)&node->next = 0;
             BSSimpleList_TESRegionData_dtor(node);
             operator_delete_sized(node, 0x10);
         } else {
-            self->unk00 = 0;
+            self->item = 0;
         }
         if (self->unk10 && owner)
             ((PolymorphicObject*)owner)->DeletingDtor(1);

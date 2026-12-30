@@ -22,14 +22,14 @@ struct Struct_141197870 {
     unsigned char _pad_200[0x40];
     int64_t unk240;                           // 240  std::int64_t
     unsigned char _pad_248[0x48];
-    int32_t unk290;                           // 290  std::int32_t
+    int32_t gammaShift;                       // 290  std::int32_t  // src: GUESS (confidence: medium) (sets the number of rows in the sixteen bit gamma tables)
     unsigned char _pad_294[0xC];
     void* unk2A0;                             // 2A0
     void* unk2A8;                             // 2A8
     void* unk2B0;                             // 2B0
-    void* unk2B8;                             // 2B8
-    void* unk2C0;                             // 2C0
-    void* unk2C8;                             // 2C8
+    void* gammaTables;                        // 2B8  // src: GUESS (confidence: medium) (rows built from file gamma times screen gamma)
+    void* fromLinearTables;                   // 2C0  // src: GUESS (confidence: medium) (rows built from the inverse screen gamma alone)
+    void* toLinearTables;                     // 2C8  // src: GUESS (confidence: medium) (rows built from the inverse file gamma alone)
     unsigned char _pad_2D0[0x10];
     void* unk2E0;                             // 2E0
     unsigned char _pad_2E8[0x40];
@@ -42,11 +42,11 @@ struct Struct_141197870 {
     void* unk3A0;                             // 3A0
     unsigned char _pad_3A8[0x30];
     void* unk3D8;                             // 3D8
-    uint32_t unk3E0;                          // 3E0  std::uint32_t
+    uint32_t freeFlags;                       // 3E0  std::uint32_t  // src: GUESS (confidence: medium) (bits telling which tables to free, cleared after each)
     unsigned char _pad_3E4[0x3C];
     void* unk420;                             // 420
     unsigned char _pad_428[0x8];
-    void* unk430;                             // 430
+    void* freeCallback;                       // 430  // src: GUESS (confidence: medium) (function passed on to free the structures)
     void* unk438;                             // 438
 };
 
@@ -58,13 +58,13 @@ static_assert(offsetof(Struct_141197870, unk158) == 0x158, "Struct_141197870 lay
 static_assert(offsetof(Struct_141197870, unk1B0) == 0x1B0, "Struct_141197870 layout");
 static_assert(offsetof(Struct_141197870, unk1F8) == 0x1F8, "Struct_141197870 layout");
 static_assert(offsetof(Struct_141197870, unk240) == 0x240, "Struct_141197870 layout");
-static_assert(offsetof(Struct_141197870, unk290) == 0x290, "Struct_141197870 layout");
+static_assert(offsetof(Struct_141197870, gammaShift) == 0x290, "Struct_141197870 layout");
 static_assert(offsetof(Struct_141197870, unk2A0) == 0x2A0, "Struct_141197870 layout");
 static_assert(offsetof(Struct_141197870, unk2A8) == 0x2A8, "Struct_141197870 layout");
 static_assert(offsetof(Struct_141197870, unk2B0) == 0x2B0, "Struct_141197870 layout");
-static_assert(offsetof(Struct_141197870, unk2B8) == 0x2B8, "Struct_141197870 layout");
-static_assert(offsetof(Struct_141197870, unk2C0) == 0x2C0, "Struct_141197870 layout");
-static_assert(offsetof(Struct_141197870, unk2C8) == 0x2C8, "Struct_141197870 layout");
+static_assert(offsetof(Struct_141197870, gammaTables) == 0x2B8, "Struct_141197870 layout");
+static_assert(offsetof(Struct_141197870, fromLinearTables) == 0x2C0, "Struct_141197870 layout");
+static_assert(offsetof(Struct_141197870, toLinearTables) == 0x2C8, "Struct_141197870 layout");
 static_assert(offsetof(Struct_141197870, unk2E0) == 0x2E0, "Struct_141197870 layout");
 static_assert(offsetof(Struct_141197870, unk328) == 0x328, "Struct_141197870 layout");
 static_assert(offsetof(Struct_141197870, unk380) == 0x380, "Struct_141197870 layout");
@@ -72,7 +72,7 @@ static_assert(offsetof(Struct_141197870, unk390) == 0x390, "Struct_141197870 lay
 static_assert(offsetof(Struct_141197870, unk398) == 0x398, "Struct_141197870 layout");
 static_assert(offsetof(Struct_141197870, unk3A0) == 0x3A0, "Struct_141197870 layout");
 static_assert(offsetof(Struct_141197870, unk3D8) == 0x3D8, "Struct_141197870 layout");
-static_assert(offsetof(Struct_141197870, unk3E0) == 0x3E0, "Struct_141197870 layout");
+static_assert(offsetof(Struct_141197870, freeFlags) == 0x3E0, "Struct_141197870 layout");
 static_assert(offsetof(Struct_141197870, unk420) == 0x420, "Struct_141197870 layout");
-static_assert(offsetof(Struct_141197870, unk430) == 0x430, "Struct_141197870 layout");
+static_assert(offsetof(Struct_141197870, freeCallback) == 0x430, "Struct_141197870 layout");
 static_assert(offsetof(Struct_141197870, unk438) == 0x438, "Struct_141197870 layout");

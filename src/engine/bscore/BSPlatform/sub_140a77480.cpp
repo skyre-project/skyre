@@ -55,11 +55,11 @@ extern "C" void sub_140a77480(Struct_140a77480_self* self /* src: GUESS (high) *
         curSize = bsArr->size;
     }
 
-    unsigned reqSize = srcArr->unk18;  // src: GUESS (medium)
+    unsigned reqSize = srcArr->pathCount;  // src: GUESS (medium)
     // Enough capacity already: copy in place, then resize to the source count.
     if (curSize >= reqSize) {
         if (reqSize) {
-            char** src = (char**)srcArr->unk08;  // src: GUESS (medium)
+            char** src = (char**)srcArr->paths;  // src: GUESS (medium)
             char** end = src + reqSize;  // src: GUESS (medium)
             if (src != end) {
                 do {
@@ -68,7 +68,7 @@ extern "C" void sub_140a77480(Struct_140a77480_self* self /* src: GUESS (high) *
                     BSFixedString_assign_b11e0(dst, src);
                     ++src;
                 } while (src != end);
-                reqSize = srcArr->unk18;
+                reqSize = srcArr->pathCount;
             }
         }
         BSTArray_BSFixedString_Resize_82620(bsArr, reqSize);
@@ -82,9 +82,9 @@ extern "C" void sub_140a77480(Struct_140a77480_self* self /* src: GUESS (high) *
         }
         if (ok) {
             unsigned lim = bsArr->size;  // src: GUESS (medium)
-            unsigned count = srcArr->unk18;  // src: GUESS (medium)
+            unsigned count = srcArr->pathCount;  // src: GUESS (medium)
             if (count) {
-                char** src = (char**)srcArr->unk08;  // src: GUESS (medium)
+                char** src = (char**)srcArr->paths;  // src: GUESS (medium)
                 char** end = src + count;  // src: GUESS (medium)
                 for (; src != end; ++src) {
                     if (outIdx < lim) {

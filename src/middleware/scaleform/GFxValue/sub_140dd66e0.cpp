@@ -36,9 +36,9 @@ extern "C" GFxButtonCharacter* sub_140dd66e0(GFxButtonCharacter* self /* src: GU
     self->__vftable_GFxLogBase = DAT_141a393e0;
     self->unk98 = DAT_141a393f0;
     self->scaleGrid = 0;
-    arr->unk00 = 0;
-    arr->unk08 = 0;
-    arr->unk10 = 0;
+    arr->entries = 0;
+    arr->entryCount = 0;
+    arr->entryCapacity = 0;
     self->unk138 = 0;
     self->mouseState = 0;
     self->scriptObject = 0;
@@ -52,9 +52,9 @@ extern "C" GFxButtonCharacter* sub_140dd66e0(GFxButtonCharacter* self /* src: GU
     *(uint32_t*)&self->stateFlags = (def->unk20 == 0) ? cleared : set;
 
     uint64_t newSize = def->unk30;
-    uint64_t oldSize = arr->unk08;
+    uint64_t oldSize = arr->entryCount;
     if (newSize < oldSize) {
-        void** p = (void**)arr->unk00 + (oldSize - 1);
+        void** p = (void**)arr->entries + (oldSize - 1);
         uint64_t count = oldSize - newSize;
         if (count != 0) {
             do {
@@ -65,18 +65,18 @@ extern "C" GFxButtonCharacter* sub_140dd66e0(GFxButtonCharacter* self /* src: GU
                 --count;
             } while (count);
         }
-        if (newSize < ((uint64_t)arr->unk10 >> 1)) {
+        if (newSize < ((uint64_t)arr->entryCapacity >> 1)) {
             GArrayDataBase_GPtr_GFxASCharacter_Reserve_dafb0(arr, arr, newSize);
         }
-    } else if (newSize >= (uint64_t)arr->unk10) {
+    } else if (newSize >= (uint64_t)arr->entryCapacity) {
         GArrayDataBase_GPtr_GFxASCharacter_Reserve_dafb0(arr, arr, newSize + (newSize >> 2));
     }
 
-    arr->unk08 = newSize;
+    arr->entryCount = newSize;
     if (newSize > oldSize) {
         uint64_t diff = newSize - oldSize;
         if (diff) {
-            __stosq(&((unsigned long long*)arr->unk00)[oldSize], 0, diff);
+            __stosq(&((unsigned long long*)arr->entries)[oldSize], 0, diff);
         }
     }
 

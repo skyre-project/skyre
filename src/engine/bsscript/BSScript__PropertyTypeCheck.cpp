@@ -98,12 +98,12 @@ __int64 BSScript__PropertyTypeCheck::sub_1414e3890(const char** propName /* src:
     Struct_1414e3890_ctx* ctx /* src: GUESS (medium) */ = (Struct_1414e3890_ctx*)this;
     TagScope tagGuard(0x17);  // src: GUESS (low) scope tag while validating property forms
 
-    if (prop->unk30 == 0xFFFFFFFF) {
-        int propFlags = prop->unk18;  // src: GUESS (high) flags 1/3 = get, 2/4 = set
+    if (prop->autoVarIndex == 0xFFFFFFFF) {
+        int propFlags = prop->accessFlags;  // src: GUESS (high) flags 1/3 = get, 2/4 = set
         if (propFlags == 1 || propFlags == 3) {
             FuncDesc desc;  // src: GUESS (medium) native function description
             sub_1414e2c80(&desc);
-            desc.retType = prop->unk10;
+            desc.retType = prop->propType;
 
             NativeFunctionStub stub;  // src: GUESS (medium) stub for form check
             stub.refCount = 0;
@@ -149,7 +149,7 @@ __int64 BSScript__PropertyTypeCheck::sub_1414e3890(const char** propName /* src:
             BSFixedString_Release(&desc.objName);
             BSFixedString_Release(&desc.name);
 
-            propFlags = prop->unk18;
+            propFlags = prop->accessFlags;
         }
 
         if ((uint32_t)(propFlags - 2) <= 1) {
@@ -168,7 +168,7 @@ __int64 BSScript__PropertyTypeCheck::sub_1414e3890(const char** propName /* src:
             long long tmpParams[2];  // src: GUESS (medium) temporary parameter list
             BSScript_Internal_VDescTable_ctor(tmpParams, 1, 0);
             BSFixedString_assign_b11e0((char**)tmpParams[0], &g_strarg1);
-            ((uint64_t*)tmpParams[0])[1] = prop->unk10;
+            ((uint64_t*)tmpParams[0])[1] = prop->propType;
             BSScript_Internal_VDescTable_Adopt(desc.params, tmpParams);
 
             NativeFunctionStub stub;  // src: GUESS (medium) stub for form check

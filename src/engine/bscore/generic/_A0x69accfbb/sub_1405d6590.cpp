@@ -25,7 +25,7 @@ extern "C" int sub_1405d6590(_A0x69accfbb__PreloadWornItemEnchantsVisitor* unuse
     TESBoundObject* form = args->object;  // src: GUESS (medium)
     if (form && form->formType != 0x29) {  // type 0x29 is skipped
         Struct_140231280* fallbackSlot = (Struct_140231280*)args->extraLists;  // src: GUESS (medium)
-        BaseExtraList* fallback = (BaseExtraList*)(fallbackSlot ? fallbackSlot->unk00 : 0);  // src: GUESS (medium)
+        BaseExtraList* fallback = (BaseExtraList*)(fallbackSlot ? fallbackSlot->extraList : 0);  // src: GUESS (medium)
         TESForm* found = (TESForm*)TESEnchantableForm_GetFormEnchanting(form, fallback);  // src: GUESS (medium)
         if (found)
             MagicItem_Preload((MagicItem*)found);

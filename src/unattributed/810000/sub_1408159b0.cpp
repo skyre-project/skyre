@@ -21,9 +21,9 @@ extern "C" char DAT_141b5be14[];
 
 // Computes the primary position (outPos) and an alternate position (outAlt) for a probe, returns a status flag.
 extern "C" char sub_1408159b0(Struct_140812370* self /* src: GUESS (low) */, Struct_1408159b0_probe* probe /* src: GUESS (low) */, float t /* src: GUESS (low) */, float* outPos /* src: GUESS (medium) */, float* outAlt /* src: GUESS (medium) */) {
-    float posX = (t * self->unk48) + self->unk24;  // src: GUESS (low)
+    float posX = (t * self->unk48) + self->startX;  // src: GUESS (low)
     float posY = (t * self->unk4C) + self->unk28;  // src: GUESS (low)
-    float posZ = (t * self->unk50) + self->unk2C;  // src: GUESS (low)
+    float posZ = (t * self->unk50) + self->startZ;  // src: GUESS (low)
     *outPos = posX;
     outPos[1] = posY;
     outPos[2] = posZ;
@@ -46,7 +46,7 @@ extern "C" char sub_1408159b0(Struct_140812370* self /* src: GUESS (low) */, Str
         outPos[2] = zAdj;
         *outPos = xAdj;
         return 1;
-    } else if (probe->probeType != 0 || self->unk00 <= probe->coverHeight) {
+    } else if (probe->probeType != 0 || self->coverHeight <= probe->coverHeight) {
         *outAlt = outX;
         outAlt[1] = outPos[1];
         outAlt[2] = outPos[2];
@@ -61,11 +61,11 @@ extern "C" char sub_1408159b0(Struct_140812370* self /* src: GUESS (low) */, Str
         if (t >= (self->unk54 * *(float*)kFloat_0p5_copy3)) {
             altY = dY + self->unk34;
             altZ = dZ + self->unk38;
-            altX = dX + self->unk30;
+            altX = dX + self->endX;
         } else {
             altY = self->unk28 - dY;
-            altZ = self->unk2C - dZ;
-            altX = self->unk24 - dX;
+            altZ = self->startZ - dZ;
+            altX = self->startX - dX;
         }
         *outAlt = offX + altX;
         outAlt[1] = altY + offY;

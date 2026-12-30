@@ -23,22 +23,22 @@ extern "C" void GFxPlaceObject_CheckForCxForm(char* a, long long b);  // 140d451
 extern "C" long long BSScaleform_AppendArrayElement(long long a, char* b);  // 140e0e8c0
 
 extern "C" long long sub_140e0b8d0(GFxSwfLoadContext* self /* src: GUESS (medium) */) {
-    GFxLogBase_LogParse_2b8b0(&(self->unk20), str_PlaceObject);
-    char* target = (char*)self->unk3E8;  // src: GUESS (medium)
+    GFxLogBase_LogParse_2b8b0(&(self->parseLog), str_PlaceObject);
+    char* target = (char*)self->overrideStream;  // src: GUESS (medium)
     if (!target)
-        target = (char*)self->unk48;  // fallback target when +0x3E8 is unset
+        target = (char*)self->ownStream;  // fallback target when +0x3E8 is unset
     long long dataSize = sub_140d456d0(target);  // src: GUESS (medium)
     Struct_140d7fde0* pool = self->inputStream;  // src: GUESS (medium)
     long long size = dataSize;  // src: GUESS (medium)
-    unsigned long long poolFree = pool->unk18;  // src: GUESS (medium)
+    unsigned long long poolFree = pool->freeBytes;  // src: GUESS (medium)
     unsigned long long alignedSize = ((unsigned long long)dataSize + 0x16) & 0xFFFFFFFFFFFFFFF8ULL;  // src: GUESS (medium)
     char* block;  // src: GUESS (medium)
     if (alignedSize > poolFree) {
-        block = (char*)GFxDataAllocator_OverflowAlloc(&pool->unk10, alignedSize);
+        block = (char*)GFxDataAllocator_OverflowAlloc(&pool->nextFree, alignedSize);
     } else {
-        block = (char*)pool->unk10;
-        pool->unk18 = poolFree - alignedSize;
-        pool->unk10 = block + alignedSize;
+        block = (char*)pool->nextFree;
+        pool->freeBytes = poolFree - alignedSize;
+        pool->nextFree = block + alignedSize;
     }
     Struct_140e0b8d0_record* record = (Struct_140e0b8d0_record*)sub_140d3f060(block);  // src: GUESS (medium)
     GFxStream_ReadToBuffer(target, (char*)&record->unk09, size);

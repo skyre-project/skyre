@@ -19,8 +19,8 @@ extern "C" long long* sub_1407e9fd0(Struct_1407e9fd0_list* list /* src: GUESS (m
         Struct_1407e5750* node = (Struct_1407e5750*)list->head;  // src: GUESS (medium)
         if (node) {
             do {
-                ret = (long long*)&node->unk08;
-                node = node->unk08;
+                ret = (long long*)&node->next;
+                node = node->next;
                 *ret = 0;
                 if (destroy) {
                     ret = (long long*)destroy(list->head, arg);

@@ -35,21 +35,21 @@ struct hkpMoppDefaultSplitter : public hkpMoppSplitter {
 
     // flat union member was: const hkpMoppDefaultSplitter_vtbl* vtbl;      // classhdr: vtable access
 
-    void* unk10;                              // 10
+    void* splitSettings;                      // 10  // src: GUESS (confidence: medium) (settings read for pool size and split count)
     void* unk18;                              // 18
-    void* unk20;                              // 20
-    int32_t unk28;                            // 28
+    void* freeInternalNodes;                  // 20  // src: GUESS (confidence: medium) (list of unused internal nodes, built from the node buffer)
+    int32_t freeInternalNodeCount;            // 28  // src: GUESS (confidence: medium) (counts the unused internal nodes, tested for zero)
     unsigned char _pad_2C[0x4];
-    void* unk30;                              // 30
-    int32_t unk38;                            // 38
+    void* freeTerminals;                      // 30  // src: GUESS (confidence: medium) (list of unused terminal nodes, popped when creating one)
+    int32_t freeTerminalCount;                // 38  // src: GUESS (confidence: medium) (counts the unused terminal nodes, decreased per pop)
     unsigned char _pad_3C[0x4];
     void* unk40;                              // 40
-    void* unk48;                              // 48
-    void* unk50;                              // 50
-    void* unk58;                              // 58
-    int32_t unk60;                            // 60
+    void* planeSource;                        // 48  // src: GUESS (confidence: low) (gives plane count and planes, told when nodes run out)
+    void* primitiveSource;                    // 50  // src: GUESS (confidence: medium) (gives primitive count and projects primitives on planes)
+    void* rootNode;                           // 58  // src: GUESS (confidence: medium) (set to the node that has no parent)
+    int32_t planeCount;                       // 60  // src: GUESS (confidence: medium) (loop limit over the splitting planes)
     unsigned char _pad_64[0x4];
-    void* unk68;                              // 68
+    void* splitPlanes;                        // 68  // src: GUESS (confidence: medium) (array of planes indexed by axis, each with a penalty)
     int32_t unk70;                            // 70
     unsigned char _pad_74[0x4];
 
@@ -60,16 +60,16 @@ struct hkpMoppDefaultSplitter : public hkpMoppSplitter {
 static_assert(sizeof(hkpMoppDefaultSplitter) == 0x78, "hkpMoppDefaultSplitter layout");
 static_assert(offsetof(hkpMoppDefaultSplitter, memSizeAndFlags) == 0x08, "hkpMoppDefaultSplitter layout");
 static_assert(offsetof(hkpMoppDefaultSplitter, referenceCount) == 0x0A, "hkpMoppDefaultSplitter layout");
-static_assert(offsetof(hkpMoppDefaultSplitter, unk10) == 0x10, "hkpMoppDefaultSplitter layout");
+static_assert(offsetof(hkpMoppDefaultSplitter, splitSettings) == 0x10, "hkpMoppDefaultSplitter layout");
 static_assert(offsetof(hkpMoppDefaultSplitter, unk18) == 0x18, "hkpMoppDefaultSplitter layout");
-static_assert(offsetof(hkpMoppDefaultSplitter, unk20) == 0x20, "hkpMoppDefaultSplitter layout");
-static_assert(offsetof(hkpMoppDefaultSplitter, unk28) == 0x28, "hkpMoppDefaultSplitter layout");
-static_assert(offsetof(hkpMoppDefaultSplitter, unk30) == 0x30, "hkpMoppDefaultSplitter layout");
-static_assert(offsetof(hkpMoppDefaultSplitter, unk38) == 0x38, "hkpMoppDefaultSplitter layout");
+static_assert(offsetof(hkpMoppDefaultSplitter, freeInternalNodes) == 0x20, "hkpMoppDefaultSplitter layout");
+static_assert(offsetof(hkpMoppDefaultSplitter, freeInternalNodeCount) == 0x28, "hkpMoppDefaultSplitter layout");
+static_assert(offsetof(hkpMoppDefaultSplitter, freeTerminals) == 0x30, "hkpMoppDefaultSplitter layout");
+static_assert(offsetof(hkpMoppDefaultSplitter, freeTerminalCount) == 0x38, "hkpMoppDefaultSplitter layout");
 static_assert(offsetof(hkpMoppDefaultSplitter, unk40) == 0x40, "hkpMoppDefaultSplitter layout");
-static_assert(offsetof(hkpMoppDefaultSplitter, unk48) == 0x48, "hkpMoppDefaultSplitter layout");
-static_assert(offsetof(hkpMoppDefaultSplitter, unk50) == 0x50, "hkpMoppDefaultSplitter layout");
-static_assert(offsetof(hkpMoppDefaultSplitter, unk58) == 0x58, "hkpMoppDefaultSplitter layout");
-static_assert(offsetof(hkpMoppDefaultSplitter, unk60) == 0x60, "hkpMoppDefaultSplitter layout");
-static_assert(offsetof(hkpMoppDefaultSplitter, unk68) == 0x68, "hkpMoppDefaultSplitter layout");
+static_assert(offsetof(hkpMoppDefaultSplitter, planeSource) == 0x48, "hkpMoppDefaultSplitter layout");
+static_assert(offsetof(hkpMoppDefaultSplitter, primitiveSource) == 0x50, "hkpMoppDefaultSplitter layout");
+static_assert(offsetof(hkpMoppDefaultSplitter, rootNode) == 0x58, "hkpMoppDefaultSplitter layout");
+static_assert(offsetof(hkpMoppDefaultSplitter, planeCount) == 0x60, "hkpMoppDefaultSplitter layout");
+static_assert(offsetof(hkpMoppDefaultSplitter, splitPlanes) == 0x68, "hkpMoppDefaultSplitter layout");
 static_assert(offsetof(hkpMoppDefaultSplitter, unk70) == 0x70, "hkpMoppDefaultSplitter layout");

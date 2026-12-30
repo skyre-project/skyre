@@ -401,9 +401,9 @@ bool CameraCaster::Pick(bhkSerializable* owner /* src: GUESS (medium) */, float*
             Struct_14067d590* ps = (Struct_14067d590*)(*(char**)VATS_pInstance);
             Struct_14032f6c0* r = VATS_GetFirstQueuedCommand(ps);
             if (r) {
-                filterId = (r->unk0C);
+                filterId = (r->targetHandle);
             } else {
-                TESObjectREFR* rdx = (TESObjectREFR*)ps->unk98;  // src: GUESS (confidence: medium) (read off the code: rdx -> TESObjectREFR)
+                TESObjectREFR* rdx = (TESObjectREFR*)ps->target;  // src: GUESS (confidence: medium) (read off the code: rdx -> TESObjectREFR)
                 unsigned tmp;
                 if (rdx && (rdx->_refCount & 0x3ff) == 0) {
                     filterId = *(int*)BSUntypedPointerHandle_16_10_hNull;

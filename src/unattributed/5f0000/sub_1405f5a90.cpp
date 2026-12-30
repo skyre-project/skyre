@@ -24,7 +24,7 @@ extern "C" unsigned long long sub_1405f5a90(Struct_1405f3c30* obj /* src: GUESS 
         if (result == -1LL) {
             BNETRequester_QueueRequestResponse(obj, requestId, 0, 2);
         } else {
-            BNETRequestList_AddWithValue(&obj->unk08, requestId, 0, (void*)result, extra);
+            BNETRequestList_AddWithValue(&obj->pendingRequests, requestId, 0, (void*)result, extra);
         }
         return ret;  // src: GUESS (low)
     } else {

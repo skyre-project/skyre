@@ -6,28 +6,28 @@
 
 extern "C" Struct_1404a5840* sub_1404a5840(Struct_1404a5840* self /* src: GUESS (medium) */, Struct_1404a5840_1* src /* src: GUESS (medium) */) {
     unsigned char newType = *(const unsigned char*)src;  // src: GUESS (medium)
-    unsigned char curType = self->unk00;  // src: GUESS (medium)
+    unsigned char curType = self->targetType;  // src: GUESS (medium)
     if (curType != newType) {
         // a type change resets the payload at +8 to the default for the new type
-        self->unk00 = newType;
+        self->targetType = newType;
         curType = newType;
         switch (newType) {
         case 0:
         case 2:
         case 6:
-            *(unsigned int*)&self->unk08 = 0;
+            *(unsigned int*)&self->target = 0;
             curType = newType;
             break;
         case 1:
-            self->unk08 = 0;
+            self->target = 0;
             curType = newType;
             break;
         case 4:
-            *(unsigned int*)&self->unk08 = 0xFFFFFFFFu;
+            *(unsigned int*)&self->target = 0xFFFFFFFFu;
             curType = newType;
             break;
         case 5:
-            *(unsigned int*)&self->unk08 = 0xFFFFFFFFu;
+            *(unsigned int*)&self->target = 0xFFFFFFFFu;
             curType = newType;
             break;
         default:
@@ -41,15 +41,15 @@ extern "C" Struct_1404a5840* sub_1404a5840(Struct_1404a5840* self /* src: GUESS 
     case 0:
     case 1:
     case 3:
-        self->unk08 = src->unk04;
+        self->target = src->unk04;
         break;
     case 2:
     case 4:
     case 5:
-        *(unsigned int*)&self->unk08 = src->unk04;
+        *(unsigned int*)&self->target = src->unk04;
         break;
     case 6:
-        self->unk08 = 0;
+        self->target = 0;
         break;
     default:
         break;

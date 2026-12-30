@@ -23,7 +23,7 @@ struct Struct_140a6de20 {
     uint64_t unk40;                           // 40  std::uint64_t
     uint32_t unk48;                           // 48  std::uint32_t
     unsigned char _pad_4C[0x4];
-    uint64_t unk50;                           // 50  std::uint64_t
+    uint64_t fileNames;                       // 50  std::uint64_t  // src: GUESS (confidence: medium) (array of strings, searched for one with a plugin file extension)
     uint32_t unk58;                           // 58  std::uint32_t
     unsigned char _pad_5C[0x4];
     uint32_t unk60;                           // 60  std::uint32_t
@@ -43,7 +43,7 @@ static_assert(offsetof(Struct_140a6de20, unk28) == 0x28, "Struct_140a6de20 layou
 static_assert(offsetof(Struct_140a6de20, unk30) == 0x30, "Struct_140a6de20 layout");
 static_assert(offsetof(Struct_140a6de20, unk40) == 0x40, "Struct_140a6de20 layout");
 static_assert(offsetof(Struct_140a6de20, unk48) == 0x48, "Struct_140a6de20 layout");
-static_assert(offsetof(Struct_140a6de20, unk50) == 0x50, "Struct_140a6de20 layout");
+static_assert(offsetof(Struct_140a6de20, fileNames) == 0x50, "Struct_140a6de20 layout");
 static_assert(offsetof(Struct_140a6de20, unk58) == 0x58, "Struct_140a6de20 layout");
 static_assert(offsetof(Struct_140a6de20, unk60) == 0x60, "Struct_140a6de20 layout");
 static_assert(offsetof(Struct_140a6de20, unk68) == 0x68, "Struct_140a6de20 layout");

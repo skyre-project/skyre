@@ -100,18 +100,18 @@ extern "C" char sub_140456710(Opaque_140456710_self* table /* src: GUESS (medium
             BSTScatterTable_Grow_5b3c0(table);
             continue;
         }
-        int mask = self_->unk04 - 1;  // src: GUESS (medium)
+        int mask = self_->bucketCount - 1;  // src: GUESS (medium)
         Struct_140456710_bucket* bucket = (Struct_140456710_bucket*)&((Struct_140456710_new_node_el*)nodes)[(hash & (unsigned)mask)];  // src: GUESS (medium)
         if (bucket->next) {
-            Struct_140456710_node* node = (Struct_140456710_node*)&((Struct_140456710_new_node_el*)nodes)[(hash & (unsigned)(self_->unk04 - 1))];  // src: GUESS (medium)
+            Struct_140456710_node* node = (Struct_140456710_node*)&((Struct_140456710_new_node_el*)nodes)[(hash & (unsigned)(self_->bucketCount - 1))];  // src: GUESS (medium)
             do {
                 if (node->key == (void*)key_ptr->data) {
                     node->unk08 = value_ptr->unk00;
                     return 1;
                 }
                 node = node->next;
-            } while ((char*)node != (char*)self_->unk10);
-            int free_count = self_->unk08;  // src: GUESS (medium)
+            } while ((char*)node != (char*)self_->endMarker);
+            int free_count = self_->freeCount;  // src: GUESS (medium)
             Struct_140456710_new_node* new_node = 0;  // src: GUESS (medium)
             if (!free_count) {
                 BSTScatterTable_Grow_5b3c0(table);
@@ -127,10 +127,10 @@ extern "C" char sub_140456710(Opaque_140456710_self* table /* src: GUESS (medium
                     cand = (Struct_140456710_cand*)new_node;
                 new_node = (Struct_140456710_new_node*)cand;
             } while (!cand);
-            self_->unk08 = free_count - 1;
+            self_->freeCount = free_count - 1;
             unsigned key_buf[14];  // src: GUESS (medium)
             BSCRC32_CRC_8Bytes(key_buf, bucket->key);
-            Struct_140456710_prev_head* prev_head = (Struct_140456710_prev_head*)&((Struct_140456710_new_node_el*)nodes)[(key_buf[0] & (unsigned)(self_->unk04 - 1))];  // src: GUESS (medium)
+            Struct_140456710_prev_head* prev_head = (Struct_140456710_prev_head*)&((Struct_140456710_new_node_el*)nodes)[(key_buf[0] & (unsigned)(self_->bucketCount - 1))];  // src: GUESS (medium)
             if ((char*)bucket == (char*)prev_head) {
                 char* next = (char*)bucket->next;  // src: GUESS (medium)
                 BSFixedString_ctor_b1040(new_node, key_ptr);
@@ -144,17 +144,17 @@ extern "C" char sub_140456710(Opaque_140456710_self* table /* src: GUESS (medium
                 *(__m128i*)new_node = *(__m128i*)bucket;
                 *(void**)&new_node->next = bucket->next;
                 prev_head->next = (char*)new_node;
-                char* head = (char*)self_->unk10;  // src: GUESS (medium)
+                char* head = (char*)self_->endMarker;  // src: GUESS (medium)
                 BSFixedString_ctor_b1040(bucket, key_ptr);
                 bucket->unk08 = value_ptr->unk00;
                 *(char**)&bucket->next = head;
             }
         } else {
-            char* head = (char*)self_->unk10;  // src: GUESS (medium)
+            char* head = (char*)self_->endMarker;  // src: GUESS (medium)
             BSFixedString_ctor_b1040(bucket, key_ptr);
             bucket->unk08 = value_ptr->unk00;
             *(char**)&bucket->next = head;
-            --*(int*)&self_->unk08;
+            --*(int*)&self_->freeCount;
         }
         return 1;
     }

@@ -45,39 +45,39 @@ extern "C" unsigned char sub_1414c8db0(Struct_141498fc0* self /* src: GUESS (med
     unsigned char parseFlag;  // src: GUESS (medium)
     Struct_141499650* newNode;  // src: GUESS (medium)
 
-    if (self->unk10 == nullptr) {
-        Struct_141499650* freeNode = (Struct_141499650*)self->unk18;  // src: GUESS (medium)
+    if (self->root == nullptr) {
+        Struct_141499650* freeNode = (Struct_141499650*)self->freeNodes;  // src: GUESS (medium)
         if (freeNode) {
-            self->unk18 = freeNode->unk20;
+            self->freeNodes = freeNode->children;
             node = freeNode;
         } else {
             node = (Struct_141499650*)((NodeAllocFn_1414c8db0)AllocateFromScrapHeap)((char*)self, (char*)0x80);
-            *(int*)&self->unk0C += 8;
+            *(int*)&self->allocatedSize += 8;
         }
-        node->unk68 = 0;
-        self->unk10 = node;
-        node->unk20 = 0;
+        node->keyCount = 0;
+        self->root = node;
+        node->children = 0;
     }
-    cursorNode = (unsigned int*)self->unk10;
+    cursorNode = (unsigned int*)self->root;
     scratchPtr = &scratchByte;
     outValue = 0;
     hasOutput = 0;
     stepCount = 1;
     parseFlag = BTree_InsertRecursive(self, cursorNode, &hasOutput, &o, keyPair, keyPair, &scratchPtr, false);  // src: GUESS (low)
     if (hasOutput) {
-        newNode = (Struct_141499650*)*(char**)&self->unk18;
+        newNode = (Struct_141499650*)*(char**)&self->freeNodes;
         if (newNode) {
-            self->unk18 = newNode->unk20;
+            self->freeNodes = newNode->children;
         } else {
             newNode = (Struct_141499650*)((NodeAllocFn_1414c8db0)AllocateFromScrapHeap)((char*)self, (char*)0x80);
-            *(int*)&self->unk0C += 8;
+            *(int*)&self->allocatedSize += 8;
         }
-        newNode->unk68 = 1;
-        newNode->unk20 = cursorNode;
+        newNode->keyCount = 1;
+        newNode->children = cursorNode;
         newNode->unk00 = outKey;
         newNode->unk28 = outValue;
-        self->unk10 = newNode;
+        self->root = newNode;
     }
-    *(int*)&self->unk08 += stepCount;
+    *(int*)&self->count += stepCount;
     return parseFlag;  // src: GUESS (low)
 }

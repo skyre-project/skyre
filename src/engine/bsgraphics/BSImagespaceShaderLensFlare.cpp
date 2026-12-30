@@ -244,11 +244,11 @@ void BSImagespaceShaderLensFlare::ShutdownLensFlare() {
     Struct_140419fa0* container = (Struct_140419fa0*)g_pArrayObj;  // src: GUESS (low) global container with array at +8 and count at +0x18
     if (g_pArrayObj) {
         char* iter = 0;  // src: GUESS (low) iterator over container items
-        if (container->unk18)
-            iter = (char*)container->unk08;
+        if (container->count)
+            iter = (char*)container->entries;
         for (;;) {
-            size_t count = container->unk18;  // src: GUESS (low) item count
-            char* end = (unsigned)count ? (char*)&((unsigned long long*)container->unk08)[count] : 0;  // src: GUESS (low) end sentinel
+            size_t count = container->count;  // src: GUESS (low) item count
+            char* end = (unsigned)count ? (char*)&((unsigned long long*)container->entries)[count] : 0;  // src: GUESS (low) end sentinel
             if (iter == end)
                 break;
             Opaque_14152f670_ref* ref = (Opaque_14152f670_ref*)((Struct_14152f670_iter*)(*(char**)iter))->unk40;  // src: GUESS (low) per-item ref at +0x40

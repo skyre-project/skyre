@@ -22,8 +22,8 @@ struct GVClass_141a9ca20 {
     };
     unsigned char _pad_8[0x8];
     void* unk10;                              // 10
-    ScaleformMovieLoadState* unk18;           // 18
-    void* unk20;                              // 20
+    ScaleformMovieLoadState* loadState;       // 18  // src: GUESS (confidence: medium) (movie load state used by the text drawing object)
+    void* heap;                               // 20  // src: GUESS (confidence: medium) (memory heap released with the object when it is owned)
     char unk28;                               // 28
     unsigned char _pad_29[0x7];
 };
@@ -31,6 +31,6 @@ struct GVClass_141a9ca20 {
 static_assert(sizeof(GVClass_141a9ca20) == 0x30, "GVClass_141a9ca20 layout");
 static_assert(offsetof(GVClass_141a9ca20, __vftable) == 0x00, "GVClass_141a9ca20 layout");
 static_assert(offsetof(GVClass_141a9ca20, unk10) == 0x10, "GVClass_141a9ca20 layout");
-static_assert(offsetof(GVClass_141a9ca20, unk18) == 0x18, "GVClass_141a9ca20 layout");
-static_assert(offsetof(GVClass_141a9ca20, unk20) == 0x20, "GVClass_141a9ca20 layout");
+static_assert(offsetof(GVClass_141a9ca20, loadState) == 0x18, "GVClass_141a9ca20 layout");
+static_assert(offsetof(GVClass_141a9ca20, heap) == 0x20, "GVClass_141a9ca20 layout");
 static_assert(offsetof(GVClass_141a9ca20, unk28) == 0x28, "GVClass_141a9ca20 layout");

@@ -162,12 +162,12 @@ extern "C" bool sub_1414aa500(CompiledScriptStringTable* strtab, Store* store, i
         arena = (char*)arenaBlock;
         if (arenaBlock) {
             MemoryManager_GetThreadScrapHeap_e3f00(arenaBlock);
-            *(unsigned long long*)&((Struct_14124fc10*)arenaBlock)->unk08 = 0;
-            *(unsigned long long*)&((Struct_14124fc10*)arenaBlock)->unk10 = (unsigned long long)(arenaBlock + 1);
-            *(unsigned long long*)&((Struct_14124fc10*)arenaBlock)->unk18 = 0;
-            *(unsigned long long*)&((Struct_14124fc10*)arenaBlock)->unk20 = 0;
-            *(unsigned long long*)&((Struct_14124fc10*)arenaBlock)->unk28 = 0;
-            *(unsigned long long*)&((Struct_14124fc10*)arenaBlock)->unk30 = 0;
+            *(unsigned long long*)&((Struct_14124fc10*)arenaBlock)->firstBlock = 0;
+            *(unsigned long long*)&((Struct_14124fc10*)arenaBlock)->tailLink = (unsigned long long)(arenaBlock + 1);
+            *(unsigned long long*)&((Struct_14124fc10*)arenaBlock)->currentBlock = 0;
+            *(unsigned long long*)&((Struct_14124fc10*)arenaBlock)->freeBlocks = 0;
+            *(unsigned long long*)&((Struct_14124fc10*)arenaBlock)->nextSlot = 0;
+            *(unsigned long long*)&((Struct_14124fc10*)arenaBlock)->firstItem = 0;
             ((Struct_1414aa500_arenaBlock*)arenaBlock)->unk38 = 0;
         } else {
             arena = 0;

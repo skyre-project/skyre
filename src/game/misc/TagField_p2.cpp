@@ -91,21 +91,21 @@ long long TagField::AddTaggedNode(char* str) {
     Vec4 initVec = *(Vec4*)kVec4_0_0_1200_80;  // src: GUESS (low) (default vector copied into node)
     UI_tag_SetRect((UI_tag*)node, &initVec);
     Struct_14160b470* subsystem = (Struct_14160b470*)node->subsystem;  // src: GUESS (low) (sub-object at node+0x58)
-    if (subsystem->unkA8 != *(float*)kFloat_60) {
-        Opaque_14160b470_prev* prev = (Opaque_14160b470_prev*)subsystem->unkD8;  // src: GUESS (low) (previously held pointer, freed before reset)
+    if (subsystem->fontSize != *(float*)kFloat_60) {
+        Opaque_14160b470_prev* prev = (Opaque_14160b470_prev*)subsystem->cachedLayout;  // src: GUESS (low) (previously held pointer, freed before reset)
         if (prev)
             GRefCountNTSImpl_Release(prev);
-        subsystem->unkD8 = 0;
-        *(unsigned int*)&subsystem->unkA8 = 0x42700000u;
+        subsystem->cachedLayout = 0;
+        *(unsigned int*)&subsystem->fontSize = 0x42700000u;
     }
     UI_tag_SetText((UI_tag*)node, text);
     long long result = 0;  // src: GUESS (high) (return value, 0 unless list insert path fails)
-    char* end = (char*)this->unk60;  // src: GUESS (medium) (end-of-list slot)
-    if ((char*)this->unk68 == end) {
-        result = std_vector_EmplaceReallocate_391c0(&this->unk58, end, &nodeKey);
+    char* end = (char*)this->tagsEnd;  // src: GUESS (medium) (end-of-list slot)
+    if ((char*)this->tagsCapacityEnd == end) {
+        result = std_vector_EmplaceReallocate_391c0(&this->tagsBegin, end, &nodeKey);
     } else {
         *(char**)end = (char*)node;
-        *(unsigned long long*)&this->unk60 += 8;
+        *(unsigned long long*)&this->tagsEnd += 8;
     }
     return result;
 }

@@ -10,10 +10,10 @@
 
 
 struct Struct_14154b6a0 {
-    uint64_t unk00;                           // 00  std::uint64_t
-    void* unk08;                              // 08
+    uint64_t graphicsBuffer;                  // 00  std::uint64_t  // src: GUESS (confidence: medium) (checked before the constant buffer is mapped, like its named twin)
+    void* mappedConstants;                    // 08  // src: GUESS (confidence: medium) (shader constants are written through it before drawing)
 };
 
 static_assert(sizeof(Struct_14154b6a0) == 0x10, "Struct_14154b6a0 layout");
-static_assert(offsetof(Struct_14154b6a0, unk00) == 0x00, "Struct_14154b6a0 layout");
-static_assert(offsetof(Struct_14154b6a0, unk08) == 0x08, "Struct_14154b6a0 layout");
+static_assert(offsetof(Struct_14154b6a0, graphicsBuffer) == 0x00, "Struct_14154b6a0 layout");
+static_assert(offsetof(Struct_14154b6a0, mappedConstants) == 0x08, "Struct_14154b6a0 layout");

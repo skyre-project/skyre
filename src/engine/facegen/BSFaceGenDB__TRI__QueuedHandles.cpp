@@ -292,7 +292,7 @@ void BSFaceGenDB__TRI__QueuedHandles::AddTRIEntry(void* slot__p, bool flag /* sr
             ++this->unk50;
         return;
     }
-    volatile long* rc = (volatile long*)&((Struct_14042d8f0*)entry)->unk0C;  // src: GUESS (medium)
+    volatile long* rc = (volatile long*)&((Struct_14042d8f0*)entry)->stateAndRefCount;  // src: GUESS (medium)
     long cur = *rc;  // src: GUESS (medium)
     for (;;) {
         long seen = cur;  // src: GUESS (low)

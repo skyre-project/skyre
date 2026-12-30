@@ -239,13 +239,13 @@ unsigned long long CombatGroup::AddMember(TESObjectREFR* newObj /* src: GUESS (m
 
     unsigned* lock = (unsigned*)((Struct_140818d00*)this) + 0x58;  // src: GUESS (medium) -- lock at +0x160
     BSReadWriteLock_LockForRead(lock);
-    unsigned entryCount = ((Struct_140818d00*)this)->unk18;  // src: GUESS (medium) -- record count
+    unsigned entryCount = ((Struct_140818d00*)this)->targetCount;  // src: GUESS (medium) -- record count
     if (entryCount != 0) {
         long long recordOff = 0;  // src: GUESS (medium) -- byte offset, stride 0xa8
         unsigned index = 0;  // src: GUESS (high)
         do {
             unsigned scanId[2];  // src: GUESS (medium) -- record id key
-            scanId[0] = *(unsigned*)(recordOff + (long long)((Struct_140818d00*)this)->unk08);
+            scanId[0] = *(unsigned*)(recordOff + (long long)((Struct_140818d00*)this)->targets);
             Actor* scanObj = 0;  // src: GUESS (medium) -- resolved record [retyped scanObj -> Actor: GUESS (confidence: low), read off the code]
             BSPointerHandleManagerInterface_GetSmartPointer_8ff80(scanId, &scanObj);
             long long scanRef = (long long)scanObj;  // src: GUESS (medium)
@@ -273,9 +273,9 @@ unsigned long long CombatGroup::AddMember(TESObjectREFR* newObj /* src: GUESS (m
     struct {
         void* vt;
         unsigned* arr;
-    } functor = {vtbl_1417e16e8, (unsigned int*)&((Struct_140818d00*)this)->unk20};  // src: GUESS (medium) -- array allocator functor
+    } functor = {vtbl_1417e16e8, (unsigned int*)&((Struct_140818d00*)this)->members};  // src: GUESS (medium) -- array allocator functor
     unsigned newIndex = BSTArrayBase_AddUninitialized(&((Struct_140818d00*)this)->unk30, &functor, ((unsigned*)((Struct_140818d00*)this))[10], 0xc);  // src: GUESS (medium) -- appended slot
-    long long entries = (long long)((Struct_140818d00*)this)->unk20;  // src: GUESS (medium) -- record array base
+    long long entries = (long long)((Struct_140818d00*)this)->members;  // src: GUESS (medium) -- record array base
     unsigned long long slot = newIndex;  // src: GUESS (medium)
     *(unsigned*)&((Struct_140818d00_unk20_el*)entries)[slot].unk00 = handle;
     *(unsigned*)&((Struct_140818d00_unk20_el*)entries)[slot].unk04 = 0xbf800000;  // -1.0f
@@ -320,27 +320,27 @@ void CombatGroup::RemoveMember(Actor* ref /* src: GUESS (medium) reference being
         BSPointerHandleManager_GetHandle(&newHandle, ref);
         refHandle = newHandle;
     }
-    u32 count = self->unk30;  // src: GUESS (medium) handle-list count
+    u32 count = self->memberCount;  // src: GUESS (medium) handle-list count
     u32 recordIdx = 0;  // src: GUESS (low) scan position in the record array
     for (u32 idx = 0; idx < count; ++idx) {  // src: GUESS (medium) index of the matched entry
-        if (*(u32*)((char*)&((Struct_140819190_unk20_el*)(*(char**)&self->unk20))[(u64)idx] + 0) == refHandle) {
+        if (*(u32*)((char*)&((Struct_140819190_unk20_el*)(*(char**)&self->members))[(u64)idx] + 0) == refHandle) {
             CombatManager_NotifyCombatGroupRemovedMember((*(void**)&pCombatManager), self, ref);
-            u32 size = self->unk30;  // src: GUESS (medium) list size before removal
+            u32 size = self->memberCount;  // src: GUESS (medium) list size before removal
             u32 rest = size - idx - 1;  // src: GUESS (medium) entries after the match
             u32 cnt = 1;  // src: GUESS (medium) number of entries removed
             if (rest < cnt) cnt = rest;
-            BSTArrayBase_MoveItems(&self->unk30, ((void*)self->unk20), idx, size - cnt, cnt, 0xc);
-            --self->unk30;
+            BSTArrayBase_MoveItems(&self->memberCount, ((void*)self->members), idx, size - cnt, cnt, 0xc);
+            --self->memberCount;
             _ReadWriteBarrier();
-            u32 left = self->unk30;  // src: GUESS (medium) remaining count
+            u32 left = self->memberCount;  // src: GUESS (medium) remaining count
             if (self->refHandle == refHandle) {
                 self->refHandle = 0;
                 _ReadWriteBarrier();
-                left = self->unk30;
+                left = self->memberCount;
             }
             if (left != 0) {
-                for (; recordIdx < self->unk18; ++recordIdx) {
-                    Struct_140819190_entry* entry = &((Struct_140819190_entry*)self->unk08)[(u64)recordIdx];  // src: GUESS (medium) 0xa8-byte record
+                for (; recordIdx < self->targetCount; ++recordIdx) {
+                    Struct_140819190_entry* entry = &((Struct_140819190_entry*)self->targets)[(u64)recordIdx];  // src: GUESS (medium) 0xa8-byte record
                     if ((u32)entry->unkA0 == refHandle) entry->unkA0 = (*(u32*)&BSUntypedPointerHandle_16_10_hNull);
                 }
             }

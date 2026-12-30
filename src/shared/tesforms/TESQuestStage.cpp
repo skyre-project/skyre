@@ -116,7 +116,7 @@ unsigned char TESQuestStage::SetDone(TESForm* form /* src: GUESS (medium) */, un
                 cursor = (Struct_1403e19b0_cursor*)cursor->next;
                 if (node) {
                     if (logMask)
-                        BGSStoryTeller_AddWaitingStageForQuest(BGSStoryTeller_pInstance, form->formID, *(unsigned short*)linkHeader, node->unk15);
+                        BGSStoryTeller_AddWaitingStageForQuest(BGSStoryTeller_pInstance, form->formID, *(unsigned short*)linkHeader, node->itemIndex);
                     TESQuestStageItem_Resolve(node, handlerArg);
                     anyHandled = 1;
                 }

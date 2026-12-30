@@ -79,7 +79,7 @@ extern "C" char sub_1412086d0(BSPathBuilder* self, Struct_141207fd0* queryPos /*
     CombatNavmeshSearchT* nav = 0;  // src: GUESS (medium)
     if (!BSPathingQueue_GetFirst((char*)BSPathingLocation_GetBestNavMeshInfo((char*)loc), (char*)&nav))
         return 0;
-    if ((unsigned char)loc->unk2B & 2) {
+    if ((unsigned char)loc->locationFlags & 2) {
         float* lp = (float*)BSPathingLocation_GetBestNavMeshInfo((char*)loc);  // src: GUESS (medium)
         float dz = pos->unk08 - lp[3];  // src: GUESS (medium)
         float dy = pos->unk04 - lp[2];  // src: GUESS (medium)

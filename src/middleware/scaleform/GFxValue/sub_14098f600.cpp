@@ -133,7 +133,7 @@ extern "C" void sub_14098f600(Struct_14098f600_self* self, Struct_14098f170* sou
     flags.type = 0;
 
     // movie->CreateObject(&entry, nullptr, nullptr, 0)
-    void* movie = source->unk00;
+    void* movie = source->movieView;
     (*(void (**)(void*, GFxValue*, void*, void*, unsigned))(*(char**)movie + 0x68))(movie, &entry, nullptr, nullptr, 0);
 
     {
@@ -167,6 +167,6 @@ extern "C" void sub_14098f600(Struct_14098f600_self* self, Struct_14098f170* sou
             resp.count = 2;
             *(GFxValue*)&resp.args[1] = arg;
         }
-        FxValue_AssignAndInvokeCall(source->unk00, "onFillCharacterListComplete", &resp);
+        FxValue_AssignAndInvokeCall(source->movieView, "onFillCharacterListComplete", &resp);
     }
 }

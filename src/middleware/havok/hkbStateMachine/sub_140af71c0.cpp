@@ -136,7 +136,7 @@ __forceinline Transition* lookup(char* sm, char* graph, short state, short idx, 
 __forceinline char* stateGen(char* sm, int idx) { return ((Struct_stateGen_idx*)(((char**)((hkbStateMachine*)sm)->states.data)[idx]))->unk58; }
 }
 extern "C" void sub_140af71c0(hkbStateMachine* self, Struct_140c40020* ctx, Ref* ref, bool flag) {
-    Struct_140af71c0_graph* graph = ((Struct_140af71c0_unk00*)ctx->unk00)->behaviorGraph;
+    Struct_140af71c0_graph* graph = ((Struct_140af71c0_unk00*)ctx->character)->behaviorGraph;
     if (lookup((char*)self, (char*)graph, ref->fromState, ref->transition, ref->smId)->flags & 0x2000) {
         Struct_140af71c0_sm* sm;
         int startId;
@@ -219,8 +219,8 @@ extern "C" void sub_140af71c0(hkbStateMachine* self, Struct_140c40020* ctx, Ref*
     hkbStateMachine_setStateInternal(self, toState, flag, ctx, viaTransition);
 done:
     *(unsigned char*)&self->stateOrTransitionChanged = 1;
-    Struct_140af4600* g = (Struct_140af4600*)((Struct_140af71c0_unk00*)ctx->unk00)->behaviorGraph;
+    Struct_140af4600* g = (Struct_140af4600*)((Struct_140af71c0_unk00*)ctx->character)->behaviorGraph;
     g->unk12E = (g->unk12E != 0) | 1;
-    ctx->unk30 = 1;
+    ctx->transitionFlags = 1;
     self->delayedTransitions.size = 0;
 }

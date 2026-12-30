@@ -58,7 +58,7 @@ extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 // static
 void MagicUtilities::SendSwitchRaceComplete(Actor* self) {
     SKD_FN(1405d56c0);
-    if (self->unk27B & 1) {
+    if (self->raceSwitchFlags & 1) {
         char scratch[8];  // src: GUESS (low) (scratch buffer passed to sub_1402f60c0)
         // sub_1402f60c0 returns an object that is then turned into a smart pointer
         Opaque_1405d56c0_smartObj* smartObj = (Opaque_1405d56c0_smartObj*)self->GetHandle((unsigned*)scratch);  // src: GUESS (medium) (result of sub_1402f60c0)
@@ -81,6 +81,6 @@ void MagicUtilities::SendSwitchRaceComplete(Actor* self) {
             tableRef.p = ptrRef.p;
             BSTEventSource_SendEvent_d61c0(g_MagicUtilities_SendSwitchRaceComplete_data, &tableRef.p);
         }
-        self->unk27B &= 0xFE;  // clear the flag bit0
+        self->raceSwitchFlags &= 0xFE;  // clear the flag bit0
     }
 }

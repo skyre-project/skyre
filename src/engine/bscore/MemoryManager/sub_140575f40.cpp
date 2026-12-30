@@ -25,7 +25,7 @@ extern "C" int DAT_14369ac98;
 extern "C" void sub_140575f40(Struct_140575240* recordTable /* src: GUESS (medium) */, unsigned index /* src: GUESS (medium) */, unsigned count /* src: GUESS (medium) */) {
     if (count) {
         try {
-            Struct_140575f40_record* record = (Struct_140575f40_record*)((char*)recordTable->unk00 + ((unsigned long long)index << 6) + 0x28);  // src: GUESS (medium)
+            Struct_140575f40_record* record = (Struct_140575f40_record*)((char*)recordTable->records + ((unsigned long long)index << 6) + 0x28);  // src: GUESS (medium)
             unsigned remaining = count;  // src: GUESS (high)
             do {
                 Opaque_140575f40_slot* slot = (Opaque_140575f40_slot*)record->unk10;  // src: GUESS (medium)

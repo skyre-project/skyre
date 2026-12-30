@@ -150,30 +150,30 @@ extern "C" void* sub_141530f10(Struct_141530e60* self /* src: GUESS (high) */, B
         if (iVolumetricLightingQuality_Display < 3)
             lvl = iVolumetricLightingQuality_Display;
         Struct_141530f10_rec* rec = (Struct_141530f10_rec*)&((Struct_141530f10_g_BSVolumetricLightingEffect_Initialize_double_el*)(&g_BSVolumetricLightingEffect_Initialize_double))[lvl];  // src: GUESS (medium)
-        self->unk30 = rec->dimensions;
-        self->unk38 = rec->depth;
+        self->gridWidthHeight = rec->dimensions;
+        self->gridDepth = rec->depth;
         RegisterVolumetricLightingConstants(self);
-        self->unk78 = BSGraphics_Renderer_SetShaders(BSGraphics_gRenderer, 0x1000, "Volumetric Lighting Repartition", 2, 0x29);
-        self->unk80 = BSGraphics_Renderer_SetShaders(BSGraphics_gRenderer, 0x1000, "Volumetric Lighting Inverse Repartition", 2, 0x29);
+        self->repartitionTexture = BSGraphics_Renderer_SetShaders(BSGraphics_gRenderer, 0x1000, "Volumetric Lighting Repartition", 2, 0x29);
+        self->inverseRepartitionTexture = BSGraphics_Renderer_SetShaders(BSGraphics_gRenderer, 0x1000, "Volumetric Lighting Inverse Repartition", 2, 0x29);
         EnsureMM();
         BSComputeShader* m = (BSComputeShader*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium)
         BSComputeShader* raymarch = 0;  // src: GUESS (medium)
         BSComputeShader* gen = 0;  // src: GUESS (medium)
         if (m)
             gen = m->Construct("ISVolumetricLightingGenerateCS");
-        self->unk50 = gen;
+        self->generateShader = gen;
         EnsureMM();
         m = (BSComputeShader*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);
         if (m)
             raymarch = m->Construct("ISVolumetricLightingRaymarchCS");
-        self->unk58 = raymarch;
+        self->raymarchShader = raymarch;
         crt_sprintf_s_18990(g_BSVolumetricLightingEffect_Initialize_data, 2, "%i", 3);
         if (ctx && ((Struct_141530f10_ctx*)ctx)->isValid) {
-            BSComputeShader_LoadTechniquesFromStream(self->unk50, ctx);
-            BSComputeShader_LoadTechniquesFromStream(self->unk58, ctx);
+            BSComputeShader_LoadTechniquesFromStream(self->generateShader, ctx);
+            BSComputeShader_LoadTechniquesFromStream(self->raymarchShader, ctx);
         }
-        BSGraphics_FillVolumetricLightingNoise(self, self->unk40, self->unk78);
-        return BSGraphics_FillVolumetricLightingNoise(self, self->unk48, self->unk80);
+        BSGraphics_FillVolumetricLightingNoise(self, self->repartitionFunction, self->repartitionTexture);
+        return BSGraphics_FillVolumetricLightingNoise(self, self->inverseRepartition, self->inverseRepartitionTexture);
     } catch (...) {
         throw;
     }

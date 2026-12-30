@@ -31,29 +31,29 @@ extern "C" __int64 GFxMovieRoot_ActionEntry_delete(Struct_140d40980* self, int v
 
 extern "C" __int64 sub_140d42df0(GFxMovieRoot__ActionQueueType* self, Struct_140d40980* object /* src: GUESS (low) */) {
     object->unk08 = 0;
-    void* unk18 = object->unk18;
+    void* unk18 = object->actionBuffer;
     if (unk18)
         GRefCountNTSImpl_Release(unk18);
-    object->unk18 = 0;
-    void* unk10 = object->unk10;
+    object->actionBuffer = 0;
+    void* unk10 = object->character;
     if (unk10)
         GRefCountNTSImpl_Release(unk10);
-    object->unk10 = 0;
-    char unk40 = object->unk40;
+    object->character = 0;
+    char unk40 = object->weakRefFlags;
     if ((unk40 & 2) == 0) {
-        Struct_140d42df0* unk30 = (Struct_140d42df0*)object->unk30;
+        Struct_140d42df0* unk30 = (Struct_140d42df0*)object->function;
         if (unk30) {
             int functionRefs = unk30->unk10;
             if ((functionRefs & 0x3FFFFFF) != 0) {
                 unk30->unk10 = functionRefs - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)unk30);
-                unk40 = object->unk40;
+                unk40 = object->weakRefFlags;
             }
         }
     }
-    object->unk30 = 0;
+    object->function = 0;
     if ((unk40 & 1) == 0) {
-        Struct_140d42df0_v9* unk38 = (Struct_140d42df0_v9*)object->unk38;
+        Struct_140d42df0_v9* unk38 = (Struct_140d42df0_v9*)object->localFrame;
         if (unk38) {
             int frameRefs = unk38->frameRefs;
             if ((frameRefs & 0x3FFFFFF) != 0) {
@@ -62,7 +62,7 @@ extern "C" __int64 sub_140d42df0(GFxMovieRoot__ActionQueueType* self, Struct_140
             }
         }
     }
-    object->unk38 = 0;
+    object->localFrame = 0;
     GArray_GASValue_Resize(((Struct_140d42df0_a2*)object)->unk50, 0);
     if (self->FreeEntriesCount >= 0x32u)
         return GFxMovieRoot_ActionEntry_delete(object, 1);

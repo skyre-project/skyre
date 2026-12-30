@@ -21,20 +21,20 @@ extern "C" void GFxTextParagraphFormat_FreeTabStops(void* self);  // 140dfeaf0
 extern "C" void sub_140e44b80(void* self, void* allocator, unsigned long long n);
 
 extern "C" void sub_140e44e00(Struct_140e44b80* array /* src: GUESS (medium) */, Opaque_140e44e00_ctx* ctx /* src: GUESS (low) */, unsigned long long newCount /* src: GUESS (high) */) {
-    unsigned long long oldCount = array->unk08;  // src: GUESS (high)
+    unsigned long long oldCount = array->entryCount;  // src: GUESS (high)
     if (newCount >= oldCount) {
-        if (newCount < (unsigned long long)array->unk10) {
-            array->unk08 = newCount;
+        if (newCount < (unsigned long long)array->entryCapacity) {
+            array->entryCount = newCount;
         } else {
             // growth past capacity: reserve with 25% headroom
             sub_140e44b80(array, ctx, newCount + (newCount >> 2));
-            array->unk08 = newCount;
+            array->entryCount = newCount;
         }
     } else {
         u64 remaining = oldCount - newCount;  // src: GUESS (medium)
         if (oldCount != newCount) {
             // shrink: destroy elements from the tail, last to first
-            char* elem = (char*)((Struct_140e44e00_tag*)array->unk00)[oldCount - 1].unk20;  // src: GUESS (medium)
+            char* elem = (char*)((Struct_140e44e00_tag*)array->entries)[oldCount - 1].unk20;  // src: GUESS (medium)
             do {
                 GFxTextParagraphFormat_FreeTabStops(elem + 0x48);
                 GFxTextFormat_dtor(elem);
@@ -43,8 +43,8 @@ extern "C" void sub_140e44e00(Struct_140e44b80* array /* src: GUESS (medium) */,
             } while (remaining);
         }
         // shrink well below capacity: release the excess storage
-        if (newCount < ((unsigned long long)array->unk10 >> 1))
+        if (newCount < ((unsigned long long)array->entryCapacity >> 1))
             sub_140e44b80(array, ctx, newCount);
-        array->unk08 = newCount;
+        array->entryCount = newCount;
     }
 }

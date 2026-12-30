@@ -84,11 +84,11 @@ extern "C" float sub_140c30790(Struct_140c2fc10* fatPair /* src: GUESS (medium) 
     c.m30 = *(__m128*)((Struct_140c30790_a1*)fatPair)->rotationRowX;
     c.m40 = *(__m128*)((Struct_140c30790_a1*)fatPair)->rotationRowY;
     c.m50 = *(__m128*)((Struct_140c30790_a1*)fatPair)->rotationRowZ;
-    c.q[0] = (char*)fatPair->unk00;
-    c.q[1] = (char*)fatPair->unk08;
+    c.q[0] = (char*)fatPair->bodyA;
+    c.q[1] = (char*)fatPair->bodyB;
     c.q[2] = (char*)fatPair->unk10;
-    c.q[3] = (char*)fatPair->unk18;
-    c.q[4] = (char*)fatPair->unk20;
+    c.q[3] = (char*)fatPair->collisionInput;
+    c.q[4] = (char*)fatPair->contactManager;
     c.f70 = fatPair->unk70;
     c.m80 = *(__m128*)((Struct_140c30790_a1*)fatPair)->unk80;
     unsigned char fl = agentState[0xb];

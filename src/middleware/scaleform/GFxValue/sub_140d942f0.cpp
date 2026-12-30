@@ -91,8 +91,8 @@ extern "C" GFxEditTextCharacter* sub_140d942f0(GFxEditTextCharacter* self, float
         return 0;
 
     _mm_storeu_ps(localPoint, _mm_loadu_ps((float*)&self->Matrix_1));
-    unk68 = self->unk68;
-    unk6C = self->unk6C;
+    unk68 = self->matrixScaleY;
+    unk6C = self->matrixTranslateY;
 
     if (GFxASCharacter_IsUsedAsMask(self, 1)) {
         perspective3D = GFxCharacter_GetPerspective3D(self, 1);

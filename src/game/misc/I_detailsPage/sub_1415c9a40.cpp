@@ -23,8 +23,8 @@ extern "C" void sub_1415c9a40(Struct_1415c6540* self /* src: GUESS (medium) */, 
         if (***resolver)
             srcStr = ***resolver;
         BSString_Set_0d710(&nameBuf, srcStr, 0);
-        if (MarketplaceItem_HasID(self->unk68, &nameRef)) {
-            long long scaled = *(long long*)((char*)self->unk68 + 0xb0) * 2;  // src: GUESS (low)
+        if (MarketplaceItem_HasID(self->marketplaceItem, &nameRef)) {
+            long long scaled = *(long long*)((char*)self->marketplaceItem + 0xb0) * 2;  // src: GUESS (low)
             float scaledF = scaled;  // src: GUESS (low)
             if (scaled < 0)
                 scaledF = scaledF + 1.8446744e19f;

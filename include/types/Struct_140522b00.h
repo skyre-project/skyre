@@ -10,10 +10,10 @@
 
 
 struct Struct_140522b00 {
-    void* unk00;                              // 00
-    void* unk08;                              // 08
+    void* waterGeometry;                      // 00  // src: GUESS (confidence: low) (shared object the shapes are added to, builds the water node)
+    void* waterNode;                          // 08  // src: GUESS (confidence: medium) (created water node, detached from the water root before rebuild)
 };
 
 static_assert(sizeof(Struct_140522b00) == 0x10, "Struct_140522b00 layout");
-static_assert(offsetof(Struct_140522b00, unk00) == 0x00, "Struct_140522b00 layout");
-static_assert(offsetof(Struct_140522b00, unk08) == 0x08, "Struct_140522b00 layout");
+static_assert(offsetof(Struct_140522b00, waterGeometry) == 0x00, "Struct_140522b00 layout");
+static_assert(offsetof(Struct_140522b00, waterNode) == 0x08, "Struct_140522b00 layout");

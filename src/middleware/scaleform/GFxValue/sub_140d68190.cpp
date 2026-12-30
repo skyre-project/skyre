@@ -280,7 +280,7 @@ extern "C" void sub_140d68190(GASFnCall* fnCall /* src: GUESS (medium) */) {
                         GASValue_DropRefs((unsigned char*)retVal);
                     *(unsigned char*)retVal = 4;
                     retVal->intValue = 0;
-                    GArrayData_Resize_6d620((long long*)&newArr->unk70, 0);
+                    GArrayData_Resize_6d620((long long*)&newArr->elements, 0);
                     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, pData);
                     goto CLEANUP_SF;
                 }
@@ -297,7 +297,7 @@ extern "C" void sub_140d68190(GASFnCall* fnCall /* src: GUESS (medium) */) {
                     int statId = 0x143;
                     char* mem = (char*)GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, newArr, 0x20, &statId);
                     void* newVal = mem ? GASValue_ctor_0b700(mem, (char*)&v) : nullptr;
-                    uint64_t oldSz = newArr->unk78;
+                    uint64_t oldSz = newArr->elementCount;
                     uint64_t oldCap = newArr->unk80;
                     uint64_t newSz = oldSz + 1;
                     uint64_t newCap;
@@ -310,10 +310,10 @@ extern "C" void sub_140d68190(GASFnCall* fnCall /* src: GUESS (medium) */) {
                             goto STORE_ELEM;
                         newCap = newSz;
                     }
-                    GArrayDataBase_Reserve_6d440(&newArr->unk70, &newArr->unk70, newCap);
+                    GArrayDataBase_Reserve_6d440(&newArr->elements, &newArr->elements, newCap);
                 STORE_ELEM:
-                    void** arrData = (void**)newArr->unk70;
-                    newArr->unk78 = newSz;
+                    void** arrData = (void**)newArr->elements;
+                    newArr->elementCount = newSz;
                     arrData[newSz - 1] = newVal;
                     GASValue_dtor((char*)&v);
                     ++j;
@@ -324,10 +324,10 @@ extern "C" void sub_140d68190(GASFnCall* fnCall /* src: GUESS (medium) */) {
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, pairs.data);
         } else {
             GASArrayObject_ShallowCopyFrom((char*)newArr, (char*)self);
-            uint64_t count = newArr->unk78;
+            uint64_t count = newArr->elementCount;
             if (count) {
                 TempArray slice;
-                slice.data = newArr->unk70;
+                slice.data = newArr->elements;
                 uint64_t sz = (unsigned int)count;
                 Struct_140d68190_sFn* sFn = (Struct_140d68190_sFn*)sf.func.fn;
                 SortFunctor sfCopy;
@@ -355,12 +355,12 @@ extern "C" void sub_140d68190(GASFnCall* fnCall /* src: GUESS (medium) */) {
                 }
             }
             bool dupFound = false;
-            if ((flags & 4) != 0 && *(int*)&newArr->unk78 > i) {
+            if ((flags & 4) != 0 && *(int*)&newArr->elementCount > i) {
                 int64_t off = 8;
-                while (GASArraySortFunctor_Compare(&sf, *(void**)((char*)newArr->unk70 + off - 8), *(void**)((char*)newArr->unk70 + off)) != 0) {
+                while (GASArraySortFunctor_Compare(&sf, *(void**)((char*)newArr->elements + off - 8), *(void**)((char*)newArr->elements + off)) != 0) {
                     ++i;
                     off += 8;
-                    if (i >= *(int*)&newArr->unk78)
+                    if (i >= *(int*)&newArr->elementCount)
                         goto CHECK_DUP;
                 }
                 dupFound = true;
@@ -372,10 +372,10 @@ extern "C" void sub_140d68190(GASFnCall* fnCall /* src: GUESS (medium) */) {
                     GASValue_DropRefs((unsigned char*)retVal);
                 *(unsigned char*)retVal = 4;
                 retVal->intValue = 0;
-                GArrayData_Resize_6d620((long long*)&newArr->unk70, 0);
+                GArrayData_Resize_6d620((long long*)&newArr->elements, 0);
             } else {
                 GASArrayObject_ShallowCopyFrom((char*)self, (char*)newArr);
-                GArrayData_Resize_6d620((long long*)&newArr->unk70, 0);
+                GArrayData_Resize_6d620((long long*)&newArr->elements, 0);
                 GASValue_SetAsObject((char*)(*(int64_t*)&fnCall->Result), (char*)self);
             }
         }

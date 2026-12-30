@@ -140,13 +140,13 @@ extern "C" void sub_1405988a0(Struct_1405869a0* src /* src: GUESS (medium) */, s
         }
     }
 
-    g_BSPlatform_ContentId_2 = src->unk00;
-    g_LoadingProgress_SetCurrentFile_int = src->unk04;
+    g_BSPlatform_ContentId_2 = src->contentKind;
+    g_LoadingProgress_SetCurrentFile_int = src->hasInnerFolder;
 
-    const char* srcName1 = (const char*)src->unk08;  // src: GUESS (medium)
+    const char* srcName1 = (const char*)src->contentName;  // src: GUESS (medium)
     BSString_Set_0d710(&g_LoadingProgress_SetCurrentFile_data, srcName1 ? srcName1 : emptyStr, 0);
 
-    const char* srcName2 = (const char*)src->unk18;  // src: GUESS (medium)
+    const char* srcName2 = (const char*)src->contentPath;  // src: GUESS (medium)
     BSString_Set_0d710(&g_LoadingProgress_SetCurrentFile_data_2, srcName2 ? srcName2 : emptyStr, 0);
 
     g_MissingContent_CancelAndClear_qword_2 = value;

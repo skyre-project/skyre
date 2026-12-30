@@ -127,7 +127,7 @@ extern "C" float* sub_141182310(Struct_141181d70* self /* src: GUESS (high) */,
                                 float scale /* src: GUESS (medium) */,
                                 Struct_141182310_cfgSrc* cfgSrc /* src: GUESS (medium) */) {
     GFxDrawTextManager_CheckFontStatesChange(self);
-    void* heap /* src: GUESS (medium) */ = (self->unk20);
+    void* heap /* src: GUESS (medium) */ = (self->heap);
 
     BaseObj base;
     base.f0 = 1;
@@ -171,7 +171,7 @@ extern "C" float* sub_141182310(Struct_141181d70* self /* src: GUESS (high) */,
     ApplyTextStyle(self, (GFxTextDocView*)textObj, &cfg, &base, &extra);
 
     ArrObj arr;
-    arr.f18 = (long long)((self->unk20));
+    arr.f18 = (long long)((self->heap));
     arr.f0 = 0;
     arr.f8 = 0;
     arr.f10 = 0;

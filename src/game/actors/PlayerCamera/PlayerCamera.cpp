@@ -1197,8 +1197,8 @@ bool PlayerCamera::ApplyCameraCaster(float* cameraPos /* src: GUESS (low) */, bo
             TESObjectREFR* playerRef = (TESObjectREFR*)(cameraTargetRef.p);  // src: GUESS (medium) (camera target ref)
 
             Struct_14067d590* vatsState = (Struct_14067d590*)VATS_pInstance;
-            if ((unsigned int)vatsState->unk20 != 0) {
-                VATSCameraPlaybackState* vatsPlayback = vatsState->unk30;
+            if ((unsigned int)vatsState->mode != 0) {
+                VATSCameraPlaybackState* vatsPlayback = vatsState->cameraShot;
                 Struct_1408fa5d0_v13* vatsRoot;
                 if (vatsPlayback && (vatsRoot = (Struct_1408fa5d0_v13*)vatsPlayback->unk88) != nullptr) {
                     NiObject* vatsNode = (NiObject*)vatsRoot->vatsNode;

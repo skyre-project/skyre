@@ -76,8 +76,8 @@ extern "C" void* hkLifoAllocator_allocateFromNewSlab(Lifo* self, int n0);  // 14
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140adb4d0(Struct_140ad9980* world) {
-    if (((Struct_140adb4d0_unk150*)world->unk150)->count > 0) {
-        unsigned int byteSize = hkMapBase_getSizeInBytesFor(((Struct_140adb4d0_unk140*)world->unk140)->count);
+    if (((Struct_140adb4d0_unk150*)world->sharedEventQueue)->count > 0) {
+        unsigned int byteSize = hkMapBase_getSizeInBytesFor(((Struct_140adb4d0_unk140*)world->workingData)->count);
         hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         int allocBytes = (byteSize + 0x7F) & 0xFFFFFF80;
         unsigned long long current = (unsigned long long)Value->stack.cur;
@@ -89,20 +89,20 @@ extern "C" void sub_140adb4d0(Struct_140ad9980* world) {
         unsigned long long arr[2];
         unsigned long long copy = current;
         hkMapBase_unsigned_long_long_unsigned_long_long_init(arr, (void*)current, byteSize);
-        Struct_140ada580* unk140 = (Struct_140ada580*)world->unk140;
+        Struct_140ada580* unk140 = (Struct_140ada580*)world->workingData;
         int buffer = 0;
-        if (unk140->unk20 > 0) {
+        if (unk140->characterCount > 0) {
             long long pairOff = 0;
             do {
                 hkMapBase_insert_a6a60((Map*)arr, hkContainerHeapAllocator_s_alloc,
-                                       *(unsigned long long*)(pairOff + (unsigned long long)unk140->unk00),
-                                       ((Struct_140adb4d0_unk00*)(*(unsigned long long*)(pairOff + (unsigned long long)unk140->unk00)))->unk80);
-                unk140 = (Struct_140ada580*)world->unk140;
+                                       *(unsigned long long*)(pairOff + (unsigned long long)unk140->contexts),
+                                       ((Struct_140adb4d0_unk00*)(*(unsigned long long*)(pairOff + (unsigned long long)unk140->contexts)))->unk80);
+                unk140 = (Struct_140ada580*)world->workingData;
                 pairOff += 0x50;
                 ++buffer;
-            } while (buffer < unk140->unk20);
+            } while (buffer < unk140->characterCount);
         }
-        hkbSharedEventQueue_transferEvents(world->unk150, arr);
+        hkbSharedEventQueue_transferEvents(world->sharedEventQueue, arr);
         hkMapBase_clearAndDeallocate_a66b0(arr, (Alloc140aa66b0*)hkContainerHeapAllocator_s_alloc);
         unsigned long long startAddr = copy;
         int alignedSize = (byteSize + 0x7F) & 0xFFFFFF80;

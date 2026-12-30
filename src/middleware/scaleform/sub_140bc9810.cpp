@@ -22,21 +22,21 @@ struct LockGuard {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140bc9810(_A0xfa78e63f__GraphPhysicsStepListener* self, float f1, float f2) {
     __declspec(align(16)) char buf[0x8030];
-    if (self->unk10) {
+    if (self->graphCount) {
         LockGuard g;
-        g.p = self->unk08;
-        BSReadWriteLock_LockForRead((unsigned*)self->unk08);
+        g.p = self->lock;
+        BSReadWriteLock_LockForRead((unsigned*)self->lock);
         uint64_t off = 0;
-        for (unsigned i = 0; i < self->unk10; ++i) {
+        for (unsigned i = 0; i < self->graphCount; ++i) {
             void* listedBody = *ARRAY_ELEMENT(void*, &self->unk18, i);
             if (listedBody)
                 BShkbAnimationGraph_DriveRagdollPreStep(listedBody, f1, f2, buf);
         }
-        unsigned trailingCount = self->unk118;
+        unsigned trailingCount = self->overflowGraphCount;
         if (trailingCount) {
             unsigned cnt = trailingCount;
             do {
-                void* trailingBody = *(void**)(off + (uint64_t)self->unk108);
+                void* trailingBody = *(void**)(off + (uint64_t)self->overflowGraphs);
                 if (trailingBody)
                     BShkbAnimationGraph_DriveRagdollPreStep(trailingBody, f1, f2, buf);
                 off += 8;

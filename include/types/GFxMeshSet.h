@@ -47,8 +47,8 @@ struct GFxMeshSet {
     void* Shapes;                             // 80  // src: SCALEFORM_SDK +0x80 (old: unk80)
     uint64_t Shapes_Size;                     // 88  // src: SCALEFORM_SDK +0x88 (old: unk88)
     uint64_t Shapes_Policy_Capacity;          // 90  // src: SCALEFORM_SDK +0x90 (old: unk90)
-    uint64_t unk98;                           // 98
-    void* unkA0;                              // A0
+    uint64_t keyCategory;                     // 98  // src: GUESS (confidence: medium) (stored from the key category and compared with it)
+    void* keyStorage;                         // A0  // src: GUESS (confidence: medium) (allocated memory for keys longer than fourteen bytes)
     GFxCharacter* pInstance;                  // A8  // src: SCALEFORM_SDK (type)
     void* pTexture9Grids;                     // B0  // src: SCALEFORM_SDK +0xB0 (old: unkB0)
     void* pImgAdjustMatrices;                 // B8  // src: SCALEFORM_SDK +0xB8 (old: unkB8)
@@ -82,8 +82,8 @@ static_assert(offsetof(GFxMeshSet, VerticesCache_hData) == 0x78, "GFxMeshSet lay
 static_assert(offsetof(GFxMeshSet, Shapes) == 0x80, "GFxMeshSet layout");
 static_assert(offsetof(GFxMeshSet, Shapes_Size) == 0x88, "GFxMeshSet layout");
 static_assert(offsetof(GFxMeshSet, Shapes_Policy_Capacity) == 0x90, "GFxMeshSet layout");
-static_assert(offsetof(GFxMeshSet, unk98) == 0x98, "GFxMeshSet layout");
-static_assert(offsetof(GFxMeshSet, unkA0) == 0xA0, "GFxMeshSet layout");
+static_assert(offsetof(GFxMeshSet, keyCategory) == 0x98, "GFxMeshSet layout");
+static_assert(offsetof(GFxMeshSet, keyStorage) == 0xA0, "GFxMeshSet layout");
 static_assert(offsetof(GFxMeshSet, pInstance) == 0xA8, "GFxMeshSet layout");
 static_assert(offsetof(GFxMeshSet, pTexture9Grids) == 0xB0, "GFxMeshSet layout");
 static_assert(offsetof(GFxMeshSet, pImgAdjustMatrices) == 0xB8, "GFxMeshSet layout");

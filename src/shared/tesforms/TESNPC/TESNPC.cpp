@@ -1305,7 +1305,7 @@ char TESNPC::SwitchRace(char* newRace /* src: GUESS (medium) */) {
     if (g_pPlayer && npcId == 7) {
         SetAlternateTintingTextureArray((long long)(&g_pPlayer->tintMasks), 0);
         Struct_1403be3c0* p = (Struct_1403be3c0*)GetActiveTintingTextureArray((char*)&g_pPlayer->tintMasks);
-        if (p->unk10 > 0) {
+        if (p->tintMaskCount > 0) {
             char*** tintEntries = (char***)GetActiveTintingTextureArray((char*)&g_pPlayer->tintMasks);
             TESNPC_CalculateBodyTintColor(this, dummy_out, **tintEntries, true, false);
         }

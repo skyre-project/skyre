@@ -15,11 +15,11 @@ struct Struct_1414c2860 {
     unsigned char _pad_28[0x8];
     Struct_1414c2860* unk30;                  // 30
     unsigned char _pad_38[0x30];
-    int32_t unk68;                            // 68  std::int32_t
+    int32_t keyCount;                         // 68  std::int32_t  // src: GUESS (confidence: medium) (number of keys in the tree node, cleared on allocation)
     unsigned char _pad_6C[0x4];
 };
 
 static_assert(sizeof(Struct_1414c2860) == 0x70, "Struct_1414c2860 layout");
 static_assert(offsetof(Struct_1414c2860, unk20) == 0x20, "Struct_1414c2860 layout");
 static_assert(offsetof(Struct_1414c2860, unk30) == 0x30, "Struct_1414c2860 layout");
-static_assert(offsetof(Struct_1414c2860, unk68) == 0x68, "Struct_1414c2860 layout");
+static_assert(offsetof(Struct_1414c2860, keyCount) == 0x68, "Struct_1414c2860 layout");

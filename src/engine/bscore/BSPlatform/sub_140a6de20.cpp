@@ -22,7 +22,7 @@ extern "C" Struct_140a6de20* sub_140a6de20(Struct_140a6de20* dst /* src: GUESS (
     if (src->unk40)
         str40 = (char*)src->unk40;
     BSString_Set_0d710(&dst->unk40, str40, 0);
-    BSTArray_BSFixedString_assign(&src->unk50, &dst->unk50);
+    BSTArray_BSFixedString_assign(&src->fileNames, &dst->fileNames);
     self_->unk68 = src->unk68;
     self_->unk70 = src->unk70;
     return dst;

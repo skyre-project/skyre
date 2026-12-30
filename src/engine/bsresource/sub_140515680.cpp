@@ -49,7 +49,7 @@ L_retry:  // somebody else changed the word meanwhile: from the start
                 }
                 continue;
             } else {
-                if (self->unk160 == nullptr)
+                if (self->streamLocation == nullptr)
                     return 1;
                 lockWord = _InterlockedCompareExchange((volatile long*)&lockObj->lockWord, 0x10000001, 1);
                 if (lockWord == 1) {

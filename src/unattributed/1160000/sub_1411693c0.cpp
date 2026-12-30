@@ -77,7 +77,7 @@ extern "C" long long sub_1411693c0(Struct_1411693c0* self /* src: GUESS (medium)
     g_UIManager_ctor_pMenuCursorState = 0;
     BSTimer_dtor(&self->UITimer[0]);
     sub_14116c880((char*)&self->unk130[0]);
-    sub_14116c400((char*)&self->unk110);
+    sub_14116c400((char*)&self->menuStack);
     sub_14116c550((char*)&self->unkB8[0]);
     sub_14116c610((char*)&self->unk60[0]);
     long long result = sub_14116c6d0((char*)&self->unk08[0]);  // src: GUESS (low) return of final teardown call

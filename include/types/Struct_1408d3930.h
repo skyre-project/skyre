@@ -11,16 +11,16 @@
 
 struct Struct_1408d3930 {
     unsigned char _pad_0[0xC];
-    uint32_t unk0C;                           // 0C  std::uint32_t
+    uint32_t tableCapacity;                   // 0C  std::uint32_t  // src: GUESS (confidence: medium) (minus one it masks the hash into the table)
     unsigned char _pad_10[0x8];
-    void* unk18;                              // 18
+    void* chainEnd;                           // 18  // src: GUESS (confidence: medium) (walking a hash chain stops when the entry equals it)
     unsigned char _pad_20[0x8];
-    void* unk28;                              // 28
-    void* unk30;                              // 30
+    void* entries;                            // 28  // src: GUESS (confidence: medium) (hash table entry storage, indexed by masked hash)
+    void* valueBuffer;                        // 30  // src: GUESS (confidence: medium) (byte buffer, entry offsets point into it, reserve advances it)
 };
 
 static_assert(sizeof(Struct_1408d3930) == 0x38, "Struct_1408d3930 layout");
-static_assert(offsetof(Struct_1408d3930, unk0C) == 0x0C, "Struct_1408d3930 layout");
-static_assert(offsetof(Struct_1408d3930, unk18) == 0x18, "Struct_1408d3930 layout");
-static_assert(offsetof(Struct_1408d3930, unk28) == 0x28, "Struct_1408d3930 layout");
-static_assert(offsetof(Struct_1408d3930, unk30) == 0x30, "Struct_1408d3930 layout");
+static_assert(offsetof(Struct_1408d3930, tableCapacity) == 0x0C, "Struct_1408d3930 layout");
+static_assert(offsetof(Struct_1408d3930, chainEnd) == 0x18, "Struct_1408d3930 layout");
+static_assert(offsetof(Struct_1408d3930, entries) == 0x28, "Struct_1408d3930 layout");
+static_assert(offsetof(Struct_1408d3930, valueBuffer) == 0x30, "Struct_1408d3930 layout");

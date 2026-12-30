@@ -51,7 +51,7 @@ extern "C" void** sub_1412aea90(Struct_14127e0a0* self /* src: GUESS (medium) */
     Slot copySlot;
     Struct_1412aea90_v4* newCallback = (Struct_1412aea90_v4*)g_bnet_ModDetails_dtor_pItem(0x4d0);
     newCallback->unk00 = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_Wallet_Balance_bnet_HttpResponseInfo_vftable;
-    char* unk08 = self->unk08;
+    char* unk08 = self->callable;
     long long* movedPair;
     unsigned int cleanupFlags;
     long long copy;

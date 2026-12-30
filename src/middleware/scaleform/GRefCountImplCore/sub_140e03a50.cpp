@@ -16,7 +16,7 @@ extern "C" void sub_140e03a50(GFxFillStyle* self) {
             RefCountImpl_Release(unk08);
     }
     if (self->pImage == 0) {
-        Opaque_140e03a50_v4* unk18 = (Opaque_140e03a50_v4*)(self->unk18);
+        Opaque_140e03a50_v4* unk18 = (Opaque_140e03a50_v4*)(self->imageResource);
         if (unk18) {
             GFxResource_Release_07fb0((void**)unk18);
             return;

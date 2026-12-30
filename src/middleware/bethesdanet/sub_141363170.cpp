@@ -29,7 +29,7 @@ extern "C" void* sub_141363170(Struct_141363170_a1* self /* src: GUESS (medium) 
     long long errorCode;
     long long unk23028;
     bnet_Request_KeepResponse_4ae70(self, object);
-    errorCode = bnet_Mods_MapError(object->unk0C, object->unk10, object->unk1E30);
+    errorCode = bnet_Mods_MapError(object->status, object->errorCode, object->errorContext);
     if (bnet_HttpResponse_HasError((char*)object)) {
         (*(void (**)(void*, void*, long long))(*(char**)self + 0x20))(self, out, errorCode);
     } else {

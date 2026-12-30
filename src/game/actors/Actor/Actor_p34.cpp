@@ -120,7 +120,7 @@ void Actor::WerewolfAlarm(Actor* target /* src: GUESS (medium) */) {
     Ctx ctx;  // src: GUESS (medium) context passed to the witness collector
     ctx.arr = &arrGuard.arr;
 
-    unsigned criminalHandle = crime->unk0C;  // src: GUESS (low) handle of crime's first ref
+    unsigned criminalHandle = crime->criminalHandle;  // src: GUESS (low) handle of crime's first ref
     ctx.p1 = nullptr;
     BSPointerHandleManagerInterface_GetSmartPointer_676c0(&criminalHandle, &ctx.p1);
     RefGuard criminalGuard;  // src: GUESS (low) keeps first ref alive

@@ -25,9 +25,9 @@ struct Struct_1415bf9b0 {
     unsigned char _pad_48[0x8];
     uint64_t unk50;                           // 50  std::uint64_t
     uint64_t unk58;                           // 58  std::uint64_t
-    uint64_t unk60;                           // 60  std::uint64_t
+    uint64_t contentName;                     // 60  std::uint64_t  // src: GUESS (confidence: medium) (string set to the name the record is created for)
     unsigned char _pad_68[0x8];
-    uint8_t unk70[24];                        // 70  std::uint8_t [0x18]
+    uint8_t contentVersion[24];               // 70  std::uint8_t [0x18]  // src: GUESS (confidence: medium) (embedded content version, constructed at this address)
     int32_t unk88;                            // 88  std::int32_t
     int8_t unk8C;                             // 8C  std::int8_t
     unsigned char _pad_8D[0x3];
@@ -55,8 +55,8 @@ static_assert(offsetof(Struct_1415bf9b0, unk38) == 0x38, "Struct_1415bf9b0 layou
 static_assert(offsetof(Struct_1415bf9b0, unk40) == 0x40, "Struct_1415bf9b0 layout");
 static_assert(offsetof(Struct_1415bf9b0, unk50) == 0x50, "Struct_1415bf9b0 layout");
 static_assert(offsetof(Struct_1415bf9b0, unk58) == 0x58, "Struct_1415bf9b0 layout");
-static_assert(offsetof(Struct_1415bf9b0, unk60) == 0x60, "Struct_1415bf9b0 layout");
-static_assert(offsetof(Struct_1415bf9b0, unk70) == 0x70, "Struct_1415bf9b0 layout");
+static_assert(offsetof(Struct_1415bf9b0, contentName) == 0x60, "Struct_1415bf9b0 layout");
+static_assert(offsetof(Struct_1415bf9b0, contentVersion) == 0x70, "Struct_1415bf9b0 layout");
 static_assert(offsetof(Struct_1415bf9b0, unk88) == 0x88, "Struct_1415bf9b0 layout");
 static_assert(offsetof(Struct_1415bf9b0, unk8C) == 0x8C, "Struct_1415bf9b0 layout");
 static_assert(offsetof(Struct_1415bf9b0, unk90) == 0x90, "Struct_1415bf9b0 layout");

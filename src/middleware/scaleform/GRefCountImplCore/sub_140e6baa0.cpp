@@ -5,16 +5,16 @@
 #include "types/Struct_140e6ba00.h"
 extern "C" void GArrayDataBase_Reserve_6ba00(Struct_140e6ba00*, void*, unsigned long long);
 extern "C" void sub_140e6baa0(Struct_140e6ba00* self, u64 n) {
-    if (n < self->unk08) {
-        if (n < ((unsigned long long)self->unk10 >> 1)) {
+    if (n < self->entryCount) {
+        if (n < ((unsigned long long)self->entryCapacity >> 1)) {
             GArrayDataBase_Reserve_6ba00(self, self, n);
-            self->unk08 = n;
+            self->entryCount = n;
             return;
         }
-    } else if ((unsigned long long)self->unk10 <= n) {
+    } else if ((unsigned long long)self->entryCapacity <= n) {
         GArrayDataBase_Reserve_6ba00(self, self, (n >> 2) + n);
-        self->unk08 = n;
+        self->entryCount = n;
         return;
     }
-    self->unk08 = n;
+    self->entryCount = n;
 }

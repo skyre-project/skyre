@@ -108,18 +108,18 @@ top:
     buckets = (char*)self_->unk1818;
     if (!buckets)
         goto grow;
-    mask = self_->unk04 - 1;
+    mask = self_->bucketCount - 1;
     bucket = (Struct_1404502c0_bucket*)&((Struct_1404502c0_freeSlot_el*)buckets)[(hash & (unsigned)mask)];
     if (bucket->next) {
-        node = (Struct_1404502c0_node*)&((Struct_1404502c0_freeSlot_el*)buckets)[(hash & (unsigned)(self_->unk04 - 1))];
+        node = (Struct_1404502c0_node*)&((Struct_1404502c0_freeSlot_el*)buckets)[(hash & (unsigned)(self_->bucketCount - 1))];
         do {
             if (node->key == (unsigned long long)key->data) {
                 node->unk08 = *value;
                 return 1;
             }
             node = node->next;
-        } while ((char*)node != (char*)self_->unk10);
-        count = self_->unk08;
+        } while ((char*)node != (char*)self_->endMarker);
+        count = self_->freeCount;
         freeSlot = 0;
         if (!count)
             goto grow;
@@ -132,9 +132,9 @@ top:
                 candidate = (Struct_1404502c0_candidate*)freeSlot;
             freeSlot = (Struct_1404502c0_freeSlot*)candidate;
         } while (!candidate);
-        self_->unk08 = count - 1;
+        self_->freeCount = count - 1;
         BSCRC32_CRC_8Bytes(altHash, bucket->key);
-        prev = (Struct_1404502c0_prev*)&((Struct_1404502c0_freeSlot_el*)buckets)[(altHash[0] & (unsigned)(self_->unk04 - 1))];
+        prev = (Struct_1404502c0_prev*)&((Struct_1404502c0_freeSlot_el*)buckets)[(altHash[0] & (unsigned)(self_->bucketCount - 1))];
         if ((char*)bucket == (char*)prev) {
             nextLink = (unsigned long long)bucket->next;
             BSFixedString_ctor_b1040(freeSlot, key);
@@ -147,17 +147,17 @@ top:
             _mm_storeu_si128((__m128i*)freeSlot, _mm_loadu_si128((__m128i*)bucket));
             freeSlot->nextLink = (unsigned long long)bucket->next;
             prev->freeSlot = (char*)freeSlot;
-            freeHead = self_->unk10;
+            freeHead = self_->endMarker;
             BSFixedString_ctor_b1040(bucket, key);
             bucket->unk08 = *value;
             *(unsigned long long*)&bucket->next = freeHead;
         }
     } else {
-        freeHead = self_->unk10;
+        freeHead = self_->endMarker;
         BSFixedString_ctor_b1040(bucket, key);
         bucket->unk08 = *value;
         *(unsigned long long*)&bucket->next = freeHead;
-        --*(int*)&self_->unk08;
+        --*(int*)&self_->freeCount;
     }
     return 1;
 grow:

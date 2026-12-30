@@ -36,22 +36,22 @@ extern "C" bool sub_1411f3b30(Struct_1411f2e50* objHandle /* src: GUESS (medium)
     TagScope tag(tagp, 0x4E);  // src: GUESS (medium)
 
     Struct_1411f3000* obj = objHandle->impl;  // src: GUESS (medium)
-    Struct_1411f3b30_lock* lock = (Struct_1411f3b30_lock*)&(*(uint32_t*)&obj->unk40);  // src: GUESS (medium)
+    Struct_1411f3b30_lock* lock = (Struct_1411f3b30_lock*)&(*(uint32_t*)&obj->lock);  // src: GUESS (medium)
     BSRecursiveLock_Lock(lock, 0);
 
-    int refCount = (*(int32_t*)&obj->unk40[8]);  // src: GUESS (medium)
+    int refCount = (*(int32_t*)&obj->lock[8]);  // src: GUESS (medium)
     bool wasLast = (refCount == 1);  // src: GUESS (medium)
     int newCount = refCount - 1;  // src: GUESS (medium)
-    (*(int32_t*)&obj->unk40[8]) = newCount;
+    (*(int32_t*)&obj->lock[8]) = newCount;
     if (!newCount) {
         // Last reference dropped: settle the state field at 0x28 before waiting on it.
-        int state = obj->unk28;  // src: GUESS (low)
+        int state = obj->pauseState;  // src: GUESS (low)
         if (state == 1) {
-            obj->unk28 = 0;
+            obj->pauseState = 0;
             state = 0;
-        } else if ((int32_t)obj->unk28 == 2) {
+        } else if ((int32_t)obj->pauseState == 2) {
             state = 3;
-            obj->unk28 = 3;
+            obj->pauseState = 3;
         }
         unsigned spinCount = 0;  // src: GUESS (medium)
         if (state) {
@@ -65,7 +65,7 @@ extern "C" bool sub_1411f3b30(Struct_1411f2e50* objHandle /* src: GUESS (medium)
                     sleepMs = 0;
                 }
                 Sleep(sleepMs);
-            } while ((int32_t)obj->unk28);
+            } while ((int32_t)obj->pauseState);
         }
     }
     // Release the lock; only the owning thread clears it.

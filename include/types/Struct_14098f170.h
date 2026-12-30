@@ -10,8 +10,8 @@
 
 
 struct Struct_14098f170 {
-    void* unk00;                              // 00
+    void* movieView;                          // 00  // src: GUESS (confidence: medium) (movie on which script functions are called)
 };
 
 static_assert(sizeof(Struct_14098f170) == 0x8, "Struct_14098f170 layout");
-static_assert(offsetof(Struct_14098f170, unk00) == 0x00, "Struct_14098f170 layout");
+static_assert(offsetof(Struct_14098f170, movieView) == 0x00, "Struct_14098f170 layout");

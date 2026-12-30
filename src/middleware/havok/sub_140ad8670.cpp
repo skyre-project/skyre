@@ -43,11 +43,11 @@ struct Opaque_140ad8670_a3;  // src: SHAPE (opaque placeholder: the pointer is o
 extern "C" void* sub_140ad8670(Struct_140ad84b0** trackRef /* src: GUESS (medium) */, hkaSkeleton* skeleton, Opaque_140ad8670_a3* poseWorldOut /* src: GUESS (medium) */) {
     Struct_140ad84b0* track = *trackRef;
     int unk32;
-    if (track->unk04 <= 2)
+    if (track->trackCount <= 2)
         unk32 = 0;
     else
-        unk32 = (short)track->unk32;
-    char* poseLocal = (char*)track + (short)track->unk34;
+        unk32 = (short)track->boneCount;
+    char* poseLocal = (char*)track + (short)track->poseOffset;
     volatile int boneCount = unk32 + 1;
     OutRec o;
     o.lo = (unk32 + 0x20) >> 5;

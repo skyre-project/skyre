@@ -75,7 +75,7 @@ static_assert(offsetof(BSImagespaceShaderNoiseScrollAndBlend, effectParams) == 0
 static_assert(offsetof(BSImagespaceShaderNoiseScrollAndBlend, effectTextures) == 0xD0, "BSImagespaceShaderNoiseScrollAndBlend layout");
 static_assert(offsetof(BSImagespaceShaderNoiseScrollAndBlend, effectInputs) == 0xE8, "BSImagespaceShaderNoiseScrollAndBlend layout");
 static_assert(offsetof(BSImagespaceShaderNoiseScrollAndBlend, effectOutput) == 0x100, "BSImagespaceShaderNoiseScrollAndBlend layout");
-static_assert(offsetof(BSImagespaceShaderNoiseScrollAndBlend, unk88) == 0x118, "BSImagespaceShaderNoiseScrollAndBlend layout");
+static_assert(offsetof(BSImagespaceShaderNoiseScrollAndBlend, usesDynamicResolution) == 0x118, "BSImagespaceShaderNoiseScrollAndBlend layout");
 static_assert(offsetof(BSImagespaceShaderNoiseScrollAndBlend, pad89) == 0x119, "BSImagespaceShaderNoiseScrollAndBlend layout");
 static_assert(offsetof(BSImagespaceShaderNoiseScrollAndBlend, pad8A) == 0x11A, "BSImagespaceShaderNoiseScrollAndBlend layout");
 static_assert(offsetof(BSImagespaceShaderNoiseScrollAndBlend, pad8C) == 0x11C, "BSImagespaceShaderNoiseScrollAndBlend layout");

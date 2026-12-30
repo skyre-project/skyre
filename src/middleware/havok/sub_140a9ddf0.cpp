@@ -188,13 +188,13 @@ extern "C" void sub_140a9ddf0(char* S, char* IN, Struct_140a9ddf0_OUT* OUT, Stru
 
     ((char*)OUT)[0x14] = 1;
     int ai = ((Struct_140a9ddf0_S*)S)->endBoneIndex;
-    if (((Struct_140a9ddf0_unk28_el*)P->unk28)[(long long)ai].boneFlags & 2) hkaPose_calculateBoneModelSpace(P, ai);
+    if (((Struct_140a9ddf0_unk28_el*)P->boneFlags)[(long long)ai].boneFlags & 2) hkaPose_calculateBoneModelSpace(P, ai);
     ai = ((Struct_140a9ddf0_S*)S)->endBoneIndex;
     char* xf;
-    if (((Struct_140a9ddf0_unk28_el*)P->unk28)[(long long)ai].boneFlags & 2)
+    if (((Struct_140a9ddf0_unk28_el*)P->boneFlags)[(long long)ai].boneFlags & 2)
         xf = hkaPose_calculateBoneModelSpace(P, ai);
     else
-        xf = (char*)((Struct_140a9ddf0_unk18_el*)P->unk18)[(long long)ai].boneTransform;
+        xf = (char*)((Struct_140a9ddf0_unk18_el*)P->modelSpacePose)[(long long)ai].boneTransform;
 
     __m128 ankMS = LD(xf);  // xmm9
     const __m128 aQ = LD(xf + 0x10);  // xmm8

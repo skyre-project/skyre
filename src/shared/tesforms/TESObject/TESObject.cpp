@@ -211,7 +211,7 @@ void TESObject::UnClone3D(TESObjectREFR* ref /* src: GUESS (high) */) {
             NiPointer_Release_9adc0((char**)listHdr->readCursor);
             *(long long*)&listHdr->readCursor += 8;
             Struct_140218000* head = listHdr->headBlock;  // src: GUESS (medium)
-            char* lim = (char*)&head->unk80;  // src: GUESS (medium)
+            char* lim = (char*)&head->nextPage;  // src: GUESS (medium)
             if ((unsigned long long)listHdr->readCursor >= (unsigned long long)lim) {
                 cur = *(Struct_140218000**)lim;
                 if ((char*)head == (char*)listHdr->tailBlock) {
@@ -232,7 +232,7 @@ void TESObject::UnClone3D(TESObjectREFR* ref /* src: GUESS (high) */) {
         cur = listHdr->headBlock;
     }
     while (cur) {
-        Struct_140218000* nxt = cur->unk80;  // src: GUESS (medium)
+        Struct_140218000* nxt = cur->nextPage;  // src: GUESS (medium)
         if ((char*)cur == (char*)listHdr->tailBlock) {
             listHdr->unk20 = 0;
             listHdr->readCursor = 0;
@@ -253,7 +253,7 @@ void TESObject::UnClone3D(TESObjectREFR* ref /* src: GUESS (high) */) {
         Struct_140218000* node;  // src: GUESS (low)
         do {
             node = listHdr->freeBlocks;
-            Struct_140218000* nxt = node->unk80;  // src: GUESS (medium)
+            Struct_140218000* nxt = node->nextPage;  // src: GUESS (medium)
             Free_e3eb0(listHdr, node);
             listHdr->freeBlocks = nxt;
             node = nxt;

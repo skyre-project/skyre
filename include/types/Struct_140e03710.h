@@ -9,13 +9,13 @@
 
 
 struct Struct_140e03710 {
-    char unk00;                               // 00
+    char typeFlags;                           // 00  // src: GUESS (confidence: medium) (copied from type flags, one bit means gradient)
     char unk01;                               // 01
     unsigned char _pad_2[0x6];
-    void* unk08;                              // 08
-    int32_t unk10;                            // 10
+    void* gradient;                           // 08  // src: GUESS (confidence: medium) (copied from the gradient of the source, reference counted)
+    int32_t handleType;                       // 10  // src: GUESS (confidence: medium) (copied from the handle type, zero means a resource)
     unsigned char _pad_14[0x4];
-    void* unk18;                              // 18
+    void* resource;                           // 18  // src: GUESS (confidence: medium) (copied from the resource of the source, reference counted)
     int32_t unk20;                            // 20
     int32_t unk24;                            // 24
     int32_t unk28;                            // 28
@@ -25,11 +25,11 @@ struct Struct_140e03710 {
 };
 
 static_assert(sizeof(Struct_140e03710) == 0x38, "Struct_140e03710 layout");
-static_assert(offsetof(Struct_140e03710, unk00) == 0x00, "Struct_140e03710 layout");
+static_assert(offsetof(Struct_140e03710, typeFlags) == 0x00, "Struct_140e03710 layout");
 static_assert(offsetof(Struct_140e03710, unk01) == 0x01, "Struct_140e03710 layout");
-static_assert(offsetof(Struct_140e03710, unk08) == 0x08, "Struct_140e03710 layout");
-static_assert(offsetof(Struct_140e03710, unk10) == 0x10, "Struct_140e03710 layout");
-static_assert(offsetof(Struct_140e03710, unk18) == 0x18, "Struct_140e03710 layout");
+static_assert(offsetof(Struct_140e03710, gradient) == 0x08, "Struct_140e03710 layout");
+static_assert(offsetof(Struct_140e03710, handleType) == 0x10, "Struct_140e03710 layout");
+static_assert(offsetof(Struct_140e03710, resource) == 0x18, "Struct_140e03710 layout");
 static_assert(offsetof(Struct_140e03710, unk20) == 0x20, "Struct_140e03710 layout");
 static_assert(offsetof(Struct_140e03710, unk24) == 0x24, "Struct_140e03710 layout");
 static_assert(offsetof(Struct_140e03710, unk28) == 0x28, "Struct_140e03710 layout");

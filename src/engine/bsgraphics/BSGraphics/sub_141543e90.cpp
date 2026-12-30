@@ -152,10 +152,10 @@ extern "C" unsigned int sub_141543e90(Struct_141543d00* self /* src: GUESS (medi
     if (!self->unk10)
         return passIdx;
 
-    int frameSlot = ++self->unk14;  // src: GUESS (low)
+    int frameSlot = ++self->frameSlot;  // src: GUESS (low)
     if (frameSlot > 1)
         frameSlot = 0;
-    self->unk14 = frameSlot;
+    self->frameSlot = frameSlot;
 
     NiCamera* cam = g_pNiCamera;
     float frustumWidth = cam->viewFrustum.fRight;
@@ -268,7 +268,7 @@ extern "C" unsigned int sub_141543e90(Struct_141543d00* self /* src: GUESS (medi
         g_BSGraphics_Renderer_Init_07b70_index = pendingMask;
     }
 
-    int slotParity = self->unk14;
+    int slotParity = self->frameSlot;
     int b_bc = g_ConfigureIL_Execute_flag;
     int slotBase = b_bc + slotParity * 2;  // src: GUESS (low)
     int64_t idx1 = b_bc - slotParity * 2 + 2;
@@ -307,14 +307,14 @@ extern "C" unsigned int sub_141543e90(Struct_141543d00* self /* src: GUESS (medi
     BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 6, -1, 3, 1);
     BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 7, -1, 3, 1);
 
-    sub_14158c2a0((BSImagespaceShaderISSILRawInd*)self->unk08, &cb);
+    sub_14158c2a0((BSImagespaceShaderISSILRawInd*)self->rawIndirectShader, &cb);
 
     if (g_BSGraphics_RenderLocalMap_int != 2) {
         g_BSGraphics_RenderLocalMap_int = 2;
         g_BSGraphics_RenderLocalMap_pStateCache |= 0x80;
     }
 
-    BSImagespaceShader_Render_65090(self->unk08, 0);
+    BSImagespaceShader_Render_65090(self->rawIndirectShader, 0);
 
     if (g_BSGraphics_RenderLocalMap_int != 1) {
         g_BSGraphics_RenderLocalMap_int = 1;

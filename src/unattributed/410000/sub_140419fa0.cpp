@@ -32,9 +32,9 @@ extern "C" void sub_140419fa0(Struct_140419fa0* newp /* src: GUESS (high) */) {
     if (old != nullptr) {
         void** it = nullptr;  // src: GUESS (medium) iterator over element array
         void** end = nullptr;  // src: GUESS (medium) one past last element
-        if (old->unk18 != 0) {
-            it = (void**)old->unk08;
-            end = it + old->unk18;
+        if (old->count != 0) {
+            it = (void**)old->entries;
+            end = it + old->count;
         }
         while (it != end) {
             Struct_140419fa0_e* e = (Struct_140419fa0_e*)*it;  // src: GUESS (medium) current element
@@ -53,9 +53,9 @@ extern "C" void sub_140419fa0(Struct_140419fa0* newp /* src: GUESS (high) */) {
     if (newp != nullptr) {
         void** it = nullptr;  // src: GUESS (medium) iterator over new element array
         void** end = nullptr;  // src: GUESS (medium) one past last new element
-        if (newp->unk18 != 0) {
-            it = (void**)newp->unk08;
-            end = it + newp->unk18;
+        if (newp->count != 0) {
+            it = (void**)newp->entries;
+            end = it + newp->count;
         }
         while (it != end) {
             void* e = *it;  // src: GUESS (medium) current element

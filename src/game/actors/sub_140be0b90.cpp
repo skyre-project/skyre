@@ -99,8 +99,8 @@ extern "C" bool sub_140be0b90(Opaque_140be0b90_lookup* lookup /* src: GUESS (low
             if (node->characterCount > 0) {
                 BShkbUtils_BuildResourcePath((char*)lookup, (const void*)(node->rootPath & 0xFFFFFFFFFFFFFFFEull), ctx);
                 const char* name = str_Empty_19;  // src: GUESS (medium) default name when ctx has none
-                if (ctx->unk108)
-                    name = (const char*)ctx->unk108;
+                if (ctx->pathText)
+                    name = (const char*)ctx->pathText;
                 BShkbUtils_BuildResourcePath(name, (const void*)(*(unsigned long long*)(node->characterPaths) & 0xFFFFFFFFFFFFFFFEull), ctx);
                 r = true;
             }

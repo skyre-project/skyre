@@ -10,10 +10,10 @@
 
 
 struct Struct_140386f20 {
-    int64_t unk00;                            // 00  std::int64_t
-    int64_t unk08;                            // 08  std::int64_t
+    int64_t scriptRunner;                     // 00  std::int64_t  // src: GUESS (confidence: medium) (runner object made on first use and kept)
+    int64_t activeRunner;                     // 08  std::int64_t  // src: GUESS (confidence: medium) (runner that is executing the current script)
 };
 
 static_assert(sizeof(Struct_140386f20) == 0x10, "Struct_140386f20 layout");
-static_assert(offsetof(Struct_140386f20, unk00) == 0x00, "Struct_140386f20 layout");
-static_assert(offsetof(Struct_140386f20, unk08) == 0x08, "Struct_140386f20 layout");
+static_assert(offsetof(Struct_140386f20, scriptRunner) == 0x00, "Struct_140386f20 layout");
+static_assert(offsetof(Struct_140386f20, activeRunner) == 0x08, "Struct_140386f20 layout");

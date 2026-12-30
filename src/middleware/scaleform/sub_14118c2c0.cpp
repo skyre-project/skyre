@@ -16,8 +16,8 @@ extern "C" void GTexture_CallHandlers(void* self, int flag);  // 1411a4490
 
 extern "C" char sub_14118c2c0(GVClass_141ab7728* self, Struct_14118c2c0_src* src) {
     GRenderTargetD3D1x_ReleaseTargets(self);
-    self->unk50 = src->unk00;
-    self->unk58 = src->unk10;
+    self->renderTargetView = src->unk00;
+    self->depthStencilView = src->unk10;
     GTexture_CallHandlers(self, 0);
     return 1;
 }

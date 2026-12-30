@@ -15,7 +15,7 @@ static_assert(sizeof(EventPoolEntry) == 0x18, "layout");
 }  // namespace
 
 extern "C" EventPoolEntry* sub_140e143b0(GWaitConditionImpl* self) {
-    auto*& freeEntries = *(EventPoolEntry**)&self->unk28;
+    auto*& freeEntries = *(EventPoolEntry**)&self->freeEvents;
     if (EventPoolEntry* entry = freeEntries) {
         freeEntries = entry->next;
         return entry;

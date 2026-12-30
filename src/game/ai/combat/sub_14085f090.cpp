@@ -37,13 +37,13 @@ struct Struct_14085f090_elems_b {
 extern "C" void BSTArrayBase_RemoveRange_618b0(void* self, int idx, int flag);  // 1408618b0
 
 extern "C" void sub_14085f090(Struct_14085bcc0* self /* src: GUESS (medium) */, unsigned int idx /* src: GUESS (medium) */) {
-    unsigned int count = self->unk18;  // src: GUESS (medium) element count
+    unsigned int count = self->count;  // src: GUESS (medium) element count
     if (count <= 2) {
-        if ((long long)self->unk08)
-            self->unk18 = 0;
+        if ((long long)self->entries)
+            self->count = 0;
         return;
     }
-    char* elems = (char*)self->unk08;  // src: GUESS (medium) ring buffer base
+    char* elems = (char*)self->entries;  // src: GUESS (medium) ring buffer base
     long long prevIdx = idx - 1;  // src: GUESS (medium) previous ring index
     unsigned int last = count - 1;  // src: GUESS (medium) last valid index
     long long nextIdx = idx + 1;  // src: GUESS (medium) next ring index

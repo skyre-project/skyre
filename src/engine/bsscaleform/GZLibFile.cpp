@@ -66,17 +66,17 @@ void GZLibFile::Destruct_141195ad0() {
     Struct_141195ad0* owned = self->unk10;  // src: GUESS (medium)
     self->unk00 = Scaleform_vftable_with_ScalarDeletingDestructor_ReleaseMember;  // install vtable first
     if (owned) {
-        if (owned->unk10) {
+        if (owned->unreadByteCount) {
             // Query live count, then release the difference through the owned object's vtable.
-            int liveCount = ((const Struct_141195ad0_vt*)*(void**)owned->unk00)->vf04(owned->unk00);  // src: GUESS (low)
-            ((const Struct_141195ad0_vt*)*(void**)owned->unk00)->vf0E(owned->unk00, liveCount - owned->unk10, 0);
+            int liveCount = ((const Struct_141195ad0_vt*)*(void**)owned->sourceFile)->vf04(owned->sourceFile);  // src: GUESS (low)
+            ((const Struct_141195ad0_vt*)*(void**)owned->sourceFile)->vf0E(owned->sourceFile, liveCount - owned->unreadByteCount, 0);
             owned = self->unk10;  // re-read in case the release changed it
         }
         inflateEnd(((Struct_141195ad0_owned*)owned)->zStream);
         Struct_141195ad0* current = self->unk10;  // src: GUESS (low)
         if (current) {
-            if (current->unk00)
-                RefCountImpl_Release(current->unk00);
+            if (current->sourceFile)
+                RefCountImpl_Release(current->sourceFile);
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, current);
         }
     }
@@ -141,8 +141,8 @@ unsigned int GZLibFile::Seek(unsigned int value /* src: GUESS (medium) */, int m
     Struct_141196120* record = (Struct_141196120*)this->pImpl;  // src: GUESS (medium)
     if (!record)
         return 0xFFFFFFFFu;
-    if (record->unk6C)
-        return record->unk70;
+    if (record->hasError)
+        return record->position;
     if (mode) {
         int selector = mode - 1;  // src: GUESS (low)
         if (selector) {
@@ -154,7 +154,7 @@ unsigned int GZLibFile::Seek(unsigned int value /* src: GUESS (medium) */, int m
                 return ((Struct_1411960a0_unk10*)this->pImpl)->position;
             record = (Struct_141196120*)this->pImpl;
         }
-        value += (unsigned int)record->unk70;
+        value += (unsigned int)record->position;
     }
     BSZlibStream_Seek(record, value);
     return ((Struct_1411960a0_unk10*)this->pImpl)->position;

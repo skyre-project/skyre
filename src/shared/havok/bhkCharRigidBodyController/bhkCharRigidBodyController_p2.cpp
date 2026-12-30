@@ -473,7 +473,7 @@ bhkCharRigidBodyController* bhkCharRigidBodyController::DeletingDtor(int flags /
             }
         }
     }
-    bhkCharacterPointCollector_dtor_dd460((char*)&this->unk370);  // src: GUESS (low)
+    bhkCharacterPointCollector_dtor_dd460((char*)&this->pointCollector);  // src: GUESS (low)
     bhkRigidBody* refBody = this->rigidBody;  // src: GUESS (medium)
     if (refBody && _InterlockedExchangeAdd((volatile long*)&refBody->_refCount, -1) == 1)
         refBody->DeleteThis();

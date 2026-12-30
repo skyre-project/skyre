@@ -30,19 +30,19 @@ extern "C" char sub_140e43e70(BSScaleformTokenScanner* parser /* src: GUESS (med
     if (self->tokenType != 2)
         return 0;
     GFxSGMLParser_wchar_t_ParseName(parser, input, ctx);
-    int token = self->unk28;  // src: GUESS (medium)
+    int token = self->charCode;  // src: GUESS (medium)
     if (token == 0x3e) {
         self->tokenType = 0x8002;
         char quoteFlag = self->currentChar;  // src: GUESS (low)
-        unsigned short* cursor = (unsigned short*)self->unk18;  // src: GUESS (medium)
-        self->unk10 = cursor;
+        unsigned short* cursor = (unsigned short*)self->nextCursor;  // src: GUESS (medium)
+        self->cursor = cursor;
         if (quoteFlag != 0 && *cursor == 0x26) {
-            ParseXMLCharacterReference(&self->unk10);
+            ParseXMLCharacterReference(&self->cursor);
             return 1;
         }
-        if ((char*)cursor < (char*)self->unk20) {
-            self->unk28 = (unsigned short)*cursor;
-            self->unk18 = cursor + 1;
+        if ((char*)cursor < (char*)self->inputEnd) {
+            self->charCode = (unsigned short)*cursor;
+            self->nextCursor = cursor + 1;
             return 1;
         }
         return 1;

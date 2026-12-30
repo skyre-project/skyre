@@ -69,7 +69,7 @@ inline void addRef(Val* e, const Val& v) {
     } else if (t > 5) {
         if (t <= 7) {
             char* r = (char*)GASObjectInterface_ToASObject_14790(d);
-            *(unsigned*)&((Struct_140cf58e0*)r)->unk10 = (*(unsigned*)&((Struct_140cf58e0*)r)->unk10 + 1) & 0x8fffffff;
+            *(unsigned*)&((Struct_140cf58e0*)r)->refCount = (*(unsigned*)&((Struct_140cf58e0*)r)->refCount + 1) & 0x8fffffff;
         } else if (t == 8) {
             ++*(int*)d;
         }

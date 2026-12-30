@@ -350,8 +350,8 @@ void OfflineLoadOrder::ProcessInput(Struct_1415df0c0* inputState /* src: GUESS (
         if (flag18C)
             this->ToggleSelectedModEnabled();
 
-        unsigned char flag178 = inputState->unk178;  // src: GUESS (low)
-        inputState->unk178 = 0;
+        unsigned char flag178 = inputState->isCancelPressed;  // src: GUESS (low)
+        inputState->isCancelPressed = 0;
         if (flag178) {
             OfflineLoadOrder_SaveIfChanged((char*)this);
             SendMarketplaceEvent_c1cc0(3, "UIMenuCancel", 0, 0);
@@ -403,8 +403,8 @@ void OfflineLoadOrder::ProcessInput(Struct_1415df0c0* inputState /* src: GUESS (
             SendMarketplaceEvent_c1cc0(3, "UIMenuOK", 0, 0);
         }
     } else {
-        unsigned char flag178 = inputState->unk178;  // src: GUESS (low)
-        inputState->unk178 = 0;
+        unsigned char flag178 = inputState->isCancelPressed;  // src: GUESS (low)
+        inputState->isCancelPressed = 0;
         if (flag178) {
             this->isMovingEntry = 0;
             MenuList_ShowNoContentPlaceholder(this);
@@ -497,10 +497,10 @@ long long OfflineLoadOrder::Shutdown() {
     Struct_1415df400_vt* vt;  // src: GUESS (low) (vtable pointer of target)
     // If memberObj has the expected vtable, release its sub-objects first.
     if (*(char**)memberObj == LoadOrder_SSB_vftable) {
-        vcall2(memberObj->unk58);
-        vcall2(memberObj->unk60);
-        vcall2(memberObj->unk68);
-        target = memberObj->unk70;
+        vcall2(memberObj->backgroundImage);
+        vcall2(memberObj->usedBar);
+        vcall2(memberObj->pendingBar);
+        target = memberObj->usedLabel;
         vt = (Struct_1415df400_vt*)*(void***)target;
     } else {
         target = memberObj;

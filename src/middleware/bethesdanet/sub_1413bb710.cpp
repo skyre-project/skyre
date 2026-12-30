@@ -27,7 +27,7 @@ extern "C" unsigned char bnet_HttpResponse_HasError(char* a);  // 1413e0e90
 
 extern "C" void* sub_1413bb710(Struct_1413bb710_a1* self /* src: GUESS (medium) */, long long* out /* src: GUESS (medium) */, Struct_14137dbe0* object /* src: GUESS (low) */) {
     bnet_Request_KeepResponse_4ae70(self, object);
-    long long unk1E30 = bnet_ResultFromCoreError(object->unk0C, object->unk10, (object->unk1E30));
+    long long unk1E30 = bnet_ResultFromCoreError(object->httpStatus, object->errorCode, (object->errorBody));
     if (bnet_HttpResponse_HasError((char*)object)) {
         (*(void (**)(char*, long long*, long long))(*(char**)self + 0x20))((char*)self, out, unk1E30);
     } else {

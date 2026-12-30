@@ -36,16 +36,16 @@ extern "C" void GFxLineCursor_dtor(char* t);  // 140e47730
 extern "C" void sub_140e477c0(GFxParagraphFormatter* self) {
     // Release the object at +0xb00 (if any) using the owner pointer stored at self[0]
     if (self->unkB00)
-        GFxTextLineBuffer_TextLineAllocator_FreeLine(((Struct_140e477c0_unk00*)self->unk00)->lineAllocator, (unsigned int*)self->unkB00);
+        GFxTextLineBuffer_TextLineAllocator_FreeLine(((Struct_140e477c0_unk00*)self->documentView)->lineAllocator, (unsigned int*)self->unkB00);
     int* subObj6C8 = (int*)self->unk6C8;  // src: GUESS (low)
     if (subObj6C8)
         GFxFontHandle_Release(subObj6C8);
-    GFxLineCursor_dtor((char*)&self->unk380);
+    GFxLineCursor_dtor((char*)&self->savedCursor);
     GFxLineCursor_dtor((char*)((Struct_140e477c0_self*)self)->unk270);
     GFxLineCursor_dtor((char*)((Struct_140e477c0_self*)self)->unk160);
     int* subObj158 = (int*)self->unk158;  // src: GUESS (low)
     if (subObj158)
         GFxFontHandle_Release(subObj158);
     DestroyEntryTable((void**)((Struct_140e477c0_self*)self)->entryTable);
-    GFxLineCursor_dtor((char*)&self->unk20);
+    GFxLineCursor_dtor((char*)&self->lineCursor);
 }

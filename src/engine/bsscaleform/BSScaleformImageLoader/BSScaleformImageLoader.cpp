@@ -542,11 +542,11 @@ long long BSScaleformImageLoader::LoadProtocolImage(Struct_14117acc0* ctx /* src
                 --capacity;
             } while (capacity);
         }
-        if (table_slot->unk00) {
+        if (table_slot->table) {
             long long entry_off = 0;  // src: GUESS (medium) (byte offset of entry, stride 0x28)
-            long long remaining = ((Struct_14117ae60*)table_slot->unk00)->unk08 + 1;  // src: GUESS (medium)
+            long long remaining = ((Struct_14117ae60*)table_slot->table)->unk08 + 1;  // src: GUESS (medium)
             do {
-                char* base = (char*)table_slot->unk00;  // src: GUESS (medium)
+                char* base = (char*)table_slot->table;  // src: GUESS (medium)
                 if (((Struct_14117b660_base*)((char*)base + entry_off))->nextInChain != -2) {
                     Struct_14117b660_ent* ent = (Struct_14117b660_ent*)(base + entry_off);  // src: GUESS (medium)
                     Struct_14117b660_obj* obj = (Struct_14117b660_obj*)(ent->keyString & ~3ULL);  // src: GUESS (medium) (strip tag bits)
@@ -564,18 +564,18 @@ long long BSScaleformImageLoader::LoadProtocolImage(Struct_14117acc0* ctx /* src
                 entry_off += 0x28;
                 --remaining;
             } while (remaining);
-            (*(GMemoryHeap**)&GMemory_pGlobalHeap)->vtbl->Free((*(GMemoryHeap**)&GMemory_pGlobalHeap), (void*)table_slot->unk00);
+            (*(GMemoryHeap**)&GMemory_pGlobalHeap)->vtbl->Free((*(GMemoryHeap**)&GMemory_pGlobalHeap), (void*)table_slot->table);
         }
-        table_slot->unk00 = (long long)g.p;
+        table_slot->table = (long long)g.p;
         g.p = 0;
         return sub_14117b0c0(&g.p);
     } else {
-        Struct_14117b660_result* result = (Struct_14117b660_result*)table_slot->unk00;  // src: GUESS (medium) (old table pointer)
+        Struct_14117b660_result* result = (Struct_14117b660_result*)table_slot->table;  // src: GUESS (medium) (old table pointer)
         if (result) {
             long long entry_off = 0;  // src: GUESS (medium) (byte offset of entry, stride 0x28)
             long long remaining = result->sizeMask + 1;  // src: GUESS (medium)
             do {
-                char* base = (char*)table_slot->unk00;  // src: GUESS (medium)
+                char* base = (char*)table_slot->table;  // src: GUESS (medium)
                 if (((Struct_14117b660_base*)((char*)base + entry_off))->nextInChain != -2) {
                     void* o = ((Struct_14117b660_base*)((char*)base + entry_off))->image;  // src: GUESS (medium) (value object)
                     if (o) ((void (*)(void*))RefCountImpl_Release)(o);
@@ -586,8 +586,8 @@ long long BSScaleformImageLoader::LoadProtocolImage(Struct_14117acc0* ctx /* src
                 entry_off += 0x28;
                 --remaining;
             } while (remaining);
-            result = (Struct_14117b660_result*)((long long (*)(void*, long long))(*(GMemoryHeap**)&GMemory_pGlobalHeap)->vtbl->Free)((*(GMemoryHeap**)&GMemory_pGlobalHeap), table_slot->unk00);
-            table_slot->unk00 = 0;
+            result = (Struct_14117b660_result*)((long long (*)(void*, long long))(*(GMemoryHeap**)&GMemory_pGlobalHeap)->vtbl->Free)((*(GMemoryHeap**)&GMemory_pGlobalHeap), table_slot->table);
+            table_slot->table = 0;
         }
         return (long long)result;
     }

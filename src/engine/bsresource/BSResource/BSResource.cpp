@@ -776,7 +776,7 @@ errno_t BSResource::GetModulePath(char* dst /* src: GUESS (high) */, unsigned in
 void BSResource::ReleaseEntry_14042eb70(void* mgr__p, Struct_14042d8f0* entry /* src: GUESS (medium) */) {
     SKD_FN(14042eb70);
     Struct_14042eb70_mgr* mgr /* src: GUESS (medium) */ = (Struct_14042eb70_mgr*)mgr__p;
-    long state = entry->unk0C;  // src: GUESS (medium) (entry state word at +0xC)
+    long state = entry->stateAndRefCount;  // src: GUESS (medium) (entry state word at +0xC)
     long prevState;  // src: GUESS (medium) (snapshot of state before CAS)
     unsigned flags;  // src: GUESS (medium) (state & 0x70000000 bit field)
     unsigned refCount_u;  // placeholder (src: GUESS (low))
@@ -793,7 +793,7 @@ void BSResource::ReleaseEntry_14042eb70(void* mgr__p, Struct_14042d8f0* entry /*
                     newState = state & 0xF7FFFFFF;
                 else
                     newState = 0x40000000;  // src: GUESS (low)
-                state = _InterlockedCompareExchange((volatile long*)&entry->unk0C, newState, state);
+                state = _InterlockedCompareExchange((volatile long*)&entry->stateAndRefCount, newState, state);
                 if (state == prevState) {
                     if (!refCount)
                         BSResource_EntryQueue_Push_2ee60(&mgr->releaseQueue, entry, mgr->releasedCount + 1);
@@ -801,12 +801,12 @@ void BSResource::ReleaseEntry_14042eb70(void* mgr__p, Struct_14042d8f0* entry /*
                 }
             }
             if (((state - 0x10000000) & 0xEFFFFFFF) != 0) break;
-            state = _InterlockedCompareExchange((volatile long*)&entry->unk0C, 0xF0000000, state);
+            state = _InterlockedCompareExchange((volatile long*)&entry->stateAndRefCount, 0xF0000000, state);
             if (state == prevState) {
-                unsigned long long pendingNode = (unsigned long long)entry->unk10;  // src: GUESS (medium) (pending node pointer)
+                unsigned long long pendingNode = (unsigned long long)entry->loadJob;  // src: GUESS (medium) (pending node pointer)
                 unsigned long long poolBase = (unsigned long long)&mgr->requestPool;  // src: GUESS (medium) (node pool base)
                 unsigned spinCount = 0;  // src: GUESS (medium) (spin iterations before sleep)
-                entry->unk10 = 0;
+                entry->loadJob = 0;
                 if (pendingNode && pendingNode >= poolBase && pendingNode < (unsigned long long)mgr + 0x2168) {
                     ((void (*)(void* ptr /* src: GUESS (low) */))BSFixedString_Release)((void*)&((Struct_140428120*)pendingNode)->unk08);
                     unsigned long long slot = poolBase + 8ull * (unsigned)_InterlockedExchangeAdd((volatile long*)&mgr->recycleIndex, 1);  // src: GUESS (medium) (per-thread slot in pool)
@@ -825,29 +825,29 @@ void BSResource::ReleaseEntry_14042eb70(void* mgr__p, Struct_14042d8f0* entry /*
                 long prev;  // src: GUESS (medium) (value seen by CAS loop)
                 do {
                     prev = state;
-                    state = _InterlockedCompareExchange((volatile long*)&entry->unk0C, state & 0x7FFFFFF, state);
+                    state = _InterlockedCompareExchange((volatile long*)&entry->stateAndRefCount, state & 0x7FFFFFF, state);
                 } while (state != prev);
                 return;
             }
         }
         if (flags == 0x20000000 || flags == 0x10000000) {
             lockedState = state | 0x80000000;
-            long observed = _InterlockedCompareExchange((volatile long*)&entry->unk0C, state | 0x80000000, state & 0x7FFFFFFF);  // src: GUESS (medium) (value returned by CAS)
+            long observed = _InterlockedCompareExchange((volatile long*)&entry->stateAndRefCount, state | 0x80000000, state & 0x7FFFFFFF);  // src: GUESS (medium) (value returned by CAS)
             swapped = (state & 0x7FFFFFFF) == observed;
             state = observed;
             if (swapped) break;
         }
     }
-    Struct_140428120* node = (Struct_140428120*)entry->unk10;  // src: GUESS (medium) (node detached for release)
-    entry->unk10 = 0;
+    Struct_140428120* node = (Struct_140428120*)entry->loadJob;  // src: GUESS (medium) (node detached for release)
+    entry->loadJob = 0;
     int needsRelease = sub_14042e7c0(mgr, entry, node->unk08, node, flags);  // src: GUESS (medium) (nonzero means deferred release)
     BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_FreeLoadRequest(&mgr->requestPool, (unsigned long long)node);
     if (needsRelease) {
-        long curState = entry->unk0C;  // src: GUESS (low)
+        long curState = entry->stateAndRefCount;  // src: GUESS (low)
         long expected;  // src: GUESS (low)
         do {
             expected = curState;
-            curState = _InterlockedCompareExchange((volatile long*)&entry->unk0C, (curState & 0x7FFFFFF) | 0x50000000, curState);
+            curState = _InterlockedCompareExchange((volatile long*)&entry->stateAndRefCount, (curState & 0x7FFFFFF) | 0x50000000, curState);
         } while (curState != expected);
     } else {
         unsigned expected;  // src: GUESS (medium) (expected state for CAS loop)
@@ -855,13 +855,13 @@ void BSResource::ReleaseEntry_14042eb70(void* mgr__p, Struct_14042d8f0* entry /*
             for (;;) {
                 expected = lockedState;
                 if ((lockedState & 0x7FFFFFF) != 0) break;
-                lockedState = _InterlockedCompareExchange((volatile long*)&entry->unk0C, 0x40000000, lockedState);
+                lockedState = _InterlockedCompareExchange((volatile long*)&entry->stateAndRefCount, 0x40000000, lockedState);
                 if (lockedState == expected) {
                     BSResource_EntryQueue_Push_2ee60(&mgr->releaseQueue, entry, mgr->releasedCount + 1);
                     return;
                 }
             }
-            lockedState = _InterlockedCompareExchange((volatile long*)&entry->unk0C, (lockedState & 0x7FFFFFF) | 0x30000000, lockedState);
+            lockedState = _InterlockedCompareExchange((volatile long*)&entry->stateAndRefCount, (lockedState & 0x7FFFFFF) | 0x30000000, lockedState);
         } while (lockedState != expected);
     }
 }
@@ -876,7 +876,7 @@ void BSResource::ReleaseEntry_14042eb70(void* mgr__p, Struct_14042d8f0* entry /*
 unsigned BSResource::FinishJob(void* self__p, Struct_140508860* job /* src: GUESS (high) */) {
     SKD_FN(140508860);
     Struct_140508860_self* self /* src: GUESS (medium) */ = (Struct_140508860_self*)self__p;
-    volatile long* stateWord = (volatile long*)&job->unk0C;  // src: GUESS (high)
+    volatile long* stateWord = (volatile long*)&job->stateAndRefCount;  // src: GUESS (high)
     long state = *stateWord;  // src: GUESS (high)
     bool casMatched = false;  // src: GUESS (medium)
     int phase;  // src: GUESS (high)
@@ -903,22 +903,22 @@ unsigned BSResource::FinishJob(void* self__p, Struct_140508860* job /* src: GUES
         state = casSeen;
         if (swapped) break;
     }
-    Struct_140508860_workBlock* workBlock = (Struct_140508860_workBlock*)job->unk10;  // src: GUESS (high)
+    Struct_140508860_workBlock* workBlock = (Struct_140508860_workBlock*)job->loadJob;  // src: GUESS (high)
     unsigned spinCount = 0;  // src: GUESS (medium)
-    job->unk10 = 0;
+    job->loadJob = 0;
     long long workTag = workBlock->workTag;  // src: GUESS (medium)
     unsigned phaseOk = 1;  // src: GUESS (medium)
     long long resultObj = 0;  // src: GUESS (high)
     if (phase == 0x10000000) {
         phaseOk = BSResource_AcquireEntryReference((BSResourceLoaderContext*)self, job, (void*)workTag, ((BSResourceLoaderContext*)self)->buffer, &resultObj);  // src: GUESS (confidence: medium) (read off the code: self -> BSResourceLoaderContext)
     } else {
-        LRef lockRef((LObj*)job->unk20);  // src: GUESS (medium)
-        BSTSmartPointer_CompareExchange_51e20(&job->unk20, &lockRef.p, &resultObj);
+        LRef lockRef((LObj*)job->stream);  // src: GUESS (medium)
+        BSTSmartPointer_CompareExchange_51e20(&job->stream, &lockRef.p, &resultObj);
     }
     if (resultObj) {
         long long outObj = 0;  // src: GUESS (medium)
         if (!workTag && (*(char (**)(long long, long long*))(*(char**)resultObj + 0x50))(resultObj, &outObj)) workTag = outObj;
-        BSTextureDB_DBTraits_Create(&resultObj, workTag, workBlock, &job->unk28);
+        BSTextureDB_DBTraits_Create(&resultObj, workTag, workBlock, &job->texture);
         phaseOk = 0;
         BSFixedString_Release(&outObj);
     }

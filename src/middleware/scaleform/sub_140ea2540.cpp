@@ -104,11 +104,11 @@ extern "C" char** sub_140ea2540(Struct_140e9e790* self, void* pheapAddr /* src: 
             } while (n);
         }
     }
-    if (self->unk00) {
+    if (self->table) {
         unsigned long long offset = 0;
-        unsigned long long remaining = self->unk00->unk08 + 1;
+        unsigned long long remaining = self->table->sizeMask + 1;
         do {
-            char* unk00 = (char*)self->unk00;
+            char* unk00 = (char*)self->table;
             if (((Struct_140ea2540_unk00*)((char*)unk00 + offset))->nextInChain != -2) {
                 unsigned long long h = ((unsigned long long)((Struct_140ea2540_unk00*)((char*)unk00 + offset))->blurY * 2) ^ ((Struct_140ea2540_unk00*)((char*)unk00 + offset))->outlineFlags ^ ((Struct_140ea2540_unk00*)((char*)unk00 + offset))->blurStrength ^ ((Struct_140ea2540_unk00*)((char*)unk00 + offset))->blurX ^ ((Struct_140ea2540_unk00*)((char*)unk00 + offset))->styleFlags ^ ((Struct_140ea2540_unk00*)((char*)unk00 + offset))->fontSize ^ ((Struct_140ea2540_unk00*)((char*)unk00 + offset))->glyphIndex ^ (((Struct_140ea2540_unk00*)((char*)unk00 + offset))->font >> 6) ^ ((Struct_140ea2540_unk00*)((char*)unk00 + offset))->font;
                 GHashSetBase_GHashNode_GFxGlyphParam_GFxGlyphNode_CheckExpand((char***)&tbl, pheapAddr);
@@ -138,16 +138,16 @@ extern "C" char** sub_140ea2540(Struct_140e9e790* self, void* pheapAddr /* src: 
                         e->glyphNode = x;
                     } else {
                         Struct_140e9ebb0* q = (Struct_140e9ebb0*)(&((Struct_140ea2540_tbl_el*)tbl)[unk18].nextInChain);
-                        long long i = q->unk00;
+                        long long i = q->entryCount;
                         while (i != (long long)homeSlot) {
                             q = (Struct_140e9ebb0*)(&((Struct_140ea2540_tbl_el*)tbl)[i].nextInChain);
-                            i = q->unk00;
+                            i = q->entryCount;
                         }
                         p->nextInChain = unk10;
                         p->homeSlot = e->homeSlot;
                         _mm_storeu_si128((__m128i*)&p->glyphKey, _mm_loadu_si128((const __m128i*)&e->glyphKey));
                         p->glyphNode = e->glyphNode;
-                        q->unk00 = (long long)freeSlot;
+                        q->entryCount = (long long)freeSlot;
                         _mm_storeu_si128((__m128i*)&e->glyphKey, _mm_loadu_si128((const __m128i*)&((Struct_140ea2540_unk00*)((char*)unk00 + offset))->font));
                         long long x = ((Struct_140ea2540_unk00*)((char*)unk00 + offset))->glyphNode;
                         e->freeSlot = -1;
@@ -160,8 +160,8 @@ extern "C" char** sub_140ea2540(Struct_140e9e790* self, void* pheapAddr /* src: 
             offset += 0x28;
             --remaining;
         } while (remaining);
-        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self->unk00);
+        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self->table);
     }
-    *(char**)&self->unk00 = (char*)tbl;
+    *(char**)&self->table = (char*)tbl;
     return (char**)tbl;
 }

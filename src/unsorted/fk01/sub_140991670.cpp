@@ -133,5 +133,5 @@ extern "C" void sub_140991670(Struct_14098f170* menu /* src: GUESS (medium) */, 
         GFxTempValue tmp((double)total);
         resp.Add(tmp.asValue());
     }
-    FxValue_AssignAndInvokeCall(menu->unk00, (int*)"onSaveLoadBatchComplete", (Provider*)&resp);
+    FxValue_AssignAndInvokeCall(menu->movieView, (int*)"onSaveLoadBatchComplete", (Provider*)&resp);
 }

@@ -751,11 +751,11 @@ void BSScript::RefCountedRelease(volatile signed __int32** handle /* src: GUESS 
 volatile long* BSScript::CopyTaggedValue(Struct_1409bfad0* dst /* src: GUESS (medium) */, long long tail /* src: GUESS (low) */, u64* srcKey /* src: GUESS (medium) */, void* src__p) {
     SKD_FN(1409c0d30);
     Struct_1409c0d30_src* src /* src: GUESS (medium) */ = (Struct_1409c0d30_src*)src__p;
-    dst->unk00 = *srcKey;
+    dst->key = *srcKey;
     int kind = *(int*)src;  // src: GUESS (medium)
     dst->unk08 = kind;
     volatile long* refOut = *(volatile long**)&src->scriptObject;  // src: GUESS (low)
-    *(volatile long**)&dst->unk10 = refOut;
+    *(volatile long**)&dst->scriptObject = refOut;
     if (kind == 1) {
         BSScript__Object* obj = (BSScript__Object*)(*(char**)&src->scriptObject);  // src: GUESS (medium)
         if (obj)
@@ -768,9 +768,9 @@ volatile long* BSScript::CopyTaggedValue(Struct_1409bfad0* dst /* src: GUESS (me
         refOut = *(volatile long**)&src->unk18;  // src: GUESS (low)
         if (refOut)
             _InterlockedIncrement(refOut);
-        *(long long*)&dst->unk28 = tail;
+        *(long long*)&dst->next = tail;
     } else {
-        *(long long*)&dst->unk28 = tail;
+        *(long long*)&dst->next = tail;
     }
     return refOut;  // src: GUESS (low)
 }

@@ -100,7 +100,7 @@ extern "C" char sub_140d95fd0(GFxEditTextCharacter* self, int* eventData /* src:
         return 0;
 
     Struct_140d8f0a0* docViewRef = (Struct_140d8f0a0*)self->textDocView;
-    if (docViewRef->unk180 != nullptr && (!sub_140d94d30(self) || GFxEditTextCharacter_IsSelectable(self))) {
+    if (docViewRef->editorKit != nullptr && (!sub_140d94d30(self) || GFxEditTextCharacter_IsSelectable(self))) {
         int32_t keyData = ((int32_t)((uint8_t*)eventData)[0xD] << 16) | (int32_t)((int16_t*)eventData)[4];
         Array24 arr;
         arr.data = nullptr;

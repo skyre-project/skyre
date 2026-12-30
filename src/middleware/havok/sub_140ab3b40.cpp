@@ -44,16 +44,16 @@ extern "C" void sub_140ab3b40() {
     a.cap = 0x80000000u;
     if (!unk10) goto L16;
     do {
-        if (*(void**)unk10->unk18) goto L6;
+        if (*(void**)unk10->instanceSlot) goto L6;
         unk08 = (void* (*)())unk10->unk08;
         if (!unk08) goto L6;
         createdObject = unk08();
         if (createdObject) {
-            *(void**)unk10->unk18 = createdObject;
+            *(void**)unk10->instanceSlot = createdObject;
             count = a.count;
         L6:
-            listTail = &unk10->unk10;
-            unk10 = (Struct_140ab3b40*)unk10->unk10;
+            listTail = &unk10->next;
+            unk10 = (Struct_140ab3b40*)unk10->next;
             continue;
         }
         reloadedCount = a.count;
@@ -63,7 +63,7 @@ extern "C" void sub_140ab3b40() {
         }
         a.data[reloadedCount] = unk10;
         ++a.count;
-        unk10 = (Struct_140ab3b40*)unk10->unk10;
+        unk10 = (Struct_140ab3b40*)unk10->next;
         ((Struct_140ab3b40_listTail*)(*listTail))->next = 0;
         *listTail = unk10;
         count = a.count;
@@ -81,9 +81,9 @@ extern "C" void sub_140ab3b40() {
             initNode = (Struct_140ab3b40*)a.data[nodeIndex];
             createdLater = (((void* (*)())initNode->unk08))();
             if (createdLater) {
-                *(void**)initNode->unk18 = createdLater;
+                *(void**)initNode->instanceSlot = createdLater;
                 *listTail = initNode;
-                listTail = &initNode->unk10;
+                listTail = &initNode->next;
                 count = a.count - 1;
                 a.count = count;
                 if (count != lastIndex) {

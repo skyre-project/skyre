@@ -2,5 +2,5 @@
 #include "types/SynchronizedQueue.h"
 
 extern "C" unsigned int sub_14019cd10(SynchronizedQueue* self) {
-    return self->unk30;
+    return self->itemCount;
 }

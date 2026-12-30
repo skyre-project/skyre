@@ -28,7 +28,7 @@ static_assert(sizeof(Struct_141183820_dst) == 0x38, "Struct_141183820_dst layout
 extern "C" void GString_assign_fd1f0(void* self, void* src);  // 140cfd1f0
 
 extern "C" unsigned int sub_141183820(GVClass_141a9ca20* self /* src: GUESS (high) */, Struct_141183820_dst* record /* src: GUESS (medium) */) {
-    Struct_141183820_dst* dst = (Struct_141183820_dst*)(((char*)self->unk18) + 0x330);  // src: GUESS (medium) destination sub-object
+    Struct_141183820_dst* dst = (Struct_141183820_dst*)(((char*)self->loadState) + 0x330);  // src: GUESS (medium) destination sub-object
     Struct_141183820_dst* src = record;  // src: GUESS (medium) source record
     dst->unk00 = src->unk00;
     dst->unk04 = src->unk04;

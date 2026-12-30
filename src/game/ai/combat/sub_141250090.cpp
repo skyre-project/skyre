@@ -4,15 +4,15 @@
 extern "C" void QuickSortUInt32Range(void* self /* src: GUESS (medium) */, void* tmp /* src: GUESS (low) */, unsigned int lo /* src: GUESS (medium) */, unsigned int hi /* src: GUESS (medium) */);
 
 extern "C" void sub_141250090(Struct_14124ff20* self /* src: GUESS (medium) */) {
-    unsigned count = self->unk18;  // src: GUESS (high)
+    unsigned count = self->count;  // src: GUESS (high)
     if (count > 1) {
         unsigned lastIndex = count - 1;  // src: GUESS (medium)
-        unsigned* dataBegin = (unsigned int*)self->unk08;  // src: GUESS (medium)
+        unsigned* dataBegin = (unsigned int*)self->indices;  // src: GUESS (medium)
         unsigned leftIndex = 0;  // src: GUESS (medium)
         unsigned rightIndex = count - 1;  // src: GUESS (medium)
         char scratch[8];  // src: GUESS (low)
     LABEL_4:
-        unsigned* data = (unsigned int*)self->unk08;  // src: GUESS (medium)
+        unsigned* data = (unsigned int*)self->indices;  // src: GUESS (medium)
         unsigned pivot = *dataBegin;  // src: GUESS (medium)
         do {
             if (data[rightIndex] <= pivot) {
@@ -39,7 +39,7 @@ extern "C" void sub_141250090(Struct_14124ff20* self /* src: GUESS (medium) */) 
     }
         if (rightIndex)
             QuickSortUInt32Range(self, scratch, 0, rightIndex - 1);
-        if (rightIndex < self->unk18 - 1)
+        if (rightIndex < self->count - 1)
             QuickSortUInt32Range(self, scratch, rightIndex + 1, lastIndex);
     }
 }

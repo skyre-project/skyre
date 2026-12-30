@@ -52,7 +52,7 @@ extern "C" void BSGeometryListCullingProcess_AppendVirtual(void* p, void* q);  /
 extern "C" long long TESWaterSystem_CreateWaterNode(Struct_140522b00* a);  // 140522c10
 
 extern "C" long long sub_140522b00(Struct_140522b00* slot /* src: GUESS (medium) */, long long arg /* src: GUESS (low) */) {
-    Struct_140522b00_shared* shared = (Struct_140522b00_shared*)slot->unk00;  // src: GUESS (medium)
+    Struct_140522b00_shared* shared = (Struct_140522b00_shared*)slot->waterGeometry;  // src: GUESS (medium)
     Struct_140522b00_cur* cur = (Struct_140522b00_cur*)shared;  // src: GUESS (medium)
     if (!shared) {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -70,16 +70,16 @@ extern "C" long long sub_140522b00(Struct_140522b00* slot /* src: GUESS (medium)
         } else {
             shared = 0;
         }
-        slot->unk00 = shared;
+        slot->waterGeometry = shared;
         cur = (Struct_140522b00_cur*)shared;
     }
     int refCount = shared->refCount;  // src: GUESS (high) refcount at +0x10
     if (refCount > 2) {
         shared->refCount = refCount - 1;
-        cur = (Struct_140522b00_cur*)slot->unk00;
+        cur = (Struct_140522b00_cur*)slot->waterGeometry;
     }
     BSGeometryListCullingProcess_AppendVirtual(cur, (void*)arg);
-    BSGeometryListCullingProcess_AppendVirtual(slot->unk00, (void*)arg);
+    BSGeometryListCullingProcess_AppendVirtual(slot->waterGeometry, (void*)arg);
     // tail call: known name TESWaterSystem::CreateWaterNode
     return TESWaterSystem_CreateWaterNode(slot);
 }

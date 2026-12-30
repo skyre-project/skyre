@@ -9,12 +9,12 @@
 struct NiStream;  // classhdr: method type
 struct NiParticleInfo {
     // known in part: the members the code of this repository uses
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
+    float velocityX;                    // 00  // src: GUESS (confidence: medium) (speed times the direction, set on emission)
+    float velocityY;                    // 04  // src: GUESS (confidence: medium) (speed times the direction, set on emission)
+    float velocityZ;                    // 08  // src: GUESS (confidence: medium) (speed times the direction, set on emission)
+    float age;                          // 0C  // src: GUESS (confidence: medium) (set from the age of the new particle)
+    float lifeSpan;                     // 10  // src: GUESS (confidence: medium) (set from the life span of the new particle)
+    float birthTime;                    // 14  // src: GUESS (confidence: medium) (current time minus the age on emission)
     unsigned short unk18;               // 18
     unsigned short unk1A;               // 1A
     unsigned short unk1C;               // 1C

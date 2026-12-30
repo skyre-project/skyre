@@ -231,7 +231,7 @@ void CombatBehaviorTreeCreateContextNode1::Enter_CombatBehaviorEquipContext(char
     OW_14087c870 saved = *(OW_14087c870*)((Struct_14055f2f0_threadState*)self)->currentContext;  // src: GUESS (medium)
     Struct_14055f110* slotPtr = (Struct_14055f110*)ByteBuffer_ReserveAdvance((void**)self, (void**)slotBuf, 0x10);  // src: GUESS (low)
     Struct_14055ebd0* slotBase = (Struct_14055ebd0*)slotPtr->buffer;  // src: GUESS (low)
-    char* dstRec = slotBase ? ((char*)slotBase->unk00 + slotPtr->offset) : (char*)0;  // src: GUESS (low)
+    char* dstRec = slotBase ? ((char*)slotBase->buffer + slotPtr->offset) : (char*)0;  // src: GUESS (low)
     *(OW_14087c870*)dstRec = saved;
     *(OW_14087c870*)((Struct_14055f2f0_threadState*)self)->currentContext = *(OW_14087c870*)outRecord;
     CombatBehaviorThread_Descend(self, 0);

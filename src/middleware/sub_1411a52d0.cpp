@@ -23,15 +23,15 @@ extern "C" void sub_1411a52d0(long long** self, Struct_1411a4f30* node) {
     Struct_1411a4f30* leftChild;
     Struct_1411a52d0* rightChild;
 
-    unk10 = (Struct_1411a4f30*)node->unk10;
-    nodeLink = (long long**)&node->unk10;
-    if (unk10 || (unk10 = (Struct_1411a4f30*)node->unk08, nodeLink = (long long**)&node->unk08, (long long*)unk10)) {
+    unk10 = (Struct_1411a4f30*)node->rightChild;
+    nodeLink = (long long**)&node->rightChild;
+    if (unk10 || (unk10 = (Struct_1411a4f30*)node->leftChild, nodeLink = (long long**)&node->leftChild, (long long*)unk10)) {
         while (1) {
-            childNode = (long long*)unk10->unk10;
-            childLink = (long long**)&unk10->unk10;
+            childNode = (long long*)unk10->rightChild;
+            childLink = (long long**)&unk10->rightChild;
             if (!childNode) {
-                childNode = (long long*)unk10->unk08;
-                childLink = (long long**)&unk10->unk08;
+                childNode = (long long*)unk10->leftChild;
+                childLink = (long long**)&unk10->leftChild;
                 if (!childNode)
                     break;
             }
@@ -40,7 +40,7 @@ extern "C" void sub_1411a52d0(long long** self, Struct_1411a4f30* node) {
         }
         *nodeLink = 0;
     }
-    unk00 = (Struct_1411a52d0_v7*)node->unk00;
+    unk00 = (Struct_1411a52d0_v7*)node->parent;
     if (unk00) {
         if ((long long*)node == *self) {
             *self = (long long*)unk10;
@@ -51,20 +51,20 @@ extern "C" void sub_1411a52d0(long long** self, Struct_1411a4f30* node) {
             *(long long*)(parentOffset + (long long)unk00) = (long long)unk10;
         }
         if (unk10) {
-            unk10->unk00 = unk00;
-            leftChild = (Struct_1411a4f30*)node->unk08;
+            unk10->parent = unk00;
+            leftChild = (Struct_1411a4f30*)node->leftChild;
             if (leftChild) {
-                unk10->unk08 = leftChild;
-                leftChild->unk00 = unk10;
+                unk10->leftChild = leftChild;
+                leftChild->parent = unk10;
             }
-            rightChild = (Struct_1411a52d0*)node->unk10;
+            rightChild = (Struct_1411a52d0*)node->rightChild;
             if (rightChild) {
-                unk10->unk10 = rightChild;
+                unk10->rightChild = rightChild;
                 rightChild->unk00 = unk10;
             }
         }
     }
-    node->unk10 = 0;
-    node->unk08 = 0;
-    node->unk00 = 0;
+    node->rightChild = 0;
+    node->leftChild = 0;
+    node->parent = 0;
 }

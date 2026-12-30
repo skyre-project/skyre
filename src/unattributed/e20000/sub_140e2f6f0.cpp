@@ -43,5 +43,5 @@ extern "C" long long sub_140e2f6f0(Struct_140e339a0* owner /* src: GUESS (medium
     if (extra)
         GRefCountNTSImpl_Release(extra);
     GFxFillStyle_dtor(&self->fillStyle);
-    return ((long long (*)(void*, long long))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, (long long)owner->unk00);
+    return ((long long (*)(void*, long long))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, (long long)owner->entries);
 }

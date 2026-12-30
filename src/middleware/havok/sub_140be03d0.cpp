@@ -44,12 +44,12 @@ extern "C" float sub_140be03d0(hkbBehaviorGraph* self) {
     if (0 < (int)((long long*)arr)[1]) {
         long long off = 0;
         do {
-            void* o = ((Struct_140be03d0_unk00*)((char*)arr->unk00 + off))->unk50;
+            void* o = ((Struct_140be03d0_unk00*)((char*)arr->nodes + off))->unk50;
             long long t = 0;
             if (o != 0) t = ((long long (*)(void*))(*(void***)o)[1])(o);
             long long expect = GetHkbClipGeneratorClass();
             if (t == expect) {
-                hkbClipGenerator* d = (hkbClipGenerator*)hkbBehaviorGraph_getNodeClone_ce3b0(self, ((Struct_140be03d0_unk00*)((char*)arr->unk00 + off))->unk50);
+                hkbClipGenerator* d = (hkbClipGenerator*)hkbBehaviorGraph_getNodeClone_ce3b0(self, ((Struct_140be03d0_unk00*)((char*)arr->nodes + off))->unk50);
                 if (d != 0 && d->triggers != nullptr && *(int*)&d->triggers->triggers.size != 0) {
                     float cur = d->playbackSpeed;
                     float len = hkbClipGenerator_getDurationLocalTime(d);

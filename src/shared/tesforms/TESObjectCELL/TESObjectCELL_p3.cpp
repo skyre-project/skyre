@@ -736,7 +736,7 @@ void TESObjectCELL::ClearReference3D() {
         entry = (long long*)bucket;
         do {
             if ((unsigned long long)entry >= entryEnd) break;
-            if (*(long long*)&((Struct_1401ace20*)entry)->unk08)
+            if (*(long long*)&((Struct_1401ace20*)entry)->next)
                 skipFlag = 1;
             else
                 entry += 2;
@@ -751,7 +751,7 @@ void TESObjectCELL::ClearReference3D() {
         if (entryObj && (long long)entryObj != TESObjectREFR_pPlayerRefr)
             entryObj->DetachHavok();
         do entry += 2;
-        while ((unsigned long long)entry < entryEnd && !*(long long*)&((Struct_1401ace20*)entry)->unk08);
+        while ((unsigned long long)entry < entryEnd && !*(long long*)&((Struct_1401ace20*)entry)->next);
     }
 
     LOADED_CELL_DATA* templ = this->loadedData;  // src: GUESS (medium) lighting template owner
@@ -782,7 +782,7 @@ void TESObjectCELL::ClearReference3D() {
         entry2 = (long long*)bucket2;
         do {
             if ((unsigned long long)entry2 >= entryEnd2) break;
-            if (*(long long*)&((Struct_1401ace20*)entry2)->unk08)
+            if (*(long long*)&((Struct_1401ace20*)entry2)->next)
                 skipFlag2 = 1;
             else
                 entry2 += 2;
@@ -806,7 +806,7 @@ void TESObjectCELL::ClearReference3D() {
             TESObjectREFR_TrySet3D(ref, 0, 0);
         }
         do entry2 += 2;
-        while ((unsigned long long)entry2 < entryEnd2 && !*(long long*)&((Struct_1401ace20*)entry2)->unk08);
+        while ((unsigned long long)entry2 < entryEnd2 && !*(long long*)&((Struct_1401ace20*)entry2)->next);
     }
 
     _mm_lfence();

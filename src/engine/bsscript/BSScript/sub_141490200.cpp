@@ -4,7 +4,7 @@
 #include "skd_ints.h"
 
 extern "C" char sub_141490200(Struct_141490200* self /* src: GUESS (high) */, u64* key /* src: GUESS (medium) */) {
-    BSScriptPoolEntry* node = self->unk10;  // src: GUESS (medium)
+    BSScriptPoolEntry* node = self->head;  // src: GUESS (medium)
     if (!node) return 0;
     for (;;) {
         unsigned int count = node->keyCount;  // src: GUESS (medium)

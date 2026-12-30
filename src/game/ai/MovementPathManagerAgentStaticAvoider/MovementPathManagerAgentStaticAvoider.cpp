@@ -321,7 +321,7 @@ MovementPathManagerAgentStaticAvoider* MovementPathManagerAgentStaticAvoider::Co
         (*(void**)&static_cast<IMovementSetStaticAvoider&>(*this)) = MovementPathManagerAgentStaticAvoider_vftable;
         this->myID = 0;
         this->registerInterface = nullptr;
-        MovementSampleTrail_ctor(&this->unk40[0]);
+        MovementSampleTrail_ctor(&this->sampleTrail[0]);
         this->avoidNodeCapacity = 0x80000000u;
         BSTArrayBase_ctor((char*)&this->avoidNodesSize);
         this->request = nullptr;
@@ -377,18 +377,18 @@ long long MovementPathManagerAgentStaticAvoider::SetNewPath(long long* newRef /*
         unsigned tail;
     } sample;
     // Field at +0x90 is a refcounted pointer; swap it and release the old one.
-    long long oldRef = self->unk90;  // src: GUESS (medium)
+    long long oldRef = self->currentPath;  // src: GUESS (medium)
     long long newRefVal = *newRef;  // src: GUESS (medium)
     if (newRefVal != oldRef) {
         if (newRefVal)
             _InterlockedIncrement((volatile long*)&((Struct_14121c810_newRef*)newRefVal)->unk08[0]);
-        self->unk90 = newRefVal;
+        self->currentPath = newRefVal;
         if (oldRef && _InterlockedExchangeAdd((volatile long*)&((BSPathingRequest*)oldRef)->_refCount, -1) == 1)
             ((PolymorphicObject*)oldRef)->DeletingDtor(1);
     }
     IMovementState* owner = (IMovementState*)((Struct_14121c810_self_b*)self)[-1].unk00;  // src: GUESS (medium)
     float ownerValue = ((float (*)(void*))(*(IMovementState_vtbl**)owner)->DoGetMovementRadius)(owner);  // src: GUESS (medium)
-    BSPathingRequest* curRef = (BSPathingRequest*)self->unk90;  // src: GUESS (medium)
+    BSPathingRequest* curRef = (BSPathingRequest*)self->currentPath;  // src: GUESS (medium)
     float scaledLimit = *(float*)fTotalDisplacementThresholdRadiusMult_Pathfinding * ownerValue;  // src: GUESS (low)
     void** curTarget;  // src: GUESS (medium)
     if (curRef)
@@ -413,15 +413,15 @@ long long MovementPathManagerAgentStaticAvoider::SetNewPath(long long* newRef /*
     float extentB = sub_14120f780(sampleB, (char*)&sample);  // src: GUESS (low)
     float extentCopy = extentB;  // src: GUESS (low)
     if (extentA <= 0.0f || extentB <= 0.0f) {
-        self->unk98 = scaledLimit;
-        self->unk9C = *(unsigned*)fTotalTimeThreshold_Pathfinding;
+        self->displacementThreshold = scaledLimit;
+        self->timeThreshold = *(unsigned*)fTotalTimeThreshold_Pathfinding;
     } else {
-        float* pairY = (float*)&self->unk9C;  // src: GUESS (low)
+        float* pairY = (float*)&self->timeThreshold;  // src: GUESS (low)
         owner = (IMovementState*)((Struct_14121c810_self_b*)self)[-1].unk00;
         float ownerParam = owner->DoGetMovementSpeed();  // src: GUESS (low)
-        MovementUtils_EstimateTransitionDistance(ownerParam, midBase, extentA, extentCopy, &self->unk98, (float*)&self->unk9C);
-        if (scaledLimit > self->unk98)
-            self->unk98 = scaledLimit;
+        MovementUtils_EstimateTransitionDistance(ownerParam, midBase, extentA, extentCopy, &self->displacementThreshold, (float*)&self->timeThreshold);
+        if (scaledLimit > self->displacementThreshold)
+            self->displacementThreshold = scaledLimit;
         if (*(float*)fTotalTimeThreshold_Pathfinding > *pairY)
             *(unsigned*)pairY = *(unsigned*)fTotalTimeThreshold_Pathfinding;
     }
@@ -666,7 +666,7 @@ long long MovementPathManagerAgentStaticAvoider::Update() {
     MovementPathManagerAgentStaticAvoider* owner = (MovementPathManagerAgentStaticAvoider*)((Struct_14121d090_self*)self)[-1].unk00;  // src: GUESS (medium)
     ((void (*)(void*, void*))(*(MovementPathManagerAgentStaticAvoider_vtbl**)(owner))->GetPipelineStageInterface)(owner, &outResult);
     float timeOffset = fTotalTimePadding_Pathfinding + outer->errorTimeThreshold;  // src: GUESS (low)
-    long long status = sub_141250d90(&outer->unk40[0], &outResult, timeOffset);  // src: GUESS (low)
+    long long status = sub_141250d90(&outer->sampleTrail[0], &outResult, timeOffset);  // src: GUESS (low)
     outer->state = 0;
     return status;  // src: GUESS (low)
 }
@@ -688,7 +688,7 @@ char MovementPathManagerAgentStaticAvoider::SetTriggerPathFailure(unsigned char 
 // sub_14121d140  name: MovementPathManagerAgentStaticAvoider::SaveGame  // src: LE_MAP (by vtable slot, confidence: high: slot 0xb of MovementAgent; the LE vtable of the class has the same number of slots and this function there; 13 of 13 other sourced functions in this slot have the name)
 long long MovementPathManagerAgentStaticAvoider::SaveGame(PathingStreamSaveGame* archive /* src: GUESS (medium) */) {
     SKD_FN(14121d140);
-    MovementSampleTrail_Save(&this->unk40[0], archive);
+    MovementSampleTrail_Save(&this->sampleTrail[0], archive);
     unsigned long long count = this->avoidNodesSize;  // src: GUESS (high) element count, decremented in the loop
     ((void (*)(void*, unsigned int))(*(PathingStreamSaveGame_vtbl**)(archive))->DoWrite_4)(archive, count);
     if (count) {
@@ -713,7 +713,7 @@ long long MovementPathManagerAgentStaticAvoider::SaveGame(PathingStreamSaveGame*
 // locals: src: GUESS (confidence: medium) (named from their use)
 long long MovementPathManagerAgentStaticAvoider::LoadGame(PathingStreamLoadGame* pathingStreamLoadGame) {
     SKD_FN(14121d210);
-    MovementSampleTrail_LoadSettings(&this->unk40[0], pathingStreamLoadGame);
+    MovementSampleTrail_LoadSettings(&this->sampleTrail[0], pathingStreamLoadGame);
     sub_14121d560(pathingStreamLoadGame, &this->avoidNodeCapacity);
     ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(pathingStreamLoadGame))->DoReadPathingRequest)(pathingStreamLoadGame, &this->request);
     ((void (*)(void*, void*))(*(PathingStreamLoadGame_vtbl**)(pathingStreamLoadGame))->DoRead_1)(pathingStreamLoadGame, &this->errorDistanceThreshold);
@@ -755,7 +755,7 @@ MovementPathManagerAgentStaticAvoider* MovementPathManagerAgentStaticAvoider::De
     } else {
         BSTArrayBase_dtor_e0ca0(&this->avoidNodesSize);
     }
-    MovementSampleTrail_dtor(&this->unk40[0]);
+    MovementSampleTrail_dtor(&this->sampleTrail[0]);
     (*(void**)&static_cast<IMovementSetStaticAvoider&>(*this)) = IMovementSetStaticAvoider_vftable;
     IMovementInterface_dtor_15fa0(&(*(void**)&static_cast<IMovementSetStaticAvoider&>(*this)));
     (*(void**)&static_cast<IMovementQueryStaticAvoider&>(*this)) = IMovementQueryStaticAvoider_vftable;
@@ -799,7 +799,7 @@ long long MovementPathManagerAgentStaticAvoider::Destruct_14121c510() {
         ((void (*)())BSTArrayBase_dtor_e0ca0)();
     }
 
-    MovementSampleTrail_dtor(&this->unk40[0]);
+    MovementSampleTrail_dtor(&this->sampleTrail[0]);
     (*(void**)((char*)(this) + 0x28)) = IMovementSetStaticAvoider_vftable;
     ((void (*)(void* a))IMovementInterface_dtor_15fa0)(&(*(void**)((char*)(this) + 0x28)));
     (*(void**)((char*)(this) + 0x20)) = IMovementQueryStaticAvoider_vftable;

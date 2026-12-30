@@ -41,18 +41,18 @@ extern "C" void sub_140d8b9f0(Struct_140d8b9f0_a1* self, GRefCountCollector_323*
             char** arr = (char**)*listenerArray;
             Struct_140d8b930* object = (Struct_140d8b930*)arr[i];
             if (object) {
-                if ((--object->unk10 & 0x3FFFFFF) != 0) {
+                if ((--object->refCountAndFlags & 0x3FFFFFF) != 0) {
                     GRefCountBaseGC_323_ReleaseInternal((char*)object);
                 } else {
                     GRefCountCollector_323_RemoveFromRoots(prcc, (char*)object);
-                    object->unk10 |= 0x4000000u;
-                    if (((object->unk10 >> 0x1B) & 1) == 0) {
-                        object->unk18 = (char*)((GRefCountBaseGC_323*)((char*)prcc->pLastPtr->pNext))->pPrev;
-                        object->unk08 = (char*)prcc->pLastPtr->pNext;
+                    object->refCountAndFlags |= 0x4000000u;
+                    if (((object->refCountAndFlags >> 0x1B) & 1) == 0) {
+                        object->prev = (char*)((GRefCountBaseGC_323*)((char*)prcc->pLastPtr->pNext))->pPrev;
+                        object->next = (char*)prcc->pLastPtr->pNext;
                         *(char**)&((GRefCountBaseGC_323*)((char*)prcc->pLastPtr->pNext))->pPrev = (char*)object;
                         *(char**)&prcc->pLastPtr->pNext = (char*)object;
                         prcc->pLastPtr = (GRefCountBaseGC_323*)object;
-                        object->unk10 |= 0x8000000u;
+                        object->refCountAndFlags |= 0x8000000u;
                     }
                 }
             }

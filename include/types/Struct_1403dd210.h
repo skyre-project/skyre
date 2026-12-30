@@ -11,14 +11,14 @@
 
 struct Struct_1403dd210 {
     void* unk00;                              // 00
-    void* unk08;                              // 08
+    void* fillSettings;                       // 08  // src: GUESS (confidence: low) (flags and conditions that decide which characters are allowed)
     unsigned char _pad_10[0x8];
     void* unk18;                              // 18
-    void* unk20;                              // 20
+    void* testReference;                      // 20  // src: GUESS (confidence: medium) (reference set up as each character to test the conditions)
 };
 
 static_assert(sizeof(Struct_1403dd210) == 0x28, "Struct_1403dd210 layout");
 static_assert(offsetof(Struct_1403dd210, unk00) == 0x00, "Struct_1403dd210 layout");
-static_assert(offsetof(Struct_1403dd210, unk08) == 0x08, "Struct_1403dd210 layout");
+static_assert(offsetof(Struct_1403dd210, fillSettings) == 0x08, "Struct_1403dd210 layout");
 static_assert(offsetof(Struct_1403dd210, unk18) == 0x18, "Struct_1403dd210 layout");
-static_assert(offsetof(Struct_1403dd210, unk20) == 0x20, "Struct_1403dd210 layout");
+static_assert(offsetof(Struct_1403dd210, testReference) == 0x20, "Struct_1403dd210 layout");

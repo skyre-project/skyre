@@ -21,5 +21,5 @@ extern "C" hkDataObjectImpl* /* src: FO4_PDB */ sub_140c5f9a0(hkDataObjectDict* 
     };
     Out o;
     hkDataObjectDict_readAccess(self, o.v4, handle, 8);
-    return (hkDataObjectImpl*)(((Struct_140c5f9a0_unk18_el*)(self->unk18))[(long long)o.v5].unk08);
+    return (hkDataObjectImpl*)(((Struct_140c5f9a0_unk18_el*)(self->memberEntries))[(long long)o.v5].unk08);
 }

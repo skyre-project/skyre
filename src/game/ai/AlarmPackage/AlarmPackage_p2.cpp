@@ -77,9 +77,9 @@ long long AlarmPackage::RemoveAlarmEntry(Opaque_1407b81c0_key* key /* src: GUESS
     prev = listHead;
     if (!listHead)
         goto L14;
-    while (cur->unk00 != key) {
+    while (cur->item != key) {
         prev = (Struct_1407b81c0_listHead*)cur;
-        cur = cur->unk08;
+        cur = cur->next;
         if (!cur)
             goto L14;
     }
@@ -94,8 +94,8 @@ long long AlarmPackage::RemoveAlarmEntry(Opaque_1407b81c0_key* key /* src: GUESS
         BSSimpleList_RemoveAll_7f600((Struct_14017f600*)firstNode, 0, 0);
         result = operator_delete_sized(firstNode, 0x10);
     } else {
-        prev->next = cur->unk08;
-        cur->unk08 = 0;
+        prev->next = cur->next;
+        cur->next = 0;
         BSSimpleList_RemoveAll_7f600(cur, 0, 0);
         result = operator_delete_sized(cur, 0x10);
     }

@@ -94,7 +94,7 @@ inline char* MakeStr(char* env, const char* text, int len) {
 
 extern "C" long long* sub_140db3d00(Struct_140d18dc0* self /* src: GUESS (medium) */, GASEnvironment* object /* src: GUESS (low) */, long long* str /* src: GUESS (low) */, const char* delim /* src: GUESS (low) */, int maxn /* src: GUESS (low) */) {
     GASGlobalContext* root0 = object->StringContext_pContext;
-    self->unk00 = (long long)GASEnvironment_OperatorNew_2c5e0(object, (char*)(void*)root0->pGlobal, ((Struct_140db3d00_root0*)root0)->arrayName, 0, 0xffffffffu);
+    self->arrayObject = (long long)GASEnvironment_OperatorNew_2c5e0(object, (char*)(void*)root0->pGlobal, ((Struct_140db3d00_root0*)root0)->arrayName, 0, 0xffffffffu);
     int limit = 0;
     if (maxn >= 0) limit = maxn;
     Struct_140db3d00_node* node = (Struct_140db3d00_node*)*str;
@@ -105,7 +105,7 @@ extern "C" long long* sub_140db3d00(Struct_140d18dc0* self /* src: GUESS (medium
         strVal.type = 5;
         strVal.ptr = (long long)node;
         ++node->refCount;
-        GASArrayObject_PushBack_6cd40((char*)self->unk00, (char*)&strVal);
+        GASArrayObject_PushBack_6cd40((char*)self->arrayObject, (char*)&strVal);
         GASValue_dtor((char*)&strVal);
         return (long long*)self;
     }
@@ -120,7 +120,7 @@ extern "C" long long* sub_140db3d00(Struct_140d18dc0* self /* src: GUESS (medium
             char* blk = (char*)(tmp & ~3ULL);
             GASGlobalContext* env_root = object->StringContext_pContext;
             char* s = (char*)GASStringManager_CreateStringNode_0a130((long long)(void*)env_root->StringManager, (char*)&((GString__DataDesc*)blk)->Data[0], *(unsigned long long*)blk & 0x7fffffffffffffffULL);
-            PushStr(self->unk00, s);
+            PushStr(self->arrayObject, s);
             ch = Scaleform_UTF8Util_DecodeNextChar_Advance0(&unk00);
         }
         char* blk = (char*)(tmp & ~3ULL);
@@ -173,7 +173,7 @@ extern "C" long long* sub_140db3d00(Struct_140d18dc0* self /* src: GUESS (medium
                 len = (int)(unsigned int)n;
             }
             if (len < 0) len = 0;
-            PushStr(self->unk00, MakeStr((char*)object, partStart, len));
+            PushStr(self->arrayObject, MakeStr((char*)object, partStart, len));
             curUnk00 = matchEnd;
             curCnt = cnt + 1;
             unk00 = matchEnd;
@@ -192,7 +192,7 @@ extern "C" long long* sub_140db3d00(Struct_140d18dc0* self /* src: GUESS (medium
         while (partStart[position]);
         int len = (int)(unsigned int)position;
         if (len < 0) len = 0;
-        PushStr(self->unk00, MakeStr((char*)object, partStart, len));
+        PushStr(self->arrayObject, MakeStr((char*)object, partStart, len));
     } else {
         if (matchStart) {
             position = (unsigned int)((unsigned int)(unsigned long long)matchStart - (unsigned int)(unsigned long long)partStart);
@@ -202,7 +202,7 @@ extern "C" long long* sub_140db3d00(Struct_140d18dc0* self /* src: GUESS (medium
         }
         int len = (int)(unsigned int)position;
         if (len < 0) len = 0;
-        PushStr(self->unk00, MakeStr((char*)object, partStart, len));
+        PushStr(self->arrayObject, MakeStr((char*)object, partStart, len));
     }
     return (long long*)self;
 }

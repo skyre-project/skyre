@@ -13,10 +13,10 @@ struct Struct_141181d70 {
     unsigned char _pad_0[0x10];
     uint64_t unk10;                           // 10  std::uint64_t
     void* unk18;                              // 18
-    void* unk20;                              // 20
+    void* heap;                               // 20  // src: GUESS (confidence: medium) (passed as the memory heap to the string constructors)
 };
 
 static_assert(sizeof(Struct_141181d70) == 0x28, "Struct_141181d70 layout");
 static_assert(offsetof(Struct_141181d70, unk10) == 0x10, "Struct_141181d70 layout");
 static_assert(offsetof(Struct_141181d70, unk18) == 0x18, "Struct_141181d70 layout");
-static_assert(offsetof(Struct_141181d70, unk20) == 0x20, "Struct_141181d70 layout");
+static_assert(offsetof(Struct_141181d70, heap) == 0x20, "Struct_141181d70 layout");

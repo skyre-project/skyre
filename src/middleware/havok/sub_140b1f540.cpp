@@ -26,7 +26,7 @@ __forceinline unsigned fbits(float v) {
 extern "C" void sub_140b1f540(Struct_140b1f540_self* self, Struct_140aff450* desc, float* pf, int idx, char* pv,
                               char flagSet, char flagClamp, char flagRead) {
     float v;
-    switch ((unsigned char)desc->unk22) {
+    switch ((unsigned char)desc->memberType) {
     case 1:
         if (flagRead) {
             float f = (float)(int)(*pv != 0);

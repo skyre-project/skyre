@@ -69,22 +69,22 @@ Struct_1408ce460* VCombatPathDestinationNone::Construct_1408ce460(Struct_1408ce4
     SKD_FN(1408ce460);
     Struct_1408ce460* self /* src: GUESS (medium) */ = (Struct_1408ce460*)this;
     *(unsigned*)self = *(unsigned*)src;
-    self->unk08 = src->unk08;
-    Struct_1408ce460_refHolder* refHolder = (Struct_1408ce460_refHolder*)*(char**)&src->unk08;  // src: GUESS (medium) refcounted object at +0x08
+    self->losGridMap = src->losGridMap;
+    Struct_1408ce460_refHolder* refHolder = (Struct_1408ce460_refHolder*)*(char**)&src->losGridMap;  // src: GUESS (medium) refcounted object at +0x08
     if (refHolder)
         _InterlockedIncrement((volatile long*)&refHolder->refCount);
-    clib::BSTArray<void>* dstArray = (clib::BSTArray<void>*)&self->unk10;  // src: GUESS (medium) inline array sub-object at +0x10
+    clib::BSTArray<void>* dstArray = (clib::BSTArray<void>*)&self->points;  // src: GUESS (medium) inline array sub-object at +0x10
     BSTArrayHeapAllocator_ctor(dstArray);
     BSTArrayBase_ctor(&dstArray->size);
     {
         Functor allocFunctor;  // src: GUESS (medium) temp functor for array reserve
         allocFunctor.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         allocFunctor.arr = dstArray;
-        BSTArrayBase_InitialReserve(&dstArray->size, &allocFunctor, src->unk20, 0xC);
+        BSTArrayBase_InitialReserve(&dstArray->size, &allocFunctor, src->pointCount, 0xC);
     }
-    unsigned srcCount = src->unk20;  // src: GUESS (medium) element count
+    unsigned srcCount = src->pointCount;  // src: GUESS (medium) element count
     if (srcCount) {
-        Struct_1408ce460_srcElem* srcElem = (Struct_1408ce460_srcElem*)*(char**)&src->unk10;  // src: GUESS (medium) first 12-byte record
+        Struct_1408ce460_srcElem* srcElem = (Struct_1408ce460_srcElem*)*(char**)&src->points;  // src: GUESS (medium) first 12-byte record
         char* srcEnd = (char*)((Struct_1408ce460_srcElem_el*)srcElem)[(unsigned long long)srcCount].unk00;  // src: GUESS (medium) one past last record
         if ((char*)srcElem != srcEnd) {
             for (; (char*)srcElem != srcEnd; ++srcElem) {
@@ -106,8 +106,8 @@ Struct_1408ce460* VCombatPathDestinationNone::Construct_1408ce460(Struct_1408ce4
     self->unk28 = src->unk28;
     self->unk2C = src->unk2C;
     self->unk30 = src->unk30;
-    self->unk38 = src->unk38;
-    Struct_1408ce460_srcRefHolder* srcRefHolder = (Struct_1408ce460_srcRefHolder*)*(char**)&src->unk38;  // src: GUESS (medium) refcounted object at +0x38
+    self->losMap = src->losMap;
+    Struct_1408ce460_srcRefHolder* srcRefHolder = (Struct_1408ce460_srcRefHolder*)*(char**)&src->losMap;  // src: GUESS (medium) refcounted object at +0x38
     if (srcRefHolder)
         _InterlockedIncrement((volatile long*)&srcRefHolder->refCount);
     return self;  // src: GUESS (low)

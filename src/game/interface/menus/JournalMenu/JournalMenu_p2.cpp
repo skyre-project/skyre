@@ -508,7 +508,7 @@ void JournalMenu::RequestPlayerInfo(Struct_14117a8a0* delegateArgs /* src: GUESS
 BSEventNotifyControl JournalMenu::ProcessEvent_1409ad160(BSSystemEvent* event /* src: GUESS (medium) */) {
     SKD_FN(1409ad160);
     long long self /* src: GUESS (medium) */ = (long long)this;
-    int eventType = event->unk10;  // src: GUESS (medium)
+    int eventType = event->eventType;  // src: GUESS (medium)
     // type 2 forwards to the sub-object at self-0x40; type 3 is gated by a global flag
     if (eventType - 2 == 0) {
         ((void (*)(void* p))sub_1409ad230)((void*)(self - 0x40));

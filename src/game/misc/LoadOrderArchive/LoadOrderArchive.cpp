@@ -243,13 +243,13 @@ char LoadOrderArchive::HitTestButtons(float* point /* src: GUESS (medium) */, Op
                     if (py <= bar->bottom) {
                         float top = bar->top;  // src: GUESS (medium) (bar top edge)
                         if (py >= top) {
-                            char* child = (char*)bar->unk70;  // src: GUESS (medium) (child sub-object)
+                            char* child = (char*)bar->rootElement;  // src: GUESS (medium) (child sub-object)
                             float local[2];  // src: GUESS (medium) (point relative to bar)
                             local[0] = px - left;
                             local[1] = py - top;
                             if (!(*(unsigned char(__fastcall**)(char*, float*, char*))(*(char**)child + 0x20))(child, local, (char*)result)) {
                                 result->data = bar;
-                                result->pad14 = (int)bar->unk50;
+                                result->pad14 = (int)bar->hitId;
                                 result->size = 1;
                                 return 1;
                             }

@@ -94,41 +94,41 @@ extern "C" char sub_140cd6440(Struct_140cd6440* self_ /* src: GUESS (medium) */,
     BSCRC32_CRC_8Bytes(&hash, (unsigned long long)*key);
 
     while (1) {
-        buckets = (char*)self_->unkD8;
+        buckets = (char*)self_->entries;
         if (buckets)
             break;
     LABEL_13:
         BucketHashTable_Rehash(self_);
     }
-    mask = self_->unk04 - 1;
+    mask = self_->capacity - 1;
     bucket = (Struct_140cd6440_bucket*)&((Struct_140cd6610*)buckets)[(size_t)(hash & mask)];
     if (bucket->next) {
-        node = (Struct_140cd6440_node*)&((Struct_140cd6610*)buckets)[(size_t)(hash & (unsigned)(self_->unk04 - 1))];
+        node = (Struct_140cd6440_node*)&((Struct_140cd6610*)buckets)[(size_t)(hash & (unsigned)(self_->capacity - 1))];
         do {
             if (node->key == *key) {
                 node->unk08 = value->unk00;
                 return 1;
             }
             node = node->next;
-        } while ((char*)node != (char*)self_->unk10);
+        } while ((char*)node != (char*)self_->sentinel);
 
-        freeSlots = self_->unk08;
+        freeSlots = self_->freeCount;
         freeNode = 0;
         if (!freeSlots)
             goto LABEL_13;
-        scanIndex = self_->unk0C;
+        scanIndex = self_->freeIndex;
         do {
             scanIndex = mask & (scanIndex - 1);
-            self_->unk0C = scanIndex;
+            self_->freeIndex = scanIndex;
             candidate = (Struct_140cd6440_candidate*)&((Struct_140cd6610*)buckets)[(size_t)scanIndex];
             if (candidate->next)
                 candidate = (Struct_140cd6440_candidate*)freeNode;
             freeNode = (Struct_140cd6610*)candidate;
         } while (!candidate);
-        self_->unk08 = freeSlots - 1;
+        self_->freeCount = freeSlots - 1;
 
         BSCRC32_CRC_8Bytes(&displacedHash, (unsigned long long)bucket->key);
-        prev = (Struct_140cd6440_prev*)&((Struct_140cd6610*)buckets)[(size_t)(displacedHash & (unsigned)(self_->unk04 - 1))];
+        prev = (Struct_140cd6440_prev*)&((Struct_140cd6610*)buckets)[(size_t)(displacedHash & (unsigned)(self_->capacity - 1))];
         if ((char*)bucket == (char*)prev) {
             savedNext = (Struct_140cd6610*)bucket->next;
             BSFixedString_ctor_b1040(freeNode, key);
@@ -141,17 +141,17 @@ extern "C" char sub_140cd6440(Struct_140cd6440* self_ /* src: GUESS (medium) */,
             _mm_storeu_si128((__m128i*)freeNode, _mm_loadu_si128((const __m128i*)bucket));
             *(void**)&freeNode->unk10 = bucket->next;
             prev->freeNode = (char*)freeNode;
-            headNext = (Struct_140cd6610*)*(char**)&self_->unk10;
+            headNext = (Struct_140cd6610*)*(char**)&self_->sentinel;
             BSFixedString_ctor_b1040(bucket, key);
             bucket->unk08 = value->unk00;
             bucket->next = headNext;
         }
     } else {
-        oldHead = (Struct_140cd6610*)*(void**)&self_->unk10;
+        oldHead = (Struct_140cd6610*)*(void**)&self_->sentinel;
         BSFixedString_ctor_b1040(bucket, key);
         bucket->unk08 = value->unk00;
         bucket->next = oldHead;
-        --*(int*)&self_->unk08;
+        --*(int*)&self_->freeCount;
     }
     return 1;
 }

@@ -10,10 +10,10 @@
 
 
 struct Struct_141557090 {
-    void* unk00;                              // 00
-    void* unk08;                              // 08
+    void* constantBuffer;                     // 00  // src: GUESS (confidence: medium) (buffer that is mapped for writing)
+    void* mappedConstants;                    // 08  // src: GUESS (confidence: medium) (address returned by mapping the buffer)
 };
 
 static_assert(sizeof(Struct_141557090) == 0x10, "Struct_141557090 layout");
-static_assert(offsetof(Struct_141557090, unk00) == 0x00, "Struct_141557090 layout");
-static_assert(offsetof(Struct_141557090, unk08) == 0x08, "Struct_141557090 layout");
+static_assert(offsetof(Struct_141557090, constantBuffer) == 0x00, "Struct_141557090 layout");
+static_assert(offsetof(Struct_141557090, mappedConstants) == 0x08, "Struct_141557090 layout");

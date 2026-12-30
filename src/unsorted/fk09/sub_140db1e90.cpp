@@ -73,11 +73,11 @@ extern "C" void sub_140db1e90(Struct_140db1e90_a1* call /* src: GUESS (medium) *
     Struct_140db1e90_obj* obj = (Struct_140db1e90_obj*)call->thisObject;
     if (call->argCount < 1) {
         Struct_140d0cd70* res = (Struct_140d0cd70*)call->result;  // src: GUESS (confidence: low) (read off the code: res -> Struct_140d0cd70)
-        if (res->unk00 >= 5) {
+        if (res->valueType >= 5) {
             GASValue_DropRefs(res);
         }
-        res->unk00 = 3;
-        *(uint64_t*)&res->unk08 = 0xBFF0000000000000ULL;
+        res->valueType = 3;
+        *(uint64_t*)&res->payload = 0xBFF0000000000000ULL;
         return;
     }
 
@@ -128,11 +128,11 @@ extern "C" void sub_140db1e90(Struct_140db1e90_a1* call /* src: GUESS (medium) *
         }
 
         Struct_140d0cd70* res = (Struct_140d0cd70*)call->result;
-        if (res->unk00 >= 5) {
+        if (res->valueType >= 5) {
             GASValue_DropRefs(res);
         }
-        res->unk00 = 4;
-        *(int*)&res->unk08 = lastIndex;
+        res->valueType = 4;
+        *(int*)&res->payload = lastIndex;
     }
 
     if ((strSearch->refCount += -1) == 0) {

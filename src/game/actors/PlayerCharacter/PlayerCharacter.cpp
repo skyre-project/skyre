@@ -2082,7 +2082,7 @@ char* PlayerCharacter::Construct() {
     character->unk720 = 0;
     this->currentPrisonFaction = nullptr;
     this->jailSentence = 0;
-    this->unk738 = nullptr;
+    this->cellAttachedModel = nullptr;
     *(uint64_t*)&((PlayerCharacter*)character)->mapMarkerIterator = 0;
 
     character->firstActionTime = 0xBF800000;
@@ -3780,11 +3780,11 @@ void PlayerCharacter::UpdateRefLight_140754de0() {
                         other = this->firstPersonLight;
                         if (other) {
                             if (this->thirdPersonLight) {
-                                if (list->unk00 == (void*)other->light &&
+                                if (list->light == (void*)other->light &&
                                     (((Struct_140754de0_true*)(this->Get3D1(true)))->unkF4 & 1)) {
                                     listOwner = this->thirdPersonLight;
                                 } else {
-                                    if (list->unk00 != (void*)((BSLight*)this->thirdPersonLight)->light ||
+                                    if (list->light != (void*)((BSLight*)this->thirdPersonLight)->light ||
                                         !(((Struct_140754de0_false*)(this->Get3D1(false)))->unkF4 & 1)) {
                                         goto LABEL_24;
                                     }

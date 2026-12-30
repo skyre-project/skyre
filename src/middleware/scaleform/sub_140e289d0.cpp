@@ -84,7 +84,7 @@ extern "C" void* sub_140e289d0(GVClass_141a3e7f0* shape /* src: GUESS (medium) *
     edgesIter->pathCount = shape->unk60;
 
     float s;
-    if ((shape->unk38 & 2) != 0)
+    if ((shape->shapeFlags & 2) != 0)
         s = kFloat_0p05;
     else
         s = kFloat_1_copy10;

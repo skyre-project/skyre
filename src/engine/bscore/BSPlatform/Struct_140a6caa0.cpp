@@ -62,7 +62,7 @@ long long Struct_140a6caa0::sub_140a6d2f0(void* src__p) {
         Rec* copy = (Rec*)BSPlatform_ContentId_ContentId_Copy(&tmp, src);  // src: GUESS (medium)
         Struct_140a6d280* found = (Struct_140a6d280*)BSPlatform_FindEntryByNameAndKey(this, copy);  // src: GUESS (medium)
         if (found)
-            result = found->unk68;
+            result = found->filesSize;
         BSPlatform_ContentId_dtor(src);
     } catch (...) {
         throw;
@@ -78,9 +78,9 @@ BSPlatformRecord* Struct_140a6caa0::sub_140a70080(const char* name /* src: GUESS
     unsigned int recordIndex = 0;  // src: GUESS (high) — loop index over records
     unsigned int nameIndex;  // src: GUESS (high) — loop index over the record's name list
     BSPlatformRecord* record;  // src: GUESS (medium) — current record, 0x80 bytes each
-    for (; recordIndex < (this->unk128); ++recordIndex) {
+    for (; recordIndex < (this->recordCount); ++recordIndex) {
         nameIndex = 0;
-        record = (BSPlatformRecord*)&((Struct_140a70080_unk118_el*)(*(void**)&this->unk118))[(unsigned __int64)recordIndex];
+        record = (BSPlatformRecord*)&((Struct_140a70080_unk118_el*)(*(void**)&this->records))[(unsigned __int64)recordIndex];
         if (record->flags) {
             // record holds an array of name pointers at +0x50; look for one matching name
             while (_stricmp(((const char**)record->value)[(unsigned __int64)nameIndex], name)) {
@@ -105,11 +105,11 @@ Struct_140a6caa0* Struct_140a6caa0::Construct_140a6caa0(const char* src /* src: 
     SKD_FN(140a6caa0);
     Struct_140a6caa0* const obj = this;  // src: GUESS (medium)
     try {
-        obj->unk108 = 0;
+        obj->catalogPath = 0;
         obj->unk110 = 0;
         BSString_Assign_9ebc0(this, src, 0);
-        BSTArrayHeapAllocator_ctor(&this->unk118);
-        BSTArrayBase_ctor(&this->unk128);
+        BSTArrayHeapAllocator_ctor(&this->records);
+        BSTArrayBase_ctor(&this->recordCount);
         ContentCatalog_ReadFile((char*)this);
     } catch (...) {
         throw;

@@ -19,24 +19,24 @@ struct DelG19 {
 }
 extern "C" void sub_1405d5070(Struct_14017f550* head /* src: GUESS (medium) */, s64* key /* src: GUESS (medium) */, void (*onRemove)(void*, void*) /* src: GUESS (medium) */, Opaque_1405d5070_cbArg* cbArg /* src: GUESS (medium) */) {
     if (*key != 0) {
-        Struct_14017f550* next = (Struct_14017f550*)head->unk08;  // src: GUESS (medium)
-        if (next != 0 || (long long)head->unk00 != 0) {
+        Struct_14017f550* next = (Struct_14017f550*)head->next;  // src: GUESS (medium)
+        if (next != 0 || (long long)head->item != 0) {
             Struct_14017f550* cur = head;  // src: GUESS (medium)
             Struct_14017f550* prev = head;  // src: GUESS (medium)
-            while ((long long)cur->unk00 != *key) {
+            while ((long long)cur->item != *key) {
                 prev = cur;
-                cur = (Struct_14017f550*)cur->unk08;
+                cur = (Struct_14017f550*)cur->next;
                 if (cur == 0) return;
             }
             if (cur == head) {
                 // head node: pull the successor's contents into the head and detach the successor
                 if (next == 0) {
-                    head->unk00 = 0;
+                    head->item = 0;
                     return;
                 }
-                head->unk08 = next->unk08;
-                head->unk00 = next->unk00;
-                next->unk08 = 0;
+                head->next = next->next;
+                head->item = next->item;
+                next->next = 0;
                 if (onRemove != 0) {
                     onRemove(next, cbArg);
                     return;
@@ -46,8 +46,8 @@ extern "C" void sub_1405d5070(Struct_14017f550* head /* src: GUESS (medium) */, 
                 ClearSinglyLinkedList_7f550(next, 0, 0);
             } else {
                 // interior node: unlink from predecessor
-                prev->unk08 = cur->unk08;
-                cur->unk08 = 0;
+                prev->next = cur->next;
+                cur->next = 0;
                 if (onRemove != 0) {
                     onRemove(cur, cbArg);
                     return;

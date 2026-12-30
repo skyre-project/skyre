@@ -63,9 +63,9 @@ extern "C" bool sub_1403dbb90(Struct_1403dbb90_self* self, Struct_1403d90a0* que
                     Ref secondRef;
                     secondRef.p = 0;
                     BSPointerHandleManagerInterface_GetSmartPointer(&query->unk08[0], &secondRef.p);
-                    query->unk32 = TESTopic_GetValidTopicInfos(entry, query->unk00, &query->unk31[0], secondRef.p, firstRef.p, query->unk30, query->unk18, 0);
+                    query->hasValidInfos = TESTopic_GetValidTopicInfos(entry, query->unk00, &query->unk31[0], secondRef.p, firstRef.p, query->unk30, query->unk18, 0);
                 }
-                unsigned char flag = query->unk32;  // src: GUESS (medium)
+                unsigned char flag = query->hasValidInfos;  // src: GUESS (medium)
                 matched = (flag == 0);
                 if (flag) break;
                 ++cursor;

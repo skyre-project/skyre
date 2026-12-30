@@ -86,7 +86,7 @@ extern "C" long long sub_14059ec00(Struct_14059ec00_self* self /* src: GUESS (me
             do {
                 Struct_14059e680* entry = (Struct_14059e680*)(table->slots)[(unsigned long long)i].unk08;  // src: GUESS (medium)
                 if (entry) {
-                    while (entry->unk18)
+                    while (entry->retiredCount)
                         SynchronizedQueue_ReclaimRetiredNodes(entry);
                     operator_delete_sized(entry, 0x28);
                 }

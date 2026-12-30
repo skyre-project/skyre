@@ -22,7 +22,7 @@ extern "C" void** sub_140d9ff50(GVClass_141a30860* self, GASEnvironment* ctx, vo
         weakProxy = GRefCountWeakSupportImpl_CreateWeakProxy(object);
     else
         weakProxy = 0;
-    self->unk68 = weakProxy;
+    self->targetProxy = weakProxy;
     unsigned long long protoObj = GASGlobalContext_GetPrototype((char*)(*(int64_t*)&ctx->StringContext_pContext), 0xb);
     GASObject_Set_proto(&self->unk20, (long long*)&ctx->StringContext_pContext, (char*)protoObj);
     return (void**)self;

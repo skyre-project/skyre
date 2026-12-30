@@ -2645,8 +2645,8 @@ void BSPathing::AdjustPathStartTangent(BSPathingRequest* request /* src: GUESS (
     SKD_FN(1411be520);
     Pathing* self /* src: GUESS (low) */ = (Pathing*)this;
     (void)((void*)self);
-    if (request->start.location.clientData == 1 && movement->firstLoadedVirtualNodeIndex == 0 && movement->unkA0 >= 2) {
-        Struct_1411be520_record* record = (Struct_1411be520_record*)*(float**)&movement->unk90;  // src: GUESS (low)
+    if (request->start.location.clientData == 1 && movement->firstLoadedVirtualNodeIndex == 0 && movement->pathStepCount >= 2) {
+        Struct_1411be520_record* record = (Struct_1411be520_record*)*(float**)&movement->pathSteps;  // src: GUESS (low)
         if (record) {
             float* farPos = &record->nextPosition;  // src: GUESS (low)
             if (farPos) {
@@ -2675,12 +2675,12 @@ void BSPathing::AdjustPathEndTangent(BSPathingRequest* request /* src: GUESS (me
     SKD_FN(1411be5f0);
     // Only act when the goal carries flags 0xC and the path's last index is the final segment.
     clib::BSPathingGoal* settings = &request->goal;
-    if ((settings->location.clientData & 0xC) == 0 || path->unk8C != path->unk80 - 1 || path->unkA0 < 2) {
+    if ((settings->location.clientData & 0xC) == 0 || path->unk8C != path->unk80 - 1 || path->pathStepCount < 2) {
         return;
     }
-    Struct_1411be520_unk90_el* steps = (Struct_1411be520_unk90_el*)path->unk90;  // src: GUESS (medium)
-    float* last = (float*)&steps[path->unkA0 - 1];  // src: GUESS (medium)
-    float* previous = (float*)&steps[path->unkA0 - 2];  // src: GUESS (medium)
+    Struct_1411be520_unk90_el* steps = (Struct_1411be520_unk90_el*)path->pathSteps;  // src: GUESS (medium)
+    float* last = (float*)&steps[path->pathStepCount - 1];  // src: GUESS (medium)
+    float* previous = (float*)&steps[path->pathStepCount - 2];  // src: GUESS (medium)
     if (last && previous) {
         float measure = BSPathingGoal_GetZAngle(settings, last);  // src: GUESS (low)
         float dx = last[0] - previous[0];

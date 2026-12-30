@@ -161,7 +161,7 @@ extern "C" void sub_140e0bbb0(Struct_140dda710* loader /* src: GUESS (medium) */
                 int rowSrcOff = 0;  // src: GUESS (medium)
                 do {
                     long long col = 0;  // src: GUESS (medium)
-                    char* dstRow = (char*)image->pixels + (unsigned)(row * image->unk1C);  // src: GUESS (medium)
+                    char* dstRow = (char*)image->pixels + (unsigned)(row * image->pitch);  // src: GUESS (medium)
                     if ((int)width) {
                         long long dstOff = 0;  // src: GUESS (medium)
                         do {
@@ -189,7 +189,7 @@ extern "C" void sub_140e0bbb0(Struct_140dda710* loader /* src: GUESS (medium) */
                 int srcOff = 0;  // src: GUESS (medium)
                 do {
                     unsigned char* srcPtr = (unsigned char*)(rowBuf + srcOff);  // src: GUESS (medium)
-                    char* dstRow = (char*)image->pixels + (unsigned)(row * image->unk1C);  // src: GUESS (medium)
+                    char* dstRow = (char*)image->pixels + (unsigned)(row * image->pitch);  // src: GUESS (medium)
                     if ((int)width) {
                         long long dstOff = 0;  // src: GUESS (medium)
                         long long remaining = (int)width;  // src: GUESS (medium)
@@ -222,7 +222,7 @@ extern "C" void sub_140e0bbb0(Struct_140dda710* loader /* src: GUESS (medium) */
                 long long remaining = (int)width;  // src: GUESS (medium)
                 int srcOff = 0;  // src: GUESS (medium)
                 do {
-                    char* dstRow = (char*)image->pixels + (unsigned)(row * image->unk1C);  // src: GUESS (medium)
+                    char* dstRow = (char*)image->pixels + (unsigned)(row * image->pitch);  // src: GUESS (medium)
                     if (remaining) {
                         long long dstOff = 0;  // src: GUESS (medium)
                         s64 left = remaining;  // src: GUESS (medium)
@@ -263,7 +263,7 @@ extern "C" void sub_140e0bbb0(Struct_140dda710* loader /* src: GUESS (medium) */
                 int srcOff = 0;  // src: GUESS (medium)
                 do {
                     long long col = 0;  // src: GUESS (medium)
-                    char* dstRow = (char*)image->pixels + (unsigned)(row * image->unk1C);  // src: GUESS (medium)
+                    char* dstRow = (char*)image->pixels + (unsigned)(row * image->pitch);  // src: GUESS (medium)
                     if (width64) {
                         do {
                             long long index = ((unsigned char*)&((unsigned*)srcBuf)[paletteCount + 1])[srcOff + col];  // src: GUESS (medium)
@@ -291,7 +291,7 @@ extern "C" void sub_140e0bbb0(Struct_140dda710* loader /* src: GUESS (medium) */
                 do {
                     long long col = 0;  // src: GUESS (medium)
                     unsigned char* srcPtr = (unsigned char*)(rowBuf + srcOff);  // src: GUESS (medium)
-                    char* dstRow = (char*)image->pixels + (unsigned)(row * image->unk1C);  // src: GUESS (medium)
+                    char* dstRow = (char*)image->pixels + (unsigned)(row * image->pitch);  // src: GUESS (medium)
                     if ((int)width) {
                         do {
                             unsigned short lo = *srcPtr;  // src: GUESS (medium)
@@ -318,7 +318,7 @@ extern "C" void sub_140e0bbb0(Struct_140dda710* loader /* src: GUESS (medium) */
             if (height) {
                 do {
                     long long col = 0;  // src: GUESS (medium)
-                    char* dstRow = (char*)image->pixels + (unsigned)(row * image->unk1C);  // src: GUESS (medium)
+                    char* dstRow = (char*)image->pixels + (unsigned)(row * image->pitch);  // src: GUESS (medium)
                     if ((int)width) {
                         do {
                             char tmp = *(char*)&((Struct_140e0bbb0_dstRow_el*)dstRow)[col].unk00;  // src: GUESS (medium)

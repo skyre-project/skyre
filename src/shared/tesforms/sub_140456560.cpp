@@ -41,20 +41,20 @@ retry:
     if (!buckets) {
         goto growTable;  // src: GUESS (low)
     }
-    mask = self->unk04 - 1;
+    mask = self->bucketCount - 1;
     bucket = buckets + (hash & (unsigned)mask);
     if (bucket->next) {
         // Home bucket is occupied: search the chain for an existing key first.
-        node = buckets + (hash & (unsigned)(self->unk04 - 1));
+        node = buckets + (hash & (unsigned)(self->bucketCount - 1));
         do {
             if (node->key == *key) {
                 node->val = *value;
                 return 1;
             }
             node = node->next;
-        } while (node != (Node*)self->unk10);
+        } while (node != (Node*)self->endMarker);
         // Key not present: take a free slot, scanning downward from the cursor.
-        freeCount = self->unk08;
+        freeCount = self->freeCount;
         freeNode = 0;
         if (!freeCount)
             goto growTable;  // src: GUESS (low)
@@ -67,9 +67,9 @@ retry:
                 cand = freeNode;
             freeNode = cand;
         } while (!cand);
-        self->unk08 = freeCount - 1;
+        self->freeCount = freeCount - 1;
         BSCRC32_CRC_8Bytes(&keyHash, bucket->key);
-        prev = buckets + (keyHash & (unsigned)(self->unk04 - 1));
+        prev = buckets + (keyHash & (unsigned)(self->bucketCount - 1));
         if (bucket == prev) {
             // Occupant belongs to this home bucket: new node goes into the free slot, linked after the head.
             savedNext = bucket->next;
@@ -84,18 +84,18 @@ retry:
             _mm_storeu_si128((__m128i*)freeNode, _mm_loadu_si128((__m128i*)bucket));
             freeNode->next = bucket->next;
             prev->next = freeNode;
-            oldNext = (Node*)self->unk10;
+            oldNext = (Node*)self->endMarker;
             BSFixedString_ctor_b1040(bucket, key);
             bucket->val = *value;
             bucket->next = oldNext;
         }
     } else {
         // Home bucket is empty: write the new entry directly.
-        emptyNext = (Node*)self->unk10;
+        emptyNext = (Node*)self->endMarker;
         BSFixedString_ctor_b1040(bucket, key);
         bucket->val = *value;
         bucket->next = emptyNext;
-        --*(int*)&self->unk08;
+        --*(int*)&self->freeCount;
     }
     return 1;
 

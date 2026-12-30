@@ -36,6 +36,6 @@ extern "C" void* sub_140c60210(hkDataObjectDict* self /* src: GUESS (high) */, c
     hkMemoryAllocator* obj = tls->heap;
     void* dest = obj->blockAlloc(byteCount);
     hkString_memCpy((char*)dest, (char*)source, (char*)(uintptr_t)byteCount);
-    ((Struct_140c60210_unk18_el*)(char*)self->unk18)[(long long)out.v].unk08 = dest;
+    ((Struct_140c60210_unk18_el*)(char*)self->memberEntries)[(long long)out.v].unk08 = dest;
     return dest;
 }

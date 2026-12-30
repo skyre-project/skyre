@@ -11,10 +11,10 @@
 struct GFxObjectMapEntry;
 
 struct Struct_140d7a450 {
-    void* unk00;                              // 00
-    GFxObjectMapEntry* unk08;                 // 08
+    void* resourceId;                         // 00  // src: GUESS (confidence: medium) (points to the id that is the map key)
+    GFxObjectMapEntry* resourceHandle;        // 08  // src: GUESS (confidence: medium) (points to the kind and resource stored in the map)
 };
 
 static_assert(sizeof(Struct_140d7a450) == 0x10, "Struct_140d7a450 layout");
-static_assert(offsetof(Struct_140d7a450, unk00) == 0x00, "Struct_140d7a450 layout");
-static_assert(offsetof(Struct_140d7a450, unk08) == 0x08, "Struct_140d7a450 layout");
+static_assert(offsetof(Struct_140d7a450, resourceId) == 0x00, "Struct_140d7a450 layout");
+static_assert(offsetof(Struct_140d7a450, resourceHandle) == 0x08, "Struct_140d7a450 layout");

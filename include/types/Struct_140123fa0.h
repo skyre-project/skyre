@@ -12,11 +12,11 @@
 struct Struct_140123fa0 {
     uint64_t unk00;                           // 00  std::uint64_t
     unsigned char _pad_8[0x8];
-    uint64_t unk10;                           // 10  std::uint64_t
-    uint64_t unk18;                           // 18  std::uint64_t
+    uint64_t length;                          // 10  std::uint64_t  // src: GUESS (confidence: medium) (number of characters compared)
+    uint64_t capacity;                        // 18  std::uint64_t  // src: GUESS (confidence: medium) (sixteen or more means the text is on the heap)
 };
 
 static_assert(sizeof(Struct_140123fa0) == 0x20, "Struct_140123fa0 layout");
 static_assert(offsetof(Struct_140123fa0, unk00) == 0x00, "Struct_140123fa0 layout");
-static_assert(offsetof(Struct_140123fa0, unk10) == 0x10, "Struct_140123fa0 layout");
-static_assert(offsetof(Struct_140123fa0, unk18) == 0x18, "Struct_140123fa0 layout");
+static_assert(offsetof(Struct_140123fa0, length) == 0x10, "Struct_140123fa0 layout");
+static_assert(offsetof(Struct_140123fa0, capacity) == 0x18, "Struct_140123fa0 layout");

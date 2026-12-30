@@ -27,7 +27,7 @@ extern "C" __int64 sub_140b4b4d0(hkpEntity* entity /* src: GUESS (medium) */, hk
     if (listeners) {
         unsigned short c6 = listeners->unk1A;
         if (!(c6 & 0x8000) || (char)collector->includeUnmanagedArrayMemory) {
-            collector->addChunk(3, "EntityListeners", (void*)listeners->unk10, 8 * (int)listeners->unk18, 8 * (int)(c6 & 0x3fff));
+            collector->addChunk(3, "EntityListeners", (void*)listeners->entityListeners, 8 * (int)listeners->entityListenerCount, 8 * (int)(c6 & 0x3fff));
         }
         hkpWorldObject* activatorList = (hkpWorldObject*)(char*)entity->extendedListeners;
         unsigned short c8 = (unsigned short)activatorList->referenceCount;

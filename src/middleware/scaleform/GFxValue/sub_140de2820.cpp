@@ -184,7 +184,7 @@ extern "C" GASFunctionRef* sub_140de2820(GASFunctionRef* functionRef, Struct_140
     Struct_140de2820_v29* className;
     char* flags;
 
-    className = (Struct_140de2820_v29*)object->unk138;
+    className = (Struct_140de2820_v29*)object->filterClassName;
     className->refCount += 1;
     if (!GASGlobalContext_GetBuiltinClassRegistrar((char*)object, (long long*)&className)) {
         GASBitmapFilterCtorFunction_Register((char*)&valueHolder, object);
@@ -213,7 +213,7 @@ extern "C" GASFunctionRef* sub_140de2820(GASFunctionRef* functionRef, Struct_140
         }
     }
 
-    void* unk520 = object->unk520;
+    void* unk520 = object->heap;
     stack.p0 = object;
     stack.b8 = 8;
     void** ctorObject = (void**)((*(void***(__fastcall**)(void*, uint64_t, uint64_t))(*(char**)unk520 + 0x50))(unk520, 0x70, 0));
@@ -230,7 +230,7 @@ extern "C" GASFunctionRef* sub_140de2820(GASFunctionRef* functionRef, Struct_140
     *(void**)&functionRef->Function = copy;
     functionRef->LocalFrame = nullptr;
 
-    void* v9_2 = object->unk520;
+    void* v9_2 = object->heap;
     Struct_140de2820_v12* pthis = (Struct_140de2820_v12*)(*(char*(__fastcall**)(void*, uint64_t, uint64_t))(*(char**)v9_2 + 0x50))(v9_2, 0x148, 0);
     if (pthis) {
         Struct_140de2820_v13* prototype = (Struct_140de2820_v13*)GASGlobalContext_GetPrototype((char*)object, 0x25);
@@ -310,12 +310,12 @@ extern "C" GASFunctionRef* sub_140de2820(GASFunctionRef* functionRef, Struct_140
         }
     }
 
-    Struct_140ddf870* unk548 = (Struct_140ddf870*)object->unk548;
+    Struct_140ddf870* unk548 = (Struct_140ddf870*)object->filtersPackage;
     *(unsigned char*)&className = 0;
     char* globalVtable = (char*)unk548->unk20;
     unsigned char* constructorValue = GASValue_ctor_0baa0((unsigned char*)&valueHolder, functionRef);
     (*(void(__fastcall**)(char*, void**, char*, unsigned char*, long long*))(globalVtable + 0x50))(
-        (char*)((Struct_140de2820_unk548*)object->unk548)->objectInterface,
+        (char*)((Struct_140de2820_unk548*)object->filtersPackage)->objectInterface,
         &stack.p0,
         (char*)((Struct_140de2820_a2*)object)->className,
         constructorValue,

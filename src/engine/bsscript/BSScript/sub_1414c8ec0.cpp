@@ -24,22 +24,22 @@ struct Pair {
 
 extern "C" bool sub_1414c8ec0(Struct_1414ca890* self /* src: GUESS (high) */, Opaque_1414c8ec0_input* input /* src: GUESS (medium) */) {
     BSScriptBTreeNode* node;  // src: GUESS (medium) free-list pop or fresh 0x80 alloc
-    if (self->unk10 == nullptr) {
-        node = self->unk18;
+    if (self->root == nullptr) {
+        node = self->freeNodes;
         if (node) {
-            self->unk18 = node->next;
+            self->freeNodes = node->next;
         } else {
             node = (BSScriptBTreeNode*)((AllocFn)AllocateFromScrapHeap)((char*)self, 0x80u);
-            self->unk0C += 6;
+            self->entryCapacity += 6;
         }
         node->entryCount = 0;
-        self->unk10 = node;
+        self->root = node;
         node->next = 0;
     }
     Pair result;  // src: GUESS (medium) parse output pair
     result.lo = 0;
     result.hi = 0;
-    BSScriptBTreeNode* cur = self->unk10;  // src: GUESS (medium) current pending node
+    BSScriptBTreeNode* cur = self->root;  // src: GUESS (medium) current pending node
     int emitted = 0;  // src: GUESS (medium) set by parser when a result is produced
     char slot;  // src: GUESS (low) scratch target for parser cursor
     // splitlocal_fix: retail stack record rsp+0x58..0x64 {slotPtr +0x0, stepCount +0x8} as ONE object (were separate locals)
@@ -54,12 +54,12 @@ extern "C" bool sub_1414c8ec0(Struct_1414ca890* self /* src: GUESS (high) */, Op
     stepCount = 1;
     bool parsed = BTreeNode_InsertRecursive_c4940(self, cur, &emitted, &result, input, input, &slotPtr, false);  // src: GUESS (medium) parse success
     if (emitted) {
-        BSScriptBTreeNode* rec = self->unk18;  // src: GUESS (medium) result node
+        BSScriptBTreeNode* rec = self->freeNodes;  // src: GUESS (medium) result node
         if (rec) {
-            self->unk18 = rec->next;
+            self->freeNodes = rec->next;
         } else {
             rec = (BSScriptBTreeNode*)((AllocFn)AllocateFromScrapHeap)((char*)self, 0x80u);
-            self->unk0C += 6;
+            self->entryCapacity += 6;
         }
         rec->entryCount = 1;
         rec->next = cur;
@@ -67,7 +67,7 @@ extern "C" bool sub_1414c8ec0(Struct_1414ca890* self /* src: GUESS (high) */, Op
         if (result.lo)
             BSScript_Object_IncRef((BSScript__Object*)result.lo);
         rec->secondChild = result.hi;
-        self->unk10 = rec;
+        self->root = rec;
     }
     self->unk08 += stepCount;
     return parsed;  // src: GUESS (low)

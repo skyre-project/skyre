@@ -40,7 +40,7 @@ extern "C" char sub_141179d20(DebugText* self /* src: GUESS (medium) */) {
     }
     DebugText* hit = (DebugText*)(found ? (char*)self : (char*)0);  // src: GUESS (low)
     if (!hit) {
-        char* child = *(char**)&self->unk30;  // src: GUESS (low)
+        char* child = *(char**)&self->printDataCount;  // src: GUESS (low)
         if (child) {
             for (Struct_141179d20_node* node = (Struct_141179d20_node*)(*(void* (**)(void*))(*(char**)child + 0x10))(child); node; node = (Struct_141179d20_node*)node->unk08) {  // src: GUESS (low)
                 if ((char*)node == NiNode_ms_RTTI)

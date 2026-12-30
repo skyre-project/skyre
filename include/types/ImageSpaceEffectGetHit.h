@@ -66,7 +66,7 @@ static_assert(offsetof(ImageSpaceEffectGetHit, effectParams) == 0x28, "ImageSpac
 static_assert(offsetof(ImageSpaceEffectGetHit, effectTextures) == 0x40, "ImageSpaceEffectGetHit layout");
 static_assert(offsetof(ImageSpaceEffectGetHit, effectInputs) == 0x58, "ImageSpaceEffectGetHit layout");
 static_assert(offsetof(ImageSpaceEffectGetHit, effectOutput) == 0x70, "ImageSpaceEffectGetHit layout");
-static_assert(offsetof(ImageSpaceEffectGetHit, unk88) == 0x88, "ImageSpaceEffectGetHit layout");
+static_assert(offsetof(ImageSpaceEffectGetHit, usesDynamicResolution) == 0x88, "ImageSpaceEffectGetHit layout");
 static_assert(offsetof(ImageSpaceEffectGetHit, pad89) == 0x89, "ImageSpaceEffectGetHit layout");
 static_assert(offsetof(ImageSpaceEffectGetHit, pad8A) == 0x8A, "ImageSpaceEffectGetHit layout");
 static_assert(offsetof(ImageSpaceEffectGetHit, pad8C) == 0x8C, "ImageSpaceEffectGetHit layout");

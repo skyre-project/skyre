@@ -10,10 +10,10 @@
 
 
 struct Struct_141568300 {
-    void* unk00;                              // 00
-    void* unk08;                              // 08
+    void* constantBuffer;                     // 00  // src: GUESS (confidence: medium) (buffer resource mapped through the device context)
+    void* mappedMemory;                       // 08  // src: GUESS (confidence: medium) (address returned by the map call, constants are written there)
 };
 
 static_assert(sizeof(Struct_141568300) == 0x10, "Struct_141568300 layout");
-static_assert(offsetof(Struct_141568300, unk00) == 0x00, "Struct_141568300 layout");
-static_assert(offsetof(Struct_141568300, unk08) == 0x08, "Struct_141568300 layout");
+static_assert(offsetof(Struct_141568300, constantBuffer) == 0x00, "Struct_141568300 layout");
+static_assert(offsetof(Struct_141568300, mappedMemory) == 0x08, "Struct_141568300 layout");

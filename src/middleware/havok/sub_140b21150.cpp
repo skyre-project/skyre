@@ -53,20 +53,20 @@ inline void freeMem(char* ptr, unsigned n) {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140b21150(hkbCompiledExpressionSet* self, Struct_140b21150* expression, Struct_140b21150_a3* token, int* currIndex, char* varNameToIdMap, char* characterPropertyNameToIdMap, const char* previousToken) {
     int nextIndex;
-    if (*currIndex < expression->unk08 - 1) {
+    if (*currIndex < expression->textSize - 1) {
         do {
             long long position = *currIndex;
-            if (*(char*)(position + (long long)expression->unk00) != 0x20)
+            if (*(char*)(position + (long long)expression->expressionText) != 0x20)
                 break;
             nextIndex = (int)position + 1;
             *currIndex = nextIndex;
-        } while (nextIndex < expression->unk08 - 1);
+        } while (nextIndex < expression->textSize - 1);
     }
     long long tokenStart = *currIndex;
-    if ((int)tokenStart > expression->unk08 - 2)
+    if ((int)tokenStart > expression->textSize - 2)
         return 0;
     char SubStr[2];
-    SubStr[0] = *(char*)(tokenStart + (long long)expression->unk00);
+    SubStr[0] = *(char*)(tokenStart + (long long)expression->expressionText);
     SubStr[1] = 0;
     if (SubStr[0] == 0x28) {
         token->tokenType = 4;
@@ -92,11 +92,11 @@ extern "C" char sub_140b21150(hkbCompiledExpressionSet* self, Struct_140b21150* 
     int index = 1;
     int i = 1;
     for (; hkbCompiledExpressionSet_isNextCharacterOperand(self, expression, *currIndex + index); ++index) {
-        if (*(char*)(*currIndex + index + (long long)expression->unk00) != 0x20)
+        if (*(char*)(*currIndex + index + (long long)expression->expressionText) != 0x20)
             i = index + 1;
     }
     Str tok;
-    hkStringBuf_ctor_ad4d0((char*)&tok, (const void*)((long long)expression->unk00 + *currIndex), i);
+    hkStringBuf_ctor_ad4d0((char*)&tok, (const void*)((long long)expression->expressionText + *currIndex), i);
     if (!varNameToIdMap) {
         *(int*)token = 0xBF800000;
     } else {
@@ -106,7 +106,7 @@ extern "C" char sub_140b21150(hkbCompiledExpressionSet* self, Struct_140b21150* 
             if (propertyId == -1) {
                 const char* tokenText = tok.p;
                 *(int*)token = 0xBF800000;
-                const char* unk00 = (const char*)expression->unk00;
+                const char* unk00 = (const char*)expression->expressionText;
                 HkStringBuf buf;
                 buf.p = buf.inl;
                 buf.cap = 0x80000080;

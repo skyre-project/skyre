@@ -151,13 +151,13 @@ extern "C" bool sub_140815160(Struct_140815160_query* query /* src: GUESS (low) 
 
     int32_t mode = *(int32_t*)&state->searchDataFlags[0];
     if (mode != 0) {
-        if (mode != 1 || c < state->unk21[0]) {
+        if (mode != 1 || c < state->minCoverHeight[0]) {
             status = 1;
             *(int32_t*)&state->result[0] = status;
             return status == 0x10;
         }
     } else if (r != 2) {
-        if (c <= state->unk21[0]) {
+        if (c <= state->minCoverHeight[0]) {
             if (state->searchDataActorStandCoverHeight[0] <= c) {
                 status = 1;
                 *(int32_t*)&state->result[0] = status;

@@ -7,7 +7,7 @@ extern "C" void BSScript_BoundScript_DecRef(void* self);  // 140630200
 extern "C" void sub_14148d3d0(Struct_14148d3d0* self, unsigned int idx, unsigned int count) {
     if (count) {
         try {
-            volatile int** cursor = (volatile int**)self->unk08 + idx;  // src: GUESS (medium)
+            volatile int** cursor = (volatile int**)self->items + idx;  // src: GUESS (medium)
             u64 remaining = count;  // src: GUESS (medium)
             do {
                 BSScript_BoundScript_DecRef((int*)*cursor++);

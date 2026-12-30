@@ -612,14 +612,14 @@ bool CombatPathBuilder::UpdatePathState() {
     }
     if (state == 3) {
         Struct_1408ded50* comp = this->solution;  // src: GUESS (medium)
-        if (comp->unkA0) {
+        if (comp->nodeCount) {
             unsigned idx = comp->unk8C;  // src: GUESS (low)
             Opaque_1408ded50_elemPtr* elemPtr;  // src: GUESS (low)
             if ((int)idx < 0) {
                 elemPtr = 0;
             } else {
                 char* base = (char*)((Struct_1408ded50_comp*)comp)->unk10;  // src: GUESS (low)
-                if (comp->unk08 >= 0)
+                if (comp->virtualNodeCapacity >= 0)
                     base = *(char**)base;
                 elemPtr = (Opaque_1408ded50_elemPtr*)&((Struct_1408ded50_base_el*)base)[idx];
             }
@@ -631,13 +631,13 @@ bool CombatPathBuilder::UpdatePathState() {
                     elemPtr2 = 0;
                 } else {
                     char* base2 = (char*)((Struct_1408ded50_comp*)comp2)->unk10;  // src: GUESS (low)
-                    if (comp2->unk08 >= 0)
+                    if (comp2->virtualNodeCapacity >= 0)
                         base2 = *(char**)base2;
                     elemPtr2 = &((Struct_1408ded50_elemPtr2*)base2)[idx2];
                 }
-                int count = comp2->unkA0;  // src: GUESS (low)
+                int count = comp2->nodeCount;  // src: GUESS (low)
                 if (count)
-                    elem = (Struct_1411bf0c0*)ARRAY_ELEMENT(Struct_1408ded50_unk90_el, comp2->unk90, (unsigned)(count - 1));
+                    elem = (Struct_1411bf0c0*)ARRAY_ELEMENT(Struct_1408ded50_unk90_el, comp2->nodes, (unsigned)(count - 1));
                 BSPathingNode_SetActionAtNode(elem, &elemPtr2->unk30);
             }
             CombatPathingRequest* node = this->request;  // src: GUESS (low)
@@ -916,7 +916,7 @@ __forceinline bool SmoothPart(CombatPathBuilder* builder, FoundPath* path, unsig
         const unsigned char kFixed = 1 << 3;  // src: GUESS (medium)
         const unsigned kClientData = 0x2B;  // BSPathingNode: its location.uiClientData
         Struct_1408ded50* const solution = builder->solution;
-        ((unsigned char*)solution->unk90)[(size_t)kPathNodeSize * (unsigned)(solution->unkA0 - 1) + kClientData] |= kFixed;  // the last node so far
+        ((unsigned char*)solution->nodes)[(size_t)kPathNodeSize * (unsigned)(solution->nodeCount - 1) + kClientData] |= kFixed;  // the last node so far
     }
     return true;
 }
@@ -934,7 +934,7 @@ void AddPoint(Struct_1408ded50* solution, const PathPoint* point) {
     PathingLocation location(point);
     PathingLocation copy(location.data);
     float direction[3] = {NiPoint3_ZERO, g_HighProcessData_ctor_float, g_HighProcessData_ctor_float_2};
-    Struct_1411b6600* const nodes = (Struct_1411b6600*)&solution->unk90;  // BSPathingSolution::CurrentPathingNodes
+    Struct_1411b6600* const nodes = (Struct_1411b6600*)&solution->nodes;  // BSPathingSolution::CurrentPathingNodes
     unsigned index;
     {
         FunctorGuard allocator(vtbl_1417e16e8, nodes);
@@ -998,7 +998,7 @@ bool CombatPathBuilder::ConstructVirtualPath(Opaque_1408dfd20_input__p* input__p
                     float entryY = elems[0].y;  // src: GUESS (low)
                     float entryZ = elems[0].z;  // src: GUESS (low)
 
-                    Struct_1408dfd20_arr* arr = (Struct_1408dfd20_arr*)&mgr->unk08;  // src: GUESS (medium)
+                    Struct_1408dfd20_arr* arr = (Struct_1408dfd20_arr*)&mgr->virtualNodeCapacity;  // src: GUESS (medium)
                     unsigned idx;  // src: GUESS (medium)
                     {
                         AllocFunctor fn(((char*)arr));  // src: GUESS (medium)
@@ -1023,7 +1023,7 @@ bool CombatPathBuilder::ConstructVirtualPath(Opaque_1408dfd20_input__p* input__p
                     float exitY = elems[1].y;  // src: GUESS (low)
                     float exitZ = elems[1].z;  // src: GUESS (low)
 
-                    Struct_1408dfd20_arr* arr = (Struct_1408dfd20_arr*)&mgr->unk08;  // src: GUESS (medium)
+                    Struct_1408dfd20_arr* arr = (Struct_1408dfd20_arr*)&mgr->virtualNodeCapacity;  // src: GUESS (medium)
                     unsigned idx;  // src: GUESS (medium)
                     {
                         AllocFunctor fn(((char*)arr));  // src: GUESS (medium)
@@ -1042,7 +1042,7 @@ bool CombatPathBuilder::ConstructVirtualPath(Opaque_1408dfd20_input__p* input__p
             } else if (i != 0) {
                 Opaque_1408dfd20_node* node = (Opaque_1408dfd20_node*)input->nodes[i];  // src: GUESS (medium)
                 Struct_1408ded50* mgr = this->solution;  // src: GUESS (medium)
-                Struct_1408dfd20_arr* arr = (Struct_1408dfd20_arr*)&mgr->unk08;  // src: GUESS (medium)
+                Struct_1408dfd20_arr* arr = (Struct_1408dfd20_arr*)&mgr->virtualNodeCapacity;  // src: GUESS (medium)
                 unsigned idx;  // src: GUESS (medium)
                 {
                     AllocFunctor fn(((char*)arr));  // src: GUESS (medium)

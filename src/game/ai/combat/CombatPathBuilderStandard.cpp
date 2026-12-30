@@ -613,7 +613,7 @@ __forceinline void PushEntry(char* mgr, Obj48 val) {
     float x = NiPoint3_ZERO;
     float y = g_HighProcessData_ctor_float;
     float z = g_HighProcessData_ctor_float_2;
-    char* arr = (char*)&((Struct_140502030*)mgr)->unk90;
+    char* arr = (char*)&((Struct_140502030*)mgr)->pathPoints;
     IAllocatorFunctor_1408e0c90 func;
     func.vtbl = ((void**)vtbl_1417e16e8);
     func.alloc = arr;

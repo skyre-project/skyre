@@ -281,7 +281,7 @@ BSPlatform__BSMarketplaceImage* BSPlatform__BSMarketplaceImage::Destruct_1412ebf
 // body: MUDCRAB (leaves/DataOperations.cpp)
 bool BSPlatform__BSMarketplaceImage::HasNonEmptyBSString() {
     SKD_FN(1412ec2d0);
-    uint16_t len = this->unk30.size;
-    unsigned int n = (len == 0xFFFF) ? (unsigned int)strlen(this->unk30.data) : (unsigned int)len;
+    uint16_t len = this->primaryUrl.size;
+    unsigned int n = (len == 0xFFFF) ? (unsigned int)strlen(this->primaryUrl.data) : (unsigned int)len;
     return n != 0;
 }

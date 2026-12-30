@@ -39,21 +39,21 @@ struct TableHeader {
 }  // namespace
 
 extern "C" void sub_140e34390(Struct_140e34760* hashSet /* src: GUESS (low) */, void* memoryHeap /* src: GUESS (low) */, PairArg* pair /* src: GUESS (low) */, u64 keyHash /* src: GUESS (low) */) {
-    Struct_140e346b0* hdr = hashSet->unk00;
+    Struct_140e346b0* hdr = hashSet->table;
     if (!hdr) {
         GHashSetBase_setRawCapacity_37b00(hashSet, memoryHeap, 8);
     } else {
-        uint64_t mask = hdr->unk08;
+        uint64_t mask = hdr->hashMask;
         if ((*(uint64_t*)hdr) * 5 > mask * 4 + 4) {
             GHashSetBase_setRawCapacity_37b00(hashSet, memoryHeap, mask * 2 + 2);
         }
     }
 
-    Struct_140e346b0* t = hashSet->unk00;
-    uint64_t idx = keyHash & t->unk08;
+    Struct_140e346b0* t = hashSet->table;
+    uint64_t idx = keyHash & t->hashMask;
     (*(uint64_t*)t)++;
 
-    TableHeader* base = (TableHeader*)hashSet->unk00;
+    TableHeader* base = (TableHeader*)hashSet->table;
     Entry* e = &base->entries[idx];
     uint64_t next = e->next;
 

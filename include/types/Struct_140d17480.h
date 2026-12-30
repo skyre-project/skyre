@@ -10,12 +10,12 @@
 
 
 struct Struct_140d17480 {
-    void* unk00;                              // 00
-    uint64_t unk08;                           // 08  std::uint64_t
-    void* unk10;                              // 10
+    void* entries;                            // 00  // src: GUESS (confidence: medium) (array memory of the pointers)
+    uint64_t entryCount;                      // 08  std::uint64_t  // src: GUESS (confidence: medium) (number of pointers in the array)
+    void* entryCapacity;                      // 10  // src: GUESS (confidence: medium) (set to zero when the memory is freed)
 };
 
 static_assert(sizeof(Struct_140d17480) == 0x18, "Struct_140d17480 layout");
-static_assert(offsetof(Struct_140d17480, unk00) == 0x00, "Struct_140d17480 layout");
-static_assert(offsetof(Struct_140d17480, unk08) == 0x08, "Struct_140d17480 layout");
-static_assert(offsetof(Struct_140d17480, unk10) == 0x10, "Struct_140d17480 layout");
+static_assert(offsetof(Struct_140d17480, entries) == 0x00, "Struct_140d17480 layout");
+static_assert(offsetof(Struct_140d17480, entryCount) == 0x08, "Struct_140d17480 layout");
+static_assert(offsetof(Struct_140d17480, entryCapacity) == 0x10, "Struct_140d17480 layout");

@@ -18,25 +18,25 @@ extern "C" void sub_141545360(Struct_14101e4e0* self /* src: GUESS (medium) */) 
     unsigned flagsNow;  // src: GUESS (high) flag snapshot used for the 0x10 test
 
     BSGraphics_Renderer_SetClearColor(BSGraphics_gRenderer, 0.0f, 0.0f, 0.0f, 0.0f);
-    pendingFlags = base->unk30;
+    pendingFlags = base->clearFlags;
     if (pendingFlags & 1) {
         BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 0, 0x51, 0, 1);
         BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, 1, 0x52, 0, 1);
         slotCount = 2;
         pendingFlags &= ~1u;
     }
-    if (base->unk30 & 2) {
+    if (base->clearFlags & 2) {
         BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, slotCount, 0x53, 0, 1);
         BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, slotCount + 1, 0x54, 0, 1);
         slotCount += 2;
         pendingFlags &= ~2u;
     }
-    if (base->unk30 & 4) {
+    if (base->clearFlags & 4) {
         BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, slotCount, 0x55, 0, 1);
         ++slotCount;
         pendingFlags &= ~4u;
     }
-    if (base->unk30 & 8) {
+    if (base->clearFlags & 8) {
         BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, slotCount++, 7, 0, 1);
         pendingFlags &= ~8u;
     }
@@ -46,13 +46,13 @@ extern "C" void sub_141545360(Struct_14101e4e0* self /* src: GUESS (medium) */) 
             BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, i, -1, 3, 1);
         slotCount = 0;
     }
-    flagsNow = base->unk30;
-    if ((flagsNow & 0x10) && (char)base->unk3C) {
+    flagsNow = base->clearFlags;
+    if ((flagsNow & 0x10) && (char)base->usesWaterHistory) {
         BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, slotCount, 0x56, 0, 1);
         BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, slotCount + 1, 0x57, 0, 1);
         slotCount += 2;
     }
-    if (base->unk30 & 0x20)
+    if (base->clearFlags & 0x20)
         BSGraphics_Renderer_SetRenderTarget(BSGraphics_gRenderTargetManager, slotCount++, 3, 0, 1);
     BSGraphics_Renderer_ApplyState((long long)BSGraphics_gRenderer, 1);
     BSGraphics_Renderer_RestorePreviousClearColor(BSGraphics_gRenderer);

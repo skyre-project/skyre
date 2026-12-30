@@ -90,7 +90,7 @@ extern "C" long long sub_14110aee0(Struct_14110aee0_a1* solver /* src: GUESS (me
     unsigned short idx = jobIn->unk38;
     unsigned short cnt = jobIn->unk3A;
     void** base = (void**)jobIn->unk30 + idx;
-    unsigned long long extra = ((Struct_14110aee0_unk20*)jobIn->unk20)->accumulators + ((unsigned long long)(idx + 1) << 7);
+    unsigned long long extra = ((Struct_14110aee0_unk20*)jobIn->taskHeader)->accumulators + ((unsigned long long)(idx + 1) << 7);
     hkRigidMotionUtilApplyForcesAndBuildAccumulators(&solver->stepInfo, base, cnt, 0x150, (void*)extra);
     Struct_14110aee0_v2* endMon = (Struct_14110aee0_v2*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_14110aee0_cur2* cur2 = (Struct_14110aee0_cur2*)endMon->streamCursor;

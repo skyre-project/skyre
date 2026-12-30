@@ -35,13 +35,13 @@ struct Struct_140bc1ef0_fn {
     Struct_140bc2bb0* owner;            // 08
 };
 extern "C" bool sub_140bc1ef0(Struct_140bc0e70* srcArr /* src: GUESS (medium) */, Struct_140bc2bb0* dstArr /* src: GUESS (medium) */) {
-    unsigned int req = (unsigned int)srcArr->unk10 + dstArr->unk18;  // total capacity needed  // src: GUESS (medium)
+    unsigned int req = (unsigned int)srcArr->unk10 + dstArr->channelCount;  // total capacity needed  // src: GUESS (medium)
     unsigned int cur = dstArr->unk10;  // src: GUESS (medium)
     if (cur < req) {
         Struct_140bc1ef0_fn allocFunc;  // src: GUESS (medium)
         allocFunc.vtbl = vtbl_1417efb40;
         allocFunc.owner = dstArr;
-        if (!BSTArrayBase_SetAllocSize(&dstArr->unk18, &allocFunc, cur, req, 8)) {
+        if (!BSTArrayBase_SetAllocSize(&dstArr->channelCount, &allocFunc, cur, req, 8)) {
             return false;
         }
     }
@@ -55,10 +55,10 @@ extern "C" bool sub_140bc1ef0(Struct_140bc0e70* srcArr /* src: GUESS (medium) */
                 IAllocatorFunctor allocator;  // src: GUESS (medium)
                 allocator.vtbl = vtbl_1417efb40;
                 allocator.alloc = dstArr;
-                idx = BSTArrayBase_AddUninitialized(&dstArr->unk18, &allocator, dstArr->unk10, 8);
+                idx = BSTArrayBase_AddUninitialized(&dstArr->channelCount, &allocator, dstArr->unk10, 8);
             }
             if (idx != 0xFFFFFFFF) {
-                RefObj** dstSlot = (RefObj**)(&((unsigned long long*)dstArr->unk08)[idx]);  // src: GUESS (medium)
+                RefObj** dstSlot = (RefObj**)(&((unsigned long long*)dstArr->channels)[idx]);  // src: GUESS (medium)
                 *dstSlot = *it;
                 RefObj* obj = *it;  // src: GUESS (medium)
                 if (obj) {

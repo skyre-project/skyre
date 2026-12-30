@@ -49,7 +49,7 @@ extern "C" __int64 sub_1405b13b0(Struct_1405759c0* object /* src: GUESS (low) */
             *(void**)g_ModManagerMenu_Call_pGFxVal = 0;
         }
         g_ModManagerMenu_Call_int_2 = object->unk08;
-        g_ModManagerMenu_Call_ptr = (void*)object->unk10;
+        g_ModManagerMenu_Call_ptr = (void*)object->managedObject;
         if ((object->unk08 >> 6) & 1) {
             *(void**)g_ModManagerMenu_Call_pGFxVal = (void*)object->unk00;
             GFxValue_ObjectInterface_ObjectAddRef(*(void**)g_ModManagerMenu_Call_pGFxVal, g_ModManagerMenu_Call_pGFxVal, (int*)g_ModManagerMenu_Call_ptr);  // retail r8 = [a1+0x10]
@@ -61,7 +61,7 @@ extern "C" __int64 sub_1405b13b0(Struct_1405759c0* object /* src: GUESS (low) */
             *(void**)g_ModManagerMenu_Call_pGFxVal_2 = 0;
         }
         g_ModManagerMenu_Call_int_3 = second->unk08;
-        g_ModManagerMenu_Call_ptr_2 = (void*)second->unk10;
+        g_ModManagerMenu_Call_ptr_2 = (void*)second->managedObject;
         if ((second->unk08 >> 6) & 1) {
             *(void**)g_ModManagerMenu_Call_pGFxVal_2 = (void*)second->unk00;
             GFxValue_ObjectInterface_ObjectAddRef(*(void**)g_ModManagerMenu_Call_pGFxVal_2, g_ModManagerMenu_Call_pGFxVal_2, (int*)g_ModManagerMenu_Call_ptr_2);  // retail r8 = [second+0x10]

@@ -59,9 +59,9 @@ extern "C" void GASFunctionRefBase_ForEachChild_GC_15c20(long long pair, long lo
 extern "C" void sub_140d9fe60(Struct_140d9fe60_a1* object /* src: GUESS (low) */, GRefCountCollector_323* prcc /* src: GUESS (medium) */) {
     Struct_140d84db0* self = (Struct_140d84db0*)object;
     GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor((long long)object, prcc);
-    GASFunctionRefBase_ForEachChild_GC_15c20((long long)(&self->unk78), (long long)prcc);
-    GASFunctionRefBase_ForEachChild_GC_15c20((long long)(&self->unk90), (long long)prcc);
-    Struct_140d9fe60_v4* unkA8 = (Struct_140d9fe60_v4*)self->unkA8;
+    GASFunctionRefBase_ForEachChild_GC_15c20((long long)(&self->constructorFunction), (long long)prcc);
+    GASFunctionRefBase_ForEachChild_GC_15c20((long long)(&self->innerConstructor), (long long)prcc);
+    Struct_140d9fe60_v4* unkA8 = (Struct_140d9fe60_v4*)self->interfaces;
     if (unkA8) {
         unsigned long long unk08 = unkA8->elementCount;
         for (unsigned long long i = 0; i < unk08; ++i) {

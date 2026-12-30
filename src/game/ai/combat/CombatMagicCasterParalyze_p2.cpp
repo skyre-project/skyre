@@ -116,17 +116,17 @@ bool CombatMagicCasterParalyze::CheckShouldEquip(CombatController* apCombatContr
 
     // Hash-bucket lookup; falls back to a zeroed default when the key is absent.
     float* thresholds = 0;  // src: GUESS (medium)
-    char* buckets = (char*)lookupTable->unk28;  // src: GUESS (medium)
+    char* buckets = (char*)lookupTable->buckets;  // src: GUESS (medium)
     if (buckets) {
-        Struct_140837fd0_node* node = (Struct_140837fd0_node*)(buckets + 0x18ull * (hashKey & (lookupTable->unk0C - 1)));  // src: GUESS (medium)
+        Struct_140837fd0_node* node = (Struct_140837fd0_node*)(buckets + 0x18ull * (hashKey & (lookupTable->capacity - 1)));  // src: GUESS (medium)
         if (node->next != nullptr) {
             for (;;) {
                 if (node->unk00 == (void*)MagicParalyzeRestrictionTimerKey) {
-                    thresholds = (float*)((char*)lookupTable->unk30 + node->unk08);
+                    thresholds = (float*)((char*)lookupTable->valueStorage + node->unk08);
                     break;
                 }
                 node = (Struct_140837fd0_node*)node->next;
-                if ((char*)node == (char*)lookupTable->unk18)
+                if ((char*)node == (char*)lookupTable->sentinel)
                     break;
             }
         }
@@ -193,7 +193,7 @@ bool CombatMagicCasterParalyze::CheckShouldEquip(CombatController* apCombatContr
             float baseThreshold = cfg->unk1B8;  // src: GUESS (medium)
             float maxVal = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(baseThreshold), _mm_set_ss(dist)));  // src: GUESS (medium)
             float total = *(float*)fCombatMagicParalyzeDistance + maxVal;  // src: GUESS (medium)
-            if (total > cfg->unk1B0)
+            if (total > cfg->targetDistance)
                 result = true;
         }
     }

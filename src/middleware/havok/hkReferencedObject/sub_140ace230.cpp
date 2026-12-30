@@ -83,11 +83,11 @@ extern "C" char** sub_140ace230(hkbBehaviorGraph* self, float f, unsigned long l
         do {
             if (current[remaining]) {
                 Struct_140acbb50* activeNodes = self->activeNodes;
-                long long unk00 = (long long)activeNodes->unk00;
+                long long unk00 = (long long)activeNodes->nodes;
                 Struct_140ace230_e* e = (Struct_140ace230_e*)((char*)unk00 + position);
                 if (e->isActive) {
                     Struct_140acbb50* obj = (Struct_140acbb50*)e->node;
-                    (*(void (**)(void*, float))((Struct_140ace230_unk00*)obj->unk00)->unkD8)(obj, f);
+                    (*(void (**)(void*, float))((Struct_140ace230_unk00*)obj->nodes)->unkD8)(obj, f);
                 }
                 int unk70 = e->childCount;
                 int i = 0;

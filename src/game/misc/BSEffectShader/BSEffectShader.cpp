@@ -551,9 +551,9 @@ int64_t BSEffectShader::SetupGeometry(char* a2__p) {
     }
 
     Struct_141557090* psCB = (Struct_141557090*)&pixelShaderState->perGeometryBuffer;  // src: GUESS (medium) passed as psCB to sub_141558160
-    if (psCB->unk00) {
-        ((void (*)(void*, void*, unsigned int, unsigned int, unsigned int, void*))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->Map)(BSGraphics_pContext, psCB->unk00, 0, 4, 0, &mapped);  // class: GUESS (confidence: medium) (read, not recorded)
-        psCB->unk08 = *(void**)&mapped;
+    if (psCB->constantBuffer) {
+        ((void (*)(void*, void*, unsigned int, unsigned int, unsigned int, void*))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->Map)(BSGraphics_pContext, psCB->constantBuffer, 0, 4, 0, &mapped);  // class: GUESS (confidence: medium) (read, not recorded)
+        psCB->mappedConstants = *(void**)&mapped;
     }
 
     NiTransform* worldTransform = (NiTransform*)&(*(unsigned char(*)[48])(&shapeGeometry->world.rotate.entry[0]));
@@ -616,13 +616,13 @@ int64_t BSEffectShader::SetupGeometry(char* a2__p) {
         techniqueFlags = this->currentTechniqueID;
     }
 
-    bool isLocalMap = (uint8_t)(passData->unk1C - 2) <= 1u;
+    bool isLocalMap = (uint8_t)(passData->renderMode - 2) <= 1u;
     if ((techniqueFlags & 0x8000) != 0) {
         this->SetupGeometryMembrane((uint64_t)shaderState, cameraRelativeMatrix, previousRelativeMatrix, inverseWorld, (uint64_t)shapeGeometry->alphaProperty, (uint64_t)vsCB, (uint64_t)psCB, isLocalMap);
     } else {
         float colorBlue = 1.0f;
         if ((techniqueFlags & 0x10000) != 0 && passData->numLights != 0) {
-            float* psBuf = (float*)psCB->unk08;
+            float* psBuf = (float*)psCB->mappedConstants;
             size_t dIdx = pixelShaderState->unk4B;
             Struct_141549550* dLight = (Struct_141549550*)((Struct_141557090_unk38*)(*(char**)passData->lights))->light;
             float dScale = ImageSpaceManager_pInstance->data.baseData.hdr.sunlightScale * dLight->unk134;
@@ -630,7 +630,7 @@ int64_t BSEffectShader::SetupGeometry(char* a2__p) {
             psBuf[dIdx + 1] = dScale * dLight->unk150;
             psBuf[dIdx + 2] = dScale * dLight->unk154;
 
-            float* pBase = (float*)psCB->unk08;
+            float* pBase = (float*)psCB->mappedConstants;
             float* pColR = pBase + pixelShaderState->pointLightColorROffset;
             float* pColG = pBase + pixelShaderState->unk49;
             float* pColB = pBase + pixelShaderState->unk4A;
@@ -715,7 +715,7 @@ int64_t BSEffectShader::SetupGeometry(char* a2__p) {
 
         float* colorTriple = (float*)shaderState->color;
         size_t constantOffset = pixelShaderState->unk40;
-        float* constantBuffer = (float*)psCB->unk08;
+        float* constantBuffer = (float*)psCB->mappedConstants;
         if (colorTriple) {
             constantBuffer[constantOffset + 0] = colorTriple[0];
             constantBuffer[constantOffset + 1] = colorTriple[1];
@@ -759,7 +759,7 @@ int64_t BSEffectShader::SetupGeometry(char* a2__p) {
             }
         }
 
-        if ((int8_t)(unsigned char)passData->unk1E < 0) {
+        if ((int8_t)(unsigned char)passData->fadeMode < 0) {
             constantBuffer[constantOffset + 3] = ((Struct_141557090_unk60*)shaderState->fadeNode)->currentFade * constantBuffer[constantOffset + 3];
         }
     }
@@ -844,8 +844,8 @@ int64_t BSEffectShader::SetupGeometry(char* a2__p) {
     if (vsCB->data) {
         ((void (*)(void*, void*, unsigned int))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->Unmap)(BSGraphics_pContext, vsCB->data, 0);  // class: GUESS (confidence: medium) (read, not recorded)
     }
-    if (psCB->unk00) {
-        ((void (*)(void*, void*, unsigned int))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->Unmap)(BSGraphics_pContext, psCB->unk00, 0);  // class: GUESS (confidence: medium) (read, not recorded)
+    if (psCB->constantBuffer) {
+        ((void (*)(void*, void*, unsigned int))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->Unmap)(BSGraphics_pContext, psCB->constantBuffer, 0);  // class: GUESS (confidence: medium) (read, not recorded)
     }
     ((void (*)(void*, unsigned int, unsigned int, void**))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->VSSetConstantBuffers)(BSGraphics_pContext, 2, 1, (void**)vsCB);  // class: GUESS (confidence: medium) (read, not recorded)
     return ((long long (*)(void*, unsigned int, unsigned int, void**))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->PSSetConstantBuffers)(BSGraphics_pContext, 2, 1, (void**)psCB);  // class: GUESS (confidence: medium) (read, not recorded)

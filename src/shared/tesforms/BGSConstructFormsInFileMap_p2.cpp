@@ -73,7 +73,7 @@ extern "C" char DAT_1420791f4[];
 long long BGSConstructFormsInFileMap::AddCellForm_fa670(TESForm* form /* src: GUESS (medium) */, unsigned keyLo /* src: GUESS (low) */, unsigned keyHi /* src: GUESS (low) */, long long arg5 /* src: GUESS (low) */, int arg6 /* src: GUESS (low) */, int arg7 /* src: GUESS (low) */) {
     SKD_FN(1401fa670);
     Struct_1401fa3f0* self /* src: GUESS (medium) */ = (Struct_1401fa3f0*)this;
-    Struct_1401fa670_node* node = (Struct_1401fa670_node*)*(long long*)&self->unk38;  // src: GUESS (medium) lazy-init hash table
+    Struct_1401fa670_node* node = (Struct_1401fa670_node*)*(long long*)&self->exteriorCellMap;  // src: GUESS (medium) lazy-init hash table
     long long slot;  // src: GUESS (low) slot/index output
     unsigned key;  // src: GUESS (medium) form ID used as hash key
     long long slotArr[1];  // src: GUESS (low) out-param array for slot
@@ -94,7 +94,7 @@ long long BGSConstructFormsInFileMap::AddCellForm_fa670(TESForm* form /* src: GU
         } else {
             node = 0;
         }
-        self->unk38 = node;
+        self->exteriorCellMap = node;
     }
     key = form->formID;
     unsigned hashKey = key;  // src: GUESS (low)
@@ -131,6 +131,6 @@ long long BGSConstructFormsInFileMap::AddCellForm_fa670(TESForm* form /* src: GU
         BSTHashMap_InsertOrUpdate_fcad0(bucketBase, &key, slotArr, &slot);
     }
     result = sub_1401f9880((void*)target, (TESWorldSpace*)form, keyLo, keyHi, (void*)arg5, arg6, arg7);
-    ++*(int*)&self->unk40;
+    ++*(int*)&self->cellCount;
     return result;
 }

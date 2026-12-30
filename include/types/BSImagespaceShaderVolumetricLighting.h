@@ -72,7 +72,7 @@ static_assert(offsetof(BSImagespaceShaderVolumetricLighting, effectParams) == 0x
 static_assert(offsetof(BSImagespaceShaderVolumetricLighting, effectTextures) == 0xD0, "BSImagespaceShaderVolumetricLighting layout");
 static_assert(offsetof(BSImagespaceShaderVolumetricLighting, effectInputs) == 0xE8, "BSImagespaceShaderVolumetricLighting layout");
 static_assert(offsetof(BSImagespaceShaderVolumetricLighting, effectOutput) == 0x100, "BSImagespaceShaderVolumetricLighting layout");
-static_assert(offsetof(BSImagespaceShaderVolumetricLighting, unk88) == 0x118, "BSImagespaceShaderVolumetricLighting layout");
+static_assert(offsetof(BSImagespaceShaderVolumetricLighting, usesDynamicResolution) == 0x118, "BSImagespaceShaderVolumetricLighting layout");
 static_assert(offsetof(BSImagespaceShaderVolumetricLighting, pad89) == 0x119, "BSImagespaceShaderVolumetricLighting layout");
 static_assert(offsetof(BSImagespaceShaderVolumetricLighting, pad8A) == 0x11A, "BSImagespaceShaderVolumetricLighting layout");
 static_assert(offsetof(BSImagespaceShaderVolumetricLighting, pad8C) == 0x11C, "BSImagespaceShaderVolumetricLighting layout");

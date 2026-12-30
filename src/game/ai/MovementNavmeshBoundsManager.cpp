@@ -102,13 +102,13 @@ unsigned MovementNavmeshBoundsManager::RemoveAllPendingOperations() {
     Opaque_141212860_lockGuard* lockGuard;  // src: GUESS (high)
     unsigned status = (unsigned)(uintptr_t)BSAutoLock_BSSpinLock_ctor(&lockGuard, &self->unk04);  // src: GUESS (low)
     unsigned i;  // src: GUESS (high)
-    for (i = 0; i < self->unk20; ++i) {
+    for (i = 0; i < self->pendingOperationCount; ++i) {
         status = i;
-        *(long*)(*(char**)((char*)self->unk10 + 8 * i) + 0x2b8) = 1;  // per-object flag
+        *(long*)(*(char**)((char*)self->pendingOperations + 8 * i) + 0x2b8) = 1;  // per-object flag
     }
-    volatile long** slots = *(volatile long***)&self->unk10;  // src: GUESS (medium)
+    volatile long** slots = *(volatile long***)&self->pendingOperations;  // src: GUESS (medium)
     if (slots) {
-        status = self->unk20;
+        status = self->pendingOperationCount;
         if (status) {
             unsigned n = status;  // src: GUESS (low)
             do {
@@ -130,7 +130,7 @@ unsigned MovementNavmeshBoundsManager::RemoveAllPendingOperations() {
                 --n;
             } while (n);
         }
-        self->unk20 = 0;
+        self->pendingOperationCount = 0;
     }
     volatile long* lockWord = (volatile long*)lockGuard;  // src: GUESS (high)
     if (lockWord) {

@@ -57,18 +57,18 @@ extern "C" unsigned long long sub_1404e33a0(Struct_1404e33a0* self /* src: GUESS
     unsigned squatterHashRes[4];  // src: GUESS (medium)
     BSCRC32_CRC_4Bytes(keyHashRes, *key);
     for (;;) {
-        long long slots = self->unk618;  // src: GUESS (medium)
+        long long slots = self->entries;  // src: GUESS (medium)
         if (slots != 0) {
-            unsigned bucketMask = self->unk04 - 1;  // src: GUESS (medium)
+            unsigned bucketMask = self->capacity - 1;  // src: GUESS (medium)
             unsigned long long homeIndex = bucketMask & keyHashRes[0];  // src: GUESS (medium)
             Struct_1404e33a0_freeSlot* homeSlot = (Struct_1404e33a0_freeSlot*)(slots + homeIndex * 0x18);  // src: GUESS (medium)
             if (*(long long*)(slots + 0x10 + homeIndex * 0x18) == 0) {
-                unsigned long long endNode = self->unk10;  // src: GUESS (medium)
+                unsigned long long endNode = self->sentinel;  // src: GUESS (medium)
                 homeSlot->key = *key;
                 int* storedVal = (int*)(*value);  // src: GUESS (medium)
                 homeSlot->retVal = storedVal;
                 homeSlot->next = endNode;
-                self->unk08 = self->unk08 - 1;
+                self->freeCount = self->freeCount - 1;
                 return (unsigned long long)((unsigned long long)storedVal & 0xffffffffffffff00ULL) | 1;
             }
             Struct_1404e33a0_probeNode* probeNode = (Struct_1404e33a0_probeNode*)&homeSlot->key;  // src: GUESS (medium)
@@ -78,22 +78,22 @@ extern "C" unsigned long long sub_1404e33a0(Struct_1404e33a0* self /* src: GUESS
                     return (unsigned long long)((unsigned long long)probeNode & 0xffffffffffffff00ULL) | 1;
                 }
                 probeNode = (Struct_1404e33a0_probeNode*)probeNode->next;
-            } while (&probeNode->key != (int*)self->unk10);
-            if (self->unk08 != 0) {
-                unsigned cursor = self->unk0C;  // src: GUESS (medium)
+            } while (&probeNode->key != (int*)self->sentinel);
+            if (self->freeCount != 0) {
+                unsigned cursor = self->lastFree;  // src: GUESS (medium)
                 Struct_1404e33a0_freeSlot* freeSlot = 0;  // src: GUESS (medium)
                 do {
                     cursor = (cursor - 1) & bucketMask;
-                    self->unk0C = cursor;
+                    self->lastFree = cursor;
                     int* candidate = (int*)(slots + (unsigned long long)cursor * 0x18);  // src: GUESS (low)
                     if (*(long long*)(slots + 0x10 + (unsigned long long)cursor * 0x18) != 0)
                         candidate = &freeSlot->key;
                     freeSlot = (Struct_1404e33a0_freeSlot*)candidate;
                 } while (freeSlot == 0);
-                self->unk08 = self->unk08 - 1;
+                self->freeCount = self->freeCount - 1;
                 if (freeSlot != 0) {
                     BSCRC32_CRC_4Bytes(squatterHashRes, homeSlot->key);
-                    Struct_1404e33a0_squatterHome* squatterHome = (Struct_1404e33a0_squatterHome*)(slots + (unsigned long long)(self->unk04 - 1U & squatterHashRes[0]) * 0x18);  // src: GUESS (medium)
+                    Struct_1404e33a0_squatterHome* squatterHome = (Struct_1404e33a0_squatterHome*)(slots + (unsigned long long)(self->capacity - 1U & squatterHashRes[0]) * 0x18);  // src: GUESS (medium)
                     int* retVal;  // src: GUESS (medium)
                     if (&homeSlot->key == (int*)squatterHome) {
                         unsigned long long nextNode = homeSlot->next;  // src: GUESS (medium)
@@ -111,7 +111,7 @@ extern "C" unsigned long long sub_1404e33a0(Struct_1404e33a0* self /* src: GUESS
                         *(unsigned long long*)&freeSlot->retVal = tmp;
                         freeSlot->next = homeSlot->next;
                         squatterHome->prev = &freeSlot->key;
-                        unsigned long long endNode = self->unk10;  // src: GUESS (medium)
+                        unsigned long long endNode = self->sentinel;  // src: GUESS (medium)
                         homeSlot->key = *key;
                         retVal = (int*)(*value);
                         homeSlot->retVal = retVal;

@@ -14,7 +14,7 @@ extern "C" long long sub_141608200(UI_Text2*);
 
 extern "C" void sub_141608050(UI_Text2* self /* src: GUESS (medium) */, float opacity /* src: GUESS (medium) */) {
     GFxDrawTextManager_SetDisplayState((long long)self);
-    if (self->unk68 && !self->debugText)
+    if (self->textLength && !self->debugText)
         sub_141608200(self);
     long long subObj = (long long)self->debugText;  // src: GUESS (medium)
     if (subObj) {

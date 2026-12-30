@@ -18,25 +18,25 @@ extern "C" void operator_delete_sized(void* p, unsigned long long sz);  // 1415a
 #define EHCALL(x) try { x; } catch (...) { throw; }
 
 extern "C" void sub_14017f600(Struct_14017f600* self, void (*fn)(void*, void*) /* src: GUESS (medium) callback slot */, Opaque_14017f600_arg* arg /* src: GUESS (medium) callback argument */) {
-  Struct_14017f600_node* node = (Struct_14017f600_node*)self->unk08;  // src: GUESS (medium) list cursor
+  Struct_14017f600_node* node = (Struct_14017f600_node*)self->next;  // src: GUESS (medium) list cursor
   if (node != nullptr) {
     do {
       char** link = (char**)&node->next;  // src: GUESS (medium) next-link slot of node
       node = (Struct_14017f600_node*)*link;
       *link = nullptr;
       if (fn == nullptr) {
-        Struct_14017f600* head = self->unk08;  // src: GUESS (medium) current head
+        Struct_14017f600* head = self->next;  // src: GUESS (medium) current head
         if (head != nullptr) {
           EHCALL(sub_14017f600((Struct_14017f600*)head, nullptr, nullptr));
           EHCALL(operator_delete_sized(head, 0x10));
         }
       } else {
-        fn(self->unk08, arg);
+        fn(self->next, arg);
       }
-      *(char**)&self->unk08 = (char*)node;
+      *(char**)&self->next = (char*)node;
     } while (node != nullptr);
-    self->unk00 = 0;
+    self->item = 0;
   } else {
-    self->unk00 = 0;
+    self->item = 0;
   }
 }

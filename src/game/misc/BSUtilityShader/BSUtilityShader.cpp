@@ -695,7 +695,7 @@ bool BSUtilityShader::SetupTechnique(uint32_t globalTechnique /* src: GUESS (med
             Struct_141550010* sunShadowLight = (Struct_141550010*)*(char**)&g_pMainShadowSceneNode->sunShadowDirLight;
             float* splitDepthNear = pixelFloats + pixelShaderState->unk4B;
             float* splitDepthFar = pixelFloats + pixelShaderState->unk4C;
-            unsigned int unk140 = sunShadowLight->unk140;
+            unsigned int unk140 = sunShadowLight->splitCount;
             unsigned int index = 0;
             if (unk140) {
                 float nearFarProduct = farPlane * nearPlane;
@@ -706,11 +706,11 @@ bool BSUtilityShader::SetupTechnique(uint32_t globalTechnique /* src: GUESS (med
                     float splitDistanceB = *(float*)&((Struct_141566710_v32*)(&((unsigned int*)sunShadowLight)[index]))->farSplitDistance;
                     splitDepthFar[index] = (splitDistanceB * farPlane - nearFarProduct) / (splitDistanceB * depthRange);
                     ++index;
-                    unk140 = sunShadowLight->unk140;
+                    unk140 = sunShadowLight->splitCount;
                 } while (index < unk140);
             }
             ((unsigned int*)splitDepthNear)[2] = ((unsigned int*)splitDepthNear)[unk140 - 1];
-            splitDepthNear[3] = sunShadowLight->unk140;
+            splitDepthNear[3] = sunShadowLight->splitCount;
             splitDepthFar[3] = kInt32_4;
 
             if (g_BSGraphics_State_UpdateCameraData_flag) {
@@ -928,19 +928,19 @@ void BSUtilityShader::SetupGeometry(BSRenderPass* renderPass /* src: GUESS (medi
     Struct_141568300* vertexCBuffer = (Struct_141568300*)&programData->perGeometryBuffer;
     void* mapOut[2];  // src: GUESS (medium)
 
-    if (vertexCBuffer->unk00) {
+    if (vertexCBuffer->constantBuffer) {
         void* ctx = BSGraphics_pContext;  // src: GUESS (medium)
-        ((void (*)(void*, void*, unsigned int, unsigned int, unsigned int, void**))(*(ID3D11DeviceContext_vtbl**)ctx)->Map)(ctx, vertexCBuffer->unk00, 0, 4, 0, mapOut);  // class: GUESS (confidence: medium) (read, not recorded)
-        vertexCBuffer->unk08 = mapOut[0];
+        ((void (*)(void*, void*, unsigned int, unsigned int, unsigned int, void**))(*(ID3D11DeviceContext_vtbl**)ctx)->Map)(ctx, vertexCBuffer->constantBuffer, 0, 4, 0, mapOut);  // class: GUESS (confidence: medium) (read, not recorded)
+        vertexCBuffer->mappedMemory = mapOut[0];
     }
 
     Struct_141568300* pixelCBuffer;
     if (pixelShaderState) {
         pixelCBuffer = (Struct_141568300*)&pixelShaderState->perGeometryBuffer;
-        if (pixelCBuffer->unk00) {
+        if (pixelCBuffer->constantBuffer) {
             void* ctx = BSGraphics_pContext;  // src: GUESS (medium)
-            ((void (*)(void*, void*, unsigned int, unsigned int, unsigned int, void**))(*(ID3D11DeviceContext_vtbl**)ctx)->Map)(ctx, pixelCBuffer->unk00, 0, 4, 0, mapOut);  // class: GUESS (confidence: medium) (read, not recorded)
-            pixelCBuffer->unk08 = mapOut[0];
+            ((void (*)(void*, void*, unsigned int, unsigned int, unsigned int, void**))(*(ID3D11DeviceContext_vtbl**)ctx)->Map)(ctx, pixelCBuffer->constantBuffer, 0, 4, 0, mapOut);  // class: GUESS (confidence: medium) (read, not recorded)
+            pixelCBuffer->mappedMemory = mapOut[0];
         }
     } else {
         pixelCBuffer = nullptr;
@@ -984,7 +984,7 @@ void BSUtilityShader::SetupGeometry(BSRenderPass* renderPass /* src: GUESS (medi
             NiTransform_ToCameraRelativeMatrix(mat90, &shape->world);
         }
         programDataCopy = programData;
-        D3DXMatrixTranspose_a9c78(&((float*)vertexCBuffer->unk08)[programData->worldOffset], mat90);
+        D3DXMatrixTranspose_a9c78(&((float*)vertexCBuffer->mappedMemory)[programData->worldOffset], mat90);
         technique = this->currentTechnique;
         worldTransform = worldBase;
     } else {
@@ -1003,14 +1003,14 @@ void BSUtilityShader::SetupGeometry(BSRenderPass* renderPass /* src: GUESS (medi
         Struct_14154c370* shaderData = (Struct_14154c370*)(*(unsigned char**)&BSGraphics_pDefaultContext);  // src: GUESS (low)
         BSPixelShaderState* pixelStateCopy = (BSPixelShaderState*)(*(unsigned char**)&g_BSGraphics_SetPixelShader_pBSPixelShaderState);  // src: GUESS (low)
         float val = (sceneLight->isDistanceFaded != 0) ? BSShadowLight_fFadeDistanceSquared : kFloat_1e8;  // src: GUESS (medium)
-        ((float*)vertexCBuffer->unk08)[shaderData->unk55] = val;
-        ((Struct_1415673f0_unk08_a*)pixelCBuffer->unk08)->constants[pixelStateCopy->pointLightColorROffset] = val;
+        ((float*)vertexCBuffer->mappedMemory)[shaderData->unk55] = val;
+        ((Struct_1415673f0_unk08_a*)pixelCBuffer->mappedMemory)->constants[pixelStateCopy->pointLightColorROffset] = val;
 
         unsigned int flags = this->currentTechnique;  // src: GUESS (medium)
         if ((flags & 0x1800000) != 0) {
-            ((unsigned int*)pixelCBuffer->unk08)[pixelShaderState->pointLightColorROffset] = sceneLight->light->unk128;
+            ((unsigned int*)pixelCBuffer->mappedMemory)[pixelShaderState->pointLightColorROffset] = sceneLight->light->unk128;
         } else if ((flags & 0x400000) != 0) {
-            ((unsigned int*)pixelCBuffer->unk08)[pixelShaderState->pointLightColorROffset] = sceneLight->shadowMaskIndex;
+            ((unsigned int*)pixelCBuffer->mappedMemory)[pixelShaderState->pointLightColorROffset] = sceneLight->shadowMaskIndex;
         }
 
         Struct_1415673f0_v20* programDataAlias;
@@ -1038,7 +1038,7 @@ void BSUtilityShader::SetupGeometry(BSRenderPass* renderPass /* src: GUESS (medi
                 ratio = 0.0f;
             }
             programDataAlias = programData;
-            ((Struct_1415673f0_unk08_a2*)vertexCBuffer->unk08)->constants[programData->shadowFadeOffset] = ratio;
+            ((Struct_1415673f0_unk08_a2*)vertexCBuffer->mappedMemory)->constants[programData->shadowFadeOffset] = ratio;
         } else {
             programDataAlias = programData;
         }
@@ -1106,7 +1106,7 @@ void BSUtilityShader::SetupGeometry(BSRenderPass* renderPass /* src: GUESS (medi
             unsigned int techniqueWord = this->currentTechnique;
             if ((techniqueWord & 0x1e00100) == 0x100) {
                 NiTransform_ToCameraRelativeMatrix(&trans, worldTransform);
-                D3DXMatrixTranspose_a9c78(&((float*)vertexCBuffer->unk08)[programDataCopy->worldOffset], &trans);
+                D3DXMatrixTranspose_a9c78(&((float*)vertexCBuffer->mappedMemory)[programDataCopy->worldOffset], &trans);
                 techniqueWord = this->currentTechnique;
                 waterMode = (g_BSWaterShader_SetupGeometry_int);
                 stateBits = (g_BSGraphics_RenderLocalMap_pStateCache);
@@ -1132,11 +1132,11 @@ void BSUtilityShader::SetupGeometry(BSRenderPass* renderPass /* src: GUESS (medi
                         stateBits &= ~4u;
                     g_BSGraphics_RenderLocalMap_pStateCache = stateBits;
                 }
-                ((float*)vertexCBuffer->unk08)[programDataCopy->waterOffset] = g_TESWaterSystem_UpdateWaterSystem_float_2;
+                ((float*)vertexCBuffer->mappedMemory)[programDataCopy->waterOffset] = g_TESWaterSystem_UpdateWaterSystem_float_2;
                 ReleaseHeldRef_10220((__int64)BSGraphics_gRenderer, (char*)pixelShaderState);
             } else {
                 if ((techniqueWord & 0x200) != 0) {
-                    Struct_1415673f0_v44* waterParams = (Struct_1415673f0_v44*)(&((float*)vertexCBuffer->unk08)[programDataCopy->eyePositionOffset]);  // src: GUESS (low)
+                    Struct_1415673f0_v44* waterParams = (Struct_1415673f0_v44*)(&((float*)vertexCBuffer->mappedMemory)[programDataCopy->eyePositionOffset]);  // src: GUESS (low)
                     if ((techniqueWord & 0x400) != 0) {
                         BSUtilities_GetInverseWorldMatrix(worldBase, 0, &trans);
                         unsigned long long accumulator = BSShaderManager_GetCurrentAccumulator();
@@ -1170,7 +1170,7 @@ void BSUtilityShader::SetupGeometry(BSRenderPass* renderPass /* src: GUESS (medi
                             }
                             extraScalar = ((float)(unsigned int)foundVal * kFloat_255) / (float)mgr->maxMapIndex;
                         }
-                        Struct_1415673f0_dst* dst = (Struct_1415673f0_dst*)&((unsigned int*)pixelCBuffer->unk08)[pixelShaderState->unk42];  // src: GUESS (medium)
+                        Struct_1415673f0_dst* dst = (Struct_1415673f0_dst*)&((unsigned int*)pixelCBuffer->mappedMemory)[pixelShaderState->unk42];  // src: GUESS (medium)
                         float midpoint = kFloat_128;  // src: GUESS (low)
                         float diff = extraScalar - midpoint;  // src: GUESS (low)
                         float invDiff = midpoint - extraScalar;  // src: GUESS (low)
@@ -1184,7 +1184,7 @@ void BSUtilityShader::SetupGeometry(BSRenderPass* renderPass /* src: GUESS (medi
                         dst->weightAbs = weightAbs;
                     } else if ((activeTechnique & 0x80000) != 0) {
                         size_t off = 4ULL * pixelShaderState->unk42;  // src: GUESS (low)
-                        char* dst = (char*)pixelCBuffer->unk08;  // src: GUESS (low)
+                        char* dst = (char*)pixelCBuffer->mappedMemory;  // src: GUESS (low)
                         char* mgr = (char*)BSShaderManager_GetCurrentAccumulator();  // src: GUESS (low)
                         __m128 colorRow = _mm_loadu_ps((const float*)&((Struct_1415673f0_mgr_2*)mgr)->silhouetteColor[0]);
                         ((Struct_1415673f0_dst_b*)((char*)dst + off))->alpha = 0x3f800000;
@@ -1199,7 +1199,7 @@ void BSUtilityShader::SetupGeometry(BSRenderPass* renderPass /* src: GUESS (medi
 
     if ((this->currentTechnique & 0x4000000) != 0) {
         void* prop = propertyData->prop;  // src: GUESS (medium)
-        char* dstBase = (char*)vertexCBuffer->unk08;  // src: GUESS (low)
+        char* dstBase = (char*)vertexCBuffer->mappedMemory;  // src: GUESS (low)
         size_t idx = programData->index;  // src: GUESS (low)
         float animSpeed;
         if (prop != NiPointer_BSFadeNode_BSFadeNode_spNullFadeNode && prop != nullptr && (leafAnimNode = (Struct_1415673f0_v2*)((BSFadeNode*)prop)->AsLeafAnimNode()) != nullptr) {
@@ -1239,7 +1239,7 @@ void BSUtilityShader::SetupGeometry(BSRenderPass* renderPass /* src: GUESS (medi
     if (pixelShaderState) {
         unsigned int flg = this->currentTechnique;  // src: GUESS (low)
         if ((alphaProperty && (alphaProperty->flags & 1) != 0) || (int8_t)flg < 0 || (flg & 0x14000) == 0x10000) {
-            char* dst = (char*)pixelCBuffer->unk08;  // src: GUESS (low)
+            char* dst = (char*)pixelCBuffer->mappedMemory;  // src: GUESS (low)
             size_t idx40 = pixelShaderState->unk40;  // src: GUESS (low)
             if ((this->currentTechnique & 0x20000000) != 0) {
                 unsigned int* col = (unsigned int*)propertyData->col;  // src: GUESS (low)
@@ -1285,15 +1285,15 @@ void BSUtilityShader::SetupGeometry(BSRenderPass* renderPass /* src: GUESS (medi
         }
     }
 
-    Opaque_1415673f0_v79* vertexResource = (Opaque_1415673f0_v79*)vertexCBuffer->unk00;
+    Opaque_1415673f0_v79* vertexResource = (Opaque_1415673f0_v79*)vertexCBuffer->constantBuffer;
     if (pixelShaderState) {
         if (vertexResource) {
             void* ctx = BSGraphics_pContext;  // src: GUESS (medium)
             ((void (*)(void*, void*, unsigned int))(*(ID3D11DeviceContext_vtbl**)ctx)->Unmap)(ctx, vertexResource, 0);  // class: GUESS (confidence: medium) (read, not recorded)
         }
-        if (pixelCBuffer->unk00) {
+        if (pixelCBuffer->constantBuffer) {
             void* ctx = BSGraphics_pContext;  // src: GUESS (medium)
-            ((void (*)(void*, void*, unsigned int))(*(ID3D11DeviceContext_vtbl**)ctx)->Unmap)(ctx, pixelCBuffer->unk00, 0);  // class: GUESS (confidence: medium) (read, not recorded)
+            ((void (*)(void*, void*, unsigned int))(*(ID3D11DeviceContext_vtbl**)ctx)->Unmap)(ctx, pixelCBuffer->constantBuffer, 0);  // class: GUESS (confidence: medium) (read, not recorded)
         }
         {
             void* ctx = BSGraphics_pContext;  // src: GUESS (medium)

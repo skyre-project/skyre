@@ -11,19 +11,19 @@
 
 struct Struct_14040d030 {
     unsigned char _pad_0[0x10];
-    void* unk10;                              // 10
-    uint64_t unk18;                           // 18  std::uint64_t
-    void* unk20;                              // 20
-    uint64_t unk28;                           // 28  std::uint64_t
-    uint64_t unk30;                           // 30  std::uint64_t
-    uint32_t unk38;                           // 38  std::uint32_t
+    void* tailLink;                           // 10  // src: GUESS (confidence: medium) (address of the last block's next link, new blocks hook there)
+    uint64_t lastBlock;                       // 18  std::uint64_t  // src: GUESS (confidence: medium) (set to the newest block, its end is tested)
+    void* freeBlocks;                         // 20  // src: GUESS (confidence: medium) (spare blocks are taken here before allocating)
+    uint64_t nextSlot;                        // 28  std::uint64_t  // src: GUESS (confidence: medium) (write position for the next element, moved after each add)
+    uint64_t firstBlock;                      // 30  std::uint64_t  // src: GUESS (confidence: medium) (set once when the first block is added)
+    uint32_t count;                           // 38  std::uint32_t  // src: GUESS (confidence: medium) (grows by one for each added string)
     unsigned char _pad_3C[0x4];
 };
 
 static_assert(sizeof(Struct_14040d030) == 0x40, "Struct_14040d030 layout");
-static_assert(offsetof(Struct_14040d030, unk10) == 0x10, "Struct_14040d030 layout");
-static_assert(offsetof(Struct_14040d030, unk18) == 0x18, "Struct_14040d030 layout");
-static_assert(offsetof(Struct_14040d030, unk20) == 0x20, "Struct_14040d030 layout");
-static_assert(offsetof(Struct_14040d030, unk28) == 0x28, "Struct_14040d030 layout");
-static_assert(offsetof(Struct_14040d030, unk30) == 0x30, "Struct_14040d030 layout");
-static_assert(offsetof(Struct_14040d030, unk38) == 0x38, "Struct_14040d030 layout");
+static_assert(offsetof(Struct_14040d030, tailLink) == 0x10, "Struct_14040d030 layout");
+static_assert(offsetof(Struct_14040d030, lastBlock) == 0x18, "Struct_14040d030 layout");
+static_assert(offsetof(Struct_14040d030, freeBlocks) == 0x20, "Struct_14040d030 layout");
+static_assert(offsetof(Struct_14040d030, nextSlot) == 0x28, "Struct_14040d030 layout");
+static_assert(offsetof(Struct_14040d030, firstBlock) == 0x30, "Struct_14040d030 layout");
+static_assert(offsetof(Struct_14040d030, count) == 0x38, "Struct_14040d030 layout");

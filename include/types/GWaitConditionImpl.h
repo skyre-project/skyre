@@ -11,12 +11,12 @@
 
 struct GWaitConditionImpl {
     unsigned char _pad_0[0x28];
-    void* unk28;                              // 28
-    void* unk30;                              // 30
+    void* freeEvents;                         // 28  // src: GUESS (confidence: medium) (list of event entries that can be used again)
+    void* queueHead;                          // 30  // src: GUESS (confidence: medium) (first waiting entry, woken by a notify)
     void* unk38;                              // 38
 };
 
 static_assert(sizeof(GWaitConditionImpl) == 0x40, "GWaitConditionImpl layout");
-static_assert(offsetof(GWaitConditionImpl, unk28) == 0x28, "GWaitConditionImpl layout");
-static_assert(offsetof(GWaitConditionImpl, unk30) == 0x30, "GWaitConditionImpl layout");
+static_assert(offsetof(GWaitConditionImpl, freeEvents) == 0x28, "GWaitConditionImpl layout");
+static_assert(offsetof(GWaitConditionImpl, queueHead) == 0x30, "GWaitConditionImpl layout");
 static_assert(offsetof(GWaitConditionImpl, unk38) == 0x38, "GWaitConditionImpl layout");

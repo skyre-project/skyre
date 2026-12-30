@@ -74,7 +74,7 @@ struct Loc {
 extern "C" bool sub_140e488e0(GFxParagraphFormatter* self) {
     int cursorState = self->unk4A0;  // src: GUESS (medium)
     if (cursorState == 1) {
-        if (!(((Struct_140e488e0_unk00*)self->unk00)->paragraphFlags & 8)) return false;
+        if (!(((Struct_140e488e0_unk00*)self->documentView)->paragraphFlags & 8)) return false;
         if (self->unk6F0 != 0) return false;
         int chunkSum = self->unk6E8 + self->unk6E4 + self->unkEC + self->unkE8;  // src: GUESS (low)
         if (!((float)chunkSum > self->unk490 - (float)self->unkF0)) return false;
@@ -94,21 +94,21 @@ extern "C" bool sub_140e488e0(GFxParagraphFormatter* self) {
         savedPos.d = self->unk46C;
         savedPos.e = self->unk470;
         GFxTextLineBuffer_GlyphInserter_ResetTo(((Struct_140e488e0_self*)self)->glyphInserter, &savedPos);
-        ScaleformTextBlock_assign(&self->unk20, &self->unk380);
+        ScaleformTextBlock_assign(&self->lineCursor, &self->savedCursor);
         self->unk6F0 = 0;
         rebuilt = true;
         self->unk49C = 0;
     }
     char scratch[272];  // src: GUESS (low)
     void* scratchRef = Scaleform_Render_Text_GFxLineCursor_ctor(scratch);  // src: GUESS (low)
-    GFxTextFormattingState_assign(&self->unk380, scratchRef);
+    GFxTextFormattingState_assign(&self->savedCursor, scratchRef);
     GFxLineCursor_dtor(scratch);
-    unsigned long long sizeField = ((Struct_140e488e0_unk08*)self->unk08)->startIndex;  // src: GUESS (low)
-    Struct_140e488e0_chunkEntry* chunkEntry = (Struct_140e488e0_chunkEntry*)GFxLineCursor_times(&self->unk20);  // src: GUESS (low)
+    unsigned long long sizeField = ((Struct_140e488e0_unk08*)self->paragraph)->startIndex;  // src: GUESS (low)
+    Struct_140e488e0_chunkEntry* chunkEntry = (Struct_140e488e0_chunkEntry*)GFxLineCursor_times(&self->lineCursor);  // src: GUESS (low)
     unsigned newHeader = (unsigned)sizeField + (unsigned)chunkEntry->charIndex;  // src: GUESS (low)
-    if (self->unk20) ((Struct_140e488e0_unk20*)self->unk20)->glyphFlags |= 8;
+    if (self->lineCursor) ((Struct_140e488e0_unk20*)self->lineCursor)->glyphFlags |= 8;
     Scaleform_Render_Text_ParagraphFormatter_FinalizeLine(self);
-    self->unk20 = 0;
+    self->lineCursor = 0;
     self->unk88 = 0;
     self->unk80 = 0;
     self->unk38 = 0;

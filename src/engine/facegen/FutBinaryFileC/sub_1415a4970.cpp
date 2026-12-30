@@ -26,22 +26,22 @@ extern "C" long long sub_1415a4970(Struct_1415a4970_srcMatrix* srcMatrix /* src:
     if (srcCol + cols > srcMatrix->columnCount || (unsigned int)(srcRow + rows) > srcMatrix->rowCount)
         EmptyFunction_a6bb0("e:\\buildagent\\work\\f683c548f9575350\\scripts\\_workspace\\code\\facegen\\matrixvt.hpp", 0x42D);
     row = 0;
-    dstMatrix->unk00 = 0;
-    dstMatrix->unk08 = 0;
-    dstMatrix->unk10 = 0;
-    dstMatrix->unk18 = rows;
-    dstMatrix->unk1C = cols;
+    dstMatrix->valuesBegin = 0;
+    dstMatrix->valuesEnd = 0;
+    dstMatrix->valuesCapacityEnd = 0;
+    dstMatrix->rowCount = rows;
+    dstMatrix->columnCount = cols;
     // Resize destination data buffer to rows * cols elements (ResizeUInt32Vector).
     ResizeUInt32Vector(dstMatrix, (unsigned int)(cols * rows), dstMatrix);
-    if (rows && cols && dstMatrix->unk18) {
+    if (rows && cols && dstMatrix->rowCount) {
         do {
             // Copy one row of the sub-block (cols floats) from source to destination.
             crt_memcpy(
-                (char*)dstMatrix->unk00 + 4ULL * dstMatrix->unk1C * (unsigned long long)row,
+                (char*)dstMatrix->valuesBegin + 4ULL * dstMatrix->columnCount * (unsigned long long)row,
                 &((unsigned int*)srcMatrix->elements)[(srcColStart + srcMatrix->columnCount * (unsigned long long)(unsigned int)(row + srcRow))],
-                4ULL * dstMatrix->unk1C);
+                4ULL * dstMatrix->columnCount);
             ++row;
-        } while (row < dstMatrix->unk18);
+        } while (row < dstMatrix->rowCount);
     }
     return (long long)dstMatrix;
 }

@@ -102,9 +102,9 @@ extern "C" bool sub_14050e6b0(Struct_14050e6b0_self* self /* src: GUESS (high) (
         void** slot = (void**)BSResource_EntryDB_BGSBttDB_DBTraits_FindEntrySlot(lock, key, g_BSResource_EntryDB_FindOrInsertEntry_pEntry);  // src: GUESS (medium) (bucket slot for key)
         if (slot) {
             Struct_14050e6b0_entry* entry = (Struct_14050e6b0_entry*)*slot;  // src: GUESS (medium) (entry pointer stored in slot)
-            if (entry && (char*)entry != g_BSResource_EntryDB_FindOrInsertEntry_pEntry && entry->directoryHash == keyWords->unk08 &&
+            if (entry && (char*)entry != g_BSResource_EntryDB_FindOrInsertEntry_pEntry && entry->directoryHash == keyWords->directoryHash &&
                 (((unsigned long long)entry->extension << 32) | entry->fileHash) ==
-                    (((unsigned long long)keyWords->unk04 << 32) | keyWords->unk00)) {
+                    (((unsigned long long)keyWords->extension << 32) | keyWords->fileHash)) {
                 _InterlockedIncrement(&entry->refCount);
                 result = (Struct_14050e6b0_result*)entry;
                 ++*(long*)&lock->hitCount;

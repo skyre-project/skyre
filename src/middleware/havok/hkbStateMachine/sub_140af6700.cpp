@@ -239,7 +239,7 @@ __forceinline bool keepPrevOf(char* self, int p4, char* e) {
 }  // namespace
 
 extern "C" void sub_140af6700(hkbStateMachine* self, Struct_140c40020* ctx /* src: GUESS (medium) */, Arr16* buf /* src: GUESS (low) */, int eventKey /* src: GUESS (medium) */, char recomputeKeep /* src: GUESS (medium) */, char keepPrevFlag /* src: GUESS (medium) */) {
-    Struct_140af4600* graph = (Struct_140af4600*)((Struct_140af6700_unk00*)ctx->unk00)->behaviorGraph;
+    Struct_140af4600* graph = (Struct_140af4600*)((Struct_140af6700_unk00*)ctx->character)->behaviorGraph;
     if (*(char*)&self->isActive == 0) {
         if (recomputeKeep == 0) {
             char* e = entryOf((char*)self, (char*)graph, (short*)buf->data);
@@ -424,5 +424,5 @@ extern "C" void sub_140af6700(hkbStateMachine* self, Struct_140c40020* ctx /* sr
             dofs += 0x18;
         } while (k < buf->size);
     }
-    ctx->unk30 = ctx->unk30 | 2;
+    ctx->transitionFlags = ctx->transitionFlags | 2;
 }

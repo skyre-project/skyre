@@ -121,7 +121,7 @@ uint32_t BSTaskManagerThread::ThreadProc() {
                         ((void (*)(void*, Task*))(*(BSTaskManager_vtbl**)finishManager)->FinishTask)(finishManager, t);
                         if (iter.idx >= 4) {
                             int sum = 0;  // src: GUESS (low) sum of four ints in a manager table
-                            char* base = ((char*)this->askManager->unkB0);  // src: GUESS (low) table base
+                            char* base = ((char*)this->askManager->bucketTaskCounts);  // src: GUESS (low) table base
                             for (long long i = 0; i < 4; ++i) {  // src: GUESS (medium) loop index over 4 entries
                                 sum += ((int*)base)[i];
                             }

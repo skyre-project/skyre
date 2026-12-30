@@ -6,5 +6,5 @@ extern "C" void GASValue_DropRefs(unsigned char* self);  // 140d0cd70
 extern "C" void sub_140d1ed10(GASEnvironment* self) {
     GASValue_DropRefs(&self->ThrowingValue_T);
     self->ThrowingValue_T = 0xA;
-    self->unk186 &= 0xFE;
+    self->environmentFlags &= 0xFE;
 }

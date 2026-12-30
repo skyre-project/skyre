@@ -41,11 +41,11 @@ extern "C" char DAT_141b5a398[];
 
 // Iterates sizer items of self and calls sub_1415f2070 on children with type==1.
 extern "C" void sub_1415e4f90(UI_bottomBar* self /* src: GUESS (medium) */) {
-    for (unsigned sizerIdx = 0; sizerIdx < self->unk78.size; sizerIdx++) {  // src: GUESS (medium)
+    for (unsigned sizerIdx = 0; sizerIdx < self->sizers.size; sizerIdx++) {  // src: GUESS (medium)
         for (unsigned childIdx = 0;
-             childIdx < (unsigned)((*(long long*)(((char**)self->unk78.data)[(size_t)sizerIdx] + 0x60) - *(long long*)(((char**)self->unk78.data)[(size_t)sizerIdx] + 0x58)) >> 3);
+             childIdx < (unsigned)((*(long long*)(((char**)self->sizers.data)[(size_t)sizerIdx] + 0x60) - *(long long*)(((char**)self->sizers.data)[(size_t)sizerIdx] + 0x58)) >> 3);
              childIdx++) {
-            Struct_1415e4f90_item* item = (Struct_1415e4f90_item*)((char**)self->unk78.data)[(size_t)sizerIdx];  // src: GUESS (medium)
+            Struct_1415e4f90_item* item = (Struct_1415e4f90_item*)((char**)self->sizers.data)[(size_t)sizerIdx];  // src: GUESS (medium)
             char* child;  // src: GUESS (medium)
             if (item->unk00 == (void*)Sizing_mpBoxSizer_vftable) {
                 // Native container: index into the item array directly, null when out of range.

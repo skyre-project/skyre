@@ -41,14 +41,14 @@ struct UI_DialogYesNo : public UI_Dialog {
 
     // flat union member was: const UI_DialogYesNo_vtbl* vtbl;              // classhdr: vtable access
 
-    uint64_t unkA8;                           // A8  std::uint64_t
+    uint64_t messageText;                     // A8  std::uint64_t  // src: GUESS (confidence: medium) (text element created for the message)
     unsigned char _pad_B0[0x8];
     uint64_t unkB8;                           // B8  std::uint64_t
     uint64_t unkC0;                           // C0  std::uint64_t
     uint8_t unkC8[56];                        // C8  std::uint8_t [0x38]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
-    void* unk100;                             // 100
+    void* yesHandler;                         // 100  // src: GUESS (confidence: medium) (callable run for the yes button)
     uint8_t unk108[56];                       // 108  std::uint8_t [0x38]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)
-    void* unk140;                             // 140
+    void* noHandler;                          // 140  // src: GUESS (confidence: medium) (callable run for no and for escape)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Destruct();                         // sub_1415e8000
@@ -73,17 +73,17 @@ static_assert(offsetof(UI_DialogYesNo, unk50) == 0x50, "UI_DialogYesNo layout");
 static_assert(offsetof(UI_DialogYesNo, unk58) == 0x58, "UI_DialogYesNo layout");
 static_assert(offsetof(UI_DialogYesNo, unk60) == 0x60, "UI_DialogYesNo layout");
 static_assert(offsetof(UI_DialogYesNo, unk68) == 0x68, "UI_DialogYesNo layout");
-static_assert(offsetof(UI_DialogYesNo, unk70) == 0x70, "UI_DialogYesNo layout");
-static_assert(offsetof(UI_DialogYesNo, unk78) == 0x78, "UI_DialogYesNo layout");
-static_assert(offsetof(UI_DialogYesNo, unk80) == 0x80, "UI_DialogYesNo layout");
-static_assert(offsetof(UI_DialogYesNo, unk88) == 0x88, "UI_DialogYesNo layout");
-static_assert(offsetof(UI_DialogYesNo, unk90) == 0x90, "UI_DialogYesNo layout");
+static_assert(offsetof(UI_DialogYesNo, leftArrow) == 0x70, "UI_DialogYesNo layout");
+static_assert(offsetof(UI_DialogYesNo, rightArrow) == 0x78, "UI_DialogYesNo layout");
+static_assert(offsetof(UI_DialogYesNo, selectedIndex) == 0x80, "UI_DialogYesNo layout");
+static_assert(offsetof(UI_DialogYesNo, buttonsBegin) == 0x88, "UI_DialogYesNo layout");
+static_assert(offsetof(UI_DialogYesNo, buttonsEnd) == 0x90, "UI_DialogYesNo layout");
 static_assert(offsetof(UI_DialogYesNo, unk98) == 0x98, "UI_DialogYesNo layout");
 static_assert(offsetof(UI_DialogYesNo, unkA0) == 0xA0, "UI_DialogYesNo layout");
-static_assert(offsetof(UI_DialogYesNo, unkA8) == 0xA8, "UI_DialogYesNo layout");
+static_assert(offsetof(UI_DialogYesNo, messageText) == 0xA8, "UI_DialogYesNo layout");
 static_assert(offsetof(UI_DialogYesNo, unkB8) == 0xB8, "UI_DialogYesNo layout");
 static_assert(offsetof(UI_DialogYesNo, unkC0) == 0xC0, "UI_DialogYesNo layout");
 static_assert(offsetof(UI_DialogYesNo, unkC8) == 0xC8, "UI_DialogYesNo layout");
-static_assert(offsetof(UI_DialogYesNo, unk100) == 0x100, "UI_DialogYesNo layout");
+static_assert(offsetof(UI_DialogYesNo, yesHandler) == 0x100, "UI_DialogYesNo layout");
 static_assert(offsetof(UI_DialogYesNo, unk108) == 0x108, "UI_DialogYesNo layout");
-static_assert(offsetof(UI_DialogYesNo, unk140) == 0x140, "UI_DialogYesNo layout");
+static_assert(offsetof(UI_DialogYesNo, noHandler) == 0x140, "UI_DialogYesNo layout");

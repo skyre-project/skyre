@@ -26,21 +26,21 @@ extern "C" _A0x3d37f7d5__BSResourceAssetLoader* sub_140be2d50(_A0x3d37f7d5__BSRe
     self->unk18 = 0;
     self->unk1C = 0x80000000;
     *(void**)self = vtbl_141a08e28;
-    MemoryManager_GetThreadScrapHeap_e3f00(&self->unk20);
+    MemoryManager_GetThreadScrapHeap_e3f00(&self->scrapAllocator);
     ((Struct_140be2d50_self*)self)->unk28 = 0;
-    self->unk30 = &self->unk20[8];
+    self->unk30 = &self->scrapAllocator[8];
     self->unk38 = 0;
     self->unk40 = 0;
     self->unk48 = 0;
     self->unk50 = 0;
     self->unk58 = 0;
-    MemoryManager_AutoScrapBuffer_ctor(&self->unk60, 0x1000, 8);
+    MemoryManager_AutoScrapBuffer_ctor(&self->entryBuffer, 0x1000, 8);
     self->lastLoadedAsset = 0;
     *(long long*)&self->unk70 = 0;
     ((Struct_140be2d50_self*)self)->unk78 = 0;
     *(short*)&self->unk80 = 0;
     long long lVar2 = 0x40;
-    long long* p = (long long*)self->unk60;
+    long long* p = (long long*)self->entryBuffer;
     do {
         p[0] = 0;
         p[1] = 0;

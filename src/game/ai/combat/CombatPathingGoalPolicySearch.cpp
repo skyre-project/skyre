@@ -322,20 +322,20 @@ void CombatPathingGoalPolicySearch::Destruct_1408ce7d0() {
     Struct_1408ce460* self /* src: GUESS (medium) */ = (Struct_1408ce460*)this;
     try {
         // Drop the reference on the shared object at +0x38; free it when the count hits zero.
-        Struct_1408ce7d0_sharedObj* sharedObj = (Struct_1408ce7d0_sharedObj*)*(char**)&self->unk38;  // src: GUESS (low)
+        Struct_1408ce7d0_sharedObj* sharedObj = (Struct_1408ce7d0_sharedObj*)*(char**)&self->losMap;  // src: GUESS (low)
         if (sharedObj && _InterlockedExchangeAdd((volatile long*)&sharedObj->unk70, -1) == 1) {
             ((long long (*)(void* p))BSPathingLOSMap_dtor)(sharedObj);  // destructor (NavMeshSearchLOS::~NavMeshSearchLOS)
             ((void (*)(void* block, unsigned long long size))operator_delete_sized)(sharedObj, 0x78u);  // free storage, size 0x78
         }
         // Free the array buffer at +0x10 and reset its count at +0x20 if it was allocated.
-        if (self->unk10) {
-            BSTArrayHeapAllocator_Deallocate(&self->unk10);  // BSTArrayBase::FreeBuffer
-            self->unk20 = 0;
+        if (self->points) {
+            BSTArrayHeapAllocator_Deallocate(&self->points);  // BSTArrayBase::FreeBuffer
+            self->pointCount = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&self->unk20);
-        BSTArrayHeapAllocator_dtor(&self->unk10);
+        BSTArrayBase_dtor_e0ca0(&self->pointCount);
+        BSTArrayHeapAllocator_dtor(&self->points);
         // Release the owner object at +0x8 via its vtable slot 0 once the count hits zero.
-        BSPathingLOSGridMap* ownerObj = (BSPathingLOSGridMap*)*(char**)&self->unk08;  // src: GUESS (low) [retyped ownerObj -> BSPathingLOSGridMap: GUESS (confidence: medium), read off the code]
+        BSPathingLOSGridMap* ownerObj = (BSPathingLOSGridMap*)*(char**)&self->losGridMap;  // src: GUESS (low) [retyped ownerObj -> BSPathingLOSGridMap: GUESS (confidence: medium), read off the code]
         if (ownerObj) {
             if (_InterlockedExchangeAdd((volatile long*)&ownerObj->refCount, -1) == 1)
                 ((PolymorphicObject*)ownerObj)->DeletingDtor(1);

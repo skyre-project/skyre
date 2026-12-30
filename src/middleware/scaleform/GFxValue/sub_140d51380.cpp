@@ -277,18 +277,18 @@ extern "C" void sub_140d51380(GFxMovieRoot* self) {
 
     for (Struct_140d3f930* k = (Struct_140d3f930*)(*(void**)&self->pLoadQueueHead); k; k = (Struct_140d3f930*)(*(void**)&self->pLoadQueueHead)) {
         *(void**)&self->pLoadQueueHead = k->unk00;
-        RefObj* unkC0 = (RefObj*)k->unkC0;
+        RefObj* unkC0 = (RefObj*)k->cssLoader;
         if (unkC0)
             RefCountImpl_Release(unkC0);
         GASValue_dtor((char*)((Struct_140d51380_k*)k)->unkA0);
-        RefObj* unk98 = (RefObj*)k->unk98;
+        RefObj* unk98 = (RefObj*)k->xmlLoader;
         if (unk98)
             RefCountImpl_Release(unk98);
         GASValue_dtor((char*)((Struct_140d51380_k*)k)->unk78);
-        GASValue_dtor((char*)&k->unk50);
+        GASValue_dtor((char*)&k->loadVarsTarget);
         GASValue_dtor((char*)((Struct_140d51380_k*)k)->unk30);
 
-        char* unk20 = (char*)k->unk20;
+        char* unk20 = (char*)k->characterHandle;
         if (unk20) {
             if (--*(int32_t*)unk20 <= 0) {
                 GFxCharacterHandle_dtor(unk20);
@@ -296,7 +296,7 @@ extern "C" void sub_140d51380(GFxMovieRoot* self) {
             }
         }
 
-        Struct_140d51380_ptr10* ptr10 = (Struct_140d51380_ptr10*)((uintptr_t)k->unk10 & ~(uintptr_t)3);
+        Struct_140d51380_ptr10* ptr10 = (Struct_140d51380_ptr10*)((uintptr_t)k->url & ~(uintptr_t)3);
         if (_InterlockedExchangeAdd((volatile long*)&ptr10->refCount, -1) == 1) {
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, ptr10);
         }
@@ -348,7 +348,7 @@ extern "C" void sub_140d51380(GFxMovieRoot* self) {
         if (--unk28->refCount == 0) {
             GASStringNode_ReleaseNode(unk28);
         }
-        GArrayDataCC_dtor((void**)&retValHolder->unk10);
+        GArrayDataCC_dtor((void**)&retValHolder->strings);
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, retValHolder);
     }
 
@@ -367,29 +367,29 @@ extern "C" void sub_140d51380(GFxMovieRoot* self) {
             *(uint64_t*)&((Struct_140d51380_self*)((char*)self + playerOffset))->focusedHandle = 0;
             if (*(uint8_t*)&((Struct_140d51380_self*)((char*)self + playerOffset))->hasTabList & 1) {
                 Struct_140d5f1e0* focusGroupArray = (Struct_140d5f1e0*)((char*)self + playerOffset + 0x2650);
-                uint64_t unk08 = focusGroupArray->unk08;
+                uint64_t unk08 = focusGroupArray->count;
                 if (unk08) {
-                    void** releasedSlot = (void**)(&((unsigned long long*)focusGroupArray->unk00)[unk08 - 1]);
+                    void** releasedSlot = (void**)(&((unsigned long long*)focusGroupArray->characters)[unk08 - 1]);
                     do {
                         if (*releasedSlot)
                             GRefCountNTSImpl_Release(*releasedSlot);
                         --releasedSlot;
                         --unk08;
                     } while (unk08);
-                    if ((focusGroupArray->unk10 & ~(uint64_t)1) != 0) {
-                        void* buf = focusGroupArray->unk00;
+                    if ((focusGroupArray->capacity & ~(uint64_t)1) != 0) {
+                        void* buf = focusGroupArray->characters;
                         if (buf) {
                             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, buf);
-                            focusGroupArray->unk00 = 0;
+                            focusGroupArray->characters = 0;
                         }
-                        focusGroupArray->unk10 = 0;
+                        focusGroupArray->capacity = 0;
                     }
                 } else {
-                    if (focusGroupArray->unk10 == 0) {
-                        GArrayDataBase_Reserve_50380(focusGroupArray, (char*)focusGroupArray->unk18, 0);
+                    if (focusGroupArray->capacity == 0) {
+                        GArrayDataBase_Reserve_50380(focusGroupArray, (char*)focusGroupArray->heapAddress, 0);
                     }
                 }
-                focusGroupArray->unk08 = 0;
+                focusGroupArray->count = 0;
                 *(uint8_t*)&((Struct_140d51380_self*)((char*)self + playerOffset))->hasTabList = 0;
             }
             ++innerIndex;
@@ -438,13 +438,13 @@ extern "C" void sub_140d51380(GFxMovieRoot* self) {
         Struct_140d51380_v35* stickyMemory = (Struct_140d51380_v35*)(*(void**)&self->pGlobalContext);
         stickyTable->unk00 = 0;
         stickyTable->unk08 = 0;
-        stickyTable->unk10 = 0;
-        stickyTable->unk18 = 0;
+        stickyTable->strings = 0;
+        stickyTable->stringCapacity = 0;
         stickyTable->unk20 = 0;
         Struct_140d51380_v36* unk10 = stickyMemory->emptyString;
         stickyTable->unk28 = unk10;
         ++unk10->refCount;
-        stickyTable->unk30 = 0;
+        stickyTable->stringCount = 0;
     } else {
         stickyTable = nullptr;
     }

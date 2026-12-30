@@ -36,10 +36,10 @@ extern "C" void sub_140605710(Struct_140605670* self /* src: GUESS (medium) */) 
     BSTArray_Destroy_85610(&self->unkA8[0]);
     BSFixedString_Release(&self->unkA0);
     // object owned at +0x80; released unless it is the embedded instance at +0x48
-    void* ownedAt80 = self->unk80;  // src: GUESS (low)
+    void* ownedAt80 = self->itemCallback;  // src: GUESS (low)
     if (ownedAt80) {
-        ((void (*)(void*, bool))(*(StdFunctionImpl_vtbl**)ownedAt80)->DeleteThis)(ownedAt80, ownedAt80 != (void*)&self->unk48[0]);
-        self->unk80 = 0;
+        ((void (*)(void*, bool))(*(StdFunctionImpl_vtbl**)ownedAt80)->DeleteThis)(ownedAt80, ownedAt80 != (void*)&self->itemCallbackStorage[0]);
+        self->itemCallback = 0;
     }
     Struct_140605710_base* base = (Struct_140605710_base*)&self->unk08[0];  // src: GUESS (low)
     // object owned at +0x40 (base+0x38); same release pattern, embedded check against base

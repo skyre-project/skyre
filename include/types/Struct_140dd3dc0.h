@@ -10,8 +10,8 @@
 
 
 struct Struct_140dd3dc0 {
-    void* unk00;                              // 00
+    void* movieRoot;                          // 00  // src: GUESS (confidence: medium) (movie the input manager works for)
 };
 
 static_assert(sizeof(Struct_140dd3dc0) == 0x8, "Struct_140dd3dc0 layout");
-static_assert(offsetof(Struct_140dd3dc0, unk00) == 0x00, "Struct_140dd3dc0 layout");
+static_assert(offsetof(Struct_140dd3dc0, movieRoot) == 0x00, "Struct_140dd3dc0 layout");

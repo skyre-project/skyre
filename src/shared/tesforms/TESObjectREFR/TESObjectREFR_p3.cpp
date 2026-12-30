@@ -1172,11 +1172,11 @@ void TESObjectREFR::ClearData() {
     if (((*threadFlags >> 2) & 1) == 0) {
         Struct_1402ddd00* cache = (Struct_1402ddd00*)ExtraDataList_GetLight((char*)&this->extraList);  // src: GUESS (medium) (cached object slot)
         if (cache) {
-            if (cache->unk00) {
-                g_pMainShadowSceneNode->RemoveLight((NiPointLight*)cache->unk00);
-                NiRefObject* o = (NiRefObject*)cache->unk00;  // src: GUESS (low)
+            if (cache->light) {
+                g_pMainShadowSceneNode->RemoveLight((NiPointLight*)cache->light);
+                NiRefObject* o = (NiRefObject*)cache->light;  // src: GUESS (low)
                 if (o) {
-                    cache->unk00 = 0;
+                    cache->light = 0;
                     if (_InterlockedExchangeAdd((volatile long*)&o->_refCount, -1) == 1)
                         o->DeleteThis();
                 }

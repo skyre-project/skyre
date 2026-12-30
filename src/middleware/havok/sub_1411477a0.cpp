@@ -78,9 +78,9 @@ extern "C" void hkgpMesh_fetchAreaSortedTriangles(hkgpMesh* mesh, ArrData* faces
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_1411477a0(hkgpMesh* mesh /* src: GUESS (medium) */, float minDot /* src: GUESS (medium) */, float maxPlaneDiff /* src: GUESS (medium) */, bool sameGroup /* src: GUESS (medium) */) {
-    mesh->unkE8 = 0;
+    mesh->planeCount = 0;
     mesh->unkF8 = 0;
-    if (mesh->unk38 == 0)
+    if (mesh->faceCount == 0)
         return 0;
 
     ArrData faces;
@@ -103,7 +103,7 @@ extern "C" unsigned int sub_1411477a0(hkgpMesh* mesh /* src: GUESS (medium) */, 
             if (face->planeIndex < 0 && *hkVector4_isNormalized3((__m128*)&face->plane, &valid, 0.0001f)) {
                 __m128 plane = *(__m128*)&face->plane;
                 int curSize = 0;
-                face->planeIndex = mesh->unkE8;
+                face->planeIndex = mesh->planeCount;
                 __m128 savedPlane = plane;
                 stack.size = 0;
 
@@ -151,12 +151,12 @@ extern "C" unsigned int sub_1411477a0(hkgpMesh* mesh /* src: GUESS (medium) */, 
                 }
                 stack.size = nextSize2 + 1;
 
-                ArrData* planeArr = (ArrData*)&mesh->unkE0;
+                ArrData* planeArr = (ArrData*)&mesh->planes;
                 if (planeArr->size == (planeArr->capAndFlags & 0x3FFFFFFF))
                     hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, planeArr, 0x10);
                 ((__m128*)planeArr->data)[planeArr->size++] = plane;
 
-                ArrData* faceArr = (ArrData*)&mesh->unkF0;
+                ArrData* faceArr = (ArrData*)&mesh->planeFaces;
                 if (faceArr->size == (faceArr->capAndFlags & 0x3FFFFFFF))
                     hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, faceArr, 8);
                 ((char**)faceArr->data)[faceArr->size++] = (char*)face;
@@ -220,7 +220,7 @@ extern "C" unsigned int sub_1411477a0(hkgpMesh* mesh /* src: GUESS (medium) */, 
         } while (i < faces.size);
     }
 
-    unsigned int result = mesh->unkE8;
+    unsigned int result = mesh->planeCount;
     stack.size = 0;
     if (stack.capAndFlags >= 0) {
         (*(void(__fastcall**)(void***, void*, unsigned int))((Struct_1411477a0_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(

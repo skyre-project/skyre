@@ -11,9 +11,9 @@
 
 struct Struct_14068fb70 {
     uint32_t unk00;                           // 00  std::uint32_t
-    uint32_t unk04;                           // 04  std::uint32_t
+    uint32_t crimeType;                       // 04  std::uint32_t  // src: GUESS (confidence: medium) (kind of crime, decides the bounty and who helps)
     uint32_t crimetargetHandle;               // 08  std::uint32_t  // src: FO4_PDB (confidence: medium) Crime::hCrimetarget (old: unk08)
-    uint32_t unk0C;                           // 0C  std::uint32_t
+    uint32_t criminalHandle;                  // 0C  std::uint32_t  // src: GUESS (confidence: medium) (handle of the criminal, compared with the player)
     uint8_t breported;                        // 10  std::uint8_t  // src: FO4_PDB (confidence: medium) Crime::breported (old: unk10)
     unsigned char _pad_11[0x17];
     uint64_t unk28;                           // 28  std::uint64_t
@@ -32,9 +32,9 @@ struct Struct_14068fb70 {
 
 static_assert(sizeof(Struct_14068fb70) == 0x68, "Struct_14068fb70 layout");
 static_assert(offsetof(Struct_14068fb70, unk00) == 0x00, "Struct_14068fb70 layout");
-static_assert(offsetof(Struct_14068fb70, unk04) == 0x04, "Struct_14068fb70 layout");
+static_assert(offsetof(Struct_14068fb70, crimeType) == 0x04, "Struct_14068fb70 layout");
 static_assert(offsetof(Struct_14068fb70, crimetargetHandle) == 0x08, "Struct_14068fb70 layout");
-static_assert(offsetof(Struct_14068fb70, unk0C) == 0x0C, "Struct_14068fb70 layout");
+static_assert(offsetof(Struct_14068fb70, criminalHandle) == 0x0C, "Struct_14068fb70 layout");
 static_assert(offsetof(Struct_14068fb70, breported) == 0x10, "Struct_14068fb70 layout");
 static_assert(offsetof(Struct_14068fb70, unk28) == 0x28, "Struct_14068fb70 layout");
 static_assert(offsetof(Struct_14068fb70, unk30) == 0x30, "Struct_14068fb70 layout");

@@ -10,12 +10,12 @@
 
 
 struct Struct_140d90780 {
-    int64_t unk00;                            // 00  std::int64_t
-    int64_t unk08;                            // 08  std::int64_t
-    int64_t unk10;                            // 10  std::int64_t
+    int64_t imageDescs;                       // 00  std::int64_t  // src: GUESS (confidence: medium) (storage of image descriptions searched by name)
+    int64_t imageDescCount;                   // 08  std::int64_t  // src: GUESS (confidence: medium) (number of image descriptions)
+    int64_t imageDescCapacity;                // 10  std::int64_t  // src: GUESS (confidence: medium) (reserved number of image descriptions)
 };
 
 static_assert(sizeof(Struct_140d90780) == 0x18, "Struct_140d90780 layout");
-static_assert(offsetof(Struct_140d90780, unk00) == 0x00, "Struct_140d90780 layout");
-static_assert(offsetof(Struct_140d90780, unk08) == 0x08, "Struct_140d90780 layout");
-static_assert(offsetof(Struct_140d90780, unk10) == 0x10, "Struct_140d90780 layout");
+static_assert(offsetof(Struct_140d90780, imageDescs) == 0x00, "Struct_140d90780 layout");
+static_assert(offsetof(Struct_140d90780, imageDescCount) == 0x08, "Struct_140d90780 layout");
+static_assert(offsetof(Struct_140d90780, imageDescCapacity) == 0x10, "Struct_140d90780 layout");

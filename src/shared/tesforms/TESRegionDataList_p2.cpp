@@ -40,8 +40,8 @@ Struct_140250f40* TESRegionDataList::Copy(void* apCopyIntoList__p) {
         dest = (Struct_140250f40*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);  // src: GUESS (low)
         if (dest) {
             dest->unk10 = srcList->bOwnsDataMemory;
-            dest->unk00 = 0;
-            dest->unk08 = 0;
+            dest->regionData = 0;
+            dest->next = 0;
         } else {
             dest = 0;
         }
@@ -50,7 +50,7 @@ Struct_140250f40* TESRegionDataList::Copy(void* apCopyIntoList__p) {
         Struct_140250f40* item = (Struct_140250f40*)srcList->item;  // src: GUESS (medium)
         // dest[0x10] flags that each item must be mapped through vtbl slot 0x20 before merging.
         if (dest->unk10) {
-            Struct_140250f40* altItem = (Struct_140250f40*)(*(void* (**)(void*))((Struct_140251310_unk00*)item->unk00)->unk20)(item);  // src: GUESS (low)
+            Struct_140250f40* altItem = (Struct_140250f40*)(*(void* (**)(void*))((Struct_140251310_unk00*)item->regionData)->unk20)(item);  // src: GUESS (low)
             if (!TESRegionDataList_Add(dest, altItem) && altItem)  // src: GUESS (low)
                 ((PolymorphicObject*)altItem)->DeletingDtor(1);
         } else {

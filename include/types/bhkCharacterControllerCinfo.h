@@ -52,7 +52,7 @@ struct bhkCharacterControllerCinfo {
     int32_t radius;                           // 68  std::int32_t  // src: FO4_PDB (confidence: high) bhkCharacterControllerCinfo::fRadius (default 2.0, set from the capsule radius in Init)
     uint32_t destRadius;                      // 6C  std::uint32_t  // src: FO4_PDB (confidence: high) bhkCharacterControllerCinfo::fDestRadius (default 2.0, receives a copy of the radius in Init)
     unsigned char _pad_70[0x4];
-    int32_t unk74;                            // 74  std::int32_t
+    int32_t controllerFlags;                  // 74  std::int32_t  // src: GUESS (confidence: medium) (flag bits copied into the flags of the controller)
     unsigned char _pad_78[0x8];
     uint8_t rotCenter[16];                    // 80  std::uint8_t [0x10]  // src: SHAPE (embedded object: its address taken at 2 sites in 2 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: FO4_PDB (confidence: high) bhkCharacterControllerCinfo::RotCenter (vector cleared by the constructor, used as the shape rotation center)
     uint8_t shapes[16];                       // 90  std::uint8_t [0x10]  // src: FO4_PDB (confidence: high) bhkCharacterControllerCinfo::spShapes (pair of smart pointers for the shapes, built the same way)
@@ -84,7 +84,7 @@ static_assert(offsetof(bhkCharacterControllerCinfo, center) == 0x60, "bhkCharact
 static_assert(offsetof(bhkCharacterControllerCinfo, height) == 0x64, "bhkCharacterControllerCinfo layout");
 static_assert(offsetof(bhkCharacterControllerCinfo, radius) == 0x68, "bhkCharacterControllerCinfo layout");
 static_assert(offsetof(bhkCharacterControllerCinfo, destRadius) == 0x6C, "bhkCharacterControllerCinfo layout");
-static_assert(offsetof(bhkCharacterControllerCinfo, unk74) == 0x74, "bhkCharacterControllerCinfo layout");
+static_assert(offsetof(bhkCharacterControllerCinfo, controllerFlags) == 0x74, "bhkCharacterControllerCinfo layout");
 static_assert(offsetof(bhkCharacterControllerCinfo, rotCenter) == 0x80, "bhkCharacterControllerCinfo layout");
 static_assert(offsetof(bhkCharacterControllerCinfo, shapes) == 0x90, "bhkCharacterControllerCinfo layout");
 static_assert(offsetof(bhkCharacterControllerCinfo, unkA0) == 0xA0, "bhkCharacterControllerCinfo layout");

@@ -103,7 +103,7 @@ extern "C" int sub_140c31c60(hkpMapPointsToSubShapeContactMgr* self /* src: GUES
     if (bodyA->shape->type == kShapeType_ConvexList) {
         unsigned int id = SubShapeOf(cache, 0);
         if (!AllInSubShape(cache, 1, cache->dimA, id)) {
-            self->unk20 = 1;
+            self->hasMixedSubShapes = 1;
             return 0xFFFF;
         }
         bodyA = MakeChildBody(bodyA, &childA, id, shapeBuffer);
@@ -115,12 +115,12 @@ extern "C" int sub_140c31c60(hkpMapPointsToSubShapeContactMgr* self /* src: GUES
         long long first = (int)(dimA + 1);
         long long end = (int)(dimA + cache->dimB);
         if (!AllInSubShape(cache, first, end, id)) {
-            self->unk20 = 1;
+            self->hasMixedSubShapes = 1;
             return 0xFFFF;
         }
         bodyB = MakeChildBody(bodyB, &childB, id, shapeBuffer);
     }
 
-    Struct_140c31c60_contactMgr* wrapped = (Struct_140c31c60_contactMgr*)self->unk18;
+    Struct_140c31c60_contactMgr* wrapped = (Struct_140c31c60_contactMgr*)self->contactMgr;
     return ((AddContactPointFn)wrapped->vtbl[0x18 / 8])(wrapped, bodyA, bodyB, input, output, cache, contactPoint);
 }

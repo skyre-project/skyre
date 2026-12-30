@@ -5,28 +5,28 @@
 extern "C" void hkpMoppCodeGenerator_resize(void* p);  // 14112b220
 
 extern "C" void sub_14112ddc0(hkpMoppDefaultAssembler* self /* src: GUESS (medium) */, unsigned char* rescale /* src: GUESS (low) */) {
-    hkpMoppCodeGenerator* v = (hkpMoppCodeGenerator*)self->unk20;
+    hkpMoppCodeGenerator* v = (hkpMoppCodeGenerator*)self->codeGenerator;
     int idx = v->codeSize;
     *(unsigned char*)((char*)v->codeBuffer - idx + v->bufferSize - 1) = rescale[0x10];
     ++v->codeSize;
     if (v->codeSize >= v->bufferSize)
         hkpMoppCodeGenerator_resize(v);
 
-    v = (hkpMoppCodeGenerator*)self->unk20;
+    v = (hkpMoppCodeGenerator*)self->codeGenerator;
     idx = v->codeSize;
     *(unsigned char*)((char*)v->codeBuffer - idx + v->bufferSize - 1) = rescale[0xC];
     ++v->codeSize;
     if (v->codeSize >= v->bufferSize)
         hkpMoppCodeGenerator_resize(v);
 
-    v = (hkpMoppCodeGenerator*)self->unk20;
+    v = (hkpMoppCodeGenerator*)self->codeGenerator;
     idx = v->codeSize;
     *(unsigned char*)((char*)v->codeBuffer - idx + v->bufferSize - 1) = rescale[8];
     ++v->codeSize;
     if (v->codeSize >= v->bufferSize)
         hkpMoppCodeGenerator_resize(v);
 
-    v = (hkpMoppCodeGenerator*)self->unk20;
+    v = (hkpMoppCodeGenerator*)self->codeGenerator;
     idx = v->codeSize;
     *(unsigned char*)((char*)v->codeBuffer - idx + v->bufferSize - 1) = rescale[4];
     ++v->codeSize;

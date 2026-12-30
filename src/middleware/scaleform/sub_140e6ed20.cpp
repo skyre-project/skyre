@@ -167,25 +167,25 @@ extern "C" long long* sub_140e6ed20(GFxFontCacheManagerImpl* cache /* src: GUESS
         Struct_140e6ed20* payload = (Struct_140e6ed20*)pkg->batchData;
         if (payload) {
             if (numGlyphs) {
-                void* oldChild = payload->unk38;
-                if (oldChild) ((void (*)(void*, void*, long long))(*(void***)oldChild)[0xE8 / 8])(oldChild, &payload->unk38, 3);
-                payload->unk38 = 0;
+                void* oldChild = payload->cacheOwner;
+                if (oldChild) ((void (*)(void*, void*, long long))(*(void***)oldChild)[0xE8 / 8])(oldChild, &payload->cacheOwner, 3);
+                payload->cacheOwner = 0;
                 payload->unk40 = 0;
-                if (payload->unk00) {
+                if (payload->batchTable) {
                     long long off = 0;
-                    long long cnt = ((Struct_140e6ed20_unk00*)payload->unk00)->sizeMask + 1;
+                    long long cnt = ((Struct_140e6ed20_unk00*)payload->batchTable)->sizeMask + 1;
                     do {
-                        if (((Struct_140e6ed20_unk00_b*)((char*)payload->unk00 + off))->nextInChain != 0xFFFFFFFFFFFFFFFEull)
-                            *(unsigned long long*)((char*)payload->unk00 + off + 0x10) = 0xFFFFFFFFFFFFFFFEull;
+                        if (((Struct_140e6ed20_unk00_b*)((char*)payload->batchTable + off))->nextInChain != 0xFFFFFFFFFFFFFFFEull)
+                            *(unsigned long long*)((char*)payload->batchTable + off + 0x10) = 0xFFFFFFFFFFFFFFFEull;
                         off += 0x40;
                         --cnt;
                     } while (cnt);
-                    ((void (*)(void*, void*))(*(void***)GMemory_pGlobalHeap)[0x60 / 8])(GMemory_pGlobalHeap, payload->unk00);
-                    payload->unk00 = 0;
+                    ((void (*)(void*, void*))(*(void***)GMemory_pGlobalHeap)[0x60 / 8])(GMemory_pGlobalHeap, payload->batchTable);
+                    payload->batchTable = 0;
                 }
-                GArrayData_Resize_70440((char*)&payload->unk08, 0);
-                GArrayData_Resize_704e0((unsigned long long*)&payload->unk20, 0);
-                *(unsigned short*)&payload->unk70 = 0;
+                GArrayData_Resize_70440((char*)&payload->glyphRects, 0);
+                GArrayData_Resize_704e0((unsigned long long*)&payload->glyphEntries, 0);
+                *(unsigned short*)&payload->hasUnbatchedGlyphs = 0;
             }
         } else {
             pkg->batchData = (long long)NewPayload((char*)a2);

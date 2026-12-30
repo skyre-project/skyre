@@ -24,9 +24,9 @@ extern "C" void sub_141073830(bhkRagdollController* self /* src: GUESS (medium) 
     Struct_14106df60* owner = self->ragdollInstance;  // src: GUESS (medium)
     if (!owner) return;
     for (int index = 0; index < ((Struct_141073830_unk40*)owner->unk40)->unk30; ++index) {  // src: GUESS (medium)
-        long long entryIndex = ((int*)owner->unk30)[index];  // src: GUESS (medium)
+        long long entryIndex = ((int*)owner->boneToBodyMap)[index];  // src: GUESS (medium)
         if ((int)entryIndex >= 0) {
-            Opaque_141073830_entry* entry = (Opaque_141073830_entry*)((char**)owner->unk10)[entryIndex];  // src: GUESS (medium)
+            Opaque_141073830_entry* entry = (Opaque_141073830_entry*)((char**)owner->rigidBodies)[entryIndex];  // src: GUESS (medium)
             if (entry) {
                 unsigned slot = 0xFFFFFFFF;  // src: GUESS (low)
                 Struct_141072d10* table = (Struct_141072d10*)*(char**)((char*)self->shareData + 0x30);  // src: GUESS (low)

@@ -139,7 +139,7 @@ extern "C" GASBitmapFilterCtorFunction* sub_140dddd70(GASBitmapFilterCtorFunctio
     Ctx ctx;
     ctx.owner = environment;
     ctx.tag = 8;
-    void* alloc = environment->unk520;
+    void* alloc = environment->heap;
     GASBitmapFilterCtorFunction* ctorObject = (GASBitmapFilterCtorFunction*)(*(AllocFn*)(*(char**)alloc + 0x50))(alloc, 0x70, 0);
     if (ctorObject) {
         GASCFunctionObject_ctor_16080(ctorObject, &ctx, 0);
@@ -151,7 +151,7 @@ extern "C" GASBitmapFilterCtorFunction* sub_140dddd70(GASBitmapFilterCtorFunctio
     (((Struct_140dddd70_a1*)src)->refFlags) = 0;
     (*(void**)src) = ctorObject;
     src->pRCC = 0;
-    void* alloc2 = environment->unk520;
+    void* alloc2 = environment->heap;
     Struct_140dddd70_v7* protoObject = (Struct_140dddd70_v7*)(*(AllocFn*)(*(char**)alloc2 + 0x50))(alloc2, 0x148, 0);
     if (protoObject) {
         char* prototype = (char*)GASGlobalContext_GetPrototype(environment, 1);
@@ -208,11 +208,11 @@ extern "C" GASBitmapFilterCtorFunction* sub_140dddd70(GASBitmapFilterCtorFunctio
     keyv[1] = &filterObject;
     GHashSetBase_GHashNode_GASBuiltinType_GASClassRegistration_add(((Struct_140dddd70_a2*)environment)->Prototypes, ((Struct_140dddd70_a2*)environment)->Prototypes, keyv, hashInt(&keyId));
     releaseRef(filterObject);
-    Struct_140ddf870* cb = (Struct_140ddf870*)environment->unk548;
+    Struct_140ddf870* cb = (Struct_140ddf870*)environment->filtersPackage;
     Struct_140de1380* registrarVtbl = cb->unk20;
     char tag0 = 0;
     void* r = GASValue_ctor_0baa0(keyv, src);
-    (((CallFn)registrarVtbl->unk50))(&cb->unk20, &ctx, &environment->unk138, r, &tag0);
+    (((CallFn)registrarVtbl->unk50))(&cb->unk20, &ctx, &environment->filterClassName, r, &tag0);
     GASValue_dtor(keyv);
     releaseRef((char*)protoObject);
     return src;

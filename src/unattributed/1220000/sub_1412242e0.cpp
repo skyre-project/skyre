@@ -32,9 +32,9 @@ extern "C" char sub_1412242e0(BSPathingStreamSimpleBufferRead* self /* src: GUES
     newCount = count;
     i = 0;
     if (!count) {
-        cursor = (char*)scrap->unk08;
+        cursor = (char*)scrap->strings;
         if (cursor) {
-            oldCount = scrap->unk18;
+            oldCount = scrap->stringCount;
             if (oldCount) {
                 remaining = oldCount;
                 do {
@@ -46,7 +46,7 @@ extern "C" char sub_1412242e0(BSPathingStreamSimpleBufferRead* self /* src: GUES
         }
         goto L19;
     }
-    curCount = scrap->unk18;
+    curCount = scrap->stringCount;
     if (count != curCount) {
         cap = scrap->unk10;
         if (count > cap) {
@@ -56,7 +56,7 @@ extern "C" char sub_1412242e0(BSPathingStreamSimpleBufferRead* self /* src: GUES
                 grown = BSScrapArrayAllocator_Allocate(scrap, count, 8);
             if (!grown)
                 goto L20;
-            fillStart = scrap->unk18;
+            fillStart = scrap->stringCount;
             sameCount = (newCount == (unsigned)fillStart);
             fillCount = newCount - (unsigned)fillStart;
             goto M;
@@ -67,17 +67,17 @@ extern "C" char sub_1412242e0(BSPathingStreamSimpleBufferRead* self /* src: GUES
             fillCount = count - curCount;
         M:
             if (!sameCount)
-                __stosq(&((unsigned long long*)scrap->unk08)[fillStart], 0, fillCount);
+                __stosq(&((unsigned long long*)scrap->strings)[fillStart], 0, fillCount);
             goto L19;
         }
         sub_1412242a0(scrap, count, curCount - count);
     }
 L19:
-    scrap->unk18 = newCount;
+    scrap->stringCount = newCount;
 L20:
     if (count) {
         do {
-            ((void (*)(char*, char*))(*(BSPathingStreamSimpleBufferRead_vtbl**)(self))->DoRead)((char*)self, (char*)&((unsigned long long*)scrap->unk08)[i]);
+            ((void (*)(char*, char*))(*(BSPathingStreamSimpleBufferRead_vtbl**)(self))->DoRead)((char*)self, (char*)&((unsigned long long*)scrap->strings)[i]);
             i = (unsigned)(i + 1);
         } while ((unsigned)i < count);
     }

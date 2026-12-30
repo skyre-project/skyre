@@ -57,14 +57,14 @@ extern "C" long long sub_140dec690(Struct_140deb840* table /* src: GUESS (medium
                                    unsigned long long newCount /* src: GUESS (high) */) {
     ScaleformHashSetTable* oldT;
     if (newCount == 0) {
-        oldT = table->unk00;
+        oldT = table->table;
         if (!oldT)
             return (long long)oldT;
         long long n = (long long)oldT->entryCount + 1;
         unsigned long long off = 0;
         ScaleformHashSetTable* t;
         do {
-            t = table->unk00;
+            t = table->table;
             Struct_140dec690_e* e = (Struct_140dec690_e*)((unsigned char*)t + off);
             if (e->eMPTY != EMPTY) {
                 releaseValue((unsigned char*)e);
@@ -72,8 +72,8 @@ extern "C" long long sub_140dec690(Struct_140deb840* table /* src: GUESS (medium
             }
             off += 0x20;
         } while (--n);
-        ((FreeFn)GMemory_pGlobalHeap->vtbl[0x60 / 8])(GMemory_pGlobalHeap, table->unk00);
-        table->unk00 = 0;
+        ((FreeFn)GMemory_pGlobalHeap->vtbl[0x60 / 8])(GMemory_pGlobalHeap, table->table);
+        table->table = 0;
         return n;
     }
     unsigned long long cap;
@@ -90,11 +90,11 @@ extern "C" long long sub_140dec690(Struct_140deb840* table /* src: GUESS (medium
     for (unsigned long long k = 0; k < cap; k++)
         nt[4 * k + 2] = EMPTY;
     long long* tmp = nt;
-    if (table->unk00) {
+    if (table->table) {
         unsigned long long off = 0;
-        long long left = ((long long*)table->unk00)[1] + 1;
+        long long left = ((long long*)table->table)[1] + 1;
         do {
-            Struct_140dec690_e* e = (Struct_140dec690_e*)((unsigned char*)table->unk00 + off);
+            Struct_140dec690_e* e = (Struct_140dec690_e*)((unsigned char*)table->table + off);
             if (e->eMPTY != EMPTY) {
                 unsigned long long h =
                     (unsigned long long)*(unsigned char*)&e->key + 0xFC5D1543EC5F01ULL * ((unsigned char*)e)[0x24] + 0x5D02F409D62AEE81ULL * ((unsigned char*)e)[0x26] + 0xD7C3E496A311B1BFULL * ((unsigned char*)e)[0x27] + 0x1003FULL * ((unsigned long long)((unsigned char*)e)[0x21] + 0x1003FULL * ((unsigned long long)((unsigned char*)e)[0x22] + 0x1003FULL * ((unsigned char*)e)[0x23])) - 0x64CFD3D7E9D39EC1ULL * ((unsigned char*)e)[0x25] - 0x514D9AFBC3E934FBULL;
@@ -147,9 +147,9 @@ extern "C" long long sub_140dec690(Struct_140deb840* table /* src: GUESS (medium
             }
             off += 0x20;
         } while (--left);
-        ((FreeFn)GMemory_pGlobalHeap->vtbl[0x60 / 8])(GMemory_pGlobalHeap, table->unk00);
+        ((FreeFn)GMemory_pGlobalHeap->vtbl[0x60 / 8])(GMemory_pGlobalHeap, table->table);
     }
-    *(long long**)&table->unk00 = tmp;
+    *(long long**)&table->table = tmp;
     tmp = 0;
     return GHashSetBase_dtor_e7450(&tmp);
 }

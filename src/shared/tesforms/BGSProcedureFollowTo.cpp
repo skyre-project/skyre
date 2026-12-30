@@ -261,10 +261,10 @@ void BGSProcedureFollowTo::InitExecState(long long** args /* src: GUESS (low) */
     SKD_FN(14046f1f0);
     Struct_14046f1f0_outData* outData = (Struct_14046f1f0_outData*)args[1];  // src: GUESS (medium) output block, written at +0x8..+0x40
     Struct_14045c650* ctx = (Struct_14045c650*)args[0];  // src: GUESS (medium) context record
-    Struct_14046f1f0_ctx0* ctx0 = (Struct_14046f1f0_ctx0*)ctx->unk00;  // src: GUESS (low) first context word, used as pair[0]
+    Struct_14046f1f0_ctx0* ctx0 = (Struct_14046f1f0_ctx0*)ctx->actor;  // src: GUESS (low) first context word, used as pair[0]
     char* paramList = (char*)&this->parameters;  // src: GUESS (medium) parameter slot list inside this
 
-    char* found = (char*)BGSProcedureBase_ParameterArray_GetParam(paramList, 0, (Struct_14044bcd0*)ctx->unk10);  // src: GUESS (medium) slot lookup result
+    char* found = (char*)BGSProcedureBase_ParameterArray_GetParam(paramList, 0, (Struct_14044bcd0*)ctx->packageData);  // src: GUESS (medium) slot lookup result
     if (!found) {
         BGSProcessContext_SetNodeFailed((char*)args);
         return;

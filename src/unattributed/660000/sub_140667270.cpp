@@ -81,26 +81,26 @@ extern "C" void sub_140667270(Struct_140667100* queues /* src: GUESS (medium) */
 
     // queues[2] holds the queue index currently being drained
     LockGlobal();
-    queues->unk10 = queues->unk00;
+    queues->currentQueue = queues->primaryQueue;
     UnlockGlobal();
 
-    Struct_140667270_q1* secondQueue = (Struct_140667270_q1*)queues->unk08;  // src: GUESS (medium)
+    Struct_140667270_q1* secondQueue = (Struct_140667270_q1*)queues->secondaryQueue;  // src: GUESS (medium)
     while (((BSTMessageQueue*)secondQueue)->TryPop(buf1)) {
         Handler handle = *(Handler*)secondQueue->unk38;  // the function the queue was made with
         handle(buf1);
     }
 
     LockGlobal();
-    queues->unk10 = queues->unk08;
+    queues->currentQueue = queues->secondaryQueue;
     UnlockGlobal();
 
-    Struct_140667270_q1* firstQueue = (Struct_140667270_q1*)queues->unk00;  // src: GUESS (medium)
+    Struct_140667270_q1* firstQueue = (Struct_140667270_q1*)queues->primaryQueue;  // src: GUESS (medium)
     while (((BSTMessageQueue*)firstQueue)->TryPop(buf2)) {
         Handler handle = *(Handler*)firstQueue->unk38;
         handle(buf2);
     }
 
     LockGlobal();
-    queues->unk10 = queues->unk00;
+    queues->currentQueue = queues->primaryQueue;
     UnlockGlobal();
 }

@@ -311,28 +311,28 @@ bool CombatCoverUtilities::CheckCoverLocation(Struct_140812370* self /* src: GUE
                             if (!obj) {
                                 status = 15;
                             } else {
-                                obj->unk6C = firstPoint.x;
-                                obj->unk70 = firstPoint.y;
-                                obj->unk74 = firstPoint.z;
+                                obj->coverLocationX = firstPoint.x;
+                                obj->coverLocationY = firstPoint.y;
+                                obj->coverLocationZ = firstPoint.z;
                                 obj->unk78 = secondPoint.x;
                                 obj->unk7C = secondPoint.y;
                                 obj->unk80 = secondPoint.z;
 
-                                if (obj->unk78 == obj->unk6C &&
-                                    obj->unk7C == obj->unk70 &&
-                                    obj->unk80 == obj->unk74) {
+                                if (obj->unk78 == obj->coverLocationX &&
+                                    obj->unk7C == obj->coverLocationY &&
+                                    obj->unk80 == obj->coverLocationZ) {
                                     obj->unk94 &= ~4u;
                                 } else {
                                     obj->unk94 |= 4u;
                                 }
 
                                 RefPtr refGuard((RefObj*)obj);  // src: GUESS (medium)
-                                *(unsigned int*)&cfg->unk74 = *(unsigned int*)&obj->unk6C;
-                                *(unsigned int*)&cfg->unk74[4] = *(unsigned int*)&obj->unk70;
-                                *(unsigned int*)&cfg->unk74[8] = *(unsigned int*)&obj->unk74;
+                                *(unsigned int*)&cfg->coverLocation = *(unsigned int*)&obj->coverLocationX;
+                                *(unsigned int*)&cfg->coverLocation[4] = *(unsigned int*)&obj->coverLocationY;
+                                *(unsigned int*)&cfg->coverLocation[8] = *(unsigned int*)&obj->coverLocationZ;
 
                                 {  // publish under the spinlock guarding cfg+0x80
-                                    SpinLockGuard lockGuard((volatile unsigned long*)&cfg->unk74[12]);  // src: GUESS (medium)
+                                    SpinLockGuard lockGuard((volatile unsigned long*)&cfg->coverLocation[12]);  // src: GUESS (medium)
                                     Struct_1408154e0_holder* holder = (Struct_1408154e0_holder*)cfg->coverSearchResult;  // src: GUESS (medium)
                                     if (holder) {
                                         RefObj* old = (RefObj*)holder->coverLocation;  // src: GUESS (medium)
@@ -407,7 +407,7 @@ bool CombatCoverUtilities::CheckLedgeCover(Struct_140812370* self /* src: GUESS 
     SKD_FN(140815cc0);
     float result = -1.0f;  // src: GUESS (medium) sentinel returned when no hit
     float lo = self->unk38;  // src: GUESS (low) range bound at +0x38
-    float hi = self->unk2C;  // src: GUESS (low) range bound at +0x2c
+    float hi = self->startZ;  // src: GUESS (low) range bound at +0x2c
     float boundMin = lo < hi ? lo : hi;  // src: GUESS (medium) min of the two bounds
     if (boundMin > probe[2]) {
         struct Out {
@@ -417,7 +417,7 @@ bool CombatCoverUtilities::CheckLedgeCover(Struct_140812370* self /* src: GUESS 
         hit.lo = 0;
         hit.z = 0.0f;
         float* hitPos = (float*)&hit;  // src: GUESS (medium) hit point viewed as floats
-        if (BSNavmeshMath_LineToLineSegment2DIntersection(&self->unk24, &self->unk30, probe, pivot, &hit)) {
+        if (BSNavmeshMath_LineToLineSegment2DIntersection(&self->startX, &self->endX, probe, pivot, &hit)) {
             float spanX = hitPos[0] - pivot[0];  // src: GUESS (medium) x delta to pivot
             float spanY = hitPos[1] - pivot[1];  // src: GUESS (medium) y delta to pivot
             float spanLength = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(spanX * spanX + spanY * spanY)));  // src: GUESS (medium) planar distance to pivot

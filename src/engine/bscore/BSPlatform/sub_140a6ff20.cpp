@@ -48,7 +48,7 @@ struct Rel {
 extern "C" Struct_140a6d280* sub_140a6ff20(Struct_140a6caa0* self /* src: GUESS (medium) */, Struct_140a6ff20_record* record /* src: GUESS (medium) */) {
     unsigned index = 0;  // src: GUESS (medium) loop index over table entries
     Rel rel = {(char*)record};  // src: GUESS (low) RAII cleanup of record string
-    if ((self->unk128)) {
+    if ((self->recordCount)) {
         for (;;) {
             struct alignas(8) {
                 unsigned char key[0x8];
@@ -74,7 +74,7 @@ extern "C" Struct_140a6d280* sub_140a6ff20(Struct_140a6caa0* self /* src: GUESS 
             if (!src2) src2 = str_Empty_19;
             BSString_Set_0d710(&secondName, src2, 0);
             unsigned long long offset = (unsigned long long)index << 7;  // src: GUESS (medium) entries are 0x80 bytes
-            Struct_140a6ff20_entry* entry = (Struct_140a6ff20_entry*)(offset + (unsigned long long)((*(void**)&self->unk118)));  // src: GUESS (medium) entry pointer
+            Struct_140a6ff20_entry* entry = (Struct_140a6ff20_entry*)(offset + (unsigned long long)((*(void**)&self->records)));  // src: GUESS (medium) entry pointer
             const char* entryName = (const char*)entry->entryName;  // src: GUESS (medium) entry name string
             if (!entryName) entryName = str_Empty_19;
             const char* name = recName.p;  // src: GUESS (medium) record name text
@@ -83,8 +83,8 @@ extern "C" Struct_140a6d280* sub_140a6ff20(Struct_140a6caa0* self /* src: GUESS 
             bool matched = namesMatch && key[0] == entry->contentId;  // src: GUESS (medium) name and key both match
             BSPlatform_ContentId_dtor(key);
             if (matched)
-                return (Struct_140a6d280*)(offset + (unsigned long long)((*(void**)&self->unk118)));
-            if (++index >= (self->unk128))
+                return (Struct_140a6d280*)(offset + (unsigned long long)((*(void**)&self->records)));
+            if (++index >= (self->recordCount))
                 break;
         }
     }

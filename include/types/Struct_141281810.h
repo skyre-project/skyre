@@ -11,15 +11,15 @@
 
 struct Struct_141281810 {
     unsigned char _pad_0[0x8];
-    void* unk08;                              // 08
-    void* unk10;                              // 10
+    void* callable;                           // 08  // src: GUESS (confidence: medium) (held callback, passed to its delete function on destruction)
+    void* callableDeleter;                    // 10  // src: GUESS (confidence: medium) (function called with the held callback to free it)
     unsigned char _pad_18[0x68];
-    void* unk80;                              // 80
-    unsigned char unk88[8];                   // 88
+    void* result;                             // 80  // src: GUESS (confidence: medium) (owned result, passed to its delete function on destruction)
+    unsigned char resultDeleter[8];           // 88  // src: GUESS (confidence: medium) (function called with the owned result to free it)
 };
 
 static_assert(sizeof(Struct_141281810) == 0x90, "Struct_141281810 layout");
-static_assert(offsetof(Struct_141281810, unk08) == 0x08, "Struct_141281810 layout");
-static_assert(offsetof(Struct_141281810, unk10) == 0x10, "Struct_141281810 layout");
-static_assert(offsetof(Struct_141281810, unk80) == 0x80, "Struct_141281810 layout");
-static_assert(offsetof(Struct_141281810, unk88) == 0x88, "Struct_141281810 layout");
+static_assert(offsetof(Struct_141281810, callable) == 0x08, "Struct_141281810 layout");
+static_assert(offsetof(Struct_141281810, callableDeleter) == 0x10, "Struct_141281810 layout");
+static_assert(offsetof(Struct_141281810, result) == 0x80, "Struct_141281810 layout");
+static_assert(offsetof(Struct_141281810, resultDeleter) == 0x88, "Struct_141281810 layout");

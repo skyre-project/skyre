@@ -103,8 +103,8 @@ extern "C" void sub_14095d040() {
         g_MainMenu_dtor_57fd0_ptr = (char*)dlg;
 
         unsigned int copyLen = 0x45;
-        char* oldBuf = (char*)dlg->unk10;
-        unsigned int cap = dlg->unk1A;
+        char* oldBuf = (char*)dlg->messageText;
+        unsigned int cap = dlg->textCapacity;
         char* curBuf = oldBuf;
         char* newBufCheck = oldBuf;
         unsigned int reqCap = 0x46;
@@ -113,13 +113,13 @@ extern "C" void sub_14095d040() {
             if (MemoryManager_Instance_uiinitFence != 2)
                 ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
             void* allocBuf = MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, reqCap, 0, false);
-            dlg->unk10 = allocBuf;
+            dlg->messageText = allocBuf;
             uint16_t newCap = allocBuf ? (uint16_t)reqCap : 0;
             cap = newCap;
-            dlg->unk1A = newCap;
+            dlg->textCapacity = newCap;
             if (newCap < reqCap)
                 reqCap = newCap;
-            curBuf = (char*)dlg->unk10;
+            curBuf = (char*)dlg->messageText;
             newBufCheck = curBuf;
             if (reqCap <= 0x45)
                 copyLen = reqCap - 1;
@@ -127,7 +127,7 @@ extern "C" void sub_14095d040() {
 
         if (curBuf) {
             if ((uint16_t)cap < 1u) {
-                dlg->unk18 = 0;
+                dlg->textLength = 0;
             } else {
                 const char* msg = str_ThanksForBuyingSkyrimAnniversaryEdition;
                 if (curBuf > msg && curBuf <= msg + copyLen) {
@@ -135,12 +135,12 @@ extern "C" void sub_14095d040() {
                 } else if (curBuf != msg) {
                     crt_memcpy_s_0c240(curBuf, (uint16_t)cap, msg, copyLen);
                 }
-                ((char*)dlg->unk10)[copyLen] = 0;
+                ((char*)dlg->messageText)[copyLen] = 0;
                 uint16_t finalLen = 0xFFFF;
                 if (copyLen <= 0xFFFF)
                     finalLen = copyLen;
-                dlg->unk18 = finalLen;
-                newBufCheck = (char*)dlg->unk10;
+                dlg->textLength = finalLen;
+                newBufCheck = (char*)dlg->messageText;
             }
 
             if (oldBuf != newBufCheck && oldBuf) {
@@ -155,11 +155,11 @@ extern "C" void sub_14095d040() {
 
         PurchasedDLCDialogCallback* cb = new PurchasedDLCDialogCallback();
         Struct_14095d040* d = (Struct_14095d040*)g_MainMenu_dtor_57fd0_ptr;
-        PurchasedDLCDialogCallback* oldCb = (PurchasedDLCDialogCallback*)d->unk40;
+        PurchasedDLCDialogCallback* oldCb = (PurchasedDLCDialogCallback*)d->callback;
         if (cb != oldCb) {
             if (cb)
                 _InterlockedIncrement(&cb->refCount);
-            d->unk40 = cb;
+            d->callback = cb;
             if (oldCb) {
                 if (_InterlockedExchangeAdd(&oldCb->refCount, -1) == 1)
                     ((void (*)(void*, unsigned int))(oldCb->vftable[0]))(oldCb, 1);

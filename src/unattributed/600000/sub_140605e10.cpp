@@ -72,11 +72,11 @@ struct DialogObj {
 }  // namespace
 
 extern "C" void sub_140605e10(Struct_140605670* self) {
-    if (self->unk88)
+    if (self->messageBox)
         return;
 
     DialogObj* dlg = new DialogObj();  // src: GUESS (medium)
-    *(DialogObj**)&self->unk88 = dlg;
+    *(DialogObj**)&self->messageBox = dlg;
 
     uint32_t copyLen = 0;  // src: GUESS (medium)
     char* oldData = dlg->strData;
@@ -121,10 +121,10 @@ extern "C" void sub_140605e10(Struct_140605670* self) {
         }
     }
 
-    (((DialogObj*)self->unk88))->field38 = 0x19;
+    (((DialogObj*)self->messageBox))->field38 = 0x19;
 
     UICallback* cb = new UICallback();  // src: GUESS (medium)
-    DialogObj* d = (DialogObj*)self->unk88;  // src: GUESS (medium)
+    DialogObj* d = (DialogObj*)self->messageBox;  // src: GUESS (medium)
     UICallback* oldCb = d->callback;  // src: GUESS (medium)
     if (cb != oldCb) {
         if (cb)
@@ -137,7 +137,7 @@ extern "C" void sub_140605e10(Struct_140605670* self) {
         }
     }
 
-    (((DialogObj*)self->unk88))->field48 = 0xA;
+    (((DialogObj*)self->messageBox))->field48 = 0xA;
     // MessageBoxMenu::QueueMessage: opens the dialog
-    MessageBoxMenu_QueueMessage(self->unk88);
+    MessageBoxMenu_QueueMessage(self->messageBox);
 }

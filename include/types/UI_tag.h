@@ -46,8 +46,8 @@ struct UI_tag : public UI_element {
 
     uint32_t unk50;                           // 50  std::uint32_t
     unsigned char _pad_54[0x4];
-    UI_Text3* unk58;                          // 58  (retail code: UI_Text3)
-    void* unk60;                              // 60
+    UI_Text3* label;                          // 58  (retail code: UI_Text3)  // src: GUESS (confidence: medium) (text child that shows the tag text)
+    void* icon;                               // 60  // src: GUESS (confidence: low) (second child, placed again after the text changes)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD long long sub_141620b70();               // sub_141620b70
@@ -72,5 +72,5 @@ static_assert(offsetof(UI_tag, childrenBegin) == 0x38, "UI_tag layout");
 static_assert(offsetof(UI_tag, childrenEnd) == 0x40, "UI_tag layout");
 static_assert(offsetof(UI_tag, childrenCapacityEnd) == 0x48, "UI_tag layout");
 static_assert(offsetof(UI_tag, unk50) == 0x50, "UI_tag layout");
-static_assert(offsetof(UI_tag, unk58) == 0x58, "UI_tag layout");
-static_assert(offsetof(UI_tag, unk60) == 0x60, "UI_tag layout");
+static_assert(offsetof(UI_tag, label) == 0x58, "UI_tag layout");
+static_assert(offsetof(UI_tag, icon) == 0x60, "UI_tag layout");

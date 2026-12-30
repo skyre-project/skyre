@@ -228,9 +228,9 @@ unsigned char BGSDialogueBranch::GetContainsDialogueOfSubtype(int key /* src: GU
     if (entries) {
         unsigned int index = 0;  // src: GUESS (medium)
         do {
-            if (index >= entries->unk10)
+            if (index >= entries->entryCount)
                 break;
-            Struct_14038ce30_entry* entry = (Struct_14038ce30_entry*)((void**)entries->unk00)[index];  // src: GUESS (low)
+            Struct_14038ce30_entry* entry = (Struct_14038ce30_entry*)((void**)entries->entries)[index];  // src: GUESS (low)
             if (entry->unk32 == key)
                 entryIndex = index + 1;
             index++;

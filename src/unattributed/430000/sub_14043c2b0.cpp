@@ -23,7 +23,7 @@ extern "C" char* sub_14043c2b0(char* outPath /* src: GUESS (medium) */, int gend
     Struct_1401f2c80* dotPos = (Struct_1401f2c80*)crt_strrchr_a97fe(stem, 0x2e);  // src: GUESS (medium) position of the extension dot
     if (!dotPos)
         return 0;
-    dotPos->unk00 = 0;
+    dotPos->separatorChar = 0;
     int sexChar = 0x46;  // src: GUESS (medium) 'F' for genderIndex 1, otherwise 'M'
     if (genderIndex != 1)
         sexChar = 0x4D;

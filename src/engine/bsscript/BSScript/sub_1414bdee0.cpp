@@ -388,9 +388,9 @@ extern "C" unsigned long sub_1414bdee0(Struct_1414bdee0_self* self /* src: GUESS
     BSRecursiveLock_Lock((unsigned*)unk92F0, 0);
     sub_1414c3330((char*)self->stacksToSuspend, (void**)&ctx);
     Struct_1414bc7c0* unk9310 = (Struct_1414bc7c0*)self->stacksToSuspendOverflow;
-    unsigned pendingWriteCount = unk9310->unk10;
+    unsigned pendingWriteCount = unk9310->stackEntryCount;
     if (pendingWriteCount) {
-        Struct_1414bdee0_v47* unk00 = (Struct_1414bdee0_v47*)unk9310->unk00;
+        Struct_1414bdee0_v47* unk00 = (Struct_1414bdee0_v47*)unk9310->stackEntries;
         u64 n = (unsigned long long)unk00 + 0x10ull * pendingWriteCount;
         for (; (unsigned long long)unk00 != n; ++unk00) {
             BSScript__Internal__IFuncCallQuery* unk08 = (BSScript__Internal__IFuncCallQuery*)(unk00->funcQuery);
@@ -400,9 +400,9 @@ extern "C" unsigned long sub_1414bdee0(Struct_1414bdee0_self* self /* src: GUESS
     }
     sub_1414c3330((char*)self->stacksToResume, (void**)&ctx);
     Struct_1414bc7c0* unk9300 = (Struct_1414bc7c0*)self->stacksToResumeOverflow;
-    unsigned long result = unk9300->unk10;
+    unsigned long result = unk9300->stackEntryCount;
     if (result) {
-        Struct_1414bdee0_v47* unk00 = (Struct_1414bdee0_v47*)unk9300->unk00;
+        Struct_1414bdee0_v47* unk00 = (Struct_1414bdee0_v47*)unk9300->stackEntries;
         u64 ii = (unsigned long long)unk00 + 0x10ull * result;
         for (; (unsigned long long)unk00 != ii; ++unk00) {
             BSScript__Internal__IFuncCallQuery* unk08 = (BSScript__Internal__IFuncCallQuery*)(unk00->funcQuery);

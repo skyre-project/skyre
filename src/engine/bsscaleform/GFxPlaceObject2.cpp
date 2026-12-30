@@ -110,12 +110,12 @@ long long GFxPlaceObject2::AddToTimelineSnapshot(Struct_140d5b7b0* table /* src:
     ((void (*)(char*, const char*))self->vtbl->vf7)((char*)self, Table_Scaleform_Render_Text_StyledText_ParseHtmlImpl_wchar_t);  // src: GUESS (confidence: medium) (read off the code: self -> GVClass_141a2ab68)
     priority = sub_140d48340((char*)self);
     mode = ((char (*)(char*))sub_140d489a0)((char*)self);
-    count = table->unk30;
+    count = table->entryCount;
     prio = priority;
     lo = 0;
     if (count <= 0)
         goto LABEL_49;
-    entries = (char**)table->unk28;
+    entries = (char**)table->entries;
     // Lower-bound search: find the first entry whose priority is greater than prio.
     do {
         half = count >> 1;

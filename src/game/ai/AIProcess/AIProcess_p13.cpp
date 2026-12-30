@@ -2192,13 +2192,13 @@ LABEL_54: {
             Struct_1406f5f90* stateData = highPost->lipSynchAnimHandle;  // src: GUESS (low)
             char needsReset = 0;  // src: GUESS (low)
             if (stateData) {
-                if ((((stateData->unk0C & 0x70000000) + 0xF0000000) & 0xEFFFFFFF) == 0) {
+                if ((((stateData->stateAndRefCount & 0x70000000) + 0xF0000000) & 0xEFFFFFFF) == 0) {
                     HighProcessData* highCheck = aiProcess->high;  // src: GUESS (low)
                     Struct_1406f5f90* highCheckData;  // src: GUESS (low)
                     unsigned int highCheckType;  // src: GUESS (low)
                     if (!highCheck ||
                         (highCheckData = highCheck->lipSynchAnimHandle) == nullptr ||
-                        ((highCheckType = highCheckData->unk0C & 0x70000000) != 0x50000000 && highCheckType != 0)) {
+                        ((highCheckType = highCheckData->stateAndRefCount & 0x70000000) != 0x50000000 && highCheckType != 0)) {
                         needsReset = 1;
                     }
                 }
@@ -3383,7 +3383,7 @@ void AIProcess::ProcessWander_High(Actor* actor /* src: GUESS (medium) */, float
             }
             if (furn) {
                 if (state == 3) {
-                    this->itemBeingUsed = furn->unk00;
+                    this->itemBeingUsed = furn->item;
                     AIProcess_SetCurrentActionComplete(this, 1);
                     this->AddToProcedureIndexRunning(actor, -1);
                     return;
@@ -4161,28 +4161,28 @@ unsigned long long AIProcess::GetAutomaticShotsToFire(Actor* target /* src: GUES
     SKD_FN(140724450);
     Struct_14071a2d0* self /* src: GUESS (medium) */ = (Struct_14071a2d0*)this;
     float scale = appTimer_2;  // src: GUESS (medium)
-    Struct_140724450_owner* owner = (Struct_140724450_owner*)self->unk08;  // src: GUESS (medium)
+    Struct_140724450_owner* owner = (Struct_140724450_owner*)self->middleHighProcess;  // src: GUESS (medium)
     if (owner != 0 && owner->equippedWeapon != 0) {
         Struct_140724450_subRecord* subRecord = (Struct_140724450_subRecord*)*(char**)owner->equippedWeapon;  // src: GUESS (medium)
         if ((subRecord->weaponFlags & 2) != 0) {
             if (target == (*(void**)&g_pPlayer)) {
                 float value = owner->shotTimer;  // src: GUESS (medium)
                 float step = VATS_GetPlayerUpdateMult(VATS_pInstance);  // retail 0x140724492: rcx = DAT_1431a5720 (src: GUESS (low))
-                ((Struct_140724450_unk08*)self->unk08)->shotTimer = value - step * scale;
+                ((Struct_140724450_unk08*)self->middleHighProcess)->shotTimer = value - step * scale;
             } else if (target == ((Struct_140724450_DAT_1431a5720*)VATS_pInstance)->attacker) {
                 float value = owner->shotTimer;  // src: GUESS (medium)
                 float step = VATS_GetTargetUpdateMult((VATS*)VATS_pInstance);  // retail 0x140724492: rcx = DAT_1431a5720 (src: GUESS (low))
-                ((Struct_140724450_unk08*)self->unk08)->shotTimer = value - step * scale;
+                ((Struct_140724450_unk08*)self->middleHighProcess)->shotTimer = value - step * scale;
             } else {
                 owner->shotTimer = owner->shotTimer - appTimer_2;
             }
             Struct_140724450_rateRecord* rateRecord = subRecord->rateRecord;  // src: GUESS (low)
             float rate = g_TESFile_LoadDNAMData_float;  // src: GUESS (low)
             if (rateRecord != 0) rate = rateRecord->rate;
-            owner = (Struct_140724450_owner*)self->unk08;
+            owner = (Struct_140724450_owner*)self->middleHighProcess;
             while (owner->shotTimer <= 0.0f && owner->shotTimer != 0.0f) {
-                ((Struct_140724450_unk08*)self->unk08)->shotTimer = 1.0f / rate + ((Struct_140724450_unk08*)self->unk08)->shotTimer;
-                owner = (Struct_140724450_owner*)self->unk08;
+                ((Struct_140724450_unk08*)self->middleHighProcess)->shotTimer = 1.0f / rate + ((Struct_140724450_unk08*)self->middleHighProcess)->shotTimer;
+                owner = (Struct_140724450_owner*)self->middleHighProcess;
             }
         }
         return (unsigned long long)owner & 0xffffffffffffff00ull;
@@ -4271,13 +4271,13 @@ void AIProcess::StoreDamageNodes(BSFadeNode* refr /* src: GUESS (low) */, BGSBod
         } while (remaining);
         if (source) {
             Struct_14067f1d0* entry = (Struct_14067f1d0*)source->GetBodyPart(1);  // src: GUESS (medium)
-            if (entry && entry->unk08) {
-                *(unsigned long long*)&this->middleHigh->headNode = ((unsigned long long (*)(Obj_1407272c0* obj, void* key, bool fallback))BSUtilities_GetObjectByName)((Obj_1407272c0*)refr, &entry->unk08, true);
+            if (entry && entry->targetNodeName) {
+                *(unsigned long long*)&this->middleHigh->headNode = ((unsigned long long (*)(Obj_1407272c0* obj, void* key, bool fallback))BSUtilities_GetObjectByName)((Obj_1407272c0*)refr, &entry->targetNodeName, true);
             }
             Struct_14067f1d0* altEntry = (Struct_14067f1d0*)source->GetBodyPart(0);  // src: GUESS (medium)
             if (altEntry) {
-                if (altEntry->unk08) {
-                    *(unsigned long long*)&this->middleHigh->torsoNode = ((unsigned long long (*)(Obj_1407272c0* obj, void* key, bool fallback))BSUtilities_GetObjectByName)((Obj_1407272c0*)refr, &altEntry->unk08, true);
+                if (altEntry->targetNodeName) {
+                    *(unsigned long long*)&this->middleHigh->torsoNode = ((unsigned long long (*)(Obj_1407272c0* obj, void* key, bool fallback))BSUtilities_GetObjectByName)((Obj_1407272c0*)refr, &altEntry->targetNodeName, true);
                 }
             }
         }
@@ -5388,7 +5388,7 @@ void AIProcess::ProcessEscort_MiddleHigh(TESObjectREFR* target /* src: GUESS (me
             Struct_140710480* packageTargetForm = (Struct_140710480*)Actor_GetItemBeingEscorted((char*)target);
             if (packageTargetForm) {
                 BaseExtraList* unk00 = nullptr;
-                Struct_1407309b0* unk08 = packageTargetForm->unk08;
+                Struct_1407309b0* unk08 = packageTargetForm->extraLists;
                 if (unk08) {
                     unk00 = (BaseExtraList*)unk08->unk00;
                 }
@@ -5412,11 +5412,11 @@ void AIProcess::ProcessEscort_MiddleHigh(TESObjectREFR* target /* src: GUESS (me
                     reference = locRef;
                 }
                 if (locRef && locRef->GetContainer()) {
-                    TESBoundObject* boundObject = (TESBoundObject*)(packageTargetForm->unk00);
+                    TESBoundObject* boundObject = (TESBoundObject*)(packageTargetForm->item);
                     int initialTargetCount = pkg->GetInitialTargetCount();
                     Actor_PutItemInReference(target, boundObject, unk00, reference, initialTargetCount, unk14);
                 } else {
-                    Struct_1407309b0* holderInfo = packageTargetForm->unk08;
+                    Struct_1407309b0* holderInfo = packageTargetForm->extraLists;
                     if (holderInfo) {
                         unk00 = (BaseExtraList*)holderInfo->unk00;
                     }
@@ -5436,7 +5436,7 @@ void AIProcess::ProcessEscort_MiddleHigh(TESObjectREFR* target /* src: GUESS (me
                             }
                         }
                     }
-                    TESForm* form = (TESForm*)packageTargetForm->unk00;
+                    TESForm* form = (TESForm*)packageTargetForm->item;
                     int initialTargetCount = pkg->GetInitialTargetCount();
                     char dropScratch[8];
                     ((Actor*)target)->DropObject((unsigned int*)dropScratch, form, (char*)unk00, initialTargetCount, (long long)unk54, (long long)nullptr);

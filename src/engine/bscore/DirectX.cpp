@@ -1050,10 +1050,10 @@ int DirectX::SaveToDDSFile(long long imageList /* src: GUESS (medium) */, u64 im
             if (dimension <= 3) {
                 unsigned long long imageIndex = 0;  // src: GUESS (medium) running record index
                 u64 arrayIndex = 0;  // src: GUESS (medium) array slice loop
-                if (meta->unk18) {
+                if (meta->arraySize) {
                     do {
                         unsigned long long mipIndex = 0;  // src: GUESS (medium) mip loop
-                        if (meta->unk20) {
+                        if (meta->mipCount) {
                             long long* rec = (long long*)(imageList + 0x20 + 0x30 * imageIndex);  // src: GUESS (medium) current image record
                             do {
                                 if (imageIndex >= imageCount)
@@ -1071,18 +1071,18 @@ int DirectX::SaveToDDSFile(long long imageList /* src: GUESS (medium) */, u64 im
                                 ++mipIndex;
                                 ++imageIndex;
                                 rec += 6;
-                            } while (mipIndex < meta->unk20);
+                            } while (mipIndex < meta->mipCount);
                         }
                         ++arrayIndex;
-                    } while (arrayIndex < meta->unk18);
+                    } while (arrayIndex < meta->arraySize);
                 }
                 goto done;
             }
-            if (dimension == 4 && meta->unk18 == 1) {
+            if (dimension == 4 && meta->arraySize == 1) {
                 unsigned long long depth = meta->unk10;  // src: GUESS (high) +0x10 depth
                 unsigned long long mipIndex = 0;  // src: GUESS (medium) mip loop
                 unsigned long long imageIndex = 0;  // src: GUESS (medium) running record index
-                if (meta->unk20) {
+                if (meta->mipCount) {
                     do {
                         u64 sliceIndex = 0;  // src: GUESS (medium) depth slice loop
                         if (depth) {
@@ -1107,7 +1107,7 @@ int DirectX::SaveToDDSFile(long long imageList /* src: GUESS (medium) */, u64 im
                         }
                         ++mipIndex;
                         depth = depth > 1 ? depth >> 1 : depth;
-                    } while (mipIndex < meta->unk20);
+                    } while (mipIndex < meta->mipCount);
                 }
                 goto done;
             }
@@ -1762,7 +1762,7 @@ int DirectX::Decompress(Struct_141028970* desc /* src: GUESS (low) */, int code 
     // 0x80070057 = E_INVALIDARG: rejects a bad format code
     if ((code >= 0x46 && (code <= 0x54 || (unsigned)(code - 0x5E) <= 5)) || DirectX_IsTypeless_28460(code))
         return 0x80070057;
-    storedCode = desc->unk10;
+    storedCode = desc->format;
     if (resolvedCode) {
         if (storedCode < 0x46 || (storedCode > 0x54 && (unsigned)(storedCode - 0x5E) > 5) || (unsigned)(resolvedCode - 1) > 0x62)
             return 0x80070057;
@@ -1771,7 +1771,7 @@ int DirectX::Decompress(Struct_141028970* desc /* src: GUESS (low) */, int code 
         if (!resolvedCode)
             return 0x80070057;
     }
-    result = DirectX_ScratchImage_Initialize2D(out, resolvedCode, (void*)desc->unk00, (void*)desc->unk08, (void*)1LL, 1LL);
+    result = DirectX_ScratchImage_Initialize2D(out, resolvedCode, (void*)desc->unk00, (void*)desc->height, (void*)1LL, 1LL);
     if (result < 0)
         return result;
     handle = (Opaque_141028190_handle*)(((void* (*)(const void* p, unsigned long long a, unsigned long long b, unsigned long long c))DirectX_ScratchImage_GetImage)(out, 0, 0, 0));
@@ -1874,11 +1874,11 @@ int DirectX::ComputeMSE(Struct_141028970* self /* src: GUESS (medium) */, Struct
     if (!self->unk28 || !image2->unk28)
         return 0x80004003;
 
-    if (*(uint64_t*)self != *(uint64_t*)image2 || self->unk08 != image2->unk08)
+    if (*(uint64_t*)self != *(uint64_t*)image2 || self->height != image2->height)
         return 0x80070057;
 
-    if (IsCompressed(self->unk10)) {
-        if (IsCompressed(image2->unk10)) {
+    if (IsCompressed(self->format)) {
+        if (IsCompressed(image2->format)) {
             ScratchImage img1;  // src: GUESS (medium)
             int hr = DirectX_Decompress_28190(self, 2, &img1.m0);  // src: GUESS (medium)
             if (hr >= 0) {
@@ -1907,7 +1907,7 @@ int DirectX::ComputeMSE(Struct_141028970* self /* src: GUESS (medium) */, Struct
             return hr;
         }
     } else {
-        if (IsCompressed(image2->unk10)) {
+        if (IsCompressed(image2->format)) {
             ScratchImage img2;  // src: GUESS (medium)
             int hr = DirectX_Decompress_28190(image2, 2, &img2.m0);  // src: GUESS (medium)
             if (hr >= 0) {
@@ -2036,7 +2036,7 @@ bool DirectX::IsSupportedTexture(void* device /* src: GUESS (high) */, void* des
 int DirectX::Convert(Struct_14102bc90* self /* src: GUESS (low) */, int targetId /* src: GUESS (medium) */, unsigned flags /* src: GUESS (low) */, float scale /* src: GUESS (low) */, void* ctx__p) {
     SKD_FN(14102bc90);
     Opaque_14102bc90_ctx* ctx /* src: GUESS (medium) */ = (Opaque_14102bc90_ctx*)ctx__p;
-    int currentId = self->unk10;  // src: GUESS (medium)
+    int currentId = self->format;  // src: GUESS (medium)
     long long outA[2];  // src: GUESS (low)
     long long outB[2];  // src: GUESS (low)
     // reject identical ids and out-of-range target (E_INVALIDARG)
@@ -2050,7 +2050,7 @@ int DirectX::Convert(Struct_14102bc90* self /* src: GUESS (low) */, int targetId
         return 0x80070032;
     if (*(unsigned long long*)self > 0xFFFFFFFFull)
         return 0x80070057;
-    unsigned long long limit = self->unk08;  // src: GUESS (low)
+    unsigned long long limit = self->height;  // src: GUESS (low)
     if (limit > 0xFFFFFFFFull)
         return 0x80070057;
     int initResult = DirectX_ScratchImage_Initialize2D(ctx, targetId, (void*)*(unsigned long long*)self, (void*)limit, (void*)1, 1);  // src: GUESS (low)
@@ -2058,7 +2058,7 @@ int DirectX::Convert(Struct_14102bc90* self /* src: GUESS (low) */, int targetId
         Opaque_14102bc90_ctxPtr* ctxPtr = (Opaque_14102bc90_ctxPtr*)((void* (*)(const void* p, unsigned long long b, unsigned long long c, unsigned long long d))DirectX_ScratchImage_GetImage)(ctx, 0, 0, 0);  // src: GUESS (medium)
         if (ctxPtr) {
             int dispatchResult;  // src: GUESS (medium)
-            if (DirectX_DXGIToWIC(self->unk10, outA)) {
+            if (DirectX_DXGIToWIC(self->format, outA)) {
                 if (DirectX_DXGIToWIC(targetId, outB))
                     dispatchResult = sub_1410312d0(self, outA, outB, flags, scale, ctxPtr);  // src: GUESS (low)
                 else
@@ -2119,7 +2119,7 @@ int DirectX::Convert_14102be80(void* srcImages__p, size_t nimages /* src: GUESS 
         return 0x80004005;  // E_FAIL
     }
 
-    Image* dimages = (Image*)image->unk48;  // src: GUESS (medium) (destination image array)
+    Image* dimages = (Image*)image->images;  // src: GUESS (medium) (destination image array)
     if (!dimages) {
         DirectX_ScratchImage_Release((MemoryManager*)image);
         return 0x80004003;  // E_POINTER

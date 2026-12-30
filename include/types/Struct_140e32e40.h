@@ -10,8 +10,8 @@
 
 
 struct Struct_140e32e40 {
-    void* unk00;                              // 00
-    int64_t unk08;                            // 08  std::int64_t
+    void* lines;                              // 00  // src: GUESS (confidence: medium) (table of lines, indexed by line number)
+    int64_t lineCount;                        // 08  std::int64_t  // src: GUESS (confidence: medium) (number of lines for the binary search)
     unsigned char _pad_10[0x18];
     uint32_t unk28;                           // 28  std::uint32_t
     unsigned char _pad_2C[0x4];
@@ -24,8 +24,8 @@ struct Struct_140e32e40 {
 };
 
 static_assert(sizeof(Struct_140e32e40) == 0x90, "Struct_140e32e40 layout");
-static_assert(offsetof(Struct_140e32e40, unk00) == 0x00, "Struct_140e32e40 layout");
-static_assert(offsetof(Struct_140e32e40, unk08) == 0x08, "Struct_140e32e40 layout");
+static_assert(offsetof(Struct_140e32e40, lines) == 0x00, "Struct_140e32e40 layout");
+static_assert(offsetof(Struct_140e32e40, lineCount) == 0x08, "Struct_140e32e40 layout");
 static_assert(offsetof(Struct_140e32e40, unk28) == 0x28, "Struct_140e32e40 layout");
 static_assert(offsetof(Struct_140e32e40, unk30) == 0x30, "Struct_140e32e40 layout");
 static_assert(offsetof(Struct_140e32e40, unk38) == 0x38, "Struct_140e32e40 layout");

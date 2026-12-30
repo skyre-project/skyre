@@ -126,10 +126,10 @@ void GASRectangleProto::ToString(GASFnCall* fnCall /* src: GUESS (medium) */) {
     ++node->refCount;
 
     Struct_140d0cd70* res = (Struct_140d0cd70*)fnCall->Result;
-    if (res->unk00 >= 5u)
+    if (res->valueType >= 5u)
         GASValue_DropRefs(res);
-    res->unk00 = 5;
-    res->unk08 = node;
+    res->valueType = 5;
+    res->payload = node;
 
     int rc = node->refCount;
     node->refCount = rc;

@@ -10,10 +10,10 @@
 
 
 struct Struct_140d7abd0 {
-    uint64_t unk00;                           // 00  std::uint64_t
-    uint64_t unk08;                           // 08  std::uint64_t
+    uint64_t entryCount;                      // 00  std::uint64_t  // src: GUESS (confidence: medium) (number of used entries, decides when the table grows)
+    uint64_t hashMask;                        // 08  std::uint64_t  // src: GUESS (confidence: medium) (table size minus one)
 };
 
 static_assert(sizeof(Struct_140d7abd0) == 0x10, "Struct_140d7abd0 layout");
-static_assert(offsetof(Struct_140d7abd0, unk00) == 0x00, "Struct_140d7abd0 layout");
-static_assert(offsetof(Struct_140d7abd0, unk08) == 0x08, "Struct_140d7abd0 layout");
+static_assert(offsetof(Struct_140d7abd0, entryCount) == 0x00, "Struct_140d7abd0 layout");
+static_assert(offsetof(Struct_140d7abd0, hashMask) == 0x08, "Struct_140d7abd0 layout");

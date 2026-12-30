@@ -329,7 +329,7 @@ extern "C" void sub_14072dbf0(AIProcess* self /* src: GUESS (medium) process bas
                     void*** slot = (void***)(newProc.p + 0x98);
                     void** old = *slot;
                     if (old != (void**)holder) {
-                        if (holder) _InterlockedIncrement((volatile long*)&holder->unk18);
+                        if (holder) _InterlockedIncrement((volatile long*)&holder->refCount);
                         *slot = (void**)holder;
                         sub_1404ee980(slot, (long long*)old);
                     }

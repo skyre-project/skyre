@@ -66,7 +66,7 @@ struct AttackBlockHandler : public HeldStateHandler {
     uint64_t unk68;                           // 68  src: SHAPE (gap member)
     uint64_t lastMountedAttackTime;           // 70  std::uint64_t  // src: GUESS (confidence: medium) (tick count stored after a gesture attack while mounted)
     uint8_t lastShieldGestureTime[4];         // 78  std::uint8_t [0x4]  // src: SHAPE (embedded object: its address taken at 1 sites in 1 functions, never read at +0; extent up to the next offset our code touches; no type evidence)  // src: GUESS (confidence: medium) (tick count stored when a gesture lowers the block with the shield drop event)
-    uint8_t unk7C[60];                        // 7C  std::uint8_t [0x3C]
+    uint8_t powerAttackState[60];             // 7C  std::uint8_t [0x3C]  // src: GUESS (confidence: low) (holds attack kind, count and two delay settings)
     uint8_t isAwaitingAttackRelease;          // B8  std::uint8_t  // src: GUESS (confidence: high) (set after a dual attack ends; input is ignored until the stored event is released)
     uint8_t castAttemptMade;                  // B9  std::uint8_t  // src: FO4_PDB (confidence: high) AttackBlockHandler::bCastAttemptMade (old: unkB9)
     uint8_t leftAttackButtonHeld;             // BA  std::uint8_t  // src: FO4_PDB (confidence: high) AttackBlockHandler::bLeftAttackButtonHeld (cleared as a two byte pair in SetHeldStateActive in both games)
@@ -122,7 +122,7 @@ static_assert(offsetof(AttackBlockHandler, awaitedReleaseEvent) == 0x60, "Attack
 static_assert(offsetof(AttackBlockHandler, unk68) == 0x68, "AttackBlockHandler layout");
 static_assert(offsetof(AttackBlockHandler, lastMountedAttackTime) == 0x70, "AttackBlockHandler layout");
 static_assert(offsetof(AttackBlockHandler, lastShieldGestureTime) == 0x78, "AttackBlockHandler layout");
-static_assert(offsetof(AttackBlockHandler, unk7C) == 0x7C, "AttackBlockHandler layout");
+static_assert(offsetof(AttackBlockHandler, powerAttackState) == 0x7C, "AttackBlockHandler layout");
 static_assert(offsetof(AttackBlockHandler, isAwaitingAttackRelease) == 0xB8, "AttackBlockHandler layout");
 static_assert(offsetof(AttackBlockHandler, castAttemptMade) == 0xB9, "AttackBlockHandler layout");
 static_assert(offsetof(AttackBlockHandler, leftAttackButtonHeld) == 0xBA, "AttackBlockHandler layout");

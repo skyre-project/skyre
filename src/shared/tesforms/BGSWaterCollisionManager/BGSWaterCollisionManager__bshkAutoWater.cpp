@@ -141,12 +141,12 @@ BGSWaterCollisionManager__bshkAutoWater* BGSWaterCollisionManager__bshkAutoWater
     // Embedded BGSWaterUpdateI subobject at this+0x130.
     BGSWaterCollisionManager__BGSWaterUpdateI* updateI = &static_cast<BGSWaterCollisionManager__BGSWaterUpdateI&>(*this);  // src: GUESS (high)
     *(void**)updateI = vtbl_141827600;
-    updateI->unk08 = 0;
-    InnerMember* member = (InnerMember*)&updateI->unk10;  // src: GUESS (medium)
+    updateI->updateFlags = 0;
+    InnerMember* member = (InnerMember*)&updateI->collisionEntries;  // src: GUESS (medium)
     new (member) InnerMember();
     updateI->next = 0;
     updateI->waterType = 0;
-    updateI->unk38 = 0;
+    updateI->currentActions = 0;
     // Global intrusive list of update subobjects; check whether updateI is already linked.
     char* head = BGSWaterCollisionManager_BGSWaterUpdateI_pHead;  // src: GUESS (medium)
     Struct_1405272e0_cur* cur = (Struct_1405272e0_cur*)head;  // src: GUESS (medium)
@@ -205,7 +205,7 @@ void BGSWaterCollisionManager__bshkAutoWater::removeOverlappingCollidable(void* 
 void BGSWaterCollisionManager__bshkAutoWater::RefreshCollisionItems(float f /* src: GUESS (low) */) {
     SKD_FN(140527480);
     BGSWaterCollisionManager__BGSWaterUpdateI* self = (BGSWaterCollisionManager__BGSWaterUpdateI*)(void*)this;
-    unsigned n = self->unk10.size;  // src: GUESS (medium)
+    unsigned n = self->collisionEntries.size;  // src: GUESS (medium)
     ScrapArr arr;  // src: GUESS (medium)
     arr.alloc = 0;
     arr.data = 0;
@@ -219,7 +219,7 @@ void BGSWaterCollisionManager__bshkAutoWater::RefreshCollisionItems(float f /* s
     BSTArrayBase_InitialReserve(hdr, &reserveFunctor, n, 8);
     reserveFunctor.vt = BSTArrayBase_IAllocatorFunctor_vftable;
     for (unsigned long long off = 0, c = n; c; off += 8, --c) {  // src: GUESS (medium)
-        Struct_140527480_entry* entry = (Struct_140527480_entry*)*(char**)(*(char**)&self->unk10 + off);  // src: GUESS (medium)
+        Struct_140527480_entry* entry = (Struct_140527480_entry*)*(char**)(*(char**)&self->collisionEntries + off);  // src: GUESS (medium)
         unsigned cnt = entry->count;  // src: GUESS (medium)
         if (!cnt)
             continue;

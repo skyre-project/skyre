@@ -69,7 +69,7 @@ extern "C" unsigned long long ConvertMediaUploadCompleteResponse(void* json, uns
 extern "C" uint64_t* sub_141363a60(uint64_t* client /* src: GUESS (medium) */, uint64_t* out /* src: GUESS (medium) */, Struct_14134a900* reply /* src: GUESS (medium) */) {
     void* resp = out;
     sub_141363ea0(client, reply);
-    long long err = bnet_Mods_MapError(reply->unk0C, reply->unk10, reply->unk1E30);
+    long long err = bnet_Mods_MapError(reply->status, reply->errorCode, reply->errorContext);
     if (bnet_HttpResponse_HasError((char*)reply)) {
         (*(void (**)(uint64_t*, uint64_t*, long long))(*client + 0x20))(client, out, err);
     } else {

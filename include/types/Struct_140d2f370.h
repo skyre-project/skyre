@@ -10,10 +10,10 @@
 
 
 struct Struct_140d2f370 {
-    uint64_t unk00;                           // 00  std::uint64_t
-    uint64_t unk08;                           // 08  std::uint64_t
+    uint64_t entryCount;                      // 00  std::uint64_t  // src: GUESS (confidence: medium) (raised by one per insert, compared with the capacity to grow)
+    uint64_t sizeMask;                        // 08  std::uint64_t  // src: GUESS (confidence: medium) (masks the hash, capacity minus one)
 };
 
 static_assert(sizeof(Struct_140d2f370) == 0x10, "Struct_140d2f370 layout");
-static_assert(offsetof(Struct_140d2f370, unk00) == 0x00, "Struct_140d2f370 layout");
-static_assert(offsetof(Struct_140d2f370, unk08) == 0x08, "Struct_140d2f370 layout");
+static_assert(offsetof(Struct_140d2f370, entryCount) == 0x00, "Struct_140d2f370 layout");
+static_assert(offsetof(Struct_140d2f370, sizeMask) == 0x08, "Struct_140d2f370 layout");

@@ -82,11 +82,11 @@ float hkDataArrayNative::asReal_140c65160(int index /* src: GUESS (high) */) {
 uint64_t hkDataArrayNative::asString_140c65220(int index /* src: GUESS (low) */) {
     SKD_FN(140c65220);
     const hkDataArrayNative* object /* src: GUESS (low) */ = (const hkDataArrayNative*)this;
-    int type = object->unk28;
+    int type = object->elementType;
     if (type == 0x1D)
-        return *(const uint64_t*)((const char* const)object->unk18 + (const int)object->unk24 * index);
+        return *(const uint64_t*)((const char* const)object->elements + (const int)object->stride * index);
     if (type == 0x21)
-        return *(const uint64_t*)((const char* const)object->unk18 + (const int)object->unk24 * index) & ~1ULL;
+        return *(const uint64_t*)((const char* const)object->elements + (const int)object->stride * index) & ~1ULL;
     return 0;
 }
 
@@ -95,5 +95,5 @@ uint64_t hkDataArrayNative::asString_140c65220(int index /* src: GUESS (low) */)
 char* hkDataArrayNative::asVec_140c652c0(int index) {
     SKD_FN(140c652c0);
     hkDataArrayNative* self = this;
-    return (char*)self->unk18 + self->unk24 * index;
+    return (char*)self->elements + self->stride * index;
 }

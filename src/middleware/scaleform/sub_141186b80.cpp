@@ -17,10 +17,10 @@ extern "C" void* sub_141186b80(GVClass_141ab7728* self, Struct_141186b80_a2* par
     GVClass_141ab7728* p = self;
     sub_1411a3d10(self, &parentNode->unk630);
     *(void**)p = DAT_141ab7728;
-    p->unk38 = 0;
-    p->unk40 = 0;
-    p->unk48 = parentNode;
-    *(void**)&p->unk50 = 0;
-    *(void**)&p->unk58 = 0;
+    p->renderTexture = 0;
+    p->depthStencilTexture = 0;
+    p->renderer = parentNode;
+    *(void**)&p->renderTargetView = 0;
+    *(void**)&p->depthStencilView = 0;
     return self;
 }

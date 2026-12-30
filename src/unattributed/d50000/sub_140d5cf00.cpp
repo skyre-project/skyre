@@ -46,13 +46,13 @@ extern "C" void* GFxTimelineSnapshot_Add(Struct_140d5b7b0* a, int b);
 
 extern "C" void* sub_140d5cf00(Struct_140d5cf00_self* self, Struct_140d5b7b0* container /* src: GUESS (medium) */, int value /* src: GUESS (medium) */) {
     (*(void (**)(void*, const char*))(self->unk00)->unk38)(self, "\n");
-    long long remaining = container->unk30;  // src: GUESS (medium) element count
+    long long remaining = container->entryCount;  // src: GUESS (medium) element count
     long long lo = 0;  // src: GUESS (high) binary-search base index
     int key = self->key;  // src: GUESS (high) key read from self+0x5c
     char* sorted = 0;  // src: GUESS (medium) pointer array at container+0x28
     Struct_140d5cf00_entry* entry = 0;  // src: GUESS (medium) matched element
     if (remaining <= 0) goto L_else;
-    sorted = (char*)container->unk28;
+    sorted = (char*)container->entries;
     do {
         long long mid = (remaining >> 1) + lo;  // src: GUESS (high) midpoint of search range
         if (key >= *(int*)(*(char**)(sorted + mid * 8) + 0x14)) {

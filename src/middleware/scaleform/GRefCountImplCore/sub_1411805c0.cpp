@@ -36,14 +36,14 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void* sub_1411805c0(Struct_14117f8a0* ampInfo /* src: GUESS (low) */) {
     Struct_14117f8a0* self = ampInfo;
     void* viewStats = 0;
-    self->unk00 = 0;
-    self->unk08 = 0;
-    self->unk10 = 0;
-    self->unk18 = 0;
-    self->unk20 = 0;
-    self->unk28 = 0;
+    self->stateBag = 0;
+    self->movieDefinition = 0;
+    self->textAllocator = 0;
+    self->fontManager = 0;
+    self->fontManagerStates = 0;
+    self->weakLibrary = 0;
     GFxDisplayContext_ctor_ef8c0(((Struct_1411805c0_self*)self)->displayContext);
-    self->unk328 = 0;
+    self->viewStats = 0;
     GString_ctor_fc9d0(((Struct_1411805c0_self*)self)->fontName);
     unsigned int t;
     Struct_1411805c0_p* p = (Struct_1411805c0_p*)&t;
@@ -60,15 +60,15 @@ extern "C" void* sub_1411805c0(Struct_14117f8a0* ampInfo /* src: GUESS (low) */)
     *(unsigned long long*)((Struct_1411805c0_self*)self)->unk354 = 0;
     *(unsigned long long*)((Struct_1411805c0_self*)self)->unk35C = 0;
     self->unk368 = 0;
-    self->unk370 = 0;
+    self->displayFlags = 0;
     GMemoryHeap* obj = GMemory_pGlobalHeap;
     void* r = obj->vtbl->Alloc_A(obj, 0x100, 0);
     if (r)
         viewStats = GFxAmpViewStats_ctor(r);
-    void* oldStats = self->unk328;
+    void* oldStats = self->viewStats;
     if (oldStats)
         RefCountImpl_Release(oldStats);
-    self->unk328 = viewStats;
+    self->viewStats = viewStats;
     self->unk110 = viewStats;
     return ampInfo;
 }

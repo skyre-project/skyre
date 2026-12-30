@@ -11,12 +11,12 @@
 struct Struct_140d698f0 {
     unsigned char _pad_0[0x8];
     void* unk08;                              // 08
-    uint32_t unk10;                           // 10
+    uint32_t refCount;                        // 10  // src: GUESS (confidence: medium) (count with collector flag bits, lowered during collection)
     unsigned char _pad_14[0x4];
     void* unk18;                              // 18
 };
 
 static_assert(sizeof(Struct_140d698f0) == 0x20, "Struct_140d698f0 layout");
 static_assert(offsetof(Struct_140d698f0, unk08) == 0x08, "Struct_140d698f0 layout");
-static_assert(offsetof(Struct_140d698f0, unk10) == 0x10, "Struct_140d698f0 layout");
+static_assert(offsetof(Struct_140d698f0, refCount) == 0x10, "Struct_140d698f0 layout");
 static_assert(offsetof(Struct_140d698f0, unk18) == 0x18, "Struct_140d698f0 layout");

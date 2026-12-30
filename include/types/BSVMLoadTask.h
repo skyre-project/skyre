@@ -54,7 +54,7 @@ struct BSVMLoadTask : public IOTask {
 static_assert(sizeof(BSVMLoadTask) == 0x38, "BSVMLoadTask layout");
 static_assert(offsetof(BSVMLoadTask, refCount) == 0x08, "BSVMLoadTask layout");
 static_assert(offsetof(BSVMLoadTask, taskState) == 0x0C, "BSVMLoadTask layout");
-static_assert(offsetof(BSVMLoadTask, unk10) == 0x10, "BSVMLoadTask layout");
+static_assert(offsetof(BSVMLoadTask, priority) == 0x10, "BSVMLoadTask layout");
 static_assert(offsetof(BSVMLoadTask, buffer) == 0x18, "BSVMLoadTask layout");
 static_assert(offsetof(BSVMLoadTask, file) == 0x20, "BSVMLoadTask layout");
 static_assert(offsetof(BSVMLoadTask, bufferSize) == 0x28, "BSVMLoadTask layout");

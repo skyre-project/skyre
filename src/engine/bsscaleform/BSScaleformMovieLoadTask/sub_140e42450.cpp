@@ -66,7 +66,7 @@ extern "C" GFxTextSpanRecord* sub_140e42450(ScaleformStyledTextBuffer* owner /* 
             base = arr->unk00;
             if (count <= c.pos) {
                 Struct_140e42450* rec = (Struct_140e42450*)GFxTextParagraph_StyledTextRun_Set(&c, base + count * 2, count, entry->unk08, (void*)entry->unk10);  // src: GUESS (medium) resolved record
-                if ((long long)rec->unk18 != 0) result = (GFxTextSpanRecord*)rec->unk18;
+                if ((long long)rec->format != 0) result = (GFxTextSpanRecord*)rec->format;
                 goto done;
             }
         }

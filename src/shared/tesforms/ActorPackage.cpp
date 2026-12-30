@@ -277,7 +277,7 @@ char ActorPackage::FinishLoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name sr
             }
         }
     }
-    char* target = (char*)self->unk10;  // src: GUESS (medium)
+    char* target = (char*)self->packageData;  // src: GUESS (medium)
     if (target) {
         data = (TESPackage*)self->package;
         if (data) {
@@ -289,7 +289,7 @@ char ActorPackage::FinishLoadGame(BGSLoadGameBuffer* apLoadGameBuffer /* name sr
                 int formId = pkgData->formID;  // src: GUESS (medium)
                 s64 dataTypeIdx = (signed char)pkgData->packData.packType;  // src: GUESS (medium)
                 TESPackage* dataAlias = pkgData;  // src: GUESS (low)
-                int targetTypeIdx = (*(int (**)(void*))(*(char**)(self->unk10) + 8))(self->unk10);  // src: GUESS (medium)
+                int targetTypeIdx = (*(int (**)(void*))(*(char**)(self->packageData) + 8))(self->packageData);  // src: GUESS (medium)
                 const char* typeName = (*(TESPackage_vtbl**)dataAlias)->GetFormEditorID(dataAlias);  // src: COMMONLIB (TESForm slot 0x32 GetFormEditorID)
                 SaveGameWarning(str_PackageSXChangedTypeFromSToSSoTheActor, typeName, formId, off_1420B2A50[targetTypeIdx], off_1420B2A50[dataTypeIdx]);
                 void* newPkgData = ActorPackageData_CreateActorPackageData((char*)self->package);  // src: GUESS (medium)
@@ -352,9 +352,9 @@ void ActorPackage::SetPackageData(void** newChild /* src: GUESS (medium) */) {
     Struct_1406e01d0* self = (Struct_1406e01d0*)this;
     SpinG19 guard;  // src: GUESS (medium)
     BSAutoLock_BSSpinLock_ctor(&guard.l, self);
-    void** oldChild = (void**)self->unk10;  // src: GUESS (medium)
+    void** oldChild = (void**)self->packageData;  // src: GUESS (medium)
     if (newChild != oldChild) {
-        self->unk10 = newChild;
+        self->packageData = newChild;
         if (oldChild != 0) ((PolymorphicObject*)oldChild)->DeletingDtor(1);
     }
 }

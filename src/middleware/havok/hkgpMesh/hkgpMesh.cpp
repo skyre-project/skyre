@@ -118,7 +118,7 @@ int* hkgpMesh::fetchPositions(void*** alloc /* src: GUESS (medium) */, int index
 bool hkgpMesh::isClosedManifold() {
     SKD_FN(141140160);
     Struct_141140bb0* self = (Struct_141140bb0*)this;
-    for (Node141140160* node = (Node141140160*)self->unk30; node; node = node->next) {
+    for (Node141140160* node = (Node141140160*)self->triangleHead; node; node = node->next) {
         for (int i = 0; i < 3; ++i) {
             if ((node->values[i] & ~3ULL) == 0) {
                 return false;

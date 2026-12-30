@@ -91,12 +91,12 @@ struct BSTaskManager {
     uint64_t unk88;                           // 88  std::uint64_t
     uint8_t unk90;                            // 90  std::uint8_t
     unsigned char _pad_91[0x7];
-    void* unk98;                              // 98
+    void* workerThreads;                      // 98  // src: GUESS (confidence: medium) (array of worker threads, bounded by the worker thread count)
     uint32_t pausedThreadCount;               // A0  std::uint32_t  // src: GUESS (confidence: medium) (resume waits until it equals thread count, then decrements per thread woken)
     int32_t pauseCount;                       // A4  std::int32_t  // src: GUESS (confidence: medium) (counted down; on reaching zero the worker threads are woken again)
     uint32_t workerThreadCount;               // A8  std::uint32_t  // src: GUESS (confidence: high) (loop bound when closing and waking the worker threads)
     unsigned char _pad_AC[0x4];
-    void* unkB0;                              // B0
+    void* bucketTaskCounts;                   // B0  // src: GUESS (confidence: medium) (task counters per bucket, raised on add, summed up)
     uint32_t pendingTaskCount;                // B8  std::uint32_t  // src: GUESS (confidence: high) (incremented when a task is added, decremented when one is cancelled)
     unsigned char _pad_BC[0x4];
 
@@ -133,9 +133,9 @@ static_assert(offsetof(BSTaskManager, unk70) == 0x70, "BSTaskManager layout");
 static_assert(offsetof(BSTaskManager, unk80) == 0x80, "BSTaskManager layout");
 static_assert(offsetof(BSTaskManager, unk88) == 0x88, "BSTaskManager layout");
 static_assert(offsetof(BSTaskManager, unk90) == 0x90, "BSTaskManager layout");
-static_assert(offsetof(BSTaskManager, unk98) == 0x98, "BSTaskManager layout");
+static_assert(offsetof(BSTaskManager, workerThreads) == 0x98, "BSTaskManager layout");
 static_assert(offsetof(BSTaskManager, pausedThreadCount) == 0xA0, "BSTaskManager layout");
 static_assert(offsetof(BSTaskManager, pauseCount) == 0xA4, "BSTaskManager layout");
 static_assert(offsetof(BSTaskManager, workerThreadCount) == 0xA8, "BSTaskManager layout");
-static_assert(offsetof(BSTaskManager, unkB0) == 0xB0, "BSTaskManager layout");
+static_assert(offsetof(BSTaskManager, bucketTaskCounts) == 0xB0, "BSTaskManager layout");
 static_assert(offsetof(BSTaskManager, pendingTaskCount) == 0xB8, "BSTaskManager layout");

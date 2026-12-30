@@ -44,13 +44,13 @@ long long Scaleform__Render__Text__DocView__ImageSubstitutor::AddImageDesc(void*
     // Look up the key first; a non-zero result means it is already present, so nothing is inserted.
     long long ret = Scaleform_Render_Text_DocView_ImageSubstitutor_FindImageDesc(arr, entry, entry->nameLength, 0);  // src: GUESS (low)
     if (!ret) {
-        long long count = arr->unk08;
+        long long count = arr->imageDescCount;
         long long oldCount = count;
         unsigned long long low = 0;
         unsigned long long len2 = entry->nameLength;
         // Binary search for the insertion index in the sorted array.
         if (count > 0) {
-            long long base = arr->unk00;
+            long long base = arr->imageDescs;
             do {
                 u64 rem2 = len2;
                 s64 half = count >> 1;
@@ -88,12 +88,12 @@ long long Scaleform__Render__Text__DocView__ImageSubstitutor::AddImageDesc(void*
         }
         // Grow the array by one, shift the tail up, then copy the new entry into the gap at 'low'.
         BSTArray_Resize_4f9e0(arr, oldCount + 1);
-        unsigned long long newCount = arr->unk08;
+        unsigned long long newCount = arr->imageDescCount;
         if (low < newCount - 1) {
-            char* src = (char*)((long long)arr->unk00 + 0x38 * low);
+            char* src = (char*)((long long)arr->imageDescs + 0x38 * low);
             memmove(src + 0x38, src, 0x38 * (newCount - low) - 0x38);
         }
-        Struct_140e48480_dst* dst = (Struct_140e48480_dst*)((long long)arr->unk00 + 0x38 * low);
+        Struct_140e48480_dst* dst = (Struct_140e48480_dst*)((long long)arr->imageDescs + 0x38 * low);
         memcpy(dst, entry, 0x28);
         // Entry holds a refcounted object at +0x28; the copy takes its own reference.
         Struct_140e48480_refObj* refObj = (Struct_140e48480_refObj*)entry->image;

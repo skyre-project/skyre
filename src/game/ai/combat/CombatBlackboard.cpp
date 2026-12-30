@@ -169,14 +169,14 @@ void CombatBlackboard::SaveGame(BGSSaveGameBuffer* saveBuf /* src: GUESS (medium
     SKD_FN(140810470);
     Struct_140563540* self /* src: GUESS (medium) */ = (Struct_140563540*)this;
     // header count minus a second count at 0x10, written as a varint
-    saveBuf->SaveVariableSizedValue(self->unk0C - self->unk10, ctx, extra);
-    unsigned long long slotTableBase = (unsigned long long)self->unk28;  // src: GUESS (medium)
+    saveBuf->SaveVariableSizedValue(self->capacity - self->unk10, ctx, extra);
+    unsigned long long slotTableBase = (unsigned long long)self->buckets;  // src: GUESS (medium)
     Struct_140810470_slotEntry* slotEntry = 0;  // src: GUESS (medium)
     unsigned long long slotTableEnd = 0;  // src: GUESS (medium)
     if (slotTableBase) {
         slotEntry = (Struct_140810470_slotEntry*)slotTableBase;
         unsigned char foundActive = 0;  // src: GUESS (medium)
-        slotTableEnd = slotTableBase + 0x18ULL * self->unk0C;
+        slotTableEnd = slotTableBase + 0x18ULL * self->capacity;
         do {
             // skip entries whose flag at +0x10 is clear
             if ((unsigned long long)slotEntry >= slotTableEnd) break;
@@ -189,8 +189,8 @@ void CombatBlackboard::SaveGame(BGSSaveGameBuffer* saveBuf /* src: GUESS (medium
     unsigned entryDataOffset;  // src: GUESS (medium)
     char* entryObject;  // src: GUESS (medium)
     for (;;) {
-        unsigned long long tableBase = (unsigned long long)self->unk28;  // src: GUESS (medium)
-        unsigned long long tableEnd = tableBase ? tableBase + 0x18ULL * self->unk0C : 0ULL;  // src: GUESS (medium)
+        unsigned long long tableBase = (unsigned long long)self->buckets;  // src: GUESS (medium)
+        unsigned long long tableEnd = tableBase ? tableBase + 0x18ULL * self->capacity : 0ULL;  // src: GUESS (medium)
         if ((unsigned long long)slotEntry == tableEnd) break;
         if (slotEntry) {
             entryObject = (char*)((long long*)slotEntry)[0];
@@ -200,7 +200,7 @@ void CombatBlackboard::SaveGame(BGSSaveGameBuffer* saveBuf /* src: GUESS (medium
         Struct_140810470_nameStrRef* nameStrRef = (Struct_140810470_nameStrRef*)(*(char** (**)(char*))(*(char**)entryObject + 0x20))(entryObject);  // src: GUESS (medium)
         saveBuf->SaveString((char*)nameStrRef->unk00);
         // virtual slot 0x28 emits the entry body at the shared data base plus its offset
-        (*(void (**)(char*, char*, unsigned long long))(*(char**)entryObject + 0x28))(entryObject, (char*)saveBuf, (unsigned long long)self->unk30 + entryDataOffset);
+        (*(void (**)(char*, char*, unsigned long long))(*(char**)entryObject + 0x28))(entryObject, (char*)saveBuf, (unsigned long long)self->valueStorage + entryDataOffset);
         do
             slotEntry += 2;
         while ((unsigned long long)slotEntry < slotTableEnd && !((long long*)slotEntry)[2]);

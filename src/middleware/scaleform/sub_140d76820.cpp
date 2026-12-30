@@ -8,13 +8,13 @@ extern "C" void GMutex_Unlock(char* a);  // 140e14e40
 extern "C" char sub_140d76820(GSemaphore* self) {
     if (self->RefCount < 1)
         return 0;
-    GMutex_Lock((char*)&self->unk10);
+    GMutex_Lock((char*)&self->waitHandlers);
     if (self->unk0C + 1 > self->RefCount) {
-        GMutex_Unlock((char*)&self->unk10);
+        GMutex_Unlock((char*)&self->waitHandlers);
         return 0;
     } else {
         ++self->unk0C;
-        GMutex_Unlock((char*)&self->unk10);
+        GMutex_Unlock((char*)&self->waitHandlers);
         return 1;
     }
 }

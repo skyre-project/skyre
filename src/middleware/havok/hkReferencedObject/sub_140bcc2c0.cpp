@@ -82,8 +82,8 @@ extern "C" unsigned short sub_140bcc2c0(BShkbAnimationGraph* self, const float* 
     const float* position = (const float*)&model->world.translate;
     const float scale = fBoneLODDistanceScale_Animation / model->local.scale;
     const float distanceSquared = (Square(position[1] - viewPosition[1]) + Square(position[0] - viewPosition[0])) * Square(scale);
-    const DetailLevel* levels = (const DetailLevel*)self->unk190.data;
-    for (unsigned int i = 0; i < self->unk190.size && distanceSquared > levels[i].minDistanceSquared; ++i) {
+    const DetailLevel* levels = (const DetailLevel*)self->boneDetailLevels.data;
+    for (unsigned int i = 0; i < self->boneDetailLevels.size && distanceSquared > levels[i].minDistanceSquared; ++i) {
         boneCount = levels[i].boneCount > limit ? levels[i].boneCount : limit;
         *levelFlag = levels[i].flag;
     }

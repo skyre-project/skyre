@@ -72,4 +72,4 @@ static_assert(offsetof(BSModelDB__QueuedHandles, entryCapacity) == 0x58, "BSMode
 static_assert(offsetof(BSModelDB__QueuedHandles, entryData) == 0x60, "BSModelDB__QueuedHandles layout");
 static_assert(offsetof(BSModelDB__QueuedHandles, unk70) == 0x70, "BSModelDB__QueuedHandles layout");
 static_assert(offsetof(BSModelDB__QueuedHandles, artObject) == 0x78, "BSModelDB__QueuedHandles layout");
-static_assert(offsetof(BSModelDB__QueuedHandles, unk80) == 0x80, "BSModelDB__QueuedHandles layout");
+static_assert(offsetof(BSModelDB__QueuedHandles, entryCount) == 0x80, "BSModelDB__QueuedHandles layout");

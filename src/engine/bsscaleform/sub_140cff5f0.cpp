@@ -72,8 +72,8 @@ extern "C" unsigned int G_towlower(unsigned short);  // 140cfc3e0
 extern "C" void GUTF8Util_EncodeChar(void*, void*, unsigned int);  // 140d05040
 
 extern "C" unsigned long long* sub_140cff5f0(Struct_140cfea00* srcStr /* src: GUESS (medium) */, Struct_140cfea00* dstStr /* src: GUESS (medium) */) {
-    unsigned long long srcRaw = srcStr->unk00;  // src: GUESS (medium) raw header word of the source string
-    dstStr->unk00 = (unsigned long long)&Scaleform_String_NullData;
+    unsigned long long srcRaw = srcStr->taggedText;  // src: GUESS (medium) raw header word of the source string
+    dstStr->taggedText = (unsigned long long)&Scaleform_String_NullData;
     long long cursor = (srcRaw & 0xfffffffffffffffcULL) + 0xc;  // src: GUESS (medium) read position into source
     _InterlockedIncrement(&g_GString_data);
     u64 chunkLen = 0;  // src: GUESS (medium) bytes accumulated in chunkBuf
@@ -99,7 +99,7 @@ extern "C" unsigned long long* sub_140cff5f0(Struct_140cfea00* srcStr /* src: GU
                     scanIdx = copyLen;
                 } while (chunkBuf[scanPos] != '\0');
             }
-            unsigned long long dstRaw = dstStr->unk00;  // src: GUESS (medium) current result header word
+            unsigned long long dstRaw = dstStr->taggedText;  // src: GUESS (medium) current result header word
             unsigned long long* oldNode = (unsigned long long*)(dstRaw & 0xfffffffffffffffcULL);  // src: GUESS (medium) previous string node
             unsigned long long oldLen = *oldNode & 0x7fffffffffffffffULL;  // src: GUESS (medium) length of previous node
             unsigned dstTag = (unsigned)dstRaw & 3;  // src: GUESS (medium) ownership tag bits
@@ -123,7 +123,7 @@ extern "C" unsigned long long* sub_140cff5f0(Struct_140cfea00* srcStr /* src: GU
             }
             memcpy((void*)&((Struct_140cff5f0_newNode_c*)newNode)->chars[0], (void*)&((Struct_140cff5f0_oldNode*)oldNode)->chars[0], oldLen);
             memcpy((void*)&((Struct_140cff5f0_newNode_d*)((char*)newNode + oldLen))->chars[0], chunkBuf, copyLen);
-            dstStr->unk00 = (unsigned long long)((unsigned)dstStr->unk00 & 3) | (unsigned long long)newNode;
+            dstStr->taggedText = (unsigned long long)((unsigned)dstStr->taggedText & 3) | (unsigned long long)newNode;
 
             unsigned oldRef = _InterlockedExchangeAdd((long*)&((Struct_140cff5f0_oldNode*)oldNode)->refCount[0], -1);  // src: GUESS (medium) old refcount before release
             if ((int)oldRef == 1)

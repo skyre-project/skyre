@@ -346,7 +346,7 @@ unsigned int BGSSynchronizedAnimationInstance::getCharactersAtMarksImpl() {
     unsigned acc = 0;  // src: GUESS (low) accumulator of loop flag bits
     LockGuard g((char*)this);
     bool more = true;  // src: GUESS (medium) loop continues while entries remain and last flag is set
-    unsigned count = this->unk60.size;  // src: GUESS (high) entry count from unk70
+    unsigned count = this->characters.size;  // src: GUESS (high) entry count from unk70
     Struct_14054e8c0_entry* entry = 0;  // src: GUESS (medium) current entry pointer
     if (count) {
         entry = (Struct_14054e8c0_entry*)((this->charactersCapacity >= 0) ? (char*)this->charactersData : ((char*)&this->charactersData));
@@ -440,7 +440,7 @@ __forceinline CharacterData* DataOf(BGSSynchronizedAnimationInstance* instance) 
 // Moves all of them from the instance to the array. Returns whether one is dead.
 __forceinline bool TakeCharacters(BGSSynchronizedAnimationInstance* instance, Characters& characters) {
     bool isAnyDead = false;
-    for (unsigned int i = 0; i < instance->unk60.size; ++i) {
+    for (unsigned int i = 0; i < instance->characters.size; ++i) {
         TESObjectREFR* character = nullptr;
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&DataOf(instance)[i].handle, (char**)&character);
         characters.Add(character);
@@ -450,7 +450,7 @@ __forceinline bool TakeCharacters(BGSSynchronizedAnimationInstance* instance, Ch
     }
     if (DataOf(instance)) {
         BSTSmallArrayHeapAllocatorCore_Deallocate(&instance->charactersCapacity);
-        instance->unk60.size = 0;
+        instance->characters.size = 0;
     }
     return isAnyDead;
 }
@@ -593,9 +593,9 @@ BGSSynchronizedAnimationInstance* BGSSynchronizedAnimationInstance::DeletingDtor
         }
         if (ptr2) {
             BSTSmallArrayHeapAllocatorCore_Deallocate(&this->charactersCapacity);
-            this->unk60.size = 0;
+            this->characters.size = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&this->unk60.size);
+        BSTArrayBase_dtor_e0ca0(&this->characters.size);
 
         base->~HkBase();
     }

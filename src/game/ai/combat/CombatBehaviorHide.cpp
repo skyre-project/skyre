@@ -89,7 +89,7 @@ void CombatBehaviorHide::Update() {
 
     if (AITimer_fTimer - timer[2] > timer[3]) {
         Struct_140898650* combatMgr = (Struct_140898650*)combat_tls6a0;  // src: GUESS (medium)
-        CombatBehaviorContext* ctx = (CombatBehaviorContext*)((Struct_1408a0ec0_unk158*)combatMgr->unk158)->context;  // src: GUESS (medium)
+        CombatBehaviorContext* ctx = (CombatBehaviorContext*)((Struct_1408a0ec0_unk158*)combatMgr->activeBehavior)->context;  // src: GUESS (medium)
 
         Character* target1;  // src: GUESS (medium) [retyped target1 -> Character: GUESS (confidence: medium), read off the code]
         unsigned int handle1;  // src: GUESS (medium)
@@ -116,7 +116,7 @@ void CombatBehaviorHide::Update() {
             firstGuard.ptr = (char*)target1;
         }
 
-        CombatBehaviorContext* ctx2 = (CombatBehaviorContext*)((Struct_1408a0ec0_unk158*)combatMgr->unk158)->context;  // src: GUESS (medium)
+        CombatBehaviorContext* ctx2 = (CombatBehaviorContext*)((Struct_1408a0ec0_unk158*)combatMgr->activeBehavior)->context;  // src: GUESS (medium)
         char* target2;  // src: GUESS (medium)
         unsigned int handle2;  // src: GUESS (medium)
         if (ctx2->state != 0) {
@@ -140,7 +140,7 @@ void CombatBehaviorHide::Update() {
         }
         secondGuard.ptr = target2;
 
-        Struct_1408a0ec0_targetInfo* targetInfo = (Struct_1408a0ec0_targetInfo*)((Struct_1408a0ec0_unk20*)(((Struct_1408a0ec0_unk158*)combatMgr->unk158)->context))->targetState;  // src: GUESS (low)
+        Struct_1408a0ec0_targetInfo* targetInfo = (Struct_1408a0ec0_targetInfo*)((Struct_1408a0ec0_unk20*)(((Struct_1408a0ec0_unk158*)combatMgr->activeBehavior)->context))->targetState;  // src: GUESS (low)
         if (target2 != nullptr) {
             if (targetInfo->isDetected != 0) {
                 float dist = CombatUtilities_CalculateAnticipatedDistanceSquared(target1, (TESObjectREFR*)target2, fCombatAnticipateTime);  // src: GUESS (medium)

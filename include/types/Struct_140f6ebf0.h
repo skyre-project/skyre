@@ -11,12 +11,12 @@
 
 struct Struct_140f6ebf0 {
     void* unk00;                              // 00
-    int32_t unk08;                            // 08  std::int32_t
+    int32_t position;                         // 08  std::int32_t  // src: GUESS (confidence: medium) (grows by the bytes each write returns)
     unsigned char _pad_C[0xC];
-    void* unk18;                              // 18
+    void* writeFunction;                      // 18  // src: GUESS (confidence: medium) (called with the stream, source, size and element sizes)
 };
 
 static_assert(sizeof(Struct_140f6ebf0) == 0x20, "Struct_140f6ebf0 layout");
 static_assert(offsetof(Struct_140f6ebf0, unk00) == 0x00, "Struct_140f6ebf0 layout");
-static_assert(offsetof(Struct_140f6ebf0, unk08) == 0x08, "Struct_140f6ebf0 layout");
-static_assert(offsetof(Struct_140f6ebf0, unk18) == 0x18, "Struct_140f6ebf0 layout");
+static_assert(offsetof(Struct_140f6ebf0, position) == 0x08, "Struct_140f6ebf0 layout");
+static_assert(offsetof(Struct_140f6ebf0, writeFunction) == 0x18, "Struct_140f6ebf0 layout");

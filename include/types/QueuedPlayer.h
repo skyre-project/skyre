@@ -79,7 +79,7 @@ static_assert(offsetof(QueuedPlayer, entryCapacity) == 0x58, "QueuedPlayer layou
 static_assert(offsetof(QueuedPlayer, entryData) == 0x60, "QueuedPlayer layout");
 static_assert(offsetof(QueuedPlayer, unk70) == 0x70, "QueuedPlayer layout");
 static_assert(offsetof(QueuedPlayer, artObject) == 0x78, "QueuedPlayer layout");
-static_assert(offsetof(QueuedPlayer, unk80) == 0x80, "QueuedPlayer layout");
+static_assert(offsetof(QueuedPlayer, entryCount) == 0x80, "QueuedPlayer layout");
 static_assert(offsetof(QueuedPlayer, baseModelIndex) == 0x88, "QueuedPlayer layout");
 static_assert(offsetof(QueuedPlayer, projectToLoadA) == 0x90, "QueuedPlayer layout");
 static_assert(offsetof(QueuedPlayer, animationProjectPath) == 0x198, "QueuedPlayer layout");

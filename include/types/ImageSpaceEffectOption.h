@@ -59,7 +59,7 @@ static_assert(offsetof(ImageSpaceEffectOption, effectParams) == 0x28, "ImageSpac
 static_assert(offsetof(ImageSpaceEffectOption, effectTextures) == 0x40, "ImageSpaceEffectOption layout");
 static_assert(offsetof(ImageSpaceEffectOption, effectInputs) == 0x58, "ImageSpaceEffectOption layout");
 static_assert(offsetof(ImageSpaceEffectOption, effectOutput) == 0x70, "ImageSpaceEffectOption layout");
-static_assert(offsetof(ImageSpaceEffectOption, unk88) == 0x88, "ImageSpaceEffectOption layout");
+static_assert(offsetof(ImageSpaceEffectOption, usesDynamicResolution) == 0x88, "ImageSpaceEffectOption layout");
 static_assert(offsetof(ImageSpaceEffectOption, pad89) == 0x89, "ImageSpaceEffectOption layout");
 static_assert(offsetof(ImageSpaceEffectOption, pad8A) == 0x8A, "ImageSpaceEffectOption layout");
 static_assert(offsetof(ImageSpaceEffectOption, pad8C) == 0x8C, "ImageSpaceEffectOption layout");

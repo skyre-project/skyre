@@ -39,14 +39,14 @@ extern "C" int sub_140dad470(GASFnCall* fnCall) {
             thisObject = (char*)0x20;
         (*(void (**)(char*, char*, char*, char*))(*(char**)thisObject + 0x58))(thisObject, unkF0, *(char**)unkF0 + 0x418, vals[0]);
         (*(void (**)(char*, char*, char*, char*))(*(char**)thisObject + 0x58))(thisObject, unkF0, *(char**)unkF0 + 0x420, vals[1]);
-        Struct_140dad2b0* unk20 = (Struct_140dad2b0*)pointObject->unk20;
+        Struct_140dad2b0* unk20 = (Struct_140dad2b0*)pointObject->objectInterface;
         char* memberName = *(char**)unkF0 + 0x418;
         propertyFlags = 0;
-        (((void (*)(char*, char*, char*, char*, char*))unk20->unk50))((char*)&pointObject->unk20, unkF0, memberName, vals[0], &propertyFlags);
-        Struct_140dad2b0* pointVtable = (Struct_140dad2b0*)pointObject->unk20;
+        (((void (*)(char*, char*, char*, char*, char*))unk20->unk50))((char*)&pointObject->objectInterface, unkF0, memberName, vals[0], &propertyFlags);
+        Struct_140dad2b0* pointVtable = (Struct_140dad2b0*)pointObject->objectInterface;
         char* memberNameY = *(char**)unkF0 + 0x420;
         propertyFlags = 0;
-        (((void (*)(char*, char*, char*, char*, char*))pointVtable->unk50))((char*)&pointObject->unk20, unkF0, memberNameY, vals[1], &propertyFlags);
+        (((void (*)(char*, char*, char*, char*, char*))pointVtable->unk50))((char*)&pointObject->objectInterface, unkF0, memberNameY, vals[1], &propertyFlags);
         GASValue_SetAsObject((char*)fnCall->Result, (char*)pointObject);
         int cnt = 2;
         char* cursor = (char*)vals + sizeof(vals);
@@ -55,9 +55,9 @@ extern "C" int sub_140dad470(GASFnCall* fnCall) {
             GASValue_dtor(cursor);
             --cnt;
         } while (cnt);
-        int unk10 = pointObject->unk10;
+        int unk10 = pointObject->refCount;
         if (unk10 & 0x3ffffff) {
-            pointObject->unk10 = unk10 - 1;
+            pointObject->refCount = unk10 - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)pointObject);
         }
         return (char)unk10;

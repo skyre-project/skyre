@@ -81,12 +81,12 @@ __int64 BSTaskPool::Destruct_140fca770() {
 
     u64 ringPasses = 8;  // src: GUESS (medium) ring has 8 buckets
     do {
-        _m_prefetchw(&self->unk120);
+        _m_prefetchw(&self->nextQueueIndex);
         uint32_t ringIdx;  // src: GUESS (medium) bucket index read from the ring cursor
         do {
-            ringIdx = *(volatile uint32_t*)&self->unk120;
+            ringIdx = *(volatile uint32_t*)&self->nextQueueIndex;
         } while (ringIdx != (uint32_t)_InterlockedCompareExchange(
-                                (volatile long*)&self->unk120,
+                                (volatile long*)&self->nextQueueIndex,
                                 (ringIdx + 1) & 7,
                                 ringIdx));
 
@@ -121,7 +121,7 @@ __int64 BSTaskPool::Destruct_140fca770() {
 
             unsigned long long payload = node->request;  // src: GUESS (medium) payload pointer
             node->request = 0;
-            BSResource_EntryDB_FreeLoadRequest(&self->unk168, payload);
+            BSResource_EntryDB_FreeLoadRequest(&self->requestPool, payload);
 
             long refState = *(volatile long*)node->state;  // src: GUESS (medium) refcount/state word
             long prev;
@@ -178,7 +178,7 @@ __int64 BSTaskPool::Destruct_140fca770() {
 
             unsigned long long payload = node->request;  // src: GUESS (medium) payload pointer
             node->request = 0;
-            BSResource_EntryDB_FreeLoadRequest(&self->unk168, payload);
+            BSResource_EntryDB_FreeLoadRequest(&self->requestPool, payload);
 
             long refState = *(volatile long*)node->state;  // src: GUESS (medium) refcount/state word
             long prev;
@@ -192,7 +192,7 @@ __int64 BSTaskPool::Destruct_140fca770() {
         }
     } while (--slotPasses);
 
-    CRT_EHVectorDestructorIterator(&self->unk168, 0x18, 0x400, EmptyFunction_caa40);
+    CRT_EHVectorDestructorIterator(&self->requestPool, 0x18, 0x400, EmptyFunction_caa40);
     CRT_EHVectorDestructorIterator(slotBase, 0x18, 2, EmptyFunction_caa10);
     CRT_EHVectorDestructorIterator(&self->unk60, 0x18, 8, EmptyFunction_caa10);
     BSResource_DAP_Deallocate(self->unk40);

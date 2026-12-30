@@ -363,7 +363,7 @@ extern "C" void sub_140d3f930(GFxMovieRoot* self /* src: GUESS (medium) */) {
         Struct_140d3f930_rcobj* rcobj = (Struct_140d3f930_rcobj*)o->unk28;
         int old = (rcobj->refCount)--;
         if (old == 1) GASStringNode_ReleaseNode(rcobj);
-        GArrayDataCC_dtor((void**)&o->unk10);
+        GArrayDataCC_dtor((void**)&o->strings);
         HFree(o);
     }
 
@@ -389,14 +389,14 @@ extern "C" void sub_140d3f930(GFxMovieRoot* self /* src: GUESS (medium) */) {
 
     for (Struct_140d3f930* j = (Struct_140d3f930*)(*(void**)&self->pLoadQueueHead); j; j = (Struct_140d3f930*)(*(void**)&self->pLoadQueueHead)) {
         *(void**)&self->pLoadQueueHead = j->unk00;
-        if (j->unkC0) RefCountImpl_Release(j->unkC0);
+        if (j->cssLoader) RefCountImpl_Release(j->cssLoader);
         GASValue_dtor((char*)((Struct_140d3f930_j*)j)->unkA0);
-        if (j->unk98) RefCountImpl_Release(j->unk98);
+        if (j->xmlLoader) RefCountImpl_Release(j->xmlLoader);
         GASValue_dtor((char*)((Struct_140d3f930_j*)j)->unk78);
-        GASValue_dtor((char*)&j->unk50);
+        GASValue_dtor((char*)&j->loadVarsTarget);
         GASValue_dtor((char*)((Struct_140d3f930_j*)j)->unk30);
-        ReleaseRc((char*)j->unk20);
-        GString__DataDesc* shared = (GString__DataDesc*)(j->unk10 & ~3ULL);
+        ReleaseRc((char*)j->characterHandle);
+        GString__DataDesc* shared = (GString__DataDesc*)(j->url & ~3ULL);
         if (_InterlockedExchangeAdd((volatile long*)(int*)&shared->RefCount, -1) == 1) HFree(shared);
         HFree(j);
     }

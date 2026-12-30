@@ -397,7 +397,7 @@ __forceinline void* MMAlloc(unsigned long long size) {
 
 extern "C" BSMultiStreamInstanceTriShape* sub_140209c60(Struct_140206b80* cache /* src: GUESS (medium) */, Struct_140209c60_srcDesc* srcDesc /* src: GUESS (medium) */, int gridX /* src: GUESS (medium) */, int gridY /* src: GUESS (medium) */, Struct_140209c60_outKey* outKey /* src: GUESS (medium) */, char** outPath /* src: GUESS (medium) */) {
     TagScope tagScope(0x22);
-    LockScope lockScope((char*)&cache->unk38[0]);
+    LockScope lockScope((char*)&cache->shapeTableLock[0]);
 
     u64 key = 0;
     *(unsigned int*)&key = srcDesc->typeKey;
@@ -419,9 +419,9 @@ extern "C" BSMultiStreamInstanceTriShape* sub_140209c60(Struct_140206b80* cache 
     BSCRC32_CRC_8Bytes(&hash, key);
 
     Struct_140209c60_outKey* entry = nullptr;
-    char* tableData = (char*)cache->unk30;
+    char* tableData = (char*)cache->shapeTableEntries;
     if (tableData) {
-        unsigned int mask = (unsigned int)cache->unk14 - 1;
+        unsigned int mask = (unsigned int)cache->shapeTableCapacity - 1;
         Struct_140209c60_slot* slot = &((Struct_140209c60_slot*)tableData)[(hash & mask)];
         if (slot->next != 0) {
             u64* endMarker = ((u64*)cache->unk20);
@@ -445,7 +445,7 @@ extern "C" BSMultiStreamInstanceTriShape* sub_140209c60(Struct_140206b80* cache 
         }
         entry = newNode;
         newNode->cloned = nullptr;
-        BSTScatterTable_u64_u64_InsertOrAssign_0a5a0(&cache->unk10[0], &key, &entry, &outKey);
+        BSTScatterTable_u64_u64_InsertOrAssign_0a5a0(&cache->shapeTable[0], &key, &entry, &outKey);
     }
 
 found_entry:
@@ -483,8 +483,8 @@ found_entry:
             int status = 1;
             if (flag) {
                 void* handle = nullptr;
-                if (BSResource_EntryDB_GetOrCreateEntry_0bd20((long long)&mgr->unkD0, &resId.base, &handle, 0)) {
-                    status = MeshRequestQueue_QueueRequest((char*)&mgr->unkD0, nullptr, (char*)handle, &streamRef.p, 1, (Desc*)&BGSGrassManager_LoadGrassType_static_pDesc);
+                if (BSResource_EntryDB_GetOrCreateEntry_0bd20((long long)&mgr->entryDatabase, &resId.base, &handle, 0)) {
+                    status = MeshRequestQueue_QueueRequest((char*)&mgr->entryDatabase, nullptr, (char*)handle, &streamRef.p, 1, (Desc*)&BGSGrassManager_LoadGrassType_static_pDesc);
                     if (status == 6) {
                         BSResource_IEntryDB_QRequestQueuedCB_instance();
                     }
@@ -494,8 +494,8 @@ found_entry:
                 }
             } else {
                 void* handle = nullptr;
-                if (BSResource_EntryDB_GetOrCreateEntry_0bd20((long long)&mgr->unkD0, &resId.base, &handle, 0)) {
-                    status = BSModelDB_DemandEntry((char*)&mgr->unkD0, nullptr, (char*)handle, &streamRef.p, &BGSGrassManager_LoadGrassType_static_pDesc);
+                if (BSResource_EntryDB_GetOrCreateEntry_0bd20((long long)&mgr->entryDatabase, &resId.base, &handle, 0)) {
+                    status = BSModelDB_DemandEntry((char*)&mgr->entryDatabase, nullptr, (char*)handle, &streamRef.p, &BGSGrassManager_LoadGrassType_static_pDesc);
                 }
             }
 
@@ -554,7 +554,7 @@ found_entry:
                             } else {
                                 newGeom = (BSMultiStreamInstanceTriShape*)geomRef.p;
                             }
-                            newGeom->renderDistance = g_BGSGrassManager_UpdateGrassScale_float * cache->unk60;
+                            newGeom->renderDistance = g_BGSGrassManager_UpdateGrassScale_float * cache->renderDistance;
 
                             BSGrassShaderProperty* newShaderMem = (BSGrassShaderProperty*)MMAlloc(0x1D0);
                             BSGrassShaderProperty* newShader = nullptr;
@@ -650,14 +650,14 @@ found_entry:
                         node->UpdateWorldLoc();
 
                         {
-                            SpinLockScope spinLock((volatile long*)&cache->unk40);
+                            SpinLockScope spinLock((volatile long*)&cache->attachQueueLock);
                             Struct_140209c60_item* item = (Struct_140209c60_item*)entry->cloned;
                             IAllocatorFunctor allocFunc;
                             allocFunc.vtbl = vtbl_1417e16e8;
-                            allocFunc.target = &cache->unk48;
-                            unsigned int idx = BSTArrayBase_AddUninitialized(&cache->unk58, &allocFunc, cache->unk50, 8);
+                            allocFunc.target = &cache->attachQueue;
+                            unsigned int idx = BSTArrayBase_AddUninitialized(&cache->attachQueueCount, &allocFunc, cache->unk50, 8);
                             if (idx != 0xFFFFFFFF) {
-                                ((char**)cache->unk48)[idx] = (char*)item;
+                                ((char**)cache->attachQueue)[idx] = (char*)item;
                                 if (item) {
                                     _InterlockedIncrement((volatile long*)&item->refCount);
                                 }

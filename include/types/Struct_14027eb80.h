@@ -10,10 +10,10 @@
 
 
 struct Struct_14027eb80 {
-    void* unk00;                              // 00
-    void* unk08;                              // 08
+    void* item;                               // 00  // src: GUESS (confidence: medium) (entry the list head holds, replaced when one is added)
+    void* next;                               // 08  // src: GUESS (confidence: medium) (linked behind each new node, then set to it)
 };
 
 static_assert(sizeof(Struct_14027eb80) == 0x10, "Struct_14027eb80 layout");
-static_assert(offsetof(Struct_14027eb80, unk00) == 0x00, "Struct_14027eb80 layout");
-static_assert(offsetof(Struct_14027eb80, unk08) == 0x08, "Struct_14027eb80 layout");
+static_assert(offsetof(Struct_14027eb80, item) == 0x00, "Struct_14027eb80 layout");
+static_assert(offsetof(Struct_14027eb80, next) == 0x08, "Struct_14027eb80 layout");

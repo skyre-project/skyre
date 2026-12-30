@@ -31,13 +31,13 @@ struct GVClass_141a38d00 {
     unsigned char _pad_8[0x18];
     void* unk20;                              // 20
     unsigned char _pad_28[0x8];
-    GFxValueStorage* unk30;                   // 30
+    GFxValueStorage* prototype;               // 30  // src: GUESS (confidence: medium) (reference counted prototype object set right after construction)
     unsigned char _pad_38[0x30];
-    void* unk68;                              // 68
+    void* weakProxy;                          // 68  // src: GUESS (confidence: medium) (weak proxy made for the button character, released by count)
 };
 
 static_assert(sizeof(GVClass_141a38d00) == 0x70, "GVClass_141a38d00 layout");
 static_assert(offsetof(GVClass_141a38d00, __vftable) == 0x00, "GVClass_141a38d00 layout");
 static_assert(offsetof(GVClass_141a38d00, unk20) == 0x20, "GVClass_141a38d00 layout");
-static_assert(offsetof(GVClass_141a38d00, unk30) == 0x30, "GVClass_141a38d00 layout");
-static_assert(offsetof(GVClass_141a38d00, unk68) == 0x68, "GVClass_141a38d00 layout");
+static_assert(offsetof(GVClass_141a38d00, prototype) == 0x30, "GVClass_141a38d00 layout");
+static_assert(offsetof(GVClass_141a38d00, weakProxy) == 0x68, "GVClass_141a38d00 layout");

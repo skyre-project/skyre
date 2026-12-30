@@ -85,7 +85,7 @@ extern "C" bool sub_140544ec0(Struct_140544ec0_table* table /* src: GUESS (mediu
     unsigned rowIndex = 0;  // src: GUESS (medium)
     unsigned rowCount = table->rowCount;  // src: GUESS (medium)
     if (rowCount) {
-        unsigned* scrapSize = &scrap->unk18;  // src: GUESS (medium)
+        unsigned* scrapSize = &scrap->count;  // src: GUESS (medium)
         do {
             long long* dataSlot = (long long*)&table->rows;  // src: GUESS (medium)
             char* rows;  // src: GUESS (medium)
@@ -95,13 +95,13 @@ extern "C" bool sub_140544ec0(Struct_140544ec0_table* table /* src: GUESS (mediu
                 rows = (char*)&table->rows;
             u64 idx = rowIndex;  // src: GUESS (low)
             long long off = 3LL * rowIndex;  // src: GUESS (medium)
-            unsigned cap = scrap->unk10;  // src: GUESS (medium)
+            unsigned cap = scrap->capacity;  // src: GUESS (medium)
             unsigned need = *(unsigned*)&((Struct_140544ec0_rows_el*)((Struct_140544ec0_rows_h*)rows)->count)[off].count + *scrapSize;  // src: GUESS (medium)
             if (need > cap) {
                 Functor grow(vtbl_1417efb40, (char*)scrap);  // src: GUESS (low)
                 BSTArrayBase_SetAllocSize(scrapSize, &grow, cap, need, 0xC);  // src: GUESS (low)
                 idx = rowIndex;
-                scrapSize = &scrap->unk18;
+                scrapSize = &scrap->count;
             }
             u64 j = 0;  // src: GUESS (medium)
             for (;;) {
@@ -120,14 +120,14 @@ extern "C" bool sub_140544ec0(Struct_140544ec0_table* table /* src: GUESS (mediu
                 unsigned value = ((unsigned*)p[off])[j];  // src: GUESS (medium)
                 int key = ((int*)kb)[idx];  // src: GUESS (medium)
                 Functor grow(vtbl_1417efb40, (char*)scrap);  // src: GUESS (low)
-                unsigned k = BSTArrayBase_AddUninitialized(scrapSize, &grow, scrap->unk10, 0xC);  // src: GUESS (medium)
+                unsigned k = BSTArrayBase_AddUninitialized(scrapSize, &grow, scrap->capacity, 0xC);  // src: GUESS (medium)
                 if (k != 0xFFFFFFFFu) {
                     Struct_140544ec0_d* d = (Struct_140544ec0_d*)&((Struct_140544ab0_unk08_el*)scrap->unk08)[k];  // src: GUESS (medium)
                     BSResource_FileID_ctor_d3d40(d, (void*)value, (void*)0x786B68);
                     d->key = key;
                 }
                 j = (unsigned)(j + 1);
-                scrapSize = &scrap->unk18;
+                scrapSize = &scrap->count;
             }
             rowIndex = rowIndex + 1;
         } while (rowIndex < (rowCount = table->rowCount));

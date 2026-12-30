@@ -106,11 +106,11 @@ __forceinline void DrawArrowScroller(char* scroller /* src: GUESS (high) */) {
 // sub_1415c4a80: UI list/scroller render method
 void ImageScroller::Draw() {
     SKD_FN(1415c4a80);
-    int count = this->unk58.size;  // src: GUESS (medium) item count
+    int count = this->images.size;  // src: GUESS (medium) item count
     if (!count)
         return;
 
-    if (this->unk9D) {
+    if (this->showsSingleImage) {
         UIImageLocal img;
 
         UIMenuListNode* node = (UIMenuListNode*)g_pListNode_2;  // src: GUESS (medium) list head
@@ -145,35 +145,35 @@ void ImageScroller::Draw() {
         *(float*)((char*)&img + 0x18) = val;
         sub_1415f5af0((char*)&img);
 
-        int sel = this->unk90;  // src: GUESS (medium) selected index
-        if (sel < (int32_t)this->unk58.size) {
-            void* item = *(void**)((char*)(*(void**)&this->unk58) + (int64_t)sel * 8);  // src: GUESS (medium) selected item
+        int sel = this->selectedIndex;  // src: GUESS (medium) selected index
+        if (sel < (int32_t)this->images.size) {
+            void* item = *(void**)((char*)(*(void**)&this->images) + (int64_t)sel * 8);  // src: GUESS (medium) selected item
             (*(void (**)(void*))(*(uintptr_t*)item + 0x10))(item);
-            sel = this->unk90;
+            sel = this->selectedIndex;
         }
 
-        SetArrowScrollerFlag((char*)this->unkA0, sel != 0);
-        SetArrowScrollerFlag((char*)this->unkB0, (int)this->unk90 != (int32_t)this->unk58.size - 1);
+        SetArrowScrollerFlag((char*)this->leftArrow, sel != 0);
+        SetArrowScrollerFlag((char*)this->rightArrow, (int)this->selectedIndex != (int32_t)this->images.size - 1);
     } else {
-        for (int i = 0; i < count; ++i, count = this->unk58.size) {  // src: GUESS (high) loop index
-            char* entry = *(char**)((char*)(*(void**)&this->unk58) + (int64_t)i * 8);  // src: GUESS (medium) list entry
+        for (int i = 0; i < count; ++i, count = this->images.size) {  // src: GUESS (high) loop index
+            char* entry = *(char**)((char*)(*(void**)&this->images) + (int64_t)i * 8);  // src: GUESS (medium) list entry
             DrawISEntry(entry);
         }
         if (this->unk9C) {
-            int sel = this->unk90;  // src: GUESS (medium) selected index
+            int sel = this->selectedIndex;  // src: GUESS (medium) selected index
             if (sel < count) {
-                char* entry = *(char**)((char*)(*(void**)&this->unk58) + (int64_t)sel * 8);  // src: GUESS (medium) selected entry
+                char* entry = *(char**)((char*)(*(void**)&this->images) + (int64_t)sel * 8);  // src: GUESS (medium) selected entry
                 DrawISEntry(entry);
             }
         }
-        bool flagA = ((uint32_t)((int32_t)this->unk58.size) > 5u) ? this->unkA8 : false;  // src: GUESS (medium) arrow A visibility
-        SetArrowScrollerFlag((char*)this->unkA0, flagA);
-        bool flagB = ((uint32_t)((int32_t)this->unk58.size) > 5u) ? this->unkB8 : false;  // src: GUESS (medium) arrow B visibility
-        SetArrowScrollerFlag((char*)this->unkB0, flagB);
+        bool flagA = ((uint32_t)((int32_t)this->images.size) > 5u) ? this->unkA8 : false;  // src: GUESS (medium) arrow A visibility
+        SetArrowScrollerFlag((char*)this->leftArrow, flagA);
+        bool flagB = ((uint32_t)((int32_t)this->images.size) > 5u) ? this->unkB8 : false;  // src: GUESS (medium) arrow B visibility
+        SetArrowScrollerFlag((char*)this->rightArrow, flagB);
     }
 
-    DrawArrowScroller((char*)this->unkA0);
-    DrawArrowScroller((char*)this->unkB0);
+    DrawArrowScroller((char*)this->leftArrow);
+    DrawArrowScroller((char*)this->rightArrow);
 }
 
 // sub_1415c4db0  name: ImageScroller::GetItemAtPoint  // src: GUESS (confidence: medium) (bounds-checks point against self rect, scans child array at +0x58, writes hit child and index to out)
@@ -181,7 +181,7 @@ void ImageScroller::Draw() {
 // body: MUDCRAB (skyrim/interface/ImageScroller.cpp)
 char ImageScroller::GetItemAtPoint(float* point /* src: GUESS (medium) */, Struct_1415c4db0* out /* src: GUESS (low) */) {
     SKD_FN(1415c4db0);
-    unsigned count = (unsigned)((int32_t)this->unk58.size);  // src: GUESS (medium)
+    unsigned count = (unsigned)((int32_t)this->images.size);  // src: GUESS (medium)
     if (!count)
         return 0;
     if (point[0] > this->right)
@@ -191,22 +191,22 @@ char ImageScroller::GetItemAtPoint(float* point /* src: GUESS (medium) */, Struc
     float pointY = point[1];  // src: GUESS (medium)
     if (pointY > this->bottom || pointY < this->top)
         return 0;
-    if ((count > 5 || this->unk9D) && ((*(unsigned char (**)(void*))(*(char**)this->unkA0 + 0x20))(this->unkA0) || this->unkB0->vf4(point, out))) {
+    if ((count > 5 || this->showsSingleImage) && ((*(unsigned char (**)(void*))(*(char**)this->leftArrow + 0x20))(this->leftArrow) || this->rightArrow->vf4(point, out))) {
         return 1;
     }
-    Struct_1415c4db0_child* child = (Struct_1415c4db0_child*)*(char**)((char*)(*(void**)&this->unk58) + 8ull * this->unk90);  // src: GUESS (medium)
-    if (this->unk9D) {
+    Struct_1415c4db0_child* child = (Struct_1415c4db0_child*)*(char**)((char*)(*(void**)&this->images) + 8ull * this->selectedIndex);  // src: GUESS (medium)
+    if (this->showsSingleImage) {
         out->unk00 = child->unk58;
-        out->unk0C = this->unk90;
+        out->unk0C = this->selectedIndex;
         return 1;
     }
     if ((*(unsigned char (**)(void*, float*, void*))(child->unk00)->unk20)(child, point, out)) {
-        out->unk0C = this->unk90;
+        out->unk0C = this->selectedIndex;
         return 1;
     }
-    for (unsigned index = 0; index < (unsigned)this->unk58.size; ++index) {
-        if ((unsigned)this->unk90 != index) {
-            char* entry = *(char**)((char*)(*(void**)&this->unk58) + 8ull * index);  // src: GUESS (medium)
+    for (unsigned index = 0; index < (unsigned)this->images.size; ++index) {
+        if ((unsigned)this->selectedIndex != index) {
+            char* entry = *(char**)((char*)(*(void**)&this->images) + 8ull * index);  // src: GUESS (medium)
             if ((*(unsigned char (**)(void*, float*, void*))(*(char**)entry + 0x20))(entry, point, out)) {
                 out->unk0C = index;
                 return 1;

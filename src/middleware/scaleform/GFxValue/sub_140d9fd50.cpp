@@ -32,13 +32,13 @@ extern "C" void GASFunctionRefBase_ForEachChild_GC_159d0(char** p, char* pool); 
 
 extern "C" void sub_140d9fd50(Struct_140d84db0* self, GRefCountCollector_323* prcc /* src: GUESS (medium) */) {
     GASObject_ForEachChild_GC_GRefCountBaseGC_323_ReleaseFunctor((long long)self, prcc);
-    GASFunctionRefBase_ForEachChild_GC_159d0((char**)&self->unk78, (char*)prcc);
-    GASFunctionRefBase_ForEachChild_GC_159d0((char**)&self->unk90, (char*)prcc);
-    Struct_140d9fd50_v5* unkA8 = (Struct_140d9fd50_v5*)self->unkA8;
+    GASFunctionRefBase_ForEachChild_GC_159d0((char**)&self->constructorFunction, (char*)prcc);
+    GASFunctionRefBase_ForEachChild_GC_159d0((char**)&self->innerConstructor, (char*)prcc);
+    Struct_140d9fd50_v5* unkA8 = (Struct_140d9fd50_v5*)self->interfaces;
     if (unkA8) {
         unsigned long long unk08 = unkA8->count;
         for (unsigned long long i = 0; i < unk08; ++i) {
-            char* listenerArray = self->unkA8;
+            char* listenerArray = self->interfaces;
             Struct_140d9fd50_v8* object = (Struct_140d9fd50_v8*)((char**)(*(char**)listenerArray))[i];
             if (object) {
                 if ((--object->refCount & 0x3FFFFFF) != 0) {

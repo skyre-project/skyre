@@ -37,11 +37,11 @@ struct _A0x6854232c__FindClosestOpenEdgeFunctor : public BSPathing__EdgeFoundVis
 };
 
 static_assert(sizeof(_A0x6854232c__FindClosestOpenEdgeFunctor) == 0x48, "_A0x6854232c__FindClosestOpenEdgeFunctor layout");
-static_assert(offsetof(_A0x6854232c__FindClosestOpenEdgeFunctor, unk08) == 0x08, "_A0x6854232c__FindClosestOpenEdgeFunctor layout");
+static_assert(offsetof(_A0x6854232c__FindClosestOpenEdgeFunctor, edgeDistancesAllocator) == 0x08, "_A0x6854232c__FindClosestOpenEdgeFunctor layout");
 static_assert(offsetof(_A0x6854232c__FindClosestOpenEdgeFunctor, unk0C) == 0x0C, "_A0x6854232c__FindClosestOpenEdgeFunctor layout");
-static_assert(offsetof(_A0x6854232c__FindClosestOpenEdgeFunctor, unk10) == 0x10, "_A0x6854232c__FindClosestOpenEdgeFunctor layout");
+static_assert(offsetof(_A0x6854232c__FindClosestOpenEdgeFunctor, edgeDistances) == 0x10, "_A0x6854232c__FindClosestOpenEdgeFunctor layout");
 static_assert(offsetof(_A0x6854232c__FindClosestOpenEdgeFunctor, unk18) == 0x18, "_A0x6854232c__FindClosestOpenEdgeFunctor layout");
-static_assert(offsetof(_A0x6854232c__FindClosestOpenEdgeFunctor, unk20) == 0x20, "_A0x6854232c__FindClosestOpenEdgeFunctor layout");
+static_assert(offsetof(_A0x6854232c__FindClosestOpenEdgeFunctor, edgeDistanceCount) == 0x20, "_A0x6854232c__FindClosestOpenEdgeFunctor layout");
 static_assert(offsetof(_A0x6854232c__FindClosestOpenEdgeFunctor, unk24) == 0x24, "_A0x6854232c__FindClosestOpenEdgeFunctor layout");
 static_assert(offsetof(_A0x6854232c__FindClosestOpenEdgeFunctor, closestEdgeIndex) == 0x28, "_A0x6854232c__FindClosestOpenEdgeFunctor layout");
 static_assert(offsetof(_A0x6854232c__FindClosestOpenEdgeFunctor, closestPoint) == 0x30, "_A0x6854232c__FindClosestOpenEdgeFunctor layout");

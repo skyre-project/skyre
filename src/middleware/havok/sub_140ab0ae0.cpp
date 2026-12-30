@@ -16,7 +16,7 @@ extern "C" void* hkClassMember_getStructClass(void*);  // 140ab1030
 extern "C" int hkClass_getObjectSize(void*);  // 140ab1cb0
 extern "C" char DAT_1420bdd60[];
 extern "C" int sub_140ab0ae0(Struct_140cbaa00* p1) {
-    unsigned char unk18 = p1->unk18;
+    unsigned char unk18 = p1->memberType;
     int elementSize = -1;
     int elementCount = 1;
     if (unk18 == 0x13 || unk18 == 0x17) return -1;
@@ -26,7 +26,7 @@ extern "C" int sub_140ab0ae0(Struct_140cbaa00* p1) {
             elementCount = 1;
         else
             elementCount = hkClassMember_getCstyleArraySize(p1);
-        elementSize = ((Struct_140ab0ae0_DAT_1420bdd60_el*)g_hkClassMember_TypeProperties)[(unsigned long long)p1->unk19].unk00;
+        elementSize = ((Struct_140ab0ae0_DAT_1420bdd60_el*)g_hkClassMember_TypeProperties)[(unsigned long long)p1->memberSubtype].unk00;
         return elementSize * elementCount;
     }
     if (unk18 == 0x19) {

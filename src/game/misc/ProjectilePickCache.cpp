@@ -27,9 +27,9 @@ struct DtorBody_140804d10 : DtorBase_140804d10 {
     ~DtorBody_140804d10() noexcept {
         ProjectilePickCache* self = (ProjectilePickCache*)this;
         (*(void**)self) = ProjectilePickCache_vftable;
-        char* block = (char*)self->unk10;  // src: GUESS (medium)
+        char* block = (char*)self->shapeBuffer;  // src: GUESS (medium)
         if (block) {
-            int blockSize = self->unk18;  // src: GUESS (medium)
+            int blockSize = self->shapeBufferSize;  // src: GUESS (medium)
             hkMemoryRouter* tlsArena = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
             int roundedSize = ((unsigned)blockSize + 0x7f) & 0xffffff80u;  // src: GUESS (low)
             int alignedSize = ((unsigned)roundedSize + 0xf) & 0xfffffff0u;  // src: GUESS (low)
@@ -39,8 +39,8 @@ struct DtorBody_140804d10 : DtorBase_140804d10 {
                 tlsArena->stack.cur = block;
         }
         // clear the block state
-        self->unk10 = 0;
-        self->unk18 = 0;
+        self->shapeBuffer = 0;
+        self->shapeBufferSize = 0;
     }
 };
 }

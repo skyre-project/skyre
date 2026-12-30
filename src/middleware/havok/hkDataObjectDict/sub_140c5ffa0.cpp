@@ -26,7 +26,7 @@ extern "C" void* sub_140c5ffa0(hkDataObjectDict* self /* src: LE_MAP */, Opaque_
         v = ((void* (*)(void*))hkString_strDup_a5e80)(value);
     else
         v = 0;
-    char* result = (char*)self->unk18;
+    char* result = (char*)self->memberEntries;
     ((Struct_140c5ffa0_result_el*)result)[(long long)tmp.idx].unk08 = v;
     return result;
 }

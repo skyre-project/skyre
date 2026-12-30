@@ -48,12 +48,12 @@ struct SandBoxActorPackageData : public ActorPackageData {
     int32_t currentActivity;                  // 0C  std::int32_t  // src: GUESS (confidence: medium) (set in PickProcedure from the chosen place; -1 none; picks the procedure in ProcessSandBox)
     int32_t activityDuration;                 // 10  std::int32_t  // src: GUESS (confidence: high) (set from ComputeRandomSandboxSubProcessDuration; compared with elapsed game time)
     uint32_t locationHandle;                  // 14  std::uint32_t  // src: GUESS (confidence: high) (InitLocation stores the package location's ref handle here; it centers the place search)
-    int64_t unk18;                            // 18  std::int64_t
+    int64_t activityStartHour;                // 18  std::int64_t  // src: GUESS (confidence: low) (hour compared with the calendar hour to get elapsed time)
     uint32_t nextLocationTime;                // 20  std::uint32_t  // src: GUESS (confidence: medium) (appTimer plus patrol idle time; MoveToNextLocation moves to linked ref once passed)
     unsigned char _pad_24[0x4];
     clib::BSTArray<void> foundPlaces;         // 28  BSTArray<void>  // src: GUESS (confidence: medium) (array filled by ScanWorld; PickProcedure weighs its entries and picks one)
     int32_t nextScanTime;                     // 40  std::int32_t  // src: GUESS (confidence: high) (PickProcedure calls ScanWorld once appTimer reaches it, then sets a random later time)
-    uint32_t unk44;                           // 44  std::uint32_t
+    uint32_t activityFlags;                   // 44  std::uint32_t  // src: GUESS (confidence: medium) (four flag bytes: activity finished, then food and seat availability)
     uint8_t unk48[4];                         // 48  std::uint8_t [0x4]
     uint32_t targetObjectHandle;              // 4C  std::uint32_t  // src: GUESS (confidence: high) (object picked in PickProcedure, marker reserved; freed by ReleaseTargetObject)
     uint8_t targetMarkerIndex;                // 50  std::uint8_t  // src: GUESS (confidence: high) (furniture marker passed to SetMarkerReserved for the target object; 0x7F is none)
@@ -95,11 +95,11 @@ static_assert(offsetof(SandBoxActorPackageData, procedureState) == 0x08, "SandBo
 static_assert(offsetof(SandBoxActorPackageData, currentActivity) == 0x0C, "SandBoxActorPackageData layout");
 static_assert(offsetof(SandBoxActorPackageData, activityDuration) == 0x10, "SandBoxActorPackageData layout");
 static_assert(offsetof(SandBoxActorPackageData, locationHandle) == 0x14, "SandBoxActorPackageData layout");
-static_assert(offsetof(SandBoxActorPackageData, unk18) == 0x18, "SandBoxActorPackageData layout");
+static_assert(offsetof(SandBoxActorPackageData, activityStartHour) == 0x18, "SandBoxActorPackageData layout");
 static_assert(offsetof(SandBoxActorPackageData, nextLocationTime) == 0x20, "SandBoxActorPackageData layout");
 static_assert(offsetof(SandBoxActorPackageData, foundPlaces) == 0x28, "SandBoxActorPackageData layout");
 static_assert(offsetof(SandBoxActorPackageData, nextScanTime) == 0x40, "SandBoxActorPackageData layout");
-static_assert(offsetof(SandBoxActorPackageData, unk44) == 0x44, "SandBoxActorPackageData layout");
+static_assert(offsetof(SandBoxActorPackageData, activityFlags) == 0x44, "SandBoxActorPackageData layout");
 static_assert(offsetof(SandBoxActorPackageData, unk48) == 0x48, "SandBoxActorPackageData layout");
 static_assert(offsetof(SandBoxActorPackageData, targetObjectHandle) == 0x4C, "SandBoxActorPackageData layout");
 static_assert(offsetof(SandBoxActorPackageData, targetMarkerIndex) == 0x50, "SandBoxActorPackageData layout");

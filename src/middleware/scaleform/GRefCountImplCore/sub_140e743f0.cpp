@@ -13,6 +13,6 @@ extern "C" void sub_140e743f0(char** object /* src: GUESS (low) */, long long he
         HashMap_SetCapacity(object, heap, 8);
         return;
     }
-    if (t->unk00 * 5 > (t->unk08 + 1) * 4)
-        HashMap_SetCapacity(object, heap, (t->unk08 + 1) * 2);
+    if (t->entryCount * 5 > (t->sizeMask + 1) * 4)
+        HashMap_SetCapacity(object, heap, (t->sizeMask + 1) * 2);
 }

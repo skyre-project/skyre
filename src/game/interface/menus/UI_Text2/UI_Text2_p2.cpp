@@ -16,14 +16,14 @@ UI_Text2* UI_Text2::Construct(unsigned long long* str /* src: GUESS (medium) */)
     UI_Text2* base = this;  // src: GUESS (medium)
     this->Init();
     *(void**)base = UI_Text2_vftable;
-    if ((unsigned long long*)&base->unk58 != str) {
+    if ((unsigned long long*)&base->text != str) {
         const void* src_data = str;  // src: GUESS (medium)
         if (str[3] >= 0x10)  // heap-allocated when capacity >= 16 (SSO buffer)
             src_data = (const void*)*str;
-        std_string_assign_0d1b0(&base->unk58, src_data, str[2]);
+        std_string_assign_0d1b0(&base->text, src_data, str[2]);
     }
-    if (base->unkE0)
-        BSStringUtil_ToUpperUTF8(&base->unk58, &base->unk78);
+    if (base->isUpperCase)
+        BSStringUtil_ToUpperUTF8(&base->text, &base->upperCaseText);
     unsigned long long capacity = str[3];  // src: GUESS (medium)
     if (capacity >= 0x10) {
         unsigned long long heap_ptr = *str;  // src: GUESS (medium)

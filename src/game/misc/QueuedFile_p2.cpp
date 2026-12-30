@@ -19,9 +19,9 @@ QueuedFile* QueuedFile::Construct_140fc7900(unsigned char priority /* src: GUESS
     this->refCount = 0;
     _ReadWriteBarrier();
     this->taskState = 0;
-    *(uint64_t*)&this->unk10 = 0;
+    *(uint64_t*)&this->priority = 0;
     _InterlockedIncrement(&g_QueuedReference_AttachDistant3D_data);
-    *(uint64_t*)&this->unk10 = (unsigned long long)priority * 0x10000 + (*(uint64_t*)&this->unk10 & 0xffffffffff00ffffULL);
+    *(uint64_t*)&this->priority = (unsigned long long)priority * 0x10000 + (*(uint64_t*)&this->priority & 0xffffffffff00ffffULL);
     *(void**)this = vtbl_141a691a0;
     this->parent = nullptr;
     this->children = 0;

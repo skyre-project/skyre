@@ -31,17 +31,17 @@ void hkReferencedObject::AddReference() {
     SKD_FN(140aa26b0);
     if ((short)this->memSizeAndFlags == 0) return;
     Struct_140aa26b0* g = (Struct_140aa26b0*)hkSingleton_hkReferencedObjectLock_s_instance;
-    if (g->unk10 == 1 && (int)(long long)TlsGetValue(hkReferencedObjectLock_s_lockedAll) != 0x23df4554) {
+    if (g->lockMode == 1 && (int)(long long)TlsGetValue(hkReferencedObjectLock_s_lockedAll) != 0x23df4554) {
         if ((int)(long long)TlsGetValue(hkReferencedObjectLock_s_lockedAll) == 0x23df4554) {
-            g->unk14 += 1;
+            g->lockCount += 1;
         } else {
             EnterCriticalSection((char*)((Struct_140aa26b0_g*)g)->unk28);
-            g->unk14 = 1;
+            g->lockCount = 1;
             TlsSetValue(hkReferencedObjectLock_s_lockedAll, (void*)0x23df4554);
         }
         *(short*)&this->referenceCount += 1;
-        g->unk14 -= 1;
-        if (g->unk14 > 0) return;
+        g->lockCount -= 1;
+        if (g->lockCount > 0) return;
         TlsSetValue(hkReferencedObjectLock_s_lockedAll, 0);
         LeaveCriticalSection((char*)((Struct_140aa26b0_g*)g)->unk28);
         return;

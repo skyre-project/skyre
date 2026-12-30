@@ -37,11 +37,11 @@ struct _A0x6854232c__SortIntersectingEdgesFunctor : public BSPathing__EdgeFoundV
 };
 
 static_assert(sizeof(_A0x6854232c__SortIntersectingEdgesFunctor) == 0x48, "_A0x6854232c__SortIntersectingEdgesFunctor layout");
-static_assert(offsetof(_A0x6854232c__SortIntersectingEdgesFunctor, unk08) == 0x08, "_A0x6854232c__SortIntersectingEdgesFunctor layout");
+static_assert(offsetof(_A0x6854232c__SortIntersectingEdgesFunctor, edgeDistancesAllocator) == 0x08, "_A0x6854232c__SortIntersectingEdgesFunctor layout");
 static_assert(offsetof(_A0x6854232c__SortIntersectingEdgesFunctor, unk0C) == 0x0C, "_A0x6854232c__SortIntersectingEdgesFunctor layout");
-static_assert(offsetof(_A0x6854232c__SortIntersectingEdgesFunctor, unk10) == 0x10, "_A0x6854232c__SortIntersectingEdgesFunctor layout");
+static_assert(offsetof(_A0x6854232c__SortIntersectingEdgesFunctor, edgeDistances) == 0x10, "_A0x6854232c__SortIntersectingEdgesFunctor layout");
 static_assert(offsetof(_A0x6854232c__SortIntersectingEdgesFunctor, unk18) == 0x18, "_A0x6854232c__SortIntersectingEdgesFunctor layout");
-static_assert(offsetof(_A0x6854232c__SortIntersectingEdgesFunctor, unk20) == 0x20, "_A0x6854232c__SortIntersectingEdgesFunctor layout");
+static_assert(offsetof(_A0x6854232c__SortIntersectingEdgesFunctor, edgeDistanceCount) == 0x20, "_A0x6854232c__SortIntersectingEdgesFunctor layout");
 static_assert(offsetof(_A0x6854232c__SortIntersectingEdgesFunctor, unk24) == 0x24, "_A0x6854232c__SortIntersectingEdgesFunctor layout");
 static_assert(offsetof(_A0x6854232c__SortIntersectingEdgesFunctor, sortedEdges) == 0x28, "_A0x6854232c__SortIntersectingEdgesFunctor layout");
 static_assert(offsetof(_A0x6854232c__SortIntersectingEdgesFunctor, origin) == 0x30, "_A0x6854232c__SortIntersectingEdgesFunctor layout");

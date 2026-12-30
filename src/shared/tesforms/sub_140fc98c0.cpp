@@ -134,11 +134,11 @@ extern "C" void sub_140fc98c0(BSQueuedResourceCollectionBase* self /* src: GUESS
     long long hashBuf[2];  // src: GUESS (medium) hash key of fullPath
     BSResource_ID_ctor(hashBuf, fullPath);
 
-    int bucket = *(int*)&self->unk10 >> 16;  // src: GUESS (medium)
+    int bucket = *(int*)&self->priority >> 16;  // src: GUESS (medium)
     Struct_140197870* mgr = (Struct_140197870*)BSResource_EntryDB_BSModelDB_D_pInstance;
     void* entry = nullptr;  // src: GUESS (medium)
-    if (BSResource_EntryDB_GetOrCreateEntry_0bd20(&mgr->unkD0, hashBuf, &entry, 0)) {
-        int res = MeshRequestQueue_QueueRequest(&mgr->unkD0, nullptr, entry, &owner.p, (unsigned char)bucket, desc);  // src: GUESS (medium)
+    if (BSResource_EntryDB_GetOrCreateEntry_0bd20(&mgr->entryDatabase, hashBuf, &entry, 0)) {
+        int res = MeshRequestQueue_QueueRequest(&mgr->entryDatabase, nullptr, entry, &owner.p, (unsigned char)bucket, desc);  // src: GUESS (medium)
         if (res == 6) {
             BSResource_IEntryDB_QRequestQueuedCB_instance();
             FixedStr fs(fullPath);  // src: GUESS (medium)

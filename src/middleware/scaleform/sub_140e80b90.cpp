@@ -5,25 +5,25 @@ extern "C" void GArrayPagedBase_allocatePage_81170(void* s, unsigned long long p
 
 extern "C" long long sub_140e80b90(void** self, unsigned int word /* src: GUESS (medium) */) {
     Struct_140e7f1b0* object = (Struct_140e7f1b0*)*self;
-    unsigned long long unk00 = object->unk00;
+    unsigned long long unk00 = object->size;
     unsigned long long pageIndex = unk00 >> 12;
-    if (pageIndex >= object->unk08) {
+    if (pageIndex >= object->pageCount) {
         GArrayPagedBase_allocatePage_81170(object, unk00 >> 12);
-        unk00 = object->unk00;
+        unk00 = object->size;
     }
-    *(unsigned char*)((unk00 & 0xfff) + ((unsigned long long*)object->unk18)[pageIndex]) = word;
-    ++object->unk00;
+    *(unsigned char*)((unk00 & 0xfff) + ((unsigned long long*)object->pages)[pageIndex]) = word;
+    ++object->size;
 
     Struct_140e7f1b0* secondStream = (Struct_140e7f1b0*)*self;
     unsigned int highByte = word >> 8;
-    unsigned long long streamSize = secondStream->unk00;
+    unsigned long long streamSize = secondStream->size;
     unsigned long long secondPage = streamSize >> 12;
-    if (secondPage >= secondStream->unk08) {
+    if (secondPage >= secondStream->pageCount) {
         GArrayPagedBase_allocatePage_81170(secondStream, streamSize >> 12);
-        streamSize = secondStream->unk00;
+        streamSize = secondStream->size;
     }
-    long long result = ((long long*)secondStream->unk18)[secondPage];
+    long long result = ((long long*)secondStream->pages)[secondPage];
     *(unsigned char*)((streamSize & 0xfff) + result) = highByte;
-    ++secondStream->unk00;
+    ++secondStream->size;
     return result;
 }

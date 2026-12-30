@@ -54,8 +54,8 @@ extern "C" long long sub_1405b2cd0(Struct_140571400* movieObject /* src: GUESS (
     s2.flags = 0;
     Struct_140571400* p = movieObject;
 
-    GFxValue_ObjectInterface_GetMember(movieObject->unk00, (VObj*)movieObject->unk10, str_contentId, (char*)&s2, ((p->unk08 & 0x8f) == 8));
-    GFxValue_ObjectInterface_GetMember(movieObject->unk00, (VObj*)movieObject->unk10, str_reportSyncing, (char*)&s1, ((p->unk08 & 0x8f) == 8));
+    GFxValue_ObjectInterface_GetMember(movieObject->objectInterface, (VObj*)movieObject->payload, str_contentId, (char*)&s2, ((p->typeFlags & 0x8f) == 8));
+    GFxValue_ObjectInterface_GetMember(movieObject->objectInterface, (VObj*)movieObject->payload, str_reportSyncing, (char*)&s1, ((p->typeFlags & 0x8f) == 8));
 
     if ((s2.flags & 0x8f) == 4 && ((s1.flags & 0x8f) != 2 || !(char)s1.extra)) {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -80,12 +80,12 @@ extern "C" long long sub_1405b2cd0(Struct_140571400* movieObject /* src: GUESS (
             *(void**)modConfirmCallback = ModManager_ReportMod_ConfirmCallback_vftable;
             char* unk10 = (char*)&modConfirmCallback->reportModObjectInterface;
             modConfirmCallback->reportModObjectInterface = 0;
-            modConfirmCallback->reportModType = (int)p->unk08;
-            modConfirmCallback->unk20 = movieObject->unk10;
-            if ((p->unk08 & 0x40) != 0) {
-                Struct_140cf5a40* context = movieObject->unk00;
-                *(long long*)unk10 = (long long)movieObject->unk00;
-                GFxValue_ObjectInterface_ObjectAddRef(context, unk10, (int*)movieObject->unk10);
+            modConfirmCallback->reportModType = (int)p->typeFlags;
+            modConfirmCallback->unk20 = movieObject->payload;
+            if ((p->typeFlags & 0x40) != 0) {
+                Struct_140cf5a40* context = movieObject->objectInterface;
+                *(long long*)unk10 = (long long)movieObject->objectInterface;
+                GFxValue_ObjectInterface_ObjectAddRef(context, unk10, (int*)movieObject->payload);
             }
         } else {
             messageMemory = 0;

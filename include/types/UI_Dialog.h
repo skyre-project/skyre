@@ -47,12 +47,12 @@ struct UI_Dialog : public UI_element2 {
     unsigned char _pad_59[0x7];
     uint64_t unk60;                           // 60  std::uint64_t
     uint64_t unk68;                           // 68  std::uint64_t
-    uint64_t unk70;                           // 70  std::uint64_t
-    uint64_t unk78;                           // 78  std::uint64_t
-    int32_t unk80;                            // 80  std::int32_t
+    uint64_t leftArrow;                       // 70  std::uint64_t  // src: GUESS (confidence: medium) (image placed left of the selected button)
+    uint64_t rightArrow;                      // 78  std::uint64_t  // src: GUESS (confidence: medium) (image placed right of the selected button)
+    int32_t selectedIndex;                    // 80  std::int32_t  // src: GUESS (confidence: medium) (index of the selected button, minus one for none)
     unsigned char _pad_84[0x4];
-    void* unk88;                              // 88
-    int64_t unk90;                            // 90  std::int64_t
+    void* buttonsBegin;                       // 88  // src: GUESS (confidence: medium) (start of the button pointer list)
+    int64_t buttonsEnd;                       // 90  std::int64_t  // src: GUESS (confidence: medium) (end of the button pointer list)
     uint64_t unk98;                           // 98  std::uint64_t
     uint8_t unkA0;                            // A0  std::uint8_t
     unsigned char _pad_A1[0x7];
@@ -82,10 +82,10 @@ static_assert(offsetof(UI_Dialog, unk50) == 0x50, "UI_Dialog layout");
 static_assert(offsetof(UI_Dialog, unk58) == 0x58, "UI_Dialog layout");
 static_assert(offsetof(UI_Dialog, unk60) == 0x60, "UI_Dialog layout");
 static_assert(offsetof(UI_Dialog, unk68) == 0x68, "UI_Dialog layout");
-static_assert(offsetof(UI_Dialog, unk70) == 0x70, "UI_Dialog layout");
-static_assert(offsetof(UI_Dialog, unk78) == 0x78, "UI_Dialog layout");
-static_assert(offsetof(UI_Dialog, unk80) == 0x80, "UI_Dialog layout");
-static_assert(offsetof(UI_Dialog, unk88) == 0x88, "UI_Dialog layout");
-static_assert(offsetof(UI_Dialog, unk90) == 0x90, "UI_Dialog layout");
+static_assert(offsetof(UI_Dialog, leftArrow) == 0x70, "UI_Dialog layout");
+static_assert(offsetof(UI_Dialog, rightArrow) == 0x78, "UI_Dialog layout");
+static_assert(offsetof(UI_Dialog, selectedIndex) == 0x80, "UI_Dialog layout");
+static_assert(offsetof(UI_Dialog, buttonsBegin) == 0x88, "UI_Dialog layout");
+static_assert(offsetof(UI_Dialog, buttonsEnd) == 0x90, "UI_Dialog layout");
 static_assert(offsetof(UI_Dialog, unk98) == 0x98, "UI_Dialog layout");
 static_assert(offsetof(UI_Dialog, unkA0) == 0xA0, "UI_Dialog layout");

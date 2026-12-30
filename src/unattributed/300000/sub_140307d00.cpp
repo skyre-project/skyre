@@ -6,23 +6,23 @@ extern "C" void BSSimpleList_WeatherEntry_RemoveAll(void*, void*, void*);  // 14
 
 extern "C" void sub_140307d00(Struct_140307d00* head /* src: GUESS (low) */) {
     Struct_140307d00* node;  // src: GUESS (medium)
-    for (node = head; node; node = node->unk08) {
-        if (!node->unk00)
+    for (node = head; node; node = node->next) {
+        if (!node->item)
             break;
         // first list: release each node's payload (size 8)
-        operator_delete_sized(node->unk00, 8);
+        operator_delete_sized(node->item, 8);
     }
-    long long pending = (long long)head->unk08;  // src: GUESS (medium)
-    for (; pending; *(long long*)& head->unk08 = pending) {
+    long long pending = (long long)head->next;  // src: GUESS (medium)
+    for (; pending; *(long long*)& head->next = pending) {
         Struct_140307d00* link = (Struct_140307d00*)(pending + 8);  // src: GUESS (medium)
-        pending = (long long)link->unk00;
-        link->unk00 = 0;
-        long long owner = (long long)head->unk08;  // src: GUESS (medium)
+        pending = (long long)link->item;
+        link->item = 0;
+        long long owner = (long long)head->next;  // src: GUESS (medium)
         if (owner) {
             // ClearLinkedList (sub_140309f90) before releasing the owner block (size 16)
             BSSimpleList_WeatherEntry_RemoveAll((void*)owner, 0, 0);
             operator_delete_sized((void*)owner, 16);
         }
     }
-    head->unk00 = 0;
+    head->item = 0;
 }

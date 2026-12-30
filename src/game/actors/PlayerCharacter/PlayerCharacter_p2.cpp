@@ -1098,7 +1098,7 @@ bool PlayerCharacter::CenterOnCell(char* form /* src: GUESS (medium) */, char* t
             SetZoneAttachDetachTimes(cell->unk220);
             target = (Struct_1401a4170*)TESWorldSpace_LoadCell((char*)cell, x, y);
         }
-    } else if (!(target->unk40 & 1)) {
+    } else if (!(target->cellFlags & 1)) {
         Struct_140742df0_cell* cell = (Struct_140742df0_cell*)target->unk128;
         if (cell) {
             int x;  // src: GUESS (low) cell coords out
@@ -1112,7 +1112,7 @@ bool PlayerCharacter::CenterOnCell(char* form /* src: GUESS (medium) */, char* t
     if (!target)
         return false;
     Main_bGameSystemsShouldUpdate = 1;
-    if (target->unk40 & 1)
+    if (target->cellFlags & 1)
         SetZoneAttachDetachTimes(TESObjectCELL_CalculateEncounterZone((char*)target));
     float inBounds[3];  // src: GUESS (medium) bounds copied from default vector
     inBounds[0] = NiPoint3_ZERO[0];
@@ -1141,7 +1141,7 @@ bool PlayerCharacter::CenterOnCell(char* form /* src: GUESS (medium) */, char* t
     this->queuedTargetLoc.angle.y = inBounds[1];
     this->queuedTargetLoc.angle.z = inBounds[2];
     this->queuedTargetLoc.resetWeather = 1;
-    if (target->unk40 & 1)
+    if (target->cellFlags & 1)
         *(char**)&this->queuedTargetLoc.interior = (char*)target;
     else
         *(char**)&this->queuedTargetLoc.world = (char*)target->unk128;
@@ -2026,23 +2026,23 @@ __forceinline void ChangeLocation(PlayerCharacter* player, BGSLocation* location
 
 // An object of the player's own that hangs in the model of the cell
 __forceinline void MoveObject(PlayerCharacter* player, TESObjectCELL* cell) {
-    if (!player->unk738)
+    if (!player->cellAttachedModel)
         return;
     NiNode* const model = (NiNode*)TESObjectCELL_Get3D(cell);
     NiNode* const second = model && model->children.size > 1 ? ((NiNode**)model->children.data)[1] : nullptr;
-    second->AttachChild((NiAVObject*)player->unk738, true);
+    second->AttachChild((NiAVObject*)player->cellAttachedModel, true);
 }
 
 __forceinline void RemoveObject(PlayerCharacter* player) {
-    NiAVObject* const object = (NiAVObject*)player->unk738;
+    NiAVObject* const object = (NiAVObject*)player->cellAttachedModel;
     if (!object)
         return;
     if (object->parent)
         object->parent->DetachChild2(object);
-    NiAVObject* const held = (NiAVObject*)player->unk738;
+    NiAVObject* const held = (NiAVObject*)player->cellAttachedModel;
     if (!held)
         return;
-    player->unk738 = nullptr;
+    player->cellAttachedModel = nullptr;
     refs::Release(static_cast<NiRefObject*>(held));
 }
 
@@ -3176,9 +3176,9 @@ void PlayerCharacter::ApplyAutoAimActor(Projectile* projectile /* src: GUESS (lo
     origin.y = srcPos[1];
     origin.z = srcPos[2];
 
-    if (((Struct_140777c00_DAT_1431a5720*)VATS_pInstance)->mode == 4 && procCtx && procCtx->unk0C != 0) {
+    if (((Struct_140777c00_DAT_1431a5720*)VATS_pInstance)->mode == 4 && procCtx && procCtx->targetHandle != 0) {
         RefGuard tmpRef;  // src: GUESS (low)
-        BSPointerHandleManagerInterface_GetSmartPointer(&procCtx->unk0C, &tmpRef.p);
+        BSPointerHandleManagerInterface_GetSmartPointer(&procCtx->targetHandle, &tmpRef.p);
         targetRef.Assign(tmpRef.p);
         if (targetRef.p) {
             hasTarget = true;
@@ -3220,7 +3220,7 @@ void PlayerCharacter::ApplyAutoAimActor(Projectile* projectile /* src: GUESS (lo
             if (projectile) {
                 uint32_t* pHandle = (uint32_t*)projectile->aimTargetHandle;
                 if (pHandle) {
-                    *pHandle = procCtx->unk0C;
+                    *pHandle = procCtx->targetHandle;
                 }
             }
             dz = tz - origin.z;
@@ -3426,7 +3426,7 @@ clamp_turn:
         if (hasTarget) {
             if (proc) {
                 Struct_140289810* subProc = (Struct_140289810*)proc->weaponData.rangedData;
-                uint8_t state = subProc ? subProc->unk18 : g_BGSProjectile_GetPreCloneCount_flag;
+                uint8_t state = subProc ? subProc->projectileCount : g_BGSProjectile_GetPreCloneCount_flag;
                 if (state > 1u) {
                     float offYaw = projectile ? *(float*)&projectile->spreadAngles : 0.0f;
                     float mult = fVatsShotgunSpreadRatio;

@@ -901,18 +901,18 @@ void CombatState::Update() {
     SKD_FN(140855c70);
     Struct_140855c70* self /* src: GUESS (high) (Actor-shaped object, offsets not in headers) */ = (Struct_140855c70*)this;
     float now = (*(float*)&AITimer_fTimer);  // src: GUESS (medium) (current game time)
-    if (now - self->unkA4 > self->combatStrengthUpdateTime) {
+    if (now - self->lastStrengthUpdateTime > self->combatStrengthUpdateTime) {
         sub_140856ac0(self);
         float nextDelay = fCombatStrengthUpdateTime;  // src: GUESS (medium) (reset interval)
-        self->unkA4 = (*(float*)&AITimer_fTimer);
+        self->lastStrengthUpdateTime = (*(float*)&AITimer_fTimer);
         self->combatStrengthUpdateTime = nextDelay;
         now = (*(float*)&AITimer_fTimer);
     }
 
-    if (now - self->unkAC > self->combatThreatRatioUpdateTime) {
+    if (now - self->lastThreatRatioUpdateTime > self->combatThreatRatioUpdateTime) {
         CombatState_UpdateThreatRatio(self);
         float nextDelay = fCombatThreatRatioUpdateTime;  // src: GUESS (medium) (reset interval)
-        self->unkAC = (*(float*)&AITimer_fTimer);
+        self->lastThreatRatioUpdateTime = (*(float*)&AITimer_fTimer);
         self->combatThreatRatioUpdateTime = nextDelay;
         now = (*(float*)&AITimer_fTimer);
     }
@@ -921,7 +921,7 @@ void CombatState::Update() {
     if (now - lastUpdate > fCombatThreatUpdateTimeMin) {
         Struct_140855c70_mgr* mgr = (Struct_140855c70_mgr*)((Struct_140855c70_DAT_143254a78*)pCombatManager)->threatMap;  // src: GUESS (medium) (manager singleton)
         if (mgr->lastChangeTime > lastUpdate || (now - lastUpdate) > self->combatThreatUpdateTimeMax) {
-            CombatController* owner = (CombatController*)self->unk98;  // src: GUESS (medium) (owning actor ref) [retyped owner -> CombatController: GUESS (confidence: medium), read off the code]
+            CombatController* owner = (CombatController*)self->combatController;  // src: GUESS (medium) (owning actor ref) [retyped owner -> CombatController: GUESS (confidence: medium), read off the code]
             char* target;  // src: GUESS (medium) (resolved target ref)
             unsigned int h;  // src: GUESS (medium) (target handle)
             if (owner->cacheCount != 0) {
@@ -961,7 +961,7 @@ void CombatState::Update() {
                             unsigned int foundIdx = 0xFFFFFFFF;  // src: GUESS (low) (match index, -1 = none)
                             unsigned int curIdx = 0;  // src: GUESS (low) (current list index)
                             if (curCount == 0) {
-                                self->unk68 = (*(float*)&AITimer_fTimer);
+                                self->lastThreatListChangeTime = (*(float*)&AITimer_fTimer);
                                 break;
                             }
                             do {
@@ -974,7 +974,7 @@ void CombatState::Update() {
                             } while (curIdx < curCount);
 
                             if (foundIdx == 0xFFFFFFFF) {
-                                self->unk68 = (*(float*)&AITimer_fTimer);
+                                self->lastThreatListChangeTime = (*(float*)&AITimer_fTimer);
                                 break;
                             }
                             if (++newIdx >= newCount)
@@ -982,7 +982,7 @@ void CombatState::Update() {
                         }
                     }
                 } else {
-                    self->unk68 = (*(float*)&AITimer_fTimer);
+                    self->lastThreatListChangeTime = (*(float*)&AITimer_fTimer);
                 }
 
                 BSTArray_CopyRefCountedElements((char*)&threatArray, (char*)&self->unk50);
@@ -995,7 +995,7 @@ void CombatState::Update() {
     }
 
     if (now - self->unk34 > self->unk38) {
-        CombatController* owner = (CombatController*)self->unk98;  // src: GUESS (medium) (owning actor ref)
+        CombatController* owner = (CombatController*)self->combatController;  // src: GUESS (medium) (owning actor ref)
         char* target;  // src: GUESS (medium) (resolved target ref)
         unsigned int h;  // src: GUESS (medium) (target handle)
         if (owner->cacheCount != 0) {
@@ -1016,7 +1016,7 @@ void CombatState::Update() {
             ((bool (*)(unsigned* handle, char** out))BSPointerHandleManagerInterface_GetSmartPointer_676c0)(&handlePair2.handle, &resolvedRef2);
             refGuard2.p = resolvedRef2;
             target = resolvedRef2;
-            owner = (CombatController*)self->unk98;
+            owner = (CombatController*)self->combatController;
         }
         volatile char* keepAlive2 = target;  // src: GUESS (low) (keeps target live)
         (void)keepAlive2;
@@ -1033,7 +1033,7 @@ void CombatState::Update() {
             self->unk34 = (*(float*)&AITimer_fTimer);
             self->unk38 = delay;
         } else {
-            CombatDialogueManager_StartDialogue_16f90(pCombatDialogueManager, (long long)*(char**)&self->unk98, 3, 0x24, 0);
+            CombatDialogueManager_StartDialogue_16f90(pCombatDialogueManager, (long long)*(char**)&self->combatController, 3, 0x24, 0);
         }
     }
 }
@@ -1096,7 +1096,7 @@ void CombatState::TargetChanged() {
                 if (*flagsPtr) {
                     *(char*)&self->hasLOS = stateEntry->hasLOS;
                     char stateFlag = stateEntry->has360LOS;  // src: GUESS (low)
-                    ((CombatState*)self)->unk09 = stateFlag;
+                    ((CombatState*)self)->targetAllAroundLOS = stateFlag;
                     self->losValue = stateEntry->losValue;
                     if (stateFlag) {
                         self->lastSeenTime = (*(float*)&AITimer_fTimer);
@@ -1162,7 +1162,7 @@ void CombatState::UpdateThreatRatio() {
     SKD_FN(140856b90);
     Struct_140855c70* self /* src: GUESS (medium) */ = (Struct_140855c70*)this;
     RefRel guard = {0};  // src: GUESS (medium) -- releases the ref taken from the handle
-    Struct_140856ac0* process = (Struct_140856ac0*)*(char**)&self->unk98;  // src: GUESS (low)
+    Struct_140856ac0* process = (Struct_140856ac0*)*(char**)&self->combatController;  // src: GUESS (low)
     Actor* target;  // src: GUESS (medium)
     unsigned handleBits;  // src: GUESS (low)
     Actor* resolved = 0;  // src: GUESS (medium) (actor resolved from the handle)
@@ -1187,7 +1187,7 @@ void CombatState::UpdateThreatRatio() {
         *(unsigned*)self = 0x42C80000u;
         if ((*(float*)&AITimer_fTimer) - self->unk28 < 120.0f &&
             static_cast<ActorValueOwner&>(*target).GetActorValue(0) != 3.0f) {
-            CombatGroup* node = (CombatGroup*)*(char**)(*(char**)&self->unk98);  // src: GUESS (low)
+            CombatGroup* node = (CombatGroup*)*(char**)(*(char**)&self->combatController);  // src: GUESS (low)
             float distance = _mm_cvtss_f32(CombatGroup_GetMemberCombatStrength(node, target));  // src: GUESS (medium)
             CombatGroup_UpdateCombatStrength(node);
             float speed = node->targetCombatStrength;  // src: GUESS (medium)
@@ -1335,11 +1335,11 @@ void CombatState::SaveGame(BGSSaveGameBuffer* saveBuf /* src: GUESS (medium) */)
 void CombatState::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     SKD_FN(140857470);
     Struct_140857470_self* self /* src: GUESS (medium) */ = (Struct_140857470_self*)this;
-    ReadBytes((char*)stream, ((unsigned char*)&((CombatState*)self)->unk05), 1, 1);
+    ReadBytes((char*)stream, ((unsigned char*)&((CombatState*)self)->isTargetDetected), 1, 1);
     ReadBytes((char*)stream, ((unsigned char*)&((CombatState*)self)->unk06), 1, 1);
-    ReadBytes((char*)stream, ((unsigned char*)&((CombatState*)self)->unk07), 1, 1);
+    ReadBytes((char*)stream, ((unsigned char*)&((CombatState*)self)->isTargetVisible), 1, 1);
     ReadBytes((char*)stream, ((unsigned char*)&((CombatState*)self)->targetLOS), 1, 1);
-    ReadBytes((char*)stream, ((unsigned char*)&((CombatState*)self)->unk09), 1, 1);
+    ReadBytes((char*)stream, ((unsigned char*)&((CombatState*)self)->targetAllAroundLOS), 1, 1);
     ReadBytes((char*)stream, ((unsigned char*)&((CombatState*)self)->unk0A), 1, 1);
     ReadBytes((char*)stream, ((unsigned char*)&((CombatState*)self)->unk0C), 4, 4);
     ReadBytes((char*)stream, ((unsigned char*)&((CombatState*)self)->targetLastSeenLocationX), 0xC, 4);
@@ -1355,7 +1355,7 @@ void CombatState::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) 
     AITimeStamp_LoadGame(&((CombatState*)self)->unk1C, stream);
     AITimeStamp_LoadGame(&((CombatState*)self)->targetLastDetectedTimeStamp, stream);
     AITimeStamp_LoadGame(&((CombatState*)self)->lastAttackTimeStamp, stream);
-    AITimeStamp_LoadGame(&((CombatState*)self)->unk28, stream);
+    AITimeStamp_LoadGame(&((CombatState*)self)->lastDamagedTimeStamp, stream);
     AITimer_LoadGame(&((CombatState*)self)->attackDialogueTimerStart, stream);
     AITimer_LoadGame(&((CombatState*)self)->tauntDialogueTimerStart, stream);
     AITimer_LoadGame(&((CombatState*)self)->bleedoutDialogueTimerStart, stream);
@@ -1619,7 +1619,7 @@ bool CombatState::CheckTargetEngaged() {
     if (AITimer_fTimer - castState->unk1C < fCombatTargetEngagedLastSeenTime)
         return true;
 
-    if (castState->unk07 != 0 && castState->unk0A == 0)
+    if (castState->isTargetVisible != 0 && castState->unk0A == 0)
         return true;
 
     Struct_140856750_p* p = (Struct_140856750_p*)castState->combatController;
@@ -1665,7 +1665,7 @@ long long CombatState::AppendRecord(void* srcRecord__p) {
 void CombatState::UpdateCombatStrength() {
     SKD_FN(140856ac0);
     Struct_140855c70* self /* src: GUESS (high) */ = (Struct_140855c70*)this;
-    Struct_140856ac0* subobj = (Struct_140856ac0*)self->unk98;  // src: GUESS (medium)
+    Struct_140856ac0* subobj = (Struct_140856ac0*)self->combatController;  // src: GUESS (medium)
     Struct_140856ac0_refObj* refObj = 0;  // src: GUESS (medium)
     char* target;  // src: GUESS (medium)
     unsigned handle;  // src: GUESS (medium)

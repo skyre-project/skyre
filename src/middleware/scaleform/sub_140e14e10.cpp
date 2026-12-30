@@ -7,6 +7,6 @@
 extern "C" char sub_140e14e10(GMutexImpl* self /* src: GUESS (high) */) {
     if (WaitForSingleObject(*(HANDLE*)self, 0))
         return 0;
-    ++self->unk0C;
+    ++self->lockCount;
     return 1;
 }

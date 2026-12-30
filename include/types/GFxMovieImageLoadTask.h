@@ -22,19 +22,19 @@ struct GFxMovieImageLoadTask {
     };
     unsigned char _pad_8[0x10];
     void* unk18;                              // 18
-    void* unk20;                              // 20
-    void* unk28;                              // 28
-    void* unk30;                              // 30
+    void* movieDataDef;                       // 20  // src: GUESS (confidence: medium) (movie data set up from the loaded image file)
+    void* movieDefImpl;                       // 28  // src: GUESS (confidence: medium) (movie definition whose bind state is set at the end)
+    void* fileInfo;                           // 30  // src: GUESS (confidence: low) (file description that gives the format, passed to the image loader)
     int32_t unk38;                            // 38
     unsigned char _pad_3C[0x4];
-    GFxImageResource* unk40;                  // 40
+    GFxImageResource* imageResource;          // 40  // src: GUESS (confidence: medium) (resource created from the loaded image)
 };
 
 static_assert(sizeof(GFxMovieImageLoadTask) == 0x48, "GFxMovieImageLoadTask layout");
 static_assert(offsetof(GFxMovieImageLoadTask, __vftable) == 0x00, "GFxMovieImageLoadTask layout");
 static_assert(offsetof(GFxMovieImageLoadTask, unk18) == 0x18, "GFxMovieImageLoadTask layout");
-static_assert(offsetof(GFxMovieImageLoadTask, unk20) == 0x20, "GFxMovieImageLoadTask layout");
-static_assert(offsetof(GFxMovieImageLoadTask, unk28) == 0x28, "GFxMovieImageLoadTask layout");
-static_assert(offsetof(GFxMovieImageLoadTask, unk30) == 0x30, "GFxMovieImageLoadTask layout");
+static_assert(offsetof(GFxMovieImageLoadTask, movieDataDef) == 0x20, "GFxMovieImageLoadTask layout");
+static_assert(offsetof(GFxMovieImageLoadTask, movieDefImpl) == 0x28, "GFxMovieImageLoadTask layout");
+static_assert(offsetof(GFxMovieImageLoadTask, fileInfo) == 0x30, "GFxMovieImageLoadTask layout");
 static_assert(offsetof(GFxMovieImageLoadTask, unk38) == 0x38, "GFxMovieImageLoadTask layout");
-static_assert(offsetof(GFxMovieImageLoadTask, unk40) == 0x40, "GFxMovieImageLoadTask layout");
+static_assert(offsetof(GFxMovieImageLoadTask, imageResource) == 0x40, "GFxMovieImageLoadTask layout");

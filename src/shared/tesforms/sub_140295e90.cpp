@@ -73,15 +73,15 @@ extern "C" bool sub_140295e90(Struct_140295d80* self, TESObjectREFR* obj) {
     unsigned hash[2];  // src: GUESS (medium) hash output pair
     BSCRC32_CRC_4Bytes(hash, key);
     bool found = false;  // src: GUESS (medium) set when the key is removed
-    if (self->unk28 != nullptr) {
-        long long* bucketNode = (long long*)((Struct_140295e90_unk28_el*)self->unk28)[(unsigned long long)((self->unk0C - 1u) & hash[0])].head;  // src: GUESS (medium) current bucket node
+    if (self->buckets != nullptr) {
+        long long* bucketNode = (long long*)((Struct_140295e90_unk28_el*)self->buckets)[(unsigned long long)((self->unk0C - 1u) & hash[0])].head;  // src: GUESS (medium) current bucket node
         if (((Struct_140295e90_bucketNode*)bucketNode)->next != 0) {
             long long* prevNode = 0;  // src: GUESS (medium) previous node in chain
             for (;;) {
                 if (*(int*)bucketNode == key) {
                     found = true;
                     long long* nextNode = (long long*)((Struct_140295e90_bucketNode*)bucketNode)->next;  // src: GUESS (medium) successor node
-                    long long* sentinel = (long long*)self->unk18;  // src: GUESS (medium) chain sentinel
+                    long long* sentinel = (long long*)self->endMarker;  // src: GUESS (medium) chain sentinel
                     if (nextNode == sentinel) {
                         if (prevNode) ((Struct_140295e90_bucketNode*)prevNode)->next = (long long)sentinel;
                         ((Struct_140295e90_bucketNode*)bucketNode)->next = 0;
@@ -99,13 +99,13 @@ extern "C" bool sub_140295e90(Struct_140295d80* self, TESObjectREFR* obj) {
                         ((Struct_140295e90_nextNode*)nextNode)->next = 0;
                     }
                     self->unk10 = self->unk10 + 1;
-                    self->unk34 = self->unk34 - 1;
+                    self->entryCount = self->entryCount - 1;
                     self->unk38 = appTimer;
                     break;
                 }
                 prevNode = bucketNode;
                 bucketNode = (long long*)((Struct_140295e90_bucketNode*)bucketNode)->next;
-                if (bucketNode == (long long*)self->unk18) break;
+                if (bucketNode == (long long*)self->endMarker) break;
             }
         }
     }

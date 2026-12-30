@@ -47,20 +47,20 @@ void AnimationObjects::ReleaseAnimationObjectForRef(unsigned* key /* src: GUESS 
     SpinHold hold((volatile long*)&self->unk20);  // spin lock guarding the array
     bool removed = false;  // src: GUESS (high) -- set when any element was erased
     unsigned i = 0;  // src: GUESS (high) -- scan index into the element array
-    if (self->unk18 > i) {
+    if (self->count > i) {
         do {
-            if (((unsigned int*)self->unk08)[i * 10] == *key) {
-                unsigned n = self->unk18 - i - 1;  // src: GUESS (medium) -- elements after the hit
+            if (((unsigned int*)self->entries)[i * 10] == *key) {
+                unsigned n = self->count - i - 1;  // src: GUESS (medium) -- elements after the hit
                 unsigned cnt = 1;  // src: GUESS (medium) -- how many tail elements get moved
                 if (n < cnt) cnt = n;
-                AnimationObjects_DestroyEntries(&self->unk08, i, 1);
-                BSTArrayBase_MoveItems(&self->unk18, ((void*)self->unk08), i, self->unk18 - cnt, cnt, 0x28);
-                (*(int*)&self->unk18) -= 1;
+                AnimationObjects_DestroyEntries(&self->entries, i, 1);
+                BSTArrayBase_MoveItems(&self->count, ((void*)self->entries), i, self->count - cnt, cnt, 0x28);
+                (*(int*)&self->count) -= 1;
                 i--;
                 removed = true;
             }
             i++;
-        } while (i < self->unk18);
+        } while (i < self->count);
     }
     if (!TESDataHandler_GetClearingData(g_pTESDataHandler) && *key == hPlayer && removed)
         ControlMap_pInstance->SetUserEventEnabled(0x20, true, true);

@@ -154,7 +154,7 @@ bool bhkPoseArray::BoneMatch(Struct_140bf2450* nameList /* src: GUESS (low) (onl
 // sub_1410c3200: Extract pose transforms matching skeleton bone names
 void bhkPoseArray::CreatePoseForRagdoll(char* dst /* src: GUESS (low) */, Struct_141079490* poseSet /* src: GUESS (low) */, unsigned poseIndex /* src: GUESS (medium) */) {
     SKD_FN(1410c3200);
-    int64_t count = poseSet->unk30;  // src: GUESS (low)
+    int64_t count = poseSet->boneCount;  // src: GUESS (low)
     s64 poseIdx = poseIndex;
     if (count > 0) {
         char* out = dst + 0x20;  // src: GUESS (low)

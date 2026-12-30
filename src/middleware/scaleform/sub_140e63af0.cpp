@@ -31,8 +31,8 @@ extern "C" GFxMeshSet* sub_140e63af0(GFxMeshSet* self, float screenPixelSize, fl
     self->Locked = 0;
     *(uint32_t*)&self->ScaleMultiplier = 0x3F800000u;
     *(uint32_t*)&self->ScaleMultiplierInv = 0x3F800000u;
-    self->unk98 = 0;
-    self->unkA0 = 0;
+    self->keyCategory = 0;
+    self->keyStorage = 0;
     self->pInstance = nullptr;
     self->pTexture9Grids = 0;
     self->pImgAdjustMatrices = 0;

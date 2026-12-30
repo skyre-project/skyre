@@ -39,13 +39,13 @@ extern "C" int GetDepthStencilTarget_MAIN();  // 141015790
 
 extern "C" Struct_141543d00* sub_141543d00(Struct_141543d00* self /* src: GUESS (medium) */, BSImagespaceShaderISSILComposite* first /* src: GUESS (low) */, BSImagespaceShaderISSILRawInd* second /* src: GUESS (low) */) {
     self->unk00 = first;
-    self->unk08 = second;
+    self->rawIndirectShader = second;
     g_ConfigureIL_Execute_flag = bIndDownscaled_Display;
     g_ConfigureIL_Execute_float = fIndRadius_Display;
     g_ConfigureIL_Execute_flag_2 = bIndNormalMap_Display;
     g_ConfigureIL_Execute_float_2 = fIndBias_Display;
     g_ConfigureIL_Execute_float_3 = fIndIntensity_Display;
-    self->unk14 = 0;
+    self->frameSlot = 0;
     self->unk10 = bIndEnable_Display;
     if (bIndEnable_Display) {
         // rebuild the render-target state table through the renderer

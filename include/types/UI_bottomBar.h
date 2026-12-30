@@ -44,8 +44,8 @@ struct UI_bottomBar : public UI_bar {
 
     uint8_t unk68;                            // 68  std::uint8_t
     unsigned char _pad_69[0x7];
-    void* unk70;                              // 70
-    clib::BSTArray<void> unk78;               // 78  BSTArray<void>
+    void* rootElement;                        // 70  // src: GUESS (confidence: medium) (child element asked first in the hit test)
+    clib::BSTArray<void> sizers;              // 78  BSTArray<void>  // src: GUESS (confidence: medium) (array of sizers, each looped for its child buttons)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD void Update();                           // sub_1415e4e20
@@ -68,9 +68,9 @@ static_assert(offsetof(UI_bottomBar, button3) == 0x30, "UI_bottomBar layout");
 static_assert(offsetof(UI_bottomBar, childrenBegin) == 0x38, "UI_bottomBar layout");
 static_assert(offsetof(UI_bottomBar, childrenEnd) == 0x40, "UI_bottomBar layout");
 static_assert(offsetof(UI_bottomBar, childrenCapacityEnd) == 0x48, "UI_bottomBar layout");
-static_assert(offsetof(UI_bottomBar, unk50) == 0x50, "UI_bottomBar layout");
+static_assert(offsetof(UI_bottomBar, hitId) == 0x50, "UI_bottomBar layout");
 static_assert(offsetof(UI_bottomBar, unk58) == 0x58, "UI_bottomBar layout");
-static_assert(offsetof(UI_bottomBar, unk60) == 0x60, "UI_bottomBar layout");
+static_assert(offsetof(UI_bottomBar, barImage) == 0x60, "UI_bottomBar layout");
 static_assert(offsetof(UI_bottomBar, unk68) == 0x68, "UI_bottomBar layout");
-static_assert(offsetof(UI_bottomBar, unk70) == 0x70, "UI_bottomBar layout");
-static_assert(offsetof(UI_bottomBar, unk78) == 0x78, "UI_bottomBar layout");
+static_assert(offsetof(UI_bottomBar, rootElement) == 0x70, "UI_bottomBar layout");
+static_assert(offsetof(UI_bottomBar, sizers) == 0x78, "UI_bottomBar layout");

@@ -30,10 +30,10 @@ struct GVClass_141a30860 {
     unsigned char _pad_8[0x18];
     void* unk20;                              // 20
     unsigned char _pad_28[0x40];
-    void* unk68;                              // 68
+    void* targetProxy;                        // 68  // src: GUESS (confidence: medium) (weak proxy of the object whose color is changed)
 };
 
 static_assert(sizeof(GVClass_141a30860) == 0x70, "GVClass_141a30860 layout");
 static_assert(offsetof(GVClass_141a30860, __vftable) == 0x00, "GVClass_141a30860 layout");
 static_assert(offsetof(GVClass_141a30860, unk20) == 0x20, "GVClass_141a30860 layout");
-static_assert(offsetof(GVClass_141a30860, unk68) == 0x68, "GVClass_141a30860 layout");
+static_assert(offsetof(GVClass_141a30860, targetProxy) == 0x68, "GVClass_141a30860 layout");

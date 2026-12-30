@@ -346,11 +346,11 @@ void CombatBehaviorFallbackToRanged::Update() {
                 HandlePair_140884660 secondPair;  // src: GUESS (low)
                 Struct_140884660_p2* secondActor;  // src: GUESS (medium)
                 unsigned secondId;  // src: GUESS (medium)
-                if (mgr2->unkC8) {
-                    secondActor = (Struct_140884660_p2*)mgr2->unkD8;
+                if (mgr2->cacheCount) {
+                    secondActor = (Struct_140884660_p2*)mgr2->cachedTarget;
                     secondId = 0;
                 } else {
-                    secondId = mgr2->unk2C;
+                    secondId = mgr2->targetHandle;
                     secondActor = nullptr;
                 }
                 secondPair.h = secondId;

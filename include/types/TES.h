@@ -150,7 +150,7 @@ struct TES : public ICellAttachDetachEventSource, public BSTEventSinkT<BSResourc
     uint32_t unk280;                          // 280  std::uint32_t
     uint32_t unk284;                          // 284  std::uint32_t
     void* particleCacheHead;                  // 288  ParticleObjectCache*
-    clib::TES__SystemEventAdapter unk290;     // 290  SystemEventAdapter
+    clib::TES__SystemEventAdapter systemEventAdapter; // 290  SystemEventAdapter  // src: GUESS (confidence: low) (adapter registered as sink of the system events)
     uint8_t unk2A0;                           // 2A0  std::uint8_t
     unsigned char _pad_2A1[0x7];
     uint32_t placeableWaterCount;             // 2A8  std::uint32_t
@@ -394,7 +394,7 @@ static_assert(offsetof(TES, unk27C) == 0x27C, "TES layout");
 static_assert(offsetof(TES, unk280) == 0x280, "TES layout");
 static_assert(offsetof(TES, unk284) == 0x284, "TES layout");
 static_assert(offsetof(TES, particleCacheHead) == 0x288, "TES layout");
-static_assert(offsetof(TES, unk290) == 0x290, "TES layout");
+static_assert(offsetof(TES, systemEventAdapter) == 0x290, "TES layout");
 static_assert(offsetof(TES, unk2A0) == 0x2A0, "TES layout");
 static_assert(offsetof(TES, placeableWaterCount) == 0x2A8, "TES layout");
 static_assert(offsetof(TES, pad2AC) == 0x2AC, "TES layout");

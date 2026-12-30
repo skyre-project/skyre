@@ -15,7 +15,7 @@ struct Opaque_140c6f1d0_a3;  // src: SHAPE (opaque placeholder: the pointer is o
 extern "C" int sub_140c6f1d0(Struct_140c6d970* reader /* src: GUESS (low) */, Opaque_140c6f1d0_a2* other /* src: GUESS (medium) */, Opaque_140c6f1d0_a3* floatOut /* src: GUESS (medium) */) {
     char buf1[24];
     char buf2[8];
-    if (reader->unkB0 != 1)
+    if (reader->currentToken != 1)
         return 1;
     char* p = hkXmlStreamParser_getBlockName((char*)reader, buf1);
     if (!*hkSubString_equals_bb490(p, buf2, other))

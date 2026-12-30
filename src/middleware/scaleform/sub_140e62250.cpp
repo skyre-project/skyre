@@ -71,10 +71,10 @@ extern "C" void* sub_140e62250(Struct_140e5b0c0* self /* src: GUESS (medium) */,
     }
 
     void* r8 = 0;
-    if (self->unk00) {
-        unsigned long long remaining = ((Struct_140e62250_unk00*)self->unk00)->sizeMask + 1;
+    if (self->table) {
+        unsigned long long remaining = ((Struct_140e62250_unk00*)self->table)->sizeMask + 1;
         do {
-            Struct_140e62250_ent* ent = (Struct_140e62250_ent*)((char*)self->unk00 + offset);
+            Struct_140e62250_ent* ent = (Struct_140e62250_ent*)((char*)self->table + offset);
             if (ent->nextInChain != -2) {
                 unsigned long long h = (unsigned long long)(unsigned char)ent->key + 0x5D02F409D62AEE81ULL * (unsigned char)ent->unk26 + 0x9B302C28162C613FULL * (unsigned char)ent->unk25 + 0xFC5D1543EC5F01ULL * (unsigned char)ent->unk24 + 0x1003FULL * ((unsigned char)ent->unk21 + 0x1003FULL * ((unsigned char)ent->unk22 + 0x1003FULL * (unsigned char)ent->unk23)) - 0x283C1B695CEE4E41ULL * (unsigned char)ent->unk27 - 0x514D9AFBC3E934FBULL;
                 r8 = &ent->key;
@@ -89,10 +89,10 @@ extern "C" void* sub_140e62250(Struct_140e5b0c0* self /* src: GUESS (medium) */,
         } while (remaining);
 
         mm = GMemory_pGlobalHeap;
-        (*(void (**)(void*, void*, void*, unsigned long long))(*(char**)mm + 0x60))(mm, (void*)self->unk00, r8, 0xD7C3E496A311B1BFULL);
+        (*(void (**)(void*, void*, void*, unsigned long long))(*(char**)mm + 0x60))(mm, (void*)self->table, r8, 0xD7C3E496A311B1BFULL);
     }
 
     Struct_140e5b1a0* result = object;
-    self->unk00 = (long long)object;
+    self->table = (long long)object;
     return result;
 }

@@ -11,11 +11,11 @@
 
 struct Struct_140cf58e0 {
     unsigned char _pad_0[0x10];
-    uint32_t unk10;                           // 10  std::uint32_t
+    uint32_t refCount;                        // 10  std::uint32_t  // src: GUESS (confidence: medium) (raised on copy, lowered on release, with flag bits)
     unsigned char _pad_14[0xC];
     void* unk20;                              // 20
 };
 
 static_assert(sizeof(Struct_140cf58e0) == 0x28, "Struct_140cf58e0 layout");
-static_assert(offsetof(Struct_140cf58e0, unk10) == 0x10, "Struct_140cf58e0 layout");
+static_assert(offsetof(Struct_140cf58e0, refCount) == 0x10, "Struct_140cf58e0 layout");
 static_assert(offsetof(Struct_140cf58e0, unk20) == 0x20, "Struct_140cf58e0 layout");

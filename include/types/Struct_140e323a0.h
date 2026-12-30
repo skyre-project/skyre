@@ -11,7 +11,7 @@
 
 struct Struct_140e323a0 {
     unsigned char _pad_0[0x10];
-    void* unk10;                              // 10
+    void* worldMatrix;                        // 10  // src: GUESS (confidence: medium) (four by four matrix applied to the text corners)
     unsigned char _pad_18[0x10];
     char unk28;                               // 28
     unsigned char _pad_29[0x3F];
@@ -31,12 +31,12 @@ struct Struct_140e323a0 {
     unsigned char _pad_DC[0xC];
     uint32_t unkE8;                           // E8  std::uint32_t
     unsigned char _pad_EC[0x4];
-    uint32_t unkF0;                           // F0  std::uint32_t
+    uint32_t maskCount;                       // F0  std::uint32_t  // src: GUESS (confidence: low) (not zero means a mask is already active)
     unsigned char _pad_F4[0x4];
 };
 
 static_assert(sizeof(Struct_140e323a0) == 0xF8, "Struct_140e323a0 layout");
-static_assert(offsetof(Struct_140e323a0, unk10) == 0x10, "Struct_140e323a0 layout");
+static_assert(offsetof(Struct_140e323a0, worldMatrix) == 0x10, "Struct_140e323a0 layout");
 static_assert(offsetof(Struct_140e323a0, unk28) == 0x28, "Struct_140e323a0 layout");
 static_assert(offsetof(Struct_140e323a0, unk68) == 0x68, "Struct_140e323a0 layout");
 static_assert(offsetof(Struct_140e323a0, unk78) == 0x78, "Struct_140e323a0 layout");
@@ -49,4 +49,4 @@ static_assert(offsetof(Struct_140e323a0, unkD0) == 0xD0, "Struct_140e323a0 layou
 static_assert(offsetof(Struct_140e323a0, unkD4) == 0xD4, "Struct_140e323a0 layout");
 static_assert(offsetof(Struct_140e323a0, unkD8) == 0xD8, "Struct_140e323a0 layout");
 static_assert(offsetof(Struct_140e323a0, unkE8) == 0xE8, "Struct_140e323a0 layout");
-static_assert(offsetof(Struct_140e323a0, unkF0) == 0xF0, "Struct_140e323a0 layout");
+static_assert(offsetof(Struct_140e323a0, maskCount) == 0xF0, "Struct_140e323a0 layout");

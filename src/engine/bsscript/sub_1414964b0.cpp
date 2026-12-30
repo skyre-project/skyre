@@ -57,9 +57,9 @@ extern "C" char* sub_1414964b0(char* dst /* src: GUESS (medium) */, Struct_14038
     Struct_140383dd0* const self_ = (Struct_140383dd0*)dst;
     // two BSFixedString members at 0x00 and 0x08, copied via BSFixedString::operator=
     BSFixedString_assign_b11e0(dst, src);  // src: GUESS (low)
-    BSFixedString_assign_b11e0(dst + 8, &src->unk08[0]);  // src: GUESS (low)
-    self_->unk10 = src->unk10;
-    self_->unk18 = src->unk18;
+    BSFixedString_assign_b11e0(dst + 8, &src->propName[0]);  // src: GUESS (low)
+    self_->propType = src->propType;
+    self_->accessFlags = src->accessFlags;
     // refcounted pointer at 0x20: take a reference on the new value, release the old one
     Struct_1414964b0_srcPtr20* srcPtr20 = (Struct_1414964b0_srcPtr20*)*(char**)&src->getFunction;  // src: GUESS (medium)
     Struct_1414964b0_dstPtr20* dstPtr20 = (Struct_1414964b0_dstPtr20*)*(char**)&self_->getFunction;  // src: GUESS (medium)
@@ -80,7 +80,7 @@ extern "C" char* sub_1414964b0(char* dst /* src: GUESS (medium) */, Struct_14038
         if (dstPtr28 && _InterlockedExchangeAdd((volatile long*)&dstPtr28->refCount, 0xFFFFFFFF) == 1)
             ((PolymorphicObject*)dstPtr28)->DeletingDtor(1);
     }
-    self_->unk30 = src->unk30;
+    self_->autoVarIndex = src->autoVarIndex;
     self_->unk34 = src->unk34;
     // BSFixedString-style member at 0x38, copied via BSFixedString::operator=
     BSFixedString_assign_b11e0(dst + 0x38, &((Struct_1414964b0_src*)src)->unk38);  // src: GUESS (low)

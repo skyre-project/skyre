@@ -11,10 +11,10 @@
 struct Struct_1407e4090;
 
 struct Struct_1407e5750 {
-    Struct_1407e4090* unk00;                  // 00
-    Struct_1407e5750* unk08;                  // 08
+    Struct_1407e4090* target;                 // 00  // src: GUESS (confidence: medium) (content of the explosion target list node)
+    Struct_1407e5750* next;                   // 08  // src: GUESS (confidence: medium) (next node of the target list)
 };
 
 static_assert(sizeof(Struct_1407e5750) == 0x10, "Struct_1407e5750 layout");
-static_assert(offsetof(Struct_1407e5750, unk00) == 0x00, "Struct_1407e5750 layout");
-static_assert(offsetof(Struct_1407e5750, unk08) == 0x08, "Struct_1407e5750 layout");
+static_assert(offsetof(Struct_1407e5750, target) == 0x00, "Struct_1407e5750 layout");
+static_assert(offsetof(Struct_1407e5750, next) == 0x08, "Struct_1407e5750 layout");

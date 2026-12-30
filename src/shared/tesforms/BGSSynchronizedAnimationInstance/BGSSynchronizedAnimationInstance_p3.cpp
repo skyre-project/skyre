@@ -77,7 +77,7 @@ bool BGSSynchronizedAnimationInstance::ContainsCharacterRefr(int* key /* src: GU
     SKD_FN(14054d4c0);
     RLock lk((char*)&this->characterALock);  // src: GUESS (medium) read lock guard on this+0x10
     bool found = false;  // src: GUESS (high) result of the scan
-    unsigned count = this->unk60.size;  // src: GUESS (high) element count, from unk70
+    unsigned count = this->characters.size;  // src: GUESS (high) element count, from unk70
     int* it;  // src: GUESS (medium) iterator over entries
     if (count == 0) {
         it = 0;

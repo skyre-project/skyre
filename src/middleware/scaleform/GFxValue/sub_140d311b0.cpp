@@ -15,23 +15,23 @@ extern "C" void GFxMovieRoot_RemovePrePassCharacter(GFxMovieRoot* root, GFxASCha
 static __forceinline GFxASCharacter* NextParentInList(const GFxASCharacter* character) {
     for (auto* parent = (GFxASCharacter*)character->pParent; parent; parent = (GFxASCharacter*)parent->pParent) {
         const unsigned char flags = ((const unsigned char*)parent)[0x96];
-        if ((flags & kIsASCharacter) && (parent->unkE8 & kIsInPreDisplayList))
+        if ((flags & kIsASCharacter) && (parent->stateFlags & kIsInPreDisplayList))
             return parent;
     }
     return nullptr;
 }
 
 extern "C" void sub_140d311b0(GFxASCharacter* self, GFxMovieRoot* root) {
-    if (self->unkE8 & kIsInPreDisplayList)
+    if (self->stateFlags & kIsInPreDisplayList)
         return;
     GFxASCharacter* character = self;
     while (true) {
         GFxMovieRoot_AddToPreDisplayList(root, character);
-        character->unkE8 |= kIsInPreDisplayList;
+        character->stateFlags |= kIsInPreDisplayList;
         character = NextParentInList(character);
         if (!character)
             return;
         GFxMovieRoot_RemovePrePassCharacter(root, character);
-        character->unkE8 &= ~kIsInPreDisplayList;
+        character->stateFlags &= ~kIsInPreDisplayList;
     }
 }

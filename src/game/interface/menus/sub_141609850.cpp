@@ -191,7 +191,7 @@ extern "C" void sub_141609850(Struct_141609050* owner /* src: GUESS (medium) */,
         widget->verticalAlign = 1;
     }
 
-    owner->unk70 = (UI_Text2*)widget;
+    owner->labelText = (UI_Text2*)widget;
     long long widgetSlot /* src: GUESS (medium) */ = (long long)widget;
     (*(void (**)(void*, void*))(widget->unk00)->unk48)(widget, owner);
 
@@ -204,19 +204,19 @@ extern "C" void sub_141609850(Struct_141609050* owner /* src: GUESS (medium) */,
         childVec->childPos += 8;
     }
 
-    owner->unk60 = 0;
-    int col /* src: GUESS (medium) */ = owner->unk94;
-    UI_Text2* curWidget /* src: GUESS (medium) */ = owner->unk70;
-    if ((int)curWidget->unk98 != col) {
+    owner->buttonState = 0;
+    int col /* src: GUESS (medium) */ = owner->normalTextColor;
+    UI_Text2* curWidget /* src: GUESS (medium) */ = owner->labelText;
+    if ((int)curWidget->textColor != col) {
         void* prev /* src: GUESS (high) */ = curWidget->debugText;
         if (prev)
             GRefCountNTSImpl_Release(prev);
         curWidget->debugText = nullptr;
-        curWidget->unk98 = col;
+        curWidget->textColor = col;
     }
 
-    if (owner->unk68)
-        SetColorFromPackedARGB(owner, owner->unk9C);
+    if (owner->background)
+        SetColorFromPackedARGB(owner, owner->normalBackgroundColor);
 
     Vec* funcVec /* src: GUESS (medium) */ = (Vec*)((Struct_141609850_owner*)owner)->callbacks;
     Struct_141609850_funcSlot* funcSlot /* src: GUESS (medium) */ = (Struct_141609850_funcSlot*)funcVec->last;

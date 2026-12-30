@@ -22,8 +22,8 @@ struct Struct_14055a900 {
     uint8_t unk40[8];                         // 40  std::uint8_t [0x8]
     uint8_t unk48[16];                        // 48  std::uint8_t [0x10]
     uint8_t unk58[8];                         // 58  std::uint8_t [0x8]
-    BSMultiStreamInstanceTriShape* unk60;     // 60  (retail code: BSMultiStreamInstanceTriShape)
-    void* unk68;                              // 68
+    BSMultiStreamInstanceTriShape* cloudShape; // 60  (retail code: BSMultiStreamInstanceTriShape)  // src: GUESS (confidence: medium) (shape built from the cloud instance mesh, gets the cloud properties)
+    void* cloudShapeClone;                    // 68  // src: GUESS (confidence: medium) (set to a clone of the cloud shape)
     unsigned char _pad_70[0x4];
     uint32_t unk74;                           // 74  std::uint32_t
 };
@@ -37,6 +37,6 @@ static_assert(offsetof(Struct_14055a900, unk30) == 0x30, "Struct_14055a900 layou
 static_assert(offsetof(Struct_14055a900, unk40) == 0x40, "Struct_14055a900 layout");
 static_assert(offsetof(Struct_14055a900, unk48) == 0x48, "Struct_14055a900 layout");
 static_assert(offsetof(Struct_14055a900, unk58) == 0x58, "Struct_14055a900 layout");
-static_assert(offsetof(Struct_14055a900, unk60) == 0x60, "Struct_14055a900 layout");
-static_assert(offsetof(Struct_14055a900, unk68) == 0x68, "Struct_14055a900 layout");
+static_assert(offsetof(Struct_14055a900, cloudShape) == 0x60, "Struct_14055a900 layout");
+static_assert(offsetof(Struct_14055a900, cloudShapeClone) == 0x68, "Struct_14055a900 layout");
 static_assert(offsetof(Struct_14055a900, unk74) == 0x74, "Struct_14055a900 layout");

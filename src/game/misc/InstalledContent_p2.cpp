@@ -313,8 +313,8 @@ unsigned int InstalledContent::AddEntry(void* inputs__p, void* srcRec__p, char* 
     // strip any directory part from each input path
     for (unsigned int i = 0; i < inputs->size; ++i) {
         Struct_1401f2c80* slash = (Struct_1401f2c80*)crt_strrchr_a97fe(inputs->data[i], '/');
-        if ((&slash->unk01)) {
-            TempStr ts((char*)&slash->unk01);
+        if ((&slash->textAfterSeparator)) {
+            TempStr ts((char*)&slash->textAfterSeparator);
             BSFixedString_MoveAssign((char*)&inputs->data[i], (char*)&ts.p);
         }
     }

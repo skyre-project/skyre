@@ -12,8 +12,8 @@ struct Struct_140f6ebf0;
 
 struct Struct_140f60230 {
     unsigned char _pad_0[0x2A0];
-    Struct_140f6ebf0* unk2A0;                 // 2A0
+    Struct_140f6ebf0* outputStream;           // 2A0  // src: GUESS (confidence: medium) (every key saver writes its bytes through it)
 };
 
 static_assert(sizeof(Struct_140f60230) == 0x2A8, "Struct_140f60230 layout");
-static_assert(offsetof(Struct_140f60230, unk2A0) == 0x2A0, "Struct_140f60230 layout");
+static_assert(offsetof(Struct_140f60230, outputStream) == 0x2A0, "Struct_140f60230 layout");

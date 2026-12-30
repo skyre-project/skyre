@@ -9,14 +9,14 @@
 
 
 struct Struct_140d5f1e0 {
-    void* unk00;                              // 00
-    uint64_t unk08;                           // 08
-    uint64_t unk10;                           // 10
-    void* unk18;                              // 18
+    void* characters;                         // 00  // src: GUESS (confidence: medium) (array of counted child characters that can take the focus)
+    uint64_t count;                           // 08  // src: GUESS (confidence: medium) (index where the next child is stored, loop limit)
+    uint64_t capacity;                        // 10  // src: GUESS (confidence: medium) (compared with the new size before growing)
+    void* heapAddress;                        // 18  // src: GUESS (confidence: medium) (passed as the heap address when the array grows)
 };
 
 static_assert(sizeof(Struct_140d5f1e0) == 0x20, "Struct_140d5f1e0 layout");
-static_assert(offsetof(Struct_140d5f1e0, unk00) == 0x00, "Struct_140d5f1e0 layout");
-static_assert(offsetof(Struct_140d5f1e0, unk08) == 0x08, "Struct_140d5f1e0 layout");
-static_assert(offsetof(Struct_140d5f1e0, unk10) == 0x10, "Struct_140d5f1e0 layout");
-static_assert(offsetof(Struct_140d5f1e0, unk18) == 0x18, "Struct_140d5f1e0 layout");
+static_assert(offsetof(Struct_140d5f1e0, characters) == 0x00, "Struct_140d5f1e0 layout");
+static_assert(offsetof(Struct_140d5f1e0, count) == 0x08, "Struct_140d5f1e0 layout");
+static_assert(offsetof(Struct_140d5f1e0, capacity) == 0x10, "Struct_140d5f1e0 layout");
+static_assert(offsetof(Struct_140d5f1e0, heapAddress) == 0x18, "Struct_140d5f1e0 layout");

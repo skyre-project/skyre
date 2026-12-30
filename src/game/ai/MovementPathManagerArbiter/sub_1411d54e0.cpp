@@ -53,39 +53,39 @@ extern "C" char sub_1411d54e0(Struct_1411d54e0* self /* src: GUESS (high) */, un
     BSCRC32_CRC_8Bytes(&keyHash, *key);
     hash = keyHash;
 retry:
-    buckets = (char*)self->unk318;
+    buckets = (char*)self->entries;
     if (!buckets) {
     grow:  // no bucket array yet, or no free slot left
         BSTScatterTable_Resize_d5d60(self);
         goto retry;
     }
-    mask = self->unk04 - 1;
+    mask = self->capacity - 1;
     bucket = (Struct_1411d54e0_bucket*)(buckets + 0x18 * (hash & (unsigned)mask));
     if (bucket->next) {
-        node = (Struct_1411d54e0_node*)(buckets + 0x18 * (hash & (unsigned)(self->unk04 - 1)));
+        node = (Struct_1411d54e0_node*)(buckets + 0x18 * (hash & (unsigned)(self->capacity - 1)));
         do {
             if (node->key == *key) {
                 node->mappedValue = *value;
                 return 1;
             }
             node = node->next;
-        } while ((char*)node != (char*)self->unk10);
-        freeCount = self->unk08;
+        } while ((char*)node != (char*)self->sentinel);
+        freeCount = self->freeCount;
         freeSlot = 0;
         if (!freeCount)
             goto grow;
-        freeIdx = self->unk0C;
+        freeIdx = self->lastFree;
         do {
             freeIdx = (unsigned)mask & (freeIdx - 1);
-            self->unk0C = freeIdx;
+            self->lastFree = freeIdx;
             candidate = buckets + 0x18 * freeIdx;
             if (((unsigned long long*)candidate)[2])
                 candidate = freeSlot;
             freeSlot = candidate;
         } while (!candidate);
-        self->unk08 = freeCount - 1;
+        self->freeCount = freeCount - 1;
         BSCRC32_CRC_8Bytes(&slotHash, bucket->key);
-        prev = buckets + 0x18 * (slotHash & (unsigned)(self->unk04 - 1));
+        prev = buckets + 0x18 * (slotHash & (unsigned)(self->capacity - 1));
         if ((unsigned long long*)prev == (unsigned long long*)bucket) {
             savedHeadNext = bucket->next;
             BSFixedString_ctor_b1040(freeSlot, key);
@@ -100,17 +100,17 @@ retry:
             *(__m128i*)freeSlot = *(__m128i*)bucket;
             ((unsigned long long*)freeSlot)[2] = bucket->next;
             ((unsigned long long*)prev)[2] = (unsigned long long)freeSlot;
-            bucketNextSaved = self->unk10;
+            bucketNextSaved = self->sentinel;
             BSFixedString_ctor_b1040(bucket, key);
             bucket->mappedValue = *value;
             bucket->next = bucketNextSaved;
         }
     } else {
-        emptyNextSaved = self->unk10;
+        emptyNextSaved = self->sentinel;
         BSFixedString_ctor_b1040(bucket, key);
         bucket->mappedValue = *value;
         bucket->next = emptyNextSaved;
-        --*(int*)&self->unk08;
+        --*(int*)&self->freeCount;
     }
     return 1;
 }

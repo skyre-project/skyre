@@ -131,7 +131,7 @@ extern "C" void sub_14149e920(Struct_14149e920* stack /* src: GUESS (medium) */,
         allocCtx[1] = out;
         BSTArrayBase_SetAllocSize(sizePtr, allocCtx, capacity, required, 8);
     }
-    Struct_14149fc70* frame = stack->unk60;  // src: GUESS (high)
+    Struct_14149fc70* frame = stack->topFrame;  // src: GUESS (high)
     if (!frame)
         return;
     do {

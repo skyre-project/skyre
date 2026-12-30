@@ -19,24 +19,24 @@ struct DelG19 {
 }
 extern "C" void sub_1404a31a0(Struct_1404a2c50* list /* src: GUESS (medium) */, s64* key /* src: GUESS (medium) */, void (*cb)(void*, void*) /* src: GUESS (medium) */, Opaque_1404a31a0_arg* arg /* src: GUESS (medium) */) {
     if (*key != 0) {
-        Struct_1404a2c50* successor = list->unk08;  // src: GUESS (medium)
-        if (successor != 0 || list->unk00 != nullptr) {
+        Struct_1404a2c50* successor = list->next;  // src: GUESS (medium)
+        if (successor != 0 || list->package != nullptr) {
             Struct_1404a2c50* cur = list;  // src: GUESS (medium)
             Struct_1404a2c50* prev = list;  // src: GUESS (medium)
-            while ((long long)cur->unk00 != *key) {
+            while ((long long)cur->package != *key) {
                 prev = cur;
-                cur = cur->unk08;
+                cur = cur->next;
                 if (cur == 0) return;
             }
             if (cur == list) {
                 // head match: pull the successor's contents into the head slot
                 if (successor == 0) {
-                    list->unk00 = 0;
+                    list->package = 0;
                     return;
                 }
-                list->unk08 = successor->unk08;
-                list->unk00 = successor->unk00;
-                successor->unk08 = 0;
+                list->next = successor->next;
+                list->package = successor->package;
+                successor->next = 0;
                 if (cb != 0) {
                     cb(successor, arg);
                     return;
@@ -46,8 +46,8 @@ extern "C" void sub_1404a31a0(Struct_1404a2c50* list /* src: GUESS (medium) */, 
                 BSSimpleList_RemoveAll_a32a0(successor, 0, 0);
             } else {
                 // interior match: unlink from predecessor
-                prev->unk08 = cur->unk08;
-                cur->unk08 = 0;
+                prev->next = cur->next;
+                cur->next = 0;
                 if (cb != 0) {
                     cb(cur, arg);
                     return;

@@ -512,14 +512,14 @@ void BGSProcedureUseMagic::ProcessHigh(Struct_1404696e0* ctx /* src: GUESS (high
                     Struct_14048f1d0* hm = (Struct_14048f1d0*)pLoadedReferenceCollection;
                     Struct_14048f1d0_it* it = nullptr;
                     char* end = nullptr;
-                    char* tbl = (char*)hm->unk168;
+                    char* tbl = (char*)hm->buckets;
                     if (tbl) {
-                        end = tbl + 0x10ull * hm->unk14C;
+                        end = tbl + 0x10ull * hm->bucketCount;
                         it = (Struct_14048f1d0_it*)tbl;
                         while ((char*)it < end && !it->entryObject)
                             ++it;
                     }
-                    char* stop = tbl ? tbl + 0x10ull * hm->unk14C : nullptr;
+                    char* stop = tbl ? tbl + 0x10ull * hm->bucketCount : nullptr;
                     while ((char*)it != stop) {
                         unsigned h = 0;
                         if (it)

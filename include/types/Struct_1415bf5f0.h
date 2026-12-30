@@ -27,9 +27,9 @@ struct Struct_1415bf5f0 {
     unsigned char _pad_A0[0x8];
     void* unkA8;                              // A8  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
     unsigned char _pad_B0[0x30];
-    void* unkE0;                              // E0
+    void* stringPairs;                        // E0  // src: GUESS (confidence: medium) (storage of string pairs, only new ones are appended)
     unsigned char _pad_E8[0x8];
-    uint32_t unkF0;                           // F0  std::uint32_t
+    uint32_t stringPairCount;                 // F0  std::uint32_t  // src: GUESS (confidence: medium) (bound of the search through the string pairs)
     unsigned char _pad_F4[0x4];
 };
 
@@ -45,5 +45,5 @@ static_assert(offsetof(Struct_1415bf5f0, unk8C) == 0x8C, "Struct_1415bf5f0 layou
 static_assert(offsetof(Struct_1415bf5f0, unk90) == 0x90, "Struct_1415bf5f0 layout");
 static_assert(offsetof(Struct_1415bf5f0, unk98) == 0x98, "Struct_1415bf5f0 layout");
 static_assert(offsetof(Struct_1415bf5f0, unkA8) == 0xA8, "Struct_1415bf5f0 layout");
-static_assert(offsetof(Struct_1415bf5f0, unkE0) == 0xE0, "Struct_1415bf5f0 layout");
-static_assert(offsetof(Struct_1415bf5f0, unkF0) == 0xF0, "Struct_1415bf5f0 layout");
+static_assert(offsetof(Struct_1415bf5f0, stringPairs) == 0xE0, "Struct_1415bf5f0 layout");
+static_assert(offsetof(Struct_1415bf5f0, stringPairCount) == 0xF0, "Struct_1415bf5f0 layout");

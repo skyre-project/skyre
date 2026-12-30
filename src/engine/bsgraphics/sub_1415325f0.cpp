@@ -27,21 +27,21 @@ __forceinline void free_block(void* p /* src: GUESS (low) */) {
 }
 
 extern "C" __int64 sub_1415325f0(Struct_141530e60* self /* src: GUESS (high) */) {
-    BSGraphicsHandleBlock* handleA = self->unk78;  // src: GUESS (medium)
+    BSGraphicsHandleBlock* handleA = self->repartitionTexture;  // src: GUESS (medium)
     __int64 ret = 0;  // src: GUESS (medium)
     if (handleA->texture) {
         Opaque_1415325f0_subA2* subA2 = (Opaque_1415325f0_subA2*)handleA->shaderResourceView;  // src: GUESS (medium)
         if (subA2) {
             vrel(subA2);
-            handleA = self->unk78;
+            handleA = self->repartitionTexture;
         }
         Opaque_1415325f0_subA1* subA1 = (Opaque_1415325f0_subA1*)handleA->unk08;  // src: GUESS (medium)
         if (subA1) {
             vrel(subA1);
-            handleA = self->unk78;
+            handleA = self->repartitionTexture;
         }
         ret = vcall_ret(handleA->texture);
-        handleA = self->unk78;
+        handleA = self->repartitionTexture;
     }
     if (handleA) {
         if (handleA->texture)
@@ -54,21 +54,21 @@ extern "C" __int64 sub_1415325f0(Struct_141530e60* self /* src: GUESS (high) */)
             vrel(subA2b);
         free_block(handleA);
     }
-    self->unk78 = 0;
-    BSGraphicsHandleBlock* handleB = self->unk80;  // src: GUESS (medium)
+    self->repartitionTexture = 0;
+    BSGraphicsHandleBlock* handleB = self->inverseRepartitionTexture;  // src: GUESS (medium)
     if (handleB->texture) {
         Opaque_1415325f0_subA2* subB2 = (Opaque_1415325f0_subA2*)handleB->shaderResourceView;  // src: GUESS (medium)
         if (subB2) {
             vrel(subB2);
-            handleB = self->unk80;
+            handleB = self->inverseRepartitionTexture;
         }
         Opaque_1415325f0_subA1* subB1 = (Opaque_1415325f0_subA1*)handleB->unk08;  // src: GUESS (medium)
         if (subB1) {
             vrel(subB1);
-            handleB = self->unk80;
+            handleB = self->inverseRepartitionTexture;
         }
         ret = vcall_ret(handleB->texture);
-        handleB = self->unk80;
+        handleB = self->inverseRepartitionTexture;
     }
     if (handleB) {
         if (handleB->texture)
@@ -81,6 +81,6 @@ extern "C" __int64 sub_1415325f0(Struct_141530e60* self /* src: GUESS (high) */)
             vrel(subB2b);
         free_block(handleB);
     }
-    self->unk80 = 0;
+    self->inverseRepartitionTexture = 0;
     return ret;  // src: GUESS (low)
 }

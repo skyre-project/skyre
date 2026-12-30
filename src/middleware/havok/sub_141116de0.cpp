@@ -55,7 +55,7 @@ extern "C" float* sub_141116de0(
     int count /* src: GUESS (high) (number of records, the first one included) */,
     float* outMin /* src: GUESS (high) */,
     float* outMax /* src: GUESS (high) */) {
-    const unsigned char* primitives = (unsigned char*)self->unk10;
+    const unsigned char* primitives = (unsigned char*)self->childBounds;
     Struct_141116de0_record* records = RecordTable(range);
 
     float low;

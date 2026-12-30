@@ -63,13 +63,13 @@ extern "C" unsigned sub_14042e280(Struct_14042cd50* ctx /* src: GUESS (low) */,
     long long factoryAux = 0;  // src: GUESS (low)
     char* held = 0;  // src: GUESS (medium)
     char* expectedSlot = 0;  // src: GUESS (medium)
-    char* initial = (char*)key->unk20;  // src: GUESS (medium)
+    char* initial = (char*)key->stream;  // src: GUESS (medium)
     if (initial) {
         held = initial;
         AddRef(initial);
         expectedSlot = held;
     }
-    while (!BSTSmartPointer_CompareExchange_51e20(&key->unk20, &expectedSlot, &slotValue) || !held) {
+    while (!BSTSmartPointer_CompareExchange_51e20(&key->stream, &expectedSlot, &slotValue) || !held) {
         if (slotValue) {
             char* oldRef = (char*)outRef->unk00;  // src: GUESS (medium)
             if ((char*)slotValue == oldRef) {

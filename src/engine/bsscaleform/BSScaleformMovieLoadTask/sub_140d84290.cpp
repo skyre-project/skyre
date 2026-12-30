@@ -61,7 +61,7 @@ extern "C" void sub_140d84290(Struct_140cfe3d0* tableRef /* src: GUESS (medium) 
         // clear path: release every live entry, then free the table
         Struct_140d7abd0* tbl = (Struct_140d7abd0*)tableRef->unk00;  // src: GUESS (medium)
         if (tbl) {
-            unsigned long long count = tbl->unk08 + 1;  // src: GUESS (medium)
+            unsigned long long count = tbl->hashMask + 1;  // src: GUESS (medium)
             unsigned long long offset = 0;  // src: GUESS (medium)
             do {
                 unsigned long long* cur = (unsigned long long*)tableRef->unk00;  // src: GUESS (medium)
@@ -93,8 +93,8 @@ extern "C" void sub_140d84290(Struct_140cfe3d0* tableRef /* src: GUESS (medium) 
     Struct_140d7abd0* newTable = (Struct_140d7abd0*)((void* (*)(void*, unsigned long long, int*))GMemory_pGlobalHeap->vtbl->Alloc_A)(
         GMemory_pGlobalHeap, capacity * 0x18 + 0x10, &align);  // src: GUESS (medium)
 
-    newTable->unk00 = 0;
-    newTable->unk08 = capacity - 1;
+    newTable->entryCount = 0;
+    newTable->hashMask = capacity - 1;
     if (capacity) {
         // mark every slot empty (~1)
         unsigned long long off = 0;  // src: GUESS (medium)
@@ -119,8 +119,8 @@ extern "C" void sub_140d84290(Struct_140cfe3d0* tableRef /* src: GUESS (medium) 
                     *(unsigned long long*)strObj & 0x7FFFFFFFFFFFFFFFULL,
                     0x1505);
                 BSTHashMap_ReserveForInsert(&newTable, heap);
-                unsigned long long bucket = hashValue & newTable->unk08;  // src: GUESS (medium)
-                ++newTable->unk00;
+                unsigned long long bucket = hashValue & newTable->hashMask;  // src: GUESS (medium)
+                ++newTable->entryCount;
                 unsigned long long* table = (unsigned long long*)newTable;  // src: GUESS (medium)
                 u64 next = table[bucket * 3 + 2];  // src: GUESS (medium)
                 if (next == ~1ULL) {

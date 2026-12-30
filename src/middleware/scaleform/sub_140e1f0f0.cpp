@@ -94,8 +94,8 @@ extern "C" __int64 sub_140e1f0f0(__int64* object /* src: GUESS (low) */, unsigne
         return GHashSetBase_GHashNode_GFxResourceId_GPtr_GFxImageResource_Add(object, object, keyValuePair, hashValue);
     Struct_140e1f0f0_v15* foundEntry = (Struct_140e1f0f0_v15*)&((Struct_140e1f0f0_tableData_el*)tableData)[unk00];
     foundEntry->key = *(int*)keyBytes;
-    if (!handle->unk00) {
-        __int64 unk08 = (long long)handle->unk08;
+    if (!handle->handleType) {
+        __int64 unk08 = (long long)handle->resource;
         if (unk08)
             GFxResource_AddRef_077d0((void*)unk08);
     }
@@ -104,8 +104,8 @@ extern "C" __int64 sub_140e1f0f0(__int64* object /* src: GUESS (low) */, unsigne
         if (unk30)
             GFxResource_Release_07fb0((void**)unk30);
     }
-    foundEntry->handleType = handle->unk00;
-    __int64 result = (long long)handle->unk08;
+    foundEntry->handleType = handle->handleType;
+    __int64 result = (long long)handle->resource;
     foundEntry->resource = result;
     return result;
 }

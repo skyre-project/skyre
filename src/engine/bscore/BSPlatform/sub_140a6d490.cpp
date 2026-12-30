@@ -159,13 +159,13 @@ extern "C" uint32_t sub_140a6d490(Struct_140a6caa0* owner /* src: GUESS (low) */
     }
 
     RecVec vec;
-    uint32_t srcCount = (owner->unk128);
+    uint32_t srcCount = (owner->recordCount);
     uint32_t idx = 0;
     Rec* curLast = vec.last;
     Rec* curEnd = vec.end;
     if (srcCount) {
         while (true) {
-            const Rec* src = (const Rec*)&((Struct_140a6d490_unk118_el*)(*(void**)&owner->unk118))[(uint64_t)idx];
+            const Rec* src = (const Rec*)&((Struct_140a6d490_unk118_el*)(*(void**)&owner->records))[(uint64_t)idx];
             if (curEnd == curLast) {
                 std_vector_Emplace_reallocate_70650(&vec, curLast, src);
                 curLast = vec.last;
@@ -174,7 +174,7 @@ extern "C" uint32_t sub_140a6d490(Struct_140a6caa0* owner /* src: GUESS (low) */
                 curLast = (Rec*)((Struct_140a6d490_last*)vec.last)->unk80;
                 vec.last = curLast;
             }
-            if (++idx >= (owner->unk128))
+            if (++idx >= (owner->recordCount))
                 break;
             curEnd = vec.end;
         }

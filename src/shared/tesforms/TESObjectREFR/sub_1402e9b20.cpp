@@ -94,32 +94,32 @@ extern "C" void sub_1402e9b20(unsigned long long ctx /* src: GUESS (low) */, NiA
         bhkRefObject* colliderEntry = (bhkRefObject*)bhkCollisionObject_func(refObj);
         if (colliderEntry) {
             Struct_1402e9b20* chain = (Struct_1402e9b20*)(colliderEntry->referencedObject ? (char*)colliderEntry->referencedObject + 0x20 : nullptr);  // src: GUESS (low)
-            if (chain && chain->unk00) {
-                chain = (Struct_1402e9b20*)((Struct_1402e9b20_unk00*)chain->unk00)->shape;
+            if (chain && chain->havokShape) {
+                chain = (Struct_1402e9b20*)((Struct_1402e9b20_unk00*)chain->havokShape)->shape;
                 if (chain) {
                     bool handled = false;
-                    Struct_1402e9b20_n* n = (Struct_1402e9b20_n*)((void* (*)(void*))((void**)chain->unk00)[2])(chain);  // src: GUESS (low)
+                    Struct_1402e9b20_n* n = (Struct_1402e9b20_n*)((void* (*)(void*))((void**)chain->havokShape)[2])(chain);  // src: GUESS (low)
                     for (; n; n = n->parentType) {
                         if (n == (void*)bhkNiTriStripsShape_ms_RTTI) {
-                            if (chain->unk10)
-                                hkNiTriStripsShape_setTransformAndUpdateAabb(chain->unk10, rec);  // src: GUESS (low)
+                            if (chain->referencedObject)
+                                hkNiTriStripsShape_setTransformAndUpdateAabb(chain->referencedObject, rec);  // src: GUESS (low)
                             handled = true;
                             break;
                         }
                     }
                     if (!handled) {
-                        n = (Struct_1402e9b20_n*)((void* (*)(void*))((void**)chain->unk00)[2])(chain);
+                        n = (Struct_1402e9b20_n*)((void* (*)(void*))((void**)chain->havokShape)[2])(chain);
                         for (; n; n = n->parentType) {
                             if (n == (void*)bhkPackedNiTriStripsShape_ms_RTTI) {
-                                if (chain->unk10)
-                                    hkPackedNiTriStripsShape_setTransformAndUpdateAabb(chain->unk10, rec);  // src: GUESS (low)
+                                if (chain->referencedObject)
+                                    hkPackedNiTriStripsShape_setTransformAndUpdateAabb(chain->referencedObject, rec);  // src: GUESS (low)
                                 handled = true;
                                 break;
                             }
                         }
                     }
                     if (!handled) {
-                        n = (Struct_1402e9b20_n*)((void* (*)(void*))((void**)chain->unk00)[2])(chain);
+                        n = (Struct_1402e9b20_n*)((void* (*)(void*))((void**)chain->havokShape)[2])(chain);
                         for (; n; n = n->parentType) {
                             if (n == (void*)bhkBvTreeShape_ms_RTTI) {
                                 char* alt = (char*)sub_1402fa220(chain);  // src: GUESS (low)

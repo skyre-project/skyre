@@ -231,7 +231,7 @@ void TESObjectREFR::Enable() {
         if ((char)base->cellState == 7 && CallSlot<void*>(&TESObjectREFR_vtbl::Get3D2, this) && self_->data.objectReference &&  // class: GUESS (confidence: medium) (read, not recorded)
             self_->data.objectReference->formType == 0x1f) {
             Struct_1402ddd00* e = ExtraDataList_GetLight(&this->extraList);
-            if (e && e->unk00) g_pMainShadowSceneNode->UpdateLight((NiPointLight*)e->unk00);
+            if (e && e->light) g_pMainShadowSceneNode->UpdateLight((NiPointLight*)e->light);
         }
     }
     if (actor) {

@@ -500,7 +500,7 @@ inline bool lineVisible(const LineRange& lr, u32 li) {
 inline BucketVal* findBucket(char* t, u64 tex, u32 layer) {
     if (!t)
         return 0;
-    u64 h = ((tex >> 6) ^ (u64)layer ^ tex) & *(u64*)&((Struct_140e6d4d0*)t)->unk08;
+    u64 h = ((tex >> 6) ^ (u64)layer ^ tex) & *(u64*)&((Struct_140e6d4d0*)t)->hashMask;
     u64 i = h;
     u64 off = h << 6;
     if (F_(long long, t, off + 0x10) == -2 || F_(u64, t, off + 0x18) != h)
@@ -520,7 +520,7 @@ inline BucketVal* findBucket(char* t, u64 tex, u32 layer) {
 }  // namespace
 
 extern "C" void sub_140e71250(GFxFontCacheManagerImpl* cache /* src: GUESS (medium) */, Struct_140e6ed20* pmemAddr /* src: GUESS (medium) */, LineRange* a3, GFxDisplayContext* a4, float* a5, Struct_140e71250_a6* a6, Struct_140e71250_fx* a7, u32 a8) {
-    char* const recArr = (char*)&pmemAddr->unk20;
+    char* const recArr = (char*)&pmemAddr->glyphEntries;
     u32 shadow = a7->shadowColor;
     u64 lastFont = 0;
     u32 glyphIdx = 0;
@@ -529,7 +529,7 @@ extern "C" void sub_140e71250(GFxFontCacheManagerImpl* cache /* src: GUESS (medi
     u32 want = shadow ? a8 + a8 : a8;
     if ((u64)want > *(u64*)&((Struct_140e71250_recArr*)recArr)->capacity)
         GArrayDataBase_Reserve_703a0(recArr, recArr, want);
-    *(u16*)&pmemAddr->unk70 = 0;
+    *(u16*)&pmemAddr->hasUnbatchedGlyphs = 0;
 
     float mtx[6];  // glyph snap matrix
     float mtxInv[6];
@@ -601,10 +601,10 @@ extern "C" void sub_140e71250(GFxFontCacheManagerImpl* cache /* src: GUESS (medi
                 if (pass == 0)
                     r[3] &= 0xffdf;
                 if (r[0] == 0xffff) {
-                    pmemAddr->unk70 = 1;
+                    pmemAddr->hasUnbatchedGlyphs = 1;
                 } else if (!(r[3] & 0x200)) {
                     if (!(r[3] & 0x8000) && pass == 1) {
-                        pmemAddr->unk70 = pass;
+                        pmemAddr->hasUnbatchedGlyphs = pass;
                     } else {
                         char* fmtObj = it.p80;
                         u64 font = fmtObj ? *(u64*)&((Struct_140e71250_fmtObj*)fmtObj)->font : 0;
@@ -614,7 +614,7 @@ extern "C" void sub_140e71250(GFxFontCacheManagerImpl* cache /* src: GUESS (medi
                             char* t = (char*)cache->KnownFonts;
                             bool found = false;
                             if (t) {
-                                u64 h = (font ^ (font >> 6)) & *(u64*)&((Struct_140e6d4d0*)t)->unk08;
+                                u64 h = (font ^ (font >> 6)) & *(u64*)&((Struct_140e6d4d0*)t)->hashMask;
                                 u64 i = h;
                                 long long* e = (long long*)&((Struct_140e6ed20_unk00_el_2*)t)[h].unk10[0];
                                 if (e[0] != -2 && (u64)e[1] == h) {
@@ -802,7 +802,7 @@ extern "C" void sub_140e71250(GFxFontCacheManagerImpl* cache /* src: GUESS (medi
                             if (!(rec.texFlags & 1) || pass == 1) {
                                 if (pass == 0)
                                     r[3] |= 0x20;
-                                u64 n = pmemAddr->unk28;
+                                u64 n = pmemAddr->glyphEntryCount;
                                 u64 cap = pmemAddr->unk30;
                                 u64 nn = n + 1;
                                 if (nn >= n) {
@@ -811,14 +811,14 @@ extern "C" void sub_140e71250(GFxFontCacheManagerImpl* cache /* src: GUESS (medi
                                 } else if (nn < (cap >> 1)) {
                                     GArrayDataBase_Reserve_703a0(recArr, recArr, nn);
                                 }
-                                pmemAddr->unk28 = nn;
-                                memcpy((char*)pmemAddr->unk20 + 0x30 * nn - 0x30, &rec, 0x30);
+                                pmemAddr->glyphEntryCount = nn;
+                                memcpy((char*)pmemAddr->glyphEntries + 0x30 * nn - 0x30, &rec, 0x30);
 
                                 BucketKey bk;
                                 bk.tex = rec.tex;
                                 bk.layer = layer;
                                 bk.pad = 0;
-                                BucketVal* bv = findBucket((char*)pmemAddr->unk00, rec.tex, layer);
+                                BucketVal* bv = findBucket((char*)pmemAddr->batchTable, rec.tex, layer);
                                 if (bv) {
                                     ++bv->count;
                                 } else {
@@ -837,7 +837,7 @@ extern "C" void sub_140e71250(GFxFontCacheManagerImpl* cache /* src: GUESS (medi
                         } else {
                             if (pass == 1)
                                 r[3] &= 0x7fff;
-                            pmemAddr->unk70 = 1;
+                            pmemAddr->hasUnbatchedGlyphs = 1;
                             a6->layoutFlags |= 0x10;
                         }
                         if (gl)
@@ -867,13 +867,13 @@ extern "C" void sub_140e71250(GFxFontCacheManagerImpl* cache /* src: GUESS (medi
         pmemAddr->unk4C = m * 6.0f;
         float dx = (float)(int)fx->shadowOffsetX * 0.050000001f;
         float dy = (float)(int)fx->shadowOffsetY * 0.050000001f;
-        pmemAddr->unk54 = dx;
-        pmemAddr->unk58 = dy;
+        pmemAddr->shadowOffsetX = dx;
+        pmemAddr->shadowOffsetY = dy;
         float l2 = dy * dy + dx * dx;
         if (l2 > 4.0f) {
             float s = 2.0f / sqrtf(l2);
-            pmemAddr->unk58 = s * pmemAddr->unk58;
-            pmemAddr->unk54 = s * dx;
+            pmemAddr->shadowOffsetY = s * pmemAddr->shadowOffsetY;
+            pmemAddr->shadowOffsetX = s * dx;
         }
     }
     u32 glow = fx->glow;
@@ -888,11 +888,11 @@ extern "C" void sub_140e71250(GFxFontCacheManagerImpl* cache /* src: GUESS (medi
     {
         u64 i = 0;
         Struct_140e6ed20* tp;
-        char* t = (char*)pmemAddr->unk00;
+        char* t = (char*)pmemAddr->batchTable;
         if (!t) {
             tp = 0;
         } else {
-            u64 mask = *(u64*)&((Struct_140e6d4d0*)t)->unk08;
+            u64 mask = *(u64*)&((Struct_140e6d4d0*)t)->hashMask;
             long long* p = (long long*)(t + 0x10);
             do {
                 if (*p != -2)
@@ -904,13 +904,13 @@ extern "C" void sub_140e71250(GFxFontCacheManagerImpl* cache /* src: GUESS (medi
         }
         u32 sum = 0;
         while (tp) {
-            Struct_140e6d4d0* tt = (Struct_140e6d4d0*)(tp->unk00);
-            if (!tt || (long long)i > (long long)tt->unk08)
+            Struct_140e6d4d0* tt = (Struct_140e6d4d0*)(tp->batchTable);
+            if (!tt || (long long)i > (long long)tt->hashMask)
                 break;
             F_(u32, tt, (i << 6) + 0x30) = sum;
-            tt = (Struct_140e6d4d0*)(tp->unk00);
+            tt = (Struct_140e6d4d0*)(tp->batchTable);
             sum += F_(u32, tt, (i << 6) + 0x34);
-            u64 mask = tt->unk08;
+            u64 mask = tt->hashMask;
             if ((long long)i <= (long long)mask) {
                 ++i;
                 if (i <= mask) {
@@ -925,8 +925,8 @@ extern "C" void sub_140e71250(GFxFontCacheManagerImpl* cache /* src: GUESS (medi
             }
         }
     }
-    GArrayData_Resize_70440((char*)&pmemAddr->unk08, 0);
-    GArrayData_Resize_70440((char*)&pmemAddr->unk08, pmemAddr->unk28);
+    GArrayData_Resize_70440((char*)&pmemAddr->glyphRects, 0);
+    GArrayData_Resize_70440((char*)&pmemAddr->glyphRects, pmemAddr->glyphEntryCount);
 
     // ---------------- pass B: write vertex rects ----------------
     for (u32 pass = passFirst; pass <= passLast; ++pass) {
@@ -1030,10 +1030,10 @@ extern "C" void sub_140e71250(GFxFontCacheManagerImpl* cache /* src: GUESS (medi
                     u32 gi = glyphIdx;
                     glyphIdx = gi + 1;
                     char* e = F_(char*, recArr, 0) + 0x30 * (u64)gi;
-                    BucketVal* bv = findBucket((char*)pmemAddr->unk00, *(u64*)&((Struct_140e71250_140e71250*)e)->texture, layer);
+                    BucketVal* bv = findBucket((char*)pmemAddr->batchTable, *(u64*)&((Struct_140e71250_140e71250*)e)->texture, layer);
                     char* slot = ((Struct_140e71250_140e71250*)e)->slot;
                     bool snap = false;
-                    float* q = (float*)((Struct_140e71250_unk08_el*)pmemAddr->unk08)[(u64)(u32)(bv->used + bv->start)].quad;
+                    float* q = (float*)((Struct_140e71250_unk08_el*)pmemAddr->glyphRects)[(u64)(u32)(bv->used + bv->start)].quad;
                     if (slot) {
                         if ((u8)cache->LockAllInFrame == 0) {
                             *(u16*)&((Struct_140e71250_x10*)(*(char**)&((Struct_140e9ef80*)slot)->unk10))->textureFlags &= 0x7fff;
@@ -1111,11 +1111,11 @@ extern "C" void sub_140e71250(GFxFontCacheManagerImpl* cache /* src: GUESS (medi
                             float bl = pmemAddr->unk4C * 20.0f / 6.0f;
                             float m = (rad < bl) ? rad : bl;
                             float rest = rad - m;
-                            float ox = pmemAddr->unk54 * 20.0f;
+                            float ox = pmemAddr->shadowOffsetX * 20.0f;
                             float ex = (rest < ox) ? rest : ox;
                             q[1] = qy0 - m;
                             q[0] = qx0 - m;
-                            float oy = pmemAddr->unk58 * 20.0f;
+                            float oy = pmemAddr->shadowOffsetY * 20.0f;
                             float ex2 = ex + m;
                             float mU = m / sx;
                             float ey = (rest < oy) ? rest : oy;
@@ -1177,7 +1177,7 @@ extern "C" void sub_140e71250(GFxFontCacheManagerImpl* cache /* src: GUESS (medi
                     ++bv->used;
                     r = it.cur;
                 } else if (mark) {
-                    pmemAddr->unk70 = 1;
+                    pmemAddr->hasUnbatchedGlyphs = 1;
                 }
                 if (r && r < it.end) {
                     advanceIter(&it);

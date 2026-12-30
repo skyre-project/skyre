@@ -33,25 +33,25 @@ extern "C" unsigned int sub_140d74cf0(GSemaphore* self, int n) {
     volatile long* copy;
     volatile Struct_140d74cf0_v9* object;
     unsigned int unk24;
-    GMutex_Lock((char*)&self->unk28);
-    if (self->unk24 - n < 0)
-        self->unk24 = 0;
+    GMutex_Lock((char*)&self->mutex);
+    if (self->acquiredCount - n < 0)
+        self->acquiredCount = 0;
     else
-        self->unk24 -= n;
-    GWaitConditionImpl_NotifyAll((char**)&self->unk50);
-    waitHandle = (volatile long*)self->unk10;
+        self->acquiredCount -= n;
+    GWaitConditionImpl_NotifyAll((char**)&self->waitCondition);
+    waitHandle = (volatile long*)self->waitHandlers;
     copy = 0;
     object = 0;
     if (waitHandle) {
-        unk10 = (char*)self->unk10;
+        unk10 = (char*)self->waitHandlers;
         _InterlockedExchangeAdd(waitHandle, 1);
         object = (Struct_140d74cf0_v9*)waitHandle;
         copy = waitHandle;
     }
-    GMutex_Unlock((char*)&self->unk28);
+    GMutex_Unlock((char*)&self->mutex);
     if (copy)
         GWaitable_HandlerArray_CallWaitHandlers(unk10);
-    unk24 = self->unk24;
+    unk24 = self->acquiredCount;
     if (object && _InterlockedExchangeAdd(&object->unk00, -1) == 1) {
         ((void (*)(void*))GLock_dtor)((char*)&object->unk20);
         {

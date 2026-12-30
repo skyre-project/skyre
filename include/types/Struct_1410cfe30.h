@@ -11,11 +11,11 @@
 
 struct Struct_1410cfe30 {
     unsigned char _pad_0[0x8];
-    int32_t unk08;                            // 08  std::int32_t
+    int32_t processedSize;                    // 08  std::int32_t  // src: GUESS (confidence: medium) (sum of the bytes read or written so far)
     unsigned char _pad_C[0xC];
-    void* unk18;                              // 18
+    void* transferFunction;                   // 18  // src: GUESS (confidence: medium) (function that reads or writes the stream bytes)
 };
 
 static_assert(sizeof(Struct_1410cfe30) == 0x20, "Struct_1410cfe30 layout");
-static_assert(offsetof(Struct_1410cfe30, unk08) == 0x08, "Struct_1410cfe30 layout");
-static_assert(offsetof(Struct_1410cfe30, unk18) == 0x18, "Struct_1410cfe30 layout");
+static_assert(offsetof(Struct_1410cfe30, processedSize) == 0x08, "Struct_1410cfe30 layout");
+static_assert(offsetof(Struct_1410cfe30, transferFunction) == 0x18, "Struct_1410cfe30 layout");

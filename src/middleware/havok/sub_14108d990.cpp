@@ -16,9 +16,9 @@ extern "C" char* sub_14108d990(hkAvoidBox* avoidBox /* src: GUESS (medium) */, u
         throw;
     }
     (*(void**)avoidBox) = hkAvoidBox_vftable;
-    avoidBox->unk130 = 0;
-    avoidBox->unk138 = 0;
-    avoidBox->unk13C = 0x80000000u;
+    avoidBox->collidableAreas = 0;
+    avoidBox->collidableAreaCount = 0;
+    avoidBox->areaCapacityAndFlags = 0x80000000u;
     avoidBox->unk148 = 0;
     avoidBox->unk140 = 0;
     avoidBox->unk1E0 = 0x100;

@@ -198,27 +198,27 @@ void BSSkyShaderTechniques::GetString(Struct_14055a900* auiIndex /* name src: FO
         }
 
         Alloc1A0* cloudGeom = new Alloc1A0(spGeomSrc.p);  // src: GUESS (medium)
-        ((NiPtr<Alloc1A0>*)&auiIndex->unk60)->reset(cloudGeom);
+        ((NiPtr<Alloc1A0>*)&auiIndex->cloudShape)->reset(cloudGeom);
 
-        Struct_14055abc0_g* g = (Struct_14055abc0_g*)*(char**)&auiIndex->unk60;  // src: GUESS (low)
+        Struct_14055abc0_g* g = (Struct_14055abc0_g*)*(char**)&auiIndex->cloudShape;  // src: GUESS (low)
         g->translateX = NiPoint3_ZERO;
         g->translateY = g_HighProcessData_ctor_float;
         g->translateZ = g_HighProcessData_ctor_float_2;
 
-        BSMultiStreamInstanceTriShape* cloudTriA = auiIndex->unk60;  // src: GUESS (low)
+        BSMultiStreamInstanceTriShape* cloudTriA = auiIndex->cloudShape;  // src: GUESS (low)
         _mm_storeu_ps((float*)&cloudTriA->local, _mm_loadu_ps((const float*)NiMatrix3_IDENTITY));
         _mm_storeu_ps(&cloudTriA->local.rotate.entry[1][1], _mm_loadu_ps((const float*)g_Sun_Update_float));
         *(unsigned int*)&cloudTriA->local.rotate.entry[2][2] = g_Sun_Update_float_2;
 
-        BSMultiStreamInstanceTriShape* cloudTriB = auiIndex->unk60;  // src: GUESS (low)
+        BSMultiStreamInstanceTriShape* cloudTriB = auiIndex->cloudShape;  // src: GUESS (low)
         cloudTriB->local.scale = 1.0f;
 
         Struct_14055abc0_src* src = (Struct_14055abc0_src*)spGeomSrc.p;  // src: GUESS (medium)
-        BSMultiStreamInstanceTriShape* cloudTriC = auiIndex->unk60;  // src: GUESS (low)
+        BSMultiStreamInstanceTriShape* cloudTriC = auiIndex->cloudShape;  // src: GUESS (low)
         cloudTriC->AttachProperty((NiAlphaProperty*)(src->alphaProperty));
 
         BSShaderProperty* prop = (BSShaderProperty*)src->prop;  // src: GUESS (medium)
-        BSMultiStreamInstanceTriShape* cloudTriD = auiIndex->unk60;  // src: GUESS (low)
+        BSMultiStreamInstanceTriShape* cloudTriD = auiIndex->cloudShape;  // src: GUESS (low)
         if (prop) {
             prop->SetupGeometry(cloudTriD);
         }
@@ -230,8 +230,8 @@ void BSSkyShaderTechniques::GetString(Struct_14055a900* auiIndex /* name src: FO
 
         auiIndex->unk74 = ((Struct_14055abc0_p_2*)spGeomSrc.p)->unk11C;
 
-        NiObject* cloned = auiIndex->unk60->Clone();  // src: GUESS (medium)
-        ((NiPtr<void>*)&auiIndex->unk68)->reset(cloned);
+        NiObject* cloned = auiIndex->cloudShape->Clone();  // src: GUESS (medium)
+        ((NiPtr<void>*)&auiIndex->cloudShapeClone)->reset(cloned);
 
         NiPtr<Alloc128> spNode(new Alloc128());  // src: GUESS (medium)
         NiNode* cloudsNode = (NiNode*)spNode.p;  // src: GUESS (medium)
@@ -244,8 +244,8 @@ void BSSkyShaderTechniques::GetString(Struct_14055a900* auiIndex /* name src: FO
         cloudsNode->flags |= 0x800u;
         cloudsNode->worldBound.radius = 1.0f;
 
-        cloudsNode->AttachChild(auiIndex->unk60, true);
-        cloudsNode->AttachChild((NiAVObject*)auiIndex->unk68, true);
+        cloudsNode->AttachChild(auiIndex->cloudShape, true);
+        cloudsNode->AttachChild((NiAVObject*)auiIndex->cloudShapeClone, true);
 
         void* mgr1 = *(void**)((char*)g_pMainShadowSceneNode->children.data + 0x10);  // src: GUESS (low)
         NiNode* root1 = (NiNode*)(*(char* (**)(void*))(*(char**)mgr1 + 0x18))(mgr1);  // src: GUESS (low)

@@ -213,7 +213,7 @@ LABEL_3:
                 } else {
                     GFxLogBase_GASEnvironment_LogError((long long)env, "Invalid local register %d, stack only has %d entries\n", (unsigned int)regIdx, (unsigned int)regCount);
                     valueSlot = &env->ThrowingValue_T;
-                    GASValue_assign((unsigned char*)&env->unk50, valueSlot);
+                    GASValue_assign((unsigned char*)&env->invalidRegister, valueSlot);
                 }
             } else {
                 savedFrames = *(unsigned int*)&env->LocalFrames_Size;
@@ -247,8 +247,8 @@ LABEL_3:
                 }
 
                 Struct_140d17480* arr = (Struct_140d17480*)&env->LocalFrames;
-                GArrayData_GPtr_Resize_177d0(arr, (long long)arr, arr->unk08 + 1);
-                char** slot = &((char**)arr->unk00)[arr->unk08];
+                GArrayData_GPtr_Resize_177d0(arr, (long long)arr, arr->entryCount + 1);
+                char** slot = &((char**)arr->entries)[arr->entryCount];
                 if (frameObj)
                     frameObj->refCount = (frameObj->refCount + 1) & 0x8FFFFFFF;
                 slot[-1] = (char*)frameObj;
@@ -287,7 +287,7 @@ LABEL_3:
                 }
 
                 uint64_t scSize = env->LocalFrames_Size;
-                if (scSize && *(uint64_t*)((unsigned long long)arr->unk00 + 8 * scSize - 8)) {
+                if (scSize && *(uint64_t*)((unsigned long long)arr->entries + 8 * scSize - 8)) {
                     long long prop = GASEnvironment_FindLocal(env, &nameStr);
                     valueSlot = &env->ThrowingValue_T;
                     if (prop)
@@ -322,7 +322,7 @@ LABEL_3:
             long long bufferRef = (long long)actionBuffer;
             unsigned int tryStart = tryEntry.basePos;
             env->ThrowingValue_T = 0xA;
-            env->unk186 &= ~1u;
+            env->environmentFlags &= ~1u;
             unsigned int trySize = ((unsigned int)(const unsigned char)blockInfo->trySizeHigh << 8) | (const unsigned char)blockInfo->trySizeLow;
             unsigned int catchSize = ((unsigned int)(const unsigned char)blockInfo->catchSizeHigh << 8) | (const unsigned char)blockInfo->catchSizeLow;
             GASActionBuffer_Execute_1f460(bufferRef, (long long)env, tryStart + trySize, catchSize, (long long)returnValue, withStack, execCopy);
@@ -342,7 +342,7 @@ LABEL_3:
                     dstReg = (unsigned char*)((uint64_t)env->LocalRegister + ((regCount2 - (uint64_t)regIdx2 - 1) << 5));
                 } else {
                     GFxLogBase_GASEnvironment_LogError((long long)env, "Invalid local register %d, stack only has %d entries\n", regIdx2, (unsigned int)regCount2);
-                    dstReg = (unsigned char*)&env->unk50;
+                    dstReg = (unsigned char*)&env->invalidRegister;
                 }
                 GASValue_assign(dstReg, entryBytes);
                 GASValue_dtor((char*)entryBytes);
@@ -372,9 +372,9 @@ LABEL_3:
                 unsigned int cSz = ((unsigned int)(const unsigned char)blockInfo->catchSizeHigh << 8) | (const unsigned char)blockInfo->catchSizeLow;
                 unsigned int tSz = ((unsigned int)(const unsigned char)blockInfo->trySizeHigh << 8) | (const unsigned char)blockInfo->trySizeLow;
                 unsigned int fSz = ((unsigned int)(const unsigned char)blockInfo->finallySizeHigh << 8) | (const unsigned char)blockInfo->finallySizeLow;
-                env->unk186 |= 1u;
+                env->environmentFlags |= 1u;
                 GASActionBuffer_Execute_1f460(bufferRef, (long long)env, tryStart + cSz + tSz, fSz, (long long)returnValue, withStack, execCopy);
-                env->unk186 &= ~1u;
+                env->environmentFlags &= ~1u;
             }
 
             countRef = remainingRef;

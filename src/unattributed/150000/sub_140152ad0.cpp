@@ -13,7 +13,7 @@ static_assert(sizeof(Struct_140152ad0_entry) == 0x10, "Struct_140152ad0_entry la
 }
 
 extern "C" unsigned int sub_140152ad0(BSQueuedResourceCollection* self /* src: GUESS (medium) */) {
-    unsigned int count = self->unk80;  // src: GUESS (medium)
+    unsigned int count = self->entryCount;  // src: GUESS (medium)
     unsigned int match_count = 0;  // src: GUESS (medium)
     size_t offset = 0;  // src: GUESS (low)
     for (unsigned int remaining = count; remaining; --remaining) {  // src: GUESS (medium)

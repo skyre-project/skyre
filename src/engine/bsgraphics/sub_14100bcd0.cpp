@@ -14,10 +14,10 @@ extern "C" long long sub_14100bcd0(s64 reserved /* src: GUESS (low) */, Struct_1
     unsigned stateFlags;  // src: GUESS (medium)
     int bitOffset;  // src: GUESS (low)
     int zero;  // src: GUESS (medium)
-    if (g_BSGraphics_SetupRenderPass_qword == ref->unk10) {
+    if (g_BSGraphics_SetupRenderPass_qword == ref->vertexDesc) {
         stateFlags = g_BSGraphics_RenderLocalMap_pStateCache;
     } else {
-        g_BSGraphics_SetupRenderPass_qword = ref->unk10;
+        g_BSGraphics_SetupRenderPass_qword = ref->vertexDesc;
         stateFlags = g_BSGraphics_RenderLocalMap_pStateCache | 0x400;
         g_BSGraphics_RenderLocalMap_pStateCache = stateFlags;
     }
@@ -29,7 +29,7 @@ extern "C" long long sub_14100bcd0(s64 reserved /* src: GUESS (low) */, Struct_1
     BSGraphics_State_FlushDeferredState(0);
     ((void (*)(void*, long long, unsigned, int))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->IASetIndexBuffer)(
         BSGraphics_pContext, ref->unk08, 0x39, 0);
-    bitOffset = (unsigned)(ref->unk10 << 2) & 0x3c;
+    bitOffset = (unsigned)(ref->vertexDesc << 2) & 0x3c;
     zero = 0;
     ((void (*)(void*, int, int, void*, int*, int*))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->IASetVertexBuffers)(
         BSGraphics_pContext, 0, 1, ref, &bitOffset, &zero);

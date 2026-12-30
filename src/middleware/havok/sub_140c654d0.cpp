@@ -7,11 +7,11 @@
 extern "C" unsigned long long hkClass_getName(char* a);  // 140ab16c0
 
 extern "C" hkDataClassImpl* /* src: LE_MAP */ sub_140c654d0(hkDataArrayNative* self /* src: GUESS (medium) */) {
-    char* unk30 = (char*)self->unk30;
+    char* unk30 = (char*)self->elementClass;
     if (!unk30)
         return nullptr;
-    char* vt = *(char**)(self->unk10);
+    char* vt = *(char**)(self->world);
     unsigned long long className = hkClass_getName(unk30);
-    char* obj = (char*)self->unk10;
+    char* obj = (char*)self->world;
     return (hkDataClassImpl*)((*(unsigned long long (**)(void*, unsigned long long))(vt + 0x48))(obj, className));
 }

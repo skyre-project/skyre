@@ -11,10 +11,10 @@
 
 struct Struct_141181100 {
     unsigned char _pad_0[0x18];
-    void* unk18;                              // 18
-    void* unk20;                              // 20
+    void* textDefaults;                       // 18  // src: GUESS (confidence: low) (holds the default text style used when none is given)
+    void* heap;                               // 20  // src: GUESS (confidence: medium) (memory heap the text objects are allocated from)
 };
 
 static_assert(sizeof(Struct_141181100) == 0x28, "Struct_141181100 layout");
-static_assert(offsetof(Struct_141181100, unk18) == 0x18, "Struct_141181100 layout");
-static_assert(offsetof(Struct_141181100, unk20) == 0x20, "Struct_141181100 layout");
+static_assert(offsetof(Struct_141181100, textDefaults) == 0x18, "Struct_141181100 layout");
+static_assert(offsetof(Struct_141181100, heap) == 0x20, "Struct_141181100 layout");

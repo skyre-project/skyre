@@ -107,11 +107,11 @@ extern "C" __int64 sub_140a686f0(Struct_140a67fa0* self /* src: GUESS (medium) *
         BSPlatform_ContentId_dtor(&copyRec);
         BSPlatform_ContentId_dtor(&srcRec);
     }
-    if (self->unk08) {
+    if (self->contentCatalog) {
         Arr contentList;  // src: GUESS (medium) fetched content list
         BSTArrayHeapAllocator_ctor(&contentList);
         BSTArrayBase_ctor(&contentList.size);
-        if (sub_140a6d490((void*)self->unk08, &contentList) <= 1) {
+        if (sub_140a6d490((void*)self->contentCatalog, &contentList) <= 1) {
             sub_140a6b590(self);
             sub_140a6b9c0(self);
         } else {

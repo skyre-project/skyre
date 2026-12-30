@@ -8,8 +8,8 @@ extern "C" void sub_141617cc0(Struct_141617420* self) {
     LoadOrderArchive_ApplyOrder(self);
     long long end = self->unk70;  // src: GUESS (medium) (end bound of the +0x68 range)
     // Only run the cleanup callee when the +0x68 value differs from the +0x70 bound.
-    if (self->unk68 != end)
-        SubmitLoadOrder(&self->unk68);
+    if (self->loadOrder != end)
+        SubmitLoadOrder(&self->loadOrder);
     // Mark the state at +0xE0 as reset.
-    self->unkE0 = -1;
+    self->pendingCount = -1;
 }

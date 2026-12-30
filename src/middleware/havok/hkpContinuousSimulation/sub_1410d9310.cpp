@@ -111,7 +111,7 @@ extern "C" char* sub_1410d9310(char* outFlag /* src: GUESS (medium) */, Struct_1
             Struct_140b89660* elem = (Struct_140b89660*)(*(char**)pairs + offset);
             Struct_1410d9310_obj* obj = (Struct_1410d9310_obj*)elem->unk00;
             if (obj->priority == 5) {
-                int count = hkSolveGetToiViolatingConstraintVelocity((uint64_t)worldCtx->unk08, (unsigned long long)elem->unk08, (uint64_t)worldCtx->unk18, 0x100, buf);
+                int count = hkSolveGetToiViolatingConstraintVelocity((uint64_t)worldCtx->unk08, (unsigned long long)elem->unk08, (uint64_t)worldCtx->velocityAccumulators, 0x100, buf);
                 float f = ((Struct_140b89660_unk00*)worldCtx->unk00)->unk08;
                 int idx = sub_1410d8a10(f, elem, buf, count, collisionInput);
                 if (idx >= 0) {

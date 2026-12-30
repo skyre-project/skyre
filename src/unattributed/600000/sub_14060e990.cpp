@@ -7,6 +7,6 @@ extern "C" char* DAT_143220a90;
 extern "C" bool sub_14060e990(int id) {
     Struct_14060e960* singleton = (Struct_14060e960*)g_pJobListManager_ServingThread;  // src: GUESS (medium) global singleton pointer
     if (!singleton) return false;
-    if (id) return singleton->unk6C == id;
-    return singleton->unk6C != id;
+    if (id) return singleton->pendingCommand == id;
+    return singleton->pendingCommand != id;
 }

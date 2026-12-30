@@ -11,8 +11,8 @@ extern "C" long long std_vector_Emplace_reallocate_0e400(void* a, void* b, void*
 extern "C" long long sub_1415bd4e0(MarketplaceContentEntry* self, Opaque_1415bd4e0_src* src /* src: GUESS (medium) */) {
     MarketplaceContentEntry* vec = self;  // src: GUESS (medium) view of self as qword array
     long long key = RegisterMarketplaceImage(src, 2);  // src: GUESS (high)
-    long long* end = (long long*)vec->unk118;  // src: GUESS (medium) +0x118 end pointer
-    long long* it = (long long*)vec->unk110;  // +0x110 begin pointer  // src: GUESS (high)
+    long long* end = (long long*)vec->imagesEnd;  // src: GUESS (medium) +0x118 end pointer
+    long long* it = (long long*)vec->imagesBegin;  // +0x110 begin pointer  // src: GUESS (high)
     long long keyCopy = key;  // src: GUESS (medium) address taken for sub_14010e400
     if (it == end)
         goto L4;
@@ -22,11 +22,11 @@ extern "C" long long sub_1415bd4e0(MarketplaceContentEntry* self, Opaque_1415bd4
     }
     return key;  // src: GUESS (low)
 L4: {
-    int64_t* slot = (int64_t*)vec->unk118;  // src: GUESS (medium) append slot
+    int64_t* slot = (int64_t*)vec->imagesEnd;  // src: GUESS (medium) append slot
     if ((long long)vec->unk120 == (long long)slot)  // +0x120 capacity
-        return std_vector_Emplace_reallocate_0e400(&*(long long*)&vec->unk110, slot, &keyCopy);
+        return std_vector_Emplace_reallocate_0e400(&*(long long*)&vec->imagesBegin, slot, &keyCopy);
     *slot = key;
-    *(long long*)&vec->unk118 += 8;
+    *(long long*)&vec->imagesEnd += 8;
 }
     return key;  // src: GUESS (low)
 }

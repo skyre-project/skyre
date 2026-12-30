@@ -12,19 +12,19 @@ extern "C" long long sub_140e81170(Struct_140e7f1b0* object, unsigned long long 
     unsigned int statId;
     void* buffer;
     if (page >= unk10) {
-        void* unk18 = object->unk18;
+        void* unk18 = object->pages;
         if (unk18) {
             buffer = GMemory_pGlobalHeap->vtbl->Realloc(GMemory_pGlobalHeap, unk18, 0x800 + unk10 * 8);
         } else {
             statId = 0x105;
             buffer = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, object, 0x800, &statId);
         }
-        object->unk18 = buffer;
+        object->pages = buffer;
         object->unk10 += 0x100;
     }
     statId = 0x105;
     void* result = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, object, 0x1000, &statId);
-    ((void**)object->unk18)[page] = result;
-    ++object->unk08;
+    ((void**)object->pages)[page] = result;
+    ++object->pageCount;
     return (long long)result;
 }

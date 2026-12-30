@@ -32,10 +32,10 @@ int SkyrimScript___A0x74852251__FindRefrObjVisitor::Visit(char* container__p /* 
     unsigned nodeId32 = 0;  // src: GUESS (low)
     unsigned scratch = 0;  // src: GUESS (low)
     int keepGoing = 1;  // src: GUESS (medium)
-    for (Struct_140231280* node = (Struct_140231280*)container->extraLists; node; node = node->unk08) {  // src: GUESS (medium)
+    for (Struct_140231280* node = (Struct_140231280*)container->extraLists; node; node = node->next) {  // src: GUESS (medium)
         if (!keepGoing)
             break;
-        BaseExtraList* entry = (BaseExtraList*)(node->unk00);  // src: GUESS (medium)
+        BaseExtraList* entry = (BaseExtraList*)(node->extraList);  // src: GUESS (medium)
         if (entry) {
             ExtraDataList_GetUniqueID(entry, &nodeKey, &nodeId32);
             unsigned short key = this->uniqueID;  // src: GUESS (medium)

@@ -39,7 +39,7 @@ extern "C" char sub_1408dd390(clib::BSTScatterTableBody* table /* src: GUESS (hi
         entry.value = *value;
         AddReference(value->unk00, 0);
         AddReference(value->unk08, offsetof(NiRefObject, _refCount));
-        AddReference(value->unk10, 0);
+        AddReference(value->pathingSolution, 0);
     };
     scatter::SetAt<Entry>(
         table, HashOf(*key), assign, [&](Entry& entry) { CopyRefcountedFields(&entry.value, value); }, [](const Entry& entry) { return HashOf(entry.key); },

@@ -29,7 +29,7 @@ struct GFxLoaderImpl {
     GFxStateBagImpl* pStateBag;               // 28  // src: SCALEFORM_SDK (type)
     GFxResourceWeakLib* pWeakResourceLib;     // 30  // src: SCALEFORM_SDK (type)
     void* LoadProcesses;                      // 38  // src: SCALEFORM_SDK +0x38 (old: unk38)
-    void* unk40;                              // 40
+    void* firstLoadProcess;                   // 40  // src: GUESS (confidence: medium) (first node of the load process list, walked to the root)
     void* LoadProcessesLock_cs;               // 48  // src: SCALEFORM_SDK +0x48 (old: unk48)
     unsigned char _pad_50[0x20];
     uint8_t DebugHeap;                        // 70  // src: SCALEFORM_SDK +0x70 (old: unk70)
@@ -44,6 +44,6 @@ static_assert(offsetof(GFxLoaderImpl, unk20) == 0x20, "GFxLoaderImpl layout");
 static_assert(offsetof(GFxLoaderImpl, pStateBag) == 0x28, "GFxLoaderImpl layout");
 static_assert(offsetof(GFxLoaderImpl, pWeakResourceLib) == 0x30, "GFxLoaderImpl layout");
 static_assert(offsetof(GFxLoaderImpl, LoadProcesses) == 0x38, "GFxLoaderImpl layout");
-static_assert(offsetof(GFxLoaderImpl, unk40) == 0x40, "GFxLoaderImpl layout");
+static_assert(offsetof(GFxLoaderImpl, firstLoadProcess) == 0x40, "GFxLoaderImpl layout");
 static_assert(offsetof(GFxLoaderImpl, LoadProcessesLock_cs) == 0x48, "GFxLoaderImpl layout");
 static_assert(offsetof(GFxLoaderImpl, DebugHeap) == 0x70, "GFxLoaderImpl layout");

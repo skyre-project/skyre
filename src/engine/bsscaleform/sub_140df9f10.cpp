@@ -91,18 +91,18 @@ extern "C" void* DAT_143275ae0;
 
 // sub_140df9f10  name: GFxFontHandle::~GFxFontHandle  // src: GUESS (confidence: high) (removes itself from the font manager's handle set, releases font, movie def and name before being freed)
 extern "C" void sub_140df9f10(Struct_140df9f10* entry /* src: GUESS (medium) */) {
-    Struct_140df9f10_owner* owner = (Struct_140df9f10_owner*)entry->unk08;  // src: GUESS (medium)
+    Struct_140df9f10_owner* owner = (Struct_140df9f10_owner*)entry->fontManager;  // src: GUESS (medium)
     if (owner && (char*)entry != (char*)owner->defaultHandle && owner->handleSet != nullptr) {
-        unsigned long long* nameNode = (unsigned long long*)(entry->unk18 & ~3ULL);  // src: GUESS (medium)
+        unsigned long long* nameNode = (unsigned long long*)(entry->fontName & ~3ULL);  // src: GUESS (medium)
         const char* name;  // src: GUESS (medium)
-        Struct_140df9f10_target* target = ((Struct_140df9f10_unk30*)entry->unk30)->fontFace;  // src: GUESS (medium)
+        Struct_140df9f10_target* target = ((Struct_140df9f10_unk30*)entry->font)->fontFace;  // src: GUESS (medium)
         if ((*nameNode & 0x7fffffffffffffffULL) != 0) {
             name = (char*)&((Struct_140df9f10_nameNode*)nameNode)->refCount[4];
         } else {
             // no inline name: ask the target for its name
             name = ((const char* (*)(void*))(*(const FontFace_vtbl**)target)->GetName)(target);  // class: GUESS (confidence: low) (placeholder: class not known)
         }
-        unsigned long long flagsA = (unsigned int)entry->unk10;  // src: GUESS (low)
+        unsigned long long flagsA = (unsigned int)entry->overriddenFontFlags;  // src: GUESS (low)
         unsigned long long flagsB = target->flagsB;  // src: GUESS (low)
         u64 len = -1;  // src: GUESS (medium)
         do { ++len; } while (name[len]);
@@ -148,12 +148,12 @@ extern "C" void sub_140df9f10(Struct_140df9f10* entry /* src: GUESS (medium) */)
             }
         }
     }
-    if (entry->unk30) GFxResource_Release_07fb0(entry->unk30);
-    entry->unk30 = 0;
-    if (entry->unk38) GFxResource_Release_07fb0(entry->unk38);
-    if (entry->unk30) GFxResource_Release_07fb0(entry->unk30);
+    if (entry->font) GFxResource_Release_07fb0(entry->font);
+    entry->font = 0;
+    if (entry->sourceMovieDef) GFxResource_Release_07fb0(entry->sourceMovieDef);
+    if (entry->font) GFxResource_Release_07fb0(entry->font);
     // strip tag bits from the shared name node, then drop its refcount
-    char* nameNode = (char*)(entry->unk18 & ~3ULL);  // src: GUESS (medium)
+    char* nameNode = (char*)(entry->fontName & ~3ULL);  // src: GUESS (medium)
     if (_InterlockedDecrement((volatile long*)&((Struct_140df9f10_nameNode*)nameNode)->refCount[0]) == 0)
         ((GMemoryHeap*)GMemory_pGlobalHeap)->vtbl->Free((GMemoryHeap*)GMemory_pGlobalHeap, (void*)nameNode);
 }

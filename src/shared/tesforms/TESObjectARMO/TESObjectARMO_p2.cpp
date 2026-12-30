@@ -100,22 +100,22 @@ void TESObjectARMO::BuildDefaultModelList(Struct_14027eb80* list /* src: GUESS (
             // sub_14027d090 is TESObjectARMA::GetBipedModel
             firstResult = (Opaque_14027eb80_firstResult*)armorAddon->GetBipedModel(0);
             if (firstResult) {
-                if (list->unk00) {
+                if (list->item) {
                     // Lazily initialise the node allocator once.
                     if (MemoryManager_Instance_uiinitFence != 2)
                         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                     void** node = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
                     Struct_14027eb80_head* head = (Struct_14027eb80_head*)node;  // src: GUESS (medium)
                     if (node) {
-                        *node = list->unk00;
+                        *node = list->item;
                         node[1] = 0;
                     } else {
                         head = nullptr;
                     }
-                    *(void**)&head->next = list->unk08;
-                    list->unk08 = head;
+                    *(void**)&head->next = list->next;
+                    list->next = head;
                 }
-                list->unk00 = firstResult;
+                list->item = firstResult;
             }
             passFlag = 1;
             armorAddon = *(TESObjectARMA**)((char*)this->armorAddons.data + byteOffset);
@@ -124,21 +124,21 @@ void TESObjectARMO::BuildDefaultModelList(Struct_14027eb80* list /* src: GUESS (
         }
         Opaque_14027eb80_firstResult* secondResult = (Opaque_14027eb80_firstResult*)armorAddon->TESObjectARMA::GetBipedModel(passFlag);  // src: GUESS (medium)
         if (secondResult) {
-            if (list->unk00) {
+            if (list->item) {
                 if (MemoryManager_Instance_uiinitFence != 2)
                     MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                 void** node2 = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
                 Struct_14027eb80_head* head2 = (Struct_14027eb80_head*)node2;  // src: GUESS (medium)
                 if (node2) {
-                    *node2 = list->unk00;
+                    *node2 = list->item;
                     node2[1] = 0;
                 } else {
                     head2 = nullptr;
                 }
-                *(void**)&head2->next = list->unk08;
-                list->unk08 = head2;
+                *(void**)&head2->next = list->next;
+                list->next = head2;
             }
-            list->unk00 = secondResult;
+            list->item = secondResult;
         }
     }
 }

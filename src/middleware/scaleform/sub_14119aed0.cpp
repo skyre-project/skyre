@@ -32,7 +32,7 @@ extern "C" void sub_14119aed0(char* a, Struct_141199f70* b, unsigned int c) {
         png_write_info(a, b);
         if ((c & 0x20) != 0)
             sub_1411a7740(a);
-        if ((c & 0x40) != 0 && (*(unsigned char*)&b->unk08 & 2) != 0)
+        if ((c & 0x40) != 0 && (*(unsigned char*)&b->validChunks & 2) != 0)
             sub_1411a7790(a, (char*)((Struct_14119aed0_b*)b)->unk50);
         if ((c & 4) != 0)
             sub_1411a7750(a);
@@ -46,7 +46,7 @@ extern "C" void sub_14119aed0(char* a, Struct_141199f70* b, unsigned int c) {
             sub_1411a77b0(a);
         if ((c & 8) != 0)
             sub_1411a7770(a);
-        if ((b->unk08 & 0x8000) != 0)
+        if ((b->validChunks & 0x8000) != 0)
             png_write_image(a, (char*)b->unk138);
         png_write_end(a, b);
     }

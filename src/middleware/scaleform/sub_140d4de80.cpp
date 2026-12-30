@@ -71,17 +71,17 @@ __forceinline void release_void(unsigned long long h) {
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" long long sub_140d4de80(GFxMovieRoot* self, Struct_140d3f930* pentry, GFxLoadStates* pls, GString* level0Path) {
-    long long result = GString_GetLength(&pentry->unk10);
+    long long result = GString_GetLength(&pentry->url);
     if (result) {
         int urlFlags = 6;
         unsigned long long resolvedUrl, entryPath, basePath, builtUrl;
-        GString_ctor_fc640(&entryPath, &pentry->unk10);
+        GString_ctor_fc640(&entryPath, &pentry->url);
         GString_ctor_fc640(&basePath, (unsigned long long*)level0Path);
         GString_ctor_fc9d0(&builtUrl);
         Scaleform_GFx_LoadStates_BuildURL(pls, &builtUrl, &urlFlags);
         GString_ctor_fc860((void**)&resolvedUrl, ((GString__DataDesc*)(builtUrl & ~3ULL))->Data);
         {
-            void* obj = pentry->unkC0;
+            void* obj = pentry->cssLoader;
             void* val = pls->pBindStates->pFileOpener;
             (*(void (**)(void*, unsigned long long*, void*))(*(char**)obj + 8))(obj, &resolvedUrl, val);
         }
@@ -89,7 +89,7 @@ extern "C" long long sub_140d4de80(GFxMovieRoot* self, Struct_140d3f930* pentry,
         {
             GFxSprite* obj1 = self->pLevel0Movie;
             void* movieCtx = ((void* (*)(void*))obj1->vtbl->vf1C)(obj1);
-            void* unkC0 = pentry->unkC0;
+            void* unkC0 = pentry->cssLoader;
             Struct_140d4de80_vt* vt = (Struct_140d4de80_vt*)*(void**)unkC0;
             long long styleSheet = GASValue_ToObject((char*)((Struct_140d4de80_a2*)pentry)->unkA0, (long long*)movieCtx);
             (*(void (**)(void*, void*, long long))vt->unk10)(unkC0, movieCtx, styleSheet);

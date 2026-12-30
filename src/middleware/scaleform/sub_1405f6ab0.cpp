@@ -51,13 +51,13 @@ extern "C" unsigned char sub_1405f6ab0(Struct_1405f3c30* self /* src: GUESS (med
     g.p = (CRITICAL_SECTION*)((Struct_1405f6ab0_a1*)self)->lock;
     EnterCriticalSection(g.p);
     --*(int*)&self->unk40;
-    Struct_1405f3e70* unk08 = (Struct_1405f3e70*)self->unk08;
+    Struct_1405f3e70* unk08 = (Struct_1405f3e70*)self->pendingRequests;
     Struct_1405f3e70* previousEntry = 0;
     unsigned char result;
     if (unk08) {
-        while ((char*)unk08->unk30 != handle) {
+        while ((char*)unk08->request != handle) {
             previousEntry = unk08;
-            unk08 = (Struct_1405f3e70*)unk08->unk48;
+            unk08 = (Struct_1405f3e70*)unk08->next;
             if (!unk08)
                 goto LABEL_5;
         }
@@ -71,15 +71,15 @@ extern "C" unsigned char sub_1405f6ab0(Struct_1405f3c30* self /* src: GUESS (med
             }
             cancelledPair[0] = (unsigned long long)unk08->unk38;
             cancelledPair[1] = (unsigned long long)unk08->unk40;
-            BNETRequestList_AppendCancelled((char*)unk08->unk30, cancelledPair, (char*)((Struct_1405f6ab0_a1*)self)->cancelledList);
+            BNETRequestList_AppendCancelled((char*)unk08->request, cancelledPair, (char*)((Struct_1405f6ab0_a1*)self)->cancelledList);
         } else {
             BSPlatform_BSBethesdaPlatform_CancelRequest_Thunk(g_pBSPlatform_BSBethesdaPlatform, 0);
         }
-        char* unk48 = (char*)unk08->unk48;
+        char* unk48 = (char*)unk08->next;
         if (previousEntry)
-            previousEntry->unk48 = unk48;
+            previousEntry->next = unk48;
         else
-            self->unk08 = unk48;
+            self->pendingRequests = unk48;
         BNETRequester_DeleteRequest(unk08, 1);
         result = 1;
     } else {

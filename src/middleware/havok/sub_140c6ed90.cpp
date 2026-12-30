@@ -70,7 +70,7 @@ extern "C" __int64 sub_140c6ed90(Struct_140c6d970* self /* src: GUESS (medium) *
             char* memberSlot = (char*)hkDataObject_at_5ad50(&objectReference, (long long)storage, object->unk00);
             hkDataObject_Value_asArray(memberSlot, (char*)&memberArray);
             unsigned int result;
-            if (self->unkB0 == 1 && *hkSubString_equals_bb490(hkXmlStreamParser_getBlockName(self, storage), &v20, "tuple")) {
+            if (self->currentToken == 1 && *hkSubString_equals_bb490(hkXmlStreamParser_getBlockName(self, storage), &v20, "tuple")) {
                 Reader_pushBlock(self);
                 hkXmlStreamParser_advance_c0c70(self);
                 result = Reader_parseArrayItems(self, object->sizeVal, &memberArray);
@@ -89,7 +89,7 @@ extern "C" __int64 sub_140c6ed90(Struct_140c6d970* self /* src: GUESS (medium) *
         if (res)
             return res;
         hkRefPtr_ctor((char*)&objectReference, (char*)*dataOut);
-        void* obj = self->unkB8;
+        void* obj = self->dataWorld;
         char* resolvedObject = (*(char* (**)(void*, void*, __int64))(*(char**)obj + 0x28))(obj, &objectReference, (__int64)object);
         hkDataObject_ctor_5b100((char*)&sizeVal, resolvedObject);
         sub_140c5b180((char*)&sizeVal, *(unsigned int*)&v20);

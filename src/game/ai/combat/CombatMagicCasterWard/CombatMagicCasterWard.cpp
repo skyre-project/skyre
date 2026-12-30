@@ -177,7 +177,7 @@ char CombatMagicCasterWard::CheckStartCast_1408343c0(CombatController* apCombatC
         return 0;
     float gateValue = this->inventoryItem->tacticalDuration;  // src: GUESS (low)
     if (gateValue > *(float*)fCombatMagicDefaultLongDuration)
-        return ((CombatState*)apCombatController->state)->unk05;
+        return ((CombatState*)apCombatController->state)->isTargetDetected;
     return (gateValue > *(float*)fCombatMagicDefaultShortDuration) ? CombatState_CheckTargetEngaged(apCombatController->state) : this->CheckForHostileTarget((char*)apCombatController, 0) || CombatMagicCasterWard_CheckForIncomingProjectile(this, (char*)apCombatController);
 }
 

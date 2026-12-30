@@ -76,7 +76,7 @@ static_assert(offsetof(BSImagespaceShaderWaterFlow, effectParams) == 0xB8, "BSIm
 static_assert(offsetof(BSImagespaceShaderWaterFlow, effectTextures) == 0xD0, "BSImagespaceShaderWaterFlow layout");
 static_assert(offsetof(BSImagespaceShaderWaterFlow, effectInputs) == 0xE8, "BSImagespaceShaderWaterFlow layout");
 static_assert(offsetof(BSImagespaceShaderWaterFlow, effectOutput) == 0x100, "BSImagespaceShaderWaterFlow layout");
-static_assert(offsetof(BSImagespaceShaderWaterFlow, unk88) == 0x118, "BSImagespaceShaderWaterFlow layout");
+static_assert(offsetof(BSImagespaceShaderWaterFlow, usesDynamicResolution) == 0x118, "BSImagespaceShaderWaterFlow layout");
 static_assert(offsetof(BSImagespaceShaderWaterFlow, pad89) == 0x119, "BSImagespaceShaderWaterFlow layout");
 static_assert(offsetof(BSImagespaceShaderWaterFlow, pad8A) == 0x11A, "BSImagespaceShaderWaterFlow layout");
 static_assert(offsetof(BSImagespaceShaderWaterFlow, pad8C) == 0x11C, "BSImagespaceShaderWaterFlow layout");

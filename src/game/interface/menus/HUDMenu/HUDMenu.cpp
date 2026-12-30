@@ -430,7 +430,7 @@ HUDMenu* HUDMenu::Construct() {
             item10->root.objectInterface = 0;
             item10->root.type = 0;
             *(void**)item10 = vtbl_141976920;
-            item10->unk88 = 0;
+            item10->markerObjectInterface = 0;
             item10->unk90 = 0;
             BSTArrayHeapAllocator_ctor((char*)&item10->markerClips);
             BSTArrayBase_ctor((char*)&item10->markerClips.size);

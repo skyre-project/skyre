@@ -67,79 +67,79 @@ extern "C" void sub_14119a520(Struct_141196a30* readContext /* src: GUESS (mediu
 
     png_write_info_before_PLTE((char*)readContext, info);
 
-    if ((info->unk08 & 8) != 0) {
+    if ((info->validChunks & 8) != 0) {
         png_write_PLTE(readContext, (char*)info->unk10, info->unk18);
-    } else if (info->unk1D == 3) {
+    } else if (info->colorType == 3) {
         png_error((char*)readContext, "Valid palette required for paletted images");
     }
 
-    if ((info->unk08 & 0x10) != 0) {
-        if ((readContext->transformations & 0x80000) != 0 && info->unk1D == 3) {
+    if ((info->validChunks & 0x10) != 0) {
+        if ((readContext->transformations & 0x80000) != 0 && info->colorType == 3) {
             int j = 0;
-            if (info->unk1A != 0) {
+            if (info->transparencyCount != 0) {
                 do {
                     unsigned char* trans = (unsigned char*)info->unk58;
                     trans[j] = 0xff - trans[j];
                     ++j;
-                } while (j < info->unk1A);
+                } while (j < info->transparencyCount);
             }
         }
         png_write_tRNS(
             (char*)readContext,
             (unsigned char*)info->unk58,
             ((Struct_14119a520_a2*)info)->unk60,
-            info->unk1A,
-            info->unk1D);
+            info->transparencyCount,
+            info->colorType);
     }
 
-    if ((info->unk08 & 0x20) != 0)
-        png_write_bKGD((char*)readContext, ((Struct_14119a520_a2*)info)->unk6A, info->unk1D);
+    if ((info->validChunks & 0x20) != 0)
+        png_write_bKGD((char*)readContext, ((Struct_14119a520_a2*)info)->unk6A, info->colorType);
 
-    if ((info->unk08 & 0x40) != 0)
+    if ((info->validChunks & 0x40) != 0)
         png_write_hIST((char*)readContext, (const unsigned short*)info->unk90, info->unk18);
 
-    if ((info->unk08 & 0x100) != 0)
+    if ((info->validChunks & 0x100) != 0)
         png_write_oFFs(readContext, info->unk74, info->unk78, info->unk7C);
 
-    if ((info->unk08 & 0x400) != 0) {
+    if ((info->validChunks & 0x400) != 0) {
         png_write_pCAL(readContext, (char*)info->unkB8, info->unkC0, info->unkC4, info->unkD8, info->unkD9, (char*)info->unkC8, (char*)info->unkD0);
     }
 
-    if ((info->unk08 & 0x4000) != 0)
+    if ((info->validChunks & 0x4000) != 0)
         sub_1411af250(readContext, info->unk114, info->unk118, info->unk120);
 
-    if ((info->unk08 & 0x80) != 0)
+    if ((info->validChunks & 0x80) != 0)
         png_write_pHYs((char*)readContext, info->unk80, info->unk84, info->unk88);
 
-    if ((info->unk08 & 0x200) != 0) {
+    if ((info->validChunks & 0x200) != 0) {
         png_write_tIME(readContext, ((Struct_14119a520_a2*)info)->unk48);
         readContext->flags |= 0x200u;
     }
 
-    if ((info->unk08 & 0x2000) != 0) {
+    if ((info->validChunks & 0x2000) != 0) {
         for (int i = 0; i < info->unk110; ++i)
             png_write_sPLT((char*)readContext, ((Struct_14119a520_unk108_el*)info->unk108)[i].unk00);
     }
 
-    for (int i = 0; i < info->unk34; ++i) {
-        PngText* text = (PngText*)info->unk40 + i;
+    for (int i = 0; i < info->textCount; ++i) {
+        PngText* text = (PngText*)info->texts + i;
         int comp = text->compression;
         if (comp > 0) {
             png_warning_a16f0((char*)readContext, "Unable to write international text");
-            ((PngText*)info->unk40)[i].compression = -3;
+            ((PngText*)info->texts)[i].compression = -3;
         } else if (comp == 0) {
             png_write_zTXt((char*)readContext, text->key, text->text, 0, comp);
-            ((PngText*)info->unk40)[i].compression = -2;
+            ((PngText*)info->texts)[i].compression = -2;
         } else if (comp == -1) {
             png_write_tEXt(readContext, text->key, text->text);
-            ((PngText*)info->unk40)[i].compression = -3;
+            ((PngText*)info->texts)[i].compression = -3;
         }
     }
 
-    size_t num_unk = info->unkE8;
+    size_t num_unk = info->unknownChunkCount;
     if (num_unk != 0) {
-        PngUnknownChunk* unk = (PngUnknownChunk*)info->unkE0;
-        for (; unk < (PngUnknownChunk*)info->unkE0 + (size_t)info->unkE8; ++unk) {
+        PngUnknownChunk* unk = (PngUnknownChunk*)info->unknownChunks;
+        for (; unk < (PngUnknownChunk*)info->unknownChunks + (size_t)info->unknownChunkCount; ++unk) {
             int keep = png_handle_as_unknown((char*)readContext, unk->name);
             if (keep != 1 && unk->location != 0 && (unk->location & 6) == 2 && ((unk->name[3] & 0x20) != 0 || keep == 3 || (readContext->stateFlags & 0x10000) != 0)) {
                 png_write_chunk_end_ad240(readContext, (long long)unk->name, (long long)unk->data, unk->size);

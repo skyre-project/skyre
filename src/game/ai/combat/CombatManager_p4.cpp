@@ -38,15 +38,15 @@ char* CombatManager::SplitPlayerCombatGroup(Actor* dest /* src: GUESS (medium) *
     // work starts as the manager's list, then is reused as the new target
     char* work = VCALL(g_pPlayer, 0x6a0, char* (*)(void*))(g_pPlayer);  // src: GUESS (low)
     CombatGroup_RemoveMember(work, dest);
-    if (((Struct_140818d90*)work)->unk30 > 1) {  // src: GUESS (confidence: low) (read off the code: member Struct_140818d90)
+    if (((Struct_140818d90*)work)->memberCount > 1) {  // src: GUESS (confidence: low) (read off the code: member Struct_140818d90)
         Struct_140818d90* moved = (Struct_140818d90*)work;  // src: GUESS (low)
         CombatGroup_RemoveMember(work, g_pPlayer);
         work = CombatManager_CreateCombatGroup(owner);
         CombatGroup_AddMember(work, (Actor*)g_pPlayer);
         VCALL(g_pPlayer, 0x6a8, void (*)(void*, void*))(g_pPlayer, work);
         CombatGroup_CopyTargets(work, moved);
-        for (unsigned i = 0; i < moved->unk30; ++i) {  // src: GUESS (medium) loop index over moved list
-            int id = *(int*)((char*)moved->unk20 + 12 * (size_t)i);  // src: GUESS (medium) form id from 12-byte entry
+        for (unsigned i = 0; i < moved->memberCount; ++i) {  // src: GUESS (medium) loop index over moved list
+            int id = *(int*)((char*)moved->members + 12 * (size_t)i);  // src: GUESS (medium) form id from 12-byte entry
             FormRef r;  // src: GUESS (medium) RAII handle released on scope exit
             BSPointerHandleManagerInterface_GetSmartPointer_676c0(&id, &r.p);
             Actor* form = (Actor*)(r.p);  // src: GUESS (medium)

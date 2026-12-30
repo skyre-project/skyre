@@ -39,20 +39,20 @@ extern "C" char sub_140e9b180(Struct_140e997c0* self, int triIdx /* src: GUESS (
 
     for (;;) {
         unsigned long long firstPage = entryCount >> 6;
-        if (firstPage >= self->unk80) {
+        if (firstPage >= self->pageCount) {
             GArrayPagedBase_allocatePage_9aae0(cnt, firstPage);
             entryCount = *cnt;
         }
-        ((unsigned*)((char**)self->unk90)[firstPage])[entryCount & 0x3F] = curTriIdx;
+        ((unsigned*)((char**)self->pages)[firstPage])[entryCount & 0x3F] = curTriIdx;
         unsigned long long secondCount = *cnt + 1;
         *cnt = secondCount;
         unsigned long long secondPage = secondCount >> 6;
         linkedEdge = ((unsigned)curTriIdx & 0xFFFFFFFCu) | tbl[(curTriIdx & 3) + 2];
-        if (secondPage >= self->unk80) {
+        if (secondPage >= self->pageCount) {
             GArrayPagedBase_allocatePage_9aae0(cnt, secondPage);
             secondCount = *cnt;
         }
-        ((unsigned*)((char**)self->unk90)[secondPage])[secondCount & 0x3F] = linkedEdge;
+        ((unsigned*)((char**)self->pages)[secondPage])[secondCount & 0x3F] = linkedEdge;
         entryCount = *cnt + 1;
         *cnt = entryCount;
         if (curTriIdx == i || linkedEdge == i) goto done_clear;
@@ -61,14 +61,14 @@ extern "C" char sub_140e9b180(Struct_140e997c0* self, int triIdx /* src: GUESS (
         {
             unsigned long long readPage = (unsigned long long)index++ >> 6;
             unsigned long long maskedBits = (index - 1) & 0x3F;
-            i = ((int*)((char**)self->unk90)[readPage])[maskedBits];
+            i = ((int*)((char**)self->pages)[readPage])[maskedBits];
         }
     }
 
     {
         long long innerIndex = 0;
         for (unsigned long long j = entryCount - 1; innerIndex < (long long)j;) {
-            char* pg = (char*)self->unk90;
+            char* pg = (char*)self->pages;
             unsigned* p = (unsigned*)((char**)pg)[(j >> 6)] + (j & 0x3F);
             --j;
             unsigned* q = (unsigned*)((char**)pg)[((unsigned long long)innerIndex >> 6)] + (innerIndex & 0x3F);
@@ -85,26 +85,26 @@ extern "C" char sub_140e9b180(Struct_140e997c0* self, int triIdx /* src: GUESS (
         for (;;) {
             unsigned long long thirdCount = *cnt;
             unsigned long long thirdPage = thirdCount >> 6;
-            if (thirdPage >= self->unk80) {
+            if (thirdPage >= self->pageCount) {
                 GArrayPagedBase_allocatePage_9aae0(cnt, thirdCount >> 6);
                 thirdCount = *cnt;
             }
-            ((unsigned*)((char**)self->unk90)[thirdPage])[thirdCount & 0x3F] = nextTriangle;
+            ((unsigned*)((char**)self->pages)[thirdPage])[thirdCount & 0x3F] = nextTriangle;
             unsigned long long fourthCount = *cnt + 1;
             *cnt = fourthCount;
             unsigned long long fourthPage = fourthCount >> 6;
             int nextLinkedEdge = ((unsigned)nextTriangle & 0xFFFFFFFCu) | tbl[(nextTriangle & 3) + 1];
-            if (fourthPage >= self->unk80) {
+            if (fourthPage >= self->pageCount) {
                 GArrayPagedBase_allocatePage_9aae0(cnt, fourthPage);
                 fourthCount = *cnt;
             }
-            ((unsigned*)((char**)self->unk90)[fourthPage])[fourthCount & 0x3F] = nextLinkedEdge;
+            ((unsigned*)((char**)self->pages)[fourthPage])[fourthCount & 0x3F] = nextLinkedEdge;
             ++*cnt;
             if (nextTriangle == i || nextLinkedEdge == i) goto done_clear;
             {
                 unsigned long long laterReadPage = (unsigned long long)index++ >> 6;
                 unsigned long long maskedBits = (index - 1) & 0x3F;
-                i = ((int*)((char**)self->unk90)[laterReadPage])[maskedBits];
+                i = ((int*)((char**)self->pages)[laterReadPage])[maskedBits];
             }
             nextTriangle = nextOf((char*)self, nextLinkedEdge);
             if (nextTriangle < 0) return 0;

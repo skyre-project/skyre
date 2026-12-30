@@ -38,15 +38,15 @@ extern "C" void** sub_140dae9e0(GVClass_141a327d8* self, Struct_140dae9e0_a2* en
     long long* stringContext = &environment->globalContext;
     GASObject_ctor_10f50((void**)self, (char*)environment);
     *(void**)self = GASPointObject_vftable;
-    self->unk20 = GASPointObject_vftable_GASObjectInterface;
+    self->objectInterface = GASPointObject_vftable_GASObjectInterface;
     unsigned long long protoObj = GASGlobalContext_GetPrototype((char*)*stringContext, 0xe);
-    GASObject_Set_proto(&self->unk20, stringContext, (char*)protoObj);
+    GASObject_Set_proto(&self->objectInterface, stringContext, (char*)protoObj);
     char* obj = (char*)&sourceObject->objectInterface;
     p.a[0] = 0;
     p.b[0] = 0;
     (*(void (**)(char*, long long*, long long, char*))(*(char**)obj + 0x58))(obj, stringContext, *stringContext + 0x418, p.a);
     (*(void (**)(char*, long long*, long long, char*))(*(char**)obj + 0x58))(obj, stringContext, *stringContext + 0x420, p.b);
-    char* obj1 = (char*)&self->unk20;
+    char* obj1 = (char*)&self->objectInterface;
     propertyFlags = 0;
     (*(void (**)(char*, long long*, long long, char*, char*))(*(char**)obj1 + 0x50))(obj1, stringContext, *stringContext + 0x418, p.a, &propertyFlags);
     propertyFlags = 0;

@@ -56,7 +56,7 @@ extern "C" void sub_1416088d0(UI_Text2* self) noexcept {
     Struct_1416088d0_blk* blk = (Struct_1416088d0_blk*)(tag & 0xfffffffffffffffcULL);  // src: GUESS (medium)
     if (_InterlockedExchangeAdd((volatile long*)&blk->unk08, -1) == 1)
         ((void (*)(void*, void*))(*(void***)GMemory_pGlobalHeap)[12])(GMemory_pGlobalHeap, blk);
-    StrFree((char*)&self->unk78);
-    StrFree((char*)&self->unk58);
+    StrFree((char*)&self->upperCaseText);
+    StrFree((char*)&self->text);
     UI_element2_dtor(self);
 }

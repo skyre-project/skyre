@@ -130,9 +130,9 @@ char ContainerObject::Copy(void* apCopy__p) {
     TagScope g(tagSlot, 0x65);
     char result = (char)(uintptr_t)(char*)tlsArray[tlsIndex];  // src: GUESS (low)
     if (apCopy) {
-        dst->unk08 = apCopy->object;
+        dst->item = apCopy->object;
         unsigned word = apCopy->count;  // src: GUESS (low)
-        dst->unk00 = word;
+        dst->count = word;
         result = word;
         Struct_140155ef0* child = (Struct_140155ef0*)apCopy->itemExtra;  // src: GUESS (medium)
         if (child) {
@@ -143,7 +143,7 @@ char ContainerObject::Copy(void* apCopy__p) {
                 char* subObj = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18, 0, false);  // src: GUESS (medium)
                 if (subObj)
                     subObj = ContainerItemExtra_ctor(subObj);
-                dst->unk10 = subObj;
+                dst->itemExtra = subObj;
                 ContainerItemExtra_Copy(subObj, apCopy->itemExtra);
             }
         }

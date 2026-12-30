@@ -10,7 +10,7 @@
 
 
 struct Struct_1406de920 {
-    void* unk00;                              // 00
+    void* extraDataList;                      // 00  // src: GUESS (confidence: medium) (extra data list the unique id is read from)
     unsigned char _pad_8[0x8];
     void* unk10;                              // 10
     unsigned char _pad_18[0x8];
@@ -18,6 +18,6 @@ struct Struct_1406de920 {
 };
 
 static_assert(sizeof(Struct_1406de920) == 0x28, "Struct_1406de920 layout");
-static_assert(offsetof(Struct_1406de920, unk00) == 0x00, "Struct_1406de920 layout");
+static_assert(offsetof(Struct_1406de920, extraDataList) == 0x00, "Struct_1406de920 layout");
 static_assert(offsetof(Struct_1406de920, unk10) == 0x10, "Struct_1406de920 layout");
 static_assert(offsetof(Struct_1406de920, unk20) == 0x20, "Struct_1406de920 layout");

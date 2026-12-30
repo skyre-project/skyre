@@ -10,17 +10,17 @@
 
 
 struct Struct_140e0c700 {
-    void* unk00;                              // 00
-    uint64_t unk08;                           // 08  std::uint64_t
-    void* unk10;                              // 10
+    void* entries;                            // 00  // src: GUESS (confidence: medium) (array memory, reallocated on growth)
+    uint64_t entryCount;                      // 08  std::uint64_t  // src: GUESS (confidence: medium) (number of elements in the array)
+    void* entryCapacity;                      // 10  // src: GUESS (confidence: medium) (set to the new capacity on growth)
     unsigned char _pad_18[0x8];
     uint64_t unk20;                           // 20  std::uint64_t
     uint64_t unk28;                           // 28  std::uint64_t
 };
 
 static_assert(sizeof(Struct_140e0c700) == 0x30, "Struct_140e0c700 layout");
-static_assert(offsetof(Struct_140e0c700, unk00) == 0x00, "Struct_140e0c700 layout");
-static_assert(offsetof(Struct_140e0c700, unk08) == 0x08, "Struct_140e0c700 layout");
-static_assert(offsetof(Struct_140e0c700, unk10) == 0x10, "Struct_140e0c700 layout");
+static_assert(offsetof(Struct_140e0c700, entries) == 0x00, "Struct_140e0c700 layout");
+static_assert(offsetof(Struct_140e0c700, entryCount) == 0x08, "Struct_140e0c700 layout");
+static_assert(offsetof(Struct_140e0c700, entryCapacity) == 0x10, "Struct_140e0c700 layout");
 static_assert(offsetof(Struct_140e0c700, unk20) == 0x20, "Struct_140e0c700 layout");
 static_assert(offsetof(Struct_140e0c700, unk28) == 0x28, "Struct_140e0c700 layout");

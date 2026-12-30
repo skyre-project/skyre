@@ -96,7 +96,7 @@ extern "C" void* sub_1415c9b00(Struct_1415c5d40* self /* src: GUESS (high) */,
         return result;
     }
     lookupText = str_Empty_19;
-    if (!self->unk68)
+    if (!self->item)
         goto label14;
     argName = (char*)argStrPtr->argName;
     nameStr.p = nullptr;
@@ -104,16 +104,16 @@ extern "C" void* sub_1415c9b00(Struct_1415c5d40* self /* src: GUESS (high) */,
     if (argName)
         lookupText = argName;
     BSString_Set_0d710(&nameStr, lookupText, 0);
-    if (MarketplaceItem_HasID(self->unk68, &nameStr)) {
+    if (MarketplaceItem_HasID(self->item, &nameStr)) {
         // First match on a new item: refresh the list and dialog state.
         if (!self->unk20B) {
-            LoadOrder_RefreshList((LoadOrder*)((Struct_1415c9b00_ui*)self->unk60)->loadOrder);
+            LoadOrder_RefreshList((LoadOrder*)((Struct_1415c9b00_ui*)self->uiManager)->loadOrder);
             sub_1415c5d40(self);
-            LoadOrder_ApplyIfChanged((LoadOrder*)((Struct_1415c9b00_ui*)self->unk60)->loadOrder);
+            LoadOrder_ApplyIfChanged((LoadOrder*)((Struct_1415c9b00_ui*)self->uiManager)->loadOrder);
         }
-        UI_detailsPage_SetItem(self, self->unk68);
-        sub_1415f8750((LoadOrder*)((Struct_1415c9b00_ui*)self->unk60)->loadOrder, self->unk68, true);
-        if (((char*)self->unk68)[0xdf]) {
+        UI_detailsPage_SetItem(self, self->item);
+        sub_1415f8750((LoadOrder*)((Struct_1415c9b00_ui*)self->uiManager)->loadOrder, self->item, true);
+        if (((char*)self->item)[0xdf]) {
             ((char*)self->unk188)[0x70] = 0;
             IDetailsPage_UpdateActionButtons((DetailsPageState*)self);
             Struct_1415c9b00_pageObj* pageObj = (Struct_1415c9b00_pageObj*)self->unk70;  // src: GUESS (low)

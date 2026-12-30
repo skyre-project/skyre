@@ -10,15 +10,15 @@ extern "C" void BSTArrayHeapAllocator_dtor();  // 140ce0f30
 
 extern "C" void sub_1401191e0(ImageScroller* self) {
     *(void**)self = (void*)ImageScroller_vftable;
-    if (*(void**)&self->unk58) {
-        BSTArrayHeapAllocator_Deallocate((void**)((char*)&self->unk58));
-        *(int32_t*)&self->unk58.size = 0;
+    if (*(void**)&self->images) {
+        BSTArrayHeapAllocator_Deallocate((void**)((char*)&self->images));
+        *(int32_t*)&self->images.size = 0;
     }
-    if (*(void**)&self->unk58) {
-        BSTArrayHeapAllocator_Deallocate((void**)((char*)&self->unk58));
-        *(int32_t*)&self->unk58.size = 0;
+    if (*(void**)&self->images) {
+        BSTArrayHeapAllocator_Deallocate((void**)((char*)&self->images));
+        *(int32_t*)&self->images.size = 0;
     }
-    BSTArrayBase_dtor_e0ca0((char*)&self->unk58.size);
+    BSTArrayBase_dtor_e0ca0((char*)&self->images.size);
     BSTArrayHeapAllocator_dtor();
     self->Destruct();
 }

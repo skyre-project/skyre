@@ -57,7 +57,7 @@ extern "C" void sub_14063e1e0(BSTEventSource* selfPtr /* src: GUESS (medium) */,
     if (self_->unk50) {
         void** firstArr = (void**)(self + 0x30);  // src: GUESS (medium) array at +0x30
         foundIdx1 = 0xFFFFFFFF;
-        count1 = self_->unk40;
+        count1 = self_->pendingUnregisterCount;
         scanIndexA = 0;
         if (count1) {
             while (foundIdx1 == 0xFFFFFFFF) {
@@ -88,11 +88,11 @@ extern "C" void sub_14063e1e0(BSTEventSource* selfPtr /* src: GUESS (medium) */,
     }
 LABEL_17:
     foundIdx2 = 0xFFFFFFFF;
-    count2 = self_->unk28;
+    count2 = self_->pendingRegisterCount;
     scanIndexC = 0;
     if (count2) {
         while (foundIdx2 == 0xFFFFFFFF) {
-            if (((void**)*(void***)&self_->unk18)[scanIndexC] == entry) foundIdx2 = scanIndexC;
+            if (((void**)*(void***)&self_->pendingRegisters)[scanIndexC] == entry) foundIdx2 = scanIndexC;
             if (++scanIndexC >= count2) {
                 if (foundIdx2 == 0xFFFFFFFF) goto LABEL_26;
                 break;
@@ -100,8 +100,8 @@ LABEL_17:
         }
         int shiftCount = 1;  // src: GUESS (medium) number of elements to move down
         if (count2 - foundIdx2 == 1) shiftCount = count2 - foundIdx2 - 1;
-        BSTArrayBase_MoveItems(self + 0x28, (char*)self_->unk18, foundIdx2, count2 - shiftCount, shiftCount, 8);
-        --*(int*)&self_->unk28;
+        BSTArrayBase_MoveItems(self + 0x28, (char*)self_->pendingRegisters, foundIdx2, count2 - shiftCount, shiftCount, 8);
+        --*(int*)&self_->pendingRegisterCount;
     }
 LABEL_26:;
 }

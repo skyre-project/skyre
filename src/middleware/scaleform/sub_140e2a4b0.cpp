@@ -55,7 +55,7 @@ extern "C" long long sub_140e2a4b0(GFxConstShapeWithStyles* self, Struct_140e05a
     vector.count = 0;
     vector.cap = 0;
     GFxShapeBase_Read(self, process, tagType, lenInBytes, withStyle, &vec, &vector, nullptr);
-    char* heap = *(char**)&((Struct_140e05f90*)process->unk38)->unk38;
+    char* heap = *(char**)&((Struct_140e05f90*)process->loadTaskData)->unk38;
     if (vec.count) {
         unsigned count = vec.count;
         self->FillStylesNum = count;

@@ -31,18 +31,18 @@ extern "C" long long sub_140c01260(Struct_140c00dd0* namedMap /* src: GUESS (med
         long long i = 0;
         long long n = nameCount;
         do {
-            long long idx = self->unk08;
+            long long idx = self->nameCount;
             unsigned long long tmp;
             hkStringPtr_ctor_a76e0(&tmp, a2[i] & 0xFFFFFFFFFFFFFFFEULL);
-            if (self->unk08 == ((int)self->unk0C & 0x3FFFFFFF))
+            if (self->nameCount == ((int)self->nameCapacity & 0x3FFFFFFF))
                 hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)self, 8);
-            unsigned long long* p = (unsigned long long*)(self->unk00) + self->unk08;
+            unsigned long long* p = (unsigned long long*)(self->names) + self->nameCount;
             if (p)
                 hkStringPtr_ctor_a7740(p, &tmp);
-            ++self->unk08;
+            ++self->nameCount;
             hkStringPtr_dtor(&tmp);
             hkCachedHashMap_insert_b5b10((Tab140ab5b10*)((Struct_140c01260_self*)self)->unk20,
-                                         (const char*)(((unsigned long long*)(self->unk00))[idx] & 0xFFFFFFFFFFFFFFFEULL),
+                                         (const char*)(((unsigned long long*)(self->names))[idx] & 0xFFFFFFFFFFFFFFFEULL),
                                          (void*)idx);
             ++i;
         } while (i < n);

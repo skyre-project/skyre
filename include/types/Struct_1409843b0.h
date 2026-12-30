@@ -11,17 +11,17 @@
 
 struct Struct_1409843b0 {
     unsigned char _pad_0[0x8];
-    void* unk08;                              // 08
+    void* subtitles;                          // 08  // src: GUESS (confidence: medium) (array of subtitle entries, sorted before display)
     unsigned char _pad_10[0x8];
-    uint32_t unk18;                           // 18  std::uint32_t
+    uint32_t subtitleCount;                   // 18  std::uint32_t  // src: GUESS (confidence: medium) (number of subtitle entries)
     unsigned char _pad_1C[0x4];
-    uint8_t unk20[8];                         // 20  std::uint8_t [0x8]
+    uint8_t lock[8];                          // 20  std::uint8_t [0x8]  // src: GUESS (confidence: medium) (spin lock taken before the subtitles are touched)
     uint32_t currentSpeakerHandle;            // 28  std::uint32_t  // src: FO4_PDB (confidence: medium) SubtitleManager::hCurrentSpeaker (old: unk28)
     unsigned char _pad_2C[0x4];
 };
 
 static_assert(sizeof(Struct_1409843b0) == 0x30, "Struct_1409843b0 layout");
-static_assert(offsetof(Struct_1409843b0, unk08) == 0x08, "Struct_1409843b0 layout");
-static_assert(offsetof(Struct_1409843b0, unk18) == 0x18, "Struct_1409843b0 layout");
-static_assert(offsetof(Struct_1409843b0, unk20) == 0x20, "Struct_1409843b0 layout");
+static_assert(offsetof(Struct_1409843b0, subtitles) == 0x08, "Struct_1409843b0 layout");
+static_assert(offsetof(Struct_1409843b0, subtitleCount) == 0x18, "Struct_1409843b0 layout");
+static_assert(offsetof(Struct_1409843b0, lock) == 0x20, "Struct_1409843b0 layout");
 static_assert(offsetof(Struct_1409843b0, currentSpeakerHandle) == 0x28, "Struct_1409843b0 layout");

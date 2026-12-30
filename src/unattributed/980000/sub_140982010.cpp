@@ -25,9 +25,9 @@ static_assert(sizeof(Struct_140982010_oldObj) == 0x28, "Struct_140982010_oldObj 
 }
 
 extern "C" long long* sub_140982010(u64* dst /* src: GUESS (medium) */, Struct_1409794f0* src /* src: GUESS (medium) */) {
-    Struct_140982010_newObj* newObj = (Struct_140982010_newObj*)src->unk00;  // src: GUESS (medium)
+    Struct_140982010_newObj* newObj = (Struct_140982010_newObj*)src->statsNode;  // src: GUESS (medium)
     Struct_140982010_oldObj* oldObj = (Struct_140982010_oldObj*)(*dst);  // src: GUESS (medium)
-    if ((long long)src->unk00 != (long long)oldObj) {
+    if ((long long)src->statsNode != (long long)oldObj) {
         // Take a reference on the new object before dropping the old one.
         if (newObj)
             _InterlockedIncrement((volatile long*)&newObj->unk20);

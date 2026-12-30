@@ -12,16 +12,16 @@
 struct Struct_14045c9f0 {
     unsigned char _pad_0[0x4];
     uint32_t unk04;                           // 04  std::uint32_t
-    uint32_t unk08;                           // 08  std::uint32_t
+    uint32_t freeCount;                       // 08  std::uint32_t  // src: GUESS (confidence: medium) (lowered when a free entry is taken)
     uint32_t unk0C;                           // 0C  std::uint32_t
-    uint64_t unk10;                           // 10  std::uint64_t
+    uint64_t endMarker;                       // 10  std::uint64_t  // src: GUESS (confidence: medium) (stored as the end of a new chain)
     unsigned char _pad_18[0x1800];
     uint64_t unk1818;                         // 1818  std::uint64_t
 };
 
 static_assert(sizeof(Struct_14045c9f0) == 0x1820, "Struct_14045c9f0 layout");
 static_assert(offsetof(Struct_14045c9f0, unk04) == 0x04, "Struct_14045c9f0 layout");
-static_assert(offsetof(Struct_14045c9f0, unk08) == 0x08, "Struct_14045c9f0 layout");
+static_assert(offsetof(Struct_14045c9f0, freeCount) == 0x08, "Struct_14045c9f0 layout");
 static_assert(offsetof(Struct_14045c9f0, unk0C) == 0x0C, "Struct_14045c9f0 layout");
-static_assert(offsetof(Struct_14045c9f0, unk10) == 0x10, "Struct_14045c9f0 layout");
+static_assert(offsetof(Struct_14045c9f0, endMarker) == 0x10, "Struct_14045c9f0 layout");
 static_assert(offsetof(Struct_14045c9f0, unk1818) == 0x1818, "Struct_14045c9f0 layout");

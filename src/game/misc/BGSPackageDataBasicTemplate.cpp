@@ -162,7 +162,7 @@ bool BGSPackageDataBasicTemplate::IsNotEqual(BGSPackageDataFloat* other /* src: 
     SKD_FN(14044e700);
     Struct_14044e700_typeCastA* typeCastA = (Struct_14044e700_typeCastA*)RTDynamicCast_a97da(other, 0, IPackageData_TypeDescriptor, TypeDescriptor_BGSNamedPackageData_IPackageData, 0);  // src: GUESS (medium)
     if (typeCastA) {
-        if (((typeCastA->unk08 ^ (unsigned long long)this->unk08) & 0xFFFFFFFFFFFFFFFCull) == 0) {
+        if (((typeCastA->unk08 ^ (unsigned long long)this->nameAndFlags) & 0xFFFFFFFFFFFFFFFCull) == 0) {
             Struct_14044e700_typeCastB* typeCastB = (Struct_14044e700_typeCastB*)RTDynamicCast_a97da(other, 0, IPackageData_TypeDescriptor, TypeDescriptor_BGSPackageDataBasicTemplate_float_RefkPackageDataFloatTypeName_ReffPackageDataFloatDefault, 0);  // src: GUESS (medium)
             if (typeCastB) {
                 if (typeCastB->unk10 == ((Struct_14044e700_this*)this)->unk10)
@@ -186,7 +186,7 @@ BGSPackageDataBasicTemplate* BGSPackageDataBasicTemplate::DeletingDtor_IPackageD
     SKD_FN(14044e7f0);
     ((unsigned long long*)this)[1] &= 0xFFFFFFFFFFFFFFFCULL;  // clear low flag bits of the word at +8
     (*(void**)this) = BGSNamedPackageData_IPackageData_vftable;  // derived vtable
-    BSFixedString_Release((clib::BSFixedString*)&this->unk08);  // destroy embedded member
+    BSFixedString_Release((clib::BSFixedString*)&this->nameAndFlags);  // destroy embedded member
     (*(void**)this) = IPackageData_vftable;  // base vtable
     if ((deleteFlag & 1) != 0)
         operator_delete_sized(this, 0x18);  // sized free, object is 0x18 bytes
@@ -212,7 +212,7 @@ bool BGSPackageDataBasicTemplate::IsNotEqual(BGSPackageDataInt* obj /* src: GUES
     // Cast obj to the first RTTI class; compare the masked 64-bit header word with lhs.
     Struct_14044e700_typeCastA* castToClassA = (Struct_14044e700_typeCastA*)RTDynamicCast_a97da(obj, 0, IPackageData_TypeDescriptor, TypeDescriptor_BGSNamedPackageData_IPackageData, 0);  // src: GUESS (medium)
     if (castToClassA) {
-        if (((this->unk08) ^ (castToClassA->unk08)) & 0xFFFFFFFFFFFFFFFCull) {
+        if (((this->nameAndFlags) ^ (castToClassA->unk08)) & 0xFFFFFFFFFFFFFFFCull) {
         } else {
             // Same header: cast obj to the second class and compare the int at 0x10.
             Struct_14044e9e0_castToClassB* castToClassB = (Struct_14044e9e0_castToClassB*)RTDynamicCast_a97da(obj, 0, IPackageData_TypeDescriptor, TypeDescriptor_BGSPackageDataBasicTemplate_int_RefkPackageDataIntTypeName_RefiPackageDataIntDefault, 0);  // src: GUESS (medium)
@@ -238,7 +238,7 @@ BGSPackageDataBasicTemplate* BGSPackageDataBasicTemplate::DeletingDtor_IPackageD
     SKD_FN(14044eae0);
     ((unsigned long long*)this)[1] &= 0xFFFFFFFFFFFFFFFCULL;
     *(void**)this = BGSNamedPackageData_IPackageData_vftable;
-    BSFixedString_Release((clib::BSFixedString*)&this->unk08);
+    BSFixedString_Release((clib::BSFixedString*)&this->nameAndFlags);
     *(void**)this = IPackageData_vftable;
     if ((flag & 1) != 0)
         operator_delete_sized(this, 0x18);
@@ -270,7 +270,7 @@ bool BGSPackageDataBasicTemplate::IsNotEqual(char* obj /* src: GUESS (low) */) {
     bool differs = true;  // src: GUESS (medium)
     if (castA) {
         // compare the 64-bit word at +0x8 against castA+0x10, ignoring the low two bits
-        if (((lhs->unk08) ^ castA->unk10) & 0xFFFFFFFFFFFFFFFCULL) {
+        if (((lhs->nameAndFlags) ^ castA->unk10) & 0xFFFFFFFFFFFFFFFCULL) {
             return differs;  // src: GUESS (low)
         }
         // second cast: the field to compare against lives on the second type
@@ -296,9 +296,9 @@ long long BGSPackageDataBasicTemplate::LoadPackage_IAITarget(TESFile* file /* sr
         TESFile_ReadData((char*)file, tagBuf, 0x104);
         // TESFile::NextChunk
         TESFile_NextChunk(file);
-        maskedFlags = this->unk08 & 0xFFFFFFFFFFFFFFFCull;
+        maskedFlags = this->nameAndFlags & 0xFFFFFFFFFFFFFFFCull;
         BSFixedString_write(&maskedFlags, tagBuf);
-        this->unk08 = maskedFlags | ((*(unsigned*)&this->unk08) & 3);
+        this->nameAndFlags = maskedFlags | ((*(unsigned*)&this->nameAndFlags) & 3);
     }
     // TESFile::GetCurrentSubRecordType == 'PNAM'
     if (TESFile_GetCurrentSubRecordType(file) == 0x4D414E50) {
@@ -307,13 +307,13 @@ long long BGSPackageDataBasicTemplate::LoadPackage_IAITarget(TESFile* file /* sr
         if (*(char*)&file->isBigEndian)
             flagValue = _byteswap_ulong(flagValue);
         TESFile_NextChunk(file);
-        u64 currentFlags = this->unk08;  // src: GUESS (medium) flags before update
+        u64 currentFlags = this->nameAndFlags;  // src: GUESS (medium) flags before update
         uint64_t newFlags;  // src: GUESS (medium) flags after update
         if (flagValue)
             newFlags = currentFlags | 1;
         else
             newFlags = currentFlags & 0xFFFFFFFFFFFFFFFEull;
-        this->unk08 = newFlags;
+        this->nameAndFlags = newFlags;
     }
     // tail-dispatch through base object's vtbl slot 0x60
     return (*(long long (**)(char*, char*))(*(char**)(self - 8) + 0x60))(self - 8, (char*)file);
@@ -327,11 +327,11 @@ BGSPackageDataBasicTemplate* BGSPackageDataBasicTemplate::DeletingDtor_IAITarget
     // clear the low tag bits of the field at +0x10 before the base vtables are installed
     self->unk10 &= ~3ULL;
     self->unk00 = BGSNamedPackageData_IAITarget_vftable;
-    *(void**)&this->unk08 = BGSNamedPackageData_IAITarget_vftable_IPackageData;
+    *(void**)&this->nameAndFlags = BGSNamedPackageData_IAITarget_vftable_IPackageData;
     // +0x10 holds a BSFixedString, released via sub_140eb1100 (BSFixedString::Release)
     BSFixedString_Release((clib::BSFixedString*)&self->unk10);
     // final vtables for the most-derived type
-    *(void**)&this->unk08 = IPackageData_vftable;
+    *(void**)&this->nameAndFlags = IPackageData_vftable;
     self->unk00 = IAIWorldLocationHandle_vftable;
     // bit 0 of the flag requests freeing the 0x20-byte object
     if (freeMemory & 1)

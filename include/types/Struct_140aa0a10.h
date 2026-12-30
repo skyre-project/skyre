@@ -9,12 +9,12 @@
 
 
 struct Struct_140aa0a10 {
-    uint64_t unk00;                           // 00
+    uint64_t skeleton;                        // 00  // src: GUESS (confidence: medium) (holds the parent indices of the bones)
     uint64_t unk08;                           // 08
     unsigned char _pad_10[0x8];
-    void* unk18;                              // 18
+    void* modelSpacePose;                     // 18  // src: GUESS (confidence: medium) (bone transforms in model space, indexed by bone)
     unsigned char _pad_20[0x8];
-    void* unk28;                              // 28
+    void* boneFlags;                          // 28  // src: GUESS (confidence: medium) (bits per bone, one says the model transform is outdated)
     unsigned char _pad_30[0x8];
     uint8_t unk38;                            // 38
     uint8_t unk39;                            // 39
@@ -22,9 +22,9 @@ struct Struct_140aa0a10 {
 };
 
 static_assert(sizeof(Struct_140aa0a10) == 0x40, "Struct_140aa0a10 layout");
-static_assert(offsetof(Struct_140aa0a10, unk00) == 0x00, "Struct_140aa0a10 layout");
+static_assert(offsetof(Struct_140aa0a10, skeleton) == 0x00, "Struct_140aa0a10 layout");
 static_assert(offsetof(Struct_140aa0a10, unk08) == 0x08, "Struct_140aa0a10 layout");
-static_assert(offsetof(Struct_140aa0a10, unk18) == 0x18, "Struct_140aa0a10 layout");
-static_assert(offsetof(Struct_140aa0a10, unk28) == 0x28, "Struct_140aa0a10 layout");
+static_assert(offsetof(Struct_140aa0a10, modelSpacePose) == 0x18, "Struct_140aa0a10 layout");
+static_assert(offsetof(Struct_140aa0a10, boneFlags) == 0x28, "Struct_140aa0a10 layout");
 static_assert(offsetof(Struct_140aa0a10, unk38) == 0x38, "Struct_140aa0a10 layout");
 static_assert(offsetof(Struct_140aa0a10, unk39) == 0x39, "Struct_140aa0a10 layout");

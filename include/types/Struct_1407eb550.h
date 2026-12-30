@@ -16,9 +16,9 @@ struct Struct_1407eb550 {
     unsigned char _pad_10[0x8];
     uint32_t unk18;                           // 18  std::uint32_t
     unsigned char _pad_1C[0x4];
-    void* unk20;                              // 20
+    void* pendingDecals;                      // 20  // src: GUESS (confidence: medium) (entries added to the decal manager on flush, then freed)
     unsigned char _pad_28[0x8];
-    uint32_t unk30;                           // 30  std::uint32_t
+    uint32_t pendingDecalCount;               // 30  std::uint32_t  // src: GUESS (confidence: medium) (loop limit over the pending decals, reset after flush)
     unsigned char _pad_34[0x4];
 };
 
@@ -26,5 +26,5 @@ static_assert(sizeof(Struct_1407eb550) == 0x38, "Struct_1407eb550 layout");
 static_assert(offsetof(Struct_1407eb550, unk00) == 0x00, "Struct_1407eb550 layout");
 static_assert(offsetof(Struct_1407eb550, unk08) == 0x08, "Struct_1407eb550 layout");
 static_assert(offsetof(Struct_1407eb550, unk18) == 0x18, "Struct_1407eb550 layout");
-static_assert(offsetof(Struct_1407eb550, unk20) == 0x20, "Struct_1407eb550 layout");
-static_assert(offsetof(Struct_1407eb550, unk30) == 0x30, "Struct_1407eb550 layout");
+static_assert(offsetof(Struct_1407eb550, pendingDecals) == 0x20, "Struct_1407eb550 layout");
+static_assert(offsetof(Struct_1407eb550, pendingDecalCount) == 0x30, "Struct_1407eb550 layout");

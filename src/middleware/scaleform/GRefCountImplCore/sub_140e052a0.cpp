@@ -55,7 +55,7 @@ extern "C" char sub_140e052a0(GFxFillStyle* self, Struct_140e052a0_a2* ptexture,
     void* unk18 = ((Struct_140e052a0_unk68*)(void*)object->pRenderConfig)->renderer;
     GFxMatrix2D_SetIdentity(matrix);
     Struct_140e052a0_v9* resource;
-    if (self->pImage != 0 || (resource = (Struct_140e052a0_v9*)self->unk18) == 0) {
+    if (self->pImage != 0 || (resource = (Struct_140e052a0_v9*)self->imageResource) == 0) {
         resource = (Struct_140e052a0_v9*)GFxResourceHandle_GetResource((void*)object->pResourceBinding, &self->pImage);
         if (!resource) return 0;
     }
@@ -79,12 +79,12 @@ extern "C" char sub_140e052a0(GFxFillStyle* self, Struct_140e052a0_a2* ptexture,
             break;
         }
     }
-    matrix[5] = self->unk34;
+    matrix[5] = self->imageTranslateY;
     matrix[0] = self->ImageMatrix_M_;
-    matrix[1] = self->unk24;
-    matrix[2] = self->unk28;
-    matrix[3] = self->unk2C;
-    matrix[4] = self->unk30;
+    matrix[1] = self->imageSkewX;
+    matrix[2] = self->imageTranslateX;
+    matrix[3] = self->imageSkewY;
+    matrix[4] = self->imageScaleY;
     if (s9gImgAdjust) GMatrix2D_Append(matrix, s9gImgAdjust);
     (*(void (**)(void*, int*))((char*)*imageInfo + 0x28))(imageInfo, imageRect);
     ptexture->texture = unk00;

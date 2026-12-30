@@ -438,16 +438,16 @@ extern "C" void sub_141512540(char* scene, BSLight* geom, Struct_140222820* outL
         }
     } else {
         // scene has no light list: rebuild outLights from the scene's light slots
-        if (outLights && outLights->unk00) {
-            const unsigned n = outLights->unk10;
+        if (outLights && outLights->items) {
+            const unsigned n = outLights->count;
             if (n) {
-                char** p = (char**)outLights->unk00;
+                char** p = (char**)outLights->items;
                 for (u64 k = n; k; --k, ++p) {
                     if (*p)
                         Release(*p);
                 }
             }
-            outLights->unk10 = 0;
+            outLights->count = 0;
         }
         if (scene == (char*)g_pMainShadowSceneNode) {
             char* v = nullptr;

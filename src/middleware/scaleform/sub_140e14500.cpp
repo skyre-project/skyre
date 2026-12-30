@@ -9,10 +9,10 @@ extern "C" void GMutexImpl_Unlock(GMutexImpl* obj, void* mutex);  // 140e14e50
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140e14500(GMutex* mutex /* src: GUESS (medium) */) {
     GMutexImpl* impl = (GMutexImpl*)mutex->pImpl;
-    if (!impl->unk0C)
+    if (!impl->lockCount)
         return 0;
-    if (!WaitForSingleObject((HANDLE)impl->unk00, 0)) {
-        ++impl->unk0C;
+    if (!WaitForSingleObject((HANDLE)impl->mutexHandle, 0)) {
+        ++impl->lockCount;
         GMutexImpl_Unlock(impl, mutex);
         return 0;
     }

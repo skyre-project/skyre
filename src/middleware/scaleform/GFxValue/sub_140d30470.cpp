@@ -49,13 +49,13 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" GFxCharacterHandle* sub_140d30470(GFxCharacterHandle* self, void** name, void* pparent, void* pcharacter) {
     Struct_140d30470* nameNode = (Struct_140d30470*)*name;
     self->Name = nameNode;
-    ++nameNode->unk10;
+    ++nameNode->refCount;
     Struct_140d30470_v9* emptyNode = (Struct_140d30470_v9*)((Struct_140d30470_xFFFFFFFFFFFFF800ULL*)(*(char**)((uintptr_t)(*name) & 0xFFFFFFFFFFFFF800ULL)))->emptyString;
     self->NamePath = emptyNode;
     ++emptyNode->refCount;
     Struct_140d30470* originalName = (Struct_140d30470*)*name;
     self->OriginalName = originalName;
-    ++originalName->unk10;
+    ++originalName->refCount;
     self->RefCount = 1;
     *(void**)&self->pCharacter = pcharacter;
 

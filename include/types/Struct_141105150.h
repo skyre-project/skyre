@@ -31,8 +31,8 @@ struct Struct_141105150 {
     unsigned char _pad_C8[0x18];
     void* unkE0;                              // E0  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
     unsigned char _pad_E8[0x8];
-    void* unkF0;                              // F0
-    int32_t unkF8;                            // F8  std::int32_t
+    void* contacts;                           // F0  // src: GUESS (confidence: medium) (receives a copy of the step's contacts)
+    int32_t contactCount;                     // F8  std::int32_t  // src: GUESS (confidence: medium) (set to the number of copied contacts)
     int32_t unkFC;                            // FC  std::int32_t
     void* unk100;                             // 100
     int32_t unk108;                           // 108  std::int32_t
@@ -54,8 +54,8 @@ static_assert(offsetof(Struct_141105150, unkA0) == 0xA0, "Struct_141105150 layou
 static_assert(offsetof(Struct_141105150, unkAC) == 0xAC, "Struct_141105150 layout");
 static_assert(offsetof(Struct_141105150, unkC0) == 0xC0, "Struct_141105150 layout");
 static_assert(offsetof(Struct_141105150, unkE0) == 0xE0, "Struct_141105150 layout");
-static_assert(offsetof(Struct_141105150, unkF0) == 0xF0, "Struct_141105150 layout");
-static_assert(offsetof(Struct_141105150, unkF8) == 0xF8, "Struct_141105150 layout");
+static_assert(offsetof(Struct_141105150, contacts) == 0xF0, "Struct_141105150 layout");
+static_assert(offsetof(Struct_141105150, contactCount) == 0xF8, "Struct_141105150 layout");
 static_assert(offsetof(Struct_141105150, unkFC) == 0xFC, "Struct_141105150 layout");
 static_assert(offsetof(Struct_141105150, unk100) == 0x100, "Struct_141105150 layout");
 static_assert(offsetof(Struct_141105150, unk108) == 0x108, "Struct_141105150 layout");

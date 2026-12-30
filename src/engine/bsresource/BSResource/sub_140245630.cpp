@@ -20,7 +20,7 @@ extern "C" Struct_140243af0* sub_140245630(Struct_140243af0* self /* src: GUESS 
     if (self->unk10 != nullptr) inner = (Opaque_140245630_inner*)*(long long*)self->unk10;
     MMFree23(inner);
     MMFree23(self->unk10);
-    MMFree23(self->unk18);
+    MMFree23(self->frames);
     MMFree23(self->unk38);
     // Bit 0 of flags is the "delete this" request from the deleting destructor.
     if ((flags & 1) != 0) operator_delete_sized(self, 0x40);  // src: GUESS (low)

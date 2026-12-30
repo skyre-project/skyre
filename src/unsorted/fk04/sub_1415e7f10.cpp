@@ -28,10 +28,10 @@ extern "C" void sub_1415e7f10(UI_DialogYesNo* dialog /* src: GUESS (medium) */, 
     unsigned char enter = input->enter;
     input->enter = 0;
     if (enter) {
-        intptr_t idx = dialog->unk80;
+        intptr_t idx = dialog->selectedIndex;
         if (idx >= 0) {
-            char** begin = (char**)dialog->unk88;
-            char** end = (char**)dialog->unk90;
+            char** begin = (char**)dialog->buttonsBegin;
+            char** end = (char**)dialog->buttonsEnd;
             if ((uintptr_t)idx < (uintptr_t)(end - begin)) {
                 UIButtonControl* item = (UIButtonControl*)begin[idx];
                 if (item) {
@@ -45,7 +45,7 @@ extern "C" void sub_1415e7f10(UI_DialogYesNo* dialog /* src: GUESS (medium) */, 
     unsigned char up = input->unk38;
     input->unk38 = 0;
     if (up) {
-        int next = dialog->unk80 - 1;
+        int next = dialog->selectedIndex - 1;
         UIListMenu_SetSelectedIndex(dialog, next > 0 ? next : 0);
         return;
     }
@@ -53,9 +53,9 @@ extern "C" void sub_1415e7f10(UI_DialogYesNo* dialog /* src: GUESS (medium) */, 
     unsigned char down = input->down;
     input->down = 0;
     if (down) {
-        int next = dialog->unk80 + 1;
-        char** begin = (char**)dialog->unk88;
-        char** end = (char**)dialog->unk90;
+        int next = dialog->selectedIndex + 1;
+        char** begin = (char**)dialog->buttonsBegin;
+        char** end = (char**)dialog->buttonsEnd;
         int maxIdx = (int)(end - begin) - 1;
         UIListMenu_SetSelectedIndex(dialog, next < maxIdx ? next : maxIdx);
         return;
@@ -66,7 +66,7 @@ extern "C" void sub_1415e7f10(UI_DialogYesNo* dialog /* src: GUESS (medium) */, 
     if (esc) {
         if (dialog->unkA0 != 0) {
             dialog->unk58 = 1;
-            void* cb = dialog->unk140;
+            void* cb = dialog->noHandler;
             if (cb) {
                 (*(void (**)(void*))(*(char**)cb + 0x10))(cb);
             }

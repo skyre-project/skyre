@@ -54,5 +54,5 @@ struct BGSPackageDataFloat : public BGSPackageDataSaveableTemplate {
 };
 
 static_assert(sizeof(BGSPackageDataFloat) == 0x18, "BGSPackageDataFloat layout");
-static_assert(offsetof(BGSPackageDataFloat, unk08) == 0x08, "BGSPackageDataFloat layout");
+static_assert(offsetof(BGSPackageDataFloat, nameAndFlags) == 0x08, "BGSPackageDataFloat layout");
 static_assert(offsetof(BGSPackageDataFloat, unk10) == 0x10, "BGSPackageDataFloat layout");

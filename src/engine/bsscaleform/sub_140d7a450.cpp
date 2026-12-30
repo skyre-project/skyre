@@ -97,8 +97,8 @@ extern "C" __int64 sub_140d7a450(Struct_140d7a450_map* map /* src: GUESS (medium
     if (slotKey == -2) {
         // Empty slot: fill it directly.
         slot->chainNext = -1;
-        slot->hashVal = *(unsigned int*)value->unk00;
-        result = (Struct_140d7a450_result*)value->unk08;
+        slot->hashVal = *(unsigned int*)value->resourceId;
+        result = (Struct_140d7a450_result*)value->resourceHandle;
         unsigned int kind = result->refTag;  // src: GUESS (medium)
         slot->refTag = kind;
         __int64 ptr = result->resource;  // src: GUESS (medium)
@@ -143,8 +143,8 @@ extern "C" __int64 sub_140d7a450(Struct_140d7a450_map* map /* src: GUESS (medium
             if (!kind && ptr)
                 GFxResource_AddRef_077d0(ptr);
             *prevLink = probe;
-            slot->hashVal = *(unsigned int*)value->unk00;
-            GFxObjectMapEntry* newValue = value->unk08;  // src: GUESS (medium)
+            slot->hashVal = *(unsigned int*)value->resourceId;
+            GFxObjectMapEntry* newValue = value->resourceHandle;  // src: GUESS (medium)
             if (!newValue->key) {
                 __int64 ptr2 = (long long)newValue->value;  // src: GUESS (medium)
                 if (ptr2)

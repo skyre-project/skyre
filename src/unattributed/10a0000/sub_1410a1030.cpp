@@ -20,15 +20,15 @@ extern "C" void sub_1410a1030(Struct_1410a1030* self /* src: GUESS (high) */) {
     Opaque_1410a1030_lockGuard* lockGuard;  // src: GUESS (medium)
     while (!uibhkSystemMainThreadInitCalled)
         Sleep(1);
-    if (!self->unk250 && !TlsGetValue(hkMemoryRouter_s_memoryRouter)) {
+    if (!self->isInitialized && !TlsGetValue(hkMemoryRouter_s_memoryRouter)) {
         BSAutoLock_BSSpinLock_ctor((void**)&lockGuard, g_HavokThread_dtor_data);
-        if ((*(unsigned char*)&self->unk238 & 1) != 0)
-            self->unk230 = &self->unk08;
+        if ((*(unsigned char*)&self->initFlags & 1) != 0)
+            self->unk230 = &self->threadMemory;
         hkMemorySystem* obj = (hkMemorySystem*)hkMemorySystem_getInstance();  // src: GUESS (medium)
-        unsigned flags = self->unk238;  // src: GUESS (medium)
+        unsigned flags = self->initFlags;  // src: GUESS (medium)
         // initThread(router, name, flags): the flags are the 4th argument (r9d) -- previously dropped
-        ((void (*)(void*, void*, unsigned long long, unsigned int))(*(const hkMemorySystem_vtbl**)obj)->threadInit)(obj, &self->unk1C0[0], self->unk240, flags);
-        hkBaseSystem_initThread(&self->unk1C0[0]);
+        ((void (*)(void*, void*, unsigned long long, unsigned int))(*(const hkMemorySystem_vtbl**)obj)->threadInit)(obj, &self->memoryRouter[0], self->threadName, flags);
+        hkBaseSystem_initThread(&self->memoryRouter[0]);
         volatile long* lockState = (volatile long*)lockGuard;  // src: GUESS (medium)
         if (lockState) {
             _mm_lfence();
@@ -42,7 +42,7 @@ extern "C" void sub_1410a1030(Struct_1410a1030* self /* src: GUESS (high) */) {
                 }
             }
         }
-        self->unk24C = GetCurrentThreadId();
-        self->unk250 = 1;
+        self->threadId = GetCurrentThreadId();
+        self->isInitialized = 1;
     }
 }

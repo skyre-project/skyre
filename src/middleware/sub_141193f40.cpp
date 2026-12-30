@@ -39,7 +39,7 @@ extern "C" long long sub_141193f40(Struct_141193720* self, Struct_141193f40_out*
     out->totalSegmentSize = 0;
     out->dynaSize = GHeapAllocEngine_calcDynaSize(self);
     out->unk18 = self->unk728;
-    Struct_141193f40_r* r = (Struct_141193f40_r*)self->unk660;
+    Struct_141193f40_r* r = (Struct_141193f40_r*)self->segmentsHead;
     long long end = (long long)((Struct_141193f40_self*)self)->segmentList;
     for (; (long long)r != end; r = (Struct_141193f40_r*)r->next) {
         ++out->segmentCount;

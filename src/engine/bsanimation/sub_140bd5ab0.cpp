@@ -35,42 +35,42 @@ extern "C" char sub_140bd5ab0(Struct_140bd5ab0* self_ /* src: GUESS (medium) */,
 retry:
     // Bucket array missing: grow the table and check again.
     for (;;) {
-        buckets = (HNode*)self_->unkD8;
+        buckets = (HNode*)self_->entries;
         if (buckets) break;
         BSTHashMap_Resize_da6a0(self_);
     }
-    mask = self_->unk04 - 1;
+    mask = self_->capacity - 1;
     node = buckets + (hash & (unsigned)mask);
     if (node->next) {
         // Bucket is occupied: walk the chain looking for an existing key.
-        HNode* it = buckets + (hash & (unsigned)(self_->unk04 - 1));  // src: GUESS (medium)
+        HNode* it = buckets + (hash & (unsigned)(self_->capacity - 1));  // src: GUESS (medium)
         do {
             if (it->key == (unsigned long long)*key) {
                 it->val = value->unk00;
                 return 1;
             }
             it = it->next;
-        } while (it != (HNode*)self_->unk10);
-        int freeCount = self_->unk08;  // src: GUESS (medium)
+        } while (it != (HNode*)self_->sentinel);
+        int freeCount = self_->freeCount;  // src: GUESS (medium)
         if (!freeCount) {
             BSTHashMap_Resize_da6a0(self_);
             goto retry;
         }
         HNode* freeSlot = 0;  // src: GUESS (medium)
-        unsigned idx = self_->unk0C;  // src: GUESS (medium)
+        unsigned idx = self_->lastFree;  // src: GUESS (medium)
         HNode* cand;  // src: GUESS (medium)
         // Scan downward for a free bucket to use as the overflow slot.
         do {
             idx = (unsigned)mask & (idx - 1);
-            self_->unk0C = idx;
+            self_->lastFree = idx;
             cand = buckets + idx;
             if (cand->next) cand = freeSlot;
             freeSlot = cand;
         } while (!cand);
-        self_->unk08 = freeCount - 1;
+        self_->freeCount = freeCount - 1;
         unsigned newHash;  // src: GUESS (medium)
         BSCRC32_CRC_8Bytes(&newHash, node->key);
-        HNode* homeNode = buckets + (newHash & (unsigned)(self_->unk04 - 1));  // src: GUESS (medium)
+        HNode* homeNode = buckets + (newHash & (unsigned)(self_->capacity - 1));  // src: GUESS (medium)
         if (node == homeNode) {
             // Occupant belongs in its home bucket: new entry goes into the free slot.
             HNode* nextNode = node->next;  // src: GUESS (medium)
@@ -83,7 +83,7 @@ retry:
             for (HNode* cur = homeNode->next; cur != node; cur = cur->next) homeNode = cur;  // src: GUESS (medium)
             *freeSlot = *node;
             homeNode->next = freeSlot;
-            HNode* oldHead = (HNode*)self_->unk10;  // src: GUESS (medium)
+            HNode* oldHead = (HNode*)self_->sentinel;  // src: GUESS (medium)
             BSFixedString_ctor_b1040(node, key);
             node->val = value->unk00;
             node->next = oldHead;
@@ -92,11 +92,11 @@ retry:
     }
     {
         // Bucket is empty: insert directly and decrement the free count.
-        HNode* head = (HNode*)self_->unk10;  // src: GUESS (medium)
+        HNode* head = (HNode*)self_->sentinel;  // src: GUESS (medium)
         BSFixedString_ctor_b1040(node, key);
         node->val = value->unk00;
         node->next = head;
-        --*(int*)&self_->unk08;
+        --*(int*)&self_->freeCount;
     }
     return 1;
 }

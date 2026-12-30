@@ -33,19 +33,19 @@ extern "C" long long* bnet_std_Functional_assign_82620(long long* target, long l
 extern "C" void** sub_1412847d0(Struct_14127e770* self /* src: GUESS (medium) */, void** outSlot /* src: GUESS (medium) */) {
     Struct_1412847d0* newCallback = (Struct_1412847d0*)g_bnet_ModDetails_dtor_pItem(0x4d0);
     newCallback->unk00 = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_Mods_ListContentResponse_bnet_HttpResponseInfo_vftable;
-    newCallback->unk08 = 0;
-    newCallback->unk10 = 0;
-    char* unk08 = (char*)&self->unk08;
-    if ((char*)&newCallback->unk08 != (char*)&self->unk08) {
+    newCallback->callable = 0;
+    newCallback->callableDeleter = 0;
+    char* unk08 = (char*)&self->callable;
+    if ((char*)&newCallback->callable != (char*)&self->callable) {
         void* sourceCallable = *(void**)unk08;
-        if (sourceCallable && sourceCallable == (char*)&self->unk18) {
+        if (sourceCallable && sourceCallable == (char*)&self->inlineStorage) {
             {
                 CbOut out;
                 void* copiedCallable = (*(void* (**)(void*, void*, void*, unsigned))(*(char**)sourceCallable + 0x18))(sourceCallable, &out, ((Struct_1412847d0_v4*)newCallback)->unk18, 0x60);
-                bnet_std_Functional_assign_82620((long long*)&newCallback->unk08, (long long*)copiedCallable);
+                bnet_std_Functional_assign_82620((long long*)&newCallback->callable, (long long*)copiedCallable);
             }
-            void (*unk10)(void*) = (void (*)(void*))self->unk10;
-            self->unk10 = 0;
+            void (*unk10)(void*) = (void (*)(void*))self->destroyFunction;
+            self->destroyFunction = 0;
             void* count = *(void**)unk08;
             *(void**)unk08 = 0;
             if (unk10) {
@@ -53,10 +53,10 @@ extern "C" void** sub_1412847d0(Struct_14127e770* self /* src: GUESS (medium) */
                 unk10(0);
             }
         } else {
-            bnet_std_Functional_assign_82620((long long*)&newCallback->unk08, (long long*)&self->unk08);
+            bnet_std_Functional_assign_82620((long long*)&newCallback->callable, (long long*)&self->callable);
         }
     }
-    bnet_CallbackParams_ctor_81040((char*)&newCallback->unk78, (char*)&self->unk78);
+    bnet_CallbackParams_ctor_81040((char*)&newCallback->callbackParams, (char*)&self->params);
     newCallback->unk4C8 = self->unk4C8;
     newCallback->unk00 = bnet_Callback_bnet_UniquePtr_bnet_Mods_ListContentResponse_bnet_HttpResponseInfo_vftable;
     outSlot[0] = newCallback;

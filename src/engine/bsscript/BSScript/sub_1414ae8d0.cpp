@@ -44,23 +44,23 @@ extern "C" void* AllocateFromScrapHeap(void* arena, unsigned size);  // 140ce3f7
 
 // body: MUDCRAB (unmapped/support/BlockQueuebe4290.cpp)
 extern "C" unsigned long long* sub_1414ae8d0(Struct_14124fc10* arena /* src: GUESS (high) */) {
-    Struct_1414ae8d0_block* tail = (Struct_1414ae8d0_block*)arena->unk18;  // src: GUESS (medium) last block; its items end at +0x1010
-    if (!tail || (Struct_1414ae8d0_item*)arena->unk28 == tail->items + 1) {
-        Struct_1414ae8d0_block* block = (Struct_1414ae8d0_block*)arena->unk20;  // src: GUESS (medium) reuse an emptied block
+    Struct_1414ae8d0_block* tail = (Struct_1414ae8d0_block*)arena->currentBlock;  // src: GUESS (medium) last block; its items end at +0x1010
+    if (!tail || (Struct_1414ae8d0_item*)arena->nextSlot == tail->items + 1) {
+        Struct_1414ae8d0_block* block = (Struct_1414ae8d0_block*)arena->freeBlocks;  // src: GUESS (medium) reuse an emptied block
         if (block)
-            arena->unk20 = block->next;
+            arena->freeBlocks = block->next;
         else
             block = (Struct_1414ae8d0_block*)AllocateFromScrapHeap(arena, sizeof(Struct_1414ae8d0_block));
         // link the block at the end of the block list
-        ((BlockList_1414ae8d0*)&arena->unk08)->Append(block);
-        arena->unk18 = block;
-        arena->unk28 = block->items;
-        if (!arena->unk30)
-            arena->unk30 = block->items;
+        ((BlockList_1414ae8d0*)&arena->firstBlock)->Append(block);
+        arena->currentBlock = block;
+        arena->nextSlot = block->items;
+        if (!arena->firstItem)
+            arena->firstItem = block->items;
     }
-    Struct_1414ae8d0_item* item = (Struct_1414ae8d0_item*)arena->unk28;
-    ++arena->unk38;  // size
-    arena->unk28 = item + 1;
+    Struct_1414ae8d0_item* item = (Struct_1414ae8d0_item*)arena->nextSlot;
+    ++arena->count;  // size
+    arena->nextSlot = item + 1;
     ResetItem_1414ae8d0(item);
     return (unsigned long long*)item;
 }

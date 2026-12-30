@@ -11,13 +11,13 @@
 
 struct Struct_14137dbe0 {
     unsigned char _pad_0[0xC];
-    int unk0C;                                // 0C
-    int unk10;                                // 10
+    int httpStatus;                           // 0C  // src: GUESS (confidence: medium) (passed as the status, compared with four hundred and four)
+    int errorCode;                            // 10  // src: GUESS (confidence: medium) (passed as the code to the result conversion)
     unsigned char _pad_14[0x1E1C];
-    unsigned long long unk1E30;               // 1E30
+    unsigned long long errorBody;             // 1E30  // src: GUESS (confidence: medium) (passed as the error body to the result conversion)
 };
 
 static_assert(sizeof(Struct_14137dbe0) == 0x1E38, "Struct_14137dbe0 layout");
-static_assert(offsetof(Struct_14137dbe0, unk0C) == 0x0C, "Struct_14137dbe0 layout");
-static_assert(offsetof(Struct_14137dbe0, unk10) == 0x10, "Struct_14137dbe0 layout");
-static_assert(offsetof(Struct_14137dbe0, unk1E30) == 0x1E30, "Struct_14137dbe0 layout");
+static_assert(offsetof(Struct_14137dbe0, httpStatus) == 0x0C, "Struct_14137dbe0 layout");
+static_assert(offsetof(Struct_14137dbe0, errorCode) == 0x10, "Struct_14137dbe0 layout");
+static_assert(offsetof(Struct_14137dbe0, errorBody) == 0x1E30, "Struct_14137dbe0 layout");

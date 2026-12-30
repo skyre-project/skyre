@@ -1448,9 +1448,9 @@ long long BSImagespaceShader::Render(BSTriShape* shape, ImageSpaceShaderParam* p
         usesViewport = 1;
         BSGraphics_Renderer_SetClearColor(BSGraphics_gRenderer, 0.0f, 0.0f, 0.0f, 1.0f);
     }
-    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(BSGraphics_gRenderTargetManager, resultFlag, 3, (unsigned int)(unsigned char)self->unk88);
+    BSGraphics_RenderTargetManager_SetCurrentRenderTarget(BSGraphics_gRenderTargetManager, resultFlag, 3, (unsigned int)(unsigned char)self->usesDynamicResolution);
     ((void (*)(void* a, unsigned int b, unsigned int c, unsigned int d, unsigned char e))BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget)(BSGraphics_gRenderTargetManager, 0xFFFFFFFFu, 3, 0, 0);
-    if (!self->unk88)
+    if (!self->usesDynamicResolution)
         BSGraphics_Renderer_UpdateViewPort(BSGraphics_gRenderer, 0, 0, true);
     Struct_14043c9d0* sharedRange = (Struct_14043c9d0*)ImageSpaceManager_pInstance;  // src: GUESS (low)
     int rangeStart = sharedRange->unk10;  // src: GUESS (low)

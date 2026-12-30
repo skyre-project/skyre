@@ -3,6 +3,6 @@
 #include "types/hkDataArray__Value.h"
 
 extern "C" long long sub_140c5af20(hkDataArray__Value* self, unsigned short halfVal /* src: GUESS (medium) */) {
-    char* obj = (char*)self->unk00;
-    return (*(long long (**)(void*, unsigned int, unsigned short))(*(char**)obj + 0x80))(obj, self->unk08, halfVal);
+    char* obj = (char*)self->arrayImpl;
+    return (*(long long (**)(void*, unsigned int, unsigned short))(*(char**)obj + 0x80))(obj, self->index, halfVal);
 }

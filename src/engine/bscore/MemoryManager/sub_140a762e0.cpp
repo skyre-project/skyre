@@ -355,13 +355,13 @@ label_16:
         record->unkAC = pinned;
         if (entry) {
             if ((uint8_t)TESFile_CheckMastersPresent((char*)entry)) {
-                record->unkA9 = TESFile_GetChecked((char*)entry);
+                record->isEnabled = TESFile_GetChecked((char*)entry);
                 record->unkAA = 0;
             } else {
-                *(uint16_t*)&record->unkA9 = 0x100;
+                *(uint16_t*)&record->isEnabled = 0x100;
             }
         } else {
-            record->unkA9 = 1;
+            record->isEnabled = 1;
         }
 
         Rec* refLookup = BSPlatform_ContentId_ContentId_Copy(&tmp70, ref_rec);

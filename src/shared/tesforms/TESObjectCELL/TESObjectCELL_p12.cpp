@@ -2896,7 +2896,7 @@ void* TESObjectCELL::ActorNode() {
     BGSLightingTemplate* lightingTemplate = (BGSLightingTemplate*)this->loadedData;
     if (lightingTemplate) {
         Struct_1401d3420* sourceFile = (Struct_1401d3420*)*(char**)&lightingTemplate->sourceFiles.array;
-        if (sourceFile && sourceFile->unk124 > 0) {
+        if (sourceFile && sourceFile->childCount > 0) {
             return *(void**)sourceFile->unk118;
         }
     }

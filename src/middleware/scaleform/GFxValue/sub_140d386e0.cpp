@@ -140,8 +140,8 @@ extern "C" __int64 sub_140d386e0(Struct_140d386e0_a1* self /* src: GUESS (medium
     Struct_140d36de0* pheapAddr = (Struct_140d36de0*)(p ? (char*)&p->handlers : 0);
 
     if (pheapAddr) {
-        GArrayDataBase_GASValue_Resize_36f90(pheapAddr, pheapAddr, (long long)pheapAddr->unk08 + 1);
-        return (__int64)GASValue_ctor_0b700((char*)pheapAddr->unk00 + ((long long)pheapAddr->unk08 << 5) - 0x20, action);
+        GArrayDataBase_GASValue_Resize_36f90(pheapAddr, pheapAddr, (long long)pheapAddr->size + 1);
+        return (__int64)GASValue_ctor_0b700((char*)pheapAddr->entries + ((long long)pheapAddr->size << 5) - 0x20, action);
     }
 
     int allocationInfo = 0x143;
@@ -151,14 +151,14 @@ extern "C" __int64 sub_140d386e0(Struct_140d386e0_a1* self /* src: GUESS (medium
     Struct_140d36de0* newHandlers = (Struct_140d36de0*)alloc(mm, (char*)self, 0x18, &allocationInfo);
     Struct_140d36de0* handlerArr = newHandlers;
     if (newHandlers) {
-        newHandlers->unk00 = 0;
-        newHandlers->unk08 = 0;
-        newHandlers->unk10 = 0;
+        newHandlers->entries = 0;
+        newHandlers->size = 0;
+        newHandlers->capacity = 0;
     } else {
         handlerArr = 0;
     }
-    GArrayDataBase_GASValue_Resize_36f90(handlerArr, handlerArr, (long long)handlerArr->unk08 + 1);
-    GASValue_ctor_0b700((char*)handlerArr->unk00 + ((long long)handlerArr->unk08 << 5) - 0x20, action);
+    GArrayDataBase_GASValue_Resize_36f90(handlerArr, handlerArr, (long long)handlerArr->size + 1);
+    GASValue_ctor_0b700((char*)handlerArr->entries + ((long long)handlerArr->size << 5) - 0x20, action);
 
     unsigned int reloadedEventId = *object;
     // swapfixA: retail reuses the 16-byte key slot as the pair {a2, handlerArr} handed to sub_140d2ff80 on insert

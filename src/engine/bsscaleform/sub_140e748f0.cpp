@@ -71,12 +71,12 @@ extern "C" unsigned long long sub_140e748f0(Struct_140e743f0* table_owner /* src
     args[0] = (unsigned long long)key_handle;
     args[1] = (unsigned long long)value;
     // hash of the key string stored behind the handle
-    unsigned long long hash = GString_BernsteinHashFunctionCIS(((Struct_140e748f0_key_entry*)key_entry)->chars, key_entry->unk00 & 0x7FFFFFFFFFFFFFFFULL, 0x1505);
-    Struct_140e73fa0* buckets = table_owner->unk00;  // src: GUESS (medium)
+    unsigned long long hash = GString_BernsteinHashFunctionCIS(((Struct_140e748f0_key_entry*)key_entry)->chars, key_entry->entryCount & 0x7FFFFFFFFFFFFFFFULL, 0x1505);
+    Struct_140e73fa0* buckets = table_owner->table;  // src: GUESS (medium)
     // miss paths: no table yet, or no live entry for this hash -> HashMap::Insert
     if (!buckets)
         return HashMap_Insert_73fa0(table_owner, table_owner, args, hash);
-    unsigned long long bucket_mask = buckets->unk08 & hash;  // src: GUESS (medium)
+    unsigned long long bucket_mask = buckets->sizeMask & hash;  // src: GUESS (medium)
     unsigned long long index = bucket_mask;  // src: GUESS (medium)
     Struct_140e748f0_entry* entry = (Struct_140e748f0_entry*)&((Struct_140e748f0_unk10_el*)(((Struct_140e748f0_buckets*)buckets)->entries))[bucket_mask];  // src: GUESS (medium)
     if (entry->index == -2 || entry->homeIndex != bucket_mask)

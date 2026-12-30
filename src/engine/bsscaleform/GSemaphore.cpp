@@ -43,20 +43,20 @@ bool GSemaphore::ReleaseSemaphore(int count) {
     if (!count)
         return true;
 
-    GVClass_141a3dc40* lock = (GVClass_141a3dc40*)self->unk28;  // src: GUESS (confidence: low) (read off the code: lock -> GVClass_141a3dc40)
+    GVClass_141a3dc40* lock = (GVClass_141a3dc40*)self->mutex;  // src: GUESS (confidence: low) (read off the code: lock -> GVClass_141a3dc40)
     GMutex_Lock(lock);
 
-    if ((((GSemaphore*)self)->unk24) - count >= 0)
-        (((GSemaphore*)self)->unk24) -= count;
+    if ((((GSemaphore*)self)->acquiredCount) - count >= 0)
+        (((GSemaphore*)self)->acquiredCount) -= count;
     else
-        (((GSemaphore*)self)->unk24) = 0;
+        (((GSemaphore*)self)->acquiredCount) = 0;
 
     if (count == 1)
-        GWaitCondition_Notify((GWaitCondition*)&self->unk50);
+        GWaitCondition_Notify((GWaitCondition*)&self->waitCondition);
     else
-        GWaitConditionImpl_NotifyAll(&self->unk50);
+        GWaitConditionImpl_NotifyAll(&self->waitCondition);
 
-    RefObj* raw = (RefObj*)(((GSemaphore*)self)->unk10);
+    RefObj* raw = (RefObj*)(((GSemaphore*)self)->waitHandlers);
     RefObj* obj = nullptr;
     RefObj* volatile spilled = nullptr;
     if (raw) {

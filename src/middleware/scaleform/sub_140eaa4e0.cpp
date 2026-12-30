@@ -10,17 +10,17 @@ extern "C" unsigned int sub_140eaa4e0(GFILEFile* self) {
     s64 b = ((long long (*)(void*))self->vtbl->LGetLength)(self);
     if (a == -1 || b == -1) {
         if (*crt_errno() == 2) {
-            self->unk2C = 0x1001;
+            self->errorCode = 0x1001;
             return 0;
         } else if (*crt_errno() == 0xD || *crt_errno() == 1) {
-            self->unk2C = 0x1002;
+            self->errorCode = 0x1002;
             return 0;
         } else {
             int v = (*crt_errno() == 0x1C) + 0x1003;
-            self->unk2C = v;
+            self->errorCode = v;
             return 0;
         }
     }
-    self->unk2C = 0;
+    self->errorCode = 0;
     return b - a;
 }

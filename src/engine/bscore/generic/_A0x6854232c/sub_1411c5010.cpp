@@ -84,7 +84,7 @@ extern "C" int sub_1411c5010(_A0x6854232c__SortIntersectingEdgesFunctor* self /*
         return 1;
 
     unsigned index = 0xFFFFFFFFu;  // src: GUESS (medium)
-    unsigned count = self->unk20;  // src: GUESS (medium)
+    unsigned count = self->edgeDistanceCount;  // src: GUESS (medium)
     int lo = 0;  // src: GUESS (medium)
     bool direct = false;  // src: GUESS (medium)
     if (count == 0) {
@@ -95,7 +95,7 @@ extern "C" int sub_1411c5010(_A0x6854232c__SortIntersectingEdgesFunctor* self /*
         if (hi >= 0) {
             while (index == 0xFFFFFFFFu) {
                 int mid = lo + ((hi - lo) >> 1);  // src: GUESS (medium)
-                float key = ((float*)self->unk10)[mid];  // src: GUESS (medium)
+                float key = ((float*)self->edgeDistances)[mid];  // src: GUESS (medium)
                 if (distSq > key) {
                     lo = mid + 1;
                 } else if (key <= distSq) {
@@ -119,9 +119,9 @@ extern "C" int sub_1411c5010(_A0x6854232c__SortIntersectingEdgesFunctor* self /*
     if (direct) {
         void* allocArgs[2];  // src: GUESS (low)
         allocArgs[0] = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-        allocArgs[1] = &self->unk08;
-        if (BSTArrayBase_InsertUninitialized(&self->unk20, allocArgs, self->unk10, self->unk18, index, 4))
-            ((float*)self->unk10)[index] = distSq;
+        allocArgs[1] = &self->edgeDistancesAllocator;
+        if (BSTArrayBase_InsertUninitialized(&self->edgeDistanceCount, allocArgs, self->edgeDistances, self->unk18, index, 4))
+            ((float*)self->edgeDistances)[index] = distSq;
         cx = closest[0];
         cy = closest[1];
         cz = closest[2];
@@ -141,10 +141,10 @@ extern "C" int sub_1411c5010(_A0x6854232c__SortIntersectingEdgesFunctor* self /*
     }
     void* allocArgs[2];  // src: GUESS (low)
     allocArgs[0] = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    allocArgs[1] = &self->unk08;
-    unsigned newIndex = BSTArrayBase_AddUninitialized(&self->unk20, allocArgs, self->unk18, 4);  // src: GUESS (medium)
+    allocArgs[1] = &self->edgeDistancesAllocator;
+    unsigned newIndex = BSTArrayBase_AddUninitialized(&self->edgeDistanceCount, allocArgs, self->unk18, 4);  // src: GUESS (medium)
     if (newIndex != 0xFFFFFFFFu)
-        ((float*)self->unk10)[newIndex] = distSq;
+        ((float*)self->edgeDistances)[newIndex] = distSq;
     cx = closest[0];
     cy = closest[1];
     cz = closest[2];

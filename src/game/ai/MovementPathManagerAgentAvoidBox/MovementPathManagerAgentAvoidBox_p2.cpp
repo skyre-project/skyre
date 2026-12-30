@@ -120,7 +120,7 @@ unsigned MovementPathManagerAgentAvoidBox::Update() {
             mover = (IMovementState*)this->movementState;
             t = mover->DoGetMovementHeight();
             this->avoidBoxQueryHeightOffset = t * 0.25f;
-            Struct_14122fb60_follow* follow = (Struct_14122fb60_follow*)&this->unk38;  // follow record // src: GUESS (medium)
+            Struct_14122fb60_follow* follow = (Struct_14122fb60_follow*)&this->avoidBoxQueryLocationX;  // follow record // src: GUESS (medium)
             BSPathingLocation_assign(follow, rec56);
             float euler[4];
             ((long long*)euler)[0] = 0;
@@ -175,7 +175,7 @@ unsigned MovementPathManagerAgentAvoidBox::Update() {
                 this->avoidBoxQueryZAngle = NiPoint3_GetZAngleFromVector(direction);
                 IMovementQueryPathFollowing_INodeVisitor_dtor((void**)&sj);
             }
-            sub_141210b40(*(void**)MovementAvoidBoxManager_pInstance, this->unk20, (const float*)follow, &this->unk78);
+            sub_141210b40(*(void**)MovementAvoidBoxManager_pInstance, this->operationId, (const float*)follow, &this->avoidBoxResultSignal);
             this->state = 1;
         }
         release((MovementMessage*)held);
@@ -204,7 +204,7 @@ unsigned MovementPathManagerAgentAvoidBox::Update() {
     // state 1
     void* resultObj = 0;  // consumed path result object // src: GUESS (medium)
     if (_InterlockedCompareExchange((volatile long*)&this->avoidBoxResultState, -1, 1) == 1) {
-        int resultState = this->unk78;
+        int resultState = this->avoidBoxResultSignal;
         void* src = this->avoidBoxResultDoor;
         if (src != resultObj) {
             addref((MovementMessage*)src);

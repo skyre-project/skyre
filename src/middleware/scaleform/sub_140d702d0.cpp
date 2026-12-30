@@ -26,21 +26,21 @@ extern "C" GLongFormatter* sub_140d702d0(GLongFormatter* self, void* val /* src:
     self->pParentFmt = 0;
     self->IsConverted = 0;
 
-    uint8_t unk26 = self->unk26;
-    self->unk20 = (self->unk20 & 0xFFFFFC21u) | 0x21u;
+    uint8_t unk26 = self->isUpperCase;
+    self->formatFlags = (self->formatFlags & 0xFFFFFC21u) | 0x21u;
     self->unk24 = (self->unk24 & 0xA0u) | 0x20u;
-    self->unk26 = (unk26 & 0xF1u) | 1u;
-    self->unk25 = 0;
+    self->isUpperCase = (unk26 & 0xF1u) | 1u;
+    self->separatorAndSign = 0;
 
-    self->unk28 = 0;
-    self->unk30 = (self->unk30 & 0xFFFFFFEAu) | 0xAu;
+    self->textStart = 0;
+    self->radix = (self->radix & 0xFFFFFFEAu) | 0xAu;
     self->unk34 = (self->unk34 & 0xFEu) | 2u;
     _ReadWriteBarrier();
 
     (*(void**)self) = vtbl_141a2d0e0;
     (self->unk18) = vtbl_141a2d160;
     char* buf = (char*)((Struct_140d702d0_a1*)self)->unk5C;
-    self->unk28 = buf;
+    self->textStart = buf;
     *(void**)&self->Value = val;
     *buf = 0;
     return self;

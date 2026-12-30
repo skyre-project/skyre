@@ -104,21 +104,21 @@ extern "C" void sub_140dad2b0(GASFnCall* fnCall) {
         reloadedEnvironment = fnCall->Env;
         unkF0 = 0;
         propertyFlags = 0;
-        (*(void (**)(char*, char*, char*, char*, char*))((Struct_140dad2b0_unk20*)pointObject->unk20)->unk50)(
-            (char*)&pointObject->unk20, (char*)&(Struct_140d67a50*)reloadedEnvironment->StringContext_pContext, (char*)((Struct_140dad2b0_unkF0*)(Struct_140d67a50*)reloadedEnvironment->StringContext_pContext)->unk418, g_StaticInit_CachedDoublePair_byte, &propertyFlags);
+        (*(void (**)(char*, char*, char*, char*, char*))((Struct_140dad2b0_unk20*)pointObject->objectInterface)->unk50)(
+            (char*)&pointObject->objectInterface, (char*)&(Struct_140d67a50*)reloadedEnvironment->StringContext_pContext, (char*)((Struct_140dad2b0_unkF0*)(Struct_140d67a50*)reloadedEnvironment->StringContext_pContext)->unk418, g_StaticInit_CachedDoublePair_byte, &propertyFlags);
         unkF0 = (Struct_140dad2b0_v11*)(Struct_140d67a50*)reloadedEnvironment->StringContext_pContext;
-        unk20 = (Struct_140dad2b0*)pointObject->unk20;
+        unk20 = (Struct_140dad2b0*)pointObject->objectInterface;
         propertyFlags = 0;
         (((void (*)(char*, char*, char*, char*, char*))unk20->unk50))(
-            (char*)&pointObject->unk20, (char*)&(Struct_140d67a50*)reloadedEnvironment->StringContext_pContext, (char*)&unkF0->unk420, g_StaticInit_CachedDoublePair_byte_2, &propertyFlags);
+            (char*)&pointObject->objectInterface, (char*)&(Struct_140d67a50*)reloadedEnvironment->StringContext_pContext, (char*)&unkF0->unk420, g_StaticInit_CachedDoublePair_byte_2, &propertyFlags);
     }
     GASValue_SetAsObject((char*)fnCall->Result, (char*)pointObject);
 
 LABEL_13:
     if (pointObject) {
-        unk10 = pointObject->unk10;
+        unk10 = pointObject->refCount;
         if ((unk10 & 0x3ffffff) != 0) {
-            pointObject->unk10 = unk10 - 1;
+            pointObject->refCount = unk10 - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)pointObject);
         }
     }

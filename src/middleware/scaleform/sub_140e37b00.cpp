@@ -61,12 +61,12 @@ extern "C" long long sub_140e37b00(Struct_140e34760* entryTable /* src: GUESS (m
             --slotCount;
         } while (slotCount);
     }
-    if (entryTable->unk00) {
+    if (entryTable->table) {
         long long byteOff = 0;  // src: GUESS (medium)
-        long long remaining = *(long long*)&entryTable->unk00->unk08 + 1;  // src: GUESS (medium)
+        long long remaining = *(long long*)&entryTable->table->hashMask + 1;  // src: GUESS (medium)
         // move each live entry into the new array; release its old ref and mark the slot empty
         do {
-            char* slots = (char*)entryTable->unk00;  // src: GUESS (medium)
+            char* slots = (char*)entryTable->table;  // src: GUESS (medium)
             if (((Struct_140e37b00_slots*)((char*)slots + byteOff))->nextIndex != 0xFFFFFFFFFFFFFFFEULL) {
                 BSScatterTable_Insert_341e0(&newArr, allocCtx, slots + byteOff + 0x18, ((Struct_140e37b00_slots*)((char*)slots + byteOff))->hashValue);
                 unsigned long long ptrBase = ((Struct_140e37b00_slots*)((char*)slots + byteOff))->name & ~3ULL;  // src: GUESS (medium)
@@ -77,9 +77,9 @@ extern "C" long long sub_140e37b00(Struct_140e34760* entryTable /* src: GUESS (m
             byteOff += 0x28;
             --remaining;
         } while (remaining);
-        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, entryTable->unk00);
+        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, entryTable->table);
     }
-    *(long long*)&entryTable->unk00 = (long long)newArr;
+    *(long long*)&entryTable->table = (long long)newArr;
     newArr = 0;
     return GHashSetBase_dtor_346b0(&newArr);
 }

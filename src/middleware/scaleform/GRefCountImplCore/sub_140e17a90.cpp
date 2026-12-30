@@ -104,15 +104,15 @@ extern "C" long long sub_140e17a90(void** object /* src: GUESS (low) */, long lo
     t = (Struct_140e18470*)(*object);
     heapAddr = heapAddress;
     if (t) {
-        if (5LL * (*(long long*)t) <= (unsigned long long)(4 * (long long)t->unk08 + 4))
+        if (5LL * (*(long long*)t) <= (unsigned long long)(4 * (long long)t->resource + 4))
             goto LABEL_6;
-        newCapacity = 2 * (long long)t->unk08 + 2;
+        newCapacity = 2 * (long long)t->resource + 2;
     } else {
         newCapacity = 8;
     }
     GHashSetBase_setRawCapacity_20010((long long*)object, heapAddress, newCapacity);
 LABEL_6:
-    slotIndex = *(long long*)&((Struct_140e18470*)(*object))->unk08 & hash;
+    slotIndex = *(long long*)&((Struct_140e18470*)(*object))->resource & hash;
     ++*(long long*)(*object);
     tab = (char*)*object;
     curTab = (Struct_140e17a90_v12*)tab;
@@ -163,8 +163,8 @@ LABEL_6:
             *chainLink = freeIndex;
             e14->key = *(int*)sourceEntry->unk00;
             sourceValue = sourceEntry->unk08;
-            if (!sourceValue->unk00) {
-                newResource = (long long)sourceValue->unk08;
+            if (!sourceValue->handleType) {
+                newResource = (long long)sourceValue->resource;
                 if (newResource)
                     GFxResource_AddRef_077d0((void*)newResource);
             }
@@ -173,8 +173,8 @@ LABEL_6:
                 if (heldResource)
                     GFxResource_Release_07fb0((void**)heldResource);
             }
-            e14->bindingType = sourceValue->unk00;
-            result = (Struct_140e17a90_result*)sourceValue->unk08;
+            e14->bindingType = sourceValue->handleType;
+            result = (Struct_140e17a90_result*)sourceValue->resource;
             e14->bindingResource = (long long)result;
             e14->freeIndex = -1;
         }

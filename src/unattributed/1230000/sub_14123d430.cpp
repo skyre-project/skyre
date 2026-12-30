@@ -96,8 +96,8 @@ extern "C" void sub_14123d430(BSPathSmootherPOVSearch* self /* src: GUESS (low) 
 
     if (bufA->entries)
         bufA->count = 0;
-    if (bufB->unk08)
-        bufB->unk18 = 0;
+    if (bufB->segments)
+        bufB->segmentCount = 0;
 
     {
         unsigned countA = bufA->count;  // src: GUESS (medium) element count
@@ -111,11 +111,11 @@ extern "C" void sub_14123d430(BSPathSmootherPOVSearch* self /* src: GUESS (low) 
     }
     {
         unsigned capB = bufB->unk10;  // src: GUESS (medium) capacity
-        unsigned needB = bufB->unk18 + 0x20;  // src: GUESS (medium) required capacity
+        unsigned needB = bufB->segmentCount + 0x20;  // src: GUESS (medium) required capacity
         if (needB > capB) {
             Src = (void**)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
             arrayHolder = bufB;
-            BSTArrayBase_SetAllocSize(&bufB->unk18, &Src, capB, needB, 0x60);
+            BSTArrayBase_SetAllocSize(&bufB->segmentCount, &Src, capB, needB, 0x60);
         }
     }
 
@@ -133,7 +133,7 @@ extern "C" void sub_14123d430(BSPathSmootherPOVSearch* self /* src: GUESS (low) 
             }
             Src = (void**)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
             arrayHolder = bufB;
-            unsigned slotB = BSTArrayBase_AddUninitialized(&bufB->unk18, (IAllocatorFunctor*)&Src, bufB->unk10, 0x60);  // src: GUESS (medium) slot index
+            unsigned slotB = BSTArrayBase_AddUninitialized(&bufB->segmentCount, (IAllocatorFunctor*)&Src, bufB->unk10, 0x60);  // src: GUESS (medium) slot index
             Src = (void**)BSTArrayBase_IAllocatorFunctor_vftable;
             if (slotB != 0xFFFFFFFFu)
                 sub_14123cf20(bufB, slotB, 1, &cur->unk18);
@@ -163,13 +163,13 @@ extern "C" void sub_14123d430(BSPathSmootherPOVSearch* self /* src: GUESS (low) 
     }
 
     {
-        unsigned sizeB = bufB->unk18;  // src: GUESS (medium) element count
+        unsigned sizeB = bufB->segmentCount;  // src: GUESS (medium) element count
         if (sizeB > 1) {
             unsigned hiB = sizeB - 1;  // src: GUESS (medium) high swap index
             if (hiB) {
                 do {
-                    MemSwapViaTemp(((Struct_14123d430_unk08_el_2*)bufB->unk08)[idxB].unk00,
-                                   ((Struct_14123d430_unk08_el_2*)bufB->unk08)[hiB].unk00,
+                    MemSwapViaTemp(((Struct_14123d430_unk08_el_2*)bufB->segments)[idxB].unk00,
+                                   ((Struct_14123d430_unk08_el_2*)bufB->segments)[hiB].unk00,
                                    scratch, 0x60);
                     idxB = idxB + 1;
                     hiB = hiB - 1;

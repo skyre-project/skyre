@@ -74,7 +74,7 @@ static_assert(offsetof(BSImagespaceShaderWorldMapNoSkyBlur, effectParams) == 0xB
 static_assert(offsetof(BSImagespaceShaderWorldMapNoSkyBlur, effectTextures) == 0xD0, "BSImagespaceShaderWorldMapNoSkyBlur layout");
 static_assert(offsetof(BSImagespaceShaderWorldMapNoSkyBlur, effectInputs) == 0xE8, "BSImagespaceShaderWorldMapNoSkyBlur layout");
 static_assert(offsetof(BSImagespaceShaderWorldMapNoSkyBlur, effectOutput) == 0x100, "BSImagespaceShaderWorldMapNoSkyBlur layout");
-static_assert(offsetof(BSImagespaceShaderWorldMapNoSkyBlur, unk88) == 0x118, "BSImagespaceShaderWorldMapNoSkyBlur layout");
+static_assert(offsetof(BSImagespaceShaderWorldMapNoSkyBlur, usesDynamicResolution) == 0x118, "BSImagespaceShaderWorldMapNoSkyBlur layout");
 static_assert(offsetof(BSImagespaceShaderWorldMapNoSkyBlur, pad89) == 0x119, "BSImagespaceShaderWorldMapNoSkyBlur layout");
 static_assert(offsetof(BSImagespaceShaderWorldMapNoSkyBlur, pad8A) == 0x11A, "BSImagespaceShaderWorldMapNoSkyBlur layout");
 static_assert(offsetof(BSImagespaceShaderWorldMapNoSkyBlur, pad8C) == 0x11C, "BSImagespaceShaderWorldMapNoSkyBlur layout");

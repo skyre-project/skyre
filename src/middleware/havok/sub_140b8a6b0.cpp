@@ -3,7 +3,7 @@
 #include "types/Struct_140b89660.h"
 extern "C" unsigned char* sub_140b8a6b0(unsigned char* out, Struct_140b89660* object /* src: GUESS (low) */, void* /*a3*/, int numEntities /* src: GUESS (low) */) {
     int r8 = object->unk20 - *(int*)&object->unk28;
-    if ((long long)object->unk28 == (long long)object->unk18)
+    if ((long long)object->unk28 == (long long)object->velocityAccumulators)
         numEntities += 1;
     *out = (numEntities << 7) <= r8 - 0x10;
     return out;

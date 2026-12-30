@@ -120,36 +120,36 @@ extern "C" long long sub_140d2c950(GVClass_141a28d10* globalCtx /* src: GUESS (m
 
         unsigned char argBuf[0x28];
         char ownedFlag;
-        char* old = (char*)&globalCtx->unk550->unk20;
+        char* old = (char*)&globalCtx->globalObject->unk20;
         argBuf[0] = 0;
         (*(Fn58*)(*(char**)old + 0x58))(old, &ctxVal, &s25, argBuf);
         ownedFlag = 0;
         (*(Fn50*)((Struct_140d2c950_unk20*)n->unk20)->unk50)((char*)&n->unk20, &ctxVal, &s25, argBuf, &ownedFlag);
 
-        old = (char*)&globalCtx->unk550->unk20;
+        old = (char*)&globalCtx->globalObject->unk20;
         (*(Fn58*)(*(char**)old + 0x58))(old, &ctxVal, &s24, argBuf);
         ownedFlag = 0;
         (*(Fn50*)((Struct_140d2c950_unk20*)n->unk20)->unk50)((char*)&n->unk20, &ctxVal, &s24, argBuf, &ownedFlag);
 
-        old = (char*)&globalCtx->unk550->unk20;
+        old = (char*)&globalCtx->globalObject->unk20;
         (*(Fn58*)(*(char**)old + 0x58))(old, &ctxVal, &s22, argBuf);
         ownedFlag = 0;
         (*(Fn50*)((Struct_140d2c950_unk20*)n->unk20)->unk50)((char*)&n->unk20, &ctxVal, &s22, argBuf, &ownedFlag);
 
-        n->unk10 = (n->unk10 + 1) & 0x8fffffff;
-        ReleaseMasked((char*)globalCtx->unk550);
-        globalCtx->unk550 = n;
+        n->refCount = (n->refCount + 1) & 0x8fffffff;
+        ReleaseMasked((char*)globalCtx->globalObject);
+        globalCtx->globalObject = n;
         GASValue_dtor((char*)argBuf);
         DecStr((char*)s22);
         DecStr((char*)s24);
         DecStr((char*)s25);
         ReleaseMasked((char*)n);
     } else {
-        ReleaseMasked((char*)globalCtx->unk550);
-        globalCtx->unk550 = 0;
+        ReleaseMasked((char*)globalCtx->globalObject);
+        globalCtx->globalObject = 0;
     }
-    GHashSetBase_GHashNode_GASString_GASFunctionRef_Clear((long long*)&globalCtx->unk508);
-    GHashSetBase_Clear_1eaa0((char**)&globalCtx->unk510);
+    GHashSetBase_GHashNode_GASString_GASFunctionRef_Clear((long long*)&globalCtx->registeredClasses);
+    GHashSetBase_Clear_1eaa0((char**)&globalCtx->classRegistrations);
     long long r = GHashSetBase_Clear_1ebe0((long long*)&globalCtx->unk500);
     globalCtx->unk518 = 0;
     return r;

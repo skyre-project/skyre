@@ -18,6 +18,6 @@ extern "C" unsigned int sub_140a6d190(Struct_140a6caa0* table /* src: GUESS (low
     Rec* tempRec = (Rec*)BSPlatform_ContentId_ContentId_Copy(&scratch, srcRec);  // src: GUESS (medium) copy of srcRec
     Struct_140a6d280* found = (Struct_140a6d280*)BSPlatform_FindEntryByNameAndKey(table, tempRec);  // src: GUESS (medium) lookup result
     if (found)
-        BSTArray_BSFixedString_assign(&found->unk50, out);  // apply out to the matched entry
+        BSTArray_BSFixedString_assign(&found->files, out);  // apply out to the matched entry
     return out->size;
 }

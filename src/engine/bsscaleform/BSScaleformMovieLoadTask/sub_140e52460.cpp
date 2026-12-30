@@ -55,22 +55,22 @@ extern "C" char GFxTextEditorKit_SetCursorPos(char* self, unsigned long long pos
 
 extern "C" unsigned int sub_140e52460(Struct_140e52460* self, unsigned int key /* src: GUESS (medium) */,
                                       const uint8_t* mods /* src: GUESS (low) */) {
-    Struct_140e51400* doc = self->unk10;  // src: GUESS (medium) text-document owner
-    unsigned long long len = StyledText_GetTextLength((char*)doc->unk10);  // src: GUESS (medium) text length
-    unsigned long long pos = self->unk30;  // src: GUESS (medium) cursor position
+    Struct_140e51400* doc = self->docView;  // src: GUESS (medium) text-document owner
+    unsigned long long len = StyledText_GetTextLength((char*)doc->styledText);  // src: GUESS (medium) text length
+    unsigned long long pos = self->cursorPos;  // src: GUESS (medium) cursor position
     unsigned char res = 0;  // src: GUESS (high) return value
 
     void* notifier = doc->unk20;  // src: GUESS (medium)
     if (notifier)
         key = ((unsigned int (*)(void*, char*, unsigned int))(*(const GFxTextDocListener_vtbl**)notifier)->Editor_OnKey)(notifier, (char*)self, key);  // class: GUESS (confidence: medium) (read, not recorded)
 
-    unsigned char wasSel = (self->unk88 >> 6) & 1;  // src: GUESS (medium) selection-was-active flag
+    unsigned char wasSel = (self->flags >> 6) & 1;  // src: GUESS (medium) selection-was-active flag
     bool modified = false;  // src: GUESS (medium) text changed
     Opaque_140e52460_keyMap* keyMap = (Opaque_140e52460_keyMap*)self->unk20;  // src: GUESS (medium)
     float hx = -1.0f;  // src: GUESS (medium) preferred x
-    unsigned short& fl = *(unsigned short*)&self->unk88;  // src: GUESS (medium) flags word
-    unsigned long long selA = self->unk10->unk38;  // src: GUESS (medium) selection start
-    unsigned long long selB = self->unk10->unk40;  // src: GUESS (medium) selection end
+    unsigned short& fl = *(unsigned short*)&self->flags;  // src: GUESS (medium) flags word
+    unsigned long long selA = self->docView->unk38;  // src: GUESS (medium) selection start
+    unsigned long long selB = self->docView->unk40;  // src: GUESS (medium) selection end
 
     EditBuf buf;  // src: GUESS (medium)
     unsigned int line;  // src: GUESS (medium)
@@ -91,7 +91,7 @@ extern "C" unsigned int sub_140e52460(Struct_140e52460* self, unsigned int key /
         switch (cmd) {
         case 2: {
             unsigned char s = 1;  // src: GUESS (low)
-            if (!((self->unk88 >> 1) & 1))
+            if (!((self->flags >> 1) & 1))
                 s = wasSel;
             if (s)
                 fl |= 0x40;
@@ -103,7 +103,7 @@ extern "C" unsigned int sub_140e52460(Struct_140e52460* self, unsigned int key /
             if (pos == ~0ull)
                 pos = len;
             pos = pos ? pos - 1 : 0;
-            if (!((self->unk88 >> 6) & 1) && selA != selB)
+            if (!((self->flags >> 6) & 1) && selA != selB)
                 pos = selA < selB ? selA : selB;
             goto move;
         case 5:  // right
@@ -111,58 +111,58 @@ extern "C" unsigned int sub_140e52460(Struct_140e52460* self, unsigned int key /
                 pos = len;
             else if (pos < len)
                 ++pos;
-            if (!((self->unk88 >> 6) & 1) && selA != selB)
+            if (!((self->flags >> 6) & 1) && selA != selB)
                 pos = selA > selB ? selA : selB;
             goto move;
         case 6:  // up
             buf.a = 0;
             buf.b = 0;
-            if (!((self->unk88 >> 6) & 1) && selA != selB) {
+            if (!((self->flags >> 6) & 1) && selA != selB) {
                 pos = selA < selB ? selA : selB;
                 goto move;
             }
-            if (!GFxTextEditorKit_CalcCursorRectOnScreen((char*)self, self->unk30, (float*)&buf, &line, 0, true, 0))
+            if (!GFxTextEditorKit_CalcCursorRectOnScreen((char*)self, self->cursorPos, (float*)&buf, &line, 0, true, 0))
                 goto move;
             if (line == 0) {
                 pos = 0;
                 goto move;
             }
-            hx = self->unk68;
+            hx = self->lastHorizontalPos;
             if (0.0f > hx)
                 hx = *(float*)&buf.a;
-            r = GFxTextDocView_GetCursorPosInLine((char*)self->unk10, line - 1, hx);
+            r = GFxTextDocView_GetCursorPosInLine((char*)self->docView, line - 1, hx);
             goto moveTo;
         case 7:  // down
             buf.a = 0;
             buf.b = 0;
-            if (!((self->unk88 >> 6) & 1) && selA != selB) {
+            if (!((self->flags >> 6) & 1) && selA != selB) {
                 pos = selA > selB ? selA : selB;
                 goto move;
             }
-            if (!GFxTextEditorKit_CalcCursorRectOnScreen((char*)self, self->unk30, (float*)&buf, &line, 0, true, 0))
+            if (!GFxTextEditorKit_CalcCursorRectOnScreen((char*)self, self->cursorPos, (float*)&buf, &line, 0, true, 0))
                 goto move;
             ln = line + 1;
-            if (ln >= GFxTextDocView_GetLinesCount((char*)self->unk10)) {
+            if (ln >= GFxTextDocView_GetLinesCount((char*)self->docView)) {
                 pos = len;
                 goto move;
             }
-            hx = self->unk68;
+            hx = self->lastHorizontalPos;
             if (0.0f > hx)
                 hx = *(float*)&buf.a;
-            r = GFxTextDocView_GetCursorPosInLine((char*)self->unk10, ln, hx);
+            r = GFxTextDocView_GetCursorPosInLine((char*)self->docView, ln, hx);
             goto moveTo;
         case 8: {  // page up
             buf.a = 0;
             buf.b = 0;
-            if (!GFxTextEditorKit_CalcCursorRectOnScreen((char*)self, self->unk30, (float*)&buf, &line, 0, true, 0))
+            if (!GFxTextEditorKit_CalcCursorRectOnScreen((char*)self, self->cursorPos, (float*)&buf, &line, 0, true, 0))
                 goto move;
-            hx = self->unk68;
+            hx = self->lastHorizontalPos;
             if (0.0f > hx)
                 hx = *(float*)&buf.a;
-            Struct_140e51400* d = self->unk10;  // src: GUESS (medium)
-            unsigned int page = GFxTextDocView_GetBottomVScroll((char*)d) - self->unk10->unk70 + 1;  // src: GUESS (medium) lines per page
+            Struct_140e51400* d = self->docView;  // src: GUESS (medium)
+            unsigned int page = GFxTextDocView_GetBottomVScroll((char*)d) - self->docView->unk70 + 1;  // src: GUESS (medium) lines per page
             if (line >= page) {
-                r = GFxTextDocView_GetCursorPosInLine((char*)self->unk10, line - page, hx);
+                r = GFxTextDocView_GetCursorPosInLine((char*)self->docView, line - page, hx);
                 goto moveTo;
             }
             pos = 0;
@@ -171,51 +171,51 @@ extern "C" unsigned int sub_140e52460(Struct_140e52460* self, unsigned int key /
         case 9: {  // page down
             buf.a = 0;
             buf.b = 0;
-            if (!GFxTextEditorKit_CalcCursorRectOnScreen((char*)self, self->unk30, (float*)&buf, &line, 0, true, 0))
+            if (!GFxTextEditorKit_CalcCursorRectOnScreen((char*)self, self->cursorPos, (float*)&buf, &line, 0, true, 0))
                 goto move;
-            hx = self->unk68;
+            hx = self->lastHorizontalPos;
             if (0.0f > hx)
                 hx = *(float*)&buf.a;
-            unsigned int bottom = GFxTextDocView_GetBottomVScroll((char*)self->unk10);  // src: GUESS (medium)
-            GFxTextDocView* d = (GFxTextDocView*)self->unk10;  // src: GUESS (medium)
+            unsigned int bottom = GFxTextDocView_GetBottomVScroll((char*)self->docView);  // src: GUESS (medium)
+            GFxTextDocView* d = (GFxTextDocView*)self->docView;  // src: GUESS (medium)
             ln = line + 1 + (bottom - d->LineBuffer_Geom_FirstVisibleLinePos);
             if (ln < GFxTextDocView_GetLinesCount((char*)d)) {
-                r = GFxTextDocView_GetCursorPosInLine((char*)self->unk10, ln, hx);
+                r = GFxTextDocView_GetCursorPosInLine((char*)self->docView, ln, hx);
                 goto moveTo;
             }
             pos = len;
             goto move;
         }
         case 10: {  // line start
-            int li = GFxTextDocView_GetLineIndexOfChar((char*)self->unk10, self->unk30);  // src: GUESS (medium) line index
+            int li = GFxTextDocView_GetLineIndexOfChar((char*)self->docView, self->cursorPos);  // src: GUESS (medium) line index
             if (li == -1)
                 goto move;
-            r = GFxTextDocView_GetLineOffset((char*)self->unk10, li);
+            r = GFxTextDocView_GetLineOffset((char*)self->docView, li);
             goto moveTo;
         }
         case 11: {  // line end
-            int li = GFxTextDocView_GetLineIndexOfChar((char*)self->unk10, self->unk30);  // src: GUESS (medium) line index
+            int li = GFxTextDocView_GetLineIndexOfChar((char*)self->docView, self->cursorPos);  // src: GUESS (medium) line index
             if (li == -1)
                 goto move;
             nl = false;
-            base = GFxTextDocView_GetLineLength((char*)self->unk10, li, &nl);
+            base = GFxTextDocView_GetLineLength((char*)self->docView, li, &nl);
             if (nl)
                 --base;
-            pos = base + GFxTextDocView_GetLineOffset((char*)self->unk10, li);
+            pos = base + GFxTextDocView_GetLineOffset((char*)self->docView, li);
             goto move;
         }
         case 12: {  // first visible line
-            GFxTextDocView* d = (GFxTextDocView*)self->unk10;  // src: GUESS (medium)
+            GFxTextDocView* d = (GFxTextDocView*)self->docView;  // src: GUESS (medium)
             r = GFxTextDocView_GetLineOffset((char*)d, d->LineBuffer_Geom_FirstVisibleLinePos);
             goto moveTo;
         }
         case 13: {  // end of last visible line
-            unsigned int li = GFxTextDocView_GetBottomVScroll((char*)self->unk10);  // src: GUESS (medium) line index
+            unsigned int li = GFxTextDocView_GetBottomVScroll((char*)self->docView);  // src: GUESS (medium) line index
             nl = false;
-            base = GFxTextDocView_GetLineLength((char*)self->unk10, li, &nl);
+            base = GFxTextDocView_GetLineLength((char*)self->docView, li, &nl);
             if (nl)
                 --base;
-            pos = base + GFxTextDocView_GetLineOffset((char*)self->unk10, li);
+            pos = base + GFxTextDocView_GetLineOffset((char*)self->docView, li);
             goto move;
         }
         case 14:  // document start
@@ -225,39 +225,39 @@ extern "C" unsigned int sub_140e52460(Struct_140e52460* self, unsigned int key /
             pos = len;
             goto move;
         case 16:  // backspace
-            if (self->unk88 & 1)
+            if (self->flags & 1)
                 goto move;
             fl &= 0xffbf;
             if (selA == selB) {
                 q = pos;
-                pos -= Scaleform_Render_Text_DocView_EditCommand(self->unk10, 8, &q);
+                pos -= Scaleform_Render_Text_DocView_EditCommand(self->docView, 8, &q);
                 modified = true;
                 goto move;
             }
             goto delRange;
         case 17:  // delete
-            if (self->unk88 & 1)
+            if (self->flags & 1)
                 goto move;
             fl &= 0xffbf;
             if (selA != selB)
                 goto delRange;
-            if (self->unk30 >= len)
+            if (self->cursorPos >= len)
                 goto move;
             q = pos;
-            Scaleform_Render_Text_DocView_EditCommand(self->unk10, 3, &q);
+            Scaleform_Render_Text_DocView_EditCommand(self->docView, 3, &q);
             modified = true;
             goto move;
         case 18: {  // enter
-            if (self->unk88 & 1)
+            if (self->flags & 1)
                 goto move;
-            GFxTextDocView* d = (GFxTextDocView*)self->unk10;  // src: GUESS (medium)
+            GFxTextDocView* d = (GFxTextDocView*)self->docView;  // src: GUESS (medium)
             if (!(d->Flags & 4))
                 goto move;
             fl &= 0xffbf;
             Struct_140e52460_text* text = (Struct_140e52460_text*)d->pDocument;  // src: GUESS (medium)
             if (selA == selB) {
                 *(uint16_t*)&buf.b = (text->unk40 & 2) ? 0xd : 0xa;  // {pos, ch}
-                buf.a = self->unk30;
+                buf.a = self->cursorPos;
                 Scaleform_Render_Text_DocView_EditCommand((Struct_140e51400*)d, 0, &buf);
                 ++pos;
                 modified = true;
@@ -276,9 +276,9 @@ extern "C" unsigned int sub_140e52460(Struct_140e52460* self, unsigned int key /
         case 21: {
             if (!self->unk18)
                 goto move;
-            if ((self->unk88 & 1) || cmd == 0x13) {
+            if ((self->flags & 1) || cmd == 0x13) {
                 fl &= 0xffbf;
-                GFxTextEditorKit_CopyToClipboard(self, selA, selB, (self->unk88 >> 2) & 1);
+                GFxTextEditorKit_CopyToClipboard(self, selA, selB, (self->flags >> 2) & 1);
                 goto done;
             }
             unsigned short f = fl & 0xffbf;  // src: GUESS (medium) flags copy
@@ -290,14 +290,14 @@ extern "C" unsigned int sub_140e52460(Struct_140e52460* self, unsigned int key /
                 hi = selB;
             }
             GFxTextEditorKit_CopyToClipboard(self, lo, hi, ((unsigned char)f >> 2) & 1);
-            if (!(self->unk88 & 1))
-                GFxStyledText_Remove((char*)self->unk10->unk10, lo, hi < lo ? 0 : hi - lo);
+            if (!(self->flags & 1))
+                GFxStyledText_Remove((char*)self->docView->styledText, lo, hi < lo ? 0 : hi - lo);
             pos = selA < selB ? selA : selB;
             modified = true;
             goto move;
         }
         case 20: {
-            unsigned long long np = GFxTextEditorKit_PasteFromClipboard(self, selA, selB, (self->unk88 >> 2) & 1);  // src: GUESS (medium) new position
+            unsigned long long np = GFxTextEditorKit_PasteFromClipboard(self, selA, selB, (self->flags >> 2) & 1);  // src: GUESS (medium) new position
             if (np == ~0ull)
                 goto move;
             modified = true;
@@ -305,8 +305,8 @@ extern "C" unsigned int sub_140e52460(Struct_140e52460* self, unsigned int key /
             goto move;
         }
         case 22:  // select all
-            GFxTextEditorKit_SetCursorPos((char*)self, len, (self->unk88 >> 1) & 1);
-            GFxTextDocView_SetSelection((char*)self->unk10, 0, len);
+            GFxTextEditorKit_SetCursorPos((char*)self, len, (self->flags >> 1) & 1);
+            GFxTextDocView_SetSelection((char*)self->docView, 0, len);
             goto done;
         default:
             goto done;
@@ -316,7 +316,7 @@ extern "C" unsigned int sub_140e52460(Struct_140e52460* self, unsigned int key /
 delRange:
     buf.a = selA;
     buf.b = selB;
-    Scaleform_Render_Text_DocView_EditCommand(self->unk10, 4, &buf);
+    Scaleform_Render_Text_DocView_EditCommand(self->docView, 4, &buf);
     pos = selA < selB ? selA : selB;
     modified = true;
     goto move;
@@ -326,9 +326,9 @@ moveTo:
 move: {
     bool moved;  // src: GUESS (medium) cursor moved
     unsigned short f = fl;  // src: GUESS (medium) flags copy
-    if (self->unk30 != pos) {
+    if (self->cursorPos != pos) {
         GFxTextEditorKit_SetCursorPos((char*)self, pos, ((unsigned char)f >> 1) & 1);
-        self->unk68 = hx;
+        self->lastHorizontalPos = hx;
         moved = true;
         res = 1;
     } else if (!(((unsigned char)f >> 6) & 1) && selA != selB) {
@@ -340,7 +340,7 @@ move: {
     }
     if (modified) {
         if (!moved)
-            GFxTextDocView_SetDefaultTextAndParaFormat((char*)self->unk10, self->unk30);
+            GFxTextDocView_SetDefaultTextAndParaFormat((char*)self->docView, self->cursorPos);
         void* n = doc->unk20;  // src: GUESS (medium) notifier
         if (n)
             ((void (*)(void*, char*))(*(GFxTextDocListener_vtbl**)n)->Editor_OnChanged)(n, (char*)self);  // class: GUESS (confidence: medium) (read, not recorded)

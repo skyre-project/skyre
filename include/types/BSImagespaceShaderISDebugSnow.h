@@ -72,7 +72,7 @@ static_assert(offsetof(BSImagespaceShaderISDebugSnow, effectParams) == 0xB8, "BS
 static_assert(offsetof(BSImagespaceShaderISDebugSnow, effectTextures) == 0xD0, "BSImagespaceShaderISDebugSnow layout");
 static_assert(offsetof(BSImagespaceShaderISDebugSnow, effectInputs) == 0xE8, "BSImagespaceShaderISDebugSnow layout");
 static_assert(offsetof(BSImagespaceShaderISDebugSnow, effectOutput) == 0x100, "BSImagespaceShaderISDebugSnow layout");
-static_assert(offsetof(BSImagespaceShaderISDebugSnow, unk88) == 0x118, "BSImagespaceShaderISDebugSnow layout");
+static_assert(offsetof(BSImagespaceShaderISDebugSnow, usesDynamicResolution) == 0x118, "BSImagespaceShaderISDebugSnow layout");
 static_assert(offsetof(BSImagespaceShaderISDebugSnow, pad89) == 0x119, "BSImagespaceShaderISDebugSnow layout");
 static_assert(offsetof(BSImagespaceShaderISDebugSnow, pad8A) == 0x11A, "BSImagespaceShaderISDebugSnow layout");
 static_assert(offsetof(BSImagespaceShaderISDebugSnow, pad8C) == 0x11C, "BSImagespaceShaderISDebugSnow layout");

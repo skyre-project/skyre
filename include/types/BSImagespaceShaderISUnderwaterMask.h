@@ -72,7 +72,7 @@ static_assert(offsetof(BSImagespaceShaderISUnderwaterMask, effectParams) == 0xB8
 static_assert(offsetof(BSImagespaceShaderISUnderwaterMask, effectTextures) == 0xD0, "BSImagespaceShaderISUnderwaterMask layout");
 static_assert(offsetof(BSImagespaceShaderISUnderwaterMask, effectInputs) == 0xE8, "BSImagespaceShaderISUnderwaterMask layout");
 static_assert(offsetof(BSImagespaceShaderISUnderwaterMask, effectOutput) == 0x100, "BSImagespaceShaderISUnderwaterMask layout");
-static_assert(offsetof(BSImagespaceShaderISUnderwaterMask, unk88) == 0x118, "BSImagespaceShaderISUnderwaterMask layout");
+static_assert(offsetof(BSImagespaceShaderISUnderwaterMask, usesDynamicResolution) == 0x118, "BSImagespaceShaderISUnderwaterMask layout");
 static_assert(offsetof(BSImagespaceShaderISUnderwaterMask, pad89) == 0x119, "BSImagespaceShaderISUnderwaterMask layout");
 static_assert(offsetof(BSImagespaceShaderISUnderwaterMask, pad8A) == 0x11A, "BSImagespaceShaderISUnderwaterMask layout");
 static_assert(offsetof(BSImagespaceShaderISUnderwaterMask, pad8C) == 0x11C, "BSImagespaceShaderISUnderwaterMask layout");

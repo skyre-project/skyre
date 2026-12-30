@@ -8,16 +8,16 @@ extern "C" void* InputEvent_QUserEvent_7eed0(void);  // 14017eed0
 extern "C" void* BSFixedString_ctor_b1040(void* dst, void* src);  // 140eb1040
 
 extern "C" Struct_1403ec8a0* sub_1403ec8a0(Struct_1403ec8a0* self /* src: GUESS (medium) */) {
-    self->unk04 = 0x32;
-    self->unk00 = 0;
+    self->percent = 0x32;
+    self->animFaceArchType = 0;
     self->unk08 = 0;
-    self->unk10 = 0;
-    self->unk18 = 0;
-    self->unk20 = 1;
+    self->responseNumber = 0;
+    self->voiceSound = 0;
+    self->useEmotion = 1;
     Opaque_1403ec8a0_srcValue* srcValue = (Opaque_1403ec8a0_srcValue*)InputEvent_QUserEvent_7eed0();  // src: GUESS (low)
-    BSFixedString_ctor_b1040(&self->unk28[0], srcValue);  // copy into +0x28
+    BSFixedString_ctor_b1040(&self->responseText[0], srcValue);  // copy into +0x28
     self->unk30 = 0;
     self->unk38 = 0;
-    self->unk40 = 0;
+    self->next = 0;
     return self;  // src: GUESS (low)
 }

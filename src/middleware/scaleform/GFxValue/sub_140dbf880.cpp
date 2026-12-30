@@ -30,21 +30,21 @@ extern "C" void sub_140dbf880(Struct_140d0fdd0* gcObject /* src: GUESS (medium) 
             char** arr = *(char***)(gcObject->childObjects);
             Struct_140dbf730* childObject = (Struct_140dbf730*)arr[i];
             if (childObject) {
-                unsigned* rc = &childObject->unk10;
+                unsigned* rc = &childObject->refCountAndFlags;
                 --*rc;
                 if ((*rc & 0x3ffffffu) != 0) {
                     GRefCountBaseGC_323_ReleaseInternal((char*)childObject);
                 } else {
                     GRefCountCollector_323_RemoveFromRoots(collector, (char*)childObject);
-                    unsigned e = childObject->unk10 | 0x4000000u;
-                    childObject->unk10 = e;
+                    unsigned e = childObject->refCountAndFlags | 0x4000000u;
+                    childObject->refCountAndFlags = e;
                     if (((e >> 0x1b) & 1u) == 0) {
-                        childObject->unk18 = (char*)((GRefCountBaseGC_323*)((char*)collector->pLastPtr->pNext))->pPrev;
-                        childObject->unk08 = (char*)collector->pLastPtr->pNext;
+                        childObject->prev = (char*)((GRefCountBaseGC_323*)((char*)collector->pLastPtr->pNext))->pPrev;
+                        childObject->next = (char*)collector->pLastPtr->pNext;
                         *(char**)&((GRefCountBaseGC_323*)((char*)collector->pLastPtr->pNext))->pPrev = (char*)childObject;
                         *(char**)&collector->pLastPtr->pNext = (char*)childObject;
                         collector->pLastPtr = (GRefCountBaseGC_323*)childObject;
-                        childObject->unk10 |= 0x8000000u;
+                        childObject->refCountAndFlags |= 0x8000000u;
                     }
                 }
             }

@@ -16,9 +16,9 @@ extern "C" int sub_14060eaf0() {
             sub_140ebb260(g_MainLoop_SetupJobs_data_8[i]);
         Struct_14060e960* state = (Struct_14060e960*)g_pJobListManager_ServingThread;  // src: GUESS (medium) global state block
         // Signal the event only on the first transition (flag at +0x6c still 0).
-        if (state->unk6C == 0) {
-            state->unk68 = 1;
-            state->unk6C = 1;
+        if (state->pendingCommand == 0) {
+            state->activeMode = 1;
+            state->pendingCommand = 1;
             return SetEvent(state->unk58);
         }
     }

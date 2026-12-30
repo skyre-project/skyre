@@ -25,19 +25,19 @@ static_assert(sizeof(Struct_140d72dd0_ent) == 0x18, "Struct_140d72dd0_ent layout
 }
 
 extern "C" char sub_140d72dd0(Struct_140d70d40* self /* src: GUESS (medium) */) {
-    uint64_t count = self->unk40;  // src: GUESS (medium)
-    uint64_t idx = self->unk0C;  // src: GUESS (medium)
+    uint64_t count = self->recordCount;  // src: GUESS (medium)
+    uint64_t idx = self->firstArgIndex;  // src: GUESS (medium)
     char advance = 1;  // src: GUESS (medium)
-    self->unk18 = -1;
+    self->currentRecordIndex = -1;
     if (idx >= count)
         return 0;
     int64_t off = 0x18 * (int64_t)idx;  // src: GUESS (low)
     for (;; off += 0x18) {
-        char* base = (idx >= 0x10) ? (char*)((int64_t)self->unk48 - 0x180) : (char*)((Struct_140d72dd0_self*)self)->unk60;  // src: GUESS (medium)
+        char* base = (idx >= 0x10) ? (char*)((int64_t)self->heapRecords - 0x180) : (char*)((Struct_140d72dd0_self*)self)->unk60;  // src: GUESS (medium)
         Struct_140d72dd0_ent* ent = (Struct_140d72dd0_ent*)(base + off);  // src: GUESS (medium)
         if (ent->unk00 != 1) {
             if (advance)
-                ++self->unk0C;
+                ++self->firstArgIndex;
         } else {
             if (ent->unk11 == self->unk09)
                 break;
@@ -47,7 +47,7 @@ extern "C" char sub_140d72dd0(Struct_140d70d40* self /* src: GUESS (medium) */) 
             return 0;
     }
     if (advance)
-        ++self->unk0C;
-    self->unk18 = (int64_t)idx;
+        ++self->firstArgIndex;
+    self->currentRecordIndex = (int64_t)idx;
     return 1;
 }

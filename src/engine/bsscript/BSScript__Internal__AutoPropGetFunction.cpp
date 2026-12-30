@@ -67,7 +67,7 @@ char** BSScript__Internal__AutoPropGetFunction::GetStringValue(void* unusedArg /
 long long BSScript__Internal__AutoPropGetFunction::Run(long long* ctx /* src: GUESS (low) */, SkyrimScript__Logger* logger /* src: GUESS (low) */) {
     SKD_FN(1414d6b60);
     bool found = false;  // src: GUESS (medium) set once the property element is copied
-    Struct_1414d6b60_selfRecord* selfRecord = (Struct_1414d6b60_selfRecord*)*(char**)&((Struct_14149e920*)(*ctx))->unk60;  // src: GUESS (medium) frame's this record
+    Struct_1414d6b60_selfRecord* selfRecord = (Struct_1414d6b60_selfRecord*)*(char**)&((Struct_14149e920*)(*ctx))->topFrame;  // src: GUESS (medium) frame's this record
     unsigned varType = selfRecord->varType;  // src: GUESS (high) Variant type tag
     if (varType >= 0x10)
         varType = (*(unsigned long long*)&selfRecord->varType & 1) ? 0xb : 1;

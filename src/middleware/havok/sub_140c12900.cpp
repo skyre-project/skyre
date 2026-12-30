@@ -21,8 +21,8 @@ extern "C" char PTR_vftable_1420bce00[];
 extern "C" char PTR_vftable_1420bce08[];
 
 extern "C" void sub_140c12900(Struct_140c126f0* indexList /* src: GUESS (medium) */, long long* permMap /* src: GUESS (medium) */, int n, Struct_140c12900_p4* outArr /* src: GUESS (medium) */) {
-    int* src = (int*)indexList->unk00;
-    int cnt1 = indexList->unk08;
+    int* src = (int*)indexList->parents;
+    int cnt1 = indexList->nodeCount;
     for (int i = 0; i < cnt1; ++i) {
         src[i] = ((int*)(*permMap))[(long long)src[i]];
     }

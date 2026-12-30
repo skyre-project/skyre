@@ -4,5 +4,5 @@
 #include <intrin.h>
 
 extern "C" void sub_14059e230(SynchronizedQueue* self) {
-    _InterlockedDecrement((volatile long*)&self->unk30);
+    _InterlockedDecrement((volatile long*)&self->itemCount);
 }

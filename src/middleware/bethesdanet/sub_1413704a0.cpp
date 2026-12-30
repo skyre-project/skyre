@@ -67,7 +67,7 @@ struct ErrorBuf {
 extern "C" void** sub_1413704a0(void** client /* src: GUESS (medium) */, void** out /* src: GUESS (medium) */, Struct_14134a900* reply /* src: GUESS (medium) */) {
     void* resp_node = out;
     sub_1413709f0(client, reply);
-    long long mappedError = bnet_Mods_MapError(reply->unk0C, reply->unk10, reply->unk1E30);
+    long long mappedError = bnet_Mods_MapError(reply->status, reply->errorCode, reply->errorContext);
     if (bnet_HttpResponse_HasError((char*)reply)) {
         (*(void (**)(void*, void*, long long))(*(char**)client + 0x20))(client, out, mappedError);
     } else {

@@ -79,9 +79,9 @@ float TESRegion::GetRegionMaxX() {
     unsigned minFloatBits = 0xFF7FFFFFu;  // src: GUESS (medium) (bit pattern of -FLT_MAX)
     float maxValue = *(float*)&minFloatBits;  // src: GUESS (medium) (running maximum)
     if (node) {
-        while (node->unk00) {
-            float value = TESRegionPointList_GetMaxX(node->unk00);  // src: GUESS (low)
-            node = node->unk08;
+        while (node->pointList) {
+            float value = TESRegionPointList_GetMaxX(node->pointList);  // src: GUESS (low)
+            node = node->next;
             value = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(value), _mm_set_ss(maxValue)));
             maxValue = value;
             if (!node)
@@ -101,10 +101,10 @@ float TESRegion::GetRegionMinY() {
     if (!pointNode)
         return minValue;  // src: GUESS (low)
     for (;;) {
-        if (!pointNode->unk00)
+        if (!pointNode->pointList)
             return minValue;  // src: GUESS (low)
-        float nodeValue = TESRegionPointList_GetMinY(pointNode->unk00);  // src: GUESS (medium)
-        pointNode = pointNode->unk08;
+        float nodeValue = TESRegionPointList_GetMinY(pointNode->pointList);  // src: GUESS (medium)
+        pointNode = pointNode->next;
         nodeValue = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(nodeValue), _mm_set_ss(minValue)));
         minValue = nodeValue;
         if (!pointNode)
@@ -121,10 +121,10 @@ float TESRegion::GetRegionMaxY() {
     // node: walks the BSSimpleList chain; *node is the item, node[1] the next link
     Struct_14024edc0* node = (Struct_14024edc0*)this->pointLists;  // src: GUESS (medium)
     if (node) {
-        while (node->unk00) {
+        while (node->pointList) {
             // value: per-item result from sub_14025a5f0
-            float value = TESRegionPointList_GetMaxY(node->unk00);  // src: GUESS (medium)
-            node = node->unk08;
+            float value = TESRegionPointList_GetMaxY(node->pointList);  // src: GUESS (medium)
+            node = node->next;
             best = value > best ? value : best;
             if (!node)
                 return best;  // src: GUESS (low)

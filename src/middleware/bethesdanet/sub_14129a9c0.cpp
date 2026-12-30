@@ -53,7 +53,7 @@ extern "C" void** sub_14129a9c0(Struct_14127e0a0* self /* src: GUESS (medium) */
     try {
         Struct_14129a9c0_v4* newCallback = (Struct_14129a9c0_v4*)g_bnet_ModDetails_dtor_pItem(0x4d0);
         newCallback->unk00 = bnet_detail_CallbackImpl_1_bnet_UniquePtr_bnet_Mods_ReleaseNote_bnet_HttpResponseInfo_vftable;
-        char* unk08 = self->unk08;
+        char* unk08 = self->callable;
         if (unk08) {
             typedef void* (*Fn)(void*, Hold*, void*, unsigned int, int);
             movedPair = (long long*)(*(Fn*)(*(char**)unk08 + 0x10))(unk08, &h12, &newCallback->callableStorage, 0x60, 0);

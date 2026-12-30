@@ -48,11 +48,11 @@ extern "C" void* sub_140dd7ef0(GFxButtonCharacter* self) {
         GASObject_ctor_10ed0(object, gcContext);
         *(char**)object = DAT_141a38d00;
         object->unk20 = DAT_141a38d48;
-        object->unk68 = GRefCountWeakSupportImpl_CreateWeakProxy((char*)self);
+        object->weakProxy = GRefCountWeakSupportImpl_CreateWeakProxy((char*)self);
         Struct_140dd7ef0_v6* environment = (Struct_140dd7ef0_v6*)((void* (*)(char*))((const GFxButtonCharacter_vtbl*)self->__vftable)->GetASEnvironment_1C)((char*)self);
         GFxValueStorage* unkA8 = (GFxValueStorage*)self->prototype;
         char* unkF0 = (char*)&environment->unkF0;
-        if (!object->unk30) {
+        if (!object->prototype) {
             char* unk20 = (char*)object->unk20;
             long long constructorName = *(long long*)unkF0 + 0x280;
             propertyFlags = 3;
@@ -62,7 +62,7 @@ extern "C" void* sub_140dd7ef0(GFxButtonCharacter* self) {
         }
         if (unkA8)
             unkA8->valueType = (unkA8->valueType + 1) & 0x8fffffff;
-        GFxValueStorage* unk30 = object->unk30;
+        GFxValueStorage* unk30 = object->prototype;
         if (unk30) {
             unsigned valueType = unk30->valueType;
             if (valueType & 0x3ffffff) {
@@ -70,7 +70,7 @@ extern "C" void* sub_140dd7ef0(GFxButtonCharacter* self) {
                 GRefCountBaseGC_323_ReleaseInternal((char*)unk30);
             }
         }
-        object->unk30 = unkA8;
+        object->prototype = unkA8;
     } else {
         object = 0;
     }

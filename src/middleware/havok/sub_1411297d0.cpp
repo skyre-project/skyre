@@ -26,26 +26,26 @@ struct hkpMoppTreeInternalNode;  // src: HAVOK_SDK (no layout known, the code on
 extern "C" void hkpMoppDefaultSplitter_calculateMaxMinId(hkpMoppDefaultSplitter* a, void* b, void* c);  // 14112abc0
 
 extern "C" Struct_1411297d0* sub_1411297d0(hkpMoppDefaultSplitter* self /* src: GUESS (medium) */, hkpMoppTreeInternalNode* parentNode /* src: GUESS (medium) */, Struct_1411297d0_a3* extents /* src: GUESS (medium) */) {
-    Struct_1411297d0* unk30 = (Struct_1411297d0*)self->unk30;
-    char* unk00 = (char*)unk30->unk00;
-    --self->unk38;
-    self->unk30 = unk00;
+    Struct_1411297d0* unk30 = (Struct_1411297d0*)self->freeTerminals;
+    char* unk00 = (char*)unk30->parent;
+    --self->freeTerminalCount;
+    self->freeTerminals = unk00;
     unk30->unk3C = 0;
     unk30->unk40 = 0;
     unk30->unk44 = -1;
     unk30->unk60 = -1;
     unk30->unk08 = 1;
-    unk30->unk00 = parentNode;
+    unk30->parent = parentNode;
     unk30->unk68 = extents->primitives;
     hkpMoppDefaultSplitter_calculateMaxMinId(self, extents, unk30);
     int i = 0;
     char* p = (char*)((Struct_1411297d0_v3*)unk30)->bounds;
     long long off = 0;
     do {
-        void* obj = self->unk50;
+        void* obj = self->primitiveSource;
         (*(void (**)(void*, void*, unsigned int, void*, unsigned int, void*, void*))(*(char**)obj + 0x38))(
             obj,
-            off + (char*)self->unk68,
+            off + (char*)self->splitPlanes,
             i,
             extents->primitives,
             extents->primitiveCount,

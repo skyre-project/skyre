@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_141612ed0_record) == 0x18, "Struct_141612ed0_record 
 extern "C" unsigned long long SearchResultsPage_SetFocusIndex(void* self, void* range, int focusIndex);  // 141613100
 
 extern "C" bool sub_141612ed0(Struct_141612df0* self /* src: GUESS (medium) */, Struct_141612ed0_record* record /* src: GUESS (medium) */) {
-    int stackCount = self->unk78;  // src: GUESS (medium)
+    int stackCount = self->focusedRow;  // src: GUESS (medium)
     int newCount = stackCount - 1;  // src: GUESS (medium)
     if (newCount < 0) {
         // Underflow: emit a float record from the current value and the per-step delta.
@@ -49,11 +49,11 @@ extern "C" bool sub_141612ed0(Struct_141612df0* self /* src: GUESS (medium) */, 
         return true;
     }
     if (newCount != stackCount) {
-        unsigned int base = self->unk74;  // src: GUESS (low)
-        self->unk78 = newCount;
+        unsigned int base = self->focusedColumn;  // src: GUESS (low)
+        self->focusedRow = newCount;
         // Pop path: store the new count, then reposition via the focus-index helper.
         SearchResultsPage_SetFocusIndex(self, record, base + 4 * (unsigned int)newCount);
-        stackCount = self->unk78;
+        stackCount = self->focusedRow;
     }
     return stackCount == 0;  // src: GUESS (low)
 }

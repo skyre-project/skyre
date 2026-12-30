@@ -106,7 +106,7 @@ struct StepInfoBlock {
 
 // locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void sub_140ad9980(Struct_140ad9980* world /* src: GUESS (medium) */, float timestep /* src: GUESS (high) */) {
-    unsigned char state = world->unk15B;
+    unsigned char state = world->simulationState;
     if (((state - 1) & 0xfd) != 0) {
         MonitorStream* mon = (MonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
         Struct_140ad9980_cur* cur = (Struct_140ad9980_cur*)mon->cur;
@@ -120,12 +120,12 @@ extern "C" void sub_140ad9980(Struct_140ad9980* world /* src: GUESS (medium) */,
         hkbWorld_allocateWorkingData(world, timestep);
         hkbWorld_updateAllCharacters(world, timestep);
 
-        StepInfoBlock* blk = (StepInfoBlock*)world->unk140;
+        StepInfoBlock* blk = (StepInfoBlock*)world->workingData;
         int i = 0;
         if (blk->count > 0) {
             long long off = 0;
             do {
-                StepInfoBlock* b = (StepInfoBlock*)world->unk140;
+                StepInfoBlock* b = (StepInfoBlock*)world->workingData;
                 long long idx = i;
                 char* obj = ((Struct_140ad9980_arr10*)((char*)b->arr10 + off))->behaviorGraph;
                 long long stepIn = (unsigned long long)&((Struct_140ad9980_a1_el*)b->arr0)[idx];
@@ -133,20 +133,20 @@ extern "C" void sub_140ad9980(Struct_140ad9980* world /* src: GUESS (medium) */,
                 hkbBehaviorGraph_generate(obj, stepIn, stepOut, 0, 0, 0);
                 off += 0x80;
                 ++i;
-            } while (i < ((StepInfoBlock*)world->unk140)->count);
+            } while (i < ((StepInfoBlock*)world->workingData)->count);
         }
 
-        StepInfoBlock* b1 = (StepInfoBlock*)world->unk140;
+        StepInfoBlock* b1 = (StepInfoBlock*)world->workingData;
         hkbWorld_applySceneModifiers((char*)world, b1->arr0, b1->arr8, b1->val24, b1->count);
 
-        StepInfoBlock* b2 = (StepInfoBlock*)world->unk140;
+        StepInfoBlock* b2 = (StepInfoBlock*)world->workingData;
         hkbWorld_copyPoseToCharacters((char*)world, b2->arr0, b2->arr8, timestep, b2->count);
 
         hkbWorld_transferSharedEvents(world);
         hkbWorld_deallocateWorkingData(world);
 
-        if (world->unk15B == 2) {
-            world->unk15B = 1;
+        if (world->simulationState == 2) {
+            world->simulationState = 1;
         }
 
         MonitorStream* monEnd = (MonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
@@ -173,7 +173,7 @@ extern "C" void sub_140ad9980(Struct_140ad9980* world /* src: GUESS (medium) */,
         long long outerOff = 0;
         do {
             int inner = 0;
-            if (world->unk28 > 0) {
+            if (world->characterCount > 0) {
                 long long innerOff = 0;
                 do {
                     void* cb = *(void**)((char*)world->unk30 + outerOff);
@@ -181,7 +181,7 @@ extern "C" void sub_140ad9980(Struct_140ad9980* world /* src: GUESS (medium) */,
                     (*(void (**)(void*, void*, float))(*(char**)cb + 0x30))(cb, arg, timestep);
                     ++inner;
                     innerOff += 8;
-                } while (inner < world->unk28);
+                } while (inner < world->characterCount);
             }
             ++outer;
             outerOff += 8;

@@ -36,9 +36,9 @@ struct DecGuard {
 extern "C" void* sub_1407f6680(ProjectilePickCache* self) {
     DecGuard g;
     *(void**)self = ProjectilePickCache_vftable;
-    long long unk10 = (long long)self->unk10;
+    long long unk10 = (long long)self->shapeBuffer;
     if (unk10) {
-        int alignedSize = (self->unk18 + 0x7f) & 0xffffff80;
+        int alignedSize = (self->shapeBufferSize + 0x7f) & 0xffffff80;
         hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         int size = (alignedSize + 0xf) & 0xfffffff0;
         if (alignedSize > Value->stack.slabSize || unk10 + (long long)size != (long long)Value->stack.cur ||
@@ -48,8 +48,8 @@ extern "C" void* sub_1407f6680(ProjectilePickCache* self) {
             *(long long*)&Value->stack.cur = unk10;
         }
     }
-    self->unk10 = 0;
-    self->unk18 = 0;
+    self->shapeBuffer = 0;
+    self->shapeBufferSize = 0;
     *(void**)self = NiRefObject_vftable;
     return NiRefObject_vftable;
 }

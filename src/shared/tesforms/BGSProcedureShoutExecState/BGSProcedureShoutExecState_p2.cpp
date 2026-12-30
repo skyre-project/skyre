@@ -111,7 +111,7 @@ void BGSProcedureShoutExecState::SaveGame(BGSSaveGameBuffer* buf, CustomActorPac
         (*(void (**)(char*, char*, void*))(*(char**)obj + 0x30))(obj, (char*)buf, packageData);
     }
 
-    buf->WriteTag3((unsigned long long)this->unk28);
+    buf->WriteTag3((unsigned long long)this->shout);
     buf->SaveDataEndian(&this->shoutObjectType, 4);
     {
         unsigned h = this->targetHandle;

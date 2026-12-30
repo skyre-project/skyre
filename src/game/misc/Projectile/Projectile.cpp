@@ -1757,7 +1757,7 @@ Projectile* Projectile::Construct_1407f8850() {
     this->linearVelocity.y = g_HighProcessData_ctor_float;
     this->linearVelocity.z = g_HighProcessData_ctor_float_2;
     this->light = nullptr;
-    this->unk118 = nullptr;
+    this->pickCache = nullptr;
     this->actorCause = nullptr;
     *(unsigned long long*)&this->shooter = 0;
     this->sndHandle.soundID = 0xFFFFFFFFu;
@@ -1898,8 +1898,8 @@ void Projectile::Destruct_1407f8e30() {
             CombatThreatMap_RemoveThreat(((Struct_1407f8e30_DAT_143254a78*)pCombatManager)->threatMap, this);
         operator_delete_sized(this->aimTargetHandle, 4);
         this->aimTargetHandle = 0;
-        if (this->unk118) {
-            DetachRef((char*)&this->unk118);
+        if (this->pickCache) {
+            DetachRef((char*)&this->pickCache);
             form = (Struct_1407f8e30_form*)found;
         }
         ActorCause* h = this->actorCause;  // src: GUESS (medium)
@@ -1918,7 +1918,7 @@ void Projectile::Destruct_1407f8e30() {
         ((void (*)(char*, int))(*(QueuedFile_vtbl**)(d))->__vecDelDtor)((char*)d, 1);
     if (this->actorCause)
         this->actorCause->DecRefCount();
-    ReleaseRef((char*)this->unk118);
+    ReleaseRef((char*)this->pickCache);
     ReleaseRef((char*)this->light);
     ReleaseRef((char*)this->collisionObject);
     BSSimpleList_dtor_d0360(&this->impacts);
@@ -2448,9 +2448,9 @@ unsigned Projectile::Revert(char* buf /* src: GUESS (medium) */) {
         if (_InterlockedExchangeAdd((volatile long*)&light->_refCount, -1) == 1)
             light->DeleteThis();
     }
-    NiRefObject* unk118Ref = (NiRefObject*)this->unk118;  // src: GUESS (low)
+    NiRefObject* unk118Ref = (NiRefObject*)this->pickCache;  // src: GUESS (low)
     if (unk118Ref) {
-        this->unk118 = nullptr;
+        this->pickCache = nullptr;
         if (_InterlockedExchangeAdd((volatile long*)&unk118Ref->_refCount, -1) == 1)
             unk118Ref->DeleteThis();
     }
@@ -2673,7 +2673,7 @@ char Projectile::RunTargetPick() {
 
     unsigned int filter = (group << 16) | (layer & 0x7F);
 
-    Struct_1407ea750* unk118 = this->unk118;
+    Struct_1407ea750* unk118 = this->pickCache;
     if (unk118) {
         Opaque_1407ea750_p10* rayOwner = (Opaque_1407ea750_p10*)unk118->unk10;
         if (rayOwner)
@@ -3833,9 +3833,9 @@ bool Projectile::Check3DLoaded() {
         BSSoundHandle_Play((int*)&self->sndHandle);
     }
 
-    Struct_1407ea750* pendingObj = self->unk118;  // src: GUESS (low)
+    Struct_1407ea750* pendingObj = self->pickCache;  // src: GUESS (low)
     if (pendingObj) {
-        self->unk118 = nullptr;
+        self->pickCache = nullptr;
         if (_InterlockedExchangeAdd((volatile long*)((Struct_1407fbb70_unk20*)pendingObj)->unk08, -1) == 1) {
             ((NiRefObject*)pendingObj)->DeleteThis();
         }

@@ -15,12 +15,12 @@ struct Struct_140a6caa0 {
     // virtual functions in retail slot order (implicit vtable pointer at 00)
 
     unsigned char _pad_0[0x108];
-    uint64_t unk108;                          // 108  std::uint64_t
+    uint64_t catalogPath;                     // 108  std::uint64_t  // src: GUESS (confidence: low) (text pointer of the path string the catalog is read from)
     uint32_t unk110;                          // 110  std::uint32_t
     unsigned char _pad_114[0x4];
-    uint64_t unk118;                          // 118  std::uint64_t
+    uint64_t records;                         // 118  std::uint64_t  // src: GUESS (confidence: medium) (array of catalog records, searched by name and copied out)
     unsigned char _pad_120[0x8];
-    uint32_t unk128;                          // 128  std::uint32_t
+    uint32_t recordCount;                     // 128  std::uint32_t  // src: GUESS (confidence: medium) (size of the record array, limit of every loop)
     unsigned char _pad_12C[0x4];
 
     // ---- class methods (classhdr.py) ----
@@ -31,7 +31,7 @@ struct Struct_140a6caa0 {
 };
 
 static_assert(sizeof(Struct_140a6caa0) == 0x130, "Struct_140a6caa0 layout");
-static_assert(offsetof(Struct_140a6caa0, unk108) == 0x108, "Struct_140a6caa0 layout");
+static_assert(offsetof(Struct_140a6caa0, catalogPath) == 0x108, "Struct_140a6caa0 layout");
 static_assert(offsetof(Struct_140a6caa0, unk110) == 0x110, "Struct_140a6caa0 layout");
-static_assert(offsetof(Struct_140a6caa0, unk118) == 0x118, "Struct_140a6caa0 layout");
-static_assert(offsetof(Struct_140a6caa0, unk128) == 0x128, "Struct_140a6caa0 layout");
+static_assert(offsetof(Struct_140a6caa0, records) == 0x118, "Struct_140a6caa0 layout");
+static_assert(offsetof(Struct_140a6caa0, recordCount) == 0x128, "Struct_140a6caa0 layout");

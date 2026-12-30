@@ -77,7 +77,7 @@ extern "C" void* sub_1408dd840(Struct_1408dd840_self* dst /* src: GUESS (medium)
     }
 
     // Third field: refcount at +0 of the pointee, released via sub_1411d7300.
-    volatile long* srcRefC = (volatile long*)srcObj->unk10;  // src: GUESS (medium)
+    volatile long* srcRefC = (volatile long*)srcObj->pathingSolution;  // src: GUESS (medium)
     volatile long* oldRefC = (volatile long*)self->refC;  // src: GUESS (medium)
     if (srcRefC != oldRefC) {
         if (srcRefC)

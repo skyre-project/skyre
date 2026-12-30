@@ -10,12 +10,12 @@
 
 
 struct Struct_14118f7e0 {
-    int64_t unk00;                            // 00  std::int64_t
+    int64_t items;                            // 00  std::int64_t  // src: GUESS (confidence: medium) (storage of the pointer array, elements released from the end)
     uint64_t unk08;                           // 08  std::uint64_t
-    int64_t unk10;                            // 10  std::int64_t
+    int64_t capacity;                         // 10  std::int64_t  // src: GUESS (confidence: medium) (compared with the new size before reserving)
 };
 
 static_assert(sizeof(Struct_14118f7e0) == 0x18, "Struct_14118f7e0 layout");
-static_assert(offsetof(Struct_14118f7e0, unk00) == 0x00, "Struct_14118f7e0 layout");
+static_assert(offsetof(Struct_14118f7e0, items) == 0x00, "Struct_14118f7e0 layout");
 static_assert(offsetof(Struct_14118f7e0, unk08) == 0x08, "Struct_14118f7e0 layout");
-static_assert(offsetof(Struct_14118f7e0, unk10) == 0x10, "Struct_14118f7e0 layout");
+static_assert(offsetof(Struct_14118f7e0, capacity) == 0x10, "Struct_14118f7e0 layout");

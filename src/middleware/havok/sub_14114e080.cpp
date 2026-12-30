@@ -25,6 +25,6 @@ extern "C" unsigned sub_14114e080(hkgpMesh* mesh /* src: GUESS (medium) */, __m1
     v.vt = hkgpMeshInternals_TriangleOverlap_vftable;
     v.n = 0;
     ComputeAABBFromPoints(tri, 3, aabb);
-    hkAabbTreeQueryUtils_queryAabb(&mesh->unk50, aabb, &v);
+    hkAabbTreeQueryUtils_queryAabb(&mesh->faceTree, aabb, &v);
     return v.n;
 }

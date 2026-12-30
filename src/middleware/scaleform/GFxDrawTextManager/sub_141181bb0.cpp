@@ -42,14 +42,14 @@ extern "C" long long RefCountImpl_Release(long long obj);  // 140cf3250
 
 extern "C" long long sub_141181bb0(GFxDrawTextManager* self /* src: GUESS (low) */) {
     Struct_14117f8a0* displayMgr = (Struct_14117f8a0*)self->pImpl;  // src: GUESS (low)
-    unsigned char flags = (unsigned char)(char)displayMgr->unk370;  // src: GUESS (medium)
+    unsigned char flags = (unsigned char)(char)displayMgr->displayFlags;  // src: GUESS (medium)
     if (flags & 1) {
         // clear the in-display flag, then forward to the owner's handler
-        displayMgr->unk370 = (char)(flags & 0xFE);
+        displayMgr->displayFlags = (char)(flags & 0xFE);
         char* handler = ((Struct_141181bb0_unk98*)(((Struct_141181bb0_pImpl*)self->pImpl)->unk98))->unk18;  // src: GUESS (low)
         return (*(long long (**)(void*))(*(char**)handler + 0x68))(handler);
     }
-    char* iface = (char*)((Struct_141181bb0_unk00*)displayMgr->unk00)->unk10;  // src: GUESS (low)
+    char* iface = (char*)((Struct_141181bb0_unk00*)displayMgr->stateBag)->unk10;  // src: GUESS (low)
     Struct_141181bb0_result* result = (Struct_141181bb0_result*)(*(long long (**)(void*, int))(*(char**)iface + 0x18))(iface, 4);  // src: GUESS (low)
     if (result) {
         // EndDisplay without a matching BeginDisplay: warn, then release the object

@@ -54,14 +54,14 @@ extern "C" unsigned sub_1412bed50(void** owner /* src: GUESS (medium) */, void* 
     } out;
     sub_1412c0980(owner, &out, query, &lam);
     Struct_1412bdab0* queryResult = (Struct_1412bdab0*)out.obj;
-    if (queryResult->unk70) {
+    if (queryResult->requestCount) {
         unsigned i = 0;
         do {
-            BSPlatform_BSAsyncRequestMap_Wait(*(unsigned long long*)(queryResult->unk60 + 8 * (unsigned long long)i));
+            BSPlatform_BSAsyncRequestMap_Wait(*(unsigned long long*)(queryResult->pendingRequests + 8 * (unsigned long long)i));
             i = i + 1;
-        } while (i < queryResult->unk70);
+        } while (i < queryResult->requestCount);
     }
-    unsigned status = queryResult->unk50;
+    unsigned status = queryResult->status;
     volatile long* controlBlock = out.ctl;
     if (controlBlock && _InterlockedExchangeAdd(controlBlock + 2, -1) == 1) {
         (*(void (**)(volatile long*))(*(char**)controlBlock))(controlBlock);

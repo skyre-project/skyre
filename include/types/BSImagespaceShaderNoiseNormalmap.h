@@ -75,7 +75,7 @@ static_assert(offsetof(BSImagespaceShaderNoiseNormalmap, effectParams) == 0xB8, 
 static_assert(offsetof(BSImagespaceShaderNoiseNormalmap, effectTextures) == 0xD0, "BSImagespaceShaderNoiseNormalmap layout");
 static_assert(offsetof(BSImagespaceShaderNoiseNormalmap, effectInputs) == 0xE8, "BSImagespaceShaderNoiseNormalmap layout");
 static_assert(offsetof(BSImagespaceShaderNoiseNormalmap, effectOutput) == 0x100, "BSImagespaceShaderNoiseNormalmap layout");
-static_assert(offsetof(BSImagespaceShaderNoiseNormalmap, unk88) == 0x118, "BSImagespaceShaderNoiseNormalmap layout");
+static_assert(offsetof(BSImagespaceShaderNoiseNormalmap, usesDynamicResolution) == 0x118, "BSImagespaceShaderNoiseNormalmap layout");
 static_assert(offsetof(BSImagespaceShaderNoiseNormalmap, pad89) == 0x119, "BSImagespaceShaderNoiseNormalmap layout");
 static_assert(offsetof(BSImagespaceShaderNoiseNormalmap, pad8A) == 0x11A, "BSImagespaceShaderNoiseNormalmap layout");
 static_assert(offsetof(BSImagespaceShaderNoiseNormalmap, pad8C) == 0x11C, "BSImagespaceShaderNoiseNormalmap layout");

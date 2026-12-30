@@ -73,7 +73,7 @@ static_assert(offsetof(BSImagespaceShaderHDRDownSample4LumClamp, effectParams) =
 static_assert(offsetof(BSImagespaceShaderHDRDownSample4LumClamp, effectTextures) == 0xD0, "BSImagespaceShaderHDRDownSample4LumClamp layout");
 static_assert(offsetof(BSImagespaceShaderHDRDownSample4LumClamp, effectInputs) == 0xE8, "BSImagespaceShaderHDRDownSample4LumClamp layout");
 static_assert(offsetof(BSImagespaceShaderHDRDownSample4LumClamp, effectOutput) == 0x100, "BSImagespaceShaderHDRDownSample4LumClamp layout");
-static_assert(offsetof(BSImagespaceShaderHDRDownSample4LumClamp, unk88) == 0x118, "BSImagespaceShaderHDRDownSample4LumClamp layout");
+static_assert(offsetof(BSImagespaceShaderHDRDownSample4LumClamp, usesDynamicResolution) == 0x118, "BSImagespaceShaderHDRDownSample4LumClamp layout");
 static_assert(offsetof(BSImagespaceShaderHDRDownSample4LumClamp, pad89) == 0x119, "BSImagespaceShaderHDRDownSample4LumClamp layout");
 static_assert(offsetof(BSImagespaceShaderHDRDownSample4LumClamp, pad8A) == 0x11A, "BSImagespaceShaderHDRDownSample4LumClamp layout");
 static_assert(offsetof(BSImagespaceShaderHDRDownSample4LumClamp, pad8C) == 0x11C, "BSImagespaceShaderHDRDownSample4LumClamp layout");

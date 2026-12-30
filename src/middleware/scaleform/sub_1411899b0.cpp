@@ -29,11 +29,11 @@ extern "C" GVClass_141ab7728* sub_1411899b0(Struct_1411899b0_a1* renderer /* src
     if (newNode) {
         sub_1411a3d10(newNode, &renderer->unk630);
         *(void**)newNode = DAT_141ab7728;
-        newNode->unk38 = nullptr;
-        newNode->unk40 = nullptr;
-        newNode->unk48 = renderer;
-        *(void**)&newNode->unk50 = nullptr;
-        *(void**)&newNode->unk58 = nullptr;
+        newNode->renderTexture = nullptr;
+        newNode->depthStencilTexture = nullptr;
+        newNode->renderer = renderer;
+        *(void**)&newNode->renderTargetView = nullptr;
+        *(void**)&newNode->depthStencilView = nullptr;
     } else {
         newNode = nullptr;
     }

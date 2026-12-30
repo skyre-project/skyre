@@ -11,11 +11,11 @@
 
 struct Struct_14160b470 {
     unsigned char _pad_0[0xA8];
-    float unkA8;                              // A8
+    float fontSize;                           // A8  // src: GUESS (confidence: medium) (set to sixty on the font of a text)
     unsigned char _pad_AC[0x2C];
-    void* unkD8;                              // D8
+    void* cachedLayout;                       // D8  // src: GUESS (confidence: low) (released object dropped whenever the font size changes)
 };
 
 static_assert(sizeof(Struct_14160b470) == 0xE0, "Struct_14160b470 layout");
-static_assert(offsetof(Struct_14160b470, unkA8) == 0xA8, "Struct_14160b470 layout");
-static_assert(offsetof(Struct_14160b470, unkD8) == 0xD8, "Struct_14160b470 layout");
+static_assert(offsetof(Struct_14160b470, fontSize) == 0xA8, "Struct_14160b470 layout");
+static_assert(offsetof(Struct_14160b470, cachedLayout) == 0xD8, "Struct_14160b470 layout");

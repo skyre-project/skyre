@@ -78,9 +78,9 @@ struct hkDataObjectDict : public hkDataObjectImpl {
 
     // flat union member was: const hkDataObjectDict_vtbl* vtbl;            // classhdr: vtable access
 
-    void* unk10;                              // 10
-    void* unk18;                              // 18
-    int32_t unk20;                            // 20
+    void* dataClass;                          // 10  // src: GUESS (confidence: low) (walked as a class chain to find the member with a key)
+    void* memberEntries;                      // 18  // src: GUESS (confidence: medium) (array of key and value entries searched by key)
+    int32_t memberCount;                      // 20  // src: GUESS (confidence: medium) (append index and upper limit of the member iterator)
     uint32_t unk24;                           // 24
 
     // ---- class methods ----
@@ -93,7 +93,7 @@ static_assert(sizeof(hkDataObjectDict) == 0x28, "hkDataObjectDict layout");
 static_assert(offsetof(hkDataObjectDict, memSize) == 0x08, "hkDataObjectDict layout");
 static_assert(offsetof(hkDataObjectDict, externalCount) == 0x0A, "hkDataObjectDict layout");
 static_assert(offsetof(hkDataObjectDict, count) == 0x0C, "hkDataObjectDict layout");
-static_assert(offsetof(hkDataObjectDict, unk10) == 0x10, "hkDataObjectDict layout");
-static_assert(offsetof(hkDataObjectDict, unk18) == 0x18, "hkDataObjectDict layout");
-static_assert(offsetof(hkDataObjectDict, unk20) == 0x20, "hkDataObjectDict layout");
+static_assert(offsetof(hkDataObjectDict, dataClass) == 0x10, "hkDataObjectDict layout");
+static_assert(offsetof(hkDataObjectDict, memberEntries) == 0x18, "hkDataObjectDict layout");
+static_assert(offsetof(hkDataObjectDict, memberCount) == 0x20, "hkDataObjectDict layout");
 static_assert(offsetof(hkDataObjectDict, unk24) == 0x24, "hkDataObjectDict layout");

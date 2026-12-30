@@ -166,19 +166,19 @@ extern "C" int StructArrayImplementation_find(void* self, long long name);  // 1
 StructArrayImplementation* StructArrayImplementation::Construct(Opaque_140c5d6c0_source* source /* src: GUESS (medium) */, char* owner /* src: GUESS (medium) */, int flags /* src: GUESS (medium) */) {
     SKD_FN(140c5d6c0);
     int index = 0;  // src: GUESS (medium)
-    this->unk08 = 0xFFFF;
+    this->allocatedSize = 0xFFFF;
     (*(void**)this) = StructArrayImplementation_vftable;
     this->memberDataData = 0;
     this->memberDataSize = 0;
     this->memberDataCapacityAndFlags = 0x80000000u;
     if (owner)
         ++((Struct_140c5d6c0_owner*)owner)->count;
-    this->unk20 = owner;
+    this->elementClass = owner;
     this->size = flags;
     this->world = source;
     if ((int)((hkDataClassImpl*)owner)->getNumMembers() > 0) {
         do {
-            Struct_140c5d6c0_list* list = (Struct_140c5d6c0_list*)this->unk20;  // src: GUESS (medium)
+            Struct_140c5d6c0_list* list = (Struct_140c5d6c0_list*)this->elementClass;  // src: GUESS (medium)
             int remaining = index - (int)((hkDataClassImpl*)list)->getNumMembers();  // src: GUESS (medium)
             Struct_140c5d6c0_node* node = (Struct_140c5d6c0_node*)list;  // src: GUESS (low)
             char* entry;  // src: GUESS (low)
@@ -196,9 +196,9 @@ StructArrayImplementation* StructArrayImplementation::Construct(Opaque_140c5d6c0
         LABEL_9:
             sub_140c5e990(this, entry, this->size);  // src: GUESS (low)
             ++index;
-        } while (index < ((hkDataClassDict*)this->unk20)->getNumMembers());  // src: GUESS (confidence: medium) (read off the code: vcall hkDataClassDict)
+        } while (index < ((hkDataClassDict*)this->elementClass)->getNumMembers());  // src: GUESS (confidence: medium) (read off the code: vcall hkDataClassDict)
     }
-    hkDataClassImpl* o = (hkDataClassImpl*)this->unk20;  // src: GUESS (medium)
+    hkDataClassImpl* o = (hkDataClassImpl*)this->elementClass;  // src: GUESS (medium)
     StructArrayImplementation* selfRef = this;  // src: GUESS (medium)
     Struct_140c5d6c0_obj2* obj2 = (Struct_140c5d6c0_obj2*)o->getWorld();  // src: GUESS (low)
     Struct_140c5d6c0_v11* worldInfo = (Struct_140c5d6c0_v11*)obj2->worldInfo;  // src: GUESS (low)
@@ -223,7 +223,7 @@ void** StructArrayImplementation::Destruct() {
             offset += 0x10;
         } while (i < this->memberDataSize);
     }
-    hkDataClassImpl* obj = (hkDataClassImpl*)this->unk20;  // src: GUESS (medium) owner object
+    hkDataClassImpl* obj = (hkDataClassImpl*)this->elementClass;  // src: GUESS (medium) owner object
     Struct_140c5d9e0_registry* registry = (Struct_140c5d9e0_registry*)((Struct_140c5d9e0_getWorld*)(obj->getWorld()))->arrayRegistry;  // src: GUESS (low) registry on owner
     char* key = ((char* (*)(char*))(*(const StructArrayImplementation_vtbl**)this)->vf6)((char*)this);  // src: GUESS (low) key from virtual getter
     int idx = sub_140c60ae0((char*)&registry->slots, key);  // src: GUESS (medium) index of this in registry list
@@ -245,12 +245,12 @@ LABEL_12:
         allocator->bufFree(this->memberDataData, ((unsigned)capacity & 0x3fffffff) << 4);
     this->memberDataData = 0;
     this->memberDataCapacityAndFlags = (int)0x80000000;
-    Struct_140c5d6c0_owner* holder = (Struct_140c5d6c0_owner*)this->unk20;  // src: GUESS (low) ref-counted owner
+    Struct_140c5d6c0_owner* holder = (Struct_140c5d6c0_owner*)this->elementClass;  // src: GUESS (low) ref-counted owner
     if (holder) {
         if (--holder->count == 0)
             ((PolymorphicObject*)holder)->DeletingDtor(1);
     }
-    this->unk20 = 0;
+    this->elementClass = 0;
     *(void**)this = hkDataRefCounted_vftable;
     return (void**)hkDataRefCounted_vftable;
 }
@@ -266,7 +266,7 @@ StructArrayImplementation* StructArrayImplementation::DeletingDtor(unsigned int 
         crt_global_delete(this, 0x38);
         return this;
     }
-    unsigned short slotSize = this->unk08;  // src: GUESS (low)
+    unsigned short slotSize = this->allocatedSize;  // src: GUESS (low)
     unsigned allocSize;  // src: GUESS (low)
     if (slotSize == 0xFFFF)
         allocSize = 0x38;
@@ -387,7 +387,7 @@ void* StructArrayImplementation::swizzleObjectMember(long long key /* src: GUESS
 // sub_140c60950  name: StructArrayImplementation::getClass  // src: FO4_PDB (order: between 140c60920 and 140c609a0; same size, bytes nearly identical, no other candidate close, 1 direct neighbour paired; FO4 size 5, here 5)
 void* StructArrayImplementation::getClass() {
     SKD_FN(140c60950);
-    return this->unk20;
+    return this->elementClass;
 }
 
 // sub_140c60f60  name: StructArrayImplementation::getSize  // src: LE_MAP (by vtable slot, confidence: high: slot 0x5 of hkDataArrayImpl; the LE vtable of the class has the same number of slots and this function there; 5 of 5 other sourced functions in this slot have the name)

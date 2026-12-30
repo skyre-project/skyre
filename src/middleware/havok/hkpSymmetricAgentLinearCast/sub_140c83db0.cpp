@@ -31,10 +31,10 @@ extern "C" __declspec(align(16)) unsigned char DAT_1418ea790[];
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char sub_140c83db0(long long a1, hkpCdBody* bodyB /* src: GUESS (medium) */, hkpCdBody* bodyA /* src: GUESS (medium) */, long long input /* src: GUESS (medium) */, Struct_140c83db0* output /* src: GUESS (medium) */) {
-    Struct_140c83db0_v5* oldEnd = (Struct_140c83db0_v5*)output->unk00;
-    float v6 = output->unk3030;
+    Struct_140c83db0_v5* oldEnd = (Struct_140c83db0_v5*)output->contactPointsEnd;
+    float v6 = output->toi;
     unsigned char r = hkpSphereTriangleAgent_processCollision(a1, bodyA, bodyB, input, output);
-    if ((uintptr_t)oldEnd < (uintptr_t)output->unk00) {
+    if ((uintptr_t)oldEnd < (uintptr_t)output->contactPointsEnd) {
         __m128* p = (__m128*)&oldEnd->unk10;
         do {
             __m128 x = *p;
@@ -42,10 +42,10 @@ extern "C" char sub_140c83db0(long long a1, hkpCdBody* bodyB /* src: GUESS (medi
             *p = _mm_xor_ps(*p, *(__m128*)kMask_SSS0);
             p = (__m128*)((Struct_140c83db0_p*)p)->unk30;
             r = (unsigned char)(uintptr_t)((char*)p - 0x10);
-        } while ((uintptr_t)((char*)p - 0x10) < (uintptr_t)output->unk00);
+        } while ((uintptr_t)((char*)p - 0x10) < (uintptr_t)output->contactPointsEnd);
     }
-    if (v6 != output->unk3030) {
-        *(__m128*)&output->unk3020 = _mm_xor_ps(*(__m128*)&output->unk3020, *(__m128*)kMask_SSS0);
+    if (v6 != output->toi) {
+        *(__m128*)&output->toiNormal = _mm_xor_ps(*(__m128*)&output->toiNormal, *(__m128*)kMask_SSS0);
         unsigned char b48 = ((char*)output)[0x3048];
         unsigned char b49 = ((char*)output)[0x3049];
         unsigned char c = ((char*)output)[0x304a];

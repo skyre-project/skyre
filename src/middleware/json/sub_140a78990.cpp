@@ -82,29 +82,29 @@ extern "C" void* std_Tree_Copy_nodes(void* self, void* p, void* head, unsigned c
 
 extern "C" __int64* sub_140a78990(Struct_140a78990* self /* src: GUESS (medium) */, Struct_140a78990_a2* object /* src: GUESS (low) */) {
     __int64* result;
-    self->unk00 = 0;
+    self->head = 0;
     self->unk08 = 0;
     JsonNode* jsonNode = std_Tree_Json_Value_CZString_Json_Value_Buyheadnode(self);
-    self->unk00 = (__int64)jsonNode;
+    self->head = (__int64)jsonNode;
     try {
         *(long long*)&jsonNode->sibling = (__int64)std_Tree_Copy_nodes(self,
                                                                        object->head->unk08, jsonNode, (unsigned char)(unsigned __int64)(unsigned __int64)self);
         self->unk08 = object->nodeCount;
-        JsonNode* unk00 = (JsonNode*)self->unk00;
+        JsonNode* unk00 = (JsonNode*)self->head;
         Struct_140a78990_v6* sibling = (Struct_140a78990_v6*)unk00->sibling;
         if (sibling->isNil) {
             unk00->child = unk00;
-            *(__int64*)((long long)self->unk00 + 0x10) = self->unk00;
+            *(__int64*)((long long)self->head + 0x10) = self->head;
         } else {
             Struct_140a78990_i* i;
             for (i = sibling->left; !i->isNil; i = i->left)
                 sibling = (Struct_140a78990_v6*)i;
             *(long long***)&unk00->child = (__int64**)sibling;
-            Struct_140a78990_v8* maximumNode = (Struct_140a78990_v8*)*(__int64*)((long long)self->unk00 + 8);
+            Struct_140a78990_v8* maximumNode = (Struct_140a78990_v8*)*(__int64*)((long long)self->head + 8);
             Struct_140a78990_j* j;
             for (j = maximumNode->right; !j->isNil; j = j->right)
                 maximumNode = (Struct_140a78990_v8*)j;
-            *(__int64*)((long long)self->unk00 + 0x10) = (__int64)maximumNode;
+            *(__int64*)((long long)self->head + 0x10) = (__int64)maximumNode;
         }
         result = (__int64*)self;
     } catch (...) {

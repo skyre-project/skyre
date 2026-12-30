@@ -29,11 +29,11 @@ UI_topBar* UI_topBar::Construct() {
     // base class (UI_element) init, using a constant rect
     fields->UI_element::Construct(0, 0, (const float*)&rect);
     fields->visible = 1;
-    fields->unk60 = 0;
+    fields->barImage = 0;
     *(char**)fields = UI_topBar_vftable;  // vtable store, UI_topBar vtable
-    fields->unk50 = 0;
-    *(void**)&fields->unk70 = 0;
-    fields->unk68 = 0;
+    fields->hitId = 0;
+    *(void**)&fields->iconContainer = 0;
+    fields->numberLabelWidth = 0;
     return self;
 }
 

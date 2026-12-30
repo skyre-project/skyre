@@ -36,8 +36,8 @@ extern "C" void GArrayDataBase_Reserve_36d40(Struct_140d7c720* a, void* b, unsig
 
 // locals: src: GUESS (confidence: high) (named from their use)
 extern "C" long long sub_140d36980(Struct_140d7c720* self /* src: GUESS (medium) */, Struct_140d36980_a2* object /* src: GUESS (low) */) {
-    unsigned long long unk08 = self->unk08;
-    unsigned long long unk10 = self->unk10;
+    unsigned long long unk08 = self->filterCount;
+    unsigned long long unk10 = self->filterCapacity;
     unsigned long long newSize = unk08 + 1;
     if (newSize >= unk08) {
         if (newSize >= unk10) {
@@ -48,8 +48,8 @@ extern "C" long long sub_140d36980(Struct_140d7c720* self /* src: GUESS (medium)
         unsigned long long reserveCount = unk08 + 1;
         GArrayDataBase_Reserve_36d40(self, self, reserveCount);
     }
-    unsigned char* base = (unsigned char*)self->unk00;
-    self->unk08 = newSize;
+    unsigned char* base = (unsigned char*)self->filters;
+    self->filterCount = newSize;
     unsigned long long byteOffset = 0x9C * newSize;
     unsigned char* d = base + byteOffset;
     *(unsigned char*)(d - 0x9C) = object->filterType;

@@ -65,7 +65,7 @@ extern "C" char sub_140571400(Struct_140571400_a1* menu /* src: GUESS (medium) *
     pval.h = 0;
     pval.f = 0;
     Guard g = {&pval};
-    GFxValue_ObjectInterface_GetMember(pargs->unk00, (VObj*)pargs->unk10, "imageTextureName", (char*)&pval, (pargs->unk08 & 0x8f) == 8);
+    GFxValue_ObjectInterface_GetMember(pargs->objectInterface, (VObj*)pargs->payload, "imageTextureName", (char*)&pval, (pargs->typeFlags & 0x8f) == 8);
     char result = pval.f & 0x8f;
     if (result == 4) {
         void* imageName = (pval.f & 0x40) ? *(void**)pval.p : pval.p;
@@ -93,7 +93,7 @@ extern "C" char sub_140571400(Struct_140571400_a1* menu /* src: GUESS (medium) *
         w.a = 0;
         w.b = 3;
         w.c = 0;
-        GFxValue_ObjectInterface_SetMember(pargs->unk00, pargs->unk10, "imageLoadState", &w, (pargs->unk08 & 0x8f) == 8);
+        GFxValue_ObjectInterface_SetMember(pargs->objectInterface, pargs->payload, "imageLoadState", &w, (pargs->typeFlags & 0x8f) == 8);
         if (w.b & 0x40)
             GFxValue_ObjectInterface_ObjectRelease(w.a, (char*)&w, (int*)w.c);
         result = GFxValue_ObjectInterface_Invoke((void**)menu->rootInterface, menu->rootObject, 0,

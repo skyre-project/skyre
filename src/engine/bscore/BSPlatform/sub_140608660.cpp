@@ -50,10 +50,10 @@ extern "C" void sub_140608660(Struct_140608660_entryTable* entryTable /* src: GU
     Loc tmp;
     if (BSPlatform_ContentId_IsSet_AndRelease(BSPlatform_ContentId_ContentId_Copy(tmp.nameBuf, matchKey))) {
         sub_140a68070(g_Main_Init_ptr, matchKey, (const void*)opt1, (void*)opt2, pathInfo, extra, flag);
-        if (pathInfo->unk18) {
+        if (pathInfo->pathCount) {
             for (unsigned i = 0; i < entryTable->entryCount; ++i) {
                 // last '/' in the path; the entry name is compared against its tail
-                char* lastSlash = crt_strchr_a97e0(*(const char**)pathInfo->unk08, 0x2f);  // src: GUESS (low)
+                char* lastSlash = crt_strchr_a97e0(*(const char**)pathInfo->paths, 0x2f);  // src: GUESS (low)
                 long long entryOff = 8LL * i;
                 char* entryName = **(char***)(entryOff + entryTable->entries);  // src: GUESS (low)
                 long long delta = lastSlash + 1 - entryName;

@@ -11,25 +11,25 @@
 
 struct Struct_14060c100 {
     unsigned char _pad_0[0x8];
-    uint64_t unk08;                           // 08  std::uint64_t
+    uint64_t contentFiles;                    // 08  std::uint64_t  // src: GUESS (confidence: medium) (array of the content file entries)
     unsigned char _pad_10[0x8];
-    uint32_t unk18;                           // 18  std::uint32_t
+    uint32_t contentFileCount;                // 18  std::uint32_t  // src: GUESS (confidence: medium) (bounds the loop over the content file entries)
     unsigned char _pad_1C[0x1C];
-    uint64_t unk38;                           // 38  std::uint64_t
+    uint64_t pendingRequest;                  // 38  std::uint64_t  // src: GUESS (confidence: medium) (handle of the running search, minus one when none)
     uint64_t unk40;                           // 40  std::uint64_t
     uint32_t unk48;                           // 48  std::uint32_t
     unsigned char _pad_4C[0x4];
     uint32_t unk50;                           // 50  std::uint32_t
     unsigned char _pad_54[0x4];
-    uint32_t unk58;                           // 58  std::uint32_t
+    uint32_t processedCount;                  // 58  std::uint32_t  // src: GUESS (confidence: medium) (position reached in the array of content ids)
     unsigned char _pad_5C[0x4];
 };
 
 static_assert(sizeof(Struct_14060c100) == 0x60, "Struct_14060c100 layout");
-static_assert(offsetof(Struct_14060c100, unk08) == 0x08, "Struct_14060c100 layout");
-static_assert(offsetof(Struct_14060c100, unk18) == 0x18, "Struct_14060c100 layout");
-static_assert(offsetof(Struct_14060c100, unk38) == 0x38, "Struct_14060c100 layout");
+static_assert(offsetof(Struct_14060c100, contentFiles) == 0x08, "Struct_14060c100 layout");
+static_assert(offsetof(Struct_14060c100, contentFileCount) == 0x18, "Struct_14060c100 layout");
+static_assert(offsetof(Struct_14060c100, pendingRequest) == 0x38, "Struct_14060c100 layout");
 static_assert(offsetof(Struct_14060c100, unk40) == 0x40, "Struct_14060c100 layout");
 static_assert(offsetof(Struct_14060c100, unk48) == 0x48, "Struct_14060c100 layout");
 static_assert(offsetof(Struct_14060c100, unk50) == 0x50, "Struct_14060c100 layout");
-static_assert(offsetof(Struct_14060c100, unk58) == 0x58, "Struct_14060c100 layout");
+static_assert(offsetof(Struct_14060c100, processedCount) == 0x58, "Struct_14060c100 layout");

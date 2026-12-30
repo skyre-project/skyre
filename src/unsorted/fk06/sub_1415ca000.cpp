@@ -434,8 +434,8 @@ extern "C" void sub_1415ca000(DetailsPageState* pageState /* src: GUESS (low) */
     Struct_1415ca000_item2* item4 = (Struct_1415ca000_item2*)pageState->owner;
     if (item4->isDownloading != 0) {
         pageState->unkD0 = 1;
-        pageState->unk20A = 1;
-    } else if (pageState->unk20A == 0) {
+        pageState->isDownloadActive = 1;
+    } else if (pageState->isDownloadActive == 0) {
         return;
     }
 
@@ -475,5 +475,5 @@ extern "C" void sub_1415ca000(DetailsPageState* pageState /* src: GUESS (low) */
             b_second->highlightStyle->unkA8 = 0x3DCCCCCD;
         }
     }
-    pageState->unk20A = 0;
+    pageState->isDownloadActive = 0;
 }

@@ -49,8 +49,8 @@ extern "C" bool sub_140a6ec40(Struct_140a6eb30* self /* src: GUESS (medium) */) 
 
     Json_Value_ctor_7be50(buffer, 0);
     unk108 = str_Empty_19;
-    if (self->unk108)
-        unk108 = (const char*)self->unk108;
+    if (self->catalogPath)
+        unk108 = (const char*)self->catalogPath;
     std_basic_ifstream_char_ctor(stream, unk108, 1, 0x40, 1);
     result = ((bool (*)(void*))import_good_ios_base_std_QEBA_NXZ)(stream + *(int*)(*(char**)stream + 4));
     if (result) {

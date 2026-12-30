@@ -72,7 +72,7 @@ static_assert(offsetof(BSImagespaceShaderTextureMask, effectParams) == 0xB8, "BS
 static_assert(offsetof(BSImagespaceShaderTextureMask, effectTextures) == 0xD0, "BSImagespaceShaderTextureMask layout");
 static_assert(offsetof(BSImagespaceShaderTextureMask, effectInputs) == 0xE8, "BSImagespaceShaderTextureMask layout");
 static_assert(offsetof(BSImagespaceShaderTextureMask, effectOutput) == 0x100, "BSImagespaceShaderTextureMask layout");
-static_assert(offsetof(BSImagespaceShaderTextureMask, unk88) == 0x118, "BSImagespaceShaderTextureMask layout");
+static_assert(offsetof(BSImagespaceShaderTextureMask, usesDynamicResolution) == 0x118, "BSImagespaceShaderTextureMask layout");
 static_assert(offsetof(BSImagespaceShaderTextureMask, pad89) == 0x119, "BSImagespaceShaderTextureMask layout");
 static_assert(offsetof(BSImagespaceShaderTextureMask, pad8A) == 0x11A, "BSImagespaceShaderTextureMask layout");
 static_assert(offsetof(BSImagespaceShaderTextureMask, pad8C) == 0x11C, "BSImagespaceShaderTextureMask layout");

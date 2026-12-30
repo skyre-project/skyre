@@ -35,24 +35,24 @@ char* UI_Text2::Init() {
     this->button3 = nullptr;
     this->unk50 = 0x10;
     *(void**)self = UI_Text2_vftable;
-    this->unk68 = 0;
+    this->textLength = 0;
     this->unk70 = 0xF;
-    this->unk58 = 0;
+    this->text = 0;
     this->unk88 = 0;
     this->unk90 = 0xF;
-    this->unk78 = 0;
-    GFxDrawTextManager_TextParams_ctor(&self->unk98);
+    this->upperCaseText = 0;
+    GFxDrawTextManager_TextParams_ctor(&self->textColor);
     this->debugText = nullptr;
     char* src = sub_141181d10(g_pGFxDrawTextManager);  // src: GUESS (low)
-    UI_TextFormat_ctor(&self->unk98, src);
+    UI_TextFormat_ctor(&self->textColor, src);
     BSFixedString_Set(&self->unkB0, str_StartMenuFont);
-    this->unkA8 = 0x41700000;
+    this->fontSize = 0x41700000;
     *(unsigned short*)&self->unkB9 = 0x101;
-    this->unk98 = 0xFFFFFFFF;
+    this->textColor = 0xFFFFFFFF;
     this->unkD0 = 0;
-    this->unk9C = 0;
+    this->alignment = 0;
     this->unkA4 = 0;
-    this->unkE0 = 1;
+    this->isUpperCase = 1;
     this->visible = 1;
     DebugText* prevHeap = this->debugText;  // src: GUESS (medium)
     if (prevHeap)

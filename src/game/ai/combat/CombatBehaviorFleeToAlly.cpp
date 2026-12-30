@@ -173,12 +173,12 @@ void CombatBehaviorFleeToAlly::Enter() {
         Struct_14089f240_slot* slot = 0;  // src: GUESS (medium)
         char* scanEnd = 0;  // src: GUESS (medium)
         char* end = 0;  // src: GUESS (medium)
-        char* tbl = (char*)highActors->unk168;  // src: GUESS (medium)
+        char* tbl = (char*)highActors->buckets;  // src: GUESS (medium)
         if (tbl) {
-            scanEnd = tbl + 0x10ull * highActors->unk14C;
+            scanEnd = tbl + 0x10ull * highActors->bucketCount;
             slot = (Struct_14089f240_slot*)tbl;
             while ((char*)slot < scanEnd && !slot->nextSlot) ++slot;
-            end = tbl + 0x10ull * highActors->unk14C;
+            end = tbl + 0x10ull * highActors->bucketCount;
         }
         while ((char*)slot != end) {
             unsigned actorHandle = slot ? slot->actorHandle : 0;  // src: GUESS (medium)

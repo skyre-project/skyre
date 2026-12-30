@@ -73,7 +73,7 @@ static_assert(offsetof(BSImagespaceShaderISTemporalAA_UI, effectParams) == 0xB8,
 static_assert(offsetof(BSImagespaceShaderISTemporalAA_UI, effectTextures) == 0xD0, "BSImagespaceShaderISTemporalAA_UI layout");
 static_assert(offsetof(BSImagespaceShaderISTemporalAA_UI, effectInputs) == 0xE8, "BSImagespaceShaderISTemporalAA_UI layout");
 static_assert(offsetof(BSImagespaceShaderISTemporalAA_UI, effectOutput) == 0x100, "BSImagespaceShaderISTemporalAA_UI layout");
-static_assert(offsetof(BSImagespaceShaderISTemporalAA_UI, unk88) == 0x118, "BSImagespaceShaderISTemporalAA_UI layout");
+static_assert(offsetof(BSImagespaceShaderISTemporalAA_UI, usesDynamicResolution) == 0x118, "BSImagespaceShaderISTemporalAA_UI layout");
 static_assert(offsetof(BSImagespaceShaderISTemporalAA_UI, pad89) == 0x119, "BSImagespaceShaderISTemporalAA_UI layout");
 static_assert(offsetof(BSImagespaceShaderISTemporalAA_UI, pad8A) == 0x11A, "BSImagespaceShaderISTemporalAA_UI layout");
 static_assert(offsetof(BSImagespaceShaderISTemporalAA_UI, pad8C) == 0x11C, "BSImagespaceShaderISTemporalAA_UI layout");

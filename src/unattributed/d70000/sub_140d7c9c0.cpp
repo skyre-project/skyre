@@ -21,10 +21,10 @@ extern "C" void GFxResource_Release_07fb0(void* self);  // 140d07fb0
 extern "C" void* sub_140d7c9c0(Struct_140d7c9c0_dstBytes* dstObj /* src: GUESS (medium) */, Struct_140d7a0d0* srcObj /* src: GUESS (medium) */) {
     Struct_140d7c9c0_dstBytes* dstBytes = dstObj;  // src: GUESS (medium)
     Struct_140d7a0d0* srcBytes = srcObj;  // src: GUESS (medium)
-    dstBytes->unk00 = srcBytes->unk00;
+    dstBytes->unk00 = srcBytes->resourceId;
     // Release the source's pointer only when its flag is clear, then the destination's old one.
-    if ((int)srcBytes->unk08 == 0) {
-        Opaque_140d7a0d0_newPayload* srcPtr = (Opaque_140d7a0d0_newPayload*)srcBytes->unk10;  // src: GUESS (medium)
+    if ((int)srcBytes->handleType == 0) {
+        Opaque_140d7a0d0_newPayload* srcPtr = (Opaque_140d7a0d0_newPayload*)srcBytes->resource;  // src: GUESS (medium)
         if (srcPtr)
             GFxResource_AddRef_077d0(srcPtr);
     }
@@ -33,7 +33,7 @@ extern "C" void* sub_140d7c9c0(Struct_140d7c9c0_dstBytes* dstObj /* src: GUESS (
         if (dstPtr)
             GFxResource_Release_07fb0(dstPtr);
     }
-    dstBytes->isBorrowed = srcBytes->unk08;
-    dstBytes->resource = (void*)srcBytes->unk10;
+    dstBytes->isBorrowed = srcBytes->handleType;
+    dstBytes->resource = (void*)srcBytes->resource;
     return dstObj;  // src: GUESS (low)
 }

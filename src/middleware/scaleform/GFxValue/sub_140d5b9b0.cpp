@@ -521,16 +521,16 @@ extern "C" GFxSprite* sub_140d5b9b0(GFxSprite* self, Struct_140d5b9b0_a2* positi
                                 if (*(unsigned char*)unk10->code) {
                                     Struct_140d5df40* queuedAction = (Struct_140d5df40*)GFxMovieRoot_ActionQueueType_InsertEntry((char*)&movieRoot->actionQueue, 1);
                                     if (queuedAction) {
-                                        queuedAction->unk08 = 2;
+                                        queuedAction->actionType = 2;
                                         int refCount = pcharacter->RefCount + 1;
                                         Q16 q;
                                         q.a = 0x200;
                                         q.b = 0xFF000000;
                                         q.c = 0;
                                         pcharacter->RefCount = refCount;
-                                        char* o = (char*)queuedAction->unk10;
+                                        char* o = (char*)queuedAction->targetCharacter;
                                         if (o) GRefCountNTSImpl_Release(o);
-                                        queuedAction->unk10 = pcharacter;
+                                        queuedAction->targetCharacter = pcharacter;
                                         o = (char*)queuedAction->unk18;
                                         if (o) GRefCountNTSImpl_Release(o);
                                         queuedAction->unk18 = 0;
@@ -597,16 +597,16 @@ extern "C" GFxSprite* sub_140d5b9b0(GFxSprite* self, Struct_140d5b9b0_a2* positi
                 }
                 Struct_140d5df40* loadAction = (Struct_140d5df40*)GFxMovieRoot_ActionQueueType_InsertEntry(unk2510, 3);
                 if (loadAction) {
-                    loadAction->unk08 = 2;
+                    loadAction->actionType = 2;
                     int refCount = pcharacter->RefCount + 1;
                     Q16 q;
                     q.a = 0x40000;
                     q.b = 0xFF000000;
                     q.c = 0;
                     pcharacter->RefCount = refCount;
-                    char* o = (char*)loadAction->unk10;
+                    char* o = (char*)loadAction->targetCharacter;
                     if (o) GRefCountNTSImpl_Release(o);
-                    loadAction->unk10 = pcharacter;
+                    loadAction->targetCharacter = pcharacter;
                     o = (char*)loadAction->unk18;
                     if (o) GRefCountNTSImpl_Release(o);
                     loadAction->unk18 = 0;
@@ -692,16 +692,16 @@ extern "C" GFxSprite* sub_140d5b9b0(GFxSprite* self, Struct_140d5b9b0_a2* positi
             if (needsConstruct) {
                 Struct_140d5df40* constructLoadAction = (Struct_140d5df40*)GFxMovieRoot_ActionQueueType_InsertEntry(unk2510, 3);
                 if (constructLoadAction) {
-                    constructLoadAction->unk08 = 2;
+                    constructLoadAction->actionType = 2;
                     int refCount = pcharacter->RefCount + 1;
                     Q16 q;
                     q.a = 0x40000;
                     q.b = 0xFF000000;
                     q.c = 0;
                     pcharacter->RefCount = refCount;
-                    char* o = (char*)constructLoadAction->unk10;
+                    char* o = (char*)constructLoadAction->targetCharacter;
                     if (o) GRefCountNTSImpl_Release(o);
-                    constructLoadAction->unk10 = pcharacter;
+                    constructLoadAction->targetCharacter = pcharacter;
                     o = (char*)constructLoadAction->unk18;
                     if (o) GRefCountNTSImpl_Release(o);
                     constructLoadAction->unk18 = 0;

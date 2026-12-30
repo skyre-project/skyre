@@ -152,7 +152,7 @@ SandBoxActorPackageData* SandBoxActorPackageData::Construct() {
         F_(unsigned, (void**)this, 0x54) = 0;
         (*(unsigned*)&this->currentActivity) = 0xffffffffu;
         this->activityDuration = 0;
-        *(void**)&this->unk18 = 0;
+        *(void**)&this->activityStartHour = 0;
         this->nextScanTime = 0;
         this->nextLocationTime = 0xffffffffu;
         F_(unsigned, (void**)this, 0x44) = 1;
@@ -188,12 +188,12 @@ void SandBoxActorPackageData::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (
     Read((char*)stream, &this->procedureState, 4, 4);
     Read((char*)stream, &this->currentActivity, 4, 4);
     Read((char*)stream, &this->activityDuration, 4, 4);
-    Read((char*)stream, &this->unk18, 4, 4);
+    Read((char*)stream, &this->activityStartHour, 4, 4);
     Read((char*)stream, ((Struct_1407bf6b0_this*)this)->unk1C, 4, 4);
     Read((char*)stream, &this->nextLocationTime, 4, 4);
     Read((char*)stream, &this->activityDuration, 4, 4);
     Read((char*)stream, &this->nextScanTime, 4, 4);
-    Read((char*)stream, &this->unk44, 1, 1);
+    Read((char*)stream, &this->activityFlags, 1, 1);
     Read((char*)stream, ((Struct_1407bf6b0_this*)this)->hasFood, 1, 1);
     Read((char*)stream, ((Struct_1407bf6b0_this*)this)->hasSeat, 1, 1);
     Read((char*)stream, ((Struct_1407bf6b0_this*)this)->hasBed, 1, 1);

@@ -123,7 +123,7 @@ struct bhkCharacterController : public NiRefObject {
     float speedPct;                           // 264
     uint32_t pushCount;                       // 268  std::uint32_t
     uint32_t shapeType;                       // 26C  std::uint32_t  // src: FO4_PDB +0x27C (old: unk26C)
-    void* unk270;                             // 270
+    void* collisionBox;                       // 270  // src: GUESS (confidence: medium) (world box that follows the character)
     int32_t currentShapeIndex;                // 278  std::int32_t  // src: GUESS (confidence: high) (SetShapeType stores the index of the shapes entry in use)
     uint32_t sizedShapeType;                  // 27C  std::uint32_t  // src: FO4_PDB (confidence: high) bhkCharacterController::eSizedShapeType (old: unk27C)
     bhkShape* shapes[2];                      // 280  NiPointer<bhkShape> [2]
@@ -251,7 +251,7 @@ static_assert(offsetof(bhkCharacterController, actorHeight) == 0x260, "bhkCharac
 static_assert(offsetof(bhkCharacterController, speedPct) == 0x264, "bhkCharacterController layout");
 static_assert(offsetof(bhkCharacterController, pushCount) == 0x268, "bhkCharacterController layout");
 static_assert(offsetof(bhkCharacterController, shapeType) == 0x26C, "bhkCharacterController layout");
-static_assert(offsetof(bhkCharacterController, unk270) == 0x270, "bhkCharacterController layout");
+static_assert(offsetof(bhkCharacterController, collisionBox) == 0x270, "bhkCharacterController layout");
 static_assert(offsetof(bhkCharacterController, currentShapeIndex) == 0x278, "bhkCharacterController layout");
 static_assert(offsetof(bhkCharacterController, sizedShapeType) == 0x27C, "bhkCharacterController layout");
 static_assert(offsetof(bhkCharacterController, shapes) == 0x280, "bhkCharacterController layout");

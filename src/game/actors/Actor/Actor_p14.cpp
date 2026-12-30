@@ -2127,8 +2127,8 @@ TESForm* Actor::GetEquippedWeaponEnchantment_ca170(void* param2__p) {
 TESObjectARMO* Actor::GetEquippedShieldObject() {
     SKD_FN(1406ca230);
     Struct_1401944d0* handleSlot = (Struct_1401944d0*)this->GetBiped2();  // src: GUESS (medium)
-    if (handleSlot->unk00) {
-        Struct_14021b950* shieldObj = (Struct_14021b950*)BipedAnim_GetShieldObject(handleSlot->unk00);  // src: GUESS (medium)
+    if (handleSlot->biped) {
+        Struct_14021b950* shieldObj = (Struct_14021b950*)BipedAnim_GetShieldObject(handleSlot->biped);  // src: GUESS (medium)
         if (shieldObj) return (TESObjectARMO*)(shieldObj->unk00);
     }
     return nullptr;

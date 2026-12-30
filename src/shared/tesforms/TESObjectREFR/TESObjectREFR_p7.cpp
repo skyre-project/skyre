@@ -494,7 +494,7 @@ void TESObjectREFR::InitHavokForWaterfall() {
                     dir[3] = 1.0f;
 
                     Struct_1402edbb0* blk = (Struct_1402edbb0*)ExtraDataList_GetWaterCurrentActionArray(&this->extraList, 0, 0x400);
-                    bool reuse = (blk != 0) && (blk->unk10 == count);
+                    bool reuse = (blk != 0) && (blk->actionCount == count);
                     if (!reuse) {
                         if (blk)
                             ExtraDataList_ClearWaterCurrentActionArray(&this->extraList);

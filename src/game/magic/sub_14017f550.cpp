@@ -12,22 +12,22 @@ struct Node23 {
 };
 }
 extern "C" void sub_14017f550(Struct_14017f550* self /* src: GUESS (high) */, void (*cb)(long long, long long) /* src: GUESS (medium) */, s64 ctx /* src: GUESS (medium) */) {
-    long long node = self->unk08;  // src: GUESS (medium) (node currently being walked)
+    long long node = self->next;  // src: GUESS (medium) (node currently being walked)
     if (node == 0) {
-        self->unk00 = 0;
+        self->item = 0;
     } else {
         do {
-            long long* nextField = (long long*)&((Struct_14017f550*)node)->unk08;  // src: GUESS (medium) (link field of current node)
+            long long* nextField = (long long*)&((Struct_14017f550*)node)->next;  // src: GUESS (medium) (link field of current node)
             node = *nextField;
             *nextField = 0;  // detach the node from the list before handling it
             if (cb != 0) {
-                cb(self->unk08, ctx);
+                cb(self->next, ctx);
             } else {
-                Node23* headNode = (Node23*)self->unk08;  // src: GUESS (medium) (list head being deleted)
+                Node23* headNode = (Node23*)self->next;  // src: GUESS (medium) (list head being deleted)
                 if (headNode) delete headNode;
             }
-            self->unk08 = node;
+            self->next = node;
         } while (node != 0);
-        self->unk00 = 0;
+        self->item = 0;
     }
 }

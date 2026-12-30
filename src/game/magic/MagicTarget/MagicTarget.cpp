@@ -976,9 +976,9 @@ void MagicTarget::UpdateTarget(float delta) {
 
     for (MagicTargetEffectNode* q = this->postUpdateDispelList; q; q = this->postUpdateDispelList) {
         this->postUpdateDispelList = q->next;
-        unsigned int handle = q->unk08;
-        ActiveEffect* source = (ActiveEffect*)q->unk10;
-        Opaque_1405d2080_spell* spell = (Opaque_1405d2080_spell*)q->unk00;
+        unsigned int handle = q->casterHandle;
+        ActiveEffect* source = (ActiveEffect*)q->effect;
+        Opaque_1405d2080_spell* spell = (Opaque_1405d2080_spell*)q->spell;
         bool keepGoing = true;  // src: GUESS (medium) (cleared when source comparison fails)
 
         ListNode* node = (ListNode*)this->GetActiveEffectList();  // src: GUESS (medium) (walks active effects for dispel)
@@ -1195,33 +1195,33 @@ void MagicTarget::RemoveActiveEffect(void** obj /* src: GUESS (high) */, char fl
     }
     Struct_14017f550* head = (Struct_14017f550*)(void**)this->GetActiveEffectList();  // src: GUESS (medium)
     if (obj) {
-        Struct_14017f550* nx = (Struct_14017f550*)head->unk08;  // src: GUESS (medium)
+        Struct_14017f550* nx = (Struct_14017f550*)head->next;  // src: GUESS (medium)
         Struct_14017f550* cur = head;  // src: GUESS (medium)
         void** prev = (void**)head;  // src: GUESS (medium)
-        if (nx == 0 && (void*)head->unk00 == 0) goto done;
+        if (nx == 0 && (void*)head->item == 0) goto done;
         for (;;) {
-            if ((void**)cur->unk00 == obj) {
+            if ((void**)cur->item == obj) {
                 if ((void**)cur == (void**)head) {
                     // matched the list head: pull the next node into head's slot
                     if (nx == 0) {
-                        *(void**)&head->unk00 = 0;
+                        *(void**)&head->item = 0;
                         break;
                     }
-                    *(void**)&head->unk08 = (void*)nx->unk08;
-                    *(void**)&head->unk00 = (void*)nx->unk00;
-                    *(void**)&nx->unk08 = 0;
+                    *(void**)&head->next = (void*)nx->next;
+                    *(void**)&head->item = (void*)nx->item;
+                    *(void**)&nx->next = 0;
                     TRYC(ClearSinglyLinkedList_7f550(nx, 0, 0));
                     cur = nx;
                 } else {
-                    *(void**)&((Struct_14017f550*)prev)->unk08 = (void*)cur->unk08;
-                    *(void**)&cur->unk08 = 0;
+                    *(void**)&((Struct_14017f550*)prev)->next = (void*)cur->next;
+                    *(void**)&cur->next = 0;
                     TRYC(ClearSinglyLinkedList_7f550(cur, 0, 0));
                 }
                 operator_delete_sized(cur, 0x10);
                 break;
             }
             prev = (void**)cur;
-            cur = (Struct_14017f550*)cur->unk08;
+            cur = (Struct_14017f550*)cur->next;
             if (!cur) break;
         }
     }
@@ -1248,9 +1248,9 @@ void MagicTarget::DispelQueuedSpells() {
     for (pendingNode = this->postUpdateDispelList; pendingNode; pendingNode = this->postUpdateDispelList) {
         this->postUpdateDispelList = pendingNode->next;
         keepScanning = true;
-        dispelFormId = pendingNode->unk08;
-        matchRef = (ActiveEffect*)pendingNode->unk10;
-        ownerRef = (char*)pendingNode->unk00;
+        dispelFormId = pendingNode->casterHandle;
+        matchRef = (ActiveEffect*)pendingNode->effect;
+        ownerRef = (char*)pendingNode->spell;
         effectNode = (Struct_1405d0db0_node*)this->GetActiveEffectList();
         while (effectNode) {
             if ((!effectNode->postUpdateDispelList && !effectNode->activeEffect) || !keepScanning)

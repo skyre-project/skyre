@@ -74,7 +74,7 @@ static_assert(offsetof(ImageSpaceEffectBlur, effectParams) == 0x28, "ImageSpaceE
 static_assert(offsetof(ImageSpaceEffectBlur, effectTextures) == 0x40, "ImageSpaceEffectBlur layout");
 static_assert(offsetof(ImageSpaceEffectBlur, effectInputs) == 0x58, "ImageSpaceEffectBlur layout");
 static_assert(offsetof(ImageSpaceEffectBlur, effectOutput) == 0x70, "ImageSpaceEffectBlur layout");
-static_assert(offsetof(ImageSpaceEffectBlur, unk88) == 0x88, "ImageSpaceEffectBlur layout");
+static_assert(offsetof(ImageSpaceEffectBlur, usesDynamicResolution) == 0x88, "ImageSpaceEffectBlur layout");
 static_assert(offsetof(ImageSpaceEffectBlur, pad89) == 0x89, "ImageSpaceEffectBlur layout");
 static_assert(offsetof(ImageSpaceEffectBlur, pad8A) == 0x8A, "ImageSpaceEffectBlur layout");
 static_assert(offsetof(ImageSpaceEffectBlur, pad8C) == 0x8C, "ImageSpaceEffectBlur layout");

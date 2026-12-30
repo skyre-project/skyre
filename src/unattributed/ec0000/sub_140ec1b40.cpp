@@ -49,7 +49,7 @@ extern "C" void* sub_140ec1b40(Struct_140ec19d0* owner /* src: GUESS (low) */, u
     } else {
         set = nullptr;
     }
-    Opaque_140ec1b40_table* table = (Opaque_140ec1b40_table*)owner->unk08;  // src: GUESS (medium)
+    Opaque_140ec1b40_table* table = (Opaque_140ec1b40_table*)owner->stageGroups;  // src: GUESS (medium)
     ((EvSet**)table)[index] = set;
     return table;  // src: GUESS (low)
 }

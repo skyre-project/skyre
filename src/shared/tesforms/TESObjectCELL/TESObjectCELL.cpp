@@ -760,7 +760,7 @@ TESObjectCELL* TESObjectCELL::Construct() {
     self->references.entries = chainTable;
     int chainCount;  // src: GUESS (medium)
     if (initialCount != 0 && chainTable != 0 && (chainCount = self->references.capacity) != 0) {
-        void** chainPtr = &chainTable->unk08;  // src: GUESS (medium)
+        void** chainPtr = &chainTable->next;  // src: GUESS (medium)
         do {
             *chainPtr = 0;
             chainPtr = chainPtr + 2;
@@ -1056,8 +1056,8 @@ void* TESObjectCELL::GetOrCreateRoomForRef(unsigned* handlePtr, bool flag) {
         char transformBuf[0x30];
         Struct_1402da3d0* tr = (Struct_1402da3d0*)TESObjectREFR_GetOrientation(r, transformBuf);  // src: GUESS (confidence: low) (read off the code: tr -> Struct_1402da3d0)
         _mm_storeu_ps((float*)&shape->rotationFirst, _mm_loadu_ps((const float*)tr));
-        _mm_storeu_ps((float*)&shape->rotationSecond, _mm_loadu_ps((const float*)&tr->unk10));
-        shape->rotationLast = tr->unk20;
+        _mm_storeu_ps((float*)&shape->rotationSecond, _mm_loadu_ps((const float*)&tr->rotationYy));
+        shape->rotationLast = tr->rotationZz;
     }
 
     BSMultiBoundNode_SetMultiBound(portal, roomNode);

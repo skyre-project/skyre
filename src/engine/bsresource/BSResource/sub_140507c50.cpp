@@ -23,9 +23,9 @@ extern "C" long long sub_140507c50(unsigned long long table_base /* src: GUESS (
                 unsigned int spin_count = 0;  // src: GUESS (medium)
                 // Round-robin slot index from a shared counter at +0x6000
                 unsigned long long slot = table_base + 8ULL * (unsigned int)_InterlockedExchangeAdd((volatile long*)&((Struct_14020b8d0_a0*)table_base)->unk6000, 1);  // src: GUESS (medium)
-                for (claimed = _InterlockedCompareExchange64((volatile long long*)&((Struct_14020c050_base*)slot)->unk5000, (long long)entry, 0);
+                for (claimed = _InterlockedCompareExchange64((volatile long long*)&((Struct_14020c050_base*)slot)->freeSlots, (long long)entry, 0);
                      claimed;
-                     claimed = _InterlockedCompareExchange64((volatile long long*)&((Struct_14020c050_base*)slot)->unk5000, (long long)entry, 0)) {
+                     claimed = _InterlockedCompareExchange64((volatile long long*)&((Struct_14020c050_base*)slot)->freeSlots, (long long)entry, 0)) {
                     DWORD sleep_ms;  // src: GUESS (medium)
                     if (spin_count >= 0x2710) {
                         sleep_ms = 1;

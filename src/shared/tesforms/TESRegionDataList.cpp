@@ -73,22 +73,22 @@ char TESRegionDataList::Add(Struct_140250f40* apData /* name src: FO4_PDB */) {
     SKD_FN(140250f40);
     Struct_140250f40* list /* src: GUESS (medium) */ = (Struct_140250f40*)this;
     if (!apData) return 0;
-    unsigned int formId = (*(unsigned int (**)(void*))((Struct_140250f40_unk00*)apData->unk00)->unk18)(apData);  // src: GUESS (medium) virtual id getter
+    unsigned int formId = (*(unsigned int (**)(void*))((Struct_140250f40_unk00*)apData->regionData)->unk18)(apData);  // src: GUESS (medium) virtual id getter
     if (TESRegionDataList_Find((TESRegionDataList*)list, formId)) return 0;  // already present, dedup
-    if (list->unk00) {
+    if (list->regionData) {
         if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);  // lazy init of memory manager
         void** node = (void**)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium) list node alloc
         Struct_140250f40_node* nodePtr = (Struct_140250f40_node*)node;  // src: GUESS (low) node or null
         if (node) {
-            *node = list->unk00;
+            *node = list->regionData;
             node[1] = 0;
         } else {
             nodePtr = nullptr;
         }
-        *(void**)&nodePtr->next = list->unk08;
-        list->unk08 = nodePtr;
+        *(void**)&nodePtr->next = list->next;
+        list->next = nodePtr;
     }
-    list->unk00 = apData;
+    list->regionData = apData;
     return 1;
 }
 

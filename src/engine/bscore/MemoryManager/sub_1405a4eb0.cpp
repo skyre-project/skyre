@@ -26,26 +26,26 @@ extern "C" const char* DAT_143211020;
 // zs: zlib decoder state; offsets 0x00 read ptr, 0x08 read end, 0x10 bit count, 0x14 bit buffer, 0x18 out ptr, 0x20 out start, 0x28 out end, 0x34 literal table, 0x818 distance table
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_1405a4eb0(Struct_1405a4eb0* self /* src: GUESS (medium) */) {
-    char* zout = (char*)self->unk18;
+    char* zout = (char*)self->outputCursor;
     for (;;) {
-        int num_bits = self->unk10;
-        unsigned int code_buffer = self->unk14;
+        int num_bits = self->bitCount;
+        unsigned int code_buffer = self->bitBuffer;
         if (num_bits < 16) {
-            unsigned char* zbuffer_end = (unsigned char*)self->unk08;
+            unsigned char* zbuffer_end = (unsigned char*)self->inputEnd;
             do {
-                unsigned char* zbuffer = (unsigned char*)self->unk00;
+                unsigned char* zbuffer = (unsigned char*)self->inputCursor;
                 unsigned char c;
                 if (zbuffer < zbuffer_end) {
                     c = *zbuffer;
-                    self->unk00 = zbuffer + 1;
+                    self->inputCursor = zbuffer + 1;
                 } else {
                     c = 0;
                 }
                 int shift = c << num_bits;
                 num_bits += 8;
                 code_buffer |= shift;
-                self->unk10 = num_bits;
-                self->unk14 = code_buffer;
+                self->bitCount = num_bits;
+                self->bitBuffer = code_buffer;
             } while (num_bits <= 24);
         }
 
@@ -53,9 +53,9 @@ extern "C" int sub_1405a4eb0(Struct_1405a4eb0* self /* src: GUESS (medium) */) {
         int z;
         if (fast) {
             unsigned int len = fast >> 9;
-            self->unk14 = code_buffer >> len;
+            self->bitBuffer = code_buffer >> len;
             z = fast & 0x1FF;
-            self->unk10 = num_bits - len;
+            self->bitCount = num_bits - len;
         } else {
             z = DecodeHuffmanSymbol_a7680(self, &self->unk34);
         }
@@ -65,46 +65,46 @@ extern "C" int sub_1405a4eb0(Struct_1405a4eb0* self /* src: GUESS (medium) */) {
                 g_LoadJpegImage_a01a0_ptr = "bad huffman code";
                 return 0;
             }
-            if ((uintptr_t)zout >= self->unk28) {
+            if ((uintptr_t)zout >= self->outputEnd) {
                 if (!(int)BSBufferedWriter_Grow(self, zout, 1))
                     return 0;
-                zout = (char*)self->unk18;
+                zout = (char*)self->outputCursor;
             }
             *zout++ = z;
         } else {
             if (z == 256) {
-                *(char**)&self->unk18 = zout;
+                *(char**)&self->outputCursor = zout;
                 return 1;
             }
 
-            int nb = self->unk10;
-            unsigned int cb = self->unk14;
+            int nb = self->bitCount;
+            unsigned int cb = self->bitBuffer;
             int extra = g_stbi_parse_huffman_block_a4eb0_data_2[z];
             int len = g_stbi_parse_huffman_block_a4eb0_data[z];
             unsigned int cb_after;
             if (extra) {
                 if (nb < extra) {
-                    unsigned char* zbuffer_end = (unsigned char*)self->unk08;
+                    unsigned char* zbuffer_end = (unsigned char*)self->inputEnd;
                     do {
-                        unsigned char* zbuffer = (unsigned char*)self->unk00;
+                        unsigned char* zbuffer = (unsigned char*)self->inputCursor;
                         unsigned char c;
                         if (zbuffer < zbuffer_end) {
                             c = *zbuffer;
-                            self->unk00 = zbuffer + 1;
+                            self->inputCursor = zbuffer + 1;
                         } else {
                             c = 0;
                         }
                         int shift = c << nb;
                         nb += 8;
                         cb |= shift;
-                        self->unk10 = nb;
-                        self->unk14 = cb;
+                        self->bitCount = nb;
+                        self->bitBuffer = cb;
                     } while (nb <= 24);
                 }
                 nb -= extra;
-                self->unk10 = nb;
+                self->bitCount = nb;
                 cb_after = cb >> extra;
-                self->unk14 = cb_after;
+                self->bitBuffer = cb_after;
                 len += cb & ((1 << extra) - 1);
             } else {
                 cb_after = cb;
@@ -112,21 +112,21 @@ extern "C" int sub_1405a4eb0(Struct_1405a4eb0* self /* src: GUESS (medium) */) {
 
             unsigned int bitBuffer;
             if (nb < 16) {
-                unsigned char* zbuffer_end = (unsigned char*)self->unk08;
+                unsigned char* zbuffer_end = (unsigned char*)self->inputEnd;
                 do {
-                    unsigned char* zbuffer = (unsigned char*)self->unk00;
+                    unsigned char* zbuffer = (unsigned char*)self->inputCursor;
                     unsigned char c;
                     if (zbuffer < zbuffer_end) {
                         c = *zbuffer;
-                        self->unk00 = zbuffer + 1;
+                        self->inputCursor = zbuffer + 1;
                     } else {
                         c = 0;
                     }
                     int shift = c << nb;
                     nb += 8;
                     bitBuffer = cb_after | shift;
-                    self->unk10 = nb;
-                    self->unk14 = bitBuffer;
+                    self->bitCount = nb;
+                    self->bitBuffer = bitBuffer;
                     cb_after = bitBuffer;
                 } while (nb <= 24);
             } else {
@@ -137,9 +137,9 @@ extern "C" int sub_1405a4eb0(Struct_1405a4eb0* self /* src: GUESS (medium) */) {
             int d;
             if (fast_dist) {
                 unsigned int dlen = fast_dist >> 9;
-                self->unk14 = bitBuffer >> dlen;
+                self->bitBuffer = bitBuffer >> dlen;
                 d = fast_dist & 0x1FF;
-                self->unk10 = nb - dlen;
+                self->bitCount = nb - dlen;
             } else {
                 d = DecodeHuffmanSymbol_a7680(self, ((Struct_1405a4eb0_self*)self)->unk818);
             }
@@ -152,40 +152,40 @@ extern "C" int sub_1405a4eb0(Struct_1405a4eb0* self /* src: GUESS (medium) */) {
             int dextra = g_stbi_parse_huffman_block_a4eb0_data_4[d];
             int dist = g_stbi_parse_huffman_block_a4eb0_data_3[d];
             if (dextra) {
-                int bitCount = self->unk10;
-                unsigned int distBuffer = self->unk14;
+                int bitCount = self->bitCount;
+                unsigned int distBuffer = self->bitBuffer;
                 if (bitCount < dextra) {
-                    unsigned char* zbuffer_end = (unsigned char*)self->unk08;
+                    unsigned char* zbuffer_end = (unsigned char*)self->inputEnd;
                     do {
-                        unsigned char* zbuffer = (unsigned char*)self->unk00;
+                        unsigned char* zbuffer = (unsigned char*)self->inputCursor;
                         unsigned char c;
                         if (zbuffer < zbuffer_end) {
                             c = *zbuffer;
-                            self->unk00 = zbuffer + 1;
+                            self->inputCursor = zbuffer + 1;
                         } else {
                             c = 0;
                         }
                         int shift = c << bitCount;
                         bitCount += 8;
                         distBuffer |= shift;
-                        self->unk10 = bitCount;
-                        self->unk14 = distBuffer;
+                        self->bitCount = bitCount;
+                        self->bitBuffer = distBuffer;
                     } while (bitCount <= 24);
                 }
-                self->unk10 = bitCount - dextra;
-                self->unk14 = distBuffer >> dextra;
+                self->bitCount = bitCount - dextra;
+                self->bitBuffer = distBuffer >> dextra;
                 dist += distBuffer & ((1 << dextra) - 1);
             }
 
-            if (zout - (char*)self->unk20 < (ptrdiff_t)dist) {
+            if (zout - (char*)self->outputStart < (ptrdiff_t)dist) {
                 g_LoadJpegImage_a01a0_ptr = "bad dist";
                 return 0;
             }
 
-            if ((uintptr_t)(zout + len) > self->unk28) {
+            if ((uintptr_t)(zout + len) > self->outputEnd) {
                 if (!(int)BSBufferedWriter_Grow(self, zout, len))
                     return 0;
-                zout = (char*)self->unk18;
+                zout = (char*)self->outputCursor;
             }
 
             char* p = zout - dist;

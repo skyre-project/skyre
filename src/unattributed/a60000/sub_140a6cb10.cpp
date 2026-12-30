@@ -5,8 +5,8 @@
 extern "C" long long BSTArray_dtor_74470(void* p);  // 140a74470
 
 extern "C" long long sub_140a6cb10(Struct_140a6caa0* self /* src: GUESS (medium) */) {
-    s64 calleeResult = BSTArray_dtor_74470(&self->unk118);  // src: GUESS (high)
-    if (self->unk108)
-        self->unk108 = 0;
+    s64 calleeResult = BSTArray_dtor_74470(&self->records);  // src: GUESS (high)
+    if (self->catalogPath)
+        self->catalogPath = 0;
     return calleeResult;  // src: GUESS (low)
 }

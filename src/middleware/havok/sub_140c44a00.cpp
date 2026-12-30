@@ -60,16 +60,16 @@ struct Ent {
 }
 #define NEXTOF(p) (*(unsigned long long*)((char*)(p) + 0x10))
 extern "C" void sub_140c44a00(Struct_140c43430* t) {
-    int oldcap = t->unk04;
-    char* old = (char*)t->unk20;
+    int oldcap = t->capacity;
+    char* old = (char*)t->entries;
     unsigned long long nc = (unsigned)(oldcap * 2);
     if (oldcap == 0) nc = 8;
     int ncap = nc;
     Struct_140c44a00_e* tbl = (Struct_140c44a00_e*)ScrapHeap_Allocate(t->unk18, nc * 0x18, 8);
-    t->unk20 = tbl;
-    t->unk04 = ncap;
-    t->unk08 = ncap;
-    t->unk0C = ncap;
+    t->entries = tbl;
+    t->capacity = ncap;
+    t->freeCount = ncap;
+    t->lastFreeIndex = ncap;
     if (tbl != 0 && ncap != 0) {
         Struct_140c44a00_p* p = (Struct_140c44a00_p*)&tbl->next;
         do {
@@ -85,31 +85,31 @@ extern "C" void sub_140c44a00(Struct_140c43430* t) {
         if (NEXTOF(e) != 0) {
             unsigned h[2];
             BSCRC32_CRC_8Bytes(h, *(long long*)e);
-            char* base = (char*)t->unk20;
+            char* base = (char*)t->entries;
             if (base != 0) {
-                unsigned mask = t->unk04 - 1u;
+                unsigned mask = t->capacity - 1u;
                 Struct_140c44a00_slot* slot = (Struct_140c44a00_slot*)&((Struct_140c43430_unk20_el*)base)[(unsigned long long)(mask & h[0])];
                 if (slot->next == 0) {
                     *(Ent*)slot = *(Ent*)e;
                     slot->next = (unsigned long long)t->unk10;
-                    t->unk08 = t->unk08 - 1;
+                    t->freeCount = t->freeCount - 1;
                 } else {
                     Struct_140c44a00_fr* fr = 0;
-                    if (t->unk08 != 0) {
-                        unsigned idx = t->unk0C;
+                    if (t->freeCount != 0) {
+                        unsigned idx = t->lastFreeIndex;
                         Struct_140c44a00_fr* prev = 0;
                         do {
                             idx = (idx - 1) & mask;
-                            t->unk0C = idx;
+                            t->lastFreeIndex = idx;
                             fr = (Struct_140c44a00_fr*)&((Struct_140c43430_unk20_el*)base)[(unsigned long long)idx];
                             if (fr->next != 0) fr = prev;
                             prev = fr;
                         } while (fr == 0);
-                        t->unk08 = t->unk08 - 1;
+                        t->freeCount = t->freeCount - 1;
                     }
                     unsigned h2[2];
                     BSCRC32_CRC_8Bytes(h2, slot->key);
-                    char* home = (char*)&((Struct_140c43430_unk20_el*)base)[(unsigned long long)((t->unk04 - 1u) & h2[0])];
+                    char* home = (char*)&((Struct_140c43430_unk20_el*)base)[(unsigned long long)((t->capacity - 1u) & h2[0])];
                     if ((char*)slot == home) {
                         if (fr == 0) {
                             *_errno() = 0x16;

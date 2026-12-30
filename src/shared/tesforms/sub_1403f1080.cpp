@@ -68,7 +68,7 @@ extern "C" void* sub_1403f1080(Struct_1403f3300** head /* src: GUESS (medium) */
                 newNode = 0;
             ret = (Struct_1403f1080_ret*)TESTopicInfo_ResponseData_assign(newNode, srcChain);  // src: GUESS (low)
             if (prevNode) {
-                prevNode->unk40 = newNode;
+                prevNode->next = newNode;
             } else {
                 ret = (Struct_1403f1080_ret*)*head;
                 if (ret) {

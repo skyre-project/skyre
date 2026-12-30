@@ -39,13 +39,13 @@ extern "C" void GASFunctionRefBase_ForEachChild_GC_159d0(char** p, char* pool); 
 
 extern "C" void sub_140e553b0(Struct_140da44f0* self, GRefCountCollector_323* pool) {
     GASObject_ForEachChild_GC_GRefCountBaseGC_323_ReleaseFunctor((long long)self, pool);
-    GASFunctionRefBase_ForEachChild_GC_159d0((char**)&self->unk90, (char*)pool);
-    GASFunctionRefBase_ForEachChild_GC_159d0((char**)&self->unkA8, (char*)pool);
-    Struct_140e553b0_r14* r14 = (Struct_140e553b0_r14*)self->unkC0;
+    GASFunctionRefBase_ForEachChild_GC_159d0((char**)&self->constructorRef, (char*)pool);
+    GASFunctionRefBase_ForEachChild_GC_159d0((char**)&self->classConstructorRef, (char*)pool);
+    Struct_140e553b0_r14* r14 = (Struct_140e553b0_r14*)self->interfaces;
     if (r14) {
         unsigned long long n = r14->count;
         for (unsigned long long i = 0; i < n; ++i) {
-            char** arr = *(char***)(self->unkC0);
+            char** arr = *(char***)(self->interfaces);
             Struct_140e553b0_rbx* rbx = (Struct_140e553b0_rbx*)arr[i];
             if (rbx) {
                 unsigned int* rc = (unsigned int*)&rbx->refCount;

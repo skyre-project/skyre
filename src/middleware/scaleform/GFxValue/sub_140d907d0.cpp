@@ -19,7 +19,7 @@ extern "C" unsigned long long GASGlobalContext_GetPrototype(char* self, int key)
 
 extern "C" GASTextFieldObject* sub_140d907d0(long long a1, GASEnvironment* environment /* src: GUESS (medium) */) {
     Struct_140d12200* obj = (Struct_140d12200*)(*(int64_t*)&environment->StringContext_pContext);
-    char* mm = (char*)obj->unk520;
+    char* mm = (char*)obj->heap;
     GASTextFieldObject* r = (GASTextFieldObject*)(*(void* (**)(void*, int, int))(*(char**)mm + 0x50))(mm, 0x78, 0);
     if (r) {
         GASObject_ctor_10f50((void**)r, environment);

@@ -76,14 +76,14 @@ void BGSProcedureDialogue::Process(void** arContext /* name src: FO4_PDB */) {
         return;
 
     RefPtr refA;  // src: GUESS (low)
-    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&procData->unk0C, &refA.p);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&procData->actorHandle, &refA.p);
     if (refA.p)
         Actor_EndInterruptPackage((Actor*)refA.p, 0);  // likely Actor::EndInterruptPackage on the first speaker
     RefPtr refB;  // src: GUESS (low)
-    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&procData->unk10, &refB.p);
+    BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&procData->partnerHandle, &refB.p);
     if (refB.p)
         Actor_EndInterruptPackage((Actor*)refB.p, 0);  // likely Actor::EndInterruptPackage on the second speaker
-    procData->unk28 = 1;  // marks the procedure data done
+    procData->isFinished = 1;  // marks the procedure data done
     BGSProcessContext_SetNodeSucceeded(arContext);
 }
 

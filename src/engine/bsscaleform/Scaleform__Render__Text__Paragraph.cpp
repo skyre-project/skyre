@@ -65,15 +65,15 @@ long long Scaleform__Render__Text__Paragraph::Paragraph(Struct_140e426f0* src /*
     dst->unk10 = count;
     memcpy(newData, src->unk00, 2ULL * (u64)src->unk08);
     s64 i = 0;  // src: GUESS (low)
-    dst->unk18 = 0;
-    dst->unk20 = 0;
-    dst->unk28 = 0;
+    dst->paragraphFormat = 0;
+    dst->formatRuns = 0;
+    dst->formatRunCount = 0;
     dst->unk30 = 0;
     u64 entryCount = src->unk28;  // src: GUESS (medium)
     Struct_140e3b390_srcEntries* srcEntries = (Struct_140e3b390_srcEntries*)src->unk20;  // src: GUESS (medium)
     if (entryCount) {
-        BSTArray_Resize_44ee0((IntervalRangeArray*)&dst->unk20, (IntervalRangeArray*)&dst->unk20, entryCount);
-        Struct_140e3b390_d* d = (Struct_140e3b390_d*)dst->unk20;  // src: GUESS (low)
+        BSTArray_Resize_44ee0((IntervalRangeArray*)&dst->formatRuns, (IntervalRangeArray*)&dst->formatRuns, entryCount);
+        Struct_140e3b390_d* d = (Struct_140e3b390_d*)dst->formatRuns;  // src: GUESS (low)
         char* s = (char*)&srcEntries->textFormat;  // src: GUESS (low)
         do {
             *(void**)d = *(void**)(s - 0x10);
@@ -94,7 +94,7 @@ long long Scaleform__Render__Text__Paragraph::Paragraph(Struct_140e426f0* src /*
     mgr->entryCount = ownerId + 1;
     dst->unk40 = ownerId;
     u64 keyResult = GFxTextAllocator_AllocateParagraphFormat(mgr, src->unk18);  // src: GUESS (low)
-    int* oldRef = (int*)dst->unk18;  // src: GUESS (low)
+    int* oldRef = (int*)dst->paragraphFormat;  // src: GUESS (low)
     u64 newRef = keyResult;  // src: GUESS (low)
     if (oldRef) {
         if (--*oldRef == 0) {
@@ -103,10 +103,10 @@ long long Scaleform__Render__Text__Paragraph::Paragraph(Struct_140e426f0* src /*
             ((GMemoryHeap*)heap)->vtbl->Free((GMemoryHeap*)heap, oldRef);
         }
     }
-    *(u64*)&dst->unk18 = newRef;
+    *(u64*)&dst->paragraphFormat = newRef;
     long long offset = 0;  // src: GUESS (low)
-    while (i >= 0 && (unsigned long long)i < (u64)dst->unk28) {
-        char* entries = (char*)dst->unk20;  // src: GUESS (low)
+    while (i >= 0 && (unsigned long long)i < (u64)dst->formatRunCount) {
+        char* entries = (char*)dst->formatRuns;  // src: GUESS (low)
         int* resolved = (int*)GFxTextAllocator_AllocateTextFormat(mgr, *(int**)(entries + offset + 0x10));  // src: GUESS (low)
         if (resolved)
             ++*resolved;
@@ -126,7 +126,7 @@ long long Scaleform__Render__Text__Paragraph::Paragraph(Struct_140e426f0* src /*
                 ((GMemoryHeap*)heap)->vtbl->Free((GMemoryHeap*)heap, resolved);
             }
         }
-        if ((unsigned long long)i < (u64)dst->unk28) {
+        if ((unsigned long long)i < (u64)dst->formatRunCount) {
             ++i;
             offset += 0x18;
         }

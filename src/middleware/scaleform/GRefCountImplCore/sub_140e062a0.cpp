@@ -19,29 +19,29 @@ extern "C" void sub_140e062a0(GFxFillStyle* self, char fillType, GFxImageResourc
     self->FillFlags = 2;
     float unk00 = mtx->M_[0][0];
     *(unsigned int*)&self->ImageMatrix_M_ = *(unsigned*)mtx;
-    *(unsigned int*)&self->unk24 = *(unsigned int*)&mtx->M_[0][1];
-    *(unsigned int*)&self->unk28 = *(unsigned int*)&mtx->M_[0][2];
-    *(unsigned int*)&self->unk2C = *(unsigned int*)&mtx->M_[1][0];
-    *(unsigned int*)&self->unk30 = *(unsigned int*)&mtx->M_[1][1];
+    *(unsigned int*)&self->imageSkewX = *(unsigned int*)&mtx->M_[0][1];
+    *(unsigned int*)&self->imageTranslateX = *(unsigned int*)&mtx->M_[0][2];
+    *(unsigned int*)&self->imageSkewY = *(unsigned int*)&mtx->M_[1][0];
+    *(unsigned int*)&self->imageScaleY = *(unsigned int*)&mtx->M_[1][1];
     unsigned unk14 = *(unsigned int*)&mtx->M_[1][2];
-    *(unsigned int*)&self->unk34 = unk14;
-    float unk28 = self->unk28 * 20.0f;
+    *(unsigned int*)&self->imageTranslateY = unk14;
+    float unk28 = self->imageTranslateX * 20.0f;
     self->ImageMatrix_M_ = unk00 * 20.0f;
-    float unk24 = self->unk24 * 20.0f;
-    self->unk28 = unk28;
-    float unk30 = self->unk30;
-    self->unk24 = unk24;
-    self->unk2C = self->unk2C * 20.0f;
-    float unk34 = self->unk34 * 20.0f;
-    self->unk30 = unk30 * 20.0f;
-    self->unk34 = unk34;
+    float unk24 = self->imageSkewX * 20.0f;
+    self->imageTranslateX = unk28;
+    float unk30 = self->imageScaleY;
+    self->imageSkewX = unk24;
+    self->imageSkewY = self->imageSkewY * 20.0f;
+    float unk34 = self->imageTranslateY * 20.0f;
+    self->imageScaleY = unk30 * 20.0f;
+    self->imageTranslateY = unk34;
     if (pimage)
         GFxResource_AddRef_077d0(pimage);
     if (self->pImage == 0) {
-        void** unk18 = (void**)self->unk18;
+        void** unk18 = (void**)self->imageResource;
         if (unk18)
             GFxResource_Release_07fb0(unk18);
     }
     self->pImage = 0;
-    self->unk18 = pimage;
+    self->imageResource = pimage;
 }

@@ -10,12 +10,12 @@
 
 
 struct Struct_140667100 {
-    void* unk00;                              // 00
-    void* unk08;                              // 08
-    void* unk10;                              // 10
+    void* primaryQueue;                       // 00  // src: GUESS (confidence: medium) (first message queue, the default current one)
+    void* secondaryQueue;                     // 08  // src: GUESS (confidence: low) (second message queue, drained first)
+    void* currentQueue;                       // 10  // src: GUESS (confidence: medium) (switched between both queues while they are drained)
 };
 
 static_assert(sizeof(Struct_140667100) == 0x18, "Struct_140667100 layout");
-static_assert(offsetof(Struct_140667100, unk00) == 0x00, "Struct_140667100 layout");
-static_assert(offsetof(Struct_140667100, unk08) == 0x08, "Struct_140667100 layout");
-static_assert(offsetof(Struct_140667100, unk10) == 0x10, "Struct_140667100 layout");
+static_assert(offsetof(Struct_140667100, primaryQueue) == 0x00, "Struct_140667100 layout");
+static_assert(offsetof(Struct_140667100, secondaryQueue) == 0x08, "Struct_140667100 layout");
+static_assert(offsetof(Struct_140667100, currentQueue) == 0x10, "Struct_140667100 layout");

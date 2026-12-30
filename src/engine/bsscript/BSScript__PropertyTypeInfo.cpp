@@ -118,7 +118,7 @@ void BSScript__PropertyTypeInfo::Destruct_140383dd0() {
     Struct_140383dd0_loRef* loRef = (Struct_140383dd0_loRef*)*(char**)&self->getFunction;  // src: GUESS (low) refcounted member at +0x20
     if (loRef && _InterlockedExchangeAdd((volatile long*)&loRef->unk08, -1) == 1)
         ((PolymorphicObject*)loRef)->DeletingDtor(1);
-    BSFixedString_Release(&self->unk08[0]);
+    BSFixedString_Release(&self->propName[0]);
     return BSFixedString_Release(self);
 }
 
@@ -141,7 +141,7 @@ long long BSScript__PropertyTypeInfo::GetGetFunction(void* handle_slot__p) {
                     return (long long)((PolymorphicObject*)prev_handle)->DeletingDtor(1);
             }
         }
-    } else if (self->unk30 != -1) {
+    } else if (self->autoVarIndex != -1) {
         // Allocate a new node; temporarily tag the thread's slot so the allocator sees the expected id.
         ModuleTlsBlock** tls_block = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium)
         unsigned int tls_index = g_tls_index;  // src: GUESS (medium)
@@ -151,12 +151,12 @@ long long BSScript__PropertyTypeInfo::GetGetFunction(void* handle_slot__p) {
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         BSScript__Internal__AutoPropGetFunction* node = (BSScript__Internal__AutoPropGetFunction*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30ull, 0u, false);  // src: GUESS (medium)
         if (node) {
-            int saved_flags = self->unk30;  // src: GUESS (low)
-            long long saved_value = self->unk10;  // src: GUESS (low)
+            int saved_flags = self->autoVarIndex;  // src: GUESS (low)
+            long long saved_value = self->propType;  // src: GUESS (low)
             node->_refCount = 0;
             *(void**)node = BSScript_Internal_AutoPropGetFunction_vftable;
             BSFixedString_ctor_b1040(&node->objName, self);
-            BSFixedString_ctor_b1040(&node->propName, &self->unk08[0]);
+            BSFixedString_ctor_b1040(&node->propName, &self->propName[0]);
             node->retType = saved_value;
             node->varIndex = saved_flags;
         } else {
@@ -194,7 +194,7 @@ long long BSScript__PropertyTypeInfo::GetSetFunction(void* slot__p) {
                     return (long long)((PolymorphicObject*)oldObj)->DeletingDtor(1);
             }
         }
-    } else if (self->unk30 != -1) {
+    } else if (self->autoVarIndex != -1) {
         // Save the TLS allocator flag and set it while allocating, restored at the end.
         ModuleTlsBlock* tlsBase = (ModuleTlsBlock*)((void**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
         unsigned int* tlsGuard = &tlsBase->allocTag;  // src: GUESS (medium)
@@ -204,12 +204,12 @@ long long BSScript__PropertyTypeInfo::GetSetFunction(void* slot__p) {
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         BSScript__Internal__AutoPropSetFunction* newObj = (BSScript__Internal__AutoPropSetFunction*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);  // src: GUESS (medium)
         if (newObj) {
-            int tag = self->unk30;  // src: GUESS (low)
-            long long payload = self->unk10;  // src: GUESS (low)
+            int tag = self->autoVarIndex;  // src: GUESS (low)
+            long long payload = self->propType;  // src: GUESS (low)
             newObj->_refCount = 0;
             *(void**)newObj = BSScript_Internal_AutoPropSetFunction_vftable;
             ((void* (*)(void* dst, void* src))BSFixedString_ctor_b1040)(&newObj->objName, self);
-            ((void* (*)(void* dst, void* src))BSFixedString_ctor_b1040)(&newObj->propName, &self->unk08[0]);
+            ((void* (*)(void* dst, void* src))BSFixedString_ctor_b1040)(&newObj->propName, &self->propName[0]);
             *(long long*)&newObj->paramType = payload;
             newObj->varIndex = tag;
         } else {

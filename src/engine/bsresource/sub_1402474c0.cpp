@@ -137,11 +137,11 @@ extern "C" unsigned sub_1402474c0(Struct_140245e00* mgr /* src: GUESS (medium) *
         if (got)
             break;
 
-        _m_prefetchw(&mgr->unk120);
+        _m_prefetchw(&mgr->currentQueueIndex);
         unsigned idx;
         do {
-            idx = mgr->unk120;
-        } while ((unsigned)_InterlockedCompareExchange((volatile long*)&mgr->unk120, (idx + 1) & 7, idx) !=
+            idx = mgr->currentQueueIndex;
+        } while ((unsigned)_InterlockedCompareExchange((volatile long*)&mgr->currentQueueIndex, (idx + 1) & 7, idx) !=
                  idx);
         Struct_1402474c0_ring* ring = (Struct_1402474c0_ring*)((Struct_1402474c0_mgr_el*)mgr)[idx].queueSlot;
         s64 head = 0;
@@ -192,7 +192,7 @@ extern "C" unsigned sub_1402474c0(Struct_140245e00* mgr /* src: GUESS (medium) *
         }
     }
 
-    Struct_1402474c0_ring* ring = (Struct_1402474c0_ring*)((Struct_1402474c0_mgr_el*)mgr)[(((unsigned)ringBias + mgr->unk120) & 7)].queueSlot;
+    Struct_1402474c0_ring* ring = (Struct_1402474c0_ring*)((Struct_1402474c0_mgr_el*)mgr)[(((unsigned)ringBias + mgr->currentQueueIndex) & 7)].queueSlot;
     if (job) {
         while (_InterlockedCompareExchange((volatile long*)&ring->lock, 1, 0))
             Sleep(0);

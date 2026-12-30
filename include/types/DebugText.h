@@ -58,12 +58,12 @@ struct DebugText : public IDebugText {
 
     uint64_t floatingTextList;                // 08  std::uint64_t  // src: FO4_PDB (confidence: high) DebugText::xFloatingTextList (list head cleared at the start of both constructors, the list is the first member)
     uint64_t nodeTextTail;                    // 10  std::uint64_t  // src: GUESS (confidence: medium) (tail of that linked list, updated on unlink in the dtor)
-    uint32_t unk18;                           // 18  std::uint32_t
+    uint32_t floatingTextCount;               // 18  std::uint32_t  // src: GUESS (confidence: medium) (lowered by one for every removed list node)
     unsigned char _pad_1C[0x4];
     uint64_t printData;                       // 20  std::uint64_t  // src: FO4_PDB (confidence: high) DebugText::xPrintData (array walked, freed and emptied by DeleteAllDebugText in both games)
     uint16_t textEntryCount;                  // 28  std::uint16_t  // src: GUESS (confidence: high) (loop bound over the printData array)
     unsigned char _pad_2A[0x6];
-    uint32_t unk30;                           // 30  std::uint32_t
+    uint32_t printDataCount;                  // 30  std::uint32_t  // src: GUESS (confidence: medium) (size of the print data array, limit of every loop)
     unsigned char _pad_34[0x4];
     uint64_t printLock;                       // 38  std::uint64_t  // src: FO4_PDB (confidence: high) DebugText::PrintLock (lock cleared after the print data array is constructed in both games)
     int32_t fontHeight;                       // 40  std::int32_t  // src: FO4_PDB +0x40 (old: unk40)
@@ -106,10 +106,10 @@ struct DebugText : public IDebugText {
 static_assert(sizeof(DebugText) == 0x60, "DebugText layout");
 static_assert(offsetof(DebugText, floatingTextList) == 0x08, "DebugText layout");
 static_assert(offsetof(DebugText, nodeTextTail) == 0x10, "DebugText layout");
-static_assert(offsetof(DebugText, unk18) == 0x18, "DebugText layout");
+static_assert(offsetof(DebugText, floatingTextCount) == 0x18, "DebugText layout");
 static_assert(offsetof(DebugText, printData) == 0x20, "DebugText layout");
 static_assert(offsetof(DebugText, textEntryCount) == 0x28, "DebugText layout");
-static_assert(offsetof(DebugText, unk30) == 0x30, "DebugText layout");
+static_assert(offsetof(DebugText, printDataCount) == 0x30, "DebugText layout");
 static_assert(offsetof(DebugText, printLock) == 0x38, "DebugText layout");
 static_assert(offsetof(DebugText, fontHeight) == 0x40, "DebugText layout");
 static_assert(offsetof(DebugText, height) == 0x44, "DebugText layout");

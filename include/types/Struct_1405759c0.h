@@ -13,7 +13,7 @@ struct Struct_1405759c0 {
     int64_t unk00;                            // 00  std::int64_t
     uint32_t unk08;                           // 08  std::uint32_t
     unsigned char _pad_C[0x4];
-    int64_t unk10;                            // 10  std::int64_t
+    int64_t managedObject;                    // 10  std::int64_t  // src: GUESS (confidence: low) (object handle passed with the object interface)
     unsigned char _pad_18[0x10];
     double unk28;                             // 28
 };
@@ -21,5 +21,5 @@ struct Struct_1405759c0 {
 static_assert(sizeof(Struct_1405759c0) == 0x30, "Struct_1405759c0 layout");
 static_assert(offsetof(Struct_1405759c0, unk00) == 0x00, "Struct_1405759c0 layout");
 static_assert(offsetof(Struct_1405759c0, unk08) == 0x08, "Struct_1405759c0 layout");
-static_assert(offsetof(Struct_1405759c0, unk10) == 0x10, "Struct_1405759c0 layout");
+static_assert(offsetof(Struct_1405759c0, managedObject) == 0x10, "Struct_1405759c0 layout");
 static_assert(offsetof(Struct_1405759c0, unk28) == 0x28, "Struct_1405759c0 layout");

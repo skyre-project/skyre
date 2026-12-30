@@ -11,14 +11,14 @@ extern "C" char IsLeapYear_bd660(int v);  // 140dbd660
 
 extern "C" int sub_140dbdbe0(Struct_140dba5c0* self) {
     int base = self->unk94;
-    unsigned int unk88 = (unsigned int)self->unk88 - (unsigned int)base;
-    int unk90 = self->unk90;
-    s64 unk80 = (long long)self->unk80 - (long long)base;
+    unsigned int unk88 = (unsigned int)self->localTimeOfDayMs - (unsigned int)base;
+    int unk90 = self->localDayOfYear;
+    s64 unk80 = (long long)self->localTimeMs - (long long)base;
     int unk8C = self->unk8C;
     self->unk70 = unk88;
     self->unk68 = unk80;
-    self->unk78 = unk90;
-    self->unk74 = unk8C;
+    self->gmtDayOfYear = unk90;
+    self->gmtYear = unk8C;
     if (unk88 <= 0x5265BFFu)
         return (char)((char)base);
     s64 m = 0x31B5D43BLL * (long long)(int)(unk88 + 0x337F9800u);
@@ -26,7 +26,7 @@ extern "C" int sub_140dbdbe0(Struct_140dba5c0* self) {
     int q = hi >> 24;
     int dayShift = (int)((unsigned int)q >> 31) - 10 + q;
     int unk78 = unk90 + dayShift;
-    self->unk78 = unk78;
+    self->gmtDayOfYear = unk78;
     self->unk70 = unk88 - 0x5265C00u * (unsigned int)dayShift;
     int lim;
     if (unk8C % 4 || (unk8C == 100 * (unk8C / 100) && unk8C != 400 * (unk8C / 400)))
@@ -35,15 +35,15 @@ extern "C" int sub_140dbdbe0(Struct_140dba5c0* self) {
         lim = 0x16E;
     if (unk78 < lim) {
         if (unk78 < 0) {
-            self->unk74 = unk8C - 1;
+            self->gmtYear = unk8C - 1;
             char r = IsLeapYear_bd660(unk8C - 1);
-            self->unk78 = unk78 + (unsigned char)r;
+            self->gmtDayOfYear = unk78 + (unsigned char)r;
             return (char)(r);
         }
         return (char)((char)lim);
     }
     char r = IsLeapYear_bd660(unk8C);
-    self->unk74 = unk8C + 1;
-    self->unk78 = unk78 - (unsigned char)r - 0x16D;
+    self->gmtYear = unk8C + 1;
+    self->gmtDayOfYear = unk78 - (unsigned char)r - 0x16D;
     return (char)((char)(unk8C + 1));
 }

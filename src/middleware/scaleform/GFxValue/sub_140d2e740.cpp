@@ -205,7 +205,7 @@ LABEL_10:
         if (local) {
             GASValue_assign((unsigned char*)local, (unsigned char*)valueAddr);
         } else {
-            char* targetInterface = (char*)&((GFxASCharacter*)(*(void**)&self->Target))->unk98;
+            char* targetInterface = (char*)&((GFxASCharacter*)(*(void**)&self->Target))->objectInterface;
             char flag = 0;
             ((void (*)(void*, void*, void*, long long, char*))(*(void**)(*(char**)targetInterface + 0x18)))(targetInterface, self, path, valueAddr, &flag);
         }

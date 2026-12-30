@@ -15,7 +15,7 @@ typedef long long (*Slot6Fn)(void* self);
 }
 
 extern "C" long long sub_140c31f70(hkpMapPointsToSubShapeContactMgr* self /* src: GUESS (high) */) {
-    void* inner = self->unk18;
+    void* inner = self->contactMgr;
     void** vtable = *(void***)inner;
     return ((Slot6Fn)vtable[0x30 / 8])(inner);
 }

@@ -1103,14 +1103,14 @@ long long RaceSexMenu::sub_14096c340(unsigned index /* src: GUESS (low) */, unsi
     Struct_14096cbd0* presetList = (Struct_14096cbd0*)RaceSexMenu_FindNthEntryByByte_73930(raceData, tintSet, fieldA, 0);  // src: GUESS (low)
     if (tintMask) {
         if (presetList) {
-            unsigned count = presetList->unk30;  // src: GUESS (low)
+            unsigned count = presetList->colorCount;  // src: GUESS (low)
             if (count) {
-                if (presetList->unk48) {
+                if (presetList->alphaCount) {
                     unsigned idx1 = (count <= index) ? count - 1 : index;  // clamp to last valid entry (src: GUESS (low))
-                    tintMask->color = ((Struct_14096c340_idx1*)(((char**)presetList->unk20)[idx1]))->color;
-                    unsigned count2 = presetList->unk48;  // src: GUESS (low)
+                    tintMask->color = ((Struct_14096c340_idx1*)(((char**)presetList->colors)[idx1]))->color;
+                    unsigned count2 = presetList->alphaCount;  // src: GUESS (low)
                     unsigned idx2 = (count2 <= index) ? count2 - 1 : index;  // clamp to last valid entry (src: GUESS (low))
-                    tintMask->alpha = ((unsigned*)presetList->unk38)[idx2];
+                    tintMask->alpha = ((unsigned*)presetList->alphas)[idx2];
                 }
             }
         }
@@ -1299,9 +1299,9 @@ void* RaceSexMenu::SetSliderValue_14096cbd0(float rangeValue /* src: GUESS (medi
         if (lim <= clampVal)
             clampVal = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(lim), _mm_set_ss(1.0f)));
         unsigned idx = clampVal;  // src: GUESS (low)
-        if (idx < table->unk48 && idx < table->unk30) {
-            loRec->alpha = ((unsigned*)table->unk38)[(size_t)idx];
-            loRec->color = *(unsigned*)(((char**)table->unk20)[(size_t)idx] + 0x30);
+        if (idx < table->alphaCount && idx < table->colorCount) {
+            loRec->alpha = ((unsigned*)table->alphas)[(size_t)idx];
+            loRec->color = *(unsigned*)(((char**)table->colors)[(size_t)idx] + 0x30);
         }
     }
     char* slotBlock = *(char**)((char*)this + (size_t)this->sex * 0x18 + 0x140);  // src: GUESS (low)
@@ -1338,16 +1338,16 @@ char* RaceSexMenu::SetEntryValue(unsigned int index /* src: GUESS (medium) */, u
         Struct_14096cbd0* lookup = (Struct_14096cbd0*)RaceSexMenu_FindNthEntryByByte_73930(race, (unsigned)raceIndex, formKey, (unsigned)slot);  // src: GUESS (low)
         RaceSexTintMaskEntry* pairSlot = (RaceSexTintMaskEntry*)g_pPlayer->GetTintMask(formKey, (unsigned)slot);  // src: GUESS (low)
         if (pairSlot && lookup) {
-            unsigned int countA = lookup->unk30;  // src: GUESS (low)
-            if (countA && lookup->unk48) {
+            unsigned int countA = lookup->colorCount;  // src: GUESS (low)
+            if (countA && lookup->alphaCount) {
                 unsigned long long index0 = index;  // src: GUESS (low)
                 if (countA <= index) index0 = countA - 1;
-                int pairValue = ((Struct_14096cdc0_index0*)(((char**)lookup->unk20)[index0]))->color;  // src: GUESS (low)
+                int pairValue = ((Struct_14096cdc0_index0*)(((char**)lookup->colors)[index0]))->color;  // src: GUESS (low)
                 unsigned long long index1 = index;  // src: GUESS (low)
                 pairSlot->color = pairValue;
-                unsigned int countB = lookup->unk48;  // src: GUESS (low)
+                unsigned int countB = lookup->alphaCount;  // src: GUESS (low)
                 if (countB <= index) index1 = countB - 1;
-                pairSlot->alpha = ((unsigned int*)lookup->unk38)[index1];
+                pairSlot->alpha = ((unsigned int*)lookup->alphas)[index1];
             }
         }
     }
@@ -1745,7 +1745,7 @@ have_npc:
             Struct_14096cbd0* t = (Struct_14096cbd0*)RaceSexMenu_FindNthEntryByByte_73930((TESForm*)prace, ((int (*)(char* a))Actor_GetSex)((char*)g_pPlayer), type, 0);
             float colMax;
             if (t)
-                colMax = (float)(unsigned long long)(unsigned)((int)t->unk30 - 1);
+                colMax = (float)(unsigned long long)(unsigned)((int)t->colorCount - 1);
             else
                 colMax = 0.0f;
             RaceSexMenu_FindTintIndex(this, npc, type, &fA, &fB);

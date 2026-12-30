@@ -544,7 +544,7 @@ unsigned int BSPathBuilder::BuildPathFromNavMeshSearchGoal(unsigned int goalInde
         }
     }
 
-    if (((unsigned char)goal->unk2B & 2) == 0 && this->solution->isIncomplete == 0) {
+    if (((unsigned char)goal->locationFlags & 2) == 0 && this->solution->isIncomplete == 0) {
         NullPathBuilderTracker* msg = (NullPathBuilderTracker*)this->GetNullPathTracker();  // src: GUESS (confidence: low) (read off the code: msg -> NullPathBuilderTracker)
         IPathBuilderTracker_Error(msg, "Could not find a valid goal triangle for the search");
         return 2;

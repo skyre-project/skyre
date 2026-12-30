@@ -1271,7 +1271,7 @@ void BSScript__Stack::DumpDebugInfo(BSScript__ErrorLogger* out /* src: GUESS (me
     ScrapFixedStrArray arr;
     BSScript_Stack_ConvertToStackTrace(self, (char*)&arr.s);
 
-    unsigned long long frame = (unsigned long long)self->unk60;  // src: GUESS (medium)
+    unsigned long long frame = (unsigned long long)self->topFrame;  // src: GUESS (medium)
     SmartPtr_14149fc70 sp;
     volatile Struct_14149fc70_frameObj* frameObj = nullptr;  // src: GUESS (medium)
     FixedStr source(InputEvent_QUserEvent_7eed0());
@@ -1334,14 +1334,14 @@ void BSScript__Stack::DumpDebugInfo(BSScript__ErrorLogger* out /* src: GUESS (me
         unsigned int varCount = ((Struct_14149fc70_frame*)frame)->variableCount;  // src: GUESS (medium)
         unsigned int rangeStart = 0;  // src: GUESS (medium)
         bool rangeHit = false;  // src: GUESS (medium)
-        unsigned int rangeCount = self->unk50;  // src: GUESS (medium)
+        unsigned int rangeCount = self->pageCount;  // src: GUESS (medium)
         unsigned int nextRange;  // src: GUESS (medium)
         if (rangeCount) {
             do {
                 if (rangeHit) break;
-                char* rangeBase = (char*)&self->unk20;  // src: GUESS (medium)
-                if (self->unk18 >= 0) {
-                    rangeBase = (char*)self->unk20;
+                char* rangeBase = (char*)&self->pages;  // src: GUESS (medium)
+                if (self->pageCapacity >= 0) {
+                    rangeBase = (char*)self->pages;
                 }
                 unsigned int* rangeHdr = *(unsigned int**)(rangeBase + 16ULL * rangeStart);  // src: GUESS (medium)
                 if (frame >= (unsigned long long)(rangeHdr + 1) && frame < (unsigned long long)((char*)rangeHdr + *rangeHdr + 4)) {
@@ -1357,12 +1357,12 @@ void BSScript__Stack::DumpDebugInfo(BSScript__ErrorLogger* out /* src: GUESS (me
 
         for (unsigned int j = 0; j < varCount; ++j) {
             unsigned int searchIdx = rangeStart;  // src: GUESS (medium)
-            unsigned int rangeCount2 = self->unk50;  // src: GUESS (medium)
+            unsigned int rangeCount2 = self->pageCount;  // src: GUESS (medium)
             bool need_search = true;
             if (rangeStart < rangeCount2) {
-                char* rangeBase2 = (char*)&self->unk20;  // src: GUESS (medium)
-                if (self->unk18 >= 0) {
-                    rangeBase2 = (char*)self->unk20;
+                char* rangeBase2 = (char*)&self->pages;  // src: GUESS (medium)
+                if (self->pageCapacity >= 0) {
+                    rangeBase2 = (char*)self->pages;
                 }
                 unsigned int* rangeHdr2 = *(unsigned int**)(rangeBase2 + 16ULL * rangeStart);  // src: GUESS (medium)
                 if (frame >= (unsigned long long)(rangeHdr2 + 1) && frame < (unsigned long long)((char*)rangeHdr2 + *rangeHdr2 + 4)) {
@@ -1376,9 +1376,9 @@ void BSScript__Stack::DumpDebugInfo(BSScript__ErrorLogger* out /* src: GUESS (me
                 if (rangeCount2) {
                     do {
                         if (hit2) break;
-                        char* rangeBase3 = (char*)&self->unk20;  // src: GUESS (medium)
-                        if (self->unk18 >= 0) {
-                            rangeBase3 = (char*)self->unk20;
+                        char* rangeBase3 = (char*)&self->pages;  // src: GUESS (medium)
+                        if (self->pageCapacity >= 0) {
+                            rangeBase3 = (char*)self->pages;
                         }
                         unsigned int* rangeHdr3 = *(unsigned int**)(rangeBase3 + 16ULL * searchIdx);  // src: GUESS (medium)
                         if (frame >= (unsigned long long)(rangeHdr3 + 1) && frame < (unsigned long long)((char*)rangeHdr3 + *rangeHdr3 + 4)) {
@@ -1393,8 +1393,8 @@ void BSScript__Stack::DumpDebugInfo(BSScript__ErrorLogger* out /* src: GUESS (me
                 }
             }
 
-            int flag = self->unk18;  // src: GUESS (medium)
-            char** rangesSlot = (char**)&self->unk20;  // src: GUESS (medium)
+            int flag = self->pageCapacity;  // src: GUESS (medium)
+            char** rangesSlot = (char**)&self->pages;  // src: GUESS (medium)
             char* rangesBase = (char*)rangesSlot;  // src: GUESS (medium)
             if (flag >= 0) {
                 rangesBase = *rangesSlot;
@@ -1403,28 +1403,28 @@ void BSScript__Stack::DumpDebugInfo(BSScript__ErrorLogger* out /* src: GUESS (me
             while (1) {
                 char** slotA = rangesSlot;  // src: GUESS (medium)
                 if (flag >= 0) {
-                    slotA = (char**)self->unk20;
+                    slotA = (char**)self->pages;
                 }
                 if ((unsigned long long)addr + 0x10 <= *(unsigned int*)slotA[2 * searchIdx]) {
                     break;
                 }
                 char** slotB = rangesSlot;  // src: GUESS (medium)
                 if (flag >= 0) {
-                    slotB = (char**)self->unk20;
+                    slotB = (char**)self->pages;
                 }
                 unsigned int rangeLo = *(unsigned int*)slotB[2 * searchIdx];  // src: GUESS (medium)
                 char** slotC = rangesSlot;  // src: GUESS (medium)
                 if (flag >= 0) {
-                    slotC = (char**)self->unk20;
+                    slotC = (char**)self->pages;
                 }
                 addr += *(unsigned int*)((char*)&slotC[2 * searchIdx] + 8) - rangeLo;
                 ++searchIdx;
                 if (flag >= 0) {
-                    rangesSlot = (char**)&self->unk20;
+                    rangesSlot = (char**)&self->pages;
                 }
             }
             if (flag >= 0) {
-                rangesSlot = (char**)self->unk20;
+                rangesSlot = (char**)self->pages;
             }
             BSScript_Variable_CastToString((unsigned*)(rangesSlot[2 * searchIdx] + (unsigned long long)addr + 4), varText, 0x3D8, 1, 0);
 
@@ -1498,7 +1498,7 @@ void BSScript__Stack::DumpBaseDebugInfo(BSScript__ErrorLogger* arkErrorLogger /*
     crt_sprintf_s_18990(buffer, 0x400, "Dumping stack %d:", stack->unk80);
     arkErrorLogger->RecordError(buffer, 0);
 
-    crt_sprintf_s_18990(buffer, 0x400, "\tFrame count: %d (Page count: %d)", (unsigned int)stack->unk58, stack->unk50);
+    crt_sprintf_s_18990(buffer, 0x400, "\tFrame count: %d (Page count: %d)", (unsigned int)stack->unk58, stack->pageCount);
     arkErrorLogger->RecordError(buffer, 0);
 
     const char* freezeState = g_pszInvalidFreezeState;  // src: GUESS (medium) (freeze state label, default case)

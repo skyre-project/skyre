@@ -6,28 +6,28 @@
 extern "C" GMemoryHeap* DAT_143275ae0;
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140e2b410(Struct_140e279d0* self /* src: GUESS (medium) */, Struct_140e279d0* a2, size_t newCount /* src: GUESS (medium) */) {
-    void* p = self->unk00;
+    void* p = self->lineStyles;
     size_t capacity;
     if (newCount) {
         void* mm = GMemory_pGlobalHeap;
         capacity = (newCount + 3) & ~(size_t)3;
         if (p) {
-            self->unk00 = ((GMemoryHeap*)mm)->vtbl->Realloc((GMemoryHeap*)mm, p, capacity << 5);
-            self->unk10 = (void*)capacity;
+            self->lineStyles = ((GMemoryHeap*)mm)->vtbl->Realloc((GMemoryHeap*)mm, p, capacity << 5);
+            self->capacity = (void*)capacity;
             return;
         }
         unsigned flag = 0x103;
-        self->unk00 = ((GMemoryHeap*)mm)->vtbl->Alloc_A((GMemoryHeap*)mm, capacity << 5, &flag);
-        self->unk10 = (void*)capacity;
+        self->lineStyles = ((GMemoryHeap*)mm)->vtbl->Alloc_A((GMemoryHeap*)mm, capacity << 5, &flag);
+        self->capacity = (void*)capacity;
         return;
     }
     capacity = 0;
     if (p) {
         void* mm = GMemory_pGlobalHeap;
         ((GMemoryHeap*)mm)->vtbl->Free((GMemoryHeap*)mm, p);
-        self->unk00 = 0;
-        self->unk10 = 0;
+        self->lineStyles = 0;
+        self->capacity = 0;
         return;
     }
-    self->unk10 = (void*)capacity;
+    self->capacity = (void*)capacity;
 }

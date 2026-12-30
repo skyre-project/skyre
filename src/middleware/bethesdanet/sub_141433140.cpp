@@ -190,11 +190,11 @@ extern "C" void sub_141433140(Struct_141433140_a1* self /* src: GUESS (medium) *
         ScopedTaskPtr task(pendingTask, &bnet_DeleteObject_09e30);
         Struct_1412dd9e0* stateTable = (Struct_1412dd9e0*)*(uintptr_t*)&self->stateTable;
         if (stateTable) {
-            void* cs1 = &(*(unsigned char*)&stateTable->unk10);
+            void* cs1 = &(*(unsigned char*)&stateTable->queues);
             ((LockFn)bnet_CriticalSection_Lock)(cs1);
             void* cs2 = &(*(unsigned char*)&stateTable->unk50);
             ((LockFn)bnet_CriticalSection_Lock)(cs2);
-            uintptr_t lockedState = (uintptr_t)stateTable + ((intptr_t)stateTable->unk08 << 6);
+            uintptr_t lockedState = (uintptr_t)stateTable + ((intptr_t)stateTable->activeQueueIndex << 6);
             ((LockFn)bnet_CriticalSection_Lock)((void*)(lockedState + 0x10));
 
             __int64* vec = (__int64*)(lockedState + 0x38);

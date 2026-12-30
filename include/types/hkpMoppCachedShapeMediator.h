@@ -43,10 +43,10 @@ struct hkpMoppCachedShapeMediator : public hkpMoppMediator {
 
     // flat union member was: const hkpMoppCachedShapeMediator_vtbl* vtbl;  // classhdr: vtable access
 
-    void* unk10;                              // 10
+    void* childBounds;                        // 10  // src: GUESS (confidence: medium) (per child minimum and maximum on each axis)
     uint32_t unk18;                           // 18
-    uint32_t unk1C;                           // 1C
-    void* unk20;                              // 20
+    uint32_t childBoundsCapacity;             // 1C  // src: GUESS (confidence: medium) (masked capacity used to free the bounds array)
+    void* shapeContainer;                     // 20  // src: GUESS (confidence: medium) (container passed in, asked for its child shapes)
     uint32_t unk28;                           // 28
     unsigned char _pad_2C[0x4];
 };
@@ -54,8 +54,8 @@ struct hkpMoppCachedShapeMediator : public hkpMoppMediator {
 static_assert(sizeof(hkpMoppCachedShapeMediator) == 0x30, "hkpMoppCachedShapeMediator layout");
 static_assert(offsetof(hkpMoppCachedShapeMediator, memSizeAndFlags) == 0x08, "hkpMoppCachedShapeMediator layout");
 static_assert(offsetof(hkpMoppCachedShapeMediator, referenceCount) == 0x0A, "hkpMoppCachedShapeMediator layout");
-static_assert(offsetof(hkpMoppCachedShapeMediator, unk10) == 0x10, "hkpMoppCachedShapeMediator layout");
+static_assert(offsetof(hkpMoppCachedShapeMediator, childBounds) == 0x10, "hkpMoppCachedShapeMediator layout");
 static_assert(offsetof(hkpMoppCachedShapeMediator, unk18) == 0x18, "hkpMoppCachedShapeMediator layout");
-static_assert(offsetof(hkpMoppCachedShapeMediator, unk1C) == 0x1C, "hkpMoppCachedShapeMediator layout");
-static_assert(offsetof(hkpMoppCachedShapeMediator, unk20) == 0x20, "hkpMoppCachedShapeMediator layout");
+static_assert(offsetof(hkpMoppCachedShapeMediator, childBoundsCapacity) == 0x1C, "hkpMoppCachedShapeMediator layout");
+static_assert(offsetof(hkpMoppCachedShapeMediator, shapeContainer) == 0x20, "hkpMoppCachedShapeMediator layout");
 static_assert(offsetof(hkpMoppCachedShapeMediator, unk28) == 0x28, "hkpMoppCachedShapeMediator layout");

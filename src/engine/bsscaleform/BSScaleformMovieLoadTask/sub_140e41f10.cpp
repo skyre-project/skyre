@@ -216,7 +216,7 @@ extern "C" GFxTextFormatRecord* sub_140e41f10(ScaleformStyledTextBuffer* text /*
                 styledRun = (Struct_140e42450*)&it;
                 it.fmt = 0;
             }
-            GFxTextFormatRecord* unk18 = (GFxTextFormatRecord*)styledRun->unk18;
+            GFxTextFormatRecord* unk18 = (GFxTextFormatRecord*)styledRun->format;
             if (unk18) {
                 if (runCount++) {
                     TF T;
@@ -234,7 +234,7 @@ extern "C" GFxTextFormatRecord* sub_140e41f10(ScaleformStyledTextBuffer* text /*
                     assignTF(L, (char*)unk18);
                 }
             }
-            remaining -= (long long)styledRun->unk10;
+            remaining -= (long long)styledRun->length;
             if (it.idx < 0 || (unsigned long long)it.idx >= it.runs[1]) {
                 it.pos = it.str[1];
             } else {

@@ -141,11 +141,11 @@ __int64 BSPathingNode::Write(PathingStreamSaveGame* arStream /* name src: FO4_PD
     arStream->DoWrite_1(self->unk38);
     arStream->DoWrite_1(self->unk3C);
     arStream->DoWrite_1(self->unk40);
-    MovementMessage* child = self->unk30;  // src: GUESS (medium) child object at +0x30
+    MovementMessage* child = self->message;  // src: GUESS (medium) child object at +0x30
     if (child) {
         unsigned int count = (*(unsigned int(__fastcall**)(void*))(*(char**)child + 0x8))(child);  // src: GUESS (medium) item count from child
         arStream->DoWrite_4(count);
-        MovementMessage* child2 = self->unk30;  // src: GUESS (low) reloaded child, passed to save
+        MovementMessage* child2 = self->message;  // src: GUESS (low) reloaded child, passed to save
         return (*(__int64(__fastcall**)(void*, void*))(*(char**)child2 + 0x10))(child2, arStream);
     }
     return arStream->DoWrite_4(0);
@@ -161,13 +161,13 @@ Struct_1411b6600* BSPathingNode::Copy() {
     if (!copy)
         return nullptr;
     BSPathingLocation_ctor_b6600(copy, src);  // src: GUESS (low)
-    copy->unk30 = (MovementMessageActivateDoor*)src->actionAtNode;
+    copy->actionAtNode = (MovementMessageActivateDoor*)src->actionAtNode;
     Opaque_141203c80_refPtr* shared = (Opaque_141203c80_refPtr*)src->actionAtNode;  // src: GUESS (low)
     if (shared)
         _InterlockedIncrement((volatile long*)((Struct_141203f70_shared*)shared)->unk08);  // refcount at +8
-    copy->unk38 = src->unk38;
-    copy->unk3C = src->unk3C;
-    copy->unk40 = src->unk40;
+    copy->tangentX = src->unk38;
+    copy->tangentY = src->unk3C;
+    copy->tangentZ = src->unk40;
     return copy;  // src: GUESS (low)
 }
 

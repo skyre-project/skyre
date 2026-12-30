@@ -165,23 +165,23 @@ extern "C" void sub_140292990(Struct_140291f50* self /* src: GUESS (medium) */, 
             }
         }
 
-        LockGuard lg((volatile unsigned long*)&self->unk90[0]);
+        LockGuard lg((volatile unsigned long*)&self->lock[0]);
 
         unsigned gridHash;
         BSCRC32_CRC_4Bytes(&gridHash, key);
-        Entry24* gridBuckets = (Entry24*)self->unkF0;
+        Entry24* gridBuckets = (Entry24*)self->gridTableEntries;
         if (gridBuckets) {
-            Entry24* e = gridBuckets + (gridHash & (self->unkD4 - 1));
+            Entry24* e = gridBuckets + (gridHash & (self->gridTableCapacity - 1));
             if (e->next != nullptr) {
                 Entry24* prev = nullptr;
                 while (e->key != key) {
                     prev = e;
                     e = e->next;
-                    if (e == (Entry24*)self->unkE0)
+                    if (e == (Entry24*)self->gridTableChainEnd)
                         goto done;
                 }
                 Entry24* nxt = e->next;
-                Entry24* sentinel2 = (Entry24*)self->unkE0;
+                Entry24* sentinel2 = (Entry24*)self->gridTableChainEnd;
                 if (nxt == sentinel2) {
                     if (prev)
                         prev->next = sentinel2;
@@ -200,7 +200,7 @@ extern "C" void sub_140292990(Struct_140291f50* self /* src: GUESS (medium) */, 
                     }
                     nxt->next = nullptr;
                 }
-                ++self->unkD8;
+                ++self->gridTableFreeCount;
 
                 unsigned refListHash;
                 BSCRC32_CRC_4Bytes(&refListHash, key);

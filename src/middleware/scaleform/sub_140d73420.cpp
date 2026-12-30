@@ -114,7 +114,7 @@ extern "C" void sub_140d73420(GLongFormatter* longFmt /* src: GUESS (medium) */,
 
         if (isdigit(*tok)) {
             StrView sv = {tok, i};
-            GNumericBase_ReadPrintFormat(&longFmt->unk20, &sv);
+            GNumericBase_ReadPrintFormat(&longFmt->formatFlags, &sv);
         } else {
             switch (*tok) {
             case ' ':
@@ -123,33 +123,33 @@ extern "C" void sub_140d73420(GLongFormatter* longFmt /* src: GUESS (medium) */,
             case '-':
             case '.': {
                 StrView sv = {tok, i};
-                GNumericBase_ReadPrintFormat(&longFmt->unk20, &sv);
+                GNumericBase_ReadPrintFormat(&longFmt->formatFlags, &sv);
                 break;
             }
             case 'b':
                 if (strncmp(tok, "base", 4) == 0) {
                     int v = G_ReadInteger(&cur, 10, ':');
-                    longFmt->unk30 &= 0xFFFFFFE0u;
-                    longFmt->unk30 |= (v & 0x1F);
+                    longFmt->radix &= 0xFFFFFFE0u;
+                    longFmt->radix |= (v & 0x1F);
                 }
                 break;
             case 'o': {
-                longFmt->unk30 &= 0xFFFFFFE8u;
-                longFmt->unk30 |= 8u;
+                longFmt->radix &= 0xFFFFFFE8u;
+                longFmt->radix |= 8u;
                 size_t len = find_colon(cur.data, cur.size);
                 StrView sv = {cur.data, len};
-                GNumericBase_ReadPrintFormat(&longFmt->unk20, &sv);
+                GNumericBase_ReadPrintFormat(&longFmt->formatFlags, &sv);
                 break;
             }
             case 'x':
-                longFmt->unk26 &= ~1u;
+                longFmt->isUpperCase &= ~1u;
                 // fallthrough
             case 'X': {
-                longFmt->unk30 &= 0xFFFFFFF0u;
-                longFmt->unk30 |= 0x10u;
+                longFmt->radix &= 0xFFFFFFF0u;
+                longFmt->radix |= 0x10u;
                 size_t len = find_colon(cur.data, cur.size);
                 StrView sv = {cur.data, len};
-                GNumericBase_ReadPrintFormat(&longFmt->unk20, &sv);
+                GNumericBase_ReadPrintFormat(&longFmt->formatFlags, &sv);
                 break;
             }
             case 's':
@@ -172,8 +172,8 @@ extern "C" void sub_140d73420(GLongFormatter* longFmt /* src: GUESS (medium) */,
                             ++len;
                         } while (len < rem_len);
                         if (len) {
-                            uint8_t diff = ((uint8_t)longFmt->unk25 ^ (uint8_t)*rem_ptr) & 0x7F;
-                            *(uint8_t*)&longFmt->unk25 ^= diff;
+                            uint8_t diff = ((uint8_t)longFmt->separatorAndSign ^ (uint8_t)*rem_ptr) & 0x7F;
+                            *(uint8_t*)&longFmt->separatorAndSign ^= diff;
                         }
                     }
                     if (rem_len < len)

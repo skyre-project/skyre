@@ -28,12 +28,12 @@ struct GVClass_141a3af00 {
     const GVClass_141a3af00_vtbl* vtbl;
     };
     unsigned char _pad_8[0x8];
-    uint32_t unk10;                           // 10
+    uint32_t refCount;                        // 10  // src: GUESS (confidence: medium) (masked count raised when the object is kept)
     unsigned char _pad_14[0xC];
     void* unk20;                              // 20
 };
 
 static_assert(sizeof(GVClass_141a3af00) == 0x28, "GVClass_141a3af00 layout");
 static_assert(offsetof(GVClass_141a3af00, __vftable) == 0x00, "GVClass_141a3af00 layout");
-static_assert(offsetof(GVClass_141a3af00, unk10) == 0x10, "GVClass_141a3af00 layout");
+static_assert(offsetof(GVClass_141a3af00, refCount) == 0x10, "GVClass_141a3af00 layout");
 static_assert(offsetof(GVClass_141a3af00, unk20) == 0x20, "GVClass_141a3af00 layout");

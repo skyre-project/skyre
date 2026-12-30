@@ -8,7 +8,7 @@ extern "C" long long BSScaleformImageLoader_LoadProtocolImage(void* self, void* 
 
 // body: MUDCRAB (unmapped/support/Obj117b390.cpp)
 extern "C" void sub_14117b390(Struct_14117acc0* container /* src: GUESS (low) */, Struct_14117acc0* otherContainer /* src: GUESS (low) */) {
-    Struct_14117ae60* header = (Struct_14117ae60*)container->unk00;  // src: GUESS (medium) header block holding count and capacity
+    Struct_14117ae60* header = (Struct_14117ae60*)container->table;  // src: GUESS (medium) header block holding count and capacity
     if (!header) {
         BSScaleformImageLoader_LoadProtocolImage(container, otherContainer, 8);
         return;

@@ -18,11 +18,11 @@ struct Struct_140588720 {
     uint64_t unk38;                           // 38  std::uint64_t
     unsigned char _pad_40[0x48];
     uint8_t unk88[40];                        // 88  std::uint8_t [0x28]
-    uint32_t unkB0;                           // B0  std::uint32_t
-    uint32_t unkB4;                           // B4  std::uint32_t
-    uint64_t unkB8;                           // B8  std::uint64_t
+    uint32_t contentKind;                     // B0  std::uint32_t  // src: GUESS (confidence: medium) (first number of the content id used for lookup)
+    uint32_t hasInnerFolder;                  // B4  std::uint32_t  // src: GUESS (confidence: medium) (second number of the content id used for lookup)
+    uint64_t contentName;                     // B8  std::uint64_t  // src: GUESS (confidence: medium) (first text of the content id used for lookup)
     unsigned char _pad_C0[0x8];
-    uint64_t unkC8;                           // C8  std::uint64_t
+    uint64_t contentPath;                     // C8  std::uint64_t  // src: GUESS (confidence: medium) (second text of the content id used for lookup)
     unsigned char _pad_D0[0xB];
     uint8_t unkDB;                            // DB  std::uint8_t
     uint8_t unkDC;                            // DC  std::uint8_t
@@ -46,10 +46,10 @@ static_assert(offsetof(Struct_140588720, unk08) == 0x08, "Struct_140588720 layou
 static_assert(offsetof(Struct_140588720, unk18) == 0x18, "Struct_140588720 layout");
 static_assert(offsetof(Struct_140588720, unk38) == 0x38, "Struct_140588720 layout");
 static_assert(offsetof(Struct_140588720, unk88) == 0x88, "Struct_140588720 layout");
-static_assert(offsetof(Struct_140588720, unkB0) == 0xB0, "Struct_140588720 layout");
-static_assert(offsetof(Struct_140588720, unkB4) == 0xB4, "Struct_140588720 layout");
-static_assert(offsetof(Struct_140588720, unkB8) == 0xB8, "Struct_140588720 layout");
-static_assert(offsetof(Struct_140588720, unkC8) == 0xC8, "Struct_140588720 layout");
+static_assert(offsetof(Struct_140588720, contentKind) == 0xB0, "Struct_140588720 layout");
+static_assert(offsetof(Struct_140588720, hasInnerFolder) == 0xB4, "Struct_140588720 layout");
+static_assert(offsetof(Struct_140588720, contentName) == 0xB8, "Struct_140588720 layout");
+static_assert(offsetof(Struct_140588720, contentPath) == 0xC8, "Struct_140588720 layout");
 static_assert(offsetof(Struct_140588720, unkDB) == 0xDB, "Struct_140588720 layout");
 static_assert(offsetof(Struct_140588720, unkDC) == 0xDC, "Struct_140588720 layout");
 static_assert(offsetof(Struct_140588720, unkDD) == 0xDD, "Struct_140588720 layout");

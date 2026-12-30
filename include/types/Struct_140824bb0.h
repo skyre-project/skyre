@@ -11,12 +11,12 @@
 
 struct Struct_140824bb0 {
     unsigned char _pad_0[0x4];
-    float unk04;                              // 04
-    float unk08;                              // 08
-    float unk0C;                              // 0C
+    float initialAmount;                      // 04  // src: GUESS (confidence: low) (compared with the remaining amount to see if nothing was spent)
+    float remainingAmount;                    // 08  // src: GUESS (confidence: medium) (budget left, costs are subtracted from it)
+    float maxAmount;                          // 0C  // src: GUESS (confidence: low) (scaled by the maximum factor and compared with the cost)
 };
 
 static_assert(sizeof(Struct_140824bb0) == 0x10, "Struct_140824bb0 layout");
-static_assert(offsetof(Struct_140824bb0, unk04) == 0x04, "Struct_140824bb0 layout");
-static_assert(offsetof(Struct_140824bb0, unk08) == 0x08, "Struct_140824bb0 layout");
-static_assert(offsetof(Struct_140824bb0, unk0C) == 0x0C, "Struct_140824bb0 layout");
+static_assert(offsetof(Struct_140824bb0, initialAmount) == 0x04, "Struct_140824bb0 layout");
+static_assert(offsetof(Struct_140824bb0, remainingAmount) == 0x08, "Struct_140824bb0 layout");
+static_assert(offsetof(Struct_140824bb0, maxAmount) == 0x0C, "Struct_140824bb0 layout");

@@ -11,8 +11,8 @@
 
 struct Struct_140d7fde0 {
     unsigned char _pad_0[0x10];
-    void* unk10;                              // 10
-    uint64_t unk18;                           // 18  std::uint64_t
+    void* nextFree;                           // 10  // src: GUESS (confidence: medium) (start of the free memory, moved on by each allocation)
+    uint64_t freeBytes;                       // 18  std::uint64_t  // src: GUESS (confidence: medium) (remaining memory, lowered by each allocation)
     unsigned char _pad_20[0x18];
     void* unk38;                              // 38  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
     unsigned char _pad_40[0x14];
@@ -24,8 +24,8 @@ struct Struct_140d7fde0 {
 };
 
 static_assert(sizeof(Struct_140d7fde0) == 0x118, "Struct_140d7fde0 layout");
-static_assert(offsetof(Struct_140d7fde0, unk10) == 0x10, "Struct_140d7fde0 layout");
-static_assert(offsetof(Struct_140d7fde0, unk18) == 0x18, "Struct_140d7fde0 layout");
+static_assert(offsetof(Struct_140d7fde0, nextFree) == 0x10, "Struct_140d7fde0 layout");
+static_assert(offsetof(Struct_140d7fde0, freeBytes) == 0x18, "Struct_140d7fde0 layout");
 static_assert(offsetof(Struct_140d7fde0, unk38) == 0x38, "Struct_140d7fde0 layout");
 static_assert(offsetof(Struct_140d7fde0, unk54) == 0x54, "Struct_140d7fde0 layout");
 static_assert(offsetof(Struct_140d7fde0, unkD4) == 0xD4, "Struct_140d7fde0 layout");

@@ -18,7 +18,7 @@ extern "C" void sub_140cf6830(void* /*unused*/, Struct_1405759c0* tag, int* obj)
     case 6:
     case 7: {
         Struct_140cf58e0* p = (Struct_140cf58e0*)GASObjectInterface_ToASObject_14790(obj);
-        p->unk10 = ((int)p->unk10 + 1U) & 0x8fffffff;
+        p->refCount = ((int)p->refCount + 1U) & 0x8fffffff;
         break;
     }
     case 8:

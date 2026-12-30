@@ -19,9 +19,9 @@ extern "C" bool sub_140ebb1f0(Struct_140ebb1f0_holder* holder /* src: GUESS (low
     if (!self)
         return true;
     // Busy while the last entry in the list is still positive
-    if (self->unk10) {
-        uint32_t count = self->unk28;  // src: GUESS (medium)
-        u64* last = (u64*)(count ? ((int64_t*)(*(char**)&self->unk18) + (count - 1)) : nullptr);  // src: GUESS (medium)
+    if (self->jobCount) {
+        uint32_t count = self->syncCounterCount;  // src: GUESS (medium)
+        u64* last = (u64*)(count ? ((int64_t*)(*(char**)&self->syncCounters) + (count - 1)) : nullptr);  // src: GUESS (medium)
         if ((int64_t)(*last) > 0)
             return false;
     }

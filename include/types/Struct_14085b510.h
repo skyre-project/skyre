@@ -11,14 +11,14 @@
 
 struct Struct_14085b510 {
     unsigned char _pad_0[0x8];
-    void* unk08;                              // 08
+    void* sectors;                            // 08  // src: GUESS (confidence: medium) (array of reserved angle sectors around the target)
     uint32_t unk10;                           // 10  std::uint32_t
     unsigned char _pad_14[0x4];
-    uint32_t unk18;                           // 18  std::uint32_t
+    uint32_t sectorCount;                     // 18  std::uint32_t  // src: GUESS (confidence: medium) (number of sectors, one means the full circle)
     unsigned char _pad_1C[0x4];
 };
 
 static_assert(sizeof(Struct_14085b510) == 0x20, "Struct_14085b510 layout");
-static_assert(offsetof(Struct_14085b510, unk08) == 0x08, "Struct_14085b510 layout");
+static_assert(offsetof(Struct_14085b510, sectors) == 0x08, "Struct_14085b510 layout");
 static_assert(offsetof(Struct_14085b510, unk10) == 0x10, "Struct_14085b510 layout");
-static_assert(offsetof(Struct_14085b510, unk18) == 0x18, "Struct_14085b510 layout");
+static_assert(offsetof(Struct_14085b510, sectorCount) == 0x18, "Struct_14085b510 layout");

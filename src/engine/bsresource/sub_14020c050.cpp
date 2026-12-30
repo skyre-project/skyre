@@ -50,7 +50,7 @@ extern "C" void sub_14020c320(void*, void*);
 extern "C" void BSFixedString_Release(void*);  // 140eb1100
 
 extern "C" unsigned long long sub_14020c050(Struct_14020c050_self* self, Struct_140152b50* obj) {
-    volatile long* flagWord = (volatile long*)&obj->unk0C;  // src: GUESS (medium)
+    volatile long* flagWord = (volatile long*)&obj->refCountAndState;  // src: GUESS (medium)
     long flags = *flagWord;  // src: GUESS (medium)
     long pendingFlags = 0;  // src: GUESS (medium)
     long expected;  // src: GUESS (medium)
@@ -64,14 +64,14 @@ extern "C" unsigned long long sub_14020c050(Struct_14020c050_self* self, Struct_
                 if (((flags - 0x10000000) & 0xefffffff) != 0) break;
                 flags = _InterlockedCompareExchange(flagWord, 0xf0000000, flags);
                 if (flags == expected) {
-                    unsigned long long blockAddr = (unsigned long long)obj->unk10;  // src: GUESS (medium)
+                    unsigned long long blockAddr = (unsigned long long)obj->openContext;  // src: GUESS (medium)
                     unsigned int retries = 0;  // src: GUESS (medium)
                     unsigned long long poolBase = (unsigned long long)((Struct_14020c050_self_2*)self)->requestPool;  // src: GUESS (medium)
-                    obj->unk10 = 0;
+                    obj->openContext = 0;
                     if (blockAddr && blockAddr >= poolBase && blockAddr < poolBase + 0x6000) {
                         BSFixedString_Release((void*)&((BSResourceOpenContext*)blockAddr)->blockData);
                         unsigned long long ringSlot = poolBase + 8ull * (unsigned int)_InterlockedExchangeAdd((volatile long*)&((Struct_14020b8d0_a0*)poolBase)->unk8000, 1);  // src: GUESS (medium)
-                        while (_InterlockedCompareExchange64((volatile long long*)&((Struct_14020c050_base*)ringSlot)->unk6000, blockAddr, 0)) {
+                        while (_InterlockedCompareExchange64((volatile long long*)&((Struct_14020c050_base*)ringSlot)->freeBlocks, blockAddr, 0)) {
                             unsigned long sleepMs;  // src: GUESS (medium)
                             if (retries >= 10000) {
                                 sleepMs = 1;
@@ -119,8 +119,8 @@ extern "C" unsigned long long sub_14020c050(Struct_14020c050_self* self, Struct_
             if (loopOk) break;
         }
     }
-    BSResourceOpenContext* block = (BSResourceOpenContext*)obj->unk10;  // src: GUESS (medium)
-    obj->unk10 = 0;
+    BSResourceOpenContext* block = (BSResourceOpenContext*)obj->openContext;  // src: GUESS (medium)
+    obj->openContext = 0;
     int finalizeOk = sub_14020bed0(self, obj, (const char*)block->blockData, block, state);  // src: GUESS (medium)
     BSResource_EntryDB_FreeLoadRequest(((Struct_14020c050_self_2*)self)->requestPool, (unsigned long long)block);
     if (finalizeOk) {

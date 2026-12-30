@@ -29,13 +29,13 @@ __forceinline unsigned int rd(char** t, unsigned int i) {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" float sub_140e1ac20(GFxFontDataCompactedSwf* self, unsigned int idx) {
-    if (idx == 0xFFFFFFFFu || idx >= self->unk60)
+    if (idx == 0xFFFFFFFFu || idx >= self->glyphCount)
         return 512.0f;
 
     Rec r;
-    r.q = (long long)self->unk58;
+    r.q = (long long)self->fontBytes;
     char** t = (char**)((Struct_140e1ac20_q*)r.q)->unk18;
-    unsigned int entryOffset = self->unk64 + idx * 8;
+    unsigned int entryOffset = self->glyphTableOffset + idx * 8;
 
     unsigned int w = rd(t, entryOffset + 7);
     w = (w << 8) | rd(t, entryOffset + 6);
@@ -51,5 +51,5 @@ extern "C" float sub_140e1ac20(GFxFontDataCompactedSwf* self, unsigned int idx) 
         h = (h << 8) | rd(t, entryOffset + 2);
         maxX = h;
     }
-    return ((float)(maxX - minX) * 1024.0f) / (float)(long long)self->unk8C;
+    return ((float)(maxX - minX) * 1024.0f) / (float)(long long)self->unitsPerEm;
 }

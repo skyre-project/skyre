@@ -13,16 +13,16 @@ struct Struct_140bb8930 {
     unsigned char _pad_0[0x18];
     void* unk18;                              // 18
     unsigned char _pad_20[0x10];
-    int32_t unk30;                            // 30  std::int32_t
+    int32_t boneCount;                        // 30  std::int32_t  // src: GUESS (confidence: medium) (limit of the bone index, sizes the pose memory)
     unsigned char _pad_34[0x4];
     void* unk38;                              // 38  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
     unsigned char _pad_40[0x20];
-    int32_t unk60;                            // 60  std::int32_t
+    int32_t floatSlotCount;                   // 60  std::int32_t  // src: GUESS (confidence: medium) (number of float slots, sizes the pose memory)
     unsigned char _pad_64[0x4];
 };
 
 static_assert(sizeof(Struct_140bb8930) == 0x68, "Struct_140bb8930 layout");
 static_assert(offsetof(Struct_140bb8930, unk18) == 0x18, "Struct_140bb8930 layout");
-static_assert(offsetof(Struct_140bb8930, unk30) == 0x30, "Struct_140bb8930 layout");
+static_assert(offsetof(Struct_140bb8930, boneCount) == 0x30, "Struct_140bb8930 layout");
 static_assert(offsetof(Struct_140bb8930, unk38) == 0x38, "Struct_140bb8930 layout");
-static_assert(offsetof(Struct_140bb8930, unk60) == 0x60, "Struct_140bb8930 layout");
+static_assert(offsetof(Struct_140bb8930, floatSlotCount) == 0x60, "Struct_140bb8930 layout");

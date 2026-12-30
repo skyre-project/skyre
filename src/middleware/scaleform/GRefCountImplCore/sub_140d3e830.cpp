@@ -352,13 +352,13 @@ extern "C" GFxMovieRoot* sub_140d3e830(GFxMovieRoot* self, Struct_140d51380* mem
         GASGlobalContext* reloadedGlobalContext = self->pGlobalContext;
         valueHolder->unk00 = 0;
         valueHolder->unk08 = 0;
-        valueHolder->unk10 = 0;
-        valueHolder->unk18 = 0;
+        valueHolder->strings = 0;
+        valueHolder->stringCapacity = 0;
         valueHolder->unk20 = 0;
         Struct_140d3e830_v37* emptyNode = (Struct_140d3e830_v37*)*(char**)&reloadedGlobalContext->Builtins;
         valueHolder->unk28 = emptyNode;
         ++emptyNode->RefCount;
-        valueHolder->unk30 = 0;
+        valueHolder->stringCount = 0;
     }
     self->pRetValHolder = valueHolder;
 

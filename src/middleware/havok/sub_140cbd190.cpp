@@ -5,7 +5,7 @@ extern "C" void hkDataObject_Value_asInt(char* a);  // 140c5abd0
 extern "C" void hkClassMember_setEnumValue(char* a, int* b, int c);  // 140ab10d0
 
 extern "C" int sub_140cbd190(void* unusedArg /* src: GUESS (low) */, int* memberAddress, Struct_140cbaa00* object /* src: GUESS (low) */, char* valueHandle /* src: GUESS (high) */) {
-    unsigned char t = object->unk18;
+    unsigned char t = object->memberType;
     if (t != 0x18 && t != 0x1F)
         return 1;
     if (object->unk10) {

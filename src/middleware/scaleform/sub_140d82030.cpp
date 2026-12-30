@@ -7,28 +7,28 @@
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void sub_140d82030(Struct_140d81970* self /* src: GUESS (medium) */, unsigned long long heapOwner /* src: GUESS (low) */, unsigned long long capacity /* src: GUESS (low) */) {
-    unsigned long long unk00 = self->unk00;
+    unsigned long long unk00 = self->items;
     if (capacity == 0) {
         if (unk00) {
             void* mm = GMemory_pGlobalHeap;
             ((GMemoryHeap*)mm)->vtbl->Free((GMemoryHeap*)mm, (void*)(unk00));
-            self->unk00 = 0;
-            self->unk10 = 0;
+            self->items = 0;
+            self->capacity = 0;
             return;
         }
-        self->unk10 = 0;
+        self->capacity = 0;
         return;
     }
     unsigned long long unk10 = (capacity + 3) & ~3ULL;
     unsigned long long byteCount = 8 * unk10;
     if (unk00) {
         void* mm = GMemory_pGlobalHeap;
-        self->unk00 = (unsigned long long)((GMemoryHeap*)mm)->vtbl->Realloc((GMemoryHeap*)mm, (void*)unk00, byteCount);
-        self->unk10 = unk10;
+        self->items = (unsigned long long)((GMemoryHeap*)mm)->vtbl->Realloc((GMemoryHeap*)mm, (void*)unk00, byteCount);
+        self->capacity = unk10;
         return;
     }
     int allocInfo = 0x108;
     void* mm = GMemory_pGlobalHeap;
-    self->unk00 = (unsigned long long)((GMemoryHeap*)mm)->vtbl->AllocAutoHeap_E((GMemoryHeap*)mm, (const void*)heapOwner, byteCount, &allocInfo);
-    self->unk10 = unk10;
+    self->items = (unsigned long long)((GMemoryHeap*)mm)->vtbl->AllocAutoHeap_E((GMemoryHeap*)mm, (const void*)heapOwner, byteCount, &allocInfo);
+    self->capacity = unk10;
 }

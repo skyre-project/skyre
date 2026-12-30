@@ -216,9 +216,9 @@ void ActorPackage::Clear(Actor* arg /* src: GUESS (low) */) {
     args.first = arg;
     args.second = self;
     BGSTypedItem* info = 0;  // src: GUESS (medium) owner notification info
-    if (self->unk10) info = (BGSTypedItem*)((void* (*)(void*))(*(const ActorPackageData_vtbl**)self->unk10)->GetProcedureExecState)(self->unk10);
+    if (self->packageData) info = (BGSTypedItem*)((void* (*)(void*))(*(const ActorPackageData_vtbl**)self->packageData)->GetProcedureExecState)(self->packageData);
     ActorPackage_ClearPackage(self, info, &args);
-    if (self->unk10) ((ActorPackageData*)self->unk10)->ClearProcedureExecState();
+    if (self->packageData) ((ActorPackageData*)self->packageData)->ClearProcedureExecState();
     ActorPackage_SetPackageData(self, 0);
     // reset cached state: 0x18 = idle, 0x1c = -1, 0x20 = -1.0f, 0x24..0x2b = 0
     self->packageStartTime = 0xbf800000;
@@ -343,17 +343,17 @@ unsigned int ActorPackage::ApplyFlagOverrides(void* mask__p) {
     Struct_1406e0db0* self /* src: GUESS (medium) */ = (Struct_1406e0db0*)this;
     Struct_1406e0db0_mask* mask /* src: GUESS (medium) */ = (Struct_1406e0db0_mask*)mask__p;
     Struct_1406e0db0_source* source = (Struct_1406e0db0_source*)self->unk08;  // src: GUESS (medium) (record pointer at +8)
-    self->unk24 = source->packageFlags;
-    self->unk28 = source->packageWordFlags;
+    self->packageFlags = source->packageFlags;
+    self->packageWordFlags = source->packageWordFlags;
     unsigned int result = TESPackage_QMaxSpeed(source);  // src: GUESS (low) (return value reused as flag byte)
     self->unk2B = result;
     if (mask) {
         // mask clears then sets flag bits in the copied fields
-        self->unk24 &= ~mask->clearFlags;
-        self->unk28 &= (unsigned short)~mask->clearWordFlags;
-        self->unk24 |= mask->setFlags;
+        self->packageFlags &= ~mask->clearFlags;
+        self->packageWordFlags &= (unsigned short)~mask->clearWordFlags;
+        self->packageFlags |= mask->setFlags;
         result = mask->setWordFlags;
-        self->unk28 |= (unsigned short)result;
+        self->packageWordFlags |= (unsigned short)result;
         if ((mask->setFlags & 0x2000) != 0) {
             result = mask->maxSpeed;
             self->unk2B = result;

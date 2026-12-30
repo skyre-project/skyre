@@ -820,9 +820,9 @@ void TESForm::RemoveFromDataStructures(bool force /* src: GUESS (medium) */) {
         Struct_14036efb0* m = (Struct_14036efb0*)TESForm_pAllForms;  // src: GUESS (medium) -- form-ID map
         unsigned h;  // src: GUESS (medium) -- hash of the form ID
         BSCRC32_CRC_4Bytes(&h, self->formID);
-        Entry* tbl = (Entry*)m->unk28;  // src: GUESS (medium) -- bucket array
+        Entry* tbl = (Entry*)m->buckets;  // src: GUESS (medium) -- bucket array
         if (tbl) {
-            Entry* e = &tbl[(m->unk0C - 1) & h];  // src: GUESS (medium) -- bucket chain cursor
+            Entry* e = &tbl[(m->bucketCount - 1) & h];  // src: GUESS (medium) -- bucket chain cursor
             if (e->next) {
                 for (;;) {
                     if (e->key == self->formID) {
@@ -888,7 +888,7 @@ TESForm* TESForm::DeletingDtor(int flags /* src: GUESS (medium) */) {
         }
         Struct_1401e6d60* instance = (Struct_1401e6d60*)TESForm_pAllFormsByEditorID;  // src: GUESS (medium)
         if (instance) {
-            Struct_1401e7910_entries* entries = (Struct_1401e7910_entries*)instance->unk28;  // src: GUESS (medium)
+            Struct_1401e7910_entries* entries = (Struct_1401e7910_entries*)instance->entries;  // src: GUESS (medium)
             if (entries) {
                 int count = instance->unk0C;  // src: GUESS (medium)
                 if (count) {
@@ -901,12 +901,12 @@ TESForm* TESForm::DeletingDtor(int flags /* src: GUESS (medium) */) {
                         }
                         ++entries;
                     } while (count);
-                    entries = (Struct_1401e7910_entries*)instance->unk28;
+                    entries = (Struct_1401e7910_entries*)instance->entries;
                 }
                 if (MemoryManager_Instance_uiinitFence != 2)
                     MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                 MemoryManager_Instance_cbuffer.Deallocate(entries, false);
-                instance->unk28 = 0;
+                instance->entries = 0;
             }
             instance->unk0C = 0;
             instance->unk10 = 0;
@@ -1330,16 +1330,16 @@ void TESForm::InitGlobalFormTable() {
                     break;
                 capacity *= 2;
             } while (capacity < 0x20);
-            table->unk14 = capacity;
+            table->capacity = capacity;
             table->unk18 = capacity;
             table->unk1C = capacity;
             table->unk20 = BSTScatterTableKernel_QTerminatorAddr_deadbeef_4;
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             Opaque_1402a17c0_entries* entries = (Opaque_1402a17c0_entries*)((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x18ULL * capacity, 0, false);  // src: GUESS (medium)
-            table->unk30 = entries;
+            table->entries = entries;
             if (entries) {
-                int remaining = table->unk14;  // src: GUESS (medium)
+                int remaining = table->capacity;  // src: GUESS (medium)
                 if (remaining) {
                     unsigned long long* entryKey = &((Struct_1402a17c0_entries*)entries)->unk10;  // src: GUESS (medium)
                     do {

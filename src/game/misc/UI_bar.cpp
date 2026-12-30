@@ -42,7 +42,7 @@ char UI_bar::Pick(float* point /* src: GUESS (medium) */, Struct_141606cc0* hitI
         hitInfo->unk0C = index;
     } else {
         hitInfo->unk00 = this;
-        hitInfo->unk14 = this->unk50;
+        hitInfo->unk14 = this->hitId;
     }
     return 1;
 }

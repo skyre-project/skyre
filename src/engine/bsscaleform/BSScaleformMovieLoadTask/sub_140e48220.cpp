@@ -38,17 +38,17 @@ extern "C" char* GHighlighterPosIterator_add(void*, void*);  // 140e76010
 extern "C" void GFxTextLineBuffer_GlyphIterator_UpdateDesc(void*);  // 140e33f40
 extern "C" void sub_140e48220(Struct_140e2f7d0* self) {
     // self is not typed: the header has no member at +0x94 to access.
-    Struct_140e48220_cursor* cursor = (Struct_140e48220_cursor*)self->unk00;  // src: GUESS (medium)
-    if (cursor && (unsigned long long)cursor < (unsigned long long)self->unk08) {
+    Struct_140e48220_cursor* cursor = (Struct_140e48220_cursor*)self->currentGlyph;  // src: GUESS (medium)
+    if (cursor && (unsigned long long)cursor < (unsigned long long)self->glyphsEnd) {
         unsigned nibbleCount = (((Struct_140e48220_self_2*)self)->pendingAdvance);  // src: GUESS (medium)
         if (nibbleCount == 0) {
             // Latch the count from the record's high nibble field when not yet set.
             nibbleCount = cursor->packedLength >> 12;
             (((Struct_140e48220_self_2*)self)->pendingAdvance) = nibbleCount;
         }
-        self->unk00 = &cursor->nextGlyph;
-        if ((cursor->nextPackedLength & 0xf000) && nibbleCount && GHighlighterPosIterator_IsFinished(&self->unk18) == 0) {
-            GHighlighterPosIterator_add(&self->unk18, (void*)(((Struct_140e48220_self_2*)self)->pendingAdvance));
+        self->currentGlyph = &cursor->nextGlyph;
+        if ((cursor->nextPackedLength & 0xf000) && nibbleCount && GHighlighterPosIterator_IsFinished(&self->highlightIterator) == 0) {
+            GHighlighterPosIterator_add(&self->highlightIterator, (void*)(((Struct_140e48220_self_2*)self)->pendingAdvance));
             // Clear the latched count so the next record re-latches it.
             (((Struct_140e48220_self_2*)self)->pendingAdvance) = 0;
         }

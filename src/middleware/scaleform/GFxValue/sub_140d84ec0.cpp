@@ -46,23 +46,23 @@ extern "C" void GASFunctionRefBase_ForEachChild_GC_15c20(long long pair, long lo
 
 extern "C" void sub_140d84ec0(Struct_140d84db0* object, GRefCountCollector_323* refCountCollector /* src: GUESS (medium) */) {
     GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor((long long)object, refCountCollector);
-    GASFunctionRefBase_ForEachChild_GC_15c20((long long)(&object->unk78), (long long)refCountCollector);
-    GASFunctionRefBase_ForEachChild_GC_15c20((long long)(&object->unk90), (long long)refCountCollector);
-    Struct_140d84ec0_v4* unkA8 = (Struct_140d84ec0_v4*)object->unkA8;
+    GASFunctionRefBase_ForEachChild_GC_15c20((long long)(&object->constructorFunction), (long long)refCountCollector);
+    GASFunctionRefBase_ForEachChild_GC_15c20((long long)(&object->innerConstructor), (long long)refCountCollector);
+    Struct_140d84ec0_v4* unkA8 = (Struct_140d84ec0_v4*)object->interfaces;
     if (unkA8) {
         unsigned long long unk08 = unkA8->count;
         for (unsigned long long i = 0; i < unk08; ++i) {
-            Struct_140d84cf0* listener = (Struct_140d84cf0*)((char**)(*(char**)(object->unkA8)))[i];
+            Struct_140d84cf0* listener = (Struct_140d84cf0*)((char**)(*(char**)(object->interfaces)))[i];
             if (listener) {
-                unsigned int newRefCount = ++listener->unk10;
+                unsigned int newRefCount = ++listener->refCountAndFlags;
                 if ((newRefCount & 0x70000000) != 0) {
                     unsigned int unk10 = newRefCount & 0x8fffffff;
-                    listener->unk10 = unk10;
+                    listener->refCountAndFlags = unk10;
                     if ((unk10 & 0x8000000) != 0) {
-                        ((Struct_140d84ec0_unk18*)listener->unk18)->next = (long long)listener->unk08;
-                        ((Struct_140d84ec0_unk08*)listener->unk08)->prev = (long long)listener->unk18;
-                        *(long long*)&listener->unk18 = (long long)((GRefCountBaseGC_323*)((char*)refCountCollector->pLastPtr->pNext))->pPrev;
-                        listener->unk08 = (char*)refCountCollector->pLastPtr->pNext;
+                        ((Struct_140d84ec0_unk18*)listener->prev)->next = (long long)listener->next;
+                        ((Struct_140d84ec0_unk08*)listener->next)->prev = (long long)listener->prev;
+                        *(long long*)&listener->prev = (long long)((GRefCountBaseGC_323*)((char*)refCountCollector->pLastPtr->pNext))->pPrev;
+                        listener->next = (char*)refCountCollector->pLastPtr->pNext;
                         *(long long*)&((GRefCountBaseGC_323*)((char*)refCountCollector->pLastPtr->pNext))->pPrev = (long long)listener;
                         *(long long*)(char**)&refCountCollector->pLastPtr->pNext = (long long)listener;
                     }

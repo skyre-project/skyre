@@ -24,6 +24,6 @@ struct Opaque_140c5fa60_a2;  // src: SHAPE (opaque placeholder: the pointer is o
 extern "C" float sub_140c5fa60(hkDataObjectDict* self /* src: LE_MAP */, Opaque_140c5fa60_a2* handle /* name src: FO4_PDB */) {
     Out60 o;
     hkDataObjectDict_readAccess(self, &o, handle, 3);
-    char* base = (char*)self->unk18;
+    char* base = (char*)self->memberEntries;
     return ((Struct_140c5fa60_base_el*)base)[(long long)o.v5].unk08;
 }

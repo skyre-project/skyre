@@ -68,7 +68,7 @@ struct RefGuard {
 
 extern "C" void sub_1411f3dd0(Struct_1411f2e50* owner /* src: GUESS (low) */, u64* keyPtr /* src: GUESS (medium) */, CombatPathBuilderT* newValue /* src: GUESS (medium) */) {  // src: GUESS (confidence: low) (read off the code: newValue -> CombatPathBuilderT)
     Struct_140ec3aa0* self = (Struct_140ec3aa0*)owner->impl;  // src: GUESS (medium) (object the lock and table live in)
-    LockGuard lk((char*)&self->unk1090[0]);  // src: GUESS (medium) (scope lock on table)
+    LockGuard lk((char*)&self->requestMapLock[0]);  // src: GUESS (medium) (scope lock on table)
     {
         RefGuard rg;  // src: GUESS (medium) (releases the addref'd value on scope exit)
         rg.p = 0;
@@ -76,9 +76,9 @@ extern "C" void sub_1411f3dd0(Struct_1411f2e50* owner /* src: GUESS (low) */, u6
         unsigned long long key = *keyPtr;  // src: GUESS (high) (lookup key)
         unsigned hash;  // src: GUESS (medium) (bucket hash from sub_140ce25f0)
         BSCRC32_CRC_8Bytes(&hash, key);
-        char* bucket = (char*)self->unk10C0;  // src: GUESS (medium) (bucket array)
+        char* bucket = (char*)self->requestMapEntries;  // src: GUESS (medium) (bucket array)
         if (bucket) {
-            Struct_1411f3dd0_entry* entry = &((Struct_1411f3dd0_entry*)bucket)[(hash & (unsigned)((int)self->unk10A4 - 1))];  // src: GUESS (medium) (chain head)
+            Struct_1411f3dd0_entry* entry = &((Struct_1411f3dd0_entry*)bucket)[(hash & (unsigned)((int)self->requestMapCapacity - 1))];  // src: GUESS (medium) (chain head)
             bool atEnd = entry->next == nullptr;  // src: GUESS (medium) (chain terminator check)
             while (!atEnd) {
                 if (entry->key == key) {
@@ -95,7 +95,7 @@ extern "C" void sub_1411f3dd0(Struct_1411f2e50* owner /* src: GUESS (low) */, u6
                     break;
                 }
                 entry = (Struct_1411f3dd0_entry*)entry->next;
-                atEnd = (char*)entry == (char*)self->unk10B0;
+                atEnd = (char*)entry == (char*)self->requestMapSentinel;
             }
         }
     }

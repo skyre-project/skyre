@@ -534,7 +534,7 @@ void ArchiveManager::AddToFileList(Struct_140eb3600* nodeList /* src: GUESS (med
         strcpy_s(dirBuf, 0x104, sourcePath);
         Struct_1401f2c80* lastSep = (Struct_1401f2c80*)crt_strrchr_a97fe(dirBuf, 0x5c);  // src: GUESS (medium)
         if (lastSep)
-            lastSep->unk01 = 0;
+            lastSep->textAfterSeparator = 0;
         if (flagMask == 0xFFFF)
             flagMask = ArchiveManager_GetArchiveTypeFromFileExtension_b7230(normalizedBase);  // GetFileTypeFromExtension
         void** matches = 0;  // src: GUESS (medium)
@@ -546,10 +546,10 @@ void ArchiveManager::AddToFileList(Struct_140eb3600* nodeList /* src: GUESS (med
         if (nodeList) {
             do {
                 unsigned step = nodeCount + 1;  // src: GUESS (low)
-                if (!node->unk00)
+                if (!node->fileName)
                     step = nodeCount;
                 nodeCount = step;
-                node = (Struct_140eb3600*)node->unk08;
+                node = (Struct_140eb3600*)node->next;
             } while (node);
         }
         unsigned handlerCount = ((Struct_140eb5d20_DAT_1433016c8*)(*(char**)&ArchiveManager_pArchiveList))->unk10;  // src: GUESS (medium)

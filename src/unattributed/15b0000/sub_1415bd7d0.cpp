@@ -14,8 +14,8 @@ extern "C" void sub_1415bd7d0(MarketplaceContentEntry* self /* src: GUESS (mediu
         if (!tagStr || !*tagStr)
             tagStr = str_AchievementTag;  // fall back to the default tag when interning gives nothing
         AddUniqueStringToVector(self, tagStr);
-        self->unkE4 = enable;
+        self->isAchievementFriendly = enable;
     } else {
-        self->unkE4 = 0;
+        self->isAchievementFriendly = 0;
     }
 }

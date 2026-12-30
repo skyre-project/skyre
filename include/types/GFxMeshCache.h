@@ -19,25 +19,25 @@ struct GFxMeshCache {
     GFxMeshCache* LimHandler_CachePtr;        // 28  // src: SCALEFORM_SDK +0x28 (old: unk28)
     int32_t NumMeshes;                        // 30  // src: SCALEFORM_SDK +0x30 (old: unk30)
     int32_t NumStrokes;                       // 34  // src: SCALEFORM_SDK +0x34 (old: unk34)
-    void* unk38;                              // 38
-    void* unk40;                              // 40
-    uint32_t unk48;                           // 48
+    void* firstMeshSetPage;                   // 38  // src: GUESS (confidence: medium) (first page of cached mesh sets, freed along the page chain)
+    void* lastMeshSetPage;                    // 40  // src: GUESS (confidence: medium) (new pages are chained behind it, new sets come from it)
+    uint32_t meshSetPageUsed;                 // 48  // src: GUESS (confidence: medium) (entries used in the last page, new page when full)
     unsigned char _pad_4C[0x4];
-    void* unk50;                              // 50
+    void* freeMeshSets;                       // 50  // src: GUESS (confidence: medium) (deleted mesh sets are pushed here and reused)
     void* unk58;                              // 58
     void* FrameQueue;                         // 60  // src: SCALEFORM_SDK +0x60 (old: unk60)
-    void* unk68;                              // 68
+    void* frameQueueTail;                     // 68  // src: GUESS (confidence: medium) (other link of the frame queue head, drained from here)
     void* CacheQueue;                         // 70  // src: SCALEFORM_SDK +0x70 (old: unk70)
-    void* unk78;                              // 78
-    void* unk80;                              // 80
-    void* unk88;                              // 88
-    uint32_t unk90;                           // 90
+    void* cacheQueueTail;                     // 78  // src: GUESS (confidence: medium) (other link of the cache queue head, walked until the head)
+    void* firstBagPage;                       // 80  // src: GUESS (confidence: medium) (first page of mesh set bags)
+    void* lastBagPage;                        // 88  // src: GUESS (confidence: medium) (new bag pages are chained behind it)
+    uint32_t bagPageUsed;                     // 90  // src: GUESS (confidence: medium) (bags used in the last page, new page when full)
     unsigned char _pad_94[0x4];
-    void* unk98;                              // 98
+    void* freeBags;                           // 98  // src: GUESS (confidence: medium) (released bags are pushed here and reused)
     void* unkA0;                              // A0
-    void* unkA8;                              // A8
+    void* killList;                           // A8  // src: GUESS (confidence: medium) (bags of destroyed shapes wait here until cleared)
     void* unkB0;                              // B0
-    unsigned char unkB8[0x8];                 // B8
+    unsigned char lock[0x8];                  // B8  // src: GUESS (confidence: medium) (entered and left as critical section)
     unsigned char _pad_C0[0x20];
     int32_t NumLockedFrames;                  // E0  // src: SCALEFORM_SDK +0xE0 (old: unkE0)
     int32_t LockedFrame;                      // E4  // src: SCALEFORM_SDK +0xE4 (old: unkE4)
@@ -55,12 +55,12 @@ static_assert(offsetof(GFxMeshCache, LimHandler) == 0x20, "GFxMeshCache layout")
 static_assert(offsetof(GFxMeshCache, LimHandler_CachePtr) == 0x28, "GFxMeshCache layout");
 static_assert(offsetof(GFxMeshCache, NumMeshes) == 0x30, "GFxMeshCache layout");
 static_assert(offsetof(GFxMeshCache, NumStrokes) == 0x34, "GFxMeshCache layout");
-static_assert(offsetof(GFxMeshCache, unk50) == 0x50, "GFxMeshCache layout");
+static_assert(offsetof(GFxMeshCache, freeMeshSets) == 0x50, "GFxMeshCache layout");
 static_assert(offsetof(GFxMeshCache, FrameQueue) == 0x60, "GFxMeshCache layout");
-static_assert(offsetof(GFxMeshCache, unk68) == 0x68, "GFxMeshCache layout");
+static_assert(offsetof(GFxMeshCache, frameQueueTail) == 0x68, "GFxMeshCache layout");
 static_assert(offsetof(GFxMeshCache, CacheQueue) == 0x70, "GFxMeshCache layout");
-static_assert(offsetof(GFxMeshCache, unk78) == 0x78, "GFxMeshCache layout");
-static_assert(offsetof(GFxMeshCache, unk98) == 0x98, "GFxMeshCache layout");
+static_assert(offsetof(GFxMeshCache, cacheQueueTail) == 0x78, "GFxMeshCache layout");
+static_assert(offsetof(GFxMeshCache, freeBags) == 0x98, "GFxMeshCache layout");
 static_assert(offsetof(GFxMeshCache, unkB0) == 0xB0, "GFxMeshCache layout");
 static_assert(offsetof(GFxMeshCache, NumLockedFrames) == 0xE0, "GFxMeshCache layout");
 static_assert(offsetof(GFxMeshCache, LockedFrame) == 0xE4, "GFxMeshCache layout");
@@ -68,13 +68,13 @@ static_assert(offsetof(GFxMeshCache, CacheMorph) == 0xE8, "GFxMeshCache layout")
 static_assert(offsetof(GFxMeshCache, CacheScale9Grid) == 0xE9, "GFxMeshCache layout");
 static_assert(offsetof(GFxMeshCache, MeshThrashing) == 0xEC, "GFxMeshCache layout");
 static_assert(offsetof(GFxMeshCache, pSafetyBag) == 0xF0, "GFxMeshCache layout");
-static_assert(offsetof(GFxMeshCache, unk38) == 0x38, "GFxMeshCache layout");
-static_assert(offsetof(GFxMeshCache, unk40) == 0x40, "GFxMeshCache layout");
-static_assert(offsetof(GFxMeshCache, unk48) == 0x48, "GFxMeshCache layout");
+static_assert(offsetof(GFxMeshCache, firstMeshSetPage) == 0x38, "GFxMeshCache layout");
+static_assert(offsetof(GFxMeshCache, lastMeshSetPage) == 0x40, "GFxMeshCache layout");
+static_assert(offsetof(GFxMeshCache, meshSetPageUsed) == 0x48, "GFxMeshCache layout");
 static_assert(offsetof(GFxMeshCache, unk58) == 0x58, "GFxMeshCache layout");
-static_assert(offsetof(GFxMeshCache, unk80) == 0x80, "GFxMeshCache layout");
-static_assert(offsetof(GFxMeshCache, unk88) == 0x88, "GFxMeshCache layout");
-static_assert(offsetof(GFxMeshCache, unk90) == 0x90, "GFxMeshCache layout");
+static_assert(offsetof(GFxMeshCache, firstBagPage) == 0x80, "GFxMeshCache layout");
+static_assert(offsetof(GFxMeshCache, lastBagPage) == 0x88, "GFxMeshCache layout");
+static_assert(offsetof(GFxMeshCache, bagPageUsed) == 0x90, "GFxMeshCache layout");
 static_assert(offsetof(GFxMeshCache, unkA0) == 0xA0, "GFxMeshCache layout");
-static_assert(offsetof(GFxMeshCache, unkA8) == 0xA8, "GFxMeshCache layout");
-static_assert(offsetof(GFxMeshCache, unkB8) == 0xB8, "GFxMeshCache layout");
+static_assert(offsetof(GFxMeshCache, killList) == 0xA8, "GFxMeshCache layout");
+static_assert(offsetof(GFxMeshCache, lock) == 0xB8, "GFxMeshCache layout");

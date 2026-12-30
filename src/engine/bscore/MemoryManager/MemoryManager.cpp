@@ -629,8 +629,8 @@ void MemoryManager::ShutdownGlobalObjectRegistry() {
     SKD_FN(1415e3f40);
     Struct_1415e3d60* tree = (Struct_1415e3d60*)g_pTreeNode;  // src: GUESS (medium)
     if (tree) {
-        long long* node = *(long long**)tree->unk00;  // src: GUESS (medium)
-        if (node != (long long*)tree->unk00) {
+        long long* node = *(long long**)tree->headNode;  // src: GUESS (medium)
+        if (node != (long long*)tree->headNode) {
             do {
                 Struct_1415e3f40_entry* entry = (Struct_1415e3f40_entry*)node[5];  // src: GUESS (medium)
                 if (entry) {
@@ -656,30 +656,30 @@ void MemoryManager::ShutdownGlobalObjectRegistry() {
                     for (node = (long long*)right; !leftmost->isNil; leftmost = (Struct_1415e3f40_leftmost*)leftmost->leftmost)
                         node = (long long*)leftmost;
                 }
-            } while (node != (long long*)tree->unk00);
+            } while (node != (long long*)tree->headNode);
         }
         std_Tree_clear_283a0(tree);
         std_Tree_clear_283a0(tree);
-        operator_delete_sized((void*)tree->unk00, 0x30);
+        operator_delete_sized((void*)tree->headNode, 0x30);
         operator_delete_sized(tree, 0x18);
         g_pTreeNode = 0;
     }
 
     Struct_1415e3f40* blockVec = (Struct_1415e3f40*)g_pStringList;  // src: GUESS (medium)
     if (blockVec) {
-        long long buffer = blockVec->unk00;  // src: GUESS (medium)
+        long long buffer = blockVec->begin;  // src: GUESS (medium)
         int blockIdx = 0;  // src: GUESS (medium)
-        if (((long long)blockVec->unk08 - (long long)blockVec->unk00) >> 3) {
+        if (((long long)blockVec->end - (long long)blockVec->begin) >> 3) {
             long long byteOff = 0;  // src: GUESS (medium)
             do {
-                operator_delete_sized((void*)*(long long*)(byteOff + (long long)blockVec->unk00), 1);
-                buffer = blockVec->unk00;
+                operator_delete_sized((void*)*(long long*)(byteOff + (long long)blockVec->begin), 1);
+                buffer = blockVec->begin;
                 byteOff += 8;
                 ++blockIdx;
-            } while (blockIdx < (unsigned long long)(((long long)blockVec->unk08 - (long long)blockVec->unk00) >> 3));
+            } while (blockIdx < (unsigned long long)(((long long)blockVec->end - (long long)blockVec->begin) >> 3));
         }
         if (buffer) {
-            unsigned long long bufSize = ((long long)blockVec->unk10 - buffer) & 0xfffffffffffffff8ULL;  // src: GUESS (medium)
+            unsigned long long bufSize = ((long long)blockVec->capacityEnd - buffer) & 0xfffffffffffffff8ULL;  // src: GUESS (medium)
             if (bufSize >= 0x1000) {
                 bufSize += 0x27;
                 if ((unsigned long long)(buffer - *(long long*)(buffer - 8) - 8) > 0x1f)
@@ -687,9 +687,9 @@ void MemoryManager::ShutdownGlobalObjectRegistry() {
                 buffer = *(long long*)(buffer - 8);
             }
             operator_delete_sized((void*)buffer, bufSize);
-            blockVec->unk00 = 0;
-            blockVec->unk08 = 0;
-            blockVec->unk10 = 0;
+            blockVec->begin = 0;
+            blockVec->end = 0;
+            blockVec->capacityEnd = 0;
         }
         operator_delete_sized(blockVec, 0x18);
         g_pStringList = 0;

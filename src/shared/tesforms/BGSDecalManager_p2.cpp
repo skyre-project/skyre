@@ -434,7 +434,7 @@ void BGSDecalManager::InitializeSkinnedDecal(Struct_1401ff3d0* entry /* src: GUE
     float posOut[3];  // src: GUESS (low)
     BSTempEffectGeometryDecal* node;  // src: GUESS (medium) (object built from entry; holds the shared handle)
     {
-        Big* m = new Big(entry->unk80, fDecalLifetime_Display, (char*)entry, (void*)ctx, posOut, boundsOut, entry->unk4C, (char*)&entry->unk58, entry->unkB0);  // src: GUESS (medium)
+        Big* m = new Big(entry->unk80, fDecalLifetime_Display, (char*)entry, (void*)ctx, posOut, boundsOut, entry->unk4C, (char*)&entry->rotation, entry->unkB0);  // src: GUESS (medium)
         node = (BSTempEffectGeometryDecal*)m;
     }
     (void)boundsOut;
@@ -444,14 +444,14 @@ void BGSDecalManager::InitializeSkinnedDecal(Struct_1401ff3d0* entry /* src: GUE
     long long ownedRef = (long long)node->queuedDecal;  // src: GUESS (low)
     // entry has a child slot at +0x90; create it on first use and attach to parent
     if ((int)node->numVerts > 0 || ownedRef) {
-        if (!entry->unk90) {
+        if (!entry->decalNode) {
             Mid* o = new Mid(0);  // src: GUESS (medium)
-            entry->unk90 = (NiNode*)o;
-            NiObjectNET_SetName(entry->unk90, (void*)(FixedStrings_GetSingleton() + 0x78));
-            parent->AttachChild(entry->unk90, 1);
+            entry->decalNode = (NiNode*)o;
+            NiObjectNET_SetName(entry->decalNode, (void*)(FixedStrings_GetSingleton() + 0x78));
+            parent->AttachChild(entry->decalNode, 1);
             ++*(int*)&((Struct_1401fee00*)this)->skinnedDecalCount;
         }
-        NiNode* child = entry->unk90;  // src: GUESS (medium)
+        NiNode* child = entry->decalNode;  // src: GUESS (medium)
         if (ownedRef) {
             NiNode* prevChild = node->decalNode;  // src: GUESS (medium)
             if ((char*)prevChild != (char*)child) {
@@ -463,8 +463,8 @@ void BGSDecalManager::InitializeSkinnedDecal(Struct_1401ff3d0* entry /* src: GUE
         } else {
             long long vt = *(long long*)child;  // src: GUESS (low)
             Opaque_140200700_updateArg* updateArg = (Opaque_140200700_updateArg*)node->Get3D();  // src: GUESS (low)
-            ((void (*)(void*, void*, char))((const NiNode_vtbl*)vt)->AttachChild)(entry->unk90, updateArg, 1);
-            NiNode* newChild = entry->unk90;  // src: GUESS (medium)
+            ((void (*)(void*, void*, char))((const NiNode_vtbl*)vt)->AttachChild)(entry->decalNode, updateArg, 1);
+            NiNode* newChild = entry->decalNode;  // src: GUESS (medium)
             char* prevChild = (char*)node->decalNode;  // src: GUESS (medium)
             if (prevChild != (char*)newChild) {
                 if (newChild) _InterlockedIncrement((volatile long*)&newChild->_refCount);

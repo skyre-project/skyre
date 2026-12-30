@@ -10,8 +10,8 @@
 
 
 struct Struct_140e6e410 {
-    void* unk00;                              // 00
+    void* table;                              // 00  // src: GUESS (confidence: medium) (hash table block, replaced on resize and null when empty)
 };
 
 static_assert(sizeof(Struct_140e6e410) == 0x8, "Struct_140e6e410 layout");
-static_assert(offsetof(Struct_140e6e410, unk00) == 0x00, "Struct_140e6e410 layout");
+static_assert(offsetof(Struct_140e6e410, table) == 0x00, "Struct_140e6e410 layout");

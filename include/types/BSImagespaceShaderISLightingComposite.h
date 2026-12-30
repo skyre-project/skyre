@@ -73,7 +73,7 @@ static_assert(offsetof(BSImagespaceShaderISLightingComposite, effectParams) == 0
 static_assert(offsetof(BSImagespaceShaderISLightingComposite, effectTextures) == 0xD0, "BSImagespaceShaderISLightingComposite layout");
 static_assert(offsetof(BSImagespaceShaderISLightingComposite, effectInputs) == 0xE8, "BSImagespaceShaderISLightingComposite layout");
 static_assert(offsetof(BSImagespaceShaderISLightingComposite, effectOutput) == 0x100, "BSImagespaceShaderISLightingComposite layout");
-static_assert(offsetof(BSImagespaceShaderISLightingComposite, unk88) == 0x118, "BSImagespaceShaderISLightingComposite layout");
+static_assert(offsetof(BSImagespaceShaderISLightingComposite, usesDynamicResolution) == 0x118, "BSImagespaceShaderISLightingComposite layout");
 static_assert(offsetof(BSImagespaceShaderISLightingComposite, pad89) == 0x119, "BSImagespaceShaderISLightingComposite layout");
 static_assert(offsetof(BSImagespaceShaderISLightingComposite, pad8A) == 0x11A, "BSImagespaceShaderISLightingComposite layout");
 static_assert(offsetof(BSImagespaceShaderISLightingComposite, pad8C) == 0x11C, "BSImagespaceShaderISLightingComposite layout");

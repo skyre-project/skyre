@@ -219,7 +219,7 @@ extern "C" __int64 sub_14118ee80(Struct_14118ee80_a1* cache /* src: GUESS (mediu
         unsigned long long unk780 = cache->secondCount;
         GArrayDataBase_GPtr_GRenderTarget_Resize(secondArray, secondArray, remaining + unk780);
         Entry2** data = arr2.data;
-        Entry2** cursor = (Entry2**)((unsigned long long)secondArray->unk00 + 8 * unk780);
+        Entry2** cursor = (Entry2**)((unsigned long long)secondArray->items + 8 * unk780);
         if (remaining) {
             do {
                 Entry2* copiedSecond = *data;

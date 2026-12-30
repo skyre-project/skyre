@@ -50,14 +50,14 @@ extern "C" unsigned long DAT_14325a844;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" hkDataArrayImpl* /* src: LE_MAP */ sub_140c64920(hkDataArrayNative* self /* src: GUESS (medium) */, int index /* name src: FO4_PDB */) {
-    char* unk18 = (char*)self->unk18 + (long long)(index * self->unk24);
+    char* unk18 = (char*)self->elements + (long long)(index * self->stride);
     Struct_140c64920_v7* result;
     int unk38;
     if (self->unk3C != 0) {
-        unsigned int unk28 = self->unk28;
+        unsigned int unk28 = self->elementType;
         int elemSize;
         if (unk28 == 0x19)
-            elemSize = hkClass_getObjectSize((char*)self->unk30);
+            elemSize = hkClass_getObjectSize((char*)self->elementClass);
         else
             elemSize = ((Struct_140c64920_ret*)(hkClassMember_getClassMemberTypeProperties((char*)(unsigned long long)unk28)))->elementSize;
         Struct_140c64920_tls* tls = (Struct_140c64920_tls*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -65,9 +65,9 @@ extern "C" hkDataArrayImpl* /* src: LE_MAP */ sub_140c64920(hkDataArrayNative* s
         result = (Struct_140c64920_v7*)(char*)((hkMemoryAllocator*)mm)->blockAlloc(0x40);
         *(unsigned short*)&result->sizeAndRefCount = 0x40;
         int unk3C = self->unk3C;
-        char* unk10 = (char*)self->unk10;
-        char* unk30 = (char*)self->unk30;
-        unsigned int memberType = self->unk28;
+        char* unk10 = (char*)self->world;
+        char* unk30 = (char*)self->elementClass;
+        unsigned int memberType = self->elementType;
         result->sizeAndRefCount = 0xFFFF;
         result->world = unk10;
         result->arraySize = unk3C;
@@ -89,7 +89,7 @@ extern "C" hkDataArrayImpl* /* src: LE_MAP */ sub_140c64920(hkDataArrayNative* s
         *(unsigned short*)&result->sizeAndRefCount = 0x40;
         int unk20 = *((int*)unk18 + 2);
         long long innerArray = *(long long*)unk18;
-        char* unk10 = (char*)self->unk10;
+        char* unk10 = (char*)self->world;
         result->sizeAndRefCount = 0xFFFF;
         result->world = unk10;
         *(long long*)&result->innerArray = innerArray;

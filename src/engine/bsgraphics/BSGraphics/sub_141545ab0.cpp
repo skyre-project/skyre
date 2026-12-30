@@ -118,8 +118,8 @@ extern "C" void sub_141545ab0(Struct_14101e4e0* owner /* src: GUESS (high) */, f
     NiCamera* gs = g_pNiCamera;  // graphics state  // src: GUESS (medium)
     _mm_storeu_ps(out + 20, _mm_setr_ps(gs->viewFrustum.fNear, gs->viewFrustum.fFar, paused, fTAAEffectThreshold_Display));  // +0x4ba
 
-    owner->unk1C = invW;
-    owner->unk20 = invH;
-    owner->unk28 = sy;
-    owner->unk24 = sx;
+    owner->texelWidth = invW;
+    owner->texelHeight = invH;
+    owner->resolutionScaleY = sy;
+    owner->resolutionScaleX = sx;
 }

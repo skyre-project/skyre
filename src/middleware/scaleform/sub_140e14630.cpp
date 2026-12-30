@@ -3,10 +3,10 @@
 #include <windows.h>
 
 extern "C" DWORD sub_140e14630(GMutexImpl* self /* src: GUESS (high) */) {
-    DWORD result = WaitForSingleObject((HANDLE)self->unk00, 0xFFFFFFFF);
+    DWORD result = WaitForSingleObject((HANDLE)self->mutexHandle, 0xFFFFFFFF);
     if (!result) {
-        result = (DWORD)self->unk0C + 1;
-        self->unk0C = result;
+        result = (DWORD)self->lockCount + 1;
+        self->lockCount = result;
     }
     return result;
 }

@@ -36,7 +36,7 @@ struct SynchronizedQueue : public InterfacedClass {
     // flat union member was: const SynchronizedQueue_vtbl* vtbl;           // classhdr: vtable access
 
     uint64_t threadLocalSlots;                // 28  std::uint64_t  // src: GUESS (confidence: medium) (holds the TLS index used to get or create the calling thread's queue)
-    uint32_t unk30;                           // 30  std::uint32_t
+    uint32_t itemCount;                       // 30  std::uint32_t  // src: GUESS (confidence: medium) (counter raised and lowered atomically, has a getter)
     uint32_t queueLock;                       // 34  std::uint32_t  // src: GUESS (confidence: high) (taken as a spin lock around every access to the per thread queue)
 
     // ---- class methods (classhdr.py) ----
@@ -59,5 +59,5 @@ static_assert(offsetof(SynchronizedQueue, queueTail) == 0x10, "SynchronizedQueue
 static_assert(offsetof(SynchronizedQueue, unk18) == 0x18, "SynchronizedQueue layout");
 static_assert(offsetof(SynchronizedQueue, interfaceSlots) == 0x20, "SynchronizedQueue layout");
 static_assert(offsetof(SynchronizedQueue, threadLocalSlots) == 0x28, "SynchronizedQueue layout");
-static_assert(offsetof(SynchronizedQueue, unk30) == 0x30, "SynchronizedQueue layout");
+static_assert(offsetof(SynchronizedQueue, itemCount) == 0x30, "SynchronizedQueue layout");
 static_assert(offsetof(SynchronizedQueue, queueLock) == 0x34, "SynchronizedQueue layout");

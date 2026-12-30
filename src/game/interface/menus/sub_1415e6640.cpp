@@ -97,7 +97,7 @@ extern "C" void sub_1415e6640(UI_bottomBar* self, const char* label, int imageId
     void* block = mmAlloc(0xa8);  // src: GUESS (low)
     if (block) {
         unsigned char allocExtra[16] = {};  // src: GUESS (low)
-        button = (UI_Button3*)UI_Button3_ctor(block, *(void**)self->unk78.data, 0, allocExtra);  // src: GUESS (low)
+        button = (UI_Button3*)UI_Button3_ctor(block, *(void**)self->sizers.data, 0, allocExtra);  // src: GUESS (low)
     } else {
         button = 0;
     }
@@ -201,7 +201,7 @@ extern "C" void sub_1415e6640(UI_bottomBar* self, const char* label, int imageId
         UI_Button3_AddCallback(button, &cbCopy);
     }
     button->unk90 = userValue;
-    void* rootPanel = *(void**)self->unk78.data;  // src: GUESS (high) (owner root that the button is registered with)
+    void* rootPanel = *(void**)self->sizers.data;  // src: GUESS (high) (owner root that the button is registered with)
     (*(void (**)(void*, void*, int, int, int))(*(char**)rootPanel + 0x78))(rootPanel, button, 0, 0x12, (int)off + 0x1e);
     if (cb->impl) {
         (*(void (**)(void*, bool))(cb->impl->vt)->unk20)(cb->impl, (void*)cb->impl != (void*)cb);

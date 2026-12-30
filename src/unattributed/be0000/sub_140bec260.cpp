@@ -82,7 +82,7 @@ extern "C" unsigned char sub_140bec260(Struct_140bca010* key /* src: GUESS (medi
             // Linear probe over existing entries, matching on the 8-byte key at each 0x10-byte slot.
             while (slot == 0xFFFFFFFF) {
                 slot = idx;
-                if ((long long)key->unk00 != ((Struct_140bec260_table_el*)(*(char**)table))[(unsigned int)idx].unk00)
+                if ((long long)key->variableName != ((Struct_140bec260_table_el*)(*(char**)table))[(unsigned int)idx].unk00)
                     slot = 0xFFFFFFFF;
                 idx = (unsigned int)(idx + 1);
                 if ((unsigned int)idx >= count) {

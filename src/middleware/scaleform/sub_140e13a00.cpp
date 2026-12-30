@@ -12,11 +12,11 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void GWaitable_dtor(void** a1);  // 140d74ab0
 
 extern "C" void sub_140e13a00(GVClass_141a3dc40* self) {
-    Struct_140e13690* unk20 = (Struct_140e13690*)self->unk20;
+    Struct_140e13690* unk20 = (Struct_140e13690*)self->mutexState;
     ((void**)self)[0] = DAT_141a3dc40;
     self->unk18 = DAT_141a3dc58;
     if (unk20) {
-        CloseHandle((HANDLE)unk20->unk00);
+        CloseHandle((HANDLE)unk20->handle);
         unk20->unk10 = GAcquireInterface_vftable;
         GMemoryHeap* obj = GMemory_pGlobalHeap;
         obj->vtbl->Free(obj, unk20);

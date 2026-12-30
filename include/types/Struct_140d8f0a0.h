@@ -13,11 +13,11 @@ struct Struct_140d956a0;
 
 struct Struct_140d8f0a0 {
     unsigned char _pad_0[0x10];
-    Struct_140d956a0* unk10;                  // 10
+    Struct_140d956a0* styledText;             // 10  // src: GUESS (confidence: medium) (text whose length limits the cursor position)
     unsigned char _pad_18[0x158];
     uint32_t unk170;                          // 170  std::uint32_t
     unsigned char _pad_174[0xC];
-    Struct_140d8f7e0* unk180;                 // 180
+    Struct_140d8f7e0* editorKit;              // 180  // src: GUESS (confidence: medium) (text editor asked for and given the cursor position)
     unsigned char _pad_188[0x1A];
     uint16_t unk1A2;                          // 1A2  std::uint16_t
     uint16_t unk1A4;                          // 1A4  std::uint16_t
@@ -34,9 +34,9 @@ struct Struct_140d8f0a0 {
 };
 
 static_assert(sizeof(Struct_140d8f0a0) == 0x1D0, "Struct_140d8f0a0 layout");
-static_assert(offsetof(Struct_140d8f0a0, unk10) == 0x10, "Struct_140d8f0a0 layout");
+static_assert(offsetof(Struct_140d8f0a0, styledText) == 0x10, "Struct_140d8f0a0 layout");
 static_assert(offsetof(Struct_140d8f0a0, unk170) == 0x170, "Struct_140d8f0a0 layout");
-static_assert(offsetof(Struct_140d8f0a0, unk180) == 0x180, "Struct_140d8f0a0 layout");
+static_assert(offsetof(Struct_140d8f0a0, editorKit) == 0x180, "Struct_140d8f0a0 layout");
 static_assert(offsetof(Struct_140d8f0a0, unk1A2) == 0x1A2, "Struct_140d8f0a0 layout");
 static_assert(offsetof(Struct_140d8f0a0, unk1A4) == 0x1A4, "Struct_140d8f0a0 layout");
 static_assert(offsetof(Struct_140d8f0a0, unk1A6) == 0x1A6, "Struct_140d8f0a0 layout");

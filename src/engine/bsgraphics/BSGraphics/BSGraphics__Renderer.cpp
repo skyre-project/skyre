@@ -1604,10 +1604,10 @@ void* BSGraphics__Renderer::CreateDynamicLineShape(s64 srcA /* src: GUESS (low) 
 long long BSGraphics__Renderer::DrawDynamicLineShape(Struct_14100bcd0* desc /* src: GUESS (medium) */, unsigned flags /* src: GUESS (low) */, int count /* src: GUESS (low) */) {
     SKD_FN(14100d3f0);
     int renderBits;  // src: GUESS (medium)
-    if ((*(long long*)&g_BSGraphics_SetupRenderPass_qword) == desc->unk10) {
+    if ((*(long long*)&g_BSGraphics_SetupRenderPass_qword) == desc->vertexDesc) {
         renderBits = (*(int*)&g_BSGraphics_RenderLocalMap_pStateCache);
     } else {
-        (*(long long*)&g_BSGraphics_SetupRenderPass_qword) = desc->unk10;
+        (*(long long*)&g_BSGraphics_SetupRenderPass_qword) = desc->vertexDesc;
         renderBits = (*(int*)&g_BSGraphics_RenderLocalMap_pStateCache) | 0x400;
         (*(int*)&g_BSGraphics_RenderLocalMap_pStateCache) |= 0x400;
     }
@@ -1617,7 +1617,7 @@ long long BSGraphics__Renderer::DrawDynamicLineShape(Struct_14100bcd0* desc /* s
     }
     BSGraphics_State_FlushDeferredState(0);
     ((void (*)(void*, void*, int, int))(*(ID3D11DeviceContext_vtbl**)(*(void**)&BSGraphics_pContext))->IASetIndexBuffer)((*(void**)&BSGraphics_pContext), (void*)desc->unk08, 0x39, 0);  // retail: mov rdx,[rbx+8] (the buffer, not its address)
-    long long packedKey = desc->unk10;  // src: GUESS (medium)
+    long long packedKey = desc->vertexDesc;  // src: GUESS (medium)
     // splitlocal_fix: retail stack record rsp+0x68..0x70 {v12 +0x0, v13 +0x4} as ONE object (were separate locals)
     alignas(16) unsigned char slf_v12[0x8 + 0x10];
     using slf_v12_t0 = int;

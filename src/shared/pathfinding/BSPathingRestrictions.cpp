@@ -151,7 +151,7 @@ long long BSPathingRestrictions::Read(PathingStreamLoadGame* src /* src: GUESS (
         Struct_1407bb900* arr = (Struct_1407bb900*)*slot;  // src: GUESS (medium) element array header
         unsigned int wantCount = elemCount;  // src: GUESS (medium)
         if (wantCount) {
-            unsigned int curSize = arr->unk10;  // src: GUESS (medium)
+            unsigned int curSize = arr->count;  // src: GUESS (medium)
             if (wantCount != curSize) {
                 unsigned int capacity = (arr->unk08);  // src: GUESS (medium)
                 if (wantCount > capacity) {
@@ -162,11 +162,11 @@ long long BSPathingRestrictions::Read(PathingStreamLoadGame* src /* src: GUESS (
                         grown = BSTArrayHeapAllocator_Reallocate(arr, wantCount, curSize, 0, 0, 0x24);
                     if (!grown)
                         goto after_resize;
-                    unsigned int curSize2 = arr->unk10;  // src: GUESS (medium)
+                    unsigned int curSize2 = arr->count;  // src: GUESS (medium)
                     BSTArray_ConstructDefaultItems_bb900(arr, curSize2, wantCount - curSize2);
                 } else if (wantCount >= curSize) {
                     unsigned int addCount = wantCount - curSize;  // src: GUESS (medium)
-                    char* elemPtr = (char*)((Struct_141244a20_unk00_el*)arr->unk00)[curSize].unk00;  // src: GUESS (medium) first new element
+                    char* elemPtr = (char*)((Struct_141244a20_unk00_el*)arr->records)[curSize].unk00;  // src: GUESS (medium) first new element
                     if (wantCount != curSize) {
                         char* fieldPtr = elemPtr + 0x14;  // src: GUESS (low)
                         size_t remaining = addCount;  // src: GUESS (medium)
@@ -181,10 +181,10 @@ long long BSPathingRestrictions::Read(PathingStreamLoadGame* src /* src: GUESS (
                         } while (remaining);
                     }
                 }
-                arr->unk10 = wantCount;
+                arr->count = wantCount;
             }
         } else {
-            arr->unk10 = 0;
+            arr->count = 0;
         }
 
     after_resize:

@@ -46,7 +46,7 @@ extern "C" void** sub_140db2da0(GVClass_141a33310* self, GASEnvironment* environ
     ((void**)self)[0] = GASStringObject_vftable;
     self->unk20 = GASStringObject_vftable_GASObjectInterface;
     Struct_140db2da0_v4* unk10 = ((Struct_140db2da0_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->unk10;
-    self->unk68 = unk10;
+    self->stringNode = unk10;
     ++unk10->unk10;
     unsigned long long prototype = GASGlobalContext_GetPrototype((char*)(*(int64_t*)&environment->StringContext_pContext), 3);
     (*(void (**)(void*, char*, unsigned long long))((Struct_140db2da0_unk20*)self->unk20)->unk68)(&self->unk20, (char*)&environment->StringContext_pContext, prototype);

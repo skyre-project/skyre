@@ -18,17 +18,17 @@ void UI_DialogYesNo::Destruct() {
     SKD_FN(1415e8000);
     Struct_1415e8000_embedded* embedded = (Struct_1415e8000_embedded*)&this->unk108;  // src: GUESS (medium) (self+0x108 compared against owned ptr)
     *(char**)this = UI_DialogYesNo_vftable;
-    char* ownedAt140 = (char*)this->unk140;  // src: GUESS (medium) (released via vtbl slot 4)
+    char* ownedAt140 = (char*)this->noHandler;  // src: GUESS (medium) (released via vtbl slot 4)
     if (ownedAt140) {
         bool notEmbedded = (ownedAt140 != (char*)embedded);  // src: GUESS (medium) (flag passed to release)
         (*(void (**)(void*, bool))(*(char**)ownedAt140 + 0x20))(ownedAt140, notEmbedded);
         embedded->unk38 = 0;
     }
-    char* ownedAt100 = (char*)this->unk100;  // src: GUESS (medium) (released via vtbl slot 4)
+    char* ownedAt100 = (char*)this->yesHandler;  // src: GUESS (medium) (released via vtbl slot 4)
     if (ownedAt100) {
         bool notEmbedded = (ownedAt100 != (char*)&this->unkC8);  // src: GUESS (medium) (flag passed to release)
         (*(void (**)(void*, bool))(*(char**)ownedAt100 + 0x20))(ownedAt100, notEmbedded);
-        this->unk100 = 0;
+        this->yesHandler = 0;
     }
     this->UI_Dialog::Destruct();
 }
@@ -42,12 +42,12 @@ UI_DialogYesNo* UI_DialogYesNo::Construct() {
     self->UI_Dialog::Construct();
     (*(void**)self) = UI_DialogYesNo_vftable;
     // Zero the member slots that the base dialog leaves uninitialised.
-    self->unkA8 = 0;
+    self->messageText = 0;
     self->unkB8 = 0;
     self->unkC0 = 0;
-    self->unk100 = 0;
-    ((float*)&self->unk140)[0] = 0.0f;
-    ((float*)&self->unk140)[1] = 0.0f;
+    self->yesHandler = 0;
+    ((float*)&self->noHandler)[0] = 0.0f;
+    ((float*)&self->noHandler)[1] = 0.0f;
     self->unk50 = 7;
     return self;
 }

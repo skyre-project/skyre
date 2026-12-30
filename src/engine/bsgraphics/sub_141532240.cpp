@@ -47,7 +47,7 @@ extern "C" __int64 sub_141532240(Struct_141532240_base* self /* src: GUESS (medi
     s64 result;  // src: GUESS (low)
     Struct_1415312d0* base = (Struct_1415312d0*)self;  // src: GUESS (medium)
     if (g_FunctionSetVolumetricLightingParameters_Execute_flag) {
-        float prevValue = base->unk2C;  // src: GUESS (medium) // value before the reset
+        float prevValue = base->rangeFactor;  // src: GUESS (medium) // value before the reset
         base->unk00 = g_BSShaderManager_Initialize_float_4;
         base->unk04 = g_BSGraphics_VolumetricLightingNoiseBlur_float;
         base->unk08 = g_BSGraphics_VolumetricLightingNoiseBlur_float_2;
@@ -59,10 +59,10 @@ extern "C" __int64 sub_141532240(Struct_141532240_base* self /* src: GUESS (medi
         base->unk20 = g_BSGraphics_VolumetricLightingNoiseBlur_float_8;
         base->unk24 = g_BSGraphics_VolumetricLightingNoiseBlur_float_9;
         base->unk28 = g_BSGraphics_VolumetricLightingNoiseBlur_float_10;
-        base->unk2C = g_BSGraphics_VolumetricLightingNoiseBlur_float_11;
+        base->rangeFactor = g_BSGraphics_VolumetricLightingNoiseBlur_float_11;
         if (prevValue != g_BSGraphics_VolumetricLightingNoiseBlur_float_11) {
             BSGraphics_FillVolumetricLightingNoise(base, (void*)base->unk40, (void*)base->unk78);
-            return BSGraphics_FillVolumetricLightingNoise(base, (void*)base->unk48, (void*)base->unk80);
+            return BSGraphics_FillVolumetricLightingNoise(base, (void*)base->unk48, (void*)base->depthRangeBuffer);
         }
     }
     return result;

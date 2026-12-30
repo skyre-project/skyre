@@ -10,15 +10,15 @@
 
 
 struct Struct_14122edf0 {
-    int32_t unk00;                            // 00  std::int32_t
+    int32_t capacity;                         // 00  std::int32_t  // src: GUESS (confidence: medium) (sign tells if the elements are stored inline or allocated)
     unsigned char _pad_4[0x4];
-    void* unk08;                              // 08
+    void* elements;                           // 08  // src: GUESS (confidence: medium) (inline storage or pointer to the array elements)
     unsigned char _pad_10[0x298];
-    uint32_t unk2A8;                          // 2A8  std::uint32_t
+    uint32_t count;                           // 2A8  std::uint32_t  // src: GUESS (confidence: medium) (set to the new number of elements)
     unsigned char _pad_2AC[0x4];
 };
 
 static_assert(sizeof(Struct_14122edf0) == 0x2B0, "Struct_14122edf0 layout");
-static_assert(offsetof(Struct_14122edf0, unk00) == 0x00, "Struct_14122edf0 layout");
-static_assert(offsetof(Struct_14122edf0, unk08) == 0x08, "Struct_14122edf0 layout");
-static_assert(offsetof(Struct_14122edf0, unk2A8) == 0x2A8, "Struct_14122edf0 layout");
+static_assert(offsetof(Struct_14122edf0, capacity) == 0x00, "Struct_14122edf0 layout");
+static_assert(offsetof(Struct_14122edf0, elements) == 0x08, "Struct_14122edf0 layout");
+static_assert(offsetof(Struct_14122edf0, count) == 0x2A8, "Struct_14122edf0 layout");

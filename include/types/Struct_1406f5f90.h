@@ -12,11 +12,11 @@ struct Struct_1402474c0;
 
 struct Struct_1406f5f90 {
     unsigned char _pad_0[0xC];
-    uint32_t unk0C;                           // 0C  std::uint32_t
+    uint32_t stateAndRefCount;                // 0C  std::uint32_t  // src: GUESS (confidence: medium) (low bits count references, high bits hold load state)
     unsigned char _pad_10[0x18];
-    Struct_1402474c0* unk28;                  // 28  (retail code: Struct_1402474c0)
+    Struct_1402474c0* lipAnim;                // 28  (retail code: Struct_1402474c0)  // src: GUESS (confidence: medium) (lip animation loaded and released by the entry)
 };
 
 static_assert(sizeof(Struct_1406f5f90) == 0x30, "Struct_1406f5f90 layout");
-static_assert(offsetof(Struct_1406f5f90, unk0C) == 0x0C, "Struct_1406f5f90 layout");
-static_assert(offsetof(Struct_1406f5f90, unk28) == 0x28, "Struct_1406f5f90 layout");
+static_assert(offsetof(Struct_1406f5f90, stateAndRefCount) == 0x0C, "Struct_1406f5f90 layout");
+static_assert(offsetof(Struct_1406f5f90, lipAnim) == 0x28, "Struct_1406f5f90 layout");

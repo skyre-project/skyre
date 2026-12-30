@@ -25,9 +25,9 @@ extern "C" void* GASValue_ctor_0b700(char* dst, char* src);  // 140d0b700
 
 extern "C" Struct_140d12190* sub_140d10e80(Struct_140d12190* self /* src: GUESS (medium) */, Struct_140d10e80_a2* object /* src: GUESS (low) */) {
     char* unk10 = (char*)&object->memberValue;
-    self->unk00 = object->nextIndex;
+    self->nextInChain = object->nextIndex;
     Struct_140d10e80_v4* unk08 = (Struct_140d10e80_v4*)object->name;
-    *(void**)&self->unk08 = unk08;
+    *(void**)&self->name = unk08;
     ++unk08->refCount;
     GASValue_ctor_0b700((char*)&self->unk10, unk10);
     self->unk11 = unk10[1];

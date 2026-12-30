@@ -10,12 +10,12 @@
 
 
 struct Struct_1412014f0 {
-    void* unk00;                              // 00
+    void* triangleIndices;                    // 00  // src: GUESS (confidence: medium) (short indices of the navmesh triangles in a grid cell)
     unsigned char _pad_8[0x8];
-    uint32_t unk10;                           // 10  std::uint32_t
+    uint32_t triangleCount;                   // 10  std::uint32_t  // src: GUESS (confidence: medium) (number of triangle indices, compared with the seen list size)
     unsigned char _pad_14[0x4];
 };
 
 static_assert(sizeof(Struct_1412014f0) == 0x18, "Struct_1412014f0 layout");
-static_assert(offsetof(Struct_1412014f0, unk00) == 0x00, "Struct_1412014f0 layout");
-static_assert(offsetof(Struct_1412014f0, unk10) == 0x10, "Struct_1412014f0 layout");
+static_assert(offsetof(Struct_1412014f0, triangleIndices) == 0x00, "Struct_1412014f0 layout");
+static_assert(offsetof(Struct_1412014f0, triangleCount) == 0x10, "Struct_1412014f0 layout");

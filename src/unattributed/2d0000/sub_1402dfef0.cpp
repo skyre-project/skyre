@@ -89,7 +89,7 @@ extern "C" void sub_1402dfef0(TESObjectREFR* self, int* soundHandle /* src: GUES
         topic->NotifyTopicInfoChanged(0, (Opaque_1403f2bb0_topicKey*)&handle, 0);  // src: GUESS (low)
         Struct_14068ddc0* node = (Struct_14068ddc0*)DialogueItem_GetCurrentResponse((long long)entry);  // src: GUESS (medium) entry node
         if (node != 0) {
-            long long soundName = (long long)node->unk18;  // src: GUESS (low) sound name id
+            long long soundName = (long long)node->voicePath;  // src: GUESS (low) sound name id
             if (soundName == 0) {
                 TESForm* formObj = (TESForm*)TESForm_GetFormByNumericID(self->formID);  // src: GUESS (low) form lookup
                 if (formObj != nullptr) {
@@ -102,13 +102,13 @@ extern "C" void sub_1402dfef0(TESObjectREFR* self, int* soundHandle /* src: GUES
             } else {
                 if (descriptor == 0) {
                     descriptor = (Struct_1402dfef0_descriptor*)BGSDefaultObjectManager_GetDefaultObject(0x93);
-                    soundName = (long long)node->unk18;
+                    soundName = (long long)node->voicePath;
                 }
                 char pathBuf[0x108];  // src: GUESS (medium) buffer for resolved sound path
                 char soundDesc[16];  // src: GUESS (medium) sound descriptor buffer
                 long long resolvedPath = BSResource_PrepareName(pathBuf, 0x104, soundName, "sound\\");  // src: GUESS (medium) "sound\\" + name
                 BSResource_ID_ctor(soundDesc, resolvedPath);
-                long long soundId = (long long)node->unk18;  // src: GUESS (medium) sound id for the audio manager
+                long long soundId = (long long)node->voicePath;  // src: GUESS (medium) sound id for the audio manager
                 BSAudioManager* audioMgr = (BSAudioManager*)BSAudioManager_GetSingleton_ca610();  // src: GUESS (high) BSAudioManager::GetSingleton
                 BSAudioManager_GetSoundHandleByFile(audioMgr, soundHandle, soundDesc, 0x90, 0x80, soundId);
                 if (descriptor != 0 && (descriptor->flags & 1) != 0) {
@@ -136,7 +136,7 @@ extern "C" void sub_1402dfef0(TESObjectREFR* self, int* soundHandle /* src: GUES
             else
                 updateFlag = false;  // src: GUESS (low)
             char* soundPath = str_Empty_19;  // src: GUESS (medium) default path when none resolved
-            if (node->unk00 != nullptr) soundPath = (char*)node->unk00;
+            if (node->responseText != nullptr) soundPath = (char*)node->responseText;
             SubtitleManager_ShowSubtitle(SubtitleManager_pInstance, self, soundPath, updateFlag);  // src: GUESS (low)
         }
     }

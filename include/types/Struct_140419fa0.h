@@ -11,12 +11,12 @@
 
 struct Struct_140419fa0 {
     unsigned char _pad_0[0x8];
-    void* unk08;                              // 08
+    void* entries;                            // 08  // src: GUESS (confidence: medium) (pointer array walked from begin to end)
     unsigned char _pad_10[0x8];
-    uint32_t unk18;                           // 18  std::uint32_t
+    uint32_t count;                           // 18  std::uint32_t  // src: GUESS (confidence: medium) (number of entries walked)
     unsigned char _pad_1C[0x4];
 };
 
 static_assert(sizeof(Struct_140419fa0) == 0x20, "Struct_140419fa0 layout");
-static_assert(offsetof(Struct_140419fa0, unk08) == 0x08, "Struct_140419fa0 layout");
-static_assert(offsetof(Struct_140419fa0, unk18) == 0x18, "Struct_140419fa0 layout");
+static_assert(offsetof(Struct_140419fa0, entries) == 0x08, "Struct_140419fa0 layout");
+static_assert(offsetof(Struct_140419fa0, count) == 0x18, "Struct_140419fa0 layout");

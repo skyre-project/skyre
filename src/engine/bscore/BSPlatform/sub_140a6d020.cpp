@@ -52,9 +52,9 @@ extern "C" char DAT_141b58020[];
 extern "C" void sub_140a6d020(Struct_140a6eb30* recordList /* src: GUESS (low) */, Struct_140a6d020_keyRecord* keyRecord /* src: GUESS (medium) */) {
     unsigned matchCount = 0;  // src: GUESS (medium)
     unsigned recordIdx = 0;  // src: GUESS (medium)
-    if (recordList->unk128) {
+    if (recordList->entryCount) {
         do {
-            Struct_140a6d020_entry* entry = (Struct_140a6d020_entry*)((char*)recordList->unk118 + ((unsigned long long)recordIdx << 7));  // src: GUESS (medium)
+            Struct_140a6d020_entry* entry = (Struct_140a6d020_entry*)((char*)recordList->entries + ((unsigned long long)recordIdx << 7));  // src: GUESS (medium)
             // ONE 0x28 record at retail rsp0-0x50: ids v14 (+0x0), BSString s1 (+0x8), BSString s2 (+0x18); sub_14125ad10
             // destroys the whole record
             struct {
@@ -89,11 +89,11 @@ extern "C" void sub_140a6d020(Struct_140a6eb30* recordList /* src: GUESS (low) *
             bool isMatch = namesMatch && ids[0] == entry->contentId;  // src: GUESS (medium)
             BSPlatform_ContentId_dtor(&rec);
             if (isMatch) {
-                BSTArray_RemoveRange_74b70(&recordList->unk118, recordIdx, 1);
+                BSTArray_RemoveRange_74b70(&recordList->entries, recordIdx, 1);
                 ++matchCount;
             }
             ++recordIdx;
-        } while (recordIdx < recordList->unk128);
+        } while (recordIdx < recordList->entryCount);
         if (matchCount)
             ContentCatalog_Load(recordList);
     }

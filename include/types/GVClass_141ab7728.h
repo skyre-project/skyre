@@ -28,11 +28,11 @@ struct GVClass_141ab7728 : public GVClass_141ab9528 {
     void* unk10;                              // 10
     void* unk18;                              // 18
     unsigned char _pad_20[0x18];
-    void* unk38;                              // 38
-    void* unk40;                              // 40
-    void* unk48;                              // 48
-    uint64_t unk50;                           // 50
-    uint64_t unk58;                           // 58
+    void* renderTexture;                      // 38  // src: GUESS (confidence: medium) (texture the first view is made from, gives width and height)
+    void* depthStencilTexture;                // 40  // src: GUESS (confidence: low) (second texture whose view is made with its own format)
+    void* renderer;                           // 48  // src: GUESS (confidence: medium) (renderer that owns the device and queues releases)
+    uint64_t renderTargetView;                // 50  // src: GUESS (confidence: medium) (view created from the render texture, released with the target)
+    uint64_t depthStencilView;                // 58  // src: GUESS (confidence: low) (view created from the second texture)
     int32_t unk60;                            // 60
     int32_t unk64;                            // 64
 };
@@ -40,10 +40,10 @@ struct GVClass_141ab7728 : public GVClass_141ab9528 {
 static_assert(sizeof(GVClass_141ab7728) == 0x68, "GVClass_141ab7728 layout");
 static_assert(offsetof(GVClass_141ab7728, unk10) == 0x10, "GVClass_141ab7728 layout");
 static_assert(offsetof(GVClass_141ab7728, unk18) == 0x18, "GVClass_141ab7728 layout");
-static_assert(offsetof(GVClass_141ab7728, unk38) == 0x38, "GVClass_141ab7728 layout");
-static_assert(offsetof(GVClass_141ab7728, unk40) == 0x40, "GVClass_141ab7728 layout");
-static_assert(offsetof(GVClass_141ab7728, unk48) == 0x48, "GVClass_141ab7728 layout");
-static_assert(offsetof(GVClass_141ab7728, unk50) == 0x50, "GVClass_141ab7728 layout");
-static_assert(offsetof(GVClass_141ab7728, unk58) == 0x58, "GVClass_141ab7728 layout");
+static_assert(offsetof(GVClass_141ab7728, renderTexture) == 0x38, "GVClass_141ab7728 layout");
+static_assert(offsetof(GVClass_141ab7728, depthStencilTexture) == 0x40, "GVClass_141ab7728 layout");
+static_assert(offsetof(GVClass_141ab7728, renderer) == 0x48, "GVClass_141ab7728 layout");
+static_assert(offsetof(GVClass_141ab7728, renderTargetView) == 0x50, "GVClass_141ab7728 layout");
+static_assert(offsetof(GVClass_141ab7728, depthStencilView) == 0x58, "GVClass_141ab7728 layout");
 static_assert(offsetof(GVClass_141ab7728, unk60) == 0x60, "GVClass_141ab7728 layout");
 static_assert(offsetof(GVClass_141ab7728, unk64) == 0x64, "GVClass_141ab7728 layout");

@@ -14,29 +14,29 @@ extern "C" Struct_140ab59a0* hkCachedHashMap_ctor_b5560(void** out);  // 140ab55
 extern "C" char* sub_140c63f80(hkDataWorldNative* self, unsigned char accessSerializeIgnored /* name src: FO4_PDB */) {
     (*(void**)self) = hkDataWorldNative_vftable;
     self->unk08 = 0x1ffff;
-    self->unk10 = 0;
-    self->unk18 = 0;
-    hkCachedHashMap_ctor_b5560((void**)&self->unk20);
+    self->classNameRegistry = 0;
+    self->vtableClassRegistry = 0;
+    hkCachedHashMap_ctor_b5560((void**)&self->classMap);
     self->unk48 = accessSerializeIgnored;
     self->unk40 = 0;
-    self->unk38 = 0;
+    self->rootObject = 0;
 
     char* mgr = (char*)hkSingleton_hkBuiltinTypeRegistry_s_instance;
     char* vtableRegistry = (char*)(*(void* (**)(void*))(*(char**)mgr + 0x28))(mgr);
     if (vtableRegistry)
         hkReferencedObject_AddReference(vtableRegistry);
-    void* unk18 = self->unk18;
+    void* unk18 = self->vtableClassRegistry;
     if (unk18)
         hkReferencedObject_RemoveReference((RefObj*)unk18);
-    self->unk18 = vtableRegistry;
+    self->vtableClassRegistry = vtableRegistry;
 
     mgr = (char*)hkSingleton_hkBuiltinTypeRegistry_s_instance;
     char* classRegistry = (char*)(*(void* (**)(void*))(*(char**)mgr + 0x20))(mgr);
     if (classRegistry)
         hkReferencedObject_AddReference(classRegistry);
-    void* unk10 = self->unk10;
+    void* unk10 = self->classNameRegistry;
     if (unk10)
         hkReferencedObject_RemoveReference((RefObj*)unk10);
-    self->unk10 = classRegistry;
+    self->classNameRegistry = classRegistry;
     return (char*)self;
 }

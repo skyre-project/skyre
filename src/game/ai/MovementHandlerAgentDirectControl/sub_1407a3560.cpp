@@ -38,18 +38,18 @@ extern "C" unsigned long long sub_1407a3560(Struct_1407a3560* self /* src: GUESS
     unsigned newHash[4];  // src: GUESS (medium) hash of the displaced entry's key
     BSCRC32_CRC_8Bytes(hash, (long long)key->data);
     for (;;) {
-        long long buckets = self->unk318;  // src: GUESS (medium) entry array at +0x318
+        long long buckets = self->entries;  // src: GUESS (medium) entry array at +0x318
         if (buckets != 0) {
-            unsigned mask = self->unk04 - 1;  // src: GUESS (medium) bucket count minus one
+            unsigned mask = self->capacity - 1;  // src: GUESS (medium) bucket count minus one
             unsigned long long homeIdx = mask & hash[0];  // src: GUESS (medium) home bucket index
             long long* slot = (long long*)(buckets + homeIdx * 0x18);  // src: GUESS (medium) home bucket entry
             if (*(long long*)(buckets + 0x10 + homeIdx * 0x18) == 0) {
-                long long sentinel = self->unk10;  // src: GUESS (medium) list sentinel
+                long long sentinel = self->sentinel;  // src: GUESS (medium) list sentinel
                 BSFixedString_ctor_b1040(slot, key);
                 long long* valueBits = (long long*)(*value);  // src: GUESS (medium) value being stored
                 slot[1] = (long long)valueBits;
                 slot[2] = sentinel;
-                self->unk08 = self->unk08 - 1;
+                self->freeCount = self->freeCount - 1;
                 return (unsigned long long)((unsigned long long)valueBits & 0xffffffffffffff00ULL) | 1;
             }
             long long* cur = slot;  // src: GUESS (medium) chain walker
@@ -59,22 +59,22 @@ extern "C" unsigned long long sub_1407a3560(Struct_1407a3560* self /* src: GUESS
                     return (unsigned long long)((unsigned long long)cur & 0xffffffffffffff00ULL) | 1;
                 }
                 cur = (long long*)cur[2];
-            } while (cur != (long long*)self->unk10);
-            if (self->unk08 != 0) {
-                unsigned probe = self->unk0C;  // src: GUESS (medium) free-slot scan cursor
+            } while (cur != (long long*)self->sentinel);
+            if (self->freeCount != 0) {
+                unsigned probe = self->lastFree;  // src: GUESS (medium) free-slot scan cursor
                 Struct_1407a3560_freeSlot* freeSlot = 0;  // src: GUESS (medium) free bucket found by backward scan
                 do {
                     probe = (probe - 1) & mask;
-                    self->unk0C = probe;
+                    self->lastFree = probe;
                     unsigned* cand = (unsigned*)(buckets + (unsigned long long)probe * 0x18);  // src: GUESS (medium) scan candidate
                     if (*(long long*)(buckets + 0x10 + (unsigned long long)probe * 0x18) != 0)
                         cand = (unsigned*)freeSlot;
                     freeSlot = (Struct_1407a3560_freeSlot*)cand;
                 } while (freeSlot == 0);
-                self->unk08 = self->unk08 - 1;
+                self->freeCount = self->freeCount - 1;
                 if (freeSlot != 0) {
                     BSCRC32_CRC_8Bytes(newHash, *slot);
-                    long long* squatterHome = (long long*)(buckets + (unsigned long long)(self->unk04 - 1U & newHash[0]) * 0x18);  // src: GUESS (medium) home bucket of displaced entry
+                    long long* squatterHome = (long long*)(buckets + (unsigned long long)(self->capacity - 1U & newHash[0]) * 0x18);  // src: GUESS (medium) home bucket of displaced entry
                     long long* ret;  // src: GUESS (medium) value pointer returned to caller
                     if (slot == squatterHome) {
                         long long nxt = slot[2];  // src: GUESS (medium) saved chain link
@@ -96,7 +96,7 @@ extern "C" unsigned long long sub_1407a3560(Struct_1407a3560* self /* src: GUESS
                         ((unsigned*)freeSlot)[3] = savedProbe;
                         freeSlot->nxt = slot[2];
                         squatterHome[2] = (long long)freeSlot;
-                        long long sentinel = self->unk10;  // src: GUESS (medium) list sentinel
+                        long long sentinel = self->sentinel;  // src: GUESS (medium) list sentinel
                         BSFixedString_ctor_b1040(slot, key);
                         ret = (long long*)(*value);
                         slot[1] = (long long)ret;

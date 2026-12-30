@@ -10,8 +10,8 @@ extern "C" void crt_global_delete();  // 141177a80
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" GVClass_141a33310* sub_140db31a0(GVClass_141a33310* self, char flags) {
-    Struct_140d15e20* unk68 = (Struct_140d15e20*)self->unk68;
-    if (--unk68->unk10 == 0)
+    Struct_140d15e20* unk68 = (Struct_140d15e20*)self->stringNode;
+    if (--unk68->refCount == 0)
         GASStringNode_ReleaseNode((Obj*)unk68);
     GASObject_dtor((char*)self);
     if (flags & 1) {

@@ -66,13 +66,13 @@ extern "C" void sub_140e554c0(long long objectBase /* src: GUESS (medium) */, lo
     Struct_140da44f0* self = (Struct_140da44f0*)objectBase;
     Struct_140e554c0_p* p = (Struct_140e554c0_p*)prcc;
     GASObject_ForEachChild_GC_GRefCountBaseGC_323_ScanInUseFunctor(objectBase, prcc);
-    GASFunctionRefBase_ForEachChild_GC_15c20((long long)(&self->unk90), prcc);
-    GASFunctionRefBase_ForEachChild_GC_15c20((long long)(&self->unkA8), prcc);
-    Struct_140e554c0_v4* unkC0 = (Struct_140e554c0_v4*)self->unkC0;
+    GASFunctionRefBase_ForEachChild_GC_15c20((long long)(&self->constructorRef), prcc);
+    GASFunctionRefBase_ForEachChild_GC_15c20((long long)(&self->classConstructorRef), prcc);
+    Struct_140e554c0_v4* unkC0 = (Struct_140e554c0_v4*)self->interfaces;
     if (unkC0) {
         unsigned long long unk08 = unkC0->count;
         for (unsigned long long i = 0; i < unk08; ++i) {
-            Struct_140e554c0_v7* listener = (Struct_140e554c0_v7*)((char**)*(char**)self->unkC0)[i];
+            Struct_140e554c0_v7* listener = (Struct_140e554c0_v7*)((char**)*(char**)self->interfaces)[i];
             if (listener) {
                 unsigned newRefCount = ++listener->refCount;
                 if ((newRefCount & 0x70000000) != 0) {

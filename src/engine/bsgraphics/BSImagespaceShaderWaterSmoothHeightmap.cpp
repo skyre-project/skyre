@@ -26,7 +26,7 @@ BSImagespaceShaderWaterSmoothHeightmap* BSImagespaceShaderWaterSmoothHeightmap::
     imagespace::ReserveMore(imagespace::PixelConstantNames(this), 6);
     imagespace::Add(imagespace::PixelConstantNames(this), kPixelConstants);
     imagespace::Add(imagespace::SamplerNames(this), "HeightMap");
-    this->unk88 = false;
+    this->usesDynamicResolution = false;
     this->BSImagespaceShader::LoadShaders();
     return this;
 }

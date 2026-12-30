@@ -49,10 +49,10 @@ struct Frame {
 // Sets up splitter context: free-list builds over two pools, vtable hooks on nodeAlloc, TLS-backed scratch.
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_141129570(hkpMoppDefaultSplitter* splitter /* src: GUESS (medium) */, void* primSource /* src: GUESS (low) */, void* boundsIn /* src: GUESS (low) */, void** nodeAlloc /* src: GUESS (low) */, Struct_1411298a0* splitCfg /* src: GUESS (low) */, Struct_141129570_a6* object /* src: GUESS (low) */) {
-    splitter->unk10 = splitCfg;
-    splitter->unk50 = primSource;
+    splitter->splitSettings = splitCfg;
+    splitter->primitiveSource = primSource;
     splitter->unk40 = boundsIn;
-    splitter->unk48 = nodeAlloc;
+    splitter->planeSource = nodeAlloc;
 
     unsigned numPrimitives = (*(unsigned (**)(void*))(*(char**)primSource + 0x20))(primSource);
     int unk04 = splitCfg->unk04;
@@ -71,42 +71,42 @@ extern "C" void* sub_141129570(hkpMoppDefaultSplitter* splitter /* src: GUESS (m
         splitter->unk70 = cnt;
     }
     int nodeCount = 0x1000;
-    if (!((Struct_141129570_unk10*)splitter->unk10)->isFixedPool)
+    if (!((Struct_141129570_unk10*)splitter->splitSettings)->isFixedPool)
         nodeCount = unk04 + (int)numPrimitives;
 
-    splitter->unk20 = 0;
-    splitter->unk28 = 0;
+    splitter->freeInternalNodes = 0;
+    splitter->freeInternalNodeCount = 0;
     char* p = (char*)object->nodeBuffer;
     unsigned count = 0;
     if (nodeCount > 0) {
         count = nodeCount;
         do {
-            *(void**)p = splitter->unk20;
-            ++splitter->unk28;
-            splitter->unk20 = p;
+            *(void**)p = splitter->freeInternalNodes;
+            ++splitter->freeInternalNodeCount;
+            splitter->freeInternalNodes = p;
             p += 0x98;
             --count;
         } while (count);
     }
 
-    splitter->unk30 = 0;
-    splitter->unk38 = 0;
+    splitter->freeTerminals = 0;
+    splitter->freeTerminalCount = 0;
     char* q = (char*)object->otherNodeBuffer;
     if (nodeCount > 0) {
         count = nodeCount;
         do {
-            *(void**)q = splitter->unk30;
-            ++splitter->unk38;
-            splitter->unk30 = q;
+            *(void**)q = splitter->freeTerminals;
+            ++splitter->freeTerminalCount;
+            splitter->freeTerminals = q;
             q += 0x70;
             --count;
         } while (count);
     }
 
-    splitter->unk60 = (*(int (**)(void*, unsigned, unsigned))((char*)*nodeAlloc + 0x18))(nodeAlloc, count, numPrimitives);
-    splitter->unk68 = (*(void* (**)(void*))((char*)*nodeAlloc + 0x20))(nodeAlloc);
+    splitter->planeCount = (*(int (**)(void*, unsigned, unsigned))((char*)*nodeAlloc + 0x18))(nodeAlloc, count, numPrimitives);
+    splitter->splitPlanes = (*(void* (**)(void*))((char*)*nodeAlloc + 0x20))(nodeAlloc);
 
-    int numSplitCosts = ((Struct_141129570_unk10*)splitter->unk10)->splitCount + 2;
+    int numSplitCosts = ((Struct_141129570_unk10*)splitter->splitSettings)->splitCount + 2;
     hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     f.v25 = hkMemoryRouter_easyAlloc((void**)Value->heap, 8 * numSplitCosts);
     f.v24[1] = numSplitCosts;
@@ -118,8 +118,8 @@ extern "C" void* sub_141129570(hkpMoppDefaultSplitter* splitter /* src: GUESS (m
     (*(void (**)(void*, void*, void*, unsigned))((char*)*nodeAlloc + 0x28))(nodeAlloc, result, splitter, 2 * nodeCount);
 
     splitter->unk18 = 0;
-    splitter->unk68 = 0;
-    splitter->unk60 = 0;
+    splitter->splitPlanes = 0;
+    splitter->planeCount = 0;
     void* text = f.v25;
     hkMemoryRouter* Value2 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator_SizedHeaderFree(Value2->heap, text);

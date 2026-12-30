@@ -46,8 +46,8 @@ extern "C" unsigned long long* sub_140d7abd0(Struct_140cfe3d0* table /* src: GUE
     Struct_140d7abd0* tbl;  // src: GUESS (medium)
     unsigned long long* slot;  // src: GUESS (medium)
     if (oldTable) {
-        newSize = oldTable->unk08;
-        if (5ULL * oldTable->unk00 <= 4 * newSize + 4)
+        newSize = oldTable->hashMask;
+        if (5ULL * oldTable->entryCount <= 4 * newSize + 4)
             goto L6;
         newSize = 2 * newSize + 2;
     } else {
@@ -68,7 +68,7 @@ L6:
             node->homeBucket = bucket;
         } else {
             unsigned long long probe = bucket;  // src: GUESS (low)
-            u64 mask = tbl->unk08;  // src: GUESS (medium)
+            u64 mask = tbl->hashMask;  // src: GUESS (medium)
             Struct_140d7abd0_dstNode* dstNode;  // src: GUESS (low)
             unsigned long long homeBucket;  // src: GUESS (low)
             u64* prev;  // src: GUESS (low)

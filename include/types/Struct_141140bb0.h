@@ -11,19 +11,19 @@
 struct Struct_141140bb0 {
     unsigned char _pad_0[0x10];
     void* unk10;                              // 10
-    void* unk18;                              // 18
+    void* vertexHead;                         // 18  // src: GUESS (confidence: medium) (first vertex of the mesh, new ones are put in front)
     uint32_t unk20;                           // 20
     unsigned char _pad_24[0x4];
-    void* unk28;                              // 28
-    void* unk30;                              // 30
-    uint32_t unk38;                           // 38
+    void* trianglePages;                      // 28  // src: GUESS (confidence: medium) (list of memory pages the triangles are taken from)
+    void* triangleHead;                       // 30  // src: GUESS (confidence: medium) (first triangle of the mesh, walked over all triangles)
+    uint32_t triangleCount;                   // 38  // src: GUESS (confidence: medium) (raised per added triangle, sizes the box arrays)
     unsigned char _pad_3C[0x4];
 };
 
 static_assert(sizeof(Struct_141140bb0) == 0x40, "Struct_141140bb0 layout");
 static_assert(offsetof(Struct_141140bb0, unk10) == 0x10, "Struct_141140bb0 layout");
-static_assert(offsetof(Struct_141140bb0, unk18) == 0x18, "Struct_141140bb0 layout");
+static_assert(offsetof(Struct_141140bb0, vertexHead) == 0x18, "Struct_141140bb0 layout");
 static_assert(offsetof(Struct_141140bb0, unk20) == 0x20, "Struct_141140bb0 layout");
-static_assert(offsetof(Struct_141140bb0, unk28) == 0x28, "Struct_141140bb0 layout");
-static_assert(offsetof(Struct_141140bb0, unk30) == 0x30, "Struct_141140bb0 layout");
-static_assert(offsetof(Struct_141140bb0, unk38) == 0x38, "Struct_141140bb0 layout");
+static_assert(offsetof(Struct_141140bb0, trianglePages) == 0x28, "Struct_141140bb0 layout");
+static_assert(offsetof(Struct_141140bb0, triangleHead) == 0x30, "Struct_141140bb0 layout");
+static_assert(offsetof(Struct_141140bb0, triangleCount) == 0x38, "Struct_141140bb0 layout");

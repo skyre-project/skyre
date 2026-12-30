@@ -102,9 +102,9 @@ CombatCoverSearch* CombatCoverSearch::Construct(char* initData /* src: GUESS (lo
     }
     // tail fields; 0x74/0x7c/0x84 fall in undeclared padding, so they stay as raw stores
     this->coverSearchResult = 0;
-    *(long long*)&this->unk74[0] = 0;  // src: GUESS (confidence: low) (read off the code: member none)
-    *(long long*)&this->unk74[8] = 0;
-    *(int*)&this->unk74[16] = 0;
+    *(long long*)&this->coverLocation[0] = 0;  // src: GUESS (confidence: low) (read off the code: member none)
+    *(long long*)&this->coverLocation[8] = 0;
+    *(int*)&this->coverLocation[16] = 0;
     return this;  // src: GUESS (low)
 }
 
@@ -112,11 +112,11 @@ CombatCoverSearch* CombatCoverSearch::Construct(char* initData /* src: GUESS (lo
 int CombatCoverSearch::SetCoverLocation(long long* srcRef /* src: GUESS (medium) */) {
     SKD_FN(1408141f0);
     Struct_1408141f0* srcObj = (Struct_1408141f0*)*srcRef;  // src: GUESS (medium)
-    *(int*)&this->unk74 = *(int*)&srcObj->unk6C;  // src: GUESS (confidence: low) (read off the code: member CombatCoverSearch)
-    *(int*)&this->unk74[4] = *(int*)&srcObj->unk70;
-    *(int*)&this->unk74[8] = *(int*)&srcObj->unk74;
+    *(int*)&this->coverLocation = *(int*)&srcObj->coverLocationX;  // src: GUESS (confidence: low) (read off the code: member CombatCoverSearch)
+    *(int*)&this->coverLocation[4] = *(int*)&srcObj->coverLocationY;
+    *(int*)&this->coverLocation[8] = *(int*)&srcObj->coverLocationZ;
     Struct_1408141f0_recLock* ownerLock;  // src: GUESS (medium)
-    BSAutoLock_BSSpinLock_ctor((void**)&ownerLock, (volatile unsigned long*)&this->unk74[12]);
+    BSAutoLock_BSSpinLock_ctor((void**)&ownerLock, (volatile unsigned long*)&this->coverLocation[12]);
     int result = 0;  // src: GUESS (medium)
     Struct_1408141f0_refHolder* refHolder = (Struct_1408141f0_refHolder*)this->coverSearchResult;  // src: GUESS (medium)
     if (refHolder) {
@@ -158,7 +158,7 @@ unsigned long CombatCoverSearch::ReleaseSearchLock() {
     SKD_FN(1408142c0);
     DWORD status;  // src: GUESS (low)
     Struct_1408142c0_owner* ownerRaw;  // src: GUESS (medium) guard word read back by sub_140199fa0
-    status = (DWORD)(ULONG_PTR)BSAutoLock_BSSpinLock_ctor((void**)&ownerRaw, (volatile unsigned long*)&this->unk74[12]);  // src: GUESS (low)
+    status = (DWORD)(ULONG_PTR)BSAutoLock_BSSpinLock_ctor((void**)&ownerRaw, (volatile unsigned long*)&this->coverLocation[12]);  // src: GUESS (low)
     this->coverSearchResult = nullptr;
     Struct_1408142c0_owner* owner = ownerRaw;  // src: GUESS (medium)
     if (owner) {

@@ -32,7 +32,7 @@ extern "C" void sub_14042f1b0(Struct_14042d8f0* entry /* src: GUESS (high) */) {
     if (!entry)
         return;
     Struct_14042f1b0_owner* owner = (Struct_14042f1b0_owner*)g_BSResource_EntryDB_BSFaceGenDB_pInstance;  // src: GUESS (medium) (global manager object)
-    volatile long* refcount = (volatile long*)&entry->unk0C;  // src: GUESS (high) (refcount at +0xc)
+    volatile long* refcount = (volatile long*)&entry->stateAndRefCount;  // src: GUESS (high) (refcount at +0xc)
     long current = *refcount;  // src: GUESS (medium) (last observed refcount value)
     bool done;
     do {

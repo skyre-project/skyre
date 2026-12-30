@@ -37,14 +37,14 @@ extern "C" Struct_1411b6600* sub_141203d20(Struct_1411b6600* self /* src: GUESS 
     MovementMessageActivateDoor* block = (MovementMessageActivateDoor*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium)
     if (block)
         block = block->Construct(aspDoor);
-    self->unk30 = block;
+    self->actionAtNode = block;
     // the object holds a reference to the block it stores
     if (block)
         _InterlockedIncrement((volatile long*)&block->_refCount);
     // copy the 3-dword record into the object
-    self->unk38 = arTangent[0];
-    self->unk3C = arTangent[1];
-    self->unk40 = arTangent[2];
-    self->unk2B = 0;
+    self->tangentX = arTangent[0];
+    self->tangentY = arTangent[1];
+    self->tangentZ = arTangent[2];
+    self->clientData = 0;
     return self;
 }

@@ -15,8 +15,8 @@ extern "C" void GArray_CopyFilterDescs(void* dst, unsigned long long n, void* sr
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140dd6ee0(Struct_140d7c720* self /* src: GUESS (medium) */, char* src /* src: GUESS (medium) */, unsigned long long count /* src: GUESS (medium) */) {
     if (count) {
-        unsigned long long cap = self->unk10;
-        unsigned long long cnt = self->unk08;
+        unsigned long long cap = self->filterCapacity;
+        unsigned long long cnt = self->filterCount;
         unsigned long long newCapacity = cnt + count;
         if (newCapacity >= cnt) {
             if (newCapacity >= cap) {
@@ -26,7 +26,7 @@ extern "C" void sub_140dd6ee0(Struct_140d7c720* self /* src: GUESS (medium) */, 
         } else if (newCapacity < (cap >> 1)) {
             GArrayDataBase_Reserve_36d40(self, self, newCapacity);
         }
-        self->unk08 = (long long)newCapacity;
-        GArray_CopyFilterDescs((char*)&((Struct_140dd6ee0_unk00_el*)self->unk00)[cnt], count, src);
+        self->filterCount = (long long)newCapacity;
+        GArray_CopyFilterDescs((char*)&((Struct_140dd6ee0_unk00_el*)self->filters)[cnt], count, src);
     }
 }

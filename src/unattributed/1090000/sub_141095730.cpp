@@ -46,10 +46,10 @@ top:
         BSTScatterTable_Resize_96030(map);
         goto top;
     }
-    mask = self_->unk04 - 1;
+    mask = self_->bucketCount - 1;
     head = buckets + (keyHash & (unsigned)mask);
     if (head->next) {
-        probe = buckets + (keyHash & (unsigned)(self_->unk04 - 1));
+        probe = buckets + (keyHash & (unsigned)(self_->bucketCount - 1));
         do {
             if (probe->key == *key) {
                 newVal = *valueRef;
@@ -67,10 +67,10 @@ top:
                 return 1;
             }
             probe = probe->next;
-        } while (probe != (MapNode*)self_->unk10);
+        } while (probe != (MapNode*)self_->endMarker);
 
         // chain full: find a free slot to take
-        freeCount = self_->unk08;
+        freeCount = self_->freeCount;
         freeSlot = 0;
         if (!freeCount) {
             BSTScatterTable_Resize_96030(map);
@@ -85,13 +85,13 @@ top:
                 candidate = freeSlot;
             freeSlot = candidate;
         } while (!candidate);
-        self_->unk08 = freeCount - 1;
+        self_->freeCount = freeCount - 1;
         if (!freeSlot) {
             BSTScatterTable_Resize_96030(map);
             goto top;
         }
         BSCRC32_CRC_8Bytes(&hash2, head->key);
-        homeSlot = buckets + (hash2 & (unsigned)(self_->unk04 - 1));
+        homeSlot = buckets + (hash2 & (unsigned)(self_->bucketCount - 1));
         if (head == homeSlot) {
             nextNode = head->next;
             freeSlot->key = *key;
@@ -106,7 +106,7 @@ top:
             *(__m128i*)freeSlot = *(__m128i*)head;
             freeSlot->next = head->next;
             homeSlot->next = freeSlot;
-            tail = (MapNode*)self_->unk10;
+            tail = (MapNode*)self_->endMarker;
             head->key = *key;
             head->val = *valueRef;
             if (*valueRef)
@@ -114,13 +114,13 @@ top:
             head->next = tail;
         }
     } else {
-        tail = (MapNode*)self_->unk10;
+        tail = (MapNode*)self_->endMarker;
         head->key = *key;
         head->val = *valueRef;
         if (*valueRef)
             _InterlockedIncrement(*valueRef);
         head->next = tail;
-        --self_->unk08;
+        --self_->freeCount;
     }
     return 1;
 }

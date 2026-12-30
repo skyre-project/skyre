@@ -43,12 +43,12 @@ extern "C" bool sub_140295d80(Struct_140295d80* self, TESObjectREFR* obj) {
     int key = obj->formID;  // src: GUESS (medium) hash key taken from formID bits
     unsigned hash[2];  // src: GUESS (medium) output of sub_140ce2570
     BSCRC32_CRC_4Bytes(hash, key);
-    if (self->unk28 != nullptr) {
-        Struct_140295d80_entry* entry = &((Struct_140295d80_entry*)self->unk28)[(unsigned long long)((self->unk0C - 1u) & hash[0])];  // src: GUESS (medium) bucket walk
+    if (self->buckets != nullptr) {
+        Struct_140295d80_entry* entry = &((Struct_140295d80_entry*)self->buckets)[(unsigned long long)((self->unk0C - 1u) & hash[0])];  // src: GUESS (medium) bucket walk
         while (entry->next != 0) {
             if (entry->unk00 == key) return false;
             entry = entry->next;
-            if ((long long*)entry == (long long*)self->unk18) break;
+            if ((long long*)entry == (long long*)self->endMarker) break;
         }
     }
     unsigned value = BSUntypedPointerHandle_16_10_hNull;  // src: GUESS (low) default value when no ref handle is needed
@@ -60,7 +60,7 @@ extern "C" bool sub_140295d80(Struct_140295d80* self, TESObjectREFR* obj) {
     unsigned formId = obj->formID;  // src: GUESS (medium) key copied for the insert call
     s64 out;  // src: GUESS (low) output slot for sub_140297930
     BSTScatterTable_u32_u32_insert_or_assign(&self->unk08[0], &formId, &value, &out);
-    self->unk34 = self->unk34 + 1;
+    self->entryCount = self->entryCount + 1;
     self->unk38 = appTimer;
     return true;
 }

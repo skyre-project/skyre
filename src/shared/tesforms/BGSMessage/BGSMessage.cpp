@@ -692,9 +692,9 @@ long long BGSMessage::RemoveMenuButton(void* node__p) {
         prev = (char**)&self->menuButtons;
         if (!listHeadSlot)
             goto LABEL_14;
-        while ((char*)cur->unk00 != (char*)node) {
+        while ((char*)cur->item != (char*)node) {
             prev = (char**)cur;
-            cur = cur->unk08;
+            cur = cur->next;
             if (!cur)
                 goto LABEL_14;
         }
@@ -703,14 +703,14 @@ long long BGSMessage::RemoveMenuButton(void* node__p) {
                 *listHeadSlot = 0;
                 goto LABEL_14;
             }
-            self->tailNode = tailNode->unk08;
-            *listHeadSlot = tailNode->unk00;
-            tailNode->unk08 = 0;
+            self->tailNode = tailNode->next;
+            *listHeadSlot = tailNode->item;
+            tailNode->next = 0;
             ((void (*)(Struct_1403241f0* node, void*, long long))BSSimpleList_MESSAGEBOX_BUTTON_RemoveAll)(tailNode, 0, 0);
             ((FreeFn)operator_delete_sized)(tailNode, 16);
         } else {
-            prev[1] = (char*)cur->unk08;
-            cur->unk08 = 0;
+            prev[1] = (char*)cur->next;
+            cur->next = 0;
             ((void (*)(Struct_1403241f0* node, void*, long long))BSSimpleList_MESSAGEBOX_BUTTON_RemoveAll)(cur, 0, 0);
             ((FreeFn)operator_delete_sized)(cur, 16);
         }

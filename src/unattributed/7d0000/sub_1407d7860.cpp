@@ -17,16 +17,16 @@ struct Node {
 }
 
 extern "C" long long sub_1407d7860(Struct_1407cfae0* self /* src: GUESS (medium) */) {
-    unsigned int oldCapacity = self->unk04;  // src: GUESS (medium)
-    Node* oldBuckets = (Node*)self->unk1818;  // src: GUESS (medium)
+    unsigned int oldCapacity = self->capacity;  // src: GUESS (medium)
+    Node* oldBuckets = (Node*)self->entries;  // src: GUESS (medium)
     unsigned int newCapacity = 2 * oldCapacity;  // src: GUESS (high)
     if (!oldCapacity)
         newCapacity = 0x100;
-    self->unk04 = newCapacity;
+    self->capacity = newCapacity;
     Node* inlineBuckets = (Node*)&self->unk18;  // src: GUESS (high)
-    self->unk08 = newCapacity;
-    *(Node**)&self->unk1818 = inlineBuckets;
-    self->unk0C = newCapacity;
+    self->freeCount = newCapacity;
+    *(Node**)&self->entries = inlineBuckets;
+    self->freeIndex = newCapacity;
     if (inlineBuckets && newCapacity) {
         // clear the chain-next field of every new bucket
         char* cursor = (char*)&inlineBuckets->next;  // src: GUESS (medium)
@@ -41,30 +41,30 @@ extern "C" long long sub_1407d7860(Struct_1407cfae0* self /* src: GUESS (medium)
             if (oldBuckets->next) {
                 unsigned int hash;  // src: GUESS (medium)
                 BSCRC32_CRC_8Bytes(&hash, oldBuckets->key);
-                Node* buckets = (Node*)self->unk1818;  // src: GUESS (medium)
+                Node* buckets = (Node*)self->entries;  // src: GUESS (medium)
                 if (buckets) {
-                    unsigned int mask = self->unk04 - 1;  // src: GUESS (medium)
+                    unsigned int mask = self->capacity - 1;  // src: GUESS (medium)
                     Node* slot = buckets + (hash & mask);  // src: GUESS (medium)
                     if (slot->next) {
                         // collision: pull a free node from the spare pool
-                        unsigned int freeCount = self->unk08;  // src: GUESS (low)
+                        unsigned int freeCount = self->freeCount;  // src: GUESS (low)
                         Node* spare = 0;  // src: GUESS (low)
                         if (freeCount) {
-                            unsigned int cursorIdx = self->unk0C;  // src: GUESS (low)
+                            unsigned int cursorIdx = self->freeIndex;  // src: GUESS (low)
                             Node* candidate;  // src: GUESS (low)
                             do {
                                 cursorIdx = mask & (cursorIdx - 1);
-                                self->unk0C = cursorIdx;
+                                self->freeIndex = cursorIdx;
                                 candidate = buckets + cursorIdx;
                                 if (candidate->next)
                                     candidate = spare;
                                 spare = candidate;
                             } while (!candidate);
-                            self->unk08 = freeCount - 1;
+                            self->freeCount = freeCount - 1;
                         }
                         unsigned int hash2;  // src: GUESS (medium)
                         BSCRC32_CRC_8Bytes(&hash2, slot->key);
-                        Node* home = buckets + (hash2 & (unsigned int)(self->unk04 - 1));  // src: GUESS (medium)
+                        Node* home = buckets + (hash2 & (unsigned int)(self->capacity - 1));  // src: GUESS (medium)
                         if (slot == home) {
                             if (spare) {
                                 *spare = *oldBuckets;
@@ -90,12 +90,12 @@ extern "C" long long sub_1407d7860(Struct_1407cfae0* self /* src: GUESS (medium)
                             }
                             home->next = spare;
                             *slot = *oldBuckets;
-                            slot->next = (Node*)self->unk10;
+                            slot->next = (Node*)self->sentinel;
                         }
                     } else {
                         *slot = *oldBuckets;
-                        slot->next = (Node*)self->unk10;
-                        --self->unk08;
+                        slot->next = (Node*)self->sentinel;
+                        --self->freeCount;
                     }
                 }
             }

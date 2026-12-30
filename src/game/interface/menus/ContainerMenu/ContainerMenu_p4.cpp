@@ -268,7 +268,7 @@ void ContainerMenu::AddTempDroppedItems() {
         } else {
             // not yet a favorite: add it
             Struct_140231280* extraList = (Struct_140231280*)entry->extraLists;  // src: GUESS (low)
-            Opaque_140231280_cand* extraHead = (Opaque_140231280_cand*)(extraList ? (void*)extraList->unk00 : (void*)0);  // src: GUESS (low)
+            Opaque_140231280_cand* extraHead = (Opaque_140231280_cand*)(extraList ? (void*)extraList->extraList : (void*)0);  // src: GUESS (low)
             InventoryChanges_SetFavorite(owner, (SrcRecord*)entry, extraHead);
         }
         if (entry->object->formType == 0x29)

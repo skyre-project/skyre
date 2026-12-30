@@ -10,18 +10,18 @@
 
 struct Struct_140a848d0 {
     unsigned char _pad_0[0x8];
-    void* unk08;                              // 08
-    uint64_t unk10;                           // 10
-    uint64_t unk18;                           // 18
-    uint64_t unk20;                           // 20
+    void* nodeBlocks;                         // 08  // src: GUESS (confidence: medium) (block table of the value stack, blocks allocated on demand)
+    uint64_t blockTableSize;                  // 10  // src: GUESS (confidence: medium) (size of the block table, minus one is its mask)
+    uint64_t firstNodeOffset;                 // 18  // src: GUESS (confidence: medium) (start position in the value stack, zero when empty)
+    uint64_t nodeCount;                       // 20  // src: GUESS (confidence: medium) (number of values on the stack, lowered after each read)
     void* unk28;                              // 28
     unsigned char _pad_30[0x10];
     uint64_t unk40;                           // 40
     uint64_t unk48;                           // 48
     unsigned char _pad_50[0x20];
     void* unk70;                              // 70
-    void* unk78;                              // 78
-    void* unk80;                              // 80
+    void* textEnd;                            // 78  // src: GUESS (confidence: medium) (end of the text, limit for the read position)
+    void* cursor;                             // 80  // src: GUESS (confidence: medium) (current read position, stored back while skipping blanks)
     void* unk88;                              // 88
     void* unk90;                              // 90
     void* unk98;                              // 98
@@ -43,16 +43,16 @@ struct Struct_140a848d0 {
 };
 
 static_assert(sizeof(Struct_140a848d0) == 0xD0, "Struct_140a848d0 layout");
-static_assert(offsetof(Struct_140a848d0, unk08) == 0x08, "Struct_140a848d0 layout");
-static_assert(offsetof(Struct_140a848d0, unk10) == 0x10, "Struct_140a848d0 layout");
-static_assert(offsetof(Struct_140a848d0, unk18) == 0x18, "Struct_140a848d0 layout");
-static_assert(offsetof(Struct_140a848d0, unk20) == 0x20, "Struct_140a848d0 layout");
+static_assert(offsetof(Struct_140a848d0, nodeBlocks) == 0x08, "Struct_140a848d0 layout");
+static_assert(offsetof(Struct_140a848d0, blockTableSize) == 0x10, "Struct_140a848d0 layout");
+static_assert(offsetof(Struct_140a848d0, firstNodeOffset) == 0x18, "Struct_140a848d0 layout");
+static_assert(offsetof(Struct_140a848d0, nodeCount) == 0x20, "Struct_140a848d0 layout");
 static_assert(offsetof(Struct_140a848d0, unk28) == 0x28, "Struct_140a848d0 layout");
 static_assert(offsetof(Struct_140a848d0, unk40) == 0x40, "Struct_140a848d0 layout");
 static_assert(offsetof(Struct_140a848d0, unk48) == 0x48, "Struct_140a848d0 layout");
 static_assert(offsetof(Struct_140a848d0, unk70) == 0x70, "Struct_140a848d0 layout");
-static_assert(offsetof(Struct_140a848d0, unk78) == 0x78, "Struct_140a848d0 layout");
-static_assert(offsetof(Struct_140a848d0, unk80) == 0x80, "Struct_140a848d0 layout");
+static_assert(offsetof(Struct_140a848d0, textEnd) == 0x78, "Struct_140a848d0 layout");
+static_assert(offsetof(Struct_140a848d0, cursor) == 0x80, "Struct_140a848d0 layout");
 static_assert(offsetof(Struct_140a848d0, unk88) == 0x88, "Struct_140a848d0 layout");
 static_assert(offsetof(Struct_140a848d0, unk90) == 0x90, "Struct_140a848d0 layout");
 static_assert(offsetof(Struct_140a848d0, unk98) == 0x98, "Struct_140a848d0 layout");

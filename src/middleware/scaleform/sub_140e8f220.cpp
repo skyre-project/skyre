@@ -10,18 +10,18 @@ extern "C" void* sub_140e8f220(void* arr /* src: GUESS (medium) */, unsigned lon
     Struct_140e8e7c0* self = (Struct_140e8e7c0*)arr;
     unsigned long long cap = self->unk10;
     if (page >= cap) {
-        void* p = self->unk18;
+        void* p = self->pages;
         if (p) {
-            self->unk18 = GMemory_pGlobalHeap->vtbl->Realloc(GMemory_pGlobalHeap, p, 8 * cap + 0x200);
+            self->pages = GMemory_pGlobalHeap->vtbl->Realloc(GMemory_pGlobalHeap, p, 8 * cap + 0x200);
         } else {
             int statId = 0x85;
-            self->unk18 = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, arr, 0x200, &statId);
+            self->pages = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, arr, 0x200, &statId);
         }
         self->unk10 += 0x40;
     }
     int statId = 0x85;
     void* result = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, arr, 0x3000, &statId);
-    ((void**)self->unk18)[page] = result;
+    ((void**)self->pages)[page] = result;
     ++self->unk08;
     return result;
 }

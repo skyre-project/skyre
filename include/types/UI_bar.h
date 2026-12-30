@@ -44,10 +44,10 @@ struct UI_bar : public UI_element {
 
     // flat union member was: const UI_bar_vtbl* vtbl;                      // classhdr: vtable access
 
-    uint32_t unk50;                           // 50  std::uint32_t
+    uint32_t hitId;                           // 50  std::uint32_t  // src: GUESS (confidence: low) (written with the bar into the hit record when it is hit)
     unsigned char _pad_54[0x4];
     void* unk58;                              // 58  // src: SHAPE (gap member: 1 accesses in 1 functions, width from our code; no class evidence)
-    void* unk60;                              // 60
+    void* barImage;                           // 60  // src: GUESS (confidence: low) (first image created as child of the bar)
 
     // ---- class methods (classhdr.py) ----
     SKD_METHOD char Pick(float* point /* src: GUESS (medium) */, Struct_141606cc0* hitInfo /* src: GUESS (medium) */); // sub_141606cc0
@@ -72,6 +72,6 @@ static_assert(offsetof(UI_bar, button3) == 0x30, "UI_bar layout");
 static_assert(offsetof(UI_bar, childrenBegin) == 0x38, "UI_bar layout");
 static_assert(offsetof(UI_bar, childrenEnd) == 0x40, "UI_bar layout");
 static_assert(offsetof(UI_bar, childrenCapacityEnd) == 0x48, "UI_bar layout");
-static_assert(offsetof(UI_bar, unk50) == 0x50, "UI_bar layout");
+static_assert(offsetof(UI_bar, hitId) == 0x50, "UI_bar layout");
 static_assert(offsetof(UI_bar, unk58) == 0x58, "UI_bar layout");
-static_assert(offsetof(UI_bar, unk60) == 0x60, "UI_bar layout");
+static_assert(offsetof(UI_bar, barImage) == 0x60, "UI_bar layout");

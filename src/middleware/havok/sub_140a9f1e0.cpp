@@ -78,16 +78,16 @@ extern "C" __m128 DAT_1418ea7a0;
 extern "C" void sub_140a9f1e0(Struct_140a9f1e0* pose /* src: GUESS (low) */) {
     if (pose->unk39) return;
     long long i = 0;
-    long long n = ((Struct_140a9f1e0_unk00*)pose->unk00)->boneCount;
+    long long n = ((Struct_140a9f1e0_unk00*)pose->skeleton)->boneCount;
     if (n > 0) {
         long long off = 0;
         do {
-            char* flags = (char*)pose->unk28;
+            char* flags = (char*)pose->boneFlags;
             if (*(char*)&((Struct_140a9f1e0_unk28_el*)flags)[i].boneFlags & 1) {
                 char* src = (char*)pose->unk18;
-                short parent = ((short*)(((Struct_140a9f1e0_unk00_b*)pose->unk00)->parentIndices))[i];
+                short parent = ((short*)(((Struct_140a9f1e0_unk00_b*)pose->skeleton)->parentIndices))[i];
                 if (parent == (short)0xFFFF) {
-                    char* dst = (char*)pose->unk08;
+                    char* dst = (char*)pose->localPose;
                     *(__m128*)(off + dst) = *(__m128*)(off + src);
                     *(__m128*)&((Struct_140a9f1e0_dst*)((char*)dst + off))->rotation[0] = *(__m128*)&((Struct_140a9f1e0_src*)((char*)src + off))->rotation[0];
                     *(__m128*)&((Struct_140a9f1e0_dst*)((char*)dst + off))->scale[0] = *(__m128*)&((Struct_140a9f1e0_src*)((char*)src + off))->scale[0];
@@ -98,7 +98,7 @@ extern "C" void sub_140a9f1e0(Struct_140a9f1e0* pose /* src: GUESS (low) */) {
                     else
                         p = (Struct_140a9f1e0_p*)&((Struct_hkpCdBody_motion_el*)src)[parent];
                     __m128 pr = *(__m128*)p->rotation;
-                    char* dst = (char*)pose->unk08;
+                    char* dst = (char*)pose->localPose;
                     __m128 pt = *(__m128*)p;
                     __m128 m = _mm_mul_ps(pt, pr);
                     __m128 nr = _mm_xor_ps(pr, kMask_SSS0);
@@ -150,7 +150,7 @@ extern "C" void sub_140a9f1e0(Struct_140a9f1e0* pose /* src: GUESS (low) */) {
                     *(__m128*)&((Struct_140a9f1e0_dst*)((char*)dst + off))->scale[0] =
                         _mm_mul_ps(*(__m128*)&((Struct_140a9f1e0_src*)((char*)src + off))->scale[0], _mm_and_ps(inv, kMask_FFF0));
                 }
-                ((unsigned*)pose->unk28)[i] &= ~1u;
+                ((unsigned*)pose->boneFlags)[i] &= ~1u;
             }
             ++i;
             off += 0x30;

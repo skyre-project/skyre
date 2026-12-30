@@ -67,16 +67,16 @@ extern "C" void* sub_1411a5a30(Struct_1411a5a30_a1* freeBins /* src: GUESS (medi
         }
         node->segment = (char*)object;
         GHeapFreeBin_Push(unk10, node);
-        unsigned long long blockIndex = ((unsigned long long)((char*)result + sum - (char*)object->unk38)) >> minAlignShift;
-        *(unsigned int*)((char*)&object->unk40 + 4 * (blockIndex >> 5)) &= ~(1u << (unsigned int)(blockIndex & 0x1f));
+        unsigned long long blockIndex = ((unsigned long long)((char*)result + sum - (char*)object->blockStart)) >> minAlignShift;
+        *(unsigned int*)((char*)&object->allocationBits + 4 * (blockIndex >> 5)) &= ~(1u << (unsigned int)(blockIndex & 0x1f));
         unsigned long long w = blockIndex - 1 + unk20;
-        *(unsigned int*)((char*)&object->unk40 + 4 * (w >> 5)) &= ~(1u << (unsigned int)(w & 0x1f));
+        *(unsigned int*)((char*)&object->allocationBits + 4 * (w >> 5)) &= ~(1u << (unsigned int)(w & 0x1f));
     }
-    long long signedIndex = ((long long)result - (long long)object->unk38) >> minAlignShift;
+    long long signedIndex = ((long long)result - (long long)object->blockStart) >> minAlignShift;
     unsigned long long u16 = signedIndex;
-    *(unsigned int*)((char*)&object->unk40 + 4 * (u16 >> 5)) |= 1u << (unsigned int)(u16 & 0x1f);
+    *(unsigned int*)((char*)&object->allocationBits + 4 * (u16 >> 5)) |= 1u << (unsigned int)(u16 & 0x1f);
     unsigned long long s = (sum >> minAlignShift) + u16 - 1;
-    *(unsigned int*)((char*)&object->unk40 + 4 * (s >> 5)) |= 1u << (unsigned int)(s & 0x1f);
+    *(unsigned int*)((char*)&object->allocationBits + 4 * (s >> 5)) |= 1u << (unsigned int)(s & 0x1f);
     *out = object;
     return result;
 }

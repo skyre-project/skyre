@@ -795,7 +795,7 @@ void TES::TestCell(Struct_1401a4170* cell /* src: GUESS (medium) */) {
         return;
     }
     unsigned int formId = cell->unk14;  // src: GUESS (medium) form ID at +0x14
-    if (((unsigned char)cell->unk40 & 1) == 0) {
+    if (((unsigned char)cell->cellFlags & 1) == 0) {
         void* cellName = ((void* (*)(void*))(((void**)cell->unk20)[0x28 / 8]))(&cell->unk20);  // TESFullName at +0x20: vslot 5 (GetFullName)  // src: GUESS (medium) display name
         unsigned int x = TESObjectCELL_GetDataY(cell);  // src: GUESS (low) grid value, printed second
         unsigned int y = TESObjectCELL_GetDataX(cell);  // src: GUESS (low) grid value, printed first
@@ -809,7 +809,7 @@ void TES::TestCell(Struct_1401a4170* cell /* src: GUESS (medium) */) {
     pIOManager->LoadQueuedPriority(5);
     GetTickCount();
     GetTickCount();
-    if (((unsigned char)cell->unk40 & 1) == 0) {
+    if (((unsigned char)cell->cellFlags & 1) == 0) {
         TESObjectCELL_GetDataY(cell);
         TESObjectCELL_GetDataX(cell);
     }
@@ -1555,7 +1555,7 @@ int TES::GetUnusedCachedParticleObject(BSFadeNode* key /* src: GUESS (medium) */
         // drop the old reference; destroy it when the count reaches zero
         if (_InterlockedExchangeAdd((long*)&((NiRefObject*)oldRef)->_refCount, -1) == 1) ((NiRefObject*)oldRef)->DeleteThis();
     }
-    Struct_1401a9080_entry* entry = (Struct_1401a9080_entry*)*(long long**)&this->unk290.__vftable;  // src: GUESS (medium) list node
+    Struct_1401a9080_entry* entry = (Struct_1401a9080_entry*)*(long long**)&this->systemEventAdapter.__vftable;  // src: GUESS (medium) list node
     for (;;) {
         if (entry == 0) return 0;
         if (entry->key == (long long)key) break;

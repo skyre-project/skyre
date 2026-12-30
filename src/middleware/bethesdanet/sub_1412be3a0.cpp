@@ -66,13 +66,13 @@ extern "C" unsigned sub_1412be3a0(void* self /* src: GUESS (medium) */, Struct_1
     BSPlatform_BNet_UserContentManager_QuerySubscribed(self, &res, f);
     CtlGuard g = {&res};
     Struct_1412bdab0* o = (Struct_1412bdab0*)res.obj;
-    if (o->unk70) {
+    if (o->requestCount) {
         unsigned i = 0;
         do {
-            BSPlatform_BSAsyncRequestMap_Wait(((unsigned long long*)o->unk60)[i]);
+            BSPlatform_BSAsyncRequestMap_Wait(((unsigned long long*)o->pendingRequests)[i]);
             i++;
-        } while (i < o->unk70);
+        } while (i < o->requestCount);
     }
-    unsigned status = o->unk50;
+    unsigned status = o->status;
     return status;
 }

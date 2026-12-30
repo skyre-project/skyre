@@ -31,7 +31,7 @@ extern "C" void sub_140d59660(Struct_140d59660_self* self, GRefCountCollector_32
                 char** arr = *(char***)(self->unkB0);
                 Struct_140d595a0* e = (Struct_140d595a0*)arr[i];
                 if (e) {
-                    unsigned* rc = &e->unk10;
+                    unsigned* rc = &e->refCountAndFlags;
                     unsigned x = --*rc;
                     if (x & 0x3ffffff) {
                         GRefCountBaseGC_323_ReleaseInternal((char*)e);
@@ -42,8 +42,8 @@ extern "C" void sub_140d59660(Struct_140d59660_self* self, GRefCountCollector_32
                         if (!((f >> 27) & 1)) {
                             GRefCountBaseGC_323* H = pool->pLastPtr;
                             GRefCountBaseGC_323* nn = (GRefCountBaseGC_323*)(void*)H->pNext;
-                            e->unk18 = (void*)nn->pPrev;
-                            e->unk08 = nn;
+                            e->prev = (void*)nn->pPrev;
+                            e->next = nn;
                             *(void**)&nn->pPrev = e;
                             *(void**)&H->pNext = e;
                             pool->pLastPtr = (GRefCountBaseGC_323*)e;

@@ -72,7 +72,7 @@ struct LRef {
 }
 
 extern "C" unsigned sub_140546ee0(Struct_140546ee0_owner* owner /* src: GUESS (medium) */, Struct_140bc6940* job /* src: GUESS (medium) */) {
-    volatile long* stateWord = (volatile long*)&job->unk0C;  // src: GUESS (high)
+    volatile long* stateWord = (volatile long*)&job->stateAndRefCount;  // src: GUESS (high)
     long state = *stateWord;  // src: GUESS (medium)
     bool swapped = false;  // src: GUESS (low)
     int phase;  // src: GUESS (high)
@@ -99,9 +99,9 @@ extern "C" unsigned sub_140546ee0(Struct_140546ee0_owner* owner /* src: GUESS (m
         state = seenVal;
         if (claimed) break;
     }
-    Struct_140546ee0* workBlock = job->unk10;  // src: GUESS (high)
+    Struct_140546ee0* workBlock = job->pendingRequest;  // src: GUESS (high)
     unsigned spinCount = 0;  // src: GUESS (medium)
-    job->unk10 = 0;
+    job->pendingRequest = 0;
     long long wbSubtype = workBlock->unk10;  // src: GUESS (low)
     unsigned isDone = 1;  // src: GUESS (medium)
     long long resObj = 0;  // src: GUESS (medium)
@@ -114,7 +114,7 @@ extern "C" unsigned sub_140546ee0(Struct_140546ee0_owner* owner /* src: GUESS (m
     if (resObj) {
         long long resolved = 0;  // src: GUESS (medium)
         if (!wbSubtype && (*(char (**)(long long, long long*))(*(char**)resObj + 0x50))(resObj, &resolved)) wbSubtype = resolved;
-        BShkbHkxDB_DBTraits_Create(&resObj, (void*)wbSubtype, workBlock, ((Struct_140546ee0_job*)job)->unk28, &job->unk10);
+        BShkbHkxDB_DBTraits_Create(&resObj, (void*)wbSubtype, workBlock, ((Struct_140546ee0_job*)job)->unk28, &job->pendingRequest);
         isDone = 0;
         BSFixedString_Release(&resolved);
     }

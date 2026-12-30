@@ -11,14 +11,14 @@
 
 struct Struct_14032a3e0 {
     unsigned char _pad_0[0xC];
-    uint32_t unk0C;                           // 0C  std::uint32_t
+    uint32_t bucketCount;                     // 0C  std::uint32_t  // src: GUESS (confidence: medium) (minus one it masks the hash to a bucket index)
     unsigned char _pad_10[0x8];
-    void* unk18;                              // 18
+    void* endMarker;                          // 18  // src: GUESS (confidence: medium) (chain walk stops when the next entry equals it)
     unsigned char _pad_20[0xC0];
-    void* unkE0;                              // E0
+    void* buckets;                            // E0  // src: GUESS (confidence: medium) (hash table storage indexed by the masked hash)
 };
 
 static_assert(sizeof(Struct_14032a3e0) == 0xE8, "Struct_14032a3e0 layout");
-static_assert(offsetof(Struct_14032a3e0, unk0C) == 0x0C, "Struct_14032a3e0 layout");
-static_assert(offsetof(Struct_14032a3e0, unk18) == 0x18, "Struct_14032a3e0 layout");
-static_assert(offsetof(Struct_14032a3e0, unkE0) == 0xE0, "Struct_14032a3e0 layout");
+static_assert(offsetof(Struct_14032a3e0, bucketCount) == 0x0C, "Struct_14032a3e0 layout");
+static_assert(offsetof(Struct_14032a3e0, endMarker) == 0x18, "Struct_14032a3e0 layout");
+static_assert(offsetof(Struct_14032a3e0, buckets) == 0xE0, "Struct_14032a3e0 layout");

@@ -18,9 +18,9 @@ struct Struct_140d12200 {
     int64_t unk250;                           // 250  std::int64_t
     int64_t unk258;                           // 258  std::int64_t
     unsigned char _pad_260[0x298];
-    void* unk4F8;                             // 4F8
+    void* stringManager;                      // 4F8  // src: GUESS (confidence: medium) (makes the string nodes of the script context)
     unsigned char _pad_500[0x20];
-    void* unk520;                             // 520
+    void* heap;                               // 520  // src: GUESS (confidence: medium) (heap from which the script objects are allocated)
     unsigned char _pad_528[0x20];
     void* unk548;                             // 548
     void* unk550;                             // 550
@@ -32,7 +32,7 @@ static_assert(offsetof(Struct_140d12200, unk210) == 0x210, "Struct_140d12200 lay
 static_assert(offsetof(Struct_140d12200, unk248) == 0x248, "Struct_140d12200 layout");
 static_assert(offsetof(Struct_140d12200, unk250) == 0x250, "Struct_140d12200 layout");
 static_assert(offsetof(Struct_140d12200, unk258) == 0x258, "Struct_140d12200 layout");
-static_assert(offsetof(Struct_140d12200, unk4F8) == 0x4F8, "Struct_140d12200 layout");
-static_assert(offsetof(Struct_140d12200, unk520) == 0x520, "Struct_140d12200 layout");
+static_assert(offsetof(Struct_140d12200, stringManager) == 0x4F8, "Struct_140d12200 layout");
+static_assert(offsetof(Struct_140d12200, heap) == 0x520, "Struct_140d12200 layout");
 static_assert(offsetof(Struct_140d12200, unk548) == 0x548, "Struct_140d12200 layout");
 static_assert(offsetof(Struct_140d12200, unk550) == 0x550, "Struct_140d12200 layout");

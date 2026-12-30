@@ -128,7 +128,7 @@ void NavMesh::FixPortalsFromNavMeshDeletion_1404bb920(uint32_t* targetFormId /* 
         for (; infoIdx < infoCount; ++infoIdx) {
             Struct_1404c5d80* info = (Struct_1404c5d80*)((char**)infos.data)[infoIdx];  // src: GUESS (medium) BSNavmeshInfo-like entry
             uint16_t pathIdx = 0;  // src: GUESS (medium) index into the entry's id list
-            uint16_t pathCount = info->unk22;  // src: GUESS (medium) count of ids in the entry
+            uint16_t pathCount = info->adjacentMeshCount;  // src: GUESS (medium) count of ids in the entry
             if (pathCount != 0) {
                 do {
                     void* idGlobal = BSNavmeshInfoMap_pInstance;  // src: GUESS (low) global used to resolve ids
@@ -136,11 +136,11 @@ void NavMesh::FixPortalsFromNavMeshDeletion_1404bb920(uint32_t* targetFormId /* 
                     uint32_t val = (idList && pathIdx < pathCount) ? idList[pathIdx] : 0;
                     void* res = (*(void*(__fastcall**)(void*, uint32_t))(*(void***)idGlobal + 2))(idGlobal, val);
                     if (res == targetFormId) {
-                        uintptr_t raw = (uintptr_t)info->unk28;
+                        uintptr_t raw = (uintptr_t)info->navMesh;
                         char* base = raw ? (char*)(raw - 0x28) : nullptr;  // src: GUESS (low) object base behind a 0x28 header
                         NavMeshPtr ptr(base);
 
-                        if (!info->unk28) {
+                        if (!info->navMesh) {
                             uint32_t formId = info->unk00;  // src: GUESS (medium) form id stored at entry start
                             Opaque_1404bb920_form* form = (Opaque_1404bb920_form*)((void*(__fastcall*)(char*, uintptr_t))Pathing_GetFormByNumericID)(Pathing_pInstance, formId);
                             if (form) {
@@ -169,7 +169,7 @@ void NavMesh::FixPortalsFromNavMeshDeletion_1404bb920(uint32_t* targetFormId /* 
                     } else {
                         ++pathIdx;
                     }
-                    pathCount = info->unk22;
+                    pathCount = info->adjacentMeshCount;
                 } while (pathIdx < pathCount);
                 infoCount = infos.sz.size;
             }

@@ -69,7 +69,7 @@ extern "C" void sub_140dc06b0(GASFnCall* object /* src: GUESS (low) */) {
         Struct_140dc06b0_p* p = (Struct_140dc06b0_p*)&((Struct_140dc06b0_movieRoot_el*)((Struct_140dc06b0_movieRoot_h*)movieRoot)->unk9C8)[(size_t)idx];
         float unk00 = p->unk00;
         float unk04 = p->unk04;
-        char* heapOwner = ((Struct_140dc06b0_unkF0*)((Struct_140d192f0*)object->Env)->unkF0)->unk520;
+        char* heapOwner = ((Struct_140dc06b0_unkF0*)((Struct_140d192f0*)object->Env)->stringContext)->unk520;
         char* pointBlock = (char*)(*(void* (**)(void*, int))(*(char**)heapOwner + 0x50))(heapOwner, 0x68);
         if (pointBlock)
             pointObject = (GVClass_141a327d8*)GASPointObject_ctor_ae910(pointBlock, (char*)(Struct_140d192f0*)object->Env);
@@ -81,9 +81,9 @@ extern "C" void sub_140dc06b0(GASFnCall* object /* src: GUESS (low) */) {
         GASPointObject_SetProperties_af960((char*)pointObject, unk30, pointCoords);
         GASValue_SetAsObject((char*)((*(void**)(uint64_t*)&object->Result)), (char*)pointObject);
         if (pointObject) {
-            unsigned unk10 = pointObject->unk10;
+            unsigned unk10 = pointObject->refCount;
             if ((unk10 & 0x3ffffff) != 0) {
-                pointObject->unk10 = unk10 - 1;
+                pointObject->refCount = unk10 - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)pointObject);
             }
         }

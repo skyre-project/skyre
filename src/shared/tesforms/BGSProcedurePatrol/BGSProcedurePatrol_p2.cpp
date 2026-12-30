@@ -59,7 +59,7 @@ float BGSProcedurePatrol::AtRefLow(Struct_1404797c0* ctx /* src: GUESS (medium) 
     }
 
     unsigned currentHandle;  // src: GUESS (low) (handle captured before the lookup)
-    PatrolActorPackageData_GetCurrentReference((PatrolActorPackageData*)pathCtx->unk10, &currentHandle);
+    PatrolActorPackageData_GetCurrentReference((PatrolActorPackageData*)pathCtx->patrolData, &currentHandle);
 
     RefGuard targetGuard;  // src: GUESS (low) (ref-counted guard for the resolved target)
     BSPointerHandleManagerInterface_GetSmartPointer(&currentHandle, &targetGuard.p);
@@ -70,7 +70,7 @@ float BGSProcedurePatrol::AtRefLow(Struct_1404797c0* ctx /* src: GUESS (medium) 
         BGSProcessContext_SetNodeFailed(ctx);
     } else {
         float dur = _mm_cvtss_f32(BGSPatrolUtils_GetWaitTimeForPatrolPoint(target));  // src: GUESS (medium) (duration from target ref)
-        Struct_14047b5c0* state = pathCtx->unk10;  // src: GUESS (medium) (timer state block)
+        Struct_14047b5c0* state = pathCtx->patrolData;  // src: GUESS (medium) (timer state block)
         float elapsed = state->unk0C;  // src: GUESS (medium) (elapsed timer)
         float timeLeft = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(dur - elapsed), _mm_setzero_ps()));  // src: GUESS (low)
         float rem = budget - timeLeft;  // src: GUESS (medium) (remaining budget)
@@ -78,14 +78,14 @@ float BGSProcedurePatrol::AtRefLow(Struct_1404797c0* ctx /* src: GUESS (medium) 
         if (rem > 0.0f) {
             Struct_14047b5c0_node* node = (Struct_14047b5c0_node*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 2u, ctx->params->unk10);  // src: GUESS (low)
             bool flag = node ? (((node->unk08) >> 1) & 1) != 0 : false;  // src: GUESS (low)
-            if (!PatrolActorPackageData_SetNextReferenceForPatrol(pathCtx->unk10, flag, (char)(nullptr))) {
-                pathCtx->unk51 = 1;
+            if (!PatrolActorPackageData_SetNextReferenceForPatrol(pathCtx->patrolData, flag, (char)(nullptr))) {
+                pathCtx->isPatrolDone = 1;
                 BGSProcessContext_SetNodeSucceeded(ctx);
                 return result;
             }
 
             unsigned otherHandle;  // src: GUESS (low) (second handle)
-            unsigned* otherSlot = PatrolActorPackageData_GetCurrentReference((PatrolActorPackageData*)pathCtx->unk10, &otherHandle);  // src: GUESS (low)
+            unsigned* otherSlot = PatrolActorPackageData_GetCurrentReference((PatrolActorPackageData*)pathCtx->patrolData, &otherHandle);  // src: GUESS (low)
             RefGuard otherGuard;  // src: GUESS (low) (ref-counted guard for the other ref)
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(otherSlot, &otherGuard.p);
 
@@ -104,11 +104,11 @@ float BGSProcedurePatrol::AtRefLow(Struct_1404797c0* ctx /* src: GUESS (medium) 
             }
 
             unsigned recheckHandle;  // src: GUESS (low) (third handle, compared with currentHandle)
-            PatrolActorPackageData_GetCurrentReference((PatrolActorPackageData*)pathCtx->unk10, &recheckHandle);
+            PatrolActorPackageData_GetCurrentReference((PatrolActorPackageData*)pathCtx->patrolData, &recheckHandle);
             if (currentHandle == recheckHandle) {
                 Struct_1404799e0* curCtx = (Struct_1404799e0*)ctx->execState;  // src: GUESS (medium)
-                *(unsigned*)&curCtx->unk10->unk0C = 0;
-                curCtx->unk10->unk08 = 3;
+                *(unsigned*)&curCtx->patrolData->unk0C = 0;
+                curCtx->patrolData->unk08 = 3;
                 if (timeLeft <= 0.0f) {
                     rem = 0.0f;
                 }

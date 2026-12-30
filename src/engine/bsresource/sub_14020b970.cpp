@@ -76,7 +76,7 @@ struct Tmp {
 }
 
 extern "C" unsigned int sub_14020b970(Struct_14020b970* self, void* ctx /* src: GUESS (low) */, Struct_140152b50* obj, Struct_14020b970_outRef* outRef /* src: GUESS (medium) */, BSResourceOpenContext* extra /* src: GUESS (low) */) {  // src: GUESS (confidence: low) (read off the code: self -> Struct_14020b970)
-    volatile long* flagWord = (volatile long*)&obj->unk0C;  // src: GUESS (high)
+    volatile long* flagWord = (volatile long*)&obj->refCountAndState;  // src: GUESS (high)
     long flagVal = *flagWord;  // src: GUESS (low)
     unsigned int ret = 0;  // src: GUESS (medium)
     unsigned int spinCount = 0;  // src: GUESS (medium)
@@ -100,10 +100,10 @@ extern "C" unsigned int sub_14020b970(Struct_14020b970* self, void* ctx /* src: 
             }
         }
         {
-            RefObj* oldRef = (RefObj*)obj->unk20;  // src: GUESS (medium)
+            RefObj* oldRef = (RefObj*)obj->stream;  // src: GUESS (medium)
             if (cachedRef != oldRef) {
                 if (cachedRef) addRef(cachedRef);
-                obj->unk20 = cachedRef;
+                obj->stream = cachedRef;
                 if (oldRef) release(oldRef);
             }
         }
@@ -126,7 +126,7 @@ extern "C" unsigned int sub_14020b970(Struct_14020b970* self, void* ctx /* src: 
     {
         Tmp tmp;
         tmp.p = 0;
-        void** blkSlot = &obj->unk10;  // src: GUESS (medium)
+        void** blkSlot = &obj->openContext;  // src: GUESS (medium)
         unsigned long long blkPtr = (unsigned long long)*blkSlot;  // src: GUESS (medium)
         if (blkPtr) {
             *blkSlot = 0;
@@ -151,7 +151,7 @@ extern "C" unsigned int sub_14020b970(Struct_14020b970* self, void* ctx /* src: 
         }
         void* payload = ctx;  // src: GUESS (medium)
         if (!ctx && ((bool (*)(void*, void*))(*(const BSResource__Stream_vtbl**)cachedRef)->DoGetName)(cachedRef, &tmp)) payload = tmp.p;  // class: RECORDED (receiver seen in the original game)
-        BSModelDB_DBTraits_Create(&cachedRef, (const char*)payload, extra, &obj->unk28, &obj->unk10);
+        BSModelDB_DBTraits_Create(&cachedRef, (const char*)payload, extra, &obj->resource, &obj->openContext);
         unsigned int newState = (((state - 0x10000000) & 0xefffffff) != 0) ? 0x30000000u : 0x38000000u;  // src: GUESS (medium)
         long c = claimedVal, c0;  // src: GUESS (medium)
         do {

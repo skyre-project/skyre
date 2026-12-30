@@ -21,9 +21,9 @@ void BGSPackageDataInt::SaveGame(char* buf /* src: GUESS (medium) */) {
 BGSPackageDataInt* BGSPackageDataInt::DeletingDtor(unsigned int freeAfter /* src: GUESS (low) */) {
     SKD_FN(14044ec10);
     // clear the low two flag bits stored at +8
-    this->unk08 &= ~(unsigned long long)3;
+    this->nameAndFlags &= ~(unsigned long long)3;
     (*(void**)this) = BGSNamedPackageData_IPackageData_vftable;
-    BSFixedString_Release(&this->unk08);
+    BSFixedString_Release(&this->nameAndFlags);
     (*(void**)this) = IPackageData_vftable;
     if ((freeAfter & 1) != 0)
         operator_delete_sized(this, 0x18);

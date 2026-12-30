@@ -8,30 +8,30 @@ extern "C" long long sub_14118ebd0(GVClass_141ab7728* renderTargetD3D1x) {
     void* unk48;
     void* unk50;
     void* unk58;
-    if (renderTargetD3D1x->unk38) {
-        unk48 = renderTargetD3D1x->unk48;
+    if (renderTargetD3D1x->renderTexture) {
+        unk48 = renderTargetD3D1x->renderer;
         if (unk48) {
-            GRendererD3D1xImpl_QueueForRelease(unk48, (void*)renderTargetD3D1x->unk50);
-            GRendererD3D1xImpl_QueueForRelease(renderTargetD3D1x->unk48, (void*)renderTargetD3D1x->unk58);
+            GRendererD3D1xImpl_QueueForRelease(unk48, (void*)renderTargetD3D1x->renderTargetView);
+            GRendererD3D1xImpl_QueueForRelease(renderTargetD3D1x->renderer, (void*)renderTargetD3D1x->depthStencilView);
             goto LABEL_4;
         }
-        unk50 = (void*)renderTargetD3D1x->unk50;
+        unk50 = (void*)renderTargetD3D1x->renderTargetView;
         if (unk50)
             (*(void (**)(void*))(*(char**)unk50 + 0x10))(unk50);
-        unk58 = (void*)renderTargetD3D1x->unk58;
+        unk58 = (void*)renderTargetD3D1x->depthStencilView;
         if (!unk58)
             goto LABEL_4;
         (*(void (**)(void*))(*(char**)unk58 + 0x10))(unk58);
-        *(void**)&renderTargetD3D1x->unk50 = 0;
-        *(void**)&renderTargetD3D1x->unk58 = 0;
+        *(void**)&renderTargetD3D1x->renderTargetView = 0;
+        *(void**)&renderTargetD3D1x->depthStencilView = 0;
         return 0;
     } else {
-        *(void**)&renderTargetD3D1x->unk50 = 0;
-        *(void**)&renderTargetD3D1x->unk58 = 0;
+        *(void**)&renderTargetD3D1x->renderTargetView = 0;
+        *(void**)&renderTargetD3D1x->depthStencilView = 0;
         return 0;
     }
 LABEL_4:
-    *(void**)&renderTargetD3D1x->unk50 = 0;
-    *(void**)&renderTargetD3D1x->unk58 = 0;
+    *(void**)&renderTargetD3D1x->renderTargetView = 0;
+    *(void**)&renderTargetD3D1x->depthStencilView = 0;
     return 0;
 }

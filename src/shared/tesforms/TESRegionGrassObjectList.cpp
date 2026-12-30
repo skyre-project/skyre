@@ -270,24 +270,24 @@ char TESRegionGrassObjectList::RemoveTOL(char* handle /* src: GUESS (medium) */)
         cur = (Struct_1402549f0*)&list->item;
         prev = (Struct_1402549f0*)&list->item;
         for (;;) {
-            if (cur->unk00 == found)
+            if (cur->item == found)
                 break;
             prev = cur;
-            cur = cur->unk08;
+            cur = cur->next;
             if (!cur)
                 goto L19;
         }
         if ((char*)cur != (char*)head) {
-            prev->unk08 = cur->unk08;
-            cur->unk08 = 0;
+            prev->next = cur->next;
+            cur->next = 0;
             BSSimpleList_TESRegionGrassObject_RemoveAll(cur, 0, 0);
             removed = cur;
             goto L18;
         }
         if (first) {
-            list->next = first->unk08;
-            *head = first->unk00;
-            first->unk08 = 0;
+            list->next = first->next;
+            *head = first->item;
+            first->next = 0;
             BSSimpleList_TESRegionGrassObject_RemoveAll(first, 0, 0);
             removed = first;
         L18:
@@ -313,9 +313,9 @@ void TESRegionGrassObjectList::Clear() {
         do {
             Struct_1402549f0* node = (Struct_1402549f0*)self->next;  // src: GUESS (medium)
             if (node) {
-                self->next = node->unk08;
-                self->item = node->unk00;
-                node->unk08 = 0;
+                self->next = node->next;
+                self->item = node->item;
+                node->next = 0;
                 BSSimpleList_TESRegionGrassObject_RemoveAll(node, 0, 0);
                 ((void (*)(void* block, unsigned long long size))operator_delete_sized)(node, 0x10);
             } else {
@@ -467,22 +467,22 @@ char TESRegionGrassObjectList::RemoveFormEntry(unsigned key0 /* src: GUESS (low)
     if (listFirst || listHead->grassObject) {
         Struct_1402549f0* cur = (Struct_1402549f0*)listHead;  // src: GUESS (medium)
         Struct_1402549f0_cur* prev = listHead;  // src: GUESS (medium)
-        while (cur->unk00 != node) {
+        while (cur->item != node) {
             prev = (Struct_1402549f0_cur*)cur;
-            cur = cur->unk08;
+            cur = cur->next;
             if (!cur) goto L19;
         }
         if ((Struct_1402549f0_cur*)cur != listHead) {
-            prev->next = cur->unk08;
-            cur->unk08 = 0;
+            prev->next = cur->next;
+            cur->next = 0;
             ((void* (*)(Struct_1402549f0* firstKey, void* (*a2)(void*, unsigned long long), unsigned long long secondKey))BSSimpleList_TESRegionGrassObject_RemoveAll)(cur, 0, 0);
             ((void (*)(void* block, unsigned long long size))operator_delete_sized)(cur, 0x10);
             goto L19;
         }
         if (listFirst) {
-            self->next = listFirst->unk08;
-            listHead->grassObject = listFirst->unk00;
-            listFirst->unk08 = 0;
+            self->next = listFirst->next;
+            listHead->grassObject = listFirst->item;
+            listFirst->next = 0;
             ((void* (*)(Struct_1402549f0* firstKey, void* (*a2)(void*, unsigned long long), unsigned long long secondKey))BSSimpleList_TESRegionGrassObject_RemoveAll)(listFirst, 0, 0);
             ((void (*)(void* block, unsigned long long size))operator_delete_sized)(listFirst, 0x10);
             goto L19;

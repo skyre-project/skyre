@@ -96,7 +96,7 @@ extern "C" unsigned char sub_140bc2bb0(BSAnimationGraphManager* self /* src: GUE
         BSTArray_Remove_c40b0(&self->subManagers, matchIdx, 1);
         if (flags & 1) {
             BSAutoLock_BSSpinLock_ctor(&guardB, (void*)(*key + 0xA0));
-            n = request->unk18;
+            n = request->channelCount;
             scrapList[0] = 0;
             scrapList[1] = 0;
             scrapSize = 0;

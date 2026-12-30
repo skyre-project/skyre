@@ -61,7 +61,7 @@ struct GFxVal {
 }  // namespace
 
 extern "C" void sub_1409254b0(Struct_1409254b0* menu /* src: GUESS (medium) */, unsigned int slotIndex /* src: GUESS (medium) */) {
-    uint32_t total = menu->unk110;
+    uint32_t total = menu->ingredientCount;
     if (slotIndex < total) {
         SmallIdxArray* sel = (SmallIdxArray*)&menu->unk118;
         uint32_t found = 0xFFFFFFFF;
@@ -78,7 +78,7 @@ extern "C" void sub_1409254b0(Struct_1409254b0* menu /* src: GUESS (medium) */, 
             } while (idx < selCount);
 
             if (found != 0xFFFFFFFF) {
-                ItemSlot* slots = (ItemSlot*)menu->unk100;
+                ItemSlot* slots = (ItemSlot*)menu->ingredients;
                 slots[slotIndex].selected = 0;
                 uint32_t curSize = sel->size;
                 if (curSize == 1) {
@@ -99,25 +99,25 @@ extern "C" void sub_1409254b0(Struct_1409254b0* menu /* src: GUESS (medium) */, 
 
         if (sel->size < 3) {
             BSTSmallArray_PushBack_Dword(sel, &slotIndex);
-            ItemSlot* slots = (ItemSlot*)menu->unk100;
+            ItemSlot* slots = (ItemSlot*)menu->ingredients;
             slots[slotIndex].selected = 1;
             UIUtils_PlayMenuSound_920a0(str_UISelectOn);
         }
 
     after_toggle:
         CraftingSubMenus_AlchemyMenu_UpdateIngredientList(menu);
-        total = menu->unk110;
+        total = menu->ingredientCount;
     }
 
-    for (uint32_t i = 0; i < total; total = menu->unk110) {
-        ItemSlot* slots = (ItemSlot*)menu->unk100;
+    for (uint32_t i = 0; i < total; total = menu->ingredientCount) {
+        ItemSlot* slots = (ItemSlot*)menu->ingredients;
         void* itemA = *slots[i].item;
-        uint32_t selCount = menu->unk130;
+        uint32_t selCount = menu->selectedCount;
         bool compat = (selCount != 0);
         uint32_t j = 0;
         if (selCount != 0) {
             do {
-                if (j >= menu->unk130)
+                if (j >= menu->selectedCount)
                     break;
                 SmallIdxArray* sel = (SmallIdxArray*)&menu->unk118;
                 uint32_t* base = (sel->capFlags < 0) ? sel->inlineData : sel->heap;
@@ -125,7 +125,7 @@ extern "C" void sub_1409254b0(Struct_1409254b0* menu /* src: GUESS (medium) */, 
                 void* itemB = *slots[selIdx].item;
                 if (itemA != nullptr && itemB != nullptr) {
                     compat = sub_14014f0a0(itemA, itemB);
-                    slots = (ItemSlot*)menu->unk100;
+                    slots = (ItemSlot*)menu->ingredients;
                 }
                 ++j;
             } while (compat);
@@ -137,7 +137,7 @@ extern "C" void sub_1409254b0(Struct_1409254b0* menu /* src: GUESS (medium) */, 
     if ((menu->unkE8 & 0x8F) == 7) {
         uint32_t curIdx = menu->unk188;
         void* lbl0;
-        if (curIdx < total && (((ItemSlot*)menu->unk100))[curIdx].selected != 0) {
+        if (curIdx < total && (((ItemSlot*)menu->ingredients))[curIdx].selected != 0) {
             lbl0 = sRemove;
         } else {
             lbl0 = sAdd;
@@ -146,7 +146,7 @@ extern "C" void sub_1409254b0(Struct_1409254b0* menu /* src: GUESS (medium) */, 
             GFxVal v(lbl0);
             GFxValue_ObjectInterface_SetElement((long long*)menu->unkE0, menu->unkF0, 0, (__int64)&v);
         }
-        void* lbl2 = (menu->unk130 > 0) ? sClearSelections : (void*)str_Empty_19;
+        void* lbl2 = (menu->selectedCount > 0) ? sClearSelections : (void*)str_Empty_19;
         {
             GFxVal v(lbl2);
             GFxValue_ObjectInterface_SetElement((long long*)menu->unkE0, menu->unkF0, 2, (__int64)&v);

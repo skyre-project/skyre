@@ -28,7 +28,7 @@ extern "C" __int64 GFxGlyphSlotQueue_findFontInSlot(__int64* node, __int64 font)
 extern "C" long long GFxGlyphSlotQueue_releaseSlot(GFxGlyphSlotQueue* self, Struct_140ea0ae0* slot);  // 140ea2440
 
 extern "C" void sub_140e9e8b0(GFxGlyphSlotQueue* self, __int64 font /* src: GUESS (medium) */) {
-    Struct_140ea0ae0* slot = (Struct_140ea0ae0*)self->unk50;
+    Struct_140ea0ae0* slot = (Struct_140ea0ae0*)self->slotQueueTail;
     Struct_140e9e8b0_v2* unk48 = (Struct_140e9e8b0_v2*)&self->SlotQueue;
     Struct_140e9e8b0_v2* unk08;
     if ((Struct_140e9e8b0_v2*)slot != unk48) {

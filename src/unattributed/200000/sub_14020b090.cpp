@@ -44,18 +44,18 @@ extern "C" long long sub_14020b090(Struct_14020aca0* list /* src: GUESS (medium)
     Struct_14020b090_it* it;  // src: GUESS (high) current entry cursor
     Struct_14020b090_chunk* chunk;  // src: GUESS (high) current chunk base
     BSResource_ScopedTableAccess_ctor(table);
-    end = list->unk28;
-    chunk_hdr = (Struct_14020b090_chunk_hdr*)list->unk18;
-    if ((long long)list->unk30 == (long long)end) {
-        it = (Struct_14020b090_it*)list->unk28;
+    end = list->tailCursor;
+    chunk_hdr = (Struct_14020b090_chunk_hdr*)list->tailPage;
+    if ((long long)list->headCursor == (long long)end) {
+        it = (Struct_14020b090_it*)list->tailCursor;
         if (chunk_hdr && end >= (unsigned long long)&chunk_hdr->nextChunk && chunk_hdr->nextChunk)
             it = (Struct_14020b090_it*)chunk_hdr->nextChunk;
         chunk = nullptr;
     } else {
         it = nullptr;
-        if (list->unk08)
-            it = (Struct_14020b090_it*)list->unk30;
-        chunk = (Struct_14020b090_chunk*)list->unk08;
+        if (list->headPage)
+            it = (Struct_14020b090_it*)list->headCursor;
+        chunk = (Struct_14020b090_chunk*)list->headPage;
     }
     if (chunk_hdr && end >= (unsigned long long)&chunk_hdr->nextChunk && chunk_hdr->nextChunk)
         end = (unsigned long long)chunk_hdr->nextChunk;

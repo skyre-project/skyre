@@ -181,55 +181,55 @@ void PackageTarget::Copy(Struct_1404a5840* src) {
     SKD_FN(1404a5d10);
     PackageTarget* dst = this;
     if (src) {
-        PackageTarget_SetTargType(dst, src->unk00);
-        unsigned char type = src->unk00;  // src: GUESS (medium) variant type tag
+        PackageTarget_SetTargType(dst, src->targetType);
+        unsigned char type = src->targetType;  // src: GUESS (medium) variant type tag
         int intValue;  // src: GUESS (medium) payload read as 32-bit
         if (type)
             intValue = (*(int*)&BSUntypedPointerHandle_16_10_hNull);
         else
-            intValue = *(int*)&src->unk08;  // src: GUESS (low)
+            intValue = *(int*)&src->target;  // src: GUESS (low)
         unsigned char dstType = *(unsigned char*)dst;  // src: GUESS (medium) type tag of dst before copy
         if (!dstType) {
             dst->interruptTarg = intValue;
-            type = src->unk00;
+            type = src->targetType;
         }
         long long zeroQword = 0;  // src: GUESS (low) zero-initialised 64-bit payload
         long long qwordValue;  // src: GUESS (medium) payload read as 64-bit
         if (type == 1)
-            qwordValue = src->unk08;
+            qwordValue = src->target;
         else
             qwordValue = 0;  // src: GUESS (low)
         if (dstType == 1) {
             *(long long*)&dst->interruptTarg = qwordValue;
-            type = src->unk00;
+            type = src->targetType;
         }
         int dwordValue;  // src: GUESS (medium) payload read as signed 32-bit
         if (type == 2)
-            dwordValue = *(int*)&src->unk08;
+            dwordValue = *(int*)&src->target;
         else
             dwordValue = 0;  // src: GUESS (low)
         if (dstType == 2) {
             dst->interruptTarg = dwordValue;
-            type = src->unk00;
+            type = src->targetType;
         }
         unsigned uintValue;  // src: GUESS (medium) payload read as unsigned 32-bit
         if (type == 4)
-            uintValue = *(unsigned int*)&src->unk08;
+            uintValue = *(unsigned int*)&src->target;
         else
             uintValue = 0xFFFFFFFFu;  // src: GUESS (low)
         if (dstType == 4) dst->interruptTarg = uintValue;
         dst->value = src->unk10;
-        unsigned char srcType = src->unk00;  // src: GUESS (medium) re-read of source type tag
+        unsigned char srcType = src->targetType;  // src: GUESS (medium) re-read of source type tag
         unsigned uintValue2;  // src: GUESS (low) unsigned payload for tag 5
         if (srcType == 5)
-            uintValue2 = *(unsigned int*)&src->unk08;
+            uintValue2 = *(unsigned int*)&src->target;
         else
             uintValue2 = 0xFFFFFFFFu;  // src: GUESS (low)
         if (dstType == 5) {
             dst->interruptTarg = uintValue2;
-            srcType = src->unk00;
+            srcType = src->targetType;
         }
-        if (srcType == 3) zeroQword = src->unk08;
+        if (srcType == 3) zeroQword = src->target;
         if (dstType == 3) *(long long*)&dst->interruptTarg = zeroQword;
     }
 }
@@ -366,26 +366,26 @@ Struct_1404a5840* PackageTarget::Construct_1404a5930(Struct_1404a5840_1* src /* 
     SKD_FN(1404a5930);
     Struct_1404a5840* self /* src: GUESS (high) */ = (Struct_1404a5840*)this;
     unsigned int srcTag = *((unsigned char*)src);  // src: GUESS (high)
-    int dstTag = self->unk00;  // src: GUESS (high)
+    int dstTag = self->targetType;  // src: GUESS (high)
     Struct_1404a5840* result;  // src: GUESS (medium) [retyped result -> Struct_1404a5840: GUESS (confidence: low), read off the code]
     if (dstTag != (int)srcTag) {
-        self->unk00 = srcTag;
+        self->targetType = srcTag;
         dstTag = (unsigned char)srcTag;
         // Reset the payload for the new tag; the payload width depends on the tag.
         switch (srcTag) {
         case 0:
         case 2:
         case 6:
-            *(unsigned int*)&self->unk08 = 0;
+            *(unsigned int*)&self->target = 0;
             goto LABEL_7;
         case 1:
-            self->unk08 = 0;
+            self->target = 0;
             goto LABEL_7;
         case 4:
-            *(unsigned int*)&self->unk08 = 0xFFFFFFFF;
+            *(unsigned int*)&self->target = 0xFFFFFFFF;
             goto LABEL_7;
         case 5:
-            *(unsigned int*)&self->unk08 = 0xFFFFFFFF;
+            *(unsigned int*)&self->target = 0xFFFFFFFF;
         LABEL_7:
             dstTag = (unsigned char)srcTag;
             break;
@@ -398,17 +398,17 @@ Struct_1404a5840* PackageTarget::Construct_1404a5930(Struct_1404a5840_1* src /* 
     case 0:
     case 1:
     case 3:
-        self->unk08 = src->unk04;
+        self->target = src->unk04;
         result = self;
         break;
     case 2:
     case 4:
     case 5:
-        *(unsigned int*)&self->unk08 = src->unk04;
+        *(unsigned int*)&self->target = src->unk04;
         result = self;
         break;
     case 6:
-        self->unk08 = 0;
+        self->target = 0;
         result = self;
         break;
     default:

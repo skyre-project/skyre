@@ -78,22 +78,22 @@ extern "C" void sub_140c606d0(Struct_140c5bc50* self /* src: GUESS (medium) */, 
     if (!key) return;
     void* trackedClass = hkCachedHashMap_getWithDefault(((Struct_140c606d0_a1*)self)->classMap, (void*)key, 0);
     if (!trackedClass) return;
-    int unk50 = sub_140c60af0((char*)&self->unk50, (char*)trackedClass, 0);
+    int unk50 = sub_140c60af0((char*)&self->objectsByClass, (char*)trackedClass, 0);
     if (unk50 != -1) {
         do {
-            void* unk00 = ((Struct_140c606d0_unk50_el*)self->unk50)[unk50].trackedInstance;
+            void* unk00 = ((Struct_140c606d0_unk50_el*)self->objectsByClass)[unk50].trackedInstance;
             if (object->resultCount == (object->resultCapacity & 0x3FFFFFFF))
                 hkArrayUtil_reserveMore((void***)hkContainerTempAllocator_s_alloc, (ArrData*)object, 8);
             ((void**)object->results)[(object->resultCount)++] = unk00;
-            unk50 = ((Struct_140c606d0_unk50_el*)self->unk50)[unk50].nextIndex;
+            unk50 = ((Struct_140c606d0_unk50_el*)self->objectsByClass)[unk50].nextIndex;
         } while (unk50 != -1);
     }
     if (collectObjects) {
-        int i = sub_140c60ae0((char*)&self->unkA8, (char*)trackedClass, 0);
+        int i = sub_140c60ae0((char*)&self->arraysByClass, (char*)trackedClass, 0);
         while (i != -1) {
             int index = 0;
             long long entryOffset = 16LL * i;
-            char* objectArray = *(char**)((char*)self->unkA8 + entryOffset);
+            char* objectArray = *(char**)((char*)self->arraysByClass + entryOffset);
             if ((*(int (**)(char*))(*(char**)objectArray + 0x28))(objectArray) > 0) {
                 do {
                     void* trackedObject = (*(void* (**)(char*, int))(*(char**)objectArray + 0xA8))(objectArray, index);
@@ -103,18 +103,18 @@ extern "C" void sub_140c606d0(Struct_140c5bc50* self /* src: GUESS (medium) */, 
                     ((void**)object->results)[(object->resultCount)++] = trackedObject;
                 } while (index < (*(int (**)(char*))(*(char**)objectArray + 0x28))(objectArray));
             }
-            i = ((Struct_140c606d0_unkA8*)((char*)self->unkA8 + entryOffset))->nextIndex;
+            i = ((Struct_140c606d0_unkA8*)((char*)self->arraysByClass + entryOffset))->nextIndex;
         }
     }
     if (recurse) {
-        int childIndex = hkSerializeMultiMap_getFirstIndex_60ad0((char*)&self->unk20, (char*)trackedClass, 0);
+        int childIndex = hkSerializeMultiMap_getFirstIndex_60ad0((char*)&self->subclasses, (char*)trackedClass, 0);
         if (childIndex != -1) {
             do {
                 long long childOffset = 2LL * childIndex;
-                char* obj = ((Struct_140c606d0_unk20_el*)self->unk20)[childIndex].subclass;
+                char* obj = ((Struct_140c606d0_unk20_el*)self->subclasses)[childIndex].subclass;
                 void* r = (*(void* (**)(char*))(*(char**)obj + 0x10))(obj);
                 sub_140c606d0(self, (__int64)r, recurse, collectObjects, object);
-                childIndex = ((Struct_140c606d0_unk20_el_b*)((Struct_140c606d0_unk20_h*)self->unk20)->nextIndex)[childOffset].nextIndex;
+                childIndex = ((Struct_140c606d0_unk20_el_b*)((Struct_140c606d0_unk20_h*)self->subclasses)->nextIndex)[childOffset].nextIndex;
             } while (childIndex != -1);
         }
     }

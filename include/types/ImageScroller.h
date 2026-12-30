@@ -44,19 +44,19 @@ struct ImageScroller : public UI_element {
     // flat union member was: const ImageScroller_vtbl* vtbl;               // classhdr: vtable access
 
     unsigned char _pad_50[0x8];
-    clib::BSTArray<void> unk58;               // 58  BSTArray<void>
+    clib::BSTArray<void> images;              // 58  BSTArray<void>  // src: GUESS (confidence: medium) (array of items that are drawn and hit tested)
     uint64_t unk70;                           // 70  std::uint64_t
     float unk78;                              // 78
     unsigned char _pad_7C[0x14];
-    uint32_t unk90;                           // 90  std::uint32_t
+    uint32_t selectedIndex;                   // 90  std::uint32_t  // src: GUESS (confidence: medium) (index of the shown item, compared with first and last)
     unsigned char _pad_94[0x8];
     uint8_t unk9C;                            // 9C  std::uint8_t
-    uint8_t unk9D;                            // 9D  std::uint8_t
+    uint8_t showsSingleImage;                 // 9D  std::uint8_t  // src: GUESS (confidence: medium) (when set only the selected item is drawn)
     unsigned char _pad_9E[0x2];
-    void* unkA0;                              // A0
+    void* leftArrow;                          // A0  // src: GUESS (confidence: medium) (arrow enabled when the selection is not the first item)
     bool unkA8;                               // A8
     unsigned char _pad_A9[0x7];
-    UI_element* unkB0;                        // B0  (retail code: UI_element)
+    UI_element* rightArrow;                   // B0  (retail code: UI_element)  // src: GUESS (confidence: medium) (arrow enabled when the selection is not the last item)
     bool unkB8;                               // B8
     unsigned char _pad_B9[0x7];
 
@@ -79,13 +79,13 @@ static_assert(offsetof(ImageScroller, button3) == 0x30, "ImageScroller layout");
 static_assert(offsetof(ImageScroller, childrenBegin) == 0x38, "ImageScroller layout");
 static_assert(offsetof(ImageScroller, childrenEnd) == 0x40, "ImageScroller layout");
 static_assert(offsetof(ImageScroller, childrenCapacityEnd) == 0x48, "ImageScroller layout");
-static_assert(offsetof(ImageScroller, unk58) == 0x58, "ImageScroller layout");
+static_assert(offsetof(ImageScroller, images) == 0x58, "ImageScroller layout");
 static_assert(offsetof(ImageScroller, unk70) == 0x70, "ImageScroller layout");
 static_assert(offsetof(ImageScroller, unk78) == 0x78, "ImageScroller layout");
-static_assert(offsetof(ImageScroller, unk90) == 0x90, "ImageScroller layout");
+static_assert(offsetof(ImageScroller, selectedIndex) == 0x90, "ImageScroller layout");
 static_assert(offsetof(ImageScroller, unk9C) == 0x9C, "ImageScroller layout");
-static_assert(offsetof(ImageScroller, unk9D) == 0x9D, "ImageScroller layout");
-static_assert(offsetof(ImageScroller, unkA0) == 0xA0, "ImageScroller layout");
+static_assert(offsetof(ImageScroller, showsSingleImage) == 0x9D, "ImageScroller layout");
+static_assert(offsetof(ImageScroller, leftArrow) == 0xA0, "ImageScroller layout");
 static_assert(offsetof(ImageScroller, unkA8) == 0xA8, "ImageScroller layout");
-static_assert(offsetof(ImageScroller, unkB0) == 0xB0, "ImageScroller layout");
+static_assert(offsetof(ImageScroller, rightArrow) == 0xB0, "ImageScroller layout");
 static_assert(offsetof(ImageScroller, unkB8) == 0xB8, "ImageScroller layout");

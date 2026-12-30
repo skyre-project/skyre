@@ -744,11 +744,11 @@ long long ModelLoader::Construct_1401952c0() {
         *tlsTagPtr = innerTag;
         threadObj = (long long*)threadMem;
     }
-    manager->unkB0 = (SynchronizedPriorityQueue*)threadObj;
+    manager->backgroundThread = (SynchronizedPriorityQueue*)threadObj;
 
     BSThread_Initialize(threadObj, 0x8000, "BackgroundProcessThread");  // BSThread::Start(thread, stack, name)
-    EmptyFunction_e4250(manager->unkB0, 0xc0);  // src: GUESS (low)
-    manager->unkB8 = 0;
+    EmptyFunction_e4250(manager->backgroundThread, 0xc0);  // src: GUESS (low)
+    manager->isWorkDelayed = 0;
 
     if (pIOManager != 0) {
         pIOManager->taskProcessedCallback = (void*)&EmptyFunction_99400;
@@ -773,20 +773,20 @@ void ModelLoader::Destruct_140195680() {
     {
         TagScope_140195680 tag(0x59);  // src: GUESS (medium)
         BSModelDB_OutputCache(0, 2);
-        void** subObjA = (void**)self->unkA8;  // src: GUESS (medium)
+        void** subObjA = (void**)self->taskQueue;  // src: GUESS (medium)
         if (subObjA)
             ((PolymorphicObject*)subObjA)->DeletingDtor(1);
-        ((Struct_140195680_unkB0*)self->unkB0)->unk60 = 1;
-        ReleaseSemaphore(*(HANDLE*)((Struct_140195680_unkB0*)self->unkB0)->unk58, 1, nullptr);
-        BSThread_Close(self->unkB0);
-        void** subObjB = (void**)self->unkB0;  // src: GUESS (medium)
+        ((Struct_140195680_unkB0*)self->backgroundThread)->unk60 = 1;
+        ReleaseSemaphore(*(HANDLE*)((Struct_140195680_unkB0*)self->backgroundThread)->unk58, 1, nullptr);
+        BSThread_Close(self->backgroundThread);
+        void** subObjB = (void**)self->backgroundThread;  // src: GUESS (medium)
         if (subObjB)
             ((PolymorphicObject*)subObjB)->DeletingDtor(1);
     }
     BSTHashMap_Clear_9acd0((char*)&self->unk70[0]);
     u64 ignoredKey;  // src: GUESS (low)
-    BSTHashMap_VisitAndClear((char*)&self->unk40[0], (void*)EmptyFunction_9cf60, true, ignoredKey);
-    BSTHashMap_VisitAndClear((char*)&self->unk10[0], (void*)EmptyFunction_9cf60, true, ignoredKey);
+    BSTHashMap_VisitAndClear((char*)&self->deferredRefMap[0], (void*)EmptyFunction_9cf60, true, ignoredKey);
+    BSTHashMap_VisitAndClear((char*)&self->queuedRefMap[0], (void*)EmptyFunction_9cf60, true, ignoredKey);
     (*(void**)&ModelLoader_pInstance) = 0;
 }
 
@@ -861,8 +861,8 @@ void ModelLoader::QueueReference(TESObjectREFR* ref /* src: GUESS (medium) */, u
     BSCRC32_CRC_4Bytes(hashBuf, keyBuf[0]);
 
     bool found = false;  // src: GUESS (medium)
-    if (((Struct_140195980*)this)->unk30 != nullptr) {
-        Struct_140195c90_entry* entry = &((Struct_140195c90_entry*)((Struct_140195980*)this)->unk30)[(unsigned long long)(((int)((Struct_140195980*)this)->unk14 - 1U) & hashBuf[0])];  // src: GUESS (low)  // src: GUESS (medium)
+    if (((Struct_140195980*)this)->queuedRefEntries != nullptr) {
+        Struct_140195c90_entry* entry = &((Struct_140195c90_entry*)((Struct_140195980*)this)->queuedRefEntries)[(unsigned long long)(((int)((Struct_140195980*)this)->queuedRefCapacity - 1U) & hashBuf[0])];  // src: GUESS (low)  // src: GUESS (medium)
         if (entry->next != 0) {
             do {
                 if (entry->key == keyBuf[0]) {
@@ -953,14 +953,14 @@ void ModelLoader::QueueReference(TESObjectREFR* ref /* src: GUESS (medium) */, u
             *tlsTag = 0x67;
         }
 
-        sub_140199db0((long long)&((Struct_140195980*)this)->unk10[0], keyBuf, &modelHandle, &obSlots[0]);
+        sub_140199db0((long long)&((Struct_140195980*)this)->queuedRefMap[0], keyBuf, &modelHandle, &obSlots[0]);
         ref->modelState = 1;
         if (deferFlag == 0 ||
             GetCurrentThreadId() != ((Struct_140195c90_DAT_143230530*)appMain)->mainThreadID ||
             ((Struct_140195c90_DAT_14219e5c0*)UI_pInstance)->numPausesGame != 0)
             QueuedFile_QueueMe(model);
         else
-            sub_140199db0((long long)&((Struct_140195980*)this)->unk40[0], keyBuf, &modelHandle, &obSlots[1]);
+            sub_140199db0((long long)&((Struct_140195980*)this)->deferredRefMap[0], keyBuf, &modelHandle, &obSlots[1]);
 
         if (ref->parentCell != nullptr) {
             sub_1402c9740(ref->parentCell);  // retail 0x140195fce: rcx = ref+0x60
@@ -1021,11 +1021,11 @@ void ModelLoader::CancelReferencesForCell(TESObjectCELL* cell /* src: GUESS (med
     long long lockPtr = (unsigned long long)&manager->lockReferences[0];  // src: GUESS (medium) lock field of the manager
     ((void (*)(void*))BSReadWriteLock_LockForWrite)((void*)lockPtr);
 
-    u64* bucketBegin = (u64*)manager->unk30;  // src: GUESS (medium) hash map storage
+    u64* bucketBegin = (u64*)manager->queuedRefEntries;  // src: GUESS (medium) hash map storage
     u64* bucketEnd = 0;  // src: GUESS (medium) end of the used slots
     u64* cursor = 0;  // src: GUESS (medium) current map slot
     if (bucketBegin != 0) {
-        bucketEnd = bucketBegin + (u64)manager->unk14 * 3;
+        bucketEnd = bucketBegin + (u64)manager->queuedRefCapacity * 3;
         cursor = bucketBegin;
         bool skipFlag = false;  // src: GUESS (low) loop state
         for (;;) {
@@ -1041,7 +1041,7 @@ void ModelLoader::CancelReferencesForCell(TESObjectCELL* cell /* src: GUESS (med
     }
     u64* bucketFull = 0;  // src: GUESS (medium) one past the last slot
     if (bucketBegin != 0)
-        bucketFull = bucketBegin + (u64)manager->unk14 * 3;
+        bucketFull = bucketBegin + (u64)manager->queuedRefCapacity * 3;
 
     if (cursor != bucketFull) {
         do {
@@ -1113,7 +1113,7 @@ void ModelLoader::CancelReferencesForCell(TESObjectCELL* cell /* src: GUESS (med
                 eraseIt[0] = entry;
                 eraseIt[1] = bucketEnd;
                 u64 eraseOut[2];  // src: GUESS (medium) iterator returned by the erase
-                BSTScatterTable_EraseIterator((void*)&manager->unk10[0], eraseOut, eraseIt);  // src: GUESS (low)
+                BSTScatterTable_EraseIterator((void*)&manager->queuedRefMap[0], eraseOut, eraseIt);  // src: GUESS (low)
                 cursor = (u64*)eraseOut[0];
                 bucketEnd = (u64*)eraseOut[1];
             }
@@ -1128,8 +1128,8 @@ void ModelLoader::CancelReferencesForCell(TESObjectCELL* cell /* src: GUESS (med
                     ((PolymorphicObject*)heldRef)->DeletingDtor(1);
             }
             bucketFull = 0;
-            if (manager->unk30 != nullptr)
-                bucketFull = (u64*)&((u64(*)[3])manager->unk30)[(u64)manager->unk14];
+            if (manager->queuedRefEntries != nullptr)
+                bucketFull = (u64*)&((u64(*)[3])manager->queuedRefEntries)[(u64)manager->queuedRefCapacity];
         } while (cursor != bucketFull);
     }
 
@@ -1250,11 +1250,11 @@ bool ModelLoader::UpdateReferencesToQueue() {
     ((void (*)(void*))BSReadWriteLock_LockForWrite)((void*)lockAddr);
     long long* curValue = 0;  // src: GUESS (medium) -- last entry value taken from the map
 
-    long long* node = (long long*)queue->unk60;  // src: GUESS (medium) -- map storage pointer
+    long long* node = (long long*)queue->deferredRefEntries;  // src: GUESS (medium) -- map storage pointer
     long long* begin = 0;  // src: GUESS (medium) -- first non-empty bucket
     long long* end = 0;  // src: GUESS (medium) -- map end
     if (node != 0) {
-        end = node + (unsigned long long)queue->unk44 * 3;
+        end = node + (unsigned long long)queue->deferredRefCapacity * 3;
         bool found = false;
         do {
             begin = node;
@@ -1276,23 +1276,23 @@ bool ModelLoader::UpdateReferencesToQueue() {
     for (;;) {
         begin = iter[0];
         b = begin;
-        long long data = (long long)queue->unk60;  // src: GUESS (medium) -- storage base
+        long long data = (long long)queue->deferredRefEntries;  // src: GUESS (medium) -- storage base
         long long* fp = 0;  // src: GUESS (medium) -- storage end pointer
         if (data != 0)
-            fp = (long long*)&((Struct_140195980_unk60_el*)data)[(unsigned long long)queue->unk44];
+            fp = (long long*)&((Struct_140195980_unk60_el*)data)[(unsigned long long)queue->deferredRefCapacity];
         bool done = (begin == fp);  // src: GUESS (medium) -- iteration finished
         long long base = data;  // src: GUESS (low) -- storage base used for the end pointer
         if (!done) {
             long long now = BSPrecisionTimer_GetTimer();  // src: GUESS (medium) -- current timestamp
             if ((long long)budget < now - startTime) {
-                base = (long long)queue->unk60;
+                base = (long long)queue->deferredRefEntries;
                 done = true;
             }
         }
         if (done) {
             full = 0;
             if (base != 0)
-                full = (long long*)&((Struct_140195980_unk60_el*)base)[(unsigned long long)queue->unk44];
+                full = (long long*)&((Struct_140195980_unk60_el*)base)[(unsigned long long)queue->deferredRefCapacity];
             break;
         }
 
@@ -1313,7 +1313,7 @@ bool ModelLoader::UpdateReferencesToQueue() {
         }
         QueuedFile_QueueMe(nv);
         long long itbuf[2];  // src: GUESS (medium) -- scratch output of the iterator advance
-        BSTScatterTable_EraseIterator((void*)&queue->unk40[0], itbuf, iter);
+        BSTScatterTable_EraseIterator((void*)&queue->deferredRefMap[0], itbuf, iter);
         iter[0] = (long long*)itbuf[0];
         iter[1] = (long long*)itbuf[1];
         heldObj = nv;
@@ -1626,8 +1626,8 @@ void ModelLoader::GetOrCreateCollection(s64* srcRef /* src: GUESS (low) */, Queu
         bool hit = false;  // src: GUESS (medium)
         unsigned hashKey[2];  // src: GUESS (low)
         BSCRC32_CRC_4Bytes(hashKey, modelKey[0]);
-        if (mgr->unk90 != nullptr) {
-            Struct_140195980_entry* entry = (Struct_140195980_entry*)((long long)mgr->unk90 +  // src: GUESS (low)
+        if (mgr->collectionEntries != nullptr) {
+            Struct_140195980_entry* entry = (Struct_140195980_entry*)((long long)mgr->collectionEntries +  // src: GUESS (low)
                                                                       (unsigned long long)(((int)mgr->unk74 - 1U) & hashKey[0]) * 0x18);  // src: GUESS (medium)
             bool atEnd = (entry->next == 0);  // src: GUESS (medium)
             while (!atEnd) {
@@ -1642,7 +1642,7 @@ void ModelLoader::GetOrCreateCollection(s64* srcRef /* src: GUESS (low) */, Queu
                     break;
                 }
                 entry = (Struct_140195980_entry*)entry->next;
-                atEnd = (&entry->key == (int*)mgr->unk80);
+                atEnd = (&entry->key == (int*)mgr->collectionSentinel);
             }
         }
 
@@ -1726,15 +1726,15 @@ void ModelLoader::GetOrCreateCollection(s64* srcRef /* src: GUESS (low) */, Queu
 IOManager* ModelLoader::ResetThreadState() {
     SKD_FN(140196be0);
     Struct_1401952c0* self /* src: GUESS (high) */ = (Struct_1401952c0*)this;
-    ((Struct_140196be0_unkB0*)self->unkB0)->unk60 = 1;
-    BackgroundProcessThread* lockState = (BackgroundProcessThread*)self->unkB0;  // src: GUESS (medium)
+    ((Struct_140196be0_unkB0*)self->backgroundThread)->unk60 = 1;
+    BackgroundProcessThread* lockState = (BackgroundProcessThread*)self->backgroundThread;  // src: GUESS (medium)
     DWORD ownerThreadId = lockState->threadID;  // src: GUESS (medium)
     // Only release the semaphore when called from a different thread than the owner.
     if (ownerThreadId != GetCurrentThreadId()) {
         SignalWorkerThread_At50(lockState);
         ReleaseSemaphore(lockState->semaphoreHandle, 1, nullptr);
     }
-    ((void (*)(void* lockState /* src: GUESS (low) */))BSThread_Close)(self->unkB0);
+    ((void (*)(void* lockState /* src: GUESS (low) */))BSThread_Close)(self->backgroundThread);
     IOManager* global = pIOManager;  // src: GUESS (medium)
     if (global) {
         global->taskProcessedCallback = nullptr;

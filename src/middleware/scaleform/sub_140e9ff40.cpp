@@ -55,7 +55,7 @@ extern "C" long long GFxGlyphSlotQueue_releaseSlot(GFxGlyphSlotQueue* self, char
 
 extern "C" long long sub_140e9ff40(GFxGlyphSlotQueue* self /* src: GUESS (medium) */, unsigned int glyphWidth /* src: GUESS (medium) */, unsigned int glyphHeight /* src: GUESS (medium) */) {
     Struct_140e9ff40_head* head = (Struct_140e9ff40_head*)&self->SlotQueue;
-    Struct_140e9ff40_cur* cur = (Struct_140e9ff40_cur*)self->unk50;
+    Struct_140e9ff40_cur* cur = (Struct_140e9ff40_cur*)self->slotQueueTail;
     unsigned int halfCount = self->SlotQueueSize >> 1;
     unsigned int count = 0;
 
@@ -67,7 +67,7 @@ extern "C" long long sub_140e9ff40(GFxGlyphSlotQueue* self /* src: GUESS (medium
             }
             Struct_140ea0ae0* merged = GFxGlyphSlotQueue_mergeSlotWithNeighbor(self, (char*)cur);
             if (merged) {
-                if (merged->glyphRoot->unk2C >= glyphWidth)
+                if (merged->glyphRoot->width >= glyphWidth)
                     return GFxGlyphSlotQueue_packGlyph_a0f60(self, glyphWidth, glyphHeight, merged);
                 break;
             }
@@ -77,7 +77,7 @@ extern "C" long long sub_140e9ff40(GFxGlyphSlotQueue* self /* src: GUESS (medium
             break;
     }
 
-    for (Struct_140ea0ae0* i = (Struct_140ea0ae0*)self->unk50; (char*)i != (char*)head; i = i->next) {
+    for (Struct_140ea0ae0* i = (Struct_140ea0ae0*)self->slotQueueTail; (char*)i != (char*)head; i = i->next) {
         if ((int16_t)i->textureIndexAndState >= 0) {
             Struct_140e9ff40* page = (Struct_140e9ff40*)i->band;
             unsigned int acc = 0;
@@ -105,10 +105,10 @@ extern "C" long long sub_140e9ff40(GFxGlyphSlotQueue* self /* src: GUESS (medium
                         return GFxGlyphSlotQueue_packGlyph_a0f60(self, glyphWidth, glyphHeight, (Struct_140ea0ae0*)cur);
                     }
                     acc += blkSize;
-                    uint16_t tail = page->unk06;
+                    uint16_t tail = page->remainingWidth;
                     if (tail && (char*)cur == (char*)page->unk20 && acc + tail >= glyphWidth) {
                         acc += tail;
-                        page->unk06 = 0;
+                        page->remainingWidth = 0;
                     }
                     if (acc >= glyphWidth) {
                         for (Struct_140ea0ae0* j = i;;) {
@@ -116,8 +116,8 @@ extern "C" long long sub_140e9ff40(GFxGlyphSlotQueue* self /* src: GUESS (medium
                             GFxGlyphSlotQueue_releaseSlot(self, (char*)j);
                             if (j != i) {
                                 Struct_140ea2820* slot = j->glyphRoot;
-                                *(char**)&slot->unk00 = (char*)self->unkC0;
-                                self->unkC0 = slot;
+                                *(char**)&slot->unk00 = (char*)self->freeGlyphs;
+                                self->freeGlyphs = slot;
 
                                 j->prev->next = j->next;
                                 *(char**)j->next = (char*)j->prev;
@@ -131,8 +131,8 @@ extern "C" long long sub_140e9ff40(GFxGlyphSlotQueue* self /* src: GUESS (medium
                                 j->prevInBand->nextInBand = j->nextInBand;
                                 j->nextInBand->prevInBand = j->prevInBand;
 
-                                *(char**)&j->prev = (char*)(void*)self->unk38;
-                                *(void**)&self->unk38 = j;
+                                *(char**)&j->prev = (char*)(void*)self->freeSlots;
+                                *(void**)&self->freeSlots = j;
                             }
                             if ((char*)j == (char*)cur)
                                 break;
@@ -141,7 +141,7 @@ extern "C" long long sub_140e9ff40(GFxGlyphSlotQueue* self /* src: GUESS (medium
 
                         Struct_140ea2820* info = i->glyphRoot;
                         i->width = acc;
-                        info->unk2C = acc;
+                        info->width = acc;
 
                         i->prev->next = i->next;
                         *(char**)i->next = (char*)i->prev;

@@ -65,7 +65,7 @@ void MovementTweenerArbiter::Destruct() {
     }
     BSTArrayBase_dtor_e0ca0(&this->agentsA.size);
     BSTArrayHeapAllocator_dtor(&this->agentsA);
-    EmptyDtor(&this->unkD4[0]);
+    EmptyDtor(&this->movementCorrection[0]);
     (*(void**)((char*)(this) + 0x20)) = IMovementQueryTweener_vftable;
     IMovementInterface_dtor_15fa0(&(*(void**)((char*)(this) + 0x20)));
     (*(void**)((char*)(this) + 0x18)) = IMovementSetTweener_vftable;
@@ -78,10 +78,10 @@ long long MovementTweenerArbiter::SetInitialAgentXForms(Struct_141232870* record
     SKD_FN(141232870);
     Struct_141232870_src* record /* src: GUESS (medium) */ = (Struct_141232870_src*)record__p;
     Struct_141232870_src* src = record;  // src: GUESS (medium)
-    _mm_storeu_si128((__m128i*)&this->unk90[0], _mm_loadu_si128((const __m128i*)src));
-    _mm_storeu_si128((__m128i*)&this->unk90[16], _mm_loadu_si128((const __m128i*)&src->rotationRows));  // src: GUESS (confidence: low) (read off the code: member none)
+    _mm_storeu_si128((__m128i*)&this->initialTransform[0], _mm_loadu_si128((const __m128i*)src));
+    _mm_storeu_si128((__m128i*)&this->initialTransform[16], _mm_loadu_si128((const __m128i*)&src->rotationRows));  // src: GUESS (confidence: low) (read off the code: member none)
     this->unkB0 = src->rotationLast;
-    this->unkB4 = src->translationX;
+    this->initialTranslationX = src->translationX;
     this->initialTranslationY = src->translationY;
     this->unkBC = src->translationZ;
     unsigned int tail = src->scale;  // src: GUESS (medium) trailing field of the record

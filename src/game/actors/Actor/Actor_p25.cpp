@@ -1015,7 +1015,7 @@ __forceinline bool SpeakVoiceFile(Actor* actor, const DialogueResponse* response
     actor->boolBits &= ~kVoiceFileDone;
     MenuTopicManager_pInstance->canSkip = true;
     SendDialogueMenuUpdate();
-    actor->unk180 = RandomEmotionTime();
+    actor->emotionTimer = RandomEmotionTime();
     return true;
 }
 
@@ -1117,8 +1117,8 @@ __forceinline void UpdateEmotion(Actor* actor) {
     }
     if (emotion != listenValue)
         return;
-    if (actor->unk180 > 0.0f) {
-        actor->unk180 -= appTimer_2;
+    if (actor->emotionTimer > 0.0f) {
+        actor->emotionTimer -= appTimer_2;
         return;
     }
     const int full = static_cast<int>(actor->speakingEmotionValue);
@@ -1130,7 +1130,7 @@ __forceinline void UpdateEmotion(Actor* actor) {
     else if (high > kMaxEmotion)
         high = kMaxEmotion;
     emotion = low + static_cast<int>(BSRandom_UnsignedInt(GetSharedRandomGenerator(), high - low));
-    actor->unk180 = RandomEmotionTime();
+    actor->emotionTimer = RandomEmotionTime();
 }
 
 __forceinline bool MustShutMenu(const Actor* actor) {

@@ -299,7 +299,7 @@ long long QueuedPromoteQuestTask::Finish_1403df6e0() {
     if (this)
         _InterlockedIncrement((volatile long*)&this->refCount);
     void** mgr = (void**)ioMgr->postProcessQueue;  // src: GUESS (medium) (manager object with vtable)
-    int slotKey = this->unk10;  // src: GUESS (medium) (key packed in task header)
+    int slotKey = this->priority;  // src: GUESS (medium) (key packed in task header)
     unsigned char bucket = slotKey >> 16;  // src: GUESS (medium) (high bits select bucket)
     Struct_1403df6e0_entry* entry = (Struct_1403df6e0_entry*)((void**)((Struct_IOManager_unkE0*)mgr)->unk08)[bucket];  // src: GUESS (medium) (table entry for bucket)
     Struct_1403df6e0_guardObj* guardState = 0;  // src: GUESS (medium) (output of BSAutoLock)

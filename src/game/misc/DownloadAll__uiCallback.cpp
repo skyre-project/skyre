@@ -36,18 +36,18 @@ long long DownloadAll__uiCallback::FinishDownloadAll(char confirmed /* src: GUES
     static_assert(sizeof(slf_v10_t1) <= 0x8, "splitlocal_fix: callTail overruns its retail slot");
     int callP2;  // src: GUESS (low)
     int callP1;  // src: GUESS (low)
-    g->unk88 = nullptr;
-    char* callback = (char*)g->unk40;  // src: GUESS (medium)
+    g->messageBox = nullptr;
+    char* callback = (char*)g->finishedCallback;  // src: GUESS (medium)
     if (callback) {
-        if (g->unk98) {
+        if (g->failedCount) {
             flags = 4;
         } else {
             flags = 0;
             if (confirmed)
                 flags = 2;
         }
-        savedVal = *(int*)&g->unk90;
-        callP1 = g->unk98;
+        savedVal = *(int*)&g->finishedCount;
+        callP1 = g->failedCount;
         callFlags = flags;
         callP2 = savedVal;
         // callback vfunc slot +0x10: notify with state flags and two params

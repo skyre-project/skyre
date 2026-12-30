@@ -904,7 +904,7 @@ void BGSProcedureEscort::ProcessHigh(char*** targets /* src: GUESS (medium) */) 
             if (!aiData->shouldWait) {
                 Struct_14045c650* ctxState = (Struct_14045c650*)*targetCtx;
                 void* cleanupPair[2];
-                cleanupPair[0] = ctxState->unk00;
+                cleanupPair[0] = ctxState->actor;
                 cleanupPair[1] = ctxState->unk18;
                 ((void (*)(void*, void*))(*(const IProcedureTreeExecState_vtbl**)aiData)->CleanUp)(aiData, cleanupPair);  // class: GUESS (confidence: medium) (read, not recorded)
                 AIProcess_SetCurrentActionComplete(process, 1);
@@ -1222,7 +1222,7 @@ void BGSProcedureEscort::ProcessLow(char*** object /* src: GUESS (low) */) {
                         BGSProcessContext_SetNodeSucceeded(object);
                         Struct_14045c650* procCtx = (Struct_14045c650*)*object;
                         char* pair[2];
-                        pair[0] = (char*)procCtx->unk00;
+                        pair[0] = (char*)procCtx->actor;
                         pair[1] = (char*)procCtx->unk18;
                         ((void (*)(char*, char**))(*(const IProcedureTreeExecState_vtbl**)state)->CleanUp)((char*)state, pair);  // class: GUESS (confidence: medium) (read, not recorded)
                     }

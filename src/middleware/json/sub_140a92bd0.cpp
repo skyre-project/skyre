@@ -80,7 +80,7 @@ extern "C" void* sub_140a92bd0(Json__StyledWriter* writer /* src: GUESS (medium)
     try {
         Struct_140a92bd0_result* result = (Struct_140a92bd0_result*)object->comments;
         unsigned long long position = -1;
-        Str* self = (Str*)&writer->unk20;
+        Str* self = (Str*)&writer->outputText;
         if (result) {
             const char* unk08 = result->sameLineComment;
             if (unk08) {

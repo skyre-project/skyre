@@ -566,8 +566,8 @@ void BSLookAtModifier::modify(void** context /* name src: FO4_PDB */, void* inOu
     if (!this->ballBonesValid) return;
     if (this->bonesSize <= 0) return;
     Struct_140ad84b0* buildRec = (Struct_140ad84b0*)*(char**)inOut;  // src: GUESS (low)
-    if (buildRec->unk04 <= 2) return;
-    if ((short)buildRec->unk32 <= 0) return;
+    if (buildRec->trackCount <= 2) return;
+    if ((short)buildRec->boneCount <= 0) return;
 
     unsigned scratchBytes = (4 * (((ctxCfg->floatSlots.size + 3) & 0xFFFFFFFC)  // src: GUESS (low)
                                   + 0x19 * ((ctxCfg->bones.size + 3) & 0xFFFFFFFC)) +

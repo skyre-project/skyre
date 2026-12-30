@@ -174,8 +174,8 @@ long long TESRegion::Construct() {
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     Struct_14024edc0* pointListMem = (Struct_14024edc0*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (low)
     if (pointListMem) {
-        pointListMem->unk00 = 0;
-        pointListMem->unk08 = 0;
+        pointListMem->pointList = 0;
+        pointListMem->next = 0;
     } else {
         pointListMem = 0;
     }
@@ -201,16 +201,16 @@ void TESRegion::Destruct() {
     }
     Struct_14024edc0* groupHead = (Struct_14024edc0*)((void**)this)[5];
     if (groupHead) {
-        for (Opaque_14024f070_i* i = (Opaque_14024f070_i*)groupHead->unk00; groupHead->unk00; i = (Opaque_14024f070_i*)groupHead->unk00) {
-            Struct_14024edc0* groupNode = groupHead->unk08;
+        for (Opaque_14024f070_i* i = (Opaque_14024f070_i*)groupHead->pointList; groupHead->pointList; i = (Opaque_14024f070_i*)groupHead->pointList) {
+            Struct_14024edc0* groupNode = groupHead->next;
             if (groupNode) {
-                groupHead->unk08 = groupNode->unk08;
-                groupHead->unk00 = groupNode->unk00;
-                groupNode->unk08 = 0;
-                groupNode->unk00 = 0;
+                groupHead->next = groupNode->next;
+                groupHead->pointList = groupNode->pointList;
+                groupNode->next = 0;
+                groupNode->pointList = 0;
                 release(groupNode, 0x10);
             } else {
-                groupHead->unk00 = 0;
+                groupHead->pointList = 0;
             }
             if (i) {
                 TESRegionPointList_dtor((TESRegionDataNode*)i);
@@ -219,15 +219,15 @@ void TESRegion::Destruct() {
             groupHead = (Struct_14024edc0*)((void**)this)[5];
         }
         if (groupHead) {
-            for (Struct_14024f070_j* j = (Struct_14024f070_j*)groupHead->unk08; j; *(void**)& groupHead->unk08 = j) {
+            for (Struct_14024f070_j* j = (Struct_14024f070_j*)groupHead->next; j; *(void**)& groupHead->next = j) {
                 void** nextSlot = (void**)&j->next;
                 j = (Struct_14024f070_j*)*nextSlot;
                 *nextSlot = 0;
-                Struct_14024edc0* dataGroup = groupHead->unk08;
+                Struct_14024edc0* dataGroup = groupHead->next;
                 if (dataGroup)
                     TESRegion_DestroyDataList((void**)dataGroup, 1);
             }
-            groupHead->unk00 = 0;
+            groupHead->pointList = 0;
             release(groupHead, 0x10);
         }
     }
@@ -371,18 +371,18 @@ __int64* TESRegion::ClearData_14024f5f0() {
         TESRegionDataList_Clear(dataList);
     Struct_14024edc0* pointList = (Struct_14024edc0*)this->pointLists;  // src: GUESS (medium)
     if (pointList) {
-        TESRegionDataNode* entry = (TESRegionDataNode*)pointList->unk00;  // src: GUESS (low)
+        TESRegionDataNode* entry = (TESRegionDataNode*)pointList->pointList;  // src: GUESS (low)
         // Drain the list: unlink each head node, free its payload, then the node itself.
-        for (; (long long)pointList->unk00; entry = (TESRegionDataNode*)pointList->unk00) {
-            Struct_14024edc0* unlinked = pointList->unk08;  // src: GUESS (low)
+        for (; (long long)pointList->pointList; entry = (TESRegionDataNode*)pointList->pointList) {
+            Struct_14024edc0* unlinked = pointList->next;  // src: GUESS (low)
             if (unlinked) {
-                pointList->unk08 = unlinked->unk08;
-                pointList->unk00 = unlinked->unk00;
-                unlinked->unk08 = 0;
-                unlinked->unk00 = 0;
+                pointList->next = unlinked->next;
+                pointList->pointList = unlinked->pointList;
+                unlinked->next = 0;
+                unlinked->pointList = 0;
                 ((void (*)(void*, unsigned int))operator_delete_sized)(unlinked, 0x10);
             } else {
-                pointList->unk00 = 0;
+                pointList->pointList = 0;
             }
             if (entry) {
                 TESRegionPointList_dtor(entry);
@@ -467,11 +467,11 @@ char TESRegion::Validate() {
     if (!node || !this->dataList || !TESRegionDataList_Validate(this->dataList))
         return 0;
     do {
-        if (!node->unk00)
+        if (!node->pointList)
             break;
-        if (!TESRegionPointList_Validate((TESRegion*)node->unk00, true))
+        if (!TESRegionPointList_Validate((TESRegion*)node->pointList, true))
             return 0;
-        node = node->unk08;
+        node = node->next;
     } while (node);
     return 1;
 }
@@ -488,36 +488,36 @@ TESRegion* TESRegion::DeletingDtor(unsigned int freeSelf /* src: GUESS (high) */
     }
     Struct_14024edc0* pointLists = (Struct_14024edc0*)this->pointLists;  // src: GUESS (high)
     if (pointLists) {
-        TESRegionDataNode* node = (TESRegionDataNode*)pointLists->unk00;  // src: GUESS (medium)
-        while (pointLists->unk00) {
-            Struct_14024edc0* nextNode = pointLists->unk08;  // src: GUESS (medium)
+        TESRegionDataNode* node = (TESRegionDataNode*)pointLists->pointList;  // src: GUESS (medium)
+        while (pointLists->pointList) {
+            Struct_14024edc0* nextNode = pointLists->next;  // src: GUESS (medium)
             if (nextNode) {
-                pointLists->unk08 = nextNode->unk08;
-                pointLists->unk00 = nextNode->unk00;
-                nextNode->unk08 = 0;
-                nextNode->unk00 = 0;
+                pointLists->next = nextNode->next;
+                pointLists->pointList = nextNode->pointList;
+                nextNode->next = 0;
+                nextNode->pointList = 0;
                 rfree(nextNode, 0x10);
             } else {
-                pointLists->unk00 = 0;
+                pointLists->pointList = 0;
             }
             if (node) {
                 TESRegionPointList_dtor(node);
                 rfree(node, 0x38);
             }
             pointLists = (Struct_14024edc0*)this->pointLists;
-            node = (TESRegionDataNode*)pointLists->unk00;
+            node = (TESRegionDataNode*)pointLists->pointList;
         }
-        Struct_14024edc0* child = pointLists->unk08;  // src: GUESS (medium)
+        Struct_14024edc0* child = pointLists->next;  // src: GUESS (medium)
         while (child) {
-            void** link = (void**)&child->unk08;  // src: GUESS (medium)
+            void** link = (void**)&child->next;  // src: GUESS (medium)
             child = (Struct_14024edc0*)*link;
             *link = 0;
-            Struct_14024edc0* owned = pointLists->unk08;  // src: GUESS (medium)
+            Struct_14024edc0* owned = pointLists->next;  // src: GUESS (medium)
             if (owned)
                 TESRegion_DestroyDataList((void**)owned, 1);
-            pointLists->unk08 = child;
+            pointLists->next = child;
         }
-        pointLists->unk00 = 0;
+        pointLists->pointList = 0;
         rfree(pointLists, 0x10);
     }
     this->TESForm::Destruct();

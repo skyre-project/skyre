@@ -28,7 +28,7 @@ struct Json__BuiltStyledStreamWriter : public Json__StreamWriter {
 
     // flat union member was: const Json__BuiltStyledStreamWriter_vtbl* vtbl; // classhdr: vtable access
 
-    uint8_t unkD8;                            // D8  std::uint8_t
+    uint8_t stateFlags;                       // D8  std::uint8_t  // src: GUESS (confidence: medium) (bit 0 collects child values, bit 1 already indented)
     unsigned char _pad_D9[0x7];
 
     // ---- class methods ----
@@ -38,14 +38,14 @@ struct Json__BuiltStyledStreamWriter : public Json__StreamWriter {
 
 static_assert(sizeof(Json__BuiltStyledStreamWriter) == 0xE0, "Json__BuiltStyledStreamWriter layout");
 static_assert(offsetof(Json__BuiltStyledStreamWriter, sout) == 0x08, "Json__BuiltStyledStreamWriter layout");
-static_assert(offsetof(Json__BuiltStyledStreamWriter, unk10) == 0x10, "Json__BuiltStyledStreamWriter layout");
-static_assert(offsetof(Json__BuiltStyledStreamWriter, unk18) == 0x18, "Json__BuiltStyledStreamWriter layout");
-static_assert(offsetof(Json__BuiltStyledStreamWriter, unk20) == 0x20, "Json__BuiltStyledStreamWriter layout");
+static_assert(offsetof(Json__BuiltStyledStreamWriter, childValues) == 0x10, "Json__BuiltStyledStreamWriter layout");
+static_assert(offsetof(Json__BuiltStyledStreamWriter, childValuesEnd) == 0x18, "Json__BuiltStyledStreamWriter layout");
+static_assert(offsetof(Json__BuiltStyledStreamWriter, childValuesCapacityEnd) == 0x20, "Json__BuiltStyledStreamWriter layout");
 static_assert(offsetof(Json__BuiltStyledStreamWriter, indentString) == 0x28, "Json__BuiltStyledStreamWriter layout");
 static_assert(offsetof(Json__BuiltStyledStreamWriter, unk38) == 0x38, "Json__BuiltStyledStreamWriter layout");
 static_assert(offsetof(Json__BuiltStyledStreamWriter, unk40) == 0x40, "Json__BuiltStyledStreamWriter layout");
-static_assert(offsetof(Json__BuiltStyledStreamWriter, unk48) == 0x48, "Json__BuiltStyledStreamWriter layout");
-static_assert(offsetof(Json__BuiltStyledStreamWriter, unk50) == 0x50, "Json__BuiltStyledStreamWriter layout");
+static_assert(offsetof(Json__BuiltStyledStreamWriter, lineWidthLimit) == 0x48, "Json__BuiltStyledStreamWriter layout");
+static_assert(offsetof(Json__BuiltStyledStreamWriter, indentUnit) == 0x50, "Json__BuiltStyledStreamWriter layout");
 static_assert(offsetof(Json__BuiltStyledStreamWriter, indentationSize) == 0x60, "Json__BuiltStyledStreamWriter layout");
 static_assert(offsetof(Json__BuiltStyledStreamWriter, unk68) == 0x68, "Json__BuiltStyledStreamWriter layout");
 static_assert(offsetof(Json__BuiltStyledStreamWriter, commentStyle) == 0x70, "Json__BuiltStyledStreamWriter layout");
@@ -58,4 +58,4 @@ static_assert(offsetof(Json__BuiltStyledStreamWriter, unkB0) == 0xB0, "Json__Bui
 static_assert(offsetof(Json__BuiltStyledStreamWriter, unkB8) == 0xB8, "Json__BuiltStyledStreamWriter layout");
 static_assert(offsetof(Json__BuiltStyledStreamWriter, unkC8) == 0xC8, "Json__BuiltStyledStreamWriter layout");
 static_assert(offsetof(Json__BuiltStyledStreamWriter, unkD0) == 0xD0, "Json__BuiltStyledStreamWriter layout");
-static_assert(offsetof(Json__BuiltStyledStreamWriter, unkD8) == 0xD8, "Json__BuiltStyledStreamWriter layout");
+static_assert(offsetof(Json__BuiltStyledStreamWriter, stateFlags) == 0xD8, "Json__BuiltStyledStreamWriter layout");

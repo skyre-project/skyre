@@ -13,18 +13,18 @@ extern "C" __declspec(noreturn) void _invalid_parameter_noinfo_noreturn();
 extern "C" void* sub_14012dcd0(TagField* self, char flags) {
     char* p = (char*)self;
     *(void**)p = (void*)TagField_vftable;
-    self->unk60 = self->unk58;
-    void* unk58 = self->unk58;
+    self->tagsEnd = self->tagsBegin;
+    void* unk58 = self->tagsBegin;
     if (unk58) {
-        if ((((unsigned long long)*(unsigned long long*)&self->unk68 - (unsigned long long)unk58) & ~7ull) >= 0x1000ull) {
+        if ((((unsigned long long)*(unsigned long long*)&self->tagsCapacityEnd - (unsigned long long)unk58) & ~7ull) >= 0x1000ull) {
             if ((unsigned long long)unk58 - *(unsigned long long*)((char*)unk58 - 8) - 8 > 0x1Full)
                 _invalid_parameter_noinfo_noreturn();
             unk58 = *(void**)((char*)unk58 - 8);
         }
         ((void (*)(void*))operator_delete_sized)(unk58);
-        self->unk58 = 0;
-        self->unk60 = 0;
-        self->unk68 = 0;
+        self->tagsBegin = 0;
+        self->tagsEnd = 0;
+        self->tagsCapacityEnd = 0;
     }
     UI_element_dtor((long long*)p);
     if (flags & 1)

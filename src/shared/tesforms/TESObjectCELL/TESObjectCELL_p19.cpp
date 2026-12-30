@@ -348,9 +348,9 @@ void TESObjectCELL::TestObjectAgainstMultibounds(TESObjectREFR* targetRef /* src
                                             ((long long*)task)[0] = (long long)vtbl_1417eeea8;
                                             task->refCount = 0;
                                             task->taskState = 0;
-                                            *(long long*)&task->unk10 = 0;
+                                            *(long long*)&task->priority = 0;
                                             _InterlockedExchangeAdd((long*)&_DAT_14331f568, 1);
-                                            *(long long*)&task->unk10 = (*(long long*)&task->unk10 & 0xffffffffff00ffffULL) + 0x40000;
+                                            *(long long*)&task->priority = (*(long long*)&task->priority & 0xffffffffff00ffffULL) + 0x40000;
                                             ((long long*)task)[0] = (long long)vtbl_141824040;
                                             task->refHandle = roomHandle;
                                             task->sp3D = originalNode;

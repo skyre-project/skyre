@@ -20,32 +20,32 @@ extern "C" void GASFunctionRefBase_ForEachChild_GC_159d0(char** p, char* pool); 
 
 extern "C" void sub_140db59f0(Struct_140d84db0* gcObject /* src: GUESS (medium) */, GRefCountCollector_323* collector /* src: GUESS (medium) */) {
     GASObject_ForEachChild_GC_GRefCountBaseGC_323_ReleaseFunctor((long long)gcObject, collector);
-    GASFunctionRefBase_ForEachChild_GC_159d0((char**)&gcObject->unk78, (char*)collector);
-    GASFunctionRefBase_ForEachChild_GC_159d0((char**)&gcObject->unk90, (char*)collector);
-    Struct_140db59f0_s* s = (Struct_140db59f0_s*)gcObject->unkA8;
+    GASFunctionRefBase_ForEachChild_GC_159d0((char**)&gcObject->constructorFunction, (char*)collector);
+    GASFunctionRefBase_ForEachChild_GC_159d0((char**)&gcObject->innerConstructor, (char*)collector);
+    Struct_140db59f0_s* s = (Struct_140db59f0_s*)gcObject->interfaces;
     if (s) {
         unsigned long long n = s->unk08;
         for (unsigned long long i = 0; i < n; ++i) {
-            char* st = gcObject->unkA8;
+            char* st = gcObject->interfaces;
             char** arr = *(char***)st;
             Struct_140db5930* e = (Struct_140db5930*)arr[i];
             if (e) {
-                unsigned* rc = &e->unk10;
+                unsigned* rc = &e->refCountAndFlags;
                 --*rc;
                 if ((*rc & 0x3ffffff) != 0) {
                     GRefCountBaseGC_323_ReleaseInternal((char*)e);
                 } else {
                     GRefCountCollector_323_RemoveFromRoots(collector, (char*)e);
-                    e->unk10 = e->unk10 | 0x4000000u;
-                    unsigned v = e->unk10;
+                    e->refCountAndFlags = e->refCountAndFlags | 0x4000000u;
+                    unsigned v = e->refCountAndFlags;
                     if (((v >> 0x1b) & 1) == 0) {
                         GRefCountBaseGC_323* P = collector->pLastPtr;
-                        e->unk18 = (char*)((GRefCountBaseGC_323*)((void*)P->pNext))->pPrev;
-                        e->unk08 = (void*)P->pNext;
+                        e->prev = (char*)((GRefCountBaseGC_323*)((void*)P->pNext))->pPrev;
+                        e->next = (void*)P->pNext;
                         *(char**)&((GRefCountBaseGC_323*)((void*)P->pNext))->pPrev = (char*)e;
                         *(void**)&P->pNext = e;
                         collector->pLastPtr = (GRefCountBaseGC_323*)e;
-                        e->unk10 |= 0x8000000u;
+                        e->refCountAndFlags |= 0x8000000u;
                     }
                 }
             }

@@ -11,10 +11,10 @@
 
 struct Struct_14020b970 {
     unsigned char _pad_0[0x40];
-    uint8_t unk40[20];                        // 40  std::uint8_t [0x14]
+    uint8_t entryMap[20];                     // 40  std::uint8_t [0x14]  // src: GUESS (confidence: medium) (hash table searched for the entry)
     int32_t unk54;                            // 54  std::int32_t
     unsigned char _pad_58[0x4];
-    uint32_t unk5C;                           // 5C  std::uint32_t
+    uint32_t lock;                            // 5C  std::uint32_t  // src: GUESS (confidence: medium) (reader count with a writer bit)
     unsigned char _pad_60[0xC0];
     int32_t unk120;                           // 120  std::int32_t
     unsigned char _pad_124[0x3C];
@@ -22,8 +22,8 @@ struct Struct_14020b970 {
 };
 
 static_assert(sizeof(Struct_14020b970) == 0x168, "Struct_14020b970 layout");
-static_assert(offsetof(Struct_14020b970, unk40) == 0x40, "Struct_14020b970 layout");
+static_assert(offsetof(Struct_14020b970, entryMap) == 0x40, "Struct_14020b970 layout");
 static_assert(offsetof(Struct_14020b970, unk54) == 0x54, "Struct_14020b970 layout");
-static_assert(offsetof(Struct_14020b970, unk5C) == 0x5C, "Struct_14020b970 layout");
+static_assert(offsetof(Struct_14020b970, lock) == 0x5C, "Struct_14020b970 layout");
 static_assert(offsetof(Struct_14020b970, unk120) == 0x120, "Struct_14020b970 layout");
 static_assert(offsetof(Struct_14020b970, unk160) == 0x160, "Struct_14020b970 layout");

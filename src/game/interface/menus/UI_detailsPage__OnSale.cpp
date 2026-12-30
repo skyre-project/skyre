@@ -37,11 +37,11 @@ void UI_detailsPage__OnSale::Shutdown() {
     SKD_FN(1415c2a30);
     // flag at +8 gates the release sequence
     if (this->visible) {
-        void* obj58 = this->unk58;  // src: GUESS (low)
+        void* obj58 = this->lineImage;  // src: GUESS (low)
         (*(void (**)(void*))(*(char**)obj58 + 0x10))(obj58);
-        UI_image* obj68 = this->unk68;  // src: GUESS (low)
+        UI_image* obj68 = this->frameImage;  // src: GUESS (low)
         obj68->vf2();
-        UI_Text3* obj60 = this->unk60;  // src: GUESS (low)
+        UI_Text3* obj60 = this->saleText;  // src: GUESS (low)
         obj60->vf2();
     }
 }
@@ -50,11 +50,11 @@ void UI_detailsPage__OnSale::Shutdown() {
 // Virtual dispatch on three sub-objects (+0x58, +0x68, +0x60) forwarding a float; tail-calls the last.
 long long UI_detailsPage__OnSale::SetValue(float value /* src: GUESS (low) */) {
     SKD_FN(1415c2c00);
-    void* first = this->unk58;  // src: GUESS (low)
+    void* first = this->lineImage;  // src: GUESS (low)
     (*(void (**)(void*, float))(*(char**)first + 0x18))(first, value);
-    UI_image* second = this->unk68;  // src: GUESS (low)
+    UI_image* second = this->frameImage;  // src: GUESS (low)
     ((void (*)(void*, float))(*(UI_image_vtbl**)second)->vf3)(second, value);
-    UI_Text3* last = this->unk60;  // src: GUESS (low)
+    UI_Text3* last = this->saleText;  // src: GUESS (low)
     return ((long long (*)(void*, float))(*(UI_Text3_vtbl**)last)->vf3)(last, value);
 }
 
@@ -69,22 +69,22 @@ UI_detailsPage__OnSale* UI_detailsPage__OnSale::OnSale(UI_element* parent /* src
     this->unk78 = 0;
     this->unk70 = 0;
 
-    this->unk60 = ui::NewText(this, "");
-    ui::SetRect(this->unk60, 0.0f, 0.0f, 420.0f, 65.0f);
-    ui::SetFontSize(this->unk60, 52.0f);
-    ui::SetAlignment(this->unk60, ui::kAlign_0);
+    this->saleText = ui::NewText(this, "");
+    ui::SetRect(this->saleText, 0.0f, 0.0f, 420.0f, 65.0f);
+    ui::SetFontSize(this->saleText, 52.0f);
+    ui::SetAlignment(this->saleText, ui::kAlign_0);
 
     UI_image* line = ui::NewImage(this);  // src: GUESS (low)
-    this->unk58 = line;
+    this->lineImage = line;
     ui::SetPicture(line, ui::FindPicture(kPicture_Line));
-    ui::SetRect((UI_image*)this->unk58, 0.0f, 0.0f, 50.0f, 20.0f);
-    ui::Slots((UI_image*)this->unk58)->MoveCenterTo(555.0f, 32.0f);
+    ui::SetRect((UI_image*)this->lineImage, 0.0f, 0.0f, 50.0f, 20.0f);
+    ui::Slots((UI_image*)this->lineImage)->MoveCenterTo(555.0f, 32.0f);
 
     UI_image* frame = ui::NewImage(this);  // src: GUESS (medium)
-    this->unk68 = frame;
+    this->frameImage = frame;
     ui::SetPicture(frame, ui::FindPicture(kPicture_Frame));
-    SetBorders(this->unk68);
-    SetBordersInPicture(this->unk68);
-    ui::SetRect(this->unk68, 0.0f, 0.0f, 420.0f, 65.0f);
+    SetBorders(this->frameImage);
+    SetBordersInPicture(this->frameImage);
+    ui::SetRect(this->frameImage, 0.0f, 0.0f, 420.0f, 65.0f);
     return this;
 }

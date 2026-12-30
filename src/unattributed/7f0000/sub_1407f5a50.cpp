@@ -48,9 +48,9 @@ extern "C" void sub_1407f5a50(MuzzleFlashEntry* self) {
         }
     }
     {
-        char* q = self->unk10;
+        char* q = self->flashNode;
         if (q) {
-            if (1) self->unk10 = nullptr;
+            if (1) self->flashNode = nullptr;
             if (_InterlockedExchangeAdd((long*)&((NiRefObject*)q)->_refCount, -1) == 1) {
                 try {
                     ((NiRefObject*)q)->DeleteThis();
@@ -63,9 +63,9 @@ extern "C" void sub_1407f5a50(MuzzleFlashEntry* self) {
             g_pMainShadowSceneNode->RemoveLight((NiPointLight*)((Struct_1407f5a50_self*)self)->light);
         } catch (...) { throw; }
         {
-            char* q = self->unk20;
+            char* q = self->light;
             if (q) {
-                if (1) self->unk20 = nullptr;
+                if (1) self->light = nullptr;
                 if (_InterlockedExchangeAdd((long*)&((NiRefObject*)q)->_refCount, -1) == 1) {
                     try {
                         ((NiRefObject*)q)->DeleteThis();
@@ -75,9 +75,9 @@ extern "C" void sub_1407f5a50(MuzzleFlashEntry* self) {
         }
     }
     {
-        char* q = self->unk20;
+        char* q = self->light;
         if (q) {
-            if (0) self->unk20 = nullptr;
+            if (0) self->light = nullptr;
             if (_InterlockedExchangeAdd((long*)&((NiRefObject*)q)->_refCount, -1) == 1) {
                 try {
                     ((NiRefObject*)q)->DeleteThis();
@@ -97,9 +97,9 @@ extern "C" void sub_1407f5a50(MuzzleFlashEntry* self) {
         }
     }
     {
-        char* q = self->unk10;
+        char* q = self->flashNode;
         if (q) {
-            if (0) self->unk10 = nullptr;
+            if (0) self->flashNode = nullptr;
             if (_InterlockedExchangeAdd((long*)&((NiRefObject*)q)->_refCount, -1) == 1) {
                 try {
                     ((NiRefObject*)q)->DeleteThis();

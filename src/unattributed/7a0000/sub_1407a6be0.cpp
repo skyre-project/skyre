@@ -70,40 +70,40 @@ extern "C" char sub_1407a6be0(Struct_1407a6be0* self /* src: GUESS (medium) map 
     BSCRC32_CRC_4Bytes(&hashOut, *key);
     unsigned hash = hashOut;  // src: GUESS (medium) hash of inserted key
     for (;;) {
-        nodes = (char*)self->unk618;
+        nodes = (char*)self->entries;
         if (nodes)
             break;
     LABEL_13:
         // no slot array or no free node: grow/rehash the table, then retry
         BSTHashMap_Rehash_a6ed0(self);
     }
-    unsigned mask = self->unk04 - 1;  // src: GUESS (high) bucket count minus one
+    unsigned mask = self->capacity - 1;  // src: GUESS (high) bucket count minus one
     Struct_1407a6be0_freeNode* homeNode = (Struct_1407a6be0_freeNode*)(nodes + 0x18ULL * (hash & mask));  // src: GUESS (medium) home slot for key
     if (homeNode->next) {
-        Struct_1407a6be0_cursor* cursor = (Struct_1407a6be0_cursor*)(nodes + 0x18ULL * (hash & (self->unk04 - 1)));  // src: GUESS (medium) chain walk cursor
+        Struct_1407a6be0_cursor* cursor = (Struct_1407a6be0_cursor*)(nodes + 0x18ULL * (hash & (self->capacity - 1)));  // src: GUESS (medium) chain walk cursor
         do {
             if (cursor->key == *key) {
                 cursor->unk08 = *value;
                 return 1;
             }
             cursor = cursor->next;
-        } while ((char*)cursor != (char*)self->unk10);
-        int freeCount = self->unk08;  // src: GUESS (medium) free node count
+        } while ((char*)cursor != (char*)self->sentinel);
+        int freeCount = self->freeCount;  // src: GUESS (medium) free node count
         Struct_1407a6be0_freeNode* freeNode = 0;  // src: GUESS (medium) free node found by cursor scan
         if (!freeCount)
             goto LABEL_13;
-        unsigned freeCursor = self->unk0C;  // src: GUESS (medium) free slot scan index
+        unsigned freeCursor = self->freeIndex;  // src: GUESS (medium) free slot scan index
         do {
             freeCursor = mask & (freeCursor - 1);
-            self->unk0C = freeCursor;
+            self->freeIndex = freeCursor;
             Struct_1407a6be0_candidate* candidate = (Struct_1407a6be0_candidate*)(nodes + 0x18ULL * freeCursor);  // src: GUESS (medium) free slot candidate
             if (candidate->next)
                 candidate = (Struct_1407a6be0_candidate*)freeNode;
             freeNode = (Struct_1407a6be0_freeNode*)candidate;
         } while (!freeNode);
-        self->unk08 = freeCount - 1;
+        self->freeCount = freeCount - 1;
         BSCRC32_CRC_4Bytes(&homeHash, homeNode->key);
-        Struct_1407a6be0_prev* prev = (Struct_1407a6be0_prev*)(nodes + 0x18ULL * (homeHash & (self->unk04 - 1)));  // src: GUESS (medium) predecessor walk start
+        Struct_1407a6be0_prev* prev = (Struct_1407a6be0_prev*)(nodes + 0x18ULL * (homeHash & (self->capacity - 1)));  // src: GUESS (medium) predecessor walk start
         if ((char*)homeNode == (char*)prev) {
             Struct_1407a6be0_freeNode* savedNext = homeNode->next;  // src: GUESS (medium) saved chain link [retyped savedNext -> Struct_1407a6be0_freeNode: GUESS (confidence: low), read off the code]
             freeNode->key = *key;
@@ -117,17 +117,17 @@ extern "C" char sub_1407a6be0(Struct_1407a6be0* self /* src: GUESS (medium) map 
             _mm_storeu_si128((__m128i*)freeNode, _mm_loadu_si128((__m128i*)homeNode));
             freeNode->next = homeNode->next;
             prev->freeNode = (char*)freeNode;
-            char* sentinel = (char*)self->unk10;  // src: GUESS (medium) chain end sentinel
+            char* sentinel = (char*)self->sentinel;  // src: GUESS (medium) chain end sentinel
             homeNode->key = *key;
             homeNode->unk08 = *value;
             *(char**)&homeNode->next = sentinel;
         }
     } else {
-        unsigned long long sentinelLink = self->unk10;  // src: GUESS (medium) chain end sentinel
+        unsigned long long sentinelLink = self->sentinel;  // src: GUESS (medium) chain end sentinel
         homeNode->key = *key;
         homeNode->unk08 = *value;
         *(unsigned long long*)&homeNode->next = sentinelLink;
-        --*(int*)&self->unk08;
+        --*(int*)&self->freeCount;
     }
     return 1;
 }

@@ -10,14 +10,14 @@ extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" long long sub_140d36e80(GFxCharacterHandle* self, GASStringContext* stringContext) {
     long long result = (long long)stringContext->pContext;
     Struct_140d30470* emptyNode = (Struct_140d30470*)*(char**)&stringContext->pContext->Builtins;
-    ++emptyNode->unk10;
+    ++emptyNode->refCount;
     Struct_140d30470* name = (Struct_140d30470*)self->Name;
-    if ((name->unk10)-- == 1)
+    if ((name->refCount)-- == 1)
         GASStringNode_ReleaseNode((Obj*)name);
     self->Name = emptyNode;
-    ++emptyNode->unk10;
+    ++emptyNode->refCount;
     Struct_140d30470* namePath = (Struct_140d30470*)self->NamePath;
-    if ((namePath->unk10)-- == 1)
+    if ((namePath->refCount)-- == 1)
         GASStringNode_ReleaseNode((Obj*)namePath);
     self->NamePath = emptyNode;
     return result;

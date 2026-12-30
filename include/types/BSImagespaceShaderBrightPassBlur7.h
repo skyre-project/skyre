@@ -74,7 +74,7 @@ static_assert(offsetof(BSImagespaceShaderBrightPassBlur7, effectParams) == 0xB8,
 static_assert(offsetof(BSImagespaceShaderBrightPassBlur7, effectTextures) == 0xD0, "BSImagespaceShaderBrightPassBlur7 layout");
 static_assert(offsetof(BSImagespaceShaderBrightPassBlur7, effectInputs) == 0xE8, "BSImagespaceShaderBrightPassBlur7 layout");
 static_assert(offsetof(BSImagespaceShaderBrightPassBlur7, effectOutput) == 0x100, "BSImagespaceShaderBrightPassBlur7 layout");
-static_assert(offsetof(BSImagespaceShaderBrightPassBlur7, unk88) == 0x118, "BSImagespaceShaderBrightPassBlur7 layout");
+static_assert(offsetof(BSImagespaceShaderBrightPassBlur7, usesDynamicResolution) == 0x118, "BSImagespaceShaderBrightPassBlur7 layout");
 static_assert(offsetof(BSImagespaceShaderBrightPassBlur7, pad89) == 0x119, "BSImagespaceShaderBrightPassBlur7 layout");
 static_assert(offsetof(BSImagespaceShaderBrightPassBlur7, pad8A) == 0x11A, "BSImagespaceShaderBrightPassBlur7 layout");
 static_assert(offsetof(BSImagespaceShaderBrightPassBlur7, pad8C) == 0x11C, "BSImagespaceShaderBrightPassBlur7 layout");

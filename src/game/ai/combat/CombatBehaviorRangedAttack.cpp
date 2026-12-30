@@ -67,7 +67,7 @@ static_assert(sizeof(Struct_14055dc90_ptr_tls6a0) == 0x160, "Struct_14055dc90_pt
 void CombatBehaviorRangedAttack::Exit() {
     SKD_FN(14055dc90);
     Struct_14055d960* holder /* src: GUESS (low) */ = (Struct_14055d960*)this;
-    Struct_14055e200* target = holder->unk00;  // src: GUESS (high)
+    Struct_14055e200* target = holder->aimController;  // src: GUESS (high)
     if (target) {
         // Clear the flag bits of the target.
         target->unk3C &= 0xFFFFFEBF;

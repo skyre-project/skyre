@@ -36,26 +36,26 @@ long long GASDate::SetFromMilliseconds(int64_t ms) {
     SKD_FN(140dbd9c0);
     Struct_140dbb650* self = (Struct_140dbb650*)this;
     s64 days = ms / 86400000LL;
-    self->unk70 = (int32_t)(ms % 86400000LL);
+    self->gmtTimeOfDayMs = (int32_t)(ms % 86400000LL);
 
     int64_t centuryCycles = days / 146097LL;
     days -= centuryCycles * 146097LL;
     int32_t year = (int32_t)(centuryCycles * 400) + 1970;
-    self->unk74 = year;
+    self->gmtYear = year;
 
     if (ms >= 0) {
         while (days >= days_in_year(year)) {
             days -= days_in_year(year);
-            self->unk74 = ++year;
+            self->gmtYear = ++year;
         }
     } else {
         while (_abs64(days) >= days_in_year(year)) {
-            self->unk74 = --year;
+            self->gmtYear = --year;
             days += days_in_year(year);
         }
     }
 
-    self->unk78 = (int32_t)days;
-    self->unk68 = ms;
+    self->gmtDayOfYear = (int32_t)days;
+    self->gmtTimeMs = ms;
     return GASDateObject_UpdateLocal(self);
 }

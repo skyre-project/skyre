@@ -37,7 +37,7 @@ extern "C" bool sub_140243af0(const Struct_140243af0* self /* src: GUESS (high) 
             if (count <= 1)
                 frameIdx = 0;
         }
-        float** frames = (float** const)self->unk18;  // src: GUESS (medium) (frame table at +0x18)
+        float** frames = (float** const)self->frames;  // src: GUESS (medium) (frame table at +0x18)
         for (uint32_t i = 0; i < 0x11; ++i) {  // src: GUESS (high) (float index over 17 floats)
             if (weight * frames[frameIdx][i] != out[i]) {
                 changed = true;
@@ -49,7 +49,7 @@ extern "C" bool sub_140243af0(const Struct_140243af0* self /* src: GUESS (high) 
             return changed;
         }
         for (uint32_t i = 0; i < 0x11; ++i)  // src: GUESS (high) (float index over 17 floats)
-            out[i] = weight * (((float** const)self->unk18))[frameIdx][i];
+            out[i] = weight * (((float** const)self->frames))[frameIdx][i];
         return changed;
     }
     for (uint32_t i = 0; i < 0x11; ++i) {  // src: GUESS (high) (float index over 17 floats)

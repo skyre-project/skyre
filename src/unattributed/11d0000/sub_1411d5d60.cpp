@@ -39,16 +39,16 @@ extern "C" __declspec(dllimport) int* __cdecl _errno(void);
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 
 extern "C" __int64 sub_1411d5d60(Struct_1411d54e0* self /* src: GUESS (medium) hash table object */) {
-    unsigned capacity = self->unk04;  // src: GUESS (medium) bucket count at +4
-    unsigned long long* oldEntries = (unsigned long long*)self->unk318;  // src: GUESS (medium) old bucket array
+    unsigned capacity = self->capacity;  // src: GUESS (medium) bucket count at +4
+    unsigned long long* oldEntries = (unsigned long long*)self->entries;  // src: GUESS (medium) old bucket array
     unsigned long long ret = (unsigned)(2 * capacity);  // src: GUESS (low) new bucket count, doubled
     if (!capacity)
         ret = 0x20;
-    self->unk04 = ret;
+    self->capacity = ret;
     unsigned long long newEntries = (unsigned long long)(&self->unk18);  // src: GUESS (medium) inline bucket storage
-    self->unk08 = ret;
-    self->unk318 = newEntries;
-    self->unk0C = ret;
+    self->freeCount = ret;
+    self->entries = newEntries;
+    self->lastFree = ret;
     if (newEntries != 0 && (unsigned)ret) {
         unsigned long long* initPtr = (unsigned long long*)(newEntries + 0x10);  // src: GUESS (medium) per-bucket chain head
         do {
@@ -63,29 +63,29 @@ extern "C" __int64 sub_1411d5d60(Struct_1411d54e0* self /* src: GUESS (medium) h
             if (oldEntries[2]) {
                 unsigned oldHash;  // src: GUESS (medium) hash of old key
                 BSCRC32_CRC_8Bytes(&oldHash, *oldEntries);
-                unsigned long long entries = self->unk318;  // src: GUESS (medium) current bucket array
+                unsigned long long entries = self->entries;  // src: GUESS (medium) current bucket array
                 if (entries) {
-                    int mask = self->unk04 - 1;  // src: GUESS (medium) bucket index mask
+                    int mask = self->capacity - 1;  // src: GUESS (medium) bucket index mask
                     Struct_1411d5d60_slot* slot = (Struct_1411d5d60_slot*)(entries + 0x18ULL * (oldHash & (unsigned)mask));  // src: GUESS (medium) home bucket
                     if (slot->freeSlot) {
-                        int freeCount = self->unk08;  // src: GUESS (low) free-slot count
+                        int freeCount = self->freeCount;  // src: GUESS (low) free-slot count
                         Struct_1411d5d60_freeSlot* freeSlot = 0;  // src: GUESS (medium) free node found by scan
                         if (freeCount) {
-                            unsigned freeIdx = self->unk0C;  // src: GUESS (low) free-scan cursor
+                            unsigned freeIdx = self->lastFree;  // src: GUESS (low) free-scan cursor
                             Struct_1411d5d60_cand* cand;  // src: GUESS (low) candidate free bucket
                             do {
                                 freeIdx = (unsigned)mask & (freeIdx - 1);
-                                self->unk0C = freeIdx;
+                                self->lastFree = freeIdx;
                                 cand = (Struct_1411d5d60_cand*)(entries + 0x18ULL * freeIdx);
                                 if (cand->next)
                                     cand = (Struct_1411d5d60_cand*)freeSlot;
                                 freeSlot = (Struct_1411d5d60_freeSlot*)cand;
                             } while (!cand);
-                            self->unk08 = freeCount - 1;
+                            self->freeCount = freeCount - 1;
                         }
                         unsigned newHash;  // src: GUESS (medium) hash of displaced key
                         BSCRC32_CRC_8Bytes(&newHash, slot->key);
-                        unsigned long long* home = (unsigned long long*)(entries + 0x18ULL * (newHash & (unsigned)(self->unk04 - 1)));  // src: GUESS (medium) displaced key's home bucket
+                        unsigned long long* home = (unsigned long long*)(entries + 0x18ULL * (newHash & (unsigned)(self->capacity - 1)));  // src: GUESS (medium) displaced key's home bucket
                         if ((unsigned long long*)slot == home) {
                             if (freeSlot) {
                                 _mm_storeu_si128((__m128i*)freeSlot, _mm_loadu_si128((const __m128i*)oldEntries));
@@ -97,7 +97,7 @@ extern "C" __int64 sub_1411d5d60(Struct_1411d54e0* self /* src: GUESS (medium) h
                                 *_errno() = 0x16;
                                 _invalid_parameter_noinfo();
                                 ret = slot->freeSlot;
-                                self->unk10 = ret;
+                                self->sentinel = ret;
                                 slot->freeSlot = 0;
                             }
                         } else {
@@ -114,15 +114,15 @@ extern "C" __int64 sub_1411d5d60(Struct_1411d54e0* self /* src: GUESS (medium) h
                             home[2] = (unsigned long long)freeSlot;
                             _mm_storeu_si128((__m128i*)slot, _mm_loadu_si128((const __m128i*)oldEntries));
                             slot->freeSlot = oldEntries[2];
-                            ret = self->unk10;
+                            ret = self->sentinel;
                             slot->freeSlot = ret;
                         }
                     } else {
                         _mm_storeu_si128((__m128i*)slot, _mm_loadu_si128((const __m128i*)oldEntries));
                         slot->freeSlot = oldEntries[2];
-                        ret = self->unk10;
+                        ret = self->sentinel;
                         slot->freeSlot = ret;
-                        --*(int*)&self->unk08;
+                        --*(int*)&self->freeCount;
                     }
                 }
             }

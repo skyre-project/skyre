@@ -2249,8 +2249,8 @@ void RaceSexMenu::ChangeWeight(FxDelegateArgs* self /* src: GUESS (medium) */) {
 
             ImageSpaceManager* imageSpace = ImageSpaceManager_pInstance;
             Struct_14101e4e0* taaShader = (Struct_14101e4e0*)imageSpace->BSImagespaceShaderISTemporalAA;  // src: GUESS (confidence: medium)
-            if (taaShader && taaShader->unk18 != 0) {
-                taaShader->unk30 = 8;
+            if (taaShader && taaShader->isEnabled != 0) {
+                taaShader->clearFlags = 8;
             }
         }
 
@@ -2535,7 +2535,7 @@ void RaceSexMenu::FindTintIndex(TESNPC* targetNpc /* src: GUESS (medium) */, uns
         float targetVal;
         if ((unsigned long long)targetNpc == Actor_GetActorBase((char*)g_pPlayer)) {
             Struct_1403be3c0* list = ((Struct_1403be3c0 * (*)(char* self)) GetActiveTintingTextureArray)((char*)&g_pPlayer->tintMasks);
-            Struct_1409713a0_item* item = (Struct_1409713a0_item*)((char**)list->unk00)[(uint64_t)entryIdx];
+            Struct_1409713a0_item* item = (Struct_1409713a0_item*)((char**)list->tintMasks)[(uint64_t)entryIdx];
             targetId = item->targetId;
             targetVal = item->targetVal;
         } else {

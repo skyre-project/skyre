@@ -481,7 +481,7 @@ extern "C" void sub_1415cad60(Struct_1415cad60_self* self /* src: GUESS (high) *
     thirdList->isDirty = 1;
 
     Struct_1415cad60* item = (Struct_1415cad60*)self->itDesc;
-    int price = item->unkCC;
+    int price = item->fullPrice;
     const char* defStr = str_Empty_19;
     char buffer[128];
 
@@ -498,14 +498,14 @@ extern "C" void sub_1415cad60(Struct_1415cad60_self* self /* src: GUESS (high) *
         FindSizerItemFlags(self->sizer, self->ownedText)[2] |= 0x400u;
         I_detailsPage_HideOnSale((char*)self);
     } else {
-        int val = item->unkE8 ? item->unkD0 : item->unkC8;
+        int val = item->usesAlternatePrice ? item->alternatePrice : item->salePrice;
         crt_sprintf_s_18990(buffer, 0x80u, "%d", val);
         UIComponent_SetLabelText(self->salePriceText, buffer);
 
         Struct_1415cad60* item2 = (Struct_1415cad60*)self->itDesc;
-        int val2 = item2->unkE8 ? item2->unkD0 : item2->unkC8;
+        int val2 = item2->usesAlternatePrice ? item2->alternatePrice : item2->salePrice;
         self->shownPrice = val2;
-        crt_sprintf_s_18990(buffer, 0x80u, "%d", item2->unkCC);
+        crt_sprintf_s_18990(buffer, 0x80u, "%d", item2->fullPrice);
         UIComponent_SetLabelText(self->priceText, buffer);
 
         Struct_1415cad60_wE8* wE8 = (Struct_1415cad60_wE8*)self->priceText;
@@ -521,8 +521,8 @@ extern "C" void sub_1415cad60(Struct_1415cad60_self* self /* src: GUESS (high) *
         FindSizerItemFlags(self->sizer, self->ownedText)[2] |= 0x400u;
 
         Struct_1415cad60* item3 = (Struct_1415cad60*)self->itDesc;
-        int curPrice = item3->unkE8 ? item3->unkD0 : item3->unkC8;
-        if (item3->unkCC == curPrice) {
+        int curPrice = item3->usesAlternatePrice ? item3->alternatePrice : item3->salePrice;
+        if (item3->fullPrice == curPrice) {
             I_detailsPage_HideOnSale((char*)self);
         } else {
             self->isOnSale = 1;
@@ -543,8 +543,8 @@ extern "C" void sub_1415cad60(Struct_1415cad60_self* self /* src: GUESS (high) *
                 wF0->textColor = 0xFF14CD71u;
             }
             Struct_1415cad60* item4 = (Struct_1415cad60*)self->itDesc;
-            int salePrice = item4->unkE8 ? item4->unkD0 : item4->unkC8;
-            MenuItem_UpdateSaleDisplay(self->saleDisplay, item4->unkCC, salePrice, item4->unkD7);
+            int salePrice = item4->usesAlternatePrice ? item4->alternatePrice : item4->salePrice;
+            MenuItem_UpdateSaleDisplay(self->saleDisplay, item4->fullPrice, salePrice, item4->unkD7);
 
             FindSizerItemFlags(self->sizer, self->salePriceText)[2] &= ~0x400u;
 
@@ -746,7 +746,7 @@ extern "C" void sub_1415cad60(Struct_1415cad60_self* self /* src: GUESS (high) *
     galleryPage->unk80 = 3;
     galleryPage->unk88 = 0;
 
-    int64_t numGallery = ((int64_t)record->unk118 - (int64_t)record->unk110) >> 3;
+    int64_t numGallery = ((int64_t)record->galleryImagesEnd - (int64_t)record->galleryImages) >> 3;
     if (numGallery) {
         size_t idx = 0;
         do {
@@ -762,8 +762,8 @@ extern "C" void sub_1415cad60(Struct_1415cad60_self* self /* src: GUESS (high) *
 
             UIImageTextureSlot* tex = 0;
             if ((int)idx >= 0) {
-                uint64_t* arr = (uint64_t*)record->unk110;
-                uint64_t count = ((int64_t)record->unk118 - (int64_t)arr) >> 3;
+                uint64_t* arr = (uint64_t*)record->galleryImages;
+                uint64_t count = ((int64_t)record->galleryImagesEnd - (int64_t)arr) >> 3;
                 if ((uint64_t)(int64_t)(int)idx < count)
                     tex = (UIImageTextureSlot*)RecordCache_GetTexture(arr[(int)idx]);
             }
@@ -799,14 +799,14 @@ extern "C" void sub_1415cad60(Struct_1415cad60_self* self /* src: GUESS (high) *
             ISEntry* entryMem = (ISEntry*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x88u, 0, false);
             char* entry = entryMem ? ISEntry_ctor(entryMem, gal, (void**)img) : nullptr;
 
-            IAllocatorFunctor func = {vtbl_1417e16e8, (char*)&gal->unk58};
-            unsigned slot = BSTArrayBase_AddUninitialized((unsigned*)&gal->unk68, &func, (gal->unk60), 8u);
+            IAllocatorFunctor func = {vtbl_1417e16e8, (char*)&gal->imageEntries};
+            unsigned slot = BSTArrayBase_AddUninitialized((unsigned*)&gal->imageCount, &func, (gal->unk60), 8u);
             func.vtbl = vtbl_1417e1408;
             if (slot != 0xFFFFFFFFu)
-                ((char**)gal->unk58)[slot] = entry;
+                ((char**)gal->imageEntries)[slot] = entry;
 
             ++idx;
-        } while (idx < (uint64_t)(((int64_t)record->unk118 - (int64_t)record->unk110) >> 3));
+        } while (idx < (uint64_t)(((int64_t)record->galleryImagesEnd - (int64_t)record->galleryImages) >> 3));
 
         ((Struct_1415cad60_unk190*)self->galleryPage)->hasNoImages = 0;
         I_detailsPage_SetFocusedSlot(self->galleryPage, 0);

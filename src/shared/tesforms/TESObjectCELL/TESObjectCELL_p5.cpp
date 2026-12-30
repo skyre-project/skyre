@@ -1754,14 +1754,14 @@ int TESObjectCELL::GetPendingWorkCount() {
     SKD_FN(1401995b0);
     try {
         Struct_140195980* mgr = (Struct_140195980*)ModelLoader_pInstance;  // src: GUESS (low) global object read at entry
-        BackgroundProcessThread* owner = (BackgroundProcessThread*)mgr->unkB0;  // src: GUESS (low) object stored at +0xb0
+        BackgroundProcessThread* owner = (BackgroundProcessThread*)mgr->backgroundThread;  // src: GUESS (low) object stored at +0xb0
         SynchronizedPriorityQueue* obj = owner->taskQueue;  // src: GUESS (low) sub-object whose vfunc is called [retyped obj -> SynchronizedPriorityQueue: GUESS (confidence: medium), read off the code]
         int objValue = ((int (*)(void*))(*(const SynchronizedPriorityQueue_vtbl**)obj)->GetInterfaceCount)(obj);  // src: GUESS (low) vfunc result
         int baseValue = objValue + (int)owner->runningCount;  // src: GUESS (low) sum with owner field
         Struct_140195980* state = (Struct_140195980*)ModelLoader_pInstance;  // src: GUESS (low) global re-read under the lock
         unsigned* lock = (unsigned*)&state->lockReferences[0];  // src: GUESS (medium) lock guarding the range read
         BSReadWriteLock_LockForRead(lock);
-        int diff = (int)state->unk44 - state->unk48;  // src: GUESS (low) difference of two fields
+        int diff = (int)state->deferredRefCapacity - state->unk48;  // src: GUESS (low) difference of two fields
         if (lock)
             BSReadWriteLock_UnlockForRead(lock);
         return baseValue + diff;
@@ -2074,7 +2074,7 @@ void TESObjectCELL::DetachHavok() {
             if (owner) {
                 Struct_1401d3420* inner = (Struct_1401d3420*)*(char**)&owner->sourceFiles.array;  // src: GUESS (low)
                 if (inner) {
-                    if (inner->unk124 > 2) {
+                    if (inner->childCount > 2) {
                         NiNode* target = (NiNode*)((Struct_1402ccce0_unk118*)inner->unk118)->unk10;  // src: GUESS (low)
                         if (target)
                             bhkWorld_RemoveObjects(target, 1, 0);

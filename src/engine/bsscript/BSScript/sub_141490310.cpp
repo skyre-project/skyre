@@ -18,12 +18,12 @@ extern "C" void* AllocateFromScrapHeap(void* pool, unsigned long long size);  //
 
 // body: MUDCRAB (unmapped/support/Obj1490310.cpp)
 extern "C" BSScriptPoolEntry* sub_141490310(Struct_141490200* pool /* src: GUESS (medium) */) {
-    BSScriptPoolEntry* node = pool->unk18;  // src: GUESS (medium) free-list head
+    BSScriptPoolEntry* node = pool->freeHead;  // src: GUESS (medium) free-list head
     if (node) {
-        pool->unk18 = node->next;
+        pool->freeHead = node->next;
     } else {
         node = (BSScriptPoolEntry*)AllocateFromScrapHeap(pool, 0x80);  // src: GUESS (medium) refilled block
-        pool->unk0C += 6;
+        pool->keyCapacity += 6;
     }
     node->next = 0;
     node->keyCount = 0;

@@ -187,7 +187,7 @@ void BSDecalPlacementVectorExtraData::Destruct() {
         *slots++ = 0;
         --remaining;
     } while (remaining);
-    Struct_1410010e0_cur* node = (Struct_1410010e0_cur*)this->unk68;  // src: GUESS (medium) head of a singly linked free list
+    Struct_1410010e0_cur* node = (Struct_1410010e0_cur*)this->nodesHead;  // src: GUESS (medium) head of a singly linked free list
     while (node) {
         Struct_1410010e0_cur* cur = node;  // src: GUESS (medium) node being freed
         node = (Struct_1410010e0_cur*)node->next;
@@ -195,7 +195,7 @@ void BSDecalPlacementVectorExtraData::Destruct() {
         ((FreeFn)operator_delete_sized)(cur, 0x18);
     }
     this->unk78 = 0;
-    this->unk68 = 0;
+    this->nodesHead = 0;
     this->unk70 = 0;
     (*(void**)this) = NiIntegerExtraData_vftable;
     this->Destruct_140ef9b00();

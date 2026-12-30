@@ -124,12 +124,12 @@ signed int BSLog::CycleLog() {
 
     BSAutoLock_BSSpinLock_ctor(&lockGuard, &self->unk18[0]);
 
-    if (self->unk41) {
+    if (self->isOpen) {
         BSLog_WriteEntry(owner, "Log cycled closed", true);
         Struct_140ec01e0* tmpPath = (Struct_140ec01e0*)BSSystemFile_ctor_c0190(tmpPathBuf);  // src: GUESS (medium) (path returned for the old log)
-        BSSystemFile_assign(&self->unk48, tmpPath);
+        BSSystemFile_assign(&self->logFile, tmpPath);
         BSSystemFile_dtor(tmpPathBuf);
-        self->unk41 = 0;
+        self->isOpen = 0;
         cycled = 1;
     }
     if (!self->unk40) {
@@ -152,16 +152,16 @@ signed int BSLog::CycleLog() {
     }
 
     Struct_140ec01e0* handle = (Struct_140ec01e0*)BSSystemFile_ctor_bfd70(errBuf2, destPath, (void*)2, (void*)2, false, nullptr);  // src: GUESS (medium)
-    BSSystemFile_assign(&self->unk48, handle);
+    BSSystemFile_assign(&self->logFile, handle);
     BSSystemFile_dtor(errBuf2);
 
-    if ((self->unk48 & 0x5FFFFFFFu) != 0) {
+    if ((self->logFile & 0x5FFFFFFFu) != 0) {
         Struct_140ec01e0* errStr = (Struct_140ec01e0*)BSSystemFile_ctor_c0190(errBuf);  // src: GUESS (medium)
-        BSSystemFile_assign(&self->unk48, errStr);
+        BSSystemFile_assign(&self->logFile, errStr);
         BSSystemFile_dtor(errBuf);
         status = 0;
     } else {
-        self->unk41 = 1;
+        self->isOpen = 1;
         const char* fmt = "%s log cycled open (%s)";  // src: GUESS (medium)
         if (!cycled)
             fmt = "%s log opened (%s)";
@@ -193,7 +193,7 @@ char BSLog::WriteEntry(const char* msg /* src: GUESS (medium) */, unsigned char 
     SKD_FN(140ffa1a0);
     Struct_140ff9de0* self /* src: GUESS (low) */ = (Struct_140ff9de0*)this;
     LockGuard g((char*)&self->unk18[0]);  // src: GUESS (medium)
-    if (self->unk41 && msg) {
+    if (self->isOpen && msg) {
         u64 tsLen = 0xFFFFFFFFFFFFFFFFULL;  // src: GUESS (medium)
         u64 msgLen = 0xFFFFFFFFFFFFFFFFULL;  // src: GUESS (medium)
         do {
@@ -257,11 +257,11 @@ char BSLog::WriteData(char* input /* src: GUESS (medium) */, unsigned int size /
     if (commit) {
         if (!BSLog_FlushBufferToFile((ScriptLogRingBuffer*)self, bufSize, 0))
             return 0;
-        if (!WriteToFile_fad10(&self->unk48, cursor, count))
+        if (!WriteToFile_fad10(&self->logFile, cursor, count))
             return 0;
-        unsigned int tail = BSSystemFile_DoFlush(&self->unk48);  // src: GUESS (medium)
-        self->unk48 &= 0xA0000000;
-        self->unk48 |= tail;
+        unsigned int tail = BSSystemFile_DoFlush(&self->logFile);  // src: GUESS (medium)
+        self->logFile &= 0xA0000000;
+        self->logFile |= tail;
         if (tail != 0)
             return 0;
         return 1;
@@ -270,10 +270,10 @@ char BSLog::WriteData(char* input /* src: GUESS (medium) */, unsigned int size /
         void* wrapBase = nullptr;  // src: GUESS (low)
         if (size <= bufSize) {
             unsigned int pending = 0;  // src: GUESS (low)
-            if (self->unk20) {
-                uint64_t endPos = (uint64_t)self->unk38;  // src: GUESS (low)
+            if (self->buffer) {
+                uint64_t endPos = (uint64_t)self->readPosition;  // src: GUESS (low)
                 if (endPos) {
-                    uint64_t beginPos = (uint64_t)self->unk30;  // src: GUESS (low)
+                    uint64_t beginPos = (uint64_t)self->writePosition;  // src: GUESS (low)
                     if (beginPos != endPos) {
                         pending = endPos - beginPos;
                         if (beginPos > endPos)
@@ -290,7 +290,7 @@ char BSLog::WriteData(char* input /* src: GUESS (medium) */, unsigned int size /
         } else {
             char flushOk = BSLog_FlushBufferToFile((ScriptLogRingBuffer*)self, bufSize, 0);  // src: GUESS (low)
             unsigned int overflow = count - self->bufferSizeC;  // src: GUESS (low)
-            if (flushOk && WriteToFile_fad10(&self->unk48, cursor, overflow)) {
+            if (flushOk && WriteToFile_fad10(&self->logFile, cursor, overflow)) {
                 ok = 1;
             } else {
                 ok = 0;
@@ -299,18 +299,18 @@ char BSLog::WriteData(char* input /* src: GUESS (medium) */, unsigned int size /
             cursor += overflow;
             bufSize = count;
         }
-        char* dst = (char*)self->unk30;  // src: GUESS (low)
+        char* dst = (char*)self->writePosition;  // src: GUESS (low)
         unsigned int firstLen = count;  // src: GUESS (low)
         unsigned int wrapLen = 0;  // src: GUESS (low)
         char* newWritePtr;  // src: GUESS (low)
         if (count == bufSize) {
-            dst = (char*)self->unk20;
-            self->unk38 = dst;
+            dst = (char*)self->buffer;
+            self->readPosition = dst;
             newWritePtr = dst;
         } else {
-            if (!self->unk38)
-                self->unk38 = dst;
-            uint64_t ringBase = (uint64_t)self->unk20;  // src: GUESS (low)
+            if (!self->readPosition)
+                self->readPosition = dst;
+            uint64_t ringBase = (uint64_t)self->buffer;  // src: GUESS (low)
             uint64_t ringEnd = ringBase + bufSize;  // src: GUESS (low)
             if ((uint64_t)(dst + count) < ringEnd) {
                 newWritePtr = dst + count;
@@ -322,13 +322,13 @@ char BSLog::WriteData(char* input /* src: GUESS (medium) */, unsigned int size /
             }
         }
         u64 firstLen64 = firstLen;  // src: GUESS (low)
-        self->unk30 = newWritePtr;
+        self->writePosition = newWritePtr;
         crt_memcpy_s_0c240(dst, bufSize, cursor, firstLen);
         if (wrapBase && wrapLen)
             crt_memcpy_s_0c240(wrapBase, self->bufferSizeC, cursor + firstLen64, wrapLen);
         return ok;  // src: GUESS (low)
     } else {
-        return WriteToFile_fad10(&self->unk48, input, size);
+        return WriteToFile_fad10(&self->logFile, input, size);
     }
 }
 

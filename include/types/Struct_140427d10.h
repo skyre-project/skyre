@@ -11,8 +11,8 @@
 struct Struct_14042d8f0;
 
 struct Struct_140427d10 {
-    Struct_14042d8f0* unk00;                  // 00
+    Struct_14042d8f0* entry;                  // 00  // src: GUESS (confidence: medium) (held resource entry, its reference is released on replacement)
 };
 
 static_assert(sizeof(Struct_140427d10) == 0x8, "Struct_140427d10 layout");
-static_assert(offsetof(Struct_140427d10, unk00) == 0x00, "Struct_140427d10 layout");
+static_assert(offsetof(Struct_140427d10, entry) == 0x00, "Struct_140427d10 layout");

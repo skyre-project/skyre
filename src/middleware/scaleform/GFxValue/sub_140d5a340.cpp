@@ -74,9 +74,9 @@ extern "C" GFxSprite* sub_140d5a340(GFxSprite* self, Struct_140d5a340_a2* sprite
     self->DisplayList_pCachedChar = 0;
     *(long long*)&self->PlayStatePriv = 0;
     Struct_140d65580* buf = (Struct_140d65580*)&self->InitActionsExecuted;
-    buf->unk00 = 0;
+    buf->items = 0;
     buf->unk08 = 0;
-    buf->unk10 = 0;
+    buf->capacity = 0;
     GASEnvironment_ctor(((unsigned char*)&self->ASEnvironment));
     self->Level = -1;
     self->pRootNode = 0;
@@ -108,18 +108,18 @@ extern "C" GFxSprite* sub_140d5a340(GFxSprite* self, Struct_140d5a340_a2* sprite
         Struct_140d5a340* it = (Struct_140d5a340*)sentinel->firstNode;
         while ((char*)it != (char*)sentinel) {
             if ((long long)it->unk18 == (long long)self->pDefImpl && it->unk28 == (unsigned char)mism) {
-                ++it->unk10;
+                ++it->spriteRefCount;
                 *(void**)&self->pRootNode = it;
                 break;
             }
-            it = (Struct_140d5a340*)it->unk08;
+            it = (Struct_140d5a340*)it->prev;
         }
         if (!self->pRootNode) {
             GMemoryHeap* alloc = (GMemoryHeap*)movieRoot->pHeap;
             Struct_140d5a340* node = (Struct_140d5a340*)alloc->vtbl->Alloc_A(alloc, 0x38, 0);
             if (node) {
                 node->unk18 = (long long)self->pDefImpl;
-                node->unk10 = 1;
+                node->spriteRefCount = 1;
                 node->unk28 = mism;
                 node->unk30 = 0;
             }
@@ -140,10 +140,10 @@ extern "C" GFxSprite* sub_140d5a340(GFxSprite* self, Struct_140d5a340_a2* sprite
             *(void**)&n2->pFontManager = fontManager;
             Struct_140d5a340* head = (Struct_140d5a340*)&self->pRoot->RootMovieDefNodes;
             Struct_140d5a340* nn = (Struct_140d5a340*)self->pRootNode;
-            nn->unk08 = head->unk08;
-            nn->unk00 = head;
-            *(char**)head->unk08 = (char*)nn;
-            head->unk08 = nn;
+            nn->prev = head->prev;
+            nn->next = head;
+            *(char**)head->prev = (char*)nn;
+            head->prev = nn;
         }
     }
 
@@ -162,7 +162,7 @@ extern "C" GFxSprite* sub_140d5a340(GFxSprite* self, Struct_140d5a340_a2* sprite
     }
     if (grow) GArrayDataBase_unsigned_char_Reserve_65580(buf, buf, want);
     self->InitActionsExecuted_Size = n;
-    memset(buf->unk00, 0, n);
+    memset(buf->items, 0, n);
     GFxValueStorage* res = (GFxValueStorage*)GASGlobalContext_GetActualPrototype(GFxASCharacter_GetGC((char*)self), ((unsigned char*)&self->ASEnvironment), 6);
     if (res) res->valueType = (res->valueType + 1) & 0x8FFFFFFFu;
     Struct_140d5a340_old* old = (Struct_140d5a340_old*)self->pProto;

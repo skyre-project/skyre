@@ -12,14 +12,14 @@
 struct Struct_140818d90 {
     uint32_t unk00;                           // 00  std::uint32_t
     unsigned char _pad_4[0x4];
-    uint64_t unk08;                           // 08  std::uint64_t
+    uint64_t targets;                         // 08  std::uint64_t  // src: GUESS (confidence: medium) (array of target records, each with handle and attacker count)
     unsigned char _pad_10[0x8];
-    uint32_t unk18;                           // 18  std::uint32_t
+    uint32_t targetCount;                     // 18  std::uint32_t  // src: GUESS (confidence: medium) (loop limit over the target records)
     unsigned char _pad_1C[0x4];
-    uint64_t unk20;                           // 20  std::uint64_t
+    uint64_t members;                         // 20  std::uint64_t  // src: GUESS (confidence: medium) (array of member records starting with an actor handle)
     uint32_t unk28;                           // 28  std::uint32_t
     unsigned char _pad_2C[0x4];
-    uint32_t unk30;                           // 30  std::uint32_t
+    uint32_t memberCount;                     // 30  std::uint32_t  // src: GUESS (confidence: medium) (loop limit over members, cleared when all are removed)
     unsigned char _pad_34[0x4];
     uint64_t detectionListener;               // 38  std::uint64_t  // src: FO4_PDB (confidence: medium) CombatGroup::spDetectionListener (old: unk38)
     unsigned char _pad_40[0x98];
@@ -44,11 +44,11 @@ struct Struct_140818d90 {
 
 static_assert(sizeof(Struct_140818d90) == 0x160, "Struct_140818d90 layout");
 static_assert(offsetof(Struct_140818d90, unk00) == 0x00, "Struct_140818d90 layout");
-static_assert(offsetof(Struct_140818d90, unk08) == 0x08, "Struct_140818d90 layout");
-static_assert(offsetof(Struct_140818d90, unk18) == 0x18, "Struct_140818d90 layout");
-static_assert(offsetof(Struct_140818d90, unk20) == 0x20, "Struct_140818d90 layout");
+static_assert(offsetof(Struct_140818d90, targets) == 0x08, "Struct_140818d90 layout");
+static_assert(offsetof(Struct_140818d90, targetCount) == 0x18, "Struct_140818d90 layout");
+static_assert(offsetof(Struct_140818d90, members) == 0x20, "Struct_140818d90 layout");
 static_assert(offsetof(Struct_140818d90, unk28) == 0x28, "Struct_140818d90 layout");
-static_assert(offsetof(Struct_140818d90, unk30) == 0x30, "Struct_140818d90 layout");
+static_assert(offsetof(Struct_140818d90, memberCount) == 0x30, "Struct_140818d90 layout");
 static_assert(offsetof(Struct_140818d90, detectionListener) == 0x38, "Struct_140818d90 layout");
 static_assert(offsetof(Struct_140818d90, unkD8) == 0xD8, "Struct_140818d90 layout");
 static_assert(offsetof(Struct_140818d90, refHandle) == 0xFC, "Struct_140818d90 layout");

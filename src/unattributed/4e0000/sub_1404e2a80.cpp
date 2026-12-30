@@ -91,42 +91,42 @@ extern "C" char sub_1404e2a80(Struct_1404e2a80* self /* src: GUESS (medium) */, 
     BSCRC32_CRC_4Bytes(&hashOut, *key);
     hash = hashOut;
     for (;;) {
-        buckets = (char*)self->unk618;
+        buckets = (char*)self->entries;
         if (buckets)
             break;
     LABEL_13:
         BSTScatterTable_Resize_e2d70(self);
     }
-    bucketMask = self->unk04 - 1;
+    bucketMask = self->capacity - 1;
     bucketMaskU = bucketMask;
     bucket = (Struct_1404e2a80_bucket*)(buckets + 0x18 * (hash & bucketMaskU));
     if (bucket->next) {
         // Bucket occupied: walk the chain looking for an existing key first.
-        chainNode = (Struct_1404e2a80_chainNode*)(buckets + 0x18 * (hash & (unsigned)(self->unk04 - 1)));
+        chainNode = (Struct_1404e2a80_chainNode*)(buckets + 0x18 * (hash & (unsigned)(self->capacity - 1)));
         do {
             if (chainNode->key == *key) {
                 chainNode->unk08 = *value;
                 return 1;
             }
             chainNode = chainNode->next;
-        } while ((char*)chainNode != (char*)self->unk10);
+        } while ((char*)chainNode != (char*)self->sentinel);
         // Key absent: take a node from the free list.
-        freeSlots = self->unk08;
+        freeSlots = self->freeCount;
         freeSlot = 0;
         if (!freeSlots)
             goto LABEL_13;
-        freeIndex = self->unk0C;
+        freeIndex = self->lastFree;
         do {
             freeIndex = bucketMaskU & (freeIndex - 1);
-            self->unk0C = freeIndex;
+            self->lastFree = freeIndex;
             candidateNode = (Struct_1404e2a80_candidateNode*)(buckets + 0x18 * freeIndex);
             if (candidateNode->next)
                 candidateNode = (Struct_1404e2a80_candidateNode*)freeSlot;
             freeSlot = (Struct_1404e2a80_bucket*)candidateNode;
         } while (!candidateNode);
-        self->unk08 = freeSlots - 1;
+        self->freeCount = freeSlots - 1;
         BSCRC32_CRC_4Bytes(scratch, bucket->key);
-        prevNode = (Struct_1404e2a80_prevNode*)(buckets + 0x18 * (scratch[0] & (unsigned)(self->unk04 - 1)));
+        prevNode = (Struct_1404e2a80_prevNode*)(buckets + 0x18 * (scratch[0] & (unsigned)(self->capacity - 1)));
         if ((char*)bucket == (char*)prevNode) {
             nextNode = (char*)bucket->next;
             freeSlot->key = *key;
@@ -140,18 +140,18 @@ extern "C" char sub_1404e2a80(Struct_1404e2a80* self /* src: GUESS (medium) */, 
             *(Pair16*)freeSlot = *(Pair16*)bucket;
             freeSlot->next = bucket->next;
             prevNode->freeSlot = (char*)freeSlot;
-            endNode = (char*)self->unk10;
+            endNode = (char*)self->sentinel;
             bucket->key = *key;
             bucket->unk08 = *value;
             *(char**)&bucket->next = endNode;
         }
     } else {
         // Empty home bucket: write the entry directly.
-        oldNext = (char*)self->unk10;
+        oldNext = (char*)self->sentinel;
         bucket->key = *key;
         bucket->unk08 = *value;
         *(char**)&bucket->next = oldNext;
-        --*(int*)&self->unk08;
+        --*(int*)&self->freeCount;
     }
     return 1;
 }

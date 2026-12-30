@@ -39,14 +39,14 @@ extern "C" unsigned long long sub_140e43c90(BSScaleformTokenScanner* scanner /* 
     unsigned long long cap;  // src: GUESS (medium) buffer capacity in chars
     unsigned long long end;  // src: GUESS (medium) end of the input range
 
-    ret = (unsigned long long)scanner->unk10;
+    ret = (unsigned long long)scanner->cursor;
     *outStart = (const void*)ret;
     escaped = 0;
     *outLen = 0;
-    cur = (unsigned short*)scanner->unk10;
-    if ((unsigned long long)cur < (unsigned long long)scanner->unk20) {
+    cur = (unsigned short*)scanner->cursor;
+    if ((unsigned long long)cur < (unsigned long long)scanner->inputEnd) {
         do {
-            curCh = scanner->unk28;
+            curCh = scanner->charCode;
             if ((unsigned int)(curCh - 0x3c) <= 2) break;
             if (curCh == 0x2f) break;
             {
@@ -64,14 +64,14 @@ extern "C" unsigned long long sub_140e43c90(BSScaleformTokenScanner* scanner /* 
             }
             if (scanner->currentChar && *cur == 0x26) {
                 if (!escaped) {
-                    scanner->unk40 = 0;
+                    scanner->escapeBufferLength = 0;
                     GFxSGMLParser_wchar_t_AppendToBuf((char*)scanner, *outStart, *outLen);
-                    curCh = scanner->unk28;
+                    curCh = scanner->charCode;
                     escaped = 1;
                 }
                 cap = scanner->unk38;
-                if (scanner->unk40 + 6 > cap) {
-                    void* buf = scanner->unk30;  // src: GUESS (medium) side buffer pointer
+                if (scanner->escapeBufferLength + 6 > cap) {
+                    void* buf = scanner->escapeBuffer;  // src: GUESS (medium) side buffer pointer
                     unsigned long long sz;  // src: GUESS (medium) byte size requested
                     void* nb;  // src: GUESS (medium) new buffer pointer
                     scanner->unk38 = cap + 6;
@@ -82,41 +82,41 @@ extern "C" unsigned long long sub_140e43c90(BSScaleformTokenScanner* scanner /* 
                         void* obj = scanner->unk00;  // src: GUESS (low) allocator object
                         nb = (*(void* (**)(void*, unsigned long long, int))(*(char**)obj + 0x50))(obj, sz, 0);
                     }
-                    scanner->unk30 = nb;
+                    scanner->escapeBuffer = nb;
                 }
-                ret = (unsigned long long)scanner->unk30;
+                ret = (unsigned long long)scanner->escapeBuffer;
                 {
-                    unsigned long long k = scanner->unk40;  // src: GUESS (medium) write index
+                    unsigned long long k = scanner->escapeBufferLength;  // src: GUESS (medium) write index
                     ((unsigned short*)ret)[k] = curCh;
-                    scanner->unk40 = k + 1;
+                    scanner->escapeBufferLength = k + 1;
                 }
             } else if (escaped) {
-                GFxSGMLParser_wchar_t_AppendToBuf((char*)scanner, cur, (unsigned int)(((char*)(scanner->unk18) - (char*)cur) >> 1));
+                GFxSGMLParser_wchar_t_AppendToBuf((char*)scanner, cur, (unsigned int)(((char*)(scanner->nextCursor) - (char*)cur) >> 1));
                 ret = 0;
             } else {
-                ret = (unsigned int)(((char*)(scanner->unk18) - (char*)cur) >> 1);
+                ret = (unsigned int)(((char*)(scanner->nextCursor) - (char*)cur) >> 1);
                 *outLen += ret;
             }
             {
-                unsigned short* nextCur = (unsigned short*)scanner->unk18;  // src: GUESS (medium) advanced position
-                scanner->unk10 = nextCur;
+                unsigned short* nextCur = (unsigned short*)scanner->nextCursor;  // src: GUESS (medium) advanced position
+                scanner->cursor = nextCur;
                 if (scanner->currentChar && *nextCur == 0x26) {
-                    ParseXMLCharacterReference(&scanner->unk10);
-                    end = (unsigned long long)scanner->unk20;
+                    ParseXMLCharacterReference(&scanner->cursor);
+                    end = (unsigned long long)scanner->inputEnd;
                 } else {
-                    end = (unsigned long long)scanner->unk20;
+                    end = (unsigned long long)scanner->inputEnd;
                     if ((unsigned long long)nextCur < end) {
-                        scanner->unk28 = *nextCur;
-                        scanner->unk18 = nextCur + 1;
+                        scanner->charCode = *nextCur;
+                        scanner->nextCursor = nextCur + 1;
                         ret = (unsigned long long)(nextCur + 1);
                     }
                 }
             }
-            cur = (unsigned short*)scanner->unk10;
+            cur = (unsigned short*)scanner->cursor;
         } while ((unsigned long long)cur < end);
         if (escaped) {
-            *outStart = scanner->unk30;
-            ret = scanner->unk40;
+            *outStart = scanner->escapeBuffer;
+            ret = scanner->escapeBufferLength;
             *outLen = ret;
         }
     }

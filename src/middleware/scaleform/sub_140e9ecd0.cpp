@@ -69,10 +69,10 @@ extern "C" long long sub_140e9ecd0(GFxGlyphSlotQueue* self) {
     }
     unsigned int innerIndex = 0;
     self->SlotQueue = &self->SlotQueue;
-    self->unk50 = &self->SlotQueue;
+    self->slotQueueTail = &self->SlotQueue;
     result = (Struct_140e9ecd0_result_el*)&self->ActiveSlots;
     self->unk88 = &self->ActiveSlots;
-    self->unk90 = &self->ActiveSlots;
+    self->activeSlotsTail = &self->ActiveSlots;
     while (innerIndex < self->NumUsedBands) {
         unsigned int slotIndex = innerIndex++;
         unsigned long long slotOffset = 5 * (unsigned long long)slotIndex;
@@ -93,7 +93,7 @@ extern "C" long long sub_140e9ecd0(GFxGlyphSlotQueue* self) {
     self->Slots = 0;
     self->unk28 = 0;
     self->unk30 = 0x7F;
-    self->unk38 = 0;
+    self->freeSlots = 0;
     Struct_140e9ecd0_v13* glyphs = (Struct_140e9ecd0_v13*)self->Glyphs;
     if (glyphs) {
         char* unk1BC8;
@@ -106,7 +106,7 @@ extern "C" long long sub_140e9ecd0(GFxGlyphSlotQueue* self) {
     self->Glyphs = 0;
     self->unkB0 = 0;
     self->unkB8 = 0x7F;
-    self->unkC0 = 0;
+    self->freeGlyphs = 0;
     self->SlotQueueSize = 0;
     self->NumUsedBands = 0;
     return (long long)result;

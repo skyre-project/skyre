@@ -120,13 +120,13 @@ static_assert(sizeof(Struct_140812070_self) == 0x70, "Struct_140812070_self layo
 bool CombatCoverReservation::UnreserveCover(CombatCoverLocation* key /* src: GUESS (medium) */) {
     SKD_FN(140811b70);
     Struct_140811b70* self /* src: GUESS (medium) */ = (Struct_140811b70*)this;
-    unsigned count = self->unk68;  // src: GUESS (medium)
+    unsigned count = self->reservedCoverCount;  // src: GUESS (medium)
     unsigned idx = 0;  // src: GUESS (medium)
     if (count) {
-        char* entries = (char*)self->unk58;  // src: GUESS (medium)
+        char* entries = (char*)self->reservedCovers;  // src: GUESS (medium)
         while (((Struct_140811b70_unk58_el*)entries)[(size_t)idx].coverLocation != (long long)key) {
             if (++idx >= count)
-                return (unsigned int)self->unk68 == 1 && !*(long long*)self->unk58;
+                return (unsigned int)self->reservedCoverCount == 1 && !*(long long*)self->reservedCovers;
         }
         bool hasPrev = idx && !((Struct_140811b70_unk58_el*)entries)[(size_t)(idx - 1)].coverLocation;  // src: GUESS (medium)
         bool hasNext = idx < count - 1 && !((Struct_140811b70_unk58_el*)entries)[(size_t)(idx + 1)].coverLocation;  // src: GUESS (medium)
@@ -144,29 +144,29 @@ bool CombatCoverReservation::UnreserveCover(CombatCoverLocation* key /* src: GUE
         ((Struct_140811b70_unk58_el*)entries)[(size_t)idx].rangeEnd = mergedEnd;
         ((Struct_140811b70_unk58_el*)entries)[(size_t)idx].coverLocation = 0;
         if (hasNext) {
-            int remaining = self->unk68;  // src: GUESS (medium)
-            char* arr = (char*)self->unk58;  // src: GUESS (medium)
+            int remaining = self->reservedCoverCount;  // src: GUESS (medium)
+            char* arr = (char*)self->reservedCovers;  // src: GUESS (medium)
             if (remaining == 1) {
                 if (arr)
-                    self->unk68 = 0;
+                    self->reservedCoverCount = 0;
             } else {
-                BSTArrayBase_MoveItems(&self->unk68, arr, (int)idx + 1, (int)idx + 2, remaining - ((int)idx + 1) - 1, 16);
-                --self->unk68;
+                BSTArrayBase_MoveItems(&self->reservedCoverCount, arr, (int)idx + 1, (int)idx + 2, remaining - ((int)idx + 1) - 1, 16);
+                --self->reservedCoverCount;
             }
         }
         if (hasPrev) {
-            int remaining = self->unk68;  // src: GUESS (medium)
-            char* arr = (char*)self->unk58;  // src: GUESS (medium)
+            int remaining = self->reservedCoverCount;  // src: GUESS (medium)
+            char* arr = (char*)self->reservedCovers;  // src: GUESS (medium)
             if (remaining == 1) {
                 if (arr)
-                    self->unk68 = 0;
+                    self->reservedCoverCount = 0;
             } else {
-                BSTArrayBase_MoveItems(&self->unk68, arr, (int)idx - 1, idx, remaining - (int)idx, 16);
-                --self->unk68;
+                BSTArrayBase_MoveItems(&self->reservedCoverCount, arr, (int)idx - 1, idx, remaining - (int)idx, 16);
+                --self->reservedCoverCount;
             }
         }
     }
-    return (unsigned int)self->unk68 == 1 && !*(long long*)self->unk58;
+    return (unsigned int)self->reservedCoverCount == 1 && !*(long long*)self->reservedCovers;
 }
 
 // sub_140811d10  name: CombatCoverReservation::ReserveCover  // src: LE_MAP (?ReserveCover@CombatCoverReservation@@QAE_NPAVCombatCoverLocation@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -189,23 +189,23 @@ char CombatCoverReservation::ReserveCover(void* target__p) {
         r = r * kFloat_2_copy2;
         r = r * scale;
         float width = (r < maxRadius) ? r : maxRadius;  // src: GUESS (low)
-        if (self->unk68 == 0) {
+        if (self->segmentCount == 0) {
             float initX = self->unk54;  // src: GUESS (low)
             __m128 zeroVec;  // src: GUESS (low)
             *(unsigned long long*)&zeroVec = 0;
             void* allocArgs[5];  // src: GUESS (low)
             allocArgs[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-            allocArgs[1] = &self->unk58;
+            allocArgs[1] = &self->segments;
             __m128 tmpA = _mm_shuffle_ps(zeroVec, zeroVec, 0xD2);  // src: GUESS (low)
             tmpA = _mm_move_ss(tmpA, _mm_set_ss(0.0f));
             __m128 tmpB = _mm_shuffle_ps(tmpA, tmpA, 0x27);  // src: GUESS (low)
             tmpB = _mm_move_ss(tmpB, _mm_set_ss(initX));
-            unsigned idx = BSTArrayBase_AddUninitialized(&self->unk68, allocArgs,  // src: GUESS (low) new slot index
+            unsigned idx = BSTArrayBase_AddUninitialized(&self->segmentCount, allocArgs,  // src: GUESS (low) new slot index
                                                          self->unk60, 0x10);
-            *(__m128*)((char*)self->unk58 + 0x10ull * idx) = _mm_shuffle_ps(tmpB, tmpB, 0x39);
+            *(__m128*)((char*)self->segments + 0x10ull * idx) = _mm_shuffle_ps(tmpB, tmpB, 0x39);
         }
-        if (self->unk68) {
-            char* arr = (char*)self->unk58;  // src: GUESS (medium) range slot array
+        if (self->segmentCount) {
+            char* arr = (char*)self->segments;  // src: GUESS (medium) range slot array
             for (;;) {
                 Struct_140811d10_e* e = (Struct_140811d10_e*)(arr + 0x10ull * slot);  // src: GUESS (medium) current 16-byte slot
                 if (!e->unk00) {
@@ -216,7 +216,7 @@ char CombatCoverReservation::ReserveCover(void* target__p) {
                         break;
                     }
                 }
-                if (++slot >= self->unk68) break;
+                if (++slot >= self->segmentCount) break;
             }
         }
     }
@@ -230,7 +230,7 @@ void CombatCoverReservation::ReserveCoverSegment(void* owner__p, unsigned int in
     Struct_1408119b0* self /* src: GUESS (medium) */ = (Struct_1408119b0*)this;
     Struct_140811ed0_owner* owner /* src: GUESS (medium) */ = (Struct_140811ed0_owner*)owner__p;
     float half = width * 0.5f;  // src: GUESS (medium) half-extent of the span
-    SpanArray* arr = (SpanArray*)&self->unk58;  // src: GUESS (medium) span table
+    SpanArray* arr = (SpanArray*)&self->segments;  // src: GUESS (medium) span table
     SpanEntry* entries = arr->data;  // src: GUESS (medium) entries of the table
     float oldMin = entries[index].minVal;  // src: GUESS (medium) previous lower bound
     float oldMax = entries[index].maxVal;  // src: GUESS (medium) previous upper bound

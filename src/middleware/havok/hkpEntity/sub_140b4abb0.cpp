@@ -21,10 +21,10 @@ extern "C" void sub_140b4abb0(hkpRigidBody* self, hkpEntityListener* p) {
         Struct_1404041b0* o = (Struct_1404041b0*)(char*)((hkMemoryAllocator*)a)->blockAlloc(0x20);
         char* r;
         if (o != nullptr) {
-            o->unk00 = 0;
-            o->unk08 = 0x80000000u;
-            o->unk10 = 0;
-            o->unk18 = 0x80000000u;
+            o->contactListeners = 0;
+            o->contactListenerCount = 0x80000000u;
+            o->entityListeners = 0;
+            o->entityListenerCount = 0x80000000u;
             r = (char*)o;
         } else {
             r = nullptr;
@@ -33,9 +33,9 @@ extern "C" void sub_140b4abb0(hkpRigidBody* self, hkpEntityListener* p) {
     }
     _ReadWriteBarrier();
     Struct_140b4abb0* d = (Struct_140b4abb0*)self->extendedListeners;
-    int n = d->unk18;
+    int n = d->entityListenerCount;
     if (n > 0) {
-        void** q = (void**)d->unk10;
+        void** q = (void**)d->entityListeners;
         void** arr = q;
         do {
             if (*q == nullptr) {
@@ -50,8 +50,8 @@ extern "C" void sub_140b4abb0(hkpRigidBody* self, hkpEntityListener* p) {
         } while (zero < n);
     }
     if ((unsigned short)n == (unsigned short)(d->unk1A & 0x3FFF)) {
-        hkSmallArrayUtil_reserveMore(&d->unk10, 8);
+        hkSmallArrayUtil_reserveMore(&d->entityListeners, 8);
     }
-    (((void**)d->unk10))[d->unk18] = p;
-    d->unk18 = d->unk18 + 1;
+    (((void**)d->entityListeners))[d->entityListenerCount] = p;
+    d->entityListenerCount = d->entityListenerCount + 1;
 }

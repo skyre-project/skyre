@@ -262,7 +262,7 @@ bhkCharacterControllerCinfo* bhkCharacterControllerCinfo::Construct(char createS
     this->height = 0x41200000;
     this->radius = 0x40000000;
     *(long long*)&this->destRadius = 0x40000000;
-    this->unk74 = 0;
+    this->controllerFlags = 0;
     _mm_storeu_ps((float*)&this->rotCenter, _mm_load_ps((const float*)kVec4_Zero_copy2));
     EHVectorConstructorIterator(&this->shapes[0], 8, 2, (void (*)(void*))sub_141068be0, (void (*)(void*))SmartPointerRelease);  // src: GUESS (low)
     this->unkA0 = 0;

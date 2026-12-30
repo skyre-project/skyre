@@ -199,16 +199,16 @@ void BGSProcedureDialogueActivate::InitExecState(__int64** ctx /* src: GUESS (lo
                 if (handleObj->formType == 0x3e) resolved = handleObj;
                 if (resolved)
                     cacheEntry->unk20 = *((Actor*)resolved)->GetActorHandle((unsigned*)handleBuf);
-                IAIWorldLocation* cur = cacheEntry->unk08;  // src: GUESS (low)
+                IAIWorldLocation* cur = cacheEntry->location;  // src: GUESS (low)
                 if (!cur || !cur->IsValid()) {
-                    this->AllocateLocation((Struct_1404696e0*)ctx, 1u, &*(long long*)&cacheEntry->unk08);
-                    IAIWorldLocation* cur2 = cacheEntry->unk08;  // src: GUESS (low)
+                    this->AllocateLocation((Struct_1404696e0*)ctx, 1u, &*(long long*)&cacheEntry->location);
+                    IAIWorldLocation* cur2 = cacheEntry->location;  // src: GUESS (low)
                     if (!cur2 || !cur2->IsValid()) {
                         ModuleTlsBlock* tls = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];
                         unsigned savedFlag = tls->allocTag;  // src: GUESS (low)
                         tls->allocTag = 0x73;
-                        IAIWorldLocation_Destroy((void**)cacheEntry->unk08);
-                        *(long long*)&cacheEntry->unk08 = (__int64)BGSAIWorldLocationRefRadius_Allocate((char**)guard.v, 128.0f);
+                        IAIWorldLocation_Destroy((void**)cacheEntry->location);
+                        *(long long*)&cacheEntry->location = (__int64)BGSAIWorldLocationRefRadius_Allocate((char**)guard.v, 128.0f);
                         tls->allocTag = savedFlag;
                     }
                 }

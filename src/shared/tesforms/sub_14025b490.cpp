@@ -14,24 +14,24 @@ struct ListFin {
 extern "C" void* sub_14025b490(Struct_140259d60* listHead /* src: GUESS (medium) */, long long (*callback)(void*, long long) /* src: GUESS (medium) */, s64 callbackArg /* src: GUESS (medium) */) {
     Struct_140259d60* self = listHead;
     ListFin fin{(void**)self};  // src: GUESS (low) RAII guard that clears the head pointer on exit
-    Struct_140259d60* node = self->unk08;  // src: GUESS (medium) first list node at +8
+    Struct_140259d60* node = self->next;  // src: GUESS (medium) first list node at +8
     void* ret = 0;  // src: GUESS (medium) last callback result
     if (node) {
         do {
-            ret = &node->unk08;
-            void** nextLink = (void**)&node->unk08;  // src: GUESS (medium) link field at +8
+            ret = &node->next;
+            void** nextLink = (void**)&node->next;  // src: GUESS (medium) link field at +8
             node = (Struct_140259d60*)*nextLink;
             *nextLink = 0;  // detach the node before processing it
             if (callback) {
-                ret = (void*)callback(self->unk08, callbackArg);
+                ret = (void*)callback(self->next, callbackArg);
             } else {
-                Struct_140259d60* child = self->unk08;  // src: GUESS (medium) detached node to free
+                Struct_140259d60* child = self->next;  // src: GUESS (medium) detached node to free
                 if (child) {
                     sub_14025b490(child, 0, 0);
                     operator_delete_sized(child, 0x10);
                 }
             }
-            self->unk08 = node;
+            self->next = node;
         } while (node);
     }
     return ret;  // src: GUESS (low)

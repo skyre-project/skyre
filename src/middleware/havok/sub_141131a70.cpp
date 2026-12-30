@@ -45,17 +45,17 @@ extern "C" unsigned short sub_141131a70(Struct_141131a70* self, __m128i* aabb /*
     blk.x = aabb[0];
     blk.z = userData;
     blk.w = 0x8000;
-    unsigned short unk18 = hkAabbTreeNodeManager_pushBack_36360((char*)((Struct_141131a70_a1*)self)->unk20, (char*)&self->unk10, (char*)&self->unk18, &blk);
+    unsigned short unk18 = hkAabbTreeNodeManager_pushBack_36360((char*)((Struct_141131a70_a1*)self)->unk20, (char*)&self->rootNode, (char*)&self->rootIndex, &blk);
     char* unk20 = (char*)((Struct_141131a70_a1*)self)->unk20;
-    if (self->unk18 == 0x7FFF) {
+    if (self->rootIndex == 0x7FFF) {
         Struct_141131a70_v9* unk10 = (Struct_141131a70_v9*)sub_141135e60(unk20, (char*)(unsigned long long)unk18);
         unk10->unk28 |= 0x7FFF;
         unk10->unk2A = 0x7FFF;
-        self->unk10 = unk10;
-        self->unk18 = unk18;
+        self->rootNode = unk10;
+        self->rootIndex = unk18;
     } else {
-        hkAabbTreeNodeManager_allocNode_361d0(unk20, (char*)&self->unk10, (char*)&self->unk18, &leafIndex);
-        hkAabbTree_linkLeaf_32560(self, self->unk18, unk18, leafIndex);
+        hkAabbTreeNodeManager_allocNode_361d0(unk20, (char*)&self->rootNode, (char*)&self->rootIndex, &leafIndex);
+        hkAabbTree_linkLeaf_32560(self, self->rootIndex, unk18, leafIndex);
     }
     ++self->unk1C;
     return unk18;

@@ -2062,7 +2062,7 @@ unsigned long long BSResource::ResolveQueuedRequest(void* /*owner*/, Struct_1401
     r.loaded = 0;
     r.cur = 0;
     QObj* prevCur = 0;  // src: GUESS (low) (holder carried between rounds)
-    QObj* curHolder = (QObj*)req->unk20;  // src: GUESS (medium) (req+0x20 holder, per header comment)
+    QObj* curHolder = (QObj*)req->stream;  // src: GUESS (medium) (req+0x20 holder, per header comment)
     if (curHolder) {
         QAddRef(curHolder);
         prevCur = curHolder;
@@ -2070,7 +2070,7 @@ unsigned long long BSResource::ResolveQueuedRequest(void* /*owner*/, Struct_1401
     }
     for (;;) {
         curHolder = prevCur;
-        bool foundNow = BSTSmartPointer_CompareExchange_51e20(&req->unk20, &r.cur, &r.found) != 0;  // src: GUESS (medium) (lookup result flag)
+        bool foundNow = BSTSmartPointer_CompareExchange_51e20(&req->stream, &r.cur, &r.found) != 0;  // src: GUESS (medium) (lookup result flag)
         if (foundNow && curHolder != 0) {
             QObj* prevOut = *outRef;  // src: GUESS (medium) (object currently published)
             result = 0;
@@ -2636,13 +2636,13 @@ unsigned int BSResource::AcquireEntryReference(BSResourceLoaderContext* owner /*
     RcObj* candidate = 0;  // src: GUESS (medium) newly resolved object
     RcObj* previous = 0;  // src: GUESS (medium) ref being released
 
-    held = (RcObj*)holder->unk20;
+    held = (RcObj*)holder->stream;
     if (held) {
         rcInc(held);
         desired = held;
     }
 
-    while (!((bool (*)(void* slot, void* newv, void* expected))BSTSmartPointer_CompareExchange_51e20)(&holder->unk20, &desired, &observed) || !held) {
+    while (!((bool (*)(void* slot, void* newv, void* expected))BSTSmartPointer_CompareExchange_51e20)(&holder->stream, &desired, &observed) || !held) {
         if (observed) {
             outCurrent = *outRef;
             if (observed == outCurrent) {
@@ -2906,7 +2906,7 @@ void BSResource::ReleaseEntryRef(void* handle__p) {
 // static
 void BSResource::ProcessPendingRequest(Struct_1405137e0* owner /* src: GUESS (low) */, Struct_140514060* request /* src: GUESS (low) */) {
     SKD_FN(140514060);  // src: GUESS (confidence: low) (read off the code: owner -> Struct_1405137e0)
-    volatile long* statePtr = (volatile long*)&request->unk0C;
+    volatile long* statePtr = (volatile long*)&request->stateAndRefCount;
     long state = *statePtr;
     bool cancelled = false;
     uint32_t kind;
@@ -2938,19 +2938,19 @@ void BSResource::ProcessPendingRequest(Struct_1405137e0* owner /* src: GUESS (lo
         }
     }
 
-    BSResourceCacheSlot* node = (BSResourceCacheSlot*)request->unk10;
+    BSResourceCacheSlot* node = (BSResourceCacheSlot*)request->requestNode;
     uint32_t spin = 0;
-    request->unk10 = nullptr;
+    request->requestNode = nullptr;
     char* name = (char*)node->name;
     int failed = 1;
 
     {
         RefPtr outRef;
         if (kind == 0x10000000) {
-            failed = BSResource_EntryDB_BGSBtrDB_DBTraits_OpenEntryStream(owner, request, name, owner->unk160, &outRef.p);
+            failed = BSResource_EntryDB_BGSBtrDB_DBTraits_OpenEntryStream(owner, request, name, owner->streamLocation, &outRef.p);
         } else {
-            RefPtr tmp((RefTarget*)request->unk20);
-            ((bool (*)(void* slot, void* newv, void* expected))BSTSmartPointer_CompareExchange_51e20)(&request->unk20, &tmp.p, &outRef.p);
+            RefPtr tmp((RefTarget*)request->stream);
+            ((bool (*)(void* slot, void* newv, void* expected))BSTSmartPointer_CompareExchange_51e20)(&request->stream, &tmp.p, &outRef.p);
         }
 
         if (outRef.p) {
@@ -3017,9 +3017,9 @@ unsigned int BSResource::AcquireAndProcessHeldObject(Struct_1405137e0* ctx /* sr
     try {
         // flag 0x10000000 selects the direct-lookup path
         if (flags == 0x10000000) {
-            ret = ((unsigned int (*)(Struct_1405137e0*, long long, long long, long long, long long*))BSResource_EntryDB_BGSBtrDB_DBTraits_OpenEntryStream)(ctx, (long long)holder, extra, (long long)ctx->unk160, &resultObj);  // src: GUESS (low)
+            ret = ((unsigned int (*)(Struct_1405137e0*, long long, long long, long long, long long*))BSResource_EntryDB_BGSBtrDB_DBTraits_OpenEntryStream)(ctx, (long long)holder, extra, (long long)ctx->streamLocation, &resultObj);  // src: GUESS (low)
         } else {
-            Struct_1405148a0_cur* cur = (Struct_1405148a0_cur*)holder->unk20;  // src: GUESS (medium) holder's refcounted object
+            Struct_1405148a0_cur* cur = (Struct_1405148a0_cur*)holder->stream;  // src: GUESS (medium) holder's refcounted object
             obj = (long long)cur;
             // bump the refcount (+0x1000 step) of the held object before the slot swap
             if (cur) {
@@ -3029,7 +3029,7 @@ unsigned int BSResource::AcquireAndProcessHeldObject(Struct_1405137e0* ctx /* sr
                     old = _InterlockedCompareExchange((volatile long*)&cur->unk10, old + 0x1000, old);
                 } while (old != prev);
             }
-            ((bool (*)(void* slot, void* newv, void* expected))BSTSmartPointer_CompareExchange_51e20)(&holder->unk20, &obj, &resultObj);
+            ((bool (*)(void* slot, void* newv, void* expected))BSTSmartPointer_CompareExchange_51e20)(&holder->stream, &obj, &resultObj);
             // drop the bump; release the object when the count reaches zero
             if (cur) {
                 long old2 = cur->unk10, prev2, next2;  // src: GUESS (medium) refcount word
@@ -3464,7 +3464,7 @@ void BSResource::DecRefAndRelease(Struct_140bc6940* object /* src: GUESS (medium
         return;
 
     Struct_140bc8780_manager* manager = (Struct_140bc8780_manager*)BSResource_EntryDB_BShkbHkxDB_pInstance;  // src: GUESS (medium) global manager block
-    volatile long* refCount = (volatile long*)&object->unk0C;  // src: GUESS (high) refcount at +0xC
+    volatile long* refCount = (volatile long*)&object->stateAndRefCount;  // src: GUESS (high) refcount at +0xC
     long current = *refCount;  // src: GUESS (medium) last value seen by CAS
     bool done;
     do {
@@ -4278,7 +4278,7 @@ void BSResource::ReleaseNodeRef(Struct_1411760b0* node /* src: GUESS (medium) */
         return;
 
     Struct_141177370_resMgr* resMgr = (Struct_141177370_resMgr*)BSResource_EntryDB_ScaleformFil_pInstance;  // src: GUESS (medium) global manager object
-    volatile long* refCount = (volatile long*)&node->unk0C;  // src: GUESS (high) refcount at +0xC
+    volatile long* refCount = (volatile long*)&node->stateAndRefCount;  // src: GUESS (high) refcount at +0xC
     long current = *refCount;  // src: GUESS (medium) last observed refcount
     bool done;
     do {

@@ -28,7 +28,7 @@ extern "C" BOOL sub_14059dc40(Struct_14059dc40_self* self /* src: GUESS (medium)
     for (index = 0; index < self->unk00; ++index) {
         Struct_14059e680* entry = (Struct_14059e680*)*(char**)((char*)self->table + 0x10 * index + 8);  // src: GUESS (medium)
         if (entry) {
-            while (entry->unk18)
+            while (entry->retiredCount)
                 SynchronizedQueue_ReclaimRetiredNodes(entry);
             operator_delete_sized(entry, 0x28);
         }

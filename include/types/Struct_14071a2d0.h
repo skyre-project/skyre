@@ -11,10 +11,10 @@
 
 struct Struct_14071a2d0 {
     unsigned char _pad_0[0x8];
-    void* unk08;                              // 08
+    void* middleHighProcess;                  // 08  // src: GUESS (confidence: medium) (process part that knows the equipped weapon)
     void* unk10;                              // 10
 };
 
 static_assert(sizeof(Struct_14071a2d0) == 0x18, "Struct_14071a2d0 layout");
-static_assert(offsetof(Struct_14071a2d0, unk08) == 0x08, "Struct_14071a2d0 layout");
+static_assert(offsetof(Struct_14071a2d0, middleHighProcess) == 0x08, "Struct_14071a2d0 layout");
 static_assert(offsetof(Struct_14071a2d0, unk10) == 0x10, "Struct_14071a2d0 layout");

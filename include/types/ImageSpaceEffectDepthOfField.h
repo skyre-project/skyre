@@ -74,7 +74,7 @@ static_assert(offsetof(ImageSpaceEffectDepthOfField, effectParams) == 0x28, "Ima
 static_assert(offsetof(ImageSpaceEffectDepthOfField, effectTextures) == 0x40, "ImageSpaceEffectDepthOfField layout");
 static_assert(offsetof(ImageSpaceEffectDepthOfField, effectInputs) == 0x58, "ImageSpaceEffectDepthOfField layout");
 static_assert(offsetof(ImageSpaceEffectDepthOfField, effectOutput) == 0x70, "ImageSpaceEffectDepthOfField layout");
-static_assert(offsetof(ImageSpaceEffectDepthOfField, unk88) == 0x88, "ImageSpaceEffectDepthOfField layout");
+static_assert(offsetof(ImageSpaceEffectDepthOfField, usesDynamicResolution) == 0x88, "ImageSpaceEffectDepthOfField layout");
 static_assert(offsetof(ImageSpaceEffectDepthOfField, pad89) == 0x89, "ImageSpaceEffectDepthOfField layout");
 static_assert(offsetof(ImageSpaceEffectDepthOfField, pad8A) == 0x8A, "ImageSpaceEffectDepthOfField layout");
 static_assert(offsetof(ImageSpaceEffectDepthOfField, pad8C) == 0x8C, "ImageSpaceEffectDepthOfField layout");

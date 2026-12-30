@@ -68,10 +68,10 @@ extern "C" unsigned sub_140a694a0(Struct_140a67fa0* entries /* src: GUESS (mediu
     Struct_140a67fa0* const self_ = entries;
     void* allocArgs[2];  // src: GUESS (low) allocator functor args
     unsigned i = 0;  // src: GUESS (high) loop index
-    if (self_->unk20 == 0)
+    if (self_->entryCount == 0)
         return dst->size;
     do {
-        Struct_140a694a0_entry* entry = (Struct_140a694a0_entry*)((char**)*(char**)&self_->unk10)[i];  // src: GUESS (medium)
+        Struct_140a694a0_entry* entry = (Struct_140a694a0_entry*)((char**)*(char**)&self_->entries)[i];  // src: GUESS (medium)
         G40 keyBuf;  // src: GUESS (low)
         G24 valueBuf;  // src: GUESS (low)
         G8 nameBuf;  // src: GUESS (low)
@@ -114,6 +114,6 @@ extern "C" unsigned sub_140a694a0(Struct_140a67fa0* entries /* src: GUESS (mediu
         ((char*)rec)[0x80] = flagHi;
         ((char*)rec)[0x81] = flagLo;
         i = i + 1;
-    } while (i < self_->unk20);
+    } while (i < self_->entryCount);
     return dst->size;
 }

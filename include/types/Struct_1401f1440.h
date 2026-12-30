@@ -11,16 +11,16 @@
 
 struct Struct_1401f1440 {
     void* spellsA;                            // 00  // src: FO4_PDB (confidence: medium) TESSpellList::SpellData::pSpellsA (old: unk00)
-    uint64_t unk08;                           // 08  std::uint64_t
-    uint64_t unk10;                           // 10  std::uint64_t
-    uint64_t unk18;                           // 18  std::uint64_t
+    uint64_t leveledSpells;                   // 08  std::uint64_t  // src: GUESS (confidence: medium) (array of levelled spells asked for their spells)
+    uint64_t shouts;                          // 10  std::uint64_t  // src: GUESS (confidence: medium) (third form array of the spell data, holds the shouts)
+    uint64_t spellCount;                      // 18  std::uint64_t  // src: GUESS (confidence: medium) (number of entries in the first spell array)
     uint32_t unk20;                           // 20  std::uint32_t
     unsigned char _pad_24[0x4];
 };
 
 static_assert(sizeof(Struct_1401f1440) == 0x28, "Struct_1401f1440 layout");
 static_assert(offsetof(Struct_1401f1440, spellsA) == 0x00, "Struct_1401f1440 layout");
-static_assert(offsetof(Struct_1401f1440, unk08) == 0x08, "Struct_1401f1440 layout");
-static_assert(offsetof(Struct_1401f1440, unk10) == 0x10, "Struct_1401f1440 layout");
-static_assert(offsetof(Struct_1401f1440, unk18) == 0x18, "Struct_1401f1440 layout");
+static_assert(offsetof(Struct_1401f1440, leveledSpells) == 0x08, "Struct_1401f1440 layout");
+static_assert(offsetof(Struct_1401f1440, shouts) == 0x10, "Struct_1401f1440 layout");
+static_assert(offsetof(Struct_1401f1440, spellCount) == 0x18, "Struct_1401f1440 layout");
 static_assert(offsetof(Struct_1401f1440, unk20) == 0x20, "Struct_1401f1440 layout");

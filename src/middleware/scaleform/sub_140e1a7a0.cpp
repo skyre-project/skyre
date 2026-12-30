@@ -27,13 +27,13 @@ __forceinline unsigned int ReadPagedU16(Struct_140e1a7a0_pagedSource* source, un
 extern "C" int sub_140e1a7a0(GFxFontDataCompactedSwf* table /* src: GUESS (high) */, unsigned short key /* src: GUESS (high) */) {
     const unsigned int wanted = key;
     int low = 0;
-    int high = table->unk60 - 1;
+    int high = table->glyphCount - 1;
     if (high < 0)
         return -1;
     while (true) {
         const int mid = (low + high) / 2;
-        const unsigned int entryOffset = (unsigned int)table->unk64 + 8u * (unsigned int)mid;
-        const unsigned int value = ReadPagedU16((Struct_140e1a7a0_pagedSource*)table->unk58, entryOffset);
+        const unsigned int entryOffset = (unsigned int)table->glyphTableOffset + 8u * (unsigned int)mid;
+        const unsigned int value = ReadPagedU16((Struct_140e1a7a0_pagedSource*)table->fontBytes, entryOffset);
         if (value == wanted)
             return mid;
         if (value <= wanted) {

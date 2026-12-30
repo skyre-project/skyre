@@ -780,7 +780,7 @@ void SkyrimScript__Profiler::ClearEntries_1409c5400() noexcept {
 void SkyrimScript__Profiler::RegisterStackForProfile(unsigned int formId /* src: GUESS (high) */) {
     SKD_FN(1409c33f0);
     Struct_1409c33f0* self /* src: GUESS (medium) */ = (Struct_1409c33f0*)this;
-    SpinLockGuard guard((volatile unsigned long*)&self->unk08[0]);  // src: GUESS (medium) scoped lock over the profiling table
+    SpinLockGuard guard((volatile unsigned long*)&self->lock[0]);  // src: GUESS (medium) scoped lock over the profiling table
 
     unsigned int hash;  // src: GUESS (medium) hash of formId used as bucket index
     ((void (*)(void* out, unsigned long long key))BSCRC32_CRC_4Bytes)(&hash, formId);
@@ -833,9 +833,9 @@ after_sanitize:
     unsigned long long objBits = (unsigned long long)obj;  // src: GUESS (medium) holds LogObj pointer for the logger call
     BSTScatterTable_InsertOrUpdate_c4d20((SkyrimScript__Profiler*)&self->unk18[0], &formId, &objBits);
 
-    long long timestamp = BSTimer_GetHighPrecisionTime(&self->unkA0[0], 0);  // src: GUESS (medium) current high-res timer ticks
+    long long timestamp = BSTimer_GetHighPrecisionTime(&self->frameTimer[0], 0);  // src: GUESS (medium) current high-res timer ticks
     double diff = (double)(timestamp - (long long)self->unkA8) / (double)g_fTimerTicksPerMs;  // src: GUESS (medium) elapsed time since last stamp
-    ((void (*)(void* t, int now))FrameTimer_Update)(&self->unkA0[0], (int)(long long)diff);
+    ((void (*)(void* t, int now))FrameTimer_Update)(&self->frameTimer[0], (int)(long long)diff);
 
     char msg[0x1B];  // src: GUESS (high) filled by sprintf_s with the START event text
     crt_sprintf_s_18990(msg, 0x1B, "%u:START:%u", self->unkC0, formId);
@@ -861,8 +861,8 @@ unsigned long SkyrimScript__Profiler::UnregisterStackForProfile(unsigned int key
                 Struct_140ff9de0* job = (Struct_140ff9de0*)entry->job;  // src: GUESS (medium)
                 if (job) {
                     // Log elapsed time since start, then mark job DONE.
-                    long long elapsed = BSTimer_GetHighPrecisionTime(&self->unkA0[0], 0) - (long long)self->unkA8;  // src: GUESS (medium)
-                    ((void (*)(void*, int))FrameTimer_Update)(&self->unkA0[0],
+                    long long elapsed = BSTimer_GetHighPrecisionTime(&self->frameTimer[0], 0) - (long long)self->unkA8;  // src: GUESS (medium)
+                    ((void (*)(void*, int))FrameTimer_Update)(&self->frameTimer[0],
                         (unsigned long long)(long long)((double)elapsed / (double)(*(float*)&(*(unsigned int*)&g_fTimerTicksPerMs))));
                     char Buffer[64];  // src: GUESS (medium)
                     crt_sprintf_s_18990(Buffer, 0x1A, "%u:DONE:%u", self->unkC0, key);
@@ -903,19 +903,19 @@ int SkyrimScript__Profiler::RegisterScriptForProfile(const char** name /* src: G
     char Buffer[312];                                      // src: GUESS (medium)
 
     guard[1] = (void*)0xFFFFFFFFFFFFFFFEull;
-    ((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(guard, &table->unk08[0]);
+    ((void* (*)(void* guard, void* lock))BSAutoLock_BSSpinLock_ctor)(guard, &table->lock[0]);
     subTable = (SkyrimScript__Profiler*)&table->unk48[0];
     ((unsigned long long (*)(void* out, unsigned long long key))BSCRC32_CRC_8Bytes)(&nameHash, (unsigned long long)*name);
-    buckets = (char*)table->unk68;
+    buckets = (char*)table->scriptTableEntries;
     if (!buckets)
         goto L8;
-    node = (const char**)(buckets + 0x18ull * (nameHash & (unsigned)(table->unk4C - 1)));
+    node = (const char**)(buckets + 0x18ull * (nameHash & (unsigned)(table->scriptTableCapacity - 1)));
     if (!node[2])
         goto L8;
     nameKey = *name;
     while (*node != nameKey) {
         node = (const char**)node[2];
-        if (node == (const char**)table->unk58)
+        if (node == (const char**)table->scriptTableChainEnd)
             goto L8;
     }
     if (node[1]) {
@@ -989,7 +989,7 @@ void SkyrimScript__Profiler::RegisterObjectForProfile(long long handle /* src: G
   if (handle == (*(long long (**)(long long))(*(long long*)vmgr + 0x18))(vmgr))
     return;
 
-  LockGuard lock((char*)&((Struct_1409c33f0*)this)->unk08[0]);
+  LockGuard lock((char*)&((Struct_1409c33f0*)this)->lock[0]);
   char* objTable = (char*)&((Struct_1409c33f0*)this)->unk78[0]; // src: GUESS (medium)
   unsigned hash; // src: GUESS (medium)
   ((unsigned long long (*)(void* out, unsigned long long key))BSCRC32_CRC_8Bytes)(&hash, handle);

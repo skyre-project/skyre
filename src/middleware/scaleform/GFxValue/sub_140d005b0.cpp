@@ -67,14 +67,14 @@ extern "C" long long sub_140d005b0(GFxMovieRoot* movieRoot /* src: GUESS (medium
     if (ok) {
         ((Struct_140d005b0_unk24A8*)movieRoot->pRetValHolder)->stringCount = 0;
         Struct_140d3e830* retValHolder = (Struct_140d3e830*)movieRoot->pRetValHolder;
-        unsigned long long oldCount = retValHolder->unk30;
-        retValHolder->unk30 = oldCount + 1;
+        unsigned long long oldCount = retValHolder->stringCount;
+        retValHolder->stringCount = oldCount + 1;
         Struct_140d3e830* holder = (Struct_140d3e830*)movieRoot->pRetValHolder;
-        unsigned long long newCount = holder->unk30;
-        if (holder->unk18 < newCount) {
+        unsigned long long newCount = holder->stringCount;
+        if (holder->stringCapacity < newCount) {
             if (!(unsigned)newCount)
                 newCount = 1;
-            GArrayDataBase_GASString_Resize((char*)&holder->unk10, newCount);
+            GArrayDataBase_GASString_Resize((char*)&holder->strings, newCount);
         }
         GFxSprite* obj = movieRoot->pLevel0Movie;
         long long ctx = ((long long (*)(void*))obj->vtbl->vf1C)(obj);

@@ -420,10 +420,10 @@ void ImageSpaceEffectDepthOfField::Render(BSTriShape* shape /* src: GUESS (high)
         ImageSpaceEffectParam* effectParam0 = (ImageSpaceEffectParam*)*(void**)this->effectParams.data;  // src: GUESS (medium) (first effect param, stage 0)
         this->SetRenderStates(effectParam0);
         ImageSpaceEffect* effect0 = (ImageSpaceEffect*)*(char**)this->effects.data;  // src: GUESS (medium) (first effect, stage 0)
-        char savedUnk88 = *(char*)&effect0->unk88;  // src: GUESS (low) (saved flag restored after render)
-        *(char*)&effect0->unk88 = this->unk88;
+        char savedUnk88 = *(char*)&effect0->usesDynamicResolution;  // src: GUESS (low) (saved flag restored after render)
+        *(char*)&effect0->usesDynamicResolution = this->usesDynamicResolution;
         (*(const ImageSpaceEffect_vtbl**)effect0)->Render(effect0, shape, effectParam0);
-        *(char*)&effect0->unk88 = savedUnk88;
+        *(char*)&effect0->usesDynamicResolution = savedUnk88;
         this->RestoreRenderStates(effectParam0);
     }
 
@@ -434,7 +434,7 @@ void ImageSpaceEffectDepthOfField::Render(BSTriShape* shape /* src: GUESS (high)
         ImageSpaceManager* mgr = ImageSpaceManager_pInstance;  // src: GUESS (medium) (manager singleton used for the gated check)
         unsigned char flag;  // src: GUESS (medium) (cached byte from manager, selects slot)
         int slot;  // src: GUESS (medium) (slot id chosen from flag)
-        if (!bDOFBilateralBlur_Display || (flag = mgr->usesLDR, slot = flag ? 0x19 : 0x1A, !sub_1415404b0(mgr->BSImagespaceShaderISVolumetricLightingBlurHCS, slot, slot, (flag != 0) + 0x16, this->unk88)) || !bDOFBilateralBlur_Display) {
+        if (!bDOFBilateralBlur_Display || (flag = mgr->usesLDR, slot = flag ? 0x19 : 0x1A, !sub_1415404b0(mgr->BSImagespaceShaderISVolumetricLightingBlurHCS, slot, slot, (flag != 0) + 0x16, this->usesDynamicResolution)) || !bDOFBilateralBlur_Display) {
             this->ApplyEffectTextures(1);
             this->UpdateParams(param);
             Opaque_1415509a0_effectParam1* effectParam1 = ((Opaque_1415509a0_effectParam1*)this->effectParams.data[1]);  // src: GUESS (medium) (effect param, stage 1)
@@ -451,7 +451,7 @@ void ImageSpaceEffectDepthOfField::Render(BSTriShape* shape /* src: GUESS (high)
         void* effectParam2 = this->effectParams.data[2];  // src: GUESS (medium) (effect param, stage 2)
         this->SetRenderStates(effectParam2);
         lastEffect = this->effects.data[2];
-        *(char*)&lastEffect->unk88 = this->unk88;
+        *(char*)&lastEffect->usesDynamicResolution = this->usesDynamicResolution;
         (*(const ImageSpaceEffect_vtbl**)lastEffect)->Render(lastEffect, shape, effectParam2);
         this->RestoreRenderStates(effectParam2);
     }
@@ -462,7 +462,7 @@ void ImageSpaceEffectDepthOfField::Render(BSTriShape* shape /* src: GUESS (high)
         Opaque_1415509a0_effectParam3* effectParam3 = ((Opaque_1415509a0_effectParam3*)this->effectParams.data[3]);  // src: GUESS (medium) (effect param, stage 3)
         this->SetRenderStates(effectParam3);
         lastEffect = this->effects.data[3];
-        *(char*)&lastEffect->unk88 = this->unk88;
+        *(char*)&lastEffect->usesDynamicResolution = this->usesDynamicResolution;
         (*(const ImageSpaceEffect_vtbl**)lastEffect)->Render(lastEffect, shape, effectParam3);
         this->RestoreRenderStates(effectParam3);
     }
@@ -473,7 +473,7 @@ void ImageSpaceEffectDepthOfField::Render(BSTriShape* shape /* src: GUESS (high)
         Opaque_1415509a0_effectParam4* effectParam4 = ((Opaque_1415509a0_effectParam4*)this->effectParams.data[4]);  // src: GUESS (medium) (effect param, stage 4)
         this->SetRenderStates(effectParam4);
         lastEffect = this->effects.data[4];
-        *(char*)&lastEffect->unk88 = this->unk88;
+        *(char*)&lastEffect->usesDynamicResolution = this->usesDynamicResolution;
         (*(const ImageSpaceEffect_vtbl**)lastEffect)->Render(lastEffect, shape, effectParam4);
         this->RestoreRenderStates(effectParam4);
     }
@@ -689,7 +689,7 @@ bool ImageSpaceEffectDepthOfField::UpdateParams() {
     }
     void** const textures = (void**)this->effectTextures.data;
     const TextureSize source(textures[0]);
-    parameter->SetPixelConstant(0, source.TexelWidth(), source.TexelHeight(), OneIf(this->unk88), 0.0f);
+    parameter->SetPixelConstant(0, source.TexelWidth(), source.TexelHeight(), OneIf(this->usesDynamicResolution), 0.0f);
     parameter->SetPixelConstant(1, focus.range, focus.distance, nearPlane, farPlane);
     parameter->SetPixelConstant(2, focus.strength, blursBefore, blursBehind, blursSky);
     parameter->SetPixelConstant(3, this->unk14C, this->unk150, fadeScale, fadeStart);
@@ -717,7 +717,7 @@ bool ImageSpaceEffectDepthOfField::UpdateParams() {
     const TextureSize blurred(((void**)this->effectTextures.data)[1]);
     ImageSpaceShaderParam* const first = ((ImageSpaceShaderParam**)this->effectParams.data)[0];
     ((bool (*)(char*))ImageSpaceShaderParam_SetBlurClearMode)((char*)first);
-    first->SetPixelConstant(0, OneIf(this->unk88), 0.0f, 0.0f, 0.0f);
+    first->SetPixelConstant(0, OneIf(this->usesDynamicResolution), 0.0f, 0.0f, 0.0f);
     first->SetPixelConstant(1, blurred.TexelWidth(), blurred.TexelHeight(), 0.0f, 0.0f);
     return true;
 }

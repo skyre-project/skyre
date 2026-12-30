@@ -13,9 +13,9 @@ struct Struct_1408141f0 {
     unsigned char _pad_0[0x8];
     int32_t unk08;                            // 08  std::int32_t
     unsigned char _pad_C[0x60];
-    float unk6C;                              // 6C
-    float unk70;                              // 70
-    float unk74;                              // 74
+    float coverLocationX;                     // 6C  // src: GUESS (confidence: medium) (first component of the found cover location)
+    float coverLocationY;                     // 70  // src: GUESS (confidence: medium) (second component of the found cover location)
+    float coverLocationZ;                     // 74  // src: GUESS (confidence: medium) (third component of the found cover location)
     float unk78;                              // 78
     float unk7C;                              // 7C
     float unk80;                              // 80
@@ -25,9 +25,9 @@ struct Struct_1408141f0 {
 
 static_assert(sizeof(Struct_1408141f0) == 0x98, "Struct_1408141f0 layout");
 static_assert(offsetof(Struct_1408141f0, unk08) == 0x08, "Struct_1408141f0 layout");
-static_assert(offsetof(Struct_1408141f0, unk6C) == 0x6C, "Struct_1408141f0 layout");
-static_assert(offsetof(Struct_1408141f0, unk70) == 0x70, "Struct_1408141f0 layout");
-static_assert(offsetof(Struct_1408141f0, unk74) == 0x74, "Struct_1408141f0 layout");
+static_assert(offsetof(Struct_1408141f0, coverLocationX) == 0x6C, "Struct_1408141f0 layout");
+static_assert(offsetof(Struct_1408141f0, coverLocationY) == 0x70, "Struct_1408141f0 layout");
+static_assert(offsetof(Struct_1408141f0, coverLocationZ) == 0x74, "Struct_1408141f0 layout");
 static_assert(offsetof(Struct_1408141f0, unk78) == 0x78, "Struct_1408141f0 layout");
 static_assert(offsetof(Struct_1408141f0, unk7C) == 0x7C, "Struct_1408141f0 layout");
 static_assert(offsetof(Struct_1408141f0, unk80) == 0x80, "Struct_1408141f0 layout");
